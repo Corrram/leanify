@@ -10653,6 +10653,9 @@ Let $x$ be a real number with $x>0$. Set $c\coloneqq2x$. Let $x$ be a real numbe
 Let $I=(0,1)$. Then $I$ is open.
 = Let $I$ be the open interval $(0,1)$. Then $I$ is open.
 
+Let $I=(0,1)$. Then the set $I$ is open.
+= Let $I$ be the open interval $(0,1)$. Then $I$ is open.
+
 Let $I=(0,1)$. Then $I$ is not compact.
 = Let $I$ be the open interval $(0,1)$. Then $I$ is not compact.
 
@@ -10723,10 +10726,28 @@ We write $x^+$ for $\max\{x,0\}$. Let $a$ be a real number. Then $a^+\ge a$.
 \begin{theorem}We write $x^+$ for $\max\{x,0\}$. Then $a^+\ge a$ for every real number $a$.\end{theorem} \begin{proof}Let $a$ be a real number. If $a\ge0$, then $a^+=a$. If $a<0$, then $a^+=0$.\end{proof}
 = \begin{theorem}Then $\max\{a,0\}\ge a$ for every real number $a$.\end{theorem} \begin{proof}Let $a$ be a real number. If $a\ge0$, then $\max\{a,0\}=a$. If $a<0$, then $\max\{a,0\}=0$.\end{proof}
 
-# `$k>0$` where nothing asks for an integer
+# `$k>0$` where `k` stands beside another quantity as a constant, and nothing asks for an integer
 
 Let $k>0$. Then $k+\frac1k\ge2$.
-= Let $k>0$ be a real number. Then $k+\frac1k\ge2$.
+! is written for an integer and for a real constant
+
+Let $k>0$. Then $k^2\ge k$.
+! is written for an integer and for a real constant
+
+Let $k>0$. Then $\sin(k\pi)=0$.
+! is written for an integer and for a real constant
+
+Let $x$ be a real number and let $k>0$. Then $\sin(x+2k\pi)=\sin x$.
+! is written for an integer and for a real constant
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x+1)=f(x)$ for all $x\in\mathbb{R}$. Then for every $k>0$ and every $x\in\mathbb{R}$ we have $f(x+k)=f(x)$.
+! is written for an integer and for a real constant
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x+y)=f(x)+f(y)$ for all $x,y\in\mathbb{R}$. Let $k>0$. Then $f(kx)=kf(x)$ for every $x\in\mathbb{R}$.
+! is written for an integer and for a real constant
+
+Let $k>0$. Then there is a finite set $A$ of real numbers with $|A|=k$.
+! is written for an integer and for a real constant
 
 Let $X$ be a random variable with finite variance and let $k>0$. Then $P(|X-\mathbb{E}[X]|\ge k\sqrt{\operatorname{Var}(X)})\le\frac1{k^2}$.
 = Let $X$ be a random variable with finite variance and let $k>0$ be a real number. Then $P(|X-\mathbb{E}[X]|\ge k\sqrt{\operatorname{Var}(X)})\le\frac1{k^2}$.
@@ -10740,16 +10761,16 @@ Let $k>0$ and let $f(x)=kx^2$. Then $f$ is convex.
 Let $a>0$ and $k>0$. Then $ak>0$.
 = Let $a>0$ and let $k>0$ be a real number. Then $ak>0$.
 
-Fix $k>0$. Then $k+\frac1k\ge2$.
-= Fix a real number $k>0$. Then $k+\frac1k\ge2$.
+Fix $k>0$. Then $\frac{x^2}{k}\ge0$ for every real number $x$.
+= Fix a real number $k>0$. Then $\frac{x^2}{k}\ge0$ for every real number $x$.
 
-For all $k>0$ we have $\frac{1}{k}>0$.
-= For all real numbers $k>0$ we have $\frac{1}{k}>0$.
+Let $x>0$. For all $k>0$ we have $kx>0$.
+= Let $x>0$. For all real numbers $k>0$ we have $kx>0$.
 
-\begin{theorem}For every $k>0$ we have $k+\frac1k\ge2$.\end{theorem} \begin{proof}Let $k>0$. We have $(k-1)^2\ge0$. Therefore $k+\frac1k\ge2$.\end{proof}
-= \begin{theorem}For every real number $k>0$ we have $k+\frac1k\ge2$.\end{theorem} \begin{proof}Let $k>0$ be a real number. We have $(k-1)^2\ge0$. Therefore $k+\frac1k\ge2$.\end{proof}
+\begin{theorem}Let $x$ be a real number. For every $k>0$ we have $\frac{x^2}{k}\ge0$.\end{theorem} \begin{proof}Let $k>0$. We have $x^2\ge0$. Therefore $\frac{x^2}{k}\ge0$.\end{proof}
+= \begin{theorem}Let $x$ be a real number. For every real number $k>0$ we have $\frac{x^2}{k}\ge0$.\end{theorem} \begin{proof}Let $k>0$ be a real number. We have $x^2\ge0$. Therefore $\frac{x^2}{k}\ge0$.\end{proof}
 
-\begin{theorem}For every $k>0$ we have $k+\frac1k\ge2$.\end{theorem} \begin{proof}Let $k>0$. We have $k\ge1$. Therefore $k+\frac1k\ge2$.\end{proof}
+\begin{theorem}Let $x$ be a real number. For every $k>0$ we have $\frac{x^2}{k}\ge0$.\end{theorem} \begin{proof}Let $k>0$. We have $k\ge1$. Therefore $\frac{x^2}{k}\ge0$.\end{proof}
 ! is written for an integer and for a real constant
 
 Let $k>0$. Then $k\ge1$.
@@ -10770,8 +10791,40 @@ Let $(a_n)$ be a sequence of real numbers and let $k>0$. Then $a_k\le|a_k|$.
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(k)>0$ for every $k>0$. Then $f(1)>0$.
 ! is written for an integer and for a real constant
 
+If $x>0$ and $k>0$, then $kx>0$.
+= If $x>0$ and $k$ is a real number with $k>0$, then $kx>0$.
+
+Suppose that $k>0$ and $x<k$. Then $\frac xk<1$.
+= Suppose that $k$ is a real number with $k>0$ and $x<k$. Then $\frac xk<1$.
+
+If $f$ is a bounded function on $\mathbb{R}$ and $k>0$, then $kf$ is bounded.
+= If $f$ is a bounded function on $\mathbb{R}$ and $k$ is a real number with $k>0$, then $kf$ is bounded.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $k>0$ be such that $|f(x)|\le k$ for all $x\in\mathbb{R}$. Then $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $k>0$ be a real number such that $|f(x)|\le k$ for all $x\in\mathbb{R}$. Then $f$ is bounded.
+
+Let $x>0$ and let $k>0$ be arbitrary. Then $kx>0$.
+= Let $x>0$ and let $k>0$ be a real number. Then $kx>0$.
+
+Let $x>0$ and let $k>0$ be a constant. Then $kx>0$.
+= Let $x>0$ and let $k>0$ be a real number. Then $kx>0$.
+
+Let $k$ be an integer. If $x>0$ and $k>0$, then $kx>0$.
+= Let $n$ be an integer. If $x>0$ and $n>0$, then $nx>0$.
+
 Throughout, $k$ denotes an integer. \begin{theorem}For every $k>0$ we have $k+\frac1k\ge2$.\end{theorem}
 = Throughout, $n$ denotes an integer. \begin{theorem}For every $n>0$ we have $n+\frac1n\ge2$.\end{theorem}
+
+# The condition of the part that is proved
+
+\begin{theorem}Let $x$ be a real number. \begin{enumerate} \item[(a)] If $x>1$, then $x^2>1$. \item[(b)] If $x<-1$, then $x^2>1$. \end{enumerate}\end{theorem} \begin{proof}\emph{Proof of (b).} We have $x^2>-x$. Hence $x^2>1$.\end{proof}
+! under the condition $x<-1$
+
+\begin{theorem}Let $x$ be a real number. \begin{enumerate} \item[(a)] If $x>1$, then $x^2>1$. \item[(b)] If $x<-1$, then $x^2>1$. \end{enumerate}\end{theorem} \begin{proof}[Proof of (b)] We have $x^2>-x$. Hence $x^2>1$.\end{proof}
+! under more than one condition ($x>1$, $x<-1$)
+
+\begin{theorem}Let $x$ be a real number. \begin{enumerate} \item[(a)] If $x>1$, then $x^2>1$. \item[(b)] If $x<-1$, then $x^2>1$. \end{enumerate}\end{theorem} \begin{proof} We have $x^2>1$.\end{proof}
+! under more than one condition ($x>1$, $x<-1$)
 
 # Findings that name the cause
 

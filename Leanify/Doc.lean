@@ -29282,6 +29282,7 @@ def shortCondition (k : Clause) : Option Codes :=
   let side (m : MT) : Option Codes := match m with
     | .id n => some n
     | .num k => some ((Nat.toDigits 10 k).map Char.toNat)
+    | .neg (.num k) => some (45 :: (Nat.toDigits 10 k).map Char.toNat)
     | _ => none
   let sign (r : Rel) : Option Codes := match r with
     | .eq => some w!"=" | .lt => some w!"<" | .gt => some w!">" | .le => some w!"\\le" | .ge => some w!"\\ge" | .ne => some w!"\\ne" | .mem => some w!"\\in"
@@ -29693,9 +29694,9 @@ def checkCondition (c : SentCtx) (cls : List CClause) (ids : List Nat) : M Unit 
   | some s =>
     let (cond, write) := words s
     if texts.length ≤ 1 then fail E.final (w!"the result makes this statement under " ++ cond ++ write) else
-      let list : Codes := (((if ofItem.isEmpty then under else ofItem).filterMap fun s => shortCondition s.clause).eraseDups.intersperse w!", ").flatten
-      fail E.final (w!"the result makes this statement under more than one condition (" ++ list ++
-        w!"), and no sentence of the proof says which of them holds here: write it as an assumption first (Suppose that …)")
+      let list : List Codes := (if ofItem.isEmpty then under else ofItem).filterMap fun s => shortCondition s.clause
+      fail E.final (w!"the result makes this statement under more than one condition" ++ (if list.length == under.length then w!" (" ++ (list.eraseDups.intersperse w!", ").flatten ++ w!")" else []) ++
+        w!", and no sentence of the proof says which of them holds here: write it as an assumption first (Suppose that …)")
 
 /-- Whether the conditions on letters in force that a `Let` states begin another case, as `Suppose now that $x\le1$.` does. It is one after `On the other hand`, and
 where it is about the same letters as the latest assumption and a statement stands between the two: a bound in the place of a bound, a set in the place of a
@@ -32823,7 +32824,8 @@ def formalPart : List PTok → List PTok
 
 /-- Whether a sentence gives the symbol `key` a meaning of its own: `Let $I$ be a set.`, `for every interval $I$`. -/
 def renames (key : Codes) (toks : List PTok) : Bool :=
-  Marks.givesMeaning toks key || (Marks.introducedLetters toks).contains key || (Natural.phraseLetters (Natural.items toks)).contains key
+  -- (not the noun: `Let $I=(0,1)$. Then the set $I$ is open.`)
+  Marks.givesMeaning toks key || (Marks.introducedBut (Marks.nounSets toks) toks).contains key || (Natural.phraseLetters (Natural.items toks)).contains key
 
 /-- Whether the symbol `p`, which the sentence `s0` defines, is a set in one of the later sentences `ss` where it means the same: in the article after a definition
 of the running text, in the result and its proof after a definition in a result, in the proof after one there. `off`: the results, by their numbers and their
@@ -40723,9 +40725,9 @@ def ownDefinitions (letters : Nat → Sentence → List Codes) (ss : List Senten
 
 /-! ### `$k>0$` for a real constant
 
-`Let $k>0$.` and `for every $k>0$` do not say whether `k` is an integer (`Math.aloneIssue`). A result in which nothing asks for one says it of every constant: the real numbers `k>0`
-are more than the integers `k>0`, so that the statement for all of them has the other one in it. An assumption for every `$k>0$` would say more with real numbers, and stays without
-a reading. -/
+`Let $k>0$.` and `for every $k>0$` do not say whether `k` is an integer (`Math.aloneIssue`). Where `k` stands beside other quantities as a constant does (`asConstant`), and nothing asks for
+an integer, the words say it of every real number `k>0`: `$P(|X-\mathbb{E}[X]|\ge k\sigma)\le\frac1{k^2}$ for every $k>0$`. So it is in a condition, `If $x>0$ and $k>0$, then $kx>0$.` An
+assumption for every `$k>0$` would say more with real numbers, and stays without a reading, and so does a result about `k` alone (`$k^2\ge k$`). -/
 
 /-- Whether a sentence writes such a bound: a test of its tokens alone. -/
 def writesPositive : List PTok → Bool
@@ -40746,9 +40748,11 @@ def asksInteger (v : Nat) (toks : List PTok) : Bool :=
   let is := Natural.items toks
   let words : List Codes := [w!"integer", w!"integers", w!"natural", w!"prime", w!"primes", w!"even", w!"odd", w!"parity", w!"divides", w!"divide", w!"divisor", w!"divisors", w!"divisible",
     w!"multiple", w!"multiples", w!"sequence", w!"sequences", w!"term", w!"terms", w!"times", w!"index", w!"indices", w!"induction", w!"step", w!"steps", w!"count", w!"counts", w!"many",
-    w!"th", w!"fold", w!"degree", w!"dimension", w!"modulo", w!"binomial", w!"factorial"]
+    w!"th", w!"fold", w!"degree", w!"dimension", w!"modulo", w!"binomial", w!"factorial", w!"order", w!"group", w!"groups", w!"graph", w!"graphs", w!"elements", w!"points", w!"vertex",
+    w!"vertices", w!"polynomial", w!"polynomials", w!"matrix", w!"matrices", w!"cardinality", w!"size", w!"length", w!"rank", w!"digits", w!"period", w!"periodic", w!"additive",
+    w!"there", w!"exists", w!"exist", w!"some"]
   let signs : List Codes := [w!"sum", w!"prod", w!"binom", w!"dbinom", w!"tbinom", w!"choose", w!"mid", w!"nmid", w!"bmod", w!"pmod", w!"mod", w!"equiv", w!"bigcup", w!"bigcap", w!"lfloor",
-    w!"lceil", w!"floor", w!"ceil", w!"mathbb"]
+    w!"lceil", w!"floor", w!"ceil", w!"mathbb", w!"pi", w!"deg", w!"dim", w!"gcd", w!"lcm", w!"card"]
   let isRel (t : Tok) : Bool := Flex.isRelTok t
   -- (at the side of a term: the term is a whole side of a relation)
   let alone (t : Option Tok) : Bool := match t with
@@ -40781,8 +40785,40 @@ def asksInteger (v : Nat) (toks : List PTok) : Bool :=
     | [] => false
   is.any (·.isIn words) || said is || is.any fun i => match i with | .mt ts => asks (ts.length + 1) none ts | _ => false
 
-/-- The sentence with `$k>0$ be a real number` for `$k>0$` behind `let`, and with `for every real number $k>0$` for `for every $k>0$` behind a statement or in front of it. -/
-def realConstant (v : Nat) (toks : List PTok) : List PTok :=
+/-- Whether the letter `v` stands in a formula only where a constant does: as a factor or a divisor (`k\sigma`, `\frac xk`), in a power with a number (`k^2`), as a side of a relation
+(`$|f(x)|\le k$`), under `\exp`, `\log` and a root. In a sum and as the argument of a function a whole number may be meant (`f(x+k)=f(x)`, `f(kx)=kf(x)`). -/
+def asConstant (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m =>
+    let go := asConstant v f
+    let without (x : MT) : Bool := !(Compile.freeIds 64 [] x).contains v
+    match m with
+    | .id _ => true
+    | .mul x y | .div x y | .frac x y | .land x y | .lor x y | .limp x y | .liff x y | .equiv x y => go x && go y
+    | .neg x | .abs x | .lnot x | .mapsto _ x => go x
+    | .sup (.id [101]) e => go e
+    | .sup b e => go b && without e
+    | .chain x r => go x && r.all fun y => go y.2
+    | .conj xs | .minm xs | .maxm xs => xs.all go
+    | .int a b x w => w != v && go a && go b && go x
+    | .app (.id g) xs => xs.all fun x => without x || (go x && (g == v || [w!"\\exp", w!"\\log", w!"\\ln", w!"@paren"].contains g ||
+        (match x with | .chain _ _ => true | _ => false)))
+    | _ => without m
+
+/-- Whether a part of a condition stands behind `before` (the nearest word first) and in front of `rest`, `Suppose that $x>0$ and $k>0$.`, `If $k>0$ and $x>0$, then …`: the sentence has
+one condition, without `or` and `not`, and says nothing of the letter `v` in front of it. -/
+def inCondition (v : Nat) (before rest : Natural.Items) : Bool :=
+  let opens : List Codes := [w!"suppose", w!"assume", w!"if", w!"let", w!"fix", w!"then", w!"for", w!"with", w!"where", w!"such", w!"satisfying", w!"whose", w!"which", w!"there", w!"when",
+    w!"whenever", w!"every", w!"each", w!"any", w!"all", w!"some", w!"no", w!"not", w!"or", w!"either", w!"unless", w!"iff", w!"only", w!"case"]
+  before.head?.any (fun i => i.key == [44] || i.isIn [w!"that", w!"and", w!"if", w!"suppose", w!"assume"]) &&
+    (before.find? (·.isIn opens)).any (·.isIn [w!"suppose", w!"assume", w!"if"]) && !(Natural.lettersIn before).contains [v] &&
+    rest.head?.all (fun i => i.key == [46] || i.key == [44] || i.isIn [w!"and", w!"then"]) &&
+    !Natural.has [w!"if", w!"suppose", w!"assume", w!"whenever", w!"when", w!"unless", w!"iff", w!"only", w!"while", w!"whereas"] rest &&
+    !Natural.has [w!"or", w!"either", w!"not", w!"no", w!"neither", w!"nor", w!"implies", w!"some"] (rest.takeWhile (!·.isIn [w!"then"]))
+
+/-- The sentence with `$k>0$ be a real number` for `$k>0$` behind `let`, and with `for every real number $k>0$` for `for every $k>0$` behind a statement or in front of it. In a condition that
+says of `k` what it is (`first`), `$k$ is a real number with $k>0$`. -/
+def realConstant (v : Nat) (first : Bool) (toks : List PTok) : List PTok :=
   let is := Natural.items toks
   let opens : List Codes := [w!"let", w!"fix"]
   let hypothesis : Bool := Natural.has ([w!"if", w!"suppose", w!"assume", w!"such", w!"where", w!"satisfying", w!"with", w!"whenever", w!"when", w!"iff", w!"only", w!"provided", w!"unless", w!"say",
@@ -40794,13 +40830,25 @@ def realConstant (v : Nat) (toks : List PTok) : List PTok :=
   let listed (before : Natural.Items) : Bool := match before with
     | a :: x :: q => a.isIn [w!"and"] && x.isM && (q.dropWhile fun i => i.isM || i.key == [44]).head?.any (·.isIn [w!"let"])
     | _ => false
+  -- (`Let $k>0$ be arbitrary.`, `Let $k>0$ be a constant such that …`, `Let $k>0$ be such that …`: the words behind the bound that say no more than `be a real number`)
+  let more (r : Natural.Items) : Bool := ends r || r.head?.any (·.isIn [w!"such", w!"with"])
+  let drops : List Nat := (List.range is.length).flatMap fun k => match is.drop k with
+    | l :: m :: b :: a :: r =>
+      if !(l.isIn [w!"let"] && positiveAlone m == some v && b.isIn [w!"be"]) then [] else
+      if a.isIn [w!"such"] then [k + 2] else
+      if a.isIn [w!"arbitrary", w!"given", w!"fixed"] && ends r then [k + 2, k + 3] else
+      if a.isIn [w!"a"] && r.head?.any (·.isIn [w!"constant"]) && more (r.drop 1) then [k + 2, k + 3, k + 4] else []
+    | _ => []
+  let is := (is.zipIdx.filter fun x => !drops.contains x.2).map (·.1)
   let rec go : Natural.Items → Natural.Items → Natural.Items
     | before, [] => before.reverse
     | before, i :: r =>
       if positiveAlone i != some v then go (i :: before) r else
-      if before.head?.any (·.isIn [w!"let"]) && ends r then go ((Natural.say i.pos [w!"be", w!"a", w!"real", w!"number"]).reverse ++ i :: before) r else
+      if before.head?.any (·.isIn [w!"let"]) && more r then go ((Natural.say i.pos [w!"be", w!"a", w!"real", w!"number"]).reverse ++ i :: before) r else
       if listed before && ends r then go ((Natural.say i.pos [w!"be", w!"a", w!"real", w!"number"]).reverse ++ i :: (Natural.say i.pos [w!"let"] ++ before)) r else
       if before.head?.any (·.isIn [w!"fix"]) && ends r then go (i :: (Natural.say i.pos [w!"a", w!"real", w!"number"]).reverse ++ before) r else
+      if first && inCondition v before r then
+        go (i :: (Natural.say i.pos [w!"is", w!"a", w!"real", w!"number", w!"with"]).reverse ++ .mt (Flex.formulaOf i.pos [⟨.mvar v, i.pos, true⟩]) :: before) r else
       match before with
       | q :: p :: _ => if hypothesis || !p.isIn [w!"for"] then go (i :: before) r else
           if q.isIn [w!"every", w!"each", w!"any"] then go (i :: (Natural.say i.pos [w!"real", w!"number"]).reverse ++ before) r else
@@ -40809,23 +40857,39 @@ def realConstant (v : Nat) (toks : List PTok) : List PTok :=
   let out := Natural.flat (go [] is)
   if out.map (·.tok) == toks.map (·.tok) then toks else out
 
-/-- The sentences of an article, where the results in which nothing asks for an integer have `$k>0$` as a bound on a real number (`realConstant`). -/
+/-- The sentences of an article, where the results in which `k` stands as a constant and nothing asks for an integer have `$k>0$` as a bound on a real number (`realConstant`). -/
 def realConstants (ss : List Sentence) : List Sentence :=
   let marked : List (Nat × Codes × Nat) := ss.flatMap fun s => match s.ctx.kind with
     | .result n => if n == w!"definition" || !writesPositive s.toks then [] else ((Natural.items s.toks).filterMap positiveAlone).eraseDups.map fun v => (s.ctx.env, s.ctx.key, v)
     | _ => []
   if marked.isEmpty then ss else
-  let ofResult (e : Nat) (k : Codes) (s : Sentence) : Bool := match s.ctx.kind with
-    | .result _ => s.ctx.env == e
-    | .proof => s.ctx.proves == k
-    | .text => false
-  let good := marked.eraseDups.filter fun (e, k, v) => !ss.any fun s =>
-    if ofResult e k s then asksInteger v s.toks else
-    -- (`Throughout, $k$ denotes an integer.`)
-    s.ctx.kind == .text && (Natural.lettersIn (Natural.items s.toks)).contains [v] && asksInteger v s.toks
-  if good.isEmpty then ss else ss.map fun s => match good.filter fun (e, k, _) => ofResult e k s with
+  let states (e : Nat) (s : Sentence) : Bool := match s.ctx.kind with | .result _ => s.ctx.env == e | _ => false
+  let ofResult (e : Nat) (k : Codes) (s : Sentence) : Bool := states e s || (s.ctx.kind == .proof && s.ctx.proves == k)
+  let says (v : Nat) (s : Sentence) : Bool := (Natural.lettersIn (Natural.items s.toks)).contains [v]
+  -- (the other formulas with the letter, as terms)
+  let formulas (v : Nat) (s : Sentence) : List (Option MT) := (Natural.items s.toks).filterMap fun i => match i with
+    | .mt ts => if (positiveAlone i).isSome || !(ts.any fun (t : PTok) => t.tok == .mvar v) then none else
+        let b := Natural.bodyOf ts
+        some ((Math.simplify (b.length + 1) b).bind Math.parseDisplay)
+    | _ => none
+  -- (beside another quantity, `k\sigma`: a result about `k` alone may be about integers, `$k^2\ge k$`)
+  let beside (v : Nat) (m : MT) : Bool := (Compile.freeIds 64 [] m).any fun w => w != [v] && w != [101] && !Math.isIndexLetter w
+  let good := marked.eraseDups.filter fun (e, k, v) =>
+    let ms := (ss.filter (states e)).flatMap (formulas v)
+    ms.all (·.any (asConstant [v] 64)) && ms.any (·.any (beside v)) && !ss.any fun s =>
+      if ofResult e k s then asksInteger v s.toks else
+      -- (`Throughout, $k$ denotes an integer.`)
+      s.ctx.kind == .text && says v s && asksInteger v s.toks
+  if good.isEmpty then ss else
+  let numbered := ss.zipIdx
+  -- (a condition says what `k` is where neither the text nor another sentence of the result does)
+  let first (e v i : Nat) (s : Sentence) : Bool := states e s && numbered.all fun (q, j) =>
+    if q.ctx.kind == .text then !says v q else !(states e q && j != i && says v q &&
+      (j < i || !Natural.has [w!"suppose", w!"assume"] (Natural.items s.toks) ||
+        Natural.has [w!"suppose", w!"assume", w!"if", w!"let", w!"fix", w!"when", w!"whenever"] (Natural.items q.toks)))
+  numbered.map fun (s, i) => match good.filter fun (e, k, _) => ofResult e k s with
     | [] => s
-    | vs => { s with toks := vs.foldl (fun ts (_, _, v) => realConstant v ts) s.toks }
+    | vs => { s with toks := vs.foldl (fun ts (e, _, v) => realConstant v (first e v i s) ts) s.toks }
 
 /-- The sentences of an article with its standing context stated in the results (and the
 definitions `Here …` of a statement before the sentences that use them, `hereFirst`), and with the names with marks that it

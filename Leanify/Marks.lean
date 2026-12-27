@@ -479,10 +479,22 @@ def formulas (ts : List PTok) : List (Codes × List PTok) :=
     | .mt m :: r, w => (w, bodyOf m) :: go r []
   go (items ts) []
 
-/-- The letters that a sentence introduces, by the rules for marked names: `For $x\in\mathbb{R}$`, `Let $a\in A$`. -/
-def introducedLetters (ts : List PTok) : List Codes :=
+/-- The positions of the formulas behind the noun `set`, `the set $S$ is finite`: an article or a word like it stands in front of it. (Not the verb, `and set $S=\{1\}$`.) -/
+def nounSets (ts : List PTok) : List Nat :=
+  let is := items ts
+  (List.range is.length).filterMap fun k => match (is[k]? : Option Item), (is[k + 1]? : Option Item) with
+    | some (.wd w _), some (.mt m) =>
+      let before := (is.take k).reverse.takeWhile fun i => match i with | .wd _ _ => true | .ot p => p.tok == .punct 45 | .mt _ => false
+      if w == w!"set" && (before.take 4).any (·.isIn [w!"the", w!"a", w!"an", w!"this", w!"that", w!"every", w!"each", w!"any", w!"some", w!"no"]) then (bodyOf m).head?.map (·.pos) else none
+    | _, _ => none
+
+/-- `introducedLetters` without the formulas at the positions `but`. -/
+def introducedBut (but : List Nat) (ts : List PTok) : List Codes :=
   (formulas ts).flatMap fun (w, m) =>
-    if introducers.contains w && (splitTop (fun t => t == .cmd w!"coloneqq") m).isNone then lettersOf m else []
+    if introducers.contains w && !(m.head?.any fun t => but.contains t.pos) && (splitTop (fun t => t == .cmd w!"coloneqq") m).isNone then lettersOf m else []
+
+/-- The letters that a sentence introduces, by the rules for marked names: `For $x\in\mathbb{R}$`, `Let $a\in A$`. -/
+def introducedLetters (ts : List PTok) : List Codes := introducedBut [] ts
 
 /-- The symbols before the first relation of the body of a formula (`lettersOf`), each with its subscript: a numeral (`some`), or another one
 (`some []`, `a_n` and `a_{n+1}`). -/
@@ -509,13 +521,7 @@ def symbolsOf (ts : List PTok) : List (Codes × Option Codes) :=
 $n\ge1$.` Not the noun, `the set $S$ is finite`. -/
 def givesMeaning (ts : List PTok) (key : Codes) : Bool :=
   let words : List Codes := [w!"let", w!"fix", w!"take", w!"choose", w!"pick", w!"put", w!"set", w!"define", w!"write"]
-  -- (the formulas behind the noun `set`: an article or a word like it stands in front of it)
-  let is := items ts
-  let nouns : List Nat := (List.range is.length).filterMap fun k => match (is[k]? : Option Item), (is[k + 1]? : Option Item) with
-    | some (.wd w _), some (.mt m) =>
-      let before := (is.take k).reverse.takeWhile fun i => match i with | .wd _ _ => true | .ot p => p.tok == .punct 45 | .mt _ => false
-      if w == w!"set" && (before.take 4).any (·.isIn [w!"the", w!"a", w!"an", w!"this", w!"that", w!"every", w!"each", w!"any", w!"some", w!"no"]) then (bodyOf m).head?.map (·.pos) else none
-    | _, _ => none
+  let nouns : List Nat := nounSets ts
   let given : List (Codes × Option Codes) := ((formulas ts).foldl (fun (on, out) (w, m) =>
     let equation : Bool := m.any fun t => t.tok == .msym 61 || isDefSign t
     let noun : Bool := !equation && m.head?.any fun t => nouns.contains t.pos
