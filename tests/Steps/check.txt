@@ -13,9 +13,14 @@ tests/Steps/article.tex:59:1: info: claim 11: \forall x\in \mathbb{Z},\ \forall 
 tests/Steps/article.tex:64:1: info: claim 12: \forall x\in \mathbb{R}\text{ with }0<x\land x<1,\ {x}^{2}<x
 tests/Steps/article.tex:69:1: info: claim 13: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y\land y<1,\ 0<x\land y+x=1\Rightarrow {y}^{2}=y\,(1-x)
 tests/Steps/article.tex:70:1: info: claim 14: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y\land y<1,\ 0<x\land y+x=1\Rightarrow {y}^{2}<y
-tests/Steps/article.tex: 0 definitions, 15 claims
+tests/Steps/article.tex:75:1: info: claim 15: \forall x\in \mathbb{R}\text{ with }x<0,\ \forall y\in \mathbb{R}\text{ with }0<x+y,\ 0<y
+tests/Steps/article.tex:79:1: info: claim 16: \forall x\in \mathbb{R}\text{ with }x<0,\ \forall y\in \mathbb{R}\text{ with }0<x+y,\ \neg (0<x)
+tests/Steps/article.tex:79:1: info: claim 17: \forall x\in \mathbb{R}\text{ with }x<0,\ \forall y\in \mathbb{R}\text{ with }0<x+y,\ x\le 0
+tests/Steps/article.tex:80:1: info: claim 18: \forall x\in \mathbb{R}\text{ with }x<0,\ \forall y\in \mathbb{R}\text{ with }0<x+y,\ 0<x+y
+tests/Steps/article.tex:80:1: info: claim 19: \forall x\in \mathbb{R}\text{ with }x<0,\ \forall y\in \mathbb{R}\text{ with }0<x+y,\ -x<y
+tests/Steps/article.tex: 0 definitions, 20 claims
   text: 2 compiled, 0 failed, 2 prose (of 4)
-  results: 8 compiled, 0 failed, 0 prose (of 8)
-  proofs: 13 compiled, 0 failed, 0 prose (of 13)
-  all: 23 compiled, 0 failed, 2 prose (of 25)
-  complete proofs: 5 of 5 (a result is derived from a proof that is read completely)
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  proofs: 15 compiled, 0 failed, 0 prose (of 15)
+  all: 27 compiled, 0 failed, 2 prose (of 29)
+  complete proofs: 6 of 6 (a result is derived from a proof that is read completely)
