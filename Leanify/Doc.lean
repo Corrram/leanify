@@ -22411,7 +22411,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
   | .scoped f vs d eq => do
     let bs ← match d with
       | some d => do
-        declaredInts (← binderInfosRaw.everyIn sc vs (Math.withUses vs [f] d))
+        declaredInts (← binderInfosRaw.everyIn sc vs (Math.withUses vs [f] d) (premises := Elab.premisesOf 8 f))
       | none => pure []
     -- (`… for all $n\ge N$` of a letter that the formula has as the index of an infinite
     -- sequence of the scope, `$d(x_n,a)<\varepsilon$ for all $n\ge N$`: the natural numbers
@@ -22425,7 +22425,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
           stI.infSeqs.any fun (e, n) => n == k && (e == stI.curEnv || stI.curProved == some e)
       if !isSeqIndex then b else
       naturalIndex b ((bases.map stI.firstIndex).foldl max 0)
-    let bs ← rangedOf false sc bs (d.toList.map (Bind.every vs)) [f]
+    let bs ← rangedOf false sc bs (d.toList.map (Bind.every vs)) [f] (premises := Elab.premisesOf 8 f)
     let sc' := scopeOf bs ++ sc
     let p ← prop sc' none f
     if !bs.isEmpty then noteInequality c.idx f

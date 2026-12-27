@@ -5288,7 +5288,13 @@ def ValueRange.within (sc : Scope) (vals hs : List Tm) (r r' : ValueRange) (lax 
   | some a, some b => b.all fun c => (lax && asksIntegral 32 c) || surely vals 24 (hs ++ a.flatMap fun c => sureFacts [c]) c
   | _, _ => false
 
-/-- Whether two ranges are one set, by the way the article writes them or by their bounds (`[0,\infty)`, and `t\ge0` for a definition). -/
+/-- Whether two ranges are written with the same bounds (`[0,\infty)`, and `t\ge0` for a definition). -/
+def ValueRange.alike (sc : Scope) (r r' : ValueRange) : Bool :=
+  r.same r' || match r.facts sc, r'.facts sc with
+    | some a, some b => a.all b.contains && b.all a.contains
+    | _, _ => false
+
+/-- Whether two ranges are one set, by the way the article writes them or by their bounds (`x\ge0` and `0\le2x`). -/
 def ValueRange.agrees (sc : Scope) (vals hs : List Tm) (r r' : ValueRange) : Bool :=
   r.same r' || (r.within sc vals hs r' && r'.within sc vals hs r)
 
@@ -7173,8 +7179,10 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
     if (relationsOf v given).isEmpty then t.range.says || lo else !(carry.any fun w => MT.mentions w 32 t.at_) && ((lo && !below) || (hi && !above))
   let ranged := found.filter (·.range.says)
   let own := (ranged.filter alone).map fun t => (t.name, t.at_, t.range)
-  -- (an interval type of the vocabulary: the letter is a number in the interval, where the text gives a bound or a term is taken at a formula of it)
-  let own ← if !bound && own.all (fun (_, e, _) => offsetOf v e == some 0) then pure own else own.mapM fun (x, e, r) => do
+  -- (an interval type of the vocabulary: the letter is a number in the interval, where the text gives a bound, a term is taken at a formula of it, or
+  -- a function of real numbers stands beside it, `$h(x)\ge f(x)$ for all $x$` with `f\colon[0,1]\to\mathbb{R}` and `h(x)=f(x)+\sqrt x`)
+  let plain (t : Codes × MT × ValueRange) : Bool := offsetOf v t.2.1 == some 0 && match t.2.2 with | .total _ => true | _ => false
+  let own ← if !bound && own.all plain then pure own else own.mapM fun (x, e, r) => do
     let iv ← match r with | .total ty => intervalOf ty | _ => pure none
     pure (x, e, (iv.map fun iv => ValueRange.set (.interval (.num iv.lo) (.num iv.hi))).getD r)
   let last : Codes := if v == w!"n" then w!"m" else w!"n"
@@ -7219,21 +7227,24 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
     let known := (← scopeFacts sc).map (Tm.shift 1 0)
     -- (the bounds that the text gives leave nothing to ask, `$f'(x)=g(x)$ for all $x>0$` with `\log x` and `\frac1x`)
     let said := (boundFacts sc v (given ++ premises)).flatMap fun c => sureFacts [c]
+    -- (the index of definitions with integers alone is one)
+    let isInt : Tm := .app (.prim .isInt) (.loc 0)
+    let ints : Bool := !at0.isEmpty && at0.all fun (_, _, r) => ((r.facts sc).getD []).contains isInt
     let covers (r : ValueRange) : Bool := match r.facts sc with
-      | some cs => !said.isEmpty && cs.all (surely vals 24 (known ++ said))
+      | some cs => !said.isEmpty && cs.all (surely vals 24 (known ++ (if ints then isInt :: said else said)))
       | none => false
     let mut stated := false
     let mut at0 := at0
     if let (x, _, r) :: rest := at0 then
+      if rest.any (fun (_, _, r') => !r.alike sc r') && at0.all (covers ·.2.2) then stated := true else
       if let some (y, _, _) := rest.find? fun (_, _, r') => !r.agrees sc vals (known ++ said) r' then
-        if at0.all (covers ·.2.2) then stated := true else
         -- (a set that the text writes, `f\colon[0,1]\to\mathbb{R}`, on which the formulas of the other functions have a value, `\sqrt x`)
         let mut written : List (Codes × MT × ValueRange) := []
         for (z, e, q) in at0 do
           if !(← fromFormula sc z) then written := written ++ [(z, e, q)]
         let apart : Codes := w!"the terms of $" ++ x ++ w!"$ and of $" ++ y ++ w!"$ do not exist for the same values" ++
           (if !said.any (saysOf 0) then give else w!", and one of them does not exist for all values in the range that the text gives: leave these out of it (for all $" ++ v ++
-            w!">0$ with $" ++ v ++ w!"\\ne1$, for all $" ++ v ++ w!"\\in A$)")
+            (if Math.isIndexLetter v then w!"\\ge1$ with $" ++ v ++ w!"\\ne2" else w!">0$ with $" ++ v ++ w!"\\ne1") ++ w!"$, for all $" ++ v ++ w!"\\in A$)")
         let some (_, _, q) := written.head? | fail E.final apart
         if !(at0.all fun (z, _, q') => if written.any (·.1 == z) then q.agrees sc vals (known ++ said) q' else q.within sc vals (known ++ said) q' true) then fail E.final apart
         at0 := written
@@ -7266,7 +7277,7 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
             | _, _ => false
           if !asksNothing then fail E.final (w!"an index or an argument of $" ++ x ++ w!"$ is a formula of $" ++ v ++ w!"$" ++ give)
       | _ => pure ()
-    if stated then return some { base := .type .real none, conds } else
+    if stated then return some { base := if ints then .set int else .type .real none, conds } else
     match at0 with
     | [] =>
       -- (only in a formula: an integer in an index, a real number in an argument)
