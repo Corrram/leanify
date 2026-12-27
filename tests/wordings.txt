@@ -4462,6 +4462,96 @@ Let $x$ be a real number. Suppose that $x>0$. Let $y$ be a real number with $y>x
 \begin{proof} The number $x$ is a real number, so $x\le0$. \end{proof}
 ! says that a real number is real
 
+# Words that name a case, where the case is known and where it is not
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} In this case the region is empty, so $x\le7$. \end{proof}
+! the words `In this case` say for which case this statement holds, and they are not read as a condition
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} If $x>0$, then $x^3>0$. In this case the region is empty, so $x\le7$. \end{proof}
+! the words `In this case` say for which case this statement holds
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} If $x>0$, then $x^3>0$. In this case, $x\ne0$. \end{proof}
+! the words `In this case` say for which case this statement holds
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Since the region is empty in the first case, we have $x\le7$. \end{proof}
+! the words `in the first case` say for which case this statement holds
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose first that $x>0$. Then $x^3>0$. Suppose now that $x<0$. In the first case the region is empty, so $x\le7$. \end{proof}
+! the words `In the first case` say for which case this statement holds
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose that $x>0$. Then $x^3>0$. Otherwise the region is empty, so $x\le7$. \end{proof}
+! the words `Otherwise` say for which case this statement holds
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} In both cases, $x\le7$. \end{proof}
+! these words speak of cases, and no sentence before them says which these are
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} If $x>0$, then $x^3>0$. In either case, $x\le7$. \end{proof}
+! these words speak of cases, and the sentences before them name one condition
+
+Let $x$ be a real number. In this case the region is empty, i.e., $x\le7$.
+! the words `In this case` say for which case this statement holds
+
+Let $x$ be a real number. In the latter case, $x\le7$.
+! the words `In the latter case` say for which case this statement holds
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose that $x>0$. In this case the region is empty, so $x\le7$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose that $x>0$. Then $x\le7$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x>0$. Then $x^2>0$. \end{theorem}
+\begin{proof} In this case the region is empty, so $x\le7$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x>0$. Then $x^2>0$. \end{theorem}
+\begin{proof} We have $x\le7$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose first that $x>0$. Then $x^3>0$. Suppose now that $x<0$. In the second case the region is empty, so $x\le7$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose first that $x>0$. Then $x^3>0$. Suppose now that $x<0$. Then $x\le7$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose first that $x>0$. Then $x^3>0$. Suppose now that $x<0$. By the argument in the first case, $x\le7$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose first that $x>0$. Then $x^3>0$. Suppose now that $x<0$. Then $x\le7$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} If $x>0$, then $x^3>0$. If $x\le0$, then $x^3\le0$. In both cases, $x\le7$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} If $x>0$, then $x^3>0$. If $x\le0$, then $x^3\le0$. We have $x\le7$. \end{proof}
+
+# Assumptions of the running text behind words such as `however`
+
+Let $k$ be an integer. Suppose that $k\ge3$. On the other hand, suppose that $k$ is even.
+\begin{theorem} Then $k^2$ is even. \end{theorem}
+! the running text assumes this, and its words do not say whether it holds in this result
+
+Let $k$ be an integer. Suppose that $k\ge3$. However, suppose that $k$ is even.
+\begin{theorem} Then $k^2$ is even. \end{theorem}
+! the running text assumes this, and its words do not say whether it holds in this result
+
+Let $k$ be an integer. Suppose that $k\ge3$. Now, let us assume that $k$ is even.
+\begin{theorem} Then $k^2$ is even. \end{theorem}
+! the running text assumes this, and its words do not say whether it holds in this result
+
+Let $k$ be an integer. Suppose that $k\ge3$.
+\begin{theorem} Then $k^2\ge9$. \end{theorem}
+On the other hand, suppose that $k$ is even.
+\begin{theorem} Then $k^2$ is even. \end{theorem}
+! the running text assumes this, and its words do not say whether it holds in this result
+
+Let $k$ be an integer. However, suppose that $k$ is even.
+\begin{theorem} Then $k^2$ is even. \end{theorem}
+= Let $k$ be an integer. Suppose that $k$ is even.
+\begin{theorem} Then $k^2$ is even. \end{theorem}
+
 # Labels that stand twice
 
 \begin{lemma}\label{l} Let $x$ be a real number with $x<0$. Then $x^2>0$. \end{lemma}
