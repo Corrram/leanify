@@ -566,10 +566,19 @@ Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is an $x>0$ such that $f(x)
 = Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is $x\in(0,1]$ such that $f(x)=0$.
 
 Let $x_1,\dots,x_n$ be real numbers. If $x_i=x_j$, then $i=j$.
-= Let $x_1,\dots,x_n$ be real numbers. For all $1\le i,j\le n$ with $x_i=x_j$, we have $i=j$.
+= Let $x_1,\dots,x_n$ be real numbers. For all $i,j\in\{1,\dots,n\}$ with $x_i=x_j$, we have $i=j$.
 
 Let $f\colon[0,1]\to\mathbb{R}$ and $g\colon[0,2]\to\mathbb{R}$ be functions. If $f(x)>0$, then $g(x)>0$.
 ! do not exist for the same values
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $f(x_1)<f(x_2)$ for all $x_1<x_2$. Then $f(0)<f(1)$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that, for all $y\in[0,1]$ and all $x<y$ with $0\le x\le 1$, $f(x)<f(y)$. Then $f(0)<f(1)$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x<1$ be such that $f(x)=0$. Then $x>0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x\in[0,1]$ be such that $x<1$ and $f(x)=0$. Then $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(y)>f(x)$ for all $y\ne x$, then $x=0$.
+! nothing says whether the condition is meant for every $x$
 
 # Every word counts
 
@@ -925,6 +934,125 @@ Let $a$, $b$ and $c$ be integers. Suppose that $a$, $b$ and $c$ are coprime. The
 
 Let $A$ and $B$ be finite sets of real numbers. Then the sets $A$ and $B$ are bounded.
 = Let $A$ and $B$ be finite sets of real numbers. Then $A$ and $B$ are bounded.
+
+# Nouns that say more than the text
+
+Let $x$ be a real number. Then the integer $x$ is positive.
+= Let $x$ be a real number. Then $x$ is a positive integer.
+
+Let $x$ be a real number. Then the integer $x$ is positive.
+~ Let $x$ be a real number. Then $x$ is positive.
+
+Let $x$ be a real number. Then the integer $x$ is at least $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x\ge5)$.
+
+Let $x$ be a real number. Then the integer $x$ is at least $5$.
+~ Let $x$ be a real number. Then $x\ge5$.
+
+Let $x$ be a real number. Then the integer $x$ equals $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x=5)$.
+
+Let $x$ be a real number. Then the integer $x$ is equal to $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x=5)$.
+
+Let $x$ be a real number. Then the integer $x$ exceeds $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x>5)$.
+
+Let $x$ be a real number. Then the integer $x$ lies in $[0,1]$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(0\le x\le1)$.
+
+Let $x$ be a real number. Then the integer $x$ belongs to $[0,1]$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(0\le x\le1)$.
+
+Let $x$ be a real number. Then the integer $x$ divides $6$.
+= Let $x$ be a real number. Then $x$ divides $6$.
+
+Let $x$ be a real number. Then the even number $x$ divides $6$.
+~ Let $x$ be a real number. Then $x$ divides $6$.
+
+Let $x$ be a real number. Then $x-1$ is less than the integer $x$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x-1<x)$.
+
+Let $x$ be a real number. Then $x-1$ is less than the integer $x$.
+~ Let $x$ be a real number. Then $x-1<x$.
+
+Let $x$ be a real number. Then the negative number $x^2$ is at least $0$.
+= Let $x$ be a real number. Then $(x^2<0)\land(x^2\ge0)$.
+
+Let $x$ be a real number. Then the negative number $x^2$ is at least $0$.
+~ Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $x$ be a real number. If the integer $x$ is positive, then $x\ge1$.
+= Let $x$ be a real number. If $x$ is an integer and $x$ is positive, then $x\ge1$.
+
+Let $x$ be a real number. If the integer $x$ is positive, then $x\ge1$.
+~ Let $x$ be a real number. If $x$ is positive, then $x\ge1$.
+
+Let $x$ be a real number. Suppose that the integer $x$ is at least $1$. Then $x^2\ge1$.
+= Let $x$ be a real number. Suppose that $x$ is an integer and $x\ge1$. Then $x^2\ge1$.
+
+There is a prime $p$ such that the even number $p$ is greater than $1$.
+= There is a prime $p$ such that $p$ is even and $p>1$.
+
+Let $n\ge1$ be an integer and set $p\coloneqq n^2+n+41$. Then the prime $p$ is at least $43$.
+~ Let $n\ge1$ be an integer and set $p\coloneqq n^2+n+41$. Then $p\ge43$.
+
+Let $f$ be a function on $\mathbb{R}$. If the convex function $f$ is equal to $f$, then $f(0)\le1$.
+= Let $f$ be a function on $\mathbb{R}$. If $f$ is convex and $f=f$, then $f(0)\le1$.
+
+Let $f$ be a function on $\mathbb{R}$. If the convex function $f$ is equal to $f$, then $f(0)\le1$.
+~ Let $f$ be a function on $\mathbb{R}$. If $f=f$, then $f(0)\le1$.
+
+Let $x$ be a real number. Then the integer $x$ is positive or $x=0$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x>0\lor x=0)$.
+
+Let $n$ be an integer. Then the integer $n$ is at least $5$.
+= Let $n$ be an integer. Then $n\ge5$.
+
+Let $n$ be an even integer. Then the even integer $n$ is at least $5$.
+= Let $n$ be an even integer. Then $n\ge5$.
+
+Let $x$ be a real number. If the integer $x$ is positive, then the positive number $x$ is at least $1$.
+= Let $x$ be a real number. If $x$ is an integer and $x$ is positive, then $x\ge1$.
+
+Let $x$ be a real number. Then the number $x$ is at least $5$.
+= Let $x$ be a real number. Then $x\ge5$.
+
+Let $x$ be a real number. Then the value $x^2$ is at least $0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $a$ and $b$ be real numbers. Then the length $a+b$ is at least $0$.
+= Let $a$ and $b$ be real numbers. Then $a+b\ge0$.
+
+Let $n\in\mathbb{N}$. Then the natural number $n$ is at least $0$.
+= Let $n\in\mathbb{N}$. Then $n\ge0$.
+
+Let $n\ge2$ be an integer. Then the index $n$ is at least $2$.
+= Let $n\ge2$ be an integer. Then $n\ge2$.
+
+Let $V$ be a vector space over $\mathbb{R}$ and let $v\in V$. Then the vector $v$ is equal to $v$.
+= Let $V$ be a vector space over $\mathbb{R}$ and let $v\in V$. Then $v=v$.
+
+Let $x$ be a real number and set $y\coloneqq x^2$. Then the square $y$ is at least $0$.
+= Let $x$ be a real number and set $y\coloneqq x^2$. Then $y\ge0$.
+
+Let $a$ and $b$ be positive integers and set $d\coloneqq\gcd(a,b)$. Then the greatest common divisor $d$ is at least $1$.
+= Let $a$ and $b$ be positive integers and set $d\coloneqq\gcd(a,b)$. Then $d\ge1$.
+
+Let $a$ and $b$ be real numbers. Then the greatest common divisor $a+b$ is at least $1$.
+! is not written as the value that the vocabulary gives this notion
+
+Let $x$ be a real number. Then the power $x^2$ is at least $0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $a$ and $b$ be real numbers. Then the power $ab$ is at least $0$.
+! is written with another operation
+
+Let $x$ be a real number. Then the blob $x$ is at least $0$.
+! the vocabulary does not know these words
+
+Let $x$ be a real number. Then the function $x$ is at least $0$.
+! is not such an object
 
 # Notations with and without braces
 
@@ -1397,6 +1525,45 @@ Let $(a_n)$ be a sequence of real numbers and let $L$ be a real number. If $a_n$
 Let $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$. Then $a_2=2$.
 = Define $(a_n)$ by $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$. Then $a_2=2$.
 
+Let $(a_n)$ be defined by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let the sequence $(a_n)$ be defined by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)_{n\ge0}$ be the sequence defined by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)$ be the sequence defined recursively by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)_{n\ge0}$ be the sequence given by $a_0=1$ and $a_n=2a_{n-1}$ for all $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)$ be defined by $a_0\coloneqq1$ and $a_n\coloneqq2a_{n-1}$ for every integer $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)$ be a sequence with $a_0=1$ and $a_n=2a_{n-1}$ for all $n\ge1$. Then $a_3=8$.
+= Let $(a_n)$ be a sequence satisfying $a_0=1$ and $a_n=2a_{n-1}$ for all $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)_{n\ge 0}$ be the sequence defined by $a_0=1$ and $a_n=na_{n-1}$ for $n\ge1$. Then $a_n=n!$ for all $n\ge 0$.
+= Let $a_0=1$ and $a_n=na_{n-1}$ for $n\ge1$. Then $a_n=n!$ for all $n\ge0$.
+
+Let $(a_n)$ be defined by $a_0=0$, $a_1=1$, and $a_n=a_{n-1}+a_{n-2}$ for $n\ge2$. Then $a_3=2$.
+= Let $a_0=0$, $a_1=1$, and $a_n=a_{n-1}+a_{n-2}$ for $n\ge2$. Then $a_3=2$.
+
+Let $c>0$. Let $(a_n)$ be defined by $a_0=c$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8c$.
+= Let $c>0$. Let $a_0=c$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8c$.
+
+Let $(a_n)$ be defined by $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+! asks at $n=1$ for $a_{0}$, and nothing before it gives this value
+
+Let $(a_n)$ be the sequence defined by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge2$. Then $a_3=8$.
+! asks at $n=2$ for $a_{1}$, and nothing before it gives this value
+
 Let $A$ be a set of real numbers that is bounded from above. Then $A$ has an upper bound.
 = Let $A$ be a set of real numbers that is bounded above. Then $A$ has an upper bound.
 
@@ -1747,6 +1914,70 @@ Suppose that $A$ and $B$ are $n\times n$ matrices with $\det A=\det B$. Then $\d
 Let $n$ be a positive integer and let $A$ be an $n\times n$ matrix satisfying $\det A=1$. Then $\det A\ne0$.
 = Let $n$ be a positive integer and let $A$ be an $n\times n$ matrix with $\det A=1$. Then $\det A\ne0$.
 
+# Sharp constants of the last claim
+
+Every real number $x$ satisfies $x^2\ge0$. The constant is sharp.
+= Every real number $x$ satisfies $x^2\ge0$. For every $\varepsilon>0$ there is a real number $y$ with $y^2-0<\varepsilon$.
+
+Every real number $x$ satisfies $-1\le\sin x\le1$. Both bounds are sharp.
+= Every real number $x$ satisfies $-1\le\sin x\le1$. The bounds are sharp.
+
+Every real number $x$ satisfies $x^2\ge0$. Every real number $x$ satisfies $x^2+1>0$. The constant is sharp.
+= Every real number $x$ satisfies $x^2\ge0$. Every real number $x$ satisfies $x^2+1>0$. For every $\varepsilon>0$ there is a real number $y$ with $y^2+1-0<\varepsilon$.
+
+Every real number $x$ satisfies $x^2\ge0$. Moreover, $2>1$. The constant is sharp.
+! no referent
+
+Every real number $x$ satisfies $x^2\ge0$. Both constants are sharp.
+! no referent
+
+Every real number $x$ satisfies $-1\le\sin x\le1$. The constant is sharp.
+! no referent
+
+Let $x$ be a real number. Then $x^2\ge-5$. The constant is sharp.
+! no referent
+
+Every real number $x$ satisfies $x^2\ge-3$ and $x^2\ge-5$. Both bounds are sharp.
+! no referent
+
+Suppose that every $x\in[0,1]$ satisfies $x\le5$. Then $2>1$. The constant is sharp.
+! no referent
+
+Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$. The bound is sharp.
+= Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$. For every $\varepsilon>0$ there is $y\in[0,m]$ with $m-y<\varepsilon$.
+
+Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. The bound is sharp.
+= Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. For every $\varepsilon>0$ there is $y\in[0,a]$ with $a-y<\varepsilon$.
+
+Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. Equality holds if and only if $x=a$.
+= Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. For every $x\in[0,a]$, we have $x=a$ if and only if $x=a$.
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}Let $x$ be a real number. Then $x^2\ge-5$. The constant is sharp.\end{theorem}
+! no referent
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}Every real number $x$ satisfies $-1\le\sin x\le1$. Both constants are sharp.\end{theorem}
+~ \begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}Every real number $x$ satisfies $-1\le\sin x\le1$. For every $\varepsilon>0$ there is a real number $y$ with $y^2-0<\varepsilon$.\end{theorem}
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}The constant is sharp.\end{theorem}
+! no referent
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{remark}The constant is sharp.\end{remark}
+= \begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}For every $\varepsilon>0$ there is a real number $y$ with $y^2-0<\varepsilon$.\end{theorem}
+
+\begin{theorem}Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$.\end{theorem}
+\begin{remark}The bound is sharp.\end{remark}
+= \begin{theorem}Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$.\end{theorem}
+\begin{theorem}Let $m>0$ be a real number. For every $\varepsilon>0$ there is $y\in[0,m]$ with $m-y<\varepsilon$.\end{theorem}
+
+For every real number $x$, we have $x^2(x-1)^2\ge0$. Equality holds if and only if $x=0$ or $x=1$.
+= For every real number $x$, we have $x^2(x-1)^2\ge0$. For every real number $x$, we have $x^2(x-1)^2=0$ if and only if $x=0$ or $x=1$.
+
 # Restatements of the last clause
 
 Let $x$ be a real number. If $x>2$, then $x^2>4$, so $x^2$ is large, that is, $x^2>3$.
@@ -2045,6 +2276,38 @@ Let $(x_n)$ be a sequence of real numbers with $\lim_{n\to\infty}x_n=x$. Then $x
 Let $(a_n)$ be a sequence of real numbers. Then $a>0$.
 ! $a$ is a sequence: write the relation of its terms
 
+Let $a>0$. Let $(a_n)$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
+= Let $a>0$. Let $(b_n)$ be a sequence of real numbers with $b_n\to a$. Then $b_n^2\to a^2$.
+
+Let $a>0$ and let $(a_n)$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
+= Let $a>0$ and let $(b_n)$ be a sequence of real numbers with $b_n\to a$. Then $b_n^2\to a^2$.
+
+For every $a>0$ and every sequence $(a_n)$ of real numbers with $a_n\to a$ we have $a_n^2\to a^2$.
+= For every $a>0$ and every sequence $(b_n)$ of real numbers with $b_n\to a$ we have $b_n^2\to a^2$.
+
+For every $a>0$ there is a sequence $(a_n)$ of real numbers with $a_n\to a$.
+= For every $a>0$ there is a sequence $(b_n)$ of real numbers with $b_n\to a$.
+
+Let $A$ be a closed set of real numbers. For every $x\in A$ there is a sequence $(x_n)$ in $A$ with $x_n\to x$.
+= Let $A$ be a closed set of real numbers. For every $x\in A$ there is a sequence $(y_n)$ in $A$ with $y_n\to x$.
+
+Let $(a_n)$ be a bounded sequence. Then there is a real number $a>0$ with $a_n\le a$ for all $n$.
+= Let $(b_n)$ be a bounded sequence. Then there is a real number $a>0$ with $b_n\le a$ for all $n$.
+
+For every function $a\colon\mathbb{R}\to\mathbb{R}$ there is a sequence $(a_n)$ of real numbers with $a_1=a(1)$.
+! two phrases introduce $a$
+
+\begin{theorem} If $a>0$, then $a^2>0$. \end{theorem}
+\begin{proof} Let $(a_n)$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$. \end{proof}
+= \begin{theorem} If $a>0$, then $a^2>0$. \end{theorem}
+\begin{proof} Let $(b_n)$ be a sequence of real numbers with $b_n\to a$. Then $b_n^2\to a^2$. \end{proof}
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a>0$ and let $(a_n)$ be a sequence of real numbers with $a_n\to a$.
+\begin{theorem} Then $a_n^2\to a^2$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} Let $a>0$ and let $(b_n)$ be a sequence of real numbers with $b_n\to a$. Then $b_n^2\to a^2$. \end{theorem}
+
 Let $A$ and $B$ be sets of real numbers. There is $x\in A$ and $B$ with $x>0$.
 ! here the words bind $B$ again without saying what it is
 
@@ -2088,6 +2351,23 @@ We have $f_c(1)=c$.
 \begin{theorem}
 For all $c\in[0,1]$ we have $f_c(1)=c$.
 \end{theorem}
+
+Let $a(v)=\frac1{1-v}$ and $b(v)=\frac1v$ for $0<v<1$. Then $a(\frac12)=b(\frac12)$.
+= For $0<v<1$ let $a(v)=\frac1{1-v}$ and $b(v)=\frac1v$. Then $a(\frac12)=b(\frac12)$.
+
+Let $w(s)=s+1$ and $g(s)=s^2$ for $s\ge5$. Then $w(6)=7$.
+! may be that of all of them or of the last one alone
+
+#vocab unitsquare
+
+\begin{definition}For a copula $C$, let $u(C)\coloneqq C(\frac12,\frac12)$.\end{definition}
+The first value and the second value are, for every copula $C$,
+\[f(C)\coloneqq C(\tfrac12,1),\qquad g(C)\coloneqq C(1,\tfrac12).\]
+\begin{theorem}For every copula $C$, $f(C)=\frac12$ and $g(C)=\frac12$.\end{theorem}
+= \begin{definition}For a copula $C$, let $u(C)\coloneqq C(\frac12,\frac12)$.\end{definition}
+For a copula $C$, let
+\[f(C)\coloneqq C(\tfrac12,1),\qquad g(C)\coloneqq C(1,\tfrac12).\]
+\begin{theorem}For every copula $C$, $f(C)=\frac12$ and $g(C)=\frac12$.\end{theorem}
 
 # Braces around one term
 
@@ -3347,6 +3627,50 @@ Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 ~ Suppose that $a,b\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 
+# Families whose range stands in front
+
+For $t>0$, let $A_t$ be the set of all real numbers $x$ with $x^2<t$. Then $0\in A_1$.
+= For $t>0$, let $A_t=\{x\in\mathbb{R}:x^2<t\}$. Then $0\in A_1$.
+
+For all $t>0$, let $A_t$ denote the set of all real numbers $x$ with $x^2<t$. If $0<s<t$, then $A_s\subseteq A_t$.
+= For all $t>0$, let $A_t=\{x\in\mathbb{R}:x^2<t\}$. If $0<s<t$, then $A_s\subseteq A_t$.
+
+For $n\in\mathbb{N}$, let $a_n$ be the number of primes $p$ with $p\le n$. Then $a_2=1$.
+~ Let $n\in\mathbb{N}$. Let $a$ be the number of primes $p$ with $p\le n$. Then $a=1$.
+
+# Constants
+
+Let $C>0$ be a constant. Then $C^2>0$.
+= Let $C>0$ be a real number. Then $C^2>0$.
+
+Let $C$ be a positive constant. Then $C^2>0$.
+= Let $C$ be a positive real number. Then $C^2>0$.
+
+Let $a$ and $b$ be fixed constants. Then $(a+b)^2\ge0$.
+= Let $a$ and $b$ be real numbers. Then $(a+b)^2\ge0$.
+
+There is an absolute constant $C>0$ such that $\sin x\le C$ for all $x\in\mathbb{R}$.
+= There is a real number $C>0$ such that $\sin x\le C$ for all $x\in\mathbb{R}$.
+
+There are constants $a,b>0$ such that $a+b<1$.
+= There are real numbers $a,b>0$ such that $a+b<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x\in\mathbb{R}$, where $C$ is a constant. Then $f$ is bounded.
+= Let $C$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x\in\mathbb{R}$. Then $f$ is bounded.
+
+Let $f$ be a constant function. Then $f$ is bounded.
+~ Let $f$ be a constant. Then $f^2\ge0$.
+
+# A sequence as a whole beside one of its terms
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.
+= Let $(a_n)$ be a sequence of real numbers. If $a_i=a_m$ for some $i\ne m$, then $(a_n)$ is not strictly increasing.
+
+# Letters with an accent or an index are letters of their own
+
+Let $a>-1$. Then for any integer $k\ge0$, there exists $x_0\in(0,1)$ such that $x^{a+1}\le1$ for $0<x\le x_0$.
+= Let $a>-1$. Then for any integer $k\ge0$, there exists $y\in(0,1)$ such that $x^{a+1}\le1$ for $0<x\le y$.
+
 #vocab structures
 
 Let $H$ be a subgroup of a cyclic group. Then $H$ is cyclic.
@@ -3357,6 +3681,20 @@ Let $H$ be a subgroup of a cyclic group. Let $G$ be a finite group. Then $H$ is 
 
 Let $H$ be a subgroup of a cyclic group. Let $K$ be a subgroup of a finite group. Then $H$ is cyclic and $K$ is finite.
 = Let $G$ be a cyclic group, and let $H$ be a subgroup of $G$. Let $L$ be a finite group, and let $K$ be a subgroup of $L$. Then $H$ is cyclic and $K$ is finite.
+
+Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal.
+! `normal` can be meant in $H$ or in $G$
+
+Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal in $G$.
+~ Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal in $H$.
+
+#vocab vectors
+
+Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset of $K$ is compact.
+= Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset $A$ of $\mathbb{R}^n$ with $A\subseteq K$ is compact.
+
+Let $K\subseteq\mathbb{R}^n$ be bounded. Then every closed subset of $K$ is compact.
+! `closed` can be meant in $K$ or in $\mathbb{R}^n$
 
 #vocab types
 
