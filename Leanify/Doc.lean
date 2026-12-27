@@ -16624,6 +16624,41 @@ def equationsAfterFor (sc : Scope) (toks : List PTok) : M (Except Codes (List PT
   if body.any (·.tok == .cmd w!"coloneqq") || definesBy is then return .ok toks
   pure ((← equationsFrom sc (is.length + 1) [] is).map fun is => Natural.flat is ++ toks.drop body.length)
 
+/-- Words about one number, one set or one function. Said of the general term of a sequence, they are about every term; `bounded`, `increasing` and `convergent` are about the
+sequence. -/
+def valueWords : List Codes := [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"zero", w!"even", w!"odd", w!"prime", w!"composite", w!"integer",
+  w!"integers", w!"integral", w!"rational", w!"irrational", w!"real", w!"natural", w!"finite", w!"infinite", w!"divisible", w!"multiple", w!"multiples", w!"equal", w!"greater", w!"less",
+  w!"larger", w!"smaller", w!"empty", w!"nonempty", w!"countable", w!"uncountable", w!"open", w!"closed", w!"compact", w!"connected", w!"measurable", w!"continuous", w!"differentiable",
+  w!"injective", w!"surjective", w!"bijective", w!"invertible", w!"singular", w!"symmetric"]
+
+/-- The words `r` behind a subject: whether `not`, `neither` or `or` is about a word of `valueWords` (`is not positive`, `is neither positive nor negative`, `is positive or negative`,
+`is bounded and not positive`), and whether there is such a word. -/
+def saidOfValues (r : Natural.Items) : Bool × Bool :=
+  let r := r.takeWhile fun i => !i.isM && !i.isIn [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"because", w!"since", w!"then", w!"that", w!"so", w!"hence",
+    w!"for", w!"where", [59]]
+  if !r.head?.any (·.isIn [w!"is", w!"are", w!"be"]) then (false, false) else
+  -- (`denied`: behind `not`; `other`: behind `or`, with such a word before it; `apart`: behind `uniformly`)
+  let rec go : Bool → Bool → Bool → Bool → Natural.Items → Bool × Bool
+    | _, _, _, seen, [] => (false, seen)
+    | denied, other, apart, seen, i :: r =>
+      if i.isIn [w!"not", w!"neither", w!"nor"] then go true other false seen r
+      else if i.key == [44] || i.isIn [w!"and", w!"but", w!"while"] then go false other false seen r
+      else if i.isIn [w!"or"] then go denied (other || seen) false seen r
+      -- (`is not even bounded`)
+      else if i.key == w!"even" && r.head?.any (fun j => !j.isM && j.key != [44] && !j.isIn [w!"and", w!"or", w!"nor", w!"but"]) then go denied other false seen r
+      else if i.isIn valueWords && !apart then (if denied || other then (true, true) else go denied other false true r)
+      else go denied other (i.isIn [w!"uniformly", w!"eventually", w!"pairwise", w!"mutually", w!"jointly"]) seen r
+  go false false false false r
+
+/-- Whether a formula is a sequence in brackets, `(a_n)`, `\{a_n\}` or `(a_n)_{n\ge1}`. -/
+def bracketed (ts : List PTok) : Bool := match Natural.bodyOf ts with
+  | o :: r =>
+    let close : Option Tok := match o.tok with | .msym 40 => some (.msym 41) | .csym 123 => some (.csym 125) | .cmd n => if n == w!"langle" then some (.cmd w!"rangle") else none | _ => none
+    match close with
+    | some c => ((r.dropWhile (·.tok != c)).drop 1).head?.all (·.tok == .msym 95)
+    | none => false
+  | [] => false
+
 /-- The sentence with `\forall n\colon` in its statements about the general terms of sequences, and the letters of its assumptions; or the finding
 about a statement that does not say for which index it is meant. `written`: the sequences that it writes in brackets. -/
 def generalTerms (definition : Bool) (sc : Scope) (written : List (Codes × Codes × Option Nat)) (toks : List PTok) :
@@ -16649,6 +16684,31 @@ def generalTerms (definition : Bool) (sc : Scope) (written : List (Codes × Code
         (Elab.lookupLocal sc (x ++ [95] ++ v)).isNone && !defines ts m).eraseDups
       if own.isEmpty then none else some (k, s, own)
     | _ => none
+  -- (`Then $a_n$ is not positive.`, `$a_n$ is positive or negative`: words about the terms, joined as the formulas below; `$(a_n)$ is not positive`, `the sequence $a_n$` and
+  -- `$a_n$ is not bounded` are about the sequence, and `each $a_n$ is not positive` says itself which terms it is about)
+  let words : List (Nat × Stand × List (Codes × Codes) × Bool) := ((is.zip (standings definition is)).zipIdx).filterMap fun ((i, s), k) => match i with
+    | .mt ts => do
+      let (unclear, said) := saidOfValues (is.drop (k + 1))
+      -- (the words before it in its clause, `the sequence`, `each`; behind `and`, those before the list: `a sequence such that $a_n$ is not positive` is about the terms)
+      let back := (is.take k).reverse
+      let back := match back with
+        | i :: .mt x :: r => if i.isIn [w!"and", w!"nor"] then r else i :: .mt x :: r
+        | _ => back
+      let before := back.takeWhile fun i => !i.isM && !i.isIn [[44], w!"that", w!"which", w!"with", w!"where", w!"whose", w!"if", w!"when", w!"whenever", w!"unless", w!"because",
+        w!"since", w!"and", w!"or", w!"but", w!"nor", w!"then", w!"so", w!"hence", w!"while", w!"whereas", w!"is", w!"are", w!"be", w!"has", w!"have", w!"suppose", w!"assume"]
+      if !said || bracketed ts || Natural.has [w!"sequence", w!"sequences", w!"subsequence", w!"family", w!"each", w!"every", w!"all", w!"any", w!"no", w!"some", w!"none"] before then none
+      let m ← parsed ts
+      let states : Bool := match m with | .chain _ _ => true | _ => false
+      if states then none
+      let own := ((termLetters isSeq 32 m).filter fun (x, v) => isLetterName v && !known v && !bound.contains v && (Elab.lookupLocal sc (x ++ [95] ++ v)).isNone).eraseDups
+      if own.isEmpty then none else some (k, s, own, unclear)
+    | _ => none
+  let joined := words.find? fun (k, s, own, unclear) =>
+    let other (p : Stand → Bool) : Bool := uses.any (fun u => u.1 != k && p u.2.1 && u.2.2.any fun q => own.any (·.2 == q.2)) ||
+      words.any fun w => w.1 != k && p w.2.1 && w.2.2.1.any fun q => own.any (·.2 == q.2)
+    unclear || (Natural.has [w!"or", w!"either", w!"implies", w!"imply", w!"equivalent", w!"equivalently"] is && other fun _ => true) ||
+      (!definition && Natural.has [w!"only", w!"iff", w!"exactly", w!"precisely"] is) || (if s == .cond then other (· != .cond) else other (· == .cond))
+  if let some (_, _, (x, v) :: _, _) := joined then return .error (Elab.openTermText x v)
   if uses.isEmpty then return .ok (toks, [])
   -- (`Suppose that $a_m\ge1$.` after a sentence about `m` that is not read: nothing is known of `m`)
   if let some (x, v) := (uses.flatMap (·.2.2)).find? fun (_, v) => unread v then return .error (Elab.openTermText x v)
@@ -31932,6 +31992,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`Let $a=2b$.` about a variable `a`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .msym 61) then asWritten else
     Compile.conditionOnBound (st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []) asWritten
+  -- (`$x^2>1$ if $x>1$, because $x>0$`: the reason is no condition)
+  let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => (Grammar.textWord t).any Natural.reasonWords.contains) then (asWritten, st0) else
+    match Natural.reasonOutside asWritten with
+    | .ok ts => (ts, st0)
+    | .error msg => (asWritten, { st0 with pendingFinding := some msg })
   -- (`There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else
     Natural.conditionOutside (avoidVars ++ renew.map fun (x : Codes × Bool) => x.1) asWritten (Marks.ownNames avoidVars [])

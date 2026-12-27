@@ -5190,8 +5190,13 @@ def phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with
 /-- Whether the term names the variable `loc j`. -/
 def namesLoc (j : Nat) (t : Tm) : Bool := Tm.subst (.num 0) j t != Tm.subst (.num 1) j t
 
-/-- Whether a condition names the letter `n`, as far as its form shows it. -/
-def clauseNames (n : Codes) : Clause → Bool
+/-- The parts of a condition (`$p>1$ and $a$ is an integer`). -/
+def clauseParts : Nat → Clause → List Clause
+  | f + 1, .both cs => cs.flatMap (clauseParts f)
+  | _, c => [c]
+
+/-- Whether a condition of one part names the letter `n`, as far as its form shows it. -/
+def partNames (n : Codes) : Clause → Bool
   | .fact m => mentionsLetter n 64 m
   | .isA s np _ => mentionsLetter n 64 s || np.any fun c => match c with
     | .m ts | .d ts _ => (Math.parseFormula ts).all (mentionsLetter n 64)
@@ -5201,8 +5206,11 @@ def clauseNames (n : Codes) : Clause → Bool
   | .compare a _ b => mentionsLetter n 64 a || mentionsLetter n 64 b
   | _ => true
 
-/-- Whether an assumption may say of the letter `n` more than that it is a real number and how large it is (one in words that name it may). -/
-def saysMore (n : Codes) : Clause → Bool
+/-- Whether a condition names the letter `n`. -/
+def clauseNames (n : Codes) (c : Clause) : Bool := (clauseParts 16 c).any (partNames n)
+
+/-- Whether an assumption of one part may say of the letter `n` more than that it is a real number and how large it is (one in words that name it may). -/
+def partSaysMore (n : Codes) : Clause → Bool
   | .fact (.chain x rs) =>
     let line (d : MT) : Bool := match d with
       | .ival .. => true
@@ -5213,9 +5221,12 @@ def saysMore (n : Codes) : Clause → Bool
     let real : Bool := !neg && np.all fun c => match c with
       | .w w => [w!"a", w!"an", w!"real", w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"number", w!"numbers"].contains (lower w)
       | _ => false
-    !real && clauseNames n (.isA s np neg)
+    !real && partNames n (.isA s np neg)
   | .compare .. => false
-  | c => clauseNames n c
+  | c => partNames n c
+
+/-- Whether an assumption may say of the letter `n` more than that it is a real number and how large it is. -/
+def saysMore (n : Codes) (c : Clause) : Bool := (clauseParts 16 c).any (partSaysMore n)
 
 /-- Whether a letter is a real number by the text: what its result, or the sentence itself, says of it is at most how large it is. The condition of a letter
 stands with its binder, or with the one of a letter after it (`If $p$ is a prime and $a$ is an integer, …`). A letter that only the words themselves introduce
