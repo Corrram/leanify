@@ -9317,6 +9317,44 @@ Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $\lim_{
 Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$, then $\sum a_n$ converges.
 ! nothing says whether the condition is meant for every $n$ or for one $n$
 
+# A range at the end behind a condition on the whole sequence, which names no index
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there is a real number $M$ such that $|a_n|\le M$ for all $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there is a real number $M$ such that $|a_m|\le M$ for all $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there exists $M>0$ such that $|a_n|\le M$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there exists $M>0$ such that $|a_m|\le M$ for all $m$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges to $0$, then there is an integer $N$ such that $|a_n|<1$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges to $0$, then there is an integer $N$ such that $|a_m|<1$ for all $m\ge N$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges to $0$, then for every $\varepsilon>0$ there is an integer $N$ such that $|a_n|<\varepsilon$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges to $0$, then for every $\varepsilon>0$ there is an integer $N$ such that $|a_m|<\varepsilon$ for all $m\ge N$.
+
+Let $(a_n)$ be a sequence of integers. If $(a_n)$ converges, then there is an integer $N$ such that $a_n=a_N$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of integers. If $(a_n)$ converges, then there is an integer $N$ such that $a_m=a_N$ for all $m\ge N$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_n\ge a_0$ for all $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_m\ge a_0$ for all $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_n\le a_{n+1}$ for each $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_m\le a_{m+1}$ for each $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing and $a_0>0$, then $a_n>0$ for all $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing and $a_0>0$, then $a_m>0$ for all $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_n\ge a_0$ for every integer $n\ge0$ and $(a_n)$ is bounded below.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_m\ge a_0$ for every integer $m\ge0$ and $(a_n)$ is bounded below.
+
+Let $(a_n)$ be a sequence of positive real numbers. If $(a_n)$ is decreasing, then $a_n\le a_1$ for all $n\ge1$ and $a_{n+1}\le a_n$ for all $n\ge1$.
+= Let $(a_n)$ be a sequence of positive real numbers. If $(a_n)$ is decreasing, then $a_m\le a_1$ for all $m\ge1$ and $a_{m+1}\le a_m$ for all $m\ge1$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then $a_n\le1$ for some $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then $a_m\le1$ for some $m$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n>0$, then $a_n\le1$ for some $n$.
+! put them first
+
 # Words in front of a definition that say something of its value
 
 The increasing function $f(x)=-x$ is concave.

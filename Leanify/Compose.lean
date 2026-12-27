@@ -290,11 +290,14 @@ def boundOnly (ts : List PTok) : List Codes :=
   | some m => let own := bindersOf 64 m; (Natural.letters ts).filter fun v => (v == w!"d" || own.contains v) && !standsFree v 64 m
   | none => []
 
-/-- The letters that a statement names and does not bind, also not in a set (`$A\subseteq\{x\in\mathbb{R}:x>0\}$`), a sum or an integral. -/
+/-- The letters that a statement names and does not bind, also not in a set (`$A\subseteq\{x\in\mathbb{R}:x>0\}$`), a sum or an integral. `$(a_n)$` names the sequence
+`a`, and no index. -/
 def freeIn (e : Env) (is : Items) : List Codes :=
   let q := quantified e.settled is
   let ls := is.flatMap fun i => match i with
-    | .mt ts => let own := Natural.setLetters ts ++ boundOnly ts; (Natural.letters ts).filter (!own.contains ·)
+    | .mt ts => (match Natural.sequenceLetter ts with
+      | some a => [a]
+      | none => let own := Natural.setLetters ts ++ boundOnly ts; (Natural.letters ts).filter (!own.contains ·))
     | _ => []
   ls.eraseDups.filter (!q.contains ·)
 

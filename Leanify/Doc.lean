@@ -17087,9 +17087,11 @@ def rangeOverCondition (sc : Scope) (toks : List PTok) : M (Except Codes (List P
   -- (the letter of the range: `n` of `$n\ge N$`, `k` of `$1\le k\le n$`)
   let ls := Natural.introduces { avoid := [] } ts
   let own := ((partsAt Flex.isRelTok (Natural.bodyOf ts)).map fun p => (Natural.lettersIn [Natural.fm 0 p]).filter ls.contains).find? (!·.isEmpty) |>.getD []
+  -- (`If $(a_n)$ is bounded, then $|a_n|\le M$ for all $n$.`: the condition names the whole sequence, and no index)
   let mut used : List Codes := []
   for i in cond do
     if let .mt ts := i then
+      if (Natural.sequenceLetter ts).isSome then continue
       if let some m := (Math.simplify (ts.length + 1) (Natural.bodyOf ts)).bind Math.parseDisplay then
         used := used ++ (← newLetters sc m)
   let some v := own.find? used.contains | return .ok toks
