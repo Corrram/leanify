@@ -645,7 +645,7 @@ def checkRecs (V : Vocab) (path : System.FilePath) : IO (Array Rec) := do
     for e in (stated.map fun p => (S[p.sentence]!).1.env).eraseDups do
       let ps := stated.filter fun p => (S[p.sentence]!).1.env == e
       let first := (ps.map (·.sentence)).headD 0
-      let shown := ps.map fun p => if p.heading then s!"its heading \"{p.text}\"" else s!"\"{p.text}\" (line {(place p.sentence).2})"
+      let shown := ps.map fun p => if p.heading then s!"the heading \"{p.text}\"" else s!"\"{p.text}\" (line {(place p.sentence).2})"
       let msg := s!"{d.envName all first}: no claim says {fewOf 4 shown}. If the words matter, state them in a sentence of their own"
       let (file, line) := place first
       recs := recs.push (if file == path.toString then .at line msg else .inFile file line msg)

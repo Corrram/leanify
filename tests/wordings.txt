@@ -6370,3 +6370,29 @@ Not every group $G$ of order $n$, where $n$ is a prime, is cyclic.
 
 Every ring $R$ with exactly $n$ elements, where $n$ is a prime, is a field.
 = Every ring $R$ with $n$ elements, where $n$ is a prime, is a field.
+
+#vocab numbers
+
+# A condition in a centered line
+
+\begin{theorem} Let $x$ be a real number with \begin{center} $x>5$. \end{center} Then $x>4$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number with $x>5$. Then $x>4$. \end{theorem}
+
+# A command that the body of the article defines
+
+\begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. \end{theorem} \renewcommand{\cond}{x>1} \begin{theorem} Let $x$ be a real number with $\cond$. Then $x^2>1$. \end{theorem}
+! \cond is defined behind \begin{document}
+
+# Emphasised words at the beginning of an item: a title says nothing, and a statement is read
+
+\begin{theorem} Let $n$ be an integer. Then the following hold: \begin{enumerate} \item \emph{Positivity.} $n^2\ge0$. \item \emph{Growth.} $n^2\ge n$. \end{enumerate} \end{theorem}
+= \begin{theorem} Let $n$ be an integer. Then the following hold: \begin{enumerate} \item $n^2\ge0$. \item $n^2\ge n$. \end{enumerate} \end{theorem}
+
+\begin{theorem} Let $n$ be an integer. Then \begin{enumerate} \item\label{i}\emph{Positivity.} $n^2\ge0$; \item[\textbf{Growth.}] $n^2\ge n$. \end{enumerate} \end{theorem}
+= \begin{theorem} Let $n$ be an integer. Then \begin{enumerate} \item $n^2\ge0$; \item $n^2\ge n$. \end{enumerate} \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. \begin{enumerate} \item \emph{Every} positive integer is nonnegative. \item \emph{Moreover}, $x^2\ge0$. \end{enumerate} \end{theorem}
+= \begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Every positive integer is nonnegative. \item Moreover, $x^2\ge0$. \end{enumerate} \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. \begin{enumerate} \item \emph{Every positive integer is nonnegative.} \item \emph{$x^2\ge0$.} \item \textbf{Either} $x\ge0$ or $x<0$. \end{enumerate} \end{theorem}
+= \begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Every positive integer is nonnegative. \item $x^2\ge0$. \item Either $x\ge0$ or $x<0$. \end{enumerate} \end{theorem}

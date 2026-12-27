@@ -12,6 +12,9 @@ const n = (k, word, many = word + 's') => `${k} ${k === 1 ? word : many}`;
 /** The id that `git hash-object` prints for a file with these bytes. */
 export const gitBlobId = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 
+/** Whether the certificate takes a definition as well defined, without a proof (its justification is an axiom). */
+const isAssumed = d => String(d.justification ?? '').includes('.Assumed.wellDefined');
+
 /** What the report says in numbers: the lines a reader compares with the build's summary. */
 export function certificateFacts(report) {
   const count = status => report.claims.filter(c => c.status === status).length;
@@ -19,7 +22,8 @@ export function certificateFacts(report) {
   return {
     claims: report.claims.length, text: count('text'), companion: count('companion'), quoted: count('quoted'),
     refuted: count('refuted'), unverified: count('unverified'),
-    definitions: report.definitions.length, defined: report.definitions.filter(d => d.justification && !d.undefined).length,
+    definitions: report.definitions.length, defined: report.definitions.filter(d => d.justification && !d.undefined && !isAssumed(d)).length,
+    assumed: report.definitions.filter(isAssumed).length,
     sentences, read: report.sentences.filter(s => s.outcome === 'compiled').length, failed: report.sentences.filter(s => s.outcome === 'failed').length,
     axioms: report.axioms ?? [], given: report.notDefined ?? [],
   };
@@ -102,7 +106,7 @@ cd ${bundle.name}`
 cd ${repository.split('/').pop()}${commit ? `
 git checkout ${commit}` : ''}${project && project !== '.' ? `
 cd ${project}` : ''}`;
-  const summary = `${f.claims} claims: ${f.text} derived in the text from their citations, ${f.companion} justified by companion proofs, ${f.refuted} refuted, ${f.unverified} unverified […]; ${f.defined} definitions well defined. Axioms: [${f.axioms.join(', ')}]`;
+  const summary = `${f.claims} claims: ${f.text} derived in the text from their citations, ${f.companion} justified by companion proofs, ${f.refuted} refuted, ${f.unverified} unverified […]; ${f.defined} definitions well defined${f.assumed ? `, ${f.assumed} assumed to be` : ''}. Axioms: [${f.axioms.join(', ')}]`;
   return `${head}
 <section class="lm-summary"><h1>${guideName}</h1>
 <p>The <a href="${esc(reader)}">article page</a> says that Lean has proved ${proved} of the ${n(f.claims, 'claim')} that Leanify reads in this article. Here is how to check that on your own machine.</p>
