@@ -4033,6 +4033,26 @@ def exponentsOf : Nat → List PTok → List PTok
     | some (g, r) => g ++ exponentsOf f r
     | none => []
 
+/-- Whether one of the statements `cs` says what kind of object the letter `v` is: `$v$ an integer`, `$v\in D$`. -/
+def typedOfForm (cs : List (List PTok)) (v : Codes) : Bool := cs.any fun c =>
+  (c.head?.any (symKey · == v) && c.any fun t => match t.tok with | .word w => formKinds.contains w | _ => false) ||
+    (match introOf (formulaOf 0 c) with | some ([x], 1, _) => letters (formulaOf 0 x) == [v] | _ => false)
+
+/-- A claim about any object, `Every complex number is of the form $a+bi$ with $a,b\in\mathbb{R}$`, whose letters all have their kind: `there are $a,b$ with …`
+reads it (`writtenStep`), of numbers and of other objects. So it reads one about complex numbers or vectors, where a bound alone is one of a real number
+(`$re^{it}$ with $r\ge0$ and $t\in\mathbb{R}$`). `front`: the pieces before the form, `r`: those behind the link. -/
+def writtenOfForm (own : List Codes) (front r : Items) (cs : List (List PTok)) : Bool :=
+  let ms := r.takeWhile fun x => x.isM || x.isIn [[44], w!"and"]
+  let np := (after [ph!"are", ph!"is"] (r.drop ms.length)).getD (r.drop ms.length)
+  front.getLast?.any (·.isIn [w!"is"]) &&
+    !has [w!"suppose", w!"assume", w!"if", w!"let", w!"such", w!"whenever", w!"when", w!"no", w!"some", w!"there", w!"not", w!"one", w!"that"] front &&
+    (if ms.isEmpty then !has [w!"are", w!"is", w!"if"] r else !np.any (·.isM)) &&
+    -- (`i` is the imaginary unit and `e` Euler's number, unless the words are about them)
+    let named (v : Codes) : Bool := cs.any fun c => c.any fun t => symKey t == v
+    let unit (v : Codes) : Bool := (v == w!"i" || v == w!"e") && !named v
+    let real : Bool := own.any (fun v => v == w!"i" && unit v) || has [w!"complex", w!"vector", w!"vectors", w!"matrix", w!"matrices"] front
+    own.all fun v => unit v || (if real then named v else typedOfForm cs v)
+
 /-- What keeps the statements `cs` about the letters `own` of the form `e` from being read. A bound alone does not say what kind of number a letter is, but for the
 letters that integers have by custom; in an exponent such a letter is a natural number, unless the bound looks below `0`. -/
 def formUnclear (own : List Codes) (e : List PTok) (cs : List (List PTok)) : Option Codes :=
@@ -4067,7 +4087,7 @@ def formConditions (held : Codes → Bool) (toks : List PTok) : List PTok × Opt
         let own := (letters e).filter fun v => v.length == 1 && !held v
         let plain := go f (b ++ [.mt e]) r
         -- (`is of the form $6k\pm1$ with $k\ge1$`: `there is $k\ge1$ with …`, an equation for each sign, `writtenStep`)
-        if a.getLast?.any (·.isIn [w!"is"]) && e.any (fun t => t.tok == .cmd w!"pm" || t.tok == .cmd w!"mp") then plain else
+        if a.getLast?.any (·.isIn [w!"is"]) && (isStatement e || e.any fun t => t.tok == .cmd w!"pm" || t.tok == .cmd w!"mp") then plain else
         -- (`Let $f$ be a function of the form $ax+b$ with $a>0$.`)
         if (a.filter (!·.isM)).getLast?.any (·.isIn formObjects) then
           (b ++ .mt e :: r, some w!"a form is read of numbers alone (a real number of the form $n^2$): say with an equation what a function, a matrix or a group is (such that $f(x)=ax+b$ for every real number $x$)") else
@@ -4081,6 +4101,7 @@ def formConditions (held : Codes → Bool) (toks : List PTok) : List PTok × Opt
                 w!"$ is not read: write the form as an equation (such that $x=n^2$ for some integer $n>2$)"))
             else plain
           | some (cs, other, r2) =>
+            if writtenOfForm own (b.dropLast.dropLast.dropLast) r1 cs then plain else
             let p := posOf (.mt e :: r)
             let or_ : Bool := r2.head?.any (·.isIn [w!"or"])
             match (if or_ then some w!"a condition on the letters of the form with `or` is not read: write the form as an equation (such that $x=n^2$ for some integer $n$ with …)"

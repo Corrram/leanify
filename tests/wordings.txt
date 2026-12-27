@@ -2977,6 +2977,15 @@ Every prime $p>3$ is of the form $6k\pm1$ with $k\ge1$.
 Every prime $p>3$ is of the form $6k\pm1$, where $k\ge1$ is an integer.
 = For every prime $p>3$ there is an integer $k\ge1$ such that $p=6k+1$ or $p=6k-1$.
 
+Every complex number $z$ is of the form $a+bi$ with $a,b\in\mathbb{R}$.
+= For every complex number $z$ there are $a,b\in\mathbb{R}$ such that $z=a+bi$.
+
+Every complex number is of the form $re^{it}$ with $r\ge0$ and $t\in\mathbb{R}$.
+= For every complex number $z$ there are $r\ge0$ and $t\in\mathbb{R}$ such that $z=re^{it}$.
+
+Every rational number $q$ is of the form $\frac{a}{b}$ with $a\in\mathbb{Z}$ and $b\in\mathbb{N}$.
+= For every rational number $q$ there are $a\in\mathbb{Z}$ and $b\in\mathbb{N}$ such that $q=\frac{a}{b}$.
+
 Let $x$ be a real number of the form $2t$ with $t>0$. Then $x>0$.
 ! do not say what kind of number $t$ is
 
