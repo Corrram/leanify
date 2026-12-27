@@ -1283,13 +1283,13 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
           -- (`--definitions`: what the definition says)
           if definitions && !named then
             match d.values[i]? with
-            | some v => out := out ++ [s!"{rel}:{l}:{c}: info: definition of {symbols.getD i s!"g{i}"}: {V.definitionTex cs gs i v}"]
+            | some v => out := out ++ [s!"{rel}:{l}:{c}: info: definition of {gs.symbolOf symbols i}: {V.definitionTex cs gs i v}"]
             | none => pure ()
           -- (`--defined`: what the definition needs in order to be well defined)
           if defined then
             match d.values[i]? with
             | some v => if v.defined != .tt then
-                out := out ++ [s!"{rel}:{l}:{c}: info: {symbols.getD i s!"g{i}"} is well defined if: {V.texTypes (v.defined.tex cs gs [])}"]
+                out := out ++ [s!"{rel}:{l}:{c}: info: {gs.symbolOf symbols i} is well defined if: {V.texTypes (v.defined.tex cs gs [])}"]
             | none => pure ()
         for k in ks do
           match d.claims[k]? with
