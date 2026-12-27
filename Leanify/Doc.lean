@@ -12285,14 +12285,14 @@ def phraseBare (np : List Chunk) : List Codes := match phraseLetter np with
   | none => []
 
 /-- Whether words are adjectives of numbers, one after the other: `positive`, `nonzero rational`, and those that the article defines. -/
-def numberWords (st : St) : Nat → List Codes → Bool
+def numberAdjectives (st : St) : Nat → List Codes → Bool
   | 0, ws => ws.isEmpty
   | f + 1, ws => ws.isEmpty ||
       (st.vocab.mods.any fun m => m.prenominal && m.ty == .real && !m.phrase.isEmpty && (match matchPhrase m.phrase (ws.map Chunk.w) with
-        | some (none, r) => numberWords st f (wordsOf r)
+        | some (none, r) => numberAdjectives st f (wordsOf r)
         | _ => false)) ||
-      (st.vocab.adjectives.any fun a => a.ty == .real && !a.words.isEmpty && a.words.isPrefixOf ws && numberWords st f (ws.drop a.words.length)) ||
-      st.notions.any fun n => !n.1.isEmpty && n.1.isPrefixOf ws && numberWords st f (ws.drop n.1.length)
+      (st.vocab.adjectives.any fun a => a.ty == .real && !a.words.isEmpty && a.words.isPrefixOf ws && numberAdjectives st f (ws.drop a.words.length)) ||
+      st.notions.any fun n => !n.1.isEmpty && n.1.isPrefixOf ws && numberAdjectives st f (ws.drop n.1.length)
 
 /-- The letters of a phrase with adjectives of numbers and no noun, `positive $x$`, `a nonzero $x$ with $f(x)=0$`, `rational $x<1$`, with their domain and the
 adjectives. The words say how a number is and not where it lies, so the letter has no domain, as in `for all $x>0$` (`rangedOf`). A noun gives one: `every real
@@ -12315,7 +12315,7 @@ def wordsAlone (st : St) (np : List Chunk) : Option (List Codes × MT × List Co
     | .w w, [] => [w]
     | _, acc => acc) []).reverse
   let (vs, d) ← Grammar.binderMath ts <|> Grammar.bareBinder ts
-  if ws.isEmpty || !(Math.aloneOf d).2 || !numberWords st 6 ws then none else some (vs, d, ws)
+  if ws.isEmpty || !(Math.aloneOf d).2 || !numberAdjectives st 6 ws then none else some (vs, d, ws)
 
 /-- What such words and a bound say of the letters, as relations. -/
 def wordsSay (vs : List Codes) (d : MT) (ws : List Codes) : List MT :=
@@ -23787,10 +23787,10 @@ def orderFrom (facts : List (Option Tm × Option Tm × Bound)) (x : Option Tm) :
   (List.range 8).foldl (fun ds _ => step ds) [(x, ((0, 1), false))]
 
 /-- The numbers between which the term `t` lies, by those for the terms in it: `low` says `$0\le t'+c$` of them, and `high` says `$t'\le c$`. -/
-def boundsOf (low high : List (Option Tm × Bound)) : Nat → Tm → Option Bound × Option Bound
+def valuesBetween (low high : List (Option Tm × Bound)) : Nat → Tm → Option Bound × Option Bound
   | 0, _ => (none, none)
   | f + 1, t =>
-    let go := boundsOf low high f
+    let go := valuesBetween low high f
     let num (n : Int) (strict : Bool) : Option Bound := some ((n, 1), strict)
     let positive (p : Bound) : Bool := decide (0 < p.1.1) || (p.1.1 == 0 && p.2)
     let nonneg (p : Option Bound) : Bool := p.any fun p => decide (0 ≤ p.1.1)
@@ -23886,10 +23886,10 @@ def orderKnown (hs : List Tm) (strict : Bool) (x y : Tm) : Bool :=
     let low := orderFrom facts none
     let high := orderFrom (facts.map fun (u, v, c) => (v, u, c)) none
     said ++ terms.flatMap fun t => if t matches .loc _ then [] else
-      let (p, q) := boundsOf low high 8 t
+      let (p, q) := valuesBetween low high 8 t
       -- (`$\frac b2\le b$` and `$b\le2b$`, for `$b\ge0$`)
       let beside : List (Option Tm × Option Tm × Bound) := match scaled t with
-        | some ((a, b), x) => match (boundsOf low high 8 x).1 with
+        | some ((a, b), x) => match (valuesBetween low high 8 x).1 with
           | some ((k, _), s) => if k < 0 then [] else
               let strict : Bool := a != Int.ofNat b && (decide (0 < k) || s)
               if a ≤ Int.ofNat b then [(some t, some x, ((0, 1), strict))] else [(some x, some t, ((0, 1), strict))]
@@ -23898,7 +23898,7 @@ def orderKnown (hs : List Tm) (strict : Bool) (x y : Tm) : Bool :=
       let parts : List (Option Tm × Option Tm × Bound) := match t with
         | .add x y =>
           let one (x y : Tm) : List (Option Tm × Option Tm × Bound) :=
-            let (c, d) := boundsOf low high 8 y
+            let (c, d) := valuesBetween low high 8 y
             (do let p ← p; let d ← d; pure (none, some x, d.add p.neg)).toList ++ (do let q ← q; let c ← c; pure (some x, none, q.add c.neg)).toList
           one x y ++ one y x
         | _ => []
@@ -23954,26 +23954,26 @@ def existsAt (sc : Scope) (r : Elab.ValueRange) (m : MT) (e : Tm) : M (List Tm) 
   | _ => pure []
 
 /-- A number, a letter, an interval or a condition as the article writes it, for findings (`none`: another formula). -/
-def shortText : Nat → MT → Option Codes
+def rangeText : Nat → MT → Option Codes
   | 0, _ => none
   | f + 1, m =>
-    let ends (l r : Codes) (a b : MT) : Option Codes := do some (l ++ (← shortText f a) ++ w!"," ++ (← shortText f b) ++ r)
+    let ends (l r : Codes) (a b : MT) : Option Codes := do some (l ++ (← rangeText f a) ++ w!"," ++ (← rangeText f b) ++ r)
     match m with
     | .id n => if n.head? == some 64 then none else some n
     | .num k => some ((Nat.toDigits 10 k).map Char.toNat)
-    | .neg x => (shortText f x).map (w!"-" ++ ·)
-    | .sub x i => do some ((← shortText f x) ++ w!"_{" ++ (← shortText f i) ++ w!"}")
-    | .frac x y => do some (w!"\\frac{" ++ (← shortText f x) ++ w!"}{" ++ (← shortText f y) ++ w!"}")
-    | .add x y => do some ((← shortText f x) ++ w!"+" ++ (← shortText f y))
-    | .minus x y => do some ((← shortText f x) ++ w!"-" ++ (← shortText f y))
+    | .neg x => (rangeText f x).map (w!"-" ++ ·)
+    | .sub x i => do some ((← rangeText f x) ++ w!"_{" ++ (← rangeText f i) ++ w!"}")
+    | .frac x y => do some (w!"\\frac{" ++ (← rangeText f x) ++ w!"}{" ++ (← rangeText f y) ++ w!"}")
+    | .add x y => do some ((← rangeText f x) ++ w!"+" ++ (← rangeText f y))
+    | .minus x y => do some ((← rangeText f x) ++ w!"-" ++ (← rangeText f y))
     | .interval a b => ends w!"[" w!"]" a b
     | .ival a b l r => ends (if l then w!"(" else w!"[") (if r then w!")" else w!"]") a b
     | .chain x rs => do
       let rs ← rs.mapM fun (r, y) => do
         let sign ← match r with
           | .le => some w!"\\le " | .lt => some w!"<" | .ge => some w!"\\ge " | .gt => some w!">" | .ne => some w!"\\ne " | .mem => some w!"\\in " | _ => none
-        some (sign ++ (← shortText f y))
-      some ((← shortText f x) ++ rs.flatten)
+        some (sign ++ (← rangeText f y))
+      some ((← rangeText f x) ++ rs.flatten)
     | _ => none
 
 /-- The finding about the letter `v`, which a sentence introduces without a domain, and a term of the symbol `x` with the range `r` at `m`, the letter or a
@@ -23981,15 +23981,15 @@ number added to it. -/
 def leftOpenText (v x : Codes) (m : MT) (r : Elab.ValueRange) : Codes :=
   let q (m : Codes) : Codes := w!"$" ++ m ++ w!"$"
   let self : Bool := Elab.offsetOf v m == some 0
-  let at_ : Codes := (shortText 8 m).getD v
+  let at_ : Codes := (rangeText 8 m).getD v
   let term : Codes := q (x ++ w!"_{" ++ at_ ++ w!"}")
-  let integers (φ : MT) : Option (Codes × Codes) := (shortText 8 φ).map fun φ => (term ++ w!" is defined for integers " ++ q φ, φ)
+  let integers (φ : MT) : Option (Codes × Codes) := (rangeText 8 φ).map fun φ => (term ++ w!" is defined for integers " ++ q φ, φ)
   let said : Option (Codes × Codes) := match r with
-    | .set d => (shortText 8 d).map fun d => (if self then q x ++ w!" is defined on " ++ q d else q (x ++ w!"(" ++ at_ ++ w!")") ++ w!" is defined for " ++
+    | .set d => (rangeText 8 d).map fun d => (if self then q x ++ w!" is defined on " ++ q d else q (x ++ w!"(" ++ at_ ++ w!")") ++ w!" is defined for " ++
         q (at_ ++ w!"\\in " ++ d), at_ ++ w!"\\in " ++ d)
     | .nat k => integers (.chain m [(.ge, .num k)])
     | .list lo hi => integers (.chain lo [(.le, m), (.le, hi)])
-    | .family _ n [φ] => (shortText 8 (MT.substId n m 32 φ)).map fun φ => (term ++ w!" is defined for " ++ q φ, φ)
+    | .family _ n [φ] => (rangeText 8 (MT.substId n m 32 φ)).map fun φ => (term ++ w!" is defined for " ++ q φ, φ)
     | .family _ n [.chain _ [(.mem, .id _)], φ] => integers (MT.substId n m 32 φ)
     | _ => none
   let more : Codes := w!", and what the text says of " ++ q v ++ w!" does not put it there: say where " ++ q v ++ w!" lies in the sentence that introduces it"
