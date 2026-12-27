@@ -13043,7 +13043,8 @@ Words that say the same in the part and in the whole structure are read as befor
 | after `Let $A\subseteq\mathbb{N}$.` (`Let $A$ be a set of positive integers.`): `the complement of $A$`, `$A^c$`, `$A$ is dense` | refused: write `$\mathbb{N}\setminus A$` or `$\mathbb{R}\setminus A$`, `dense in $\mathbb{R}$` |
 | `a closed subset of $[0,1]$`, `Let $A$ be a set of positive real numbers. If $A$ is open, …` | the words of the real line, which say the same in this set |
 | `an open subset of $[0,1]$`, `a dense subset of $[0,1]$` | refused: write `an open set $A$ of real numbers with $A\subseteq[0,1]$`, `a subset of $[0,1]$ that is dense in $[0,1]$` |
-| after `Let $S$ be a set of vertices of $G$.`: `$S$ is connected`, `the diameter of $S$` (`closed`, `convex`, …); after `Let $v$ be a vertex of $G$.`: `the degree of $v$`, `$v$ is even` | refused: these are words about real numbers. Write `the degree of $v$ in $G$` |
+| after `Let $S$ be a set of vertices of $G$.`: `$S$ is connected`, `the diameter of $S$` (`closed`, `convex`, …); after `Let $v$ be a vertex of $G$.`: `$v$ is even` | refused: these are words about real numbers |
+| after `Let $v$ be a vertex of $G$.`: `the degree of $v$`; `For a vertex $v$ of $G$, let $d(v)$ denote the degree of $v$.`, `the degree of every vertex of $G$`; `The degree of a vertex $v$ of a graph $G$ is denoted by $d_G(v)$.` | the degree in `G`, the graph that the text names with the vertex. Refused if another graph is in force (`Let $H$ be a graph.`): write `the degree of $v$ in $G$` |
 
 ### Notions that the article defines in words that are not read
 

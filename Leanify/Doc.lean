@@ -3993,6 +3993,34 @@ def nounFinding (V : Vocab) (own : List (List Codes × Nat)) (e : Err) : Err :=
     ⟨E.nounWords, quoted head ++ w!" has no noun here: say what it qualifies (every positive integer $n$)"⟩
   else e
 
+/-- The finding about a noun, `words`, that is read with a complement (behind one of the words `preps`) and has none in this reading. In the text (`St.wrote`) it can have
+it: `a subset $A$ of $X$` inside another noun phrase, which the reading has taken apart. -/
+def withoutComplement (wrote words preps : List Codes) : Codes :=
+  let phrase := (words.intersperse [32]).flatten
+  let isFormula (w : Codes) : Bool := w.head? == some 36
+  let places := (List.range wrote.length).filter fun i => (wrote.drop i).take words.length == words
+  let complementAt (i : Nat) : Option (Codes × Codes) :=
+    let rest := wrote.drop (i + words.length)
+    let letter : Codes := if rest.head?.any isFormula then rest.headD [] else []
+    match (if letter.isEmpty then rest else rest.drop 1) with
+    | p :: x :: _ => if preps.contains p && isFormula x then some (letter, [32] ++ p ++ [32] ++ x) else none
+    | _ => none
+  let missing := [34] ++ phrase ++ w!"\" is read with its complement: say which object it is " ++ preps.headD w!"of" ++ w!" (" ++ Elab.withArticle phrase ++ [32] ++
+    preps.headD w!"of" ++ w!" $X$)"
+  match places.zip (places.map complementAt) with
+  | (i, some (letter, behind)) :: more =>
+    if more.any (·.2.isNone) then missing else
+    -- (`the complement of a closed subset $A$ of $X$`)
+    let front := ((wrote.take i).reverse.dropWhile fun w => w != w!"of" && w.head?.any fun ch => 97 ≤ ch && ch ≤ 122).take 2
+    if front == [w!"of", w!"complement"] then
+      w!"`the complement of` " ++ Elab.withArticle phrase ++ behind ++ w!" does not say in which set it is taken, in the set behind `" ++ preps.headD w!"of" ++
+        w!"` or in the set of all real numbers: write it in a formula ($X\\setminus A$ or $\\mathbb{R}\\setminus A$)"
+    else
+      w!"`" ++ Elab.withArticle phrase ++ (if letter.isEmpty then [] else [32] ++ letter) ++ behind ++
+        w!"` stands inside another noun phrase, and is not read there: introduce the object with a letter first (for every " ++ phrase ++ [32] ++
+        (if letter.isEmpty then w!"$A$" else letter) ++ behind ++ w!", …)"
+  | _ => missing
+
 def conjPreds (ty : Ty) : List Tm → Option Tm
   | [] => none
   | [p] => some p
@@ -5779,7 +5807,7 @@ def slotArg (v : Tm × Ty) (t : Ty) : M Tm := do
 (`Elab.valueOnDomain`). -/
 def notionValue (sc : Scope) (n : Notion) (args : List (List MTok)) (ts : List (Tm × Ty)) : M (Tm × Ty) := do
   let ms := args.map fun a => (Math.parseFormula a).getD (.text [])
-  match ← Elab.valueOnDomain (Elab.term.member 100000) sc n (ms.zip ts) with
+  match ← Elab.valueOnDomain (Elab.term.member 100000) (Elab.term 100000 sc none) sc n (ms.zip ts) with
   | some v => pure v
   | none => applyAll n.value n.ty n.doms ts
 
@@ -6020,7 +6048,7 @@ def phraseOrigin (np : List Chunk) (outer : Scope) (ty : Ty) (later : Bool := fa
   let ofReals : Bool := t == .real && words.contains w!"of"
   let named := comp.isSome || ofReals
   let origin : Origin := { words, isSet, said := [((wordsOf np).intersperse [32]).flatten] }
-  if words.any Elab.vertexWords.contains && t == .real then return (some origin, named)
+  if words.any Elab.vertexWords.contains && t == .real then return (some { origin with graph := comp.bind Math.parseFormula }, named)
   if !isSet && t == .real then return (none, named)
   -- (`the set of all $n\in S$ with …`: a part of `S`)
   let setOf : Bool := words.take 3 == [w!"@the", w!"set", w!"of"]
@@ -6574,13 +6602,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
             -- without the complement: the letter has no type, and the finding says so)
             match n.arg with
             | some (ws, .fn (.tvar _) .prop, _) =>
-              let words := n.sing.filterMap fun i => match i with | .w w => some w | _ => none
-              let art : Codes := match words.head? >>= List.head? with
-                | some ch => if [97, 101, 105, 111, 117].contains ch then w!"an " else w!"a "
-                | none => w!"a "
-              let phrase := (words.intersperse [32]).flatten
-              fail E.finding ([34] ++ phrase ++ w!"\" is read with its complement: say which object it is " ++
-                (ws.headD w!"of") ++ w!" (" ++ art ++ phrase ++ [32] ++ (ws.headD w!"of") ++ w!" $X$)")
+              fail E.finding (withoutComplement (← get).wrote (n.sing.filterMap fun i => match i with | .w w => some w | _ => none) ws)
             | _ => throw e
       let st0 ← get
       tryCatch implicit fun e => do
@@ -6593,13 +6615,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
           | some ts => (Grammar.nounMath ts).isSome && Notation.betaApply rel [.glob 1000000, .loc 0] == Tm.app (.glob 1000000) (.loc 0)
           | none => false
         if domainSays then return ([], rest)
-        let words := n.sing.filterMap fun i => match i with | .w w => some w | _ => none
-        let art : Codes := match words.head? >>= List.head? with
-          | some ch => if [97, 101, 105, 111, 117].contains ch then w!"an " else w!"a "
-          | none => w!"a "
-        let phrase := (words.intersperse [32]).flatten
-        fail E.finding ([34] ++ phrase ++ w!"\" is read with its complement: say which object it is " ++
-          (ws.headD w!"of") ++ w!" (" ++ art ++ phrase ++ [32] ++ (ws.headD w!"of") ++ w!" $X$)")
+        fail E.finding (withoutComplement (← get).wrote (n.sing.filterMap fun i => match i with | .w w => some w | _ => none) ws)
     -- (a complement in words, `an element of the vertex set of $P$`: a notion of the vocabulary with its arguments)
     if let (some (ws, aty, rel), .w w :: .w t :: more) := (n.arg, rest) then
       if ws.contains (Grammar.lower w) && t == w!"the" && n.arg2.isNone && !n.argOnDomain then
@@ -13817,7 +13833,8 @@ where setDefMain (m : MT) : M (List Nat × List Nat) := do
     -- (an argument that the text or the result has introduced as a set or a function is such an object: `Let $A$ be a finite set of real numbers. Set
     -- $K_a(A)\coloneqq a\,|A|$.`)
     let stA ← get
-    let held : List BindInfo := match c.ctx.kind with | .text => stA.fixedAt c.ctx.sec | _ => stA.envBinders
+    -- (in the order of their introduction)
+    let held : List BindInfo := match c.ctx.kind with | .text => (stA.fixedAt c.ctx.sec).reverse | _ => stA.envBinders
     let infos : List BindInfo ← names.zipIdx.mapM fun ((n, j) : Codes × Nat) => match held.zipIdx.find? fun (x : BindInfo × Nat) => x.1.name == n with
       | some (x, k) => do
         -- (`Let $a>0$ and let $x\in[0,a]$. Set $f_a(x)\coloneqq ax$.`: a condition with the letter of the index alone)
@@ -30482,6 +30499,7 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
   let c := { c with st := { c.st with fixed := here, dropped := lost ++ c.st.dropped, fixedNow := [], needed := [], together := Flex.joinedDisplays s.toks,
                                       headOnly := Natural.onlyApplied s.toks,
                                       rangesBehind := Compose.rangesBehind asWritten,
+                                      wrote := asWritten.map fun (i : Natural.Item) => match i with | .mt ts => Marks.quoteOf ts | _ => i.key,
                                       sentWords := s.toks.filterMap fun (p : PTok) => match p.tok with
     | .word w => some (Grammar.lower w)
     | _ => none } }
@@ -30649,7 +30667,11 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
   let read (r : CState) : Bool := match r.outcomesRev.head? with | some (.compiled _ _) => true | _ => false
   let r := if s.ctx.kind != .text || read r || (c.st.fixedAt s.ctx.sec).isEmpty || !Natural.definesSomething s.toks then r else
     let r' := compileOneScoped envs c { s with ctx := { s.ctx with kind := .result w!"definition", env := ownEnv + c.idx } }
-    if read r' then r' else r
+    if read r' then r' else
+      -- (what can be meant in two ways there says more than what stops the reading without the letters of the text)
+      match r'.outcomesRev.head? with
+      | some (.failed e) => if e.isFinal then { r with outcomesRev := .failed e :: r.outcomesRev.drop 1 } else r
+      | _ => r
   -- (`If an integer is even, then its square is even.`: the letter that the reading makes for the integer is none that a later sentence can mean)
   let r := if !read r || s.toks.any (fun (p : PTok) => match p.tok with | .ref _ _ => true | _ => false) then r else
     let before : List BindInfo := (if c.st.proofEnv == s.ctx.env then c.st.envBinders else proves.flatMap fun (e : Nat) => (c.st.resultBinders.lookup e).getD []) ++
