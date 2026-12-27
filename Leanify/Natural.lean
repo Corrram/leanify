@@ -4702,15 +4702,25 @@ def valueBehind (is : Items) : Step := (do
   let p := posOf (is.drop (k + 1))
   some [is.take (k + 1) ++ fm p (bodyOf x ++ [⟨.msym 61, p, true⟩] ++ bodyOf v) :: rest] : Option (List Items)).toList
 
-/-- The words behind the formula of a definition, `rescaled surface` of `Let $D=(0,1)$ be the rescaled surface.` (or `denote`), each time with the value. -/
-def wordsBehind (toks : List PTok) : List (Items × List PTok) :=
+/-- The words behind the formula of a definition, `rescaled surface` of `Let $D=(0,1)$ be the rescaled surface.` (or `denote`), each time with the value. Of
+`$r_a\coloneqq-a$ denotes the reflection of $a$` the words before `of`, and the letter `a`, if the symbol and the value are written with it. -/
+def wordsBehind (toks : List PTok) : List (Items × List PTok × Option Codes) :=
   let is := items (sentenceBody toks)
+  let writes (x : Codes) (ts : List PTok) : Bool := (letters ts).any fun k => k == x || Math.markBase k == x
   (List.range is.length).filterMap fun k => do
     let .mt ts ← is[k]? | none
     if !(is[k + 1]?).any (·.isIn [w!"be", w!"denote", w!"denotes"]) || !(is[k + 2]?).any (·.isIn [w!"the", w!"a", w!"an", w!"its", w!"their"]) then none
-    let (_, _, v) ← splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts)
+    let (l, _, v) ← splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts)
     let ws := (is.drop (k + 3)).takeWhile fun i => match i with | .wd w _ => ![w!"and", w!"let"].contains w | i => i.key == [45]
-    if ws.isEmpty then none else some (ws, formulaOf 0 v)
+    if ws.isEmpty then none
+    let own : Option Codes := match is.drop (k + 3 + ws.length) with
+      | .mt x :: r =>
+        let ends : Bool := match r with
+          | [] => true
+          | a :: r' => (a.isIn [[44], [59]] && !r'.head?.any (·.isM)) || (a.isIn [w!"and"] && r'.head?.any (·.isIn [w!"let"]))
+        (single x).filter fun x => ws.length > 1 && (ws.getLast?).any (·.isIn [w!"of"]) && ends && writes x l && writes x v
+      | _ => none
+    some (if own.isSome then ws.dropLast else ws, formulaOf 0 v, own)
 
 /-- Words as a finding quotes them, `half-open interval`. -/
 def wordsText (ws : Items) : Codes :=
@@ -4721,7 +4731,7 @@ interval.` -/
 def wrongInterval (toks : List PTok) : Option Codes :=
   let is := items (sentenceBody toks)
   let kinds : List Codes := [w!"open", w!"closed", w!"compact", w!"half", w!"semi", w!"unit"]
-  let behind : Option Codes := (wordsBehind toks).findSome? fun (ws, v) =>
+  let behind : Option Codes := (wordsBehind toks).findSome? fun (ws, v, _) =>
     let kind := (ws.dropLast.reverse.takeWhile fun i => i.isIn kinds || i.key == [45]).reverse
     if !(ws.getLast?).any (·.isIn [w!"interval"]) || kind.isEmpty || (intervalOf v).isNone || fitsInterval kind v then none else
       some (w!"the words \"" ++ wordsText kind ++ w!" interval\" and the formula before them do not say the same")

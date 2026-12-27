@@ -204,7 +204,7 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | `We write $a\sim b$ if $|a-b|\le1$.` | a relation, read the same way |
 | `We write $a\to b$ for $\max\{b-a,0\}$.`, `We write $a\sim b$ for $a+2b$.` | a sign is a relation only where the article explains it by a statement, as in the row before. If it stands for a number or a set, it is an operation, also if it is an arrow or looks like a relation: `1\to3=2` is `\max\{3-1,0\}=2`, and the rules of `\star` below hold for it. The arrow of `$f\colon X\to Y$` stays the arrow of a map. Only signs that stand for a statement can be chained (`1\sim2\sim3`) |
 | `We write $r_k$ for $R(C^{\ast k})$.`, `We write $x^+$ for $\max\{x,0\}$.` | an argument in a subscript or a superscript is one symbol or one group, as in TeX: `r_k^{1/k}` is `r_k` to the power `1/k`, and `r_{k+1}` has the argument `k+1`. Braces around one symbol make no difference: `r_{k}` is `r_k`. An argument before a script is the symbol or group before it, with the scripts the notation does not use: `x_1^+` is `\max\{x_1,0\}`. A letter on the right that is not an argument (`C`) is the one of the sentence that uses the notation. If the article has introduced a `C` before the notation and a result introduces another one, the notation is about the new one if the statement names it nowhere else and says as much of it as the text says of the first one: the words of `For every copula $C$, we have $r_2\le r_1^2$.` would say nothing otherwise. The results after this one are read in the same way. In all other cases there is a finding |
-| `We write $a_n$ for $2n+1$.`, then `a_3`, `a_{n+1}` | an argument is one factor of the formula that it is put into: `2\cdot3+1`, `2(n+1)+1` |
+| `We write $a_n$ for $2n+1$.`, then `a_3`, `a_{n+1}` | an argument is one factor of the formula that it is put into: `2\cdot3+1`, `2(n+1)+1`. What the notation stands for is one factor too: after `We write $p_n$ for $n(n+1)$.` the formula `p_n^2` is `(n(n+1))^2`, and `p_n!` is `(n(n+1))!` |
 | `We write $x\star y$ for $\min\{x,y\}$.` | a sign between two terms, each of them one symbol, one group or the value of a function: `x\star y^2` is `x\star(y^2)`, and `f(x)\star y` is `(f(x))\star y`. Nothing says how strongly a new sign binds. So the formula is **not read** where a product stands beside the sign without parentheses (`2x\star y`, `2\cdot2\star3`), nor beside a sum (`x\star y+1`), a minus sign (`-x\star y`), a quotient with a slash, a function without parentheses (`\sin x\star y`), or a second sign of this kind: write `(2x)\star y` or `2(x\star y)`. A sign that binds less than a product everywhere does so with a new meaning too: `2x\oplus y` is `(2x)\oplus y`, and it is the same for `\cup`, `\cap`, `\setminus`, `\wedge`, `\vee`, `\sqcup`, `\sqcap` and `\bmod` |
 | `We write $\bar x$ for $1-x$.` | an accent belongs to the symbol or the group below it, with the index and the primes: `\bar x_1` is `1-x_1`. An exponent belongs to the whole: `\bar x^2` is `(1-x)^2`, as it is typeset |
 | `We write $d(n)$ for $n^2+n$.`, then in a result `Let $d$ be an integer. Then $d(d+1)$ is even.` | a letter that the result or the sentence introduces is this letter, and no notation: `d(d+1)` is a product. If a condition names it and does not say by a noun what it is (`If $d>0$, then $d(d+1)>0$.`), the sentence is not read: write `If $d$ is a positive integer, …`, or use another letter |
@@ -11628,7 +11628,7 @@ abbreviation after a `where`. Leanify reads these where they stand.
 | the same subject again | `Similarly, $F$ is called \emph{NAME} (\emph{ABBR}) if …` (`$F$` is the NOUN of the previous notion) |
 | conditions of several sentences | `Suppose that $x>0$. We say that $x$ is \emph{nice} if $x<1$.` (an assumption of the definition is a condition of the notion: `0<x` and `x<1`; also `Suppose that $a>0$. We say that a real number $x$ is \emph{big} for $a$ if $x>a$.`); `A real number $x$ is called \emph{low} if $x<1$. If, in addition, $x>0$, then $x$ is called \emph{fine}.` (`moreover`, `also`, `further`: the condition of the notion before it, and this one) |
 | a condition behind `for some … and` | `An integer $n$ is called \emph{tame} if $n>5$ and $n=k^2$ for some integer $k$.` In the other order, `if $n=k^2$ for some integer $k$ and $n>5$`, the relation behind the range is a second condition on `n`, which has been introduced before, and in a claim a second claim (`Then $x<y$ for some real number $y$ and $x>z$.`) ([What a range or a condition is about](#what-a-range-or-a-condition-is-about)) |
-| a word that the vocabulary has too | `A real number $x$ is called \emph{positive} if $x>5$.`: from here on the word is the article's notion for objects of that kind, wherever it is said (`$3$ is positive` says `3>5`, `a positive real number`); of an object of another kind it is as the vocabulary has it (`Let $f(x)\coloneqq x^2+1$. Then $f$ is positive.`). Some sentences about the objects of the definition have a reading only with the usual meaning of the word. They get a finding: after `A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.`, the texts `Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing on $[0,1]$.` and `a strictly increasing function` do. So do `decreasing` and `monotone`, unless the article defines them too: the definition has `<`, and their usual meaning has `\le` |
+| a word that the vocabulary has too | `A real number $x$ is called \emph{positive} if $x>5$.`: from here on the word is the article's notion for objects of that kind, wherever it is said (`$3$ is positive` says `3>5`, `a positive real number`); of an object of another kind it is as the vocabulary has it (`Let $f(x)\coloneqq x^2+1$. Then $f$ is positive.`). Some sentences about the objects of the definition have a reading only with the usual meaning of the word. They get a finding: after `A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.`, the texts `Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing on $[0,1]$.` and `a strictly increasing function` do. So do `decreasing` and `monotone`, unless the article defines them too: the definition has `<`, and their usual meaning has `\le`. After the usual definition with `f(x)\le f(y)` they are read. It is so with `concave` after a definition of `convex`, and `unbounded` is refused after one of `bounded` |
 | a notion of functions on one set | after the same definition, `Let $f\colon[0,1]\to\mathbb{R}$ be increasing.` and `Let $(a_n)$ be an increasing sequence of real numbers.` get a finding: the definition is about functions on `\mathbb{R}`, and says nothing of a sequence or of a function on `[0,1]`. Define the notion for these objects as well |
 | the negation of a notion | `$x$ is not NAME`, `If $h$ is not central, then …`; after `is`, `nonNAME` and `non-NAME` where the article defines `NAME` and no notion of that name (`nondecreasing`, `nonincreasing`, `nonnegative` and `nonpositive` keep their usual meaning: they are no negations). Before a noun, write the condition after it: `a real number that is not NAME` |
 | using a notion | `Every RM NOUN is DOM.`, `Let $F$ be an RM NOUN, and let $u,v\in[0,1]$.`, `For every RM NOUN $F$, …`, `If $F$ is an RM NOUN, then …`, `Every RM NOUN $F$ satisfies $F(u,v)\ge uv$ for all $u,v\in[0,1]$.`, `$F$ is RM`, `both RM and DOM` |
@@ -12056,7 +12056,8 @@ Openings of sentences, reasons and consequences:
 | `This does not show that $A$.`, `It suffices to show that $A$.`, `It remains to show that $A$.`, `We want to prove that $A$.`, `We cannot conclude that $A$.`, `It is not clear whether $A$.`, `If we could show that $A$, …` | nothing. A denial, an aim, a plan or a doubt does not claim `$A$`: the sentence is not read, and in a proof it leaves the proof incomplete. Only a fixed list of openings is left out in front of a claim |
 | `Conversely, if $B$, then $A$.` after `Suppose that $A$. Then $B$.` | the assumption `$A$` ends before it. This is certain only where the sentence concludes exactly what the assumption says. In the other cases the words do not say whether the assumption still holds, and the finding proposes `Conversely, suppose that $B$. Then $A$.` After `If $A$, then $B$.` there is no assumption that could end |
 | `For the converse, suppose that $B$.` (`for the other direction`, `for the reverse inclusion`, `to prove the converse`) | `Conversely, suppose that $B$.` So it is with `assume`, `let` and `if` |
-| `Moreover, suppose that $y>0$.` (`furthermore`, `in addition`, `also`, `hence`, `thus`), `We further assume that $y>0$.` | `Suppose further that $y>0$.` After `similarly`, `but`, `however` or `on the other hand`, an assumption may begin another case, and the sentence is not read. Write `Suppose further that …` or `Suppose now that …` |
+| `Moreover, suppose that $y>0$.` (`furthermore`, `in addition`, `also`, `hence`, `thus`), `We further assume that $y>0$.` | `Suppose further that $y>0$.` After `similarly`, `but` or `however`, an assumption may begin another case, and the sentence is not read. Write `Suppose further that …` or `Suppose now that …` |
+| `On the other hand, suppose that $y>0$.` (`now`, `next`, `finally`) | `Suppose now that $y>0$.` It begins another case where a statement stands between the assumption before it and this one. Where none does, the sentence gets a finding ([Hypotheses](#hypotheses-assumptions-cases-contradictions)) |
 | `More generally, for every $x\in A$ …` | the rest of the sentence. Without `for every`, `every`, … after them, the words may give up a condition, and the sentence is not read |
 | `$x^2>1$, so that $x^2-1>0$.` (`so`, `hence`, `and thus`, `which implies that`, `which shows that`, `which gives`, `implying that`, `and this shows that`), `$A$, whereas $B$.` (`while`) | two claims, each behind the front of the sentence (`If $x>1$, then …`). Without the comma, `so that` is not read: it may be a condition (`such that`) |
 | `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason. A reason in words (`because squaring keeps the order`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
@@ -12279,7 +12280,7 @@ These are refused:
 | --- | --- | --- |
 | `Let $P=(a,b)$.`, `For $r>0$, let $D_r=(C,r)$.`, where no sentence uses the symbol as a set | the open interval, or the pair of its two parts? | `Let $I$ be the open interval $(a,b)$.` A pair as a value is not read. `$[a,b]$`, `$(a,b]$` and `$(0,\infty)$` need no words |
 | `Let $I$ denote the open interval $[0,1]$.`, `Let $I=(0,1)$ be the closed interval.` | the words and the formula do not say the same | the one that is meant |
-| `Let $c=5$ be the negative number.`, `Let $f(x)=x^2$ be the decreasing function.`, `Let $n=8$ be the number of vertices of the cube.` | the words behind the formula (`be the`, `be its`, `denote the`) say something of the value. Only a name is not read there (`Let $K=\{x\in\mathbb{R}:f(x)=0\}$ be their contact set.`, `Let $g(x)=2x$ be the derivative.`): words that are no kind of object of the vocabulary, without a preposition and without `smallest`, `unique` and the like | `Let $c=5$.`, and what is said of `c` in a sentence of its own |
+| `Let $c=5$ be the negative number.`, `Let $f(x)=x^2$ be the decreasing function.`, `Let $n=8$ be the number of vertices of the cube.` | the words behind the formula (`be the`, `be its`, `denote the`) say something of the value. Only a name is not read there (`Let $K=\{x\in\mathbb{R}:f(x)=0\}$ be their contact set.`, `Let $g(x)=2x$ be the derivative.`): words that are no kind of object of the vocabulary, without a preposition and without `smallest`, `unique` and the like. `of $a$` may follow the name of a symbol that is written with `a`, as its value is (`let $r_a\coloneqq-a$ denote the reflection of $a$`) | `Let $c=5$.`, and what is said of `c` in a sentence of its own |
 | `Let $D=(0,1)$ be the rescaled surface. Then $\frac12\in D$.` | a pair with a name that is no name for a set of numbers | `Let $D$ be the open interval $(0,1)$.` |
 | `Let $f(\pi)=1$.`, `Set $h(\infty)=1$.`, `Set $f(a)=1$.` after `Let $a=2$.`, `Set $f(\mathcal{A})=1$.` | what stands in the parentheses is fixed, or can be the name of one object, and is no name of a variable. A letter in a font of its own is a variable where the formula behind the sign has it too: `Let $f(\mathbf{x})=\mathbf{x}+1$.` | `Suppose that $f(\pi)=1$.`, or the definition for every `x`: `Let $f(x)=1$ for all $x$.` |
 | `Let $f(x)=0$.`, where an earlier sentence, which is not read, writes `f(…)` or `f_…` | the definition of a constant function, or a condition on `x`? | `Define $f(x)=0$ for all $x$.`, `Suppose that $f(x)=0$.` |
@@ -12449,6 +12450,7 @@ line:
 | written | read as |
 | --- | --- |
 | `Let $x$ be an integer. Then \[ x^2\ge x \quad\text{for }x\ge0. \]` (`for all`, `if`, `\qquad\forall x\ge0`, `\qquad(x\ge0)`) | a condition on this `x`, which stays an integer: `If $x\ge0$, then $x^2\ge x$.` |
+| `Let $x>5$. Then \[ x^2>1 \quad\text{for all }x>1. \]` (`every`, `each`, `any`, `\qquad\forall x>1`; in each row of a display) | about all numbers `$x>1$`, as in the line: behind `for all`, the new bound takes the place of the older one ([Letters that several sentences share](#letters-that-several-sentences-share)) |
 | `Let $a$ and $b$ be real numbers. Then \[ a>1, \qquad b>2. \]` | two statements. The first formula does not have the letter of the second one. After `Set $f(x)=x+b$.`, `$f(1)\ge1$` has the letter `b` |
 | `Let $x$ be a real number. Then \[ x^2>1, \qquad x>1. \]`, `For every real number $x$ we have \[ \lvert x\rvert=x, \qquad x\ge0. \]` | a condition on `x` |
 | `\begin{align*} \lvert x\rvert&=x, &&x\ge0,\\ \lvert x\rvert&=-x, &&x<0 \end{align*}`, with an `x` as before or a new one (`\qquad(x\ge0)`, `\text{for }x\ge0`) | what stands at the end of a row is about this row: two statements, one for `$x\ge0$` and one for `$x<0$`. In one row (`\[ \lvert x\rvert=x\quad(x\ge0),\qquad \lvert x\rvert=-x\quad(x<0) \]`) this is refused |
@@ -12681,6 +12683,11 @@ say what `x` ranges over. Where every term of a letter has another letter in it 
 introduces later, `C` in `For all $C>0$, we have $f(x+C)\ge f(x)$ for all $x\ge0$.`, the bound that the
 text gives is its range; without a bound (`For all $C$, we have …`) the sentence is refused.
 
+A word in front of the letter is its domain. `$f(x)>0$ for all positive $x$` and `… for every real
+number $x$` are about every such number, also outside of `[0,1]`, and so is `$f(x)>0$` after `Let
+$x>0$.`, a sentence without a term of `f`. Write `for all $x>0$`, `for all positive $x\in[0,1]$` or
+`Let $x\in(0,1]$.`
+
 **Beside a group, a ring or another type of the article**, such a letter may also be one of its
 elements. If the sentence is a statement about numbers and one about elements as well, it is
 refused, and the finding says how to introduce the letters:
@@ -12903,13 +12910,14 @@ for every positive integer $n$.` at the end of an induction is a claim about eve
 | a later sentence, `Then $x>0$.`, after a phrase in front of such a claim | refused: `x` may be either. Say what `x` is in this sentence, or use another letter |
 
 A bound after `every` ends the bounds that the introduction of the letter states, and the letter
-keeps its kind. After `Let $x>1$.`, `Let $x\in(1,2)$.` or `Let $x$ be a real number with $x^3>1$.`,
-the sentence `For every $x>0$ we have $x^2>0$.` is about every real number `$x>0$`, and after
-`Let $n$ be a positive integer.`, `For every $n\ge0$ we have $n+1>0$.` is about every integer
-`$n\ge0$`. A bound behind the statement has the same meaning: `We have $x^2>0$ for all $x>0$.` If the
-introduction says more than bounds (`Let $x\in A$.`, `Let $n>3$ be an odd integer.`), the words do not
-say whether this still holds, and the sentence is refused: write `For every real number $x>0$ …`. So
-it is with a letter of the running text. Without `every`, `For $x>2$ we have …` adds a condition.
+keeps its kind. After `Let $x>1$.`, `Let $x\in(1,2)$.`, `Let $x$ be a real number in $(1,2)$.` or
+`Let $x$ be a real number with $x^3>1$.`, the sentence `For every $x>0$ we have $x^2>0$.` is about
+every real number `$x>0$`, and after `Let $n$ be a positive integer.`, `For every $n\ge0$ we have
+$n+1>0$.` is about every integer `$n\ge0$`. A bound behind the statement has the same meaning: `We have
+$x^2>0$ for all $x>0$.` If the introduction says more than bounds (`Let $x\in A$.`,
+`Let $n\in\{1,2,3\}$.`, `Let $n>3$ be an odd integer.`), the words do not say whether this still holds,
+and the sentence is refused: write `For every real number $x>0$ …`. So it is with a letter of the
+running text. Without `every`, `For $x>2$ we have …` adds a condition.
 
 A bound after `every` is a condition too where another letter of the sentence is described with the
 letter. After `Let $a>0$. Let $b>a$.`, the sentence `For every $a>1$ we have $b>1$.` means `If $a>1$,
@@ -12917,6 +12925,12 @@ then $b>1$.`: `b` is still greater than this `a`. So it is where an assumption d
 letter: `Let $a>0$. Let $b$ be a real number. Suppose that $b>a$.` And so it is with other objects:
 after `Let $a>0$ and let $f$ be a continuous function on $[0,a]$.`, the sentence `Then $f$ is bounded
 for every $a>1$.` means `If $a>1$, then $f$ is bounded.`
+
+The words `for all $x$` alone, without a bound or a set, are refused where an earlier sentence says
+more of `x` than that it is a real number. After `Let $p$ be a prime number.`, the words `For all $p$
+we have $p\ge2$.` do not say whether `p` is still a prime number: write `for every prime number $p$`,
+or leave the range out (`Then $p\ge2$.`). Where the letter is the argument of a function, as in
+`$f(x)=0$ for all $x$`, the domain of the function says which values are meant.
 
 The table above is about letters that the condition itself introduces. **If an earlier sentence has
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,
@@ -13193,10 +13207,13 @@ A word that such a sentence names and that the vocabulary has is read with the m
 vocabulary. The check lists these words as well (`readFromVocabulary` in its JSON). Compare the
 two meanings, or write the definition in words that are read. Where the sentence is about numbers,
 functions, sets or sequences (`A function is called \emph{increasing} if larger arguments have
-larger values.`), or says
+larger values.`, `We say that $(a_n)$ \emph{converges} to $a$ if …`), or says
 that the word has a meaning of its own in the article (`Throughout, an integer is called \emph{even}
 if …`, `A graph is called \emph{regular} if it is strongly regular and …`), the later sentences
 with the word are refused ([Letters that nothing introduces](#letters-that-nothing-introduces)).
+Before a noun for other objects the word keeps its usual meaning: `a positive integer`, where the
+sentence says which functions are positive. A sentence that only repeats the usual meaning can
+stand in the running text and begin with `Recall that`: it then changes nothing.
 
 ### Notions that the article does not define
 
@@ -13336,10 +13353,11 @@ place. `tests/Arguments/article.tex` uses each form.
 | `Under Assumption~\ref{a}, …`, `Suppose that Assumptions~\ref{a} and~\ref{b} hold.`, `Assume Assumption~\ref{a} and that $m<1$.`, `… under Assumption~\ref{a}.` | the sentences of `\begin{assumption}\label{a} … \end{assumption}` are hypotheses of this result, each as it stands there (`Let …`, `Suppose that …`) or after `Suppose that`. The assumption comes before the result. If one of its sentences is not read, the claims after it are reported as made after an unread sentence |
 | `Fix $a>0$, $b\in A$ and $c$.` | each of them fixed, as `Fix $a>0$.` |
 | a second `Assume that $y>x$.` | one more hypothesis: assumptions add up. Each can end on its own. A second assumption that excludes the first one begins another case (below) |
-| `Let $x<0$.` about an `x` that is there, after `Suppose that $x\ge0$. …` | another case, if the condition stands in the place of the one before it: a bound in the place of a bound, a set in the place of a set, and any condition after `now`, `next` or `on the other hand`. After an assumption of another sort (`Suppose that $n$ is even. …. Let $n>2$.`) the words do not say whether it still holds: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` A condition on other letters is added |
+| `Let $x<0$.` about an `x` that is there, after `Suppose that $x\ge0$. …` | another case, if the condition stands in the place of the one before it: a bound in the place of a bound, a set in the place of a set, and any condition after `now`, `next` or `on the other hand`. A statement has to stand between the two: without one, the condition is added to the one before it, and after `on the other hand` the sentence gets a finding (below). After an assumption of another sort (`Suppose that $n$ is even. …. Let $n>2$.`) the words do not say whether it still holds: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` A condition on other letters is added |
 | `Let $n=1$.`, `Let $a=2b$.` about letters that are there | an assumption, as `Suppose that $n=1$.` The next case ends it: `Let $n=1$. …. Let $n>1$. …`, `Let $n=1$. …. Suppose now that $n>1$. …` |
 | `Assume further that $y>0$.` (`moreover`, `furthermore`, `in addition`, `also`) | one more hypothesis, which belongs to the assumption before it: the two end together |
 | `Assume now that $x<0$.` (`next`, `instead`, `conversely`, `otherwise`, `secondly`, `finally`, `on the other hand`) | another case: the hypothesis takes the place of the latest assumption (with what `further` added to it). `Assume first that …` is an assumption like any other, which the next case replaces |
+| `Suppose that $x>0$. On the other hand, suppose that $y>0$. Then …`, `Suppose first that $x>0$. Now suppose that $y>0$. Then …` | a finding: no statement stands between the two assumptions, and the words may mean both. Write `Suppose further that $y>0$.` if the first one still holds, and `Suppose instead that $y>0$.` for another case. After `instead`, `conversely` and `otherwise`, and where the second assumption excludes the first (`Suppose that $x>0$. Suppose now that $x\le0$.`), it is another case also without a statement between them |
 | `Let $x$ be a real number with $x>y$.` under a case, about an `x` that stood before the case | the new `x` ends with the case. After it, in `Suppose now that $y>0$. Then $x>0$.`, the words do not say which `x` they mean: the sentence gets a finding, and has to say what `x` is. After a contradiction, and under the next heading (`Case 2.`), the older `x` holds again |
 | `Without loss of generality, assume that $y\le x$.`, `We may assume that …`, `We can assume …` | an assumption like any other. That it costs nothing is not a sentence of the proof: the result has to follow, in Lean, from the steps made under it |
 | `\item \emph{$x\ge0$.} …`, `\item \emph{Case 2: $x<0$ and $y>0$.} …`, `\item \textbf{Case (b): $n$ is even.} …`, `\item[\emph{Case $x\ge0$.}] …` | the heading of a case: a hypothesis of the sentences of its item of an `enumerate`, `itemize` or `description`. It ends with the item, so the sentence after the list (`In both cases, …`) is made without it |
