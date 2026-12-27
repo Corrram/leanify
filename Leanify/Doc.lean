@@ -22016,12 +22016,14 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   let ranged := (binds.flatMap bareOf ++ (boundConds binds).2.1).filter (!envNames.contains ·)
   let domEnv := if inScope then ((bindMaths binds ++ rangeMaths st ranged formulas).flatMap (fun m => seqFree st bNames m (freeIds 64 bNames m)) ++
       namedNumbers st binds).filter fun n => envNames.contains n else []
+  -- (the letters that the claims up to the `i`-th one bind. A claim before them names the letter of the text: `$x+1>0$ but every $x\in A$
+  -- satisfies $x>1$`)
+  let boundUpTo (i : Nat) : List Codes := (cls.take i).flatMap fun cl => (cl.binds.flatMap fun b => match b with
+    | .every vs _ => vs | _ => []) ++ (match cl.clause with
+      | .scoped _ vs _ _ | .every vs _ _ => vs | _ => [])
   let usedEnv : List BindInfo := if inScope && !st.envBinders.isEmpty then
       let known := bNames ++ onVar.toList.map (·.name)
-      let clBound := cls.flatMap fun cl => (cl.binds.flatMap fun b => match b with
-        | .every vs _ => vs | _ => []) ++ (match cl.clause with
-          | .scoped _ vs _ _ | .every vs _ _ => vs | _ => [])
-      let free := (cls.flatMap (fun cl => clauseFree st (known ++ clBound) cl)).eraseDups
+      let free := (cls.zipIdx.flatMap (fun (cl, i) => clauseFree st (known ++ boundUpTo (i + 1)) cl)).eraseDups
       -- a variable of the result shadows a definition of the same name
       let free := free.filter fun n => envNames.contains n || !isGlob n
       usedBinders st.envBinders (free ++ domEnv ++ builtKept) (hasElement st) (st.openBinders ++ looseIndices st st.envBinders)
@@ -22160,9 +22162,12 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         -- (the sentence's binders may depend on any inherited binder)
         let outer := if hasOwn then inh else (if domEnv.isEmpty then inh else inherited) ++ bs ++ onVar.toList
         let cbs := (← bindersInfos cl.binds outer (clauseUses 16 cl.clause))
-        -- (a letter that the sentence or the result introduces is never another one in the claim, without its condition)
+        -- (a letter that the sentence or the result introduces is never another one in the claim, without its condition. Nor does the claim name
+        -- the letter of the text where a claim before it binds the same letter: `every $x\in A$ satisfies $x>1$ and $x<3$`)
         let inForce := bs ++ stNow.envBinders
-        if let some v := said.find? fun v => inForce.any (·.name == v) && !outer.any (·.name == v) && !ofIneq.contains v then fail E.finding (lostText v)
+        let earlier := boundUpTo (cls.length - (rest.length + 1))
+        if let some v := said.find? fun v => inForce.any (·.name == v) && !ofIneq.contains v &&
+            (!outer.any (·.name == v) || (earlier.contains v && !bs.any (·.name == v))) then fail E.finding (lostText v)
         -- definitions inside the clause (`the mean $G\coloneqq\sqrt{ab}$`) and after it
         -- (`…, where $d\coloneqq …$`), in the scope of its binders
         let k ← inlineClause c (outer ++ cbs) cl.defs k
