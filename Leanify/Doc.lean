@@ -22730,7 +22730,7 @@ def apart (p q : Tm) : Bool :=
   | _, _ => false
 
 /-- The ranges of the first variable of the definition `i`, each with the value there: those of a family that goes on with an earlier one are those of the two (`Elab.addGlob`). -/
-def rangesOf (st : St) : Nat → Nat → Option (List (Tm × Tm))
+def valuesOnRanges (st : St) : Nat → Nat → Option (List (Tm × Tm))
   | 0, _ => none
   | f + 1, i =>
     let goesOn (j : Nat) : Bool := match st.globs[i]?, st.globs[j]? with
@@ -22738,13 +22738,13 @@ def rangesOf (st : St) : Nat → Nat → Option (List (Tm × Tm))
       | _, _ => false
     match st.values[i]? with
     | some (.lam _ d (.cases p (.app (.glob j) (.loc 0)) (.cases q b e))) =>
-      if goesOn j then (rangesOf st f j).map (· ++ [(q, b)]) else some [(d, .cases p (.app (.glob j) (.loc 0)) (.cases q b e))]
+      if goesOn j then (valuesOnRanges st f j).map (· ++ [(q, b)]) else some [(d, .cases p (.app (.glob j) (.loc 0)) (.cases q b e))]
     | some (.lam _ d b) => some [(d, b)]
     | _ => none
 
 /-- Whether the definitions `i` and `j` may give one index, the first variable of each, two values: their formulas differ on two ranges that may have an index in common.
 (`For $w\in[\frac12,1)$ let $\kappa_w=w$. … Let $b\in(0,\frac12)$ and let $\kappa_b=\frac1b$.` give each index one value.) -/
-def twoValues (st : St) (i j : Nat) : Bool := match rangesOf st 16 i, rangesOf st 16 j with
+def twoValues (st : St) (i j : Nat) : Bool := match valuesOnRanges st 16 i, valuesOnRanges st 16 j with
   | some ps, some qs => ps.any fun (p, a) => qs.any fun (q, b) => a != b && !apart p q
   | _, _ => true
 
