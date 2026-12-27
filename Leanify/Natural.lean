@@ -2529,6 +2529,26 @@ def lettersBehind (is : Items) : List Codes :=
         w!"such", w!"that", w!"where", w!"is", w!"are", w!"has", w!"have", [59]])) r
   if b.head?.any (·.isIn [w!"for", w!"every", w!"each", w!"all", w!"any", w!"no"]) then [] else go false b
 
+/-- A statement that says which object it is about, `$x$ is [not] the integer with $2x=4$`: what stands in front of `is`, and the words behind `the`. -/
+def isThe (is : Items) : Option (Items × Items) := do
+  let k ← is.findIdx? (·.isIn [w!"is", w!"are", w!"be"])
+  let r := is.drop (k + 1)
+  let r := if r.head?.any (·.key == w!"not") then r.drop 1 else r
+  if k == 0 || !r.head?.any (·.key == w!"the") then none
+  some (is.take k, r.drop 1)
+
+/-- Whether a condition among the words with which a statement says which object it is about names one of the letters `vs`, and the object does not: `$e$ is
+the element of $G$ with $ex=x$` for `x`. A range of `x` behind it belongs to the condition (`Grammar.everyNPAfter`). -/
+def describes (vs : List Codes) (is : Items) : Bool := match isThe is with
+  | some (s, np) => !(lettersIn s).any vs.contains && (lettersIn (np.dropWhile fun i =>
+      !i.isIn [w!"with", w!"such", w!"satisfying", w!"satisfies", w!"that", w!"which", w!"whose", w!"where"])).any vs.contains
+  | none => false
+
+/-- `for $x\in G$` as `for all $x\in G$`. -/
+def withAll (range : Items) : Items := match range with
+  | f :: x :: r => if f.key == w!"for" && x.isM then say (posOf range) ph!"for all" ++ x :: r else range
+  | _ => range
+
 /-- `A for every NP` as `for every NP, A`. Not if `A` says that something exists (`has a zero`, `there is`,
 a letter of its own): which of the two comes first is then the author's to say. A formula after `for` that
 bounds its letters or says where they lie (`for $x>0$`, `for $1\le i\le n$`, `for $x\in A$`) is `for all $x>0$`.
@@ -2546,6 +2566,9 @@ def binderFirst (c : Ctx) (known : Option (List Codes)) (b : Items) : Option Ite
         | [x, w, y] => if range x && w.key == w!"and" && range y then some (a, say (posOf r) ph!"for all", r) else none
         | _ => none)
       | none => none
+  -- (`$e$ is the element of $G$ with $ex=x$ for $x\in G$`: the range stays where it is)
+  if describes (match r.find? (·.isM) with | some (.mt ts) => headLetters ts | _ => []) a then
+    return ← (if (b[a.length + 1]?).any (·.isM) then some (a ++ withAll (b.drop a.length)) else none)
   -- (`every integer $n$ satisfies $k<n+1$ for every integer $k<n$`: the range is about the object of the statement)
   if (phraseLetters a).any (lettersIn r).contains then none
   -- (`no integer $n$ satisfies $n<k$ for every integer $k$`: there is none with this for all the `k`)
@@ -5449,6 +5472,28 @@ def conditionOutside (known : List Codes) (toks : List PTok) (ownNames : List PT
 def existenceIssue (known : List Codes) (toks : List PTok) : Option Codes := match rangeBehindExistence known toks with
   | some (.issue msg) => some msg
   | _ => none
+
+/-- The finding about a set whose condition names none of its objects, `the set of positive integers $k$ with $n^2>10$`. Not where the condition has a letter that nothing has
+introduced (`matrices $M$ with $m_{ij}\ge0$`) or a word for the objects (`it`), nor where the formula belongs to a noun (`graphs $G$ with $n\ge3$ vertices`). -/
+def idleSet (known : List Codes) (toks : List PTok) : Option Codes :=
+  let is := items (sentenceBody toks)
+  (List.range is.length).findSome? fun i => do
+    let r ← after [ph!"set", ph!"class", ph!"family", ph!"collection"] (is.drop i)
+    let name := r.takeWhile (·.isM)
+    let r ← after [ph!"of"] (r.drop name.length)
+    let ends : List Codes := [[44], [59], w!"and", w!"or"] ++ verbWords
+    let j ← r.findIdx? fun x => x.isIn ([w!"with", w!"such", w!"satisfying", w!"for", w!"that"] ++ ends)
+    let cond ← after [ph!"with", ph!"such that", ph!"satisfying", ph!"for which", ph!"that satisfy"] (r.drop j)
+    let cond := cond.takeWhile fun x => !x.isIn [w!"let", w!"suppose", w!"assume", w!"then"]
+    let new (q : Items) : List Codes := (lettersIn q).filter (!known.contains ·)
+    let k ← (new (r.take j)).head?
+    let formula : Bool := match cond with
+      | .mt ts :: x => isStatement ts && (x.isEmpty || x.head?.any (·.isIn ([w!"for", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"where"] ++ ends)))
+      | _ => false
+    let clause : Bool := (r[j]?).any (·.isIn [w!"such", w!"for"]) && startsClause cond
+    if !(formula || clause) || (lettersIn cond).any (new (name ++ r.take j)).contains || !(outerLetters cond).all known.contains ||
+      has [w!"it", w!"its", w!"they", w!"their", w!"them", w!"these", w!"those", w!"whose", w!"which"] cond then none
+    some (w!"the condition says nothing of the objects $" ++ k ++ w!"$ of this set: write a condition on them (the set of positive integers $k$ with $k>n$), or give it a sentence of its own (Suppose that $n>4$.)")
 
 /-- The finding about a letter that a sentence introduces at its end, `where $k$ is an integer`, below words that bind: `every $x\in A$ satisfies $x=2k$, where $k$ is an integer` means
 another `k` for each `x`, and the letters of a where-clause come first, for the whole sentence. Not where the letter stands in the words that bind (`every real number $x>k$ satisfies …`),

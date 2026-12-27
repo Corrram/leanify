@@ -14576,6 +14576,8 @@ def statedIn : Nat → Clause → List MT
     | .existsNPs nps cs => around (nps.flatMap npOwn) (nps.flatMap npSays ++ cs.flatMap (statedIn f))
     | .everyNP np _ _ | .everyIs np _ _ | .everyMod np _ => around (npOwn np) (clauseUses 4 c)
     | .npVerb _ cs => around (firstLetters cs) (clauseUses 4 c)
+    -- (`$e$ is the element of $G$ with $ex=x$ for all $x\in G$`: the letters of a range among the words are bound there)
+    | .isA s np _ => s :: around (Grammar.rangeLetters np) ((mathsOf np).filterMap Math.parseFormula)
     | c => clauseUses 4 c
 where
   /-- The letter of the subject, before a verb of the article. -/
@@ -18715,7 +18717,8 @@ def notTheOnly (V : Vocab) (ty : Ty) (words : List Chunk) : Option Codes :=
 set of integers less than $n$ for all $n\in A$`. `own`: the letters of a range that belongs to a condition among the words. -/
 def rangeBehind (sc : Scope) (own : List Codes) (said : MT) (np : List Chunk) : M Bool := do
   let st ← get
-  pure (st.rangesBehind.any fun v => !own.contains v && !MT.mentions v 64 said && np.any (Grammar.chunkNames v) && sc.any (·.1 == v))
+  pure (st.rangesBehind.any fun (v, bare) => !own.contains v && !(bare && inForce st v) && !MT.mentions v 64 said &&
+    np.any (Grammar.chunkNames v) && sc.any (·.1 == v))
 
 def unclearRange : Codes :=
   w!"the range at the end (`for all …`, `for some …`) may belong to the words behind `the`, or to the whole statement: put it in front of the whole statement (for every $n\\in A$, $S$ is …), or into a condition with the letter of the object ($m$ is the integer with $m<n$ for all $n\\in A$; $S=\\{m\\in\\mathbb{Z}:m<n\\text{ for all }n\\in A\\}$)"
@@ -18851,10 +18854,7 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
   -- (`$A$ is the boundary of a cell of $K$`: of one of them, and there may be more)
   if Grammar.leavesOpen words then return none
   -- (the conditions, those with a letter of the range behind the last one under it)
-  let vs : List Codes := (List.range range.length).flatMap fun i => match (range[i]? : Option Chunk) with
-    | some (.w q) => if [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some"].contains q then
-        Grammar.trailingVars (if q == w!"for" then range.drop i else .w w!"for" :: range.drop i) else []
-    | _ => []
+  let vs := Grammar.rangeLetters range
   let (ranged, plain) := conds.partition fun m => vs.any fun v => MT.mentions v 64 m
   let under? : Option Clause := match Grammar.rangeAfter (match ranged with | [m] => .fact m | ms => .both (ms.map .fact)) (range ++ [.p 46]) with
     | (cl, [.p 46]) => some cl
@@ -18911,7 +18911,6 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
     fail E.finding w!"the condition after `with` does not name the object that it describes: write it with the letter of the object ($x$ is the integer with $2x=4$)"
   let qx ← facts sc
   let qy ← facts sc'
-
   let same ← Elab.relTm .eq (.loc 0, x.2) (shift 1 0 x.1, x.2)
   return some (.and (Elab.conjAll (px :: qx)) (.all x.2 (.imp (Elab.conjAll (py :: qy)) same)))
 
@@ -28116,7 +28115,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     { st0 with pendingFinding := Natural.negatedRange asWritten }
   -- (`There is no prime $p$ with $n<p\le2n$ for $n\ge1$.`, `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.`)
   let st0 := if made || st0.pendingFinding.isSome then st0 else
-    { st0 with pendingFinding := (Natural.existenceIssue avoidVars (Marks.ownNames avoidVars [] asWritten)).orElse fun _ => Natural.whereBelow avoidVars asWritten }
+    let named := Marks.ownNames avoidVars [] asWritten
+    { st0 with pendingFinding := ((Natural.existenceIssue avoidVars named).orElse fun _ => Natural.whereBelow avoidVars asWritten).orElse fun _ => Natural.idleSet avoidVars named }
   -- (`Then for continuous functions, $f$ is bounded.`)
   let st0 := if made || st0.pendingFinding.isSome || s.ctx.kind == .text || !Natural.restrictingFront asWritten (s.ctx.kind == .proof) then st0 else
     { st0 with pendingFinding := some w!"the words before the comma may say where this claim holds, and they are not read: say it of a letter (Let $f$ be a continuous function., If $f$ is continuous, then …), or leave them out" }
