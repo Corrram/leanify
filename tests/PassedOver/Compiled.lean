@@ -13,4 +13,4 @@ and then `lake build`. -/
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-#leanify_article PassedOver "article.tex" "fnv1a64:0000000000000000"
+#leanify_article PassedOver "article.tex" "fnv1a64:632f363503e47904"
