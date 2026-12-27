@@ -4319,6 +4319,45 @@ def everyStep (c : Ctx) (pre b : Items) : Step := (do
   if vp.head?.any (·.key == w!"satisfies") && (vp[1]?).any (·.isM) then some [front ++ say t.pos ph!"we have" ++ vp.drop 1] else
   some [front ++ say t.pos ph!"," ++ [fm t.pos [⟨k, t.pos, true⟩]] ++ vp] : Option (List Items)).toList
 
+/-- `Every real number is positive, negative or zero`, `every integer that is not odd is even or zero`, `all elements of $S$ are even, prime or negative`: `for every real number $x$,
+$x$ is positive, negative or zero`. For a list of words behind the verb, and only where the sentence ends with it: a condition may be about each object or about all of them. -/
+def everyListStep (c : Ctx) (pre b : Items) : Step := (do
+  let .wd q t :: r := b | none
+  let many := q == w!"all"
+  if !many && ![w!"every", w!"each", w!"any"].contains q then none
+  let verb := if many then w!"are" else w!"is"
+  let v := r.length - 1 - (← r.reverse.findIdx? (·.key == verb))
+  let np := r.take v
+  let list := r.drop (v + 1)
+  let others : List Codes := [[59], w!"that", w!"which", w!"such", w!"where", w!"whose", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"then", w!"for", w!"but",
+    w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"moreover", w!"also", w!"because", w!"since", w!"with", w!"every", w!"each", w!"any", w!"all", w!"some", w!"no",
+    w!"there", w!"a", w!"an", w!"the", w!"we", w!"it", w!"they", w!"only", w!"both"]
+  if !has [w!"or", w!"and", w!"nor"] list || list.any (·.isM) || has (others ++ verbWords) list then none
+  -- (`positive or negative or zero`: `positive, negative or zero`)
+  let alts := (list.filter (·.key == w!"or")).length
+  let rec commas : Nat → Items → Items
+    | n + 2, a :: o :: r => if o.key == w!"or" then (if a.key == [44] then [a] else a :: say o.pos ph!",") ++ commas (n + 1) r else a :: commas (n + 2) (o :: r)
+    | _, is => is
+  let list := if has [w!"and"] list then list else commas alts list
+  -- (the noun, and what stands behind it: `of $S$`, `that is not odd`)
+  let i := (np.findIdx? (·.isIn [w!"of", w!"in", w!"on", w!"with", w!"from", w!"to", w!"between", w!"at", w!"over", w!"that", w!"which"])).getD np.length
+  let noun := np.take i
+  let behind := np.drop i
+  if noun.isEmpty || noun.any (·.isM) || has [[44], [59], w!"and", w!"or", w!"such", w!"where", w!"whose", w!"if", w!"two", w!"other", w!"one", w!"these", w!"those"] np ||
+    has [w!"but", w!"except", w!"many", w!"few", w!"almost", w!"nearly", w!"not", w!"three", w!"the"] noun then none
+  let clause := behind.head?.any (·.isIn [w!"that", w!"which"])
+  if (behind.filter (·.isIn verbWords)).length != (if clause then 1 else 0) || (clause && !(behind[1]?).any (·.isIn verbWords)) then none
+  let noun ← if many then do
+      let .wd n t ← noun.getLast? | none
+      let one ← Grammar.DefForm.singular n
+      some (noun.dropLast ++ [.wd one { t with tok := .word one }])
+    else some noun
+  let behind := if many then behind.map fun i => if i.key == w!"are" then .wd w!"is" (W i.pos w!"is") else i else behind
+  if behind.any fun i => i.isIn pluralVerbs then none
+  let [x] := fresh { c with avoid := c.avoid ++ lettersIn pre } b 1 | none
+  let p := t.pos
+  some [pre ++ say p ph!"for every" ++ noun ++ [fm p [x]] ++ behind ++ say p ph!"," ++ [fm p [x]] ++ say p ph!"is" ++ list] : Option (List Items)).toList
+
 /-- `All $x\in S$ with $x>1$ satisfy $x^2>1$`, `all elements $x$ of $S$ satisfy $x>0$`: `for all $x\in S$ with $x>1$ we have $x^2>1$`. -/
 def allStep (c : Ctx) (pre b : Items) : Step := (do
   let .wd q t :: r := b | none
@@ -6904,6 +6943,21 @@ def subjectBefore (before : Items) : List Codes × List (List PTok) :=
     | _ => []
   (names, (signed.filter fun (fs, _) => names.isEmpty || fs.any names.contains).map (·.2) ++ nounOn)
 
+/-- Behind how many of the words of a predicate, joined with `joins`, its last list begins: a comma before `and`, `or` or `but` ends what stands before it, `A and B, and C`,
+`A, and B and C`, if it is not the last comma of a list, `A, B, and C`. `false`: the words do not say where it begins, `A, B, and C and D`. -/
+def lastList (joins : List Items) : Nat × Bool :=
+  let ends (j : Items) : Bool := j.length == 2 && j.head?.any (·.key == [44]) && !j.any (·.key == w!"nor")
+  match (List.range joins.length).reverse.find? fun i => (joins[i]?).any ends with
+  | none => (0, true)
+  | some i =>
+    -- (the commas alone in front of it)
+    let commas := ((joins.take i).reverse.takeWhile fun j => j.length == 1 && j.all (·.key == [44])).length
+    if commas == 0 || (joins[i]?).any (·.any (·.key == w!"but")) then (i + 1, true)
+    else if i + 1 < joins.length then (0, false)
+    else if i == commas then (0, true)
+    else if (joins[i - commas - 1]?).any ends then (i - commas, true)
+    else (0, !(joins.take i).any ends)
+
 /-- The first range of a sentence that stands behind several words, `is A and B on $S$`, or behind the first of two (`later`), `is A on $S$ but not B`. -/
 def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
   let body := sentenceBody toks
@@ -6928,11 +6982,11 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
       if join.isEmpty || join.length > 2 then none
       let (ms, last, rest) ← members f (r'.drop join.length)
       some ((m, join) :: ms, last, rest)
-  let at' (v : Nat) : Option SharedRange := do
+  -- (`start`: where the words begin, right behind the verb or behind another range, `is A on $S$, and B and C on $T$`)
+  let at' (v start : Nat) : Option SharedRange := do
     let verb ← is[v]?
-    if v == 0 || !verb.isIn [w!"is", w!"are", w!"be", w!"remains", w!"remain"] then none
-    let r := is.drop (v + 1)
-    let lead : Codes := match r with | i :: _ => if i.isIn [w!"both", w!"either", w!"neither"] then i.key else [] | [] => []
+    let r := is.drop start
+    let lead : Codes := match r with | i :: _ => if start == v + 1 && i.isIn [w!"both", w!"either", w!"neither"] then i.key else [] | [] => []
     let r := if lead.isEmpty then r else r.drop 1
     let (ms, last, rest) ← members 6 r
     let point := rest.head?.any (·.key == w!"at")
@@ -6946,7 +7000,7 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
     let (names, domains) := subjectBefore before
     if later then do
       -- (`is continuous on $[0,1]$ but not uniformly continuous`)
-      if point || !ms.isEmpty then none
+      if point || !ms.isEmpty || start != v + 1 then none
       let r ← after [ph!"but not", ph!", but not"] after'
       let m := r.takeWhile word
       if !(localWords.contains (plainWords last) && localWords.contains (plainWords m)) || (r.drop m.length).head?.any (·.isIn [w!"on", w!"at", w!"in", w!"near", w!"for", w!"of"]) then none
@@ -6954,8 +7008,13 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
              msg := w!"the words behind `but not` have no range, and may be meant on the set before them or everywhere: write the set once more (`continuous on $[0,1]$ but not uniformly continuous on $[0,1]$`)" }
     else
     let (_, join) ← ms.getLast?
-    -- (`is convex, nondecreasing on $[0,\infty)$ and Lipschitz on $[0,1]$`: a list, each with its own; `is continuous, and positive on $S$`)
-    if join.length == 1 && join.all (·.key == [44]) || (ms.length == 1 && join.head?.any (·.key == [44]) && lead.isEmpty) then none
+    -- (`is convex, nondecreasing on $[0,\infty)$ and Lipschitz on $[0,1]$`: a list, each with its own)
+    if join.length == 1 && join.all (·.key == [44]) then none
+    -- (`is continuous, and positive on $S$`, `is continuous, and positive and increasing on $S$`: the comma ends what stands before it)
+    let (n, whole) := if ms.length == 1 && !lead.isEmpty then (0, true) else lastList (ms.map (·.2))
+    let apart := ms.take n
+    let ms := ms.drop n
+    if ms.isEmpty then none
     let lw := plainWords last
     if (point && (denied last || !(pointWords ++ valueWords).contains lw)) || (!point && !localWords.contains lw) then none
     -- (`Let $f$ be continuous and differentiable on $(0,1)$.`: one phrase about a new letter)
@@ -6978,16 +7037,24 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
       | _ => false
     let withRange (m : Items) : Items := if kind m == 0 then m else m ++ range
     let out : Option Items :=
-      if kinds.contains 2 || more || phrase.any (·.isIn quantifiers) then none
+      if kinds.contains 2 || !whole || more || phrase.any (·.isIn quantifiers) then none
       else if either then match before.getLast? with
-        | some (.mt t) => if verb.key != w!"is" || isStatement t || !subjectStarts true before.dropLast then none else
+        | some (.mt t) => if verb.key != w!"is" || isStatement t || start != v + 1 || !subjectStarts true before.dropLast then none else
           let one (m : Items) : Items := [.mt t, verb] ++ withRange m
-          some (before.dropLast ++ ms.flatMap (fun (m, j) => one m ++ j) ++ one last ++ after')
+          some (before.dropLast ++ apart.flatMap (fun (m, j) => .mt t :: verb :: m ++ j) ++ ms.flatMap (fun (m, j) => one m ++ j) ++ one last ++ after')
         | _ => none
-      else some (before ++ [verb] ++ (if lead == w!"neither" then say verb.pos [lead] else []) ++ ms.flatMap (fun (m, j) => withRange m ++ j) ++ last ++ range ++ after')
+      else some (is.take start ++ (if lead == w!"neither" then say verb.pos [lead] else []) ++ apart.flatMap (fun (m, j) => m ++ j) ++
+        ms.flatMap (fun (m, j) => withRange m ++ j) ++ last ++ range ++ after')
     some { names, domains, range := bodyOf d, out := out.map fun o => flat o ++ ending,
            msg := w!"the range at the end may belong to every word before it or to the last one alone: say it with each of them (`continuous on $S$ and positive on $S$`), or give each word a sentence of its own" }
-  (List.range is.length).findSome? at'
+  let verbs := (List.range is.length).filter fun v => v > 0 && (is[v]?).any (·.isIn [w!"is", w!"are", w!"be", w!"remains", w!"remain"])
+  verbs.findSome? fun v =>
+    -- (the words behind a range of the same verb)
+    let stop := (((is.drop (v + 1)).findIdx? (·.isIn (verbWords ++ [w!"if", w!"iff", w!"then", w!"that", w!"which", w!"we", w!"it", [59]]))).map (· + v + 1)).getD is.length
+    let more := (List.range stop).filter fun s => s > v + 3 && (is[s]?).any word && (is[s - 1]?).any (·.isIn [[44], w!"and", w!"but"]) &&
+      (let p := if (is[s - 2]?).any (·.key == [44]) then s - 3 else s - 2
+       (is[p]?).any (·.isM) && (((is.take p).drop (v + 1)).reverse.dropWhile (·.isIn places)).head?.any (·.isIn [w!"on", w!"at"]))
+    ((v + 1) :: more).findSome? (at' v)
 
 /-- The set behind the second of two statements about one function, `$f$ is increasing or $f$ is decreasing on $[0,1]$`, where the first one has none: it may be meant for both of them.
 Not where a comma parts the two, nor where the words of the first say something of the function as a whole (`$f$ is even and $f$ is increasing on $[0,\infty)$`). -/
@@ -9399,7 +9466,7 @@ where
     if !clean.isEmpty then clean else
     previousStep c is ++ becauseStep pre b ++ fromStep pre b ++ whichStep pre b ++ reasonStep c pre b ++ equivalentTo c pre b ++ shapeStep is ++ enumStep pre b ++ dividesStep is ++ bothZeroStep is ++ attainsStep pre b ++ onlyStep c pre b ++ sequenceLimit c pre b ++ valueStep pre b ++ identicallyStep c pre b ++ solutionsStep c pre b ++ equalitySentence c b ++ equalityStep pre b ++ soIsStep pre b ++ soDoesStep pre b ++ noneStep pre b ++ weHave pre b ++ holdsStep pre b ++
     consequenceStep c pre b ++ quantifiedClauseStep c pre b ++ equivalentStep pre b ++ bothStep pre b ++ appositionStep pre b ++ writtenStep c pre b ++ whereStep c pre b ++
-    innerQuantifier c pre b ++ noStep c pre b ++ someStep c pre b ++ thatStep c pre b ++ everyStep c pre b ++ allStep c pre b ++ conditionStep c pre b ++ leadingCondition is ++ binderComma is ++ pronounStep is ++ iffBinder c pre b ++ iffStep c pre b ++ trailingBinder c pre b ++ conditionBinder c pre b ++
+    innerQuantifier c pre b ++ noStep c pre b ++ someStep c pre b ++ thatStep c pre b ++ everyStep c pre b ++ everyListStep c pre b ++ allStep c pre b ++ conditionStep c pre b ++ leadingCondition is ++ binderComma is ++ pronounStep is ++ iffBinder c pre b ++ iffStep c pre b ++ trailingBinder c pre b ++ conditionBinder c pre b ++
     introductionStep c is ++ operationStep c is ++ genericStep c is ++ frontToLet c is ++ thenFor is ++ eachTermStep pre b ++ eachStep pre b
 
 /-! ### The search -/

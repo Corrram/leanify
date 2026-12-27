@@ -6789,6 +6789,90 @@ Every real number $x$ that is not positive satisfies $x<0$ or $x=0$.
 Every integer $n$ that is divisible by $4$ satisfies $n=0$ or $|n|\ge4$.
 = Let $n$ be an integer that is divisible by $4$. Then $n=0$ or $|n|\ge4$.
 
+# A list beside another word: `A, B and C, or D`
+
+Let $x$ be a real number. If $x>0$, $x<1$ and $x\ne\frac12$, or $x=-2$, then $x<1$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ and $y$ be real numbers. If $x=5$, $x=6$ or $x=7$, and $y>0$, then $xy>0$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ and $y$ be real numbers. Suppose that $x=5$, $x=6$ or $x=7$, and $y>0$. Then $xy>0$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ be a real number. Suppose that \[x>0,\quad x<1\quad\text{and}\quad x\ne\tfrac12,\quad\text{or}\quad x=-2.\] Then $x<1$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ be a real number with $0<x<\frac12$. Then either $x>0$, $x<1$ and $x\ne\frac12$, or $x=-2$.
+! a list beside another word can be grouped in more than one way
+
+Let $A$ be a set of integers. If $A$ is finite, $0\in A$ and $1\in A$, or $A$ is empty, then $A$ is finite.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ be a real number. If $x=-2$, or $x>0$, $x<1$ and $x\ne\frac12$, then $x<1$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ be a real number. We have $x^2>0$ if $x=1$, $x=2$ or $x=3$, and $x>0$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ and $y$ be real numbers. Suppose that $x=5$, $x=6$ or $x=7$, $y>0$. Then $xy>0$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ and $y$ be real numbers. Suppose that $x=5$, $x=6$ or $x=7$, and that $y>0$. Then $xy>0$.
+= Let $x$ and $y$ be real numbers. If $x=5$ or $x=6$ or $x=7$, and $y>0$, then $xy>0$.
+
+Let $x$ and $y$ be real numbers. If either $x=5$, $x=6$ or $x=7$, and $y>0$, then $xy>0$.
+= Let $x$ and $y$ be real numbers. If $x=5$ or $x=6$ or $x=7$, and $y>0$, then $xy>0$.
+
+Let $x$ be a real number. If $x>0$ and $x<1$ and $x\ne\frac12$, or $x=-2$, then $x<1$.
+~ Let $x$ be a real number. If $x>0$, or $x<1$ and $x\ne\frac12$, or $x=-2$, then $x<1$.
+
+Let $x$ be a real number. Suppose that \[x>0,\quad x<1\quad\text{and}\quad x\ne\tfrac12,\] or $x=-2$. Then $x<1$.
+= Let $x$ be a real number. If $x>0$ and $x<1$ and $x\ne\frac12$, or $x=-2$, then $x<1$.
+
+Let $x$ be a real number with $x<0$. Then $x<1$ or $x>2$, $x=1$, or $x=2$.
+= Let $x$ be a real number with $x<0$. Then $x<1$ or $x>2$ or $x=1$ or $x=2$.
+
+Let $x$ be a real number. Suppose that $x<1$, or $x>2$, $x=1$ or $x=2$. Then $x^2\ge0$.
+= Let $x$ be a real number. Suppose that $x<1$ or $x>2$ or $x=1$ or $x=2$. Then $x^2\ge0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$ or $x<0$, $y>0$ or $y<0$. Then $x^2+y^2>0$.
+! says neither that both hold nor that one of them does
+
+# A list of words with `or`, said of every object of a noun without a letter
+
+Every real number is positive, negative or zero.
+= Let $x$ be a real number. Then $x$ is positive, negative or zero.
+
+Every real number is positive, negative, or zero.
+= Let $x$ be a real number. Then $x$ is positive, negative or zero.
+
+All real numbers are positive, negative or zero.
+= Let $x$ be a real number. Then $x$ is positive, negative or zero.
+
+Every real number is positive or negative or zero.
+= Let $x$ be a real number. Then $x$ is positive, negative or zero.
+
+Every topological space is compact, connected or Hausdorff.
+= Let $X$ be a topological space. Then $X$ is compact, connected or Hausdorff.
+
+Every compact, connected topological space is Hausdorff, compact or connected.
+= Let $X$ be a compact connected topological space. Then $X$ is Hausdorff, compact or connected.
+
+Every topological space is compact, connected and Hausdorff.
+= Let $X$ be a topological space. Then $X$ is compact and connected and Hausdorff.
+
+Every real number that is not positive is negative or zero.
+= Let $x$ be a real number that is not positive. Then $x$ is negative or zero.
+
+# A condition added to the one of the notion before it
+
+\begin{definition} A real number $x$ is called \emph{low} if $x<1$. A real number $x$ is called \emph{fine} if, in addition, $x>0$. \end{definition}
+= \begin{definition} A real number $x$ is called \emph{low} if $x<1$. A real number $x$ is called \emph{fine} if $x$ is low and $x>0$. \end{definition}
+
+\begin{definition} A real number $x$ is called \emph{low} if $x<1$. We say that $x$ is \emph{fine} if moreover $x>0$. \end{definition}
+= \begin{definition} A real number $x$ is called \emph{low} if $x<1$. A real number $x$ is called \emph{fine} if $x$ is low and $x>0$. \end{definition}
+
 # A range in front, and a second range about the same letter behind a comma
 
 For $x>0$ we have $x+1>1$, and $x^2<1$ for $x<1$.
