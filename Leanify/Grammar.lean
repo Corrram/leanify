@@ -4555,10 +4555,11 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
         | some (v :: vs) =>
           let nat := (v :: vs).all fun w => mtIndexedBy w 16 f
           -- (`for every $n$` of no index of a sequence: nothing says what `n` is, `aloneIssue`)
-          -- (and the terms with the letter say where it lies, `valueDom`)
+          -- (and the terms with the letter say where it lies, `valueDom`, also those of a condition: `for every $x$ with $f(x)=0$`)
           let dflt : MT := if nat then .id w!"\\mathbb{N}" else if (v :: vs).any Math.isIndexLetter then Math.alone Math.unstatedReals
             else Math.alone (.id w!"\\mathbb{R}")
-          some (v :: vs, Math.valueDom dflt (v :: vs) f)
+          let says : List MT := f :: ((r : List Chunk).take 16).filterMap fun (c : Chunk) => match c with | .m ts => Math.parseFormula ts | _ => none
+          some (v :: vs, Math.valueDom dflt (v :: vs) (.conj says))
         | _ => none
       -- `$φ$ for some integer $k$`, `… for some $x\in A$`, `… for some integers $p$ and $q$ with
       -- $q\ne0$`, `… for some $x$`: there is such an object, with `φ`
