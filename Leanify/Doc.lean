@@ -24556,24 +24556,24 @@ def conditionsOfBind (c : SentCtx) (st : St) : Nat → Bind → List Clause
     | b => if takesPlace c st b then [] else ((boundCond st b).map Clause.fact).toList
 
 /-- The same for the binders `bs`, each of them; `none` if one of them introduces a letter, or says something else that is not known as a condition. -/
-def conditionsOfBinds (st : St) : Nat → List Bind → Option (List Clause)
+def conditionsOfBinds (c : SentCtx) (st : St) : Nat → List Bind → Option (List Clause)
   | 0, _ => none
   | _ + 1, [] => some []
   | f + 1, b :: bs => do
     let own ← match b with
-      | .many bs => conditionsOfBinds st f bs
-      | .hyp b => conditionsOfBinds st f [b]
-      | b => match conditionsOfBind st 8 b with
+      | .many bs => conditionsOfBinds c st f bs
+      | .hyp b => conditionsOfBinds c st f [b]
+      | b => if takesPlace c st b then none else match conditionsOfBind c st 8 b with
         | [] => (ofKnown st (st.envBinders.map (·.name)) b).map ([·])
         | ks => some ks
-    pure (own ++ (← conditionsOfBinds st f bs))
+    pure (own ++ (← conditionsOfBinds c st f bs))
 
 /-- The conditions of a sentence on the letters in force, `If $y>1$, then …`; `none` if one of them is not known, or introduces a letter. -/
-def conditionsOfSentence (st : St) (binds : List Bind) (cls : List CClause) : Option (List Clause) := do
-  let around ← conditionsOfBinds st 32 binds
+def conditionsOfSentence (c : SentCtx) (st : St) (binds : List Bind) (cls : List CClause) : Option (List Clause) := do
+  let around ← conditionsOfBinds c st 32 binds
   let own ← cls.mapM fun cl => do
     let (bs, ks) := openingOf 8 cl.clause
-    pure ((← conditionsOfBinds st 32 (cl.binds ++ bs)) ++ ks ++ match cl.clause with
+    pure ((← conditionsOfBinds c st 32 (cl.binds ++ bs)) ++ ks ++ match cl.clause with
       | .fact (.limp φ _) | .holds (.limp φ _) | .scoped (.limp φ _) [] none none => [.fact φ]
       | _ => [])
   pure (around ++ own.flatten)
@@ -24581,7 +24581,7 @@ def conditionsOfSentence (st : St) (binds : List Bind) (cls : List CClause) : Op
 /-- What a sentence says about the letters in force, with its own conditions and ranges; `none` if this is not understood. -/
 def wholeStatement (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (Option Tm) := do
   let st ← get
-  let around (bs : List Bind) (k : Clause) : Clause := bs.foldr (fun b k => match conditionsOfBinds st 32 [b] with
+  let around (bs : List Bind) (k : Clause) : Clause := bs.foldr (fun b k => match conditionsOfBinds c st 32 [b] with
     | some ks => ks.foldr Clause.ifClause k
     | none => .under b k) k
   let ts ← cls.mapM fun cl => statedTerms c [around (binds ++ cl.binds) cl.clause]
@@ -25096,7 +25096,7 @@ def contradictionIn (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : Lis
     modify fun st => { st with
       claims := st.claims.map fun cl => if inEnv cl && c.idx ≤ cl.sent then { cl with refuted := true } else cl
       refutedAt := some (c.ctx.env, c.idx) }
-    refuteCase c (conditionsOfSentence st binds cls)
+    refuteCase c (conditionsOfSentence c st binds cls)
     return (made (← get), ids)
   if cls.isEmpty && !st.place.all && st.said.any fun s => s.env == c.ctx.env && s.sent + 1 == c.idx then
     fail E.finding w!"the sentence before this one has a condition, and the words do not say whether the contradiction is reached under it: write it at the end of that sentence (If …, then …, a contradiction.)"
