@@ -4017,6 +4017,42 @@ Let $x$ and $y$ be real numbers. Suppose that $x=0$. Then $xy=0$. Suppose that $
 = \begin{theorem} Let $x$ be a real number with $x^2\le1$. Then $x\le1$. \end{theorem}
 \begin{proof} Suppose that $x>1$. If $x>2$, then $x^2>4$, a contradiction. We have $x\le2$. \end{proof}
 
+# Two assumptions without a statement between them
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. On the other hand, suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Now suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Next, assume that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. First, suppose that $x>0$. Second, suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Suppose that $x<5$. Finally, suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. On the other hand, let $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose that $x>0$. Let $z=2x$. Now suppose, for contradiction, that $y>0$. Then $y^2>0$. \end{proof}
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Then $x^3>0$. On the other hand, suppose that $y>0$. Then $y^3>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$, then $x^3>0$. If $y>0$, then $y^3>0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Now suppose that $x\le0$. Then $x\le1$.
+= Let $x$ and $y$ be real numbers. Suppose that $x\le0$. Then $x\le1$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Suppose instead that $y>0$. Then $y^3>0$.
+= Let $x$ and $y$ be real numbers. Suppose that $y>0$. Then $y^3>0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Now suppose further that $y>0$. Then $x+y>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $x+y>0$.
+
 # Statements before `, so` in a proof
 
 \begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}

@@ -847,6 +847,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   lead : Lead := .other
   /-- The results and proofs with a sentence that is not read. -/
   unreadIn : List Nat := []
+  /-- The sentences of proofs that say in words how the proof goes on (`Letting $\varepsilon\to0$ gives the claim.`), and announce no cases. -/
+  organized : List Nat := []
   /-- The index letters that a set of the sentence uses as real numbers (`Elab.realLetters`). -/
   realLetters : List Codes := []
   /-- The letters that the claims of the earlier sentences of the result introduced (`For every integer $n>2$, …`): a later phrase in the plural

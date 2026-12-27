@@ -26327,6 +26327,19 @@ def otherCase (c : SentCtx) (hyps : List Clause) : M Bool := do
   if (fr.first || !fr.before.isEmpty) && new.all old.contains && old.all new.contains then return true
   fail E.final w!"the words do not say whether this condition begins another case or is added to the assumption before it: write `Suppose now that …` for another case, and `Suppose further that …` for a condition that is added"
 
+/-- `Suppose that $x>0$. On the other hand, suppose that $y>0$. Then $x+y>0$.`: an assumption that may begin another case (`Suppose now that …`), where no
+statement stands under the one before it. If it took the place of that one, the first of the two would say nothing: the words may as well add the second to it,
+and this is a finding. After `instead`, `conversely` and `otherwise` the first one ends in any case. -/
+def nothingSaid (c : SentCtx) : M Unit := do
+  let st ← get
+  let around := st.frames.takeWhile fun fr => fr.item == c.ctx.items.headD 0 && !fr.kind.isHeading && fr.kind != .contra
+  let some fr := around.find? (fun fr => fr.kind == .plain || fr.kind == .unread) | return
+  let between (i : Nat) : Bool := fr.sent ≤ i && i < c.idx
+  if fr.kind != .plain || fr.closed || fr.sent == c.idx || st.unreadIn.contains c.ctx.env || st.organized.any between || st.claims.any (fun cl => between cl.sent) ||
+    st.sentWords.any [w!"instead", w!"conversely", w!"otherwise", w!"case"].contains then return
+  fail E.final (w!"no statement stands between this assumption and the one before it, and the words do not say whether the first one still holds: write " ++
+    w!"`Suppose further that …` if it does, and `Suppose instead that …` for another case")
+
 /-- `Assume that …`, `Suppose …`: hypotheses of the following sentences of the result or
 proof, or of the list item the sentence is in. They last until the proof or the item
 ends, until a contradiction refutes them, or until another case takes their place:
@@ -26335,7 +26348,8 @@ ends, until a contradiction refutes them, or until another case takes their plac
   $x>0$.`), and ends on its own;
 * `Assume further that …` belongs to the assumption before it: the two end together;
 * `Assume now that …` (`next`, `instead`, `conversely`) begins another case: it takes the
-  place of the latest assumption of the proof (of the item).
+  place of the latest assumption of the proof (of the item), under which a statement has to
+  stand (`nothingSaid`).
 
 What is introduced under an assumption, letters and their conditions, ends with it (`Frame`).
 
@@ -26363,6 +26377,7 @@ where stated (hyps : List Clause) : M (List Nat × List Nat) := do
   let caseLike ← match ← (if contra then pure none else excludedFrame c hyps) with
     -- (`Let $n=1$. Then …. Suppose that the claim holds for $n$.`)
     | none => do
+      if caseLike && !additive then nothingSaid c
       if caseLike || additive || contra || asBinder.isSome then pure caseLike else
       match ← valueFrame c hyps with
       | none => pure caseLike
@@ -27392,7 +27407,10 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     wholeCondition c binds cls
     contradictionIn c topic binds cls []
   -- (it organizes a proof; elsewhere it is prose)
-  | .organizes => if c.ctx.kind == .proof then pure ([], []) else fail E.prose
+  | .organizes => do
+    if c.ctx.kind != .proof then fail E.prose
+    modify fun st => if st.sentWords.any [w!"case", w!"cases"].contains then st else { st with organized := c.idx :: st.organized }
+    pure ([], [])
   | .usesFrom l φ => do
     if c.ctx.kind != .proof then fail E.prose
     let some e := (← get).proofEnvs.lookup l | fail E.prose
