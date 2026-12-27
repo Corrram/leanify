@@ -24013,7 +24013,7 @@ def checkReach (c : SentCtx) (vars : List BindInfo) (skip : List Codes) (uses : 
   -- (what earlier sentences say of the other variables: `Let $x>0$. Let $y>f(x)$. Then $y>0$.`)
   let uses := uses ++ (vars.filterMap fun b => opened b.name).flatMap fun o => (rangeOfBind o.bind).2 ++ o.more
   for o in loose do
-    for t in ← Elab.valueRanges sc o.name uses do
+    for t in ← Elab.valueRanges sc o.name (uses.flatMap (MT.valueTerms o.name 64)) do
       if t.beside.isSome || (Elab.offsetOf o.name t.at_).isNone then continue
       let found : Option (Tm × List Tm) ← tryCatch (do
           let e := (← term F sc none t.at_).1
