@@ -13503,6 +13503,14 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
     let pos : Nat := (toks[k]?.map fun (t : PTok) => t.pos).getD 0
     let w (c : Codes) : PTok := ⟨.word c, pos, false⟩
     let first ← mid.head?
+    -- (`For $t>0$, let $A_t$ be the set of all real numbers $x$ with $x^2<t$.`: a family, one set for each `t`, and not one set for one number)
+    let family : Bool := match chunks (toks.length + 1) toks [] with
+      | some (.w _ :: .m r :: .p 44 :: .w l :: .m x :: .w be :: .w art :: _) =>
+        l == w!"let" && [w!"be", w!"denote"].contains be && art == w!"the" && (match familyVar x with
+          | some (_, n, _) => r.contains (.id n)
+          | none => false)
+      | _ => false
+    if w0 == w!"for" && family then none
     let binder : List PTok ← if first.tok == Tok.mopen then some ([w w!"let"] ++ mid ++ [⟨.punct 46, pos, false⟩]) else do
       let a ← textWord first
       if ![w!"a", w!"an", w!"any"].contains a then none

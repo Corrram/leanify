@@ -5392,10 +5392,10 @@ def rangeBehindExistence (known : List Codes) (toks : List PTok) : Option Behind
   (List.range is.length).findSome? fun k => (existenceAt known is k).bind (behindExistence known)
 
 /-- `There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a` that was introduced before: `… if $a<0$`, the condition stands outside of the existence. -/
-def conditionOutside (known : List Codes) (toks : List PTok) : List PTok :=
+def conditionOutside (known : List Codes) (toks : List PTok) (ownNames : List PTok → List PTok := id) : List PTok :=
   let rec go : Nat → List PTok → List PTok
     | 0, ts => ts
-    | f + 1, ts => match rangeBehindExistence known ts with
+    | f + 1, ts => match rangeBehindExistence known (ownNames ts) with
       | some (.outside p) => go f (ts.map fun t => if t.pos == p && !t.math && t.tok == .word w!"for" then { t with tok := .word w!"if" } else t)
       | _ => ts
   go 4 toks
@@ -5407,7 +5407,8 @@ def existenceIssue (known : List Codes) (toks : List PTok) : Option Codes := mat
 
 /-- The finding about a letter that a sentence introduces at its end, `where $k$ is an integer`, below words that bind: `every $x\in A$ satisfies $x=2k$, where $k$ is an integer` means
 another `k` for each `x`, and the letters of a where-clause come first, for the whole sentence. Not where the letter stands in the words that bind (`every real number $x>k$ satisfies …`),
-nor behind `can be written as` and `of the form`, which say that there is such a `k`. -/
+nor behind `can be written as` and `of the form`, which say that there is such a `k`. A constant of an assumption comes first (`Let $f$ be a function with $|f(x)|\le C$ for all $x$, where
+$C$ is a constant.`). -/
 def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   let names (ts : List PTok) : List Codes := match headLetters ts with
     | [] => letters (formulaOf 0 ((bodyOf ts).takeWhile (!isRelTok ·.tok)))
@@ -5421,6 +5422,8 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
       | .mt t :: .ot c :: r => if c.tok == .punct 44 && (introOf t).any (·.2.1 == 1) then some (names t, r.reverse) else none
       | _ => none
   if ks.isEmpty || ks.any known.contains then none
+  let constant : Bool := (Grammar.whereBinder toks).any fun (letP, _) => letP.any fun t => (Grammar.textWord t).any [w!"constant", w!"constants"].contains
+  if constant && main.head?.any (·.isIn [w!"let", w!"suppose", w!"assume"]) then none
   if has [w!"form", w!"written", w!"write", w!"expressed", w!"represented", w!"decomposed", w!"factored", w!"described", w!"called", w!"denote", w!"denotes", w!"denoted"] main then none
   let names' (x : Item) : Bool := match x with | .mt ts => (letters ts).any ks.contains | _ => false
   let p ← main.findIdx? names'
@@ -7414,8 +7417,44 @@ def whereObject (c : Ctx) (is : Items) : Step := (do
   let p := posOf r
   some [say p ph!"let" ++ [.mt x] ++ say p ph!"be" ++ .wd t the :: np, a] : Option (List Items)).toList
 
+/-- `Let $C>0$ be a constant.`, `Fix an absolute constant $C>0$.`, `Let $c$ and $C$ be positive constants.`: constants are real numbers, where the text has no elements of
+another type. So is `a parameter $\lambda>0$`, with a range. Not a letter of functions or of integers (`Let $f$ be a constant.`, `Let $n$ be a constant.`), nor `a constant function`. -/
+def constantStep (c : Ctx) (is : Items) : Step :=
+  if c.types then [] else
+  let signs : List Codes := [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"rational", w!"irrational"]
+  let idle : List Codes := [w!"absolute", w!"universal", w!"numerical", w!"fixed", w!"real", w!"finite", w!"arbitrary"]
+  let named (ts : List PTok) : List Codes := match headLetters ts with
+    | [] => letters (formulaOf 0 ((bodyOf ts).takeWhile (!isRelTok ·.tok)))
+    | ls => ls
+  let one (k : Nat) : Option Items := do
+    let i ← is[k]?
+    let many := i.isIn [w!"constants", w!"parameters"]
+    if !many && !i.isIn [w!"constant", w!"parameter"] then none
+    let words := ((is.take k).reverse.takeWhile (·.isIn (signs ++ idle))).reverse
+    let front := is.take (k - words.length)
+    let rest := is.drop (k + 1)
+    let opens : List Codes := if many then [w!"be", w!"are", w!"all", w!"some", w!"no", w!"two", w!"three", w!"exist", w!"for"]
+      else [w!"a", w!"an", w!"every", w!"each", w!"any", w!"some", w!"no", w!"one"]
+    if !front.getLast?.any (·.isIn opens) then none
+    if !(rest.isEmpty || rest.head?.any fun x => x.isM || x.isIn [[44], [59], w!"and", w!"or", w!"with", w!"such", w!"that", w!"which", w!"satisfying", w!"so", w!"then",
+        w!"depending", w!"independent", w!"for", w!"if", w!"we"]) then none
+    -- (the letters that the words are about, behind the noun or before the verb)
+    let subject : List (List PTok) := match rest with
+      | .mt ts :: _ => [ts]
+      | _ => (((if many then front else front.dropLast).reverse.dropWhile (·.isIn [w!"be", w!"is", w!"are"])).takeWhile fun x =>
+          x.isM || x.isIn [[44], w!"and", w!"both"]).filterMap fun x => match x with | .mt ts => some ts | _ => none
+    let ls := subject.flatMap named
+    if ls.isEmpty || ls.any fun v => Flex.functionLetter v || Math.isIndexLetter v then none
+    if i.isIn [w!"parameter", w!"parameters"] && !subject.all isStatement then none
+    let kept := words.filter (·.isIn signs)
+    let front := if front.getLast?.any (·.isIn [w!"an"]) && !kept.head?.any (·.isIn [w!"irrational"]) then front.dropLast ++ say i.pos [w!"a"] else front
+    some (front ++ kept ++ say i.pos (if many then ph!"real numbers" else ph!"real number") ++ rest)
+  match (List.range is.length).findSome? one with
+  | some r => [[r]]
+  | none => []
+
 /-- The steps for a phrase that may stand in every sentence. -/
-def phraseSteps (c : Ctx) (is : Items) : Step := whereObject c is ++ numberOfStep is ++ letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ numberSetStep is ++ deniedEachStep is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++
+def phraseSteps (c : Ctx) (is : Items) : Step := constantStep c is ++ whereObject c is ++ numberOfStep is ++ letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ numberSetStep is ++ deniedEachStep is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++
   betweenStep is ++ graphStep is ++ setInWords c is ++ valueBehind is ++ nounBefore is ++ nounsBeforeList is ++ memberStep is ++ numberStep is ++ subsetStep is ++ containsStep c is ++ innerComma is
 
 /-- `there is an $i$ with $x_i>0$`: `there is $i$ with …`. -/
