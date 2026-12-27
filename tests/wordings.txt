@@ -717,6 +717,14 @@ Let $p$ be a prime number, which is fixed for the rest of this note.
 \begin{theorem}Assume that $p$ is odd. Then $p^2$ is odd.\end{theorem}
 ! p is not defined
 
+Let $q>5$ be a real number. There is a nice exponent $q$ with $q<3$.
+\begin{theorem}We have $q>4$.\end{theorem}
+! introduces $q$ anew
+
+Let $q=5$. There are nice exponents $p$ and $q$ with $p<q$.
+\begin{theorem}We have $q>4$.\end{theorem}
+! introduces $q$ anew
+
 Let $q=5$. There is a nice exponent $q$ with $q>7$.
 \begin{theorem}We have $q>4$.\end{theorem}
 ! introduces $q$ anew
@@ -2799,6 +2807,9 @@ Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
 
 \begin{theorem}\label{p} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
 = \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Let $x$ be a real number with $x>1$. Then $x^3>1$. \end{theorem}
+
+\begin{theorem}\label{p} Let $x$ and $y$ be real numbers with $x<y$. Then $z>y$ implies $z>x$ for every real number $z$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x<y+1$. \end{theorem}
+= \begin{theorem}\label{p} Let $x$ and $y$ be real numbers with $x<y$. Then $z>y$ implies $z>x$ for every real number $z$. \end{theorem} \begin{theorem} Let $x$ and $y$ be real numbers with $x<y$. Then $x<y+1$. \end{theorem}
 
 \begin{theorem}\label{p} Let $x$ be a real number. Then $x>1$ implies $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
 ! these words do not say which are meant
