@@ -4060,6 +4060,8 @@ Let $a$ be a real number and let $A$ and $S$ be sets of real numbers. For every 
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$, and $f$ is nonincreasing on $(0,1)$, with $f(v)=1$ for $v\le\frac12$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$. For $0<v<1$, $f$ is nonincreasing on $(0,1)$. For $0<v<1$, if $v\le\frac12$, then $f(v)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$, and $f$ is nonincreasing on $(0,1)$, with $f(v)=1$ for $v\le\frac12$.
 ~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$. For $v\le\frac12$, $f$ is nonincreasing on $(0,1)$ and $f(v)=1$.
 
 Let $x>0$. Then $x^3>0$, with $x^3\ge1$ if $x\ge1$.
@@ -5180,6 +5182,14 @@ Let $A$ be a set of real numbers, and let $x$ and $y$ be real numbers. If $x\in 
 
 If $x>0$ and $y>0$, then $|x|\le x+y$, with equality if $y=1$.
 = If $x>0$ and $y>0$, then $|x|\le x+y$. If $x>0$ and $y>0$ and $y=1$, then $|x|=x+y$.
+
+# A list behind `or` inside a condition
+
+Let $n$ be an integer. If $n$ is a multiple of $4$ or $6$, then $n^2$ is a multiple of $4$.
+= Let $n$ be an integer. If $n$ is a multiple of $4$ or $n$ is a multiple of $6$, then $n^2$ is a multiple of $4$.
+
+Let $a$, $b$ and $c$ be real numbers. Suppose that $a$ is less than $b$ or $c$. Then $a<|b|+|c|$.
+= Let $a$, $b$ and $c$ be real numbers. Suppose that $a<b$ or $a<c$. Then $a<|b|+|c|$.
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
