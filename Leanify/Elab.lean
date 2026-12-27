@@ -1022,10 +1022,14 @@ def St.makeNumber (st : St) (v : Codes) : St := { st with numbersMade := (st.cur
 def St.unreadName (st : St) (n : Codes) : Bool :=
   st.unreadIds.contains n || st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e)
 
+/-- Whether the letter `n` is that of an object of which an earlier sentence says that there is one (`existsNow`), and this sentence does not introduce it
+(`madeNew`). -/
+def St.ofExisting (st : St) (n : Codes) : Bool := st.existsNow.contains n && !st.madeNew.contains n
+
 /-- Whether the letter `n` is one that a sentence which is not read may have introduced, or that of an object of which an earlier sentence says that there is
-one (`existsNow`): it is then no new letter here, unless this sentence introduces it (`madeNew`). -/
+one (`ofExisting`): it is then no new letter here, unless this sentence introduces it. -/
 def St.unreadHere (st : St) (n : Codes) : Bool :=
-  (st.unreadName n && !(st.introduced.contains n && st.madeNew.contains n)) || (st.existsNow.contains n && !st.madeNew.contains n)
+  (st.unreadName n && !(st.introduced.contains n && st.madeNew.contains n)) || st.ofExisting n
 
 /-- Whether the sentence means such a letter `n` where it names it with a relation alone: `Suppose that $n<1$.`, `for $n>1$`, `Let $n<1$.` -/
 def St.takesUp (st : St) (n : Codes) : Bool := !st.madeNew.contains n && (st.existsNow.contains n || st.unreadNow.contains n ||
@@ -1041,9 +1045,9 @@ def St.ownMeaning? (st : St) (key : Codes) : Option OwnMeaning :=
   if st.ownMeanings.isEmpty then none else st.ownMeanings.find? fun o => o.key == key && st.holdsIn o.env
 
 /-- Whether a sentence that is not read has introduced the symbol `n`, which has a standard meaning (`\pi`, `\Gamma`, Euler's `e`): that meaning is
-not used then, whatever this sentence introduces. -/
+not used then, whatever this sentence introduces. Also after `There is a convex function $\Gamma$ with …`, for the sentences behind it. -/
 def St.unreadMeaning (st : St) (n : Codes) : Bool :=
-  st.unreadIds.contains n || (st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e)) || (st.ownMeaning? n).isSome
+  st.unreadIds.contains n || (st.unreadLocal.any fun (e, m) => m == n && (e == st.curEnv || st.curProved == some e)) || (st.ownMeaning? n).isSome || st.ofExisting n
 
 abbrev M := ExceptT Err (StateM St)
 
@@ -7646,7 +7650,8 @@ def probTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF �
     let some meth := st0.vocab.methods.find? (·.op == .fn w!"@at") | return none
     let rv := meth.ty
     let ev := meth.const
-    let free (n : Codes) : M Bool := do pure ((lookupLocal sc n).isNone && (← lookupGlob n).isNone)
+    -- (not the function `E` of `There is $a>0$ such that the function $E(x)=ax^2$ is convex.` in a later `$E(0)=0$`)
+    let free (n : Codes) : M Bool := do pure ((lookupLocal sc n).isNone && (← lookupGlob n).isNone && !st0.ofExisting n)
     let expNames := [w!"E", w!"\\mathbb{E}", w!"\\operatorname{E}", w!"\\mathrm{E}", w!"@expect"]
     let probNames := [w!"P", w!"\\mathbb{P}", w!"\\Pr", w!"\\operatorname{P}", w!"\\mathrm{P}", w!"@prob"]
     let varNames := [w!"Var", w!"var", w!"\\mathbb{V}", w!"\\operatorname{Var}", w!"\\mathrm{Var}"]

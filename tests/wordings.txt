@@ -9067,6 +9067,15 @@ If $a>0$, then the function $E(x)=ax^2$ is convex. Moreover, $E(2)=4a$.
 The function $f(x)=x^2$ is convex. The function $f(x)=x^3$ is differentiable. Moreover, $f(2)=8$.
 ! f is not defined
 
+There is $a>0$ such that the function $E(x)=ax^2$ is convex. Moreover, $E(0)=0$.
+! is not defined outside the phrase that introduces it
+
+There is a continuous function $E$ on $\mathbb{R}$ with $E(1)=1$. Moreover, $E(0)=0$.
+! is not defined outside the phrase that introduces it
+
+There is $a>0$ such that the function $E(x)=ax^2$ is convex. Let $E(x)=x^2$ for every real number $x$. Then $E(2)=4$.
+= There is $b>0$ such that the function $x\mapsto bx^2$ is convex. Let $E(x)=x^2$ for every real number $x$. Then $E(2)=4$.
+
 # A term of a sequence is no number beside it
 
 Let $(a_n)$ be an increasing sequence of real numbers, and let $a_0\in[0,1]$. Then $a_1\ge0$.
@@ -9143,6 +9152,38 @@ Let $x_0\in\mathbb{R}$. \begin{theorem} Let $(x_n)$ be a sequence of real number
 
 Let $x_0\in\mathbb{R}$. \begin{theorem} Let $(y_n)$ be a sequence of real numbers with $y_n\to x_0$. Then $y_n^2\to x_0^2$. \end{theorem}
 = Let $c\in\mathbb{R}$. \begin{theorem} Let $(y_n)$ be a sequence of real numbers with $y_n\to c$. Then $y_n^2\to c^2$. \end{theorem}
+
+# A function on the line has no terms, also by its name
+
+Let $f=\sin$. Then $f$ converges.
+! is said of a sequence, and this is a function on the line
+
+The function $\exp$ converges to $0$.
+! is said of a sequence, and this is a function on the line
+
+Let $a>0$ and let $g(x)=ax$. Then $g$ converges to $0$.
+! is said of a sequence, and this is a function on the line
+
+Let $a>0$ and let $g(n)=an$ for $n\ge1$. Let $h=g$. Then $h$ converges to $0$.
+= Let $b>0$ and let $g(k)=bk$ for $k\ge1$. Let $h=g$. Then $h$ converges to $0$.
+
+# A coordinate of a vector is no number of its own
+#vocab vectors,matrices
+
+Let $x\in\mathbb{R}^n$ with $x_1>0$. Then $x\ne0$.
+! the article does not say what $x_1$ is, a coordinate of the vector $x$ or a number of its own
+
+There is a number $c>0$ such that $\|x\|\ge c$ for all $x\in\mathbb{R}^n$ with $x_1\ge1$.
+! the article does not say what $x_1$ is
+
+Let $A$ be a symmetric matrix. Suppose that $a_{11}>0$. Then $A\ne0$.
+! the article does not say what $a_{11}$ is, an entry of the matrix $A$ or a number of its own
+
+We write $x_i$ for the $i$th coordinate of $x$. \begin{theorem} Let $x\in\mathbb{R}^n$ with $x_1>0$. Then $x\ne0$. \end{theorem}
+= We write $v_k$ for the $k$th coordinate of $v$. \begin{theorem} Let $x\in\mathbb{R}^n$ with $x_1>0$. Then $x\ne0$. \end{theorem}
+
+Let $x,x_0\in\mathbb{R}^n$. Then there are vectors $x_1,x_2$ with $x-x_0=x_1+x_2$.
+= Let $x,y\in\mathbb{R}^n$. Then there are vectors $u,v$ with $x-y=u+v$.
 
 # The first index of a sequence of the running text, in a result that takes it over or introduces it again
 
