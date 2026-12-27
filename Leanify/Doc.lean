@@ -16645,10 +16645,11 @@ inductive LetterPlace where
   deriving BEq
 
 /-- A clause with the letters that nothing introduces: those that are one number each, for the text around the clause to bind, and the clause, in
-which those that vary are bound where they vary. -/
-def settleLetters : Nat → LetterPlace → Scope → Clause → M (List Codes × Clause)
-  | 0, _, _, c => pure ([], c)
-  | f + 1, pl, sc, c => do
+which those that vary are bound where they vary. `outer`: what the phrases around the clause say (`onItsRange`). -/
+def settleLetters (f : Nat) (pl : LetterPlace) (sc : Scope) (c : Clause) (outer : List MT := []) : M (List Codes × Clause) :=
+  match f with
+  | 0 => pure ([], c)
+  | f + 1 => do
     let isClaim := pl != .hyp
     let numbers (vs : List Codes) : Scope := vs.map (·, Ty.real)
     let bare (vs : List Codes) : List Bind := vs.map fun v => .every [v] (Grammar.bareDomain v)
@@ -16659,14 +16660,14 @@ def settleLetters : Nat → LetterPlace → Scope → Clause → M (List Codes �
     -- (the letters of a range that nothing introduces, `lettersOfRange`; those of a claim are left to the text around it)
     let split (own : List Codes) (r s : List MT) (sides : Bool := false) : M (List Codes × List Codes) :=
       if pl == .claim then pure ([], []) else lettersOfRange sc own r s sides isClaim
-    let c ← onItsRange sc c
+    let c ← onItsRange sc c outer
     let (more, c) ← pluralClause (!isClaim) sc c
     let sc := numbers more ++ sc
     -- (the objects of a phrase that says that they exist, with what is said of each)
     let object (np : List Chunk) (k : Clause) : M (List Codes × Clause) := do
       let (own, r) := rangeOfBind (.noun np)
       let (_, out) ← split own r (statedIn 16 k)
-      let (o, k') ← settleLetters f pl (scopeOfBind (.noun np) ++ sc) k
+      let (o, k') ← settleLetters f pl (scopeOfBind (.noun np) ++ sc) k (bindMaths [.noun np] ++ outer)
       pure (out ++ o, k')
     -- (`if $x>M$ is a real number, …` introduces a letter that is not in force: it says no more than `if $x>M$`)
     let c : Clause := match c with
@@ -16695,30 +16696,30 @@ def settleLetters : Nat → LetterPlace → Scope → Clause → M (List Codes �
     | .iffC p q => do
       let (vary, out) ← split [] (statedIn 16 p) (statedIn 16 q) true
       let sc' := numbers vary ++ sc
-      let (o1, p') ← settleLetters f .hyp sc' p
-      let (o2, q') ← settleLetters f .hyp sc' q
+      let (o1, p') ← settleLetters f .hyp sc' p outer
+      let (o2, q') ← settleLetters f .hyp sc' q outer
       -- (a claim does not hold for a number that nothing introduces)
       if isClaim then if let some v := (o1 ++ o2).head? then fail E.undefined v
       pure (out ++ o1 ++ o2, around vary (.iffC p' q'))
     | .under b k => do
       let (own, r) := rangeOfBind b
       let (vary, out) ← split own r (statedIn 16 k)
-      let (o, k') ← settleLetters f pl (scopeOfBind b ++ numbers vary ++ sc) k
+      let (o, k') ← settleLetters f pl (scopeOfBind b ++ numbers vary ++ sc) k (bindMaths [b] ++ outer)
       pure (out ++ o, .under (match b with | .ifCond _ => b | b => front vary b) k')
     | .thereIs b k => do
       let (own, r) := rangeOfBind b
       let (vary, out) ← split own r (statedIn 16 k)
-      let (o, k') ← settleLetters f pl (scopeOfBind b ++ numbers vary ++ sc) k
+      let (o, k') ← settleLetters f pl (scopeOfBind b ++ numbers vary ++ sc) k (bindMaths [b] ++ outer)
       pure (out ++ o, .thereIs (match b with | .ifCond _ => b | b => front vary b) k')
     | .ifThen φ k => do
       let (vary, out) ← split [] [φ] (statedIn 16 k)
-      let (o, k') ← settleLetters f pl (numbers vary ++ sc) k
+      let (o, k') ← settleLetters f pl (numbers vary ++ sc) k outer
       pure (out ++ o, if vary.isEmpty then .ifThen φ k' else .under (.ifCond φ) k')
     | .ifClause h k => do
       let (vary, out) ← split [] (statedIn 16 h) (statedIn 16 k)
       let sc' := numbers vary ++ sc
-      let (o1, h') ← settleLetters f .hyp sc' h
-      let (o2, k') ← settleLetters f pl sc' k
+      let (o1, h') ← settleLetters f .hyp sc' h outer
+      let (o2, k') ← settleLetters f pl sc' k outer
       pure (out ++ o1 ++ o2, match h' with
         | .fact φ => if vary.isEmpty then .ifClause h' k' else .under (.ifCond φ) k'
         | _ => around vary (.ifClause h' k'))
@@ -16726,29 +16727,29 @@ def settleLetters : Nat → LetterPlace → Scope → Clause → M (List Codes �
       let mut out : List Codes := []
       let mut ks : List Clause := []
       for k in cs do
-        let (o, k') ← settleLetters f pl sc k
+        let (o, k') ← settleLetters f pl sc k outer
         out := out ++ o
         ks := ks ++ [k']
       pure (out, .both ks)
     | .orC p q => do
-      let (o1, p') ← settleLetters f pl sc p
-      let (o2, q') ← settleLetters f pl sc q
+      let (o1, p') ← settleLetters f pl sc p outer
+      let (o2, q') ← settleLetters f pl sc q outer
       pure (o1 ++ o2, .orC p' q')
     | .xorC p q => do
-      let (o1, p') ← settleLetters f .hyp sc p
-      let (o2, q') ← settleLetters f .hyp sc q
+      let (o1, p') ← settleLetters f .hyp sc p outer
+      let (o2, q') ← settleLetters f .hyp sc q outer
       if isClaim then if let some v := (o1 ++ o2).head? then fail E.undefined v
       pure (o1 ++ o2, .xorC p' q')
     | .noneExist k => do
-      let (o, k') ← settleLetters f pl sc k
+      let (o, k') ← settleLetters f pl sc k outer
       pure (o, .noneExist k')
     | .aliased ps k => do
-      let (o, k') ← settleLetters f pl sc k
+      let (o, k') ← settleLetters f pl sc k outer
       pure (o, .aliased ps k')
     | .forEveryNP k np => do
       let (own, r) := rangeOfBind (.noun np)
       let (vary, out) ← split own r (statedIn 16 k)
-      let (o, k') ← settleLetters f pl (scopeOfBind (.noun np) ++ numbers vary ++ sc) k
+      let (o, k') ← settleLetters f pl (scopeOfBind (.noun np) ++ numbers vary ++ sc) k (bindMaths [.noun np] ++ outer)
       pure (out ++ o, around vary (.forEveryNP k' np))
     | .existsNP np u (some k) => do
       let (out, k') ← object np k
@@ -16766,7 +16767,7 @@ def settleLetters : Nat → LetterPlace → Scope → Clause → M (List Codes �
       let mut out := out
       let mut ks' : List Clause := []
       for k in ks do
-        let (o, k') ← settleLetters f pl (scopeOfBind b ++ sc) k
+        let (o, k') ← settleLetters f pl (scopeOfBind b ++ sc) k (bindMaths [b] ++ outer)
         out := out ++ o
         ks' := ks' ++ [k']
       pure (out, .existsNPs nps ks')
@@ -23472,7 +23473,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     let mut out : List Codes := []
     let mut ks : List CClause := []
     for cl in cls do
-      let (o, k) ← settleLetters 32 pl sc cl.clause
+      let (o, k) ← settleLetters 32 pl sc cl.clause (bindMaths (binds ++ cl.binds))
       out := out ++ o
       ks := ks ++ [{ cl with clause := k }]
     pure (out.eraseDups, ks)
