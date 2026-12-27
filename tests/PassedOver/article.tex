@@ -111,6 +111,51 @@ Let $a$ be a real number. Then
 \[ a^2\ge0. \tag{A}\]
 \end{theorem}
 
+\section{Emphasised words}
+
+% A title says nothing that the claims lack, also in a list that continues its sentence.
+\begin{theorem}\label{thm:titles}
+Let $n$ be an integer. Then the following hold:
+\begin{enumerate}
+\item \emph{Positivity.} $n^2\ge0$.
+\item\label{it:growth}\textbf{Growth.} $n^2\ge n$.
+\end{enumerate}
+\end{theorem}
+
+% Emphasised words that state something are a sentence.
+\begin{theorem}\label{thm:emphasis}
+Let $x$ be a real number.
+\begin{enumerate}
+\item \emph{Every} positive integer is nonnegative.
+\item \emph{Every positive integer is nonnegative.}
+\item \emph{$x^2\ge0$.}
+\item \textbf{Either} $x\ge0$ or $x<0$.
+\end{enumerate}
+
+\emph{Every positive integer is nonnegative.}
+\end{theorem}
+
+% A heading can say for what the text behind it holds.
+\begin{theorem}\label{thm:only}
+Let $x$ be a real number.
+\begin{enumerate}
+\item \emph{Only for large numbers.} We have $x^2\ge0$.
+\item \emph{Growth.} We have $x^2+1>0$.
+\end{enumerate}
+
+\textbf{Only for positive numbers.} We have $x^2+2>0$.
+\end{theorem}
+
+\begin{lemma}\label{lem:headings}
+Let $x$ be a real number. Then $x^2+3>0$.
+\end{lemma}
+
+\begin{proof}
+\emph{The square of a number is nonnegative.} We have $x^2\ge0$.
+
+\emph{Conclusion.} Hence $x^2+3>0$.
+\end{proof}
+
 \section{Commands that the body defines}
 
 % The page prints another condition than the preamble says.
