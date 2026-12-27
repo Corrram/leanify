@@ -5390,8 +5390,9 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
     | 0, _, _ | _, _, [] => none
     | f + 1, runs, i :: r =>
       let said : Bool := runs.any (!·.isEmpty)
-      let arguments : List Codes := runs.flatMap fun s => s.flatMap fun x => match x with | .mt ts => argumentsOf e.own ts | _ => []
-      let on : Option BehindExistence := match runs with
+      -- (functions, which are computed only where they are asked for: the rest of the sentence is looked at once, whatever words part it)
+      let arguments (_ : Unit) : List Codes := runs.flatMap fun s => s.flatMap fun x => match x with | .mt ts => argumentsOf e.own ts | _ => []
+      let on (_ : Unit) : Option BehindExistence := match runs with
         | s :: ss => go f ((s ++ [i]) :: ss) r
         | [] => go f [[i]] r
       if i.key == w!"for" && r.head?.any (·.isIn [w!"any"]) && e.denied then
@@ -5410,24 +5411,24 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
         let ls := (ts.flatMap letters).eraseDups
         let heads := new (ts.flatMap headLetters)
         let new' := if heads.isEmpty then new ls else heads
-        if !said || ls.isEmpty then on
-        else if ofOwn ls then (if (new ls).isEmpty then some onObject else on)
-        else if (new ls).isEmpty then (if i.key == w!"for" then some (.outside i.pos) else on)
-        else if new'.all arguments.contains || e.one then on
+        if !said || ls.isEmpty then on ()
+        else if ofOwn ls then (if (new ls).isEmpty then some onObject else on ())
+        else if (new ls).isEmpty then (if i.key == w!"for" then some (.outside i.pos) else on ())
+        else if e.one || new'.all (arguments ()).contains then on ()
         else if e.denied || e.counted || runs.any (fun s => ofOwn (lettersIn s) && (lettersIn s).any new'.contains) then
           some (.issue w!"a range behind `there is` or `no` (`there is a real number $x$ with $x^2=a$ for $a>0$`) can mean one object for all values, or an object for each of them: put the range first (For $a>0$, there is …), or write `for every $a>0$` for one object")
-        else on
+        else on ()
       else if (i.isIn [w!"if", w!"when", w!"unless", w!"provided"] || starts ph!"as long as" (i :: r) || starts ph!"so long as" (i :: r)) && !starts ph!"if and only if" (i :: r) && said then
         let c := clauseFront e.own (r.length + 1) r
         let ls := lettersIn c
         let new' := (new ls).filter (!(phraseLetters c).contains ·)
         let head : List Codes := match c.find? (·.isM) with | some (.mt t) => letters (formulaOf 0 ((bodyOf t).takeWhile (!isRelTok ·.tok))) | _ => []
-        if ofOwn ls then (if new'.isEmpty || (e.denied && ofOwn head) then some onObject else on)
-        else if !new'.isEmpty && new'.all arguments.contains then
+        if ofOwn ls then (if new'.isEmpty || (e.denied && ofOwn head) then some onObject else on ())
+        else if !new'.isEmpty && new'.all (arguments ()).contains then
           some (.issue w!"the letter of the condition at the end stands for the arguments of the function that exists (`there is a function $f$ such that $f(x)=0$ if $x<0$`): write `for every $x<0$`")
-        else on
+        else on ()
       else if i.isIn [[44], w!"and", w!"or", w!"but", w!"such", w!"with", w!"satisfying", w!"that", w!"which", w!"whose", w!"where"] then go f ([] :: runs) r
-      else on
+      else on ()
   go (e.body.length + 1) [] e.body
 
 /-- What a sentence says behind the first of its existences where something is to be said of it. -/
@@ -6798,6 +6799,33 @@ def eachVerbStep (is : Items) : Step :=
     some (is.take i ++ mark ++ ((ms.map one).intersperse (say p ph!"and")).flatten ++ tail)
   ((List.range is.length).findSome? at').toList.map ([·])
 
+/-- The equations behind `by` in the definition of a sequence, with the commas and `and` between them, and what stands after them: `Let $(a_n)$ be defined by $a_0=1$ and
+$a_n=2a_{n-1}$ for $n\ge1$.`, `Let $(a_n)_{n\ge0}$ be the sequence given by …`. -/
+def definingEquations (is : Items) : Option (Items × Items) := do
+  let .mt s :: r ← after [ph!"let the sequence", ph!"let"] is | none
+  -- (the letter of `$(a_n)$`, `$(a_n)_{n\ge1}$`, `$a_n$`)
+  let a ← ((bodyOf s).dropWhile (·.tok == .msym 40)).head?
+  let r ← after [ph!"be the sequence", ph!"be"] r
+  let r ← after [ph!"defined by", ph!"given by", ph!"defined recursively by", ph!"given recursively by", ph!"recursively defined by"] r
+  let eqs := r.takeWhile fun x => x.isM || x.isIn [[44], w!"and"]
+  let isEquation (x : Item) : Bool := match x with
+    | .mt ts => [[Tok.msym 61], [Tok.cmd w!"coloneqq"]].contains (relsOf ts) && (bodyOf ts).head?.any (·.tok == a.tok)
+    | _ => true
+  if eqs.isEmpty || !eqs.all isEquation then none
+  some (eqs, r.drop eqs.length)
+
+/-- `Let $(a_n)$ be defined by $a_n=2a_{n-1}$ for $n\ge1$.` in the form `Let $a_n=2a_{n-1}$ for $n\ge1$.`: a recursion that asks for a value that nothing gives is not read
+(`Flex.recursionForm`), and the finding about this form names the value. A letter that is in force would be defined a second time. -/
+def recursionAlone (c : Ctx) (is : Items) : Step := (do
+  let (eqs, more) ← definingEquations is
+  let .mt ts ← (eqs.filter (·.isM)).getLast? | none
+  let (x :: u :: g, _, r) ← splitTop isRelTok (bodyOf ts) | none
+  let (_, []) ← takeGroup g | none
+  let [.mt range] := more.dropWhile (·.isIn [w!"for", w!"all", w!"every", w!"each", w!"integer", w!"integers"]) | none
+  if u.tok != .msym 95 || !r.any (·.tok == x.tok) || c.avoid.contains (symKey x) || c.unread.contains (symKey x) ||
+      !(relsOf range).any fun t => isGe t || t == .msym 62 then none
+  some [say (posOf is) ph!"let" ++ eqs ++ more] : Option (List Items)).toList
+
 /-- `Let $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$.`: `Let $(a_n)$ be defined by $a_1=1$ and …`. The equations are about one new letter, some of them with
 its index and one with a numeral. -/
 def recursionStep (c : Ctx) (is : Items) : Step := (do
@@ -7646,7 +7674,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
     | [] => if (unclearRestatement (c.defining || !(c.inResult || c.inProof)) toks).isSome then [] else restatedStep c is ++ known
     | v => v
   let whole (v : List Items) : Bool := !eitherWhole is || v.all eitherWhole
-  let own := (known.filter fun v => v != [is] && v.all (!·.isEmpty) && whole v).map (·.map sentence)
+  let own := ((known ++ recursionAlone c is).filter fun v => v != [is] && v.all (!·.isEmpty) && whole v).map (·.map sentence)
   if defines is then own else
   own ++ ((recursionStep c is).flatMap fun v => Flex.definitionForms c.avoid (v.flatMap sentence)) ++
     (if c.inResult then Flex.statementForms c.avoid toks else Flex.hypothesisForms body).filter fun v => whole (v.map (items ∘ sentenceBody))

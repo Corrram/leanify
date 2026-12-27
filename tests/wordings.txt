@@ -1397,6 +1397,45 @@ Let $(a_n)$ be a sequence of real numbers and let $L$ be a real number. If $a_n$
 Let $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$. Then $a_2=2$.
 = Define $(a_n)$ by $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$. Then $a_2=2$.
 
+Let $(a_n)$ be defined by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let the sequence $(a_n)$ be defined by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)_{n\ge0}$ be the sequence defined by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)$ be the sequence defined recursively by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)_{n\ge0}$ be the sequence given by $a_0=1$ and $a_n=2a_{n-1}$ for all $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)$ be defined by $a_0\coloneqq1$ and $a_n\coloneqq2a_{n-1}$ for every integer $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+= Define the sequence $(a_n)$ by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)$ be a sequence with $a_0=1$ and $a_n=2a_{n-1}$ for all $n\ge1$. Then $a_3=8$.
+= Let $(a_n)$ be a sequence satisfying $a_0=1$ and $a_n=2a_{n-1}$ for all $n\ge1$. Then $a_3=8$.
+
+Let $(a_n)_{n\ge 0}$ be the sequence defined by $a_0=1$ and $a_n=na_{n-1}$ for $n\ge1$. Then $a_n=n!$ for all $n\ge 0$.
+= Let $a_0=1$ and $a_n=na_{n-1}$ for $n\ge1$. Then $a_n=n!$ for all $n\ge0$.
+
+Let $(a_n)$ be defined by $a_0=0$, $a_1=1$, and $a_n=a_{n-1}+a_{n-2}$ for $n\ge2$. Then $a_3=2$.
+= Let $a_0=0$, $a_1=1$, and $a_n=a_{n-1}+a_{n-2}$ for $n\ge2$. Then $a_3=2$.
+
+Let $c>0$. Let $(a_n)$ be defined by $a_0=c$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8c$.
+= Let $c>0$. Let $a_0=c$ and $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8c$.
+
+Let $(a_n)$ be defined by $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+! asks at $n=1$ for $a_{0}$, and nothing before it gives this value
+
+Let $(a_n)$ be the sequence defined by $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge2$. Then $a_3=8$.
+! asks at $n=2$ for $a_{1}$, and nothing before it gives this value
+
 Let $A$ be a set of real numbers that is bounded from above. Then $A$ has an upper bound.
 = Let $A$ be a set of real numbers that is bounded above. Then $A$ has an upper bound.
 
@@ -2045,6 +2084,38 @@ Let $(x_n)$ be a sequence of real numbers with $\lim_{n\to\infty}x_n=x$. Then $x
 Let $(a_n)$ be a sequence of real numbers. Then $a>0$.
 ! $a$ is a sequence: write the relation of its terms
 
+Let $a>0$. Let $(a_n)$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
+= Let $a>0$. Let $(b_n)$ be a sequence of real numbers with $b_n\to a$. Then $b_n^2\to a^2$.
+
+Let $a>0$ and let $(a_n)$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
+= Let $a>0$ and let $(b_n)$ be a sequence of real numbers with $b_n\to a$. Then $b_n^2\to a^2$.
+
+For every $a>0$ and every sequence $(a_n)$ of real numbers with $a_n\to a$ we have $a_n^2\to a^2$.
+= For every $a>0$ and every sequence $(b_n)$ of real numbers with $b_n\to a$ we have $b_n^2\to a^2$.
+
+For every $a>0$ there is a sequence $(a_n)$ of real numbers with $a_n\to a$.
+= For every $a>0$ there is a sequence $(b_n)$ of real numbers with $b_n\to a$.
+
+Let $A$ be a closed set of real numbers. For every $x\in A$ there is a sequence $(x_n)$ in $A$ with $x_n\to x$.
+= Let $A$ be a closed set of real numbers. For every $x\in A$ there is a sequence $(y_n)$ in $A$ with $y_n\to x$.
+
+Let $(a_n)$ be a bounded sequence. Then there is a real number $a>0$ with $a_n\le a$ for all $n$.
+= Let $(b_n)$ be a bounded sequence. Then there is a real number $a>0$ with $b_n\le a$ for all $n$.
+
+For every function $a\colon\mathbb{R}\to\mathbb{R}$ there is a sequence $(a_n)$ of real numbers with $a_1=a(1)$.
+! two phrases introduce $a$
+
+\begin{theorem} If $a>0$, then $a^2>0$. \end{theorem}
+\begin{proof} Let $(a_n)$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$. \end{proof}
+= \begin{theorem} If $a>0$, then $a^2>0$. \end{theorem}
+\begin{proof} Let $(b_n)$ be a sequence of real numbers with $b_n\to a$. Then $b_n^2\to a^2$. \end{proof}
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a>0$ and let $(a_n)$ be a sequence of real numbers with $a_n\to a$.
+\begin{theorem} Then $a_n^2\to a^2$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} Let $a>0$ and let $(b_n)$ be a sequence of real numbers with $b_n\to a$. Then $b_n^2\to a^2$. \end{theorem}
+
 Let $A$ and $B$ be sets of real numbers. There is $x\in A$ and $B$ with $x>0$.
 ! here the words bind $B$ again without saying what it is
 
@@ -2088,6 +2159,23 @@ We have $f_c(1)=c$.
 \begin{theorem}
 For all $c\in[0,1]$ we have $f_c(1)=c$.
 \end{theorem}
+
+Let $a(v)=\frac1{1-v}$ and $b(v)=\frac1v$ for $0<v<1$. Then $a(\frac12)=b(\frac12)$.
+= For $0<v<1$ let $a(v)=\frac1{1-v}$ and $b(v)=\frac1v$. Then $a(\frac12)=b(\frac12)$.
+
+Let $w(s)=s+1$ and $g(s)=s^2$ for $s\ge5$. Then $w(6)=7$.
+! may be that of all of them or of the last one alone
+
+#vocab unitsquare
+
+\begin{definition}For a copula $C$, let $u(C)\coloneqq C(\frac12,\frac12)$.\end{definition}
+The first value and the second value are, for every copula $C$,
+\[f(C)\coloneqq C(\tfrac12,1),\qquad g(C)\coloneqq C(1,\tfrac12).\]
+\begin{theorem}For every copula $C$, $f(C)=\frac12$ and $g(C)=\frac12$.\end{theorem}
+= \begin{definition}For a copula $C$, let $u(C)\coloneqq C(\frac12,\frac12)$.\end{definition}
+For a copula $C$, let
+\[f(C)\coloneqq C(\tfrac12,1),\qquad g(C)\coloneqq C(1,\tfrac12).\]
+\begin{theorem}For every copula $C$, $f(C)=\frac12$ and $g(C)=\frac12$.\end{theorem}
 
 # Braces around one term
 
