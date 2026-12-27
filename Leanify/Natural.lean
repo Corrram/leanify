@@ -4955,10 +4955,14 @@ def relativeStep (is : Items) : Step :=
   if !(is.head?.any fun i => i.isIn [w!"let", w!"set", w!"put", w!"define", w!"write", w!"denote", w!"we", w!"for", w!"consider", w!"now", w!"then", w!"finally", w!"next"]) then [] else
   at_ first ++ (if (first.map (·.1.length)) == (last.map (·.1.length)) then [] else at_ last)
 
-/-- The finding about `Let $H$ be the center of $G$, which is trivial.`: the clause may be about `H` or about the `G` right before it. -/
+/-- The finding about `Let $H$ be the center of $G$, which is trivial.`: the clause may be about `H` or about the `G` right before it. So may the words behind `whose` in
+`Let $H$ be a subgroup of a group $G$ whose order is $4$.` -/
 def unclearRelative (toks : List PTok) : Option Unclear := do
   let is := items (sentenceBody toks)
   let (a0, w, r) ← cutLast [ph!"which", ph!"whose"] is
+  if let some (outer, inner) := (if w != ph!"whose" || !a0.getLast?.any (·.isM) then none else Grammar.twoOwners (flat a0.dropLast) (r.head?.map (·.key))) then
+    return ⟨w!"the words behind `whose` can be about the " ++ outer ++ w!" or about the " ++ inner ++ w!": introduce the " ++ inner ++
+      w!" in a sentence of its own, with these words if they are about it, and then the " ++ outer, [flat a0 ++ [period (posOf is)]]⟩
   let a ← beforeComma a0
   let (x, np) ← describedAtEnd a
   if !determinedBy np then none

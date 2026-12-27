@@ -13659,6 +13659,36 @@ def determinedLast (pre : List PTok) : Bool :=
   let np := (pre.reverse.takeWhile (!opens ·)).reverse
   np.length < pre.length && (np.head? >>= textWord).any [w!"the", w!"its", w!"their"].contains && !unnamedInside np
 
+/-- Whether the words behind `whose` can be about the noun before `of` as well as about the noun behind it: `a subgroup of a group $G$ whose order is $4$`, `an element of
+a group $G$ whose order is $4$`. `front`: the words before the formula `$G$`; `said`: the first word behind `whose`. The two nouns: `subgroup` and `group`. -/
+def twoOwners (front : List PTok) (said : Option Codes) : Option (Codes × Codes) := do
+  let back := front.reverse
+  let noun ← back.head? >>= textWord
+  let words := back.takeWhile fun t => !(textWord t).any [w!"a", w!"an", w!"the", w!"be", w!"let", w!"is"].contains
+  let art ← (back[words.length]?) >>= textWord
+  let of_ ← (back[words.length + 1]?) >>= textWord
+  let outer ← (back[words.length + 2]?) >>= textWord
+  if (art == w!"a" || art == w!"an") && (of_ == w!"of" || of_ == w!"in") && (outer == w!"sub" ++ noun || (outer == w!"element" && noun == w!"group" && said == some w!"order")) then
+    some (outer, noun) else none
+
+/-- The object that the words behind `whose` are about, where the formula `m` stands before `whose` and the words `front` before it: the one that `m` names, `a group $G$
+whose order is …`. Behind `of`, `in`, `than`, … the formula belongs to the noun before it, and the words are about the object of this noun: `$H$` in `a subgroup $H$ of $G$
+whose …`, and the `subject` of the sentence in `Let $H$ be a subgroup of $G$ whose …`. `none`: another noun stands between them, `an element of the center of $G$ whose …`,
+or there are two that the words can be about (`twoOwners`). -/
+def whoseOwner (front m : List PTok) (said : Option Codes) (subject : Option (List PTok)) : Option (List PTok) :=
+  let is (ws : List Codes) (t : PTok) : Bool := (textWord t).any ws.contains
+  let back := front.reverse
+  if !back.head?.any (is complementWords) then if (twoOwners front said).isSome then none else some m else
+  let words := (back.takeWhile fun t => !is [w!"a", w!"an", w!"the", w!"be", w!"let", w!"is"] t).reverse
+  let own : Option (List PTok) := (List.range words.length).findSome? fun i => do
+    let t ← words[i]?
+    let w ← (if i == 0 then none else words[i - 1]?) >>= textWord
+    if t.tok != Tok.mopen || complementWords.contains w then none
+    let n := ((words.drop i).takeWhile (·.tok != Tok.mclose)).length + 1
+    if (words[i + n]?).any (·.tok == .punct 45) then none else some ((words.drop i).take n)
+  let rest := back.drop words.length
+  own <|> if rest.head?.any (is [w!"be"]) || (rest[1]?).any (is [w!"be"]) then subject else none
+
 /-- The sentences that a sentence of several parts is made of, if each of them is read
 (see above). -/
 def partsOfAt : Nat → Sentence → Option (List Sentence)
@@ -13806,15 +13836,19 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
       if t.tok != Tok.mclose || k == 0 then none
       let j ← (List.range (k - 1)).reverse.find? fun i => (toks[i]?.map fun (u : PTok) => u.tok) == some Tok.mopen
       mathAt j
-    -- (the variable of the last binder before it: `let $G$ be …`)
+    -- (the variable of the last binder before it: `let $G$ be …`. Not the last one of several, `let $x$ and $y$ be elements of $G$ whose order is $4$`)
     let lastBe : Option (List PTok) := do
       let i ← (List.range k).reverse.find? fun i =>
         match mathAt i with
         | some m => (toks[i + m.length]? >>= textWord) == some w!"be"
         | none => false
+      let names := (toks.take i).reverse.takeWhile fun t => textWord t != some w!"let" && textWord t != some w!"be"
+      if (toks[i - 1]?).any (fun t => textWord t == some w!"and" || isTextComma t) && !((toks.take i)[i - names.length - 1]? >>= textWord).any (· == w!"be") then none
       mathAt i
-    let v ← before <|> lastBe
     let after : List PTok := toks.drop (k + 1)
+    let v ← match before with
+      | some m => whoseOwner (toks.take (k - m.length)) m (after.head? >>= textWord) lastBe
+      | none => lastBe
     let j : Nat ← after.findIdx? fun t => textWord t == some w!"is" || textWord t == some w!"are"
     if j == 0 then none
     let pre : List PTok := ((toks.take k).reverse.dropWhile isTextComma).reverse
