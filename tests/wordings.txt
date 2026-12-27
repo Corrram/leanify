@@ -9786,7 +9786,7 @@ Let $X$ be a topological space. Then a subset of $X$ is open if and only if it i
 ! none reads it with "For all
 
 \begin{theorem}Then the following hold: (i) for every $x>1$ we have $x^2>1$; (ii) for all $y>x$ we have $y>1$.\end{theorem}
-! what an item introduces holds in that item alone
+! a form reads it up to
 
 \begin{theorem}Then the following hold. \begin{enumerate} \item There is an integer $k$ with $k>5$. \item $k>4$. \end{enumerate}\end{theorem}
 ! what an item introduces holds in that item alone
@@ -9867,4 +9867,21 @@ Let $X$ be a topological space. Then a subset of $X$ is open if and only if it i
 
 \begin{theorem}\begin{enumerate} \item Let $n\ge1$ be an integer. Then $n^2\ge1$. \item Let $(a_n)$ be a sequence of real numbers with $a_n\to0$. Then $(a_n)$ is bounded. \end{enumerate}\end{theorem}
 = \begin{theorem}Let $k\ge1$ be an integer. Then $k^2\ge1$. Let $(a_n)$ be a sequence of real numbers with $a_n\to0$. Then $(a_n)$ is bounded.\end{theorem}
+
+# The labelled statements of a sentence
+
+\begin{theorem}Then the following hold: (i) for every $x>1$ we have $x^2>1$; (ii) if $x<5$, then $x>0$.\end{theorem}
+! is not defined outside the phrase that introduces it
+
+\begin{theorem}Then (a) if $x>1$, then $x^2>1$, and (b) if $x<5$, then $x<6$.\end{theorem}
+! no form reads its beginning
+
+\begin{theorem}Let $x$ be a real number. Then (a) if $x>1$, then $x^2>1$, and (b) if $x<5$, then $x<6$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x<5$, then $x<6$.\end{theorem}
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then (i) $a<b+1$; (ii) if $c>0$, then $ac<bc$; and (iii) if $c<0$, then $ac>bc$.\end{theorem}
+= \begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $a<b+1$. If $c>0$, then $ac<bc$. If $c<0$, then $ac>bc$.\end{theorem}
+
+\begin{theorem}Then (a) $x^2\ge0$ for all $x$; (b) if $x>1$, then $x^2>1$.\end{theorem}
+= \begin{theorem}For all $x$ we have $x^2\ge0$. If $x>1$, then $x^2>1$.\end{theorem}
 
