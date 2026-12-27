@@ -5842,6 +5842,211 @@ Let $x$ be a real number.
 = \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
 \begin{proof} Suppose that $x>1$. Put $t=x-1$. Then $t>0$. \end{proof}
 
+# In a proof, an adjective alone is a condition on the number, and it ends with its sentence or its case
+
+\begin{theorem} Every integer $n$ satisfies $n^2+n\ge0$. \end{theorem}
+\begin{proof} Suppose that $n$ is odd. Then $n^2$ is odd. Suppose now that $n$ is even. Then $n^2$ is even. \end{proof}
+= \begin{theorem} Every integer $n$ satisfies $n^2+n\ge0$. \end{theorem}
+\begin{proof} Let $n$ be an integer. If $n$ is odd, then $n^2$ is odd. If $n$ is even, then $n^2$ is even. \end{proof}
+
+\begin{theorem} Every integer $n$ satisfies $n^2+n\ge0$. \end{theorem}
+\begin{proof} Suppose that $n$ is even. Then $n^2$ is even. Suppose now that $n$ is divisible by $3$. Then $n^2$ is divisible by $9$. \end{proof}
+= \begin{theorem} Every integer $n$ satisfies $n^2+n\ge0$. \end{theorem}
+\begin{proof} Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n$ is divisible by $3$, then $n^2$ is divisible by $9$. \end{proof}
+
+\begin{theorem} Every integer $n$ satisfies $n^2+n\ge0$. \end{theorem}
+\begin{proof} Suppose that $c$ is rational. Then $c^2$ is rational. Suppose now that $c$ is irrational. Then $c\ne0$. \end{proof}
+= \begin{theorem} Every integer $n$ satisfies $n^2+n\ge0$. \end{theorem}
+\begin{proof} Let $c$ be a real number. If $c$ is rational, then $c^2$ is rational. If $c$ is irrational, then $c\ne0$. \end{proof}
+
+\begin{theorem} Every integer $n$ satisfies $n^2+n\ge0$. \end{theorem}
+\begin{proof} Suppose that $n$ is even. Then $n^2$ is even. Suppose now that $n$ is odd. Then $n^2$ is odd. In both cases, $n^2+n\ge0$. \end{proof}
+= \begin{theorem} Every integer $n$ satisfies $n^2+n\ge0$. \end{theorem}
+\begin{proof} Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n$ is odd, then $n^2$ is odd. We have $n^2+n\ge0$. \end{proof}
+
+\begin{theorem} Every integer $n$ satisfies $n^2+n\ge0$. \end{theorem}
+\begin{proof} Suppose that $n$ is even. Then $n^2$ is even. Moreover, $n+2$ is even. \end{proof}
+= \begin{theorem} Every integer $n$ satisfies $n^2+n\ge0$. \end{theorem}
+\begin{proof} Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n$ is even, then $n+2$ is even. \end{proof}
+
+\begin{theorem} Let $A\subseteq\mathbb{R}$. Then $A\subseteq A$. \end{theorem}
+\begin{proof} Suppose that $B$ is a finite subset of $A$. Then $B\subseteq A$. Suppose now that $B$ is an infinite subset of $A$. Then $A$ is infinite. \end{proof}
+! excludes what an earlier sentence says of its letter
+
+# An assumption that a restatement says in other words is no claim
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Assume the contrary, that is, $x>1$ and $y>0$. Then $x+y>1$, a contradiction. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose, for contradiction, that $x>1$ and $y>0$. Then $x+y>1$, a contradiction. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose otherwise, i.e., $x>1$ and $y>0$. Then $x+y>1$, a contradiction. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose, for contradiction, that $x>1$ and $y>0$. Then $x+y>1$, a contradiction. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose the claim is false; that is, $x>1$ and $y>0$. Then $x+y>1$, a contradiction. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose, for contradiction, that $x>1$ and $y>0$. Then $x+y>1$, a contradiction. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} For contradiction, assume the contrary, that is, $x>1$ and $y>0$. Then $x+y>1$, a contradiction. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose, for contradiction, that $x>1$ and $y>0$. Then $x+y>1$, a contradiction. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} We may assume the nontrivial case, that is, $x>1$. Then $x^2>1$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} We may assume that $x>1$. Then $x^2>1$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} We first consider the easy case, that is, $x\le1$. \end{proof}
+! speak of a case
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} We exclude the trivial case, that is, $x\le1$. \end{proof}
+! speak of a case
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} It is easy to see that the number is small, that is, $x\le1-y$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} We have $x\le1-y$. \end{proof}
+
+# A contradiction under a condition of its sentence, which stands behind the statement or in front of it
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. If $y\ge0$, then $x+y>1$, and we have a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. If $y\ge0$, then $x+y>1$, a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. If $y\ge0$, then $x+y>1$, and we arrive at a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. If $y\ge0$, then $x+y>1$, a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x+y>1$ for $y\ge0$, a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. If $y\ge0$, then $x+y>1$, a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x+y>1$ whenever $y\ge0$, which is impossible. Hence $y<0$. Hence $x+y<x$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. If $y\ge0$, then $x+y>1$, a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $y\ge0$ implies $x+y>1$, a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. If $y\ge0$, then $x+y>1$, a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $y<0$ or $x+y>1$, which is impossible. \end{proof}
+! with the last one alone
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$ and $y>0$. Then $x+y>1$, and we have a contradiction. Hence $x\le1$ or $y\le0$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$ and $y>0$. Then $x+y>1$, a contradiction. Hence $x\le1$ or $y\le0$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x+y>1$ whenever $y\ge0$, and we get a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$. \end{theorem}
+\begin{proof} Suppose that $x>1$. If $y\ge0$, then $x+y>1$, a contradiction. Hence $y<0$. Hence $x+y<x$. \end{proof}
+
+# Words in front of `so` that call the assumption false refute it
+
+\begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This is wrong, so $x<1$. Therefore $x^3<1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This is a contradiction, so $x<1$. Therefore $x^3<1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This cannot be true, so $x<1$. Therefore $x^3<1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This is a contradiction, so $x<1$. Therefore $x^3<1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This is not the case, so $x<1$. Therefore $x^3<1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This is a contradiction, so $x<1$. Therefore $x^3<1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. The assumption fails, so $x<1$. Therefore $x^3<1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This is a contradiction, so $x<1$. Therefore $x^3<1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. Hence the assumption is false, so $x<1$. Therefore $x^3<1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This is a contradiction, so $x<1$. Therefore $x^3<1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. Our assumption was wrong, so $x<1$. Therefore $x^3<1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This is a contradiction, so $x<1$. Therefore $x^3<1$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This violates the hypothesis, so $x<1$. Therefore $x^3<1$. \end{proof}
+= \begin{theorem} Let $x$ be a real number with $x^2<1$. Then $x<1$. \end{theorem}
+\begin{proof} Suppose that $x\ge1$. Then $x^2\ge1$. This is a contradiction, so $x<1$. Therefore $x^3<1$. \end{proof}
+
+# Words that name the cases before the sentence
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $y>0$. Then $x^2+y>0$. \end{theorem}
+\begin{proof} Suppose first that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $x^2>0$. Both cases give $x^2\ge0$. Hence $x^2+y>0$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $y>0$. Then $x^2+y>0$. \end{theorem}
+\begin{proof} Suppose first that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $x^2>0$. In both cases, $x^2\ge0$. Hence $x^2+y>0$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $y>0$. Then $x^2+y>0$. \end{theorem}
+\begin{proof} Suppose first that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $x^2>0$. Combining the two cases gives $x^2\ge0$. Hence $x^2+y>0$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $y>0$. Then $x^2+y>0$. \end{theorem}
+\begin{proof} Suppose first that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $x^2>0$. In both cases, $x^2\ge0$. Hence $x^2+y>0$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $y>0$. Then $x^2+y>0$. \end{theorem}
+\begin{proof} Suppose first that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $x^2>0$. The cases are complete, so $x^2\ge0$. Hence $x^2+y>0$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $y>0$. Then $x^2+y>0$. \end{theorem}
+\begin{proof} Suppose first that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $x^2>0$. In both cases, $x^2\ge0$. Hence $x^2+y>0$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $y>0$. Then $x^2+y>0$. \end{theorem}
+\begin{proof} Suppose first that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $x^2>0$. One of the two cases holds, so $x^2\ge0$. Hence $x^2+y>0$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $y>0$. Then $x^2+y>0$. \end{theorem}
+\begin{proof} Suppose first that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $x^2>0$. In both cases, $x^2\ge0$. Hence $x^2+y>0$. \end{proof}
+
+\begin{theorem} Let $x$ and $y$ be real numbers with $y>0$. Then $x^2+y>0$. \end{theorem}
+\begin{proof} Suppose first that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $x^2>0$. The two cases are exhaustive, so $x^2\ge0$. Hence $x^2+y>0$. \end{proof}
+= \begin{theorem} Let $x$ and $y$ be real numbers with $y>0$. Then $x^2+y>0$. \end{theorem}
+\begin{proof} Suppose first that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $x^2>0$. In both cases, $x^2\ge0$. Hence $x^2+y>0$. \end{proof}
+
+# The result of an induction does not stand under its hypothesis
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We argue by induction on $n$. For $n=1$, we have $2^1=2>1$. Suppose that $2^n>n$. Then $2^{n+1}>n+1$. By induction, $2^m>m$ for every positive integer $m$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We argue by induction on $n$. For $n=1$, we have $2^1=2>1$. Suppose that $2^n>n$. Then $2^{n+1}>n+1$. Hence $2^n>n$ for every positive integer $n$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We argue by induction on $n$. For $n=1$, we have $2^1=2>1$. Suppose that $2^n>n$. Then $2^{n+1}>n+1$. By induction, $2^k>k$ for all integers $k\ge1$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We argue by induction on $n$. For $n=1$, we have $2^1=2>1$. If $2^n>n$, then $2^{n+1}>n+1$. Hence $2^k>k$ for all integers $k\ge1$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We argue by induction on $n$. For $n=1$, we have $2^1=2>1$. Suppose that $2^n>n$. Then $2^{n+1}>n+1$. By the induction hypothesis, $2^n>n$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We argue by induction on $n$. For $n=1$, we have $2^1=2>1$. Suppose that $2^n>n$. Then $2^{n+1}>n+1$. By assumption, $2^n>n$. \end{proof}
+
+# `Conversely, let …` ends the assumption of the first direction
+
+\begin{theorem} Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$ and $B\subseteq A$. Then $A=B$. \end{theorem}
+\begin{proof} Suppose that $x\in A$. Then $x\in B$. Conversely, let $y\in B$. Then $y\in A$. \end{proof}
+= \begin{theorem} Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$ and $B\subseteq A$. Then $A=B$. \end{theorem}
+\begin{proof} Suppose that $x\in A$. Then $x\in B$. Conversely, suppose that $y\in B$. Then $y\in A$. \end{proof}
+
+\begin{theorem} Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$ and $B\subseteq A$. Then $A=B$. \end{theorem}
+\begin{proof} Suppose that $x\in A$. Then $x\in B$. Now let $y\in B$. Then $y\in A$. \end{proof}
+= \begin{theorem} Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$ and $B\subseteq A$. Then $A=B$. \end{theorem}
+\begin{proof} Let $x\in A$. Then $x\in B$. Let $y\in B$. Then $y\in A$. \end{proof}
+
 # Two assumptions without a statement between them
 
 Let $x$ and $y$ be real numbers. Suppose that $x>0$. On the other hand, suppose that $y>0$. Then $x+y>0$.

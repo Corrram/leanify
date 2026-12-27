@@ -29634,6 +29634,12 @@ where stated (hyps : List Clause) : M (List Nat × List Nat) := do
           w!"directly before it, and a heading or an `\\item` for each case ends all that the case before has assumed")
   beginAssumption c hyps asBinder additive caseLike contra
   let st ← get
+  -- (`Suppose that $B$ is a finite subset of $A$. Then …. Suppose now that $B$ is an infinite subset of $A$.` in a proof: what has introduced `B` still holds)
+  if caseLike && !additive && !contra && c.ctx.kind == .proof && !c.refutes then
+    let new ← statedTerms c hyps
+    if !new.isEmpty && excludeEach new ((List.range st.envBinders.length).flatMap (binderFacts st.envBinders)) then
+      fail E.final (w!"this assumption excludes what an earlier sentence says of its letter, and this sentence still holds here, so that the statements under the assumption would say nothing: " ++
+        w!"say again what the letter is, for this case (Let $B$ be an infinite set. Then …)")
   let stated := statedByAssumption st hyps asBinder
   let r ← assumptionIn c hyps contra asBinder
   endAssumption stated (st.envBinders.map (·.name))
@@ -29791,6 +29797,24 @@ def contradictionIn (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : Lis
       refutedAt := some (c.ctx.env, c.idx) }
     refuteCase c (conditionsOfSentence c st binds cls)
     return (made (← get), ids)
+  -- (`Then $x+y>1$ for $y\ge0$, a contradiction.`, `Then $y\ge0$ implies $x+y>1$, a contradiction.`: a condition behind the statement, or in it, on letters in force)
+  let inForce (k : Clause) : Bool := match k with
+    | .fact φ => let vs := conditionLetters st φ; !vs.isEmpty && vs.all fun v => st.envBinders.any (·.name == v)
+    | _ => false
+  let behind := (cls.flatMap (conditionsGiven c st binds)).filter inForce
+  if !behind.isEmpty then
+    if cls.length != 1 then
+      fail E.finding w!"the words do not say under which of its conditions the sentence reaches a contradiction: write one sentence for each condition (If …, then …, a contradiction.)"
+    let ids ← claimSentence c topic binds cls
+    let ids' ← claimSentence c .none [] [⟨[], behind.foldr Clause.ifClause .absurd, [], [], []⟩]
+    modify fun st => { st with
+      claims := st.claims.map fun cl => if inEnv cl && c.idx ≤ cl.sent then { cl with refuted := true } else cl
+      refutedAt := some (c.ctx.env, c.idx) }
+    refuteCase c (some behind)
+    return (made (← get), ids ++ ids')
+  -- (`Then $y<0$ or $x+y>1$, which is impossible.`: the last of the two statements, or both)
+  if cls.any fun cl => (match cl.clause with | .orC .. | .fact (.lor ..) | .holds (.lor ..) | .scoped (.lor ..) [] none none => true | _ => false) then
+    fail E.finding w!"the words do not say whether the contradiction is one with both of the statements that `or` joins, or with the last one alone: write one sentence for each case (If $y\\ge0$, then …, a contradiction.)"
   if cls.isEmpty && !st.place.all && st.said.any fun s => s.env == c.ctx.env && s.sent + 1 == c.idx then
     fail E.finding w!"the sentence before this one has a condition, and the words do not say whether the contradiction is reached under it: write it at the end of that sentence (If …, then …, a contradiction.)"
   let some k := refutedFrame st.frames |
@@ -29866,6 +29890,25 @@ def concludeIn (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CCl
     fail E.final (w!"a sentence before this one reaches a contradiction under a condition of its own, and the words do not say whether the assumption around it still holds here: " ++
       w!"write first what follows, the opposite of this condition (If $y>1$, then …, a contradiction. Hence $y\\le1$.) or the opposite of the assumption " ++
       w!"(Suppose that $x>1$. … Hence $x\\le1$.)")
+
+/-- `By induction, $2^m>m$ for every positive integer $m$.` behind the step of an induction on `n`: the result of the induction. It is about every `m` and does not name `n`, and
+so the hypothesis of the induction (`Suppose that $2^n>n$.`) ends before it. What is said `by the induction hypothesis` is said under it. -/
+def inductionEnds (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit := do
+  let st ← get
+  let some (e, v) := st.inductionVar | return
+  if c.ctx.kind != .proof || e != c.ctx.env then return
+  let words := st.sentWords.take 8
+  let said : Bool := match words.findIdx? (· == w!"induction") with
+    | some k => (words.take k).contains w!"by" && !(words[k + 1]?).any [w!"hypothesis", w!"assumption", w!"step", w!"on"].contains
+    | none => false
+  if !said then return
+  let ranges := binds ++ cls.flatMap (·.binds) ++ cls.flatMap fun cl => (openingOf 8 cl.clause).1
+  let named := (cls.flatMap (clauseFree st []) ++ (bindMaths ranges).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m) ++ ranges.flatMap lettersOfBind
+  if (ranges.flatMap lettersOfBind).isEmpty || named.contains v then return
+  let names := st.envBinders.map (·.name)
+  let about (fr : Frame) : Bool := !fr.closed && fr.kind == .plain && st.envHyps.any fun h => h.env == e && h.sent == fr.sent && (hypLetters st names h).contains v
+  let some (fr, k) := (st.frames.zipIdx.filter fun x => about x.1).getLast? | return
+  modify fun st => st.leave false fr (st.frames.drop (k + 1))
 
 /-- The claims of a sentence. A conclusion of a proof that says what its result says holds without the letters that the proof has introduced, if it names none of them:
 `Let $x\in A$. Then $x\in B$. Let $y\in B$. Then $y\in A$. Hence $A=B$.` -/
@@ -30773,6 +30816,7 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     if topic == .words && (c.ctx.kind matches .result _) then fail E.prose
     if topic == .words then modify fun st => { st with leftOut := some c.idx }
     let topic := if topic == .words then .none else topic
+    inductionEnds c binds cls
     converseIn c binds cls
     parallelIn c binds cls
     concludeIn c topic binds cls
@@ -30913,7 +30957,13 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     let (d2, c2) ← chosenWith c [v] hyps
     let (d3, c3) ← if defs.isEmpty then pure ([], []) else assumeIn c [] defs
     pure (d1 ++ d2 ++ d3, c1 ++ c2 ++ c3)
-  | .assume b => letIn c [b] []
+  | .assume b => do
+    -- (`Suppose that $x\in A$. Then $x\in B$. Conversely, let $y\in B$.`: the other direction ends the assumption of the first one, as `Conversely, suppose that $y\in B$.` does)
+    let st ← get
+    let vs := lettersOfBind b
+    let after : Bool := c.ctx.kind == .proof && st.turn.converse && !vs.isEmpty && !vs.any (fun v => st.envBinders.any (·.name == v)) &&
+      (st.frames.find? fun fr => !fr.closed).any fun fr => fr.kind == .plain && fr.item == c.ctx.items.headD 0
+    if after then supposeIn c [] false true false (some b) else letIn c [b] []
   | .suppose hyps additive caseLike contra asBinder => do
     -- (`On the other hand, suppose that $y>0$.` begins another case, also where a wording of the sentence without these words is read)
     let caseLike := caseLike || ((← get).turn.opposite && (← get).sentWords.contains w!"hand")
@@ -35577,7 +35627,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- or if its reading as a whole does not compile)
   let partsOf : Unit → Option (List (Sentence × Grammar.Sent)) := fun _ =>
     (Grammar.partsOf s).bind fun ps => (ps.mapM readAs).map (·.flatten)
-  let parsed : Option (List (Sentence × Grammar.Sent)) :=
+  -- (`Let $n$ be even.` in a proof: two sentences, `Natural.letAdjective`)
+  let twoSentences : Bool := s.ctx.kind == .proof && !made && match Natural.items (Flex.sentenceBody asWritten) with
+    | i :: o => i.key == w!"let" && (Natural.letAdjective { avoid := settled, inProof := true } o).isSome
+    | [] => false
+  let parsed : Option (List (Sentence × Grammar.Sent)) := if twoSentences then none else
     match (Grammar.parseSentence s).orElse fun _ => undefinedAlt with
     | some sent => some [(s, sent)]
     | none => partsOf ()
@@ -35677,7 +35731,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => (Natural.mixedPredicates asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
         (Natural.unclearConsequence settled asWritten).orElse fun _ => (Natural.unclearRelative asWritten).orElse fun _ =>
           (Natural.unclearConstant asWritten).orElse fun _ => Natural.unclearIndefinite asWritten).orElse fun _ =>
-        if isResult then Natural.unclearImplied asWritten else none with
+        (if isResult then Natural.unclearImplied asWritten else none).orElse fun _ => if (inResult || s.ctx.kind == .proof) && !context.defining then Natural.unclearCase asWritten else none with
     | some u => some (asked u)
     | none =>
     if let some (.error (msg, known)) := notion then some (msg, known || ownForm ()) else
@@ -38483,6 +38537,12 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
   -- (the punctuation that ends a formula is that of the sentence; `for all $x$ in $S$`, `on the interval $[0,1]$`)
   let s := { s with toks := Natural.inFormulas (Flex.arrowsOut (Flex.punctuationOut s.toks)) }
   let s := if s.ctx.kind == .text then s else match Natural.sayConversely (Natural.items s.toks) with
+    | some is => { s with toks := Natural.flat is }
+    | none => s
+  -- (`This is wrong, so $x<1$.`, `Both cases give $x^2\ge0$.`, `If $y\ge0$, then $x+y>1$, and we have a contradiction.`)
+  let s := if s.ctx.kind != .proof then s else
+    let is := Natural.items s.toks
+    match ((Natural.sayRefuted is).orElse fun _ => Natural.sayInCases is).orElse fun _ => Natural.sayReached is with
     | some is => { s with toks := Natural.flat is }
     | none => s
   -- (what the items of a list before it have said holds in these items alone)
