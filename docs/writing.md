@@ -11822,7 +11822,7 @@ citations.
 | a triangle (field `geometry`) | `Let $ABC$ be a triangle.`, `Let $ABC$ be a triangle with $|AB|=|AC|$.` (the points `A`, `B`, `C`, not collinear); then `\angle A` is the angle of the triangle at `A` (`\angle BAC`): `\angle A+\angle B+\angle C=\pi` |
 | several subjects | `$a$ and $b$ are positive`, `$a,b$ are odd integers`, `$x_1,\ldots,x_n$ are positive`, `$f$ and $g$ are continuous on $[a,b]$`, `… differentiable at $x_0$` (each of them is as the words say, with their phrase) |
 | a statement as a hypothesis | `If $n$ is even, then …`, `For all integers $a,b$, if $a$ and $b$ are odd, then …`, `Let $k\ge1$ be an integer. If $k$ is an even integer, then …` (a statement about variables bound before, by the result or by the sentence's binders, as a hypothesis; `If $n$ is an even integer` about an `n` not bound yet binds it, as `For every even integer $n$`; `If $K\subseteq X$ is compact, then …`, `If $x\in A$ is positive, then …` likewise, as `For every compact subset $K$ of $X$`, `for every positive element $x$ of $A$`; `If $p$ is a prime with $p>3$, then …` as `For every prime $p$ with $p>3$`) |
-| adjectives without a noun | `for every positive $a\in J$`, `for every nonzero $x$`, `a rational $s\in(0,1)$`, `for all sufficiently small positive $\varepsilon$` (a real number with the adjectives, in the domain if one is written; without a domain only where authors use the letter for numbers, not in `for every positive $f$`; before an index name, `n`, `m`, `k`, `j`, `i`, `N`, `M`, `K`, without a domain, refused with a finding: say `every positive integer $n$`) |
+| adjectives without a noun | `for every positive $a\in J$`, `for every nonzero $x$`, `a rational $s\in(0,1)$`, `for all sufficiently small positive $\varepsilon$` (a real number with the adjectives, in the domain if one is written; without a domain, a number for which the terms with the letter in the sentence exist, and only where authors use the letter for numbers, not in `for every positive $f$`; before an index name, `n`, `m`, `k`, `j`, `i`, `N`, `M`, `K`, without a domain, refused with a finding: say `every positive integer $n$`) |
 | equivalent statements | `Then the following are equivalent: \begin{enumerate}\item $x^2=1$; \item $\lvert x\rvert=1$; \item $(x-1)(x+1)=0$. \end{enumerate}` (each item a formula, or a statement: `\item[(i)] $G$ is abelian;`; each is equivalent to the next). The list may also follow `the following statements are equivalent:` (`conditions`, `assertions`, `properties`); its items are then parts of the claim, not claims of their own. Also in the running text: `The following are equivalent: (i) $x\ge0$; (ii) $\lvert x\rvert=x$.`, with the labels in their order after the colon |
 | the words before such a list | `The following [three] [statements] are [all] equivalent`, with a colon or a period before the list. The list belongs to the sentence: its items are the sides of the equivalence, not claims. `Then:` and `Then we have:` before a list are `Then` and `Then we have` (`tests/Rephrased`) |
 | `if and only if` and an existence | `There is a real number $x$ such that $x^2=a$ if and only if $a\ge0$.` says $(\exists x,\,x^2=a)\Leftrightarrow a\ge0$: the existence is one side of the equivalence. So do `There is no …`, `There is exactly one …` and `There are infinitely many …`. If the words after `if and only if` name `x`, or if `for every` stands in the sentence, the equivalence is a condition on `x` (a condition after `if`, `unless` or `whenever` that names `x` is refused, [What a range or a condition is about](#what-a-range-or-a-condition-is-about)): `There is a real number $M$ such that for every real number $x$, $x>M$ if and only if $x>a$.` On the other side: `$n$ is even if and only if there exists an integer $k$ such that $n=2k$.`, `$R$ is a field if and only if every nonzero element of $R$ is a unit.` (`tests/Rephrased`) |
@@ -12677,10 +12677,19 @@ say what `x` ranges over. Where every term of a letter has another letter in it 
 introduces later, `C` in `For all $C>0$, we have $f(x+C)\ge f(x)$ for all $x\ge0$.`, the bound that the
 text gives is its range; without a bound (`For all $C$, we have …`) the sentence is refused.
 
-A word in front of the letter is its domain. `$f(x)>0$ for all positive $x$` and `… for every real
-number $x$` are about every such number, also outside of `[0,1]`, and so is `$f(x)>0$` after `Let
-$x>0$.`, a sentence without a term of `f`. Write `for all $x>0$`, `for all positive $x\in[0,1]$` or
-`Let $x\in(0,1]$.`
+Adjectives of numbers give no domain. `$f(x)>0$ for all positive $x$` and `There is a rational $x$ with
+$f(x)>0$.` are about numbers in `[0,1]`, as `$f(x)>0$ for all $x>0$` is. A noun gives one: `$f(x)>0$
+for every real number $x$` is about every real number, also outside of `[0,1]`.
+
+The terms have to stand in the sentence that introduces the letter. After `Let $x>0$.`, `Let $x<y$.` or
+`Let $x$ be positive.`, a sentence with `$f(x)$` is refused, unless what the text says of `x` puts it in
+`[0,1]` (`Let $0<x<1$.`, `Let $x>0$. Suppose that $x\le1$.`). Write `Let $x\in(0,1]$.` The same
+holds for an index: for a sequence `$(a_n)_{n\ge1}$`, `Let $m<n$. Then $a_m<a_n$.` is refused, and
+`Let $1\le m<n$. Then $a_m<a_n$.` is read.
+
+In a condition, the ends of a range have to mean the same kind of thing. `If $f(x)>f(a)$ for all
+$a<x<b$, then $b<8$.` is refused where nothing introduces `a` and `b`: `a`, an argument of `f`, would be
+any number, and `b` one number. Write `Let $a$ and $b$ be real numbers with $a<b$.` before it.
 
 **Beside a group, a ring or another type of the article**, such a letter may also be one of its
 elements. If the sentence is a statement about numbers and one about elements as well, it is
