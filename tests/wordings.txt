@@ -6383,10 +6383,10 @@ Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a continuous m
 = Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a continuous map. Let $V$ be an open subset of $Y$. Then $f^{-1}(V)$ is open in $X$.
 
 Let $X$ be a topological space and let $A\subseteq X$. Let $U\subseteq A$ be open. Then $U$ is finite.
-! `open` can be meant in $A$ or in $X$
+! `open` can be meant in $X$ or in $A$
 
 Let $X$ be a topological space and let $A\subseteq X$. Then every open set $U\subseteq A$ is finite.
-! `open` can be meant in $A$ or in $X$
+! `open` can be meant in $X$ or in $A$
 
 Let $X$ be a topological space and let $A\subseteq X$. Let $U$ be a closed subset of $A$. Then $U$ is finite.
 ! `closed` can be meant in $X$ or in $A$
