@@ -872,6 +872,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The ranges that the sentence binds behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`): the letters, the range, and the
   formula. -/
   quantified : List (List Codes × MT × List MTok) := []
+  /-- The letters that stand behind `all`, `every`, `each`, `any` or `no` in the sentence, with a bound, a set, or alone (`for all $n\ge1$`, `every $x\in A$`). -/
+  everyOf : List Codes := []
   /-- The sentence begins with `now` or `next` and a `Let` (`Now let $x<0$.`): another case (`Compile.otherCase`). -/
   another : Bool := false
   /-- The assumptions about letters that a later sentence has introduced anew, each as it has been read, with its letters and their types
@@ -4463,6 +4465,30 @@ def ValueRange.same : ValueRange → ValueRange → Bool
   | .total t, .total t' => t == t'
   | _, _ => false
 
+/-- What an interval of the article says of its element `loc 0`, where its ends are numerals or real letters of the scope `sc`: `0\le x` for `[0,\infty)`. -/
+def intervalFacts (sc : Scope) (d : MT) : Option (List Tm) :=
+  let end_ (m : MT) : Option Tm := match m with
+    | .num n => some (.num n)
+    | .neg (.num n) => some (.neg (.num n))
+    | .id v => (lookupLocal sc v).bind fun (j, ty) => if ty == .real then some (.loc (j + 1)) else none
+    | _ => none
+  match d with
+  | .ival lo hi lopen ropen => do
+    let below ← if isInfty false lo then some [] else (end_ lo).map fun a => [if lopen then Tm.lt a (.loc 0) else .le a (.loc 0)]
+    let above ← if isInfty true hi then some [] else (end_ hi).map fun b => [if ropen then Tm.lt (.loc 0) b else .le (.loc 0) b]
+    some (below ++ above)
+  | _ => none
+
+/-- Whether two ranges are one set, by the way the article writes them or by their bounds (`[0,\infty)`, and `t\ge0` for a definition). -/
+def ValueRange.agrees (sc : Scope) (r r' : ValueRange) : Bool :=
+  let facts (r : ValueRange) : Option (List Tm) := match r with
+    | .set d => intervalFacts sc d
+    | .defined .real p => some ((factsOf (match p with | .lam _ .tt b => b | p => p)).filter (· != .tt))
+    | _ => none
+  r.same r' || match facts r, facts r' with
+    | some a, some b => a.all b.contains && b.all a.contains
+    | _, _ => false
+
 /-- Whether the range says something of the letter: not the one of an infinite sequence or of a function on all real numbers. -/
 def ValueRange.says : ValueRange → Bool
   | .nat _ => false
@@ -5164,19 +5190,42 @@ def phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with
 /-- Whether the term names the variable `loc j`. -/
 def namesLoc (j : Nat) (t : Tm) : Bool := Tm.subst (.num 0) j t != Tm.subst (.num 1) j t
 
-/-- Whether an assumption may say of the letter more than how large it is (one in words may). -/
-def saysMore (n : Codes) : Clause → Bool
-  | .fact (.chain x rs) => !(rs.all fun (r, _) => r matches .lt | .le | .gt | .ge | .ne) && mentionsLetter n 64 (.chain x rs)
+/-- Whether a condition names the letter `n`, as far as its form shows it. -/
+def clauseNames (n : Codes) : Clause → Bool
   | .fact m => mentionsLetter n 64 m
+  | .isA s np _ => mentionsLetter n 64 s || np.any fun c => match c with
+    | .m ts | .d ts _ => (Math.parseFormula ts).all (mentionsLetter n 64)
+    | _ => false
+  | .adjectives s as => mentionsLetter n 64 s || as.any fun a => a.2.any (mentionsLetter n 64)
+  | .notions s _ _ => mentionsLetter n 64 s
+  | .compare a _ b => mentionsLetter n 64 a || mentionsLetter n 64 b
   | _ => true
 
+/-- Whether an assumption may say of the letter `n` more than that it is a real number and how large it is (one in words that name it may). -/
+def saysMore (n : Codes) : Clause → Bool
+  | .fact (.chain x rs) =>
+    let line (d : MT) : Bool := match d with
+      | .ival .. => true
+      | .id s | .sub (.id s) _ | .sup (.id s) _ => s == w!"\\mathbb{R}"
+      | _ => false
+    !(rs.all fun (r, d) => (r matches .lt | .le | .gt | .ge | .ne) || r == .mem && line d) && mentionsLetter n 64 (.chain x rs)
+  | .isA s np neg =>
+    let real : Bool := !neg && np.all fun c => match c with
+      | .w w => [w!"a", w!"an", w!"real", w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"number", w!"numbers"].contains (lower w)
+      | _ => false
+    !real && clauseNames n (.isA s np neg)
+  | .compare .. => false
+  | c => clauseNames n c
+
 /-- Whether a letter is a real number by the text: what its result, or the sentence itself, says of it is at most how large it is. The condition of a letter
-stands with its binder, or with the one of a letter after it (`If $p$ is a prime and $a$ is an integer, …`). -/
+stands with its binder, or with the one of a letter after it (`If $p$ is a prime and $a$ is an integer, …`). A letter that only the words themselves introduce
+(`If $a$ is a multiple of $b$, …`) is what they say. -/
 def realByText (st : St) (n : Codes) : Bool :=
   let bs := st.newBinders.reverse ++ st.envBinders.reverse
   match bs.findIdx? (·.name == n) with
   | none => false
   | some k =>
+    !(st.numbersMade.contains (st.curEnv, n) && (bs[k]?).all (·.pred.isNone) && !(st.under ++ st.envHyps.map (·.clause)).any (clauseNames n)) &&
     ((bs[k]?).any fun (b : BindInfo) => b.ty == .real) && !st.envHyps.any (saysMore n ·.clause) && !st.under.any (saysMore n) &&
       (List.range (k + 1)).all fun (j : Nat) => match (bs[j]?).bind (·.pred) with
         | none => true
@@ -6096,7 +6145,7 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
       | _, none => false
     let at0 := own.filter fun (_, e, r) => direct e r
     if let (x, _, r) :: rest := at0 then
-      if let some (y, _, _) := rest.find? fun (_, _, r') => !r.same r' then
+      if let some (y, _, _) := rest.find? fun (_, _, r') => !r.agrees sc r' then
         fail E.final (w!"the terms of $" ++ x ++ w!"$ and of $" ++ y ++ w!"$ do not exist for the same values" ++ give)
     let others := own.filter fun (_, e, r) => !direct e r
     -- (what the other terms need of the letter)

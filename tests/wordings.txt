@@ -1952,6 +1952,9 @@ Let $A$ be a set of real numbers and let $x\in A$. For every $x>0$, we have $x^2
 Let $x$ be a real number. Suppose that $x\in[0,1]$. Then $x\le1$. We have $x+1>0$ for all $x\ge0$.
 = Let $x$ be a real number. Suppose that $x\in[0,1]$. Then $x\le1$. For every real number $y\ge0$, we have $y+1>0$.
 
+Let $a>1$. Let $(a_n)$ be a sequence of real numbers. For every $a>0$, we have $a^2>0$.
+= Let $a>1$. Let $(b_n)$ be a sequence of real numbers. For every $a>0$, we have $a^2>0$.
+
 \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Then $a_1^2\ge0$. \end{theorem}
 Let $a>1$.
 \begin{theorem} We have $a^2>1$. For every $a>0$, we have $a^3>0$. \end{theorem}
@@ -2724,7 +2727,13 @@ Let $c=5$ be the critical constant. Then $c>4$.
 ~ \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number with $f(x)=0$. Then $f(x)=1$.\end{theorem}
 
 \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function that has a zero. Then $f(x)=1$ for some $x\in\mathbb{R}$.\end{theorem}
-! unknown noun
+~ \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)=0$ for some $x\in\mathbb{R}$. Then $f(x)=1$ for some $x\in\mathbb{R}$.\end{theorem}
+
+\begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ has a zero. Then $f(x)=1$ for some $x\in\mathbb{R}$.\end{theorem}
+~ \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=0$ for some $x\in\mathbb{R}$. Then $f(x)=1$ for some $x\in\mathbb{R}$.\end{theorem}
+
+\begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ has no zero. Then $f(0)\ne1$.\end{theorem}
+~ \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne0$ for all $x\in\mathbb{R}$. Then $f(0)\ne1$.\end{theorem}
 
 \begin{definition}A real number $M$ is called an \emph{upper bound} of a set $A\subseteq\mathbb{R}$ if $x<M$ for all $x\in A$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ and let $M$ be an upper bound of $A$. Then $x<M$ for all $x\in A$.\end{theorem}
 ~ \begin{definition}A real number $M$ is called an \emph{upper bound} of a set $A\subseteq\mathbb{R}$ if $x<M$ for all $x\in A$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ and let $M$ be a real number with $x\le M$ for all $x\in A$. Then $x<M$ for all $x\in A$.\end{theorem}
@@ -2751,7 +2760,7 @@ Let $x>0$ and let $x<1$. Then $x^2<x$.
 ! are one function for the reader
 
 \begin{definition}Here $\ln$ denotes the logarithm with base $2$.\end{definition} \begin{theorem}We have $\ln2=1$.\end{theorem}
-! its usual meaning is not used here
+! two signs for one function, is not used here
 
 \begin{definition}We say that a number is \emph{positive} if it exceeds $5$.\end{definition} \begin{theorem}The number $3$ is positive.\end{theorem}
 ! its usual meaning is not used here
@@ -2791,6 +2800,57 @@ Let $x>0$ and let $x<1$. Then $x^2<x$.
 
 \begin{definition}Let $\mathbb{R}$ be the set of real numbers.\end{definition} \begin{theorem}Let $x\in\mathbb{R}$. Then $x^2\ge0$.\end{theorem}
 = \begin{theorem}Let $x$ be a real number. Then $x^2\ge0$.\end{theorem}
+
+\begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $a+b=1$.\end{definition} \begin{theorem}Let $a$ and $b$ be consecutive integers. Then $a+b=1$.\end{theorem}
+~ \begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $a+b=1$.\end{definition} \begin{theorem}Let $a$ and $b$ be integers with $b=a+1$. Then $a+b=1$.\end{theorem}
+
+\begin{definition}An integer $a$ is called \emph{coprime} to an integer $b$ if $a+b=1$.\end{definition} \begin{theorem}Let $a$ and $b$ be coprime integers. Then $a+b=1$.\end{theorem}
+~ \begin{definition}An integer $a$ is called \emph{coprime} to an integer $b$ if $a+b=1$.\end{definition} \begin{theorem}Let $a$ and $b$ be integers with $\gcd(a,b)=1$. Then $a+b=1$.\end{theorem}
+
+\begin{definition}Two sets $A,B\subseteq\mathbb{R}$ are called \emph{disjoint} if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A$ and $B$ be disjoint sets of real numbers. Then $0\in A$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}A set $A\subseteq\mathbb{R}$ is called \emph{disjoint} from a set $B\subseteq\mathbb{R}$ if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A$ and $B$ be disjoint sets of real numbers. Then $0\in A$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A set $A\subseteq\mathbb{R}$ is called \emph{disjoint} from a set $B\subseteq\mathbb{R}$ if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ be disjoint from $[0,1]$. Then $0\in A$.\end{theorem}
+~ \begin{definition}A set $A\subseteq\mathbb{R}$ is called \emph{disjoint} from a set $B\subseteq\mathbb{R}$ if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ be a set with $A\cap[0,1]=\emptyset$. Then $0\in A$.\end{theorem}
+
+\begin{definition}A real number $x$ is called the \emph{supremum} of a set $A\subseteq\mathbb{R}$ if $x+7\in A$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ and let $x$ be the supremum of $A$. Then $x\in A$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A real number $M$ is called an \emph{upper bound} of a set $A\subseteq\mathbb{R}$ if $x<M$ for all $x\in A$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ be nonempty and bounded above. Then $\sup A$ is the least upper bound of $A$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A sequence $(a_n)$ of real numbers is called \emph{positive} if $a_1=1$.\end{definition} \begin{theorem}Let $b_n=\frac1n$ for $n\ge1$. Then $(b_n)$ is positive.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{one-to-one} if $f(0)=0$.\end{definition} \begin{theorem}Let $f$ be a one-to-one function. Then $f(0)=0$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{one-to-one} if $f(0)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is one-to-one. Then $f(0)=0$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{one-to-one} if $f(0)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be one-to-one on $\mathbb{R}$. Then $f(0)=0$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}We say that an integer $a$ \emph{divides} an integer $b$ if there is nothing left over.\end{definition} \begin{theorem}Let $n$ be an integer that is divisible by $4$. Then $n^2\ge0$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}We say that an integer $a$ \emph{divides} an integer $b$ if there is nothing left over.\end{definition} \begin{theorem}Let $n$ be a multiple of $4$. Then $n^2\ge0$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)\le f(y)$ whenever $x\le y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is increasing on $[0,1]$, then $f(0)\le f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)\le f(y)$ whenever $x\le y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is nondecreasing on $[0,1]$, then $f(0)\le f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)\le f(y)$ whenever $x\le y$.\end{definition} \begin{theorem}Let $f$ be a strictly increasing function. Then $f(0)<f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)\le f(y)$ whenever $x\le y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is strictly increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and $t\in[0,1]$.\end{definition} \begin{theorem}The function $x\mapsto x^2$ is convex on $[0,1]$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and $t\in[0,1]$.\end{definition} \begin{theorem}The map $x\mapsto x^2$ is convex on $[0,1]$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{bounded} if there is a real number $M$ with $|f(x)|\le M$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}The function $x\mapsto x^2$ is bounded on $[0,1]$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{bounded} if there is a real number $M$ with $|f(x)|\le M$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}The map $x\mapsto x^2$ is bounded on $[0,1]$.\end{theorem}
+
+\begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then the set of zeros of $f$ is $\{x\in\mathbb{R}:f(x)=0\}$.\end{theorem}
+= \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\{x\in\mathbb{R}:f(x)=0\}=\{x\in\mathbb{R}:f(x)=0\}$.\end{theorem}
 
 # Definitions inside a claim
 
@@ -3519,6 +3579,65 @@ Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a func
 
 Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Suppose that $f(x)>1$ and hence $f(x)>0$ for all $x\in A$. Then $f(x)>2$.
 ! the range at the end introduces $x$ again
+
+Let $s>2$. There is a real number $s$ such that $s\ge0$, $s\ge1$, and $s\le3$.
+= Let $s>2$. There is a real number $t$ such that $t\ge0$, $t\ge1$, and $t\le3$.
+
+Let $s>2$. There is no real number $s$ with $s\ge0$, $s\ge1$, and $s\le-1$.
+= Let $s>2$. There is no real number $t$ with $t\ge0$, $t\ge1$, and $t\le-1$.
+
+Let $s>2$. There are at least two real numbers $s$ such that $s\ge0$, $s\ge1$, and $s\le3$, and $2>1$.
+= Let $s>2$. There are at least two real numbers $t$ such that $t\ge0$, $t\ge1$, and $t\le3$. We have $2>1$.
+
+Let $s>2$. There is a real number $s$ such that $s\ge0$ and $s\ge1$, and there is a real number $s$ such that $s\ge0$, $s\ge2$, and $s\le3$.
+= Let $s>2$. There is a real number $t$ such that $t\ge0$ and $t\ge1$. There is a real number $r$ such that $r\ge0$, $r\ge2$, and $r\le3$.
+
+Let $s>2$. There is a real number $s$ such that $s\ge0$, and $s\ge1$.
+! the words `there is` introduce $s$ again
+
+Let $s>2$. There is a real number $s$ such that $s\ge0$, if $s>3$.
+! the words `there is` introduce $s$ again
+
+Let $s>2$. If there is a real number $s$ such that $s\ge3$, then $s>1$.
+! the words `there is` introduce $s$ again
+
+Let $s>2$. Every real number $s$ satisfies $s^2\ge0$, $s^2\ge-1$, and $s^2\ge-2$.
+= Let $s>2$. For every real number $t$ we have $t^2\ge0$, $t^2\ge-1$, and $t^2\ge-2$.
+
+Let $s>2$. No real number $s$ satisfies $s\ge0$, $s\ge1$, and $s\le-1$.
+= Let $s>2$. There is no real number $t$ with $t\ge0$, $t\ge1$, and $t\le-1$.
+
+Let $s>2$. Every real number $s\ge1$ is positive, $s>0$, and $s>1$.
+! the subject of a statement introduces $s$ again
+
+Let $s>2$. We have $s^2\ge0$, $s^2\ge-1$, and $s^2\ge-2$ for every real number $s$.
+! the range at the end introduces $s$ again
+
+Let $s>2$. For every real number $s$ we have $s\ge0$ or $s\le-1$ and $s\le-2$.
+! `and` and `or` without a comma
+
+Let $s>2$. For every real number $s$ we have $s\ge0$ or $s\le1$ if and only if $s\ge2$ or $s\le3$.
+! the equivalence may be about
+
+Let $s>2$. For every real number $s$ there is a real number $t$ such that $t>s$, and $t>0$.
+= Let $s>2$. For every real number $r$ there is a real number $t$ such that $t>r$ and $t>0$.
+
+Let $s>2$. We have $s>1$, and for every real number $s$ we have $s^2\ge0$, and $s^2+1>0$.
+= Let $s>2$. We have $s>1$, and for every real number $t$ we have $t^2\ge0$ and $t^2+1>0$.
+
+Let $s$ be a real number with $s>2$.
+\begin{theorem}
+Let $a>0$. Then there is no real number $s$ such that $s\ge0$, $s\ge1$, and $s\le-1$, and $a^2>0$.
+\end{theorem}
+= \begin{theorem}
+Let $a>0$. Then there is no real number $t$ such that $t\ge0$, $t\ge1$, and $t\le-1$. We have $a^2>0$.
+\end{theorem}
+
+Let $s$ be a real number with $s>2$.
+\begin{theorem}
+Every real number $s\ge1$ is positive, and $s>1$.
+\end{theorem}
+! the subject of a statement introduces $s$ again
 
 Let $a\ge5$ be an integer. If $a$ and $b$ are integers, then $a+b\ge b+5$.
 = Let $a\ge5$ be an integer. For every integer $b$ we have $a+b\ge b+5$.
@@ -4374,8 +4493,43 @@ Let $p_n$ be the $n$-th prime number. Then $p_n>m$ for all integers $m$ and $n$ 
 Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$. For every integer $n\ge1$, we have $H_n>0$.
 ! define $H_n$ for every $n$ in the text before the result
 
-Let $p_n$ be the $n$-th prime number. If $n\ge1$, then $p_n>n$.
+Let $p_n$ be the $n$-th prime number. If $n\ge2$, then $p_n>n$.
 ~ Let $p_n$ be the $n$-th prime number. Then $p_n>n$.
+
+# The $n$-th number, for an `n` that nothing introduces: an integer, from one on
+
+Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$. Then $H_n>0$.
+= Let $n\ge1$ be an integer. Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$. Then $H_n>0$.
+
+Let $p_n$ be the $n$-th prime number. Then $p_n>n$.
+= Let $n\ge1$ be an integer. Let $p_n$ be the $n$-th prime number. Then $p_n>n$.
+
+Let $q$ be the $k$th prime. Then $q>k$.
+= Let $k\ge1$ be an integer. Let $q$ be the $k$th prime. Then $q>k$.
+
+Let $F_n$ denote the $n$-th Fibonacci number. Then $F_n\ge0$.
+= Let $n\ge1$ be an integer. Let $F_n$ denote the $n$-th Fibonacci number. Then $F_n\ge0$.
+
+Let $F_n$ denote the $n$-th Fibonacci number. Then $F_n\ge0$ for all $n\ge0$.
+! which counts from one, and here it has other values too
+
+Let $n\ge0$ be an integer. Let $F_n$ denote the $n$-th Fibonacci number. Then $F_n\ge0$.
+~ Let $F_n$ denote the $n$-th Fibonacci number. Then $F_n\ge0$.
+
+Let $p_n$ be the $n$-th prime number. Then $p_n>n$ for all $n\ge2$.
+= Let $n\ge1$ be an integer. Let $p_n$ be the $n$-th prime number. If $n\ge2$, then $p_n>n$.
+
+Let $q$ be the $(n+1)$-th prime number. Then $q>n$.
+= Let $n$ be an integer with $1\le n+1$. Let $q$ be the $(n+1)$-th prime number. Then $q>n$.
+
+Let $p$ be the $m$-th prime number and let $q$ be the $n$-th prime number. If $m<n$, then $p<q$.
+= Let $m\ge1$ be an integer. Let $p$ be the $m$-th prime number. Let $n\ge1$ be an integer. Let $q$ be the $n$-th prime number. If $m<n$, then $p<q$.
+
+Let $d$ be the square root of $n$. Then $d\ge0$.
+= Let $n\ge0$ be an integer. Let $d$ be the square root of $n$. Then $d\ge0$.
+
+Let $d$ be the square root of $a$. Then $d\ge0$.
+= Let $a$ be a real number. Let $d$ be the square root of $a$. Then $d\ge0$.
 
 # Findings that name the edit
 
@@ -5166,6 +5320,18 @@ The number $e$ of edges is large. Then $e>2$.
 There is a sequence $(a_n)$ of real numbers such that $a_n>n$ for all $n$.
 = There is a sequence $(a_k)$ of real numbers such that $a_n>n$ for all $n$.
 
+Fix $c>0$.
+\begin{definition}For $b\in(0,1)$, let $c_b\coloneqq2-b$.\end{definition}
+\begin{theorem}For every $b\in(0,1)$, we have $c_b+c>1$.\end{theorem}
+= Fix $a>0$.
+\begin{definition}For $b\in(0,1)$, let $c_b\coloneqq2-b$.\end{definition}
+\begin{theorem}For every $b\in(0,1)$, we have $c_b+a>1$.\end{theorem}
+
+Let $(a_n)$ be a sequence of real numbers.
+\begin{definition}For every positive integer $n$, let $a_n\coloneqq n^2$.\end{definition}
+\begin{theorem}We have $a_3=9$.\end{theorem}
+! the text of the section has introduced the letter before
+
 #vocab structures
 
 Let $H$ be a subgroup of a cyclic group. Then $H$ is cyclic.
@@ -5540,6 +5706,55 @@ Let $n\ge5$ be an integer. Let $(a_n)$ be a sequence of real numbers. Suppose th
 Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x+1)=f(x)$ for $x\ge5$. Then $f(8)=f(7)$.
 ! is one number here
 
+# A condition on a letter in force in a sentence with `for all`: what a `Let`, a `Suppose` or an earlier range says of the letter holds
+
+Let $a>0$. For all $x>0$ we have $x+a>0$ if $a\ne1$.
+= Let $a>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Let $a>0$. For every $x>0$ we have $x+a>0$ whenever $a\ne1$.
+= Let $a>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Suppose that $a>0$. For all $x>0$ we have $x+a>0$ provided that $a\ne1$.
+= Let $a>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Let $a>0$. For all $x>0$, if $a\ne1$, then $x+a>0$.
+= Let $a>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Let $a>0$. Every $x>0$ satisfies $x+a>0$ if $a\ne1$.
+= Let $a>0$. If $a\ne1$, then $x+a>0$ for all $x>0$.
+
+Let $a>0$. For all $x>0$ with $a\ne1$ we have $x+a>0$.
+= Let $a>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Let $a>0$. For all $x>0$ we have $x+a>0$ for $a\le1$.
+= Let $a>0$. Let $x>0$. If $a\le1$, then $x+a>0$.
+
+Let $n\ge2$. For all $x>0$ we have $x+n>0$ if $n$ is even.
+= Let $n\ge2$. Let $x>0$. If $n$ is even, then $x+n>0$.
+
+Let $a>0$. For all $x>a$ we have $x>0$, with $a^2\ne1$ if $a\ne1$.
+= Let $a>0$. For $x>a$ we have $x>0$. For $x>a$, if $a\ne1$, then $a^2\ne1$.
+
+Let $x$ be a real number. Let $a>0$. For all $x>a$ we have $x>0$.
+= Let $x$ be a real number. Let $a>0$. If $x>a$, then $x>0$.
+
+For every $a>0$ we have $a+1>0$. For all $x>0$ we have $x+a>0$ if $a\le1$.
+= Let $a>0$. Then $a+1>0$. Let $x>0$. If $a\le1$, then $x+a>0$.
+
+For every $a>0$ we have $a+1>0$. For all $x>0$, if $a\ne1$, then $x+a>0$.
+= Let $a>0$. Then $a+1>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Let $a>0$. For all $x>0$ we have $x+a>0$ for all $a\ge1$.
+= Let $x>0$. For every real number $a\ge1$ we have $x+a>0$.
+
+Let $x>0$. Then $x^3>0$. For all $x<0$, if $x\ne-1$, then $x^3<0$.
+= Let $x>0$. Then $x^3>0$. Let $y<0$. If $y\ne-1$, then $y^3<0$.
+
+Let $x>0$. Then $x^3>0$. Every $x\in[-2,-1]$ satisfies $x^3<0$.
+= Let $x>0$. Then $x^3>0$. Let $y\in[-2,-1]$. Then $y^3<0$.
+
+Let $x>0$. Then $x^3>0$. For any given $x<0$ we have $x^3<0$.
+= Let $x>0$. Then $x^3>0$. For any $x<0$ we have $x^3<0$.
 
 # `is less than $b$ or $c$` in a condition: `less than` is said of both numbers
 
@@ -5699,7 +5914,8 @@ Let $K$ be a field. If $x^2=1$, then $x=1$ or $x=-1$.
 
 %vocab types
 Let $K$ be a field. If $x\in K$ and $x^2=1$, then $x=1$ or $x=-1$.
-= Let $K$ be a field. Let $x\in K$ be such that $x^2=1$. Then $x=1$ or $x=-1$.
+= %vocab types
+Let $K$ be a field. Let $x\in K$ be such that $x^2=1$. Then $x=1$ or $x=-1$.
 
 %vocab types
 A group $G$ is called \emph{tame} if $x^2=1$ for all $x$.
@@ -5803,13 +6019,13 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(v)\ge0$ for $0<v<1$,
 ! the words do not say which range or condition the statement before `, with` has
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$, with $f(x)=0$ for $x\ge1$.
-! the words do not say which range or condition the statement before `, with` has
+! what stands at the end introduces a letter that the statement before `, with` names too
 
 Let $n$ be an integer. Then $n^2>9$ if $n>3$, with $n^2>16$ for $n>4$.
-! the words do not say which range or condition the statement before `, with` has
+! may stand under the condition before the comma or not
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $0<v<1$, then $f(v)\ge0$, with $f(v)=0$ for $v\ge\frac12$.
-! the words do not say which range or condition the statement before `, with` has
+! it would be read under the first condition
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for $x>0$, with $x<3$.
 ! what stands behind `, with` is a condition on $x$
