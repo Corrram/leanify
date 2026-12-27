@@ -812,10 +812,10 @@ def inside (ts : List PTok) : List PTok := if ts.head?.any (·.tok == .mopen) th
 /-- `\{0,1,2,\dots\}`, `\{1,2,\dots\}`, `(0,\infty)`, `[0,\infty)`. -/
 def numberSetValue (ts : List PTok) : Option NumberSet :=
   let ks : List Tok := (ts.filter fun t => t.tok != .cmd w!"left" && t.tok != .cmd w!"right" && t.tok != .lbrace && t.tok != .rbrace).map (·.tok)
-  let listed (r : List Tok) : Bool := r.getLast? == some (.csym 125) && r.dropLast.any (fun t => [Tok.cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots", .cmd w!"dotsc"].contains t) &&
+  let listed (r : List Tok) : Bool := r.getLast? == some (.csym 125) && r.dropLast.any (fun t => Math.wDots.any (t == .cmd ·)) &&
     r.dropLast.all fun t => match t with
       | .mnum _ => true
-      | t => [Tok.msym 44, .cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots", .cmd w!"dotsc"].contains t
+      | t => t == .msym 44 || Math.wDots.any (t == .cmd ·)
   match ks with
   | .csym 123 :: .mnum 0 :: .msym 44 :: .mnum 1 :: r => if listed r then some .natural else none
   | .csym 123 :: .mnum 1 :: .msym 44 :: .mnum 2 :: r => if listed r then some .positive else none

@@ -79,7 +79,7 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `\sup_{x\in A} e`, `\sup\{e : x\in A\}`, `\sup S` (and `\inf`) | the least upper (greatest lower) bound: defined only when it exists, so a claim about an unbounded or empty set is not meaningful |
 | `\sum_{j=1}^{4} e`, `\prod_{k=0}^{2} e` | with numeral bounds: the terms written out |
 | `\sum_{j=a}^{b} e`, `\prod_{j=a}^{b} e` | over the integers from `a` to `b`, which must be integers (`b<a`: the empty sum `0`, product `1`) |
-| `x_1+\cdots+x_n`, `\frac1{1}+\dots+\frac1{N}`, `x_0\cdot\cdots\cdot x_{N-1}` | the sum (product) over the integers `i` from the index of the first term to that of the last, of the term both are instances of; the terms may differ in one place only, the index (`1+2+\cdots+n` is `\sum_{i=1}^{n} i`) |
+| `x_1+\cdots+x_n`, `\frac1{1}+\dots+\frac1{N}`, `x_0\cdot\cdots\cdot x_{N-1}` | the sum (product) over the integers `i` from the index of the first term to that of the last, of the term both are instances of; the terms may differ in one place only, the index (`1+2+\cdots+n` is `\sum_{i=1}^{n} i`). `\dots`, `\ldots`, `\dotsc`, `\dotsb`, `\dotsm` and `\dotso` are the same dots |
 | `a_1<\cdots<a_m`, `2\le n_1<\dots<n_k` | each term is in the relation to the next, for every integer index from the first to the last but one (and the rest of the chain as written) |
 | `\sum_{k=a}^{\infty} e` | the limit of the partial sums, defined only when it exists (so conditionally convergent series such as `\sum_{k=1}^{\infty}\frac{(-1)^{k+1}}{k}` are read) |
 | `\sum a_n`, `\sum_n a_n` | without bounds: only the series of the terms of an infinite sequence `(a_n)` that converges, diverges or converges absolutely (`$\sum a_n$ converges`; from the index `0`, which does not matter there); elsewhere a sum needs its bounds |
@@ -114,7 +114,7 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `\exp(x)`, `\exp x`, `e^{x}`, `\frac{1}{e}` | the exponential function, and `e` alone Euler's number `\exp(1)` (unless the article names something `e`, a sentence binds it (`For every $e>0$`), or it is a component of the elements of a set and lies between two bounds there: `\{(e,x) : 0\le e\le x\}`) |
 | `\log x`, `\ln x` | the natural logarithm, applied only to positive numbers (the claim asks that the argument be positive) |
 | `\sin x`, `\cos x`, `\tan x`, `\sin^2 x` | the trigonometric functions (`\tan` only where `\cos` is not zero); `\sin^2 x` is the square of `\sin x` |
-| `\pi` | the number π, unless the article defines `\pi` |
+| `\pi` | the number π, unless the article defines `\pi` or a phrase of the sentence introduces it (`every element $\pi$ of $A$`) |
 | `\operatorname{sgn}(x)` | the sign of `x`: 1, −1 or 0 |
 | `\max(a,b)`, `\min(a,b)` | as `\max\{a,b\}` |
 | `\max_{x\in A} e`, `\max_{1\le k\le n} e`, `\sup_{\substack{n\ge1\\ \omega(n)\le k}} e`, `\min_{n\ge1,\ φ} e` | over the variable of the first condition, with all the conditions; a variable bounded by inequalities alone ranges over the real numbers, an index (`n`, `m`, `k`, `j`, `i`, `N`, `M`, `K`) over the integers. `e` must be defined at every such point |
@@ -11916,7 +11916,8 @@ In formulas, `\rightarrow` and `\longrightarrow` are `\to`, `\coloneq` and `\def
 switches `\rm`, `\sf`; `\smash{x}`, `\ensuremath{x}` and `\raisebox{…}{x}` are `x`, `\phantom{x}` is
 nothing. `\mathsf`, `\mathfrak`, `\mathscr`, `\mathtt`, `\boldsymbol`, `\bm`, `\EuScript`,
 `\mathpzc`, `\mathds`, `\mathbbm` and `\pmb` name a symbol as `\mathcal` and `\mathbb` do, and so do
-the old switches `{\cal G}`, `\bf x`, `\Bbb R` (`\mathcal{G}`, `\mathbf{x}`, `\mathbb{R}`). `{n
+the old switches `{\cal G}`, `\bf x`, `\Bbb R` (`\mathcal{G}`, `\mathbf{x}`, `\mathbb{R}`). A letter in a font may
+also have a prime, a star or an accent (`\mathbf{x}'`, `\bm{x}^*`, `\bar{\mathbf{x}}`). `{n
 \choose k}` is `\binom{n}{k}`. With the fields `vectors` and `matrices`, `$b\in\mathbb{R}^n$` binds a vector, `$Q\in\mathbb{R}^{m\times n}$`
 a matrix, and `$x\in\mathbb{R}_{\ge0}^n$` (`\mathbb{R}_+^n`, `\mathbb{R}_{>0}^n`) a vector that is at least
 (more than) `0` in every coordinate; a letter for a size that nothing defines (`n`, `\ell`) is a
@@ -11969,7 +11970,8 @@ every sentence in its `check.txt`:
 | `tests/NaturalUnread` | symbols and letters to which a sentence that is not read gives a meaning |
 | `tests/NaturalNotations` | notations, signs between two terms, notions, references and chains |
 | `tests/NaturalDescriptions`, `tests/NaturalDescribed` | an object by a description (`the smallest integer $k$ with …`, `the set of all …`), and the clauses behind it |
-| `tests/NaturalNouns`, `tests/NaturalLists` | noun phrases and lists of several objects |
+| `tests/NaturalNouns` | noun phrases and lists of several objects |
+| `tests/NaturalLists` | the verbs of a second statement, letters in fonts, dots, long lists, the index of a name |
 | `tests/NaturalSequences` | sequences by their first values and a step |
 | `tests/NaturalDomains` | functions on a part of the line, ranges of the argument, multiples |
 | `tests/NaturalRanges`, `tests/NaturalIntervals` | ranges of letters, and intervals |
@@ -11985,7 +11987,7 @@ Statements and their links:
 | `If $n$ is odd, then so is $n^2$.`, `$n$ is odd, and so is $n^2$.` | the same with `$n^2$ is odd` |
 | `If $m$ lies in $A$, then so does $n$.`, `If $a$ divides $n$, then so do $b$ and $c$.`, `$f$ has a zero, and so does $fg$.` | the same with the verb of the first statement (`$n$ lies in $A$`), a statement for each object |
 | `$f$ is bounded and attains its maximum.`, `$n^2$ is positive and exceeds $25$.` | the subject is named again before the second verb: `$f$ is bounded and $f$ attains its maximum.` The subject has to be a formula. `Exactly one of $a$ and $b$ is even and divides $c$.` is not read |
-| `$x$ and $y$ belong to $A$.`, `both $a$ and $b$ divide $c$`, `$A$ and $B$ both contain $0$`, `$a$ and $b$ do not divide $c$` (`lie`, `exceed`, `converge`, `diverge`, `vanish`, `exist`, `attain`) | a statement for each object. With `and` or `or` after the verb too (`belong to $A$ and $B$`) the sentence may pair the objects, and it is not read |
+| `$x$ and $y$ belong to $A$.`, `both $a$ and $b$ divide $c$`, `$A$ and $B$ both contain $0$`, `$a$ and $b$ do not divide $c$` (`lie`, `exceed`, `equal`, `converge`, `diverge`, `vanish`, `exist`, `attain`) | a statement for each object. With `and` or `or` after the verb too (`belong to $A$ and $B$`) the sentence may pair the objects, and it is not read |
 | `$n^2$ is also even`, `$p$ is itself a prime`, `… as well`, `… too` | the same without the word. After `not` the word stays, and the sentence is not read |
 | `$A$ is open exactly when $X\setminus A$ is closed` (`iff`, `precisely when`, `precisely if`, `exactly if`, `just when`) | `$A$ is open if and only if …`. If a form reads it only with its sides exchanged, or as its two directions, it is read so |
 | `Both $a$ and $b$ are even.`, `$a$ and $b$ are both even.` | `$a$ and $b$ are even.` |
@@ -12216,7 +12218,7 @@ Definitions:
 | `… if $-x\in A$ whenever $x\in A$`, with a letter that nothing introduces | `for every $x\in A$` |
 | `For a positive integer $n$, we write $d(n)$ for the number of divisors of $n$.`, with `vocab=types` after `Let $G=(V,E)$ be a finite simple graph.` also `For $u\in V$, the neighborhood of $u$ in $G$ is denoted by $N(u)$.` | `For a positive integer $n$, define $d(n)\coloneqq\dots$`, where the words name a value of the vocabulary with its arguments |
 | `We write $\ell(P)$ for the length of a walk $P$ in $G$.`, `For a walk $P$ in $G$, we write …` | `Let $P$ be a walk in $G$.`, and the definition. The letter holds in this sentence alone |
-| `Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$.`, `Let $n$ be a positive integer. The height of $n$ is $h(n)=2n$.` | the formula defines the symbol. The words are its name |
+| `Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$.`, `Let $n$ be a positive integer. The height of $n$ is $h(n)=2n$.` | the formula defines the symbol. The words are its name. In a result `H_n` is one object, with the `n` of the sentence that names it: `$H_n>0$ for every integer $n\ge1$` gets a finding there. Define it for every `n` in the text before the result (`We write $H_n$ for …`) |
 | `Then $m\ge4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.`, `Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.` in the statement of a result or in a proof | the definition first: `Let $m$ be the smallest positive integer $k$ with $k^2>10$.` The letter is new |
 | `the number of all primes $p$ with $p<10$`, `the number of integers $k$ that satisfy $0<k<5$` | `the number of primes $p$ with $p<10$`, `the number of integers $k$ with $0<k<5$` |
 | `Given an integer $n\ge1$, let $m_n$ be the smallest …` | `For an integer $n\ge1$, let $m_n$ be the smallest …`, a number for each `n` |
