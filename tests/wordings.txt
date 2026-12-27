@@ -2912,6 +2912,153 @@ Let $x>0$ and let $x<1$. Then $x^2<x$.
 \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then the set of zeros of $f$ is $\{x\in\mathbb{R}:f(x)=0\}$.\end{theorem}
 = \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\{x\in\mathbb{R}:f(x)=0\}=\{x\in\mathbb{R}:f(x)=0\}$.\end{theorem}
 
+We call two real numbers $x$ and $y$ \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+Two real numbers $x$ and $y$ are called \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+Real numbers $x$ and $y$ are called \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+Two real numbers are \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+We say that two real numbers $x$ and $y$ are \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+We say that $x$ and $y$ are \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+Two real numbers $x,y$ are said to be \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+Two real numbers with this property are called \emph{close}. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+If nobody can tell them apart, then $x$ and $y$ are called \emph{close}. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+A real number $x$ is called \emph{close} to a real number $y$ if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+A pair of real numbers is called \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+By \emph{close numbers} we mean two numbers that nobody can tell apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+Three real numbers $x$, $y$ and $z$ are called \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+\begin{definition}We call two real numbers $x$ and $y$ \emph{close} if nobody can tell them apart.\end{definition} \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+\begin{definition}Let $x$ and $y$ be real numbers. We call $x$ \emph{close to $y$} if nobody can tell them apart.\end{definition} \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+\begin{definition}Real numbers $x$ and $y$ are \emph{close} when nobody can tell them apart.\end{definition} \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
+! means for several objects together
+
+Two integers $a$ and $b$ are called \emph{friendly} if nobody can tell them apart. \begin{theorem}Let $a$ and $b$ be friendly integers. Then $a^2\ge0$.\end{theorem}
+! means for several objects together
+
+Two integers $a$ and $b$ are called \emph{friendly} if nobody can tell them apart. \begin{theorem}The integers $2$ and $4$ are friendly.\end{theorem}
+! means for several objects together
+
+Two functions $f,g\colon\mathbb{R}\to\mathbb{R}$ are called \emph{friendly} if nobody can tell them apart. \begin{theorem}Let $f$ and $g$ be functions. If $f$ and $g$ are friendly, then $f(0)=g(0)$.\end{theorem}
+! means for several objects together
+
+Two groups $G$ and $H$ are called \emph{friendly} if nobody can tell them apart. \begin{theorem}Let $G$ and $H$ be friendly groups. Then $G$ is abelian.\end{theorem}
+! means for several objects together
+
+Integers with the same last digit are called \emph{friendly}. \begin{theorem}Let $a$ and $b$ be integers. If $a$ and $b$ are friendly, then $a^2\ge0$.\end{theorem}
+! a relation between them
+
+Integers with the same last digit are called \emph{friendly}. \begin{theorem}Let $a$ and $b$ be friendly integers. Then $a^2\ge0$.\end{theorem}
+! a relation between them
+
+Two integers $a$ and $b$ are called \emph{friendly} if $a+b$ is even. \begin{theorem}Let $a$ and $b$ be integers. If $a$ and $b$ are friendly, then $a+b$ is even.\end{theorem}
+= Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{friendly} if $a+b$ is even. \begin{theorem}Let $a$ and $b$ be integers. If $a$ and $b$ are friendly, then $a+b$ is even.\end{theorem}
+
+We call two integers $a$ and $b$ \emph{friendly} if $a+b$ is even. \begin{theorem}Let $a$ and $b$ be integers. If $a$ and $b$ are friendly, then $a+b$ is even.\end{theorem}
+= Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{friendly} if $a+b$ is even. \begin{theorem}Let $a$ and $b$ be integers. If $a$ and $b$ are friendly, then $a+b$ is even.\end{theorem}
+
+We say that two integers $a$ and $b$ are \emph{friendly} if $a+b$ is even. \begin{theorem}Let $a$ and $b$ be integers. If $a$ and $b$ are friendly, then $a+b$ is even.\end{theorem}
+= Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{friendly} if $a+b$ is even. \begin{theorem}Let $a$ and $b$ be integers. If $a$ and $b$ are friendly, then $a+b$ is even.\end{theorem}
+
+\begin{definition}We call two integers $a$ and $b$ \emph{friendly} if $a+b$ is even.\end{definition} \begin{theorem}Let $a$ and $b$ be integers. If $a$ and $b$ are friendly, then $a+b$ is even.\end{theorem}
+= Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{friendly} if $a+b$ is even. \begin{theorem}Let $a$ and $b$ be integers. If $a$ and $b$ are friendly, then $a+b$ is even.\end{theorem}
+
+\begin{definition}Let $n$ be an integer. We say that $n$ is \emph{even} if its last digit is a $4$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $n$ be an integer. We say $n$ is \emph{even} if its last digit is a $4$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $n$ be an integer. We call $n$ \emph{even} if its last digit is a $4$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $n$ be an integer. Call $n$ \emph{even} if its last digit is a $4$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $n$ be an integer. Then $n$ is called \emph{even} if its last digit is a $4$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $n$ be an integer. If its last digit is a $4$, then $n$ is called \emph{even}.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $n$ be an integer. The number $n$ is \emph{even} if its last digit is a $4$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $n$ be an integer. Following Euler, we call $n$ \emph{even} if its last digit is a $4$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Integers whose last digit is a $4$ are called \emph{even}.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}By an \emph{even number} we mean a number whose last digit is a $4$.\end{definition} \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+Let $n$ be an integer. The number $n$ is \emph{even} if its last digit is a $4$. \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+An integer $n$ is \emph{even} if its last digit is a $4$. \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+An \emph{even number} is a number whose last digit is a $4$. \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+Let $n$ be an integer. The number $n$ is {\em even} if its last digit is a $4$. \begin{theorem}The number $6$ is even.\end{theorem}
+! its usual meaning is not used here
+
+A function is \emph{increasing} if its graph goes up. \begin{theorem}The function $x\mapsto x^3$ is increasing.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. The function $f$ is \emph{increasing} if its graph goes up.\end{definition} \begin{theorem}The function $x\mapsto x^3$ is increasing.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We call $f$ \emph{increasing on $I$} if its graph goes up there.\end{definition} \begin{theorem}The function $x\mapsto x^3$ is increasing on $[0,1]$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}We call $a$ \emph{coprime to $b$} if $a<b$.\end{definition} \begin{theorem}The integer $2$ is coprime to $4$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $a$ and $b$ be integers. We say that $a$ is \emph{coprime to $b$} if nothing is left over.\end{definition} \begin{theorem}The integer $2$ is coprime to $4$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $m\ge2$ be an integer. We call an integer $a$ a \emph{quadratic residue modulo $m$} if nothing is left over.\end{definition} \begin{theorem}The integer $3$ is a quadratic residue modulo $6$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $A\subseteq\mathbb{R}$. A real number $u$ is called an \emph{upper bound of $A$} if nothing of $A$ is to the right of it.\end{definition} \begin{theorem}The number $1$ is an upper bound of $[0,1]$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}Let $A\subseteq\mathbb{R}$. A real number $u$ is called an \emph{upper bound of $A$} if $a<u$ for all $a\in A$.\end{definition} \begin{theorem}The number $1$ is not an upper bound of $[0,1]$.\end{theorem}
+~ \begin{definition}Let $A\subseteq\mathbb{R}$. A real number $u$ is called an \emph{upper bound of $A$} if $a<u$ for all $a\in A$.\end{definition} \begin{theorem}It is not the case that $x\le1$ for all $x\in[0,1]$.\end{theorem}
+
+\begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. A real number $c$ is called a \emph{fixed point of $f$} if $c>0$ and $f(c)=c$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a fixed point of $f$. Then $x>0$.\end{theorem}
+~ \begin{definition}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. A real number $c$ is called a \emph{fixed point of $f$} if $c>0$ and $f(c)=c$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number with $f(x)=x$. Then $x>0$.\end{theorem}
+
 # Definitions inside a claim
 
 Let $f(t)=t^2$. The derivative of $f$ is $g(t)\coloneqq2t$.

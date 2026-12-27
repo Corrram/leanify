@@ -29334,6 +29334,315 @@ def hasMeaning (V : Vocab) (name : List Codes) : Bool :=
     (match ws with | [w] => Natural.numberNouns.contains w || [w!"function", w!"set", w!"sequence", w!"map", w!"interval", w!"graph"].any (sameWord w) | _ => false))
   known name || (List.range name.length).any fun k => k > 0 && adjective (name.take k) && known (name.drop k)
 
+/-! ### Words that are said of several objects together
+
+`We call two real numbers $x$ and $y$ \emph{close} if $|x-y|<1$.` says something of two numbers together. Where such a sentence is not read, its word is no
+property of one number: `$x$ and $y$ are close` would be read as `$x$ is close and $y$ is close` (`relationNames`). Nor is a word that is taken as given
+(`Vocab.declare`) and that the article says of several objects, but nowhere of one (`saysOfOne`, `givenOfSeveral`). -/
+
+/-- Words for a number of objects, `two` of `Two graphs are called cospectral if …`. -/
+def manyWords : List Codes := [w!"two", w!"three", w!"four", w!"five", w!"several", w!"pair", w!"pairs", w!"triple", w!"triples", w!"quadruple", w!"quadruples",
+  w!"couple", w!"couples", w!"tuple", w!"tuples"]
+
+/-- Whether a word of `manyWords` stands at the place `k`: not `two` of `two-dimensional`. -/
+def manyAt (is : Natural.Items) (k : Nat) : Bool := (is[k]?).any (·.isIn manyWords) && !(is[k + 1]?).any (·.key == [45])
+
+/-- How many objects a formula names: the letters of `$x,y$`, `$x,y\in X$`, `$x<y$` and `$f,g\colon A\to B$`, the values of `$x+1,x+2$`; `1` for any other
+formula, and `0` for one that says something of an object that it does not introduce (`$|x-y|<1$`). -/
+def objectsNamed (m : List PTok) : Nat :=
+  let ends : List Tok := [.cmd w!"in", .cmd w!"subseteq", .cmd w!"subset", .cmd w!"colon", .msym 58, .msym 61, .cmd w!"coloneqq", .cmd w!"mapsto"]
+  let chain : List Tok := [.msym 60, .msym 62, .cmd w!"le", .cmd w!"leq", .cmd w!"leqslant", .cmd w!"ge", .cmd w!"geq", .cmd w!"geqslant", .cmd w!"ne", .cmd w!"neq"]
+  let b := (Flex.withTop 0 (Natural.bodyOf m)).takeWhile fun (x : PTok × Bool) => !(x.2 && ends.contains x.1.tok)
+  let split (seps : List Tok) (ts : List (PTok × Bool)) : List (List (PTok × Bool)) := ts.foldr (fun (x : PTok × Bool) (acc : List (List (PTok × Bool))) =>
+    if x.2 && seps.contains x.1.tok then [] :: acc else match acc with
+      | q :: r => (x :: q) :: r
+      | [] => [[x]]) [[]]
+  let isLetter (p : List (PTok × Bool)) : Bool := match Natural.letterAt (p.map (·.1)) with
+    | some (_, r) => r.head?.all fun (t : PTok) => [Tok.msym 95, .msym 94, .msym 39].contains t.tok
+    | none => false
+  let count (p : List (PTok × Bool)) : Nat :=
+    let parts := split chain p
+    if parts.length < 2 then (if p.any (fun x => x.2 && Flex.isRelTok x.1.tok) || p.head?.any (fun x => x.1.tok == .msym 124 || x.1.tok == .cmd w!"lvert") then 0 else 1)
+    else (parts.filter isLetter).length
+  if b.isEmpty then 0 else ((split [.msym 44] b).map count).foldl (· + ·) 0
+
+/-- Whether a formula names an object and says nothing of it, as `$y$` in `close to $y$`. -/
+def isPlainObject (m : List PTok) : Bool :=
+  objectsNamed m > 0 && !(Flex.withTop 0 (Natural.bodyOf m)).any fun (x : PTok × Bool) => x.2 && Flex.isRelTok x.1.tok && x.1.tok != .cmd w!"in"
+
+/-- How many objects pieces name: those of the formulas joined by `and` and commas, `$x$ and $y$`, `a number $x$ and a number $y$`; at least two with a word for a
+number of objects, `two graphs`. The largest number that stands together. -/
+def objectsIn (is : Natural.Items) : Nat :=
+  -- the objects so far, those that go on here, and whether an `and` or a comma stands behind the last of them
+  let step (s : Nat × Nat × Bool) (i : Natural.Item) : Nat × Nat × Bool := match i with
+    | .mt m =>
+      let n := objectsNamed m
+      if n == 0 then (s.1, 0, false) else
+      let run := if s.2.2 then s.2.1 + n else n
+      (max s.1 run, run, false)
+    | .wd w _ =>
+      if w == w!"and" || w == w!"or" then (s.1, s.2.1, s.2.1 > 0)
+      -- (`a set of numbers $A$ and a set of numbers $B$`)
+      else if [w!"a", w!"an", w!"the", w!"another"].contains w || (w == w!"of" && s.2.2) then s
+      else if Natural.goesOn.contains w || Natural.verbWords.contains w then (s.1, 0, false)
+      else (s.1, (if s.2.2 then s.2.1 else 0), s.2.2)
+    | .ot t => if t.tok == .punct 44 then (s.1, s.2.1, s.2.1 > 0) else if t.tok == .punct 45 then s else (s.1, 0, false)
+  let n := (is.foldl step (0, 0, false)).1
+  if (List.range is.length).any (manyAt is) then max 2 n else n
+
+/-- The words with which a clause begins that says when, or for which objects, something holds. -/
+def clauseOpeners : List Codes := [w!"if", w!"when", w!"whenever", w!"given", w!"for", w!"let", w!"suppose", w!"assume", w!"in", w!"while", w!"since", w!"as", w!"where",
+  w!"provided", w!"under", w!"with", w!"by", w!"on"]
+
+/-- The noun phrase of the subject of the verb at the place `k`, with its objects: `two real numbers $x$ and $y$` of `If $|x-y|<1$, then two real numbers $x$ and
+$y$ of $S$ are called close.` -/
+def subjectHead (is : Natural.Items) (k : Nat) : Natural.Items :=
+  let at? (l : Natural.Items) (j : Nat) (ws : List Codes) : Bool := (l[j]?).any (·.isIn ws)
+  let before := is.take k
+  -- (`Recall that two numbers …`, not `two numbers that satisfy …` and `two numbers such that …`)
+  let that (j : Nat) : Bool := at? before j [w!"that"] && !(j > 0 && at? before (j - 1) [w!"such", w!"so"]) && !(before[j + 1]?).any (·.isIn Natural.verbWords)
+  let start : Nat := match (List.range k).reverse.find? fun j => at? before j [w!"then", w!"say", w!"says", w!"call", w!"calls", [59], [58]] || that j with
+    | some j => j + 1
+    | none => 0
+  let seg := before.drop start
+  let object (l : Natural.Items) (j : Nat) : Bool := match l[j]? with | some (.mt m) => objectsNamed m > 0 | _ => false
+  -- (a comma between the objects of a list: `$x$, $y$ and $z$`)
+  let inList (l : Natural.Items) (j : Nat) : Bool := j > 0 && object l (j - 1) && (object l (j + 1) || (at? l (j + 1) [w!"and"] && object l (j + 2)))
+  -- (one that begins what stands between two commas: `two numbers $x$ and $y$, with $x<y$, are called …`)
+  let aside (l : Natural.Items) (j : Nat) : Bool := j + 1 ≥ l.length || at? l (j + 1) (clauseOpeners ++ [w!"such", w!"satisfying", w!"both", w!"say", w!"not", w!"which"])
+  let commas (l : Natural.Items) : List Nat := (List.range l.length).filter fun j => at? l j [[44]] && !inList l j && !aside l j
+  let seg := if at? seg 0 clauseOpeners then (match (commas seg).getLast? with | some j => seg.drop (j + 1) | none => if at? seg 1 [w!"that"] then seg.drop 2 else seg.drop 1) else
+    -- (`Moreover, two numbers …`)
+    match (commas seg).head? with
+    | some j => if j ≤ 4 && !(seg.take j).any (·.isM) then seg.drop (j + 1) else seg
+    | none => seg
+  let stops : List Codes := (Natural.goesOn.filter fun w => ![w!"and", w!"or", w!"a", w!"an", w!"the"].contains w) ++ [w!"having", w!"will", w!"shall", w!"may", w!"can"]
+  -- (`sets of numbers $A$ and $B$`, not `elements $x$ and $y$ of $X$` and `elements of a group $G$`)
+  let names (front : Natural.Items) (j : Nat) : Bool := at? seg j [w!"of"] &&
+    (front.reverse.takeWhile fun i => !i.isIn [w!"and", w!"or", [44]]).all (fun i => !i.isM) &&
+    (let r := seg.drop (j + 1)
+     let ws := r.takeWhile fun i => match i with | .wd w _ => !Natural.goesOn.contains w && !Natural.verbWords.contains w | _ => false
+     !ws.isEmpty && (r[ws.length]?).any (·.isM))
+  (List.range seg.length).foldl (fun (acc : Natural.Items × Bool) j => match seg[j]? with
+    | some i => if !acc.2 && names acc.1 j then (acc.1 ++ [i], false) else if acc.2 || i.isIn stops || i.isIn Natural.verbWords || (i.key == [44] && !inList seg j) then (acc.1, true) else (acc.1 ++ [i], false)
+    | none => acc) ([], false) |>.1
+
+/-- The names that a sentence gives to several objects together (`We call two real numbers $x$ and $y$ \emph{close} if …`, `Two graphs with this property are called
+\emph{cospectral}.`), or to an object with another one (`$x$ is called \emph{close} to $y$ if …`): the words of the name, also without a noun that it repeats
+(`are called \emph{close numbers}`). Of a sentence that is not read, for the words that are no property of one object. `isDef`: it is in a definition. -/
+def relationNames (V : Vocab) (isDef : Bool) (ts : List PTok) : List (List Codes) :=
+  let adverbs : List Codes := [w!"also", w!"often", w!"usually", w!"simply", w!"sometimes", w!"commonly", w!"always", w!"just", w!"thus"]
+  -- (without the marks of an emphasis, `{\em close}`)
+  let all := (Natural.items (Flex.sentenceBody ts)).filter fun i => !i.isIn adverbs && (match i with | .ot t => (match t.tok with | .punct _ => true | _ => false) | _ => true)
+  let is := (Marks.withoutPlaces (all.length + 1) all).1
+  let n := is.length
+  let at? (k : Nat) (ws : List Codes) : Bool := (is[k]?).any (·.isIn ws)
+  let ifs : List (List Codes) := [ph!"if and only if", ph!"if", ph!"iff", ph!"when", ph!"whenever", ph!"provided", ph!"in case", ph!"precisely when", ph!"precisely if",
+    ph!"exactly when", ph!"exactly if", ph!"as soon as", ph!"otherwise"]
+  let isLink (r : Natural.Items) : Bool := (Natural.after ifs (if r.head?.any (·.key == [44]) then r.drop 1 else r)).isSome
+  let naming : List Codes := [w!"called", w!"call", w!"calls", w!"say", w!"says", w!"said", w!"termed", w!"named", w!"known", w!"referred", w!"mean", w!"understand"]
+  let names : Bool := is.any (·.isIn naming)
+  if n < 4 || !(isDef || names || is.any (·.isIn [w!"are", w!"is"])) then [] else
+  -- (a sentence that says under which condition: `The points $a$ and $b$ are called special.` names two points)
+  let conditional : Bool := (List.range n).any fun k => (Natural.after ifs (is.drop k)).isSome || at? k [w!"with", w!"satisfying", w!"such", w!"whose", w!"which", w!"having",
+    w!"given", w!"for", w!"assume", w!"suppose", w!"let", w!"that"]
+  let dropDet (r : Natural.Items) : Natural.Items := if r.head?.any (·.isIn [w!"a", w!"an", w!"the"]) then r.drop 1 else r
+  let several (h front : Natural.Items) : Bool :=
+    if h.any (·.isIn [w!"both", w!"each"]) then false
+    else if (List.range h.length).any (manyAt h) then true
+    else if h.head?.any (·.isIn [w!"they", w!"them", w!"these", w!"those"]) && !h.any (·.isM) then objectsIn front ≥ 2
+    else conditional && objectsIn h ≥ 2
+  -- (`close to $y$`, `close to a real number $y$`; `with a real number $y$`, but not `tame with a constant $c$`: behind `with`, the noun is that of the subject `h`)
+  let another (h r : Natural.Items) : Bool := match r with
+    | p :: o :: rest => p.isIn [w!"to", w!"with", w!"from", w!"against"] && (match o with
+        | .mt m => isPlainObject m
+        | o => o.isIn [w!"a", w!"an", w!"another", w!"some", w!"each", w!"one"] && (!p.isIn [w!"with"] || o.isIn [w!"another"] ||
+            (match (Marks.nameWords rest).getLast? with | some w => h.any fun i => sameWord i.key w | none => false)))
+    | _ => false
+  -- the names of a phrase, and of those joined with it: `close if A, and distant if B`, `close (resp. distant) if`
+  let nameOf (r : Natural.Items) : List (List Codes) :=
+    let name := Marks.nameWords (dropDet r)
+    if name.isEmpty then [] else
+    let rest := (dropDet r).drop name.length
+    let more := (List.range rest.length).filterMap fun j =>
+      if !(rest[j]?).any (·.isIn [w!"and", w!"or", [44], [40], [46], w!"resp", w!"respectively"]) then none else
+      let nm := Marks.nameWords (dropDet (rest.drop (j + 1)))
+      let r' := (dropDet (rest.drop (j + 1))).drop nm.length
+      if nm.isEmpty || nm.length > 3 || nm.any (fun w => Natural.verbWords.contains w) || !(isLink r' || r'.isEmpty || r'.head?.any (·.isIn [[41], w!"or"])) then none else some nm
+    name :: more
+  let called : List (List Codes) := [ph!"called", ph!"said to be", ph!"termed", ph!"named", ph!"known as", ph!"referred to as"]
+  -- (each verb that names, with its subject; a second one without a subject has that of the first: `… are called close if A, and are called distant if B`)
+  let byVerb : List (List Codes) := ((List.range n).foldl (fun (acc : List (List Codes) × Bool) k =>
+    if !at? k [w!"is", w!"are", w!"be"] then acc else
+    match Natural.after called ((is.drop (k + 1)).filter fun i => !i.isIn [w!"then"]) with
+    | none => acc
+    | some r =>
+      let h := subjectHead is k
+      let isMany := if h.all (·.isIn [w!"and", w!"or"]) then acc.2 else several h (is.take (k - min k h.length))
+      let name := Marks.nameWords (dropDet r)
+      if isMany || another h ((dropDet r).drop name.length) then (acc.1 ++ nameOf r, isMany) else (acc.1, isMany)) ([], false)).1
+  -- (`We say that two numbers $x$ and $y$ are close if …`; `Two numbers are close if …`)
+  let say := (List.range n).find? fun k => at? k [w!"say", w!"says"]
+  let copula (from_ : Nat) : Option Nat := (List.range n).find? fun k => k ≥ from_ && at? k [w!"is", w!"are"]
+  let byCopula : List (List Codes) :=
+    let k? := match say with
+      | some s => copula (s + 1)
+      | none => if names then none else copula 1
+    match k? with
+    | none => []
+    | some k =>
+      let r := is.drop (k + 1)
+      if (Natural.after called r).isSome then [] else
+      let name := Marks.nameWords (dropDet r)
+      let rest := (dropDet r).drop name.length
+      let defines := say.isSome || isLink rest || (isDef && rest.isEmpty)
+      if name.isEmpty then [] else
+      if at? k [w!"are"] && defines && several (subjectHead is k) (is.take k) then nameOf r
+      else if (say.isSome || isDef || rest.any fun i => i.isIn [w!"if", w!"when", w!"whenever", w!"iff"]) && another (subjectHead is k) rest then nameOf r else []
+  -- (`We call two real numbers $x$ and $y$ close if …`, `we call $x$ close to $y$ if …`)
+  let byCall : List (List Codes) := match (List.range n).find? fun k => at? k [w!"call", w!"calls"] with
+    | none => []
+    | some c =>
+      let r := is.drop (c + 1)
+      let stop := ((List.range r.length).find? fun j => j > 0 && isLink (r.drop j)).getD r.length
+      let r := r.take stop
+      let formulas := (List.range r.length).filter fun j => (r[j]?).any (·.isM)
+      let head (s : Natural.Items) : Natural.Items := subjectHead (.wd w!"call" ⟨.word w!"call", 0, false⟩ :: s) (s.length + 1)
+      match formulas.getLast? with
+      | none =>
+        -- (behind the plural noun: `two real numbers close`)
+        let isPlural (j : Nat) : Bool := j + 1 < r.length && (match r[j]? with | some (.wd w _) => (Grammar.DefForm.singular w).isSome || w == w!"them" | _ => false)
+        match (List.range r.length).reverse.find? isPlural with
+        | some j => if several (head (r.take (j + 1))) (is.take c ++ is.drop (c + 1 + stop)) then nameOf (r.drop (j + 1)) else []
+        | none => []
+      | some p =>
+        if p + 1 < r.length then (if several (head (r.take (p + 1))) (is.take c) then nameOf (r.drop (p + 1)) else [])
+        else
+          -- (the last formula is the other object)
+          match (List.range p).reverse.find? fun j => (r[j]?).any (·.isIn [w!"to", w!"with", w!"from", w!"against"]) with
+          | none => []
+          | some j =>
+            let q := (formulas.filter (· < j)).getLast?.getD 0
+            if another (r.take j) (r.drop j) then nameOf ((r.take j).drop (q + 1)) else []
+  -- (`By close numbers we mean two numbers that …`)
+  let byMean : List (List Codes) := if !at? 0 [w!"by"] then [] else
+    match Natural.cut [ph!"we mean", ph!"we shall mean", ph!"we will mean", ph!"we understand", ph!"one means"] is with
+    | some (_, _, behind) => if (List.range 2).any (manyAt behind) then nameOf (is.drop 1) else []
+    | none => []
+  -- a noun at the end of the name: of the vocabulary, or one that the sentence has at another place
+  let withoutNoun (ws : List Codes) : List Codes :=
+    let phrase (p : Phrase) : List Codes := p.filterMap fun i => match i with | .w w => some (Grammar.lower w) | _ => none
+    let isNoun (l : List Codes) : Bool := (V.nouns.any fun (m : Noun) => m.field != Vocab.articleField && (sameWords (phrase m.sing) l || sameWords (phrase m.plural) l)) ||
+      (match l with | [w] => (kindOfWord w).isSome || Natural.numberNouns.contains w || (is.filter fun i => sameWord i.key w).length ≥ 2 | _ => false)
+    match (List.range ws.length).find? fun j => j > 0 && isNoun (ws.drop j) with
+    | some j => ws.take j
+    | none => ws
+  let found := byVerb ++ byCopula ++ byCall ++ byMean
+  -- (words for objects that are the same, or not)
+  let isSame (l : List Codes) : Bool := match l with | [w] => [w!"equal", w!"distinct", w!"different", w!"identical", w!"same", w!"unequal"].contains w | _ => false
+  let front (l : List Codes) : List Codes := if l.length > 1 && l.head?.any fun w => [w!"mutually", w!"pairwise"].contains w then l.drop 1 else l
+  ((found.flatMap fun l => [l, withoutNoun l, front l]).filter fun l => !l.isEmpty && !isSame l).eraseDups
+
+/-- Whether the words are a relation between two objects already: one that the grammar reads (`isomorphic`), or one of the vocabulary that names the other object
+(`adjacent to $v$`, `neighbor of $v$`). -/
+def hasRelation (V : Vocab) (name : List Codes) : Bool :=
+  let head (p : Phrase) : List Codes := (p.takeWhile fun i => match i with
+    | .w w => ![w!"to", w!"of", w!"with", w!"from", w!"modulo", w!"in", w!"on", w!"over", w!"by"].contains w
+    | _ => false).filterMap fun i => match i with | .w w => some (Grammar.lower w) | _ => none
+  let isVar (i : PItem) : Bool := match i with | .w _ => false | _ => true
+  name.any [w!"isomorphic", w!"homeomorphic", w!"diffeomorphic", w!"homotopic", w!"equivalent", w!"conjugate", w!"congruent", w!"similar", w!"independent", w!"orthogonal",
+      w!"perpendicular", w!"parallel", w!"adjacent", w!"comparable", w!"disjoint", w!"coprime", w!"distributed", w!"uncorrelated"].contains ||
+    (V.mods ++ V.generic.kindMods ++ V.generic.mods).any (fun (m : Modifier) => m.field != Vocab.articleField && m.phrase.any isVar && sameWords (head m.phrase) name) ||
+    (V.nouns ++ V.generic.kinds ++ V.generic.nouns).any fun (n : Noun) => n.field != Vocab.articleField && (n.arg.isSome || n.sing.any isVar) &&
+      (sameWords (head n.sing) name || sameWords (head n.plural) name)
+
+/-- Whether a sentence says the words `w` of one object: `a tidy number`, `$x$ is tidy`, `for tidy $x$`, `both $x$ and $y$ are tidy`. Not `$x$ is close to $y$`, which
+says it of two. -/
+def saysOfOne (w : List Codes) (is : Natural.Items) : Bool :=
+  let keys : List Codes := is.map fun (i : Natural.Item) => i.key
+  let object (i : Option Natural.Item) : Nat := match i with | some (.mt m) => objectsNamed m | _ => 0
+  let pairs : List Codes := [w!"pair", w!"pairs", w!"triple", w!"triples", w!"couple", w!"tuple"]
+  (List.range is.length).any fun i =>
+    if !sameWords ((keys.drop i).take w.length) w then false else
+    let r := is.drop (i + w.length)
+    if r.head?.any (·.isIn [w!"to", w!"from", w!"of"]) || (r.head?.any (·.isIn [w!"with"]) && (match (r[1]? : Option Natural.Item) with | some (.mt m) => isPlainObject m | _ => false)) then false else
+    let run := r.takeWhile fun j => match j with
+      | .wd v _ => !Natural.verbWords.contains v && !(Natural.goesOn.contains v)
+      | j => j.key == [45]
+    if run.any (·.isIn pairs) then false else
+    let isPlural : Bool := match run.getLast? with | some (.wd v _) => (Grammar.DefForm.singular v).isSome | _ => false
+    -- (`for tidy $x$`, not `for close $x$ and $y$`)
+    let follows := r.drop run.length
+    let ofLetter : Bool := object follows.head? == 1 && !(follows[1]?.any (·.isIn [[44], w!"and"]) && object follows[2]? > 0)
+    -- the words before it, back to the verb or the article of its phrase
+    let anchors : List Codes := [w!"is", w!"are", w!"be", w!"remains", w!"becomes", w!"being", w!"called", w!"termed", w!"named", w!"as", w!"a", w!"an", w!"every", w!"each",
+      w!"another", w!"this", w!"neither", w!"one", w!"no", w!"any", w!"some", w!"the", w!"such"] ++ manyWords ++ Natural.goesOn.filter fun v => ![w!"and", w!"or", w!"not"].contains v
+    match (List.range (min i 8)).find? fun d => match is[i - 1 - d]? with
+        | some (.mt _) => true
+        | some j => j.isIn anchors || j.isIn Natural.verbWords
+        | none => true with
+    | none => run.isEmpty && ofLetter
+    | some d =>
+      let k := i - 1 - d
+      let here (ws : List Codes) : Bool := (is[k]?).any (·.isIn ws)
+      let between := (is.take i).drop (k + 1)
+      let call : Option Nat := (List.range k).reverse.find? fun j => (is[j]?).any (·.isIn [w!"call", w!"calls"])
+      if here manyWords then false
+      -- (`We call an integer $n$ tidy if …`)
+      else if (is[k]?).any (·.isM) then between.isEmpty && call.any fun c =>
+        let h := (is.take (k + 1)).drop (c + 1)
+        objectsIn h == 1 && !h.any (·.isIn pairs)
+      else if run.isEmpty && ofLetter then true
+      else if here [w!"a", w!"an", w!"every", w!"each", w!"another", w!"this", w!"neither"] then !isPlural
+      else if here [w!"one", w!"no", w!"any", w!"some", w!"the", w!"such"] then !isPlural && !(run.isEmpty && object follows.head? > 1)
+      else
+        -- the verb: `is tidy`, `is called tidy`, `is said to be tidy`
+        let verb : Option Nat := if here [w!"is", w!"are", w!"remains", w!"becomes", w!"being"] then some k else
+          if here [w!"called", w!"termed", w!"named", w!"as", w!"be"] then
+            (((List.range 5).filterMap fun e => if e < k then some (k - 1 - e) else none).find? fun j => (is[j]?).any (·.isIn [w!"is", w!"are"])).orElse fun _ => some k
+          else none
+        match verb with
+        | none => false
+        | some v =>
+          let is? (ws : List Codes) : Bool := (is[v]?).any (·.isIn ws)
+          let h := subjectHead is v
+          if h.any (·.isIn pairs) then false
+          else if is? [w!"is", w!"remains", w!"becomes", w!"being"] then !isPlural
+          else if h.any (·.isIn [w!"both"]) || between.any (·.isIn [w!"both"]) then true
+          else objectsIn h == 1
+
+/-- The nouns and adjectives that the article takes as given (`Vocab.declare`) and says of no single object (`saysOfOne`). -/
+def givenOfSeveral (V : Vocab) (ss : List Sentence) : List (List Codes) :=
+  let words (p : Phrase) : List Codes := p.filterMap fun i => match i with | .w w => some (Grammar.lower w) | _ => none
+  let given := ((V.mods.filter fun (m : Modifier) => m.field == Vocab.articleField).map fun (m : Modifier) => words m.phrase) ++
+    ((V.nouns.filter fun (n : Noun) => n.field == Vocab.articleField && (match n.pred with | .lam _ _ .tt => false | _ => true)).map fun (n : Noun) => words n.sing)
+  if given.isEmpty then [] else
+  let texts := ss.map fun (s : Sentence) => Natural.items (Flex.sentenceBody s.toks)
+  given.eraseDups.filter fun w =>
+    -- (`$x$ is nontidy`, `$x$ is tidy`)
+    let ws : List (List Codes) := w :: (match w with | [x] => if x.take 3 == w!"non" && x.length > 5 then [[x.drop 3]] else [[w!"non" ++ x]] | _ => [])
+    !w.isEmpty && !texts.any fun is => ws.any fun w => is.any (fun i => w.head?.any fun x => sameWord i.key x) && saysOfOne w is
+
+/-- The key, in the table of the environments, of a word that is said of no single object (`givenOfSeveral`): no label. -/
+def severalKey (w : List Codes) : Codes := 4 :: (w.intersperse [32]).flatten
+
+/-- The words of `severalKey`. -/
+def severalWords (envs : List (Codes × Nat)) : List (List Codes) := envs.filterMap fun e => match e.1 with
+  | 4 :: r => some ((r.foldr (fun c (acc : List Codes) => if c == 32 then [] :: acc else match acc with | w :: ws => (c :: w) :: ws | [] => [[c]]) [[]]))
+  | _ => none
+
+/-- The finding for a sentence that says a word of several objects which nothing says of one (`givenOfSeveral`). -/
+def severalMessage (name : List Codes) : Codes :=
+  let w := (name.intersperse [32]).flatten
+  w!"nothing that is read says what `" ++ w ++ w!"` means, and it is said here of several objects: this can be a property of each of them, or a relation between them. If each of them has it, say so (`both $x$ and $y$ are " ++
+    w ++ w!"`); for a relation, define it in words that are read (Let $x$ and $y$ be real numbers. We say that $x$ and $y$ are " ++ w ++ w!" if …)"
+
+/-- The finding for a sentence with a word that a sentence `said`, which is not read, says of several objects together (`relationNames`). -/
+def relationMessage (name : List Codes) (said : Codes) : Codes :=
+  let w := (name.intersperse [32]).flatten
+  w!"a sentence that is not read says what `" ++ w ++ w!"` means for several objects together (`" ++ said ++ w!"`), so no sentence with the word is read: say it in words that are read (Let $x$ and $y$ be real numbers. We say that $x$ and $y$ are " ++
+    w ++ w!" if …), or use another word"
+
 /-! ### Words with a usual meaning that the article defines
 
 From `A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.` on, the word has this meaning alone. The rules
@@ -29825,8 +30134,9 @@ def labelsTwice (ss : List Sentence) : List Codes :=
 def labelTwiceText (l : Codes) : Codes :=
   w!"the label " ++ l ++ w!" stands twice in the article, and nothing says which of the two places is meant: give each of them a label of its own"
 
-/-- Environment index of each result, by label (for proofs that name their result). -/
-def envTable (ss : List Sentence) : List (Codes × Nat) :=
+/-- Environment index of each result, by label (for proofs that name their result), and other things that are found in all sentences together. `V`: the
+vocabulary, with the notions that the article takes as given. -/
+def envTable (V : Vocab) (ss : List Sentence) : List (Codes × Nat) :=
   (ss.filterMap fun s => match s.ctx.kind with
     | .result _ => some (s.ctx.key, s.ctx.env)
     | _ => none) ++
@@ -29840,7 +30150,9 @@ def envTable (ss : List Sentence) : List (Codes × Nat) :=
   -- (the names of open intervals that a sentence writes as pairs, each with the number of the sentence)
   pairSets ss ++ introducedOnly ss ++ (labelsTwice ss).map (fun l => (Notation.twiceKey l, 0)) ++
   -- (the sentences that give the logarithm a base, also behind the results that use it: each with the result for which it does, `logKey`)
-  (ss.filterMap fun s => if saysLogBase s.toks then some (logKey, if isWide s then Elab.everySection else s.ctx.env) else none)
+  (ss.filterMap fun s => if saysLogBase s.toks then some (logKey, if isWide s then Elab.everySection else s.ctx.env) else none) ++
+  -- (the words that the article takes as given and says of several objects only)
+  (givenOfSeveral V ss).map (fun w => (severalKey w, 0))
 where
   isWide (s : Sentence) : Bool := match s.ctx.kind with
     | .text => true
@@ -32427,6 +32739,19 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match c.ownWords.find? fun (w : OwnWord) => holds w && w.usedIn is && !defined.any (sameWords w.name) with
     | some w => { st0 with pendingFinding := some w.message }
     | none => st0
+  -- (`$x$ and $y$ are close`, where nothing says what `close` means, nor that one object can be close)
+  let st0 := if st0.pendingFinding.isSome then st0 else match severalWords envs with
+    | [] => st0
+    | ws =>
+      let is := Natural.items (Flex.sentenceBody asWritten)
+      let isDef : Bool := match s.ctx.kind with | .result n => n == w!"definition" | _ => false
+      let isRead (w : List Codes) : Bool := (st0.notions ++ st0.nouns ++ st0.classes ++ st0.named ++ st0.ops ++ st0.preds ++ st0.prefixed).any fun x => sameWords x.1 w
+      if objectsIn is < 2 && !is.any (·.isIn [w!"they", w!"them", w!"these", w!"those"]) then st0 else
+      match ws.find? fun w => ({ name := w, message := [] } : OwnWord).usedIn is && !isRead w with
+      | none => st0
+      | some w =>
+        if (Marks.wordTellings isDef asWritten).any (fun (t : Marks.WordTelling) => sameWords t.name w) || (relationNames st0.vocab isDef asWritten).any (sameWords w) then st0
+        else { st0 with pendingFinding := some (severalMessage w) }
   -- the symbols this sentence introduces, if it is not read
   -- (the letter of an object of which it says that there is one holds in it alone, `St.existing`)
   let unread : List Codes := introducedSymbols s.toks
@@ -34066,13 +34391,49 @@ def letterKinds (is : Natural.Items) : List (Codes × Option Nat) :=
         if det || (kindOfWord w).isSome then return (x, kindOfWord w) else none
     | _ => none
 
+/-- Commands that the lexer keeps, before words that they emphasize: `{\em even}`, `\term{even}`. -/
+def emphasisMarks : List Codes :=
+  [w!"em", w!"it", w!"bf", w!"sl", w!"itshape", w!"slshape", w!"bfseries", w!"term", w!"textsl", w!"textsf", w!"defn", w!"df", w!"defi", w!"dfn"]
+
+/-- The words that a sentence emphasizes, run by run. The lexer drops `\emph{`, `\textit{` and `\textbf{` with their braces, and the places of the tokens show it: a gap
+before the words, and the brace behind them (`is \emph{even} if`). Other commands stand before their words (`emphasisMarks`). -/
+def emphasizedRuns (ts : List PTok) : List (List Codes) :=
+  let len (t : PTok) : Nat := match t.tok with
+    | .word w => w.length
+    | .cmd n => n.length + 1
+    | _ => 1
+  let gap (a b : PTok) : Nat := b.pos - (a.pos + len a)
+  let isWord (t : PTok) : Bool := match t.tok with | .word _ => !t.math | _ => false
+  let opens (k : Nat) : Bool := match (if k == 0 then none else ts[k - 1]?), ts[k]? with
+    | some a, some t => isWord t && (gap a t ≥ 7 || (match a.tok with | .cmd n => emphasisMarks.contains n | _ => false))
+    | _, _ => false
+  -- (whether something stands between the token and the next one beside a space: the brace)
+  let closes (j : Nat) : Bool := match ts[j]?, ts[j + 1]? with
+    | some a, some b => gap a b ≥ (match b.tok with | .punct _ => 1 | _ => 2)
+    | _, _ => false
+  (List.range ts.length).filterMap fun k => if !opens k then none else
+    match (List.range 14).find? fun d => k + d < ts.length && closes (k + d) with
+    | none => none
+    | some d =>
+      let run := ((ts.drop k).take (d + 1)).filterMap fun t => match t.tok with
+        | .word w => if t.math then none else some (Grammar.lower w)
+        | .punct 45 => some [45]
+        | _ => none
+      if run.isEmpty then none else some run
+
+/-- Whether a name is, or is a part of, what a sentence emphasizes (`emphasizedRuns`), or the other way round. -/
+def isEmphasized (runs : List (List Codes)) (name : List Codes) : Bool :=
+  let within (a b : List Codes) : Bool := !a.isEmpty && (List.range b.length).any fun k => sameWords ((b.drop k).take a.length) a
+  runs.any fun run => within name run || within run name
+
 /-- The names of the core that a sentence defines, with the kinds of the objects that it says them of (`OwnWord.kinds`): `positive` of `For a real number $x$ we
 say that $x$ is \emph{positive} if …`, `increasing` and `decreasing` of `$f$ is called increasing if …, and decreasing if …`, `converges` of `A sequence $(a_n)$
 converges to $a$ if …`, `derivative` of `The derivative of a function $f$ is …`. Not of other objects (`A graph is called finite if …`). `inDef`: it stands in a
 definition; elsewhere, it has to say that it names something. `letters`: what the letters are that sentences which are not read introduce. -/
 def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) (ts : List PTok) : List (List Codes × List Nat) :=
   let adverbs : List Codes := [w!"also", w!"often", w!"usually", w!"simply", w!"sometimes", w!"commonly", w!"thus", w!"then", w!"always", w!"just"]
-  let is := (Natural.items (Flex.sentenceBody ts)).filter fun i => !i.isIn adverbs
+  let isMark (i : Natural.Item) : Bool := match i with | .ot t => (match t.tok with | .cmd c => emphasisMarks.contains c | _ => false) | _ => false
+  let is := (Natural.items (Flex.sentenceBody ts)).filter fun i => !i.isIn adverbs && !isMark i
   let keys : List Codes := is.map fun (i : Natural.Item) => i.key
   let n := is.length
   let at? (k : Nat) (ws : List Codes) : Bool := (is[k]?).any (·.isIn ws)
@@ -34157,6 +34518,10 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
       let joined := at? (s - 1) [w!"and", w!"or", [44], [46], w!"resp", w!"respectively"]
       let fits : Bool := if c == first || c == n then joined || at? (s - 1) (copulas ++ [w!"called", [0], w!"a", w!"an"]) else joined
       if fits && ((is.drop s).take m).all isWord && hasMeaning st.vocab ((keys.drop s).take m) then ofNames s (is.take (min first s)) else []
+  -- (`we call $a$ coprime to $b$ if`, `we call $x$ an upper bound of $A$ if`: the name behind the object)
+  let behind := calls.flatMap fun k =>
+    let stop := (links.find? (· > k)).getD n
+    (List.range n).flatMap fun j => if j > k && j + 1 < stop && (is[j]?).any (·.isM) && (is[j + 1]?).any isWord then ofNames (j + 1) ((is.take (j + 1)).drop (k + 1)) else []
   -- (`By an increasing function we mean …`)
   let meant : List (List Codes × List Nat) := if !at? 0 [w!"by"] || !at? 1 [w!"a", w!"an"] then [] else
     match Natural.cut [ph!"we mean", ph!"we shall mean", ph!"we will mean", ph!"we understand", ph!"we shall understand", ph!"we will understand", ph!"one means", ph!"is meant"] is with
@@ -34196,7 +34561,7 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
   -- (with the words that say the same: `$n$ is divisible by $a$`, where the sentence says when `$a$ divides $n$`)
   let families : List (List Codes) := [[w!"divide", w!"divides", w!"divisible", w!"divisor", w!"multiple"], [w!"converge", w!"converges", w!"convergent"],
     [w!"diverge", w!"diverges", w!"divergent"], [w!"increases", w!"increasing"], [w!"decreases", w!"decreasing"]]
-  let found := a ++ said ++ within ++ b ++ meant ++ v ++ opens
+  let found := a ++ said ++ within ++ b ++ behind ++ meant ++ v ++ opens
   let others := found.flatMap fun x => match x.1 with
     | [w] => ((families.find? fun l => l.any (sameWord w)).getD []).map fun o => ([o], x.2)
     | _ => []
@@ -34222,9 +34587,21 @@ def ownWordsOf (st : St) (behind : Nat → Bool) (s : Sentence) (letters : List 
     | .text => none
     | .result n => if n == w!"definition" then none else some s.ctx.env
     | .proof => some s.ctx.env
-  let ofCore : List OwnWord := ((coreDefined st inDef letters s.toks).filter fun (x : List Codes × List Nat) => !defined x.1).map fun (x : List Codes × List Nat) =>
+  -- (outside of a definition, a sentence without a verb that names defines the words that it emphasizes, `A function is \emph{increasing} if …`)
+  let runs : List (List Codes) := if inDef then [] else emphasizedRuns s.toks
+  let core := coreDefined st inDef letters s.toks
+  let core := if runs.isEmpty then core else core ++ (coreDefined st true letters s.toks).filter fun (x : List Codes × List Nat) =>
+    isEmphasized runs x.1 && !core.any fun (y : List Codes × List Nat) => y.1 == x.1
+  let ofCore : List OwnWord := (core.filter fun (x : List Codes × List Nat) => !defined x.1).map fun (x : List Codes × List Nat) =>
     { env := envCore, name := x.1, kinds := x.2, message := ownWordMessage x.1 (Marks.quoteOf s.toks) false true }
-  (fun (ws : List OwnWord) => ws ++ ofCore.filter fun w => !ws.any fun (u : OwnWord) => u.name == w.name) <|
+  -- (`We call two real numbers $x$ and $y$ close if …`: also for a word that the vocabulary has of one object; not of two, `isomorphic`)
+  let recalled : Bool := ((Natural.items s.toks).take 6).any (·.isIn [w!"recall", w!"recalls", w!"remember", w!"usual", w!"known"])
+  let naming : Bool := inDef || Natural.definesSomething s.toks || (Natural.items s.toks).head?.any (·.isIn [w!"by"])
+  let relations : List OwnWord := if !naming && runs.isEmpty then [] else ((relationNames st.vocab inDef s.toks).filter fun name =>
+      (naming || isEmphasized runs name) && !hasRelation st.vocab name && !(recalled && hasMeaning st.vocab name)).map fun name =>
+    { env := envCore, name, message := relationMessage name (Marks.quoteOf s.toks) }
+  (fun (ws : List OwnWord) => let ws := ws ++ ofCore.filter fun w => !ws.any fun (u : OwnWord) => u.name == w.name
+    ws ++ relations.filter fun w => !ws.any fun (u : OwnWord) => u.name == w.name) <|
   (Marks.wordTellings inDef s.toks).flatMap fun (t : Marks.WordTelling) =>
     if t.recalled then [] else
     let anew := (t.names || inDef) && defined t.name
@@ -35149,9 +35526,10 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
     let r' := compileOneScoped envs { c with st := { c.st with rebound := again } } s
     { r' with st := { r'.st with rebound := [] } }
   -- (a definition of the running text that is not read there, about letters that the text has bound, `Let $G$ be a group. For
-  -- $x\in G$, let $C(x)\coloneqq …$`: as a definition environment of its own, which has them)
+  -- $x\in G$, let $C(x)\coloneqq …$`: as a definition environment of its own, which has them; and one of a word for two objects, `Two integers $a$ and $b$ are
+  -- called friends if …`)
   let read (r : CState) : Bool := match r.outcomesRev.head? with | some (.compiled _ _) => true | _ => false
-  let r := if s.ctx.kind != .text || read r || (c.st.fixedAt s.ctx.sec).isEmpty || !Natural.definesSomething s.toks then r else
+  let r := if s.ctx.kind != .text || read r || !Natural.definesSomething s.toks || ((c.st.fixedAt s.ctx.sec).isEmpty && (relationNames c.st.vocab false s.toks).isEmpty) then r else
     let r' := compileOneScoped envs c { s with ctx := { s.ctx with kind := .result w!"definition", env := ownEnv + c.idx } }
     if read r' then r' else
       -- (what can be meant in two ways there says more than what stops the reading without the letters of the text)
@@ -35831,7 +36209,7 @@ def finish (ss : List Sentence) (c : CState) : Doc :=
 
 /-- Compile the sentences of an article into its document. -/
 def assemble (V : Vocab) (ss : List Sentence) : Doc :=
-  finish ss (compileAll (envTable ss) { st := { vocab := V } } ss)
+  finish ss (compileAll (envTable V ss) { st := { vocab := V } } ss)
 
 def isBeginDocument (l : Codes) : Bool := l.take 16 == w!"\\begin{document}"
 
@@ -36843,7 +37221,11 @@ def definedTermsIn (V : Vocab) (src : Source) (ss : List Sentence) (d : Doc) : L
         | .text => true
         | .proof => false)
     -- (declared one after another: a later name may end with an earlier noun)
+    -- (`Two graphs are called \emph{cospectral} if …` says it of two graphs together: it is no property of a graph, and is not taken as given)
+    let together : List (List Codes) := unread.flatMap fun (s, _) =>
+      relationNames V (match s.ctx.kind with | .result e => e.take 3 == w!"def" | _ => false) s.toks
     let add (acc : Vocab × List Declared × List Declared) (dcl : Declared) : Vocab × List Declared × List Declared :=
+      if !dcl.had && together.any (fun name => sameWords (dcl.words.take name.length) name) then acc else
       -- (a word that the vocabulary has already: it keeps that meaning, and the check says so)
       if dcl.had then (acc.1, acc.2.1, acc.2.2 ++ [dcl]) else
       let W := acc.1.declareOne dcl

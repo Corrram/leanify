@@ -12275,7 +12275,7 @@ Definitions:
 | `By a tame number we mean a real number $x$ such that …`, `A tame number is a real number $x$ such that …` | `A real number $x$ is called a tame number if …` |
 | `A real number $x$ is called small if $x<1$, and large otherwise.` | a definition for each word |
 | `A set $A\subseteq\mathbb{R}$ is called tame if it is bounded.` | `it` is the subject, the one object before it |
-| `We say that a sequence $(a_n)$ of real numbers is summable if …`, `A sequence $(x_n)$ in $A$ is called tame if …`, `Two integers $a$ and $b$ are called friends if …`, `We call a set $A$ of real numbers tame if …` | the objects first (`Let $(a_n)$ be a sequence of real numbers.`), and the definition about them |
+| `We say that a sequence $(a_n)$ of real numbers is summable if …`, `A sequence $(x_n)$ in $A$ is called tame if …`, `Two integers $a$ and $b$ are called friends if …`, `We call two integers $a$ and $b$ friends if …`, `We call a set $A$ of real numbers tame if …` | the objects first (`Let $(a_n)$ be a sequence of real numbers.`), and the definition about them |
 | `We say that $(x_n)$ dominates $(y_n)$ if …`, after `Let $(x_n)$ and $(y_n)$ be sequences of real numbers.` | a relation between two sequences |
 | `… is called tame if $φ$ for every $u\in A$` | `… if for every $u\in A$, $φ$` |
 | `… if $-x\in A$ whenever $x\in A$`, with a letter that nothing introduces | `for every $x\in A$` |
@@ -12818,6 +12818,8 @@ symbol or the word is refused, and the finding quotes the sentence that is not r
 | `For a wibble $a\in\mathbb{R}$, we write $h(a)\coloneqq a^2$.`, where the article writes `$h(A)$` for something else before | `$h(x)$` with a number `x`, but not `$h(B)$` with a set `B`: this is another kind of object |
 | `We write $q$ for $\pi$ if the wibble is clear.` | `$q>3$`, but not `$\pi>3$` |
 | `Throughout, an integer is called \emph{even} if it is twice a wibble.`, `A function is called \emph{increasing} if larger arguments have larger values.` | `$n$ is even`, `$f$ is increasing` |
+| `A function is \emph{increasing} if its graph goes up.`, `An \emph{even number} is a number whose last digit is a wibble.` in the running text, where the word is emphasized or stands with a verb that names (`is called`, `we say that`) | the same, but not after `The function $f$ is increasing if the wibble grows.`: this says something of `f` |
+| `We call two real numbers $x$ and $y$ \emph{close} if they are wibbles.` | `$x$ and $y$ are close`, `$x$ is close` ([Words that are said of several objects](#notions-that-the-article-defines-in-words-that-are-not-read)) |
 | `In this article, rings need not have an identity.` | `Let $R$ be a ring.`, but not `Let $R$ be a ring with identity.` |
 | `All graphs in this article are finite, simple, and undirected.` | `Let $G$ be a graph.`, but not `Let $G$ be a finite graph.` |
 
@@ -13277,6 +13279,17 @@ Before a noun for other objects the word keeps its usual meaning: `a positive in
 sentence says which functions are positive. A sentence that only repeats the usual meaning can
 stand in the running text and begin with `Recall that`: it then changes nothing.
 
+**Words that are said of several objects together.** From `$x$ and $y$ are close` alone, nobody can
+tell a property that each of the numbers has from a relation between the two. The definition says
+which of them is meant, or a sentence that says the word of one object:
+
+| written | read as |
+| --- | --- |
+| `We call two real numbers $x$ and $y$ \emph{close} if $|x-y|<1$.`, `Two integers $a$ and $b$ are called \emph{friends} if $a+b$ is even.`, and this sentence is read | the relation that it defines |
+| `We call two real numbers $x$ and $y$ \emph{close} if …`, `Two graphs with this property are called \emph{cospectral}.`, `$x$ is called \emph{close to $y$} if …`, and this sentence is not read | a relation between two objects. It is not taken as given, and every sentence with the word is refused. Write the definition in words that are read: `Let $x$ and $y$ be real numbers. We say that $x$ and $y$ are \emph{close} if …` |
+| `An integer is called \emph{lucky} if …`, `$n$ is lucky`, `a lucky integer`, `both $m$ and $n$ are lucky` | a property of one object. `$m$ and $n$ are lucky` says it of each of them |
+| `Integers with the same last digit are called \emph{friendly}.` and then only `$m$ and $n$ are friendly`, `Let $m$ and $n$ be friendly integers.` | refused, as it can be either. Write `both $m$ and $n$ are friendly` for a property, or define the relation in words that are read |
+
 ### Notions that the article does not define
 
 An article on graphs does not define *graph*. If the vocabulary has no field for its
@@ -13295,7 +13308,7 @@ vocabulary has *graph*, so the example reads the article with the core alone:
 | Write | Reading |
 | --- | --- |
 | `notions={graph}` | *graph* is a noun with a type of its own (`\mathrm{Graph}` in the readings): `Let $G$ be a graph.`, `for all graphs $G$ and $H$`. The plural is formed by rule (`graphs`, `families`, `classes`); an irregular one is given in parentheses, `vertex (vertices)` |
-| `notions={finite graph}` | an entry that ends with a noun is an adjective of that noun: a property of graphs of which nothing is known (`\operatorname{finite}(G)`). It also applies to a noun of the vocabulary (`admissible integer`) |
+| `notions={finite graph}` | an entry that ends with a noun is an adjective of that noun: a property of graphs of which nothing is known (`\operatorname{finite}(G)`). It also applies to a noun of the vocabulary (`admissible integer`). An article that uses the word only for several objects together (`$G$ and $H$ are cospectral`) means a relation: such a sentence is refused, unless another one says the word of one object (`$G$ is finite`, `both $G$ and $H$ are finite`) |
 | `quantities={degree}` | a word that names a real number, for the names of quantities below |
 | `Let $\chi(G)$ denote the chromatic number of a graph $G$.`, `We write $\Delta(G)$ for the maximum degree of a graph $G$.`, `We denote by $d(G,H)$ the edit distance of graphs $G$ and $H$.`, `Let $L(G)$ denote the line graph of a graph $G$.`, `Let $\kappa$ denote the Catalan constant.` | a symbol for a quantity that the article does not define (in the running text, and only if the sentence has no other reading). Its arguments are the variables of the noun phrases. Its name says the kind of its values: a `number`, `constant`, `value` or `quantity` is a real number, a name that ends with a word of `quantities` is one too, and a name that ends with a noun (`line graph`) is an object of that noun. No property of the values is assumed. A name that does not say the kind (`the independence ratio`) is not read |
 | `Then $x^2+1>0$ \cite[Thm.~2]{Smith}.` | A bibliography citation at the end of a statement credits its source. The claim still needs a proof. The checker, report and web reader show the keys. |

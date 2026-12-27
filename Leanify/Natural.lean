@@ -5106,12 +5106,18 @@ def meanStep (is : Items) : Step := (do
 
 /-- `We say that a sequence $(a_n)$ of real numbers is summable if A.`, `A sequence $(a_n)$ of real numbers is called
 summable if A.`: the object first (`Let $(a_n)$ be a sequence of real numbers.`). Also of two objects
-(`Two integers $a$ and $b$ are called friends if A.`). -/
+(`Two integers $a$ and $b$ are called friends if A.`, `We call two integers $a$ and $b$ friends if A.`). -/
 def definedObject (c : Ctx) (is : Items) : Step := (do
   let r := (after [ph!"we say that", ph!"we call"] is).getD is
   let two := after [ph!"two"] r
   let r1 := two.getD r
-  let (s, v, b) ← cut [ph!"is called", ph!"are called", ph!"is said to be", ph!"are said to be", ph!"is", ph!"are"] r1
+  -- (`we call two integers $a$ and $b$ friends`: the name behind the objects)
+  let called : Option (Items × List Codes × Items) := if two.isNone || (after [ph!"we call"] is).isNone then none else
+    let front := (r1.takeWhile (!·.isM)).length
+    let objs := (((r1.drop front).takeWhile fun x => x.isM || x.isIn [[44], w!"and"]).reverse.dropWhile (!·.isM)).length
+    let b := r1.drop (front + objs)
+    if b.head?.any fun x => match x with | .wd w _ => !goesOn.contains w && !verbWords.contains w | _ => false then some (r1.take (front + objs), ph!"are called", b) else none
+  let (s, v, b) ← called.orElse fun _ => cut [ph!"is called", ph!"are called", ph!"is said to be", ph!"are said to be", ph!"is", ph!"are"] r1
   if !has [w!"if", w!"iff", w!"when", w!"whenever"] b then none
   let ns := s.takeWhile (!·.isM)
   let objs := (s.drop ns.length).takeWhile fun x => x.isM || x.isIn [[44], w!"and"]
