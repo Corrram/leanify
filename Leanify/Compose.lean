@@ -169,6 +169,9 @@ structure Run where
   /-- The letters that it introduces again, where a phrase in front of an earlier statement of the sentence has introduced them: `x` of the second
   statement of `For every $x\in A$ we have $P$, and for every $x\in B$ we have $Q$`. -/
   again : List Codes := []
+  /-- It stands behind `, with`, `$B$` of `$A$, with $B$ if $C$`, and goes on with the statement before the comma: what stands in front of that one is
+  about it too, and its own range or condition is about it alone. -/
+  goesOn : Bool := false
   deriving Inhabited
 
 /-- `parse` reads a sentence, given without its period. `known`: the letters in force, the constants and the names of the article; `vars`: the
@@ -178,7 +181,7 @@ join statements, by their first and last places. `skeleton`: a statement without
 the result has introduced before this sentence, `loose`: those of them that the condition of an earlier sentence has introduced (`if $x>0$, …`).
 `own`: those that this sentence has introduced before the words that are read. `led`: what the phrases in front of the statement that is read, and in
 front of the statements before it, say of the letters that they introduce; `earlier`: those of the statements before it alone. `held`, `heldEarlier`: so the
-letters in force that a condition there is about. -/
+letters in force that a condition there is about. `goesOn`: the statement that is read stands behind `, with` (`Run.goesOn`). -/
 structure Env where
   parse : Items → Option Sent
   known : List Codes
@@ -195,6 +198,7 @@ structure Env where
   earlier : List Given := []
   held : List Codes := []
   heldEarlier : List Codes := []
+  goesOn : Bool := false
 
 def Env.with (e : Env) (ls : List Codes) : Env := { e with known := ls ++ e.known, vars := ls ++ e.vars, own := ls ++ e.own }
 
@@ -207,7 +211,7 @@ def Env.under (e : Env) (s : Scope) : Env :=
                         held := (s.conds.flatMap (·.heads) ++ e.held).filter (!s.own.contains ·) }
 
 /-- What is in force for the statements inside a condition: the letters, and nothing of how the statements around it introduce theirs. -/
-def Env.inside (e : Env) : Env := { e with led := [], earlier := [], held := [], heldEarlier := [] }
+def Env.inside (e : Env) : Env := { e with led := [], earlier := [], held := [], heldEarlier := [], goesOn := false }
 
 /-- Whether the end of `before` and the start of `rest` stand in one display. -/
 def Env.inOne (e : Env) (before rest : Items) : Bool := match before.getLast?, rest.head? with
@@ -261,6 +265,38 @@ def Run.names (e : Env) (r : Run) : List Codes :=
   let own := r.fronts.flatMap (·.own)
   let inner := match r.done with | some g => g.names | none => freeIn e r.body
   (r.fronts.flatMap (·.names) ++ inner.filter (!own.contains ·)).eraseDups
+
+/-- Whether the letter `v` stands in a formula where none of its sums, integrals, limits, maps and sets binds it. -/
+def standsFree (v : Codes) : Nat → MT → Bool
+  | 0, _ => true
+  | f + 1, m =>
+    let go := standsFree v f
+    match m with
+    | .id w => w == v
+    | .sub b i => MT.isWithNumeral v b i || go b || go i
+    | .int lo hi b w | .bigop _ w lo hi b => go lo || go hi || (w != v && go b)
+    | .limit w t b => go t || (w != v && go b)
+    | .image b w d => go d || (w != v && go b)
+    | .mapsto p b => !MT.mentions v 32 p && go b
+    | .setOf p d cs => go d || (!MT.mentions v 32 p && cs.any go)
+    | .setCond p cs => !MT.mentions v 32 p && cs.any go
+    | .quant _ vs d b => !vs.contains v && (go d || go b)
+    | m => m.children.any go
+
+/-- Whether a statement names the letter `v` and binds it nowhere itself. A limit, a sum, an integral or a supremum of its formulas binds a letter,
+`$\lim_{x\to\infty}f(x)=1$`, and so do its words, `$f(x)\to1$ as $x\to\infty$`, `$(a_n)$ converges to $0$`. -/
+def Run.leaves (e : Env) (r : Run) (v : Codes) : Bool :=
+  let rec tends : Items → Bool
+    | [] => false
+    | i :: rest => (i.key == w!"as" && match rest.head? with
+        | some (.mt ts) => (splitTop (· == .cmd w!"to") (bodyOf ts)).any fun (x, _, _) => single (formulaOf 0 x) == some v
+        | _ => false) || tends rest
+  let formula (ts : List PTok) : Option MT :=
+    let b := bodyOf ts
+    (Math.simplify (b.length + 1) b).bind fun ts => Math.parseFormula ts <|> Grammar.seqLimitMT ts
+  (r.names e).contains v && (r.done.isSome || r.fronts.any (·.names.contains v) || (!tends r.body && r.body.any fun i => match i with
+    | .mt ts => (Natural.letters ts).contains v && (Natural.sequenceLetter ts).isNone && (formula ts).all (standsFree v 64)
+    | _ => false))
 
 /-- The letters that nothing in the statements binds: no phrase in front of one of them and no range after one. -/
 def newIn (e : Env) (rs : List Run) : List Codes :=
@@ -439,6 +475,16 @@ def joins (e : Env) (cur r : Items) : Bool :=
     !(cur.head?.any (·.isIn [w!"every", w!"each", w!"no", w!"all", w!"some", w!"any"]) && (cur.getLast?).any (·.isM) &&
       (cur.dropLast.getLast?).any (·.isIn [w!"satisfies", w!"satisfy"]) && r.head?.any fun i => match i with | .mt ts => isStatement ts | _ => false)
 
+/-- The words behind `with` where they are a statement with a condition or a range of its own, `$B$ if $C$`, `$B$ and $C$ for $x\ge1$`. Behind a comma it
+goes on with the statement before it, `$A$, with $B$ if $C$`, and the condition is one of `B` alone. -/
+def givenWith (is : Items) : Option Items :=
+  let rec stated : Nat → Items → Bool
+    | f + 1, .mt ts :: rest => isStatement ts && (rest.head?.any (·.key == w!"for") ||
+        (ph!"when and only when" :: ph!"only if" :: ph!"only when" :: ph!"unless" :: Natural.iffWords ++ Natural.conditionWords).any (starts · rest) ||
+        (after [ph!"and"] rest).any (stated f))
+    | _, _ => false
+  (after [ph!"with"] is).filter (stated 8)
+
 /-- The word at the start of `is` that joins the statement `cur` to the next one: the word, whether a comma stands before it, and what
 follows it. `closed`: a range ends `cur`. -/
 def connective (e : Env) (closed : Bool) (cur is : Items) : Option (Op × Bool × Items) :=
@@ -480,6 +526,12 @@ def connective (e : Env) (closed : Bool) (cur is : Items) : Option (Op × Bool �
   match after [ph!"or"] r with
   -- (`$A$, or hence $B$` says nothing)
   | some x => if (after drawnWords x).isSome then none else if closed || joins e cur (afterLink x) then go .or x else none
+  | none =>
+  match (if comma && !closed then givenWith r else none) with
+  -- (not where `A` introduces what `B` is about: `$S$ contains a number $x$, with $x>1$ if $2\in S$`)
+  | some x =>
+    let new := quantified e.settled cur ++ Natural.phraseLetters cur ++ Natural.announced (fun _ => true) cur
+    if !oneSubject [] cur x && !meet new (freeIn e (x.takeWhile (·.key != [44]))) then some (.and, true, x) else none
   | none =>
     -- (`Suppose that A, that B, and that C`)
     let r' := if r.head?.any (·.key == w!"that") then r.drop 1 else r
@@ -864,6 +916,12 @@ def unclearBoth : Codes :=
 
 def unclearReach : Codes := Natural.reachText
 
+def unclearWith : Codes :=
+  w!"what stands at the end introduces a letter that the statement before `, with` names too: the words do not say whether it is about this statement as well. If it is, put it in front (For all $x>1$, we have $A$ and $B$); if not, introduce the letter before (For every real number $x$ we have $A$, with $B$ for $x>1$)"
+
+def unclearWithBehind : Codes :=
+  w!"the statement behind `, with` may stand under the condition before the comma or not: put this condition first (If $C$, then $A$, with $B$ if $D$), or write two sentences"
+
 def unclearBut : Codes :=
   w!"what stands after `but` may go on with the condition or with the statement before it: write `and` in the condition ($A$ if $B$ and $C$), or put a comma before `but`"
 
@@ -1009,6 +1067,11 @@ def linkedCondition (is : Items) : Option Items := do
 /-- The findings about the grouping of statements around a link. -/
 def linkFindings : List Codes := [unclearIff, unclearOnly, unclearBoth]
 
+/-- Whether a statement behind `, with` follows a condition, `$A$ if $C$, with $B$ if $D$`. `inside`: what stands before `rs` is a part of a condition. -/
+def withBehind : Bool → List Run → Bool
+  | _, [] => false
+  | inside, r :: rest => (r.goesOn && r.comma && inside) || withBehind (if r.op.isLink then r.op != .iff else inside && !r.comma) rest
+
 /-- The statements with `but` as `and`. `A if B but C`: a part of the condition, or a further statement. -/
 def settle (e : Env) (rs : List Run) : R (List Run) :=
   let rec go : Bool → List Run → R (List Run)
@@ -1019,6 +1082,7 @@ def settle (e : Env) (rs : List Run) : R (List Run) :=
       match go cond rest with
       | .ok rs => .ok ((if r.op == .but then { r with op := .and } else r) :: rs)
       | .error e => .error e
+  if !e.lenient && withBehind false rs then unclear unclearWithBehind else
   match if e.lenient then none else takenAgain e rs with
   | some x => unclear (unclearAgain x)
   | none => go false (thats false rs)
@@ -1368,9 +1432,10 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       let drawn := (before.getLast?).any (·.isIn [w!"hence", w!"thus", w!"therefore", w!"consequently", w!"so"])
       let inside := e.inOne before rest
       -- (`…, with $f(v)=0$ for $v\ge\frac12$ and $f(v)=1$ for $v\le\frac13$`: the words behind `, with` go on with the statement before them)
-      let going := Natural.endsInWith r.body && op' == .and && !comma'
-      match ← runs f { e with earlier := if going then [] else e.led, heldEarlier := if going then [] else e.held } op' comma' rest with
-      | s :: rs => return r :: { s with drawn, inside } :: rs
+      let goesOn := (before.getLast?).any (·.key == w!"with") || (e.goesOn && !comma')
+      let going := goesOn || (Natural.endsInWith r.body && op' == .and && !comma')
+      match ← runs f { e with earlier := if going then [] else e.led, heldEarlier := if going then [] else e.held, goesOn } op' comma' rest with
+      | s :: rs => return r :: { s with drawn, inside, goesOn } :: rs
       | [] => return [r]
 
 /-- The statement that starts with `cur` and goes on with the pieces after it, its range, and the word that joins the next one. -/
@@ -1557,6 +1622,10 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let start := match (List.range i).reverse.find? fun j => (rs[j]?).any (·.closed) with | some j => j + 1 | none => 0
     if t.own.isEmpty && i > start && r.weight == 1 && !e.lenient then unclear unclearCond
     let some k := (List.range (i + 1)).find? fun j => j ≥ start && (t.own.isEmpty && j == i || (rs[j]?).any fun s => meet (s.names e) t.own) | unread
+    -- (`$f(x)\ge0$, with $f(x)=1$ for $x>1$`, where nothing else introduces `x`. `$x<y$, with $y<3$ for some $y$` is about one `y`, and
+    -- `$\lim_{x\to\infty}f(x)=1$, with $f(x)\ge1$ for $x\ge1$` about no `x` before the comma)
+    let k := if r.goesOn then ((List.range i).find? fun j => j ≥ k && (rs[j]?).any fun s => t.own.any (s.leaves e)).getD i else k
+    if r.goesOn && !(rs[k]?).any (·.goesOn) && (t.kind != .some || t.many) && !e.lenient then unclear unclearWith
     -- (`$f(x)>0$ for all $x\in X$, and moreover $f(x)<1$`: nothing else binds the letter of the second statement)
     let more := (rs.drop (i + 1)).takeWhile fun s => (s.op == .and || s.op == .list) && s.fronts.isEmpty && s.tail.isNone && meet (s.names e) t.own
     if !more.isEmpty && (rs[i + 1 + more.length]?).any (·.op.isLink) then unread
@@ -2149,7 +2218,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
     let rs ← settle e (← runs fuel e .and false is)
     if !compound rs && pl == .claim then unread
     let g ← eval fuel e pl rs
-    return if (takenAgain e rs true).isSome then { g with hard := true } else g
+    return if (takenAgain e rs true).isSome || rs.any (·.goesOn) then { g with hard := true } else g
   let finding (pl : Place) (is : Items) (msg : Codes) : Option (Except (Codes × Bool) Reading) :=
     some (.error (msg, match got pl is { e with lenient := true } with | .ok _ => true | .error _ => false))
   let run (pl : Place) (mk : Clause → Sent) (is : Items) : Option (Except (Codes × Bool) Reading) :=

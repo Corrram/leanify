@@ -2552,6 +2552,8 @@ def binderFirst (c : Ctx) (known : Option (List Codes)) (b : Items) : Option Ite
   if subjectKind a == .count then none
   -- (`all integers $x$ satisfy $x<y$ for all sufficiently large integers $y$`: how large may depend on `x`)
   if subjectKind a == .each && (r.takeWhile (!·.isM)).any (·.isIn [w!"sufficiently", w!"large", w!"small", w!"almost", w!"but", w!"finitely"]) then none
+  -- (`$x^3>0$, with $x^3\ge1$ for all $x\ge1$`: the range is one of the words behind `with`)
+  if endsInWith a then none
   if opensStatement a r || !startsClause a || has [w!"there", w!"some", w!"exists", w!"exist", w!"if", w!"iff", w!"or", w!"then", w!"unless", w!"such", w!"when", w!"whenever", w!"equality", w!"many", [59]] a then none
   if (List.range a.length).any fun k => (a[k]?).any (·.isIn [w!"a", w!"an", w!"one", w!"two"]) && !(k ≥ 1 && (a[k - 1]?).any (·.isIn [w!"is"])) then none
   if let some ls := known then
