@@ -27600,7 +27600,10 @@ def withOwed (old st : St) (sec env : Nat) : St :=
       | some (v, index, _) => (st.fixedAt sec).any (fun b => b.name == v || (index && b.name.take (v.length + 1) == v ++ [95])) ||
           (index && st.textSeqs.any fun e => e.1 == Elab.textEnv sec && e.2.1 == v)
       | none => false
-    { t with owes := lettersOwed st sec env (((Notation.headLetter t.pat).map (·.1)).toList) used, over, closed := used.all fun v => v.take 6 == w!"\\@slot" || [w!"e", w!"i", w!"\\pi"].contains v }
+    let own : List Codes := ((Notation.headLetter t.pat).map (·.1)).toList
+    let owes := lettersOwed st sec env own used
+    -- (`We write $\lambda$ for the Lebesgue measure.`: the letter of the notation itself is no other one)
+    { t with owes, over, closed := used.all fun v => (own.contains v && !owes.any (·.name == v)) || v.take 6 == w!"\\@slot" || [w!"e", w!"i", w!"\\pi"].contains v }
   { st with
     templates := st.templates.take n ++ (st.templates.drop n).map note
     symMacros := st.symMacros.take m ++ (st.symMacros.drop m).map fun (c : SymMacro) =>

@@ -12826,8 +12826,8 @@ its kind. After `Let $x>1$.`, the sentence `For every $x>0$ we have $x^2>0$.` is
 number `$x>0$`, and after `Let $n$ be a positive integer.`, `For every $n\ge0$ we have $n+1>0$.` is
 about every integer `$n\ge0$`. If the introduction says more than a bound (`Let $x\in(1,2)$.`,
 `Let $n>3$ be an odd integer.`), the words do not say whether this still holds, and the sentence is
-refused: write `For every real number $x>0$ …`. Without `every`, `For $x>2$ we have …` adds a
-condition.
+refused: write `For every real number $x>0$ …`. So it is with a letter of the running text. Without
+`every`, `For $x>2$ we have …` adds a condition.
 
 The table above is about letters that the condition itself introduces. **If an earlier sentence has
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,

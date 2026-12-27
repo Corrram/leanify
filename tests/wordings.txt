@@ -1706,6 +1706,48 @@ For every $n\in[-1,1]$, we have $n^2\le1$. For $n=1$, we have $2>1$. Moreover, $
 For all integers $m<n$, we have $m<n+1$. For $n=1$, we have $m<1$.
 ! an earlier sentence states a condition on $n$
 
+# Bounds behind `every` on a letter that has one
+
+Let $x>1$. For every $x>0$, we have $x^2>0$.
+= For every real number $x>0$, we have $x^2>0$.
+
+Let $n$ be a positive integer. For every $n\ge0$, we have $n+1>0$.
+= For every integer $n\ge0$, we have $n+1>0$.
+
+Let $x>1$. We have $x>0$, and $x^3>0$ for every $x>0$.
+= Let $x>1$. We have $x>0$. For every real number $y>0$, we have $y^3>0$.
+
+Let $x>1$. For $x>2$, we have $x^2>4$.
+= Let $x>1$. If $x>2$, then $x^2>4$.
+
+Let $p$ be a prime number. For every $p\ge3$, we have $p>2$.
+= Let $p$ be a prime number. If $p\ge3$, then $p>2$.
+
+Let $x\in(1,2)$. For every $x>0$, we have $x^2>0$.
+! something is assumed of $x$ before
+
+Let $n>3$ be an odd integer. For every $n\ge0$, we have $n+1>0$.
+! something is assumed of $n$ before
+
+Let $a>1$.
+\begin{theorem}We have $a^2>1$. For every $a>0$, we have $a^3>0$.\end{theorem}
+= Let $a>1$.
+\begin{theorem}We have $a^2>1$. For every real number $b>0$, we have $b^3>0$.\end{theorem}
+
+Let $a>1$.
+\begin{theorem}We have $a^2>1$. We have $a^3>0$ for all $a>0$.\end{theorem}
+= Let $a>1$.
+\begin{theorem}We have $a^2>1$. We have $b^3>0$ for all $b>0$.\end{theorem}
+
+Let $k$ be a positive integer.
+\begin{theorem}We have $k^2\ge1$. For every $k\ge0$, we have $k+1>0$.\end{theorem}
+= Let $k$ be a positive integer.
+\begin{theorem}We have $k^2\ge1$. For every integer $m\ge0$, we have $m+1>0$.\end{theorem}
+
+Let $a>1$.
+\begin{theorem}We have $a>0$, and $a^3>0$ for every $a>0$.\end{theorem}
+! the range at the end introduces $a$ again
+
 # Notations with a letter of the text
 
 Let $a$ be a real number. We write $s(x)$ for $x+a$.
