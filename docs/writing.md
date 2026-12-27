@@ -11160,7 +11160,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $f\in C([0,1])$.`, `Let $f\in C^1([a,b])$.` | a real function continuous (continuously differentiable) on the set, which is its domain, as for `f\colon[0,1]\to\mathbb{R}`: its adjectives are said there. Where `[0,1]` is a type of a field (`unitsquare`), `C([0,1])` is the continuous functions on that type (`C^1([0,1])` is not read) |
 | `Let $X$ be a topological space and let $A\subseteq X$ be closed.`, `$A\subseteq X$` | a subset of the space (of its elements, not of numbers) |
 | `Let $A,B\subseteq X$.`, `let $U,V,W\subseteq X$` | several subsets bound by one formula, as `$x,y\in A$` binds several elements (`\subsetneq`: proper subsets) |
-| `$a\in A^c$`, `$a\in A^{\complement}$`, `If $a\in A^c$, then $a\notin A$.` | the complement of a subset (`Aᶜ`). In a condition the letter `c` is no variable where `A` is a set that the result has bound before the sentence and `c` stands nowhere else (`If $x\in A^c$ and $c>0$` binds `c`); a set that the same sentence binds (`For every $A\subseteq X$, if $a\in A^c$, …`) still gives `c` a binder of its own |
+| `$a\in A^c$`, `$a\in A^{\complement}$`, `If $a\in A^c$, then $a\notin A$.` | the complement of a subset (`Aᶜ`). In a condition the letter `c` is no variable where `A` is a set that the result has bound before the sentence and `c` stands nowhere else (`If $x\in A^c$ and $c>0$` binds `c`); a set that the same sentence binds (`For every $A\subseteq X$, if $a\in A^c$, …`) still gives `c` a binder of its own. The complement of a set that the text puts into a smaller one (`Let $A\subseteq\mathbb{N}$.`) is refused: write `$\mathbb{N}\setminus A$` ([Indefinites inside other noun phrases](#indefinites-inside-other-noun-phrases)) |
 | `Let $H\subseteq G$ be a normal subgroup.`, `Let $I\subseteq R$ be an ideal.`, `Let $a\in R$ be a unit.` | a noun whose complement is left out takes the set of the variable's domain (`a normal subgroup of $G$`, `a unit of $R$`) |
 | `Then $(x_n)$ is a Cauchy sequence.` | the adjectives, of a sequence in a space: the noun of its own objects after them says nothing more |
 | `Every positive integer $n\ge2$ can be written as a product of primes.`, `… can be expressed as …` | `… is a product of primes` |
@@ -11780,7 +11780,7 @@ citations.
 | a complement after the names | `For all vectors $x$ and $y$ in $\mathbb{R}^n$, …`, `For all vectors $u$, $v$ and $w$ in $\mathbb{R}^n$, …` (each of them in the space) |
 | the complement after `in`, at the end | `Let $H$ be a subgroup of index $2$ in $G$.`, `Every element of finite order in $G$ …`, `Let $g$ be an element in $G$.` (a noun without its complement: the object after `in` is its complement, `subgroup of $G$ of index $2$`) |
 | the variable of a sequence of objects | `Every sequence of points of $X$ has a convergent subsequence.`, `For every sequence $(x_n)$ of points of $X$, …` (a sequence each of whose terms is a point of `X`) |
-| `has no`, `contains`, `in which` | `$G$ has no odd cycle.`, `$G$ contains no triangle.` (the modifier `without odd cycle`); `$G$ has a Hamiltonian cycle.`, `$G$ contains an Eulerian circuit.` (the modifier `with a Hamiltonian cycle`, where no noun `Hamiltonian cycle of` is in the vocabulary); `$G$ contains an element of order $2$.` (as `has`: an element of `G`); `$U$ contains a neighbourhood of $x$.`, `$(a,b)$ contains a rational number.` (a noun with its own complement, or without one: an object contained in it, `N\subseteq U`, `q\in(a,b)`; `a rational number contained in $I$` as a phrase); `Let $G$ be a connected graph in which every vertex has even degree.` (as `Suppose that every vertex of $G$ is of even degree.` after the binder) |
+| `has no`, `contains`, `in which` | `$G$ has no odd cycle.`, `$G$ contains no triangle.` (the modifier `without odd cycle`); `$G$ has a Hamiltonian cycle.`, `$G$ contains an Eulerian circuit.` (the modifier `with a Hamiltonian cycle`, where no noun `Hamiltonian cycle of` is in the vocabulary); `$G$ contains an element of order $2$.` (as `has`: an element of `G`); `$U$ contains a neighbourhood of $x$.`, `$(a,b)$ contains a rational number.` (a noun with its own complement, or without one: an object contained in it, `N\subseteq U`, `q\in(a,b)`; `a rational number contained in $I$` as a phrase; a noun that is relative to a structure is said of the structure around the set, [Indefinites inside other noun phrases](#indefinites-inside-other-noun-phrases)); `Let $G$ be a connected graph in which every vertex has even degree.` (as `Suppose that every vertex of $G$ is of even degree.` after the binder) |
 | every object with a modifier | `Every vertex of $G$ has even degree.`, `If every element of $G$ is of order $2$, then …` (a modifier after the noun, also in a hypothesis; `of even degree in $v$` of a vertex of `G`); `a graph with $n\ge3$ vertices and minimum degree at least $n/2$` (`and` between the phrases of `with`) |
 | chains of variables, counts in words | `Let $n\ge k\ge0$ be integers.`, `For all integers $n\ge k\ge0$, …` (each variable of the chain, and the chain; after a plural noun); `at least two vertices` (`at least $2$`, also `at most`, `exactly`, up to ten); `with more than $n-1$ edges` (as `with at least $\lfloor n-1\rfloor+1$ edges`; `fewer than $k$`: `at most $\lceil k\rceil-1$`), `with exactly $n-1$ edges` (as `with $n-1$ edges`); `$T$ has at least $2$ leaves` (the modifier `with at least $2$ leaves`); otherwise, with a number up to six, the number of such objects of the subject: `$x$ has no square root` (none), `$K$ has exactly two ideals.` (two distinct ideals of `K`, and every ideal of `K` is one of them), `$G$ has at least two elements of order $2$`, `$R$ has at most one maximal ideal` (among any two of them, two are the same) |
 | random variables (field `randomvariables`) | `Let $X$ and $Y$ be independent random variables with finite variance.`, `Let $X_1,\ldots,X_n$ be independent and identically distributed random variables with mean $\mu$.`, `Let $X\sim\mathrm{Bin}(n,p)$.`, `Let $X$ follow a Poisson distribution with parameter $\lambda>0$.`, `If $X$ and $Y$ are independent, then …`; `$\mathbb{E}[X^2]<\infty$`, `$P(|X-\mu|\ge k\sigma)\le1/k^2$`, `$P(X>s+t\mid X>s)=P(X>t)$`, `$\operatorname{Var}(X+Y)$` (expectations and probabilities of expressions in the random variables) |
@@ -11974,7 +11974,7 @@ every sentence in its `check.txt`:
 | `tests/NaturalUnread` | symbols and letters to which a sentence that is not read gives a meaning |
 | `tests/NaturalNotations` | notations, signs between two terms, notions, references and chains |
 | `tests/NaturalDescriptions`, `tests/NaturalDescribed` | an object by a description (`the smallest integer $k$ with …`, `the set of all …`), and the clauses behind it |
-| `tests/NaturalNouns` | noun phrases and lists of several objects |
+| `tests/NaturalNouns` | noun phrases of several objects, and words about a part of a structure |
 | `tests/NaturalLists` | the verbs of a second statement, letters in fonts, dots, long lists, the index of a name |
 | `tests/NaturalSequences` | sequences by their first values and a step |
 | `tests/NaturalDomains` | functions on a part of the line, ranges of the argument, multiples |
@@ -12278,6 +12278,7 @@ introduces the letter itself, as in `We have $x^2\ge1$ if $x\ge1$.`, the letter 
 | `If $\varepsilon>0$, then $x^2+\varepsilon>0$ for all $x\in\mathbb{R}$.` | the range is about the statement after `then` |
 | `If $n>2$, then $n^2>4$ for all integers $n$.` | `For all integers $n$, if $n>2$, then $n^2>4$.`: the condition names the letter of the range, and nothing else introduces it |
 | `Then $f(0)>0$ whenever $f(x)>1$ for all $x\in A$.` (`if`; `whenever $f(x)>1$ holds for all $x\in A$`) | the range belongs to the condition: `If $f(x)>1$ for all $x\in A$, then $f(0)>0$.` |
+| `Let $A$ be a set of real numbers such that $x>0$ for some $x\in A$, and $x<1$ for all $x\in A$.` (`with`, `Suppose that`; without the comma, `and that`) | two conditions, each with its own range |
 
 These are refused:
 
@@ -12420,6 +12421,7 @@ letter will do. These are refused:
 | `Then $a_m\ge a_n$.` | for which `m` and `n`? | `for all $m\le n$` |
 | `If $a_n>0$, then $a_1>0$.` | is one term positive, or are all of them? | `If $a_n>0$ for all $n$, …`, `for some $n$` |
 | `Then $a_n>0$ or $a_n\le0$.` (`if and only if`, `not`) | does one of the two hold for all `n`, or one of them for each `n`? | `for every $n$ we have …` |
+| `Let $X_1,\dots,X_n$ be random variables with $\mathbb{E}[X_i]=0$.` (every index letter; also for real numbers `$x_1,\dots,x_n$`) | nothing says which `i` is meant | `with $\mathbb{E}[X_i]=0$ for all $i$` |
 
 ### Restatements with `that is`
 
@@ -12975,6 +12977,39 @@ the vocabulary has only relative to a structure is relative to the noun's comple
 closed subspace of $X$` is a subspace of `X` closed in `X` (`dense`, `normal`, `prime`, …).
 `orthogonal` (`pairwise`, `mutually`) of several vectors (`Let $x$ and $y$ be orthogonal
 vectors in $H$`) says that any two of them are orthogonal; of matrices, each is orthogonal.
+
+**The subject.** What a sentence says is said of the first noun of its subject, whatever stands
+behind it. Words behind the second noun can belong to either noun. If only one of the two can have
+them, they are its words. If both can, the sentence is refused, and the finding has a wording for
+each meaning:
+
+| written | read as |
+| --- | --- |
+| `Every subgroup of a group $G$ of index $2$ is normal in $G$.` | `Let $G$ be a group. Every subgroup of $G$ of index $2$ is normal in $G$.` (a group has no index) |
+| `Every zero of a polynomial $p$ in $[0,1]$ is positive.` | the zero lies in $[0,1]$, and the zero is positive |
+| `Let $H$ be a subgroup of a group $G$ of order $n$.` (`of prime order`; `that is abelian`, `that is finite`) | refused: write `Let $G$ be a group of order $n$ and let $H$ be a subgroup of $G$.`, or `Let $G$ be a group and let $H$ be a subgroup of $G$ of order $n$.` |
+| `Every divisor of an integer $n$ greater than $1$ is positive.` | refused: write `a divisor $d$ of an integer $n>1$`, or `a divisor $d>1$ of an integer $n$` |
+| `Every divisor of an integer $n$ coprime to $6$ is odd.` (`that is coprime to $6$`), `Every spanning subgraph of a graph $G$ with $5$ edges is connected.` | refused in the same way |
+
+**A part of a structure.** A subgroup `H` of `G`, a subring `S` of `R` and a subset `A` of an ordered
+set are parts of a structure, and a set of integers is a part of the real line. Words about an object
+of such a part (`a maximal element of $A$`) are meant in the part. They are read there, or refused.
+Words that say the same in the part and in the whole structure are read as before:
+
+| written | read as |
+| --- | --- |
+| `Let $m$ be a maximal element of $A$.`, `$A$ has a minimal element.` | an element of `A` such that no element of `A` is larger (smaller) |
+| `Let $K$ be a subgroup of $H$ of index $2$.` (`of finite index`), `a normal subgroup of $H$`, `a unit of $S$`, `a prime ideal of $S$` | the index in `H`, normal in `H`, a unit and a prime ideal of `S` |
+| `Let $x$ be an element of $H$ of order $2$.`, `Let $B$ be a finite subset of $A$.`, `Let $K$ be a compact subset of $A$.` | these words say the same in the part and in the whole structure |
+| `Let $B$ be a basis of $W$.` with a subspace `W` of `V`; `a prime element of $S$`, `a central element of $H$` | refused: the vocabulary has these words for the whole structure. Write `a basis $B$ of $V$ with $B\subseteq W$` for that meaning. For the other one, introduce `W` as a structure of its own, or write formulas |
+| `Let $S$ be a generating set of $H$.`, `the exponent of $H$` | refused in the same way: these words are read of a whole structure only |
+| `Let $U$ be an open subset of $A$.` (`closed`, `dense`) with a subset `A` of a space `X` | read if `A` is introduced as an open (closed) subset of `X`, where `open in $A$` and `open in $X$` are the same. Otherwise refused: write `an open subset $U$ of $X$ with $U\subseteq A$`, or `$U=A\cap V$ for some open subset $V$ of $X$` |
+| `$A$ contains a unit.`, `$I$ contains no prime ideal.` | a unit, a prime ideal of the ring that lies in `A`, in `I` |
+| `$H$ contains a normal subgroup.` | refused: write `a normal subgroup of $G$` or `a normal subgroup of $H$` |
+| after `Let $A\subseteq\mathbb{N}$.` (`Let $A$ be a set of positive integers.`): `the complement of $A$`, `$A^c$`, `$A$ is dense` | refused: write `$\mathbb{N}\setminus A$` or `$\mathbb{R}\setminus A$`, `dense in $\mathbb{R}$` |
+| `a closed subset of $[0,1]$`, `Let $A$ be a set of positive real numbers. If $A$ is open, …` | the words of the real line, which say the same in this set |
+| `an open subset of $[0,1]$`, `a dense subset of $[0,1]$` | refused: write `an open set $A$ of real numbers with $A\subseteq[0,1]$`, `a subset of $[0,1]$ that is dense in $[0,1]$` |
+| after `Let $S$ be a set of vertices of $G$.`: `$S$ is connected`, `the diameter of $S$` (`closed`, `convex`, …); after `Let $v$ be a vertex of $G$.`: `the degree of $v$`, `$v$ is even` | refused: these are words about real numbers. Write `the degree of $v$ in $G$` |
 
 ### Notions that the article defines in words that are not read
 
