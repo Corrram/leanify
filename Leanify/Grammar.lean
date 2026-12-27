@@ -6823,7 +6823,8 @@ def clauses : Nat → List Chunk → List CClause → Option (List CClause)
       | some (.chain x [(rel, y)]), some r' =>
         if rel != .le && rel != .ge then ([], r) else
         match formula r' with
-        | some (m, r3) => if isEnd r3 then ([{ cites := [], clause := .ifThen m (.fact (.chain x [(.eq, y)])) }], r3) else ([], r)
+        -- (`Compile.laterIfC` knows it by `.scoped` and leaves it under the conditions of the inequality)
+        | some (m, r3) => if isEnd r3 then ([{ cites := [], clause := .ifThen m (.scoped (.chain x [(.eq, y)]) [] none none) }], r3) else ([], r)
         | none => ([], r)
       | _, _ => ([], r)
     let acc := extra ++ c :: acc

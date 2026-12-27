@@ -21513,9 +21513,13 @@ where
     | some b => wrap [b] t
     | none => t
 
-/-- A later clause of the sentence has its own hypothesis (`If $φ$, A, and if $ψ$, B`). -/
+/-- A later clause of the sentence has its own hypothesis (`If $φ$, A, and if $ψ$, B`). Not the case of equality of an inequality, `If $x>0$, then $a\le b$, with
+equality if $y=0$.`, which is one under the same conditions. -/
 def laterIfC (cls : List CClause) : Bool :=
-  (cls.drop 1).any fun cl => match cl.clause with | .ifThen .. | .ifClause .. => true | _ => false
+  (cls.drop 1).any fun cl => match cl.clause with
+    | .ifThen _ (.scoped (.chain _ [(.eq, _)]) [] none none) => false
+    | .ifThen .. | .ifClause .. => true
+    | _ => false
 
 /-- The letters of the result in the domains and codomains that the signatures of the maps `ks` name. -/
 def rangeLetters (st : St) (ks : List Codes) : List Codes :=

@@ -5128,6 +5128,23 @@ Then \[ \varepsilon^2>0,\qquad\varepsilon>0. \]
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that \[ \int_0^t f(s)\,ds\le t,\qquad t>0. \] Then $\int_0^1f(s)\,ds\le1$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that $\int_0^t f(s)\,ds\le t$ for every $t>0$. Then $\int_0^1f(s)\,ds\le1$.
 
+# The case of equality is claimed under the conditions of the inequality
+
+Let $x$ and $y$ be real numbers. If $x>0$, then $|x|\le x+y^2$, with equality if $y=0$.
+= Let $x$ and $y$ be real numbers. If $x>0$, then $|x|\le x+y^2$. If $x>0$ and $y=0$, then $|x|=x+y^2$.
+
+Let $x$ and $y$ be real numbers. If $x>0$, then $|x|\le x+y^2$, and equality holds if $y=0$.
+= Let $x$ and $y$ be real numbers. If $x>0$, then $|x|\le x+y^2$. If $x>0$ and $y=0$, then $|x|=x+y^2$.
+
+Let $x$ and $y$ be real numbers. For $x>0$, we have $|x|\le x+y^2$, with equality whenever $y=0$.
+= Let $x$ and $y$ be real numbers. If $x>0$, then $|x|\le x+y^2$. If $x>0$ and $y=0$, then $|x|=x+y^2$.
+
+Let $A$ be a set of real numbers, and let $x$ and $y$ be real numbers. If $x\in A$, then $x\le x+y^2$, with equality if $y=0$.
+= Let $A$ be a set of real numbers, and let $x$ and $y$ be real numbers. If $x\in A$, then $x\le x+y^2$. If $x\in A$ and $y=0$, then $x=x+y^2$.
+
+If $x>0$ and $y>0$, then $|x|\le x+y$, with equality if $y=1$.
+= If $x>0$ and $y>0$, then $|x|\le x+y$. If $x>0$ and $y>0$ and $y=1$, then $|x|=x+y$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
