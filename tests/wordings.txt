@@ -6309,6 +6309,39 @@ Let $X$ be a topological space and let $A\subseteq X$. Let $U$ be a closed subse
 Let $X$ be a topological space and let $Y$ be a subspace of $X$. Let $U\subseteq Y$ be open. Then $U$ is finite.
 = Let $X$ be a topological space and let $Y$ be a subspace of $X$. Let $U$ be an open subset of $Y$. Then $U$ is finite.
 
+Let $R$ be a commutative ring and let $S$ be a subring of $R$. Then every nonzero element of $S$ is a unit.
+! `unit` can be meant in $R$ or in $S$
+
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then every element of $R\setminus I$ is a unit.
+= Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then every element of $R\setminus I$ is a unit of $R$.
+
+Let $R$ be a commutative ring and let $S$ be a subring of $R$. Then every nonzero element of $S$ is irreducible.
+! `irreducible` can be meant in $R$ or in $S$
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x$ be a unit of $A$. Then $x\ne0$.
+! write `a unit of $R$ contained in $A$`
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x$ be a prime element of $A$. Then $x\ne0$.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x$ be a prime element of $R$ with $x\in A$. Then $x\ne0$.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then every unit of $A$ is nonzero.
+! write `a unit of $R$ contained in $A$`
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x\in A$. Then $x$ is a unit of $A$.
+! write `a unit of $R$ contained in $A$`
+
+Let $G$ be a group. Then the centre of $G$ contains a normal subgroup.
+! `normal subgroup` can be meant in $G$ or in the centre of $G$
+
+Let $R$ be a commutative ring and let $x\in R$. If $x$ is irreducible, then $x\ne0$.
+= Let $R$ be a commutative ring and let $x\in R$. If $x$ is irreducible in $R$, then $x\ne0$.
+
+Let $R$ be a commutative ring and let $x,y\in R$ be irreducible. Then $xy\ne0$.
+= Let $R$ be a commutative ring and let $x,y\in R$. Suppose that $x$ is irreducible in $R$ and $y$ is irreducible in $R$. Then $xy\ne0$.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x\in A$. If $x$ is prime, then $x\ne0$.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x\in A$. If $x$ is prime in $R$, then $x\ne0$.
+
 #vocab types
 
 Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then every element of $A$ is a unit.
@@ -6325,6 +6358,42 @@ Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Let $x$ be a unit 
 
 Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x$ be a unit of $A$. Then $x\ne0$.
 ! write `a unit of $R$ contained in $A$`
+
+Let $R$ be a commutative ring and let $S$ be a subring of $R$. Then every nonzero element of $S$ is a unit.
+! `unit` can be meant in $R$ or in $S$
+
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then every element of $R\setminus I$ is a unit.
+= Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then every element of $R\setminus I$ is a unit of $R$.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then every unit of $A$ is nonzero.
+! write `a unit of $R$ contained in $A$`
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x\in A$. Then $x$ is a unit of $A$.
+! write `a unit of $R$ contained in $A$`
+
+Let $G$ be a group. Then the centre of $G$ contains a normal subgroup.
+! `normal subgroup` can be meant in $G$ or in the centre of $G$
+
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then every element of $R\setminus I$ is irreducible.
+= Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then every element of $R\setminus I$ is irreducible in $R$.
+
+Let $R$ be a commutative ring and let $S$ be a subring of $R$. Let $x$ be an element of $S$. If $x$ is a unit, then $x\ne0$.
+! `unit` can be meant in $R$ or in $S$
+
+Let $G$ be a group and let $a\in G$. Then $a^{-n}=(a^n)^{-1}$ for all integers $n$.
+= Let $G$ be a group and let $a\in G$. For all integers $n$ we have $a^{-n}=(a^n)^{-1}$.
+
+Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a continuous map and let $U$ be an open subset of $X$. Then $f(U)$ is open in $Y$.
+= Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a continuous map and let $U$ be an open subset of $X$. Then the set $f(U)$ is open.
+
+Let $G$ be a finite simple graph. Then $G$ is connected.
+! "finite" is read, but not the words after it
+
+Let $I$ be an ideal of $R$. Then $I=R$.
+! "ideal" is said in a structure that the text introduces
+
+Let $(X,d)$ be a metric space. For $x\in X$ and $r>0$ let $B(x,r)=\{y\in X : d(x,y)<r\}$. \begin{theorem}Then $B(x,1)$ is open for all $x\in X$.\end{theorem}
+= Let $(X,d)$ be a metric space. For $x\in X$ and $r>0$ we define $B(x,r)=\{y\in X : d(x,y)<r\}$. \begin{theorem}Then $B(x,1)$ is open for all $x\in X$.\end{theorem}
 
 Let $R$ be a commutative ring and let $S$ be a subring of $R$. Let $A$ be a subset of $S$. Then $A$ contains a unit.
 ! `unit` can be meant in $R$ or in $S$

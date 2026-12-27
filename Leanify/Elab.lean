@@ -436,6 +436,8 @@ structure Origin where
   inside : Option MT := none
   /-- The graph that the noun phrase of a vertex names: `G` of `a vertex $v$ of $G$`. -/
   graph : Option MT := none
+  /-- The object that a description names: `G` of `the centre of $G$`. -/
+  of : Option MT := none
   /-- What the text says of the letter: the words of its noun phrase with the conditions, and those of later sentences. -/
   said : List Codes := []
   deriving Inhabited, Lean.ToExpr
@@ -1343,6 +1345,86 @@ def impliedBy (hs : List Tm) (c : Tm) : Bool :=
 /-- What a condition says, one by one. -/
 def factsOf (p : Tm) : List Tm := (betaDeep 16 p).conjuncts
 
+/-! ### Powers of the elements of a group
+
+In a group `a^n` is meant with an integer `n`, and in a monoid with a natural number. What `n` is may stand after the formula (`Then $a^{-n}=(a^n)^{-1}$ for all integers $n$.`), and a
+finished statement knows it. -/
+
+/-- Whether `t` is a natural number by the facts `hs`. -/
+def knownNatural (hs : List Tm) (t : Tm) : Bool :=
+  impliedBy hs (.app (.prim .isNat) t) || match t with
+    | .num _ => true
+    | .add x y | .mul x y => knownNatural hs x && knownNatural hs y
+    | .powNat x _ => knownNatural hs x
+    | _ => false
+
+/-- The power `z^p` under the condition that `p` is a natural number, as its notation gives it: its constant, `z` and `p`. -/
+def naturalPower : Tm → Option (Tm × Tm × Tm)
+  | .guard (.app (.prim .isNat) p) e =>
+    match (match e with | .guard _ e => e | e => e) with
+    | .app (.app c z) q => if p == q then some (c, z, p) else none
+    | _ => none
+  | _ => none
+
+/-- Whether a term has such a power. -/
+def hasNaturalPower : Tm → Bool
+  | .guard p e => (naturalPower (.guard p e)).isSome || hasNaturalPower p || hasNaturalPower e
+  | .app x y | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y | .and x y | .or x y | .imp x y | .iff x y => hasNaturalPower x || hasNaturalPower y
+  | .lam _ d b => hasNaturalPower d || hasNaturalPower b
+  | .neg x | .abs x | .powNat x _ | .not x => hasNaturalPower x
+  | .cases c v r => hasNaturalPower c || hasNaturalPower v || hasNaturalPower r
+  | .all _ b | .ex _ b | .the _ b => hasNaturalPower b
+  | _ => false
+
+/-- The power with an integer in a type that has both, for the constant `c` of its power with a natural number: the constant, and where it is defined. -/
+def integerPower (V : Vocab) (c : Tm) : Option (Tm × Option Tm) := do
+  let constOf (m : Method) : Tm := match V.methodTys.find? fun e => e.1 == m.ty && e.2.1 == m.op with
+    | some (_, _, tys) => .constAt m.const tys
+    | none => .const m.const
+  let m ← V.methods.find? fun m => m.op == .pow && constOf m == c
+  let z ← V.methods.find? fun z => z.ty == m.ty && z.op == .fn w!"@zpow"
+  some (constOf z, z.dom)
+
+/-- A finished statement with the powers that are meant: with an integer, where the statement says that the exponent is one, and not that it is a natural number. `hs`: what is
+known around `t`. -/
+def settlePowers (V : Vocab) (hs : List Tm) (t : Tm) : Tm :=
+  if !hasNaturalPower t then t else
+  match t with
+  | .guard p e =>
+    let e' := settlePowers V (hs ++ factsOf p) e
+    let power : Option Tm := do
+      let (c, _, n) ← naturalPower (.guard p e)
+      if !knownInteger hs n || knownNatural hs n then none else
+      let (c', dom) ← integerPower V c
+      let .app (.app _ z) _ := (match e' with | .guard _ x => x | x => x) | none
+      let r : Tm := .app (.app c' z) n
+      some (.guard (.app (.prim .isInt) n) (match dom with | some d => .guard (.app (.app d z) n) r | none => r))
+    power.getD (.guard (settlePowers V hs p) e')
+  | .and p q => .and (settlePowers V (hs ++ factsOf q) p) (settlePowers V (hs ++ factsOf p) q)
+  | .imp p q => .imp (settlePowers V hs p) (settlePowers V (hs ++ factsOf p) q)
+  | .all ty b => .all ty (settlePowers V (hs.map (Tm.shift 1 0)) b)
+  | .ex ty b => .ex ty (settlePowers V (hs.map (Tm.shift 1 0)) b)
+  | .the ty b => .the ty (settlePowers V (hs.map (Tm.shift 1 0)) b)
+  | .lam ty d b =>
+    let hs' := hs.map (Tm.shift 1 0)
+    .lam ty (settlePowers V hs' d) (settlePowers V (hs' ++ factsOf d) b)
+  | .cases c v r => .cases (settlePowers V hs c) (settlePowers V (hs ++ factsOf c) v) (settlePowers V hs r)
+  | .or p q => .or (settlePowers V hs p) (settlePowers V hs q)
+  | .iff p q => .iff (settlePowers V hs p) (settlePowers V hs q)
+  | .app f x => .app (settlePowers V hs f) (settlePowers V hs x)
+  | .add x y => .add (settlePowers V hs x) (settlePowers V hs y)
+  | .sub x y => .sub (settlePowers V hs x) (settlePowers V hs y)
+  | .mul x y => .mul (settlePowers V hs x) (settlePowers V hs y)
+  | .div x y => .div (settlePowers V hs x) (settlePowers V hs y)
+  | .eq x y => .eq (settlePowers V hs x) (settlePowers V hs y)
+  | .lt x y => .lt (settlePowers V hs x) (settlePowers V hs y)
+  | .le x y => .le (settlePowers V hs x) (settlePowers V hs y)
+  | .neg x => .neg (settlePowers V hs x)
+  | .abs x => .abs (settlePowers V hs x)
+  | .powNat x n => .powNat (settlePowers V hs x) n
+  | .not x => .not (settlePowers V hs x)
+  | t => t
+
 /-- The term without the parts of its nouns that `hs`, or the conditions before them, say already. A term without nouns stays as it is. -/
 def withoutSaid (hs : List Tm) (t : Tm) : Tm :=
   if !hasNounPart t then t else
@@ -1664,7 +1746,7 @@ def fullWords (st : St) (t : Tm) (s : Spot := {}) : Tm :=
 
 def addGlob (g : Glob) (v : Tm) : M Nat := do
   let st ← get
-  let (g, v) := ({ g with doms := g.doms.map (·.map fun p => withoutSaid [] (fullWords st p { cond := true })) }, withoutSaid [] (fullWords st v))
+  let (g, v) := ({ g with doms := g.doms.map (·.map fun p => withoutSaid [] (fullWords st p { cond := true })) }, withoutSaid [] (settlePowers st.vocab [] (fullWords st v)))
   let V := (← get).vocab
   -- (a quantity that the article does not define is a constant after those of the vocabulary)
   let named : Bool := match v with | .const j => V.consts.length ≤ j | _ => false
@@ -1875,7 +1957,7 @@ def bindsTapp : Tm → Bool
 
 def addClaim (c : Claim) : M Nat := do
   let st ← get
-  let c := { c with body := fullWords st c.body }
+  let c := { c with body := settlePowers st.vocab [] (fullWords st c.body) }
   if wellFormed st.vocab (st.globs.map (·.ty)) [] c.body != some .prop then fail E.type
   if speaksOfNoInteger c.body then fail E.stop noIntegerText
   -- (an equation or a composite of morphisms whose ends do not fit: refused, not given to Lean,
@@ -5355,6 +5437,8 @@ def originOfSet : MT → Option Origin
 
 /-- `a` or `an` before the text `t` of a phrase: `an open set`, `a unit`. -/
 def withArticle (t : Codes) : Codes :=
+  -- (`units`, `prime ideals`: a plural has none)
+  if t.getLast? == some 115 && ![w!"ss", w!"us", w!"is"].any (·.isSuffixOf t) then t else
   (if t.head?.any [97, 101, 105, 111, 117].contains && t.take 3 != w!"uni" && t.take 2 != w!"eu" then w!"an " else w!"a ") ++ t
 
 /-- The letter `x` of an object as a finding can write it: none for an object that has only a letter of the grammar (`every open subset of $A$`). -/
@@ -5395,6 +5479,16 @@ def ofSubstructure (words : List Codes) : Bool := words.any fun w => (w!"sub").i
 (`A\subseteq R`). The centre of `G` is a structure of its own. -/
 def ofMereSet (words : List Codes) : Bool := !ofSubstructure words && (words.isEmpty ||
   words.any [w!"subset", w!"subsets", w!"ideal", w!"ideals", w!"set", w!"sets", w!"basis", w!"bases"].contains)
+
+/-- Whether the text makes the set `m` in a way that gives no structure of its own: a difference, a complement (without a neutral element), a union, and what a mere subset has in
+common with another set. -/
+def madeAsSet (st : St) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => match m with
+    | .id n | .sub (.id n) _ => (originOf st n).any fun o => ofMereSet o.words
+    | .app (.id op) [a, b] => op == w!"\\setminus" || op == w!"\\cup" || (op == w!"\\cap" && (madeAsSet st f a || madeAsSet st f b))
+    | .sup _ (.id c) => c == w!"c" || c == w!"\\complement"
+    | _ => false
 
 /-- The outermost sets into which the text has put the set `s` of elements, `R` for a subset of an ideal of `R` (several, for a set that is made of sets), and the sets on the way
 from `s` that are structures of their own, the subrings of `R`. -/
@@ -5519,7 +5613,7 @@ def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
       -- (points of `\mathbb{R}^n`: all of them)
       | .sup (.id r) _ => if t != .real && (r == w!"\\mathbb{R}" || r == w!"\\mathbb{C}") then none else
           some { a with own := t.bound, closed := (w!"\\mathbb{Z}").isPrefixOf r || (w!"\\mathbb{N}").isPrefixOf r }
-      | _ => some { a with own := t.bound }
+      | m => some { a with own := t.bound && !madeAsSet st 8 m }
     | none =>
       let vertices := t == .real && said o.words vertexWords
       let named := o.words.head? == some w!"@the"
