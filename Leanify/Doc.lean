@@ -17130,6 +17130,7 @@ def onItsRange (sc : Scope) (c : Clause) (outer : List MT := []) : M Clause := d
   | .thereIs b k => do idleObject b k; pure c
   | .existsNP np _ (some k) => do idleObject (.noun np) k; pure c
   | .both ks => do
+    let n := ks.length
     let ks ← conditionsToRanges sc ks outer
     -- (`$f\le g$ and $g\le f$ for $x>0$`: the range may be about both statements)
     for (k, next) in ks.zip (ks.drop 1) do
@@ -17140,7 +17141,8 @@ def onItsRange (sc : Scope) (c : Clause) (outer : List MT := []) : M Clause := d
           if (← tryCatch (do pure !(← settleRange sc parts outer k).1.isEmpty) fun _ => pure true) then
             let vs := (parts[gone.headD 0]?).elim [] scopeOfBind
             fail E.stop (idleRangeText ((vs.head?.map (·.1)).getD []))
-    pure (match ks with | [k] => k | _ => .both ks)
+    -- (a list of one statement says that its condition is its own: `Then $a>1$ if $b>2$, and $c>3$.`, `Compose.claimsOf`)
+    pure (match ks with | [k] => if ks.length == n then .both ks else k | _ => .both ks)
   | c => pure c
 
 /-- The same for the claims of a sentence and the ranges in front of them. Such a range is about all the claims, or about none. -/
