@@ -4092,3 +4092,46 @@ Let $K$ be a field. Then $1\ne0$.
 
 Let $R$ and $S$ be rings. Then $1\ne0$.
 ! write of which they are elements
+
+# A symbol that a result defines or introduces a second time
+
+Let $a_n=n$ for $n\ge1$. Then $a_3=3$. Let $a_n=n^2$ for $n\ge1$. Then $a_3=9$.
+! defined twice
+
+Let $a_n=n$ for $n\ge1$. Let $a_n=n^2$ for $n\ge5$. Then $a_2=2$.
+! defined twice
+
+Let $a_n=1$ for $n\le0$. Let $a_n=2$ for $1\le n\le5$. Let $a_n=3$ for $n\ge6$. Then $a_3=2$ and $a_7=3$.
+= For $n\le0$ let $a_n=1$. For $1\le n\le5$ let $a_n=2$. For $n\ge6$ let $a_n=3$. Then $a_3=2$. Moreover, $a_7=3$.
+
+Let $n$ be a positive integer and let $a_n=n^2$. Then $a_n\ge n$. For $n\ge1$ let $a_n=-n$. Then $a_n<0$ for all $n\ge1$.
+! defined twice
+
+Let $n$ be a positive integer and let $f_n(x)=nx$. Then $f_n(1)=n$. For $n\ge1$ let $f_n(x)=x$. Then $f_2(1)=1$.
+! defined twice
+
+Let $a_1=5$. Then $a_1>4$. Let $a_n=\frac1n$ for $n\ge1$. Then $a_k\le1$ for all $k\ge1$.
+! defined twice
+
+Let $a_1=5$. Then $a_1>4$. Let $a_0=5$ and $a_n=\frac1n$ for $n\ge1$. Then $a_0=5$.
+! defined twice
+
+Let $a_n=n$ for $n\ge0$. Then $a_3=3$. Let $(a_n)$ be a sequence of real numbers with $a_n\ge0$ for all $n$. Then $a_3\ge0$.
+= Let $a_n=n$ for $n\ge0$. Then $a_3=3$. For every sequence $(a_k)$ of real numbers with $a_k\ge0$ for all $k$ we have $a_3\ge0$.
+
+Let $f(x)=x^2$. Suppose that $f$ is a continuous function. Then $f(0)=0$.
+! is defined by an earlier sentence, and with a noun these words introduce a new $f$
+
+Let $f(x)=x^2$. Suppose that $f$ is continuous. Then $f(0)=0$.
+= Let $f(x)=x^2$. If $f$ is continuous, then $f(0)=0$.
+
+# The index of a sequence in an assumption behind a definition with this index
+
+Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{n+1}=2a_n$ for $n\ge0$. Then $a_1=2a_0$.
+= Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{k+1}=2a_k$ for all $k\ge0$. Then $a_1=2a_0$.
+
+Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\ge c_n$. Then $a_3\ge3$.
+= Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_k\ge c_k$ for all $k\ge0$. Then $a_3\ge3$.
+
+Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers with $a_{n+1}=2a_n$ for $n\ge0$. Then $a_1=2a_0$.
+= Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers with $a_{k+1}=2a_k$ for $k\ge0$. Then $a_1=2a_0$.
