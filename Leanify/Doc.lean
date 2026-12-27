@@ -25912,13 +25912,13 @@ def withoutValues (vs : List Codes) (bs : List BindInfo) (p : Tm) : List BindInf
     (bs.zipIdx.filterMap fun (b, k) => if k == i then none else if k < i then some b else some { b with pred := b.pred.map (Tm.subst (.num 0) (k - i)) },
       Tm.subst (.num 0) j p)) (bs, p)
 
-/-- Whether a claim has an implication inside, `$x>1$ implies $x^2>1$`, whose condition is about more than the letters `vs` that the claim binds (`$a<b$ implies
-$f(a)\le f(b)$ for all $a$ and $b$`): a condition of the claim that is no assumption of the result (`assumptionsOf`). -/
+/-- Whether a claim has an implication inside, `$x>1$ implies $x^2>1$`, whose condition is about none of the letters `vs` that the claim binds (as in `$a<b$ implies
+$f(a)\le f(b)$ for all $a$ and $b$` and `$z>y$ implies $z>x$ for every $z$`): a condition of the claim that is no assumption of the result (`assumptionsOf`). -/
 def impliesInside : Nat → List Codes → Clause → Bool
   | 0, _, _ => false
   | f + 1, vs, c =>
     let implies (us : List Codes) (m : MT) : Bool := match m with
-      | .limp a _ => (freeIds 64 [] a).any fun v => !us.contains v && !vs.contains v
+      | .limp a _ => let ls := freeIds 64 [] a; !ls.isEmpty && ls.all fun v => !us.contains v && !vs.contains v
       | _ => false
     match c with
     | .fact m => implies [] m
@@ -36362,7 +36362,8 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
   let fixed : List (Nat × BindInfo) := if s.ctx.kind != .text then ofText else
     -- (`V(P)`, written for the vertices of a path, is not the set `V`)
     let isFn (v : Codes) : Bool := r.st.fixed.any fun (e : Nat × BindInfo) => e.2.name == v && (match e.2.ty with | .fn _ .prop => false | .fn _ _ => true | _ => false)
-    let given : List Codes := (tells.filter fun (t : Marks.Telling) => t.how == .given).flatMap fun (t : Marks.Telling) =>
+    -- (`There is a nice exponent $q$ with $q<3$.` after `Let $q>5$ be a real number.`: a later `$q$` may be either)
+    let given : List Codes := (tells.filter fun (t : Marks.Telling) => t.how == .given || t.how == .bound).flatMap fun (t : Marks.Telling) =>
       t.names.filterMap fun (x : Codes × Option Codes × Bool) => if x.2.1.isNone && (!x.2.2 || isFn x.1) then some x.1 else none
     let anew : List Codes := if read r then [] else (Natural.namedAnew is ++ given).filter fun (v : Codes) => r.st.fixed.any fun (e : Nat × BindInfo) => e.2.name == v
     (if anew.isEmpty && assumed.isEmpty then r.st.fixed else Compile.lettersWithout (anew ++ assumed) r.st.fixed) ++ away

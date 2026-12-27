@@ -734,17 +734,30 @@ def tellings (ts : List PTok) : List Telling :=
     -- (`a wibble of exponent $q$`, `an element of order $n$`: the number belongs to what the text has said before)
     let isPlural (i : Item) : Bool := i.key.getLast? == some 115
     let parameter : Bool := (words.drop 1).any (·.isIn [w!"of"]) && !words.head?.any isPlural
-    let from? : Option Naming := if parameter then none else match det with
+    -- (the words that begin a range, a condition or a number of objects: what stands before them does not say that there is this object)
+    let begins' : List Codes := [[44], w!"such", w!"that", w!"for", w!"if", w!"every", w!"each", w!"any", w!"all", w!"no", w!"whenever", w!"when", w!"where", w!"which", w!"whose",
+      w!"many", w!"few", w!"at", w!"most", w!"least", w!"more", w!"fewer", w!"than", w!"exactly", w!"precisely", w!"only"]
+    -- (`There are nice exponents $p$ and $q$ with $q>7$.`)
+    let among := lead.takeWhile fun (i : Item) => !i.isM && !i.isIn begins'
+    let thereAre : Bool := lead.head?.any (fun i => isPlural i && !i.isIn [w!"thus", w!"always", w!"plus", w!"minus", w!"times", w!"perhaps"]) &&
+      (among.zip (among.drop 1)).any fun ((a, b) : Item × Item) => a.isIn [w!"are"] && b.isIn [w!"there"]
+    let from? : Option Naming := if parameter then none else if thereAre then some .bound else match det with
       | [] => none
       | d :: more =>
         let chosen (i : Item) : Bool := i.isIn [w!"let", w!"fix", w!"choose", w!"pick", w!"take", w!"consider", w!"introduce", w!"select", w!"given"]
+        -- (`There is a nice wibble $H$ with a nice edge $e$.`)
         let exists_ : Bool := (more.take 6).any (·.isIn [w!"there", w!"exists", w!"exist", w!"has", w!"have", w!"contains", w!"contain", w!"admits", w!"find", w!"obtain",
-          w!"get"])
+          w!"get"]) || (more.takeWhile fun (i : Item) => !i.isIn begins').any (·.isIn [w!"there", w!"exists", w!"exist"])
         if words.length > 6 then none
         else if d.isIn [w!"a", w!"an"] then (if words.isEmpty then none else some (if more.head?.any chosen then how else if exists_ then .bound else .ranged))
         -- (`Consider the projection $\pi$ of $E$.`: it may be one that the text has introduced)
         else if d.isIn [w!"the"] then (if !words.isEmpty && more.head?.any (·.isIn [w!"fix", w!"consider", w!"introduce"]) then some .told else none)
         else if chosen d then (if words.isEmpty then none else some how)
+        -- (`There exist $n$ nice wibbles.`: the letter is their number)
+        else if words.isEmpty && d.isIn [w!"exist"] && (match rest.head? with
+          | some (.wd w _) => ![w!"such", w!"with", w!"in", w!"on", w!"of", w!"from", w!"for", w!"satisfying", w!"having", w!"so", w!"and", w!"or", w!"which", w!"that", w!"where",
+              w!"whose", w!"as", w!"at", w!"both", w!"between", w!"to", w!"if", w!"when", w!"then"].contains w
+          | _ => false) then none
         else if d.isIn [w!"some", w!"exists", w!"exist"] then some .bound
         else if d.isIn [w!"every", w!"all", w!"each", w!"any", w!"for", w!"distinct", w!"two", w!"no"] then some .ranged else none
     from?.map fun h => (h, false, words.reverse ++ tail, false)
