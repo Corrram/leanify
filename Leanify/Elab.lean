@@ -483,6 +483,8 @@ structure St where
   names is said with the variables of its result that it was defined with (`implicits`), so
   these are variables that the sentence uses. -/
   sentWords : List Codes := []
+  /-- The letters of ranges of this sentence that stand behind words that name them and say which object a statement is about (`Compose.rangesBehind`). -/
+  rangesBehind : List Codes := []
   /-- The types built from the types of the article (the relations on a type, the maps between
   two, the subsets) at which the entries of the vocabulary for every type are read
   (`Elab.ensureSetOf`). -/

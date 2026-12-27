@@ -4737,18 +4737,20 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
             | _ => false
           -- (`$x$ is the integer with $2x=2$ and $x>0$`: the conditions on `x` say which integer it is, `Compile.theNoun`)
           let definite := match np.head? with | some (.w t) => t == w!"the" | _ => false
-          if definite && withAt.isSome then
+          if definite && np.any (fun c => match c with | .w w => [w!"with", w!"such", w!"satisfying"].contains w | _ => false) then
             let onSubject (ts : List MTok) : Bool := match f with
               | .id v => (Math.parseFormula ts).any fun m => states m && MT.mentions v 64 m
               | _ => false
+            -- (also `… and $xe=x$ for all $x\in G$`, `everyNPAfter`, and `… and $x>0$ if and only if $x=2$`)
+            let ends (r : List Chunk) : Bool := clauseEnd r || (kw [w!"and"] r <|> kw [w!"if", w!"and", w!"only", w!"if"] r <|> kw [w!"iff"] r).isSome ||
+              match r with | .w u :: .w q :: _ => u == w!"for" && [w!"all", w!"every", w!"each", w!"any", w!"some"].contains q | _ => false
             let rec andOnSubject : Nat → List Chunk → List Chunk → List Chunk × List Chunk
               | 0, np, r => (np, r)
               | g + 1, np, r => match r with
-                | .w a :: .m us :: r' =>
-                  if a == w!"and" && onSubject us && (clauseEnd r' || (kw [w!"and"] r').isSome) then andOnSubject g (np ++ [.w a, .m us]) r' else (np, r)
+                | .w a :: .m us :: r' => if a == w!"and" && onSubject us && ends r' then andOnSubject g (np ++ [.w a, .m us]) r' else (np, r)
                 | _ => (np, r)
             let (np, r3) := match np.getLast? with | some (.m ts) => if onSubject ts then andOnSubject 4 np r3 else (np, r3) | _ => (np, r3)
-            return (.isA f np neg, r3)
+            return (if withAt.isSome then .isA f np neg else isNP f np neg, r3)
           match withAt with
           | some i =>
             match np.drop (i + 1) with

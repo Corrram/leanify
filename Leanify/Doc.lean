@@ -18501,15 +18501,85 @@ def saidReal (c : SentCtx) (sc : Scope) (h : Clause) : M Bool := do
   | .both hs => pure (!hs.isEmpty && hs.all one)
   | h => pure (one h)
 
+/-- The name of a type of the vocabulary (`\\mathrm{Mat}`), of any other type nothing. -/
+def baseName (V : Vocab) : Ty → Codes
+  | .base k => (V.types[k]?).getD []
+  | _ => []
+
 /-- Whether two objects of the type are equal as soon as they agree wherever a noun speaks of them: numbers, elements, sets and relations of them, maps
-between types that the article binds. Not a real function, of which a noun may speak on a domain or up to a null set, and not a measure, of which it speaks
-on the measurable sets. -/
-def wholeObject : Ty → Bool
-  | .real | .tvar _ | .base _ | .tapp _ _ => true
-  | .fn a .prop => wholeObject a
-  | .fn a (.fn b .prop) => wholeObject a && wholeObject b
+between types that the article binds. Not a real function, of which a noun may speak on a domain or up to a null set, not a random variable, and not a measure, of
+which it speaks on the measurable sets. -/
+def wholeObject (V : Vocab) : Ty → Bool
+  | .base k => ![w!"\\mathrm{Map}", w!"\\mathrm{RV}", w!"\\mathrm{RVec}"].contains (baseName V (.base k))
+  | .real | .tvar _ | .tapp _ _ => true
+  | .fn a .prop => wholeObject V a
+  | .fn a (.fn b .prop) => wholeObject V a && wholeObject V b
   | .fn (.tvar _) (.tvar _) => true
   | _ => false
+
+/-- What stands behind `the` where the objects are of a type with every size in it (matrices, vectors, permutations) and the words give no size: `the invertible
+matrix with $A^2=A$`, one for each size. -/
+def sizeOpen (V : Vocab) (ty : Ty) (words : List Chunk) : Bool :=
+  [w!"\\mathrm{Mat}", w!"\\mathrm{Vec}", w!"\\mathrm{Perm}"].contains (baseName V ty) &&
+    !(List.range words.length).any fun i => match (words[i]? : Option Chunk) with
+      | some (.m ts) => ts.contains (.cmd w!"times") || (i > 0 && match (words[i - 1]? : Option Chunk) with
+        | some (.w w) => [w!"of", w!"in", w!"on", w!"to", w!"order", w!"size", w!"degree", w!"dimension"].contains w
+        | _ => false)
+      | _ => false
+
+/-- The words after `the` that name one object up to isomorphism: `$G$ is the cyclic group of order $n$` says as much as `… a cyclic group of order $n$`. -/
+def oneUpToIso : List Phrase :=
+  [phrase!"cyclic group of order $v$", phrase!"cyclic group with $v$ elements", phrase!"cyclic group $v$", phrase!"cyclic group $v$ of order $v$",
+   phrase!"infinite cyclic group", phrase!"field of order $v$", phrase!"field with $v$ elements", phrase!"finite field of order $v$",
+   phrase!"finite field with $v$ elements", phrase!"real vector space of dimension $v$", phrase!"$v$-dimensional real vector space",
+   phrase!"vector space over $v$ of dimension $v$", phrase!"vector space of dimension $v$ over $v$", phrase!"$v$-dimensional vector space over $v$",
+   phrase!"complete graph on $v$ vertices", phrase!"complete graph with $v$ vertices"]
+
+/-- Whether the words describe structures by themselves, of which there are always others that are isomorphic (`simple group of order $60$`, `extension of $K$ of
+degree $2$`), and not a part of one that is given (`subgroup of $G$`). -/
+def onlyUpToIso (V : Vocab) (ty : Ty) (words : List Chunk) : Bool :=
+  let structure_ : Bool := match ty with
+    | .fn a .prop => baseName V a == w!"\\mathrm{El}"
+    | _ => baseName V ty == w!"\\mathrm{Graph}"
+  structure_ && match (List.range words.length).findSome? fun i =>
+      V.nouns.find? fun n => n.ty == ty && ((matchPhrase n.sing (words.drop i)).isSome || (matchPhrase n.plural (words.drop i)).isSome) with
+    | some n => match n.arg with
+      | some (preps, _, _) => preps.contains w!"over" || n.sing.any (· == .w w!"extension")
+      | none => true
+    | none => false
+
+/-- The finding for words after `the` that always fit several objects of the type `ty`: none of them is the only one. -/
+def notTheOnly (V : Vocab) (ty : Ty) (words : List Chunk) : Option Codes :=
+  if onlyUpToIso V ty words then
+    some w!"`is the …` says that there is only one, and these words fit every object that is isomorphic to this one too: write `is a …`. That any two of them are isomorphic needs a sentence of its own (Let $G$ and $H$ be simple groups of order $60$. Then $G$ is isomorphic to $H$.)"
+  else if sizeOpen V ty words then
+    some w!"`is the …` says that there is only one, and these words describe objects of every size: say the size (`the $n\\times n$ matrix with …`, `the vector in $\\mathbb{R}^n$ with …`), or write `is a …`"
+  else if !wholeObject V ty then
+    some w!"`is the …` says that there is only one, and of functions and measures the words do not say where two of them have to agree: write `is a …`, and state in a sentence of its own that every other one is equal to it"
+  else none
+
+/-- Whether the words `np` name the letter of a range that stands behind them, and not in front of the statement, and `said`, the object, does not: `$S$ is the
+set of integers less than $n$ for all $n\in A$`. `own`: the letters of a range that belongs to a condition among the words. -/
+def rangeBehind (sc : Scope) (own : List Codes) (said : MT) (np : List Chunk) : M Bool := do
+  let st ← get
+  pure (st.rangesBehind.any fun v => !own.contains v && !MT.mentions v 64 said && np.any (Grammar.chunkNames v) && sc.any (·.1 == v))
+
+def unclearRange : Codes :=
+  w!"the range at the end (`for all …`, `for some …`) may belong to the words behind `the`, or to the whole statement: put it in front of the whole statement (for every $n\\in A$, $S$ is …), or into a condition with the letter of the object ($m$ is the integer with $m<n$ for all $n\\in A$; $S=\\{m\\in\\mathbb{Z}:m<n\\text{ for all }n\\in A\\}$)"
+
+/-- The words of a plural noun with the noun in the singular (`integers`, `matrices`, `bases`): each way to write it. -/
+def singularsOf (words : List Chunk) : List (List Chunk) :=
+  let head := (words.findIdx? fun c => match c with
+    | .w w => [w!"of", w!"in", w!"on", w!"with", w!"over", w!"such", w!"from", w!"to", w!"for", w!"less", w!"greater"].contains w
+    | _ => false).getD words.length
+  (List.range head).flatMap fun i => match (words[i]? : Option Chunk) with
+    | some (Chunk.w w) =>
+      let ends (e : Codes) : Bool := w.length > e.length && w.drop (w.length - e.length) == e
+      let stem (k : Nat) : Codes := w.take (w.length - k)
+      ((if ends w!"ices" then [stem 4 ++ w!"ex", stem 4 ++ w!"ix"] else []) ++ (if ends w!"ses" then [stem 3 ++ w!"sis"] else []) ++
+        (if ends w!"ies" then [stem 3 ++ w!"y"] else []) ++ (if ends w!"es" then [stem 2] else []) ++
+        (if ends w!"s" && !ends w!"ss" then [stem 1] else [])).map fun sg => words.set i (Chunk.w sg)
+    | _ => []
 
 /-- Whether the condition `p` on the innermost variable `y` says which object it is: `y=t`, or its value at every point (`y x=t`; `x\in y` exactly if `t`),
 where `y` is not in `t`. -/
@@ -18616,6 +18686,8 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
       set st0
       pure none
     if let some p := r then
+      if ← rangeBehind sc [] s rest then
+        fail E.final unclearRange
       if defining then
         fail E.finding w!"in a definition, `is the set of …` can say that the set has all of these elements, or that it is a set of them: write $S=\\{x : …\\}$, or `is a set of …`"
       return some p
@@ -18648,21 +18720,21 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
     if e.isFinal then throw e
     set st0
     pure none
-  let some px := px | do
-    -- (`$a$ and $b$ are the integers`, one by one)
-    let singular (i : Nat) : List (List Chunk) := match (words[i]? : Option Chunk) with
-      | some (Chunk.w w) => if w.length > 2 && w.getLast? == some 115 && w.dropLast.getLast? != some 115 then [words.set i (Chunk.w w.dropLast)] else []
-      | _ => []
-    for cs in (List.range words.length).flatMap singular do
-      if ← reads cs then
-        fail E.finding w!"`are the …` says that there are no others: write `are …` without the article, or say of every one that it is one of them"
-    return none
+  -- (`If $a$ and $b$ are the integers with $ab=4$, …`, one by one)
+  for cs in singularsOf words do
+    if ← reads cs then
+      fail E.finding w!"`are the …` says that there are no others: write `are …` without the article, or say of every one that it is one of them"
+  let some px := px | return none
   let sc' : Scope := (name, x.2) :: sc
   let py ← vocabPredicate sc' (.loc 0, x.2) words (some (.id name))
   if saysWhich py then
     set st0
     if conds.isEmpty then return none
     fail E.finding w!"the condition after `with` is one on an object that the words before it name already: write it as a sentence of its own"
+  -- (`$G$ is the cyclic group of order $n$`: a name, up to isomorphism)
+  if conds.isEmpty && oneUpToIso.any fun n => (Notation.matchSlots n words []).isSome then
+    set st0
+    return none
   -- (`$f$ is the function with $f(x)=x^2$ for all $x$`: the condition says which one it is)
   let given ← tryCatch (do pure ((← facts sc').any saysWhich)) fun _ => pure false
   if given then return some (Elab.conjAll (px :: (← facts sc)))
@@ -18677,9 +18749,12 @@ def theNoun (defining neg : Bool) (sc : Scope) (x : Tm × Ty) (s : MT) (np : Lis
     fail E.finding w!"`is not the …` can say that the object is none of these, or that it is not the only one: write `is not a …`, or say of which object it differs ($x\\ne y$)"
   if defining then
     fail E.finding w!"in a definition, `is the …` can say that the object is one of these, or that it is the only one: write `is a …`, or `is the only …`"
-  if !wholeObject x.2 then
-    fail E.finding w!"`is the …` says that there is only one, and of functions and measures the words do not say where two of them have to agree: write `is a …`, and state in a sentence of its own that every other one is equal to it"
-  if conds.any fun m => !MT.mentions name 64 m then
+  if let some e := notTheOnly V x.2 words then
+    fail E.finding e
+  if ← rangeBehind sc vs s rest then
+    fail E.final unclearRange
+  -- (`with $xy=yx$ for all $x,y\in H$`: the range names the object)
+  if plain.any (!MT.mentions name 64 ·) || (!range.any (Grammar.chunkNames name) && ranged.any (!MT.mentions name 64 ·)) then
     fail E.finding w!"the condition after `with` does not name the object that it describes: write it with the letter of the object ($x$ is the integer with $2x=4$)"
   let qx ← facts sc
   let qy ← facts sc'
@@ -19766,6 +19841,13 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       let words := np.filter fun ch => match ch with | .m [.id v] => v != b.name | _ => true
       if (← get).vocab.nouns.any fun n => (matchPhrase n.sing words).any fun (_, r) => r.isEmpty then
         fail E.finding w!"`are the …` with a noun alone names objects that the text has introduced before, or says that there are no others: write their letters, or write `are …` without the article"
+      if !(nounAndConditions words).2.1.isEmpty then
+        fail E.finding w!"`are the …` says that there are no others, and here the condition is one on the two objects together: write `are …` without the article, and say that there are no others in a sentence of its own (If $n$ is an integer with $n^2=4$, then $n=p$ or $n=q$.)"
+      if let some e := notTheOnly (← get).vocab b.ty words then
+        fail E.finding e
+      if let .fact m := cl then
+        if ← rangeBehind sc [] m words then
+          fail E.final unclearRange
     let p ← clauseTm c (scopeOf [b] ++ sc) onVar lastRhs cl
     pure (wrap [b] p)
   -- (`the integer $x$`: what a noun before a formula says of it)
@@ -30006,6 +30088,7 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
       (s.ctx.env, e.2.name, (bound.find? fun v => !(Compile.lettersWithout [v] (c.st.fixed.filter inForce)).any fun (h : Nat × BindInfo) => h.2.name == e.2.name).getD [])
   let c := { c with st := { c.st with fixed := here, dropped := lost ++ c.st.dropped, fixedNow := [], needed := [], together := Flex.joinedDisplays s.toks,
                                       headOnly := Natural.onlyApplied s.toks,
+                                      rangesBehind := Compose.rangesBehind asWritten,
                                       sentWords := s.toks.filterMap fun (p : PTok) => match p.tok with
     | .word w => some (Grammar.lower w)
     | _ => none } }
