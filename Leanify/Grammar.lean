@@ -2071,17 +2071,31 @@ def pluralNoun0 (ts : List MTok) (r : List Chunk) : Option (Bind × List Chunk) 
     | .p 45 => true
     | _ => false
   let r1 := r.drop ws.length
-  -- (`points that are not collinear`: as `not collinear points`)
-  let ws := match (List.range ws.length).find? (fun i => match (ws[i]? : Option Chunk), (ws[i + 1]? : Option Chunk) with
+  let relAt := (List.range ws.length).find? fun i => match (ws[i]? : Option Chunk), (ws[i + 1]? : Option Chunk) with
       | some (.w t), some (.w a) => (t == w!"that" || t == w!"which") && a == w!"are"
-      | _, _ => false) with
+      | _, _ => false
+  -- (`functions that are continuous on $[0,1]$`, `integers that are divisible by $n$`: the clause stands behind each variable, `function $f$ that is …`)
+  let clause : Option (List Chunk × List Chunk × List Chunk) := match relAt with
+    | some i =>
+      if i == 0 then none else
+      let stops := [w!"with", w!"such", w!"satisfying", w!"satisfy", w!"that", w!"which", w!"whose", w!"where", w!"for", w!"then", w!"let", w!"is", w!"are", w!"has",
+        w!"have", w!"there", w!"we", w!"if"]
+      let said := ((npUpTo (r.length + 1) r []).1.drop (i + 2)).takeWhile fun c => match c with | .w w => !stops.contains w | .p c => c == 45 | _ => true
+      let said := (said.reverse.dropWhile fun c => match c with | .w w => w == w!"and" | _ => false).reverse
+      -- (words alone stand before the noun, `continuous functions`)
+      if !said.any fun c => match c with | .m _ => true | .w w => w == w!"and" | _ => false then none else
+      let k := i + 2 + said.length
+      some (ws.take i, (r.take k).drop i, r.drop k)
+    | none => none
+  -- (`points that are not collinear`: as `not collinear points`)
+  let ws := match relAt with
     | some i => if i == 0 then ws else ws.drop (i + 2) ++ ws.take i
     | none => ws
   -- (`graphs on $n$ vertices`, `polynomials of degree $n$`: a phrase with a number after
   -- the noun, which follows the variable)
   let preps := [w!"on", w!"of", w!"in", w!"over", w!"to", w!"from", w!"at"]
   let prepAt := (ws.zipIdx.filter fun (c, _) => match c with | .w w => preps.contains w | _ => false).getLast?.map (·.2)
-  let slotted : Option (List Chunk × List Chunk × List Chunk) := match prepAt, r1 with
+  let slotted : Option (List Chunk × List Chunk × List Chunk) := clause <|> match prepAt, r1 with
     | some i, .m t :: more =>
       if i == 0 then none else
       let after := more.takeWhile fun c => match c with
