@@ -1111,7 +1111,7 @@ def unclearFurther : Codes :=
   w!"what stands behind the condition of `is the …` names the object again: it may be one more condition that says which object it is, or a statement of its own. Join conditions with `and`, as formulas ($x$ is the integer with $x^2=4$ and $x>0$), or write two sentences"
 
 def unclearDescribed : Codes :=
-  w!"the range at the end may belong to the condition that says which object it is, or to the whole statement: write it directly behind this condition, with `for all` ($e$ is the element of $G$ with $ex=x$ for all $x\in G$), or give the statement a sentence of its own"
+  w!"the range at the end may belong to the condition that says which object it is, or to the whole statement: write it directly behind this condition, with `for all` ($e$ is the element of $G$ with $ex=x$ for all $x\\in G$), or give the statement a sentence of its own"
 
 /-- The letters of the ranges that stand behind words that name them and say which object a statement is about: `n` of `$S$ is the set of integers less
 than $n$ for all $n\in A$` (`Compile.theNoun`). -/
