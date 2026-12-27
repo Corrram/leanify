@@ -4053,6 +4053,42 @@ Let $x$ and $y$ be real numbers. Suppose that $x=0$. Then $xy=0$. Suppose that $
 = \begin{theorem} Let $x$ be a real number with $x^2\le1$. Then $x\le1$. \end{theorem}
 \begin{proof} Suppose that $x>1$. If $x>2$, then $x^2>4$, a contradiction. We have $x\le2$. \end{proof}
 
+# Two assumptions without a statement between them
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. On the other hand, suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Now suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Next, assume that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. First, suppose that $x>0$. Second, suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Suppose that $x<5$. Finally, suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. On the other hand, let $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose that $x>0$. Let $z=2x$. Now suppose, for contradiction, that $y>0$. Then $y^2>0$. \end{proof}
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Then $x^3>0$. On the other hand, suppose that $y>0$. Then $y^3>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$, then $x^3>0$. If $y>0$, then $y^3>0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Now suppose that $x\le0$. Then $x\le1$.
+= Let $x$ and $y$ be real numbers. Suppose that $x\le0$. Then $x\le1$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Suppose instead that $y>0$. Then $y^3>0$.
+= Let $x$ and $y$ be real numbers. Suppose that $y>0$. Then $y^3>0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Now suppose further that $y>0$. Then $x+y>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $x+y>0$.
+
 # Statements before `, so` in a proof
 
 \begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
@@ -5469,6 +5505,44 @@ Let $a$ and $b$ be real numbers with $a>b>0$. Then \[ a>0,\quad a>b. \]
 
 Let $a$ and $b$ be real numbers with $a>b$. Then \[ a^2\ge0,\qquad a\ge0. \]
 ! the display ends with a formula about $a$, which the text has introduced before
+
+# Letters without a domain beside a structure, a number or one of its elements
+
+Let $G$ be a group. Then $xy=yx$ for all $x,y$.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+Let $G$ be a group with $xy=yx$ for all $x$ and $y$. Then $G$ is abelian.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+Let $G$ be a group. Suppose that $xy=yx$ for all $x$ and $y$. Then $G$ is abelian.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+For every group $G$ we have $xy=yx$ for all $x$ and $y$.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+Let $P$ be a partially ordered set. If $x\le y$ and $y\le x$, then $x=y$.
+! nothing says what $x$ and $y$ are, real numbers or elements of $P$
+
+A group $G$ is called \emph{tame} if $x^2=1$ for all $x$.
+! nothing says what $x$ is, a real number or an element of $G$
+
+Let $G$ be a group. If $t>0$, then $t^2>0$.
+= Let $G$ be a group. Let $t>0$ be a real number. Then $t^2>0$.
+
+Let $P$ be a partially ordered set. Then $xy=yx$ for all $x$ and $y$.
+= Let $P$ be a partially ordered set. Then $xy=yx$ for all real numbers $x$ and $y$.
+
+%vocab types
+Let $K$ be a field. If $x^2=1$, then $x=1$ or $x=-1$.
+! nothing says what $x$ is, a real number or an element of $K$
+
+%vocab types
+Let $K$ be a field. If $x\in K$ and $x^2=1$, then $x=1$ or $x=-1$.
+= Let $K$ be a field. Let $x\in K$ be such that $x^2=1$. Then $x=1$ or $x=-1$.
+
+%vocab types
+A group $G$ is called \emph{tame} if $x^2=1$ for all $x$.
+! nothing says what $x$ is, a real number or an element of $G$
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
