@@ -979,11 +979,19 @@ def productReason (ts : List PTok) : Option String := (boundProduct ts).map fun 
   s!"${"".intercalate names}$ is a product, which introduces no letters: write ${",".intercalate names}\\in …$ for {if ls.length == 2 then "two" else "several"} elements, \
     or make it a condition on letters that are introduced before it (Suppose that ${"".intercalate names}\\in …$.)"
 
+/-- What to write instead of a condition inside the name of a quantity, `The weight of a real number $x$ from $[0,1]$ is $w(x)=e$.` -/
+def conditionReason (ts : List PTok) : Option String := do
+  let (name, v, _) ← Natural.definitionIn (Natural.items (Flex.sentenceBody ts))
+  let (_, own) ← Natural.definedSymbol v
+  if !Natural.starts ph!"the" name || !Natural.nameSays [] own name then none
+  let x := Codes.toString (own.headD [])
+  some s!"the definition would lose what the name says of ${x}$: write it in front, and ${x}$ alone in the name (For a real number $x$ with $x>1$, the weight of $x$ is $w(x)=…$)"
+
 /-- Why a sentence is prose, in plain words: where its reading stops, and its words that
 have no reading (`leanify check --prose --json`). -/
 def proseReason (known : Std.HashSet String) (ctx : Context) (ts : List PTok) : String :=
   let q (ws : List String) : String := "\"" ++ " ".intercalate ws ++ "\""
-  if let some r := productReason ts then r else
+  if let some r := productReason ts <|> conditionReason ts then r else
   let stop := match proseStop ctx ts with
     | .form => "its form is read, and what it says is not"
     | .upTo b a => s!"a form reads it up to {q b}, and none reads it with {q a} after that"
@@ -1321,7 +1329,7 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
           let stopHint : String := match unread.head? with
             | none => ""
             | some t =>
-              if let some r := productReason (toks[t]?.getD []) then s!"; {r}" else
+              if let some r := productReason (toks[t]?.getD []) <|> conditionReason (toks[t]?.getD []) then s!"; {r}" else
               match proseStop (S[t]!).1 (toks[t]?.getD []) with
               | .form | .empty => "; docs/writing.md lists the forms it reads"
               | .upTo before after =>

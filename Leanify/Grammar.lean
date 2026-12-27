@@ -7006,6 +7006,7 @@ def nameRestricts (own : List Codes) (cs : List Chunk) : Bool :=
   let links : List Codes := [w!"of", w!"at", w!"for", w!"in", w!"on", w!"between", w!"from", w!"to", w!"by", w!"over", w!"under", w!"with", w!"and"]
   let kinds : List Codes := [w!"integer", w!"integers", w!"prime", w!"primes", w!"natural", w!"rational", w!"irrational", w!"positive", w!"negative",
     w!"nonnegative", w!"nonpositive", w!"nonzero", w!"even", w!"odd", w!"composite"]
+  let compared : List Codes := [w!"greater", w!"less", w!"larger", w!"smaller", w!"such", w!"that", w!"which", w!"not"]
   -- (behind the letter: `with $x>1$`, `greater than $1$`, `in $[0,1]$`)
   let says (w : Codes) (r : List Chunk) : Bool :=
     [w!"such", w!"satisfying", w!"that", w!"which", w!"whose", w!"where", w!"having", w!"greater", w!"less", w!"larger", w!"smaller", w!"strictly", w!"not",
@@ -7016,7 +7017,15 @@ def nameRestricts (own : List Codes) (cs : List Chunk) : Bool :=
   -- `seen`: the letters that the name introduces; `ws`: the words in front, back to the last link; `behind`: a letter of `own` stands in front
   let rec go : List Codes → List Codes → Bool → List Chunk → Bool
     | _, _, _, [] => false
-    | seen, ws, behind, .w w :: r => (behind && says w r) || go seen (if links.contains w then [] else w :: ws) false r
+    | seen, ws, behind, .w w :: r =>
+      -- (`the weight of a positive integer`, `… of a real number greater than $1$`: an object without a letter)
+      let alone := own.length > 1 && [w!"a", w!"an", w!"any", w!"each", w!"every"].contains w && (
+        let words := r.takeWhile fun c => match c with | .w v => !links.contains v && !compared.contains v | _ => false
+        let has (l : List Codes) := words.any fun c => match c with | .w v => l.contains v | _ => false
+        match r.drop words.length with
+        | .m _ :: _ => false
+        | e => has [w!"integer", w!"prime", w!"number"] && (has kinds || (match e with | .w v :: r' => says v r' | _ => false)))
+      alone || (behind && says w r) || go seen (if links.contains w then [] else w :: ws) false r
     | seen, ws, _, .m ts :: r =>
       let ls := ids ts
       let opened := ws.getLast?.any [w!"a", w!"an", w!"any", w!"each", w!"every", w!"two", w!"three"].contains
