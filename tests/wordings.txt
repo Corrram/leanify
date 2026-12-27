@@ -455,13 +455,13 @@ Let $f$ and $g$ be functions on $\mathbb{R}$. Suppose that $f=g$ whenever $x>0$ 
 = Let $f$ and $g$ be functions on $\mathbb{R}$. Suppose that $f(x)=g(x)$ whenever $x>0$ or $x<-1$. Then $f(2)=g(2)$.
 
 Let $f(x)=x^2$ for $|x|<1$. Then $f$ is increasing for $0<x<1$.
-= Let $f(x)=x^2$ for $|x|<1$. Then $f$ is increasing on $(0,1)$.
+= Let $f(x)=x^2$ for $|x|<1$. Then $f$ is increasing on $\{x:|x|<1,\ 0<x<1\}$.
 
 Let $f(x)=x^2$ for $|x|<1$. Then $f$ is increasing for $x>0$.
-= Let $f(x)=x^2$ for $|x|<1$. Then $f$ is increasing on $(0,1)$.
+= Let $f(x)=x^2$ for $|x|<1$. Then $f$ is increasing on $\{x:|x|<1,\ x>0\}$.
 
 Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $f$ is positive for $x>\frac12$. Then $f(1)>0$.
-= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $f$ is positive on $(\frac12,1]$. Then $f(1)>0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $f$ is positive on $\{x\in[0,1]:x>\frac12\}$. Then $f(1)>0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is additive for all $x>0$.
 ! is not read with a range
@@ -470,7 +470,7 @@ Let $f\colon(0,\infty)\to\mathbb{R}$ be a function. Suppose that $f$ is positive
 = Let $f\colon(0,\infty)\to\mathbb{R}$ be a function. Suppose that $f$ is positive on $(0,\infty)$. Then $f(1)>0$.
 
 Let $f(x)=x^2$ for $|x|<1$. Then $f$ is nonnegative for all $x$.
-= Let $f(x)=x^2$ for $|x|<1$. Then $f$ is nonnegative on $(-1,1)$.
+= Let $f(x)=x^2$ for $|x|<1$. Then $f$ is nonnegative.
 
 # Letters that nothing introduces
 
