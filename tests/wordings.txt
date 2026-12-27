@@ -7479,6 +7479,39 @@ Let $x$ and $y$ be consecutive real numbers. Then $x<y$.
 If $a$ and $b$ are consecutive integers and $a$ and $b$ are odd, then $a<b$.
 ! and no numbers are so
 
+Let $a$ and $b$ be consecutive integers. Suppose that $a>b$. Then $a=b+1$.
+! write $b$ before $a$
+
+Let $a$ and $b$ be consecutive integers. Suppose that $a$ and $b$ are odd. Then $a<b$.
+! and no numbers are so
+
+Let $a$ and $b$ be odd integers. Suppose that $a$ and $b$ are consecutive integers. Then $a<b$.
+! and no numbers are so
+
+Let $a$, $b$ and $c$ be consecutive integers. Suppose that $c<a$. Then $a=c+2$.
+! write $c$ before $a$
+
+Let $a$ and $b$ be consecutive integers. Then $a+b$ is odd. Let $a$ and $b$ be odd integers. Then $a+b$ is even.
+= Let $a$ and $b$ be integers with $b=a+1$. Then $a+b$ is odd. Let $a$ and $b$ be odd integers. Then $a+b$ is even.
+
+Let $a$ and $b$ be integers. Suppose first that $b=a+1$. Then $a+b$ is odd. Now suppose that $a$ and $b$ are odd. Then $a+b$ is even.
+= Let $a$ and $b$ be integers. If $b=a+1$, then $a+b$ is odd. If $a$ and $b$ are odd, then $a+b$ is even.
+
+There are no consecutive integers $a$ and $b$ such that $a$ and $b$ are odd.
+= There are no integers $a$ and $b$ such that $b=a+1$, $a$ is odd and $b$ is odd.
+
+Let $a$ and $b$ be integers. Suppose that $a$ is odd. Suppose that $a$ and $b$ are consecutive. Then $b$ is even.
+= Let $a$ and $b$ be integers. Suppose that $a$ is odd. Suppose that $b=a+1$. Then $b$ is even.
+
+Let $a$ and $b$ be integers with $a\ne b$. Suppose that $a$ and $b$ are consecutive. Then $a<b$.
+= Let $a$ and $b$ be integers with $a\ne b$. Suppose that $b=a+1$. Then $a<b$.
+
+\begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $|a-b|=1$.\end{definition} \begin{lemma}Let $a$ and $b$ be consecutive integers. Then $a\ne b$.\end{lemma}
+= \begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $|a-b|=1$.\end{definition} \begin{lemma}Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are consecutive. Then $a\ne b$.\end{lemma}
+
+\begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $|a-b|=1$.\end{definition} \begin{lemma}Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are consecutive. Then $a\ne b$.\end{lemma}
+~ \begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $|a-b|=1$.\end{definition} \begin{lemma}Let $a$ and $b$ be integers. Suppose that $b=a+1$. Then $a\ne b$.\end{lemma}
+
 # The conditions behind the object of a definition are its domain
 
 \begin{definition}The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$.\end{definition}
