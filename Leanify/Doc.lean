@@ -12117,12 +12117,12 @@ def figureBounds : Nat → Tm → List (Nat × Bool × (Int × Nat) × Bool)
     | _ => []
 
 /-- The bounds in figures that a formula writes, `$x<0$`, `$0\le x\le\frac12$`, `$x\in[0,1]$`, as `figureBounds` has them (`none`: a number that is
-written in another way). -/
+written in another way, `$2^{10}$`; a term with a name, `$\int_0^1f(x)\,dx=0$`, is no bound of a range). -/
 def writtenBounds : Nat → MT → List (Bool × Option (Int × Nat) × Bool)
   | 0, _ => []
   | f + 1, m =>
     let bound (below : Bool) (x : MT) (strict : Bool) : List (Bool × Option (Int × Nat) × Bool) :=
-      if (freeIds 64 [] x).isEmpty then [(below, Math.numeralOf x, strict)] else []
+      if (MT.names 64 x).isEmpty then [(below, Math.numeralOf x, strict)] else []
     let own := match m with
       | .chain x rest => ((x :: rest.map (·.2)).zip rest).flatMap fun (a, rel, b) => match rel with
         | .lt => bound false b true ++ bound true a true
@@ -12152,7 +12152,7 @@ def writtenIn (cs : List Chunk) : List (Bool × Option (Int × Nat) × Bool) :=
     | .w w, .m ts =>
       if !([w!"than", w!"least", w!"most", w!"above", w!"below", w!"between", w!"and", w!"exceeding"] : List Codes).contains w then [] else
       match Math.parseFormula ts with
-      | some x => if (freeIds 64 [] x).isEmpty then any (Math.numeralOf x) else []
+      | some x => if (MT.names 64 x).isEmpty then any (Math.numeralOf x) else []
       | none => []
     | _, _ => []
 
