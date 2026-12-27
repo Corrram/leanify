@@ -4199,6 +4199,86 @@ Let $X$ and $Y$ be random variables with finite variance. Then $\mathbb{E}(X-Y)^
 Let $X$ and $Y$ be random variables with finite variance. Then $\operatorname{Var}(X-Y)^2\ge0$.
 ! write $\operatorname{Var}((…)^2)$ or $(\operatorname{Var}(…))^2$
 
+# Several conditions in the range of a function
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive for $x>0$ and $x<1$. Then $f(2)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive on $\{x\in\mathbb{R}:x>0,\ x<1\}$. Then $f(2)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive for $x>0$ and $x<1$. Then $f(2)>0$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive for $x>0$. Then $f(2)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function that vanishes for $x>0$ and $x<1$. Then $f(2)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ vanishes for all $x>0$ with $x<1$. Then $f(2)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function that vanishes for $x<0$ and $x>1$. Then $f(2)=0$.
+! no number satisfies all conditions of this range
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive for every positive real number $x$ with $x<1$. Then $f(2)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is positive for all real numbers $x$ with $x<1$ and $x>0$. Then $f(2)>0$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f=g$ for $x>0$ and $x<1$. Then $f(2)=g(2)$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f(x)=g(x)$ for all $x>0$ with $x<1$. Then $f(2)=g(2)$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f=g$ whenever $x>0$ and $x<1$. Then $f(2)=g(2)$.
+~ Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f=g$. Then $f(2)=g(2)$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f=g$ whenever $x<0$ or $x>1$. Then $f(2)=g(2)$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f(x)=g(x)$ whenever $x<0$ or $x>1$. Then $f(2)=g(2)$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f=g$ for $x<0$ and $x>1$. Then $f(2)=g(2)$.
+! no number satisfies all conditions of this range
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for $x>0$, $x\ne1$ and $x<2$. Then $f(2)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x>0$ with $x\ne1$ and $x<2$. Then $f(2)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for $x>0$ and $x^2<1$. Then $f(2)>0$.
+! it can be one more condition on $x$ or a second statement
+
+Let $f(x)=x^2$ for $|x|<1$. Then $f$ is positive for $x>0$.
+= Let $f(x)=x^2$ for $|x|<1$. Then $f$ is positive on $\{x\in\mathbb{R}:|x|<1,\ x>0\}$.
+
+Let $f(x)=x^2$ for $x\in(-1,1)$. Then $f$ is positive for $x>0$.
+~ Let $f(x)=x^2$ for $x\in(-1,1)$. Then $f$ is positive on $(0,\infty)$.
+
+There is a real number $x$ such that $x>0$ if and only if $x<5$.
+~ There is a real number $x$ such that $x>0$ and $x<5$.
+
+There is a real number $x$ such that $x>0$ if and only if $x<5$.
+= There is a real number $x$ such that $x>0\Leftrightarrow x<5$.
+
+Let $a$ be a real number. There is a real number $x$ with $x^2=a$ exactly when $a\ge0$.
+= Let $a$ be a real number. There is a real number $x$ with $x^2=a$ if and only if $a\ge0$.
+
+There is a real number $x$ such that $x>0$ if $x<5$.
+! the condition at the end is about the object
+
+Let $A$ be a set of real numbers that is closed, not empty and bounded above. Then $0\in A$.
+= Let $A$ be a set of real numbers. Suppose that $A$ is closed. Suppose that $A$ is not empty. Suppose that $A$ is bounded above. Then $0\in A$.
+
+Let $x$ be a real number that is irrational, not negative and less than $5$. Then $x\ne1$.
+= Let $x$ be a real number. If $x$ is irrational, and $x$ is not negative, and $x$ is less than $5$, then $x\ne1$.
+
+Let $A$ be a set of real numbers that is not empty, closed and bounded. Then $0\in A$.
+! `not` may deny
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is constant for $x>0$ and $x<1$. Then $f(\frac12)=f(\frac34)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is constant on $\{x\in\mathbb{R}:x>0,\ x<1\}$. Then $f(\frac12)=f(\frac34)$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f\ge0$ and $g\ge0$ for $x>0$. Then $f(2)\ge0$.
+! the statement under it does not name $x$
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f\ge0$, and that $g\ge0$ for $x>0$. Then $f(2)\ge0$.
+~ Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $g\ge0$, and that $f\ge0$ for $x>0$. Then $f(2)\ge0$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f=g$ for some $x>0$. Then $f(2)=g(2)$.
+! the statement under it does not name $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)>0$ for all $x$. Then there is a real number $x>0$ such that $f$ is positive.
+! the statement under it does not name $x$
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Suppose that $f=g$ for all $x>0$ and $y>0$. Then $f(2)=g(2)$.
+! the statement under it does not name $x$
+
 # Consequences after an introduction
 
 Let $x>1$, so that $x^2>1$. Then $x^3>1$.

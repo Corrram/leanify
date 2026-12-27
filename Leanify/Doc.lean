@@ -17033,7 +17033,7 @@ def rangesAround : Nat → Clause → List Bind × Clause
     match c with
     | .under b k => around (bindParts b) k
     | .forEveryNP k np => around [.noun np] k
-    | .scoped m vs (some d) none | .every vs d m => around [.every vs d] (.fact m)
+    | .scoped m vs (some d) none | .every vs d m | .fact (.quant true vs d m) => around [.every vs d] (.fact m)
     | .forCond m φ | .fact (.limp φ m) | .scoped (.limp φ m) [] none none => around [.ifCond φ] (.fact m)
     | .ifThen φ k => around [.ifCond φ] k
     | .ifClause h k => match (match h with | .both hs => hs | h => [h]).mapM (conditionFormula 16) with
@@ -17078,8 +17078,46 @@ def settleRange (sc : Scope) (parts : List Bind) (own : List MT) (k : Clause) : 
         let S := conds.foldl (fun S (φ, _) => S.withCondition (vs.headD []) φ) S
         -- (`If $x>0$, then $f=g$ for all $x<1$.`: one letter for two ranges)
         let S := if (others.flatMap scopeOfBind).any (vs.contains ·.1) then .words else S
+        -- (`$f=g$ for all $x>0$ and $y>1$`: two letters for one argument)
+        let mut idle := false
+        for (o, j) in places do
+          if gone.contains j then continue
+          if let some (us, _) ← rangeSetOf (← scopeOfParts sc (parts.take j)) o then
+            if us.all argumentLetters.contains && !us.any (namesLetter st · (clauseMaths k ++ bindMaths (partsLeft (j :: gone) parts) ++ own)) then idle := true
+        let S := if idle then .words else S
         if let some k' ← statedOn (← scopeOfParts sc others) vs S 8 k then return (gone, k')
   pure ([], k)
+
+/-- The quantifiers and conditions of a statement, also those among its words (`$f$ is increasing for $x>0$`), and the statement. -/
+def rangesOf (c : Clause) : List Bind × Clause := match rangesAround 16 c with
+  | ([], .isA s np neg) => match rangesOfPhrase 8 np with
+    | some [(front, b)] => (bindParts b, .isA s front neg)
+    | _ => ([], c)
+  | r => r
+
+/-- `$f$ is increasing for $x>0$ and $x<1$`, where the grammar reads `$x<1$` as the next statement: a condition on the letter that the range of the first
+statement introduces. -/
+def conditionsToRanges (sc : Scope) (cs : List Clause) (outer : List MT := []) : M (List Clause) := do
+  let mut out : List (Clause × Bool) := []
+  for c in cs do
+    let joined : Option Clause ← match out.getLast?, conditionFormula 16 c with
+      | some (last, _), some φ => do
+        let (parts, k) := rangesOf last
+        let about : Bool ← match k with
+          | .isA s _ _ | .adjectives s _ | .notions s _ _ => aboutFunction sc 16 s
+          | _ => pure false
+        let own := (parts.flatMap scopeOfBind).map (·.1)
+        if !about || !(← newLetters sc φ).any own.contains then pure none else
+        pure (some (belowRanges (parts ++ [.ifCond φ]) k))
+      | _, _ => pure none
+    out := match joined with
+      | some k => out.dropLast ++ [(k, true)]
+      | none => out ++ [(c, false)]
+  out.mapM fun (c, joined) => do
+    if !joined then return c
+    let (parts, k) := rangesAround 16 c
+    let (gone, k') ← settleRange sc parts outer k
+    pure (if gone.isEmpty then c else belowRanges (partsLeft gone parts) k')
 
 /-- A clause whose range is about the argument of the functions that it speaks of, said on the set of the range. `outer`: what the phrases in front of the
 clause say. A range on a letter of theirs is about them: `Every continuous function on $[0,a]$ is bounded for every $a>0$.` -/
@@ -17093,6 +17131,11 @@ def onItsRange (sc : Scope) (c : Clause) (outer : List MT := []) : M Clause := d
       let rest := ks.drop nouns.length
       if nouns.isEmpty || !rest.any named || (b matches .ifCond _) then c else .both (nouns ++ [.under b (match rest with | [k] => k | _ => .both rest)])
     | c => c
+  -- (a finding, where a number is said to exist, and the statement is about functions at no argument and does not name the number)
+  let idleObject (b : Bind) (k : Clause) : M Unit := do
+    for p in bindParts b do
+      if let some (vs, _) ← rangeSetOf sc p then
+        if vs.all argumentLetters.contains then let _ ← statedOn (scopeOfMaps b ++ sc) vs .words 8 k
   let (parts, k) := rangesAround 16 c
   let (gone, k') ← settleRange sc parts outer k
   let c := if gone.isEmpty then c else belowRanges (partsLeft gone parts) k'
@@ -17109,28 +17152,41 @@ def onItsRange (sc : Scope) (c : Clause) (outer : List MT := []) : M Clause := d
       if ks.any (·.isNone) then return c
       pure (.both (ks.filterMap id))
     | none => pure c
+  -- (`$f=g$ for some $x>0$`)
+  | .thereIs b k => do idleObject b k; pure c
+  | .existsNP np _ (some k) => do idleObject (.noun np) k; pure c
   | .both ks => do
+    let ks ← conditionsToRanges sc ks outer
     -- (`$f\le g$ and $g\le f$ for $x>0$`: the range may be about both statements)
     for (k, next) in ks.zip (ks.drop 1) do
-      let (parts, k') := rangesAround 16 next
-      if !parts.isEmpty && (rangesAround 16 k).1.isEmpty then
+      let (parts, k') := rangesOf next
+      if !parts.isEmpty && (rangesOf k).1.isEmpty then
         let gone := (← settleRange sc parts outer k').1
         if !gone.isEmpty then
           if (← tryCatch (do pure !(← settleRange sc parts outer k).1.isEmpty) fun _ => pure true) then
             let vs := (parts[gone.headD 0]?).elim [] scopeOfBind
             fail E.stop (idleRangeText ((vs.head?.map (·.1)).getD []))
-    pure c
+    pure (match ks with | [k] => k | _ => .both ks)
   | c => pure c
 
 /-- The same for the claims of a sentence and the ranges in front of them. Such a range is about all the claims, or about none. -/
 def claimsOnRanges (sc : Scope) (binds : List Bind) (cls : List CClause) : M (List Bind × List CClause) := do
   let front := binds.flatMap bindParts
   let mut said : List (List Nat × List Nat × CClause) := []
+  let joined : Bool := (← get).turn.joined
+  -- (the claim before, if it has no range of its own)
+  let mut before : Option Clause := none
   for cl in cls do
     let own := cl.binds.flatMap bindParts
     let (inner, k) := rangesAround 16 cl.clause
     let parts := front ++ own ++ inner
     let (gone, k') ← settleRange sc parts (cl.defs ++ cl.forDefs) k
+    -- (`Then $f\ge0$ and $g\ge0$ for $x>0$.`: the range may be about both)
+    if joined && !gone.isEmpty && gone.all (front.length ≤ ·) then
+      if let some k0 := before then
+        if (← tryCatch (do pure !(← settleRange sc parts [] k0).1.isEmpty) fun _ => pure true) then
+          fail E.stop (idleRangeText ((((parts[gone.headD 0]?).elim [] scopeOfBind).head?.map (·.1)).getD []))
+    before := if own.isEmpty && inner.isEmpty then some cl.clause else none
     if gone.isEmpty then said := said ++ [([], [], cl)] else
       let from_ (n m : Nat) : List Nat := gone.filterMap fun i => if n ≤ i && i < n + m then some (i - n) else none
       let clause := belowRanges (partsLeft (from_ (front.length + own.length) inner.length) inner) k'
@@ -26977,6 +27033,17 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     pure (d1 ++ d2 ++ d3, c1 ++ c2 ++ c3)
   | .assume b => letIn c [b] []
   | .suppose hyps additive caseLike contra asBinder => do
+    let hyps ← match hyps with
+      | _ :: _ :: _ => do
+        let st ← get
+        let sc := scopeOf st.envBinders ++ scopeOf (st.fixedAt c.ctx.sec)
+        -- (`Suppose that $f$ is increasing for $x>0$ and $x<1$.`)
+        if !st.turn.joined then conditionsToRanges sc hyps else
+        -- (`Suppose that $f\ge0$ and $g\ge0$ for $x>0$.`: the range may be about both)
+        match ← onItsRange sc (.both hyps) with
+        | .both ks => pure ks
+        | k => pure [k]
+      | _ => pure hyps
     if !additive && !caseLike && !contra then
       let st ← get
       renewals c false asBinder.toList hyps (hyps.flatMap fun h => clauseFree st [] { cites := [], clause := h })
@@ -30235,6 +30302,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | some is => Natural.flat is ++ asWritten.drop body.length
       | none => asWritten
     (ts, { st0 with pendingFinding := Natural.statementOrCondition standing ts })
+  -- (`Suppose that $f\ge0$ and $g\ge0$ for $x>0$.`)
+  let st0 := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"whenever") || !Natural.joinedBeforeRange asWritten then st0 else
+    { st0 with turn := { st0.turn with joined := true } }
   -- (`Let $n=1$.` about a number in force, `Let $a_0\le1$.` about a term: an assumption, as after `Suppose that`)
   let st0 := if made || st0.turn.assumes || !Natural.has [w!"suppose"] ((Natural.items asWritten).take 4) then st0 else
     { st0 with turn := { st0.turn with assumes := true } }
