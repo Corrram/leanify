@@ -910,6 +910,22 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The assumptions about letters that a later sentence has introduced anew, each as it has been read, with its letters and their types
   (`Clause.known`). -/
   readBefore : List (List (Codes × Ty) × Tm) := []
+  /-- The letters that the sentence binds behind `all`, `every`, `each` or `any` with a bound or a set (`for every $c>0$`), and its environment. -/
+  rangedHere : Nat × List Codes := (0, [])
+  /-- Those of the sentence before it in the same result or proof. -/
+  rangedBefore : List Codes := []
+  /-- The letters of which a condition of the sentence states a bound or a set (`If $a<b$ and $c>0$, …`), and its environment. -/
+  condHere : Nat × List Codes := (0, [])
+  /-- Those of the sentence before it in the same result or proof. -/
+  condBefore : List Codes := []
+  /-- The letters that each `Let` has introduced, with its environment and its sentence, the newest first (`Let $n$ be an integer and let $k$ be an integer such
+  that $n=2k$.` has two). -/
+  letGroups : List (Nat × Nat × List Codes) := []
+  /-- The letters that the sentence names, without those that it binds behind `all` or `every`. -/
+  written : List Codes := []
+  /-- The assumptions of a result (`Suppose that $n=2k$.`) about a letter that a later `Let` has introduced anew and about another one that is still in
+  force: the places in `readBefore`, with the letter. -/
+  halfEnded : List (Nat × Codes) := []
   /-- The letters in force in the current result that only the running text has introduced, and that no sentence of the result itself names. -/
   ofText : List Codes := []
   /-- The first own sentence of the current result, behind those of the running text that it states (`Standing`). -/
