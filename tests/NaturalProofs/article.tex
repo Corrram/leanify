@@ -99,6 +99,75 @@ Then $x^2>0$, a contradiction.
 Hence $x=0$.
 \end{proof}
 
+% the cases are complete: the assumption ends with the last of them
+\begin{lemma}
+Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$.
+\end{lemma}
+\begin{proof}
+Suppose, for contradiction, that $x>1$ and $y>0$.
+If $y>1$, then $x+y>2$, a contradiction.
+If $y\le1$, then $x+y>1$, a contradiction.
+Hence $x\le1$ or $y\le0$.
+\end{proof}
+
+% one case leaves the other one, under the assumption
+\begin{lemma}
+Let $x$ and $y$ be real numbers with $x+y\le1$. Then $x\le1$ or $y\le0$.
+\end{lemma}
+\begin{proof}
+Suppose, for contradiction, that $x>1$ and $y>0$.
+If $y>1$, then $x+y>2$, a contradiction.
+Hence $y\le1$.
+Then $x+y>1$, a contradiction.
+Hence $x\le1$ or $y\le0$.
+\end{proof}
+
+% the opposite of the assumption
+\begin{lemma}
+Let $n\ge1$ be an integer. Then $n^2\ge n$.
+\end{lemma}
+\begin{proof}
+Suppose, for contradiction, that $n^2<n$.
+If $n=1$, then $n^2=n$, a contradiction.
+If $n\ge2$, then $n^2>n$, a contradiction.
+Hence $n^2\ge n$.
+\end{proof}
+
+% does the assumption still hold?
+\begin{lemma}
+Let $n\ge1$ be an integer. Then $n^2\ge n$.
+\end{lemma}
+\begin{proof}
+Suppose, for contradiction, that $n^2<n$.
+If $n=1$, then $n^2=n$, a contradiction.
+Hence $n+1>2$.
+Then $n^2>n$, a contradiction.
+\end{proof}
+
+\begin{lemma}
+Let $x$ be a real number with $x^2\le1$. Then $x\le1$.
+\end{lemma}
+\begin{proof}
+Suppose that $x>1$.
+If $x>2$, then $x^2>4$.
+If $x\le2$, then $x^2>1$.
+In both cases, we have a contradiction.
+Hence $x\le1$.
+\end{proof}
+
+% what stands behind the contradiction is not said under its condition
+\begin{lemma}
+Let $x$ be a real number with $x^2\le1$. Then $x\le1$.
+\end{lemma}
+\begin{proof}
+If $x>1$, then $x^2>1$, a contradiction, so $x\le1$.
+\end{proof}
+
+% in a result, the false statement stands under all hypotheses
+\begin{theorem}
+Let $x$ and $y$ be real numbers. Suppose that $x^2\ne y^2$. Then $x\ne-y$. This is a contradiction.
+\end{theorem}
+
 % the case that is settled is not claimed
 \begin{lemma}
 Let $x$ be a real number. Then $x\le|x|$.
@@ -127,6 +196,18 @@ Let $x\in A\cap B$.
 Then $x\in B\cap A$.
 Conversely, let $x\in B\cap A$.
 Then $x\in A\cap B$.
+\end{proof}
+
+% the last step does not depend on $x$ and $y$
+\begin{lemma}
+Let $A$ and $B$ be sets of real numbers. Then $A\cap B=B\cap A$.
+\end{lemma}
+\begin{proof}
+Let $x\in A\cap B$.
+Then $x\in B\cap A$.
+Let $y\in B\cap A$.
+Then $y\in A\cap B$.
+Hence $A\cap B=B\cap A$.
 \end{proof}
 
 \begin{lemma}

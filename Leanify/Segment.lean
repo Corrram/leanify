@@ -48,6 +48,10 @@ structure Context where
   anew : List Codes := []
   /-- The letters of which the running text assumes something that this result does not state (`Standing.expand`): it cannot take them from the text. -/
   assumed : List Codes := []
+  /-- A proof whose title, or the title of its section, names the result by its label (`Proof of Theorem~\ref{l}`). -/
+  titled : Bool := false
+  /-- A result whose label is that of a result before it, too: a proof behind it finds it by its number (`Context.key`). -/
+  again : Bool := false
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- The name by which a proof finds the result that it proves: the label of the result; of
@@ -56,7 +60,7 @@ def resultKey (label : Codes) (env : Nat) : Codes :=
   if label.isEmpty then w!"@result" ++ (Nat.toDigits 10 env).map Char.toNat else label
 
 /-- The name by which a proof finds this result (`resultKey`). -/
-def Context.key (c : Context) : Codes := resultKey c.label c.env
+def Context.key (c : Context) : Codes := resultKey (if c.again then [] else c.label) c.env
 
 /-- The label of the result that a proof proves, for a report: none for a result without
 a label. -/
@@ -359,10 +363,11 @@ def go : Nat → List PTok → St → St
         -- (a paragraph of the notions block is a definition)
         let isNotion : Bool := e == wNotion
         let name : Codes := if isNotion then w!"definition" else e
-        let c : Context := { kind := .result name, env := n, label := lab, sec := s.sec, quoted, notions := isNotion }
+        let again := !lab.isEmpty && s.resultLabels.contains lab
+        let c : Context := { kind := .result name, env := n, label := lab, sec := s.sec, quoted, notions := isNotion, again }
         -- (a proof after it proves this result, also where the result has no label)
         let labels := if lab.isEmpty then s.resultLabels else lab :: s.resultLabels
-        go f rest { s with ctx := c, envCount := n, lastResult := resultKey lab n, resultLabels := labels,
+        go f rest { s with ctx := c, envCount := n, lastResult := c.key, resultLabels := labels,
                            proved := s.proved && !wProved.contains name }
       else if e == wAssumption && s.ctx.kind == .text then
         let s := flush s
@@ -371,18 +376,20 @@ def go : Nat → List PTok → St → St
         go f rest { s with ctx := { sec := s.sec, label := lab } }
       else if e == w!"@proofsec" then
         let s := flush s
-        let (target, rest) := match ts with
-          | ⟨.ref .ref l, _, _⟩ :: r => (l, r)
-          | r => (s.lastResult, r)
+        let (target, rest, titled) := match ts with
+          | ⟨.ref .ref l, _, _⟩ :: r => (l, r, true)
+          | r => (s.lastResult, r, false)
         let n := s.envCount + 1
-        let c : Context := { kind := .proof, env := n, label := secProofLabel, proves := target, sec := s.sec }
+        let c : Context := { kind := .proof, env := n, label := secProofLabel, proves := target, sec := s.sec, titled }
         go f rest { s with ctx := c, envCount := n, secTarget := target, proved := true }
       else if e == w!"proof" then
         let s := flush s
         let (title, rest) := skipTitle ts
-        let target := match proofTarget s.resultLabels title with | [] => s.nextProved | l => l
+        let (target, titled) := match proofTarget s.resultLabels title with
+          | [] => (s.nextProved, !s.secTarget.isEmpty && s.proved)
+          | l => (l, true)
         let n := s.envCount + 1
-        let c : Context := { kind := .proof, env := n, proves := target, sec := s.sec }
+        let c : Context := { kind := .proof, env := n, proves := target, sec := s.sec, titled }
         go f rest { s with ctx := c, envCount := n, proved := s.proved || target == s.lastResult }
       else if Lex.wDisplayEnvs.contains e then
         -- the display joins the current sentence; a final period ends it

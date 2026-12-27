@@ -933,6 +933,13 @@ srcDir = "tests"
 globs = ["NaturalRanges.+"]
 
 [[lean_lib]]
+# Open intervals that are written as pairs, values and bounds of letters in force, notations with a
+# letter of the text, and the notions of an appendix beside the words of the text.
+name = "NaturalIntervals"
+srcDir = "tests"
+globs = ["NaturalIntervals.+"]
+
+[[lean_lib]]
 # The lists of words and names that several readings share: verbs of a second statement, letters in
 # fonts and with accents, dots, long lists, the index of a name.
 name = "NaturalLists"
