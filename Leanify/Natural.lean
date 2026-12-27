@@ -4698,11 +4698,55 @@ def nounBefore (is : Items) : Step := (do
     (is[k]?).any (·.key == w!"the") && (is[k + 1]?).any (·.isIn [w!"set", w!"function", w!"map", w!"interval", w!"number", w!"value", w!"distance",
       w!"length", w!"sum", w!"product", w!"quotient", w!"ratio", w!"difference", w!"integral", w!"limit", w!"norm", w!"quantity", w!"expression", w!"degree",
       w!"size", w!"cardinality", w!"maximum", w!"minimum", w!"supremum", w!"infimum", w!"union", w!"intersection"]) && (is[k + 2]?).any (·.isM) &&
-    (is[k + 3]?).any (·.isIn [w!"is", w!"has", w!"contains", w!"satisfies", w!"divides", w!"equals", w!"converges", w!"diverges"]) &&
+    (is[k + 3]?).any (·.isIn [w!"is", w!"has", w!"contains", w!"satisfies", w!"divides", w!"equals", w!"converges", w!"diverges", w!"exceeds", w!"lies",
+      w!"belongs", w!"does"]) &&
     (k == 0 || (is[k - 1]?).any (·.isIn beforeClause))
   -- (`the sum $ab$`: the noun says another thing than the formula)
   if !(match is[k + 1]?, is[k + 2]? with | some (.wd n _), some (.mt ts) => fitsNoun n ts | _, _ => true) then none
   some [is.take k ++ is.drop (k + 2)] : Option (List Items)).toList
+
+/-- The letter that a formula begins with, `f` of `f(x)`, `a` of `a_n`. -/
+def frontLetter (ts : List PTok) : Option Codes := match bodyOf ts with
+  | t :: _ => match t.tok with
+    | .mvar c => some [c]
+    | .cmd n => if isLetterCmd n then some (Math.cmdKey n) else none
+    | _ => none
+  | [] => none
+
+/-- The words by which a sentence calls its letters: `degree` for the `n` of `a polynomial of degree $n$`, `divisor` for the `d` of `every divisor $d$ of $n$` and of
+`Let $d$ be a divisor of $n$`. The words after `the` speak of a letter that has its name already, but for `the quantity $q\coloneqq x^2$` and `the degree $d$
+of $f$`. -/
+def called (is : Items) : List (Codes × List Codes) :=
+  let word (x : Item) : Bool := match x with
+    | .wd w _ => !goesOn.contains w && !verbWords.contains w
+    | .ot t => t.tok == .punct 45
+    | _ => false
+  let names (l : Items) : List Codes := l.filterMap fun x => match x with | .wd w _ => some w | _ => none
+  (List.range is.length).flatMap fun i => match (is[i]? : Option Item) with
+    | some (.mt ts) => match frontLetter ts with
+      | none => []
+      | some v =>
+        let back := (is.take i).reverse
+        let ws := (back.takeWhile word).reverse
+        let next := is.drop (i + 1)
+        let new : Bool := !((back.drop ws.length).head?.any (·.key == w!"the")) || (bodyOf ts).any (·.tok == .cmd w!"coloneqq") ||
+          next.head?.any (·.key == w!"of")
+        let after := next.dropWhile (·.isIn [w!"be", w!"is", w!"are", w!"denote", w!"denotes"])
+        let ws' := match after with
+          | .wd a _ :: r => if [w!"the", w!"a", w!"an"].contains a then r.takeWhile word else []
+          | _ => []
+        -- (`$n,k\in\mathbb{N}$`: natural numbers, whatever the vocabulary takes for the least one)
+        let natural : List Codes := match splitTop isRelTok (bodyOf ts) with
+          | some (l, r, d) =>
+            let set : List Tok := (d.map (·.tok)).filter fun (x : Tok) => x != .lbrace && x != .rbrace
+            let next : Option Tok := (set.drop 2).head?
+            if r.tok == .cmd w!"in" && set.take 2 == [.cmd w!"mathbb", .mvar 78] && (next == none || next == some (.msym 95) || next == some (.msym 44)) then
+              (singles (formulaOf 0 l)).getD []
+            else []
+          | none => []
+        (if new && !(names ws).isEmpty then [(v, names ws)] else []) ++ (if (names ws').isEmpty then [] else [(v, names ws')]) ++
+          natural.map (·, [w!"natural", w!"number"])
+    | _ => []
 
 /-- The letters of `$x$`, `$x,y$`, `$x$ and $y$`, `$x$, $y$ and $z$` at the front, with commas between them, and what follows. -/
 def letterFront : Nat → Items → Option (List PTok × Items)

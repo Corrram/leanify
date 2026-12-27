@@ -11692,6 +11692,13 @@ name the places of the file as it is written. Write one such block in an article
 one is read where it stands, so the text before it does not know its notions, and the check
 says so.
 
+The running text may introduce the same notions in words that are not read. A term that the
+block defines (`facet`) has the meaning of the block in the whole article. So has a symbol, if
+the text names it with the words of the block: `The charge of $G$ is denoted by $q(G)$.` in the
+text and `For a graph $G$, the charge of $G$ is $q(G)\coloneqq …$.` in the block. If the words
+are others, nothing says that both symbols are the same. The statements with the symbol are then
+refused.
+
 ## Claims
 
 A result may bind one object and name an attribute of it in the same sentence.
@@ -11979,7 +11986,8 @@ every sentence in its `check.txt`:
 | `tests/NaturalLists` | the verbs of a second statement, letters in fonts, dots, long lists, the index of a name |
 | `tests/NaturalSequences` | sequences by their first values and a step |
 | `tests/NaturalDomains` | functions on a part of the line, ranges of the argument, multiples |
-| `tests/NaturalRanges`, `tests/NaturalIntervals` | ranges of letters, and intervals |
+| `tests/NaturalRanges` | ranges of letters |
+| `tests/NaturalIntervals` | formulas and phrases with two readings where another place of the text says which one is meant: intervals written as pairs, values of letters, notations with a letter of the text, notions of an appendix |
 | `tests/NaturalProofs` | assumptions, cases, contradictions and converses |
 
 Statements and their links:
@@ -12673,7 +12681,8 @@ symbol or the word is refused, and the finding quotes the sentence that is not r
 
 A sentence that says the usual meaning (`Here $\pi$ is the circle number.`), one that recalls what a
 symbol is (`Recall that $q$ is …`) and one that only uses it (`The area is $\pi r^2$.`) change
-nothing. What a result or its proof says counts there.
+nothing. What a result or its proof says counts there. The notions of an
+[appendix](#notions-in-an-appendix) keep their meaning if the sentence has the words of the appendix.
 
 A convention about all objects of a kind is never applied to the results. After `Throughout, all
 groups are finite.`, `Unless otherwise stated, groups are finite.` or `We only consider finite
