@@ -9728,3 +9728,145 @@ Let $R$ be a commutative ring. Then a prime ideal of $R$ is maximal.
 Let $X$ be a topological space. Then a subset of $X$ is open if and only if it is closed.
 = Let $X$ be a topological space. Then for every subset $A$ of $X$, $A$ is open if and only if $A$ is closed.
 
+# The items of a list behind words that announce it: each is a sentence of its own
+
+\begin{theorem}Then the following hold. \begin{enumerate} \item For every $x>1$ we have $x^2>1$. \item If $x<5$, then $x>0$. \end{enumerate}\end{theorem}
+! is not defined outside the phrase that introduces it
+
+\begin{theorem}Then the following hold: \begin{enumerate} \item For every $x>1$ we have $x^2>1$. \item If $x<5$, then $x>0$. \end{enumerate}\end{theorem}
+! is not defined outside the phrase that introduces it
+
+\begin{theorem}Let $x$ be a real number. Then the following hold. \begin{enumerate} \item For every $x>1$ we have $x^2>1$. \item If $x<5$, then $x>0$. \end{enumerate}\end{theorem}
+! do not say whether the range is about both statements
+
+\begin{theorem}Let $x$ be a real number. Then \begin{enumerate} \item for every $x>1$ we have $x^2>1$; \item if $x<5$, then $x>0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. For every $t>1$ we have $t^2>1$. If $x<5$, then $x>0$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. Then the following hold: (i) for every $x>1$ we have $x^2>1$; (ii) if $x<5$, then $x>0$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. For every $t>1$ we have $t^2>1$. If $x<5$, then $x>0$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. Then the following hold. \begin{enumerate} \item For every $x>1$ we have $x^2>1$. \item $x+1>x$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. For every $t>1$ we have $t^2>1$. We have $x+1>x$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. Then the following hold. \begin{enumerate} \item For every $y>x$ we have $y>x-1$. \item If $x<5$, then $x>0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. For every $y>x$ we have $y>x-1$. If $x<5$, then $x>0$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. Then the following hold. \begin{enumerate} \item If $x>1$, then $x^2>1$. \item $x^2\ge0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. We have $x^2\ge0$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. Then the following hold. \begin{enumerate} \item If $x>1$, then $x^2>1$ and $x>0$. \item $x^2\ge0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$ and $x>0$. We have $x^2\ge0$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. Then the following hold. \begin{enumerate} \item If $x>1$, then $x^2>1$. \item $x^2\ge0$. \end{enumerate}\end{theorem}
+~ \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$ and $x^2\ge0$.\end{theorem}
+
+\begin{theorem}Let $n$ be an integer. Then the following hold. \begin{enumerate} \item If $n$ is even, then $n\ne1$. \item $n+1>n$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $n$ be an integer. If $n$ is even, then $n\ne1$. We have $n+1>n$.\end{theorem}
+
+\begin{theorem}Let $n$ be an integer. Then the following hold. \begin{enumerate} \item If $n$ is an even integer, then $n\ne1$. \item $n+1>n$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $n$ be an integer. If $n$ is an even integer, then $n\ne1$. We have $n+1>n$.\end{theorem}
+
+\begin{theorem}Let $n$ be an integer. Then the following hold. \begin{enumerate} \item $n+1>n$. \item If $n$ is even, then $n\ne1$ and $n\ne3$. \item $n+2>n$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $n$ be an integer. We have $n+1>n$. If $n$ is even, then $n\ne1$ and $n\ne3$. We have $n+2>n$.\end{theorem}
+
+\begin{theorem}Let $n$ be an integer. Then the following hold. \begin{enumerate} \item $n+1>n$. \item If $n>5$, then $n>4$ and $n>3$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $n$ be an integer. We have $n+1>n$. If $n>5$, then $n>4$ and $n>3$.\end{theorem}
+
+\begin{theorem}Let $a>5$ and $b>5$. Then the following hold. \begin{enumerate} \item If $a$ and $b$ are positive, then $a+b>3$. \item $a>4$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $a>5$ and $b>5$. If $a$ and $b$ are positive, then $a+b>3$. We have $a>4$.\end{theorem}
+
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then the following hold. \begin{enumerate} \item If $f(a)=f(b)$, then $f(b)=f(a)$. \item $f(0)^2\ge0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(a)=f(b)$, then $f(b)=f(a)$. We have $f(0)^2\ge0$.\end{theorem}
+
+\begin{theorem}Then the following hold. \begin{enumerate} \item If $n$ is an even integer, then $n\ne1$. \item If $m$ is an odd integer, then $m\ne0$. \end{enumerate}\end{theorem}
+= \begin{theorem}If $n$ is an even integer, then $n\ne1$. If $m$ is an odd integer, then $m\ne0$.\end{theorem}
+
+\begin{theorem}If $x>1$, then the following hold: \begin{enumerate} \item $x^2>1$. \item If $x<5$, then $x>0$. \end{enumerate}\end{theorem}
+= \begin{theorem}For every $x>1$ we have $x^2>1$. For every $t>1$, if $t<5$, then $t>0$.\end{theorem}
+
+\begin{theorem}Then the following hold. \begin{enumerate} \item For every $x>1$ we have $x^2>1$. \item For all $y>x$ we have $y>1$. \end{enumerate}\end{theorem}
+! none reads it with "For all
+
+\begin{theorem}Then the following hold: (i) for every $x>1$ we have $x^2>1$; (ii) for all $y>x$ we have $y>1$.\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}Then the following hold. \begin{enumerate} \item There is an integer $k$ with $k>5$. \item $k>4$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}Then the following hold. \begin{enumerate} \item If $x>1$, then $x^2>1$. \item If $x>2$, then $x^2>4$. \end{enumerate}\end{theorem}
+= \begin{theorem}If $x>1$, then $x^2>1$. If $t>2$, then $t^2>4$.\end{theorem}
+
+\begin{theorem}Then the following hold. \begin{enumerate} \item If $a<b$, then $a<b+1$. \item If $a>b$, then $a+1>b$. \end{enumerate}\end{theorem}
+= \begin{theorem}If $a<b$, then $a<b+1$. If $s>t$, then $s+1>t$.\end{theorem}
+
+\begin{theorem}Then the following hold. \begin{enumerate} \item $1<2$. \item If $x>1$, then $x^2>1$ and $x^3>1$. \end{enumerate}\end{theorem}
+= \begin{theorem}We have $1<2$. If $x>1$, then $x^2>1$ and $x^3>1$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then the following hold: \begin{enumerate} \item $x^2>1$. \item If $x<5$, then $x>0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x>0$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. For $x>1$ we have \begin{enumerate} \item $x^2>1$; \item if $x<5$, then $x>0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x>0$.\end{theorem}
+
+\begin{theorem}Let $n$ be an integer. If $n$ is even, then the following hold: \begin{enumerate} \item $n\ne1$. \item If $n>5$, then $n>4$. \end{enumerate}\end{theorem}
+! its form is read, and what it says is not
+
+\begin{theorem}Every real number $x$ satisfies \begin{enumerate} \item $x^2\ge0$; \item if $x>1$, then $x^2>1$. \end{enumerate}\end{theorem}
+= \begin{theorem}For every real number $x$ we have $x^2\ge0$. If $x>1$, then $x^2>1$.\end{theorem}
+
+# The letter of another item of a list
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$ be a real number. Then $c^2>0$. \item Let $d>c$. Then $d>0$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$ be a real number. Then $c^2>0$. \item For all $d>c$ we have $d>0$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$ be a real number. Then $c^2>0$. \item For every real number $d>c$ we have $d>0$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$ be a real number. Then $c^2>0$. \item We have $d>0$ for all $d>c$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$ be a real number. Then $c^2>0$. \item Let $d$ be a real number with $d>c$. Then $d>0$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$ be a real number. Then $c^2>0$. \item If $d>c$, then $d>0$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$ be a real number. Then $c^2>0$. \item Let $0<d<c$. Then $d>0$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$ be a real number. Then $c^2>0$. \item Let $d\ge c$ and $d<5$. Then $d>0$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$ be a real number. Then $c^2>0$. \item Suppose that $d>c$. Then $d>0$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$ be a real number. Then $c^2>0$. \end{enumerate} Let $d>c$. Then $d>0$.\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $x>1$. Then $x^2>1$. \item For all $y>x$ we have $y>1$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item We have $x^2>1$ for every $x>1$. \item For all $y>x$ we have $y>1$. \end{enumerate}\end{theorem}
+! what an item introduces holds in that item alone
+
+\begin{theorem}\begin{enumerate} \item Let $c>0$. Then $c^2>0$. \item Let $c<0$. Then $c<1$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $c>0$. Then $c^2>0$. Let $t<0$. Then $t<1$.\end{theorem}
+
+\begin{theorem}\begin{enumerate} \item Let $a>0$. Then $a^2>0$. \item Let $0<a<b$. Then $a^2<b^2$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $c>0$. Then $c^2>0$. Let $0<a<b$. Then $a^2<b^2$.\end{theorem}
+
+\begin{theorem}\begin{enumerate} \item If $b>0$, then $-b<0$. \item If $a<b$ and $c>0$, then $ac<bc$. \end{enumerate}\end{theorem}
+= \begin{theorem}If $t>0$, then $-t<0$. If $a<b$ and $c>0$, then $ac<bc$.\end{theorem}
+
+\begin{theorem}\begin{enumerate} \item For all real numbers $a$ and $b$ we have $a\le b$ or $b\le a$. \item If $a\le b$ and $b\le c$, then $a\le c$. \end{enumerate}\end{theorem}
+= \begin{theorem}For all real numbers $s$ and $t$ we have $s\le t$ or $t\le s$. If $a\le b$ and $b\le c$, then $a\le c$.\end{theorem}
+
+\begin{theorem}Let $c$ be a real number. \begin{enumerate} \item If $c>0$, then $c^2>0$. \item For all $d>c$ we have $d+1>c$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $c$ be a real number. If $c>0$, then $c^2>0$. For all $d>c$ we have $d+1>c$.\end{theorem}
+
+\begin{theorem}\begin{enumerate} \item Let $n\ge1$ be an integer. Then $n^2\ge1$. \item Let $(a_n)$ be a sequence of real numbers with $a_n\to0$. Then $(a_n)$ is bounded. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $k\ge1$ be an integer. Then $k^2\ge1$. Let $(a_n)$ be a sequence of real numbers with $a_n\to0$. Then $(a_n)$ is bounded.\end{theorem}
+
