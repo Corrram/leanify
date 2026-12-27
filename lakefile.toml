@@ -918,6 +918,12 @@ srcDir = "tests"
 globs = ["NaturalRefused.+"]
 
 [[lean_lib]]
+# Noun phrases with several objects (`a subgroup $H$ of a group $G$ of order $n$`), words about a part of a structure, ranges of their own.
+name = "NaturalNouns"
+srcDir = "tests"
+globs = ["NaturalNouns.+"]
+
+[[lean_lib]]
 # Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.
 name = "Scopes"
 srcDir = "tests"

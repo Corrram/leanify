@@ -4439,6 +4439,10 @@ structure Around where
 /-- The words of the nouns for the vertices of a graph. -/
 def vertexWords : List Codes := [w!"vertex", w!"vertices", w!"leaf", w!"leaves", w!"neighbour", w!"neighbours", w!"neighbor", w!"neighbors"]
 
+/-- Words in front of a noun that only count its objects: `a set of at most two real numbers`. -/
+def countingWords : List Codes := [w!"all", w!"distinct", w!"different", w!"at", w!"most", w!"least", w!"exactly", w!"finitely", w!"infinitely", w!"countably", w!"uncountably",
+  w!"many", w!"two", w!"three", w!"four", w!"five"]
+
 /-- What `Origin` says about the set around an object of the type `t`. `none`: nothing but the line or the structure. -/
 def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
   | 0, _ => none
@@ -4480,10 +4484,12 @@ def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
       let named := o.words.head? == some w!"@the"
       let rest := ((o.words.dropWhile fun w => w != w!"set" && w != w!"sets").drop 1)
       let rest := match rest with
-        | w :: r => if w == w!"of" then (if r.head? == some w!"all" || r.head? == some w!"distinct" then r.drop 1 else r) else []
+        | w :: r => if w == w!"of" then r.dropWhile countingWords.contains else []
         | [] => []
+      -- (`a set of measure zero` does not say what its elements are)
+      let elements : Bool := rest.any fun w => w.getLast? == some 115
       if vertices then some { text := w!"the vertex set of the graph", vertices := true }
-      else if t != .real || rest.isEmpty || said (rest.take 1) [w!"real", w!"reals", w!"numbers", w!"points", w!"elements"] then none
+      else if t != .real || !elements || said (rest.take 1) [w!"real", w!"reals", w!"numbers", w!"points", w!"elements"] then none
       else
         let whole := said rest [w!"integer", w!"integers", w!"natural", w!"naturals", w!"prime", w!"primes", w!"even", w!"odd", w!"composite"]
         let signed (l : List Codes) : Bool := said (rest.take 1) l && said rest [w!"real", w!"reals", w!"numbers"] && !said rest [w!"rational", w!"irrational"] && !whole
@@ -4620,7 +4626,8 @@ def insideArgs (p : Phrase) (args : List (MT × Tm × Ty)) : M Unit := do
       | _, .fn t .prop => t.bound
       | _, _ => false
     if part && st.vocab.notions.any (fun n => n.name == p && argType i n.ty == some ty && ignoresArg i n.value) then
-      fail E.stop (wholeOnlyText (if s.drop (s.length - 3) == w!" of" then s.take (s.length - 3) else s) (match shortText 16 m with | some x => [36] ++ x ++ [36] | none => w!"the set behind it"))
+      let words := if [w!" of", w!" on", w!" in"].contains (s.drop (s.length - 3)) then s.take (s.length - 3) else s
+      fail E.stop (wholeOnlyText words (match shortText 16 m with | some x => [36] ++ x ++ [36] | none => w!"the set behind it"))
   let inGraph : Bool := [w!"degree of", w!"order of"].contains s || st.vocab.notions.any (·.name == p ++ [.w w!"in", .v])
   for (m, _, ty) in args do
     match m, ty with
