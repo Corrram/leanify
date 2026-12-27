@@ -5479,6 +5479,79 @@ Let $(a_n)$ be a sequence of real numbers.
 \begin{theorem}We have $a_3=9$.\end{theorem}
 ! the text of the section has introduced the letter before
 
+# An index on the letter of a function or a number, and an exponent behind a bracket
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $t>0$ and $x\in\mathbb{R}$, put $f_t(x)\coloneqq f(tx)$. Then $f_2(3)=f(6)$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $t>0$ and $x\in\mathbb{R}$, put $f_t(x)\coloneqq f(tx)$. Then $f(2)\cdot3=f(6)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $t>0$ and $x\in\mathbb{R}$, put $f_t(x)\coloneqq f(tx)$. Then $f_s(0)=f(0)$ for all $s$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $t>0$ and $x\in\mathbb{R}$, put $f_t(x)\coloneqq f(tx)$. Then $f_s(0)=f(0)$ for all $s>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $t>0$ and $x\in[0,1]$, put $f_t(x)\coloneqq f(tx)$. Then $f_1(x)=f(x)$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $t>0$ and $x\in[0,1]$, put $f_t(x)\coloneqq f(tx)$. Then $f_1(x)=f(x)$ for all $x\in[0,1]$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f_2(3)>f(1)$.
+! f_2 is not defined
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f_t(3)>f(1)$ for all $t>0$.
+! f_t is not defined
+
+Let $f(x)\coloneqq x^2$ for $x\in\mathbb{R}$. Then $f_2(3)=12$.
+! f_2 is not defined
+
+Let $f(x)\coloneqq x^2$ for $x\in\mathbb{R}$. For $t>0$ and $x\in[0,1]$, put $f_t(x)\coloneqq f(tx)$. Then $f_2\ge0$.
+= Let $f(x)\coloneqq x^2$ for $x\in\mathbb{R}$. For $t>0$ and $x\in[0,1]$, put $f_t(x)\coloneqq f(tx)$. Then $f_2(x)\ge0$ for all $x\in[0,1]$.
+
+Let $f(x)\coloneqq x^2$ for $x\in\mathbb{R}$. For $t>0$ and $x\in[0,1]$, put $f_t(x)\coloneqq f(tx)$. Then the function $f_2$ is increasing.
+= Let $f(x)\coloneqq x^2$ for $x\in\mathbb{R}$. For $t>0$ and $x\in[0,1]$, put $f_t(x)\coloneqq f(tx)$. Then the function $f_2$ is increasing on $[0,1]$.
+
+Let $f(x)\coloneqq x^2$ for $x\in\mathbb{R}$. For $t>0$ and $x\in[0,1]$, put $f_t(x)\coloneqq f(tx)$. Then $f_1=f$.
+! the two functions of this equation are not defined on the same set
+
+Let $c>0$. For $b\in(0,1)$, put $c_b\coloneqq c+b$. Then $c_b>c$ for all $b$.
+= Let $c>0$. For $b\in(0,1)$, put $c_b\coloneqq c+b$. Then $c_b>c$ for all $b\in(0,1)$.
+
+Let $x$ be a real number. For every integer $n\ge1$, put $x_n\coloneqq x+\frac1n$. Then $x_n>x$ for all $n$.
+= Let $x$ be a real number. For every integer $n\ge1$, put $x_n\coloneqq x+\frac1n$. Then $x_n>x$ for every integer $n\ge1$.
+
+Let $R$ and $r$ be real numbers. Then $\pi(R-r)^2\ge0$.
+= Let $R$ and $r$ be real numbers. Then $\pi\cdot(R-r)^2\ge0$.
+
+Let $a_n\coloneqq\frac1n$ for $n\ge1$. Then $a_n(n+1)^2>n$ for every integer $n\ge1$.
+= Let $a_n\coloneqq\frac1n$ for $n\ge1$. Then $a_n\cdot(n+1)^2>n$ for every integer $n\ge1$.
+
+Then $\sin(x)(x+1)^2\le(x+1)^2$ for every real number $x$.
+= Then $\sin(x)\cdot(x+1)^2\le(x+1)^2$ for every real number $x$.
+
+Then $\exp(x)(x+1)(y+1)^2\ge0$ for all $x,y>0$.
+= Then $\exp(x)\cdot(x+1)\cdot(y+1)^2\ge0$ for all $x,y>0$.
+
+Then $\sin(x)(x+1)^{-1}\le1$ for every $x>0$.
+= Then $\sin(x)\cdot\frac1{x+1}\le1$ for every $x>0$.
+
+Then $\sin(x)^2\le1$ for every real number $x$.
+= Then $(\sin(x))^2\le1$ for every real number $x$.
+
+Let $b_n\coloneqq n$ for $n\ge1$. Then $b_2(2+1)!=12$.
+= Let $b_n\coloneqq n$ for $n\ge1$. Then $b_2\cdot(2+1)!=12$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f'(x)(x+1)^2=f'(x)(x+1)(x+1)$ for every real number $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f'(x)\cdot(x+1)^2=f'(x)\cdot(x+1)\cdot(x+1)$ for every real number $x$.
+
+#vocab types
+
+Let $R$ be a commutative ring and let $f\colon R\to R$ be a map. Then $f(x)(y+1)^2=f(x)(y+1)(y+1)$ for all $x,y\in R$.
+= Let $R$ be a commutative ring and let $f\colon R\to R$ be a map. Then $f(x)\cdot(y+1)^2=f(x)\cdot(y+1)\cdot(y+1)$ for all $x,y\in R$.
+
+Let $R$ be a commutative ring and let $f\colon R\to R$ be a map. For $t,x\in R$, put $f_t(x)\coloneqq f(tx)$. Then $f_t(x)^2=f(tx)f(tx)$ for all $t,x\in R$.
+~ Let $R$ be a commutative ring and let $f\colon R\to R$ be a map. For $t,x\in R$, put $f_t(x)\coloneqq f(tx)$. Then $f(t)x^2=f(tx)f(tx)$ for all $t,x\in R$.
+
+Let $R$ be a commutative ring and let $f\colon R\to R$ be a map. For $t,x\in R$, put $f_t(x)\coloneqq f(tx)$. Then $f_t(x)=f(tx)$ for all $t,x\in R$.
+~ Let $R$ be a commutative ring and let $f\colon R\to R$ be a map. For $t,x\in R$, put $f_t(x)\coloneqq f(tx)$. Then $f(t)x=f(tx)$ for all $t,x\in R$.
+
+Let $R$ be a commutative ring and let $c\in R$. For $t\in R$, put $c_t\coloneqq c+t$. Then $c_t-c=t$ for all $t$.
+= Let $R$ be a commutative ring and let $c\in R$. For $t\in R$, put $c_t\coloneqq c+t$. Then $c_t-c=t$ for all $t\in R$.
+
 #vocab structures
 
 Let $H$ be a subgroup of a cyclic group. Then $H$ is cyclic.
