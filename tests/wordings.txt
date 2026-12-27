@@ -672,6 +672,12 @@ Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $0<x<y<1$. Then $f(x)<f(y)$.
 Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x>0$. Suppose that $x\le1$. Then $f(x)>0$.
 = Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x\in(0,1]$.
 
+Let $a>0$ and let $f\colon(0,\infty)\to\mathbb{R}$ be a function. Let $x>2a$. Then $f(x)>0$.
+= Let $a>0$ and let $f\colon(0,\infty)\to\mathbb{R}$ be a function. Let $x\in(2a,\infty)$. Then $f(x)>0$.
+
+Let $a>0$ and let $f\colon[-a,a]\to\mathbb{R}$ be a function. Then $f(a)>0$.
+= Let $a$ be a real number with $a>0$ and let $f\colon[-a,a]\to\mathbb{R}$ be a function. Then $f(a)>0$.
+
 Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Let $m<n$. Then $a_m<a_n$.
 ! is defined for integers $m\ge 1$
 

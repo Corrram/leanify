@@ -23751,34 +23751,148 @@ def orderFacts (hs : List Tm) : List (Option Tm × Option Tm × (Int × Nat) × 
     let int : Bool := strict && Elab.knownInteger hs x && Elab.knownInteger hs y
     (x', y', (c * Int.ofNat b - a * Int.ofNat d - (if int then Int.ofNat (b * d) else 0), b * d), strict && !int)
   hs.flatMap fun h => match h with
-    | .le (.abs x) y => [one x y false, one (.neg y) x false]
-    | .lt (.abs x) y => [one x y true, one (.neg y) x true]
+    | .le (.abs x) y => [one (.abs x) y false, one x y false, one (.neg y) x false]
+    | .lt (.abs x) y => [one (.abs x) y true, one x y true, one (.neg y) x true]
     | .le x y => [one x y false]
     | .lt x y => [one x y true]
     | .eq x y => [one x y false, one y x false]
     | .app (.prim .isNat) x => [one (.num 0) x false]
     | _ => []
 
-/-- Whether the facts say `$x\le y$` (`strict`: `$x<y$`), by their inequalities one after the other. -/
+/-- A fraction as a bound; `true`: the bound is not reached. -/
+abbrev Bound := (Int × Nat) × Bool
+
+/-- Whether one upper bound says more than another. -/
+def Bound.under (p q : Bound) : Bool :=
+  let l := p.1.1 * Int.ofNat q.1.2
+  let r := q.1.1 * Int.ofNat p.1.2
+  decide (l < r) || (l == r && p.2 && !q.2)
+
+/-- The bound of `-t`, for a bound of `t`. -/
+def Bound.neg (p : Bound) : Bound := ((-p.1.1, p.1.2), p.2)
+
+/-- The bound of a sum. -/
+def Bound.add (p q : Bound) : Bound := ((p.1.1 * Int.ofNat q.1.2 + q.1.1 * Int.ofNat p.1.2, p.1.2 * q.1.2), p.2 || q.2)
+
+/-- What the inequalities `facts` say from `x` on, one after the other: `$x\le t+\frac ab$` for each term `t` that they reach. -/
+def orderFrom (facts : List (Option Tm × Option Tm × Bound)) (x : Option Tm) : List (Option Tm × Bound) :=
+  let step (ds : List (Option Tm × Bound)) : List (Option Tm × Bound) := facts.foldl (fun ds (u, v, c) =>
+    match ds.lookup u with
+    | none => ds
+    | some d =>
+      let new := d.add c
+      match ds.lookup v with
+      | some old => if new.under old then ds.map fun e => if e.1 == v then (v, new) else e else ds
+      | none => (v, new) :: ds) ds
+  (List.range 8).foldl (fun ds _ => step ds) [(x, ((0, 1), false))]
+
+/-- The numbers between which the term `t` lies, by those for the terms in it: `low` says `$0\le t'+c$` of them, and `high` says `$t'\le c$`. -/
+def boundsOf (low high : List (Option Tm × Bound)) : Nat → Tm → Option Bound × Option Bound
+  | 0, _ => (none, none)
+  | f + 1, t =>
+    let go := boundsOf low high f
+    let num (n : Int) (strict : Bool) : Option Bound := some ((n, 1), strict)
+    let positive (p : Bound) : Bool := decide (0 < p.1.1) || (p.1.1 == 0 && p.2)
+    let nonneg (p : Option Bound) : Bool := p.any fun p => decide (0 ≤ p.1.1)
+    let atLeast (n : Nat) (p : Option Bound) : Bool := p.any fun p => decide (Int.ofNat (n * p.1.2) ≤ p.1.1)
+    let atMost (n : Nat) (p : Option Bound) : Bool := p.any fun p => decide (p.1.1 ≤ Int.ofNat (n * p.1.2))
+    let least (p q : Option Bound) : Option Bound := match p, q with
+      | some p, some q => some (if p.under q then p else q)
+      | some p, none => some p
+      | none, q => q
+    let most (p q : Option Bound) : Option Bound := (least (p.map (·.neg)) (q.map (·.neg))).map (·.neg)
+    let own : Option Bound × Option Bound := match Elab.figure t with
+      | some q => (some (q, false), some (q, false))
+      | none => match t with
+        | .add x y =>
+          let (a, b) := go x
+          let (c, d) := go y
+          (do pure ((← a).add (← c)), do pure ((← b).add (← d)))
+        | .sub x y =>
+          let (a, b) := go x
+          let (c, d) := go y
+          (do pure ((← a).add (← d).neg), do pure ((← b).add (← c).neg))
+        | .neg x => let (a, b) := go x; (b.map (·.neg), a.map (·.neg))
+        | .mul x y =>
+          let (a, b) := go x
+          let (c, d) := go y
+          -- (of factors that are not negative)
+          if !nonneg a || !nonneg c then (none, none) else
+            let times (p q : Bound) : Bound := ((p.1.1 * q.1.1, p.1.2 * q.1.2), (p.2 && positive q) || (q.2 && positive p))
+            (do pure (times (← a) (← c)), do
+              let p ← b
+              let q ← d
+              pure ((times p q).1, (p.2 && decide (0 < q.1.1)) || (q.2 && decide (0 < p.1.1))))
+        | .div x y =>
+          let (a, b) := go x
+          let (c, d) := go y
+          if !nonneg a || !c.any positive then (none, none) else
+            let over (p q : Bound) : Bound := ((p.1.1 * Int.ofNat q.1.2, p.1.2 * q.1.1.toNat), p.2 || (q.2 && decide (0 < p.1.1)))
+            (match a, d with
+              | some p, some q => some (over p q)
+              | some p, none => num 0 (positive p)
+              | _, _ => none,
+             do
+              let p ← b
+              let q ← c
+              if q.1.1 ≤ 0 then none else pure (over p q))
+        | .powNat x k =>
+          let (a, b) := go x
+          let pow (p : Bound) : Bound := ((p.1.1 ^ k, p.1.2 ^ k), p.2 && k != 0)
+          if nonneg a then (if k ≤ 16 then (a.map pow, b.map pow) else (num 0 (a.any positive), none)) else (if k % 2 == 0 then num 0 false else none, none)
+        | .abs x => (most (num 0 false) (go x).1, none)
+        | .prim .pi => (num 3 true, num 4 true)
+        | .app (.prim (.realFn .exp)) x =>
+          let (a, b) := go x
+          if Elab.figure x == some (1, 1) then (num 2 true, num 3 true) else
+            (if nonneg a then num 1 (a.any positive) else num 0 true, if atMost 0 b then num 1 (b.any fun p => positive p.neg) else none)
+        | .app (.app (.prim .rpow) x) y =>
+          let (a, b) := go x
+          if !nonneg a then (none, none) else
+            let up : Bool := nonneg (go y).1
+            (if up && atLeast 1 a then num 1 false else num 0 (a.any positive), if up && atMost 1 b then num 1 false else none)
+        | .app (.app (.prim .max) x) y =>
+          let (a, b) := go x
+          let (c, d) := go y
+          (most a c, do let p ← b; let q ← d; pure (if p.under q then q else p))
+        | .app (.app (.prim .min) x) y =>
+          let (a, b) := go x
+          let (c, d) := go y
+          (do let p ← a; let q ← c; pure (if p.neg.under q.neg then q else p), least b d)
+        | _ => (none, none)
+    (most own.1 ((low.lookup (some t)).map (·.neg)), least own.2 (high.lookup (some t)))
+
+/-- A term as a positive number in figures times another term: `2a`, `$\frac b2$`. -/
+def scaled (t : Tm) : Option ((Int × Nat) × Tm) :=
+  let of (q : Option (Int × Nat)) (x : Tm) : Option ((Int × Nat) × Tm) := q.bind fun q => if 0 < q.1 then some (q, x) else none
+  match t with
+  | .mul c x => of (Elab.figure c) x <|> of (Elab.figure x) c
+  | .div x c => of ((Elab.figure c).bind fun (a, b) => if 0 < a then some (Int.ofNat b, a.toNat) else none) x
+  | _ => none
+
+/-- Whether the facts say `$x\le y$` (`strict`: `$x<y$`), by their inequalities one after the other and by the numbers between which the terms in them lie:
+`$x>2a$` and `$a>0$` say `$x>0$`. -/
 def orderKnown (hs : List Tm) (strict : Bool) (x y : Tm) : Bool :=
   let (x', a, b) := basePart x
   let (y', c, d) := basePart y
-  -- (whether the first bound says more than the second)
-  let less (p q : (Int × Nat) × Bool) : Bool :=
-    let l := p.1.1 * Int.ofNat q.1.2
-    let r := q.1.1 * Int.ofNat p.1.2
-    decide (l < r) || (l == r && p.2 && !q.2)
-  let facts := orderFacts hs
-  let step (ds : List (Option Tm × (Int × Nat) × Bool)) : List (Option Tm × (Int × Nat) × Bool) := facts.foldl (fun ds (u, v, (p, q), s) =>
-    match ds.lookup u with
-    | none => ds
-    | some ((p', q'), s') =>
-      let new : (Int × Nat) × Bool := ((p' * Int.ofNat q + p * Int.ofNat q', q' * q), s || s')
-      match ds.lookup v with
-      | some old => if less new old then ds.map fun e => if e.1 == v then (v, new) else e else ds
-      | none => (v, new) :: ds) ds
-  match ((List.range 8).foldl (fun ds _ => step ds) [(x', (0, 1), false)]).lookup y' with
-  | some found => !less ((c * Int.ofNat b - a * Int.ofNat d, b * d), strict) found
+  let said := orderFacts hs
+  let terms := ((x' :: y' :: said.flatMap fun (u, v, _) => [u, v]).filterMap id).foldl (fun ts t => if ts.contains t then ts else t :: ts) []
+  let facts := (List.range 3).foldl (fun facts _ =>
+    let low := orderFrom facts none
+    let high := orderFrom (facts.map fun (u, v, c) => (v, u, c)) none
+    said ++ terms.flatMap fun t => if t matches .loc _ then [] else
+      let (p, q) := boundsOf low high 8 t
+      -- (`$\frac b2\le b$` and `$b\le2b$`, for `$b\ge0$`)
+      let beside : List (Option Tm × Option Tm × Bound) := match scaled t with
+        | some ((a, b), x) => match (boundsOf low high 8 x).1 with
+          | some ((k, _), s) => if k < 0 then [] else
+              let strict : Bool := a != Int.ofNat b && (decide (0 < k) || s)
+              if a ≤ Int.ofNat b then [(some t, some x, ((0, 1), strict))] else [(some x, some t, ((0, 1), strict))]
+          | none => []
+        | none => []
+      beside ++ (p.map fun p => (none, some t, p.neg)).toList ++ (q.map fun q => (some t, none, q)).toList) said
+  match (orderFrom facts x').lookup y' with
+  | some found => !Bound.under ((c * Int.ofNat b - a * Int.ofNat d, b * d), strict) found
   | none => false
 
 /-- Whether the facts `hs` say the condition `q`, one on the argument or the index of a term. -/
@@ -23866,10 +23980,10 @@ def leftOpenText (v x : Codes) (m : MT) (r : Elab.ValueRange) : Codes :=
     | .family _ n [φ] => (shortText 8 (MT.substId n m 32 φ)).map fun φ => (term ++ w!" is defined for " ++ q φ, φ)
     | .family _ n [.chain _ [(.mem, .id _)], φ] => integers (MT.substId n m 32 φ)
     | _ => none
-  let more : Codes := w!", and the sentence that introduces " ++ q v ++ w!" leaves other values of " ++ q v ++ w!": say there where " ++ q v ++ w!" lies"
+  let more : Codes := w!", and what the text says of " ++ q v ++ w!" does not put it there: say where " ++ q v ++ w!" lies in the sentence that introduces it"
   match said with
   | some (what, range) => what ++ more ++ if self then w!" (Let " ++ q range ++ w!" …)" else []
-  | none => q x ++ w!" is not defined for every number" ++ more
+  | none => q x ++ w!" is defined for some numbers only" ++ more
 
 /-- Refuse the claim `body` about the variables `vars` where it takes a function or a sequence at a letter that an earlier sentence has introduced without a
 domain, and nothing says that the letter lies in the domain. `uses`: the formulas of the claim, with its hypotheses. Not the letters `skip`: the
