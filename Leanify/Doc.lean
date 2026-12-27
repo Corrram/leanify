@@ -2117,13 +2117,37 @@ def detBefore : Nat → List PTok → Bool
     | some w => if [w!"a", w!"an", w!"every", w!"each", w!"any", w!"some", w!"all", w!"no"].contains w then true else detBefore f us
     | none => if u.tok == .punct 45 || u.tok == .punct 44 then detBefore f us else false
 
+/-- Whether there is a verb between a word and the determiner before it (the tokens before, the latest first): in `every real number is positive` the adjective is said of the
+object, and no noun follows it. -/
+def verbBefore : List PTok → Bool
+  | [] => false
+  | u :: us =>
+    if u.math then false else
+    match Grammar.textWord u with
+    | some w => if [w!"a", w!"an", w!"every", w!"each", w!"any", w!"some", w!"all", w!"no"].contains w then false else [w!"is", w!"are", w!"be"].contains w || verbBefore us
+    | none => verbBefore us
+
+/-- Whether `or` ends the list of adjectives that goes on here behind a comma: `negative or zero`, `prime, or odd`. `last` is the word before. `ends` says of a word whether an
+adjective can end with it (`a compact, connected space or a point` is no list with `or`). -/
+def orEndsList (ends : Codes → Bool) : Option Codes → List PTok → Bool
+  | _, [] => false
+  | last, t :: ts =>
+    if t.math then false else
+    match Grammar.textWord t with
+    | some w =>
+      if w == w!"or" then last.any ends else
+      if [w!"and", w!"is", w!"are", w!"be", w!"has", w!"have", w!"that", w!"which", w!"such", w!"with", w!"of", w!"in", w!"on", w!"for", w!"if", w!"then"].contains w then false else
+      orEndsList ends (some w) ts
+    | none => if t.tok == .punct 45 || (t.tok == .punct 44 && last.any ends) then orEndsList ends last ts else false
+
 /-- `adjectiveCommas`, with the tokens before (the latest first). -/
 def adjCommasAux (firsts lasts : List Codes) : List PTok → List PTok → List PTok
   | _, [] => []
   | before, t :: ts =>
     let drop : Bool := !t.math && t.tok == .punct 44 && (match before, ts with
       | b :: bs, a :: _ => (match Grammar.textWord b, Grammar.textWord a with
-          | some wb, some wa => lasts.contains wb && firsts.contains wa && detBefore (bs.length + 1) bs
+          | some wb, some wa => lasts.contains wb && firsts.contains wa && detBefore (bs.length + 1) bs &&
+              !orEndsList (fun w => lasts.contains w || verbBefore bs) none ts
           | _, _ => false)
       | _, _ => false)
     if drop then adjCommasAux firsts lasts (t :: before) ts else t :: adjCommasAux firsts lasts (t :: before) ts
@@ -2132,7 +2156,7 @@ def adjCommasAux (firsts lasts : List Codes) : List PTok → List PTok → List 
 space` as `a compact connected metric space`. A comma goes where it follows a determiner
 (`a`, `an`, `every`, `each`, `any`, `some`, `all`, `no`) and words only, the word before it
 ends an adjective and the word after it begins one (of the vocabulary, or a notion of the
-article). -/
+article). Not in a list with `or`: `every real number is positive, negative or zero` says one of the three. -/
 def adjectiveCommas (V : Vocab) (notions : List (List Codes)) (ts : List PTok) : List PTok :=
   let firsts : List Codes := V.adjectives.filterMap (·.words.head?) ++
     V.mods.filterMap (fun m => match m.phrase.head? with | some (.w w) => some w | _ => none) ++ notions.filterMap (·.head?)
@@ -22201,9 +22225,14 @@ latest notion: then what is said of it is in force anyway. `single`: the notion 
 def addedTo (c : SentCtx) (subj : List Chunk) (single : Bool) (cond : Grammar.NotionCond) : M Grammar.NotionCond := do
   let st ← get
   if !st.addsNotion then return cond
-  let some (env, sent, letter, name, noun) := st.lastNotion | return cond
   let v : Codes := (subjectName subj).getD []
-  let since : Bool := !v.isEmpty && st.opened.any fun (o : Opened) => (o.env == c.ctx.env || o.env == Elab.textEnv c.ctx.sec) && o.name == v && o.sent > sent
+  -- (not by the words of this sentence, `A real number $x$ is called fine if, in addition, $x>0$.`)
+  let opened : List Opened := st.opened.filter fun (o : Opened) => (o.env == c.ctx.env || o.env == Elab.textEnv c.ctx.sec) && o.name == v && o.sent < c.idx
+  let some (env, sent, letter, name, noun) := st.lastNotion |
+    if (v.isEmpty || opened.isEmpty) && st.unreadIn.contains c.ctx.env then
+      fail E.finding w!"the words that add a condition to those before (`in addition`) refer to an earlier sentence, and a sentence before this one is not read: state all of the conditions here"
+    return cond
+  let since : Bool := !v.isEmpty && opened.any fun (o : Opened) => o.sent > sent
   if since || (env != c.ctx.env && !v.isEmpty && st.envBinders.any (·.name == v)) then return cond
   let own : Option Clause := match cond with
     | .formula f [] => some (.fact f)

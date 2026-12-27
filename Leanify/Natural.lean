@@ -4290,6 +4290,45 @@ def everyStep (c : Ctx) (pre b : Items) : Step := (do
   if vp.head?.any (·.key == w!"satisfies") && (vp[1]?).any (·.isM) then some [front ++ say t.pos ph!"we have" ++ vp.drop 1] else
   some [front ++ say t.pos ph!"," ++ [fm t.pos [⟨k, t.pos, true⟩]] ++ vp] : Option (List Items)).toList
 
+/-- `Every real number is positive, negative or zero`, `every integer that is not odd is even or zero`, `all elements of $S$ are even, prime or negative`: `for every real number $x$,
+$x$ is positive, negative or zero`. For a list of words behind the verb, and only where the sentence ends with it: a condition may be about each object or about all of them. -/
+def everyListStep (c : Ctx) (pre b : Items) : Step := (do
+  let .wd q t :: r := b | none
+  let many := q == w!"all"
+  if !many && ![w!"every", w!"each", w!"any"].contains q then none
+  let verb := if many then w!"are" else w!"is"
+  let v := r.length - 1 - (← r.reverse.findIdx? (·.key == verb))
+  let np := r.take v
+  let list := r.drop (v + 1)
+  let others : List Codes := [[59], w!"that", w!"which", w!"such", w!"where", w!"whose", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"then", w!"for", w!"but",
+    w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"moreover", w!"also", w!"because", w!"since", w!"with", w!"every", w!"each", w!"any", w!"all", w!"some", w!"no",
+    w!"there", w!"a", w!"an", w!"the", w!"we", w!"it", w!"they", w!"only", w!"both"]
+  if !has [w!"or", w!"and", w!"nor"] list || list.any (·.isM) || has (others ++ verbWords) list then none
+  -- (`positive or negative or zero`: `positive, negative or zero`)
+  let alts := (list.filter (·.key == w!"or")).length
+  let rec commas : Nat → Items → Items
+    | n + 2, a :: o :: r => if o.key == w!"or" then (if a.key == [44] then [a] else a :: say o.pos ph!",") ++ commas (n + 1) r else a :: commas (n + 2) (o :: r)
+    | _, is => is
+  let list := if has [w!"and"] list then list else commas alts list
+  -- (the noun, and what stands behind it: `of $S$`, `that is not odd`)
+  let i := (np.findIdx? (·.isIn [w!"of", w!"in", w!"on", w!"with", w!"from", w!"to", w!"between", w!"at", w!"over", w!"that", w!"which"])).getD np.length
+  let noun := np.take i
+  let behind := np.drop i
+  if noun.isEmpty || noun.any (·.isM) || has [[44], [59], w!"and", w!"or", w!"such", w!"where", w!"whose", w!"if", w!"two", w!"other", w!"one", w!"these", w!"those"] np ||
+    has [w!"but", w!"except", w!"many", w!"few", w!"almost", w!"nearly", w!"not", w!"three", w!"the"] noun then none
+  let clause := behind.head?.any (·.isIn [w!"that", w!"which"])
+  if (behind.filter (·.isIn verbWords)).length != (if clause then 1 else 0) || (clause && !(behind[1]?).any (·.isIn verbWords)) then none
+  let noun ← if many then do
+      let .wd n t ← noun.getLast? | none
+      let one ← Grammar.DefForm.singular n
+      some (noun.dropLast ++ [.wd one { t with tok := .word one }])
+    else some noun
+  let behind := if many then behind.map fun i => if i.key == w!"are" then .wd w!"is" (W i.pos w!"is") else i else behind
+  if behind.any fun i => i.isIn pluralVerbs then none
+  let [x] := fresh { c with avoid := c.avoid ++ lettersIn pre } b 1 | none
+  let p := t.pos
+  some [pre ++ say p ph!"for every" ++ noun ++ [fm p [x]] ++ behind ++ say p ph!"," ++ [fm p [x]] ++ say p ph!"is" ++ list] : Option (List Items)).toList
+
 /-- `All $x\in S$ with $x>1$ satisfy $x^2>1$`, `all elements $x$ of $S$ satisfy $x>0$`: `for all $x\in S$ with $x>1$ we have $x^2>1$`. -/
 def allStep (c : Ctx) (pre b : Items) : Step := (do
   let .wd q t :: r := b | none
@@ -8953,7 +8992,7 @@ where
     if !clean.isEmpty then clean else
     previousStep c is ++ becauseStep pre b ++ fromStep pre b ++ whichStep pre b ++ reasonStep c pre b ++ equivalentTo c pre b ++ shapeStep is ++ enumStep pre b ++ dividesStep is ++ bothZeroStep is ++ attainsStep pre b ++ onlyStep c pre b ++ sequenceLimit c pre b ++ valueStep pre b ++ identicallyStep c pre b ++ solutionsStep c pre b ++ equalitySentence c b ++ equalityStep pre b ++ soIsStep pre b ++ soDoesStep pre b ++ noneStep pre b ++ weHave pre b ++ holdsStep pre b ++
     consequenceStep c pre b ++ quantifiedClauseStep c pre b ++ equivalentStep pre b ++ bothStep pre b ++ appositionStep pre b ++ writtenStep c pre b ++ whereStep c pre b ++
-    innerQuantifier c pre b ++ noStep c pre b ++ someStep c pre b ++ thatStep c pre b ++ everyStep c pre b ++ allStep c pre b ++ conditionStep c pre b ++ leadingCondition is ++ binderComma is ++ pronounStep is ++ iffBinder c pre b ++ iffStep c pre b ++ trailingBinder c pre b ++ conditionBinder c pre b ++
+    innerQuantifier c pre b ++ noStep c pre b ++ someStep c pre b ++ thatStep c pre b ++ everyStep c pre b ++ everyListStep c pre b ++ allStep c pre b ++ conditionStep c pre b ++ leadingCondition is ++ binderComma is ++ pronounStep is ++ iffBinder c pre b ++ iffStep c pre b ++ trailingBinder c pre b ++ conditionBinder c pre b ++
     introductionStep c is ++ operationStep c is ++ genericStep c is ++ frontToLet c is ++ thenFor is ++ eachTermStep pre b ++ eachStep pre b
 
 /-! ### The search -/

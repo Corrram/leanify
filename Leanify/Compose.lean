@@ -349,10 +349,10 @@ def sameSort (a b : Nat) : Bool := (a == b && a < 4) || (a == 3 && b == 0) || (a
 
 /-- What the words `q` of a phrase say of the letters `own` that they introduce. -/
 def givenBy (q : Items) (own : List Codes) : List Given :=
-  let noun : Bool := (q.takeWhile (!·.isM)).any fun i => !i.isIn [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some", w!"given", w!"other",
-    w!"there", w!"is", w!"are", w!"exists", w!"exist", w!"a", w!"an"]
+  let plain : List Codes := [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some", w!"given", w!"other", w!"there", w!"is", w!"are", w!"exists", w!"exist", w!"a", w!"an"]
+  let noun : Bool := (q.takeWhile (!·.isM)).any fun i => !i.isIn plain
   let more := has [w!"with", w!"such", w!"satisfying", w!"where"] q
-  let counts := noun && !has [w!"real", w!"reals"] (q.takeWhile (!·.isM))
+  let counts : Bool := (q.takeWhile (!·.isM)).any fun i => !i.isIn (plain ++ [w!"real", w!"reals", w!"number", w!"numbers", w!"value", w!"values", w!"point", w!"points", w!"fixed", w!"arbitrary"])
   let formulas := q.filterMap fun i => match i with | .mt ts => some ts | _ => none
   own.map fun v => match formulas.find? fun ts => (Natural.headLetters ts).contains v with
     | some ts => { letter := v, kind := noun || placed ts || has [w!"in", w!"of", w!"on"] q, more := more || (hasTopRel (bodyOf ts) && !placed ts), counts, words := q }
@@ -926,6 +926,10 @@ def unclearDisplay : Codes :=
 
 def unclearMix : Codes :=
   w!"`and` and `or` without a comma between them can be grouped in two ways: put a comma where the outer one joins ($A$, or $B$ and $C$), or write `either … or` or `both … and`"
+/-- `A, B and C, or D`. -/
+def unclearInner : Codes :=
+  w!"a list beside another word, as in `$A$, $B$ and $C$, or $D$`, can be grouped in two ways: `$A$, $B$ and $C$` is one part, or `$A$`, `$B$ and $C$` and `$D$` are three. " ++
+    w!"Repeat the inner word if the list is one part ($A$ and $B$ and $C$, or $D$), and the outer word if it is not ($A$, or $B$ and $C$, or $D$)"
 def unclearSuch : Codes :=
   w!"the condition with `or` behind the noun is not read here: introduce the object in a sentence of its own (Let $x$ be a real number such that …)"
 def unclearOr : Codes :=
@@ -985,6 +989,12 @@ def blocks (cuts : Run → Bool) : List Run → List (List Run)
 /-- The letters of the range behind a statement, `x` of `$f(x)>1$ for all $x\in A$`. (With a letter in force the range is still a part of the words.) -/
 def Run.ranged (r : Run) : List Codes :=
   (r.tail.map (·.own)).getD [] ++ Natural.phraseLetters (((r.body.drop 1).dropWhile (!·.isIn [w!"for"])).drop 1)
+
+/-- A list whose last word stands without a comma, beside a statement that the other word `o` joins: `A, B and C, or D`, `A, B or C, and D`. The words do not say
+whether `A`, `B` and `C` are one part of it, or `A` a part of its own. (Not in `A and B, C, or D`, `A and B, C and D, or E` and `A, or B and C, or D`.) -/
+def listInside (o : Op) (bs : List (List Run)) : Bool :=
+  (bs.zip (bs.drop 1)).any fun (a, b) => a.length == 1 && b.head?.any (·.op == .list) && !(b.drop 1).any (·.op.isLink) &&
+    (b.drop 1).any fun r => (r.op == .and || r.op == .or) && r.op != o
 
 /-- A letter in force that one statement introduces again, while a statement beside it names the letter too. The range behind a statement: `$f(x)>0$ if
 $f(x)>1$ for all $x\in A$` after `Let $x$ be a real number.` or `For every real number $x$,`. Its subject, for the statements behind it: `every $x\in A$
@@ -2146,6 +2156,8 @@ def combine : Nat → Env → Place → List Run → R Got
         | none => (os, os.contains .list)
       let kinds := (os.filter (· != .list)).eraseDups
       if kinds.length > 1 then unclear unclearMix
+      -- (`A, B and C, or D`)
+      if kinds.any (listInside · bs) then unclear unclearInner
       -- (`A, B implies C`, `$A$, $B\implies C$`)
       if impliedBehind os bs then unclear unclearBoth
       -- (`A, B if C`: two statements beside each other, and the condition is one of the second. `A, B, D if C`: of the last one, or of all?)
