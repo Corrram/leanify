@@ -1,11 +1,11 @@
-tests/NaturalIntervals/article.tex:292:1: info: defines \kappa (kappa)
-tests/NaturalIntervals/article.tex:292:1: info: definition of \kappa: (x\in \mathbb{R}\mapsto {x}^{2})
-tests/NaturalIntervals/article.tex:294:1: info: defines \operatorname{tame} (tame)
-tests/NaturalIntervals/article.tex:294:1: info: definition of \operatorname{tame}: (x\in \mathbb{R}\mapsto x<1\land \neg (x=0))
-tests/NaturalIntervals/article.tex:296:1: info: defines \mu (mu)
-tests/NaturalIntervals/article.tex:296:1: info: definition of \mu: (x\in \mathbb{R}\mapsto x+1)
-tests/NaturalIntervals/article.tex:298:1: info: defines \lambda (lambda)
-tests/NaturalIntervals/article.tex:298:1: info: definition of \lambda: ((x\in [0,1]\to \mathrm{Prop})\mapsto \lambda\bigl(x\bigr))
+tests/NaturalIntervals/article.tex:298:1: info: defines \kappa (kappa)
+tests/NaturalIntervals/article.tex:298:1: info: definition of \kappa: (x\in \mathbb{R}\mapsto {x}^{2})
+tests/NaturalIntervals/article.tex:300:1: info: defines \operatorname{tame} (tame)
+tests/NaturalIntervals/article.tex:300:1: info: definition of \operatorname{tame}: (x\in \mathbb{R}\mapsto x<1\land \neg (x=0))
+tests/NaturalIntervals/article.tex:302:1: info: defines \mu (mu)
+tests/NaturalIntervals/article.tex:302:1: info: definition of \mu: (x\in \mathbb{R}\mapsto x+1)
+tests/NaturalIntervals/article.tex:304:1: info: defines \lambda (lambda)
+tests/NaturalIntervals/article.tex:304:1: info: definition of \lambda: ((x\in [0,1]\to \mathrm{Prop})\mapsto \lambda\bigl(x\bigr))
 tests/NaturalIntervals/article.tex:18:1: info: defines I_{\cdot} (I)
 tests/NaturalIntervals/article.tex:18:1: info: definition of I_{\cdot}: (x\in \mathbb{R}\,[0<x\land x<1]\mapsto (y\in \mathbb{R}\mapsto -x<y\land y<x))
 tests/NaturalIntervals/article.tex:19:1: info: defines J (J)
@@ -59,39 +59,40 @@ tests/NaturalIntervals/article.tex:141:18: info: claim 21: \forall x\in [0,1]\te
 tests/NaturalIntervals/article.tex:145:18: info: claim 22: 1<2
 tests/NaturalIntervals/article.tex:153:12: info: claim 23: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{2}
 tests/NaturalIntervals/article.tex:157:32: info: claim 24: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0\le x,\ 0<x+1
-tests/NaturalIntervals/article.tex:163:18: warning: something is assumed of $x$ before, and the words do not say whether it holds for the values of this range too: say again what $x$ is (for every integer $x$ with …), or write the range as a condition (If $x>…$, then …): sentence not checked
-tests/NaturalIntervals/article.tex:173:1: info: claim 25: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
-tests/NaturalIntervals/article.tex:173:18: info: claim 26: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{3}
-tests/NaturalIntervals/article.tex:177:1: info: claim 27: \forall x\in \mathbb{Z}\text{ with }0<x,\ 1\le {x}^{2}
-tests/NaturalIntervals/article.tex:177:20: info: claim 28: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0\le x,\ 0<x+1
-tests/NaturalIntervals/article.tex:181:1: info: claim 29: \forall x\in \mathbb{R}\text{ with }1<x,\ 2<x+1
-tests/NaturalIntervals/article.tex:185:1: info: claim 30: \forall x\in \mathbb{R}\text{ with }0<x,\ 1<x+1
-tests/NaturalIntervals/article.tex:185:35: info: claim 31: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<x+1
-tests/NaturalIntervals/article.tex:191:1: warning: the range at the end introduces $a$ again, and a statement beside it names the $a$ from before: the words do not say whether the range is about both statements. Put the range in front (For all $a$ …, we have …), or give it another letter: sentence not checked
-tests/NaturalIntervals/article.tex:200:1: info: defines f (f)
-tests/NaturalIntervals/article.tex:200:1: info: definition of f: (x\in \mathbb{R}\mapsto {x}^{3})
-tests/NaturalIntervals/article.tex:200:52: info: claim 32: f(1)=1
-tests/NaturalIntervals/article.tex:204:1: info: claim 33: \forall x\in \mathbb{R},\ f(x)\,f(-x)\le 0
-tests/NaturalIntervals/article.tex:205:1: info: claim 34: f(0)=0
-tests/NaturalIntervals/article.tex:212:1: info: defines d_{\cdot} (d)
-tests/NaturalIntervals/article.tex:212:1: info: definition of d_{\cdot}: (x\in \mathbb{R}\,[0<x]\mapsto (y\in \mathbb{R}\mapsto x\,y))
-tests/NaturalIntervals/article.tex:213:1: info: defines \nu_{\cdot} (nu)
-tests/NaturalIntervals/article.tex:213:1: info: definition of \nu_{\cdot}: (x\in \mathbb{R}\,[0<x\land x<1]\mapsto \frac{1}{x})
-tests/NaturalIntervals/article.tex:216:1: info: claim 35: \forall x\in \mathbb{R}\text{ with }0<x\land x<1,\ d_{\nu_{x}}(x)=1
-tests/NaturalIntervals/article.tex:226:1: info: claim 36: \forall x\in \mathbb{R},\ 0\le {x}^{2}
-tests/NaturalIntervals/article.tex:238:1: info: claim 37: \forall x\in \mathbb{R}\text{ with }0<x,\ 1<1+x
-tests/NaturalIntervals/article.tex:242:1: info: claim 38: \forall x\in \mathbb{R}\text{ with }0<x,\ x<1+x
-tests/NaturalIntervals/article.tex:248:1: warning: $c$ is introduced anew here, and the notation $w(x)$ is written with the earlier $c$: if the notation is about the new one here, write out what it stands for, and if it is not, use another letter for the new one: sentence not checked
-tests/NaturalIntervals/article.tex:255:1: warning: the symbol a sentence defines is a name ($X$, $d_0$, $\Gamma$) or a function of variables ($f(x,y)$): sentence not checked
-tests/NaturalIntervals/article.tex:258:1: info: claim 39: \kappa(2)=4
-tests/NaturalIntervals/article.tex:264:32: info: claim 40: \forall x\in \mathbb{R}\text{ with }\operatorname{tame}(x),\ x<1
-tests/NaturalIntervals/article.tex:272:1: warning: a sentence of the running text that is not read introduces $\mu$, and nothing says that this is the one of the notions behind it (leanifynotions): name it there with the words of that sentence (For a graph $G$, the charge of $G$ is $q(G)\coloneqq …$.), or change that sentence: sentence not checked
-tests/NaturalIntervals/article.tex:280:1: info: claim 41: \forall x\in ([0,1]\to \mathrm{Prop})\to \mathbb{R}\text{ with }(\forall y\in [0,1]\to \mathrm{Prop},\ x(y)=\lambda\bigl(y\bigr)),\ x(y\in [0,1]\mapsto 0\le y\land y\le 1)=1
-tests/NaturalIntervals/article.tex:284:33: info: claim 42: \forall x\in \mathbb{R},\ 0\le {x}^{2}
-tests/NaturalIntervals/article.tex: 18 definitions, 43 claims
-  results: 60 compiled, 10 failed, 0 prose (of 70)
-  text: 12 compiled, 2 failed, 31 prose (of 45)
+tests/NaturalIntervals/article.tex:163:18: info: claim 25: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{4}
+tests/NaturalIntervals/article.tex:169:30: warning: something is assumed of $n$ before, and the words do not say whether it holds for the values of this range too: say again what $n$ is (for every integer $n$ with …), or write the range as a condition (If $n>…$, then …): sentence not checked
+tests/NaturalIntervals/article.tex:179:1: info: claim 26: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalIntervals/article.tex:179:18: info: claim 27: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{3}
+tests/NaturalIntervals/article.tex:183:1: info: claim 28: \forall x\in \mathbb{Z}\text{ with }0<x,\ 1\le {x}^{2}
+tests/NaturalIntervals/article.tex:183:20: info: claim 29: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0\le x,\ 0<x+1
+tests/NaturalIntervals/article.tex:187:1: info: claim 30: \forall x\in \mathbb{R}\text{ with }1<x,\ 2<x+1
+tests/NaturalIntervals/article.tex:191:1: info: claim 31: \forall x\in \mathbb{R}\text{ with }0<x,\ 1<x+1
+tests/NaturalIntervals/article.tex:191:35: info: claim 32: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<x+1
+tests/NaturalIntervals/article.tex:197:1: warning: the range at the end introduces $a$ again, and a statement beside it names the $a$ from before: the words do not say whether the range is about both statements. Put the range in front (For all $a$ …, we have …), or give it another letter: sentence not checked
+tests/NaturalIntervals/article.tex:206:1: info: defines f (f)
+tests/NaturalIntervals/article.tex:206:1: info: definition of f: (x\in \mathbb{R}\mapsto {x}^{3})
+tests/NaturalIntervals/article.tex:206:52: info: claim 33: f(1)=1
+tests/NaturalIntervals/article.tex:210:1: info: claim 34: \forall x\in \mathbb{R},\ f(x)\,f(-x)\le 0
+tests/NaturalIntervals/article.tex:211:1: info: claim 35: f(0)=0
+tests/NaturalIntervals/article.tex:218:1: info: defines d_{\cdot} (d)
+tests/NaturalIntervals/article.tex:218:1: info: definition of d_{\cdot}: (x\in \mathbb{R}\,[0<x]\mapsto (y\in \mathbb{R}\mapsto x\,y))
+tests/NaturalIntervals/article.tex:219:1: info: defines \nu_{\cdot} (nu)
+tests/NaturalIntervals/article.tex:219:1: info: definition of \nu_{\cdot}: (x\in \mathbb{R}\,[0<x\land x<1]\mapsto \frac{1}{x})
+tests/NaturalIntervals/article.tex:222:1: info: claim 36: \forall x\in \mathbb{R}\text{ with }0<x\land x<1,\ d_{\nu_{x}}(x)=1
+tests/NaturalIntervals/article.tex:232:1: info: claim 37: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalIntervals/article.tex:244:1: info: claim 38: \forall x\in \mathbb{R}\text{ with }0<x,\ 1<1+x
+tests/NaturalIntervals/article.tex:248:1: info: claim 39: \forall x\in \mathbb{R}\text{ with }0<x,\ x<1+x
+tests/NaturalIntervals/article.tex:254:1: warning: $c$ is introduced anew here, and the notation $w(x)$ is written with the earlier $c$: if the notation is about the new one here, write out what it stands for, and if it is not, use another letter for the new one: sentence not checked
+tests/NaturalIntervals/article.tex:261:1: warning: the symbol a sentence defines is a name ($X$, $d_0$, $\Gamma$) or a function of variables ($f(x,y)$): sentence not checked
+tests/NaturalIntervals/article.tex:264:1: info: claim 40: \kappa(2)=4
+tests/NaturalIntervals/article.tex:270:32: info: claim 41: \forall x\in \mathbb{R}\text{ with }\operatorname{tame}(x),\ x<1
+tests/NaturalIntervals/article.tex:278:1: warning: a sentence of the running text that is not read introduces $\mu$, and nothing says that this is the one of the notions behind it (leanifynotions): name it there with the words of that sentence (For a graph $G$, the charge of $G$ is $q(G)\coloneqq …$.), or change that sentence: sentence not checked
+tests/NaturalIntervals/article.tex:286:1: info: claim 42: \forall x\in ([0,1]\to \mathrm{Prop})\to \mathbb{R}\text{ with }(\forall y\in [0,1]\to \mathrm{Prop},\ x(y)=\lambda\bigl(y\bigr)),\ x(y\in [0,1]\mapsto 0\le y\land y\le 1)=1
+tests/NaturalIntervals/article.tex:290:33: info: claim 43: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalIntervals/article.tex: 18 definitions, 44 claims
+  results: 62 compiled, 10 failed, 0 prose (of 72)
+  text: 12 compiled, 2 failed, 32 prose (of 46)
   proofs: 7 compiled, 0 failed, 0 prose (of 7)
-  all: 79 compiled, 12 failed, 31 prose (of 122)
+  all: 81 compiled, 12 failed, 32 prose (of 125)
   complete proofs: 3 of 3 (a result is derived from a proof that is read completely)
 tests/NaturalIntervals/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): tame real number
