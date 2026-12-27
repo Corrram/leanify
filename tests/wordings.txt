@@ -9522,8 +9522,6 @@ Let $x$ be a real number. Suppose that $x>0$. \begin{theorem} Then $x+1>1$. \end
 The groups in this paper are finite. \begin{theorem} Let $G$ be a group. Then $G$ is finite. \end{theorem}
 ! the article has a convention that is not read
 
-Compact spaces are assumed to be Hausdorff. 
-
 #vocab types
 
 Let $K$ be a field with $\sum_{i=1}^{3}1=0$. Then $K$ is finite.
