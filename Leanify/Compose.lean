@@ -1136,9 +1136,37 @@ def withBehindIf (rs : List Run) : Bool :=
     | some t => r.going && meet (t.own ++ t.conds.flatMap (·.letters)) new
     | none => r.done.isNone && Natural.endsInWith r.body && meet ((Natural.sayings (Natural.ownTail r.body)).map (·.1)) new
 
+/-- The finding about `B` of `A, with B`, where `B` is a condition on a letter that the sentence introduces before. -/
+def unclearLetter (x : Codes) : Codes :=
+  w!"what stands behind `, with` is a condition on $" ++ x ++ w!"$, and the sentence introduces $" ++ x ++
+  w!"$ before it: say it in the phrase that introduces the letter (for all $x>0$ with $x<3$; if $n=2k$ for some integer $k$)"
+
+/-- The letter among `new` that the words `b` behind `A, with` put into a set, or of which alone they say something in formulas: `x` of `$f(x)>0$ for $x>0$,
+with $x<3$` and of `… with $x\in A$`. `about`: the letters of `A`; a claim about `x` alone may go on with one more, `every $x\in A$ satisfies $x\ge0$, with
+$x\ne1$`. -/
+def conditionBehind (new about : List Codes) (b : Items) : Option Codes :=
+  let b := b.takeWhile (!·.isIn [[44]])
+  let fs := b.filterMap fun i => match i with | .mt ts => some ts | _ => none
+  if fs.isEmpty || !b.all (fun i => i.isM || i.isIn [w!"and", w!"or"]) then none else
+  let inSet (ts : List PTok) : Bool := placed ts && !(Natural.headLetters ts).isEmpty && (Natural.headLetters ts).all new.contains
+  let ls := lettersIn b
+  if fs.any inSet || (!ls.isEmpty && ls.all new.contains && (about.isEmpty || !about.all new.contains)) then ls.find? new.contains else none
+
+/-- `conditionBehind` for the letters of a phrase or a condition in front: `For $x>0$ we have $f(x)>0$, with $x<3$`. -/
+def withOnLetter : List Codes → Items → List Run → Option Codes
+  | _, _, [] => none
+  | new, before, r :: rest =>
+    let new := if r.fronts.isEmpty then new else (r.fronts.filter fun s => s.kind == .all || s.kind == .cond).flatMap (·.own)
+    let here : Option Codes := if r.done.isSome || r.tail.isSome || rest.head?.any (·.op.isLink) then none else
+      if r.going then conditionBehind new (lettersIn before) r.body else match cutLast [ph!", with"] r.body with
+      | some (a, _, b) => conditionBehind new (lettersIn a) b
+      | none => none
+    here.orElse fun _ => withOnLetter new r.body rest
+
 /-- The statements with `but` as `and`. `A if B but C`: a part of the condition, or a further statement. -/
 def settle (e : Env) (rs : List Run) : R (List Run) :=
   if !e.lenient && (withBehindLink false rs || withBehindIf rs) then unclear unclearWithRange else
+  if let some x := (if e.lenient then none else withOnLetter [] [] rs) then unclear (unclearLetter x) else
   let rec go : Bool → List Run → R (List Run)
     | _, [] => .ok []
     | cond, r :: rest =>
@@ -1519,6 +1547,9 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
         let named := meet (b.names e) ls
         let own := b.tail.any (fun t => meet (t.own ++ t.conds.flatMap (·.letters)) ls) ||
           behind.head?.any fun u => (u.op == .cond || u.op == .unless) && meet (u.names e) ls
+        -- (`$n$ is even if $n=2k$, with $k\in\mathbb{Z}$`, `$f(x)>0$ for $x>0$, with $x<3$`)
+        if !e.lenient && b.tail.isNone && !behind.head?.any (·.op.isLink) then
+          if let some x := conditionBehind s.own [] b.body then unclear (unclearLetter x)
         if own || (named && (s.own.isEmpty || mine.length > 1 || behind.any (·.comma))) then
           if !e.lenient then unclear unclearWithRange
         if named then return { r with tail := none, fronts := [{ s with hard := true }] } :: { b with going := true } :: behind
