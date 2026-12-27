@@ -714,6 +714,12 @@ structure St where
   /-- The latest notion of one object that a sentence has defined: the environment, the sentence, the letter of the object, the name, and whether it is a
   noun (for `If, in addition, $x>0$, then $x$ is called …`). -/
   lastNotion : Option (Nat × Nat × Codes × List Codes × Bool) := none
+  /-- The sentences that define a word of the article (`We call $x$ \emph{small} if $x<1$.`), each with its environment, the letters that it names and those with which they are
+  described. As behind a claim, `Let $x$ be a real number.` introduces such a letter anew behind it (`Compile.usedSince`). -/
+  wordsAt : List (Nat × Nat × List Codes) := []
+  /-- The sentences that define a function or a family by a formula (`Set $f(n)\coloneqq3n+1$.`, `Set $a_n\coloneqq3n+1$.`), each with its environment and the letters in force that are its
+  arguments: in a definition, `Let $n$ be an even integer.` introduces such a letter anew behind it (`Compile.argumentSince`). -/
+  argsAt : List (Nat × Nat × List Codes) := []
   /-- The sentence that is read has such words, and is neither of a result nor of a proof. -/
   addsNotion : Bool := false
   /-- Definitions local to an environment (made inside a result or a proof): the

@@ -7064,6 +7064,25 @@ def idleSet (known : List Codes) (toks : List PTok) : Option Codes :=
       has [w!"it", w!"its", w!"they", w!"their", w!"them", w!"these", w!"those", w!"whose", w!"which"] cond then none
     some (w!"the condition says nothing of the objects $" ++ k ++ w!"$ of this set: write a condition on them (the set of positive integers $k$ with $k>n$), or give it a sentence of its own (Suppose that $n>4$.)")
 
+/-- Whether an assumption bounds a function for all objects of one range by a real number that its where-clause introduces: `Suppose that $|f(x)-f(y)|\le L|x-y|$ for all real numbers
+$x$ and $y$, where $L>0$ is a real number.` It is one number for all of them, as `where $L$ is a constant` says: with a number for each of them the inequality would say nothing. Not below
+two ranges, `for every $\varepsilon>0$ … for all $x$ with $|x|\le\varepsilon$`, where the number may depend on the first one, not in an equation, `$x=k^2$ for every $x\in A$`, and not an
+integer. `ks`: the letters of the where-clause, `main`: the sentence without it. -/
+def isBoundForAll (toks : List PTok) (ks : List Codes) (main : Items) : Bool :=
+  let words : List Codes := match Grammar.whereBinder toks with
+    | some (letP, _) => letP.filterMap Grammar.textWord
+    | none => []
+  let real : Bool := words.contains w!"real" && words.all [w!"let", w!"be", w!"a", w!"an", w!"some", w!"fixed", w!"real", w!"number", w!"numbers", w!"positive", w!"negative", w!"nonnegative",
+    w!"non", w!"nonzero", w!"finite", w!"and"].contains
+  let sign (t : Tok) : Bool := isLe t || isGe t || t == .msym 60 || t == .msym 62
+  let bound (x : Item) : Bool := match x with
+    | .mt ts => !(letters ts).any ks.contains || ((bodyOf ts).any (sign ·.tok) && (bodyOf ts).all fun t => !isRelTok t.tok || sign t.tok)
+    | _ => true
+  let ranges : Nat := ((List.range main.length).filter fun k => (main[k]?).any fun x => x.isIn [w!"for", w!"whenever", w!"if", w!"when"] ||
+    (x.isIn [w!"every", w!"each", w!"all", w!"any"] && !(k > 0 && (main[k - 1]?).any (·.isIn [w!"for", w!"and"])))).length
+  real && ranges == 1 && main.all bound && main.head?.any (·.isIn [w!"let", w!"suppose", w!"assume"]) &&
+    !has [w!"some", w!"exists", w!"exist", w!"there", w!"infinitely", w!"finitely", w!"no", w!"not"] main
+
 /-- The finding about a letter that a sentence introduces at its end, `where $k$ is an integer`, below words that bind: `every $x\in A$ satisfies $x=2k$, where $k$ is an integer` means
 another `k` for each `x`, and the letters of a where-clause come first, for the whole sentence. Not where the letter stands in the words that bind (`every real number $x>k$ satisfies …`),
 nor behind `can be written as` and `of the form`, which say that there is such a `k`. A constant of an assumption comes first (`Let $f$ be a function with $|f(x)|\le C$ for all $x$, where
@@ -7083,6 +7102,7 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   if ks.isEmpty || ks.any known.contains then none
   let constant : Bool := (Grammar.whereBinder toks).any fun (letP, _) => letP.any fun t => (Grammar.textWord t).any [w!"constant", w!"constants"].contains
   if constant && main.head?.any (·.isIn [w!"let", w!"suppose", w!"assume"]) then none
+  if isBoundForAll toks ks main then none
   if has [w!"form", w!"written", w!"write", w!"expressed", w!"represented", w!"decomposed", w!"factored", w!"described", w!"called", w!"denote", w!"denotes", w!"denoted"] main then none
   let names' (x : Item) : Bool := match x with | .mt ts => (letters ts).any ks.contains | _ => false
   -- (`For $c>0$, define $f_c(x)\coloneqq x-c$, $x\in[0,1]$.`: the letters are the arguments of what the sentence defines)
@@ -10052,31 +10072,88 @@ structure LoosePair where
   sub : List Tok
   name : Codes
   msg : Codes
+  /-- The symbol of a function, `$f(x)=(\cos x,\sin x)$`: the pair is its value. -/
+  args : Bool := false
 
 /-- Whether a sentence may define a symbol by a pair, `$I\coloneqq(a,b)$`: a test of its tokens alone. -/
 def writesPair : List PTok → Bool
   | t :: u :: rest => (u.tok == .msym 40 && (t.tok == .msym 61 || t.tok == .cmd w!"coloneqq")) || writesPair (u :: rest)
   | _ => false
 
-/-- Whether a sentence uses the symbol as a set: `$x\in I$`, `$I\cap J$`, `$\int_If(x)\,dx$`, `$\mathbf 1_I$`, `$f\colon I\to\mathbb{R}$`, `the interval $I$`,
-`continuous on $I$`. A pair stands in none of these places. A symbol with a letter as its subscript is one of a family, `I_t` and `I_0`. -/
-def LoosePair.isSetIn (p : LoosePair) (toks : List PTok) : Bool :=
+/-- What stands behind the symbol, where the tokens start with it (`t :: r`). A symbol with a letter as its subscript is one of a family, `I_t` and `I_0`. -/
+def LoosePair.behind (p : LoosePair) (t : PTok) (r : List PTok) : Option (List PTok) :=
   let family : Bool := !(letters (formulaOf 0 (p.sub.map fun t => ⟨t, 0, true⟩))).isEmpty
+  let (sym, r) : List PTok × List PTok := match t.tok, r with
+    | .cmd _, u :: _ => if u.tok != .lbrace then ([t], r) else (match takeGroup r with | some (g, r') => (t :: g, r') | none => ([t], r))
+    | _, _ => ([t], r)
+  if (sym.map symKey).flatten != p.key then none else
+  match r with
+  | u :: r' =>
+    if u.tok != .msym 95 then (if p.sub.isEmpty then some r else none) else
+    match takeGroup r' with
+    | some (g, r'') => if !p.sub.isEmpty && (family || (unbrace g).map (·.tok) == p.sub) then some r'' else none
+    | none => none
+  | [] => if p.sub.isEmpty then some [] else none
+
+/-- Whether the symbol is written in small letters, as the letters of points and vectors are. -/
+def LoosePair.isSmall (p : LoosePair) : Bool := match p.key with
+  | 92 :: w => Math.greekNames.contains w && w.head?.any fun c => 97 ≤ c && c ≤ 122
+  | c :: _ => 97 ≤ c && c ≤ 122
+  | [] => false
+
+/-- Whether words say something of the symbol that is said of sets alone, and of no pair: `$I$ is open`, `$I$ is an interval`, `the supremum of $I$`, `every element of $I$`. The
+entries of a pair are its elements too, and numbers in it: such words count only for a symbol in capital letters. A pair can contain a number, and has a maximum. -/
+def LoosePair.isSetByWords (p : LoosePair) (is : Items) : Bool :=
+  let alone (i : Item) : Bool := match i with
+    | .mt ts => (match bodyOf ts with | t :: r => (p.behind t r).any (·.isEmpty) | [] => false)
+    | _ => false
+  -- (`Let $f(x)=(\cos x,\sin x)$. Then $f$ is bounded.`: said of the function)
+  if p.args || !is.any alone then false else
+  let large : Bool := !p.isSmall
+  let light : List Codes := [w!"not", w!"also", w!"both", w!"either", w!"neither", w!"therefore", w!"thus", w!"hence", w!"always", w!"again", w!"clearly", w!"still", w!"a", w!"an", w!"the",
+    w!"all", w!"pairwise", w!"mutually", w!"relatively", w!"countably", w!"uncountably", w!"nowhere", w!"borel", w!"lebesgue", w!"non", [45]]
+  let kinds : List Codes := [w!"open", w!"closed", w!"clopen", w!"compact", w!"precompact", w!"unbounded", w!"connected", w!"disconnected", w!"convex", w!"empty", w!"nonempty", w!"infinite",
+    w!"countable", w!"uncountable", w!"dense", w!"disjoint", w!"measurable", w!"set", w!"sets", w!"subset", w!"subsets", w!"interval", w!"intervals", w!"subinterval", w!"subintervals",
+    w!"bounded"] ++ (if large then [w!"finite"] else [])
+  let counts : List Codes := [w!"no", w!"many", w!"infinitely", w!"finitely", w!"uncountably", w!"countably", w!"exactly", w!"only", w!"at", w!"least", w!"most", w!"one", w!"two", w!"a", w!"an",
+    w!"the", w!"lebesgue", w!"largest", w!"smallest", w!"greatest"]
+  let parts : List Codes := [w!"supremum", w!"infimum", w!"measure"] ++ (if large then [w!"element", w!"elements"] else [])
+  let isOf (w : Codes) (before : Items) : Bool :=
+    [w!"supremum", w!"infimum", w!"closure", w!"interior", w!"boundary", w!"complement", w!"subset", w!"subsets", w!"subinterval", w!"subintervals", w!"diameter", w!"cardinality",
+      w!"cover", w!"covering"].contains w ||
+    (large && [w!"element", w!"elements", w!"point", w!"points", w!"union", w!"intersection"].contains w) ||
+    ([w!"bound", w!"bounds"].contains w && before.head?.any (·.isIn [w!"upper", w!"lower"])) ||
+    (w == w!"measure" && before.head?.any (·.isIn [w!"lebesgue", w!"the"])) || (w == w!"function" && before.head?.any (·.isIn [w!"indicator", w!"characteristic"]))
+  let rec go : Items → Items → Bool
+    | _, [] => false
+    | before, i :: r =>
+      let here : Bool := alone i && (
+        let list := r.dropWhile fun x => x.isM || x.key == [44] || x.isIn [w!"and", w!"or"]
+        (match r, list with
+          | v :: q, _ => (v.isIn [w!"is", w!"be", w!"are", w!"remains", w!"becomes"] && (q.dropWhile (·.isIn light)).head?.any (·.isIn kinds)) ||
+              v.isIn [w!"intersects", w!"intersect"] ||
+              (v.isIn [w!"has", w!"have"] && (q.dropWhile fun x => x.isM || x.isIn counts).head?.any (·.isIn parts))
+          | [], _ => false) ||
+        (match list with
+          | v :: q => v.isIn [w!"are", w!"be"] && (q.dropWhile (·.isIn light)).head?.any (·.isIn kinds)
+          | [] => false) ||
+        (match before with
+          | o :: w :: q => (o.isIn [w!"of"] && isOf w.key q) || (o.isIn [w!"in"] && (w.isIn [w!"lies", w!"lie", w!"contained", w!"included"] ||
+              (large && w.isIn [w!"number", w!"numbers", w!"integer", w!"integers", w!"rational", w!"rationals", w!"point", w!"points", w!"zero", w!"zeros", w!"root", w!"roots", w!"solution",
+                w!"solutions"]))) ||
+              (large && o.isIn [w!"on"] && w.isIn [w!"function", w!"functions", w!"distributed", w!"distribution", w!"uniform", w!"above", w!"below", w!"bijective", w!"surjective", w!"vanishes",
+                w!"vanish"])
+          | _ => false))
+      here || go (i :: before) r
+  go [] is
+
+/-- Whether a sentence uses the symbol as a set: `$x\in I$`, `$I\cap J$`, `$\int_If(x)\,dx$`, `$\mathbf 1_I$`, `$f\colon I\to\mathbb{R}$`, `$\sup I$`, `$\bigcap_nI_n$`, `$I\ne\emptyset$`,
+`the interval $I$`, `continuous on $I$`, `$I$ is open` (`LoosePair.isSetByWords`). A pair stands in none of these places. -/
+def LoosePair.isSetIn (p : LoosePair) (toks : List PTok) : Bool :=
   let among : List Codes := [w!"subset", w!"subseteq", w!"subsetneq", w!"supset", w!"supseteq", w!"supsetneq", w!"cup", w!"cap", w!"setminus"]
   let isCmd (ws : List Codes) (t : Option Tok) : Bool := match t with | some (.cmd n) => ws.contains n | _ => false
-  -- what stands behind the symbol, where the tokens start with it
-  let behind (t : PTok) (r : List PTok) : Option (List PTok) :=
-    let (sym, r) : List PTok × List PTok := match t.tok, r with
-      | .cmd _, u :: _ => if u.tok != .lbrace then ([t], r) else (match takeGroup r with | some (g, r') => (t :: g, r') | none => ([t], r))
-      | _, _ => ([t], r)
-    if (sym.map symKey).flatten != p.key then none else
-    match r with
-    | u :: r' =>
-      if u.tok != .msym 95 then (if p.sub.isEmpty then some r else none) else
-      match takeGroup r' with
-      | some (g, r'') => if !p.sub.isEmpty && (family || (unbrace g).map (·.tok) == p.sub) then some r'' else none
-      | none => none
-    | [] => if p.sub.isEmpty then some [] else none
+  let nothing : List Codes := [w!"emptyset", w!"varnothing"]
+  let equals (t : Option Tok) : Bool := t == some (.msym 61) || isCmd [w!"ne", w!"neq"] t
   -- (`before`: the tokens in front, the last one first)
   let asSet (before : List Tok) (r : List PTok) : Bool :=
     let next : Option Tok := r.head?.map (·.tok)
@@ -10096,13 +10173,24 @@ def LoosePair.isSetIn (p : LoosePair) (toks : List PTok) : Bool :=
           w!"concave", w!"constant", w!"affine", w!"linear", w!"integrable", w!"measurable", w!"bounded", w!"positive", w!"negative", w!"nonnegative",
           w!"nonpositive", w!"defined", w!"injective"].contains d)
       | _ => false
-    isCmd (w!"in" :: w!"notin" :: among) before.head? || isCmd among next || index || named ||
-      (before.head? == some (.msym 58) && next == some (.cmd w!"to"))
+    -- (`$f\colon I\times J\to\mathbb{R}$`, `$f\colon\mathbb{R}\to I$`)
+    let signature : Bool := (before.head? == some (.msym 58) && isCmd [w!"to", w!"times"] next) || (before.head? == some (.cmd w!"to") && before.contains (.msym 58))
+    let isEmpty : Bool := (equals next && isCmd nothing ((r.drop 1).head?.map (·.tok))) || (equals before.head? && isCmd nothing (before.drop 1).head?)
+    isCmd (w!"in" :: w!"notin" :: among) before.head? || isCmd among next || index || named || signature || isEmpty
+  -- (behind `\sup` and `\bigcap_{n=1}^\infty`)
+  let rec bare : Nat → List PTok → List PTok
+    | 0, r => r
+    | f + 1, r => match r with
+      | u :: r' => if u.tok == .msym 95 || u.tok == .msym 94 then (match takeGroup r' with | some (_, q) => bare f q | none => r) else
+          if [Tok.cmd w!"limits", .cmd w!"nolimits", .cmd w!"left", .msym 40].contains u.tok then bare f r' else r
+      | [] => []
   let rec go : List Tok → List PTok → Bool
     | _, [] => false
     | before, t :: rest =>
-      (t.math && (match behind t rest with | some r => asSet before r | none => false)) || go (t.tok :: before) rest
-  go [] toks
+      (t.math && ((match p.behind t rest with | some r => asSet before r | none => false) ||
+        (isCmd [w!"sup", w!"inf", w!"bigcap", w!"bigcup"] (some t.tok) && match bare 6 rest with | u :: r => (p.behind u r).isSome | [] => false))) ||
+      go (t.tok :: before) rest
+  go [] toks || p.isSetByWords (items (sentenceBody toks))
 
 /-- The definitions of a sentence whose formula can say two things: a pair, `$P=(1,2)$`, which is also the open interval, where no word of the sentence says
 which of them is meant. -/
@@ -10124,8 +10212,8 @@ def loosePairs (toks : List PTok) : List LoosePair :=
       | .cmd n => 92 :: n
       | _ => [0]
     let shown : Codes := h.key ++ (if sub.isEmpty then [] else if index.length == 1 then 95 :: index else 95 :: 123 :: index ++ [125])
-    some { key := h.key, sub, name := h.key ++ (if sub.isEmpty then [] else 95 :: index), msg := w!"the value of $" ++ shown ++
-      w!"$ can be a pair or the open interval with these ends, and no sentence says which: for the interval, write the words (Let $I$ be the open interval $(a,b)$.)" }
+    some { key := h.key, sub, args := l.any fun t => t.tok == .msym 40, name := h.key ++ (if sub.isEmpty then [] else 95 :: index), msg := w!"the value of $" ++ shown ++
+      w!"$ can be a pair or the open interval with these ends, and no sentence says which. A pair as a value is not read: give its two numbers names of their own. For the interval, write the words (Let $I$ be the open interval $(a,b)$.)" }
 
 /-- The symbols in small letters whose value a sentence writes as braces around one term: `f` of `$f(x)=\{x\}$`, `y` of `$y=\{2x\}$`. -/
 def braceValues (toks : List PTok) : List Codes :=
