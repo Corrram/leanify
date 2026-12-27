@@ -3901,6 +3901,12 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       | none => do
         let r1 ← kw [w!"when"] r
         let (m, r2) ← formula r1
+        let rec cases : Nat → MT → List Chunk → MT × List Chunk
+          | 0, m, r => (m, r)
+          | f + 1, m, r => match kw [w!"or"] r >>= formula with
+            | some (m', r') => cases f (.lor m m') r'
+            | none => (m, r)
+        let (m, r2) := cases 6 m r2
         whole r2
         some (Clause.equalityWhen m, r2)) with
   | some res => some res
