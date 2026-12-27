@@ -15277,6 +15277,10 @@ def defClass (c : SentCtx) (sym : MT) (plural : List Codes) (np : List Chunk) : 
   -- (behind the gloss, `…, and we refer to the literature for background`)
   let ends := (List.range np.length).find? fun i => (punct 44 (np.drop i) >>= kw [w!"and", w!"we", w!"refer"]).isSome && !(np.drop i).any fun ch => match ch with | .m _ | .d _ _ => true | _ => false
   let np := glossMembers (DefForm.dropCites (np.length + 1) (match ends with | some i => np.take i | none => np))
+  -- (`integers greater than zero`)
+  let np := np.zipIdx.map fun (ch, i) => match ch, (if i == 0 then none else np[i - 1]?) with
+    | .w w, some (.w p) => if p == w!"than" && w == w!"zero" then .m [.digit 0] else if p == w!"than" && w == w!"one" then .m [.digit 1] else ch
+    | _, _ => ch
   let read (cs : List Chunk) : M (Except Err (BindInfo × St)) := do
     set { st0 with strongConds := plural.isEmpty }
     tryCatch (do let b ← nounPhrase cs; pure (.ok (b, ← get))) fun e => pure (.error e)
@@ -17709,11 +17713,14 @@ def rangesOfPhrase : Nat → List Chunk → Option (List (List Chunk × Bind))
     | [] => none
     | r => some [(front, .noun r)]
 
-/-- `scopeOfBind` for what is said of functions on a range: a letter of a noun phrase is a function where the words say so. `For all flows $(H,Y,\psi)$ and all $h\in H$, …`: `\psi`
-is no function on the line. -/
+/-- `scopeOfBind` for what is said of functions on a range: a letter of a noun phrase is a function where the words say so. `For all flows $(H,Y,\psi)$ and all $h\in H$, …`,
+with maps `$\psi\colon Y\to Y$`: `\psi` is no function on the line. -/
 def scopeOfMaps (b : Bind) : Scope :=
+  let between (np : List Chunk) : Bool := (mathsOf np).any fun ts => match Math.parseSig ts with
+    | some (.sig _ _ (.id n)) => isLetterName n
+    | _ => false
   let nps : List (List Chunk) := (match b with | .many bs | .hyp (.many bs) => bs | .hyp b => [b] | b => [b]).filterMap fun (b : Bind) => match b with | .noun np => some np | _ => none
-  let others : List Codes := (nps.filter fun np => !(wordsOf np).any [w!"function", w!"functions", w!"map", w!"maps"].contains).flatMap npOwn
+  let others : List Codes := (nps.filter fun np => between np || !(wordsOf np).any [w!"function", w!"functions", w!"map", w!"maps"].contains).flatMap npOwn
   (scopeOfBind b).map fun (v, t) => (v, if others.contains v then Ty.real else t)
 
 /-- The quantifiers and conditions that a binder joins. -/
@@ -22590,7 +22597,7 @@ def statesBehind (is : Natural.Items) : Bool :=
 /-- The displays that are conditions of a sentence (`Let $x$ be a real number with \[x>y.\]`, `Suppose that \[x>0\quad\text{and}\quad x<y.\]`), as the same
 formulas in the line: the reading of the line knows which letters such a condition introduces, and of which it says something. A display with a range, or with
 formulas side by side and no word between them, stays (`displayRanges`). So does a display of several formulas in a claim, `there is a real number $x$ such that
-\[…\]`, where the words belong to all of them. -/
+\[…\]`, where the words belong to all of them; not behind `for`, `$a+b>2$ for \[a>1\quad\text{and}\quad b>1\]`, where the line knows what is a range. -/
 def givenInline (toks : List PTok) : List PTok :=
   let ss := Flex.segs toks
   Flex.unsegs (ss.zipIdx.map fun (s, i) =>
@@ -22599,13 +22606,14 @@ def givenInline (toks : List PTok) : List PTok :=
     if statesBehind front then s else
     let introduces : Bool := front.any (·.isIn [w!"let", w!"suppose", w!"assume", w!"fix", w!"consider", w!"take", w!"choose", w!"pick"]) &&
       !front.any (·.isIn [w!"then", w!"have", w!"is", w!"are", w!"exists", w!"exist"])
+    let several : Bool := introduces || front.getLast?.any (·.isIn [w!"for", w!"all", w!"every", w!"each", w!"any"])
     let isAnd (p : PTok) : Bool := Flex.isP p 44 || Flex.isW p w!"and"
     let line (r : List PTok) : Option (List PTok) := match Flex.displaySides r with
       | some ([_], .none) => Flex.displayAsText r
-      | some ([_], .words ps) => if introduces && ps.all fun (w, ws) => !w || ws.all isAnd then Flex.displayAsText r else none
+      | some ([_], .words ps) => if several && ps.all fun (w, ws) => !w || ws.all isAnd then Flex.displayAsText r else none
       | _ => none
     match Flex.displayRows s.2 with
-    | rows@(_ :: _ :: _) => if !introduces then s else match rows.mapM line with
+    | rows@(_ :: _ :: _) => if !several then s else match rows.mapM line with
       | some ls =>
         let ls := ls.map fun l => (l.reverse.dropWhile fun p => Flex.isP p 44 || Flex.isP p 59).reverse
         let part (l : List PTok) (j : Nat) : List PTok :=
@@ -34008,13 +34016,20 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
     | some r => ofNames (n - r.length) (is.take k)
     | none => []
   -- (`we say that $f$ is increasing if …, and that $f$ is decreasing if …`)
-  let say := (List.range n).find? fun k => at? k [w!"say", w!"says"]
+  -- (`one says that $f$ is …`. `The theorem says that every convergent sequence is bounded.` and `that is to say, $f$ is bounded` give no word a meaning, unless
+  -- they say when; `a function, say $f$, that is bounded` gives none)
+  let before (k : Nat) (ws : List Codes) : Bool := k ≥ 1 && at? (k - 1) ws
+  let saying (k : Nat) : Bool :=
+    if at? k [w!"says"] then !links.isEmpty || before k [w!"one"] else
+    at? k [w!"say"] && !(before k [[44]] && (is[k + 1]?).any (·.isM) && at? (k + 2) [[44]]) && (!links.isEmpty || !before k [w!"to"])
+  let say := (List.range n).find? saying
   let said := (List.range n).flatMap fun k =>
-    let isSay := at? k [w!"say", w!"says"]
+    let isSay := saying k
     if !(isSay || (say.any (· < k) && at? k [w!"that"] && at? (k - 1) [w!"and", w!"or"])) then [] else
     let from_ := if isSay && at? (k + 1) [w!"that"] then k + 2 else k + 1
     let stop := (links.find? (· ≥ from_)).getD n
-    match (List.range n).find? fun j => j ≥ from_ && j < stop && at? j copulas with
+    -- (not `there is a constant`)
+    match (List.range n).find? fun j => j ≥ from_ && j < stop && at? j copulas && !(j ≥ 1 && at? (j - 1) [w!"there"]) with
     | some j => ofNames (j + 1) ((is.take j).drop from_)
     | none => []
   -- (`A function is increasing on $[a,b]$ if …` in a definition)

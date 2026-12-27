@@ -4239,6 +4239,12 @@ Let $a$ be a real number. Suppose that $a>0$. Set \[ c\coloneqq a+1. \] \begin{t
 \begin{theorem}Let $x>2$ and $y>x$. Then \begin{align} x&>1,\label{a}\\ y&>x-1.\label{b} \end{align}\end{theorem} \begin{theorem}Let $x$ and $y$ be real numbers. Suppose that \eqref{b} holds. Then $y+1>x$.\end{theorem}
 = \begin{theorem}Let $x>2$ and $y>x$. Then \begin{align*} x&>1,\\ y&>x-1. \end{align*}\end{theorem} \begin{theorem}Let $x$ and $y$ be real numbers. Suppose that $y>x-1$. Then $y+1>x$.\end{theorem}
 
+Let $a$ and $b$ be real numbers. Then $a+b>2$ for \[ a>1\quad\text{and}\quad b>1. \]
+= Let $a$ and $b$ be real numbers. Then $a+b>2$ for $a>1$ and $b>1$.
+
+Let $n$, $x$ and $y$ be real numbers. Then $x>0$ for \[ n>1\quad\text{and}\quad y>0. \]
+! the condition after `and` at the end names no letter of the range before it
+
 Let $x$ be a real number and let $y=x+1$. Then \[ \{x\in\mathbb{R} : x<y\}\ne\emptyset. \]
 ! the sentence binds $x$ again, and $y$ was defined with the earlier $x$
 
