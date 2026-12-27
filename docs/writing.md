@@ -11628,7 +11628,7 @@ abbreviation after a `where`. Leanify reads these where they stand.
 | the same subject again | `Similarly, $F$ is called \emph{NAME} (\emph{ABBR}) if …` (`$F$` is the NOUN of the previous notion) |
 | conditions of several sentences | `Suppose that $x>0$. We say that $x$ is \emph{nice} if $x<1$.` (an assumption of the definition is a condition of the notion: `0<x` and `x<1`; also `Suppose that $a>0$. We say that a real number $x$ is \emph{big} for $a$ if $x>a$.`); `A real number $x$ is called \emph{low} if $x<1$. If, in addition, $x>0$, then $x$ is called \emph{fine}.` (`moreover`, `also`, `further`: the condition of the notion before it, and this one) |
 | a condition behind `for some … and` | `An integer $n$ is called \emph{tame} if $n>5$ and $n=k^2$ for some integer $k$.` In the other order, `if $n=k^2$ for some integer $k$ and $n>5$`, the relation behind the range is a second condition on `n`, which has been introduced before, and in a claim a second claim (`Then $x<y$ for some real number $y$ and $x>z$.`) ([What a range or a condition is about](#what-a-range-or-a-condition-is-about)) |
-| a word that the vocabulary has too | `A real number $x$ is called \emph{positive} if $x>5$.`: from here on the word is the article's notion for objects of that kind, wherever it is said (`$3$ is positive` says `3>5`, `a positive real number`); of an object of another kind it is as the vocabulary has it (`Let $f(x)\coloneqq x^2+1$. Then $f$ is positive.`). Some sentences about the objects of the definition have a reading only with the usual meaning of the word. They get a finding: after `A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.`, the texts `Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing on $[0,1]$.` and `a strictly increasing function` do. So do `decreasing` and `monotone`, unless the article defines them too: the definition has `<`, and their usual meaning has `\le`. After the usual definition with `f(x)\le f(y)` they are read. It is so with `concave` after a definition of `convex`, and `unbounded` is refused after one of `bounded` |
+| a word that the vocabulary has too | `A real number $x$ is called \emph{positive} if $x>5$.`: from here on the word is the article's notion for objects of that kind, wherever it is said (`$3$ is positive` says `3>5`, `a positive real number`); of an object of another kind it is as the vocabulary has it (`Let $f(x)\coloneqq x^2+1$. Then $f$ is positive.`). Some sentences about the objects of the definition have a reading only with the usual meaning of the word. They get a finding: after `A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$.`, the texts `Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing on $[0,1]$.` and `a strictly increasing function` do. So do `decreasing` and `monotone`, unless the article defines them too: the definition has `<`, and their usual meaning has `\le`. It is so with `concave` after a definition of `convex`, and `unbounded` is refused after one of `bounded`. A definition that says what the vocabulary says anyway leaves the word as it is, in all its wordings: `$f(x)\le f(y)$ whenever $x\le y$` for `increasing`, `there is a real number $M$ with $|f(x)|\le M$ for all $x\in\mathbb{R}$` for `bounded`, `$f(x)=0$` for a zero `$x$` of `$f$` |
 | a notion of functions on one set | after the same definition, `Let $f\colon[0,1]\to\mathbb{R}$ be increasing.` and `Let $(a_n)$ be an increasing sequence of real numbers.` get a finding: the definition is about functions on `\mathbb{R}`, and says nothing of a sequence or of a function on `[0,1]`. Define the notion for these objects as well |
 | the negation of a notion | `$x$ is not NAME`, `If $h$ is not central, then …`; after `is`, `nonNAME` and `non-NAME` where the article defines `NAME` and no notion of that name (`nondecreasing`, `nonincreasing`, `nonnegative` and `nonpositive` keep their usual meaning: they are no negations). Before a noun, write the condition after it: `a real number that is not NAME` |
 | using a notion | `Every RM NOUN is DOM.`, `Let $F$ be an RM NOUN, and let $u,v\in[0,1]$.`, `For every RM NOUN $F$, …`, `If $F$ is an RM NOUN, then …`, `Every RM NOUN $F$ satisfies $F(u,v)\ge uv$ for all $u,v\in[0,1]$.`, `$F$ is RM`, `both RM and DOM` |
@@ -11822,7 +11822,7 @@ citations.
 | a triangle (field `geometry`) | `Let $ABC$ be a triangle.`, `Let $ABC$ be a triangle with $|AB|=|AC|$.` (the points `A`, `B`, `C`, not collinear); then `\angle A` is the angle of the triangle at `A` (`\angle BAC`): `\angle A+\angle B+\angle C=\pi` |
 | several subjects | `$a$ and $b$ are positive`, `$a,b$ are odd integers`, `$x_1,\ldots,x_n$ are positive`, `$f$ and $g$ are continuous on $[a,b]$`, `… differentiable at $x_0$` (each of them is as the words say, with their phrase) |
 | a statement as a hypothesis | `If $n$ is even, then …`, `For all integers $a,b$, if $a$ and $b$ are odd, then …`, `Let $k\ge1$ be an integer. If $k$ is an even integer, then …` (a statement about variables bound before, by the result or by the sentence's binders, as a hypothesis; `If $n$ is an even integer` about an `n` not bound yet binds it, as `For every even integer $n$`; `If $K\subseteq X$ is compact, then …`, `If $x\in A$ is positive, then …` likewise, as `For every compact subset $K$ of $X$`, `for every positive element $x$ of $A$`; `If $p$ is a prime with $p>3$, then …` as `For every prime $p$ with $p>3$`) |
-| adjectives without a noun | `for every positive $a\in J$`, `for every nonzero $x$`, `a rational $s\in(0,1)$`, `for all sufficiently small positive $\varepsilon$` (a real number with the adjectives, in the domain if one is written; without a domain only where authors use the letter for numbers, not in `for every positive $f$`; before an index name, `n`, `m`, `k`, `j`, `i`, `N`, `M`, `K`, without a domain, refused with a finding: say `every positive integer $n$`) |
+| adjectives without a noun | `for every positive $a\in J$`, `for every nonzero $x$`, `a rational $s\in(0,1)$`, `for all sufficiently small positive $\varepsilon$` (a real number with the adjectives, in the domain if one is written; without a domain, a number for which the terms with the letter in the sentence exist, and only where authors use the letter for numbers, not in `for every positive $f$`; before an index name, `n`, `m`, `k`, `j`, `i`, `N`, `M`, `K`, without a domain, refused with a finding: say `every positive integer $n$`) |
 | equivalent statements | `Then the following are equivalent: \begin{enumerate}\item $x^2=1$; \item $\lvert x\rvert=1$; \item $(x-1)(x+1)=0$. \end{enumerate}` (each item a formula, or a statement: `\item[(i)] $G$ is abelian;`; each is equivalent to the next). The list may also follow `the following statements are equivalent:` (`conditions`, `assertions`, `properties`); its items are then parts of the claim, not claims of their own. Also in the running text: `The following are equivalent: (i) $x\ge0$; (ii) $\lvert x\rvert=x$.`, with the labels in their order after the colon |
 | the words before such a list | `The following [three] [statements] are [all] equivalent`, with a colon or a period before the list. The list belongs to the sentence: its items are the sides of the equivalence, not claims. `Then:` and `Then we have:` before a list are `Then` and `Then we have` (`tests/Rephrased`) |
 | `if and only if` and an existence | `There is a real number $x$ such that $x^2=a$ if and only if $a\ge0$.` says $(\exists x,\,x^2=a)\Leftrightarrow a\ge0$: the existence is one side of the equivalence. So do `There is no …`, `There is exactly one …` and `There are infinitely many …`. If the words after `if and only if` name `x`, or if `for every` stands in the sentence, the equivalence is a condition on `x` (a condition after `if`, `unless` or `whenever` that names `x` is refused, [What a range or a condition is about](#what-a-range-or-a-condition-is-about)): `There is a real number $M$ such that for every real number $x$, $x>M$ if and only if $x>a$.` On the other side: `$n$ is even if and only if there exists an integer $k$ such that $n=2k$.`, `$R$ is a field if and only if every nonzero element of $R$ is a unit.` (`tests/Rephrased`) |
@@ -12062,6 +12062,9 @@ Openings of sentences, reasons and consequences:
 | `$x^2>1$, so that $x^2-1>0$.` (`so`, `hence`, `and thus`, `which implies that`, `which shows that`, `which gives`, `implying that`, `and this shows that`), `$A$, whereas $B$.` (`while`) | two claims, each behind the front of the sentence (`If $x>1$, then …`). Without the comma, `so that` is not read: it may be a condition (`such that`) |
 | `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason. A reason in words (`because squaring keeps the order`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
 | `For every $x>1$, because $x^2>1$, we have $x^2-1>0$.` | the same, each claim for every `$x>1$` |
+| `$x^2>1$ if $x>1$, because $x>0$.` (`whenever`, `provided that`, `unless`; `since`, `as`, `due to`) | `If $x>1$, then $x^2>1$, because $x>0$.`: the reason is no second condition, but a claim under the condition |
+| `$x^2>1$ if and only if $x>1$, because $x>0$.`, `$x^2>1$ or $x\le1$, because $x>0$.` | `Since $x>0$, we have …`: the reason is a claim of its own. Behind `or`, it needs the comma |
+| `$x^2>1$ if $x>1$, and $y^2>1$ if $y>1$, since $x>0$.` | refused: of which statement is this the reason? Write it in a sentence of its own |
 | `The inequality $x>1$ implies that $x^2>1$.` | `If $x>1$, then $x^2>1$.` |
 | `The conditions $A$ and $B$ are equivalent.`, `$A$ is equivalent to $B$.`, for formulas | `$A$ if and only if $B$.` |
 | `$A$, or equivalently, $B$.` | both are claimed |
@@ -12336,7 +12339,7 @@ These are refused:
 | `Then $x^2>1$ for $x>1$, so $x^3>1$.` (`if`, `whenever`; `hence`, `and hence`, `thus`) | does the consequence have the condition? | `If $x>1$, then $x^2>1$, and hence $x^3>1$.` |
 | `Then $x^2\le4$ for $x=1$ or $x=2$.` | in both cases, or in one of them? | `whenever $x=1$ or $x=2$` |
 | `Then $x^2>0$ for $n>1$ and $y>0$.` | is `$y>0$` one more condition, or a second statement? | `If $n>1$ and $y>0$, then …`, or a comma before `and` |
-| `Suppose that $f(x)>0$ for $x>0$ and $x^2<1$.` (`and $f(x)<1$`), where the range alone introduces `x` | is `$x^2<1$` one more condition, or a second statement? | `for all $x$ with $x>0$ and $x^2<1$`, or the range in front of both statements (`For all $x>0$, …`) |
+| `Suppose that $f(x)>0$ for $x>0$ and $x^2<1$.` (`and $f(x)<1$`), where the range alone introduces `x` | is `$x^2<1$` one more condition, or a second statement? (`and $x_0>0$` about an `x_0` of the text is a second assumption: `x_0`, `x'` and `\tilde x` are other letters than `x`) | `for all $x$ with $x>0$ and $x^2<1$`, or the range in front of both statements (`For all $x>0$, …`) |
 | `Then $f(x)\le1$ for all $x<0$ and all $x>1$.` | two phrases introduce one letter | `whenever $x<0$ or $x>1$` |
 | `Suppose that $f(x)=0$ for $x<0$ and $x>1$.` (also in a definition and after `such that`; `Suppose that $f$ vanishes for $x<0$ and $x>1$.`) | no number satisfies both conditions, and the sentence would say nothing | `whenever $x<0$ or $x>1$` |
 
@@ -12481,7 +12484,7 @@ After `Let $(a_n)$ be a sequence of real numbers.`, `a_n` is the general term. A
 | `Let $(a_n)$ be a sequence with $a_n>0$.`, `Suppose that $a_n\le a_{n+1}$.`, `Then $a_n^2\ge0$.` | the same with `for all $n$` |
 | `Let $(a_n)_{n\ge1}$ be a sequence with $a_n>0$.` | for all `$n\ge1$`: a sequence begins at the index that it is introduced with, and at `0` without one |
 | `If $a_n>1$, then $a_n^2>1$.` | for every index `n`, the condition and the claim |
-| `$(a_n)$ is bounded`, `$a_n\to0$`, in a claim `$a_n=O(1)$` (after `Implied constants are absolute.`) | said of the sequence |
+| `$(a_n)$ is bounded`, `$a_n$ is not bounded`, `$a_n$ is not increasing`, `$a_n\to0$`, in a claim `$a_n=O(1)$` (after `Implied constants are absolute.`) | said of the sequence |
 | `Let $(x_n)$ be a sequence of real numbers that converges to $x$. Then $x_n\le x$ for all $n$.` | the limit may have the letter of the sequence: `$x$` alone is the number |
 
 A condition on the sequence has to be written with its own index letter. In a claim, any one
@@ -12492,6 +12495,7 @@ letter will do. These are refused:
 | `Then $a_m\ge a_n$.` | for which `m` and `n`? | `for all $m\le n$` |
 | `If $a_n>0$, then $a_1>0$.` | is one term positive, or are all of them? | `If $a_n>0$ for all $n$, …`, `for some $n$` |
 | `Then $a_n>0$ or $a_n\le0$.` (`if and only if`, `not`) | does one of the two hold for all `n`, or one of them for each `n`? | `for every $n$ we have …` |
+| `Then $a_n$ is not positive.`, `$a_n$ is positive or negative`, `$a_n$ is neither positive nor negative`, `If $a_n$ is positive, then $b_n$ is positive.` (words about one value, as `zero`, `even`, `prime`, `an integer`) | the same question | `for every $n$, $a_n$ is not positive`, or of the sequence: `$(a_n)$ is not positive` says that not all terms are |
 | `Let $X_1,\dots,X_n$ be random variables with $\mathbb{E}[X_i]=0$.` (every index letter; also for real numbers `$x_1,\dots,x_n$`) | nothing says which `i` is meant | `with $\mathbb{E}[X_i]=0$ for all $i$` |
 
 ### Restatements with `that is`
@@ -12664,6 +12668,8 @@ numbers:
 | `Suppose that $m>1$.`, `Suppose that $m\in\{1,2,3\}$ and $m>1$.`, `Suppose that $m=2a$.` for an integer `a` | `n`, `m`, `k`, `j`, `i` and `N` are integers, also with an index (`n_0`). Every other letter is a real number |
 | `Suppose that $m$ is an element of $[1,9]$.`, `Suppose that $m>1$ and $m\in A$.`, `If $m\notin A$, then …` for a set `A` of real numbers | `m` is a real number |
 | `Suppose that $m$ is the supremum of $A$.` (`the maximum of $f$`, `a zero of $f$`, `the square root of $2$`), `Suppose that $m=\max\{a,b\}$.` for real numbers `a` and `b`, `Suppose that $m=f(0)$.` for a real function `f`, `Suppose that $m$ is irrational.`, `… is not an integer.` | `m` is a real number |
+| `Let $H_n$ denote the $n$-th harmonic number.`, `Let $p_n$ be the $n$-th prime number.`, `Suppose that $q$ is the $n$th prime.` | `n` is an integer with `$n\ge1$`: `the $n$-th … number` and `the $n$-th prime` count from one. For `$n\ge0$`, introduce the letter before (`Let $n\ge0$ be an integer.`); a later `for all $n\ge0$` is refused |
+| `Let $d$ be the square root of $n$.`, `Let $g$ be the $n$-th derivative of $f$.` | `n` is an integer, and one for which the vocabulary gives the words a meaning |
 | `If $0<k<1$, then …`, `Suppose that $0\le k<1$.`, `Suppose that $k\ge0$ and $k<1$.` | refused: no integer lies between the two numbers, or none but the end, so `k` is hardly an integer. Write `Let $k$ be a real number with $0\le k<1$.` |
 
 The first sentence with the letter decides. After `Suppose that $m>1$.`, `m` is an integer, and a
@@ -12688,10 +12694,19 @@ say what `x` ranges over. Where every term of a letter has another letter in it 
 introduces later, `C` in `For all $C>0$, we have $f(x+C)\ge f(x)$ for all $x\ge0$.`, the bound that the
 text gives is its range; without a bound (`For all $C$, we have …`) the sentence is refused.
 
-A word in front of the letter is its domain. `$f(x)>0$ for all positive $x$` and `… for every real
-number $x$` are about every such number, also outside of `[0,1]`, and so is `$f(x)>0$` after `Let
-$x>0$.`, a sentence without a term of `f`. Write `for all $x>0$`, `for all positive $x\in[0,1]$` or
-`Let $x\in(0,1]$.`
+Adjectives of numbers give no domain. `$f(x)>0$ for all positive $x$` and `There is a rational $x$ with
+$f(x)>0$.` are about numbers in `[0,1]`, as `$f(x)>0$ for all $x>0$` is. A noun gives one: `$f(x)>0$
+for every real number $x$` is about every real number, also outside of `[0,1]`.
+
+The terms have to stand in the sentence that introduces the letter. After `Let $x>0$.`, `Let $x<y$.` or
+`Let $x$ be positive.`, a sentence with `$f(x)$` is refused, unless what the text says of `x` puts it in
+`[0,1]` (`Let $0<x<1$.`, `Let $x>0$. Suppose that $x\le1$.`). Write `Let $x\in(0,1]$.` The same
+holds for an index: for a sequence `$(a_n)_{n\ge1}$`, `Let $m<n$. Then $a_m<a_n$.` is refused, and
+`Let $1\le m<n$. Then $a_m<a_n$.` is read.
+
+In a condition, the ends of a range have to mean the same kind of thing. `If $f(x)>f(a)$ for all
+$a<x<b$, then $b<8$.` is refused where nothing introduces `a` and `b`: `a`, an argument of `f`, would be
+any number, and `b` one number. Write `Let $a$ and $b$ be real numbers with $a<b$.` before it.
 
 **Beside a group, a ring or another type of the article**, such a letter may also be one of its
 elements. If the sentence is a statement about numbers and one about elements as well, it is
@@ -12721,17 +12736,20 @@ every integer $a$.` uses `a` for two things.
 
 **A letter that a phrase introduces again.** The range of `$f(x)>1$ for all $x\in A$` binds an `x`
 of its own, also where the result has an `x`. A statement beside it that names `x` could be about
-either one. A comma says that it is about the `x` from before, and without a comma the sentence is
-refused:
+either one. A comma says that it is about the `x` from before. Without a comma, and in a list
+(`$A$, $B$, and $C$`), the sentence is refused. A comma does not say it either where the `x` from
+before is a letter of the running text that the result has not used.
 
 | written, after `Let $x$ be a real number.` | read as |
 | --- | --- |
 | `Then $f(x)>0$, and $f(x)>1$ for all $x\in A$.` (`, but`, `, so`, `, if`, `, if and only if`; also after `Suppose that`) | `Then $f(x)>0$, and $f(z)>1$ for all $z\in A$.` |
 | `Then $f(x)>0$ if $f(x)>1$ for all $x\in A$.` (every other word that joins statements, and `, or`) | refused: is the range about both statements? Put it in front (`Then for all $x\in A$ we have …`), or take another letter |
+| `Then $f(x)>0$, $f(x)>1$, and $f(x)>2$ for all $x\in A$.` | refused: is the range about the whole list? |
 | `Then every $x\in A$ is positive if $f(x)>0$.` | refused: is the condition about the object of `every`? |
 | `Then for every $x\in A$ we have $f(x)>0$ if $f(x)>1$.` | a phrase in front governs the whole sentence: both statements are about each `x` in `A` |
-| `Then there is $x\in A$ such that $f(x)>1$ and $f(x)<4$.` (`with`, `satisfying`, `for which`) | `such that` governs both statements: they are about the new `x` |
-| `Then every $x\in A$ satisfies $f(x)>1$ or $f(x)<0$.` (`and`, `either … or`) | `satisfies` governs both formulas: they are about the `x` of `every` |
+| `Then there is $x\in A$ such that $f(x)>1$ and $f(x)<4$.` (`with`, `satisfying`, `for which`; also a list, `$f(x)>1$, $f(x)<4$, and $x>0$`) | `such that` governs these statements: they are about the new `x` |
+| `Then there is $x\in A$ such that $f(x)>1$, and $f(x)<4$.`, `If there is $x\in A$ such that $f(x)>1$, then $f(x)>0$.` | refused: does the last statement name the new `x` or the one from before? Take another letter |
+| `Then every $x\in A$ satisfies $f(x)>1$ or $f(x)<0$.` (`and`, `either … or`, a list) | `satisfies` governs these formulas: they are about the `x` of `every` |
 
 A phrase in front of the sentence introduces a letter in the same way: `For every real number $x$,
 $f(x)>0$ if $f(x)>1$ for all $x\in A$.` is refused.
@@ -12923,6 +12941,9 @@ $x^2>0$ for all $x>0$.` If the introduction says more than bounds (`Let $x\in A$
 `Let $n\in\{1,2,3\}$.`, `Let $n>3$ be an odd integer.`), the words do not say whether this still holds,
 and the sentence is refused: write `For every real number $x>0$ …`. So it is with a letter of the
 running text. Without `every`, `For $x>2$ we have …` adds a condition.
+So does a condition on the letter in a sentence that begins with `every` and another letter: after
+`Let $a>0$.`, the sentence `For all $x>0$ we have $x+a>0$ if $a\ne1$.` is about all numbers `$a>0$`
+with `$a\ne1$`, and so are the sentences with `whenever $a\ne1$` or `for $a\ne1$` at the end.
 
 A bound after `every` is a condition too where another letter of the sentence is described with the
 letter. After `Let $a>0$. Let $b>a$.`, the sentence `For every $a>1$ we have $b>1$.` means `If $a>1$,
