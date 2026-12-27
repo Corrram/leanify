@@ -24921,6 +24921,46 @@ def rangeAnew (c : SentCtx) (outside named : List Codes) (vs : List Codes) (d : 
   | [v], [.every _ d'] => return some (.many [.every [v] d', .ifCond (condOfDomain v d)])
   | _, _ => fail E.stop (rangeOfWhat (vs.headD []))
 
+/-- Whether a formula has a value of a function at an argument with the letter `v`, or a term with `v` in its index. The functions of the standard notation
+(`\sin x`) are none; `isMap`: the letters and symbols of the article that are functions, `isNumber`: those that are numbers (`a(x+1)` is a product). -/
+def valueAt (isMap isNumber : Codes → Bool) (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => (match m with
+      | .sub _ i => (freeIds 64 [] i).contains v
+      | .app (.id k) args => (isMap k || !(k.head? == some 92 || isNumber k)) && (args.flatMap (freeIds 64 [])).contains v
+      | .app _ args => (args.flatMap (freeIds 64 [])).contains v
+      | _ => false) || (mtChildren m).any (valueAt isMap isNumber v f)
+
+/-- The finding about `for all $x$`, where an earlier sentence says what `x` is. -/
+def rangeOfNothing (v : Codes) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  w!"an earlier sentence says what " ++ q ++ w!" is, and the words that bind " ++ q ++ w!" again do not say whether this holds here too: say here what " ++ q ++
+    w!" is (for every integer " ++ q ++ w!"), or leave the range out if the statement is about the " ++ q ++ w!" from before"
+
+/-- A range without a domain, `for all $x$`, of a number in force of which the text says more than that it is a real number (`Let $p$ be a prime number. … For all $p$ we have
+$p\ge2$.`), is a finding. Where the letter is the argument of a function (`$f(x)=0$ for all $x$`), the function says which values are meant. -/
+def rangeWithoutDomain (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit := do
+  if c.ctx.kind == .text then return
+  let st ← get
+  let parts (bs : List Bind) : List Bind := bs.flatMap fun b => match b with | .many bs => bs | b => [b]
+  let bare : List Codes := (parts (binds ++ cls.flatMap fun cl => cl.binds ++ bindersAround 8 cl.clause ++ rangesBehind 8 cl.clause)).flatMap fun b => match b with
+    | .every vs d => let (d, isAlone) := Math.aloneOf d; if isAlone && Math.isBareDomain d then vs else []
+    | _ => []
+  if bare.isEmpty then return
+  let fixed := st.fixedAt c.ctx.sec
+  let held (v : Codes) : Option BindInfo :=
+    if st.opened.any fun o => o.name == v && o.how == .byLet && o.sent != c.idx && (o.env == st.curEnv || st.curProved == some o.env) then st.envBinders.find? (·.name == v)
+    else if st.envBinders.any (·.name == v) then none else fixed.find? (·.name == v)
+  let ofType (p : Ty → Bool) (k : Codes) : Bool := (st.envBinders ++ fixed).any fun (b : BindInfo) => b.name == k && p b.ty
+  let isMap (k : Codes) : Bool := ofType (fun t => match t with | .fn _ _ => true | _ => false) k ||
+    st.globs.zipIdx.any fun ((g, i) : Glob × Nat) => g.key == k && (match g.ty with | .fn _ _ => true | _ => false) && Elab.visibleIn st i
+  let maths := cls.flatMap fun cl => cl.defs ++ cl.forDefs ++ clauseMaths cl.clause
+  for v in bare do
+    if st.letters.contains v || Math.isIndexLetter v then continue
+    let some b := held v | continue
+    let says : Bool := b.ty == .real && (match b.pred with | none | some (.lam _ _ .tt) => false | some _ => true)
+    if says && !maths.any (valueAt isMap (ofType (· == .real)) v 64) then fail E.stop (rangeOfNothing v)
+
 /-- The binders and the claims of a sentence, with the ranges that end an older bound (`rangeAnew`). -/
 def rangesOfKind (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (List Bind × List CClause) := do
   let st ← get
@@ -25197,6 +25237,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
 
 /-- The claims of a sentence (`claimSentenceHere`), without the bounds and the assumptions that its ranges end (`rangesOfKind`, `rangesAnew`). -/
 def claimSentence (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause) : M (List Nat) := do
+  rangeWithoutDomain c binds cls
   let (binds, cls) ← rangesOfKind c binds cls
   match ← rangesAnew c binds cls with
   | none => claimSentenceHere c topic binds cls
