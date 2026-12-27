@@ -15182,16 +15182,33 @@ def lettersInArguments (sc : Scope) (φ : MT) : M (List (Codes × Bool)) := do
     | (g, x) :: more => out := out ++ [(v, ((g, x) :: more).any fun (g, x) => more.any fun (h, y) => g == h && !Math.sameTerm 64 x y)]
   pure out
 
+/-- The finding about a display with a bound at its end as a condition, `x\in A,\qquad x>2`: two conditions on one number `x`, or one for every `x>2`? It is one for every
+`x` where `x` is the argument of a function or an index, `f(x)>2,\qquad x>0`. -/
+def boundOfCondition (sc : Scope) (φ : MT) : M Unit := do
+  let st ← get
+  let isMap (k : Codes) : Bool := match Elab.lookupLocal sc k with
+    | some (_, t) => isMapTy t
+    | none => st.globs.zipIdx.any fun (g, i) => g.key == k && isMapTy g.ty && Elab.visibleIn st i
+  for m in (match φ with | .conj ms => ms | m => [m]) do
+    match m with
+    | .app (.id op) [_, .quant _ vs _ body] =>
+      if op == w!"@either" then
+        for v in vs do
+          if (Elab.lookupLocal sc v).isNone && (← Elab.lookupGlob v).isNone && (argumentsWith isMap v 64 body).isEmpty then fail E.final (openArgumentText v)
+    | _ => pure ()
+
 /-- The finding about a condition with a letter in an argument that does not say for which values it is meant. -/
 def openArgument (sc : Scope) (conds : List (List Codes × List MT × List Clause)) : M Unit := do
   for (vs, φs, ks) in conds do
     for φ in φs do
+      boundOfCondition (vs.map (·, Ty.real) ++ sc) φ
       for (v, twice) in ← lettersInArguments sc φ do
         if !vs.contains v && (twice || !((ks.flatMap (statedIn 16)).flatMap (freeIds 64 [])).contains v) then fail E.final (openArgumentText v)
 
 /-- A condition `φ` that an assumption or a `let` makes: a letter in an argument that nothing introduces is one number if a claim takes it up
 (`Suppose that $f(x)=0$. Then $x=0$.`, `St.openArguments`). -/
 def noteArguments (sc : Scope) (φ : MT) : M Unit := do
+  boundOfCondition sc φ
   for (v, twice) in ← lettersInArguments sc φ do
     if twice then fail E.final (openArgumentText v)
     modify fun st => { st with openArguments := (st.curEnv, v, (freeIds 64 [] φ).filter (· != v)) :: st.openArguments }
@@ -24799,6 +24816,16 @@ def rangesAnew (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (Optio
       fail E.stop (w!"the range is about " ++ q ++ w!", which an earlier sentence describes with another letter: use another letter in this sentence")
   pure (some (old, names))
 
+/-- `If \[ e>2, \] then $A$.` as `If $e>2$, then $A$.`: a formula as the condition of the only claim stands in front of the claim, where it introduces `e` or `i`; the
+clause alone would read them as the numbers. -/
+def letterCondition (outer : Scope) (binds : List Bind) (cls : List CClause) : M (List Bind × List CClause) := do
+  let [cl] := cls | return (binds, cls)
+  let .ifClause (.fact φ) k := cl.clause | return (binds, cls)
+  if !cl.binds.isEmpty then return (binds, cls)
+  let new ← newLetters (binds.flatMap scopeOfBind ++ outer) φ
+  if !new.any (fun (v : Codes) => v == [101] || v == [105]) then return (binds, cls)
+  return (binds ++ [.ifCond φ], [{ cl with clause := k }])
+
 /-- The claims of a sentence. The numbers that the hypotheses of a claim use and nothing introduces (`If $f(x)>0$ whenever $x>M$, then …`) are bound
 before the claim, in a result (`settleLetters`, `claimOfNumbers`). A claim that is not read because of a letter that nothing introduces is one about
 every value of it, if it is an equivalence or an implication whose sides name the letter, or if a range introduces it (`for all $x<y$`). -/
@@ -24807,6 +24834,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   let (binds, cls) ← withoutIdle c binds cls
   let st0 ← get
   let outer := scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)
+  let (binds, cls) ← letterCondition outer binds cls
   -- (`For all $x<y<z$, …`)
   let binds ← binds.mapM (chainBind outer)
   let cls ← cls.mapM fun (cl : CClause) => do pure { cl with binds := ← cl.binds.mapM (chainBind (binds.flatMap scopeOfBind ++ outer)) }

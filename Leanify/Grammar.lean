@@ -11927,7 +11927,9 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       | _ => none
     -- (`SUBJ is less than $a$ or $b$`: `less than` is said of `b` too. `SUBJ is even or $b>1$`: two statements)
     let items ← (xs ++ [y]).foldlM (fun (acc : List (List Chunk)) (it : List Chunk) => match it, acc.getLast? with
-      | [.m b], some prev =>
+      | .m b :: more, some prev =>
+        -- (`If SUBJ is less than $a$ or $b$, then …`: the last item goes up to the final point)
+        if !(match more with | [] | .p 44 :: _ => true | _ => false) then some (acc ++ [it]) else
         if (match Math.parseFormula b with | some (.chain ..) => true | _ => false) then none else
         match prev.reverse with
         | .m _ :: w :: ws => some (acc ++ [(w :: ws).reverse ++ it])

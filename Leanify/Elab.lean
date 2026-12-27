@@ -11266,7 +11266,9 @@ where
         | .tuple [_, _] => true
         -- (`Let $I$ be an open interval …`: what the text says of the letter, unless the sentence binds it again)
         | .id s => (sc.filter (·.1 == s)).length ≤ 1 && (st.envBinders.reverse.find? (·.name == s)).any fun b => match b.pred with
-          | some (.lam _ _ p) => (Tm.conjuncts p).contains (.app (.prim (.setProp .isOpen)) (.loc 0))
+          | some (.lam _ _ p) =>
+            let opens : List Tm := .prim (.setProp .isOpen) :: ((st.vocab.mods.filter fun (m : Modifier) => phraseWords m.phrase == [w!"open"] && m.ty == b.ty).map (·.pred))
+            (Tm.conjuncts p).any fun c => match c with | .app h (.loc 0) => opens.contains h | _ => false
           | _ => false
         | _ => false
       let doms := st.sigDoms.filter fun (e, h, d, _) => (e == st.curEnv || st.curProved == some e) && (openNames 64 [] b).contains h && (lookupLocal sc h).isSome && !isOpen d
