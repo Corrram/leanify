@@ -31094,6 +31094,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`Let $\pi<x$.`: `Let $x>\pi$.`)
   let asWritten := if made then asWritten else
     Natural.constantsBehind (fun n => Compile.constName n || (n != w!"e" && n != w!"i" && st0.vocab.symbols.any (·.sym == n))) avoidVars asWritten
+  -- (`The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=e$.`: a definition for these numbers alone)
+  let frontEnv : Nat := if s.ctx.kind == .text then Elab.textEnv s.ctx.sec else s.ctx.env
+  let asWritten := if made then asWritten else
+    Natural.definedInFront avoidVars (match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false)
+      ((st0.fronts.filter (·.1 == frontEnv)).map (·.2)) asWritten
   -- (`Let $x$ be an integer. Then \[x^2\ge x\quad\text{for }x\ge0.\]`)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => Flex.isWide t || t.tok == .cmd w!"text" || t.tok == .msym 38) then (asWritten, st0) else
     match ((Compile.displayRanges s.ctx.sec asWritten).run.run st0).1 with
@@ -31680,7 +31685,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         -- about its letters
         if !ds.isEmpty then
           match Flex.forPrefix part.toks with
-          | some pre => modify fun st => { st with forPrefixes := (pre, ds) :: st.forPrefixes }
+          | some pre => modify fun st => { st with forPrefixes := (pre, ds) :: st.forPrefixes, fronts := (frontEnv, pre) :: st.fronts }
           | none => pure ()
         match sent with
         | .claims _ _ _ | .claimsContra _ _ _ =>
@@ -31769,7 +31774,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       if let some pre := front then
         if parts.length ≥ 2 && (parts.drop 1).all fun p => Natural.definesSomething p.1.toks then
           modify fun st1 => { st1 with envBinders := st.envBinders, envHyps := st.envHyps, fixed := st.fixed,
-                                       forPrefixes := if ds.isEmpty then st1.forPrefixes else (pre, ds) :: st1.forPrefixes }
+                                       forPrefixes := if ds.isEmpty then st1.forPrefixes else (pre, ds) :: st1.forPrefixes,
+                                       fronts := if ds.isEmpty then st1.fronts else (frontEnv, pre) :: st1.fronts }
       pure (ds, cs)
     -- (the natural wordings after all others. For a sentence without another reading, what stops
     -- the first of them says more than that it is not read)

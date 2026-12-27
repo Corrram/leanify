@@ -6942,6 +6942,41 @@ structure DefItem where
   labels : List Codes
   deriving Repr, Inhabited
 
+/-- Whether the words `cs` of a name say something of the letters `own` of its definition: `the weight of $x$ with $x>1$`, `the weight of an integer $n$`. Such words
+belong in front of the definition, where they are its domain (`Natural.objectInFront`); here they would be lost. A letter that the name introduces itself may have
+a condition, `the number of integers $n$ with $n>x$`. -/
+def nameRestricts (own : List Codes) (cs : List Chunk) : Bool :=
+  let ids (ts : List MTok) : List Codes := ts.filterMap fun t => match t with
+    | .id v => some v
+    | .cmd n => if own.contains (92 :: n) then some (92 :: n) else none
+    | _ => none
+  let links : List Codes := [w!"of", w!"at", w!"for", w!"in", w!"on", w!"between", w!"from", w!"to", w!"by", w!"over", w!"under", w!"with", w!"and"]
+  let kinds : List Codes := [w!"integer", w!"integers", w!"prime", w!"primes", w!"natural", w!"rational", w!"irrational", w!"positive", w!"negative",
+    w!"nonnegative", w!"nonpositive", w!"nonzero", w!"even", w!"odd", w!"composite"]
+  -- (behind the letter: `with $x>1$`, `greater than $1$`, `in $[0,1]$`)
+  let says (w : Codes) (r : List Chunk) : Bool :=
+    [w!"such", w!"satisfying", w!"that", w!"which", w!"whose", w!"where", w!"having", w!"greater", w!"less", w!"larger", w!"smaller", w!"strictly", w!"not",
+      w!"other", w!"different", w!"between", w!"without"].contains w || (match r with
+        | .w v :: _ => (w == w!"with" && v != w!"respect") || (w == w!"at" && [w!"least", w!"most"].contains v) || (w == w!"for" && v == w!"which")
+        | .m ts :: _ => w == w!"with" || (w == w!"in" && ts.length > 1)
+        | _ => false)
+  -- `seen`: the letters that the name introduces; `ws`: the words in front, back to the last link; `behind`: a letter of `own` stands in front
+  let rec go : List Codes → List Codes → Bool → List Chunk → Bool
+    | _, _, _, [] => false
+    | seen, ws, behind, .w w :: r => (behind && says w r) || go seen (if links.contains w then [] else w :: ws) false r
+    | seen, ws, _, .m ts :: r =>
+      let ls := ids ts
+      let opened := ws.getLast?.any [w!"a", w!"an", w!"any", w!"each", w!"every", w!"two", w!"three"].contains
+      if relational ts then
+        ((ids (ts.takeWhile fun t => (Math.relOf t).isNone)).any own.contains && !ls.any seen.contains && (ls.all own.contains || ws.isEmpty || opened)) || go seen [] false r
+      else
+        let core := match ts with | .sym 40 :: r => r.dropLast | _ => ts
+        let mine := ls.any own.contains
+        let bare := core.all fun t => match t with | .id _ | .sym 44 => true | .cmd n => own.contains (92 :: n) | _ => false
+        (mine && bare && (opened || ws.any kinds.contains)) || go (if mine then seen else ls ++ seen) [] (mine && bare) r
+    | seen, _, _, _ :: r => go seen [] false r
+  go [] [] false cs
+
 def defItem (cs : List Chunk) : Option (DefItem × List Chunk) := do
   let r := (kw [w!"the"] cs).getD cs
   -- name words, possibly with `of $x$`, until `is`
@@ -6956,11 +6991,12 @@ def defItem (cs : List Chunk) : Option (DefItem × List Chunk) := do
   let (name, r1) ← nameWords 16 r []
   -- (`we have that …`, `one has …`, `it holds that …`: a claim, no name)
   if (match name.head? with | some w => [w!"we", w!"one", w!"it"].contains (lower w) | none => true) then none
-  match display r1 with
-  | some (m, ls, r2) => some (⟨name, m, ls⟩, r2)
-  | none => do
-    let (m, r2) ← formula r1
-    some (⟨name, m, []⟩, r2)
+  let (it, r2) ← match display r1 with
+    | some (m, ls, r2) => some ((⟨name, m, ls⟩ : DefItem), r2)
+    | none => (formula r1).map fun (m, r2) => (⟨name, m, []⟩, r2)
+  let own : List Codes := (match it.defn with | .conj ms => ms | m => [m]).flatMap fun (m : MT) => match m with | .chain l _ => MT.names 64 l | _ => []
+  if nameRestricts own (r.take (r.length - r1.length - 1)) then none
+  some (it, r2)
 
 /-- The words with which a relative clause speaks of the name of an object, of its use or of its history: `, which will be used below`, `, which emphasizes the
 leading ranks`. Any other relative clause says something of the object, and is no remark (`, which is negative`). `true`: the words name something
