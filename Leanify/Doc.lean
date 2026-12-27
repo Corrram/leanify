@@ -14711,14 +14711,18 @@ def ofWholeSequence (sc : Scope) (s : MT) (ws : List Codes) : Bool := match s wi
     (match Elab.lookupLocal sc a with | some (_, .fn .real .real) => true | _ => false)
   | _ => false
 
+/-- The sequences of which the clauses say something as a whole, `(a_n)` of `$(a_n)$ is bounded`: the letter `n` belongs to the name there, also behind
+a range that has the same letter (`If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.`). -/
+def wholeSequencesIn (sc : Scope) (cs : List Clause) : List MT :=
+  ((cs.flatMap (saidWith 16)).filter fun (s, ws) => ofWholeSequence sc s ws).map (·.1)
+
 /-- A phrase binds its letter for itself alone. Where another part of the clauses `cs`, or one of the formulas `others`, names the letter, and nothing
 else introduces it (`$2x>0$ if every $x\in A$ is positive`, `If there is an integer $a>m$, then $a$ is positive.`), it is not defined there. In a result
 (`isResult`), no other wording of the sentence binds the letter of an object that there is as a new number. -/
 def lettersInside (sc : Scope) (others : List MT) (cs : List Clause) (isResult : Bool := false) : M Unit := do
   let bound := (cs.flatMap (boundInside 16)).eraseDups
   if bound.isEmpty then return
-  -- (`If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.`)
-  let sequences : List MT := ((cs.flatMap (saidWith 16)).filter fun (s, ws) => ofWholeSequence sc s ws).map (·.1)
+  let sequences := wholeSequencesIn sc cs
   for m in others ++ cs.flatMap (statedIn 16) do
     if sequences.any (Math.sameTerm 8 m) then continue
     if (freeIds 64 [] m).any bound.contains then
@@ -14751,10 +14755,12 @@ def conditionsOver : Nat → List Codes → Clause → List (List Codes × Claus
 part of the sentence names such a letter (`…, then $x=0$.`), the text does not say which number it is. `single` are the letters of ranges that are one
 number each (`settleLetters`). -/
 def rangesInside (sc : Scope) (single : List Codes) (c : Clause) : M Unit := do
+  let sequences := wholeSequencesIn sc [c]
   for (vs, h, k) in conditionsOver 16 [] c do
     let own := ((statedIn 16 h).flatMap (quantified 64)).filter fun v => !single.contains v && !vs.contains v
     if own.isEmpty then continue
     for m in statedIn 16 h ++ statedIn 16 k do
+      if sequences.any (Math.sameTerm 8 m) then continue
       if (freeIds 64 [] m).any own.contains then
         if let some v := (← newLetters sc m).find? own.contains then fail E.final (openArgumentText v)
 
