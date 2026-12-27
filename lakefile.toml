@@ -863,6 +863,12 @@ srcDir = "tests"
 globs = ["Steps.+"]
 
 [[lean_lib]]
+# Words that the reading of a sentence passes over, compiled by the kernel.
+name = "PassedOver"
+srcDir = "tests"
+globs = ["PassedOver.+"]
+
+[[lean_lib]]
 # The trace and the determinant of a linear map, the norm and the trace of an element of an
 # algebra: defined only where the module is free and finitely generated.
 name = "TraceDomain"

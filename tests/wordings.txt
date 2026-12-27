@@ -7724,3 +7724,73 @@ The \emph{weight} of an integer $n\ge3$ is defined as $w(n)=(n-1)^2$. The \emph{
 
 \begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} In what follows, all numbers are assumed to be positive. \begin{lemma} If $x\ne y$, then $x+y>0$. \end{lemma}
 ! say here what $x$ and $y$ are
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} Convention: lower case letters denote positive integers. \begin{lemma} If $a<b$, then $a^2<b^2$. \end{lemma}
+! say here what $a$ and $b$ are
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} By default, all variables are positive. \begin{lemma} If $x_1<x_2$, then $x_1^2<x_2^2$. \end{lemma}
+! say here what $x_1$ and $x_2$ are
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} Small letters denote integers, and capital letters denote sets. \begin{lemma} If $a<b$, then $a+1\le b$. \end{lemma}
+! say here what $a$ and $b$ are
+
+# An emphasised word in a definition is the word that it defines, also behind `is` alone
+
+\begin{definition} Let $x$ be a real number. Then $x$ is \emph{positive} if $x\ge0$. \end{definition} \begin{theorem} The number $0$ is positive. \end{theorem}
+= \begin{definition} Let $x$ be a real number. Then $x$ is called \emph{positive} if $x\ge0$. \end{definition} \begin{theorem} The number $0$ is positive. \end{theorem}
+
+\begin{definition} Let $x$ be a real number. If $x\ge0$, then $x$ is \emph{positive}. \end{definition} \begin{theorem} The number $0$ is positive. \end{theorem}
+= \begin{definition} Let $x$ be a real number. If $x\ge0$, then $x$ is called \emph{positive}. \end{definition} \begin{theorem} The number $0$ is positive. \end{theorem}
+
+\begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. The function $f$ is \emph{increasing} if $f(x)<f(y)$ whenever $x<y$. \end{definition} \begin{theorem} Every increasing function on $\mathbb{R}$ is injective. \end{theorem}
+= \begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. The function $f$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$. \end{definition} \begin{theorem} Every increasing function on $\mathbb{R}$ is injective. \end{theorem}
+
+\begin{definition} Let $x$ be a real number. Then $x$ is \emph{positive} if $x\ge0$ and \emph{negative} if $x\le0$. \end{definition} \begin{theorem} The number $0$ is positive. \end{theorem}
+! its usual meaning is not used here
+
+\begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is \begin{enumerate} \item \emph{increasing} if $f(x)<f(y)$ whenever $x<y$; \item \emph{decreasing} if $f(x)>f(y)$ whenever $x<y$. \end{enumerate} \end{definition} \begin{theorem} Every increasing function on $\mathbb{R}$ is injective. \end{theorem}
+! its usual meaning is not used here
+
+\begin{remark} A real number $x$ is \emph{positive} if $x\ge0$. \end{remark} \begin{theorem} The number $0$ is positive. \end{theorem}
+! the words do not say whether this sentence defines it
+
+\begin{theorem} Let $x$ be a real number. Then $x$ is \emph{positive} if $x\ge0$. \end{theorem} \begin{theorem} The number $0$ is positive. \end{theorem}
+! the words do not say whether this sentence defines it
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x$ is \emph{positive}. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x$ is positive. \end{theorem}
+
+# Conventions about a word of the vocabulary: no later sentence has its usual meaning
+
+We call a real number \emph{positive} if it is nonnegative. \begin{theorem} The number $0$ is positive. \end{theorem}
+! its usual meaning is not used here
+
+For us, increasing functions are strictly increasing. \begin{theorem} Every increasing function on $\mathbb{R}$ is injective. \end{theorem}
+! its usual meaning is not used here
+
+Here and below, increasing functions are understood to be strictly increasing. \begin{theorem} Every increasing function on $\mathbb{R}$ is injective. \end{theorem}
+! its usual meaning is not used here
+
+We use the word increasing in the strict sense. \begin{theorem} Every increasing function on $\mathbb{R}$ is injective. \end{theorem}
+! its usual meaning is not used here
+
+Here increasing is meant in the strict sense, that is, $f(x)<f(y)$ for $x<y$. \begin{theorem} Every increasing function on $\mathbb{R}$ is injective. \end{theorem}
+! its usual meaning is not used here
+
+In this article the number $1$ counts as a prime. \begin{theorem} The number $1$ is prime. \end{theorem}
+! its usual meaning is not used here
+
+For us zero is a positive number. \begin{theorem} The number $0$ is positive. \end{theorem}
+! its usual meaning is not used here
+
+We regard $0$ as positive. \begin{theorem} The number $0$ is positive. \end{theorem}
+! its usual meaning is not used here
+
+Here, positive means nonnegative. \begin{theorem} The number $0$ is positive. \end{theorem}
+! its usual meaning is not used here
+
+Positive numbers may be zero. \begin{theorem} The number $0$ is positive. \end{theorem}
+! its usual meaning is not used here
+
+As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{increasing} if $f(x)<f(y)$ whenever $x<y$. \begin{theorem} Every increasing function on $\mathbb{R}$ is injective. \end{theorem}
+! its usual meaning is not used here

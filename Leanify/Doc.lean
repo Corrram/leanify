@@ -34978,9 +34978,9 @@ def letterKinds (is : Natural.Items) : List (Codes × Option Nat) :=
 def emphasisMarks : List Codes :=
   [w!"em", w!"it", w!"bf", w!"sl", w!"itshape", w!"slshape", w!"bfseries", w!"term", w!"textsl", w!"textsf", w!"defn", w!"df", w!"defi", w!"dfn"]
 
-/-- The words that a sentence emphasizes, run by run. The lexer drops `\emph{`, `\textit{` and `\textbf{` with their braces, and the places of the tokens show it: a gap
-before the words, and the brace behind them (`is \emph{even} if`). Other commands stand before their words (`emphasisMarks`). -/
-def emphasizedRuns (ts : List PTok) : List (List Codes) :=
+/-- The runs of words that a sentence emphasizes, each with its place among the tokens. The lexer drops `\emph{`, `\textit{` and `\textbf{` with their braces, and the places of the
+tokens show it: a gap before the words, and the brace behind them (`is \emph{even} if`). Other commands stand before their words (`emphasisMarks`). -/
+def emphasizedAt (ts : List PTok) : List (Nat × List Codes) :=
   let len (t : PTok) : Nat := match t.tok with
     | .word w => w.length
     | .cmd n => n.length + 1
@@ -35002,7 +35002,27 @@ def emphasizedRuns (ts : List PTok) : List (List Codes) :=
         | .word w => if t.math then none else some (Grammar.lower w)
         | .punct 45 => some [45]
         | _ => none
-      if run.isEmpty then none else some run
+      if run.isEmpty then none else some (k, run)
+
+/-- The words that a sentence emphasizes, run by run (`emphasizedAt`). -/
+def emphasizedRuns (ts : List PTok) : List (List Codes) := (emphasizedAt ts).map (·.2)
+
+/-- The emphasised words behind `is` or `are`, which a sentence can define without a verb that names them (`Then $x$ is \emph{positive} if $x\ge0$.`): the place behind the verb, the
+words, and whether their condition stands behind them. -/
+def emphasizedPredicate (ts : List PTok) : Option (Nat × List Codes × Bool) :=
+  let word (t : PTok) : Codes := match t.tok with | .word w => if t.math then [] else Grammar.lower w | _ => []
+  let at? (k : Nat) (ws : List Codes) : Bool := (ts[k]?).any fun t => ws.contains (word t)
+  if !ts.any (fun t => [w!"is", w!"are"].contains (word t)) || ts.any (fun t => [w!"called", w!"call", w!"calls", w!"say", w!"says", w!"said", w!"termed", w!"named", w!"known",
+      w!"mean", w!"means", w!"referred"].contains (word t)) then none else
+  -- (stress, `is \emph{not} positive`, is no name)
+  let stress : List Codes := [w!"not", w!"never", w!"always", w!"only", w!"also", w!"both", w!"all", w!"every", w!"no", w!"some", w!"any", w!"the", w!"a", w!"an", w!"one", w!"at", w!"in",
+    w!"if", w!"then", w!"equal", w!"exactly", w!"precisely", w!"uniquely", w!"necessarily", w!"itself", w!"again", w!"still", w!"already", w!"even"]
+  (emphasizedAt ts).findSome? fun (k, name) =>
+    if name.length > 5 || (name != [w!"even"] && name.any stress.contains) then none else
+    let back := (List.range 3).foldl (fun (j : Nat) _ => if j > 0 && at? (j - 1) [w!"a", w!"an", w!"the", w!"also", w!"then", w!"thus"] then j - 1 else j) k
+    if back == 0 || !at? (back - 1) [w!"is", w!"are"] then none else
+    let behind := ts.drop (k + name.length)
+    some (back, name, behind.any fun t => [w!"if", w!"iff", w!"when", w!"whenever", w!"provided"].contains (word t))
 
 /-- Whether a name is, or is a part of, what a sentence emphasizes (`emphasizedRuns`), or the other way round. -/
 def isEmphasized (runs : List (List Codes)) (name : List Codes) : Bool :=
@@ -35022,10 +35042,12 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
   let at? (k : Nat) (ws : List Codes) : Bool := (is[k]?).any (·.isIn ws)
   let copulas : List Codes := [w!"is", w!"are", w!"be"]
   let naming : Bool := keys.any [w!"called", w!"call", w!"calls", w!"say", w!"says", w!"termed", w!"named", w!"said"].contains || at? 0 [w!"by"]
-  if (is.take 6).any (·.isIn [w!"recall", w!"recalls", w!"remember", w!"usual", w!"known", w!"clearly", w!"obviously"]) || !(inDef || naming) then [] else
   let ifs : List (List Codes) := [ph!"if and only if", ph!"if", ph!"iff", ph!"when", ph!"whenever", ph!"provided", ph!"in case", ph!"precisely when", ph!"precisely if",
     ph!"exactly when", ph!"exactly if", ph!"as soon as", ph!"otherwise"]
   let links : List Nat := (List.range n).filter fun k => (Natural.after ifs (is.drop k)).isSome && !(k ≥ 2 && at? (k - 1) [w!"only"])
+  -- (`As usual, a function is increasing if $f(x)<f(y)$ whenever $x<y$.` says what the word means, and this may be another meaning than the one of the vocabulary)
+  if (is.take 6).any (·.isIn [w!"recall", w!"recalls", w!"remember", w!"known", w!"clearly", w!"obviously"]) || (links.isEmpty && (is.take 6).any (·.isIn [w!"usual"])) ||
+      !(inDef || naming) then [] else
   let first := links.head?.getD n
   let isWord (i : Natural.Item) : Bool := match i with | .wd .. => true | _ => false
   let ownKinds := letterKinds is
@@ -35058,6 +35080,10 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
     let r := is.drop k
     let name := Marks.nameWords (if r.head?.any (·.isIn [w!"a", w!"an", w!"the"]) then r.drop 1 else r)
     let front := name.dropLast
+    -- (`We call $f$ a function of bounded variation.` says nothing of the word `function`)
+    let rest := (if r.head?.any (·.isIn [w!"a", w!"an", w!"the"]) then r.drop 1 else r).drop name.length
+    if !subject.isEmpty && (name.getLast?.bind kindOfWord).isSome && !(rest[1]?).any (·.isM) && rest.head?.any (·.isIn [w!"of", w!"with", w!"that", w!"which", w!"such", w!"whose",
+        w!"satisfying", w!"having", w!"on", w!"in", w!"from", w!"to", w!"between"]) then [] else
     match name.getLast?.bind kindOfWord with
     | some kind => if front.isEmpty then (if hasMeaning st.vocab name then [(name, [kind])] else []) else
         if [[w!"natural"], [w!"real"], [w!"complex"]].contains front || !hasMeaning st.vocab front then [] else [(name, [kind]), (front, [kind])]
@@ -35096,15 +35122,20 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
   let b := ends.flatMap fun c =>
     let c' := (List.range 3).foldl (fun e _ => if e > 0 && at? (e - 1) [[44], [41]] then e - 1 else e) c
     [1, 2, 3].flatMap fun m =>
-      if m ≥ c' then [] else
+      if m > c' then [] else
       let s := c' - m
+      -- (an item: `Then $f$ is` and in the list `increasing if …`)
+      if s == 0 then (if inDef && c == first && (is.take m).all isWord && hasMeaning st.vocab (keys.take m) then (ofNames 0 []).map fun x => (x.1, []) else []) else
       let joined := at? (s - 1) [w!"and", w!"or", [44], [46], w!"resp", w!"respectively"]
-      let fits : Bool := if c == first || c == n then joined || at? (s - 1) (copulas ++ [w!"called", [0], w!"a", w!"an"]) else joined
+      let fits : Bool := if c == first || c == n then joined || at? (s - 1) (copulas ++ [w!"called", [0], w!"a", w!"an"]) else joined || at? (s - 1) copulas
       if fits && ((is.drop s).take m).all isWord && hasMeaning st.vocab ((keys.drop s).take m) then ofNames s (is.take (min first s)) else []
   -- (`we call $a$ coprime to $b$ if`, `we call $x$ an upper bound of $A$ if`: the name behind the object)
   let behind := calls.flatMap fun k =>
     let stop := (links.find? (· > k)).getD n
-    (List.range n).flatMap fun j => if j > k && j + 1 < stop && (is[j]?).any (·.isM) && (is[j + 1]?).any isWord then ofNames (j + 1) ((is.take (j + 1)).drop (k + 1)) else []
+    -- (`We call a real number positive if …`)
+    let isNoun (j : Nat) : Bool := (is[j]?).any (fun i => (kindOfWord i.key).isSome) && !((is.take j).drop (k + 1)).any (·.isM)
+    (List.range n).flatMap fun j => if j > k && j + 1 < stop && ((is[j]?).any (·.isM) || isNoun j) && (is[j + 1]?).any isWord then
+      ofNames (j + 1) ((is.take (j + 1)).drop (k + 1)) else []
   -- (`By an increasing function we mean …`)
   let meant : List (List Codes × List Nat) := if !at? 0 [w!"by"] || !at? 1 [w!"a", w!"an"] then [] else
     match Natural.cut [ph!"we mean", ph!"we shall mean", ph!"we will mean", ph!"we understand", ph!"we shall understand", ph!"we will understand", ph!"one means", ph!"is meant"] is with
@@ -35150,10 +35181,161 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
     | _ => []
   (found ++ others).foldl (fun acc x => if x.1.isEmpty || acc.any fun (y : List Codes × List Nat) => y.1 == x.1 then acc else acc ++ [x]) []
 
+/-- The words with a usual meaning to which a sentence of the running text gives another one without a definition, with the kinds of the objects (`OwnWord.kinds`): `For us, increasing
+functions are strictly increasing.`, `We use the word increasing in the strict sense.`, `In this article the number $1$ counts as a prime.`, `Positive numbers may be zero.` Not where it
+says that the meaning is the usual one, nor where it says of `$0$`, `$1$` or the empty set what everyone does (`We regard $0$ as even.`). -/
+def conventionWords (V : Vocab) (ts : List PTok) : List (List Codes × List Nat) :=
+  let isMark (i : Natural.Item) : Bool := match i with
+    | .ot t => (match t.tok with | .punct c => [39, 96, 34].contains c | .cmd c => emphasisMarks.contains c | _ => false)
+    | _ => false
+  let plain (w : Codes) : Codes := (((w.dropWhile fun c => [39, 96, 34].contains c).reverse).dropWhile fun c => [39, 96, 34].contains c).reverse
+  let all : Natural.Items := ((Natural.items (Flex.sentenceBody ts)).filter fun i => !isMark i).map fun i => match i with | .wd w t => .wd (plain w) t | i => i
+  let known : List Codes := [w!"usual", w!"standard", w!"classical", w!"ordinary", w!"recall", w!"recalls", w!"remember", w!"known", w!"clearly", w!"obviously", w!"so-called"]
+  if all.length < 3 || all.length > 40 || all.any (·.isIn known) then [] else
+  let (is, placed) := Marks.withoutPlaces (all.length + 1) all
+  -- the words that make the sentence a convention, in front of it or at its end (`Zero is positive for us.`), and those that only lead to it
+  let strong : List (List Codes) := [ph!"for us", ph!"here and below", ph!"here and in the sequel", ph!"here and in what follows", ph!"here and throughout", ph!"by convention",
+    ph!"as a convention", ph!"convention :", ph!"conventions :", ph!"we use the convention that", ph!"we adopt the convention that", ph!"we follow the convention that",
+    ph!"we make the convention that", ph!"we have the convention that", ph!"our convention is that", ph!"the convention is that", ph!"we agree that", ph!"we always assume that",
+    ph!"we shall assume that", ph!"we will assume that", ph!"we assume that", ph!"it is understood that", ph!"it is assumed that", ph!"in our terminology", ph!"in our convention",
+    ph!"in our sense", ph!"in our language"]
+  let weak : List (List Codes) := [ph!"note that", ph!"notice that", ph!"observe that", ph!"moreover", ph!"also", ph!"and", ph!"furthermore", ph!"further", ph!"finally", ph!"so",
+    ph!"thus", ph!"in particular", [[44]]]
+  let rec lead : Nat → Natural.Items → Nat → Natural.Items × Nat
+    | 0, is, n => (is, n)
+    | f + 1, is, n => match Natural.after strong is with
+      | some r => lead f r (max n 2)
+      | none => match Natural.after [ph!"here"] is with
+        | some r => lead f r (max n 1)
+        | none => match Natural.after weak is with
+          | some r => lead f r n
+          | none => (is, n)
+  -- (`2`: a convention by these words; `1`: `here`)
+  let (is, n) := lead 6 is (if placed then 2 else 0)
+  let ending : List (List Codes) := [ph!"for us", ph!"by convention", ph!"in our terminology", ph!"in our convention", ph!"in our sense", ph!"here", ph!"below"]
+  let (is, n) : Natural.Items × Nat := match ending.find? fun p => is.length > p.length + 2 && (is.drop (is.length - p.length)).map (·.key) == p with
+    | some p => (Natural.dropCommaEnd (is.take (is.length - p.length)), if p == ph!"here" || p == ph!"below" then max n 1 else 2)
+    | none => (is, n)
+  let len := is.length
+  let at? (k : Nat) (ws : List Codes) : Bool := (is[k]?).any (·.isIn ws)
+  let isPlain (w : Codes) : Bool := (kindOfWord w).any (fun k => k != 0 || [w!"number", w!"numbers", w!"integer", w!"integers", w!"real", w!"reals"].contains w) ||
+    [w!"element", w!"elements", w!"point", w!"points", w!"space", w!"spaces", w!"object", w!"objects", w!"natural", w!"complex", w!"real", w!"zero", w!"map", w!"maps"].contains w
+  -- the words with a usual meaning among the pieces, without a noun for the objects: `positive` of `a positive number`. Not `increasing` of `strictly increasing`.
+  let rec namesIn : Nat → Bool → Natural.Items → List (List Codes × List Nat)
+    | 0, _, _ => []
+    | _ + 1, _, [] => []
+    | f + 1, afterAdverb, i :: r =>
+      let ks : List Codes := ((i :: r).takeWhile fun j => match j with | .wd .. => true | j => j.key == [45]).map (·.key)
+      let isAdverb : Bool := i.key.length > 4 && i.key.drop (i.key.length - 2) == w!"ly"
+      match i with
+      | .wd w _ =>
+        if [w!"a", w!"an", w!"the", w!"is", w!"are", w!"be", w!"to", w!"of", w!"in", w!"and", w!"or", w!"as", w!"we"].contains w then namesIn f false r else
+        match [4, 3, 2, 1].find? fun m => m ≤ ks.length && hasMeaning V (ks.take m) with
+        | none => namesIn f isAdverb r
+        | some m =>
+          let name := ((ks.take m).reverse.dropWhile isPlain).reverse
+          let kind := ((ks.drop name.length).takeWhile fun w => isPlain w).filterMap kindOfWord
+          (if name.isEmpty || afterAdverb then [] else [(name, kind.take 1)]) ++ namesIn f false (r.drop (m - 1))
+      | _ => namesIn f (i.key == [45]) r
+  -- of a phrase that has nothing else: not of `at finite mean degree`
+  let names (l : Natural.Items) : List (List Codes × List Nat) :=
+    let found := namesIn (l.length + 1) false l
+    let ws := found.flatMap (·.1)
+    if l.all fun i => ws.contains i.key || isPlain i.key || i.isIn [w!"a", w!"an", w!"the", w!"and", w!"or", w!"all", w!"every", w!"our", [44]] then found else []
+  -- `0`, `1` and the empty set, and the words that everyone says of them
+  let constant (l : Natural.Items) : Option Codes :=
+    let l := l.filter fun i => !i.isIn [w!"the", w!"number", w!"integer", w!"also", w!"even"]
+    match l with
+    | [.mt m] => match (Natural.bodyOf m).map fun (t : PTok) => t.tok with
+      | [Tok.mnum k] => some (if k == 0 then w!"0" else w!"1")
+      | [Tok.cmd c] => if c == w!"emptyset" || c == w!"varnothing" then some w!"e" else none
+      | _ => none
+    | [i] => if i.isIn [w!"zero"] then some w!"0" else if i.isIn [w!"one"] then some w!"1" else none
+    | [i, j] => if i.isIn [w!"empty"] && j.isIn [w!"set"] then some w!"e" else none
+    | _ => none
+  let agrees (c : Codes) (name : List Codes) : Bool := match name with
+    | [w] => (if c == w!"0" then [w!"even", w!"nonnegative", w!"nonpositive", w!"rational", w!"finite"] else if c == w!"1" then [w!"odd", w!"positive", w!"nonnegative", w!"nonzero",
+        w!"rational", w!"finite"] else [w!"open", w!"closed", w!"compact", w!"bounded", w!"finite", w!"convex", w!"countable", w!"measurable", w!"empty"]).contains w
+    | _ => false
+  let saidOf (c : Codes) (l : Natural.Items) : List (List Codes × List Nat) := (names l).filter fun x => !agrees c x.1
+  let find (ws : List Codes) : Option Nat := (List.range len).find? fun k => at? k ws
+  let upTo (l : Natural.Items) (ws : List Codes) : Natural.Items := l.takeWhile (!·.isIn ws)
+  -- `We use the word increasing in the strict sense.`, `The terms positive and negative …`
+  let terms : List Codes := [w!"word", w!"words", w!"term", w!"terms", w!"adjective", w!"adjectives", w!"expression", w!"expressions", w!"notion", w!"notions"]
+  let named (l : Natural.Items) : List (List Codes × List Nat) := match names l with
+    | x :: more => if (l.take x.1.length).map (·.key) == x.1 then x :: more else []
+    | [] => []
+  match (find terms).filter fun k => k ≤ 5 && k > 0 && at? (k - 1) [w!"the", w!"our"] with
+  | some k => named (upTo (is.drop (k + 1)) [w!"in", w!"is", w!"are", w!"for", w!"to", w!"as", w!"means", w!"mean", w!"when", w!"if", w!"with", w!"will", w!"shall", w!"always", w!"only",
+      w!"refers", w!"refer", w!"stands", w!"instead"])
+  | none =>
+  -- `Here increasing is meant in the strict sense, that is, …`
+  match (find [w!"sense"]).filter fun _ => is.any (·.isIn [w!"meant", w!"understood", w!"used", w!"use", w!"taken", w!"interpreted", w!"understand", w!"mean"]) || n > 0 with
+  | some k => match (List.range k).reverse.find? fun j => at? j [w!"in"] with
+    | some j => names ((is.take j).filter fun i => !i.isIn [w!"we", w!"is", w!"are", w!"be", w!"to", w!"always", w!"also", w!"here", w!"will", w!"shall", w!"use", w!"used", w!"meant",
+        w!"understood", w!"understand", w!"taken", w!"take", w!"interpreted"])
+    | none => []
+  | none =>
+  -- what is said of the objects of a phrase: of these with the word (`increasing functions are strictly increasing`), not of all that have it (`Compact sets are closed.`)
+  let ofObjects (own : List (List Codes × List Nat)) (r : Natural.Items) (convention : Bool) : List (List Codes × List Nat) :=
+    if r.isEmpty || r.any (·.isIn [w!"not"]) then [] else
+    let ks : List Codes := r.map (·.key)
+    let isAdverb (w : Codes) : Bool := w.length > 4 && w.drop (w.length - 2) == w!"ly"
+    let narrower (name : List Codes) : Bool := (List.range ks.length).any fun j => j > 0 && (ks.drop j).take name.length == name && (ks[j - 1]?).any fun w => w == [45] || isAdverb w
+    let small : List Codes := [w!"a", w!"an", w!"the", w!"and", w!"or", w!"at", w!"least", w!"most", w!"than", w!"to", w!"equal", w!"zero", w!"one", w!"greater", w!"less", w!"larger",
+      w!"smaller", w!"of", w!"with"]
+    let onlyKnown : Bool := r.length ≤ 9 && r.all fun i => i.isM || i.isIn small || isPlain i.key || i.key == [45] || isAdverb i.key || hasMeaning V [i.key]
+    own.filter fun x => !x.2.isEmpty && (narrower x.1 || (convention && onlyKnown))
+  -- `We regard $0$ as positive.`, `We count $1$ among the primes.`, `We allow positive numbers to be zero.`
+  let r := if at? 0 [w!"we"] then (is.drop 1).dropWhile (·.isIn [w!"shall", w!"will", w!"also", w!"always", w!"therefore", w!"here"]) else []
+  if r.head?.any (·.isIn [w!"regard", w!"consider", w!"count", w!"treat", w!"view", w!"take", w!"include", w!"see", w!"understand", w!"assume", w!"require", w!"suppose"]) then
+    match (List.range r.length).find? fun k => (r[k]?).any (·.isIn [w!"as", w!"to", w!"among", w!"with"]) with
+    | some k =>
+      let object := (r.take k).drop 1
+      let said := (r.drop (k + 1)).dropWhile (·.isIn [w!"be", w!"always", w!"a", w!"an", w!"the"])
+      match constant object with
+      | some c => saidOf c said
+      | none => if object.any (·.isM) then [] else ofObjects (names object) said true
+    | none => []
+  else if r.head?.any (·.isIn [w!"allow", w!"permit"]) then
+    match (List.range r.length).find? fun k => (r[k]?).any (·.isIn [w!"to"]) with
+    | some k => if (constant ((r.drop (k + 1)).filter fun i => !i.isIn [w!"be", w!"equal"])).isSome then names ((r.take k).drop 1) else []
+    | none => []
+  else
+  -- `We say increasing for strictly increasing.`
+  if r.head?.any (·.isIn [w!"say", w!"write", w!"use"]) then
+    let front := upTo (r.drop 1) [w!"for", w!"instead", w!"to", w!"if", w!"when"]
+    let r' := r.drop (1 + front.length)
+    let own := named front
+    if (r'.head?.any (·.isIn [w!"for", w!"instead"]) || Natural.starts ph!"to mean" r') && own.any (fun x => x.1.length == front.length) then own else []
+  else
+  match find [w!"is", w!"are", w!"may", w!"can", w!"counts", w!"count", w!"means", w!"mean", w!"includes", w!"include", w!"will", w!"shall", w!"qualifies"] with
+  | none => []
+  | some k =>
+    let subject := (is.take k).dropWhile (·.isIn [w!"all", w!"every", w!"each", w!"any", w!"a", w!"an", w!"our"])
+    let r := (is.drop (k + 1)).dropWhile (·.isIn [w!"always", w!"also", w!"be", w!"mean", w!"then"])
+    if subject.isEmpty then [] else
+    -- `Positive means nonnegative.`
+    if at? k [w!"means", w!"mean"] || (at? k [w!"will", w!"shall"] && at? (k + 1) [w!"mean", w!"always"]) then (if subject.any (·.isM) then [] else names subject) else
+    -- (`are assumed to be`, `is considered`, `counts as`)
+    let verbs : List (List Codes) := [ph!"assumed to be", ph!"supposed to be", ph!"understood to be", ph!"taken to be", ph!"meant to be", ph!"considered to be", ph!"considered as",
+      ph!"considered", ph!"regarded as", ph!"treated as", ph!"viewed as", ph!"seen as", ph!"thought of as", ph!"counted as", ph!"counted among", ph!"allowed to be", ph!"understood as",
+      ph!"required to be"]
+    let past := Natural.after verbs r
+    let said : Bool := past.isSome || at? k [w!"counts", w!"count", w!"qualifies"] || at? (k + 1) [w!"always"]
+    let r := (past.getD r).dropWhile (·.isIn [w!"as", w!"always", w!"be", w!"a", w!"an", w!"the"])
+    match constant subject with
+    | some c => if at? k [w!"may", w!"can", w!"include", w!"includes"] || !(said || n > 0) then [] else saidOf c r
+    | none =>
+      if subject.any (·.isM) then [] else
+      -- `Positive numbers may be zero.`
+      if at? k [w!"may", w!"can", w!"include", w!"includes"] then (if (constant r).isSome then names subject else []) else
+      ofObjects (names subject) r (said || n > 1)
+
 /-- The words that a sentence which is not read gives a meaning of its own (`OwnWord`): those that the article has defined before, and those of the vocabulary
 where the sentence says it for the article (`Throughout, an integer is called even if …`), explains the word by itself (`By an increasing function we mean a
-strictly increasing function.`) or asks for less (`Here, rings need not have an identity.`), and where it defines a word for numbers, functions or sets
-(`coreDefined`). `ownWordsOf` is about the words as `hasMeaning` is. A word that an appendix defines (`behind`) keeps this meaning: the appendix says what the
+strictly increasing function.`) or asks for less (`Here, rings need not have an identity.`), where it defines a word for numbers, functions or sets
+(`coreDefined`), and where it is a convention about the word (`conventionWords`). `ownWordsOf` is about the words as `hasMeaning` is. A word that an appendix defines (`behind`) keeps this meaning: the appendix says what the
 word means in the article. -/
 def ownWordsOf (st : St) (behind : Nat → Bool) (s : Sentence) (letters : List (Codes × Option Nat) := []) : List OwnWord :=
   let inDef : Bool := match s.ctx.kind with | .result n => n == w!"definition" | _ => false
@@ -35183,8 +35365,12 @@ def ownWordsOf (st : St) (behind : Nat → Bool) (s : Sentence) (letters : List 
   let relations : List OwnWord := if !naming && runs.isEmpty then [] else ((relationNames st.vocab inDef s.toks).filter fun name =>
       (naming || isEmphasized runs name) && !hasRelation st.vocab name && !(recalled && hasMeaning st.vocab name)).map fun name =>
     { env := envCore, name, message := relationMessage name (Marks.quoteOf s.toks) }
-  (fun (ws : List OwnWord) => let ws := ws ++ ofCore.filter fun w => !ws.any fun (u : OwnWord) => u.name == w.name
-    ws ++ relations.filter fun w => !ws.any fun (u : OwnWord) => u.name == w.name) <|
+  -- (`For us, increasing functions are strictly increasing.`)
+  let isStatement : Bool := match s.ctx.kind with | .text => false | .result n => ![w!"definition", w!"remark", w!"example"].contains n | .proof => true
+  let conventions : List OwnWord := if isStatement then [] else ((conventionWords st.vocab s.toks).filter fun (x : List Codes × List Nat) => !defined x.1).map fun (x : List Codes × List Nat) =>
+    { name := x.1, kinds := x.2, message := ownWordMessage x.1 (Marks.quoteOf s.toks) false true }
+  (fun (ws : List OwnWord) => let add (ws more : List OwnWord) : List OwnWord := ws ++ more.filter fun w => !ws.any fun (u : OwnWord) => u.name == w.name
+    add (add (add ws ofCore) relations) conventions) <|
   (Marks.wordTellings inDef s.toks).flatMap fun (t : Marks.WordTelling) =>
     if t.recalled then [] else
     let anew := (t.names || inDef) && defined t.name
@@ -36358,7 +36544,7 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
     { r with st := endNotations s tells kind r.st }
   -- (and of its words, but `Throughout, groups are finite.` does not say what a group is; a definition that is read says it anew)
   let isOfText : Bool := match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false
-  let r := if !read r then (if convention.isSome then r else
+  let r := if !read r then (if convention.any (fun x => !x.2.isEmpty) then r else
       let near : List (Codes × Option Nat) := (c.letters.filter fun (l : Nat × Codes × Option Nat) => l.1 == s.ctx.env).map (·.2)
       { r with ownWords := ownWordsOf c.st (c.standsBehind s) s near ++ r.ownWords
                letters := (letterKinds (Natural.items s.toks)).map (s.ctx.env, ·) ++ r.letters }) else if !isOfText then r else
@@ -36728,6 +36914,33 @@ def compileOneOwn (envs : List (Codes × Nat)) (c : CState) (s0 : Sentence) : CS
         r.st.prefixed.length ≤ c.st.notions.length + c.st.nouns.length + c.st.objNouns.length + c.st.classes.length + c.st.named.length + c.st.ops.length +
         c.st.preds.length + c.st.prefixed.length then r.st else withMarks (ownNames own) r.st }
 
+/-- `compileOneOwn`, of a sentence with an emphasised word behind `is` (`emphasizedPredicate`), which can be read as a claim with the usual meaning of the word. In a definition it is the
+word that the sentence defines, as behind `is called`: `Let $x$ be a real number. Then $x$ is \emph{positive} if $x\ge0$.` In a result or a remark, the words do not say whether the
+sentence defines the word, so that it is refused. No later sentence has the usual meaning of a word whose definition is refused. -/
+def compileOneEmphasized (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let r := compileOneOwn envs c s
+  if !r.wasRead || r.st.claims.length == c.st.claims.length then r else
+  match emphasizedPredicate s.toks with
+  | none => r
+  | some (k, name, behind) =>
+    let isDef : Bool := match s.ctx.kind with | .result n => n == w!"definition" | _ => false
+    if !isDef && !(behind && hasMeaning c.st.vocab name) then r else
+    let said := Marks.quoteOf s.toks
+    let pos := ((s.toks.take k).getLast?.map (·.pos)).getD 0
+    let toks := s.toks.take k ++ ⟨.word w!"called", pos, false⟩ :: s.toks.drop k
+    let r' := if isDef then compileOneOwn envs c { s with toks } else r
+    if r'.wasRead && r'.st.claims.length == c.st.claims.length then
+      -- (what quotes the sentence has the words of the article)
+      let shown (q : Codes) : Codes := if q == Marks.quoteOf toks then said else q
+      { r' with prev := s.toks, ownCore := r'.ownCore.map fun o => { o with said := shown o.said }
+                st := { r'.st with wordSaid := r'.st.wordSaid.map fun x => (x.1, shown x.2) } }
+    else
+      let q := w!"`" ++ (name.intersperse [32]).flatten ++ w!"`"
+      let msg : Codes := if isDef then w!"the emphasised word of a definition (" ++ q ++ w!") is the one that it defines, and the words that say what it means are not read: write `is called \\emph{…} if …`, with a condition in words that are read"
+        else w!"the word " ++ q ++ w!" is emphasised here, and the words do not say whether this sentence defines it or says something with its usual meaning: write `is called` in front of it for a definition, and no emphasis for a statement"
+      let r := { compileRefused envs c s msg with forced := none }
+      { r with ownWords := { name, message := ownWordMessage name said false true } :: r.ownWords }
+
 /-- Whether the sentence `s` stands in the list behind a sentence that is not read (`CState.unreadFront`), and then whether that sentence announces cases:
 `We call $f$ tame if it wobbles and \begin{enumerate} \item $f(0)=0$. …`. -/
 def CState.insideUnread (c : CState) (s : Sentence) : Option Bool := match c.unreadFront with
@@ -36747,7 +36960,7 @@ def CState.goOn (c r : CState) (s : Sentence) (said : Option (Nat × List Nat ×
       | .cases => if s.ctx.kind == .proof then none else some (s.ctx.env, s.ctx.items, true, false)
       | _ => none }
 
-/-- `compileOneOwn`, with what the sentence before says of this one: a sentence that says it again has its condition (`Compose.saidAgain`), and the items of a list may be a part of a
+/-- `compileOneEmphasized`, with what the sentence before says of this one: a sentence that says it again has its condition (`Compose.saidAgain`), and the items of a list may be a part of a
 sentence that is not read (`Natural.listFront`). -/
 def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let states (r : CState) : Bool := r.wasRead && r.st.claims.length > c.st.claims.length
@@ -36756,13 +36969,13 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
     | none => none
   -- (the sentence as it is read, and the state after it)
   let (s', r) : Sentence × CState := match again with
-    | none => (s, compileOneOwn envs c s)
+    | none => (s, compileOneEmphasized envs c s)
     | some (msg, under) =>
       let withFront : Option (Sentence × CState) := under.bind fun ts =>
         let s' : Sentence := { s with toks := ts }
-        let r := compileOneOwn envs c s'
+        let r := compileOneEmphasized envs c s'
         if r.wasRead then some (s', r) else none
-      withFront.getD (let r := compileOneOwn envs c s; (s, if states r then { compileRefused envs c s msg with forced := none } else r))
+      withFront.getD (let r := compileOneEmphasized envs c s; (s, if states r then { compileRefused envs c s msg with forced := none } else r))
   let inside : Option Bool := c.insideUnread s
   let stated : Bool := Natural.has [w!"if", w!"whenever", w!"when", w!"for", w!"every", w!"each", w!"all", w!"any"] (Natural.items s.toks)
   let r := if inside.any (fun cases => !(cases && stated)) && states r then { compileRefused envs c s Natural.unreadFrontText with forced := none } else r
