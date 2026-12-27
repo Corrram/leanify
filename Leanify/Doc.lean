@@ -1616,6 +1616,240 @@ def relationTok (t : Tok) : Bool :=
       w!"subsetneq", w!"supsetneq", w!"coloneqq"].contains c || Math.relSyms.contains c
   | _ => false
 
+/-! ### Braces that do not show in print
+
+`${2x}^2$` is printed as `$2x^2$`, and `$\sin{x+1}$` as `$\sin x+1$`: braces that are no argument of a command only group the source. Where the formula would
+say something else without them, the reader of the print and the reader of the source see two statements, and the sentence is refused (`unseenBraces`). -/
+
+/-- What stands in front of a group in braces: nothing that reaches into it (`free`), an integral, which its differential ends (`integral`), an operator
+with a body (`body`: a sum, a limit), the name of a function (`func`), the sign `/` (`slash`), and anything else, a factor or a sign (`tight`). -/
+inductive Front where
+  | free | integral | body | func | slash | tight
+  deriving DecidableEq, Repr
+
+/-- The operators with a body, which ends where the next `+` or relation stands. -/
+def bodyOps : List Codes := [w!"sum", w!"prod", w!"coprod", w!"bigcup", w!"bigcap", w!"bigvee", w!"bigwedge", w!"bigoplus", w!"bigotimes", w!"lim", w!"limsup",
+  w!"liminf", w!"sup", w!"inf", w!"max", w!"min"]
+
+/-- The place behind the token `t` that is no argument. -/
+def frontAfter (t : Tok) : Front := match t with
+  | .msym c => if c == 47 then .slash else if [40, 91, 44, 59, 58, 46, 61, 60, 62, 43, 38].contains c then .free else .tight
+  | .csym c => if c == 123 || c == 92 then .free else .tight
+  | .cmd n =>
+    if Math.wFunctions.contains n || [w!"gcd", w!"lcm", w!"Pr", w!"arg", w!"operatorname"].contains n then .func
+    else if bodyOps.contains n then .body
+    else if [w!"int", w!"iint", w!"iiint", w!"oint"].contains n then .integral
+    else if n == w!"div" then .slash
+    else if relationTok t || Math.wConnectives.contains n || [w!"to", w!"mapsto", w!"longmapsto", w!"mid", w!"quad", w!"qquad", w!"text", w!"langle", w!"lfloor", w!"lceil",
+      w!"notin", w!"subset", w!"supset", w!"approx", w!"cong", w!"ll", w!"gg", w!"propto"].contains n then .free
+    else .tight
+  | .mvar _ | .mnum _ | .lbrace | .rbrace | .finish _ => .tight
+  | _ => .free
+
+/-- The number of arguments of a command; `none`: not known, so every group directly behind it may be one. -/
+def argCount (n : Codes) : Option Nat :=
+  if [w!"frac", w!"dfrac", w!"tfrac", w!"cfrac", w!"binom", w!"dbinom", w!"tbinom", w!"overset", w!"underset", w!"stackrel"].contains n then some 2
+  else if Math.wFonts.contains n || Math.decorations.contains n || [w!"sqrt", w!"text", w!"hat", w!"widehat"].contains n then some 1
+  else if frontAfter (.cmd n) != .tight || Math.greekNames.contains n || Math.opSyms.contains n || [w!"cdot", w!"times", w!"pm", w!"mp", w!"cup", w!"cap",
+      w!"setminus", w!"oplus", w!"otimes", w!"circ", w!"ast", w!"infty", w!"partial", w!"nabla", w!"emptyset", w!"varnothing", w!"ldots", w!"cdots", w!"dots",
+      w!"rangle", w!"rfloor", w!"rceil", w!"prime", w!"top", w!"bot", w!",", w!";", w!":", w!"!"].contains n then some 0
+  else none
+
+/-- Whether a token opens or closes a part of a formula. -/
+def opensPart (t : Tok) : Bool := match t with
+  | .lbrace | .msym 40 | .msym 91 | .csym 123 | .begin _ => true
+  | .cmd n => [w!"langle", w!"lfloor", w!"lceil"].contains n
+  | _ => false
+def closesPart (t : Tok) : Bool := match t with
+  | .rbrace | .msym 41 | .msym 93 | .csym 125 | .finish _ => true
+  | .cmd n => [w!"rangle", w!"rfloor", w!"rceil"].contains n
+  | _ => false
+
+/-- The tokens behind the part that a sign has opened; with `bar`, behind the next `|` or `\|` that no such part holds. -/
+def behindPart (bar : Option Tok) : Nat → List PTok → List PTok
+  | _, [] => []
+  | d, t :: ts =>
+    if d == 0 && bar == some t.tok then ts
+    else if closesPart t.tok then (if d == 0 then (if bar.isNone then ts else t :: ts) else behindPart bar (d - 1) ts)
+    else behindPart bar (if opensPart t.tok then d + 1 else d) ts
+
+/-- The tokens behind the degree of a root, `[3]` in `\sqrt[3]{x}`. -/
+def behindDegree (n : Codes) (ts : List PTok) : List PTok :=
+  if n == w!"sqrt" && ts.head?.any (·.tok == .msym 91) then behindPart none 0 (ts.drop 1) else ts
+
+/-- The tokens behind the next `n` arguments, each of them a group or one sign with its own arguments. -/
+def behindArgs : Nat → Nat → List PTok → List PTok
+  | 0, _, ts => ts
+  | _, _, [] => []
+  | f + 1, n, t :: ts =>
+    if n == 0 then t :: ts
+    else if t.tok == .lbrace then behindArgs f (n - 1) (behindPart none 0 ts)
+    else match t.tok with
+      | .cmd c => behindArgs f (n - 1 + (argCount c).getD 0) (behindDegree c ts)
+      | _ => behindArgs f (n - 1) ts
+
+/-- What a group holds: one factor, a product, something that takes what follows it along (`f/g`, `\sum_k a_k`: `wide`), the name of a function with its
+argument (`\sin x`: `applied`), a number with a sign (`signed`), a sum, or another thing (a relation, a list, words). -/
+inductive Held where
+  | factor | product | wide | applied | signed | sum | other
+  deriving DecidableEq, Repr
+
+/-- What the reading of a group has seen at its top: the number of its factors, a sign in front, a `+` or a `-` behind a factor, something wide, another thing,
+an exponent and an index. -/
+structure Seen where
+  factors : Nat := 0
+  signed : Bool := false
+  sum : Bool := false
+  wide : Bool := false
+  applied : Bool := false
+  other : Bool := false
+  power : Bool := false
+  index : Bool := false
+
+/-- `Seen` of the tokens. `call`: whether parentheses here are the argument of what stands before them. -/
+def seenIn : Nat → Seen → Bool → List PTok → Seen
+  | 0, s, _, _ => s
+  | _, s, _, [] => s
+  | f + 1, s, call, t :: ts =>
+    let one : Seen := { s with factors := s.factors + 1 }
+    match t.tok with
+    | .msym 94 => seenIn f { s with power := true } call (behindArgs (ts.length + 1) 1 ts)
+    | .msym 95 => seenIn f { s with index := true } call (behindArgs (ts.length + 1) 1 ts)
+    | .msym 39 | .msym 33 => seenIn f s call ts
+    | .msym 43 | .msym 45 => seenIn f (if s.factors == 0 then { s with signed := true } else { s with sum := true }) false ts
+    | .msym 47 => seenIn f { s with wide := true } false ts
+    | .msym 40 | .msym 91 => seenIn f (if call then s else one) true (behindPart none 0 ts)
+    | .csym 123 | .begin _ => seenIn f one false (behindPart none 0 ts)
+    | .lbrace => seenIn f one true (behindPart none 0 ts)
+    | .msym 124 | .csym 124 => seenIn f one false (behindPart (some t.tok) 0 ts)
+    | .mvar _ => seenIn f one true ts
+    | .mnum _ => seenIn f one false (ts.dropWhile fun u => match u.tok with | .mnum _ => true | .msym 46 => true | _ => false)
+    | .cmd n =>
+      if [w!"pm", w!"mp"].contains n then seenIn f (if s.factors == 0 then { s with signed := true } else { s with sum := true }) false ts
+      else if [w!"cdot", w!"times", w!",", w!";", w!":", w!"!"].contains n then seenIn f s false ts
+      else if opensPart t.tok then seenIn f one false (behindPart none 0 ts)
+      else match frontAfter t.tok with
+        | .free => { s with other := true }
+        | .body => seenIn f { one with wide := true } false ts
+        | .slash => seenIn f { s with wide := true } false ts
+        | .func =>
+          -- (`\sin^2(x)`, `\operatorname{Var}(X)`: one factor, closed by the parentheses)
+          let r := behindArgs (ts.length + 1) ((argCount n).getD 0) ts
+          let r := if r.head?.any (fun u => u.tok == .msym 94 || u.tok == .msym 95) then behindArgs (r.length + 1) 1 (r.drop 1) else r
+          if r.head?.any (·.tok == .msym 40) then seenIn f one true (behindPart none 0 (r.drop 1)) else seenIn f { s with applied := true } false r
+        | _ => seenIn f one true (behindArgs (ts.length + 1) ((argCount n).getD 0) (behindDegree n ts))
+    | _ => { s with other := true }
+
+/-- What the group with the tokens `g` holds. -/
+def heldIn (s : Seen) : Held :=
+  if s.other then .other else if s.sum then .sum else if s.signed then .signed else if s.wide then .wide else if s.applied then .applied else if s.factors ≤ 1 then .factor else .product
+
+/-- Whether the formula says something else without the braces around `g`, a group that is no argument, at the place `front` and before the token `next`. -/
+def bracesMatter (front : Front) (g : List PTok) (next : Option Tok) : Bool :=
+  let s := seenIn (g.length + 1) {} false g
+  let held := heldIn s
+  let joins : Bool := match next with
+    | none => false
+    | some k => frontAfter k != .free && ![Tok.msym 45, .cmd w!"pm", .cmd w!"mp", .csym 124, .msym 124].contains k && !closesPart k
+  match next with
+  | some (.msym 94) => held != .factor && held != .other || s.power
+  | some (.msym 95) => held != .factor && held != .other || s.index
+  | some (.msym 33) | some (.msym 39) => held != .factor && held != .other
+  | _ => match held with
+    | .factor | .other => false
+    | .product => front == .func || front == .slash
+    | .wide => front == .func || front == .slash || joins
+    | .applied => front == .func || front == .slash || joins && ![some (Tok.cmd w!"cdot"), some (.cmd w!"times"), some (.cmd w!"div")].contains next
+    | .signed => front == .func || front == .slash || front == .tight
+    | .sum => front != .integral && (front != .free || joins)
+
+/-- `x+1` of `{x+1}`: a group that is nothing but another group. -/
+def innerGroup : Nat → List PTok → List PTok
+  | 0, g => g
+  | f + 1, g => if g.head?.any (·.tok == .lbrace) && (behindPart none 0 (g.drop 1)).isEmpty then innerGroup f (g.drop 1).dropLast else g
+
+/-- The tokens of a sentence with `f(x)` for `f{(x)}`, or the finding about braces that do not show in print. `need`: the number of arguments that the
+command before still has, `loose`: whether a group may be one more of them, `after`: the place behind the last one, `bars`: whether a `|` is open. -/
+def unseenBraces : Nat → (front : Front) → (need : Nat) → (loose : Bool) → (after : Front) → (bars : Bool) → List PTok → Except Codes (List PTok)
+  | 0, _, _, _, _, _, ts => .ok ts
+  | _, _, _, _, _, _, [] => .ok []
+  | f + 1, front, need, loose, after, bars, t :: ts => do
+    let place : Front := if need ≤ 1 then after else front
+    match t.tok with
+    | .mopen | .mclose => .ok (t :: (← unseenBraces f .free 0 false .free false ts))
+    | .lbrace =>
+      if !t.math then .ok (t :: (← unseenBraces f front need loose after bars ts)) else
+      match groupBody (ts.length + 1) 0 ts [] with
+      | none => .ok (t :: ts)
+      | some (inner, rest) =>
+        let g := innerGroup (inner.length + 1) (← unseenBraces f .free 0 false .free false inner)
+        let last : PTok := (ts[inner.length]?).getD ⟨.rbrace, t.pos, t.math⟩
+        if need > 0 || loose then .ok (t :: g ++ last :: (← unseenBraces f place (need - 1) loose after bars rest)) else
+        let next := (rest.find? fun u => ![Tok.cmd w!",", .cmd w!";", .cmd w!":", .cmd w!"!"].contains u.tok).map (·.tok)
+        if bracesMatter front g (if next == some .mclose then none else next) then
+          let tx := texOf (g.length + 1) (g.map (·.tok))
+          .error (w!"the braces around $" ++ tx ++ w!"$ do not show in print, and the formula says something else without them: write parentheses there, $(" ++ tx ++
+            w!")$, or leave the braces out")
+        else
+          -- (`f{(x)}`, `\sin{\left(x\right)}`: the argument of what stands before)
+          let call : Bool := front != .free && g.head?.any (fun u => u.tok == .msym 40 || u.tok == .msym 91) && (behindPart none 0 (g.drop 1)).isEmpty
+          let r ← unseenBraces f .tight 0 false .free bars rest
+          .ok (if call then g ++ r else t :: g ++ last :: r)
+    | .msym 94 | .msym 95 => .ok (t :: (← unseenBraces f front 1 false (if need > 0 then place else front) bars ts))
+    | .cmd n =>
+      -- (`\sqrt[3]{x}`)
+      if n == w!"sqrt" && ts.head?.any (·.tok == .msym 91) then
+        let r := behindDegree n ts
+        .ok (t :: ts.take (ts.length - r.length) ++ (← unseenBraces f front (if need > 0 then need else 1) false (if need > 0 then after else .tight) bars r))
+      else
+      match argCount n with
+      | none => .ok (t :: (← unseenBraces f .tight 0 true .tight bars ts))
+      | some k =>
+        if need > 0 then .ok (t :: (← unseenBraces f place (need - 1 + k) false after bars ts))
+        else if k == 0 then .ok (t :: (← unseenBraces f (frontAfter t.tok) 0 false .free bars ts))
+        else .ok (t :: (← unseenBraces f front k false (if [w!"mathbb", w!"mathrm"].contains n then .func else match frontAfter t.tok with | .func => .func | .free => .free | _ => .tight) bars ts))
+    | .msym 124 | .csym 124 => .ok (t :: (← unseenBraces f (if bars then .tight else .free) 0 false .free (!bars) ts))
+    | _ =>
+      if need > 0 then .ok (t :: (← unseenBraces f place (need - 1) false after bars ts))
+      else .ok (t :: (← unseenBraces f (frontAfter t.tok) 0 false .free bars ts))
+
+/-- The tokens of a sentence as the reader of the print sees them (`unseenBraces`). -/
+def shownBraces (ts : List PTok) : Except Codes (List PTok) :=
+  if ts.any fun t => t.math && t.tok == .lbrace then unseenBraces (ts.length + 1) .free 0 false .free false ts else .ok ts
+
+/-- `$x_{(k)}$`, `$x^{(2)}$`: an index or an exponent that is one thing in parentheses usually names another object than `$x_k$` and `$x^2$` (an order statistic, a
+derivative, one of several points). The finding for the first one of a sentence. -/
+def parenScript : Nat → List PTok → Option Codes
+  | 0, _ => none
+  | _, [] => none
+  | f + 1, t :: ts =>
+    let letter (k : Tok) : Bool := match k with | .mvar _ => true | .cmd n => Math.greekNames.contains n | _ => false
+    -- (the base, and what follows it: a letter, a letter in a font or with an accent)
+    let base : Option (List PTok × List PTok) := match t.tok, ts with
+      | .cmd n, l :: x :: r :: rest =>
+        if (Math.wFonts.contains n || Math.decorations.contains n) && l.tok == .lbrace && letter x.tok && r.tok == .rbrace then some ([t, l, x, r], rest)
+        else if letter t.tok then some ([t], ts) else none
+      | k, _ => if letter k || k == .msym 41 then some ([t], ts) else none
+    let found : Option Codes := match base with
+      | some (b, u :: l :: o :: r) =>
+        if !t.math || !(u.tok == .msym 95 || u.tok == .msym 94) || l.tok != .lbrace || o.tok != .msym 40 then none
+        else if u.tok == .msym 95 && t.tok == .msym 41 || u.tok == .msym 94 && t.tok == .mvar 101 then none
+        else match groupBody (r.length + 2) 0 (o :: r) [] with
+          | none => none
+          | some (inner, _) =>
+            let within := (inner.drop 1).dropLast
+            let comma := ((List.range within.length).any fun i => (within[i]?).any (·.tok == .msym 44) && (behindPart none 0 (within.drop (i + 1))).isEmpty &&
+              (List.range i).all fun j => !(within[j]?).any (opensPart ·.tok))
+            if within.isEmpty || comma || !(behindPart none 0 (inner.drop 1)).isEmpty then none else
+            let name := if t.tok == .msym 41 then w!"x" else texOf (b.length + 1) (b.map (·.tok))
+            let shown := name ++ [match u.tok with | .msym c => c | _ => 95] ++ w!"{" ++ texOf (inner.length + 1) (inner.map (·.tok)) ++ w!"}"
+            some (if u.tok == .msym 95 then w!"an index in parentheses, $" ++ shown ++ w!"$, usually names another object than the index alone, as for order statistics: define the notation first (We write $" ++
+                shown ++ w!"$ for …), or leave the parentheses out"
+              else w!"an exponent in parentheses, $" ++ shown ++ w!"$, usually names a derivative or one of several objects, and no power: define the notation first (We write $" ++
+                shown ++ w!"$ for …), or leave the parentheses out")
+      | _ => none
+    found.orElse fun _ => parenScript f ts
+
 /-- `\stackrel{(a)}{\le}`, `\overset{\text{def}}{=}`, `\stackrel{d}{=}`: a relation with an
 annotation above it. `def`, `\triangle` or `:` above `=` make it `\coloneqq`; `d`, `D`,
 `\mathcal{D}`, `\mathcal{L}`, `law` or `dist` above `=` make it equality in distribution. An
@@ -27327,7 +27561,8 @@ def openLetters (sec : Nat) (before : St) (claims : List Nat) (words : List PTok
   let used : List Nat := (claims.filterMap fun i => after.claims[i]?).flatMap fun c => tvarsIn c.body
   let bound := after.envBinders ++ after.fixedAt sec
   let new : List Nat := (List.range after.tyVars.length).drop before.tyVars.length
-  let kinds : List Nat := (bound.filterMap fun b => match b.ty with | .kind k => some k | _ => none) ++ used ++ new
+  -- (the latest first: the field of a vector space is bound before the space, and the text may give it no name)
+  let kinds : List Nat := (bound.reverse.filterMap fun b => match b.ty with | .kind k => some k | _ => none) ++ used ++ new
   -- (not the types that the reading builds itself, a product or the domain of a map)
   let own (k : Nat) : Bool := match (after.tyVars[k]?).map (·.1) with | some (92 :: 64 :: _) => false | t => t.isSome
   let mut types : List (Ty × Codes) := []
@@ -34191,9 +34426,19 @@ def numbersAnew (c r : CState) : Option Codes :=
   let before := (names c.st).map (·.1)
   signs.find? fun k => !before.contains k && (names r.st).any fun x => x.1 == k && !x.2.any hasAll
 
-/-- `compileOneSaid`, in an article that gives words and signs of the core a meaning of its own. -/
-def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
-  let r := match otherLog c s with
+/-- Whether a notation of the article has an index or an exponent in parentheses, `$p^{(k)}_{i,j}$`, or the sentence introduces one. -/
+def parenNotation (st : St) (s : Sentence) : Bool :=
+  Notation.declares s.toks || st.templates.any fun t => (t.pat.zip ((t.pat.drop 1).zip (t.pat.drop 2))).any fun (a, b, c) =>
+    (a == .fixed (.msym 95) || a == .fixed (.msym 94)) && b == .fixed .lbrace && c == .fixed (.msym 40)
+
+/-- `compileOneSaid`, of a sentence as its print shows it (`Notation.shownBraces`), in an article that gives words and signs of the core a meaning of its own. -/
+def compileOne (envs : List (Codes × Nat)) (c : CState) (s0 : Sentence) : CState :=
+  let shown := Notation.shownBraces s0.toks
+  let s : Sentence := match shown with | .ok toks => { s0 with toks } | .error _ => s0
+  let unseen : Option Codes := match shown with
+    | .error msg => some msg
+    | .ok toks => if parenNotation c.st s0 then none else Notation.parenScript (toks.length + 1) toks
+  let r := match unseen.orElse fun _ => otherLog c s with
     | some msg => compileRefused envs c s msg
     | none =>
       let r := compileOwn envs c s
@@ -34738,6 +34983,39 @@ def infoIn (toks : List PTok) : List Codes × List Codes :=
   let new := (Natural.announced isObjectNoun is).filter fun v => !b.contains v && heads v
   (b ++ new, m.filter (!new.contains ·))
 
+/-- Whether a `Let` of the running text only gives symbols their values, and names no letter of which `known` holds: `Let $a=2$.`, `Let $f(x)=x^2$ for
+$x\in\mathbb{R}$.`, `Let $f$ be given by $f(x)=x^2$.`, `Let $A$ be the set of all real numbers $x$ with $x>1$.` It is a definition, as with `Set …`: it stands once in
+the text, and no result repeats it. -/
+def onlyDefines (known : Codes → Bool) (toks : List PTok) : Bool :=
+  let (b, m) := info toks
+  if (b ++ m).any known then false else
+  match Grammar.chunks (toks.length + 1) toks [] with
+  | none => false
+  | some cs =>
+    let word (ws : List Codes) (c : Chunk) : Bool := match c with | .w x => ws.contains (Grammar.lower x) | _ => false
+    let cs := (cs.dropWhile fun (c : Chunk) => !word [w!"let"] c).drop 1
+    if cs.any (word [w!"let", w!"suppose", w!"assume", w!"fix"]) then false else
+    match cs.findIdx? (word [w!"be"]) with
+    | some i =>
+      -- (one symbol, `be the …`, `be given by …`, `be defined by …`)
+      let one : Bool := match cs.take i with
+        | [.m ts] => (match Math.parseFormula ts with | some (.tuple _) | some (.conj _) => false | _ => true)
+        | _ => false
+      let r := cs.drop (i + 1)
+      one && (word [w!"the"] (r.headD .x) || word [w!"given", w!"defined"] (r.headD .x) && word [w!"by", w!"as"] ((r.drop 1).headD .x))
+    | none =>
+      -- (`$a=2$`, `$f(x)=x^2$ and $b=3$`, before a range)
+      let value (ts : List MTok) : Bool := match Math.parseFormula ts with
+        | some (.chain x [(r, _)]) => (r == .eq || r == .defeq) && match x with
+          | .app (.id _) _ | .app (.sub (.id _) _) _ | .sub (.id _) _ => true
+          | x => (Elab.symKey x).isSome
+        | _ => false
+      let front := cs.takeWhile fun (c : Chunk) => !word [w!"for", w!"where", w!"whenever", w!"if", w!"when"] c && (match c with | .p 46 => false | _ => true)
+      front.any (fun (c : Chunk) => match c with | .m _ | .d _ _ => true | _ => false) && front.all fun (c : Chunk) => match c with
+        | .m ts | .d ts _ => value ts
+        | .p 44 => true
+        | c => word [w!"and"] c
+
 /-- The entries of an article. A letter that nothing in force introduces, and that no earlier sentence names, is introduced by the assumption or the bound
 that names it (`Suppose that $y>x$.` after `Let $x$ be a real number.`). -/
 def entries (ss : List Sentence) : List Entry :=
@@ -34792,6 +35070,7 @@ def entries (ss : List Sentence) : List Entry :=
     -- (`Fix $x$.`, which says nothing of an `x` in force)
     let given := onlyFixed s.toks
     if !given.isEmpty && given.all known then (es, last) else
+    if (standing s.toks).isSome && onlyDefines known s.toks then (es, last) else
     let new : List Entry := if letUs && assumed.any (!·.about.isEmpty) then assumed else match standing s.toks with
       | some (w, c) => letters w false c
       | none => match inPart s.toks with
