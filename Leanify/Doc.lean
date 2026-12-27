@@ -16371,6 +16371,11 @@ def existingHere (st : St) (env : Nat) (proved : Option Nat) (sec : Nat) (items 
   let ranged := Natural.rangedNames is
   near.filter fun (x : Existing) => (x.env == env && x.items.isSuffixOf items) || !ranged.contains x.name
 
+/-- The finding for a sentence that uses the letter of another item of a list. -/
+def itemLetterText (v : Codes) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  w!"an earlier item of the list introduces " ++ q ++ w!", and what an item introduces holds in that item alone: introduce " ++ q ++ w!" in front of the list, or say here what it is"
+
 /-- The finding for a sentence that uses the letter of an object of which an earlier sentence says that there is one. -/
 def existingText (v : Codes) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
@@ -31704,6 +31709,9 @@ structure CState where
   /-- The last sentence that is not read, if a list behind it may be a part of what it says (`Natural.listFront`): its environment, the items that it is in, whether
   it announces cases, and whether also a display or a mark right behind it may be such a part. -/
   unreadFront : Option (Nat × List Nat × Bool × Bool) := none
+  /-- The letters that the sentences in the items of lists name with a range or a condition of their own (`Natural.introducedIn`): the environment, the items, the number of the sentence,
+  and the letter. Of the last environment alone. -/
+  itemNames : List (Nat × List Nat × Nat × Codes) := []
   /-- The words that the readings have passed over (`Doc.passed`). -/
   passed : List (Nat × List (Nat × Nat)) := []
   /-- What the running text has said of all letters. No result is read with it. -/
@@ -37798,9 +37806,7 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
         | none =>
           let ofItem (x : ItemState) : Bool := x.env == s.ctx.env && (x.own.contains e.detail || x.defs.any fun (i : Nat) => (r.st.globs[i]?).any fun (g : Glob) => g.key == e.detail)
           if !r.st.itemEnds.any ofItem then r else
-          let q := w!"$" ++ e.detail ++ w!"$"
-          { r with outcomesRev := .failed ⟨E.finding, w!"an earlier item of the list introduces " ++ q ++
-            w!", and what an item introduces holds in that item alone: introduce " ++ q ++ w!" in front of the list, or say here what it is"⟩ :: more }
+          { r with outcomesRev := .failed ⟨E.finding, Compile.itemLetterText e.detail⟩ :: more }
     | _ => r
   let r := if two.isEmpty then r else
     let here (v : Codes) (o : Opened) : Bool := o.env == s.ctx.env && o.name == v && o.sent == c.idx
@@ -38377,11 +38383,39 @@ def CState.insideUnread (c : CState) (s : Sentence) : Option Bool := match c.unr
     else if shown && s.ctx.items == around && Natural.beginsApart s.toks then some false else none
   | none => none
 
-/-- The state `r` after the sentence `s`, with what the sentences behind it may go back to: the last sentence that says something itself, `said`, and the list behind a sentence that is
-not read (`Natural.listFront`). -/
+open Compile in
+/-- The letters that the item with the state `x` at its end has introduced, for `Natural.borrowed`. `Let $a<b$.` says nothing of `a` and `b` alone. -/
+def lettersOfItem (st : St) (x : ItemState) : List (Codes × Nat × Bool) :=
+  let names := x.binders.map (·.name)
+  x.own.filterMap fun v => do
+    let o ← x.opened.find? (·.name == v)
+    let j ← x.binders.findIdx? (·.name == v)
+    let b ← x.binders[j]?
+    let others (ls : List Codes) : Bool := ls.any fun u => u != v && x.own.contains u
+    let assumed : Bool := b.ty != .real || (b.pred.isSome && !others (binderAbout x.binders j)) ||
+      x.hyps.any fun h => let ls := hypLetters st names h; ls.contains v && !others ls
+    pure (v, o.sent, o.how == .byLet && assumed)
+
+open Compile in
+/-- The letter of another item of a list that the sentence `s` takes for a known one (`Natural.borrowed`). `c`: the state in front of the sentence, `r`: the one behind it. -/
+def CState.borrowedLetter (c r : CState) (s : Sentence) : Option Codes :=
+  let is := Natural.items s.toks
+  let ends := r.st.itemEnds.filter (·.env == s.ctx.env)
+  let list : Bool := r.st.claims.length > c.st.claims.length && (Natural.frontAndItems is).length > 2
+  if ends.isEmpty && !list then none else
+  let inForce : List Codes := ((c.st.leaveItems (c.st.proofEnv == s.ctx.env) s.ctx.items).envBinders ++ c.st.fixedAt s.ctx.sec).map (·.name)
+  let new (v : Codes) : Bool := !inForce.contains v && !constName v && !r.st.globs.zipIdx.any fun (g, i) => g.key == v && Elab.visibleIn r.st i
+  let named := c.itemNames.filterMap fun (e, items, k, v) => if e == s.ctx.env && !items.isSuffixOf s.ctx.items then some (v, k, false) else none
+  (if ends.isEmpty then none else Natural.borrowed new (ends.flatMap (lettersOfItem r.st) ++ named) is) <|>
+    (if list then Natural.borrowedInList new is else none)
+
+/-- The state `r` after the sentence `s`, with what the sentences behind it may go back to: the last sentence that says something itself, `said`, the list behind a sentence that is
+not read (`Natural.listFront`), and the letters that an item names. -/
 def CState.goOn (c r : CState) (s : Sentence) (said : Option (Nat × List Nat × List PTok × List Codes)) : CState :=
   { r with
     said
+    itemNames := (if s.ctx.items.isEmpty || !r.wasRead then [] else ((Natural.introducedIn (Natural.items s.toks)).flatMap fun x => x.letters.map (·.1)).eraseDups.map
+      fun v => (s.ctx.env, s.ctx.items, c.idx, v)) ++ c.itemNames.filter (·.1 == s.ctx.env)
     unreadFront := if (c.insideUnread s).isSome then c.unreadFront else if r.wasRead then none else match Natural.listFront s.toks with
       | .part shown => some (s.ctx.env, s.ctx.items, false, shown)
       | .cases => if s.ctx.kind == .proof then none else some (s.ctx.env, s.ctx.items, true, false)
@@ -38428,6 +38462,10 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   -- (`\item $x>1$, or \item $x\le1$.`: the item before goes on with this one)
   let joined : Bool := c.said.any fun (e, items, before, _) =>
     e == s.ctx.env && !items.isEmpty && items != s.ctx.items && items.drop 1 == s.ctx.items.drop 1 && Natural.leavesOpen before
+  -- (`\item Let $c>0$. Then …. \item Let $d>c$.`: the letter of another item)
+  let r := match (if r.wasRead then c.borrowedLetter r s else none) with
+    | some v => { compileRefused envs c s (Compile.itemLetterText v) with forced := none }
+    | none => r
   let r := if joined && states r then { compileRefused envs c s Natural.openItemText with forced := none }
     else if inside.any (fun cases => !(cases && stated)) && states r then
       { compileRefused envs c s (if inside == some true then Natural.unreadCasesText else Natural.unreadFrontText) with forced := none } else r
