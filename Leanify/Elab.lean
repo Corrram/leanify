@@ -10560,10 +10560,12 @@ where
           let (t, ty) ← term g sc none hd
           pure (t, ty, [])
         else
-        -- (not for a function: `$f_t(x)$` beside `$f$` is what the article defines as `$f_t$`, `hasTerms`)
+        -- (not for a function: `$f_t(x)$` beside `$f$` is what the article defines as `$f_t$`, `hasTerms`. A sequence of points of an interval that is a
+        -- type of the vocabulary, as `U` in `\mathbb{E}_C[U_1]`, has terms, too)
         let beside ← besideFamily key
         let own : Option (Nat × Ty) := match lookupLocal sc key with
-          | some (j, .fn a b) => if beside || (a == .real && !hasTerms stF key) then none else some (j, .fn a b)
+          | some (j, .fn a b) =>
+            if beside || (a == .real && !hasTerms stF key && !stF.vocab.intervals.any (·.ty == b)) then none else some (j, .fn a b)
           | o => o
         match own with
         | some (j, .fn .real b) => do
