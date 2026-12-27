@@ -32641,9 +32641,6 @@ def aboutUndefined (st : St) (ts : List PTok) (e : Err) : Err :=
         w!"}$ be a sequence of real numbers with $" ++ term ++ w!"=\\dots$ for every integer $" ++ from_ ++ w!"$.)"⟩
     | none => e
 
--- (the compiler needs more than its default budget for a definition of this size)
-set_option maxHeartbeats 800000 in
-open Compile in
 /-- What a sentence of the running text or of a definition leaves of the letters `vs` that it introduces, if it is not read. A letter (`Let $F\subseteq E$.`) holds
 to the end of its section, one of a definition in this definition, and a symbol (`We write $F$ for …`, `Throughout, let $F$ be …`) to the end of the article. -/
 def leaveUnread (s : Sentence) (vs : List Codes) (st : St) : St :=
@@ -32657,6 +32654,9 @@ def leaveUnread (s : Sentence) (vs : List Codes) (st : St) : St :=
   | .text => { st with unreadAt := st.unreadAt ++ symbols ++ own.map (s.ctx.sec, ·) }
   | _ => { st with unreadAt := st.unreadAt ++ symbols, unreadLocal := st.unreadLocal ++ own.map (s.ctx.env, ·) }
 
+-- (the compiler needs more than its default budget for a definition of this size)
+set_option maxHeartbeats 800000 in
+open Compile in
 /-- Compile one sentence. A failing sentence leaves no trace in the state. `renew`: the letters that it introduces anew (`Compile.renewals`). -/
 def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (made : Bool) (renew : List (Codes × Bool)) : CState :=
   -- (what the running text of another section says of its sequences does not hold here)
