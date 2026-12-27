@@ -12447,6 +12447,15 @@ line:
 | `\begin{align*} \lvert x\rvert&=x, &&x\ge0,\\ \lvert x\rvert&=-x, &&x<0 \end{align*}`, with an `x` as before or a new one (`\qquad(x\ge0)`, `\text{for }x\ge0`) | what stands at the end of a row is about this row: two statements, one for `$x\ge0$` and one for `$x<0$`. In one row (`\[ \lvert x\rvert=x\quad(x\ge0),\qquad \lvert x\rvert=-x\quad(x<0) \]`) this is refused |
 | `Let $x$ be a real number with $x^3>1$. Then \[ x^2>1, \qquad x>0. \]` | refused: the text has a condition on `x`, so `$x>0$` may be one more statement or one more condition. Write `\quad\text{and}\quad` or `\quad\text{if }` in front of it. A condition of a later letter counts too: after `Let $a$ and $b$ be real numbers with $a>b$.`, `$a\ge0$` at the end of a display is refused. The same after `For every $x>1$ we have`, behind several formulas that name `x` (`\[ x^2\ge0, \qquad x^4\ge0, \qquad x>0. \]`), and with a bound that names its own letter (`$x\le\lvert x\rvert$`) |
 
+**A letter that the text has not introduced** gets its range from the last formula:
+
+| written | read as |
+| --- | --- |
+| `Then \[ x^2>1, \qquad x>1. \]`, `Then \[ x\le x+\varepsilon, \qquad \varepsilon>0. \]` after `Let $x$ be a real number.` | for every `x>1`, for every `\varepsilon>0` |
+| `Suppose that \[ f(x)\ge0, \qquad x>0. \]`, `If \[ \int_0^t f(s)\,ds\le t, \qquad t>0, \] then …` | for every `x>0`, for every `t>0`: the letter is the argument of a function or an index, or it stands in an integral, a sum or a probability |
+| `Suppose that \[ a>0, \qquad b>0. \]` | two assumptions, as the first formula does not name `b` |
+| `Suppose that \[ x\le\varepsilon, \qquad \varepsilon>0. \]`, `If \[ x\in A, \qquad x>2, \] then …` | refused in an assumption or a condition: is it meant for every such number or for one? Write `$x\le\varepsilon$ for every $\varepsilon>0$`, or `$x\in A$ and $x>2$` |
+
 ### Terms of a sequence
 
 After `Let $(a_n)$ be a sequence of real numbers.`, `a_n` is the general term. A statement about
