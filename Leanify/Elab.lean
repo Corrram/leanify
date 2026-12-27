@@ -3457,6 +3457,50 @@ def fittingTypes (tm : MT → M (Tm × Ty)) (types : List Nat) (x : MT) (rest : 
     set st0
     pure ok
 
+/-- The value of a formula that consists of numerals, without a quotient (`2^2\cdot3`). -/
+def wholeValue : Nat → MT → Option Int
+  | 0, _ => none
+  | f + 1, m => match m with
+    | .num n => some (Int.ofNat n)
+    | .add x y => do some ((← wholeValue f x) + (← wholeValue f y))
+    | .minus x y => do some ((← wholeValue f x) - (← wholeValue f y))
+    | .mul x y => do some ((← wholeValue f x) * (← wholeValue f y))
+    | .neg x => (wholeValue f x).map (- ·)
+    | .sup x (.num e) => if e ≤ 64 then (wholeValue f x).map (· ^ e) else none
+    | .app (.id p) [x] => if p == w!"@paren" then wholeValue f x else none
+    | _ => none
+
+/-- The sets that the text has bound whose elements may be written as numerals: `K` of `a field $K$` with the field `structures`. -/
+def setsWithNumerals (sc : Scope) : M (List Codes) := do
+  let st ← get
+  let bound : List (Codes × Ty) := sc ++ (st.envBinders ++ st.fixed.map (·.2)).map fun b => (b.name, b.ty)
+  let mut out : List Codes := []
+  for (n, t) in bound do
+    if let .fn e .prop := t then
+      if (← method e .ofRealIn).isSome then out := out ++ [n]
+  pure out
+
+/-- The finding about a relation between numerals (`1+1=0`, `1\ne0`) or with a number times `1` (`n\cdot1=0`) where the text has such a set: its elements are written in
+the same way. An equation that holds for the numbers (`60=2^2\cdot3\cdot5`) holds for these elements too, and stays one about numbers. -/
+def setNumerals (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M Unit := do
+  if rest.isEmpty || !(rest.all fun (r, _) => [Rel.eq, .ne, .le, .lt, .ge, .gt].contains r) then return
+  let sides := x :: rest.map (·.2)
+  let alone := (relationAs (numeralAs 0) x rest).isSome
+  let equations := rest.all fun (r, _) => r == .eq
+  if !alone && !((equations || rest.all fun (r, _) => r == .eq || r == .ne) && sides.any (timesOne 16)) then return
+  if equations && (wholeValue 32 x).isSome && rest.all (fun (_, y) => wholeValue 32 y == wholeValue 32 x) then return
+  let some n := (← setsWithNumerals sc).head? | return
+  let set : Codes := if n.head? == some 64 then w!"the set that the sentence describes" else w!"$" ++ n ++ w!"$"
+  if alone then
+    fail E.finding (w!"these numerals can be elements of " ++ set ++ w!", and here they would be numbers: give the element a letter (Let $e$ be the identity of " ++
+      (if n.head? == some 64 then w!"$K$" else set) ++ w!".); a numeral beside it is an element as well ($e+e=0$)")
+  for v in ((sides.flatMap (MT.names 32)).filter fun v => v.head? != some 64).eraseDups do
+    let isNumber ← match lookupLocal sc v with
+      | some (_, t) => pure (t == .real)
+      | none => pure ((← lookupGlob v).any fun (_, g) => g.ty == .real)
+    if !isNumber then return
+  fail E.finding (w!"this formula is one about numbers, and it can be meant in " ++ set ++ w!" (a number stands there for a sum of ones): say it with the characteristic (`of characteristic $p$`)")
+
 /-- The finding about `0` and `1` in a lattice. -/
 def boundsFinding (k : Nat) : M Codes := do
   pure (w!"$0$ and $1$ can be the least and the greatest element of " ++ (← tyName (.tvar k)) ++ w!", and in this formula they are numbers: write the two elements with letters that a sentence introduces (Let $a$ be the least element of $L$.)")
@@ -9118,6 +9162,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       else chainRest f sc pf x [(.equiv, .app (.id md) [y, m])]
     | .chain x rest => do
       if let some r ← typedNumerals (term f sc pf) sc x rest then return r
+      setNumerals sc x rest
       numbersInRing sc x rest
       -- an equation between fields (`\partial_tu+\nabla p=f`, `\nabla\cdot u=0`,
       -- `u(\cdot,0)=0`): componentwise, at every point of the fields' domain

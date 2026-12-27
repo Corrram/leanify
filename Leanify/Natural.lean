@@ -1827,13 +1827,14 @@ def introducedIn (is : Items) : List New :=
     let fixed : Bool := row || (subscriptLetters ts).isEmpty
     let before : Bool := match (is.take k).getLast? with | some (.wd w _) => isNoun w | _ => false
     let behind : Bool := noun r || nounAfter (lets k) r
-    let said : Bool := (at_.list && at_.noun) || before || behind
+    let said : Bool := (at_.list && at_.noun && !at_.one) || before || behind
     ({ place := k, whole := at_.whole, letters := vs
        asked := at_.cond && !said && !(relsOf ts).contains (.cmd w!"in")
        again := !at_.cond && (said || at_.exist || !at_.soft)
        own := at_.exist && fixed
        said := behind && !at_.cond && lets k
-       closed := fixed && !at_.weak && (if at_.cond then sequence && said else said || isStatement ts) &&
+       -- (`for every number $x$ and $a_3>5$`: a second range, or a second claim)
+       closed := fixed && !at_.weak && (if at_.cond then sequence && said else said || (isStatement ts && (!at_.list || lets k))) &&
          (row || (letters ts).all fun v => vs.any (·.1 == v)) }, said)
   let params (sign : Bool) (ts : List PTok) : List (Codes × Bool) :=
     match splitTop (fun t => t == .cmd w!"coloneqq" || (sign && t == .msym 61)) (bodyOf ts) with
@@ -2131,19 +2132,26 @@ def sayings (q : Items) : List (Codes × Bool × Bool) :=
 /-- Whether a phrase is one about all objects, `for every $x\in A$`: it introduces its letter anew. -/
 def overAll (q : Items) : Bool := q.head?.any (·.key == w!"for") && (q[1]?).any (·.isIn [w!"every", w!"all", w!"each", w!"any"])
 
-/-- What stands behind the statement `r`: a range (`for every $a>1$`, `for $x\in B$`) or a condition (`if $a>1$`). Nothing for words behind `for` that say
-nothing of a letter (`a bound for $a$`). -/
-def ownTail (r : Items) : Items :=
+/-- Where such words begin behind the statement `r`: a range (`for every $a>1$`, `for $x\in B$`) or a condition (`if $a>1$`), with the words up to the end of
+the statement. None for words behind `for` that say nothing of a letter (`a bound for $a$`). -/
+def ownTailAt (r : Items) : Option (Items × Nat) :=
   let stated := match cutClause r with | some (a, _, _) => a | none => r
-  let at' : Option Nat := (List.range stated.length).find? fun k =>
+  ((List.range stated.length).find? fun k =>
     let q := stated.drop k
     k > 0 && startsClause (stated.take k) &&
       if q.head?.any (·.key == w!"for") then (sayings q).any fun (_, kind, more) => overAll q || kind || more
       else (ph!"unless" :: conditionWords).any (starts · q) && !iffWords.any (starts · q) &&
-        !(stated[k - 1]?).any (·.isIn [w!"only", w!"and", w!"not", w!"exactly", w!"precisely", w!"except", w!"even"])
-  match at' with
-  | some k => stated.drop k
+        !(stated[k - 1]?).any (·.isIn [w!"only", w!"and", w!"not", w!"exactly", w!"precisely", w!"except", w!"even"])).map (stated, ·)
+
+/-- What stands behind the statement `r`: `for every $a>1$`, `if $a>1$`. -/
+def ownTail (r : Items) : Items := match ownTailAt r with
+  | some (stated, k) => stated.drop k
   | none => []
+
+/-- Whether the words end behind `, with`, which goes on with the statement before it: `$a$ is decreasing on $(0,1)$, with $a(v)=0$`. -/
+def endsInWith (is : Items) : Bool := match cutLast [ph!", with"] is with
+  | some (_, _, y) => !has [[44], [59]] y
+  | none => false
 
 /-- Over what the statement `r` ranges, in front of it or behind it: `for every $a>1$`, `for $x\in B$`, `if $a>1$` in front. -/
 def ownRange (r : Items) : Items :=
@@ -2241,6 +2249,9 @@ def unclearFront (avoid : List Codes) (read : Bool) (toks : List PTok) : Option 
       let behind := own.isEmpty
       let own := if behind then ownTail r else own
       if own.isEmpty || addsCondition own then none
+      -- (`For $0<v<1$ we have …, with $a(v)=0$ for $v\ge\frac12$ and $b(v)=1$ for $v\le\frac12$`: what stands behind `, with` belongs to the statement
+      -- before it, and has its range too)
+      if behind && !overAll own && endsInWith (b.take (i + ((ownTailAt r).map (·.2)).getD 0)) then none
       let (v, _) ← (sayings own).find? fun (v, kind, more) => said.any fun (w, kind', more') => v == w &&
         let adds : Bool := kind' && !more' && !kind && more
         let known : Bool := avoid.contains v
