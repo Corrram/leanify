@@ -292,7 +292,9 @@ def judge(D, w, k, n, text, claims, plain):
         return "alone"
     rs = [outer(x) for x in claims]
     nf, cs, c = rs[0]
-    if len(rs) > 1 and all(x[0] == nf and x[1] == cs for x in rs):
+    if len(rs) > 1:
+        if any(x[0] != nf or x[1] != cs for x in rs):
+            return "wrong"
         c = R.mk([x[2] for x in rs])
     if k == "comb":
         s, _, form = n.partition(" | ")
@@ -314,8 +316,8 @@ def judge(D, w, k, n, text, claims, plain):
     return "right" if got == want else "wrong"
 
 
-def test(read, every=1):
-    cases = list(sentences())[::every]
+def test(read, part=slice(None)):
+    cases = list(sentences())[part]
     first = [(D, w, CTX.get(D, "") + FORMS["then is W"](D, w)) for D in DOM for w in W]
     plain = {(D, w): outer(r["claims"][0])[2] for (D, w, _), r in zip(first, read([x[2] for x in first])) if r["read"] and r["claims"]}
     for (D, w, k, n, text), r in zip(cases, read([c[4] for c in cases])):

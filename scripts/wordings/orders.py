@@ -10,7 +10,7 @@ all of them. Such a sentence must not be read (`NEGATED`)."""
 
 import itertools
 
-from .readings import agree
+from .readings import compared
 
 CTX = "Let $A$ and $B$ be sets of real numbers and let $a$, $b$ and $c$ be real numbers. "
 # (singular, plural, article) of the first object `x` and of the second one `y`
@@ -153,8 +153,8 @@ def sentences():
             yield put(place, words + " " + fill(range_, noun(two))), None
 
 
-def test(read, every=1):
-    cases = list(sentences())[::every]
+def test(read, part=slice(None)):
+    cases = list(sentences())[part]
     texts = sorted({t for c in cases for t in c if t})
     res = dict(zip(texts, read(texts)))
     for text, plain in cases:
@@ -166,4 +166,4 @@ def test(read, every=1):
         elif not res[plain]["read"]:
             yield "alone", text, [r["claims"], "the plain form is not read:", plain]
         else:
-            yield "right" if agree(r["claims"], res[plain]["claims"]) else "wrong", text, [r["claims"], "the plain form:", res[plain]["claims"]]
+            yield compared(r["claims"], res[plain]["claims"]), text, [r["claims"], "the plain form:", res[plain]["claims"]]

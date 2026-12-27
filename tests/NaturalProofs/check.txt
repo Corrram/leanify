@@ -1,0 +1,166 @@
+tests/NaturalProofs/article.tex:14:38: info: claim 0: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalProofs/article.tex:17:1: info: claim 1: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<x+2
+tests/NaturalProofs/article.tex:18:1: info: claim 2: \forall x\in \mathbb{R}\text{ with }2<x,\ 0<x-2
+tests/NaturalProofs/article.tex:19:1: info: claim 3: \forall x\in \mathbb{R}\text{ with }2<x,\ 0<(x-2)\,(x+2)
+tests/NaturalProofs/article.tex:20:1: info: claim 4: \forall x\in \mathbb{R}\text{ with }2<x,\ 0<{x}^{2}-4
+tests/NaturalProofs/article.tex:21:1: info: claim 5: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalProofs/article.tex:25:27: info: claim 6: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/NaturalProofs/article.tex:28:1: info: the proof of the result before it is not read completely (Leanify cannot read 9 of its 10 sentences): the result before it can be checked, but it is not derived from this proof
+tests/NaturalProofs/article.tex:37:1: info: claim 7: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:37:1: info: claim 7 follows 9 sentences that Leanify does not read (lines 28, 29, 30, 31, 32, 33, …): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalProofs/article.tex:43:40: info: claim 8: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ x<1
+tests/NaturalProofs/article.tex:47:1: info: claim 9: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ 1\le x\Rightarrow 1\le {x}^{2}
+tests/NaturalProofs/article.tex:48:1: info: claim 10: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ 1\le x\Rightarrow \bot
+tests/NaturalProofs/article.tex:48:1: info: claim 11: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ x<1
+tests/NaturalProofs/article.tex:52:40: info: claim 12: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ x<1
+tests/NaturalProofs/article.tex:56:1: info: claim 13: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ 1\le x\Rightarrow 1\le {x}^{2}
+tests/NaturalProofs/article.tex:57:1: info: claim 14: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ 1\le x\Rightarrow \bot
+tests/NaturalProofs/article.tex:57:1: info: claim 15: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ x<1
+tests/NaturalProofs/article.tex:61:40: info: claim 16: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ x<1
+tests/NaturalProofs/article.tex:65:1: info: claim 17: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ 1\le x\Rightarrow 1\le {x}^{2}
+tests/NaturalProofs/article.tex:66:1: info: claim 18: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ 1\le x\Rightarrow \bot
+tests/NaturalProofs/article.tex:66:1: info: claim 19: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ x<1
+tests/NaturalProofs/article.tex:71:47: info: claim 20: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x+y<2,\ x<1\lor y<1
+tests/NaturalProofs/article.tex:75:1: info: claim 21: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x+y<2,\ 1\le x\Rightarrow 1\le y\Rightarrow 2\le x+y
+tests/NaturalProofs/article.tex:75:1: info: claim 22: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x+y<2,\ 1\le x\Rightarrow 1\le y\Rightarrow \bot
+tests/NaturalProofs/article.tex:76:1: info: claim 23: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x+y<2,\ x<1\lor y<1
+tests/NaturalProofs/article.tex:81:40: info: claim 24: \forall x\in \mathbb{R}\text{ with }{x}^{2}=x,\ x\le 1
+tests/NaturalProofs/article.tex:85:1: info: claim 25: \forall x\in \mathbb{R}\text{ with }{x}^{2}=x,\ \neg (x=0)\Rightarrow 1<x\Rightarrow x<{x}^{2}
+tests/NaturalProofs/article.tex:85:1: info: claim 26: \forall x\in \mathbb{R}\text{ with }{x}^{2}=x,\ \neg (x=0)\Rightarrow 1<x\Rightarrow \bot
+tests/NaturalProofs/article.tex:86:1: info: claim 27: \forall x\in \mathbb{R}\text{ with }{x}^{2}=x,\ \neg (x=0)\Rightarrow x\le 1
+tests/NaturalProofs/article.tex:91:40: info: claim 28: \forall x\in \mathbb{R}\text{ with }{x}^{2}=0,\ x=0
+tests/NaturalProofs/article.tex:96:1: info: claim 29: \forall x\in \mathbb{R}\text{ with }{x}^{2}=0,\ \neg (x=0)\Rightarrow 0<x\Rightarrow 0<{x}^{2}
+tests/NaturalProofs/article.tex:96:1: info: claim 30: \forall x\in \mathbb{R}\text{ with }{x}^{2}=0,\ \neg (x=0)\Rightarrow 0<x\Rightarrow \bot
+tests/NaturalProofs/article.tex:98:1: info: claim 31: \forall x\in \mathbb{R}\text{ with }{x}^{2}=0,\ \neg (x=0)\Rightarrow x<0\Rightarrow 0<{x}^{2}
+tests/NaturalProofs/article.tex:98:1: info: claim 32: \forall x\in \mathbb{R}\text{ with }{x}^{2}=0,\ \neg (x=0)\Rightarrow x<0\Rightarrow \bot
+tests/NaturalProofs/article.tex:99:1: info: claim 33: \forall x\in \mathbb{R}\text{ with }{x}^{2}=0,\ x=0
+tests/NaturalProofs/article.tex:104:27: info: claim 34: \forall x\in \mathbb{R},\ x\le \lvert x\rvert
+tests/NaturalProofs/article.tex:107:1: info: the proof of the result before it is not read completely (Leanify cannot read 1 of its 1 sentences): the result before it can be checked, but it is not derived from this proof
+tests/NaturalProofs/article.tex:113:42: info: claim 35: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \forall z\in \mathbb{R},\ x(z)\land y(z)\Leftrightarrow y(z)\land x(z)
+tests/NaturalProofs/article.tex:117:1: info: claim 36: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \forall z\in \mathbb{R}\text{ with }x(z)\land y(z),\ y(z)\land x(z)
+tests/NaturalProofs/article.tex:119:1: info: claim 37: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \forall z\in \mathbb{R}\text{ with }y(z)\land x(z),\ x(z)\land y(z)
+tests/NaturalProofs/article.tex:123:42: info: claim 38: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \forall z\in \mathbb{R},\ x(z)\land y(z)\Leftrightarrow y(z)\land x(z)
+tests/NaturalProofs/article.tex:127:1: info: claim 39: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \forall z\in \mathbb{R}\text{ with }x(z)\land y(z),\ y(z)\land x(z)
+tests/NaturalProofs/article.tex:129:1: info: claim 40: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \forall z\in \mathbb{R}\text{ with }y(z)\land x(z),\ x(z)\land y(z)
+tests/NaturalProofs/article.tex:133:1: info: claim 41: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:137:1: info: claim 42: \forall x\in \mathbb{R}\text{ with }0\le x,\ 0\le x\,x
+tests/NaturalProofs/article.tex:139:1: info: claim 43: \forall x\in \mathbb{R}\text{ with }x<0,\ 0\le (-x)\,(-x)
+tests/NaturalProofs/article.tex:146:24: info: claim 44: \forall x\in \mathbb{Z},\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}+x=2\,z
+tests/NaturalProofs/article.tex:150:1: info: claim 45: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
+tests/NaturalProofs/article.tex:152:1: info: claim 46: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z+1)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z+1)
+tests/NaturalProofs/article.tex:156:47: info: claim 47: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalProofs/article.tex:156:83: info: claim 48: \forall x\in \mathbb{R}\text{ with }x\le 1,\ {x}^{3}\le 1
+tests/NaturalProofs/article.tex:160:49: info: claim 49: \forall x\in \mathbb{R}\text{ with }0\le x,\ 0\le {x}^{3}
+tests/NaturalProofs/article.tex:160:76: info: claim 50: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
+tests/NaturalProofs/article.tex:165:34: info: claim 51: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0\le {x}^{2}+{y}^{2}
+tests/NaturalProofs/article.tex:169:1: info: claim 52: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{3}
+tests/NaturalProofs/article.tex:171:1: info: claim 53: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0<x\Rightarrow 0<y\Rightarrow 0<x\,y
+tests/NaturalProofs/article.tex:172:1: warning: this assumption excludes one before it that still holds here, so that the statements under it would say nothing: `Suppose now that …` ends the assumption directly before it, and a heading or an `\item` for each case ends all that the case before has assumed: sentence not checked
+tests/NaturalProofs/article.tex:173:1: info: claim 54: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0<x\Rightarrow 0<y\Rightarrow {x}^{3}\le 0
+tests/NaturalProofs/article.tex:173:1: info: claim 54 follows a sentence that Leanify does not read (line 172): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalProofs/article.tex:178:27: info: claim 55: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/NaturalProofs/article.tex:182:1: info: claim 56: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalProofs/article.tex:183:1: warning: the condition of this statement excludes an assumption before it that still holds here, so that the statement would say nothing: begin the other case with `Suppose now that …`, or write this statement before the assumption: sentence not checked
+tests/NaturalProofs/article.tex:188:50: info: claim 57: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
+tests/NaturalProofs/article.tex:188:70: warning: an earlier sentence assumes a condition on $n$, and the words do not say whether it still holds: write `Suppose, in addition, that …` if it does, and `Suppose now that …` for another case: sentence not checked; n is then undefined at line 188
+tests/NaturalProofs/article.tex:193:80: info: claim 58: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0<x\Rightarrow 0<y\Rightarrow 0<x\,y
+tests/NaturalProofs/article.tex:193:117: info: claim 59: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0<x\Rightarrow y<0\Rightarrow x\,y<0
+tests/NaturalProofs/article.tex:199:27: info: claim 60: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/NaturalProofs/article.tex:204:1: info: claim 61: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }1\le y,\ 0\le x\land y=1+x\Rightarrow 1+x\le y
+tests/NaturalProofs/article.tex:206:1: info: claim 62: \forall x\in \mathbb{R}\text{ with }x<1,\ 0<1-x
+tests/NaturalProofs/article.tex:211:40: info: claim 63: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ x<1
+tests/NaturalProofs/article.tex:216:1: info: claim 64: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }{y}^{2}<1,\ 1\le y\Rightarrow 0\le x\land y=1+x\Rightarrow 1\le {y}^{2}
+tests/NaturalProofs/article.tex:216:1: info: claim 65: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }{y}^{2}<1,\ 1\le y\Rightarrow 0\le x\land y=1+x\Rightarrow \bot
+tests/NaturalProofs/article.tex:217:1: info: claim 66: \forall x\in \mathbb{R}\text{ with }{x}^{2}<1,\ x<1
+tests/NaturalProofs/article.tex:222:27: info: claim 67: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/NaturalProofs/article.tex:226:63: info: claim 68: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }1\le y,\ 0\le x\land y=1+x\Rightarrow 1+x\le y
+tests/NaturalProofs/article.tex:227:27: info: claim 69: \forall x\in \mathbb{R}\text{ with }x<1,\ 0<1-x
+tests/NaturalProofs/article.tex:234:27: info: claim 70: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:237:40: info: claim 71: \forall x\in \mathbb{R}\text{ with }0\le x,\ 0\le {x}^{3}
+tests/NaturalProofs/article.tex:239:38: info: claim 72: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
+tests/NaturalProofs/article.tex:241:1: info: claim 73: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:246:27: info: claim 74: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:249:25: info: claim 75: \forall x\in \mathbb{R}\text{ with }0\le x,\ 0\le {x}^{3}
+tests/NaturalProofs/article.tex:251:23: info: claim 76: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
+tests/NaturalProofs/article.tex:253:1: info: claim 77: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:257:27: info: claim 78: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:262:16: info: claim 79: \forall x\in \mathbb{R}\text{ with }0\le x,\ 0\le {x}^{3}
+tests/NaturalProofs/article.tex:263:14: info: claim 80: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
+tests/NaturalProofs/article.tex:265:1: info: claim 81: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:269:27: info: claim 82: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:272:43: info: claim 83: \forall x\in \mathbb{R}\text{ with }0\le x,\ 0\le {x}^{3}
+tests/NaturalProofs/article.tex:273:41: info: claim 84: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
+tests/NaturalProofs/article.tex:277:27: info: claim 85: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/NaturalProofs/article.tex:280:25: info: claim 86: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalProofs/article.tex:282:1: info: claim 87: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/NaturalProofs/article.tex:287:27: info: claim 88: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:290:1: warning: the words do not say whether this formula is the condition of a case or what is proved: write a sentence (Suppose that $…$. for the condition, We show that $…$. for the claim): sentence not checked
+tests/NaturalProofs/article.tex:290:14: info: claim 89: \forall x\in \mathbb{R},\ 0\le {x}^{3}
+tests/NaturalProofs/article.tex:290:14: info: claim 89 follows a sentence that Leanify does not read (line 290): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalProofs/article.tex:292:1: warning: the words do not say whether this formula is the condition of a case or what is proved: write a sentence (Suppose that $…$. for the condition, We show that $…$. for the claim): sentence not checked
+tests/NaturalProofs/article.tex:292:13: info: claim 90: \forall x\in \mathbb{R},\ {x}^{3}<0
+tests/NaturalProofs/article.tex:292:13: info: claim 90 follows 2 sentences that Leanify does not read (lines 290, 292): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalProofs/article.tex:297:27: info: claim 91: \forall x\in \mathbb{R},\ 0\le {x}^{2}+{x}^{4}
+tests/NaturalProofs/article.tex:300:1: info: the proof of the result before it is not read completely (Leanify cannot read 3 of its 5 sentences): the result before it can be checked, but it is not derived from this proof
+tests/NaturalProofs/article.tex:302:7: info: claim 92: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalProofs/article.tex:302:7: info: claim 92 follows a sentence that Leanify does not read (line 300): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalProofs/article.tex:303:7: info: claim 93: \forall x\in \mathbb{R},\ 0\le {x}^{4}
+tests/NaturalProofs/article.tex:303:7: info: claim 93 follows 2 sentences that Leanify does not read (lines 300, 302): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalProofs/article.tex:310:27: info: claim 94: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{3}
+tests/NaturalProofs/article.tex:310:51: info: claim 95: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
+tests/NaturalProofs/article.tex:310:75: info: claim 96: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{2}
+tests/NaturalProofs/article.tex:310:75: info: claim 97: \forall x\in \mathbb{R}\text{ with }x<0,\ 0<{x}^{2}
+tests/NaturalProofs/article.tex:314:53: info: claim 98: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{3}
+tests/NaturalProofs/article.tex:314:91: info: claim 99: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
+tests/NaturalProofs/article.tex:314:105: info: claim 100: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{2}
+tests/NaturalProofs/article.tex:314:105: info: claim 101: \forall x\in \mathbb{R}\text{ with }x<0,\ 0<{x}^{2}
+tests/NaturalProofs/article.tex:319:27: warning: these words speak of cases, and no sentence before them says which these are: say under which condition this statement holds (If $x>0$ or $x<0$, then …): sentence not checked
+tests/NaturalProofs/article.tex:323:27: info: claim 102: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{3}
+tests/NaturalProofs/article.tex:323:51: info: claim 103: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
+tests/NaturalProofs/article.tex:323:75: warning: these words speak of another number of cases than the sentences before them name: say under which condition this statement holds (If $x>0$ or $x<0$, then …): sentence not checked
+tests/NaturalProofs/article.tex:328:27: info: claim 104: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/NaturalProofs/article.tex:332:1: info: claim 105: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{3}
+tests/NaturalProofs/article.tex:333:1: warning: these words speak of cases, and the sentences before them name one alone, the last assumption: begin the other case with `Suppose now that …`, or write this statement before the assumption: sentence not checked
+tests/NaturalProofs/article.tex:337:40: info: claim 106: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<{x}^{2}
+tests/NaturalProofs/article.tex:340:1: info: claim 107: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<x\lor x<0
+tests/NaturalProofs/article.tex:341:1: info: claim 108: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<{x}^{2}
+tests/NaturalProofs/article.tex:347:50: info: claim 109: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
+tests/NaturalProofs/article.tex:347:70: info: claim 110: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)
+tests/NaturalProofs/article.tex:351:50: info: claim 111: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
+tests/NaturalProofs/article.tex:351:110: info: claim 112: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)
+tests/NaturalProofs/article.tex:355:24: info: claim 113: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
+tests/NaturalProofs/article.tex:355:60: info: claim 114: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)
+tests/NaturalProofs/article.tex:359:62: info: claim 115: \forall x\in \mathrm{El}\to \mathrm{Prop}\text{ with }\operatorname{Group}(x),\ (\forall y\in \mathrm{El}\text{ with }x(y),\ \forall z\in \mathrm{El}\text{ with }x(z),\ y\,z=z\,y)\Rightarrow (\forall z\in \mathrm{El},\ \forall s\in \mathrm{El}\text{ with }x(z)\land x(s),\ z\,s=s\,z)
+tests/NaturalProofs/article.tex:359:83: info: claim 116: \forall x\in \mathrm{El}\to \mathrm{Prop}\text{ with }\operatorname{Group}(x),\ (\forall z\in \mathrm{El},\ \forall s\in \mathrm{El}\text{ with }x(z)\land x(s),\ z\,s=s\,z)\Rightarrow \forall y\in \mathrm{El}\text{ with }x(y),\ \forall z\in \mathrm{El}\text{ with }x(z),\ y\,z=z\,y
+tests/NaturalProofs/article.tex:363:12: info: claim 117: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{3}
+tests/NaturalProofs/article.tex:363:26: info: claim 118: \forall x\in \mathbb{R}\text{ with }1<{x}^{3},\ 1<x
+tests/NaturalProofs/article.tex:367:27: info: claim 119: \forall x\in \mathbb{R},\ 1<x\Leftrightarrow 1<{x}^{3}
+tests/NaturalProofs/article.tex:371:1: info: claim 120: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{3}
+tests/NaturalProofs/article.tex:373:1: info: claim 121: \forall x\in \mathbb{R}\text{ with }1<{x}^{3},\ 1<x
+tests/NaturalProofs/article.tex:378:64: info: claim 122: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0<x\Rightarrow 0<y\Rightarrow 0<x\,y
+tests/NaturalProofs/article.tex:378:77: warning: the words do not say whether the last assumption still holds for this converse: write it with an assumption of its own (Conversely, suppose that …. Then …), or leave out `Conversely` where the assumption holds: sentence not checked
+tests/NaturalProofs/article.tex:382:29: info: claim 123: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z),\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z
+tests/NaturalProofs/article.tex:382:49: warning: an earlier sentence introduces $n$ with a condition, and the words do not say whether it still holds for this converse: write it with an object of its own (Conversely, let $n$ be a … with …. Then …), or leave out `Conversely` where the condition holds: sentence not checked
+tests/NaturalProofs/article.tex:387:50: info: claim 124: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
+tests/NaturalProofs/article.tex:387:98: info: claim 125: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)
+tests/NaturalProofs/article.tex:393:34: info: claim 126: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<x\land 0<y,\ {(x\,y)}^{\frac{1}{2}}\le \frac{x+y}{2}
+tests/NaturalProofs/article.tex:393:88: info: claim 127: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<x\land 0<y,\ {(x\,y)}^{\frac{1}{2}}=\frac{x+y}{2}\Leftrightarrow x=y
+tests/NaturalProofs/article.tex:397:34: info: claim 128: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 2\,x\,y\le {x}^{2}+{y}^{2}
+tests/NaturalProofs/article.tex:397:57: info: claim 129: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 2\,x\,y={x}^{2}+{y}^{2}\Leftrightarrow x=y
+tests/NaturalProofs/article.tex:402:34: info: claim 130: \forall x\in \mathbb{R},\ x\le \lvert x\rvert
+tests/NaturalProofs/article.tex:402:34: info: claim 131: \forall x\in \mathbb{R},\ x\le \lvert x\rvert
+tests/NaturalProofs/article.tex:402:64: warning: the claim names $b$, and it is not read as the $b$ that the text introduces before it: say in the claim itself what $b$ is: sentence not checked
+tests/NaturalProofs/article.tex:406:34: info: claim 132: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x+y=y+x
+tests/NaturalProofs/article.tex:406:50: warning: the claim names $b$, and it is not read as the $b$ that the text introduces before it: say in the claim itself what $b$ is: sentence not checked
+tests/NaturalProofs/article.tex:412:32: info: claim 133: \forall x\in \mathbb{Z}\text{ with }0<x,\ x\le {x}^{2}
+tests/NaturalProofs/article.tex:417:1: info: claim 134: \forall x\in \mathbb{Z}\text{ with }0<x,\ (\forall y\in \mathbb{Z}\text{ with }y<x,\ y\in \mathbb{Z}\land 0<y\Rightarrow y\le {y}^{2})\Rightarrow x\le {x}^{2}
+tests/NaturalProofs/article.tex:422:72: info: claim 135: \forall x\in \mathbb{Z}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }y<x,\ y<x+1
+tests/NaturalProofs/article.tex:426:1: warning: another variable of the result depends on the variable of the induction, so that the words do not say what the statement for another value of it is: write the hypothesis out (Assume that $…$ for every …): sentence not checked
+tests/NaturalProofs/article.tex:427:1: warning: another variable of the result depends on the variable of the induction, so that the words do not say what the statement for another value of it is: write the hypothesis out (Assume that $…$ for every …): sentence not checked
+tests/NaturalProofs/article.tex: 0 definitions, 136 claims
+  text: 0 compiled, 0 failed, 2 prose (of 2)
+  results: 131 compiled, 8 failed, 0 prose (of 139)
+  proofs: 109 compiled, 7 failed, 13 prose (of 129)
+  all: 240 compiled, 15 failed, 15 prose (of 270)
+  complete proofs: 22 of 30 (a result is derived from a proof that is read completely)
+tests/NaturalProofs/article.tex: 6 of the 136 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)

@@ -514,11 +514,11 @@ def spread(t, k=0):
     return t
 
 
-def agree(cs, ds):
-    """Whether two lists of claims (as printed, or as trees) say the same by logic alone (`∀x ∀y` and `∀y ∀x`; two claims and one claim with
-    `and`): they hold in the same models."""
+def compared(cs, ds):
+    """`right` if two lists of claims (as printed, or as trees) say the same by logic alone (`∀x ∀y` and `∀y ∀x`; two claims and one claim with
+    `and`): they hold in the same models. `skipped` if they hold in every model: so do any two statements that are always true."""
     if len(cs) == len(ds) and all(isinstance(c, str) for c in cs + ds) and all(map(equal, cs, ds)):
-        return True
+        return "right"
     trees = [[tree(c) if isinstance(c, str) else c for c in claims] for claims in (cs, ds)]
     models = [functools.reduce(lambda found, t: found & holds(spread(t), {}), ts, ALL) for ts in trees]
-    return models[0] == models[1]
+    return "wrong" if models[0] != models[1] else "skipped" if models[1] == ALL else "right"

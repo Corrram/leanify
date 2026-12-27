@@ -42,9 +42,9 @@ structure Context where
   /-- The labels in a list that is the statement of the sentence (`Then: \begin{enumerate} \item\label{i} …`), item by item: `[]` for an item without one. -/
   partLabels : List Codes := []
   /-- What a sentence of the standing context is in the text: `1`: `Let …`; `3`: an assumption; `2`: an assumption of which the words do not say whether it
-  holds in the results; `0` for every other sentence. -/
+  holds in the results; `4`: `In this example, let …`, of which they do not say it either; `0` for every other sentence. -/
   ofText : Nat := 0
-  /-- The letters that such a sentence introduces anew, after a result or in another section: what the text has said of them before does not hold any more. -/
+  /-- The letters that such a sentence introduces anew: what the text has said of them before does not hold any more. -/
   anew : List Codes := []
   /-- The letters of which the running text assumes something that this result does not state (`Standing.expand`): it cannot take them from the text. -/
   assumed : List Codes := []
@@ -285,6 +285,12 @@ def flush (s : St) : St :=
   | [] => s
   | c =>
     let toks := c.reverse
+    -- (formulas that begin a paragraph as a heading does, `\emph{$x\ge0$.}`: only a proof has cases. `\paragraph{Uniqueness.}` in a proof is such a heading)
+    let toks := match toks with
+      | ⟨.cmd h, p, m⟩ :: r =>
+        if h == w!"@paraheading" && s.ctx.kind != .proof && r.any (·.math) then r
+        else if (h == w!"paragraph" || h == w!"subparagraph") && s.ctx.kind == .proof then ⟨.cmd w!"@paraheading", p, m⟩ :: r else toks
+      | _ => toks
     let start := (toks.headD default).pos
     let stop := (c.headD default).pos + 1
     let keep (toks : List PTok) : St :=

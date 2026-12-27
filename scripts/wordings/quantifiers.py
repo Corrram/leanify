@@ -83,8 +83,8 @@ def low(s):
 
 
 def plain(q, np, place):
-    s, p, art, st = np[:4]
-    s = np[4] if len(np) > 4 else s
+    art, st = np[2:4]
+    s = np[4] if len(np) > 4 else np[0]
     body = ("for every " + s + ", " + st) if q == "all" else ("there is " + (art + " " if art else "") + s + " such that " + st)
     return put(place, body)
 
@@ -119,8 +119,8 @@ def sentences():
         yield front + at.format(v=v, s="$x^2\\neq 7$"), front + "If $x=" + v + "$, then $x^2\\neq 7$."
 
 
-def test(read, every=1):
-    cases = [c for c in sentences() if c[0]][::every]
+def test(read, part=slice(None)):
+    cases = [c for c in sentences() if c[0]][part]
     texts = sorted({t for c in cases for t in c})
     res = dict(zip(texts, read(texts)))
     for text, pl in cases:

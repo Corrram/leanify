@@ -47,8 +47,15 @@ def atom : List PTok → Option (List PTok × Codes × List PTok)
     | .cmd n =>
       if Math.greekNames.contains n then some ([t], n, r) else
       let accent : Bool := Math.decorations.contains n || hats.contains n
-      if ![w!"mathcal", w!"mathscr", w!"mathfrak", w!"mathbf", w!"mathsf"].contains n && !accent then none else
+      if !Math.letterFonts.contains n && !accent then none else
       let n := if hats.contains n then w!"hat" else n
+      -- (`\bar{\mathbf{x}}`)
+      let inFont : Option (List PTok × Codes × List PTok) := match r with
+        | o :: r' => if !accent || o.tok != .lbrace then none else match Math.fontLetter r' with
+          | some (k, z :: rest) => if z.tok == .rbrace then some (t :: r.take (r.length - rest.length), n ++ [123] ++ k ++ [125], rest) else none
+          | _ => none
+        | [] => none
+      if inFont.isSome then inFont else
       match r with
       | o :: x :: z :: r' =>
         if o.tok == .lbrace && z.tok == .rbrace then
@@ -167,7 +174,7 @@ def isPrimed (n : Codes) : Bool := n.getLast? == some 39
 /-! ### Names with an index or an accent
 
 `every $x\in A$ satisfies $x<x_0$, and $x_0>0$`: where the article has given `x_0` a meaning, it is another letter than the `x` of the phrase, and the
-second statement says nothing of `x`. The name becomes one token (`Math.isOwnName`), which the formula parser reads as before. -/
+second statement says nothing of `x`. The name becomes one token (`Math.isOwnName`), which the formula parser reads like the name itself. -/
 
 /-- The key of a name that `atom` has found (`x`, `\gamma`, `\bar{x}`), and its letter. -/
 def atomKeys (own : List PTok) (nm : Codes) : Codes × Codes :=
@@ -383,7 +390,7 @@ def lettersOf (ts : List PTok) : List Codes :=
     | 0, _ => []
     | f + 1, ts => match atom ts with
       | some (_, nm, r) => nm :: (match splitTop (· == .msym 44) r with | some (_, _, more) => go f more | none => [])
-      | none => (match ts with | t :: r => if t.tok == .cmd w!"dots" || t.tok == .cmd w!"ldots" || t.tok == .msym 44 || isFused t then go f r else [] | [] => [])
+      | none => (match ts with | t :: r => if isDots [t] || t.tok == .msym 44 || isFused t then go f r else [] | [] => [])
   go (l.length + 1) l
 
 def letters (ts : List PTok) : List Codes := lettersOf (bodyOf ts)
@@ -494,7 +501,7 @@ def symbolsOf (ts : List PTok) : List (Codes × Option Codes) :=
     | f + 1, ts => match atom ts with
       | some (_, nm, r) => (if nm.length > 1 then 92 :: nm else nm, sub r) ::
         (match splitTop (· == .msym 44) r with | some (_, _, more) => go f more | none => [])
-      | none => (match ts with | t :: r => if t.tok == .cmd w!"dots" || t.tok == .cmd w!"ldots" || t.tok == .msym 44 || isFused t then go f r else [] | [] => [])
+      | none => (match ts with | t :: r => if isDots [t] || t.tok == .msym 44 || isFused t then go f r else [] | [] => [])
   go (l.length + 1) l
 
 /-- Whether a sentence with `let`, `set`, `define` gives the symbol `key` a meaning: `a` and `S` in `Let $a=1$ and $S=\{1,2\}$.`, `a_1` in
@@ -805,10 +812,10 @@ def inside (ts : List PTok) : List PTok := if ts.head?.any (·.tok == .mopen) th
 /-- `\{0,1,2,\dots\}`, `\{1,2,\dots\}`, `(0,\infty)`, `[0,\infty)`. -/
 def numberSetValue (ts : List PTok) : Option NumberSet :=
   let ks : List Tok := (ts.filter fun t => t.tok != .cmd w!"left" && t.tok != .cmd w!"right" && t.tok != .lbrace && t.tok != .rbrace).map (·.tok)
-  let listed (r : List Tok) : Bool := r.getLast? == some (.csym 125) && r.dropLast.any (fun t => [Tok.cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots", .cmd w!"dotsc"].contains t) &&
+  let listed (r : List Tok) : Bool := r.getLast? == some (.csym 125) && r.dropLast.any (fun t => Math.wDots.any (t == .cmd ·)) &&
     r.dropLast.all fun t => match t with
       | .mnum _ => true
-      | t => [Tok.msym 44, .cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots", .cmd w!"dotsc"].contains t
+      | t => t == .msym 44 || Math.wDots.any (t == .cmd ·)
   match ks with
   | .csym 123 :: .mnum 0 :: .msym 44 :: .mnum 1 :: r => if listed r then some .natural else none
   | .csym 123 :: .mnum 1 :: .msym 44 :: .mnum 2 :: r => if listed r then some .positive else none
@@ -1111,7 +1118,7 @@ def headKeys (formula : List PTok) (what : Items) : List Codes :=
     w!"permutations", w!"path", w!"paths", w!"walk", w!"composition", w!"sequence", w!"index", w!"multi", w!"letters", w!"parts", w!"entries"].contains
   let bars (x : List Tok) : List Codes := match x with
     | [.mvar c] => if 65 ≤ c && c ≤ 90 then [w!"|A|", w!"|v|"] else if ofList then [w!"|v|"] else [w!"|x|", w!"|v|"]
-    | [.cmd n] => if ofList then [w!"|v|"] else if Natural.greek.contains n then [w!"|x|", w!"|v|"] else [w!"|x|", w!"|A|", w!"|v|"]
+    | [.cmd n] => if ofList then [w!"|v|"] else if Math.greekNames.contains n then [w!"|x|", w!"|v|"] else [w!"|x|", w!"|A|", w!"|v|"]
     | _ => [w!"|x|", w!"|A|", w!"|v|"]
   if let some (k, _) := numberSymbol l then [k] else
   match ks with
@@ -1146,6 +1153,9 @@ def Telling.keys (t : Telling) : List Codes :=
     | some (l, e, _) => (numberSymbol l).isSome || (l.filter fun t => t.tok != .lbrace && t.tok != .rbrace).length == 1 ||
         isDefSign e || (e.tok == .msym 61 && t.lasting)
   let ks := if alone then headKeys t.formula t.what else []
+  -- (`For $0\le e\le1/2$, …`: the letter between two numbers)
+  let ks := if !ks.isEmpty || t.how == .told then ks else
+    t.names.filterMap fun (x, sub, applied) => if sub.isNone && !applied && hasUsual x then some x else none
   -- (`$\pi(x)$ denotes the number of primes up to $x$`: nothing about the number `\pi`)
   if ks.contains w!"\\pi(" && t.what.any (·.isIn [w!"prime", w!"primes"]) then [w!"\\pi("] else ks
 
@@ -1178,19 +1188,26 @@ structure WordTelling where
   names : Bool := false
   /-- It says what the objects need not have (`Here, rings need not have an identity.`). -/
   loosens : Bool := false
-  /-- It explains the word by the same word with another one before it (`… is called increasing if it is strictly increasing`). -/
+  /-- It explains the word by the same word with another one before it (`… is called increasing if it is strictly increasing`, `By a graph we mean a finite
+  graph.`). -/
   narrows : Bool := false
+  /-- The words that explain it, where there are only words: `strictly increasing function`. -/
+  means : List Codes := []
   /-- It recalls what the word means (`As usual, …`, `Recall that …`). -/
   recalled : Bool := false
   deriving Inhabited
 
-/-- How many pieces at the start are a phrase that gives the sentence its place: `in this article`, `throughout the rest of the paper`, `from now on`. -/
+/-- How many pieces at the start are a phrase that gives the sentence its place: `in this article`, `throughout the rest of the paper`, `from now on`, `unless
+stated otherwise`. -/
 def placeLength (is : Items) : Nat :=
   let at? (k : Nat) (ws : List Codes) : Bool := is[k]?.any (·.isIn ws)
   let texts : List Codes := [w!"paper", w!"article", w!"note", w!"notes", w!"section", w!"subsection", w!"chapter", w!"work", w!"text", w!"appendix", w!"thesis",
     w!"survey", w!"book", w!"monograph"]
   let dets : List Codes := [w!"this", w!"the", w!"our"]
   let front := at? 0 [w!"in", w!"throughout", w!"for", w!"within"]
+  let says : List Codes := [w!"stated", w!"specified", w!"noted", w!"mentioned", w!"indicated", w!"said"]
+  if at? 0 [w!"unless"] && ((at? 1 [w!"otherwise"] && at? 2 says) || (at? 1 says && at? 2 [w!"otherwise"])) then 3
+  else if at? 0 [w!"unless"] && at? 1 [w!"explicitly"] && at? 2 says && at? 3 [w!"otherwise"] then 4 else
   if front && at? 1 dets && at? 2 texts then 3
   else if front && at? 1 dets && at? 2 [w!"present", w!"whole", w!"entire", w!"current", w!"following"] && at? 3 texts then 4
   else if front && at? 1 [w!"the"] && at? 2 [w!"rest", w!"remainder"] && at? 3 [w!"of"] && at? 4 dets && at? 5 texts then 6
@@ -1226,6 +1243,18 @@ def nameWords (is : Items) : List Codes :=
     w!"there", w!"two", w!"three", w!"other", w!"also"]
   if (ws.filter (· != [45])).length > 5 || ws.head?.any (fun w => bad.contains w || w == [45]) then [] else ws
 
+/-- Whether a sentence says that the natural numbers begin with `1`: `Throughout, natural numbers start at $1$.`, `Natural numbers are positive.` -/
+def naturalsFromOne (ts : List PTok) : Bool :=
+  let all := items (sentenceBody ts)
+  let (is, _) := withoutPlaces (all.length + 1) all
+  let is := (after [ph!"here", ph!"we assume that", ph!"we use the convention that", ph!"we adopt the convention that", ph!"by convention", ph!"for us"] is).getD is
+  let is := is.dropWhile (·.isIn [[44], w!"all", w!"our", w!"the", w!"a", w!"every", w!"by", w!"set", w!"of"])
+  match after [ph!"natural numbers", ph!"natural number"] is with
+  | some r => (after [ph!"start", ph!"starts", ph!"begin", ph!"begins", ph!"are positive", ph!"is positive", ph!"are always positive", ph!"are assumed to be positive", ph!"are nonzero",
+      ph!"are the positive", ph!"is a positive", ph!"we mean a positive", ph!"we mean the positive", ph!"we mean positive", ph!"do not include", ph!"do not contain",
+      ph!"does not include", ph!"does not contain", ph!"exclude", ph!"excludes"] r).isSome
+  | none => false
+
 /-- The words that a sentence defines, or whose objects it makes more general, with what it says of them (`WordTelling`): `An integer is called even if …`,
 `We say that …`, `By a graph we mean …`, `In this article, a composite number is …`, `Here, rings need not have an identity.` `isDef`: the sentence is in a
 definition, where `A set is closed if …` and `A field is a ring …` define. A sentence that recalls a word (`As usual, …`) is not one for the article. -/
@@ -1257,8 +1286,16 @@ def wordTellings (isDef : Bool) (ts : List PTok) : List WordTelling :=
     let ks := behind.map (·.key)
     (List.range ks.length).any fun j => j > 0 && (ks.drop j).take name.length == name &&
       (ks[j - 1]?).any fun k => k == [45] || (k.length > 4 && k.drop (k.length - 2) == w!"ly")
+  -- (`a finite simple graph` behind `graph`)
+  let another (name : List Codes) (behind : Items) : Bool :=
+    let ws := nameWords (dropDet behind)
+    ws.length > name.length && ws.drop (ws.length - name.length) == name
+  let words (behind : Items) : List Codes :=
+    let r := dropDet behind
+    if r.all fun i => i.key == [45] || (match i with | .wd .. => true | _ => false) then r.map (·.key) else []
   let make (name ofNoun : List Codes) (behind : Items) (names : Bool) : List WordTelling :=
-    if name.isEmpty || !(names || lasting || isDef) then [] else [{ name, ofNoun, lasting, names, narrows := narrows name behind, recalled }]
+    if name.isEmpty || !(names || lasting || isDef) then [] else
+      [{ name, ofNoun, lasting, names, narrows := narrows name behind || another name behind, means := words behind, recalled }]
   -- `Here, rings need not have …`
   let loose : Option (Items × List Codes × Items) := cut [ph!"need not", ph!"do not need to", ph!"does not need to", ph!"do not necessarily", ph!"does not necessarily",
     ph!"are not necessarily", ph!"is not necessarily", ph!"are allowed to", ph!"is allowed to", ph!"may"] b
@@ -1275,6 +1312,11 @@ def wordTellings (isDef : Bool) (ts : List PTok) : List WordTelling :=
   match (if placed || isHere then loose else none) with
   | some (before, _, _) => general (whole before)
   | none =>
+  -- (`Rings need not have an identity.`: a convention or a fact, so that the word is only to be compared)
+  let bare : List Codes := match loose with
+    | some (before, _, _) => if before.head?.any isDet then [] else whole before
+    | none => []
+  if bare.length == 1 || (bare.length == 2 && bare.getLast? == some w!"spaces") then [{ name := bare, recalled }] else
   -- `By a graph we mean …`
   match (after [ph!"by"] b).bind (cut [ph!"we mean", ph!"we shall mean", ph!"we will mean", ph!"we understand", ph!"we shall understand", ph!"we will understand",
       ph!"one means", ph!"is meant", ph!"we refer to"]) with

@@ -193,6 +193,15 @@ def checkBundles : IO UInt32 := do
     unless covered f do
       IO.println s!"math: the field {f} is in no realm"
       bad := bad + 1
+  -- `general` is `math` without the fields for which `[0,1]` is a type of its own, in the same order
+  let ownInterval := Fields.expand ["dependence"]
+  let general := Fields.expand ["general"]
+  unless general == inMath.filter (!ownInterval.contains ·) do
+    let missing := inMath.filter fun f => !general.contains f && !ownInterval.contains f
+    let extra := general.filter fun f => !inMath.contains f || ownInterval.contains f
+    IO.println s!"general: not the fields of math without those of dependence, in their order (missing: {", ".intercalate missing}; \
+      not of math: {", ".intercalate extra})"
+    bad := bad + 1
   for (p, fs) in Fields.bundleOverloads "math" do
     IO.println s!"math: \"{phraseText p}\" has a meaning for each type of its arguments (in {", ".intercalate (fs.map Codes.toString)})"
   if bad == 0 then IO.println s!"{Fields.bundles.length} bundles: no phrase with several meanings"
