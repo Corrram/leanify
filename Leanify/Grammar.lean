@@ -9701,9 +9701,17 @@ where
         some (.claims topic [] cs))
   /-- `CLAUSES`, or `WORDS, so CLAUSES`, where the reading leaves the words out (`Topic.words`). `front`: behind a binder. -/
   claimsAfter (topic : Topic) (cs : List Chunk) (front : Bool := false) : Option (Topic × List CClause) :=
-    match clauses 24 cs [] with
-    | some cls => some (topic, cls)
-    | none => if topic != .none then none else (descSo cs front >>= fun r => clauses 24 r []).map (Topic.words, ·)
+    let described : Option (Topic × List CClause) :=
+      if topic != .none then none else (descSo cs front >>= fun r => clauses 24 r []).map (Topic.words, ·)
+    -- (`The number $c$ is the distance from $b$ to $1$, so …`: a noun that says nothing, and words that no form of a clause reads)
+    let first : Bool := match nounSubject cs with
+      | some (said, _) => said.isEmpty && (clause2Core cs).isNone
+      | none => false
+    match (if first then described else none) with
+    | some res => some res
+    | none => match clauses 24 cs [] with
+      | some cls => some (topic, cls)
+      | none => described
   /-- `and $s\coloneqq e$` after a binder: definitions made with the sentence's binders. -/
   binderDefs : Nat → List Chunk → List MT → List MT × List Chunk
     | 0, cs, acc => (acc.reverse, cs)

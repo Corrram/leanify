@@ -30009,10 +30009,13 @@ def noteUnread (s : Sentence) (tells : List Marks.Telling) (behind : Nat → Boo
   -- vertices of a path, is not the set `V`: a name with arguments replaces a function alone)
   let again (t : Marks.Telling) : Bool := t.how == .given || (!isDef && t.how != .told)
   let isFn (ty : Ty) : Bool := match ty with | .fn _ .prop => false | .fn _ _ => true | _ => false
+  -- (with a sequence go its first values: `a_0` of `Define $(a_n)$ by $a_0=5$ and $a_{n+1}=2a_n$ for $n\ge0$.`)
+  let isValue (x k : Codes) : Bool := (x ++ [95]).isPrefixOf k && k.length > x.length + 1 && ((k.drop (x.length + 1)).all fun c => 48 ≤ c && c ≤ 57) &&
+    visible.any fun (g, _) => g.key == x && g.family
   let replaced (t : Marks.Telling) (g : Glob) : Bool :=
     own.any (·.key == g.key) || (again t && t.names.any fun (x, sub, applied) => (!applied || isFn g.ty) && match sub with
       | none => g.key == x && !g.family
-      | some [] => g.key == x && g.family
+      | some [] => (g.key == x && g.family) || isValue x g.key
       | some ds => g.key == x ++ [95] ++ ds || (g.key == x && g.family))
   let gone : List (Codes × Nat × Option Nat) := tells.flatMap fun t => (visible.filter fun (g, _) => replaced t g).map fun (g, i) => (g.key, i, place t)
   let named (f : Marks.Naming → Bool) : List (Codes × Bool) := (tells.filter fun t => f t.how).flatMap fun t => t.names.filterMap fun (x, sub, applied) => match sub with

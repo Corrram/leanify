@@ -1371,7 +1371,9 @@ def addGlob (g : Glob) (v : Tm) : M Nat := do
     let old := st.globs[i]!
     match old.family, g.family, old.doms.head?, g.doms.head?, v, old.ty with
     | true, true, some (some p1), some (some p2), .lam _ _ b2, .fn t cod =>
-      if old.ty != g.ty then fail E.redefined g.key else
+      -- (the same indices with another formula: `Let $a_n=n$ for $n\ge0$. … Let $a_n=n+1$ for $n\ge0$.`)
+      let other : Bool := match st.values[i]? with | some (.lam _ _ b1) => b1 != b2 | _ => false
+      if old.ty != g.ty || (p1 == p2 && other) then fail E.redefined g.key else
       let dom := Tm.lam t .tt (.or (.app p1 (.loc 0)) (.app p2 (.loc 0)))
       let val := Tm.lam t (.app dom (.loc 0))
         (.cases (.app p1 (.loc 0)) (.app (.glob i) (.loc 0)) (.cases (.app p2 (.loc 0)) b2 (.undef cod)))
