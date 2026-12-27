@@ -4201,7 +4201,7 @@ Let $a_n=\frac1n$ for $n\ge1$. Then \[ a_{n+1}\le a_n,\qquad a_1\le1. \]
 = Let $a_n=\frac1n$ for $n\ge1$. Then \[ a_{n+1}\le a_n\quad\text{and}\quad a_1\le1. \]
 
 Let $(a_n)$ be a sequence of real numbers with $a_n=1$. Then \[ a_0\le a_1,\qquad a_1\le a_0. \]
-= Let $(a_n)$ be a sequence of real numbers with $a_n=1$. Then $a_0\le a_1$ and $a_1\le a_0$.
+= Let $(a_n)$ be a sequence of real numbers with $a_n=1$. Then \[ a_0\le a_1\quad\text{and}\quad a_1\le a_0. \]
 
 Let $n$ be an integer. Let $k$ be an integer with \[ n=2k. \] Then $n$ is even. Let $k$ be an integer with $n=3k$. Then $n^2\ge0$.
 = Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Then $n$ is even. Let $k$ be an integer with $n=3k$. Then $n^2\ge0$.
