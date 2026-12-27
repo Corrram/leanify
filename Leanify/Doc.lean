@@ -15142,10 +15142,15 @@ def boundsInForce (sc : Scope) (is : Natural.Items) : M (List (List PTok)) := do
   let bounds (ts : List PTok) : Bool :=
     let rels := Natural.relsOf ts
     !rels.isEmpty && rels.all fun t => Natural.isBound t || [Tok.cmd w!"ne", .cmd w!"neq"].contains t
-  -- (the letters that are a side of a relation)
+  -- (the letters that are a side of a relation, not a power, `x^2`)
   let sides (ts : List PTok) : List Codes := ((partsAt Flex.isRelTok (Natural.bodyOf ts)).filterMap fun l =>
-    ((Math.simplify (l.length + 1) l).bind Math.parseDisplay).bind Elab.symKey).filter fun v => !constName v
+    ((Math.simplify (l.length + 1) l).bind Math.parseDisplay).bind Elab.symKey).filter fun v => !constName v && (Elab.powerName v).isNone
   let pieces : List (Nat × List PTok) := is.zipIdx.filterMap fun (i, k) => match i with | .mt ts => some (k, ts) | _ => none
+  -- (the formulas behind `let`: a condition in the same sentence introduces nothing, `Let $\Delta>0$, and suppose that $a$ is even.`)
+  let lets : List Codes := [w!"let", w!"fix", w!"choose", w!"take"]
+  let letAt (j : Nat) : Bool := match (is.take j).reverse.find? (·.isIn (lets ++ [w!"suppose", w!"assume", w!"such", w!"with", w!"satisfying", w!"where"])) with
+    | some i => i.isIn lets
+    | none => false
   let found ← pieces.filterM fun (k, ts) => do
     let ends : Bool := match is[k + 1]? with
       | none => true
@@ -15153,12 +15158,15 @@ def boundsInForce (sc : Scope) (is : Natural.Items) : M (List (List PTok)) := do
     if !ends || !bounds ts then return false
     let some ms := Math.simplify (ts.length + 1) (Natural.bodyOf ts) | return false
     let some m := Math.parseFormula ms | return false
-    let own : List Codes := pieces.flatMap fun (j, us) => if j == k then [] else if bounds us then sides us else Natural.introduces { avoid := [] } us
+    let own : List Codes := pieces.flatMap fun (j, us) => if j == k || !letAt j then [] else
+      if bounds us then sides us else Natural.introduces { avoid := [] } us
     let ids := freeIds 64 [] m
     -- (a letter that the result itself defines is no new one either, `Let $M\coloneqq2k+1$. Let $M>5$.`)
     let defined (v : Codes) : Bool := st.curProved.isNone && st.globs.zipIdx.any fun (g, i) =>
       g.key == v && !g.family && st.locals.lookup i == some st.curEnv
-    if ((Grammar.binderMath ms).isSome && !(sides ts).any defined) || ids.isEmpty || ids.any (fun v => own.contains v && !defined v) ||
+    -- (`Let $x>y$.` is read elsewhere, `conditionOnBound`)
+    let alone : Bool := (Grammar.binderMath ms).isSome && !(sides ts).isEmpty
+    if (alone && !(sides ts).any defined) || ids.isEmpty || ids.any (fun v => own.contains v && !defined v) ||
       !(← newLetters sc m).isEmpty then return false
     pure ((sides ts).all fun v => defined v || (st.envBinders.any (·.name == v) && !st.ofText.contains v))
   pure (found.map (·.2))
