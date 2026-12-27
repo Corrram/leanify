@@ -5074,6 +5074,7 @@ Let $I\subseteq\mathbb{R}$ be an open interval, and let $f\colon I\to\mathbb{R}$
 
 Let $a_n=n$ for $n\ge0$. Let $a_n=n+1$ for $n\ge0$. Then $a_1=2$.
 ! symbol defined twice
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
