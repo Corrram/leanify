@@ -1125,22 +1125,38 @@ def quantifiedClauseStep (c : Ctx) (pre b : Items) : Step :=
 def conditionWords : List (List Codes) := [ph!"whenever", ph!"when", ph!"provided that", ph!"provided", ph!"as long as", ph!"so long as",
   ph!"assuming that", ph!"assuming", ph!"given that", ph!"in case", ph!"once", ph!"if"]
 
-/-- `A whenever B`: `If B, then A`. Not for a letter that `A` binds, and not beside another `if`. -/
+/-- The condition `r` at the end of a statement, and what stands behind it: `A if B, and C` (`, but C`, `, while C`) states `C` as well. A list is one condition,
+`A if $B_1$, $B_2$, and $B_3$`. `none`: does the condition go on? `A if B, or C`, `A if B but C`; `comma`: `A, if B, and C`. -/
+def behindCondition (comma : Bool) (r : Items) : Option (Items × Items) :=
+  let i := r.findIdx (·.key == [44])
+  let x := r.take i
+  let next (ws : List Codes) : Option Items := match r.drop (i + 1) with
+    | w :: y => if w.isIn ws && startsClause y then some y else none
+    | [] => none
+  if (next [w!"or"]).isSome || (cut [ph!"but"] x).any fun z => startsClause z.2.2 then none else
+  match next [w!"and", w!"but", w!"while", w!"whereas"] with
+  | some y => if comma then none else some (x, y)
+  | none => some (r, [])
+
+/-- `A whenever B`: `If B, then A`. Not for a letter that `A` binds, and not beside another `if`. What stands behind the condition is a sentence of its own
+(`behindCondition`), but not in a definition: `$f$ is called good if B, and C`. -/
 def conditionStep (c : Ctx) (pre b : Items) : Step := (do
   let (a, _, r) ← cut conditionWords b
   if endsEven a || (a.getLast?).any (·.isIn [w!"only", w!"not", w!"exactly", w!"precisely", w!"and", w!"except"]) then none
   -- (`A, and hence B if C`: `C` may be a condition of `B` alone; with a comma, `A, and hence B, if C`, it is one of both)
   if (cutClause a).isSome && !(a.getLast?).any (·.key == [44]) then none
+  let comma : Bool := (a.getLast?).any (·.key == [44])
   let a := dropCommaEnd a
   if !startsClause a || !startsClause r || has [w!"if", w!"iff", w!"then", w!"only", w!"otherwise", w!"when", w!"whenever", w!"unless", [59]] r then none
   -- (`A if B, so C`: `C` is no part of the condition)
   if (cut drawnLinks r).isSome then none
   -- (`A and B if C`: `C` may be a condition of `B` alone; so may it in `A, with B if C`)
   if (clausesOf a).length != 1 || has [w!"equality", w!"or", w!"iff"] a || (cut [ph!", with"] a).isSome then none
+  let (r, more) ← if has [w!"called", w!"call", w!"say", w!"said"] (pre ++ a) then some (r, []) else behindCondition comma r
   let known := c.avoid ++ lettersIn pre
-  if (boundIn known a).any (lettersIn r).contains || (boundIn known r).any (lettersIn a).contains then none
+  if (boundIn known a).any (lettersIn (r ++ more)).contains || (boundIn known r).any (lettersIn (a ++ more)).contains then none
   let pre' ← addCond pre r
-  some [pre' ++ a.map tidy] : Option (List Items)).toList
+  some ([pre' ++ a.map tidy] ++ if more.isEmpty then [] else [pre ++ more]) : Option (List Items)).toList
 
 def assumptionWords : List (List Codes) := [ph!"suppose that", ph!"assume that", ph!"we suppose that", ph!"we assume that", ph!"suppose", ph!"assume"]
 

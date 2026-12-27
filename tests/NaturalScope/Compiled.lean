@@ -22,4 +22,4 @@ def NaturalScope.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "series", "realsets", "realfunctions", "polynomials", "calculus",
     "randomvariables"]
 
-#leanify_article NaturalScope "article.tex" "fnv1a64:34cd8ac5c0c20eb7" with NaturalScope.vocabulary
+#leanify_article NaturalScope "article.tex" "fnv1a64:55efc8c978085818" with NaturalScope.vocabulary
