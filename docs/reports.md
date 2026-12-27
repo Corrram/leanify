@@ -29,6 +29,9 @@ does not prove: an assumption, the axiom `Foo.Quoted.claimK`), `unverified` or
 `after` lists the sentences before the claim, in its result or proof, that are
 not read: its reading may lack a hypothesis of one of them, or keep one that it
 ends.
+A sentence with `passedOver` has words that no claim says, and `passedOverHeading` is the
+heading of its result with a condition in it
+([Writing for Leanify](writing.md#words-that-no-claim-says)).
 A sentence with `standing` belongs to the running text (`Throughout, let $G$ be a
 group.`) and is stated again in front of a result, or of a definition, that uses its
 letters. For counting, skip these: the sentence itself is in the list too.

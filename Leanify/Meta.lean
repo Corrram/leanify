@@ -966,7 +966,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     return
   defineExpr (ns ++ `kernelChecked) (Lean.mkConst ``Bool) (Lean.mkConst ``Bool.true)
   let some k := src.findIdx? isBeginDocument | throwError "the article has no \\begin\{document}"
-  let some ms := macrosOf (joinLines (src.take k)) | throwError "the preamble macros could not be read"
+  let some ms := BodyMacros.macros src k | throwError "the preamble macros could not be read"
   let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   defineLiteral (ns ++ `bodyLine) k
   defineLiteral (ns ++ `macros) ms
@@ -983,7 +983,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   timed "start" do
     kernelEq (ns ++ `start) (← `(List.findIdx? isBeginDocument $(id `source))) (← `(some $(id `bodyLine)))
   timed "preamble" do
-    kernelEq (ns ++ `preamble) (← `(macrosOf (joinLines (List.take $(id `bodyLine) $(id `source)))))
+    kernelEq (ns ++ `preamble) (← `(BodyMacros.macros $(id `source) $(id `bodyLine)))
       (← `(some $(id `macros)))
   -- (the notions of `Foo.vocab` are those that the preamble of the source declares)
   timed "declared notions" do
