@@ -23870,13 +23870,18 @@ def scaled (t : Tm) : Option ((Int × Nat) × Tm) :=
   | .div x c => of ((Elab.figure c).bind fun (a, b) => if 0 < a then some (Int.ofNat b, a.toNat) else none) x
   | _ => none
 
+/-- The summands of a term, and the sums in front of them. -/
+def sumParts : Tm → List Tm
+  | .add x y => .add x y :: sumParts x ++ [y]
+  | t => [t]
+
 /-- Whether the facts say `$x\le y$` (`strict`: `$x<y$`), by their inequalities one after the other and by the numbers between which the terms in them lie:
-`$x>2a$` and `$a>0$` say `$x>0$`. -/
+`$x>2a$` and `$a>0$` say `$x>0$`, and `$x+y=1$` and `$y>0$` say `$x<1$`. -/
 def orderKnown (hs : List Tm) (strict : Bool) (x y : Tm) : Bool :=
   let (x', a, b) := basePart x
   let (y', c, d) := basePart y
   let said := orderFacts hs
-  let terms := ((x' :: y' :: said.flatMap fun (u, v, _) => [u, v]).filterMap id).foldl (fun ts t => if ts.contains t then ts else t :: ts) []
+  let terms := (((x' :: y' :: said.flatMap fun (u, v, _) => [u, v]).filterMap id).flatMap sumParts).foldl (fun ts t => if ts.contains t then ts else t :: ts) []
   let facts := (List.range 3).foldl (fun facts _ =>
     let low := orderFrom facts none
     let high := orderFrom (facts.map fun (u, v, c) => (v, u, c)) none
@@ -23890,7 +23895,14 @@ def orderKnown (hs : List Tm) (strict : Bool) (x y : Tm) : Bool :=
               if a ≤ Int.ofNat b then [(some t, some x, ((0, 1), strict))] else [(some x, some t, ((0, 1), strict))]
           | none => []
         | none => []
-      beside ++ (p.map fun p => (none, some t, p.neg)).toList ++ (q.map fun q => (some t, none, q)).toList) said
+      let parts : List (Option Tm × Option Tm × Bound) := match t with
+        | .add x y =>
+          let one (x y : Tm) : List (Option Tm × Option Tm × Bound) :=
+            let (c, d) := boundsOf low high 8 y
+            (do let p ← p; let d ← d; pure (none, some x, d.add p.neg)).toList ++ (do let q ← q; let c ← c; pure (some x, none, q.add c.neg)).toList
+          one x y ++ one y x
+        | _ => []
+      beside ++ parts ++ (p.map fun p => (none, some t, p.neg)).toList ++ (q.map fun q => (some t, none, q)).toList) said
   match (orderFrom facts x').lookup y' with
   | some found => !Bound.under ((c * Int.ofNat b - a * Int.ofNat d, b * d), strict) found
   | none => false
