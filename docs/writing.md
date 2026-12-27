@@ -111,7 +111,7 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `The sequence $(1/n)_{n\ge1}$ converges to $0$.`, `$(\frac{1}{2^k})_{k\ge0}$ is decreasing`, `$(e)_{n>0}$`, `$(e)_{k\in\mathbb{N}}$` | a sequence written by its terms with the range of its index (an index letter, from a natural number `c` on): its term at the natural number `j` is the formula at `n=j+c` (`1, 1/2, 1/3, …`), and `0` at the numbers that are no natural numbers, as the article's sequences. With the terms of a sequence of the article in it, write it without the range: `(a_n^2)`, from the first index of `a` on. `(a_n)_{n\ge1}` is the sequence `(a_n)` where the article has introduced it with this range. `(a_n)_{n\ge0}` and `\{a_n\}_{n\in\mathbb{N}}` are the sequence `(a_n)` where it was introduced from `0` on, or without a range. With another range the sentence gets a finding |
 | `(-1)^k`, `2^{n+1}` | an exponent built from indices is an integer power, for any base. An exponent written as a quotient (`x^{1/k}`, `x^{\frac{1}{2k}}`) is a root: a real power of a nonnegative base, whatever its letters |
 | `n!`, `\binom{n}{k}` | for natural numbers `n`, `k` |
-| `\exp(x)`, `\exp x`, `e^{x}`, `\frac{1}{e}` | the exponential function, and `e` alone Euler's number `\exp(1)` (unless the article names something `e`, a sentence binds it (`For every $e>0$`), or it is a component of the elements of a set and lies between two bounds there: `\{(e,x) : 0\le e\le x\}`) |
+| `\exp(x)`, `\exp x`, `e^{x}`, `\frac{1}{e}` | the exponential function, and `e` alone Euler's number `\exp(1)` (unless the article names something `e`, a sentence binds it (`For every $e>0$`; for conditions see [Letters that nothing introduces](#letters-that-nothing-introduces)), or it is a component of the elements of a set and lies between two bounds there: `\{(e,x) : 0\le e\le x\}`) |
 | `\log x`, `\ln x` | the natural logarithm, applied only to positive numbers (the claim asks that the argument be positive) |
 | `\sin x`, `\cos x`, `\tan x`, `\sin^2 x` | the trigonometric functions (`\tan` only where `\cos` is not zero); `\sin^2 x` is the square of `\sin x` |
 | `\pi` | the number π, unless the article defines `\pi` or a phrase of the sentence introduces it (`every element $\pi$ of $A$`) |
@@ -240,7 +240,7 @@ a phrase alone. Introduce its letters before it, with the structure that its wor
 | --- | --- |
 | `Let $G$ be a graph on $n$ vertices.`, `For every positive integer $n$ and every tree $T$ on $n$ vertices, …`, `For every $k$-regular graph $G$ on $n$ vertices, …` | a modifier with numbers (`on $v$ vertices`, `$v$-regular`): its formulas are terms of the sentence, here the variable `n` of the result, and not variables that the noun phrase binds |
 | `Let $p$ be a polynomial of degree $n$.`, `Let $A$ and $B$ be $n\times n$ matrices.`, `Let $A$ be an invertible $n\times n$ matrix.` | the same before the noun (a formula with `\times`, or followed by a hyphen) and after it |
-| `$\sigma(i)$`, `$\sigma\tau$`, `$\sigma^k$` | a permutation applied to a number, a composition and a power: the field's notation, defined where it fits (`\sigma(i)` for `1\le i\le n`, `\sigma\tau` for permutations of the same degree) |
+| `$\sigma(i)$`, `$\sigma\tau$`, `$\sigma^k$` | a permutation applied to a number, a composition and a power: the field's notation, defined where it fits (`\sigma(i)` for `1\le i\le n`, `\sigma\tau` for permutations of the same degree). A composition or a power is not applied to a number: write `$\sigma(\tau(1))$`, not `$(\sigma\tau)(1)$` or `$\sigma^2(1)$` |
 | `$AB$`, `$2A$`, `$A+B$`, `$A^{-1}$`, `$A^\top$` (or `$A^T$`), `$\det A$`, `$\operatorname{tr}(A)$` | the algebra of matrices: `AB` asks that the columns of `A` are as many as the rows of `B`, `A^{-1}` that `A` is invertible; a claim that uses them is meaningful only then |
 | `$\deg p$`, `$\deg(pq)=\deg p+\deg q$` | `\deg` and `\det` apply to what follows them, as `\sin` does; the product of two real functions, or of a number and a real function, is taken value by value |
 | `$\overline{G}$` | the complement of a graph (a decoration of the field's type) |
@@ -11450,8 +11450,8 @@ unavailable as a delimiter.
    a Lean justification that uses anything more.
 8. **Split a statement into its claims.** "Both constants are sharp. The
    maximum $\frac{27}{128}$ of $\beta-\alpha$ is attained only by $A_{3/4}$, …"
-   is two sentences, and each is a claim. The first is about the claims with a constant
-   before it (*sharpness* in the table of the [claims](#claims)); without one it is not read.
+   is two sentences, and each is a claim. The first is about the last claim before it
+   (*sharpness* in the table of the [claims](#claims)); if that has not two constants, it is not read.
 9. **Decimal values are approximations.** Write `g_*\coloneqq\frac{173-16\sqrt3}{363}\approx0.4002`,
    not `=0.4002\ldots`: an `\approx` value is an illustration and asserts
    nothing.
@@ -11582,7 +11582,7 @@ These are refused. The first three findings are quoted:
 | written | why | write |
 | --- | --- | --- |
 | `Let $m$ be the smallest positive integer with $n>3$.` | "the condition does not name the number that the words before it describe" | a condition on the number (`with $m>n$`), or a sentence of its own (`Suppose that $n>3$.`) |
-| `Let $m$ be the smallest positive integer $k$ such that $n>4$.`, `Let $N$ be the number of primes $p$ with $n>4$.` | "the condition says nothing of the number $k$ that is described", "… of the objects $p$ that are counted" | a condition on them (`with $k>n$`), or a sentence of its own (`Suppose that $n>4$.`) |
+| `Let $m$ be the smallest positive integer $k$ such that $n>4$.`, `Let $N$ be the number of primes $p$ with $n>4$.`, `Let $S$ be the set of integers $k$ with $n>4$.` | "the condition says nothing of the number $k$ that is described", "… of the objects $p$ that are counted", "… of the objects $k$ of this set" | a condition on them (`with $k>n$`), or a sentence of its own (`Suppose that $n>4$.`) |
 | `Let $k$ be the number of positive integers such that $n>3$.` | "the condition does not name the objects that are counted" | a letter for them (`the number of positive integers $j$ such that $j<n$`) |
 | `Let $A$ be the set of all integers with $n>3$.` | the condition does not name the elements of the set | a letter for them (`the set of all integers $j$ with $j>n$`) |
 | `Let $f$ be the unique function with $f(0)=1$.` | `the unique` and `the only` are read of numbers, and of what the vocabulary names with these words (`the unique member of $A$`, `the unique maximal ideal of $R$`) | `Let $f$ be a function with $f(0)=1$.` |
@@ -11748,7 +11748,7 @@ citations.
 | image sets | `\{\alpha(x):x\in\mathcal{X},\ \beta(x)=0\}=[-r_0,r_0]` |
 | extrema at a fixed value | `For every $n\in[-1,1]$, the maximum $\Lambda(n)$ and the minimum $\Lambda^{-1}(n)$ of $\alpha(x^\top)$ over all NOUNS $x$ with $\alpha(x)=n$ are each attained by exactly one NOUN.` |
 | an inequality on a square | `Then every $(x,z)\in[0,1]^2$ satisfies \begin{equation}\varphi_w(x)+\psi_w(z)\ge d_{\kappa_w}(x,z).\end{equation}` |
-| sharpness | `Both constants are sharp.` (after a claim `a\le c` about every element of a domain: for every `ε > 0` some element has `c - a < ε`) |
+| sharpness | `Every real number $x$ satisfies $f(x)\le1$. The constant is sharp.` (`bound`): for every `ε > 0` some real number has `1 - f(x) < ε`. `Both constants are sharp.` is about two inequalities, as in `$-1\le f(x)\le1$`. The sentence is about the last claim before it in the same result. At the beginning of a remark or of a proof, or in the text directly after a result, it is about the last claim of that result. It is not read where this claim has another form or another number of inequalities |
 | shape | `Moreover, $\Om$ is compact, convex and centrally symmetric, and $\rhoup$ is continuous, concave and strictly increasing.` (a function on the domain its definition states) |
 | standard properties | `The function $g$ is convex, nondecreasing on $[0,\infty)$ and Lipschitz on $[0,1]$.`, `Then $c$ is positive.`, `Moreover, $\xi$ is convex on $\CC$ and lower semicontinuous with respect to uniform convergence.` (see [Standard notions](#standard-notions)) |
 | comparison in words | `$Q$ is at least the arithmetic mean $\frac{a+b}{2}$`, `is at most`, `is less than`, `is greater than`, `is equal to`, `does not exceed` |
@@ -11825,7 +11825,7 @@ only); the domains of binders may use the variables of the result as well. A sym
 that an earlier sentence introduces in words that Leanify does not read (`Let $q$
 denote the charge of the surface.`, `Consider the idempotent $e$.`) is an object of the
 article, not such a variable: the claim is refused (`q is not defined`), and so is `e^2`
-with that `e`, which otherwise is the exponential. Words before a formula name it only
+with that `e`, which otherwise is the exponential. Words before a formula say something of it (the table of the [natural wordings](#natural-wordings)) only
 without a preposition: `the arithmetic mean $\frac{a+b}{2}$ is at least …` compares the
 mean. With a preposition, the words and formulas are a notion of the vocabulary with its
 arguments, the subject of the claim as a formula would be: `The kernel of $\varphi$ is a
@@ -12015,12 +12015,13 @@ Statements and their links:
 | `$f$ attains its maximum and its minimum on $[a,b]$.` | a statement for each |
 | `$2$ is the only even prime.` | `$2$ is an even prime`, and every even prime is equal to it |
 | `$x$ is the integer with $2x=4$.`, `If $H$ is the subgroup of $G$ of order $2$, …` | `$x$ is an integer with $2x=4$`, and every such integer is equal to `x`. A name of the vocabulary keeps its meaning (`the center of $G$`), and so does `the boundary of a cell of $K$`, which may mean several objects. A noun alone (`$n$ is the integer.`) and these words in a definition get a finding: write `a`, or `the only` |
-| `If $x$ is the integer with $x^2=4$ and $x>0$, …`, `If $e$ is the element of $G$ with $ex=x$ for all $x\in G$, …` | conditions that `and` joins, and a range behind them, belong to the words that say which object it is. After a comma, `or` or `but` they get a finding, as they may be statements of their own (`, and $x>0$` is one). A range that may belong to the words or to the whole statement gets a finding too: `$S$ is the set of integers less than $n$ for all $n\in A$.` |
+| `If $x$ is the integer with $x^2=4$ and $x>0$, …`, `If $e$ is the element of $G$ with $ex=x$ for all $x\in G$, …` | conditions that `and` joins, and a range behind them, belong to the words that say which object it is. After a comma, `or` or `but` they get a finding, as they may be statements of their own (`, and $x>0$` is one). Alternatives are written as one formula (`with $x=1\lor x>5$`). A range that may belong to the words or to the whole statement gets a finding too: `$S$ is the set of integers less than $n$ for all $n\in A$.` |
 | `If $G$ is the cyclic group of order $n$, …`, `… the field with $4$ elements` | `a cyclic group of order $n$`: any two are isomorphic. `the simple group of order $60$` gets a finding, as every such group would have to be equal to `G`: write `a`. So does `the invertible matrix with $A^2=A$`, which gives no size |
 | `$2$ and $3$ are the prime numbers less than $5$.` | each of the two is one, and every prime number less than `5` is one of the two |
 | `$S$ is the set of positive integers.` | the two sets are equal. `$S$ is a set of positive integers.` says only that every element of `S` is a positive integer |
 | `(a) $a>0$; (b) $b>0$; and (c) $ab>0$.` | a statement for each label, behind the same front |
-| `the integer $n$ is even`, `the number $x$ is positive` | `$n$ is even`, `$x$ is positive`. A noun that says more than the text (`the integer $x$` of a real number `x`) is a part of the claim |
+| `the integer $n$ is even`, `the number $x$ is positive` | `$n$ is even`, `$x$ is positive`, after `Let $n$ be an integer.` |
+| `the integer $x$ is positive` of a real number `x`, `the even number $p$ exceeds $2$`, `If the prime $p$ divides $x$, then …` | `$x$ is an integer and $x$ is positive`, `$p$ is even and $p>2$`, `If $p$ is a prime and $p$ divides $x$, then …`. A noun or an adjective before a formula that says more than the text is a part of the claim or of the condition, with every verb. `the function $f$` has to be a function, `the set $A$` a set. Words for the role of a number say nothing (`the number $x$`, `the value $f(x)$`, `the length $a+b$`, `the index $n$`). The same holds for the name of what the formula is written with (`the geometric mean $\sqrt{ab}$`, `the variance $\operatorname{Var}(X)$`, `the denominator $x^2+1$`), but `the geometric mean $\frac{a+b}{2}$` gets a finding. So do words that the vocabulary does not know, unless the text has called the letter so: `Let $d$ be a divisor of $n$.`, and then `the divisor $d$` |
 | `the product $ab$ is even`, `the sum $a+b$ is odd`, `the factorial $n!$`, `the absolute value $|x|$`, `the derivative $f'$ of $f$`, `the product $xy$ of $x$ and $y$` | `$ab$ is even`, `$a+b$ is odd`, where the formula has the shape that the noun names. Letters after `of` have to be the letters of the formula |
 | `$x$ satisfies either $x>2$ or $x<-2$` | `$x>2$ or $x<-2$` |
 | `Then we can find $x\in A$ with $x>1$.`, `Then one can always find an integer $n$ with $n>x$.` in the statement of a result | `Then there is $x\in A$ with $x>1$.` In a proof these words choose the object |
@@ -12582,6 +12583,16 @@ bound: one number `M`, or every `M`. The place where the sentence writes the let
 | `Suppose that $f(-x)=f(x)$.`, `If $f(x)=x^2$, then $f$ is convex.`, `Suppose that $f(-x)=0$ or $f(x)=1$.` | refused: nothing says whether the condition is meant for every `x` or for one. Write `for every $x$`, or introduce `x` before |
 | `If $f(y)>f(x)$ for all $y\ne x$, then $x=0$.` | refused: the range introduces `x` for the condition alone, and the statement names it. Introduce it before: `Let $x$ be a real number. If …`, or `For every $x$, if …` |
 | `If $n$ has a prime divisor $p$, then $p\le n$.`, `If there is an integer $k>m$, then $k>0$.`, `If $n$ has a divisor $d$ and $d>1$, then …` | refused: a phrase that says that there is an object introduces its letter for itself alone. Write `If $p$ is a prime divisor of $n$, then $p\le n$.`, `If $n$ has a divisor $d$ with $d>1$, then …` |
+
+The letters `e` and `i` can also be constants:
+
+| written | read as |
+| --- | --- |
+| `If $x>e$, then …`, `If $e^x>1$, then …`, `If $x\in[1,e]$, then …`, `If $\frac1e<x$, then …` | Euler's number |
+| `If $0<e<1$, then …`, `If $a>0$ and $e>0$, then …`, `If $e\in A$, then …`, `If $\lvert e\rvert<\delta$, then …`, `If $w(e)>0$, then …`, `If $a<b<c<d<e$, then …` | a letter that the condition introduces: it is compared with numbers alone, or stands where a constant does not stand |
+| `If $e=ab$, then …`, `If $a<e<b$, then …`, `If $x\ne e$, then …` | refused: it could be either. Introduce the letter before (`Let $e$ be a real number.`), or write `\exp(1)` |
+| `If $e^{i\theta}=1$, then …` | the imaginary unit (field `complex`) |
+| `If $z=a+ib$, then …` | refused: the unit or an integer. Write `\mathrm{i}` for the unit, or `Let $i$ be an integer.` before |
 
 The kind of the number comes from the letter, unless the sentence puts the letter in a set of real
 numbers:
