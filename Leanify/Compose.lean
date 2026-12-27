@@ -277,23 +277,6 @@ def Run.names (e : Env) (r : Run) : List Codes :=
   let inner := match r.done with | some g => g.names | none => freeIn e r.body
   (r.fronts.flatMap (·.names) ++ inner.filter (!own.contains ·)).eraseDups
 
-/-- Whether the letter `v` stands in a formula where none of its sums, integrals, limits, maps and sets binds it. -/
-def standsFree (v : Codes) : Nat → MT → Bool
-  | 0, _ => true
-  | f + 1, m =>
-    let go := standsFree v f
-    match m with
-    | .id w => w == v
-    | .sub b i => MT.isWithNumeral v b i || go b || go i
-    | .int lo hi b w | .bigop _ w lo hi b => go lo || go hi || (w != v && go b)
-    | .limit w t b => go t || (w != v && go b)
-    | .image b w d => go d || (w != v && go b)
-    | .mapsto p b => !MT.mentions v 32 p && go b
-    | .setOf p d cs => go d || (!MT.mentions v 32 p && cs.any go)
-    | .setCond p cs => !MT.mentions v 32 p && cs.any go
-    | .quant _ vs d b => !vs.contains v && (go d || go b)
-    | m => m.children.any go
-
 /-- Whether a statement names the letter `v` and binds it nowhere itself. A limit, a sum, an integral or a supremum of its formulas binds a letter,
 `$\lim_{x\to\infty}f(x)=1$`, and so do its words, `$f(x)\to1$ as $x\to\infty$`, `$(a_n)$ converges to $0$`. -/
 def Run.leaves (e : Env) (r : Run) (v : Codes) : Bool :=
@@ -1289,7 +1272,8 @@ inductive Reach where
   deriving DecidableEq
 
 def Scope.reach (e : Env) (s : Scope) (u : Run) : Reach :=
-  let names := u.names e
+  -- (`For all $n\ge1$ we have $A$, and $\lim_{n\to\infty}a_n=0$`: an `n` of its own)
+  let names := (u.names e).filter fun v => !s.own.contains v || u.leaves e v
   let about := s.own ++ s.conds.flatMap (·.letters)
   let t := u.fronts.head?.getD {}
   let new := t.conds
@@ -1329,7 +1313,7 @@ def Scope.repeatedBy (s : Scope) (u : Run) : Bool :=
 def Scope.count (e : Env) (s : Scope) (rest : List Run) : R (Nat × Nat) :=
   let ks := rest.map (s.reach e)
   let far := (ks.findIdx? (· == .ends)).getD rest.length
-  let named (u : Run) : Bool := meet (u.names e) s.own
+  let named (u : Run) : Bool := s.own.any (u.leaves e)
   -- (a statement behind the end that names another letter of the phrase, `y` of `For all $x\in A$ and $y\in B$ …, and for every $x\in C$ …`)
   let late := ((List.range rest.length).drop far).any fun j => (rest[j]?).any fun u =>
     meet ((u.names e).filter fun v => !((rest.take (j + 1)).drop far).any (·.again.contains v)) s.own
@@ -1751,13 +1735,16 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let t := r.tail.getD default
     let start := match (List.range i).reverse.find? fun j => (rs[j]?).any (·.closed) with | some j => j + 1 | none => 0
     if t.own.isEmpty && i > start && r.weight == 1 && !e.lenient then unclear unclearCond
-    let some k := (List.range (i + 1)).find? fun j => j ≥ start && (t.own.isEmpty && j == i || (rs[j]?).any fun s => meet (s.names e) t.own) | unread
+    let first (p : Run → Bool) : Option Nat := (List.range (i + 1)).find? fun j => j ≥ start && (t.own.isEmpty && j == i || (rs[j]?).any p)
+    -- (`$f(0)=1$, $\int_0^1f(x)\,dx=1$, and $f(x)\ge0$ for all $x\ge0$`: the second one has an `x` of its own)
+    let some k := (first fun s => t.own.any (s.leaves e)) <|> (first fun s => meet (s.names e) t.own) | unread
     -- (`$f(x)\ge0$, with $f(x)=1$ for $x>1$`, where nothing else introduces `x`. `$x<y$, with $y<3$ for some $y$` is about one `y`, and
     -- `$\lim_{x\to\infty}f(x)=1$, with $f(x)\ge1$ for $x\ge1$` about no `x` before the comma)
     let k := if r.goesOn then ((List.range i).find? fun j => j ≥ k && (rs[j]?).any fun s => t.own.any (s.leaves e)).getD i else k
     if r.goesOn && !(rs[k]?).any (·.goesOn) && (t.kind != .some || t.many) && !e.lenient then unclear unclearWith
-    -- (`$f(x)>0$ for all $x\in X$, and moreover $f(x)<1$`: nothing else binds the letter of the second statement)
-    let more := (rs.drop (i + 1)).takeWhile fun s => (s.op == .and || s.op == .list) && s.fronts.isEmpty && s.tail.isNone && meet (s.names e) t.own
+    -- (`$f(x)>0$ for all $x\in X$, and moreover $f(x)<1$`: nothing else binds the letter of the second statement. `$a_n>0$ for all $n\ge1$, and
+    -- $\lim_{n\to\infty}a_n=0$` has an `n` of its own there)
+    let more := (rs.drop (i + 1)).takeWhile fun s => (s.op == .and || s.op == .list) && s.fronts.isEmpty && s.tail.isNone && t.own.any (s.leaves e)
     if !more.isEmpty && (rs[i + 1 + more.length]?).any (·.op.isLink) then unread
     -- (`For every $x\in A$ we have $f(x)>0$, and $f(x)<1$ for every $x\in B$, and $f(x)\ne2$`: which `x`?)
     if !more.isEmpty && meet r.again t.own && !e.lenient then unclear unclearReach
@@ -1922,7 +1909,7 @@ def eval : Nat → Env → Place → List Run → R Got
       let inside := if thereIs then (r.fronts.reverse.takeWhile (·.kind != .exist)).reverse else []
       let before := r.fronts.take (r.fronts.length - inside.length)
       let mine := if thereIs || subject then (r.fronts.drop outer.length).flatMap (·.own) else own
-      let ownIn (ss : List Run) : Bool := ss.any fun s => meet (s.names e) mine
+      let ownIn (ss : List Run) : Bool := ss.any fun s => mine.any (s.leaves e)
       -- (behind a comma, a statement with a condition or a quantifier phrase of its own that names none of the letters)
       let parted (s : Run) : Bool := s.comma && !ownIn [s] && s.op == .and && s.fronts.any (·.kind != .exist)
       -- (up to a statement that introduces the object again: `There is $x\in A$ with $x>0$, and there is $x\in B$ with $x<0$`. What stands in front of

@@ -2689,7 +2689,24 @@ def rangeWithConditions (known : List Codes) (lists : Bool) (is : Items) : Optio
     | φs => formulaOf p ((φs.map fun φ => [t (.msym 40)] ++ bodyOf φ ++ [t (.msym 41)]).intersperse [t (.cmd w!"land")]).flatten
   some (r.before.reverse ++ (if r.words.length == 1 then say p ph!"for all" else r.words) ++ .mt r.range :: say p ph!"with" ++ .mt cond :: r.rest)
 
-/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`: such a letter is none of the text. -/
+/-- Whether the letter `v` stands in a formula where none of its sums, integrals, limits, maps and sets binds it. -/
+def standsFree (v : Codes) : Nat → MT → Bool
+  | 0, _ => true
+  | f + 1, m =>
+    let go := standsFree v f
+    match m with
+    | .id w => w == v
+    | .sub b i => MT.isWithNumeral v b i || go b || go i
+    | .int lo hi b w | .bigop _ w lo hi b => go lo || go hi || (w != v && go b)
+    | .limit w t b => go t || (w != v && go b)
+    | .image b w d => go d || (w != v && go b)
+    | .mapsto p b => !MT.mentions v 32 p && go b
+    | .setOf p d cs => go d || (!MT.mentions v 32 p && cs.any go)
+    | .setCond p cs => !MT.mentions v 32 p && cs.any go
+    | .quant _ vs d b => !vs.contains v && (go d || go b)
+    | m => m.children.any go
+
+/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`, `\int_0^1f(t)\,dt`, `t\mapsto f(t)`: such a letter is none of the text. -/
 def boundUnder (v : Codes) (ts : List PTok) : Bool :=
   let ops : List Codes := [w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap"]
   let rec go : List PTok → Bool
@@ -2697,7 +2714,9 @@ def boundUnder (v : Codes) (ts : List PTok) : Bool :=
       (match p.tok with | .cmd n => ops.contains n | _ => false) && q.tok == .msym 95 &&
         (match takeGroup r with | some (g, _) => (lettersGo (g.length + 1) g).contains v | none => false) || go (q :: r)
     | _ => false
-  go ts
+  let b := bodyOf ts
+  go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"mapsto") &&
+    ((Math.simplify (b.length + 1) b).bind Math.parseFormula).any fun m => !standsFree v 64 m)
 
 /-- Whether a range goes on with a formula that names its letter, `for $x>0$ and $x<a$` with an unknown `a`: this formula is no statement of its own. -/
 def rangeGoesOn (known : List Codes) (is : Items) : Bool := (rangesBehind known is).any fun r => match r.rest with
