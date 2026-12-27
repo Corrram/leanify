@@ -12412,7 +12412,7 @@ line:
 | `Let $a$ and $b$ be real numbers. Then \[ a>1, \qquad b>2. \]` | two statements. The first formula does not have the letter of the second one |
 | `Let $x$ be a real number. Then \[ x^2>1, \qquad x>1. \]`, `For every real number $x$ we have \[ \lvert x\rvert=x, \qquad x\ge0. \]` | a condition on `x` |
 | `\begin{align*} \lvert x\rvert&=x, &&x\ge0,\\ \lvert x\rvert&=-x, &&x<0 \end{align*}`, with an `x` as before or a new one (`\qquad(x\ge0)`, `\text{for }x\ge0`) | what stands at the end of a row is about this row: two statements, one for `$x\ge0$` and one for `$x<0$`. In one row (`\[ \lvert x\rvert=x\quad(x\ge0),\qquad \lvert x\rvert=-x\quad(x<0) \]`) this is refused |
-| `Let $x$ be a real number with $x^3>1$. Then \[ x^2>1, \qquad x>0. \]` | refused: the text has a condition on `x`, so `$x>0$` may be one more statement or one more condition. Write `\quad\text{and}\quad` or `\quad\text{if }` in front of it. The same after `For every $x>1$ we have`, behind several formulas that name `x` (`\[ x^2\ge0, \qquad x^4\ge0, \qquad x>0. \]`), and with a bound that names its own letter (`$x\le\lvert x\rvert$`) |
+| `Let $x$ be a real number with $x^3>1$. Then \[ x^2>1, \qquad x>0. \]` | refused: the text has a condition on `x`, so `$x>0$` may be one more statement or one more condition. Write `\quad\text{and}\quad` or `\quad\text{if }` in front of it. A condition of a later letter counts too: after `Let $a$ and $b$ be real numbers with $a>b$.`, `$a\ge0$` at the end of a display is refused. The same after `For every $x>1$ we have`, behind several formulas that name `x` (`\[ x^2\ge0, \qquad x^4\ge0, \qquad x>0. \]`), and with a bound that names its own letter (`$x\le\lvert x\rvert$`) |
 
 ### Terms of a sequence
 
