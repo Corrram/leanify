@@ -628,6 +628,8 @@ partial def Tm.strength (cs gs : PrintNames) (t : Tm) : Nat :=
       | "-", _ => if args.length != cs.own i then 10 else if args.length == 1 then 9 else 6
       | _, _ => named cs i args.length
     | (.glob i, args) | (.globAt i _, args) => named gs i args.length
+    -- (`(\partial^{(1,0)}f(x,y))^{2}`)
+    | (.the _ (.app (.app (.prim (.partialMulti _)) _) _), _) => 9
     | _ => 10
   | .const i | .constAt i _ => named cs i 0
   | .glob i | .globAt i _ => named gs i 0
