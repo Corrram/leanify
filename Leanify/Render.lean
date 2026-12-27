@@ -416,6 +416,9 @@ structure PrintNames where
   /-- The names of all definitions of the article (`nameKey`), and their parts. -/
   keys : List String := []
   parts : List (List NamePart) := []
+  /-- The definitions of the article that have the printed name of an earlier one and say something else (each result may define its own
+  `m`; a family that is given on a further range goes on with the earlier one, `Doc.goesOn`). -/
+  again : List Nat := []
   /-- The letters of the types that the article binds. -/
   letters : List String := []
   /-- The classes of the structures that are made with a type (the pairs of the elements of two types): such a type has the others in it. -/
@@ -1340,12 +1343,16 @@ def leanTex (n : String) : String :=
   let n := if n.startsWith "Leanify.Types." then (n.drop 14).toString else if n.startsWith "Leanify." then (n.drop 8).toString else n
   "\\operatorname{" ++ n.replace "_" "\\_" ++ "}"
 
+/-- The name of definition `i` in the readings of the article, for the list of its definitions: its symbol, or the Lean name (`PrintNames.again`). -/
+def PrintNames.symbolOf (gs : PrintNames) (symbols : List String) (i : Nat) : String :=
+  if gs.again.contains i then leanTex (gs.lean i) else symbols.getD i s!"g{i}"
+
 /-- The reading of a term. Its variables have the letters that stand in no name of a definition or constant of the term (`y` for `Let $x=1$.`),
 so that a letter stands for one thing; and none of them makes the name of a definition with a mark of the term: where the article defines `x^*`
 and `s^2`, the conjugate `#^*` is not that of an `x`, and a square not that of an `s`. Two notions do not share a name: a constant of the
-vocabulary with the name of a definition of the article, the second of two definitions with one name, and a notion that makes the name of a
-definition with what it stands at (`#^*` at `q`, where the article defines `q^*`) have their Lean names. (A notion that the article declares
-has none.) -/
+vocabulary with the name of a definition of the article, every later one of the definitions with one name (`m1`, also where the term has not
+the first `m` in it), and a notion that makes the name of a definition with what it stands at (`#^*` at `q`, where the article defines `q^*`)
+have their Lean names. (A notion that the article declares has none.) -/
 def Tm.tex (cs gs : PrintNames) (ls : List String) (t : Tm) : String :=
   let t := t.plain
   let globs := t.globs.eraseDups
@@ -1361,7 +1368,7 @@ def Tm.tex (cs gs : PrintNames) (ls : List String) (t : Tm) : String :=
       | .const i | .constAt i _ => cs.name i
       | .num n | .numAt n _ => toString n
       | _ => ""
-  let twice := globs.filter fun i => (globs.any fun j => j < i && gs.name j == gs.name i) ||
+  let twice := globs.filter fun i => gs.again.contains i || (globs.any fun j => j < i && gs.name j == gs.name i) ||
     clash (gs.name i) fun f => match f with | .glob j | .globAt j _ => j == i | _ => false
   let taken := consts.filter fun i => !(cs.lean i).isEmpty && !(cs.lean i).startsWith "@" && (gs.keys.contains (nameKey (cs.name i)) ||
     clash (cs.name i) fun f => match f with | .const j | .constAt j _ => j == i | _ => false)
@@ -1556,11 +1563,26 @@ where
     | some c => "{\\" ++ Codes.toString c ++ "}"
     | none => String.singleton (Char.ofNat n)
 
+/-- The earlier definitions that definition `i` goes on with: on the whole domain of the last of them, its value is that of this one
+(`Let $a_n=0$ for $n\ge2$ and $a_1=5$.`: one family on the union of the ranges). -/
+def Doc.goesOn (d : Doc) (i : Nat) : List Nat :=
+  go i i
+where
+  go : Nat → Nat → List Nat
+    | 0, _ => []
+    | k + 1, i => match d.values[i]? with
+      | some (.lam _ _ (.cases (.app p (.loc 0)) (.app (.glob j) (.loc 0)) _)) =>
+        if (d.globs[j]?).any (·.doms.head? == some (some p)) then j :: go k j else []
+      | _ => []
+
 /-- The definitions of the article as the readings print them. -/
 def Doc.printNames (d : Doc) : PrintNames :=
   let names := d.placedNames.toArray
   let types := (d.globs.map (·.ty)).toArray
-  { name := fun i => names.getD i s!"g_\{{i}}", type := fun i => types.getD i .prop, lean := defName d
+  let values := d.values.toArray
+  let again := (List.range names.size).filter fun i => (List.range i).any fun j =>
+    names[j]? == names[i]? && (values[j]? != values[i]? || types[j]? != types[i]?) && !(d.goesOn i).contains j
+  { name := fun i => names.getD i s!"g_\{{i}}", type := fun i => types.getD i .prop, lean := defName d, again
     keys := names.toList.map nameKey, parts := names.toList.map nameParts, letters := d.tyVars.map fun e => typeKeyTex e.1 }
 
 end Leanify

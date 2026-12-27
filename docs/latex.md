@@ -46,11 +46,14 @@ to prove):
   `\dim_{K}(V)`, the dimension over the field `K`. A definition says after its value which
   structures it asks of its types: `(x\in G\mapsto …)\text{ with }\operatorname{Group}(G)`;
 * one symbol stands for one thing: a notion of the vocabulary whose name is a symbol of
-  the article has its Lean name, `\operatorname{Real.exp}`, and a bound variable has a letter
-  that stands in no name of the statement and makes no other name of the article: where the
-  article defines `x^*` and `s^2`, the conjugate `f^*` of a function is not printed with the
-  letter `x`, nor a square with `s`. Where it defines `q` and `q^*` and later writes `f^*` for
-  the conjugate of `f`, the conjugate of `q` is printed with the Lean name of this notation.
+  the article has its Lean name, `\operatorname{Real.exp}`. Where two results define their own
+  `m`, the first is printed `m` and the second `\operatorname{m1}`, the name of its Lean
+  definition: the claims `0<m(x,y)` and `0<\operatorname{m1}(x,y)` are about different numbers.
+  A bound variable has a letter that stands in no name of the statement and makes no other
+  name of the article: where the article defines `x^*` and `s^2`, the conjugate `f^*` of a
+  function is not printed with the letter `x`, nor a square with `s`. Where it defines `q` and
+  `q^*` and later writes `f^*` for the conjugate of `f`, the conjugate of `q` is printed with
+  the Lean name of this notation.
 
 | Option | Effect |
 | --- | --- |
