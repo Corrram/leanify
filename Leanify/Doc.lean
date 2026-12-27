@@ -14031,7 +14031,8 @@ def deniedLeft : Nat → List Tm → Tm → Bool
   | f + 1, hs, .all _ b => deniedLeft f (hs.map (shift 1 0)) b
   | f + 1, hs, .imp h b =>
     let hs := hs ++ Tm.conjuncts (betaDeep 16 h)
-    hs.any (fun t => hs.any (denies t) || match t with | .not p => (Tm.conjuncts p).all hs.contains | _ => false) || deniedLeft f hs b
+    -- (not `$\emptyset\subseteq A$`, `$x\in\emptyset$`: the author has written the empty set)
+    hs.any (fun t => hs.any (denies t) || match t with | .not p => p != .tt && (Tm.conjuncts p).all hs.contains | _ => false) || deniedLeft f hs b
   | _, _, _ => false
 
 /-- The kind of number that a statement says a variable to be, and the variable: `1` an integer, `2` a natural number, `3` a rational number. -/

@@ -8559,6 +8559,28 @@ def modularLinks (x : MT) (rest : List (Rel × MT)) : Option (List MT) :=
   let sides : List MT := x :: rest.map fun l => ((withModulus l.2).map (·.1)).getD l.2
   some ((sides.zip links).map fun (a, l) => .chain a [l])
 
+/-- The set of pairs `\{(e_1(v),e_2(v)) : v\in D\}`, as `\{(e_1(v),e_2(v)) : φ\}` with the condition `v\in D`: the relation `(p,q) ↦ ∃ v ∈ D, p = e_1 ∧ q = e_2`. In the braces
+of such a set `(a,b)` is a pair, whatever `D` is, and no interval. The range binds `v`, also where a letter in force has this name. -/
+def pairsOver (term : Scope → MT → M (Tm × Ty)) (member : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (e1 e2 : MT) (v : Codes) (dom : MT) : M (Tm × Ty) := do
+  let st0 ← get
+  -- (a set of elements of a type)
+  let typed : Option (Tm × Ty) ← tryCatch (do
+      let (s, sty) ← term sc dom
+      match sty with
+      | .fn et .prop => pure (if et == .real then none else some (s, et))
+      | _ => pure none) fun _ => pure none
+  set st0
+  let vty : Ty := match typed with | some (_, et) => et | none => .real
+  let sc' : Scope := (v, vty) :: (w!"", .real) :: (w!"", .real) :: sc
+  let m : Tm ← match typed with
+    | some (s, _) => pure (Tm.app (shift 3 0 s) (.loc 0))
+    | none => do
+      let m ← member sc' (.loc 0, .real) dom
+      pure (match declaredInt (← get) v (.loc 0) with | .tt => m | i => .and i m)
+  let a ← asReal (← term sc' e1)
+  let b ← asReal (← term sc' e2)
+  pure (.lam .real .tt (.lam .real .tt (.ex vty (.and m (.and (.eq (.loc 2) a) (.eq (.loc 1) b))))), .fn .real (.fn .real .prop))
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 /-- Elaborate a formula. Fuel bounds the recursion (kernel-reducible). -/
@@ -10600,13 +10622,14 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       pure (.and p (.iff p q), .prop)
     | .image (.tuple [e1, e2]) v (.id dom) => do
       -- {(e1(v), e2(v)) : v ∈ D} as the relation (r, n) ↦ ∃ v ∈ D, e1 = r ∧ e2 = n
-      let (dp, dg) ← liftO (← lookupGlob dom) E.undefined dom
+      let some (dp, dg) ← (if (lookupLocal sc dom).isSome then pure none else lookupGlob dom) | pairsOver (fun sc m => term f sc none m) (member f) sc e1 e2 v (.id dom)
       let vty ← match dg.ty with | .fn a .prop => pure a | _ => fail E.type
       let sc' := (v, vty) :: (w!"", .real) :: (w!"", .real) :: sc
       let a ← asReal (← term f sc' none e1)
       let b ← asReal (← term f sc' none e2)
       let body := Tm.and (.app (.glob dp) (.loc 0)) (.and (.eq a (.loc 2)) (.eq b (.loc 1)))
       pure (.lam .real .tt (.lam .real .tt (.ex vty body)), .fn .real (.fn .real .prop))
+    | .image (.tuple [e1, e2]) v dom => pairsOver (fun sc m => term f sc none m) (member f) sc e1 e2 v dom
     | .image e v (.id dom) => do
       -- {e(v) : v ∈ D} as the set y ↦ ∃ v ∈ D, e = y (`D` a set of the sentence, or of the
       -- article)
