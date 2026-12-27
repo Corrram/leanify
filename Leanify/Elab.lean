@@ -847,6 +847,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   lead : Lead := .other
   /-- The results and proofs with a sentence that is not read. -/
   unreadIn : List Nat := []
+  /-- The sentences of proofs that say in words how the proof goes on (`Letting $\varepsilon\to0$ gives the claim.`), and announce no cases. -/
+  organized : List Nat := []
   /-- The index letters that a set of the sentence uses as real numbers (`Elab.realLetters`). -/
   realLetters : List Codes := []
   /-- The letters that the claims of the earlier sentences of the result introduced (`For every integer $n>2$, …`): a later phrase in the plural
@@ -914,8 +916,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   ofDefs : List (Nat × Codes × Nat) := []
   /-- The letters of the sentence that is read that nothing introduces and that its reading takes for real numbers (`Elab.elementType`). -/
   lettersMade : List Codes := []
-  /-- In the second reading of a sentence with such letters (`Compile.openLetters`): a type of the article, and the letters that are its elements. -/
-  asElements : Option (Nat × List Codes) := none
+  /-- In the second reading of a sentence with such letters (`Compile.openLetters`): a type of the article or that of the elements of a structure of the
+  vocabulary, its name, and the letters that are its elements. -/
+  asElements : Option (Ty × Codes × List Codes) := none
   /-- The letters that this second reading has taken for elements. -/
   elementsMade : List Codes := []
   /-- The letters of a result for which its sentences give two ranges, that of a definition and another one (`Let $n\ge0$ be an integer. Let $a_n=\frac1n$ for
@@ -3367,6 +3370,11 @@ def numeralAt (t : Tm) (k : Nat) : M Tm := do
     let lit := if n ≥ 2 then 2 else n
     let ok := V.numeralClasses.any fun (ns, i) => ns.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
     if ok then return .numAt n dst
+  -- (`$x=1$ or $x=-1$` in a field: minus the numeral of the type)
+  if let .neg (.num n) := t then
+    let lit := if n ≥ 2 then 2 else n
+    let ok := V.numeralClasses.any fun (ns, i) => ns.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
+    if ok && (← method dst .neg).isSome then return (← callMethod dst .neg [.numAt n dst]).1
   -- (a formula with letters that nothing introduces, the product of `If $xy\in H$, …`)
   -- (not in a proof, whose sentences before this one may have chosen the letter, `Choose $t\in T$.`)
   let st ← get
@@ -4375,7 +4383,7 @@ object that is no number (`Let $B$ be a set of real numbers.`). A number may hav
 def otherObject (st : St) (vs : List Codes) : Option Codes :=
   let terms (n : Codes) : Bool := st.infSeqs.any (·.2 == n) || st.seqs.any (·.1 == n) || st.families.any (·.2.1 == n)
   -- (in the second reading of a sentence, `St.asElements`, its letters are elements of a type: `x` of a hypothesis and `x` of the claim)
-  let element (v : Codes) : Bool := st.asElements.any (·.2.contains v)
+  let element (v : Codes) : Bool := st.asElements.any (·.2.2.contains v)
   vs.find? fun v => !terms v && !element v && ((st.envBinders.any fun b => b.name == v && b.ty != .real) ||
     (st.textLetters.contains v && st.fixed.any fun (_, b) => b.name == v && b.ty != .real))
 
@@ -4406,14 +4414,14 @@ def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
 /-- What letters are that nothing introduces (`x` in `for all $x$`, `for all $x>0$` and `If $x^2=0$, …`): real numbers, `none`; in the second
 reading of a sentence with such letters (`St.asElements`), the elements of a type of the article. Index letters and the letters that the article
 declares have their kind from there. -/
-def elementType (vs : List Codes) : M (Option Nat) := do
+def elementType (vs : List Codes) : M (Option Ty) := do
   let st ← get
   if vs.isEmpty || vs.any (fun v => Math.isIndexLetter v || st.letters.contains v) then return none
   match st.asElements with
-  | some (k, ws) =>
+  | some (ty, _, ws) =>
     if vs.all ws.contains then
       set { st with elementsMade := vs ++ st.elementsMade }
-      return some k
+      return some ty
   | none => pure ()
   set { st with lettersMade := vs.reverse ++ st.lettersMade }
   return none
@@ -9542,11 +9550,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let (dom, ints) ← aloneDom vs marked
         -- (in the second reading of a sentence, `for all $x$` is about the elements of a type of the article)
         if (Math.aloneOf marked).2 && (Math.sharedWith dom).isNone then
-          if let some k ← elementType [v] then
-            let sc' : Scope := (v, .tvar k) :: sc
+          if let some el ← elementType [v] then
+            let sc' : Scope := (v, el) :: sc
             let m ← if Math.isBareDomain dom then pure Tm.tt else (·.1) <$> term f sc' none (boundsOf v dom)
             let b ← propOf f sc' pf' (.quant isAll rest marked body)
-            return (if isAll then .all (.tvar k) (if m == .tt then b else .imp m b) else .ex (.tvar k) (if m == .tt then b else .and m b), .prop)
+            return (if isAll then .all el (if m == .tt then b else .imp m b) else .ex el (if m == .tt then b else .and m b), .prop)
         -- (a set of elements of a vocabulary's type, `for all $g\in G$` of a group: the
         -- variable is one of them, not a number)
         -- (`for all $z\in\mathbb{C}$`: the type that the vocabulary's symbol names, every object
@@ -9917,8 +9925,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             | some d => pure (match ← elems d with | some a => if a.bound then a else .real | none => .real)
             -- (nothing says what the set ranges over: real numbers, or the elements of a type of the article)
             | none => do
-              let k ← elementType [v]
-              pure ((k.map Ty.tvar).getD Ty.real)
+              let el ← elementType [v]
+              pure (el.getD Ty.real)
       let fv := fresh.zip ftys
       let sc' := fv.reverse ++ sc
       let cs ← conds.mapM fun c => do

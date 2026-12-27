@@ -481,6 +481,14 @@ where
         w!"mid", w!"ll", w!"gg", w!"coloneqq"].contains n
     | _ => false
 
+/-- A sentence with its displays in the line (`displayAsText`), each row for itself: for questions about the words, which may stand in a display,
+`\[x^2>1\quad\text{for all }x>1\]`. -/
+def displaysInLine (ts : List PTok) : List PTok := (segs ts).flatMap fun (isFormula, seg) =>
+  if !isFormula then seg else
+  let rows := displayRows seg
+  let line (r : List PTok) : List PTok := (displayAsText r (some true)).getD r
+  if rows.length > 1 then rows.flatMap line else line seg
+
 /-- Whether an implication stands behind other statements (`arrowBehind`) in a formula, or in a row of a display. -/
 def impliedBeside (seg : List PTok) : Bool :=
   let rows := match displayRows seg with

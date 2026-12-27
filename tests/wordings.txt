@@ -1898,6 +1898,30 @@ Let $p$ be a prime number. For every $p\ge3$, we have $p>2$.
 Let $x\in(1,2)$. For every $x>0$, we have $x^2>0$.
 = For every real number $x>0$, we have $x^2>0$.
 
+Let $x$ be a real number in $[0,1]$. Then $x\le1$ for all $x\ge0$.
+= For every real number $x\ge0$, we have $x\le1$.
+
+Let $x$ be a point of the interval $(0,1)$. For every $x>0$, we have $x^2>0$.
+= For every real number $x>0$, we have $x^2>0$.
+
+Let $n$ be an integer in $[0,10]$. For every $n\ge0$, we have $n+1>0$.
+= For every integer $n\ge0$, we have $n+1>0$.
+
+Let $x\in[0,1]$ be irrational. For every $x>0$, we have $x^2>0$.
+! something is assumed of $x$ before
+
+Let $n$ be an odd integer in $[0,10]$. For every $n\ge0$, we have $n+1>0$.
+! something is assumed of $n$ before
+
+Let $n\in\{1,\ldots,10\}$. For every $n\ge0$, we have $n+1>0$.
+! something is assumed of $n$ before
+
+Let $n\in\{1,2,3\}$. For every $n\ge0$, we have $n+1>0$.
+! something is assumed of $n$ before
+
+Let $x$ and $y$ be positive real numbers. For all $x,y>-1$, we have $x+y>-2$.
+= For all real numbers $x,y>-1$, we have $x+y>-2$.
+
 Let $n>3$ be an odd integer. For every $n\ge0$, we have $n+1>0$.
 ! something is assumed of $n$ before
 
@@ -2351,6 +2375,27 @@ Let $x$ be a real number. Then $x>1$ implies $x-1>0$, hence $2x-2>0$.
 
 We write $a_n$ for $2n+1$. \begin{theorem} We have $a_3=7$. \end{theorem}
 = \begin{theorem} We have $2\cdot3+1=7$. \end{theorem}
+
+We write $p_n$ for $n(n+1)$. \begin{theorem} Let $n$ be a positive integer. Then $p_n^2\ge4$. \end{theorem}
+= \begin{theorem} Let $n$ be a positive integer. Then $(n(n+1))^2\ge4$. \end{theorem}
+
+We write $p_n$ for $n(n+1)$. \begin{theorem} Let $n$ be a positive integer. Then ${p_n}^2\ge4$. \end{theorem}
+= \begin{theorem} Let $n$ be a positive integer. Then $(n(n+1))^2\ge4$. \end{theorem}
+
+We write $p_n$ for $n(n+1)$. \begin{theorem} Let $n$ be a positive integer. Then $p_n!\ge2$. \end{theorem}
+= \begin{theorem} Let $n$ be a positive integer. Then $(n(n+1))!\ge2$. \end{theorem}
+
+We write $s(t)$ for $t^2$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $s(x(y+1))\ge0$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $(x(y+1))^2\ge0$. \end{theorem}
+
+We write $a\uparrow b$ for $a^b$. \begin{theorem} Let $x$ be a real number. Then $(x(x+1))\uparrow2\ge0$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $(x(x+1))^2\ge0$. \end{theorem}
+
+We write $x\bullet y$ for $x^2+y$. \begin{theorem} Let $a$ and $b$ be real numbers. Then $(a(b+1))\bullet1\ge0$. \end{theorem}
+= \begin{theorem} Let $a$ and $b$ be real numbers. Then $(a(b+1))^2+1\ge0$. \end{theorem}
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then ${(x(y+1))}^2\ge0$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $(x(y+1))^2\ge0$. \end{theorem}
 
 We write $t(m,n)$ for $mn$. \begin{theorem} We have $t(2,3)=6$. \end{theorem}
 = \begin{theorem} We have $2\cdot3=6$. \end{theorem}
@@ -3829,8 +3874,23 @@ Let $p$ be a prime number. For all $p$ we have $p\ge2$.
 Let $x$ be an integer. We have $x^2\ge x$ for all $x$.
 ! do not say whether this holds here too
 
+Let $x$ be an integer. Then \[ x^2\ge x\quad\text{for all }x. \]
+! do not say whether this holds here too
+
 Let $x$ be a real number. For all $x$ we have $x^2\ge0$.
 = For every real number $x$ we have $x^2\ge0$.
+
+Let $x>5$. Then \[ x^2>1\quad\text{for all }x>1. \]
+= For every $x>1$ we have $x^2>1$.
+
+Let $x$ be an integer. Suppose that $x>5$. We have \[ x^2>1\qquad\forall x>1. \]
+= Let $x$ be an integer. Suppose that $x>5$. We have $x^2>1$ for all $x>1$.
+
+Let $x>5$. Then \begin{align*} x^2&>1&&\text{for all }x>1,\\ x^2&>4&&\text{for all }x>2. \end{align*}
+= Let $x>5$. Then $x^2>1$ for all $x>1$, and $x^2>4$ for all $x>2$.
+
+Let $x$ be an integer. Suppose that $x$ is even. Then \[ x^2>1\quad\text{for all }x>1. \]
+! do not say whether it holds for the values of this range too
 
 Let $x$ be a positive real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(y)=y$ for all $y\in\mathbb{R}$. We have $f(x)=x$ for all $x$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(y)=y$ for all $y\in\mathbb{R}$. We have $f(z)=z$ for all $z\in\mathbb{R}$.
@@ -4090,6 +4150,45 @@ Let $x$ and $y$ be real numbers. Suppose that $x=0$. Then $xy=0$. Suppose that $
 \begin{proof} Suppose that $x>1$. If $x>2$, then $x^2>4$, which is impossible, and hence $x\le2$. \end{proof}
 = \begin{theorem} Let $x$ be a real number with $x^2\le1$. Then $x\le1$. \end{theorem}
 \begin{proof} Suppose that $x>1$. If $x>2$, then $x^2>4$, a contradiction. We have $x\le2$. \end{proof}
+
+# Two assumptions without a statement between them
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. On the other hand, suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Now suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Next, assume that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. First, suppose that $x>0$. Second, suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Suppose that $x<5$. Finally, suppose that $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. On the other hand, let $y>0$. Then $x+y>0$.
+! no statement stands between this assumption and the one before it
+
+\begin{theorem} Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. \end{theorem}
+\begin{proof} Suppose that $x>0$. Let $z=2x$. Now suppose, for contradiction, that $y>0$. Then $y^2>0$. \end{proof}
+! no statement stands between this assumption and the one before it
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Then $x^3>0$. On the other hand, suppose that $y>0$. Then $y^3>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$, then $x^3>0$. If $y>0$, then $y^3>0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Now suppose that $x\le0$. Then $x\le1$.
+= Let $x$ and $y$ be real numbers. Suppose that $x\le0$. Then $x\le1$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Suppose instead that $y>0$. Then $y^3>0$.
+= Let $x$ and $y$ be real numbers. Suppose that $y>0$. Then $y^3>0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Now suppose further that $y>0$. Then $x+y>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $x+y>0$.
+
+Let $x$ be a real number. Suppose that $x>0$. Let $y$ be a real number with $y>x$. Then $y>0$. On the other hand, suppose that $y<5$. Then $y<6$.
+! this sentence begins another case, which ends the case before it, and $y$ was introduced there
 
 # Statements before `, so` in a proof
 
@@ -5507,6 +5606,60 @@ Let $a$ and $b$ be real numbers with $a>b>0$. Then \[ a>0,\quad a>b. \]
 
 Let $a$ and $b$ be real numbers with $a>b$. Then \[ a^2\ge0,\qquad a\ge0. \]
 ! the display ends with a formula about $a$, which the text has introduced before
+
+# Letters without a domain beside a structure, a number or one of its elements
+
+Let $G$ be a group. Then $xy=yx$ for all $x,y$.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+Let $G$ be a group with $xy=yx$ for all $x$ and $y$. Then $G$ is abelian.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+Let $G$ be a group. Suppose that $xy=yx$ for all $x$ and $y$. Then $G$ is abelian.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+For every group $G$ we have $xy=yx$ for all $x$ and $y$.
+! nothing says what $x$ and $y$ are, real numbers or elements of $G$
+
+Let $P$ be a partially ordered set. If $x\le y$ and $y\le x$, then $x=y$.
+! nothing says what $x$ and $y$ are, real numbers or elements of $P$
+
+A group $G$ is called \emph{tame} if $x^2=1$ for all $x$.
+! nothing says what $x$ is, a real number or an element of $G$
+
+Let $G$ be a group. If $t>0$, then $t^2>0$.
+= Let $G$ be a group. Let $t>0$ be a real number. Then $t^2>0$.
+
+Let $P$ be a partially ordered set. Then $xy=yx$ for all $x$ and $y$.
+= Let $P$ be a partially ordered set. Then $xy=yx$ for all real numbers $x$ and $y$.
+
+%vocab types
+Let $K$ be a field. If $x^2=1$, then $x=1$ or $x=-1$.
+! nothing says what $x$ is, a real number or an element of $K$
+
+%vocab types
+Let $K$ be a field. If $x\in K$ and $x^2=1$, then $x=1$ or $x=-1$.
+= Let $K$ be a field. Let $x\in K$ be such that $x^2=1$. Then $x=1$ or $x=-1$.
+
+%vocab types
+A group $G$ is called \emph{tame} if $x^2=1$ for all $x$.
+! nothing says what $x$ is, a real number or an element of $G$
+
+# The number behind `sufficiently large` depends on the letters introduced before it, and on no later one
+Let $a>0$. Fix a sufficiently large $R$. Then $R>a$.
+= Let $a>0$. Then $R>a$ for all sufficiently large $R$.
+
+Suppose that $a>0$. Fix a sufficiently small $\varepsilon>0$. Then $\varepsilon<a$.
+= Let $a>0$. If $\varepsilon>0$ is sufficiently small, then $\varepsilon<a$.
+
+Fix a sufficiently large $R$. Let $a>0$. Then $R>a$.
+= For all sufficiently large $R$ we have $R>a$ for all $a>0$.
+
+Fix a sufficiently large $R$. If $a>0$, then $R>a$. Moreover, $R>2a$.
+= Fix a sufficiently large $R$. Let $a>0$. Then $R>a$. Moreover, $R>2a$.
+
+Fix a sufficiently large $R$. Suppose that $a>0$. Then $R>a$.
+~ Let $a>0$. Fix a sufficiently large $R$. Then $R>a$.
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
