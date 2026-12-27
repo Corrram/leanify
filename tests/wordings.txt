@@ -7560,3 +7560,17 @@ The \emph{weight} of an integer $n\ge3$ is defined as $w(n)=(n-1)^2$. The \emph{
 
 \begin{theorem} Let $x$ be a real number. \begin{enumerate} \item \emph{Every positive integer is nonnegative.} \item \emph{$x^2\ge0$.} \item \textbf{Either} $x\ge0$ or $x<0$. \end{enumerate} \end{theorem}
 = \begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Every positive integer is nonnegative. \item $x^2\ge0$. \item Either $x\ge0$ or $x<0$. \end{enumerate} \end{theorem}
+
+# What the running text says of all letters: a result behind it has to say what its letters are
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} Unless stated otherwise, all variables in this section are positive integers. \begin{lemma} If $a$ divides $b$, then $a\le b$. \end{lemma}
+! say here what $a$ and $b$ are
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} Lower case letters denote positive integers. \begin{lemma} For all $a$ and $b$ with $a<b$ we have $a^2<b^2$. \end{lemma}
+! say here what $a$ and $b$ are
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} We work with positive integers only. \begin{lemma} If $n$ is even, then $n\ge2$. \end{lemma}
+! say here what $n$ is
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} In what follows, all numbers are assumed to be positive. \begin{lemma} If $x\ne y$, then $x+y>0$. \end{lemma}
+! say here what $x$ and $y$ are

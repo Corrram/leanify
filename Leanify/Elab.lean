@@ -940,6 +940,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   ofDefs : List (Nat × Codes × Nat) := []
   /-- The letters of the sentence that is read that nothing introduces and that its reading takes for real numbers (`Elab.elementType`). -/
   lettersMade : List Codes := []
+  /-- The letters of the sentence that is read of which no word says what they are, those of an index too (`Elab.noteUnsaid`): `$a$` in `If $a<b$, …`. -/
+  unsaid : List Codes := []
   /-- In the second reading of a sentence with such letters (`Compile.openLetters`): a type of the article or that of the elements of a structure of the
   vocabulary, its name, and the letters that are its elements. -/
   asElements : Option (Ty × Codes × List Codes) := none
@@ -4443,6 +4445,10 @@ def otherObjectText (v : Codes) : Codes :=
   w!"the text has introduced $" ++ v ++ w!"$ as an object that is no number, and here the words bind $" ++ v ++
     w!"$ again without saying what it is: say what $" ++ v ++ w!"$ is here, or use another letter"
 
+/-- Note letters that the sentence takes for numbers, and of which no word says what they are (`St.unsaid`). A letter that the article declares has its kind
+from there. -/
+def noteUnsaid (vs : List Codes) : M Unit := modify fun st => { st with unsaid := vs.filter (fun v => !st.letters.contains v) ++ st.unsaid }
+
 /-- The domain of the quantified variables `vs` without the mark of a bound alone (`for all
 $n\ge1$`, `Math.alone`), and whether they are integers: index letters are, others are real
 numbers. A bound that does not say it is a finding (`Math.aloneIssue`); a letter that the
@@ -4454,6 +4460,7 @@ def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
     if let some v := otherObject (← get) vs then fail E.finding (otherObjectText v)
   let declared := (← get).letters
   if vs.all declared.contains then return (if (Math.sharedWith d).isSome then Math.unstatedReals else d, false)
+  noteUnsaid vs
   -- (`p'` beside `Throughout, $p$ denotes an integer.`: the convention is about `p` alone)
   if let some v := vs.find? fun v => Math.isMarked v && declared.contains (Math.markBase v) then
     fail E.finding (w!"the text declares what $" ++ Math.markBase v ++ w!"$ is, and does not say what $" ++ v ++ w!"$ is: say it here (an integer $" ++
@@ -4466,6 +4473,7 @@ def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
 reading of a sentence with such letters (`St.asElements`), the elements of a type of the article. Index letters and the letters that the article
 declares have their kind from there. -/
 def elementType (vs : List Codes) : M (Option Ty) := do
+  noteUnsaid vs
   let st ← get
   if vs.isEmpty || vs.any (fun v => Math.isIndexLetter v || st.letters.contains v) then return none
   match st.asElements with
@@ -4479,6 +4487,7 @@ def elementType (vs : List Codes) : M (Option Ty) := do
 
 /-- Note a letter that words without a noun introduce (`for every nonzero $x$`) and that is read as a real number (`elementType`). -/
 def noteLetter (v : Codes) : M Unit := do
+  noteUnsaid [v]
   let st ← get
   if st.asElements.isNone && !Math.isIndexLetter v && !st.letters.contains v then set { st with lettersMade := v :: st.lettersMade }
 
@@ -9747,6 +9756,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let pf' := pf.map fun (s, t) => (shift 1 0 s, t)
         -- (a letter without a domain, `$x_i\ge0$ for all $i$`, `$f(x)\ge0$ for all $x$`: the values at which its terms exist)
         if let some (dflt, _) := Math.valueUses marked then
+          noteUnsaid [v]
           let inner : MT := if rest.isEmpty then body else .quant isAll rest marked body
           match ← valueDomain sc vs v (MT.valueTerms v 64 body) with
           | none => return ← term f sc pf (.quant isAll [v] dflt inner)
@@ -11648,6 +11658,7 @@ where
       match pat, dom with
       | .id v, d => do
         -- (no stated domain: the real numbers)
+        if Math.isUnstatedReals d then noteUnsaid [v]
         let d := if Math.isUnstatedReals d then .id w!"\\mathbb{R}" else d
         let st0 ← get
         let (ty, pred) ← tryCatch (elemDom g d) fun e => do
