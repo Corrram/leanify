@@ -1,0 +1,107 @@
+tests/NaturalScope/article.tex:16:35: info: claim 0: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }\neg \neg (\exists z\in \mathbb{R},\ x(z))\land \operatorname{BddAbove}(x),\ \exists y\in \mathbb{R},\ x(y)
+tests/NaturalScope/article.tex:20:24: info: claim 1: \forall x\in \mathbb{Z},\ \neg (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\land \neg ((x\in \mathbb{Z}\land 3\in \mathbb{Z})\land (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x=3\,y))\Rightarrow \neg (x=0)
+tests/NaturalScope/article.tex:24:24: info: claim 2: \forall x\in \mathbb{Z},\ \neg (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\land x\in \mathbb{Z}\land 2\le x\land (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }(z\in \mathbb{N}\land s\in \mathbb{N})\land z\,s=x,\ z=1\lor s=1)\Rightarrow 2<x
+tests/NaturalScope/article.tex:28:24: info: claim 3: \forall x\in \mathbb{Z},\ (x\in \mathbb{Z}\land 2\le x\land (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }(z\in \mathbb{N}\land s\in \mathbb{N})\land z\,s=x,\ z=1\lor s=1))\land \neg (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow 2<x
+tests/NaturalScope/article.tex:32:26: info: claim 4: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 2<x,\ \neg ((x\in \mathbb{Z}\land 2\le x\land (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }(z\in \mathbb{N}\land s\in \mathbb{N})\land z\,s=x,\ z=1\lor s=1))\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z))
+tests/NaturalScope/article.tex:36:55: info: claim 5: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land \neg (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\land \neg (x\in \mathbb{Z}\land 2\le x\land (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }(z\in \mathbb{N}\land s\in \mathbb{N})\land z\,s=x,\ z=1\lor s=1)),\ \neg (x=2)
+tests/NaturalScope/article.tex:40:1: info: claim 6: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land \neg (0<x)\land \neg (x<0),\ x=0
+tests/NaturalScope/article.tex:44:35: warning: `not` may deny both words behind it or the first one alone: write `is not both empty and bounded above`, or a verb with each of them (`is not empty and is bounded above`): sentence not checked
+tests/NaturalScope/article.tex:44:84: info: claim 7: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \exists y\in \mathbb{R},\ x(y)
+tests/NaturalScope/article.tex:44:84: info: claim 7 follows a sentence that Leanify does not read (line 44): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalScope/article.tex:48:1: warning: `not` may deny both words behind it or the first one alone: write `is not both even and prime`, or a verb with each of them (`is not even and is prime`): sentence not checked; n is then undefined at line 48
+tests/NaturalScope/article.tex:52:24: warning: `not` may deny both words behind it or the first one alone: write `is neither prime nor even`, or `not` with each of them (`is not prime or not even`): sentence not checked
+tests/NaturalScope/article.tex:56:1: warning: `not` may deny both words behind it or the first one alone: write `is neither positive nor negative`, or `not` with each of them (`is not positive or not negative`): sentence not checked
+tests/NaturalScope/article.tex:60:30: warning: `not` may deny both words behind it or the first one alone: write a verb with each of them (`are not even and are positive`, `are not even and are not positive`): sentence not checked
+tests/NaturalScope/article.tex:66:1: info: defines \operatorname{first} (first)
+tests/NaturalScope/article.tex:66:1: info: definition of \operatorname{first}: (x\in \mathbb{R}\mapsto (0<x\land x<1)\lor x=-2)
+tests/NaturalScope/article.tex:70:1: info: defines \operatorname{second} (second)
+tests/NaturalScope/article.tex:70:1: info: definition of \operatorname{second}: (x\in \mathbb{R}\mapsto x=-2\lor (0<x\land x<1))
+tests/NaturalScope/article.tex:74:1: info: defines \operatorname{third} (third)
+tests/NaturalScope/article.tex:74:1: info: definition of \operatorname{third}: (x\in \mathbb{R}\mapsto (0<x\land x<1)\lor x=-2)
+tests/NaturalScope/article.tex:78:1: info: defines \operatorname{fourth} (fourth)
+tests/NaturalScope/article.tex:78:1: info: definition of \operatorname{fourth}: (x\in \mathbb{R}\mapsto (0<x\land x<1)\lor x=-2)
+tests/NaturalScope/article.tex:82:1: info: defines \text{fifth number} (fifthNumber)
+tests/NaturalScope/article.tex:82:1: info: definition of \text{fifth number}: (x\in \mathbb{R}\mapsto (0<x\land x<1)\lor x=-2)
+tests/NaturalScope/article.tex:86:1: info: defines \text{sixth number} (sixthNumber)
+tests/NaturalScope/article.tex:86:1: info: definition of \text{sixth number}: (x\in \mathbb{R}\mapsto 0<x\land (x<1\lor x=2))
+tests/NaturalScope/article.tex:90:27: info: defines \operatorname{seventh} (seventh)
+tests/NaturalScope/article.tex:90:27: info: definition of \operatorname{seventh}: (x\in \mathbb{R}\mapsto (0<x\land x<1)\lor x=-2)
+tests/NaturalScope/article.tex:94:1: info: defines \operatorname{eighth} (eighth)
+tests/NaturalScope/article.tex:94:1: info: definition of \operatorname{eighth}: (x\in \mathbb{R}\mapsto (0<x\land x<1)\lor x=-2)
+tests/NaturalScope/article.tex:98:1: info: defines \operatorname{beats} (beats)
+tests/NaturalScope/article.tex:98:1: info: definition of \operatorname{beats}: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto (y<x\land x<1)\lor x=y+2))
+tests/NaturalScope/article.tex:102:64: info: claim 8: \forall x\in \mathbb{R}\text{ with }(0<x\land x<1)\lor x=-2,\ x<1
+tests/NaturalScope/article.tex:106:73: info: claim 9: \forall x\in \mathbb{R}\text{ with }(0<x\land x<1)\lor x=-2,\ x<1
+tests/NaturalScope/article.tex:110:69: info: claim 10: \forall x\in \mathbb{R}\text{ with }x=1\lor x=2\lor x=3,\ 0<x
+tests/NaturalScope/article.tex:114:35: info: claim 11: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<{x}^{2}
+tests/NaturalScope/article.tex:114:35: info: claim 12: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<x\lor x<0
+tests/NaturalScope/article.tex:118:66: info: claim 13: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0<x\land ((\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=2\,s)\lor (x\in \mathbb{Z}\land 2\le x\land (\forall s\in \mathbb{R},\ \forall t\in \mathbb{R}\text{ with }(s\in \mathbb{N}\land t\in \mathbb{N})\land s\,t=x,\ s=1\lor t=1))),\ \neg (x=1)
+tests/NaturalScope/article.tex:122:24: info: claim 14: \forall x\in \mathbb{Z},\ 7<x\lor ((\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\land \neg (x\in \mathbb{Z}\land 2\le x\land (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }(z\in \mathbb{N}\land s\in \mathbb{N})\land z\,s=x,\ z=1\lor s=1)))\Rightarrow \neg (x=3)
+tests/NaturalScope/article.tex:126:32: info: claim 15: \forall x\in \mathbb{Z}\text{ with }0<x,\ (x\in \mathbb{Z}\land 2\le x\land (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }(z\in \mathbb{N}\land s\in \mathbb{N})\land z\,s=x,\ z=1\lor s=1))\land \neg (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z+1)\Leftrightarrow x=2
+tests/NaturalScope/article.tex:130:32: info: claim 16: \forall x\in \mathbb{Z}\text{ with }0<x,\ ((x\in \mathbb{Z}\land 2\le x\land (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }(z\in \mathbb{N}\land s\in \mathbb{N})\land z\,s=x,\ z=1\lor s=1))\land \neg (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z))\lor \neg (x=3)
+tests/NaturalScope/article.tex:134:1: warning: `and` and `or` without a comma between them can be grouped in two ways: put a comma where the outer one joins ($A$, or $B$ and $C$), or write `either … or` or `both … and`: sentence not checked
+tests/NaturalScope/article.tex:138:1: warning: `and` and `or` without a comma between them can be grouped in two ways: put a comma where the outer one joins ($A$, or $B$ and $C$), or write `either … or` or `both … and`: sentence not checked
+tests/NaturalScope/article.tex:142:1: warning: `and` and `or` without a comma between them can be grouped in two ways: put a comma where the outer one joins ($A$, or $B$ and $C$), or write `either … or` or `both … and`: sentence not checked; x is then undefined at line 142
+tests/NaturalScope/article.tex:146:1: warning: `and` and `or` without a comma between them can be grouped in two ways: write `is positive and either even or prime`, or repeat the subject after a comma (`$x$ is positive and even, or $x$ is prime`): sentence not checked; n is then undefined at line 146
+tests/NaturalScope/article.tex:152:1: info: defines \operatorname{eleventh} (eleventh)
+tests/NaturalScope/article.tex:152:1: info: definition of \operatorname{eleventh}: (x\in \mathbb{R}\,[x\in \mathbb{Z}]\mapsto (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x={y}^{2})\land 5<x)
+tests/NaturalScope/article.tex:156:1: info: defines \text{twelfth number} (twelfthNumber)
+tests/NaturalScope/article.tex:156:1: info: definition of \text{twelfth number}: (x\in \mathbb{R}\,[x\in \mathbb{Z}]\mapsto (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x={y}^{2})\land 5<x)
+tests/NaturalScope/article.tex:160:73: info: claim 17: \forall x\in \mathbb{Z},\ (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x={y}^{2})\land 5<x\Rightarrow 9\le x
+tests/NaturalScope/article.tex:164:1: info: claim 18: \forall x\in \mathbb{Z},\ (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x={y}^{2})\land 5<x\Rightarrow 9\le x
+tests/NaturalScope/article.tex:168:1: info: claim 19: \forall x\in \mathbb{R}\text{ with }(\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x=y),\ 0<x\Rightarrow 1\le x
+tests/NaturalScope/article.tex:172:122: info: claim 20: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }(\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land \lvert y-z\rvert<x),\ x<1\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land \lvert y-z\rvert<1)
+tests/NaturalScope/article.tex:176:90: info: claim 21: \forall x\in \mathbb{Z}\text{ with }2\le x\land (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }(y\in \mathbb{N}\land z\in \mathbb{N})\land y\,z=x,\ y=1\lor z=1),\ (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x={y}^{2}+{z}^{2}))\land 2<x\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z+1)
+tests/NaturalScope/article.tex:180:99: info: claim 22: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ (\forall y\in \mathbb{N},\ 0<x(y))\land (\exists y\in \mathbb{R},\ y\in \mathbb{N}\land x(y)<1)\Rightarrow 0<x(0)
+tests/NaturalScope/article.tex:184:1: info: claim 23: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ 0<x+y
+tests/NaturalScope/article.tex:188:27: warning: the condition after `and` at the end names no letter of the range before it: it may be one more condition of the range or a further statement. Put the range first (For all $x\in X$, …), or put a comma before `and`: sentence not checked
+tests/NaturalScope/article.tex:194:114: info: claim 24: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{positive}(x)\text{ on }\{y:1\le y\}\land \operatorname{nonincreasing}(x)\text{ on }\{y:1\le y\},\ x(2)\le x(1)
+tests/NaturalScope/article.tex:198:94: info: claim 25: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{positive}(x)\text{ on }\{y:1\le y\}\land \operatorname{continuous}(x)\text{ on }\{y:1\le y\}\land \operatorname{nonincreasing}(x)\text{ on }\{y:1\le y\},\ 0<x(1)
+tests/NaturalScope/article.tex:202:1: info: defines f (f)
+tests/NaturalScope/article.tex:202:1: info: definition of f: (x\in \mathbb{R}\mapsto {x}^{2})
+tests/NaturalScope/article.tex:202:17: info: claim 26: \neg \operatorname{nonincreasing}(f)\text{ on }\{x:-1\le x\land x\le 1\}
+tests/NaturalScope/article.tex:202:17: info: claim 27: \neg \operatorname{nondecreasing}(f)\text{ on }\{x:-1\le x\land x\le 1\}
+tests/NaturalScope/article.tex:206:96: info: claim 28: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{continuous}(x)\text{ on }\{y:0\le y\land y\le 1\}\land \operatorname{positive}(x)\text{ on }\{y:0\le y\land y\le 1\},\ 0<x(1)
+tests/NaturalScope/article.tex:210:119: info: claim 29: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\operatorname{continuous}(x)\text{ on }\{z:0\le z\land z\le 1\}\land \operatorname{positive}(x)\text{ on }\{z:0\le z\land z\le 1\})\land \operatorname{continuous}(y)\text{ on }\{z:0\le z\land z\le 1\}\land \operatorname{positive}(y)\text{ on }\{z:0\le z\land z\le 1\},\ 0<x(1)\,y(1)
+tests/NaturalScope/article.tex:214:53: info: claim 30: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{nondecreasing}(x)\text{ on }\{y:0\le y\land y\le 1\}\lor \operatorname{nonincreasing}(x)\text{ on }\{y:0\le y\land y\le 1\},\ \operatorname{bounded}(x)\text{ on }\{y:0\le y\land y\le 1\}
+tests/NaturalScope/article.tex:218:89: info: claim 31: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{continuous}(x)\text{ on }\{y:0\le y\land y\le 1\}\land \operatorname{differentiable}(x)\text{ on }\{y:0<y\land y<1\},\ \operatorname{bounded}(x)\text{ on }\{y:0\le y\land y\le 1\}
+tests/NaturalScope/article.tex:222:1: warning: the range at the end may be one of every word before it or of the last one alone, since the function has another domain of its own: say it with each of them (`continuous on $[0,1]$ and differentiable on $(0,1)$`): sentence not checked
+tests/NaturalScope/article.tex:222:78: warning: f is not defined: sentence not checked
+tests/NaturalScope/article.tex:226:53: warning: the words behind `but not` have no range, and may be meant on the set before them or everywhere: write the set once more (`continuous on $[0,1]$ but not uniformly continuous on $[0,1]$`): sentence not checked
+tests/NaturalScope/article.tex:232:27: info: claim 32: \forall x\in \mathbb{R}\text{ with }x<0,\ \neg (\exists y\in \mathbb{R},\ {y}^{2}=x)
+tests/NaturalScope/article.tex:236:1: info: claim 33: \forall x\in \mathbb{R}\text{ with }x<0,\ \neg (\exists y\in \mathbb{R},\ {y}^{2}=x)
+tests/NaturalScope/article.tex:240:1: info: claim 34: \exists x\in \mathbb{R},\ \forall y\in \mathbb{Z}\text{ with }x\le y,\ \frac{1}{y}<1
+tests/NaturalScope/article.tex:244:1: warning: a range behind `there is` or `no` (`there is a real number $x$ with $x^2=a$ for $a>0$`) can mean one object for all values, or an object for each of them: put the range first (For $a>0$, there is …), or write `for every $a>0$` for one object: sentence not checked
+tests/NaturalScope/article.tex:248:1: warning: a range behind `there is` or `no` (`there is a real number $x$ with $x^2=a$ for $a>0$`) can mean one object for all values, or an object for each of them: put the range first (For $a>0$, there is …), or write `for every $a>0$` for one object: sentence not checked
+tests/NaturalScope/article.tex:252:1: warning: behind `there is no …` or `no …`, `for any $y$` can mean `for some $y$` or `for every $y$`: write one of these: sentence not checked
+tests/NaturalScope/article.tex:256:1: warning: the condition at the end is about the object of `no` or `there is` (`no real number $x$ satisfies $x^2=4$ unless $x=2$`), and may be read inside of the existence or not: write `every real number $x$ with $x^2=4$ satisfies …`, or put the condition into the description (`no real number $x$ with $x<3$ satisfies …`): sentence not checked
+tests/NaturalScope/article.tex:260:1: warning: the letter of the condition at the end stands for the arguments of the function that exists (`there is a function $f$ such that $f(x)=0$ if $x<0$`): write `for every $x<0$`: sentence not checked
+tests/NaturalScope/article.tex:266:34: info: claim 35: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<x\,y\land 0<x+y,\ 0<x
+tests/NaturalScope/article.tex:266:34: info: claim 36: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<x\,y\land 0<x+y,\ 0<y
+tests/NaturalScope/article.tex:270:34: info: claim 37: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<x\,y\land 0<x+y,\ 0<x
+tests/NaturalScope/article.tex:270:34: info: claim 38: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<x\,y\land 0<x+y,\ 0<y
+tests/NaturalScope/article.tex:274:34: warning: the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$): sentence not checked
+tests/NaturalScope/article.tex:278:34: warning: the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$): sentence not checked
+tests/NaturalScope/article.tex:282:1: warning: the condition at the end may be one of the last statement alone or of both: put it first (If $C$, then $A$ and $B$), or put a comma before `and` ($A$, and $B$ if $C$): sentence not checked; x is then undefined at line 282
+tests/NaturalScope/article.tex:288:1: info: defines \operatorname{thirteenth} (thirteenth)
+tests/NaturalScope/article.tex:288:1: info: definition of \operatorname{thirteenth}: (x\in \mathbb{R}\to \mathbb{R}\mapsto \forall y\in \mathbb{R}\text{ with }y<0\lor 1<y,\ x(y)=0)
+tests/NaturalScope/article.tex:292:1: info: defines \operatorname{fourteenth} (fourteenth)
+tests/NaturalScope/article.tex:292:1: info: definition of \operatorname{fourteenth}: (x\in \mathbb{R}\to \mathbb{R}\mapsto \forall z\in \mathbb{R}\text{ with }z=1\lor z=2,\ x(z)=0)
+tests/NaturalScope/article.tex:296:1: warning: no number satisfies all conditions of a range of this sentence, or of a hypothesis before it (`$f(x)=0$ for $x<0$ and $x>1$`), so that it says nothing: `and` joins conditions on one number. Write `whenever $x<0$ or $x>1$`, or say it for each of the two: sentence not checked
+tests/NaturalScope/article.tex:300:87: warning: no number satisfies all conditions of a range of this sentence, or of a hypothesis before it (`$f(x)=0$ for $x<0$ and $x>1$`), so that it says nothing: `and` joins conditions on one number. Write `whenever $x<0$ or $x>1$`, or say it for each of the two: sentence not checked
+tests/NaturalScope/article.tex:306:29: info: claim 39: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z),\ \exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x=2\,y
+tests/NaturalScope/article.tex:310:1: info: claim 40: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z),\ \exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x=2\,y
+tests/NaturalScope/article.tex:314:35: warning: the letters of `where $k$ is …` come first, for the whole sentence, and here they may depend on what stands before them (`every $x\in A$ satisfies $x=2k$, where $k$ is an integer`): write `for some integer $k$`, or introduce the letter in a sentence of its own (Let $k$ be an integer.): sentence not checked
+tests/NaturalScope/article.tex:314:106: info: claim 41: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \neg x(1)
+tests/NaturalScope/article.tex:314:106: info: claim 41 follows a sentence that Leanify does not read (line 314): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalScope/article.tex:318:27: warning: the letters of `where $k$ is …` come first, for the whole sentence, and here they may depend on what stands before them (`every $x\in A$ satisfies $x=2k$, where $k$ is an integer`): write `for some integer $k$`, or introduce the letter in a sentence of its own (Let $k$ be an integer.): sentence not checked
+tests/NaturalScope/article.tex:324:52: info: claim 42: \forall x\in \mathrm{RV}\text{ with }\operatorname{RV}(x)\land \operatorname{Int}(z\mapsto x(z)\,x(z))(z\mapsto 0\le z\land z\le 1),\ (\int_{\{y:0\le y\land y\le 1\}}x(y)\,dy)^{2}\le \int_{\{y:0\le y\land y\le 1\}}{x(y)}^{2}\,dy
+tests/NaturalScope/article.tex:328:59: info: claim 43: \forall x\in \mathrm{RV}\text{ with }\operatorname{RV}(x)\land \operatorname{Int}(z\mapsto x(z)\,x(z))(z\mapsto 0\le z\land z\le 1),\ \forall y\in \mathrm{RV}\text{ with }\operatorname{RV}(y)\land \operatorname{Int}(s\mapsto y(s)\,y(s))(s\mapsto 0\le s\land s\le 1),\ (\int_{\{z:0\le z\land z\le 1\}}x(z)-y(z)\,dz)^{2}\le \int_{\{z:0\le z\land z\le 1\}}{(x(z)-y(z))}^{2}\,dz
+tests/NaturalScope/article.tex:332:59: warning: the exponent behind $\mathbb{E}(…)$ can belong to the value or to the term in the parentheses: write $\mathbb{E}[(…)^2]$ or $(\mathbb{E}[…])^2$: sentence not checked
+tests/NaturalScope/article.tex:336:59: warning: the exponent behind $\operatorname{Var}(…)$ can belong to the value or to the term in the parentheses: write $\operatorname{Var}((…)^2)$ or $(\operatorname{Var}(…))^2$: sentence not checked
+tests/NaturalScope/article.tex: 14 definitions, 44 claims
+  text: 0 compiled, 0 failed, 3 prose (of 3)
+  results: 99 compiled, 31 failed, 0 prose (of 130)
+  all: 99 compiled, 31 failed, 3 prose (of 133)
+tests/NaturalScope/article.tex: 2 of the 44 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
+tests/NaturalScope/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): ninth real number, tenth number, fifteenth function

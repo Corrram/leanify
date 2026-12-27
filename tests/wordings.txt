@@ -1867,9 +1867,6 @@ Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
 \begin{definition} A real number $x$ is called \emph{low} if $x<1$. If, in addition, $x>0$, then $x$ is called \emph{fine}. \end{definition}
 = \begin{definition} A real number $x$ is called \emph{low} if $x<1$. A real number $x$ is called \emph{fine} if $x$ is low and $x>0$. \end{definition}
 
-\begin{definition} An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$. \end{definition}
-! would introduce it again
-
 \begin{theorem}\label{p} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
 = \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Let $x$ be a real number with $x>1$. Then $x^3>1$. \end{theorem}
 
@@ -3149,6 +3146,9 @@ For every integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$, we have 
 
 If $x$ is a real number such that $x\ne n$ for every integer $n$ and $x>0$, then $x\ne1$.
 = Let $x$ be a real number. If $x\ne n$ for every integer $n$, and $x>0$, then $x\ne1$.
+
+If $(a_n)$ is a sequence of real numbers such that $a_n>0$ for all $n$ and \[a_m<1\] for some $m$, then $a_0>0$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n>0$ for all $n$, and $a_m<1$ for some $m$, then $a_0>0$.
 
 \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$.\end{definition}
 = \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$, and $n>5$.\end{definition}
