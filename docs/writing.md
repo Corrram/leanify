@@ -12636,6 +12636,7 @@ bound: one number `M`, or every `M`. The place where the sentence writes the let
 | `Suppose that $f(-x)=f(x)$.`, `If $f(x)=x^2$, then $f$ is convex.`, `Suppose that $f(-x)=0$ or $f(x)=1$.` | refused: nothing says whether the condition is meant for every `x` or for one. Write `for every $x$`, or introduce `x` before |
 | `If $f(y)>f(x)$ for all $y\ne x$, then $x=0$.` | refused: the range introduces `x` for the condition alone, and the statement names it. Introduce it before: `Let $x$ be a real number. If …`, or `For every $x$, if …` |
 | `If $n$ has a prime divisor $p$, then $p\le n$.`, `If there is an integer $k>m$, then $k>0$.`, `If $n$ has a divisor $d$ and $d>1$, then …` | refused: a phrase that says that there is an object introduces its letter for itself alone. Write `If $p$ is a prime divisor of $n$, then $p\le n$.`, `If $n$ has a divisor $d$ with $d>1$, then …` |
+| `There is a real number $c>0$ with $c^2=2$. If $y>c$, then $y^2>2$.`, `Suppose that $a_k\le0$ for some integer $k\ge1$. Then $a_{k+1}\le0$.` | refused, for the same reason: the letter holds in the sentence alone that says that there is an object. Introduce it for the sentences after it: `Let $c>0$ be a real number with $c^2=2$. If $y>c$, then $y^2>2$.` |
 
 The letters `e` and `i` can also be constants:
 
@@ -12740,10 +12741,16 @@ A sentence that Leanify does not read may introduce a letter too: `Let $M$ be th
 `The wibble of $G$ is denoted by $M$.`, `The limit $M\coloneqq\lim_{r\to0}\dots$ exists.`
 After it, `M` is not taken for a new number. A sentence that only uses it, such as `Suppose that
 $f(x)>0$ for all $x>M$.`, is refused with `M is not defined`, and `Suppose that $a_m\ge1$.` is
-refused if only such a sentence says what `m` is. The letter is new where a later
-sentence introduces it itself: after `let`, `fix` or a word like these (`Let $M\ne0$.`), with a
-signature (`If $f\colon A\to B$ is injective, …`), or as the letter of a range (`x` of `for all
-$x>0$`).
+refused if only such a sentence says what `m` is. So is a sentence that states a condition on `M` and
+does not say what it is: `Suppose that $M>1$.`, `If $M>1$, then …`, `Let $M\ne0$.`, `For $M>1$ we have …`,
+`Assume that $M$ is odd.` The letter is new where a later sentence introduces it itself:
+
+| written | what introduces `M` |
+| --- | --- |
+| `Let $M\ne0$ be a real number.`, `Suppose that $M$ is an odd integer.` | a noun |
+| `Let $M\in[0,1]$.`, `Let $M=2$.`, `Let $M\coloneqq2$.` | a set or a value after `let` |
+| `If $M\colon A\to B$ is injective, …` | a signature |
+| `We have $M^2>0$ for all $M>0$.`, `For every $M\in A$ we have …` | a range after `every` or `all` |
 
 Such a sentence can also give a meaning to a symbol or a word that has one already. From there on
 the usual meaning, or the one of an earlier definition, is not used. A later sentence with the

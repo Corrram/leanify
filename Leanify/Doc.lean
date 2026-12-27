@@ -15467,6 +15467,50 @@ def existing (deep : Bool) : Nat → Clause → List Codes
     | .under _ c | .ifThen _ c | .forEveryNP c _ | .noneExist c => if deep then existing deep f c else []
     | _ => []
 
+/-- The letters that the signs `\exists` of a formula bind. -/
+def existsIn : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => (match m with | .quant false vs _ _ => vs | _ => []) ++ (mtChildren m).flatMap (existsIn f)
+
+/-- The letters of the objects that a clause says there are, in any of its parts, by its words or with the sign `\exists`. Of an object of which it says that
+there is none (`There is no integer $k$ with $n=2k$.`) no later sentence says anything. -/
+def thereIn : Nat → Clause → List Codes
+  | 0, _ => []
+  | f + 1, c => match c with
+    | .existsNP np _ c | .countNP np _ _ c | .infinitelyMany np c | .countSuch np _ _ c => npNew np ++ (c.map (thereIn f)).getD []
+    | .existsNPs nps cs => nps.flatMap npNew ++ cs.flatMap (thereIn f)
+    | .thereIs b c => lettersOfBind b ++ thereIn f c
+    | .exactlyOne _ v _ _ => [v]
+    | .firstOf p q | .ifClause p q | .iffC p q | .orC p q | .xorC p q => thereIn f p ++ thereIn f q
+    | .both cs => cs.flatMap (thereIn f)
+    | .aliased _ c | .under _ c | .ifThen _ c | .forEveryNP c _ => thereIn f c
+    | .noneExist _ => []
+    | .fact m | .holds m | .scoped m _ _ _ | .every _ _ m => existsIn 64 m
+    | _ => []
+
+/-- The environment of what a sentence says: that of its result or its proof, or the running text of its section. -/
+def SentCtx.place (c : SentCtx) : Nat := if c.ctx.kind == .text then Elab.textEnv c.ctx.sec else c.ctx.env
+
+/-- The letters of the objects that the clauses of a sentence say there are, noted for the sentences after it (`St.existing`). -/
+def noteExisting (c : SentCtx) (ks : List Clause) : M Unit := do
+  let vs := (ks.flatMap (thereIn 16)).eraseDups
+  if !vs.isEmpty then modify fun st => { st with existing := vs.map (fun v => { env := c.place, items := c.ctx.items, name := v }) ++ st.existing }
+
+/-- The letters of the objects of which an earlier sentence says that there are such (`St.existing`), where the sentence with the pieces `is` may mean them: it stands in
+the same result or proof (`env`), in the proof of that result, or behind that sentence of the running text. A sentence of another place, or in another item of a
+list, introduces such a letter with a range or with `let` (`Let $c>0$.`). -/
+def existingHere (st : St) (env : Nat) (proved : Option Nat) (sec : Nat) (items : List Nat) (is : Natural.Items) : List Existing :=
+  let near := st.existing.filter fun (x : Existing) => x.env == env || proved == some x.env || x.env == Elab.textEnv sec || x.env == Elab.textEnv Elab.everySection
+  if near.isEmpty then [] else
+  let ranged := Natural.rangedNames is
+  near.filter fun (x : Existing) => (x.env == env && x.items.isSuffixOf items) || !ranged.contains x.name
+
+/-- The finding for a sentence that uses the letter of an object of which an earlier sentence says that there is one. -/
+def existingText (v : Codes) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  v ++ w!" is not defined outside the phrase that introduces it: an earlier sentence says that there is such an object, and its letter holds in that sentence alone. Introduce " ++
+    q ++ w!" for the sentences after it (Let " ++ q ++ w!" be … with …)"
+
 /-- Whether the letter `v` stands in one of several statements of a clause, and a range behind the last one introduces it: `k` of `$n=2k+1$ and $n=2k$ for
 some integer $k$`. The range is about both of them. -/
 def rangeOfSeveral (v : Codes) : Nat → Clause → Bool
@@ -15544,6 +15588,15 @@ def notOfPhrase (vs : List Codes) : M Unit := do
   let held := ((st.envHyps.filter fun h => h.env == st.curEnv && !h.contra).flatMap fun h => existing false 8 h.clause) ++
     (st.ofForms.filter (·.1 == st.curEnv)).map (·.2)
   if let some v := vs.find? fun v => held.contains v && !inForce st v then fail E.final (outsideText v)
+
+/-- A relation alone introduces no letter that an earlier sentence has introduced which is not read, and none of an object of which an earlier sentence says that
+there is one (`St.takesUp`): `x` of `Suppose that $x<1$.`, `for $x>0$` and `Let $x<1$.` -/
+def notTakenUp (c : SentCtx) (binds : List Bind) : M Unit := do
+  let st ← get
+  if st.existsNow.isEmpty && st.unreadIds.isEmpty && st.unreadLocal.isEmpty then return
+  let vs := (binds.flatMap (eachBind 8)).flatMap fun b => match b with | .every vs _ => vs | _ => []
+  if let some v := vs.find? fun v => st.takesUp v && !inForce st v then
+    if c.ctx.kind == .text then fail E.prose else fail E.undefined v
 
 /-- The conditions of a clause that are clauses of their own, each with the letters that the clause binds around it and with the statement under it. -/
 def conditionsOver : Nat → List Codes → Clause → List (List Codes × Clause × Clause)
@@ -25021,7 +25074,9 @@ def rangeAnew (c : SentCtx) (outside named : List Codes) (vs : List Codes) (d : 
   -- (a number `a` beside a sequence `(a_n)` is an object of its own)
   let place (v : Codes) : Option Nat := st.envBinders.findIdx? fun (b : BindInfo) => b.name == v && b.ty == .real
   if vs.isEmpty || !vs.all (fun v => (place v).isSome && !mine.contains v) then return none
-  let describes (v : Codes) : Bool := isSequence st v && !((notHidden st.envBinders (sameVariable st v)).any fun (x : Nat × BindInfo) => x.2.name == v)
+  -- (a sequence `(a_n)` of the result that is described with the number `a`; one of the running text is not)
+  let describes (v : Codes) : Bool := isSequence st v && (st.envBinders.any fun (b : BindInfo) => b.name == v && b.ty != .real) &&
+    !((notHidden st.envBinders (sameVariable st v)).any fun (x : Nat × BindInfo) => x.2.name == v)
   if vs.any fun v => describes v || named.any (isDescribedBy st v) then return none
   let mut ends : Bool := false
   let mut kinds : List Bind := []
@@ -25326,6 +25381,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   for cl in cls' do rangesInside sc out cl.clause
   if let some v := out.head? then
     if !(c.ctx.kind matches .result _) then fail E.undefined v
+    if let some v := out.find? st0.unreadHere then fail E.undefined v
     phraseEnds out
     openNumbers c (openedBy st0 binds) sc (cls'.flatMap (hypothesisClauses 16 ·.clause)) out (claimUses binds cls)
   let st1 ← get
@@ -25384,6 +25440,8 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
 /-- The claims of a sentence (`claimSentenceHere`), without the bounds and the assumptions that its ranges end (`rangesOfKind`, `rangesAnew`). -/
 def claimSentence (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause) : M (List Nat) := do
   rangeWithoutDomain c binds cls
+  notTakenUp c (binds ++ cls.flatMap fun cl => cl.binds ++ bindersAround 8 cl.clause ++ rangesBehind 8 cl.clause)
+  noteExisting c (cls.map (·.clause))
   let (binds, cls) ← rangesOfKind c binds cls
   match ← rangesAnew c binds cls with
   | none => claimSentenceHere c topic binds cls
@@ -25598,6 +25656,7 @@ def withoutRange (st : St) (binds : List Bind) : List Codes := (binds.flatMap (s
 /-- `Let B, …, and let DEFS.`: variables of the rest of the result or proof (of the section,
 in the running text), and definitions local to it. -/
 def assumeIn (c : SentCtx) (binds : List Bind) (defs : List MT) (beside : List MT := []) : M (List Nat × List Nat) := do
+  notTakenUp c binds
   -- (a domain may use the variables of the result: `Let $n\ge1$. Let $x_1,\ldots,x_n$ be
   -- real numbers.`; these binders come after all of them)
   let st0 ← get
@@ -26394,6 +26453,7 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
     else if hyps.isEmpty then fail E.unsupported
   | none => pure ()
   let item := c.ctx.items.headD 0
+  noteExisting c hyps
   let stL ← get
   lettersInside (scopeOf stL.envBinders ++ scopeOf (stL.fixedAt c.ctx.sec)) [] hyps (isResult && !contra)
   for h in hyps do
@@ -26408,6 +26468,7 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
     let (out, h') ← settleLetters 32 .hyp (scopeOf stH.envBinders ++ textual) h
     if let some v := out.head? then
       if !isResult || contra then fail E.undefined v
+      if let some v := out.find? stH.unreadHere then fail E.undefined v
       phraseEnds out
       let (front, late) ← newNumbers before hyps out.eraseDups (hyps.flatMap (clauseUses 16))
       modify fun st => { st with envBinders := withNew front (st.envBinders ++ late) }
@@ -30816,6 +30877,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
                         standing := st0.envBinders.map fun (b : BindInfo) => b.name, defsBefore := st0.globs.length,
                         textLetters := (st0.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name,
                         introduced := Natural.letLetters (Natural.items s.toks) }
+  -- (the letters that earlier sentences have used for objects which this one may mean, and those that it introduces)
+  let place : Nat := if s.ctx.kind == .text then Elab.textEnv s.ctx.sec else s.ctx.env
+  let existsNow : List Codes := ((existingHere st0 place proved s.ctx.sec s.ctx.items (Natural.items s.toks)).map fun (x : Existing) => x.name).eraseDups
+  let st0 := { st0 with existsNow, madeNew := if existsNow.isEmpty && st0.unreadIds.isEmpty && st0.unreadLocal.isEmpty then [] else Natural.madeNew (Natural.items s.toks) }
   -- (in the running text, no later sentence adds to what a letter is)
   let st0 : St := match conditions.2 with
     | some (v, ws) => if s.ctx.kind != .text then st0 else
@@ -31347,12 +31412,17 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | some w => { st0 with pendingFinding := some w.message }
     | none => st0
   -- the symbols this sentence introduces, if it is not read
+  -- (the letter of an object of which it says that there is one holds in it alone, `St.existing`)
   let unread : List Codes := introducedSymbols s.toks
+  let there : List Codes := (Natural.existingNames (Natural.items s.toks)).filter fun v => !Marks.hasUsual v && (s.ctx.kind != .text || unread.contains v)
+  let unread := unread.filter (!there.contains ·)
   let applied := (Natural.appliedSymbols asWritten).filter (!st0.usedUnread.contains ·)
   -- (of prose, symbols of the article; of a result or a proof, of that result only)
   let st0u := if applied.isEmpty then st0 else { st0 with usedUnread := st0.usedUnread ++ applied }
   let st0u := if s.ctx.kind == .text then { st0u with unreadIds := (st0.unreadIds ++ unread.filter (!st0.unreadIds.contains ·)) }
     else { st0u with unreadLocal := st0.unreadLocal ++ unread.map (s.ctx.env, ·), unreadIn := s.ctx.env :: st0.unreadIn.filter (· != s.ctx.env) }
+  let st0u := if there.isEmpty then st0u else { st0u with existing := st0.existing ++ there.map fun v =>
+    if s.ctx.kind == .text then { env := Elab.textEnv Elab.everySection, name := v, read := false } else { env := s.ctx.env, items := s.ctx.items, name := v, read := false } }
   -- a symbol for a quantity that the article does not define (`Let $\chi(G)$ denote the
   -- chromatic number of a graph $G$.`), if the sentence has no other reading
   let undefinedAlt : Option Grammar.Sent := match s.ctx.kind with
@@ -31523,8 +31593,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (the last: the sentences that small steps with the same meaning turn it into,
   -- `Leanify/Natural.lean`, from the words of the author, each read in its standard form;
   -- `every`: also the readings after the first one)
-  let unread : List Codes := (st0.unreadIds ++ (st0.unreadLocal.filter fun (e, _) => e == st0.curEnv || st0.curProved == some e).map (·.2)).filter
-    (!st0.introduced.contains ·)
+  let unread : List Codes := (st0.unreadIds ++ (st0.unreadLocal.filter fun (e, _) => e == st0.curEnv || st0.curProved == some e).map (·.2) ++ st0.existsNow).filter
+    st0.unreadHere
   -- (each sentence that they give with the grouping of its own words, and as a sentence made of several statements where its own reading does not
   -- compile: `Suppose that for every real number $x$ we have $f(x)>0$.`)
   let regroupedAs (given : List Codes) (ts : List PTok) : List (List (Sentence × Grammar.Sent)) :=
@@ -32866,7 +32936,11 @@ def noteUnread (s : Sentence) (tells : List Marks.Telling) (behind : Nat → Boo
   let st := if isDef || isAside then st else
     let ofResult : List Codes := ((named fun h => h == .given || h == .bound).filter fun (x, applied) => st.envBinders.any fun b => b.name == x && (!applied || isFn b.ty)).map (·.1)
     if ofResult.isEmpty then st else st.forget s.ctx.env ofResult
+  let there : List Codes := Natural.existingNames (Natural.items s.toks)
   let letters : List Codes := ((named fun h => h == .given || h == .told).map (·.1)).filter fun x => !Marks.hasUsual x
+  let st := if !isDef || !letters.any there.contains then st else
+    { st with existing := ((letters.filter there.contains).map fun v => { env := Elab.textEnv Elab.everySection, name := v, read := false }) ++ st.existing }
+  let letters := letters.filter (!there.contains ·)
   let lasting : List Codes := if !isAside then [] else ((tells.filter (·.lasting)).flatMap fun t => t.names.filterMap fun (x, sub, _) => if sub.isNone && !Marks.hasUsual x then some x else none)
   let st := if isDef then { st with unreadIds := st.unreadIds ++ letters.filter (!st.unreadIds.contains ·) }
     else if !lasting.isEmpty then { st with unreadIds := st.unreadIds ++ lasting.filter (!st.unreadIds.contains ·) }
@@ -33712,6 +33786,7 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
     (c.st.fixed.filter fun (e : Nat × BindInfo) => inForce e && !bound.contains e.2.name && !here.any fun (h : Nat × BindInfo) => h.2.name == e.2.name).map fun (e : Nat × BindInfo) =>
       (s.ctx.env, e.2.name, (bound.find? fun v => !(Compile.lettersWithout [v] (c.st.fixed.filter inForce)).any fun (h : Nat × BindInfo) => h.2.name == e.2.name).getD [])
   let c := { c with st := { c.st with fixed := here, dropped := lost ++ c.st.dropped, fixedNow := [], needed := [], together := Flex.joinedDisplays s.toks,
+                                      existsNow := [], madeNew := [],
                                       headOnly := Natural.onlyApplied s.toks,
                                       rangesBehind := Compose.rangesBehind asWritten,
                                       wrote := asWritten.map fun (i : Natural.Item) => match i with | .mt ts => Marks.quoteOf ts | _ => i.key,
@@ -33830,6 +33905,16 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
       | some v => { r with outcomesRev := .failed ⟨E.undefined, v⟩ :: more }
       | none => r
     | _ => r
+  -- (`There is a $c>0$ with $c^2=2$.`, and then a sentence about `c`, which would be read as one about every `c`: also in a proof a finding)
+  let place : Nat := if s.ctx.kind == .text then Elab.textEnv s.ctx.sec else s.ctx.env
+  let there : Unit → List Existing := fun _ => Compile.existingHere c.st place proves.head? s.ctx.sec s.ctx.items is
+  let r := if s.ctx.kind == .text || c.st.existing.isEmpty || (match r.outcomesRev.head? with | some (.compiled _ _) => true | some (.failed e) => e.isFinding | _ => false) then r else
+    let written := Natural.writtenNames is
+    let names : List Codes := (((there ()).filter fun (x : Existing) => x.read && written.contains x.name).map fun (x : Existing) => x.name).eraseDups
+    let kept (vs : List Codes) : CState := compileOneScoped envs { c with st := { c.st with existing := c.st.existing.filter fun (x : Existing) => vs.contains x.name } } s
+    if names.isEmpty || !isRead (kept []) then r else
+    let v := (names.find? fun v => !isRead (kept [v])).getD (names.headD [])
+    { r with outcomesRev := .failed ⟨E.finding, Compile.existingText v⟩ :: r.outcomesRev.drop 1 }
   -- (a letter of the text that an earlier sentence of the result has bound)
   let r := match r.outcomesRev with
     | .failed e :: more =>
@@ -33855,6 +33940,8 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
       else if e.code == E.undefined && !c.st.unreadHere e.detail && (Natural.phraseLetters is ++ Natural.announced (isNounOf c.st) is).contains e.detail &&
           is.any fun (i : Natural.Item) => match i with | .mt ts => (Natural.headLetters ts).contains e.detail | _ => false then
         { r with outcomesRev := .failed ⟨E.finding, Compile.outsideText e.detail⟩ :: more }
+      else if e.code == E.undefined && (there ()).any fun (x : Existing) => x.name == e.detail then
+        { r with outcomesRev := .failed ⟨E.finding, Compile.existingText e.detail⟩ :: more }
       else if e.code != E.undefined then r else
         let places : List Nat := s.ctx.env :: proves ++ [Elab.textEnv s.ctx.sec, Elab.textEnv Elab.everySection]
         match r.st.dropped.find? fun (x : Nat × Codes × Codes) => places.contains x.1 && x.2.1 == e.detail && !x.2.2.isEmpty with
