@@ -2412,6 +2412,106 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
     | none => if rangeBehindIf e is then finding .claim is unclearWithRange else none
     | r => r
 
+/-! ### A sentence that says the one before it again
+
+`Let $x$ be a real number. If $x>1$, then $x^2>1$. That is, $x^2-1>0$.`: the last sentence is about the `x` of the condition, and says nothing of the other ones. -/
+
+/-- What follows the words with which a sentence says the one before it again: `That is, $B$.`, `In other words, $B$.`, `This means that $B$.` -/
+def restating (is : Items) : Option Items :=
+  let fronts : List (List Codes) := [ph!"that is to say", ph!"that is", ph!"in other words", ph!"in other terms", ph!"equivalently", ph!"put differently",
+    ph!"to put it differently", ph!"put another way", ph!"to put it another way", ph!"stated differently", ph!"stated otherwise", ph!"said differently",
+    ph!"differently put", ph!"otherwise said", ph!"this means that", ph!"this means", ph!"this is to say that", ph!"this says that"]
+  let front (is : Items) : Option Items := (fronts.findSome? fun w => afterWords w is).map dropComma
+  (front is).orElse fun _ => (after Natural.joins is).bind fun r => front (dropComma r)
+
+/-- The letters that the conditions of a sentence are about (`x` of `If $x>1$, then $A$` and of `$A$ whenever $x>1$`), those that its phrases introduce
+(`For all $x>1$ we have $A$`, `there is $x>1$ with $A$`), and those that the rest names and does not bind. -/
+structure About where
+  conds : List Codes := []
+  own : List Codes := []
+  free : List Codes := []
+
+def saysAbout (is : Items) : About :=
+  let conds : List Codes := [w!"if", w!"whenever", w!"when", w!"provided", w!"unless", w!"once", w!"assuming", w!"case"]
+  let phrases : List Codes := [w!"for", w!"every", w!"each", w!"any", w!"all", w!"no", w!"some", w!"there", w!"exists", w!"exist"]
+  let free (i : Item) : List Codes := match i with
+    | .mt ts => (match Natural.sequenceLetter ts with
+      | some a => [a]
+      | none => (Natural.letters ts).filter fun v => !(Natural.setLetters ts).contains v && !boundUnder v ts)
+    | _ => []
+  let heads (i : Item) : List Codes := match i with | .mt ts => headsOf ts | _ => []
+  let rec go : Nat → Items → About
+    | 0, _ | _, [] => {}
+    | f + 1, i :: r =>
+      -- (an equivalence is no condition)
+      if starts ph!"if and only if" (i :: r) then go f (r.drop 3)
+      else if i.isIn conds then
+        let a := match r.findIdx? (·.key == w!"then") with
+          | some k => r.take k
+          | none => r.takeWhile (·.key != [44])
+        let t := go f (r.drop a.length)
+        { t with conds := a.flatMap heads ++ t.conds }
+      else if i.isIn phrases then
+        let ws := r.takeWhile (!·.isM)
+        match r.drop ws.length with
+        | j :: r' =>
+          if ws.length ≤ 5 && !has ([[44], [58], [59], w!"of", w!"in", w!"on", w!"from", w!"to", w!"by", w!"that", w!"such", w!"with", w!"we", w!"then"] ++ conds) ws then
+            let t := go f r'
+            { t with own := heads j ++ t.own, free := (free j).filter (!(heads j).contains ·) ++ t.free }
+          else go f r
+        | [] => {}
+      else let t := go f r; { t with free := free i ++ t.free }
+  -- (`$x>1$ implies $x^2>1$`, `$x>1$ only if $x>0$`)
+  match cut [ph!"if and only if", ph!"implies", ph!"imply", ph!"only if"] is with
+  | some (a, w, b) => if w.length == 4 then go (is.length + 1) is else
+    let t := go (is.length + 1) b
+    { t with conds := a.flatMap heads ++ t.conds }
+  | none => go (is.length + 1) is
+
+/-- The conditions and ranges under which a sentence says what it says, as they stand in front of a sentence: `if $x>1$, then` of `If $x>1$, then $A$.` and of
+`$A$ whenever $x>1$.`, `for all $x>1$,` of `For all $x>1$ we have $A$.` and of `$A$ for all $x>1$.` None where its statements do not have the same ones. -/
+def frontWords (is : Items) : Option Items :=
+  let is := bareSentence is
+  let is := match leadingCondition is with | [[q]] => q | _ => is
+  let is := match binderComma is with | [[q]] => q | _ => is
+  let (pre, b) := front 4 is
+  let more (x : Items) : Bool := has ([w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"only", w!"otherwise", w!"implies", w!"imply", w!"respectively",
+    w!"for", w!"every", w!"each", w!"all", w!"any", w!"no", w!"some", w!"there", [59]]) x
+  if !pre.isEmpty then (if more b then none else some pre) else
+  match conditionAtEnd b with
+  | some (x, w, y) => if iffWords.contains w || more x || more y then none else some (say (posOf y) ph!"if" ++ dropCommaEnd y ++ say (posOf y) ph!", then")
+  | none => match binderAtEnd b with
+    | some (x, q) => if more x then none else some q
+    | none => match quantifiedSubject b with
+      | some (np, x) => if more x then none else some (say (posOf np) ph!"for" ++ np ++ say (posOf np) ph!",")
+      | none => none
+
+/-- A sentence `toks` that says the one before it, `before`, again, and names a letter of the text (`known`) without the condition that it has there: the finding, and, where the words
+leave no doubt, the sentence with this condition. Not where it speaks of other letters (`If $x\in A$, then $x\in B$. That is, $A\subseteq B$.`): it is about all the `x`. -/
+def saidAgain (known : List Codes) (before toks : List PTok) : Option (Codes × Option (List PTok)) := do
+  let ts := arrowsOut (punctuationOut toks)
+  let body := sentenceBody ts
+  let r ← restating (items body)
+  let p := items (sentenceBody (arrowsOut (punctuationOut before)))
+  if r.isEmpty || has Grammar.wAbsurd p || has [w!"let", w!"suppose", w!"assume", w!"define", w!"denote", w!"recall", w!"why"] (r.take 3) then none
+  let a := saysAbout p
+  let b := saysAbout r
+  let named := b.free.filter fun v => !(b.conds ++ b.own).contains v
+  let still (v : Codes) : Bool := known.contains v && !(b.conds ++ b.own).contains v
+  let conds := a.conds.filter still
+  let shared := ((conds ++ a.own.filter still).filter a.free.contains).eraseDups
+  -- (`If $n=1$, then $x=0$. That is, $x+1=1$.`)
+  let v ← if shared.isEmpty then (if meet named a.free then conds.head? else none) else shared.find? named.contains
+  let definition : Bool := has [w!"called", w!"call", w!"say", w!"said", w!"define", w!"defined", w!"denote", w!"denotes", w!"denoted", w!"write", w!"means"] p
+  if definition then return (w!"the sentence before this one is a definition, and this one says its condition again as a statement about every $" ++ v ++
+    w!"$: say it in the definition itself (if $x>1$, that is, $x-1>0$)", none)
+  let msg : Codes := w!"this sentence says the one before it again, without the condition that $" ++ v ++ w!"$ has there: repeat the condition (That is, if $x>1$, then …)"
+  let plain : Bool := !has [w!"or", w!"either", w!"neither", w!"nor", w!"implies", w!"imply", w!"implying", w!"equivalent", w!"iff", w!"if", w!"only", w!"unless", w!"whenever",
+    w!"when", w!"provided", w!"otherwise", w!"respectively", [58], [59]] r && !has [w!"suppose", w!"assume", w!"let"] (p.take 4) && shared.all named.contains
+  let pos := posOf (items body)
+  return (msg, if !plain then none else (frontWords p).map fun q =>
+    (flat q).map (fun t => { t with pos }) ++ flat r ++ ts.drop body.length)
+
 end Compose
 
 end Leanify
