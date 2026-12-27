@@ -6427,6 +6427,21 @@ Let $R$ be a commutative ring and let $x,y\in R$ be irreducible. Then $xy\ne0$.
 Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x\in A$. If $x$ is prime, then $x\ne0$.
 = Let $R$ be a commutative ring and let $A$ be a subset of $R$. Let $x\in A$. If $x$ is prime in $R$, then $x\ne0$.
 
+Let $R$ be a commutative ring and let $x\in R$. If $x$ is a unit, then $x\ne0$.
+= Let $R$ be a commutative ring and let $x\in R$. If $x$ is a unit of $R$, then $x\ne0$.
+
+Let $R$ be a commutative ring and let $S$ be a subring of $R$. Let $x\in S$. If $x$ is a unit, then $x\ne0$.
+! `unit` can be meant in $R$ or in $S$
+
+Let $R$ be a commutative ring and let $x,y\in R$. Then $xy$ is a unit.
+! nothing says here in which structure it is meant
+
+Let $G$ be a group and let $K\subseteq G$. If $K$ is a normal subgroup, then $K$ is finite.
+= Let $G$ be a group and let $K\subseteq G$. If $K$ is a normal subgroup of $G$, then $K$ is finite.
+
+Let $G$ be a group and let $H$ be a subgroup of $G$. Let $K\subseteq H$. If $K$ is a normal subgroup, then $K$ is finite.
+! `normal subgroup` can be meant in $G$ or in $H$
+
 #vocab types
 
 Let $R$ be a commutative ring and let $A$ be a subset of $R$. Then every element of $A$ is a unit.

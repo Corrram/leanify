@@ -6990,6 +6990,8 @@ one: `every element of $S$ is a unit` with a subring `S` of `R`. `subject`: the 
 `$K$ is a normal subgroup` are meant in `H`. -/
 def ofWhichStructure (sc : Scope) (ws subject : List Codes) (adjective : Bool) (t : Ty) (s : MT) : M Unit := do
   if !ws.any structureWords.contains || ws.contains w!"order" || subject.any structureWords.contains then return
+  -- (a subgroup of `G` that lies in the subgroup `H` is one of `H`)
+  if ws.all fun w => (w!"sub").isPrefixOf w then return
   let some p ← partOfStructure sc t s | return
   let some o := p.own | return
   if !p.itself || p.name.isEmpty then return
@@ -20062,15 +20064,18 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
   let exactMod := !restricted && V.mods.any fun m => m.ty == x.2 && !Notation.hasSlots m.phrase && exactly m.phrase
   -- (`$I$ is a prime ideal`, of an ideal `I` of `R`: a prime ideal of `R`, the object of the
   -- subject's complement, where the noun says nothing without one)
+  -- (in the field `structures`, `Let $x\in R$. If $x$ is a unit, …`: the set into which the text has put `x`)
+  let ofSets : Bool := (elementType x.2).any fun (t, _) => !t.bound && Elab.ofElements V t
   let subjComp : Option (List MTok) := match x.1 with
     | .loc i => (sc[i]?).bind fun (p : Codes × Ty) =>
-      (stS.complements.find? fun ((e, n, _) : Nat × Codes × List MTok) => n == p.1 && (e == stS.curEnv || stS.curProved == some e)).map
-        fun (q : Nat × Codes × List MTok) => q.2.2
+      ((stS.complements.find? fun ((e, n, _) : Nat × Codes × List MTok) => n == p.1 && (e == stS.curEnv || stS.curProved == some e)).map
+        fun (q : Nat × Codes × List MTok) => q.2.2).orElse fun _ => if ofSets then subjOrigin.bind fun o => o.inside.bind Grammar.nameToks else none
     | _ => none
+  let subjSet : Option MT := (subjComp.bind Math.parseFormula).orElse fun _ => if ofSets then subjOrigin.bind (·.inside) else none
   -- (`every element of $A$ is a unit` with a mere subset `A` of `R`: a unit of `R`)
   let nounAhead : Bool := !exactMod && cs.all (fun c => match c with | .w _ | .p 45 => true | _ => false) && V.nouns.any fun n => n.ty == x.2 && n.arg.isSome &&
     (List.range cs.length).any fun i => match matchPhrase n.sing (cs.drop i) with | some (none, []) => true | _ => false
-  let ofWhole : Option Part ← match nounAhead, subjComp.bind Math.parseFormula, elementType x.2 with
+  let ofWhole : Option Part ← match nounAhead, subjSet, elementType x.2 with
     | true, some m, some (t, isSet) => do
       let r ← structureOfNoun sc (wordsOf cs) (.fn t .prop) m
       if isSet then r.forM fun (_, p) => ownRing ((subjOrigin.map (·.words)).getD []) (((wordsOf cs).intersperse [32]).flatten) p
@@ -20079,12 +20084,12 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
       pure (r.map (·.2))
     | _, _, _ => pure none
   let withComp (e : Err) : M (Option BindInfo) := do
-    let some ts := subjComp | throw e
     if !cs.all (fun c => match c with | .w _ | .p 45 => true | _ => false) then throw e
-    let ts ← match ofWhole.bind (·.whole) with
-      | some (.lam (.tvar _) _ _, _) => throw e
-      | some (_, whole) => pure whole
-      | none => pure ts
+    let ts ← match ofWhole.bind (·.whole), subjComp with
+      | some (.lam (.tvar _) _ _, _), _ => throw e
+      | some (_, whole), _ => pure whole
+      | none, some ts => pure ts
+      | none, none => throw e
     let stC ← get
     let rec tryPreps : List Codes → M (Option BindInfo)
       | [] => do set stC; throw e
@@ -20286,7 +20291,14 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
         | none => do
           lacksClass cs (some x.2) []
           fail E.noun ((wordsOf cs).intersperse [32]).flatten
-    let ps ← adjs (cs.length + 1) cs []
+    let ps ← tryCatch (adjs (cs.length + 1) cs []) fun (e : Err) => do
+      -- (`$xy$ is a unit`, `$x+y$ is irreducible` in the field `structures`: nothing says where such an element lies)
+      let ws := wordsOf cs
+      let relative : Bool := V.mods.any fun m => m.ty == x.2 && !m.prenominal && m.phrase == ws.map PItem.w ++ [PItem.w w!"in", PItem.v]
+      if e.code != E.noun || !ofSets || subjSet.isSome || !(nounAhead || relative) || !cs.all (fun c => match c with | .w _ => true | _ => false) then throw e
+      let text := (ws.intersperse [32]).flatten
+      fail E.finding (w!"`" ++ text ++ w!"` is a word about a structure, and nothing says here in which structure it is meant: name it (" ++
+        (if relative then text ++ w!" in $R$)" else Elab.withArticle text ++ w!" of $R$)"))
     pure (conjAll ps)
 
 def disjAll : List Tm → Tm
