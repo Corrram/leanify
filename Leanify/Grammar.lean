@@ -11946,7 +11946,9 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
     | .w f :: rest =>
       if f == w!"if" then
         eitherOrOf cs cs <|> do
-          let k ← (List.range cs.length).find? fun k => match cs[k]?, cs[k + 1]? with | some (.p 44), some (.w t) => t == w!"then" | _, _ => false
+          let k ← (List.range cs.length).find? fun (k : Nat) => match cs[k]?, cs[k + 1]? with
+            | some (Chunk.p 44), some (Chunk.w t) => t == w!"then"
+            | _, _ => false
           (eitherOrOf cs (cs.take k ++ [.p 46])).map fun r => r.dropLast ++ cs.drop k
       else if f == w!"suppose" || f == w!"assume" then match rest with
         | .w t :: more => if t == w!"that" then (eitherOrOf cs more).map ([.w f, .w t] ++ ·) else eitherOrOf cs cs
