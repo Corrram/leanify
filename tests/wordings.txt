@@ -2797,6 +2797,39 @@ Let $x$ be a real number and let $y=x+1$. Then $0\in\{x\in\mathbb{R}:x<y\}$.
 Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
 = Let $x$ be a real number and let $y=x+1$. Then $x<y$.
 
+Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} For all real numbers $a$ and $c$, if $a$ is small, then $a<c$. \end{theorem}
+! the sentence binds $c$ again, and `small` was defined with the earlier $c$
+
+Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} There is a real number $c$ that is not small. \end{theorem}
+! the sentence binds $c$ again, and `small` was defined with the earlier $c$
+
+Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} Every real number $c$ is small. \end{theorem}
+! the sentence binds $c$ again, and `small` was defined with the earlier $c$
+
+Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} For every real number $a$, if $a$ is small, then $a<c+1$. \end{theorem}
+= Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} Let $a$ be a real number. If $a$ is small, then $a<c+1$. \end{theorem}
+
+Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} Let $c$ be a real number. If $a$ is a small real number, then $a<c$. \end{theorem}
+= Let $c$ be a real number. We call a real number $x$ \emph{small} if $x<c$. \begin{theorem} If $a$ is a small real number, then $a<c$. \end{theorem}
+
+Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} For all positive integers $m$ and $n$ we have $mn<N$. \end{theorem}
+! the sentence binds $n$ again, and $N$ was defined with the earlier $n$
+
+Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} For every positive integer $m$ we have $mn<mN$. \end{theorem}
+= Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} If $m$ is a positive integer, then $mn<mN$. \end{theorem}
+
+Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} For every positive integer $n$ we have $N>0$. \end{theorem}
+= Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} We have $N>0$. \end{theorem}
+
+Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} If $n>5$, then $n<N$. \end{theorem}
+= Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} For $n>5$ we have $n<N$. \end{theorem}
+
+Let $n$ be a positive integer. Put $N=2n$. \begin{theorem} For every integer $n$ we have $n^2\ge0$. Moreover, $N>0$. \end{theorem}
+! an earlier sentence binds $n$ again, and $N$ was defined with the $n$ of the text
+
+Let $k\ge1$ be an integer. Set $\delta_k\coloneqq\frac1k$ and $u\coloneqq2k$. \begin{theorem} For every integer $k\ge5$ we have $\delta_k<1$ and $u\ge10$. \end{theorem}
+= Let $k\ge1$ be an integer. Set $\delta_k\coloneqq\frac1k$ and $u\coloneqq2k$. \begin{theorem} For every integer $k\ge5$ we have $\delta_k<1$. For every integer $k\ge5$ we have $u\ge10$. \end{theorem}
+
 # Conditions of notions, and references to conditions
 
 \begin{definition} Suppose that $x>0$. We say that $x$ is \emph{nice} if $x<1$. \end{definition}
@@ -3414,6 +3447,69 @@ Let $a$ and $b$ be real numbers. We call $a$ a \emph{mate of $b$} if $a+b=7$. \b
 
 \begin{definition}Let $a$ and $m$ be integers with $m\ge2$. The number $a$ is a \emph{quadratic non-residue modulo $m$} if $a+m=7$.\end{definition} \begin{theorem}The integer $1$ is a quadratic non-residue modulo $6$.\end{theorem}
 ~ \begin{theorem}The integer $1$ is a quadratic non-residue modulo $6$.\end{theorem}
+
+Define $a*b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} We have $2*3=6$. \end{theorem}
+! gives the sign $*$ another meaning than the usual one
+
+Let $a\cdot b=a+b$ for all real numbers $a$ and $b$. \begin{theorem} We have $2\cdot3=6$. \end{theorem}
+! gives the sign $\cdot$ another meaning than the usual one
+
+Here $\log_2x$ denotes $\log\log x$. \begin{theorem} We have $\log_28=3$. \end{theorem}
+! gives the sign $\log_2$ another meaning than the usual one
+
+For integers $a\le b$ let $[a,b]=\{a,a+1,\dots,b\}$. \begin{theorem} We have $\frac12\in[0,1]$. \end{theorem}
+! gives the sign $[a,b]$ another meaning than the usual one
+
+In this paper $[a,b]$ denotes the set of all integers $n$ with $a\le n\le b$. \begin{theorem} We have $\frac12\in[0,1]$. \end{theorem}
+! gives the sign $[a,b]$ another meaning than the usual one
+
+We write $a\mid b$ if the quotient of $b$ by $a$ is an odd number. \begin{theorem} We have $2\mid4$. \end{theorem}
+! gives the sign $a\mid b$ another meaning than the usual one
+
+We write $\sin x$ for the sine of $x$ degrees. \begin{theorem} We have $\cos\pi=-1$. \end{theorem}
+! gives the sign $\sin$ another meaning than the usual one
+
+In this article $\lim$ denotes the limit along the even integers. \begin{theorem} We have $\lim_{n\to\infty}\frac1n=0$. \end{theorem}
+! gives the sign $\lim$ another meaning than the usual one
+
+The factorial $n!$ is the product of the odd numbers up to $n$ here. \begin{theorem} We have $4!=24$. \end{theorem}
+! gives the sign $n!$ another meaning than the usual one
+
+We write $a_n$ for $n+1$. From now on, we write $a_n$ for $n^2$. \begin{theorem} We have $a_3=4$. \end{theorem}
+! a sentence that is not read says what $a_n$ is
+
+We write $|x|$ for $|x|+1$. \begin{theorem} We have $|2|=5$. \end{theorem}
+! names its own sign
+
+We write $\max(a,b)$ for $a$. \begin{theorem} We have $\max(1,2)=2$. \end{theorem}
+! the right side of this notation does not name $b$
+
+The symbol $\mathbb{N}$ is reserved for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}$ always means the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+The set $\mathbb{N}$ of natural numbers consists of the integers $1,2,3,\dots$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! a sentence that is not read says what $\mathbb{N}$ means in this article
+
+We do not regard $0$ as a natural number. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! a sentence that is not read says what $\mathbb{N}$ means in this article
+
+Zero is not a natural number. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! a sentence that is not read says what $\mathbb{N}$ means in this article
+
+We write $s(n)$ for $n^2+1$. \begin{theorem} Set $s=3$. Then $s(2)=6$. \end{theorem}
+! the article gives $s$ a value
+
+We write $s(n)$ for $n^2+1$. \begin{theorem} If $s=3$, then $s(1+1)=6$. \end{theorem}
+! $s$ stands alone here, and the article writes $s(x)$ for something else
+
+We write $s(n)$ for $n^2+1$. Put $s=3$. \begin{theorem} We have $s(2)=6$. \end{theorem}
+! the article gives $s$ a value
+
+We write $s(n)$ for $n^2+1$. \begin{theorem} Suppose that $s=3$. Then $s(1+1)=6$. \end{theorem}
+= \begin{theorem} Suppose that $s=3$. Then $s\cdot(1+1)=6$. \end{theorem}
 
 # Definitions inside a claim
 
