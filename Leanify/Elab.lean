@@ -518,6 +518,8 @@ structure St where
   /-- The letters that the result or proof had before the sentence that is read, and those of the running text between which the sentence states a
   relation (`Let $a<b$.`): not the other letters that it takes from the text. -/
   standing : List Codes := []
+  /-- The number of definitions before the sentence that is read. -/
+  defsBefore : Nat := 0
   /-- The letters in force that words without a noun do not introduce anew (`Compile.keptLetters`). -/
   kept : List Codes := []
   /-- The letters of the running text that a sentence of a result or proof has bound itself (`There is a real number $x$ with …`), with the environment:
