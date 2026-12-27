@@ -1128,6 +1128,13 @@ def binderFront (ts : List PTok) : List PTok × List PTok :=
     else (t :: pre ++ [comma t.pos], rest.drop (pre.length + 1))
   | [] => ([], [])
 
+/-- `binderFront`, also of a range without a comma in front of `the`: `For every $x\in\mathbb{R}$ the series $E(x)=e$ converges, and …`. -/
+def rangeFront (ts : List PTok) : List PTok × List PTok :=
+  match segs (match ts with | t :: r => if isW t w!"then" then r else ts | [] => ts) with
+  | (false, q) :: (true, m) :: (false, t :: r) :: more =>
+    if q.head?.any (isW · w!"for") && isW t w!"the" then (q ++ m ++ [comma t.pos], t :: r ++ unsegs more) else binderFront ts
+  | _ => binderFront ts
+
 /-- Letters of a formula that no word or sentence before has bound: its unknown. The number `e` in
 `e^x` is none. -/
 def unknowns (avoid : List Codes) (bound : List Tok) : List PTok → List Tok
@@ -1387,7 +1394,7 @@ the definition of `f`, and what the sentence says of it. `For every $x\in\mathbb
 converges, for each `x`, and `E(x)` names its sum; `the number $f(x)=e$ is positive` under such a range says it of `f(x)`. -/
 def functionForm (avoid : List Codes) (body : List PTok) : Option (List (List PTok)) := do
   let pos := (body.head?.map (·.pos)).getD 0
-  let (pre, b) := binderFront body
+  let (pre, b) := rangeFront body
   let (lead, m1, rest) ← match segs b with
     | (false, l) :: (true, m) :: rest => some (l, m, rest)
     | _ => none
@@ -1436,6 +1443,25 @@ def functionForm (avoid : List Codes) (body : List PTok) : Option (List (List PT
   let isStop (t : Tok) : Bool := t == .msym 58 || t == .cmd w!"colon" || isRelTok t
   let h ← defHead (match splitTop isStop n with | some (f, _, _) => f | none => n)
   some [first, pre ++ formulaOf pos h.name ++ unsegs more ++ [period pos]]
+
+/-- `The function $h(x)=x^2$ is convex.`, `If $a>0$, then the map $h(x)=ax^2$ is convex.`: the name of the function that a statement writes with its values, the
+sentence that defines it, and whether the statement has the name once more (`…, and $h(2)=4$`). -/
+def namedInPassing (avoid : List Codes) (body : List PTok) : Option (PTok × List PTok × Bool) := do
+  let ss := segs body
+  let two (ws : List PTok) : List PTok := ws.drop (ws.length - 2)
+  let i := (ss.zip (ss.drop 1)).findIdx fun (a, m) => !a.1 && m.1 && (plainOf (two a.2)).any [[w!"the", w!"function"], [w!"the", w!"map"]].contains
+  let (_, ws) ← ss[i]?
+  let (_, m) ← ss[i + 1]?
+  let (_, x, _) ← openFormula m
+  let (l, eq, e) ← splitTop isRelTok x
+  let h ← defHead l
+  let [t] := h.name | none
+  if h.args.isEmpty || !(eq.tok == .msym 61 || eq.tok == .cmd w!"coloneqq") || hasTopRel e then none
+  -- (the range in front of the function, `For every $a>0$, the function $h(x)=ax^2$ …`, is that of its definition)
+  let (pre, b) := rangeFront body
+  let front := if (segs b).head?.any (fun s => !s.1 && s.2.length == 2) then pre else []
+  let d ← defForm avoid (front ++ [W t.pos w!"consider"] ++ two ws ++ m ++ [period t.pos])
+  some (t, d, ss.zipIdx.any fun (s, j) => s.1 && j != i + 1 && s.2.any (·.tok == t.tok))
 
 /-- `The sequence $a_n=1/n$ converges to $0$ as $n\to\infty$.` as `We have $\lim_{n\to\infty}(1/n)=0$.` -/
 def limitForm (body : List PTok) : Option (List PTok) := do

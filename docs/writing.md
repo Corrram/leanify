@@ -11877,6 +11877,7 @@ form they stand for before the sentence is read, so they are read as that form:
 | `The equation $x^2=a$ has a unique solution in $(0,\infty)$.` (`exactly one real solution`, `no real solutions`, `a positive real solution`, `a solution $x\in D$`) | `There is exactly one $x\in(0,\infty)$ such that $x^2=a$.` The unknown is the letter that is named, or else the only letter of the equation that nothing binds, neither the text before nor the sentence itself. After `Let $x$ be a real number.`, the sentence `For every $a>0$, the equation $x^2=a$ has …` is not read, because `x` and `a` both have a meaning: take a new letter for the unknown, `$t^2=a$`. The text has to say what the solutions are: `The equation $x^2=2$ has a solution.` is not read |
 | `The polynomial $x^3-x$ has a real root.`, `$x^2+1$ has no real zeros.` | `There is a real number $x$ such that $x^3-x=0$.` A number of roots, as in `exactly one real root`, is not read: it may count multiplicities |
 | `The function $g\colon\mathbb{R}\to\mathbb{R}$ given by $g(x)=x^2$ is convex.` | the definition of `g`, and `$g$ is convex.` |
+| `The function $g(x)=x^2$ is convex. Moreover, $g(2)=4$.` | `The function $x\mapsto x^2$ is convex.`, and the definition of `g` for the rest of the result, where it has `g` again. A name with two such functions in one result is not defined |
 | `For every $x\in\mathbb{R}$ the series $E(x)=\sum_{n=0}^\infty\frac{x^n}{n!}$ converges.`, `The series $G(x)=\sum_{n=0}^\infty x^n$ converges absolutely for every $x\in(-1,1)$.`, `The series $S=\sum_{n=1}^\infty\frac1{n^2}$ is convergent.` (also `sum`, `diverges`) | the series converges, for every `x` of the range, and `E(x)`, `G(x)`, `S` name its sum |
 | `For every $x\in\mathbb{R}$, the number $f(x)=x^2+1$ is nonzero.` (`the sum`, `the value`, `the integral`, …; the range may stand behind) | the definition of `f`, and `$f(x)$ is nonzero` for every `x`: the sentence is about the numbers `f(x)`, and not about the function `f` |
 | `The sequence $d_n=1/n$ converges to $0$ as $n\to\infty$.` | `We have $\lim_{n\to\infty}(1/n)=0$.` |
@@ -12309,7 +12310,7 @@ These are refused:
 | `Let $I$ denote the open interval $[0,1]$.`, `Let $I=(0,1)$ be the closed interval.` | the words and the formula do not say the same | the one that is meant |
 | `Let $c=5$ be the negative number.`, `Let $f(x)=x^2$ be the decreasing function.`, `Let $n=8$ be the number of vertices of the cube.` | the words behind the formula (`be the`, `be its`, `denote the`) say something of the value. Only a name is not read there (`Let $K=\{x\in\mathbb{R}:f(x)=0\}$ be their contact set.`, `Let $g(x)=2x$ be the derivative.`): words that are no kind of object of the vocabulary, without a preposition and without `smallest`, `unique` and the like. `of $a$` may follow the name of a symbol that is written with `a`, as its value is (`let $r_a\coloneqq-a$ denote the reflection of $a$`) | `Let $c=5$.`, and what is said of `c` in a sentence of its own |
 | `Consider the convex function $f(x)=-x^2$.`, `The increasing function $f(x)=-x$ is concave.`, `Define the integer $c=\frac12$.`, `Let $c$ denote the positive number $-1$.` | the words in front of the formula say something of the value: an adjective of the vocabulary with `function`, `number`, `constant`, `sequence`, `set` or a noun like these, and `integer`. Other words are its name and are not read (`the energy $E(x)=x^2$`, `the positive part $g(x)=\max(x,0)$`, `the polynomial $p(x)=x^2+1$`) | `Consider the function $f(x)=-x^2$.`, and what is said of `f` in a sentence of its own |
-| `The function $f(x)=\sin(\pi x)$ converges.`, `Let $f(x)=x^2$ for all $x\in\mathbb{R}$. Then $f$ is multiplicative.` (`convergent`, `summable`, `alternating`, `Cauchy`, …) | the words are about the terms of a sequence, and a function on the line has none | the function of integers that is meant: `Let $a(n)=\frac1n$ for every integer $n\ge1$. Then $a$ converges to $0$.` |
+| `The function $f(x)=\sin(\pi x)$ converges.`, `Let $f(x)=x^2$ for all $x\in\mathbb{R}$. Then $f$ is multiplicative.` (`converges to $0$`, `summable`, `alternating`, `Cauchy`, …) | the words are about the terms of a sequence, and a function on the line has none | the function of integers that is meant: `Let $a(n)=\frac1n$ for every integer $n\ge1$. Then $a$ converges to $0$.` |
 | `The sequence $(c_n)$ is decreasing and converges to $0$.` after `Let $c_n=\frac1n$ for every integer $n\ge1$.` | of a sequence whose terms a formula gives, only `converges to` is read | the statement for the terms (`$c_{n+1}\le c_n$ for every integer $n\ge1$`), or the sequence with its terms: `Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$.` |
 | `The series $S=\sum_{n=1}^\infty\frac1{n^2}$ converges to $2$.`, `The sequence $a_n=\frac1n$ converges.` | the sentence says what `S` is, and something of it that is not read together with it | two sentences (`Let $S=\sum_{n=1}^\infty\frac1{n^2}$. Then $S=2$.`), or the terms with their range (`The sequence $(\frac1n)_{n\ge1}$ converges.`) |
 | `Let $D=(0,1)$ be the rescaled surface. Then $\frac12\in D$.` | a pair with a name that is no name for a set of numbers | `Let $D$ be the open interval $(0,1)$.` |
@@ -13144,10 +13145,20 @@ them in one sentence (`$x>1$ or $x\le1$`), or say in front of the list how many 
 one of the following holds:`).
 
 **Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words `Let
-$a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Suppose that $a_0\le1$.`
-So it is with the terms of a list (`Let $x_n\in[0,1]$.` after `Let $x_1,\ldots,x_n$ be real numbers.`), and
-with `$a_k$` where `k` is in force. `Let $a_0$ be a real number.` is refused there: a term is no new letter.
-A name that is no term introduces a letter, as `$a_0$` beside `$(a_n)_{n\ge1}$`.
+$a_0\le1$.`, `…, and let $a_0=1$.` and `…, and let $a_0\in[0,1]$.` state a condition on the sequence:
+`Suppose that $a_0\le1$.` So it is with the terms of a list (`Let $x_n\in[0,1]$.` after `Let $x_1,\ldots,x_n$ be
+real numbers.`), and with `$a_k$` where `k` is in force. `Let $a_0$ be a real number.` is refused there: a term is
+no new letter. A name that is no term introduces a letter, as `$a_0$` beside `$(a_n)_{n\ge1}$`.
+
+In the other order, `Let $x_0\in[0,1]$ and let $(x_n)$ be a sequence of real numbers with $x_{n+1}=x_n^2$ for all
+$n$.`, the sentence introduces a number and a sequence whose first term has the same name, and is refused; so it is
+in two sentences, and where a claim binds the sequence (`For every sequence $(x_n)$ …`). Write the sequence first
+(`Let $(x_n)$ be a sequence of real numbers with $x_{n+1}=x_n^2$ for all $n$, and let $x_0\in[0,1]$.`), or
+`$(x_n)_{n\ge1}$` for a sequence that begins with `$x_1$`: beside it `$x_0$` is a number of its own.
+
+The limit of a sequence is a number of its own where the sentence with the sequence names it: `Let $x_0$ be a real
+number. Let $(x_n)$ be a sequence of real numbers with $x_n\to x_0$.` (`converging to $x_0$`, `with
+$\lim_{n\to\infty}x_n=x_0$`). Without the first sentence, `$x_n\to x_0$` would be about the first term, and is refused.
 
 **A number and a sequence with one letter.** In `Let $x>0$. Let $(x_n)$ be a sequence of real numbers
 with $x_n\to x$.`, the number `x` and the sequence `(x_n)` are two objects. The second sentence
