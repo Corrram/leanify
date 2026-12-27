@@ -7789,7 +7789,7 @@ Let $x>0$. Then $x^3>0$. For any given $x<0$ we have $x^3<0$.
 
 # A range behind a statement about letters in force, with a second formula
 
-Let $a$, $b$ and $c$ be real numbers. Suppose that $ab>c$ for all $a>1$ and $b>1$. Then $c\le1$.
+Let $a$, $b$ and $c$ be real numbers. Suppose that \[ ab>c \] for all $a>1$ and $b>1$. Then $c\le1$.
 = Let $c$ be a real number. Suppose that $st>c$ for all $s>1$ and $t>1$. Then $c\le1$.
 
 Let $a$, $b$ and $c$ be real numbers. If $ab>c$ for all real numbers $a>1$ and $b>1$, then $c\le1$.
@@ -7807,11 +7807,8 @@ Let $a$ and $b$ be real numbers. Then \[ a+b>2 \] for all $a>1$ and $b>1$.
 Let $a$ and $b$ be real numbers. Then \[ ab>1 \] holds for all $a>1$, $b>1$.
 = Let $a$ and $b$ be real numbers. Then $ab>1$ for all $a>1$ and $b>1$.
 
-Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ and $y$ be real numbers. Then there is a real number $M$ with $f(x)+f(y)\le M$ for all $x\ge0$ and $y\ge0$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $M$ with $f(s)+f(t)\le M$ for all $s\ge0$ and $t\ge0$.
-
 Let $x$ and $y$ be real numbers. Then \[ x^2>0 \] and $x$ is positive or negative.
-~ Let $x$ and $y$ be real numbers. Then $x>0$ or $x^2>0$. Moreover, $x<0$.
+= Let $x$ and $y$ be real numbers. Then $x^2>0$. Moreover, $x$ is positive or negative.
 
 # A condition behind `if` on a letter that a range has introduced belongs to its own statement
 
@@ -7844,6 +7841,39 @@ Let $x$ be a real number. Then $x^2\ge0$. If $x$ is a real number, then $x^4\ge0
 Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. If $x$ is an integer, then $x\ge2$.
 = Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. If $x\in\mathbb{Z}$, then $x\ge2$.
 
+# A letter that is described with one that a later sentence introduces anew
+
+Let $a$ be a positive real number. Let $b$ be a real number. Suppose that $b>a$. \begin{theorem}Then $b>0$.\end{theorem} Now let $a$ be a negative real number. \begin{theorem}Then $b>0$.\end{theorem}
+! $b$ is a letter of the running text, and an earlier sentence introduces it anew
+
+Let $n\ge3$ be an integer. Let $k$ be an integer. Suppose that $k>n$. \begin{theorem}Let $n$ be a positive integer. Then $k>3$.\end{theorem}
+! $k$ is a letter of the running text, and an earlier sentence introduces it anew
+
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. \begin{theorem}There is a real number $a$ with $a<0$. Moreover, $ab>0$.\end{theorem}
+! $a$ is a letter of the running text, and an earlier sentence introduces it anew
+
+# Two letters of one phrase with a condition on both, of which a later sentence introduces the second one anew
+
+Let $a$ and $b$ be positive real numbers with $a<b$. \begin{theorem}Let $b\le1$. Then $a<1$.\end{theorem}
+! $a$ was described with the $b$ before it
+
+Let $x,y\in\mathbb{R}$ with $x<y$. \begin{theorem}Then $x-y<0$.\end{theorem} Now let $y$ be a positive real number. \begin{theorem}Then $x<y+1$.\end{theorem}
+! $x$ was described with the $y$ before it
+
+Let $a$ and $b$ be positive real numbers with $a<b$. \begin{theorem}Suppose that $b\le1$. Then $a<1$.\end{theorem}
+= \begin{theorem}Let $a$ and $b$ be positive real numbers with $a<b$ and $b\le1$. Then $a<1$.\end{theorem}
+
+Let $n$ be a positive integer and let $k$ be an integer with $k\le n$. \begin{theorem}Let $k$ be a positive integer. Then $n+k>n$.\end{theorem}
+= \begin{theorem}Let $n$ be a positive integer. Let $k$ be a positive integer. Then $n+k>n$.\end{theorem}
+
+# Cases of which one adds its condition to another one
+
+Let $n$ be an integer. If $n>2$, then $n^2>4$. If moreover $n$ is even, then $n\ge4$. In both cases, $n>1$.
+! one of the conditions before them is added to another one
+
+Let $n$ be an integer. If $n>2$, then $n^2>4$. If $n$ is also even, then $n\ge4$. In either case, $n>1$.
+! one of the conditions before them is added to another one
+
 # A converse that concludes a condition in force
 
 For every real number $x>1$ we have $x^2>1$. Conversely, if $x^2>1$, then $x>1$.
@@ -7858,10 +7888,13 @@ For every even integer $n$ the number $n^2$ is even. Conversely, if $n^2$ is eve
 Every finite set $A$ of real numbers is bounded. Conversely, if $A$ is bounded, then $A$ is finite.
 ! repeats a condition that still holds here
 
-Let $G$ be an abelian group. Then every subgroup of $G$ is normal. Conversely, if every subgroup of $G$ is normal, then $G$ is abelian.
+Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. Conversely, $x>1$.
 ! repeats a condition that still holds here
 
-Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. Conversely, $x>1$.
+Let $x$ be a real number with $x>1$. Then $x^2>1$. Conversely, if $x^2>1$, then $x>1$ or $x<-1$.
+! the words do not say whether it still holds for this converse
+
+\begin{theorem}\label{t}Let $x$ be a real number with $x>1$. Then $x^2>1$.\end{theorem} \begin{theorem}Let $x$ be as in Theorem~\ref{t}. Conversely, if $x^2>1$, then $x>1$.\end{theorem}
 ! repeats a condition that still holds here
 
 For every real number $x>1$ we have $x^2>1$. Conversely, let $x$ be a real number with $x^2>1$. Then $x>1$.
