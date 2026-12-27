@@ -811,7 +811,7 @@ Let $a$ and $b$ be integers. Then $2a$ and $4b$ are divisible by $2$.
 = Let $a$ and $b$ be integers. Then $2a$ is divisible by $2$. Then $4b$ is divisible by $2$.
 
 Let $G$ be a group and let $H\subseteq G$. Then $H$ is a normal subgroup.
-! read
+= Let $G$ be a group and let $H\subseteq G$. Then $H$ is a normal subgroup of $G$.
 
 # Phrases in front
 
@@ -7794,3 +7794,95 @@ The \emph{weight} of an integer $n\ge3$ is defined as $w(n)=(n-1)^2$. The \emph{
 
 \begin{theorem} Let $x$ be a real number. \begin{enumerate} \item \emph{Every positive integer is nonnegative.} \item \emph{$x^2\ge0$.} \item \textbf{Either} $x\ge0$ or $x<0$. \end{enumerate} \end{theorem}
 = \begin{theorem} Let $x$ be a real number. \begin{enumerate} \item Every positive integer is nonnegative. \item $x^2\ge0$. \item Either $x\ge0$ or $x<0$. \end{enumerate} \end{theorem}
+
+# A subject without a letter: what is said of `a divisor of $n$` is said of the divisor, and not of `n`
+
+Let $n$ be a positive integer. Then a divisor of $n$ is positive.
+= Let $n$ be a positive integer. Then every divisor $d$ of $n$ is positive.
+
+Let $n$ be a positive integer. Then a prime divisor of $n$ is prime.
+= Let $n$ be a positive integer. Then every prime divisor $p$ of $n$ is prime.
+
+Let $n$ be a positive integer. A divisor of $n$ is less than or equal to $n$.
+= Let $n$ be a positive integer. Then every divisor $d$ of $n$ is less than or equal to $n$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then a zero of $f$ is positive.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then every zero $c$ of $f$ is positive.
+
+Let $A$ be a set of real numbers. Then a finite subset of $A$ is bounded.
+= Let $A$ be a set of real numbers. Then every finite subset $B$ of $A$ is bounded.
+
+Let $A$ be an infinite set of integers. Then a subset of $A$ is infinite.
+= Let $A$ be an infinite set of integers. Then every subset $B$ of $A$ is infinite.
+
+Let $A$ be a set of real numbers. Then every subset of $A$ is finite if and only if it is bounded.
+= Let $A$ be a set of real numbers. Then for every subset $B$ of $A$, $B$ is finite if and only if $B$ is bounded.
+
+Let $n$ be a positive integer. Then an integer greater than $n$ is positive.
+= Let $n$ be a positive integer. Then every integer $m$ greater than $n$ is positive.
+
+Let $n$ be a positive integer. Then an integer divisible by $n$ is even.
+= Let $n$ be a positive integer. Then every integer $m$ divisible by $n$ is even.
+
+For every integer $m$, a divisor of $m$ is positive.
+= For every integer $m$, every divisor $d$ of $m$ is positive.
+
+Let $n$ be a positive integer. Then $n$ is odd, and a divisor of $n$ is odd.
+= Let $n$ be a positive integer. Then $n$ is odd. Every divisor $d$ of $n$ is odd.
+
+Let $A$ be a set of real numbers. Then an element of $A$ is positive and $A$ is not empty.
+= Let $A$ be a set of real numbers. Then every element of $A$ is positive. Moreover, $A$ is not empty.
+
+Let $A$ be a set of real numbers. Then a finite subset of $A$ is bounded, and $0\in A$.
+= Let $A$ be a set of real numbers. Then every finite subset $B$ of $A$ is bounded. Moreover, $0\in A$.
+
+Let $n$ be a positive integer. Then a divisor of $n$ is positive and $n$ is odd.
+= Let $n$ be a positive integer. Then every divisor $d$ of $n$ is positive. Moreover, $n$ is odd.
+
+A set of real numbers $A$ is bounded if and only if it is finite.
+= For every set $A$ of real numbers, $A$ is bounded if and only if $A$ is finite.
+
+# `for any` behind `no NOUN`
+
+No integer is equal to $m^2$ for any integer $m$.
+! `for any $y$` can mean `for some $y$` or `for every $y$`
+
+No positive real number is less than $\varepsilon$ for any $\varepsilon>0$.
+! `for any $y$` can mean `for some $y$` or `for every $y$`
+
+Not every integer is equal to $m^2$ for any integer $m$.
+! `for any $y$` can mean `for some $y$` or `for every $y$`
+
+No integer is equal to $m^2$ for every integer $m$.
+= There is no integer $n$ such that $n=m^2$ for every integer $m$.
+
+The equation $x^2=a$ has no real solution for any $a<0$.
+= For every $a<0$, the equation $x^2=a$ has no real solution.
+
+# The product of two subsets that are ideals
+
+#vocab types
+
+Let $R$ be a commutative ring. If $I\subseteq R$ and $J\subseteq R$ are ideals, then $IJ$ is an ideal of $R$.
+= Let $R$ be a commutative ring. If $I\subseteq R$ and $J\subseteq R$ are ideals, then the product of the ideals $I$ and $J$ is an ideal of $R$.
+
+Let $R$ be a commutative ring and let $A$ be a subset of $R$. If $A$ is an ideal of $R$, then $A\cdot A$ is an ideal of $R$.
+= Let $R$ be a commutative ring and let $A$ be a subset of $R$. If $A$ is an ideal of $R$, then the product of the ideals $A$ and $A$ is an ideal of $R$.
+
+Let $R$ be a commutative ring and let $A$ and $B$ be subsets of $R$. Suppose that $A$ and $B$ are prime ideals of $R$. Then $AB$ is an ideal of $R$.
+= Let $R$ be a commutative ring and let $A$ and $B$ be subsets of $R$. Suppose that $A$ and $B$ are prime ideals of $R$. Then the product of the ideals $A$ and $B$ is an ideal of $R$.
+
+Let $R$ be a commutative ring and let $A$ and $B$ be subsets of $R$. Suppose that $A$ is an ideal of $R$. Then $AB\subseteq A$.
+! the product of an ideal or of a subring and of another set can be
+
+Let $G$ be a group. Then a subgroup of $G$ is finite.
+= Let $G$ be a group. Then every subgroup $H$ of $G$ is finite.
+
+Let $G$ be a group. Then a subgroup of $G$ has index $2$.
+= Let $G$ be a group. Then every subgroup $H$ of $G$ has index $2$.
+
+Let $R$ be a commutative ring. Then a prime ideal of $R$ is maximal.
+= Let $R$ be a commutative ring. Then every prime ideal $P$ of $R$ is maximal.
+
+Let $X$ be a topological space. Then a subset of $X$ is open if and only if it is closed.
+= Let $X$ be a topological space. Then for every subset $A$ of $X$, $A$ is open if and only if $A$ is closed.

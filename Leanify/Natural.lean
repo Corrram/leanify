@@ -3974,6 +3974,9 @@ def genericStep (c : Ctx) (is : Items) : Step :=
     let art : List Codes := if [w!"a", w!"an"].contains a then [a] else [if vowel then w!"an" else w!"a"]
     match subj.drop ns.length with
     | .mt ts :: more =>
+      -- (`an integer greater than $n$ is positive`: the formula is the object of the word before it, and the noun has no letter)
+      if [w!"a", w!"an"].contains a && c.inResult && more.isEmpty && (introduces c ts).isEmpty && ns.getLast?.any (Grammar.objectWord ·.key) then
+        [[say t.pos ph!"every" ++ r]] else
       if (introduces c ts).isEmpty || has goesOn ns || !c.mayLet (introduces c ts) then [] else
       let obj : Item := match mapName ts with
         | some f => fm t.pos f
@@ -6637,6 +6640,9 @@ def bareRange (r : Items) : Bool :=
     w!"which", w!"infinitely", w!"finitely", w!"exactly", w!"precisely", w!"at", w!"almost", w!"sufficiently", w!"large", w!"small", w!"many", w!"most", w!"few", w!"its", w!"their", w!"both",
     w!"either", w!"instance", w!"example", w!"such", w!"with", w!"if", w!"we"] ++ numberWords.map (·.1)))
 
+/-- The finding about `for any` behind a denied existence. -/
+def anyBehindNo : Codes := w!"behind `there is no …` or `no …`, `for any $y$` can mean `for some $y$` or `for every $y$`: write one of these"
+
 /-- What a sentence says behind one of its existences. -/
 def behindExistence (known : List Codes) (e : Existence) : Option BehindExistence :=
   let known := known ++ e.front
@@ -6666,7 +6672,7 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
             w!"if and only if $x<0$`): write `for every $x$` in front of the equivalence"))
         else go f ([] :: runs) r
       else if i.key == w!"for" && r.head?.any (·.isIn [w!"any"]) && e.denied && !opens () then
-        some (.issue w!"behind `there is no …` or `no …`, `for any $y$` can mean `for some $y$` or `for every $y$`: write one of these")
+        some (.issue anyBehindNo)
       else if (i.key == w!"for" && bareRange r) || i.key == w!"whenever" then
         -- (its formulas: the first one, and those that go on with it)
         let rec list : Nat → Items → List (List PTok)
@@ -6701,10 +6707,22 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
       else on ()
   go (e.body.length + 1) [] e.body
 
+/-- Whether a statement with `no NOUN` or `not every NOUN` as its subject begins with the place `k` of a sentence and goes on with `for any` behind its verb. The noun may have
+no letter: `No integer is equal to $m^2$ for any integer $m$.` -/
+def noSubjectForAny (is : Items) (k : Nat) : Bool :=
+  if !([ph!"no", ph!"not every", ph!"not all"].any (starts · (is.drop k))) then false else
+  match existenceHead (if k == 0 then none else is[k - 1]?) (is.drop k) with
+  | some (true, _, r) =>
+    let c := clauseFront [] (r.length + 1) r
+    (List.range c.length).any fun i => starts ph!"for any" (c.drop i) && has verbWords (c.take i) && !(c.take i).getLast?.any (·.isIn [[44], w!"that"])
+  | _ => false
+
 /-- What a sentence says behind the first of its existences where something is to be said of it. -/
 def rangeBehindExistence (known : List Codes) (toks : List PTok) : Option BehindExistence :=
   let is := items (sentenceBody toks)
-  (List.range is.length).findSome? fun k => (existenceAt known is k).bind (behindExistence known)
+  let places := List.range is.length
+  (places.findSome? fun k => (existenceAt known is k).bind (behindExistence known)).orElse fun _ =>
+    if places.any (noSubjectForAny is) then some (.issue anyBehindNo) else none
 
 /-- `There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a` that was introduced before: `… if $a<0$`, the condition stands outside of the existence. -/
 def conditionOutside (known : List Codes) (toks : List PTok) (ownNames : List PTok → List PTok := id) : List PTok :=

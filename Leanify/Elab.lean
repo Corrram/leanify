@@ -4052,8 +4052,29 @@ def numbersInRing (sc : Scope) (x : MT) (rest : List (Rel × MT)) : M Unit := do
       fail E.finding (w!"this formula is one about numbers, and it can be meant in " ++ r ++ w!" (a number stands there for a sum of ones): say it with the characteristic (`of characteristic $p$`, `the characteristic of " ++ r ++
         w!" divides $n$`); a formula about numbers is a sentence of its own, before " ++ r ++ w!" is introduced")
 
-/-- What the text says of a formula for a subset of a ring: `ideal`, by the noun of its letter or as a sum, a product or an intersection of ideals, or
-the noun of another part that the operations keep. -/
+/-- What a condition in force says of the subset `n` of a ring, as `St.ringParts`: `Suppose that $A$ is an ideal of $R$.`, `If $A$ and $B$ are prime ideals, then …`. -/
+def assumedPart (st : St) (n : Codes) : Option Codes :=
+  let rec noun : List Chunk → Option Codes
+    | .w w :: r =>
+      if [w!"subring", w!"subrings", w!"subfield", w!"subfields"].contains w then some w!"subring" else
+      if w != w!"ideal" && w != w!"ideals" then (if [w!"of", w!"in", w!"with"].contains w then none else noun r) else
+      match r with
+      | [] => some w!"ideal"
+      | .w _ :: .m ts :: _ =>
+        if ((Math.parseFormula ts).bind symKey).any fun k => st.tyVars.any (·.1 == k) then some w!"ideal" else some w!"ideal of a subset"
+      | _ => some w!"ideal of a subset"
+    | _ => none
+  let rec says : Nat → Clause → Option Codes
+    | 0, _ => none
+    | f + 1, c => match c with
+      | .both cs => cs.findSome? (says f)
+      | .firstOf p q => (says f p).orElse fun _ => says f q
+      | .isA m np false => if symKey m == some n then noun np else none
+      | _ => none
+  (st.under ++ st.envHyps.map (·.clause)).findSome? (says 8)
+
+/-- What the text says of a formula for a subset of a ring: `ideal`, by the noun of its letter, by a condition on it or as a sum, a product or an
+intersection of ideals, or the noun of another part that the operations keep. -/
 def ringPart (st : St) : Nat → MT → Option Codes
   | 0, _ => none
   | f + 1, m =>
@@ -4064,13 +4085,15 @@ def ringPart (st : St) : Nat → MT → Option Codes
     | .app (.id p) [x] => if p == w!"@paren" then ringPart st f x else none
     | .add x y | .mul x y => both x y
     | .app (.id p) [x, y] => if p == w!"\\cap" then both x y else none
-    | m => (symKey m).bind fun n => (st.ringParts.find? fun (e, k, _) => k == n && (e == st.curEnv || st.curProved == some e)).map (·.2.2)
+    | m => (symKey m).bind fun n =>
+      let noted := (st.ringParts.find? fun (e, k, _) => k == n && (e == st.curEnv || st.curProved == some e)).map (·.2.2)
+      if noted == some w!"ideal" then noted else (assumedPart st n).orElse fun _ => noted
 
 /-- `IJ` of two ideals `a` and `b`, written `x` and `y`: the ideal that the products generate, in the words of the vocabulary. `none`: of two sets, the set of
 the products. -/
 def idealProduct (x y : MT) (a b : Tm × Ty) : M (Option (Tm × Ty)) := do
   let st ← get
-  if st.ringParts.isEmpty then return none
+  if st.ringParts.isEmpty && st.under.isEmpty && st.envHyps.isEmpty then return none
   let .fn e .prop := a.2 | return none
   if (← method e .add).isNone then return none
   let sets : Codes := w!"$\\{ab : a\\in I,\\ b\\in J\\}$ is the set of the products of an element of $I$ and one of $J$"

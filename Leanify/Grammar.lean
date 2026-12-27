@@ -11414,6 +11414,10 @@ def plainWords (cs : List Chunk) : Bool :=
     | .p 45 => true
     | _ => false
 
+/-- Whether the word is a plural, `primes`. -/
+def pluralWord (w : Codes) : Bool :=
+  (w.getLast? == some 115 && ![w!"ss", w!"us", w!"is"].contains (w.drop (w.length - 2))) || w == w!"people"
+
 /-- The first `PREP a NP` after the words of a noun phrase, with `PREP` one of `of`, `on`,
 `in`, `over`, `from`: the words before it, the preposition, the inner noun phrase, the
 variable written after it (if any), and the chunks after. -/
@@ -11881,23 +11885,30 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
     -- (`every` only with `it` after it: `Every subset of $\mathbb{R}$ is compact if and only if it
     -- is closed and bounded.`)
     if every && !(rest.drop j).any (fun c => match c with | .w w => w == w!"it" || w == w!"its" | _ => false) then none
-    let (np, x) : List Chunk × Codes := match np.getLast? with
-      -- (a letter, not `\mathbb{R}`)
-      | some (.m [.id v]) => if v.head? == some 92 then (np, fresh 0) else (np.dropLast, v)
-      | _ => (np, fresh 0)
+    -- (the letter of the noun, `a real number $x$`, and no `\mathbb{R}`. Behind `divisor of` or `integer greater than` a formula is the object of these
+    -- words, and the noun has no letter. Behind `group of order` it is the order, and not behind `set of real numbers`)
+    let named : Option Codes := match np.getLast? with
+      | some (.m [.id v]) => if v.head? == some 92 || !namesObject np.dropLast.reverse then none else some v
+      | _ => none
+    let inside : Bool := named.isSome && np.any (fun ch => match ch with | .w w => takesObject w | _ => false) &&
+      !(match np.dropLast.getLast? with | some (.w w) => pluralWord w | _ => false)
+    if inside then none
+    let np := if named.isSome then np.dropLast else np
+    let x := named.getD (fresh 0)
     let body := DefForm.resolveIt x (rest.length + 1) (rest.drop j)
-    if plainWords np then
-      return [.w w!"for", .w w!"every"] ++ np ++ [.m [.id x], .p 44, .m [.id x]] ++ body
+    -- (`an element of $A$ is positive and $A$ is not empty`: the second statement is not one about each element, `closedScope`)
+    let about (np : List Chunk) : Option (List Chunk) := closedScope ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.id x]] ++ body)
+    if plainWords np then return ← about (np ++ [.m [.id x]])
     -- (a complement of words, `a sequence of real numbers`: the letter after the noun phrase)
     if np.all (fun ch => match ch with | .w _ | .p 45 => true | _ => false) &&
         (np.head?.map fun ch => match ch with | .w w => w != w!"of" | _ => false).getD false then
-      return [.w w!"for", .w w!"every"] ++ np ++ [.m [.id x], .p 44, .m [.id x]] ++ body
+      return ← about (np ++ [.m [.id x]])
     -- (a complement with a formula, `a subset of $\mathbb{R}$`: the letter after the noun's words)
     let k ← np.findIdx? fun ch => match ch with | .w w => w == w!"of" || w == w!"in" | _ => false
     let head := np.take k
     if head.isEmpty || !plainWords head then none
     if !(match np.drop k with | [.w _, .m _] => true | _ => false) then none
-    some ([.w w!"for", .w w!"every"] ++ head ++ [.m [.id x]] ++ np.drop k ++ [.p 44, .m [.id x]] ++ body)
+    about (head ++ [.m [.id x]] ++ np.drop k)
   -- `$f$ attains its maximum on $D$`, `every continuous function $f\colon D\to\mathbb{R}$ attains its
   -- maximum and its minimum`: a point of `D` where the value is largest (smallest)
   let attains : Option (List Chunk) := do
@@ -13529,10 +13540,6 @@ def lastIntroduced : Bool → List PTok → Option (List PTok) → Option (List 
     let acc := if w == some w!"let" || more then none
       else if opens && (w == some w!"the" || w == some w!"a" || w == some w!"an") then some (t :: ts) else acc
     lastIntroduced (t.tok == .mclose || [some w!"be", some w!"denote", some w!"denotes", some w!"is", some w!"are", some w!"as"].contains w) ts acc
-
-/-- Whether the word is a plural, `primes`. -/
-def pluralWord (w : Codes) : Bool :=
-  (w.getLast? == some 115 && ![w!"ss", w!"us", w!"is"].contains (w.drop (w.length - 2))) || w == w!"people"
 
 /-- Whether the words name several objects behind an `of`: `of primes`, `of all $x\in A$`. Not `of two sets $A$ and $B$`. -/
 def ofMany : List PTok → Bool
