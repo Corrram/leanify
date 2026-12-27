@@ -416,6 +416,9 @@ structure PrintNames where
   /-- The names of all definitions of the article (`nameKey`), and their parts. -/
   keys : List String := []
   parts : List (List NamePart) := []
+  /-- The definitions of the article that have the printed name of an earlier one and say something else (each result may define its own
+  `m`; a family that is given on a further range goes on with the earlier one, `Doc.goesOn`). -/
+  again : List Nat := []
   /-- The letters of the types that the article binds. -/
   letters : List String := []
   /-- The classes of the structures that are made with a type (the pairs of the elements of two types): such a type has the others in it. -/
@@ -426,6 +429,14 @@ structure PrintNames where
   vars : List String := varNames
   more : String := "v"
   deriving Inhabited
+
+/-- Whether the article defines a symbol, or a word, that is printed as the notation `n` of the language. -/
+def PrintNames.defines (gs : PrintNames) (n : String) : Bool := gs.keys.contains (nameKey n)
+
+/-- The natural numbers (with `0`) and the integers. Where the article has a set of its own with the symbol (`We write $\mathbb{N}$ for the set
+of positive integers.`), they are written out. -/
+def PrintNames.numbers (gs : PrintNames) (p : Prim) : String :=
+  if !gs.defines p.tex then p.tex else if p == .isInt then "\\{\\dots,-1,0,1,\\dots\\}" else "\\{0,1,2,\\dots\\}"
 
 /-- The name of a variable that is bound inside `k` others. -/
 def PrintNames.var (N : PrintNames) (k : Nat) : String := N.vars.getD k s!"{N.more}_\{{k + 1 - N.vars.length}}"
@@ -628,6 +639,8 @@ partial def Tm.strength (cs gs : PrintNames) (t : Tm) : Nat :=
       | "-", _ => if args.length != cs.own i then 10 else if args.length == 1 then 9 else 6
       | _, _ => named cs i args.length
     | (.glob i, args) | (.globAt i _, args) => named gs i args.length
+    -- (`(\partial^{(1,0)}f(x,y))^{2}`)
+    | (.the _ (.app (.app (.prim (.partialMulti _)) _) _), _) => 9
     | _ => 10
   | .const i | .constAt i _ => named cs i 0
   | .glob i | .globAt i _ => named gs i 0
@@ -729,8 +742,8 @@ partial def Tm.showsType (gs : PrintNames) (k : Nat) (t : Tm) : Bool :=
 (`\mathcal{C}(x)`: `\mathcal{C}`; `x\in \mathbb{Z}`: `\mathbb{Z}`): a definition or a constant
 named by a symbol, not by a word (`\operatorname{…}`, `\text{…}`). -/
 def classSymbol (cs gs : PrintNames) : Tm → Option String
-  | .app (.prim .isInt) (.loc 0) => some "\\mathbb{Z}"
-  | .app (.prim .isNat) (.loc 0) => some "\\mathbb{N}"
+  | .app (.prim .isInt) (.loc 0) => some (gs.numbers .isInt)
+  | .app (.prim .isNat) (.loc 0) => some (gs.numbers .isNat)
   | .app (.glob i) (.loc 0) => let n := gs.name i; if symbolic n then some n else none
   | .app (.const i) (.loc 0) => let n := cs.name i; if symbolic n && !placedName n then some n else none
   | .guard _ e => classSymbol cs gs e
@@ -832,15 +845,15 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
   | .app (.app (.prim .binom) x) y =>
     (if shadowed "\\binom{#1}{#2}" then "\\operatorname{binom}(" ++ text x ++ "," ++ text y ++ ")" else "\\binom{" ++ text x ++ "}{" ++ text y ++ "}")
   | .app (.app (.prim .zpow) x) y => "{" ++ base x ++ "}^{" ++ text y ++ "}"
-  | .app (.prim .isInt) x => wrap 1 x ++ "\\in \\mathbb{Z}"
-  | .app (.prim .isNat) x => wrap 1 x ++ "\\in \\mathbb{N}"
+  | .app (.prim .isInt) x => wrap 1 x ++ "\\in " ++ gs.numbers .isInt
+  | .app (.prim .isNat) x => wrap 1 x ++ "\\in " ++ gs.numbers .isNat
   | .app (.prim .floor) x => if shadowed "\\lfloor #\\rfloor" then "\\operatorname{floor}(" ++ arg x ++ ")" else "\\lfloor " ++ text x ++ "\\rfloor"
   | .app (.prim .ceil) x => if shadowed "\\lceil #\\rceil" then "\\operatorname{ceil}(" ++ arg x ++ ")" else "\\lceil " ++ text x ++ "\\rceil"
   | .app (.app (.prim .rpow) x) y => "{" ++ base x ++ "}^{" ++ text y ++ "}"
   | .app (.app (.prim .min) x) y => "\\min\\{" ++ text x ++ "," ++ text y ++ "\\}"
   | .app (.app (.prim .max) x) y => "\\max\\{" ++ text x ++ "," ++ text y ++ "\\}"
   | .app (.app (.app (.app (.prim .hasDerivWithin) f) s) x) d =>
-      "(" ++ arg f ++ ")'(" ++ text x ++ ")=" ++ text d ++ "\\text{ within }" ++ text s
+      "(" ++ arg f ++ ")'(" ++ text x ++ ")=" ++ wrap 1 d ++ "\\text{ within }" ++ text s
   -- a property of a function on a domain: `continuous(f) on {x : …}`
   | .app (.app (.prim .continuousOn) f) (.lam ty d body) => onDomain .continuousOn f (.lam ty d body)
   | .app (.app (.prim .concaveOn) f) (.lam ty d body) => onDomain .concaveOn f (.lam ty d body)
@@ -851,8 +864,8 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
       let v := gs.var ls.length
       let ends : Option (String × String) := match s with
         | .lam _ _ .tt => some ("-\\infty", "\\infty")
-        | .lam _ _ (.le (.loc 0) c) => some ("-\\infty", c.texCore cs gs (v :: ls))
-        | .lam _ _ (.le a (.loc 0)) => some (a.texCore cs gs (v :: ls), "\\infty")
+        | .lam _ _ (.le (.loc 0) c) => if Compile.occursLoc 0 c then none else some ("-\\infty", c.texCore cs gs (v :: ls))
+        | .lam _ _ (.le a (.loc 0)) => if Compile.occursLoc 0 a then none else some (a.texCore cs gs (v :: ls), "\\infty")
         | _ => none
       (match ends, s with
         | some (a, b), _ => "\\int_{" ++ a ++ "}^{" ++ b ++ "}"
@@ -871,6 +884,7 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
     | (.loc i, args) => ls.getD i "?" ++ inParens args
     -- a partial derivative of multi-index order at a point: `\partial^{(i,j)}f(x,y)`
     | (.the _ (.app (.app (.prim (.partialMulti n)) F) (.loc 0)), args) =>
+      if Compile.occursLoc 0 F then applied f x else
       let v := gs.var ls.length
       let g := F.texCore cs gs (v :: ls)
       if n < args.length then "\\partial^{(" ++ ",".intercalate ((args.take n).map text) ++ ")}" ++ g ++ inParens (args.drop n)
@@ -878,8 +892,7 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
     | (h, args) =>
       -- (a guard inside: the application without it)
       let t' := args.foldl Tm.app h
-      if t' != t then text t' else
-      (if f.strength cs gs < 10 || f.openEnd cs gs then "(" ++ text f ++ ")" else text f) ++ "(" ++ arg x ++ ")"
+      if t' != t then text t' else applied f x
   -- a function on the whole of its type, of one or several variables: `(z,s)\mapsto zs` (`Tm.lamVars`)
   | .lam ty .tt b =>
     match t.wholeTypes with
@@ -920,11 +933,13 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
   | .tt => "\\top"
   -- a finite set: it has a number of elements (the condition of a sum over its elements)
   | .ex .real (.app (.app (.prim .cardIs) s) (.loc 0)) =>
+    if Compile.occursLoc 0 s then thereIs .real (.app (.app (.prim .cardIs) s) (.loc 0)) else
     (match s with
       | .lam _ _ b => let u := gs.var (ls.length + 1); "\\#\\{" ++ u ++ " : " ++ b.texCore cs gs (u :: "" :: ls) ++ "\\}"
       | _ => "\\#" ++ (let x := s.texCore cs gs ("" :: ls); if s.strength cs gs < 10 then "(" ++ x ++ ")" else x)) ++ "<\\infty"
   -- an infinite set: it has no number of elements
-  | .not (.ex .real (.app (.app (.prim .cardIs) (.lam _ _ b)) (.loc 0))) =>
+  | .not (.ex .real (.app (.app (.prim .cardIs) (.lam t d b)) (.loc 0))) =>
+    if Compile.occursLoc 1 b then "\\neg (" ++ thereIs .real (.app (.app (.prim .cardIs) (.lam t d b)) (.loc 0)) ++ ")" else
     let v := gs.var (ls.length + 1)
     "\\#\\{" ++ v ++ " : " ++ b.texCore cs gs (v :: "" :: ls) ++ "\\}=\\infty"
   | .not .tt => "\\bot"
@@ -951,8 +966,7 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
       let v := gs.var ls.length
       let (h, body) := binderHead cs gs ls (fun ls' u => u.texCore cs gs ls') ty b
       h ++ body.texCore cs gs (v :: ls)
-  | .ex t b => let v := gs.var ls.length
-    "\\exists " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
+  | .ex t b => thereIs t b
   | .numAt n _ => toString n
   -- a structure of a class on a type: `\operatorname{Group}(G)`
   | .inst c => c.tex
@@ -970,16 +984,19 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
     "\\inf\\{" ++ v ++ "\\in \\mathbb{R} : " ++ p.texCore cs gs (v :: "\\_" :: ls) ++ "\\}"
   -- a (partial) derivative: `\frac{d}{ds} f(s,y)|_{s=x}`
   | .the .real (.app (.app (.app (.app (.prim .hasDerivWithin) (.lam _ _ body)) (.lam _ _ .tt)) x) (.loc 0)) =>
+    if Compile.occursLoc 1 body || Compile.occursLoc 0 x then described t else
     let z := gs.var ls.length
     let v := gs.var (ls.length + 1)
     "\\tfrac{\\mathrm{d}}{\\mathrm{d}" ++ v ++ "}" ++ derived body (v :: z :: ls) ++
       "\\big|_{" ++ v ++ "=" ++ x.texCore cs gs (z :: ls) ++ "}"
   -- the partial derivatives of every order of `f`
   | .the _ (.app (.app (.prim (.partialMulti _)) f) (.loc 0)) =>
+    if Compile.occursLoc 0 f then described t else
     let v := gs.var ls.length
     "\\partial^{\\bullet}" ++ f.texCore cs gs (v :: ls)
   -- a norm or an integral over `ℝⁿ`
   | .the .real (.app (.app (.prim p) f) (.loc 0)) =>
+    if Compile.occursLoc 0 f then described t else
     let v := gs.var ls.length
     let fs := f.texCore cs gs (v :: ls)
     match p with
@@ -992,28 +1009,40 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
         let u := gs.var (ls.length + 1)
         "\\#\\{" ++ u ++ " : " ++ b.texCore cs gs (u :: v :: ls) ++ "\\}"
       | _ => "\\#" ++ fs
-    | _ => "\\iota " ++ v ++ "\\in \\mathbb{R}.\\ " ++ (Tm.app (.app (.prim p) f) (.loc 0)).texCore cs gs (v :: ls)
+    | _ => theSuch v .real ++ (Tm.app (.app (.prim p) f) (.loc 0)).texCore cs gs (v :: ls)
   -- a derivative within a domain (one-sided at an end point)
   | .the .real (.app (.app (.app (.app (.prim .hasDerivWithin) (.lam _ _ body)) dom) x) (.loc 0)) =>
+    if Compile.occursLoc 1 body || Compile.occursLoc 0 dom || Compile.occursLoc 0 x then described t else
     let z := gs.var ls.length
     let v := gs.var (ls.length + 1)
     "\\tfrac{\\mathrm{d}}{\\mathrm{d}" ++ v ++ "}" ++ derived body (v :: z :: ls) ++
-      "\\big|_{" ++ v ++ "=" ++ x.texCore cs gs (z :: ls) ++ "}^{" ++ (Tm.app dom (.loc 0)).texCore cs gs (v :: z :: ls) ++ "}"
+      "\\big|_{" ++ v ++ "=" ++ x.texCore cs gs (z :: ls) ++ "}^{" ++ (Tm.app (Tm.shift 1 0 dom) (.loc 0)).texCore cs gs (v :: z :: ls) ++ "}"
   | .the .. => described t
 where
-  /-- `the x with P(x)`, `\iota x\in T.\ P(x)`. -/
+  /-- `f` applied to `x`, for a term `f` that is no name. -/
+  applied (f x : Tm) : String :=
+    let s := f.texCore cs gs ls
+    (if f.strength cs gs < 10 || f.openEnd cs gs then "(" ++ s ++ ")" else s) ++ "(" ++ arg x ++ ")"
+  /-- There is an `x` in `T` with `P(x)`, `\exists x\in T,\ P(x)`. -/
+  thereIs (t : Ty) (b : Tm) : String :=
+    let v := gs.var ls.length; "\\exists " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
+  /-- The sign of a description, `\iota x\in T.\ `: in words where the article has a map `\iota`. -/
+  theSuch (v : String) (t : Ty) : String :=
+    if shadowed "\\iota" then "\\text{the }" ++ v ++ "\\in " ++ t.tex ++ "\\text{ with }" else "\\iota " ++ v ++ "\\in " ++ t.tex ++ ".\\ "
+  /-- `the x with P(x)`, `\iota x\in T.\ P(x)`: a description that has no notation of its own, and one in which a part of the notation (the
+  function of the derivative, the set whose elements are counted) mentions `x` itself. -/
   described (t : Tm) : String :=
     match t with
-    | .the ty b => let v := gs.var ls.length; "\\iota " ++ v ++ "\\in " ++ ty.tex ++ ".\\ " ++ b.texCore cs gs (v :: ls)
+    | .the ty b => let v := gs.var ls.length; theSuch v ty ++ b.texCore cs gs (v :: ls)
     | _ => t.texCore cs gs ls
   /-- Whether the two conditions of a least upper bound name one set: `p` under the bound, `q` under a second one. -/
   sameSet (p q : Tm) : Bool := !Compile.occursLoc 1 p && q == Tm.shift 1 1 p
-  /-- Whether the article defines a symbol that is printed as the notation `n` of the language. -/
-  shadowed (n : String) : Bool := gs.keys.contains (nameKey n)
+  shadowed (n : String) : Bool := gs.defines n
+  /-- A word or a symbol of the language; where the article gives it a meaning of its own, `\operatorname{core.continuous}`, `\operatorname{Real.exp}`. -/
   primTex (p : Prim) : String :=
     if !shadowed p.tex then p.tex else match p with
       | .realFn _ | .pi => "\\operatorname{Real." ++ (p.tex.drop 1).toString ++ "}"
-      | _ => p.tex
+      | _ => p.tex.replace "\\operatorname{" "\\operatorname{core."
   /-- The limit of `f` at `a`, or at infinity, with the points that it is taken over (`limDomain`). -/
   limit (D : Tm) (a : Option Tm) (f : Tm) : String :=
     let v := gs.var ls.length
@@ -1037,13 +1066,13 @@ where
     | _ => s.texCore cs gs ls
   onDomain (p : Prim) (f s : Tm) : String :=
     let v := gs.var ls.length
-    p.tex ++ "(" ++ arg f ++ ")\\text{ on }\\{" ++ v ++ ":" ++ s.lamBody.texCore cs gs (v :: ls) ++ "\\}"
+    primTex p ++ "(" ++ arg f ++ ")\\text{ on }\\{" ++ v ++ ":" ++ s.lamBody.texCore cs gs (v :: ls) ++ "\\}"
   /-- The function of a derivative, in the names `ls'`: a sum or a product in parentheses, since the derivative is of the whole. -/
   derived (b : Tm) (ls' : List String) : String :=
     let s := b.texCore cs gs ls'
     let p := b.strength cs gs
     let fraction := match b.betaSpine.1.unguarded with | .div .. => true | _ => false
-    if (1 ≤ p && p < 10 && !fraction) || s.startsWith "\\iota" then "(" ++ s ++ ")" else s
+    if (1 ≤ p && p < 10 && !fraction) || s.startsWith "\\iota" || s.startsWith "\\text{the }" then "(" ++ s ++ ")" else s
   typesTex (ts : List Ty) : String :=
     "\\times ".intercalate (ts.map fun t => if ts.length > 1 && t matches .fn .. then "(" ++ t.tex ++ ")" else t.tex)
   /-- `t` without what is not shown around it: definedness guards, and constants with an
@@ -1325,12 +1354,16 @@ def leanTex (n : String) : String :=
   let n := if n.startsWith "Leanify.Types." then (n.drop 14).toString else if n.startsWith "Leanify." then (n.drop 8).toString else n
   "\\operatorname{" ++ n.replace "_" "\\_" ++ "}"
 
+/-- The name of definition `i` in the readings of the article, for the list of its definitions: its symbol, or the Lean name (`PrintNames.again`). -/
+def PrintNames.symbolOf (gs : PrintNames) (symbols : List String) (i : Nat) : String :=
+  if gs.again.contains i then leanTex (gs.lean i) else symbols.getD i s!"g{i}"
+
 /-- The reading of a term. Its variables have the letters that stand in no name of a definition or constant of the term (`y` for `Let $x=1$.`),
 so that a letter stands for one thing; and none of them makes the name of a definition with a mark of the term: where the article defines `x^*`
 and `s^2`, the conjugate `#^*` is not that of an `x`, and a square not that of an `s`. Two notions do not share a name: a constant of the
-vocabulary with the name of a definition of the article, the second of two definitions with one name, and a notion that makes the name of a
-definition with what it stands at (`#^*` at `q`, where the article defines `q^*`) have their Lean names. (A notion that the article declares
-has none.) -/
+vocabulary with the name of a definition of the article, every later one of the definitions with one name (`m1`, also where the term has not
+the first `m` in it), and a notion that makes the name of a definition with what it stands at (`#^*` at `q`, where the article defines `q^*`)
+have their Lean names. (A notion that the article declares has none.) -/
 def Tm.tex (cs gs : PrintNames) (ls : List String) (t : Tm) : String :=
   let t := t.plain
   let globs := t.globs.eraseDups
@@ -1346,7 +1379,7 @@ def Tm.tex (cs gs : PrintNames) (ls : List String) (t : Tm) : String :=
       | .const i | .constAt i _ => cs.name i
       | .num n | .numAt n _ => toString n
       | _ => ""
-  let twice := globs.filter fun i => (globs.any fun j => j < i && gs.name j == gs.name i) ||
+  let twice := globs.filter fun i => gs.again.contains i || (globs.any fun j => j < i && gs.name j == gs.name i) ||
     clash (gs.name i) fun f => match f with | .glob j | .globAt j _ => j == i | _ => false
   let taken := consts.filter fun i => !(cs.lean i).isEmpty && !(cs.lean i).startsWith "@" && (gs.keys.contains (nameKey (cs.name i)) ||
     clash (cs.name i) fun f => match f with | .const j | .constAt j _ => j == i | _ => false)
@@ -1430,9 +1463,17 @@ where
 
 /-- The symbol of each definition as the text writes it, with places for the arguments that stand in the symbol itself (`NamePart`): the
 subscripts of a family, `C_{#1,#2}`, a letter under an accent, `\widehat{#}`, or with a mark, `{#}^\top`, and the arguments of a notation,
-`\deg_{#2}(#1)`. A definition named by a phrase has its abbreviation (`\operatorname{LTD}`), its word, or its phrase set as text. -/
+`\deg_{#2}(#1)`. A definition named by a phrase has its abbreviation (`\operatorname{LTD}`), its word, or its phrase set as text. Where the article defines a word for
+objects of two types (`small`, of a number and of a set), the second definition has its Lean name (`small1`, `defName`). -/
 def Doc.placedNames (d : Doc) : List String :=
-  d.globs.zipIdx.map fun (g, i) =>
+  let clean (w : Codes) : String := String.ofList (((Codes.toString w).replace "*" "Star").toList.filter Char.isAlphanum)
+  let leanName (i : Nat) : String := match ((d.names.find? (·.2 == i)).map (·.1)).getD [] with
+    | w :: ws => String.join (clean w :: ws.map fun w => (clean w).capitalize) ++ toString i
+    | [] => s!"def{i}"
+  let twice (ns : List String) : List String := ns.zipIdx.map fun (n, i) =>
+    let isWord (j : Nat) : Bool := (d.globs[j]?).any (·.key.isEmpty)
+    if isWord i && (ns.take i).zipIdx.any (fun (m, j) => m == n && isWord j) then "\\operatorname{" ++ leanName i ++ "}" else n
+  twice <| d.globs.zipIdx.map fun (g, i) =>
     let k := Codes.toString g.key
     if k.isEmpty then
       let named := (d.names.filter (·.2 == i)).map (·.1)
@@ -1541,11 +1582,27 @@ where
     | some c => "{\\" ++ Codes.toString c ++ "}"
     | none => String.singleton (Char.ofNat n)
 
+/-- The earlier definitions that definition `i` goes on with: on the whole domain of the last of them, its value is that of this one
+(`Let $a_n=0$ for $n\ge2$ and $a_1=5$.`: one family on the union of the ranges). -/
+def Doc.goesOn (d : Doc) (i : Nat) : List Nat :=
+  go i i
+where
+  go : Nat → Nat → List Nat
+    | 0, _ => []
+    | k + 1, i => match d.values[i]? with
+      | some (.lam _ _ (.cases (.app p (.loc 0)) (.app (.glob j) (.loc 0)) _)) =>
+        if (d.globs[j]?).any (·.doms.head? == some (some p)) then j :: go k j else []
+      | _ => []
+
 /-- The definitions of the article as the readings print them. -/
 def Doc.printNames (d : Doc) : PrintNames :=
   let names := d.placedNames.toArray
   let types := (d.globs.map (·.ty)).toArray
-  { name := fun i => names.getD i s!"g_\{{i}}", type := fun i => types.getD i .prop, lean := defName d
+  let values := d.values.toArray
+  -- (signs that stand in every reading are no names of definitions)
+  let again := (List.range names.size).filter fun i => ["\\mathbb{R}", "\\infty", "\\top"].contains names[i]! || (List.range i).any fun j =>
+    names[j]? == names[i]? && (values[j]? != values[i]? || types[j]? != types[i]?) && !(d.goesOn i).contains j
+  { name := fun i => names.getD i s!"g_\{{i}}", type := fun i => types.getD i .prop, lean := defName d, again
     keys := names.toList.map nameKey, parts := names.toList.map nameParts, letters := d.tyVars.map fun e => typeKeyTex e.1 }
 
 end Leanify

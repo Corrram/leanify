@@ -172,7 +172,7 @@ def statusTex (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc) (cl
       | .compiled ds _ => ds.contains i
       | _ => false
     let line := (sent.map lineOf).getD 0
-    out := out ++ s!"\\leanifydefinition\{{line}}\{{symbols.getD i ""}}\{{V.definitionTex cs gs i d.values[i]!}}\n"
+    out := out ++ s!"\\leanifydefinition\{{line}}\{{gs.symbolOf symbols i}}\{{V.definitionTex cs gs i d.values[i]!}}\n"
   for k in [0:d.claims.length] do
     let c := d.claims[k]!
     let (ctx, _, _) := d.sentences[c.sent]?.getD default

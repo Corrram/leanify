@@ -5,6 +5,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
 \begin{document}
 
 Letters that several sentences share: a phrase or a \texttt{Let} that introduces a letter again, the items
@@ -38,9 +39,48 @@ every positive integer $n$.
 Let $x$ be a real number. Suppose that $x>1$. Then $x>0$, and $x^2\ge0$ for every real number $x$.
 \end{theorem}
 
+A bound after \emph{every} is a condition where another letter of the sentence is described with its letter:
+
+\begin{theorem}
+Let $a>0$. Let $b>a$. For every $a>1$ we have $b>1$. For every $a>1$ we have $a^2>1$.
+\end{theorem}
+
+A condition that introduces a letter and says something of older ones holds for a later sentence as a whole, or not at all:
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$. Moreover, $\varepsilon^2>0$. If, in addition,
+$\varepsilon<1$, then $a<b+1$. Suppose that $a<b$. Then $a<b+2\varepsilon$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$. If $a<b$, then $a<b+2\varepsilon$.
+\end{theorem}
+
 \begin{theorem}
 Let $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$. Moreover, $b<b+\varepsilon$.
 \end{theorem}
+
+\begin{theorem}
+Let $n$ be an integer. If $n$ is even and $m$ is an odd integer, then $n+m$ is odd. Moreover, $n+m+1$ is even.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group. If $G$ is finite and $H$ is a subgroup of $G$, then $H$ is finite. Moreover, $H$ is finite.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$.
+\end{theorem}
+\begin{proof}
+We have $b-a>0$. Hence $c(b-a)>0$.
+\end{proof}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$.
+\end{theorem}
+\begin{proof}
+Suppose that $a<b$. Then $b-a>0$. Hence $c(b-a)>0$.
+\end{proof}
 
 A later sentence with the letter does not say which of the two it means:
 
@@ -170,6 +210,51 @@ Let $n$ be a positive integer. Then $n^2\ge n$.
 \begin{proof}
 Suppose that $n>1$. Let $k$ be an integer with $k<n$. Then $k+1\le n$. Suppose now that $n=1$. Then $k<2$.
 \end{proof}
+
+\section{Sentences that say nothing of a letter in force}
+
+\begin{theorem}
+Let $x>1$. Then $x^2>1$.
+\end{theorem}
+\begin{proof}
+Fix $x$. Then $x^2>x$.
+\end{proof}
+
+\begin{theorem}
+For every real number $x>1$ we have $x^2>1$.
+\end{theorem}
+\begin{proof}
+Let $x$ be fixed but arbitrary. Then $x^2>x$.
+\end{proof}
+
+\begin{theorem}
+We have $x^2>1$ for every real number $x>1$.
+\end{theorem}
+\begin{proof}
+Fix $x$. Then $x^2>x$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be a positive integer. Let $n$ be arbitrary. Then $n^2\ge n$.
+\end{theorem}
+\begin{proof}
+Now fix $n$. Then $n\ge1$. Hence $n^2\ge n$.
+\end{proof}
+
+A sentence of a proof that is not read and only uses the letter leaves it what it is:
+
+\begin{theorem}
+Let $n$ be an even integer. Then $n^2$ is even.
+\end{theorem}
+\begin{proof}
+Write $n=2k$, where $k$ is an integer. Then $n^2\ge0$. Hence $n^2$ is even.
+\end{proof}
+
+A definition that is refused is named:
+
+\begin{theorem}
+Let $y=5$. Then $y>4$. Let $y=6$. Then $y>4$.
+\end{theorem}
 
 \section{The items of a list}
 
@@ -310,6 +395,20 @@ Let $(a_n)$ be a sequence of real numbers. Then $2a\le1$.
 Let $c>0$. Let $x_1,\ldots,x_n$ be real numbers with $x_i\le c$ for all $i$. Then $\sum_{i=1}^nx_i\le nc$.
 \end{theorem}
 
+\section{An assumption by its name}
+
+\begin{assumption}\label{a:one}
+Let $x$ be a real number. Suppose that $x>1$.
+\end{assumption}
+
+\begin{theorem}
+Let $x<2$ be a real number. Under Assumption~\ref{a:one}, $x^2<4$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be an integer. Under Assumption~\ref{a:one}, $x\ge2$.
+\end{theorem}
+
 \section{An assumption of the running text}
 
 Let $n$ be an integer. Suppose that $n\ge3$.
@@ -438,6 +537,54 @@ Then $H$ is finite.
 
 \begin{theorem}
 Let $G$ be a group. Then $H$ is finite.
+\end{theorem}
+
+\section{A phrase about a letter of the text}
+
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+
+\begin{theorem}
+For $a>1$ we have $b>1$.
+\end{theorem}
+
+\begin{theorem}
+For every $a>1$ we have $b>1$.
+\end{theorem}
+
+\begin{theorem}
+For every $a>1$ we have $a^2>1$.
+\end{theorem}
+
+The letters of the text keep their conditions in a result that introduces others:
+
+\begin{theorem}
+For every $c>b$ we have $c>0$.
+\end{theorem}
+
+\begin{theorem}
+Consider a real number $c>b$. Then $c>0$.
+\end{theorem}
+
+\begin{theorem}
+For every $b>2a$ we have $b>0$.
+\end{theorem}
+
+\section{A result with a letter of its own, and an assumption behind it}
+
+Let $n$ be a positive integer.
+
+\begin{theorem}
+Consider a positive integer $n$. Then $n^2\ge n$.
+\end{theorem}
+
+\begin{theorem}
+If a real number $n$ is positive, then $n^2>0$.
+\end{theorem}
+
+Assume that $n$ is even.
+
+\begin{theorem}
+Then $n\ge2$.
 \end{theorem}
 
 \section{Assumptions that the words do not settle}

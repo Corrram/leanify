@@ -20,4 +20,4 @@ set_option maxHeartbeats 0
 def NaturalProofs.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "series", "realsets", "realfunctions", "structures"]
 
-#leanify_article NaturalProofs "article.tex" "fnv1a64:0ffa0c27fc03dd86" with NaturalProofs.vocabulary
+#leanify_article NaturalProofs "article.tex" "fnv1a64:035232b7d05af55f" with NaturalProofs.vocabulary

@@ -688,6 +688,17 @@ def tellings (ts : List PTok) : List Telling :=
         !np.head?.any (·.isIn [w!"its", w!"the", w!"their", w!"his", w!"this"]) then none else some (.told, false, np, false)
     else
     -- `Fix a wibble $q$.`, `there is an element $e$ with …`, `for every prime $p$`
+    -- (`write $q$ for $\pi$`, `$q$ stands for $\pi$`: what `$q$` means, and nothing about `$\pi$`)
+    let rec valued : Nat → Items → Bool
+      | 0, _ => false
+      | f + 1, lead =>
+        let words := lead.takeWhile (!·.isM)
+        let r := lead.drop words.length
+        let l := ((leadOf 8 0 (r.drop 1)).2).dropWhile (·.isIn [w!"the", w!"letter", w!"letters", w!"symbol", w!"symbols", w!"notation"])
+        words.head?.any (·.isIn [w!"for"]) &&
+          ((words.drop 1).head?.any (·.isIn [w!"stand", w!"stands", w!"short", w!"shorthand", w!"abbreviation", w!"notation", w!"symbol"]) ||
+            (words.length == 1 && (l.head?.any (·.isIn [w!"write", w!"writes", w!"writing", w!"use", w!"using", w!"reserve", w!"employ", w!"adopt"]) || valued f l)))
+    if valued 8 lead then none else
     -- (`a subgroup of $\Gamma$`: a use)
     if lead.head?.any (·.isIn mentions) then none else
     let rec nounWords : Items → Items
@@ -778,7 +789,10 @@ def Telling.names (t : Telling) : List (Codes × Option Codes × Bool) :=
   let isOrder (e : PTok) : Bool := isBound e.tok
   match splitTop saysOf t.formula with
   -- (`We write $(x,y)$ for the inner product of $x$ and $y$.`)
-  | none => namesOfList (if t.lasting then t.formula else strip t.formula)
+  -- (but `Define $(a_n)$ by …`: a sequence)
+  | none =>
+    let inner := namesOfList (strip t.formula)
+    if t.lasting && !(inner.length == 1 && inner.all fun x => x.2.1.isSome) then namesOfList t.formula else inner
   | some (l, e, r) =>
     let own := namesOfList (strip l)
     if own.isEmpty && isOrder e then namesOfList (match splitTop saysOf r with | some (m, _, _) => strip m | none => strip r) else

@@ -26,6 +26,8 @@ SAY = [
     "Suppose that there is {o} {a} such that {P}. Then $2<3$.",
     "Suppose that {P}, where {a} is {o}. Then $2<3$.",
 ]
+# the same place in the plain form, where it is another one
+PLACE = {SAY[-1]: "Let {a} be {o}. Suppose that {P}. Then $2<3$."}
 # (the outer letter's kind, singular, plural, the inner letter, its relation to the outer letter, the statement about both)
 INNER = [
     ("integer", "integer", "integers", "$n$", "$n>N$", "$n^2\\ne N+7$"),
@@ -128,7 +130,7 @@ def sentences():
             for form in forms:
                 text = fill(form, inner)
                 if text != plain and not (text.startswith("$") and "{Q}" in say):
-                    yield tuple(fill(say, {"a": a, "o": an_o, "n": o, "P": t, "Q": cap(t)}) for t in (text, plain))
+                    yield tuple(fill(place, {"a": a, "o": an_o, "n": o, "P": t, "Q": cap(t)}) for place, t in ((say, text), (PLACE.get(say, say), plain)))
 
 
 def objects():

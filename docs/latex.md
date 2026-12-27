@@ -33,6 +33,10 @@ to prove):
 * a function on the whole of its type is written without the type, and one of
   several variables at once: `(z,s)\mapsto z\,s`. The arguments of a definition keep
   their types;
+* a derivative is written with its point, `\tfrac{\mathrm{d}}{\mathrm{d}t}f(t)\big|_{t=x}`. One that is taken within a set
+  has the condition of the set above the bar: `f'(0)` of a function on `[0,1]`, the derivative from the right, is
+  `\tfrac{\mathrm{d}}{\mathrm{d}t}f(t)\big|_{t=0}^{0\le t\land t\le 1}`;
+* `\iota x\in \mathbb{R}.\ P(x)` is the number `x` with `P(x)`, for a value that has no notation of its own;
 * a conclusion that is a long conjunction of equations has one equation to a line,
   after the binders and hypotheses (`\begin{array}{l}`);
 * `A\Rightarrow (B\Rightarrow C)` is written `A\land B\Rightarrow C`, since a row of arrows
@@ -42,11 +46,17 @@ to prove):
   `\dim_{K}(V)`, the dimension over the field `K`. A definition says after its value which
   structures it asks of its types: `(x\in G\mapsto …)\text{ with }\operatorname{Group}(G)`;
 * one symbol stands for one thing: a notion of the vocabulary whose name is a symbol of
-  the article has its Lean name, `\operatorname{Real.exp}`, and a bound variable has a letter
-  that stands in no name of the statement and makes no other name of the article: where the
-  article defines `x^*` and `s^2`, the conjugate `f^*` of a function is not printed with the
-  letter `x`, nor a square with `s`. Where it defines `q` and `q^*` and later writes `f^*` for
-  the conjugate of `f`, the conjugate of `q` is printed with the Lean name of this notation.
+  the article has its Lean name, `\operatorname{Real.exp}`. Where the article defines
+  `\mathbb{N}` itself, as the positive integers, the natural numbers with `0` are printed
+  `\{0,1,2,\dots\}`; where it gives a word a meaning of its own, the usual notion is printed
+  `\operatorname{core.continuous}`. Where two results define their own `m`, the first is
+  printed `m` and the second `\operatorname{m1}`, the name of its Lean definition: the claims
+  `0<m(x,y)` and `0<\operatorname{m1}(x,y)` are about different numbers. A bound variable has a
+  letter that stands in no name of the statement and makes no other name of the article: where
+  the article defines `x^*` and `s^2`, the conjugate `f^*` of a function is not printed with
+  the letter `x`, nor a square with `s`. Where it defines `q` and `q^*` and later writes `f^*`
+  for the conjugate of `f`, the conjugate of `q` is printed with the Lean name of this
+  notation.
 
 | Option | Effect |
 | --- | --- |
