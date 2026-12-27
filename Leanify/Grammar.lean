@@ -6032,16 +6032,18 @@ def suchThatPart (sub : List Chunk → Option (Clause × List Chunk)) (cs : List
         some (.both (wrapped ++ (all.drop before.length).map (·.1)), r')
     | _ => some (if rest.isEmpty then c else .both (c :: rest.map (·.1)), r')
 
+/-- What follows a repeated `such that`, `[,] and [also] such that`. -/
+def suchThatAgain (r : List Chunk) : Option (List Chunk) :=
+  ((kw [w!"and"] r) <|> (punct 44 r >>= kw [w!"and"])).bind fun r => kw [w!"such", w!"that"] ((kw [w!"also"] r).getD r)
+
 /-- The clauses after `such that`, also after a repeated one: in `there is a real number $s$ such that $s>1$ and such that $t^2>4$ for every $t>s$`, both conditions
 are said of `$s$`, and the letters of one condition are none of the other (`namesForeign`). -/
 def suchThatClauses (sub : List Chunk → Option (Clause × List Chunk)) (cs : List Chunk) :
     Option (Clause × List Chunk) := do
   let (c, r) ← suchThatPart sub cs
-  let again (r : List Chunk) : Option (List Chunk) :=
-    ((kw [w!"and"] r) <|> (punct 44 r >>= kw [w!"and"])).bind fun r => kw [w!"such", w!"that"] ((kw [w!"also"] r).getD r)
   let rec parts : Nat → List Chunk → List (Clause × List Chunk) → Option (List (Clause × List Chunk) × List Chunk)
     | 0, _, _ => none
-    | f + 1, r, acc => match again r with
+    | f + 1, r, acc => match suchThatAgain r with
       | none => some (acc.reverse, r)
       | some r1 => do
         let (c, r2) ← suchThatPart sub r1
@@ -6249,7 +6251,11 @@ def existenceWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : Lis
         | some r3 => do
           let (c, r4) ← (display r3).map (fun (m, _, r') => (Clause.fact m, r')) <|> underBinder sub r3 <|> sub r3
           let (c, r4) := everyNPAfter c r4
-          more 6 r4 [c]
+          let (cs, r5) ← more 6 r4 [c]
+          -- (`such that $A$ and such that $B$`)
+          if (suchThatAgain r5).isNone then some (cs, r5) else
+          let (c, r5) ← suchThatClauses sub r3
+          some ([c], r5)
         | none => some ([], r2)
       -- (one object with at most one condition is `there is a NP such that …` below)
       if list.length < 2 && !hasSat && !none_ && conds.isEmpty then none else
@@ -10105,9 +10111,29 @@ def joinList (cs : List Chunk) : Option (List Chunk) :=
 def Clause.fronts : Nat → Clause → Nat
   | 0, _ => 0
   | f + 1, c => match c with
-    | .under _ c | .ifThen _ c | .forEveryNP c _ => Clause.fronts f c + 1
+    | .under _ c | .ifThen _ c | .ifClause _ c | .forEveryNP c _ => Clause.fronts f c + 1
     | .thereIs _ c | .aliased _ c => Clause.fronts f c
     | _ => 0
+
+/-- Whether a statement behind others has a condition of its own (`Compile.laterIfC`). -/
+def Clause.conditional : Clause → Bool
+  | .ifThen _ (.scoped (.chain _ [(.eq, _)]) [] none none) => false
+  | .ifThen .. | .ifClause .. => true
+  | _ => false
+
+/-- `If $n$ is even, then $n\ne1$, and $n\ne3$.`: a condition in front of the first statement of a sentence is one of each, unless a later one has
+its own. -/
+def handsOn (cls : List CClause) : Bool := match cls with
+  | c :: rest => (c.clause matches .ifThen .. | .ifClause ..) && !rest.isEmpty && !rest.any (·.clause.conditional)
+  | [] => false
+
+/-- The statements of a sentence, each with the condition that the first one hands on. -/
+def eachUnderFirst (cls : List CClause) : List CClause := if !handsOn cls then cls else match cls with
+  | c :: rest => c :: rest.map fun k => { k with clause := match c.clause with
+      | .ifClause h _ => .ifClause h k.clause
+      | .ifThen φ _ => .ifThen φ k.clause
+      | _ => k.clause }
+  | [] => []
 
 /-- `Then the following hold: \item For every $x>1$ we have $x^2>1$. \item If $x<5$, then
 $x>0$.`: an item is a sentence of its own, and its range or its condition does not hold in the
@@ -10124,19 +10150,46 @@ def itemsApart (one : List Chunk → Option Sent) (cs : List Chunk) (s : Sent) :
         [w!"for", w!"every", w!"each", w!"all", w!"any", w!"no", w!"some", w!"if", w!"whenever", w!"when", w!"given",
           w!"unless", w!"provided", w!"under", w!"with"].contains (word c)
     -- (`the following are equivalent`, `exactly one of the following two assertions holds`: the items are parts of one statement)
+    let conditioned : Bool := cls.any (·.clause.fronts 8 != 0)
     if items.length < 2 || countsItems pre || pre.any (fun c => word c == w!"following") || !ranged.any id ||
-      (bs.isEmpty && cls.length ≥ items.length) then some s else
-    let own (it : List Chunk) : Option (List CClause) := match one (pre ++ it ++ [.p 46]) with
-      | some (.claims t' bs' cls') => if t' == t then some (cls'.map fun c => { c with binds := bs' ++ c.binds }) else none
+      (bs.isEmpty && cls.length ≥ items.length && !conditioned) then some s else
+    -- (a condition in front of the statement of an item stands in that statement, as it does where the item is a later one)
+    let under (b : Bind) (c : CClause) : CClause := match b with
+      | .ifCond φ | .hyp (.ifCond φ) =>
+        { c with binds := [], clause := .ifThen φ (c.binds.foldr (fun (b : Bind) (k : Clause) => .under b k) c.clause) }
+      | b => { c with binds := b :: c.binds }
+    let read (cs : List Chunk) (skip : Nat) : Option (List CClause) := match one cs with
+      | some (.claims t' bs' cls') =>
+        -- (`If $n$ is an even integer, …` in front of a sentence: a condition on `n`, or a new `n`)
+        if t' != t || bs'.any (fun (b : Bind) => match b with | .hyp (.ifCond _) => false | .hyp _ => true | _ => false) ||
+          (cls'.take skip).any (·.clause.fronts 8 != 0) then none else
+        some ((eachUnderFirst (cls'.drop skip)).map fun c => bs'.foldr under c)
       | _ => none
+    -- (behind another statement such a condition is one of its own statement)
+    let own (it : List Chunk) : Option (List CClause) := (read (pre ++ it ++ [.p 46]) 0).or
+      (read (pre ++ [.m [.digit 0, .sym 61, .digit 0], .p 44, .w w!"and"] ++ it ++ [.p 46]) 1)
     let sents := items.map own
     let all := sents.flatMap (·.getD [])
+    -- (`If $x>1$, then the following hold: \item $x^2>1$. \item If $x<5$, then $x>0$.`: the condition in front of the list is one of each item. In the
+    -- sentence with the items one after the other, it is none of a statement with a condition of its own.)
+    let under? : Bool := pre.any fun c => [w!"if", w!"whenever", w!"when", w!"unless", w!"provided", w!"given", w!"suppose", w!"assume",
+      w!"assuming"].contains (word c)
+    let later : Bool := (cls.drop 1).any (·.clause.conditional)
     -- (`Every real number $x$ satisfies \item $x^2\ge0$; \item …`, `There is a real number $c$ such that \item …`: the items share an object. The
     -- range of one of them would hold in the next one: only the last one may have a range.)
-    if sents.any (·.isNone) || all.length != cls.length then (if ranged.dropLast.any id then none else some s) else
-    if (all.zip cls).all fun (a, c) => a.binds.length + a.clause.fronts 8 == bs.length + c.binds.length + c.clause.fronts 8 &&
-        c.clause.fronts 8 ≤ a.clause.fronts 8 then some s
-    else some (.claims t [] all)
+    if sents.any (·.isNone) || all.length != cls.length then
+      (if !under? && ((bs.isEmpty && cls.length == items.length && !handsOn cls) ||
+        !(ranged.dropLast.any id || (cls.length != items.length && conditioned) || (later && !bs.all fun (b : Bind) => b matches .noun _))) then some s
+        else none) else
+    let led (cls : List CClause) : Bool := cls.length ≥ 2 && cls.head?.any fun c => c.clause matches .ifThen .. | .ifClause ..
+    -- (behind a first item with a range, the binders of the sentence are those of this item)
+    if !under? && !led cls && (bs.isEmpty || (ranged.head? != some true && !later)) && (all.zip cls).all fun (a, c) =>
+        a.binds.length + a.clause.fronts 8 == bs.length + c.binds.length + c.clause.fronts 8 && c.clause.fronts 8 ≤ a.clause.fronts 8 then some s
+    -- (`Compile` takes a condition in front of the first statement for one of the sentence, whose letters are those of the later statements: that of an
+    -- item stays inside its statement)
+    else some (.claims t [] (if !led all then all else match all with
+      | c :: rest => { c with clause := .both [c.clause] } :: rest
+      | [] => []))
   | _, _ => some s
 
 /-- `Every NP satisfies CLAUSES` as `For every NP, CLAUSES` (several statements about each
