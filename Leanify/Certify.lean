@@ -15,8 +15,8 @@ namespace `J`: `J.definedI : Foo.wellDefinedI` for every definition,
   closed by a compiled proof): its justification may use only Lean's and
   Mathlib's libraries, Leanify, the compiled article and helpers that are
   themselves audited, and never the justification of a claim that is not among
-  its premises, so a proof sentence cannot be justified by a result the sentence
-  does not cite;
+  its premises, so a proof sentence cannot be justified by a result that neither it
+  nor an earlier sentence of its proof cites;
 * takes `J.companionK : Foo.obligationK` instead of `J.proofK` as the justification of a
   claim that the text derives when the derivation is not the one of the text (a step that
   rests on sentences which are not read, proved from a formalization of the result): the
@@ -249,7 +249,7 @@ syntax (name := leanifyCertify) "#leanify_certify " ident str " using " ident : 
       unless uncited.isEmpty do
         let shown := String.intercalate ", " (uncited.take 5 |>.map fun j => s!"claim {j}")
         throwError "claim {k} is derived in the text from its citations, but its justification {n} uses \
-          the justification of {shown}, which its sentence does not cite: cite it in the text"
+          the justification of {shown}, which neither its sentence nor an earlier one of its proof cites: cite it in the text"
       unless bad.isEmpty do
         let shown := bad.toList.take 5 |>.map fun (c, m) => s!"{c} (from {m})"
         throwError "claim {k} is derived in the text from its citations, but its justification {n} uses {shown}"
