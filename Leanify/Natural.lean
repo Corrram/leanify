@@ -2740,7 +2740,7 @@ def standsFree (v : Codes) : Nat → MT → Bool
     | .quant _ vs d b => !vs.contains v && (go d || go b)
     | m => m.children.any go
 
-/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`, `\int_0^1f(t)\,dt`, `t\mapsto f(t)`: such a letter is none of the text. -/
+/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`, `\int_0^1f(t)\,dt`, `t\mapsto f(t)`, `\{t\in A:f(t)>0\}`: such a letter is none of the text. -/
 def boundUnder (v : Codes) (ts : List PTok) : Bool :=
   let ops : List Codes := [w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap"]
   let rec go : List PTok → Bool
@@ -2749,7 +2749,7 @@ def boundUnder (v : Codes) (ts : List PTok) : Bool :=
         (match takeGroup r with | some (g, _) => (lettersGo (g.length + 1) g).contains v | none => false) || go (q :: r)
     | _ => false
   let b := bodyOf ts
-  go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"mapsto") &&
+  go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"mapsto" || t.tok == .csym 123) &&
     ((Math.simplify (b.length + 1) b).bind Math.parseFormula).any fun m => !standsFree v 64 m)
 
 /-- The letter that only a range behind a statement introduces (`own`) and that a formula `φ` behind it takes up, `x` of `for $x>0$ and $x^2<1$`. It has the same name in both:

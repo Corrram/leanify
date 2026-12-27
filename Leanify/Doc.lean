@@ -16013,9 +16013,10 @@ def usedTwice (sc : Scope) (toks : List PTok) : M (Option Codes × List Codes) :
                 if st.loose.contains v && !own.contains v && !bound.contains v && !(every && (← number v)) then return (some (takenUp every v), late)
             let here ← used ts
             let early := if own.isEmpty then early ++ here.filter (!bound.contains ·) else early
-            let late := if front || w != w!"for" then late else
-              late ++ (if r.head?.any (·.isIn [w!"all"]) then ls else own).filter fun v => seen.contains v || early.contains v
-            go f r' [0] seen (bound ++ ls) early late
+            let behind : List Codes := if front || w != w!"for" then [] else if r.head?.any (·.isIn [w!"all"]) then ls else own
+            let late := late ++ behind.filter fun v => seen.contains v || early.contains v
+            -- (`$n^2\ge0$ for every integer $n\ge1$, and there is an integer $n$ with $n^2=4$`: the range has closed the first `n`)
+            go f r' [0] (seen.filter (!behind.contains ·)) (bound ++ ls) early late
       if w == w!"for" then binds (links.contains prev && prev != [44] && ((phrase r).any fun (_, _, _, r') => statement r'))
       else if [w!"every", w!"each", w!"all", w!"any", w!"no", w!"some"].contains w then
         binds (!(prepositions.contains prev) && (phrase r).any fun (_, _, _, r') => verb 12 r')
