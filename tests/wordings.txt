@@ -1060,7 +1060,7 @@ Let $x>0$. Then $x^3>0$. If $x<0$, then $x^3<0$.
 ! the conditions on $x$ exclude each other
 
 Suppose that $x>0$. Then $x^3>0$. Suppose that $x<0$. Then $x^3<0$.
-! the conditions on $x$ exclude each other
+= Suppose that $x>0$. Then $x^3>0$. Suppose now that $x<0$. Then $x^3<0$.
 
 # Phrases in the plural
 
@@ -2704,6 +2704,12 @@ Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. The
 = \begin{theorem} Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. \end{theorem}
 \begin{theorem} Let $(x_n)$ be a sequence of real numbers. Then $x_0^2\ge0$. \end{theorem}
 
+Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. We have $x_1^2\ge0$ for all real numbers $x_1,\ldots,x_n$.
+= Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. For all real numbers $y_1,\ldots,y_n$ we have $y_1^2\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to a$. Then $a_n^2\to a^2$. Let $a$ be a real number. Then $a_0+a=a+a_0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to b$. Then $a_n^2\to b^2$. Let $c$ be a real number. Then $a_0+c=c+a_0$.
+
 Let $x$ be a positive real number. Let $x_1,\ldots,x_n$ be real numbers with $x_i\le x$ for all $i$. Then $x_1\le x$.
 ! alone is no number here
 
@@ -2747,6 +2753,21 @@ Let $a$ be a positive real number.
 \begin{proof} Let $x\ge0$. Then $x^2\ge0$. Let $x<0$. Then $-x>0$. \end{proof}
 = \begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
 \begin{proof} Suppose that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $-x>0$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} Let $n=1$. Then $2^n=2$. Suppose now that $n>1$. Then $2^n\ge4$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} Suppose that $n=1$. Then $2^n=2$. Suppose now that $n>1$. Then $2^n\ge4$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Let $n=1$. Then $2^n>n$. Suppose now that $2^n>n$. Then $2^{n+1}>n+1$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Suppose that $n=1$. Then $2^n>n$. Suppose now that $2^n>n$. Then $2^{n+1}>n+1$. \end{proof}
+
+\begin{theorem} Let $a$ and $b$ be real numbers. Then $(a-b)^2\ge0$. \end{theorem}
+\begin{proof} Let $a=b$. Then $(a-b)^2=0$. Let $a\ne b$. Then $(a-b)^2>0$. \end{proof}
+= \begin{theorem} Let $a$ and $b$ be real numbers. Then $(a-b)^2\ge0$. \end{theorem}
+\begin{proof} Suppose that $a=b$. Then $(a-b)^2=0$. Suppose now that $a\ne b$. Then $(a-b)^2>0$. \end{proof}
 
 # A statement after the statement of a phrase, with another verb
 

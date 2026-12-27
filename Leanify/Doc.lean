@@ -3762,16 +3762,24 @@ def withoutSizes : List Chunk → List Chunk
   | c :: r => c :: withoutSizes r
   | [] => []
 
-/-- The letters of which a noun phrase says what they are: `$d$` of `divisor $d$ of $n$`, and only `$B$` of `@the image of $A$ under $f$ $B$`, where
-`npOwn` has the three letters. The size of an object (`$d$-regular graph $G$`) is none of them. -/
-def npNew (np : List Chunk) : List Codes :=
+/-- The part of a noun phrase that names its object: `divisor $d$` of `divisor $d$ of $n$`, and only `$B$` of `@the image of $A$ under $f$ $B$`. The size of
+an object (`$d$-regular graph $G$`) is no part of it. -/
+def npNaming (np : List Chunk) : List Chunk :=
   let np := withoutSizes np
-  let own : List Chunk :=
-    if (match np.head? with | some (.w w) => w == w!"@the" | _ => false) then ((mathsOf np).getLast?.map Chunk.m).toList else
-    let (_, np) := (variableLast np).getD ([], np)
-    let r := (np.dropWhile fun c => match c with | .m _ => false | _ => true).drop 1
-    np.take (np.length - (complementVars.afterOwn r.length r).length)
-  npOwn own
+  if (match np.head? with | some (.w w) => w == w!"@the" | _ => false) then ((mathsOf np).getLast?.map Chunk.m).toList else
+  let (_, np) := (variableLast np).getD ([], np)
+  let r := (np.dropWhile fun c => match c with | .m _ => false | _ => true).drop 1
+  np.take (np.length - (complementVars.afterOwn r.length r).length)
+
+/-- The letters of which a noun phrase says what they are, those of `npNaming`. -/
+def npNew (np : List Chunk) : List Codes := npOwn (npNaming np)
+
+/-- The letters of the lists that a binder introduces: `$x$` of `real numbers $x_1,\ldots,x_n$`. -/
+def listsOfBind : Bind → List Codes
+  | .noun np =>
+    let own := npNaming np
+    if npNameless own then [] else (mathsOf own).filterMap fun ts => ((Grammar.seqBound ts).bind fun (l, _) => Grammar.seqVars l).map (·.1)
+  | _ => []
 
 /-- `matchPhrase`, whatever the phrase and the chunks begin with. -/
 def matchPhraseGo : Phrase → List Chunk → Option (Option (List MTok) × List Chunk)
@@ -21088,8 +21096,8 @@ def forgetOlder (c : SentCtx) (hidden : BindInfo → Bool) (named : List Codes :
       | none => pure ()
   let loose := st.openBinders.map (·.name)
   let asWritten (b : BindInfo) : BindInfo := { b with name := plain b.name }
-  -- (an environment that says nothing, `St.sayAlso`)
-  let st1 := st.sayAlso Elab.noEnv st.curEnv (gone.map plain).eraseDups
+  -- (an environment that says nothing, `St.sayAlso`; what is said of the sequence `(x_n)` stays where the number `x` goes alone)
+  let st1 := st.sayAlso Elab.noEnv st.curEnv ((gone.filter fun (v : Codes) => !double v || gone.contains (v ++ [95])).map plain).eraseDups
   let ended : List (Nat × Codes × Option BindInfo) := (env.filter hidden).map fun (b : BindInfo) => (st.curEnv, plain b.name, plainNumber b)
   let still : List BindInfo := env'.filter fun (b : BindInfo) => loose.contains (plain b.name) && (left.contains b.name || stay.contains b.name)
   let again : Codes := plain (anew.headD [])
@@ -21311,10 +21319,11 @@ def _root_.Leanify.Opened.bare (o : Opened) : Bool := match o.bind with
   | .ifCond _ => true
   | _ => false
 
-/-- The letters of which a phrase in front of a statement, or a range behind it, says anew what they are (`For every real number $x$ we have …`). Not those with
-a bound alone (`for all $n\ge1$`), and not one without any words that is no number (`For all $x$ and $f$ …` does not say what `f` is). -/
+/-- The letters of which a phrase in front of a statement, or a range behind it, says anew what they are (`For every real number $x$ we have …`), and the
+letter of a list or a sequence in force (`For all real numbers $x_1,\ldots,x_n$ …`). Not those with a bound alone (`for all $n\ge1$`), and not one without any
+words that is no number (`For all $x$ and $f$ …` does not say what `f` is). -/
 def saysAnew (st : St) : Bind → List Codes
-  | .noun np => npNew np
+  | .noun np => npNew np ++ (listsOfBind (.noun np)).filter fun v => st.envBinders.any fun (b : BindInfo) => b.name == v && b.ty != .real
   | .every vs d => if Math.boundAlone d || fewValues d then [] else
       if (Math.aloneOf d).2 then vs.filter fun v => st.envBinders.any fun (b : BindInfo) => b.name == v && b.ty == .real else vs
   | _ => []
@@ -21346,10 +21355,11 @@ def conditionsBefore : Nat → Clause → List MT
 /-- The letters that a sentence with the phrases `binds` in front of all of its claims names outside of the phrases that introduce them: `$x$` of `Then
 $f(x)>0$, and $x^2\ge0$ for every real number $x$.` -/
 def outsidePhrases (st : St) (binds : List Bind) (cls : List CClause) : List Codes :=
-  let all := binds.flatMap lettersOfBind
+  let letters (b : Bind) : List Codes := lettersOfBind b ++ listsOfBind b
+  let all := binds.flatMap letters
   ((cls.flatMap fun (cl : CClause) =>
-    let mine := all ++ cl.binds.flatMap lettersOfBind
-    let inner := (bindersAround 8 cl.clause ++ rangesBehind 8 cl.clause).flatMap lettersOfBind
+    let mine := all ++ cl.binds.flatMap letters
+    let inner := (bindersAround 8 cl.clause ++ rangesBehind 8 cl.clause).flatMap letters
     ((clauseFree st [] { cl with binds := [] }).filter (!inner.contains ·) ++ (conditionsBefore 8 cl.clause).flatMap (freeIds 64 [])).filter (!mine.contains ·))).eraseDups
 
 /-- The finding for a letter `v` that such a sentence uses for two objects, where an earlier sentence assumes something of the older one. -/
@@ -22495,7 +22505,9 @@ def rangesAnew (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (Optio
     pure (v, hs)
   let assumed (v : Codes) : List Hyp := (about.lookup v).getD []
   -- the letters that the sentence names outside of the ranges about them
-  let free := (cls.flatMap (clauseFree st [])).eraseDups
+  let free := (cls.flatMap fun (cl : CClause) =>
+    let lists := (bindersAround 8 cl.clause ++ rangesBehind 8 cl.clause).flatMap listsOfBind
+    (clauseFree st [] cl).filter (!lists.contains ·)).eraseDups
   let new := if isProof then (whole front).eraseDups.filter fun v => known v && !(assumed v).isEmpty else []
   if let some v := new.find? (outsidePhrases st binds cls).contains then fail E.stop (twoMeanings v)
   let last := if isProof then (whole behind).eraseDups.filter fun v => known v && !new.contains v && !free.contains v && !(assumed v).isEmpty else []
@@ -27184,10 +27196,15 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         | some (.conj xs) | some (.tuple xs) => xs.filterMap fun (x : MT) => match x with | .id n => some n | _ => none
         | _ => []
     -- (and the maps of a signature, `every function $f\colon\mathbb{R}\to\mathbb{R}$`)
+    -- (and the letter of a sequence or a list, `every sequence $(x_n)$ of real numbers`, where the text has introduced such an object with it, and no number)
+    let many (ts : List MTok) : Option Codes := ((seqVarName ts).orElse fun _ => ((Grammar.seqBound ts).bind fun (l, _) => Grammar.seqVars l).map (·.1)).filter fun a =>
+      (inForce.any (·.name == a)) && inForce.all fun b => b.name != a || b.ty != .real
     let varsOf (ts : List MTok) : List Codes := match Math.parseSig ts with
       | some (.sig (.tuple xs) _ _) | some (.sig (.conj xs) _ _) => xs.filterMap Elab.symKey
       | some (.sig x _ _) => (Elab.symKey x).toList
-      | _ => varsOf ts
+      | _ => match many ts with
+        | some a => [a]
+        | none => varsOf ts
     -- (`Let $a<b$.` about two letters of the text, and the text says more of `a` than that it is a number: a condition on both, and no new `a`. Not where
     -- the text has introduced `a` with a condition about another letter)
     let known (n : Codes) : Bool := inForce.any (·.name == n)
@@ -27456,6 +27473,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match ((Compile.conditionsBehindRange (defining || s.ctx.kind == .text) scText fresh written asWritten).run.run st0).1 with
     | .ok ts => ts
     | .error _ => asWritten
+  -- (`Let $n=1$.` about a number in force, `Let $a_0\le1$.` about a term: an assumption, as after `Suppose that`)
+  let st0 := if made || st0.turn.assumes || !Natural.has [w!"suppose"] ((Natural.items asWritten).take 4) then st0 else
+    { st0 with turn := { st0.turn with assumes := true } }
   -- (`$\{x\in\mathbb{R} : x<y\}$` after `Let $x$ be a real number and let $y=x+1$.`)
   let st0 := if st0.pendingFinding.isSome then st0 else
     let held : List Codes := st0.textLetters ++ if s.ctx.kind == .text then [] else st0.envBinders.map fun (b : BindInfo) => b.name
@@ -29850,7 +29870,14 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   -- (`Assume $x<5$.` about a letter that the running text has introduced)
   let r := match r.outcomesRev with
     | .prose :: _ => match (if s.ctx.kind == .text then assumedLetter is ((c.st.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name) else none) with
-      | some v => { r with outcomesRev := .failed ⟨E.finding, w!"the text has introduced $" ++ v ++ w!"$ before, and this assumption about it is not read, so that the results after it are read without it: say it where the letter is introduced (as in `Let $x$ be a real number with $1<x<5$.`), or in each result (`Suppose that $x<5$.`)"⟩ :: r.outcomesRev.drop 1 }
+      | some v =>
+        -- (the results after it state it, `Standing.expand`)
+        let isRead : Bool := s.ctx.label.isEmpty && (Standing.assumption s.toks).any fun (x : Standing.Lead × List PTok) =>
+          match (compileOneScoped envs c { s with toks := x.2, ctx := { s.ctx with kind := .result w!"lemma", env := ownEnv + c.idx } }).outcomesRev.head? with
+          | some (.compiled _ _) => true
+          | _ => false
+        if isRead then r else
+        { r with outcomesRev := .failed ⟨E.finding, w!"the text has introduced $" ++ v ++ w!"$ before, and this assumption about it is not read: say it where the letter is introduced (as in `Let $x$ be a real number with $1<x<5$.`), or in each result (`Suppose that $x<5$.`)"⟩ :: r.outcomesRev.drop 1 }
       | none => r
     | _ => r
   -- (what a sentence that is not read says of its symbols)
