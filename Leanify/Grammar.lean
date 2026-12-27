@@ -5216,7 +5216,8 @@ def furtherVerbs : List Codes := [w!"is", w!"has", w!"contains", w!"divides", w!
   w!"satisfies", w!"equals", w!"does"]
 
 /-- `the integer $x$ is positive`: the words before a formula and its verb, the formula, and the clause from the formula on. The formula is a letter with its
-indices, or any value of an integer (`the integer $2k$ is even`) or of the operator that the words name (`the determinant $\det A$`). The names of operations and
+indices, for an integer also with a bound (`the integer $a>m$ is even`), or any value of an integer (`the integer $2k$ is even`) or of the operator that the words
+name (`the determinant $\det A$`). The names of operations and
 values (`the sum $a+b$`, `the length $x$`) are left to the other wordings of the sentence. -/
 def nounSubject (cs : List Chunk) : Option (List Chunk × MT × List Chunk) := do
   let stops := [w!"that", w!"which", w!"such", w!"whose", w!"than", w!"only", w!"same", w!"other", w!"following", w!"be", w!"has", w!"have", w!"contains",
@@ -5234,6 +5235,7 @@ def nounSubject (cs : List Chunk) : Option (List Chunk × MT × List Chunk) := d
   let integer : Bool := match ws with | [.w w] => w == w!"integer" | _ => false
   let fits : Bool := match m with
     | .id _ | .sub (.id _) _ | .sup (.id _) _ => true
+    | .chain (.id _) [_] | .chain (.sub (.id _) _) [_] => integer
     | .chain _ (_ :: _) | .conj _ => false
     | _ => integer || (nounClause ws m).isEmpty
   if !fits then none
