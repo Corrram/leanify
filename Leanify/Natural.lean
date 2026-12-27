@@ -560,7 +560,8 @@ def places : List (List Codes) := [ph!"similarly", ph!"likewise", ph!"analogousl
   ph!"in conclusion", ph!"to summarize", ph!"to sum up", ph!"altogether", ph!"overall", ph!"unfortunately", ph!"fortunately",
   ph!"interestingly", ph!"remarkably", ph!"surprisingly", ph!"importantly", ph!"notably", ph!"meanwhile", ph!"as before", ph!"as above",
   ph!"as we have seen", ph!"as we saw", ph!"as noted above", ph!"as mentioned above", ph!"as observed above", ph!"as shown above",
-  ph!"by definition", ph!"by assumption", ph!"by hypothesis", ph!"by construction"]
+  ph!"by definition", ph!"by assumption", ph!"by hypothesis", ph!"by construction", ph!"that is to say", ph!"put differently", ph!"put another way",
+  ph!"stated differently", ph!"stated otherwise", ph!"said differently", ph!"differently put"]
 
 /-- Whether a sentence of its own starts here: with a formula, or with a word that opens one. In `Precisely one element of $A$ is positive` and
 `First elements of $A$ are …`, the first word belongs to the words after it. -/
@@ -1596,7 +1597,7 @@ def unclearExplained : Codes :=
   w!"the words after two connected statements ($A$ if and only if $B$, $A$ implies $B$, $A$ if $B$) that say one of them again or say more (`which is equivalent to`, `that is`, `which means that`) may refer to the last one or to all that stands before them: write a sentence of its own that names what it refers to ($B$ if and only if $C$)"
 
 def unclearThatIs : Codes :=
-  w!"`that is` after a condition may restate the condition or the whole statement: repeat the word of the condition ($A$ if $B$, that is, if $C$), or give the restatement a sentence of its own ($A$ if $B$. That is, $C$)"
+  w!"`that is` after a condition may restate the condition or the whole statement: repeat the word of the condition ($A$ if $B$, that is, if $C$), or give the restatement a sentence of its own ($A$ if $B$. That is, if $B$, then $C$)"
 
 def unclearInserted : Codes :=
   w!"`or equivalently` stands inside a statement here, and the words do not say where that statement goes on: write two sentences ($A$ if and only if $C$. Moreover, $A$ if and only if $B$)"
@@ -2722,7 +2723,24 @@ def rangeWithConditions (known : List Codes) (lists : Bool) (is : Items) : Optio
     | φs => formulaOf p ((φs.map fun φ => [t (.msym 40)] ++ bodyOf φ ++ [t (.msym 41)]).intersperse [t (.cmd w!"land")]).flatten
   some (r.before.reverse ++ (if r.words.length == 1 then say p ph!"for all" else r.words) ++ .mt r.range :: say p ph!"with" ++ .mt cond :: r.rest)
 
-/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`: such a letter is none of the text. -/
+/-- Whether the letter `v` stands in a formula where none of its sums, integrals, limits, maps and sets binds it. -/
+def standsFree (v : Codes) : Nat → MT → Bool
+  | 0, _ => true
+  | f + 1, m =>
+    let go := standsFree v f
+    match m with
+    | .id w => w == v
+    | .sub b i => MT.isWithNumeral v b i || go b || go i
+    | .int lo hi b w | .bigop _ w lo hi b => go lo || go hi || (w != v && go b)
+    | .limit w t b => go t || (w != v && go b)
+    | .image b w d => go d || (w != v && go b)
+    | .mapsto p b => !MT.mentions v 32 p && go b
+    | .setOf p d cs => go d || (!MT.mentions v 32 p && cs.any go)
+    | .setCond p cs => !MT.mentions v 32 p && cs.any go
+    | .quant _ vs d b => !vs.contains v && (go d || go b)
+    | m => m.children.any go
+
+/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`, `\int_0^1f(t)\,dt`, `t\mapsto f(t)`: such a letter is none of the text. -/
 def boundUnder (v : Codes) (ts : List PTok) : Bool :=
   let ops : List Codes := [w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap"]
   let rec go : List PTok → Bool
@@ -2730,7 +2748,9 @@ def boundUnder (v : Codes) (ts : List PTok) : Bool :=
       (match p.tok with | .cmd n => ops.contains n | _ => false) && q.tok == .msym 95 &&
         (match takeGroup r with | some (g, _) => (lettersGo (g.length + 1) g).contains v | none => false) || go (q :: r)
     | _ => false
-  go ts
+  let b := bodyOf ts
+  go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"mapsto") &&
+    ((Math.simplify (b.length + 1) b).bind Math.parseFormula).any fun m => !standsFree v 64 m)
 
 /-- The letter that only a range behind a statement introduces (`own`) and that a formula `φ` behind it takes up, `x` of `for $x>0$ and $x^2<1$`. It has the same name in both:
 `$x_0>0$` and `$\tilde x>0$` are about other letters than `x`, and `$x_2>0$` about another one than `x_1`. -/
@@ -6646,6 +6666,78 @@ def announcesCases (is : Items) : Bool :=
     !has [w!"both", w!"either", w!"each", w!"every", w!"these", w!"those", w!"any", w!"other", w!"remaining"] is &&
     has [w!"distinguish", w!"consider", w!"are", w!"treat", w!"separate", w!"separately", w!"splits", w!"split", w!"discuss", w!"argue", w!"proceed", w!"distinction",
       w!"analysis", w!"following", w!"divide", w!"study"] is
+
+/-! ### Sentences in front of a list
+
+The items behind `We call $f$ tame if` say when `f` is tame, and those behind `Suppose that one of the following conditions is satisfied:` are conditions. The items behind `We
+have the following properties:` are statements. Where the sentence in front of a list is not read, only these are read. -/
+
+/-- The words of a sentence that only announces the statements behind it. -/
+def announcingWords : List Codes :=
+  ph!"we have has had now then the a an following follows below next here there it this that these those its our their" ++
+  ph!"properties property statements statement facts fact claims claim results result assertions assertion relations relation inequalities inequality identities identity equalities equality equations equation" ++
+  ph!"estimates estimate bounds bound formulas formula formulae observations observation remarks remark consequences consequence conclusions conclusion conditions condition implications implication" ++
+  ph!"theorems theorem lemmas lemma propositions proposition corollaries corollary definitions definition notation notations conventions convention terminology rules" ++
+  ph!"hold holds prove show establish verify check derive deduce obtain get conclude see find note notice observe recall record collect summarize summarise list state know use fix argue proceed proceeds" ++
+  ph!"consist consists divide divided split splits organize organized structured are is can will shall imply implies yield yields give gives mean means shows proves establishes true valid" ++
+  ph!"satisfied fulfilled met satisfies satisfy enjoys enjoy possesses possess fulfils fulfills fulfil fulfill obeys obey be been" ++
+  ph!"moreover furthermore in particular addition additionally hence thus therefore so consequently accordingly also finally first firstly second secondly further indeed similarly again altogether" ++
+  ph!"to by and of as from using via together both all each clearly obviously immediately easily directly order turn separately more precisely into for about on concerning throughout" ++
+  ph!"two three four five six seven eight nine ten several some many main basic elementary simple useful important well known standard additional other key central crucial fundamental general special" ++
+  ph!"proof proofs part parts step steps stage stages section sections paper article work text chapter appendix rest remainder present contribution contributions goal goals aim aims purpose outline plan"
+
+/-- Whether the words of a sentence only announce the statements of a list behind it: `We prove the following statements:`, `The function $f$ has the following properties:`, `The
+following holds for $f$:`. Not `For every $x\in A$ we have the following:`, whose range is one of the items too. -/
+def announcesStatements (is : Items) : Bool :=
+  let nouns : List Codes := ph!"properties property statements statement facts fact claims claim results result assertions assertion relations relation inequalities inequality identities identity estimates estimate bounds bound"
+  let other : List Codes := ph!"equivalent false wrong incorrect contradictory open possible impossible alternative hypothetical conjectural unproved contrary opposite"
+  -- (`before`: what stands before the place, the nearest first)
+  let rec go : Items → Items → Bool
+    | _, [] => true
+    | before, i :: rest =>
+      let object : Bool := match i with
+        | .mt ts => !isStatement ts && !isSignature ts && (match before with
+          | [] => true
+          | a :: r => a.isIn ([44] :: ph!"that for of about on concerning and then both hence thus so therefore") ||
+              (r.take 2).any fun b => b.key == w!"the")
+        | .ot p => (match p.tok with | .ref _ _ => true | .punct c => [44, 45, 46, 58].contains c | _ => false)
+        | .wd w _ => announcingWords.contains w ||
+          -- (`the tame function $f$`)
+          (match before, rest with
+            | a :: r, j :: rest' => (a.key == w!"the" && (j.isM || rest'.head?.any (·.isM))) || (r.head?.any (·.key == w!"the") && j.isM) ||
+              -- (`the following remarkable properties`)
+              (a.key == w!"following" && j.isIn nouns && !other.contains w)
+            | _, _ => false)
+      object && go (i :: before) rest
+  !is.isEmpty && go [] is &&
+    (!has ph!"condition conditions" is || has ph!"satisfied fulfilled met hold holds true valid satisfies satisfy enjoys fulfils fulfills fulfil fulfill obeys obey" is)
+
+/-- What a list behind a sentence is to it: the sentence is complete (`apart`), its words only announce the statements of the list or the cases in it, or the list may be a part of what
+it says, as also a display behind it may be (`shown`), where it ends with a full stop: `The following conditions are satisfied. \[ … \]`. -/
+inductive ListFront where
+  | apart | statements | cases
+  | part (shown : Bool)
+
+def listFront (toks : List PTok) : ListFront :=
+  let is := items toks
+  let last := toks.reverse.find? fun p => match p.tok with
+    | .ref .label _ | .rbrace | .finish _ | .mclose | .punct 41 => false
+    | _ => true
+  let closed : Bool := last.any fun p => [Tok.punct 46, .msym 46, .punct 33, .punct 63].contains p.tok
+  if closed && !has ph!"following follows below" is then .apart
+  else if announcesCases is then .cases
+  else if announcesStatements is then .statements
+  else .part closed
+
+/-- Whether a sentence begins with a display, or with a mark like that of an item, `(i)`, `(a)`. -/
+def beginsApart (toks : List PTok) : Bool := match toks with
+  | ⟨.begin e, _, _⟩ :: _ => Lex.wDisplayEnvs.contains e
+  | ⟨.punct 40, _, _⟩ :: ⟨.word w, _, _⟩ :: ⟨.punct 41, _, _⟩ :: _ => w.length ≤ 4
+  | _ => false
+
+/-- The finding for an item that states something behind such a sentence. -/
+def unreadFrontText : Codes :=
+  w!"the sentence in front of this list is not read, and its words do not say that the items are statements: they may be conditions, or a part of what it says. Change that sentence (The following hold:), or end it with a full stop where it says nothing of the list"
 
 /-- `in both cases`, `in each of the three cases` at the beginning: how many cases these are (`0`: the words do not say it), and what follows. -/
 def allCasesHere (is : Items) : Option (Nat × Items) := do

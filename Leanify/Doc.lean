@@ -29645,6 +29645,12 @@ structure CState where
   ownLog : Option (Nat × Codes × Codes) := none
   /-- The finding for the next sentence, whatever it says. -/
   forced : Option Codes := none
+  /-- The last sentence that says something itself, and not the one before it again (`That is, …`): its environment, the items that it is in, its tokens, and the
+  letters in force in front of it. -/
+  said : Option (Nat × List Nat × List PTok × List Codes) := none
+  /-- The last sentence that is not read, if a list behind it may be a part of what it says (`Natural.listFront`): its environment, the items that it is in, whether
+  it announces cases, and whether also a display or a mark right behind it may be such a part. -/
+  unreadFront : Option (Nat × List Nat × Bool × Bool) := none
   deriving Inhabited, Lean.ToExpr
 
 /-- The sentence with `, that is,` turned into `; that is,`: no longer read through its
@@ -35406,13 +35412,20 @@ def numbersAnew (c r : CState) : Option Codes :=
   let before := (names c.st).map (·.1)
   signs.find? fun k => !before.contains k && (names r.st).any fun x => x.1 == k && !x.2.any hasAll
 
+/-- The letters in force in front of the sentence `s`. -/
+def CState.inForce (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : List Codes :=
+  let own : List BindInfo := if c.st.proofEnv == s.ctx.env then c.st.envBinders else match s.ctx.kind with
+    | .proof => ((envs.lookup s.ctx.proves).bind fun e => c.st.resultBinders.lookup e).getD []
+    | _ => []
+  own.map (fun b => b.name) ++ (c.st.fixed.filter fun e => e.1 == s.ctx.sec || e.1 == Elab.everySection).map fun e => e.2.name
+
 /-- Whether a notation of the article has an index or an exponent in parentheses, `$p^{(k)}_{i,j}$`, or the sentence introduces one. -/
 def parenNotation (st : St) (s : Sentence) : Bool :=
   Notation.declares s.toks || st.templates.any fun t => (t.pat.zip ((t.pat.drop 1).zip (t.pat.drop 2))).any fun (a, b, c) =>
     (a == .fixed (.msym 95) || a == .fixed (.msym 94)) && b == .fixed .lbrace && c == .fixed (.msym 40)
 
 /-- `compileOneSaid`, of a sentence as its print shows it (`Notation.shownBraces`), in an article that gives words and signs of the core a meaning of its own. -/
-def compileOne (envs : List (Codes × Nat)) (c : CState) (s0 : Sentence) : CState :=
+def compileOneOwn (envs : List (Codes × Nat)) (c : CState) (s0 : Sentence) : CState :=
   let shown := Notation.shownBraces s0.toks
   let s : Sentence := match shown with | .ok toks => { s0 with toks } | .error _ => s0
   let unseen : Option Codes := match shown with
@@ -35433,6 +35446,38 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s0 : Sentence) : CStat
     st := if own.isEmpty || r.st.notions.length + r.st.nouns.length + r.st.objNouns.length + r.st.classes.length + r.st.named.length + r.st.ops.length + r.st.preds.length +
         r.st.prefixed.length ≤ c.st.notions.length + c.st.nouns.length + c.st.objNouns.length + c.st.classes.length + c.st.named.length + c.st.ops.length +
         c.st.preds.length + c.st.prefixed.length then r.st else withMarks (ownNames own) r.st }
+
+/-- `compileOneOwn`, with what the sentence before says of this one: a sentence that says it again has its condition (`Compose.saidAgain`), and the items of a list may be a part of a
+sentence that is not read (`Natural.listFront`). -/
+def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let states (r : CState) : Bool := r.wasRead && r.st.claims.length > c.st.claims.length
+  let again : Option (Codes × Option (List PTok)) := match c.said with
+    | some (e, items, before, known) => if e == s.ctx.env && items == s.ctx.items then Compose.saidAgain known before s.toks else none
+    | none => none
+  -- (the sentence as it is read, and the state after it)
+  let (s', r) : Sentence × CState := match again with
+    | none => (s, compileOneOwn envs c s)
+    | some (msg, under) =>
+      let withFront : Option (Sentence × CState) := under.bind fun ts =>
+        let s' : Sentence := { s with toks := ts }
+        let r := compileOneOwn envs c s'
+        if r.wasRead then some (s', r) else none
+      withFront.getD (let r := compileOneOwn envs c s; (s, if states r then { compileRefused envs c s msg with forced := none } else r))
+  -- (`We call $f$ tame if it wobbles and \begin{enumerate} \item $f(0)=0$. …`)
+  let inside : Option Bool := match c.unreadFront with
+    | some (e, around, cases, shown) =>
+      if e != s.ctx.env then none
+      else if around.length < s.ctx.items.length && around.isSuffixOf s.ctx.items then some cases
+      else if shown && s.ctx.items == around && Natural.beginsApart s.toks then some false else none
+    | none => none
+  let stated : Bool := Natural.has [w!"if", w!"whenever", w!"when", w!"for", w!"every", w!"each", w!"all", w!"any"] (Natural.items s.toks)
+  let r := if inside.any (fun cases => !(cases && stated)) && states r then { compileRefused envs c s Natural.unreadFrontText with forced := none } else r
+  { r with
+    said := if again.isSome && !r.wasRead then c.said else some (s.ctx.env, s.ctx.items, s'.toks, c.inForce envs s)
+    unreadFront := if inside.isSome then c.unreadFront else if r.wasRead then none else match Natural.listFront s.toks with
+      | .part shown => some (s.ctx.env, s.ctx.items, false, shown)
+      | .cases => if s.ctx.kind == .proof then none else some (s.ctx.env, s.ctx.items, true, false)
+      | _ => none }
 
 /-- Compile a list of sentences, starting from a compiler state. -/
 def compileAll (envs : List (Codes × Nat)) (c : CState) (ss : List Sentence) : CState :=
