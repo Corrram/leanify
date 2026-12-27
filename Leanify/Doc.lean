@@ -9989,6 +9989,29 @@ def bindLooseIn (known : Codes → Bool) : Nat → MT → MT
     | .lnot x => .lnot (bindLooseIn known f x)
     | m => m
 
+/-- The ends of a range in a condition that nothing introduces, `$f(x)>f(a)$ for all $a<x<b$`, where the statement has one of them as an argument, and
+the other is one number: both ends, and the one in the argument. (In `$f(x)<f(y)$ for all $x<y<M$`, `x` varies as `y` does.) -/
+def looseEnds (known : Codes → Bool) : Nat → MT → Option (Codes × Codes × Codes)
+  | 0, _ => none
+  | f + 1, m => match m with
+    | .quant _ [v] d b =>
+      let ends : Option (MT × MT) := match Math.aloneOf d with
+        | (.ival a z _ _, true) | (.interval a z, true) => some (a, z)
+        | _ => none
+      ends.bind fun (a, z) => (Elab.symKey a).bind fun a => (Elab.symKey z).bind fun z =>
+        let w := if Elab.isArgument a 64 b then a else z
+        if a == z || a == v || z == v || known a || known z || Elab.isArgument a 64 b == Elab.isArgument z 64 b || Grammar.besideLetters w v ||
+          (Math.isIndexLetter w && Math.isIndexLetter v) then none else some (a, z, w)
+    | .conj xs => xs.findSome? (looseEnds known f)
+    | .land x y | .lor x y | .limp x y | .liff x y => (looseEnds known f x).orElse fun _ => looseEnds known f y
+    | .lnot x => looseEnds known f x
+    | _ => none
+
+/-- The finding for the ends `a` and `b` of a range that nothing introduces, where `w` is the one that would mean every number. -/
+def endsText (a b w : Codes) : Codes :=
+  w!"nothing introduces the ends $" ++ a ++ w!"$ and $" ++ b ++ w!"$ of this range, and $" ++ w ++ w!"$ would mean every number, and $" ++
+    (if w == a then b else a) ++ w!"$ one number: introduce them first (Let $" ++ a ++ w!"$ and $" ++ b ++ w!"$ be real numbers with $" ++ a ++ w!"<" ++ b ++ w!"$.)"
+
 /-- `a vector space $V$ over a field $K$`: a complement that introduces its own object (a
 preposition, `a` or `an`, words and a variable). The noun phrase of that object, and the
 phrase with the variable in place of it. -/
@@ -11441,6 +11464,7 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
   -- variables bound before (of the result: `Let $n\ge1$. If $x\in[0,n]$, …`) are not
   -- bound again
   let st ← get
+  let ends := looseEnds (Elab.explained outer st) 16 φ
   let φ := bindLooseIn (Elab.explained outer st) 16 φ
   let free := ((dropBoundIndices st φ (freeIds 64 [] φ)).filter fun n => !(st.globs.zipIdx.any fun (g, i) => g.key == n && !g.family && Elab.visibleIn st i) && !constName n && !vocabName st φ n).eraseDups
   -- (a symbol of an earlier sentence that Leanify did not read is an object of the
@@ -11452,6 +11476,9 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
   -- (`U_1` of a sequence `U` bound before is its term, not a variable)
   let free := free.filter fun n => (termOfSeq before n).isNone
   let free := (seqFree st [] φ free).filter fun n => !before.any (·.name == n)
+  -- (`If $f(x)>f(a)$ for all $a<x<b$, then $b<8$.`, as in `lettersOfRange`)
+  if let some (a, b, w) := ends then
+    if free.contains (if w == a then b else a) then fail E.final (endsText a b w)
   -- (`If $a<e<b$, …`, `If $z=a+ib$, …`: a constant, or a letter that the condition introduces. Among the elements of a structure `Elab.term` has a finding of its own)
   let free := if free.contains [101] && outer.any (fun (_, t) => Elab.ofElements st.vocab t) && eulerIn φ != 0 then free.filter (· != [101]) else free
   if free.contains [101] && eulerIn φ == 2 then
@@ -16930,8 +16957,7 @@ def lettersOfRange (sc : Scope) (own : List Codes) (r s : List MT) (sides : Bool
         for (below', b) in ends v do
           let w := if vary.contains a then a else b
           if below && !below' && vary.contains a != vary.contains b && !Grammar.besideLetters w v && !(Math.isIndexLetter w && Math.isIndexLetter v) then
-            fail E.final (w!"nothing introduces the ends $" ++ a ++ w!"$ and $" ++ b ++ w!"$ of this range, and $" ++ w ++ w!"$ would mean every number, and $" ++
-              (if w == a then b else a) ++ w!"$ one number: introduce them first (Let $" ++ a ++ w!"$ and $" ++ b ++ w!"$ be real numbers with $" ++ a ++ w!"<" ++ b ++ w!"$.)")
+            fail E.final (endsText a b w)
   if claim || rest.isEmpty || (own.isEmpty && vary.isEmpty && rest.length == 1) then
     let all := new.filter fun v => vary.contains v || rest.contains v
     return (all, new.filter (!all.contains ·))
@@ -23841,6 +23867,8 @@ def valuesBetween (low high : List (Option Tm × Bound)) : Nat → Tm → Option
           let pow (p : Bound) : Bound := ((p.1.1 ^ k, p.1.2 ^ k), p.2 && k != 0)
           if nonneg a then (if k ≤ 16 then (a.map pow, b.map pow) else (num 0 (a.any positive), none)) else (if k % 2 == 0 then num 0 false else none, none)
         | .abs x => (most (num 0 false) (go x).1, none)
+        -- (`\sqrt2`, a value under the condition that it exists)
+        | .guard _ x => go x
         | .prim .pi => (num 3 true, num 4 true)
         | .app (.prim (.realFn .exp)) x =>
           let (a, b) := go x

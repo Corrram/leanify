@@ -667,7 +667,7 @@ Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x>0$. Suppose that $f(x)=0$.
 ! is defined on $[0,1]$
 
 Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $0<x<y<1$. Then $f(x)<f(y)$.
-= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ for all $x$ and $y$ with $0<x<y<1$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x$ and $y$ be real numbers with $0<x<y<1$. Then $f(x)<f(y)$.
 
 Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x>0$. Suppose that $x\le1$. Then $f(x)>0$.
 = Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x\in(0,1]$.
@@ -689,6 +689,12 @@ Let $x_1,\dots,x_n$ be real numbers. Let $i<j$. Then $x_i<x_j$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>f(a)$ for all $a<x<b$, then $b<8$.
 ! nothing introduces the ends $a$ and $b$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>f(a)$ for all $a<x<b$. Then $b<8$.
+! nothing introduces the ends $a$ and $b$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>f(a)$ for all $x>a$, then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>f(y)$ for all real numbers $x$ and $y$ with $x>y$, then $f$ is injective.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)<f(y)$ for all $x<y<M$, then $M<8$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $M$ be a real number. If $f(x)<f(y)$ for all $x<y<M$, then $M<8$.
