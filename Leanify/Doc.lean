@@ -28982,8 +28982,9 @@ def statedSince (c : SentCtx) (sent : Nat) (ks : List Clause) : M (List Tm) := d
   statedTerms c ks
 
 /-- What still holds of the assumptions made before the sentence `last` (the first list), and of the conditions with which the letters in force have been introduced (the second one),
-if a statement stands between the two. What the running text says of the letters of a result holds from the start of the result. -/
-def heldBefore (c : SentCtx) (last : Nat) : M (List Tm × List Tm) := do
+if a statement stands between the two. What the running text says of the letters of a result holds from the start of the result. Not the condition behind `if`
+of an earlier sentence on one of the letters `own`, which the present sentence has a condition on: `If $x>0$, then $x^3>0$. Conversely, if $x^3>0$, then $x>0$.` (`renewals`) -/
+def heldBefore (c : SentCtx) (last : Nat) (own : List Codes := []) : M (List Tm × List Tm) := do
   let st ← get
   let isResult : Bool := c.ctx.kind matches .result _
   -- (`Let $x$ be as in Lemma~\ref{a}. Conversely, …`: the statement can stand in another result)
@@ -28997,16 +28998,16 @@ def heldBefore (c : SentCtx) (last : Nat) : M (List Tm × List Tm) := do
   if ofText then
     for h in st.envHyps do
       if !h.contra && h.item == 0 && !st.frames.any (·.sent == h.sent) then out := out ++ (← statedTerms c [h.clause])
-  for (b, j) in st.envBinders.zipIdx do
-    if (match st.opened.find? fun o => o.env == st.curEnv && o.name == b.name with | some o => used o.sent | none => ofText) then
-      out := out ++ binderFacts st.envBinders j
-  return (assumed, out)
+  let still (v : Codes) : Bool := match st.opened.find? fun o => o.env == st.curEnv && o.name == v with
+    | some o => used o.sent && !(o.how == .byIf && own.contains v)
+    | none => ofText
+  return (assumed, out ++ (st.envBinders.zipIdx.filter fun x => still x.1.name).flatMap fun x => binderFacts st.envBinders x.2)
 
-/-- Whether the clause `$G$ is abelian` says of its letter what the noun phrase says that has introduced it before the sentence `last`, `Let $G$ be an abelian group.` -/
-def saidByNoun (st : St) (last : Nat) (k : Clause) : Bool := match k with
+/-- Whether the clause `$G$ is abelian` says of its letter what the noun phrase says that has introduced it before the sentence `last`, `Let $G$ be an abelian group.` Not behind `if`, for a letter of `own` (`heldBefore`). -/
+def saidByNoun (st : St) (last : Nat) (own : List Codes) (k : Clause) : Bool := match k with
   | .isA m np false =>
     let ws := (wordsOf np).filter fun w => !idleWords.contains w
-    !ws.isEmpty && (Elab.symKey m).any fun v => st.opened.any fun o => o.env == st.curEnv && o.name == v && o.sent < last &&
+    !ws.isEmpty && (Elab.symKey m).any fun v => st.opened.any fun o => o.env == st.curEnv && o.name == v && o.sent < last && !(o.how == .byIf && own.contains v) &&
       (st.claims.any fun cl => o.sent ≤ cl.sent && cl.sent < last) && match o.bind with
         | .noun np' | .many [.noun np'] =>
           let front := np'.takeWhile fun ch => match ch with | .m _ => false | .w w => ![w!"with", w!"of", w!"such", w!"that"].contains w | _ => true
@@ -29031,6 +29032,8 @@ def checkAssumptions (c : SentCtx) (binds : List Bind) (cls : List CClause) : M 
         w!"begin the other case with `Suppose now that …`, or write this statement before the assumption")
   let around := binds.flatMap (conditionsOfBind c st 8)
   let mut given := !around.isEmpty
+  let lettersIn (ks : List Clause) : List Codes := ks.flatMap fun k => clauseFree st [] { cites := [], clause := k }
+  let mut own := lettersIn around
   refuse around
   for cl in cls do
     let (bs, ks) := openingOf 8 cl.clause
@@ -29038,6 +29041,7 @@ def checkAssumptions (c : SentCtx) (binds : List Bind) (cls : List CClause) : M 
       | .fact (.limp φ _) | .holds (.limp φ _) | .scoped (.limp φ _) [] none none => [.fact φ]
       | _ => []
     given := given || !ks.isEmpty
+    own := own ++ lettersIn ks
     refuse ks
   -- (`For every $x\ge1$ we have $x>0$.`: a statement about all values of the range)
   if (binds ++ cls.flatMap fun cl => cl.binds ++ (openingOf 8 cl.clause).1).any (takesPlace c st) then return
@@ -29047,7 +29051,7 @@ def checkAssumptions (c : SentCtx) (binds : List Bind) (cls : List CClause) : M 
   -- (the assumption that the statement is made under, or its own condition)
   let converse : Bool := st.sentWords.contains w!"conversely"
   let some last := (if given || converse then some c.idx else (st.frames.find? fun fr => fr.kind == .plain && !fr.closed).map (·.sent)) | return
-  let (assumed, known) ← heldBefore c last
+  let (assumed, known) ← heldBefore c last own
   let held := assumed ++ known
   let idle (t : Tm) : Bool := match t with | .tt | .app (.prim _) (.loc _) => true | _ => false
   -- (`Conversely, for every real number $x$ with $x^2>1$ we have $x>1$.`: about another `x`)
@@ -29058,7 +29062,7 @@ def checkAssumptions (c : SentCtx) (binds : List Bind) (cls : List CClause) : M 
   let says := (← statedTerms c concluded).filter (!idle ·)
   -- (`Let $G$ be an abelian group. … Conversely, … then $G$ is abelian.`: the condition of a noun is written in another way)
   let ofNoun (k : Clause) : M Bool := do
-    if saidByNoun st last k then return true
+    if saidByNoun st last own k then return true
     match k with
     | .isA m np false =>
       if np.isEmpty || np.any (fun ch => match ch with | .w _ => false | _ => true) then return false
