@@ -18004,86 +18004,6 @@ def saidOnSets (st : St) (ws : List Codes) : Bool :=
   st.vocab.adjectives.any (fun e => e.ty == .fn .real .real && e.onDomain && e.words == ws) ||
   st.vocab.mods.any fun m => m.ty == .fn .real .real && m.phrase == ws.map PItem.w ++ [PItem.w w!"on", PItem.v]
 
-/-- The statement `k` under a range of the letters `vs`, with the statements about functions at no argument said on the set `S` of the range.
-`none`: `k` has no such statement. Where a part of `k` names a letter of the range and another part is about such a function, the range may be meant
-for the first part alone, and the statement is not read. -/
-def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → M (Option Clause)
-  | 0, _ => pure none
-  | f + 1, k => do
-    let v := vs.headD []
-    let idle {α : Type} : M α := fail E.stop (idleRangeText v)
-    let st ← get
-    if !(k matches .both _) && vs.any (namesLetter st · (clauseMaths k)) then return none
-    -- (the letter is one for an argument, and what is said is not said of a sequence)
-    let readable (ms : List MT) : M Unit := do
-      if (S matches .words) || !argumentLetters.contains v || ms.any fun m => (MT.names 64 m).any (sequenceLetter st) then idle
-      -- (`If $f(x)=x^2$, then $f$ is convex.`: the condition is about the function, for every argument, and not about its argument)
-      if let .set (.setCond _ φs) _ := S then
-        for n in (φs.flatMap (MT.names 64)).eraseDups do
-          if n != v then
-            if ← aboutFunction sc 16 (.id n) then
-              fail E.stop (w!"the condition on $" ++ n ++ w!"$ does not say for which $" ++ v ++ w!"$ it holds: write `for all $" ++ v ++
-                w!"$` behind it, or name the set (`on $\\{x:g(x)>0\\}$`)")
-        -- (`$f=g$ for $x<0$ and $x>1$`)
-        if leavesNone v φs then fail E.stop emptySetText
-    match k with
-    | .adjectives s adjs => do
-      if adjs.any (·.2.isSome) || !(← aboutFunction sc 16 s) then return none
-      readable [s]
-      let .set A isOpen := S | return some k
-      -- (`$f$ is additive for all $x>0$`)
-      if let some a := adjs.find? fun a => !saidOnSets st a.1 then
-        fail E.stop (w!"`" ++ (a.1.intersperse [32]).flatten ++ w!"` is not read with a range behind it: write what holds for the values (for all $" ++ v ++ w!">0$, …)")
-      -- (`even for $x>0$` is not said on the set of these numbers, which has no number with its negative)
-      if !symmetricRange A then
-        if let some a := adjs.find? fun a => a.1 == [w!"even"] || a.1 == [w!"odd"] then
-          fail E.stop (w!"`" ++ a.1.flatten ++ w!"` with this range may be meant for the function as a whole: write what holds for the values ($f(-x)=f(x)$ for all $x>0$), or leave out the range")
-      let has (ws : List Codes) : Option Codes := (adjs.flatMap (·.1)).find? ws.contains
-      -- (at each point, or on the set: for an open set it is the same)
-      if !isOpen then
-        if let some w := has [w!"continuous", w!"differentiable", w!"smooth", w!"analytic"] then
-          fail E.stop (w!"`" ++ w ++ w!"` may be meant at every point of the range or on its set: write `at every $x\\ge0$` or `on $[0,\\infty)$`")
-      -- (`decreasing for $x\ne0$` is said of $1/x$, which is decreasing on two intervals and not on the set)
-      if hasHole S then
-        if let some w := has [w!"increasing", w!"decreasing", w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"monotonic", w!"convex", w!"concave",
-            w!"constant", w!"affine", w!"linear"] then
-          fail E.stop (w!"`" ++ w ++ w!"` may be meant on the set of the range or on each of its intervals: write `on $(0,\\infty)$` or " ++
-            w!"`on $(-\\infty,0)$ and on $(0,\\infty)$`")
-      pure (some (.adjectives s (adjs.map fun a => (a.1, some (rangeMark A)))))
-    | .notions s names disj => do
-      if !(← aboutFunction sc 16 s) then return none
-      if disj || names.any fun ws => (st.notions.lookup ws).isSome then idle
-      statedOn sc vs S f (.adjectives s (names.map (·, none)))
-    | .isA s np neg => do
-      if !(← aboutFunction sc 16 s) then return none
-      match listedWords np, neg with
-      | some names, false =>
-        if names.any fun ws => (st.notions.lookup ws).isSome then idle
-        statedOn sc vs S f (.adjectives s (names.map (·, none)))
-      -- (`the function $p$ is given by \[p(x)=x^2\]`: a display is no property, and the words in front of it are not read)
-      | _, _ => if np.any fun c => (match c with | .d _ _ => true | _ => false) then pure none else idle
-    | .fact φ | .holds φ | .scoped φ [] none none => do
-      let .chain l rs := φ | return none
-      if !(rs.all fun (r, _) => [Rel.eq, .ne, .lt, .le, .gt, .ge].contains r) then return none
-      let sides := l :: rs.map (·.2)
-      if !(← sides.anyM (aboutFunction sc 16)) then return none
-      readable sides
-      pure (some (match S with
-        | .set A _ => .scoped (.app (.id w!"@on") [φ, rangeMark A]) [] none none
-        | _ => k))
-    | .both ks => do
-      let rs ← ks.mapM (statedOn sc vs S f)
-      if rs.all (·.isNone) then return none
-      if rs.any (·.isNone) then fail E.stop (idleRangeText v true)
-      pure (some (.both (rs.filterMap id)))
-    | .noneExist c => do
-      if (← statedOn sc vs S f c).isSome then idle
-      pure none
-    -- (conditions on other letters)
-    | .ifThen φ k => do pure ((← statedOn sc vs S f k).map (.ifThen φ ·))
-    | .ifClause h k => do pure ((← statedOn sc vs S f k).map (.ifClause h ·))
-    | _ => pure none
-
 /-- Words about a function with a range behind them, `constant for $x>0$`, `increasing and convex for all $x\in A$`, `increasing for $x>0$ and
 decreasing for $x<0$`: the words of each part, and its range. -/
 def rangesOfPhrase : Nat → List Chunk → Option (List (List Chunk × Bind))
@@ -18177,6 +18097,112 @@ def scopeOfParts (sc : Scope) : List Bind → M Scope
       | b => pure (scopeOfMaps b)
     scopeOfParts (own ++ sc) bs
 
+/-- The quantifiers and conditions of a statement, also those among its words (`$f$ is increasing for $x>0$`), and the statement. -/
+def rangesOf (c : Clause) : List Bind × Clause := match rangesAround 16 c with
+  | ([], .isA s np neg) => match rangesOfPhrase 8 np with
+    | some [(front, b)] => (bindParts b, .isA s front neg)
+    | _ => ([], c)
+  | r => r
+
+/-- The statement `k` under a range of the letters `vs`, with the statements about functions at no argument said on the set `S` of the range.
+`none`: `k` has no such statement. Where a part of `k` names a letter of the range and another part is about such a function, the range may be meant
+for the first part alone, and the statement is not read. -/
+def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → M (Option Clause)
+  | 0, _ => pure none
+  | f + 1, k => do
+    let v := vs.headD []
+    let idle {α : Type} : M α := fail E.stop (idleRangeText v)
+    let st ← get
+    let names (k : Clause) : Bool := vs.any (namesLetter st · (clauseMaths k))
+    -- (`If $f$ is positive for $x>0$, then $g$ is positive for $x>0$.`: the letter of a range of its own)
+    let ownRange (h : Clause) : Bool := let (bs, h') := rangesOf h; !bs.isEmpty && !names h' && vs.all ((bs.flatMap scopeOfBind).map (·.1)).contains
+    let named : Bool := match k with
+      | .both _ => false
+      | .ifClause h q => names q || (names h && !ownRange h)
+      | k => names k
+    if named then return none
+    -- (the letter is one for an argument, and what is said is not said of a sequence)
+    let readable (ms : List MT) : M Unit := do
+      if (S matches .words) || !argumentLetters.contains v || ms.any fun m => (MT.names 64 m).any (sequenceLetter st) then idle
+      -- (`If $f(x)=x^2$, then $f$ is convex.`: the condition is about the function, for every argument, and not about its argument)
+      if let .set (.setCond _ φs) _ := S then
+        for n in (φs.flatMap (MT.names 64)).eraseDups do
+          if n != v then
+            if ← aboutFunction sc 16 (.id n) then
+              fail E.stop (w!"the condition on $" ++ n ++ w!"$ does not say for which $" ++ v ++ w!"$ it holds: write `for all $" ++ v ++
+                w!"$` behind it, or name the set (`on $\\{x:g(x)>0\\}$`)")
+        -- (`$f=g$ for $x<0$ and $x>1$`)
+        if leavesNone v φs then fail E.stop emptySetText
+    match k with
+    | .adjectives s adjs => do
+      if adjs.any (·.2.isSome) || !(← aboutFunction sc 16 s) then return none
+      readable [s]
+      let .set A isOpen := S | return some k
+      -- (`$f$ is additive for all $x>0$`)
+      if let some a := adjs.find? fun a => !saidOnSets st a.1 then
+        fail E.stop (w!"`" ++ (a.1.intersperse [32]).flatten ++ w!"` is not read with a range behind it: write what holds for the values (for all $" ++ v ++ w!">0$, …)")
+      -- (`even for $x>0$` is not said on the set of these numbers, which has no number with its negative)
+      if !symmetricRange A then
+        if let some a := adjs.find? fun a => a.1 == [w!"even"] || a.1 == [w!"odd"] then
+          fail E.stop (w!"`" ++ a.1.flatten ++ w!"` with this range may be meant for the function as a whole: write what holds for the values ($f(-x)=f(x)$ for all $x>0$), or leave out the range")
+      let has (ws : List Codes) : Option Codes := (adjs.flatMap (·.1)).find? ws.contains
+      -- (at each point, or on the set: for an open set it is the same)
+      if !isOpen then
+        if let some w := has [w!"continuous", w!"differentiable", w!"smooth", w!"analytic"] then
+          fail E.stop (w!"`" ++ w ++ w!"` may be meant at every point of the range or on its set: write `at every $x\\ge0$` or `on $[0,\\infty)$`")
+      -- (`decreasing for $x\ne0$` is said of $1/x$, which is decreasing on two intervals and not on the set)
+      if hasHole S then
+        if let some w := has [w!"increasing", w!"decreasing", w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"monotonic", w!"convex", w!"concave",
+            w!"constant", w!"affine", w!"linear"] then
+          fail E.stop (w!"`" ++ w ++ w!"` may be meant on the set of the range or on each of its intervals: write `on $(0,\\infty)$` or " ++
+            w!"`on $(-\\infty,0)$ and on $(0,\\infty)$`")
+      pure (some (.adjectives s (adjs.map fun a => (a.1, some (rangeMark A)))))
+    | .notions s names disj => do
+      if !(← aboutFunction sc 16 s) then return none
+      if disj || names.any fun ws => (st.notions.lookup ws).isSome then idle
+      statedOn sc vs S f (.adjectives s (names.map (·, none)))
+    | .isA s np neg => do
+      if !(← aboutFunction sc 16 s) then return none
+      match listedWords np, neg with
+      | some names, false =>
+        if names.any fun ws => (st.notions.lookup ws).isSome then idle
+        statedOn sc vs S f (.adjectives s (names.map (·, none)))
+      -- (`the function $p$ is given by \[p(x)=x^2\]`: a display is no property, and the words in front of it are not read)
+      | _, _ => if np.any fun c => (match c with | .d _ _ => true | _ => false) then pure none else idle
+    | .fact φ | .holds φ | .scoped φ [] none none => do
+      -- (`For $x>0$, $f\ge0$ or $g\ge0$.`)
+      let two : Option (MT × MT) := match φ with | .lor a b | .liff a b | .limp a b => some (a, b) | _ => none
+      if let some (a, b) := two then
+        if (← statedOn sc vs S f (.fact a)).isSome || (← statedOn sc vs S f (.fact b)).isSome then idle
+      let .chain l rs := φ | return none
+      if !(rs.all fun (r, _) => [Rel.eq, .ne, .lt, .le, .gt, .ge].contains r) then return none
+      let sides := l :: rs.map (·.2)
+      if !(← sides.anyM (aboutFunction sc 16)) then return none
+      readable sides
+      pure (some (match S with
+        | .set A _ => .scoped (.app (.id w!"@on") [φ, rangeMark A]) [] none none
+        | _ => k))
+    | .both ks => do
+      let rs ← ks.mapM (statedOn sc vs S f)
+      if rs.all (·.isNone) then return none
+      if rs.any (·.isNone) then fail E.stop (idleRangeText v true)
+      pure (some (.both (rs.filterMap id)))
+    | .noneExist c => do
+      if (← statedOn sc vs S f c).isSome then idle
+      pure none
+    -- (`$f$ is positive or increasing for $x>0$`, `For all $x>0$, $f$ is positive if and only if $g$ is.`: at each of the points, or on the set)
+    | .orC p q | .xorC p q | .iffC p q => do
+      if (← statedOn sc vs S f p).isSome || (← statedOn sc vs S f q).isSome then idle
+      pure none
+    -- (conditions on other letters; one that is about the functions may be meant on the range too: `For all $x>0$, if $f$ is positive, then $g$ is positive.`)
+    | .ifThen φ k => do
+      if (← statedOn sc vs S f (.fact φ)).isSome then idle
+      pure ((← statedOn sc vs S f k).map (.ifThen φ ·))
+    | .ifClause h k => do
+      if !names h && (← statedOn sc vs S f h).isSome then idle
+      pure ((← statedOn sc vs S f k).map (.ifClause h ·))
+    | _ => pure none
+
 /-- The statement `k` below the quantifiers and conditions `parts`, where one of them is a range of the argument of the functions that `k` speaks of: the places of this range and of the
 conditions on its letter (`for all $x>0$ with $x<1$`), and the statement on the set that they give. `own`: formulas beside the statement that may name the letter. -/
 def settleRange (sc : Scope) (parts : List Bind) (own : List MT) (k : Clause) : M (List Nat × Clause) := do
@@ -18208,13 +18234,6 @@ def settleRange (sc : Scope) (parts : List Bind) (own : List MT) (k : Clause) : 
         let S := if idle then .words else S
         if let some k' ← statedOn (← scopeOfParts sc others) vs S 8 k then return (gone, k')
   pure ([], k)
-
-/-- The quantifiers and conditions of a statement, also those among its words (`$f$ is increasing for $x>0$`), and the statement. -/
-def rangesOf (c : Clause) : List Bind × Clause := match rangesAround 16 c with
-  | ([], .isA s np neg) => match rangesOfPhrase 8 np with
-    | some [(front, b)] => (bindParts b, .isA s front neg)
-    | _ => ([], c)
-  | r => r
 
 /-- `$f$ is increasing for $x>0$ and $x<1$`, where the grammar reads `$x<1$` as the next statement: a condition on the letter that the range of the first
 statement introduces. -/
@@ -18273,6 +18292,14 @@ def onItsRange (sc : Scope) (c : Clause) (outer : List MT := []) : M Clause := d
       if ks.any (·.isNone) then return c
       pure (.both (ks.filterMap id))
     | none => pure c
+  -- (`Suppose that $f$ is positive or decreasing for $x>0$.`: the range may be about both statements)
+  | .orC p q | .xorC p q => do
+    let (parts, q') := rangesOf q
+    if !parts.isEmpty && (rangesOf p).1.isEmpty then
+      if !(← settleRange sc parts outer q').1.isEmpty then
+        if (← tryCatch (do pure !(← settleRange sc parts outer p).1.isEmpty) fun _ => pure true) then
+          fail E.stop (idleRangeText (((parts.flatMap scopeOfBind).head?.map (·.1)).getD []))
+    pure c
   -- (`$f=g$ for some $x>0$`)
   | .thereIs b k => do idleObject b k; pure c
   | .existsNP np _ (some k) => do idleObject (.noun np) k; pure c
@@ -33234,6 +33261,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | some cs => cs.filterMap fun (ch : Chunk) => match ch with | .m ts | .d ts _ => Math.parseFormula ts <|> Math.parseDisplay ts | _ => none
       | none => []
     { st0 with pendingFinding := (formulas.findSome? (Compile.hiddenUse made 64)).map Compile.hiddenSaid }
+  -- (`$f$ is bounded, and increasing for $x>0$`: the comma ends the first statement)
+  let (asWritten, st0) := if made || st0.pendingFinding.isSome then (asWritten, st0) else match Natural.conditionOfLast asWritten with
+    | some (.ok ts) => (ts, st0)
+    | some (.error msg) => (asWritten, { st0 with pendingFinding := some msg })
+    | none => (asWritten, st0)
   -- (`$f$ is positive and decreasing on $(0,\infty)$`)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"on" || t.tok == .word w!"at") then (asWritten, st0) else
     match ((Compile.shareRanges scText asWritten).run.run st0).1 with

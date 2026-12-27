@@ -6914,6 +6914,73 @@ def lastList (joins : List Items) : Nat × Bool :=
     else if (joins[i - commas - 1]?).any ends then (i - commas, true)
     else (0, !(joins.take i).any ends)
 
+/-- `$f$ is bounded, and increasing for $x>0$`, `$a^2$ is nonnegative, and positive if $a>0$`: the comma ends what stands before it, and the range or the condition at the end is one of the
+words behind it alone. They get the subject and the verb, `$f$ is bounded, and $f$ is increasing for $x>0$`. `.error`: a finding, where the words do not say to which of them the condition
+belongs, `is A, B, and C and D if E`, and where the subject is no formula. -/
+def conditionOfLast (toks : List PTok) : Option (Except Codes (List PTok)) :=
+  let body := sentenceBody toks
+  let is := items body
+  let openers : List Codes := [w!"for", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided"]
+  let joins : List Codes := [[44], w!"and", w!"or", w!"but"]
+  let quantifiers : List Codes := [w!"every", w!"each", w!"all", w!"any", w!"some"]
+  -- (words of another clause)
+  let others : List Codes := verbWords ++ [w!"that", w!"which", w!"such", w!"where", w!"with", w!"then", w!"so", w!"since", w!"because", w!"both", w!"either", w!"neither", w!"nor", w!"we",
+    w!"it", w!"they", w!"there", w!"only", w!"called", w!"said", w!"as", [58], [59]]
+  -- the parts of a predicate, each with what joins it to the next one
+  let rec parts : Nat → Items → List Items × List Items
+    | 0, _ => ([], [])
+    | f + 1, r =>
+      let m := r.takeWhile fun i => !i.isIn joins
+      let r' := r.drop m.length
+      let j := r'.takeWhile (·.isIn joins)
+      if j.isEmpty then ([m], []) else let (ms, js) := parts f (r'.drop j.length); (m :: ms, j :: js)
+  -- (`and increasing`, `and a bijection`, `and equal to $0$`; not `and $g$ is …`, `and the function $g$ …`)
+  let begins (m : Items) : Bool := match m.head? with
+    | some (.wd w _) => [w!"a", w!"an", w!"equal"].contains w ||
+        (!goesOn.contains w && !quantifiers.contains w && ![w!"the", w!"this", w!"these", w!"its", w!"their", w!"no", w!"hence", w!"thus", w!"therefore"].contains w)
+    | _ => false
+  (List.range is.length).findSome? fun v => do
+    let verb ← is[v]?
+    if v == 0 || !verb.isIn [w!"is", w!"are", w!"remains", w!"remain"] then none
+    let r := is.drop (v + 1)
+    let e ← r.findIdx? (·.isIn openers)
+    -- (`a number for which …`; `and even if $a>0$, …`)
+    if (r[e + 1]?).any (·.isIn [w!"which", w!"whom", w!"example", w!"instance"]) then none
+    if e > 0 && (r[e - 1]?).any (·.key == w!"even") && (r.drop e).any (·.key == [44]) then none
+    let subject ← is[v - 1]?
+    let before := is.take (v - 1)
+    let named : Bool := match subject with
+      | .mt t => !isStatement t && subjectStarts true before
+      | i => i.isIn [w!"it", w!"they"] && opensSubject true before
+    let again := w!"the comma ends what stands before it, and the condition at the end is one of the words behind it alone: name the subject there again (`$f$ is bounded, and $f$ is increasing for $x>0$`)"
+    -- (`invariant for $T$`: the words need the formula)
+    let next := r[e + 1]?
+    let plain : Bool := (r[e]?).any (·.key == w!"for") && !(next.any fun i => i.isIn quantifiers || match i with | .mt t => isStatement t | _ => false)
+    let refused (msg : Codes) : Option (Except Codes (List PTok)) := if plain then none else some (.error msg)
+    let predicate := r.take e
+    -- (`$a^2$ is nonnegative, and is positive if $a>0$`: the subject alone)
+    let second := predicate.findIdx? (·.isIn verbWords)
+    if let some k := second then
+      let front := predicate.take k
+      let rest := predicate.drop (k + 1)
+      let ends := (front.drop (front.length - 2)).map (·.key)
+      if !(predicate[k]?).any (·.key == verb.key) || front.length < 3 || ![[[44], w!"and"], [[44], w!"or"], [[44], w!"but"]].contains ends || rest.isEmpty ||
+        (front.dropLast.dropLast ++ rest).any (fun i => i.isIn (others ++ [[44]]) || match i with | .mt t => isStatement t | _ => false) then none
+      if !named then refused again else
+      some (.ok (flat (is.take (v + 1 + k) ++ [subject] ++ r.drop k) ++ toks.drop body.length))
+    else
+    if predicate.any (fun i => i.isIn others || match i with | .mt t => isStatement t | _ => false) then none
+    let (ms, js) := parts (predicate.length + 1) predicate
+    if js.any (fun j => j.length > 2 || (j.length == 2 && !j.head?.any (·.key == [44]))) || ms.any (·.isEmpty) then none
+    let (n, whole) := lastList js
+    if (n == 0 && whole) || js.getLast?.any (·.all (·.key == [44])) then none
+    let last := ms.drop n
+    if !last.all begins || (whole && (ms.take n).any (·.any (·.key == w!"not"))) then none
+    if !whole then refused w!"the condition at the end may be one of all the words before it or of the last ones alone: give each word a statement of its own (`$f$ is bounded, $f$ is positive, and $f$ is increasing for $x>0$`)" else
+    if !named then refused again else
+    let k := predicate.length - (last.foldl (fun n m => n + m.length) 0 + (js.drop n).foldl (fun n j => n + j.length) 0)
+    some (.ok (flat (is.take (v + 1 + k) ++ [subject, verb] ++ r.drop k) ++ toks.drop body.length))
+
 /-- The first range of a sentence that stands behind several words, `is A and B on $S$`, or behind the first of two (`later`), `is A on $S$ but not B`. -/
 def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
   let body := sentenceBody toks
