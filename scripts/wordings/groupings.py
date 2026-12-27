@@ -49,8 +49,8 @@ def joined(xs, ops):
     return xs[0] if not ops else (conj if kinds == {"and"} else disj)(xs)
 
 
-def block(xs, js, inner=False):
-    """The meaning of statements without a comma between them (`inner`: they are a condition, or a side of `if and only if`)."""
+def block(xs, js):
+    """The meaning of statements without a comma between them."""
     ops = [o for _, o, _ in js]
     links = [i for i, o in enumerate(ops) if o in ("if", "iff")]
     if not links:
@@ -79,10 +79,10 @@ def block(xs, js, inner=False):
         if "and" in l or "so" in l:
             raise Open
         return imp(joined(xs[i + 1 :], r), joined(xs[: i + 1], l))
-    if set(l) <= {"and", "so"} and not (l and (r or inner)):
-        # `A and B if and only if C`: two claims (docs/writing.md)
-        return conj(xs[:i] + [iff(xs[i], joined(xs[i + 1 :], r))])
-    raise Open
+    if l:
+        # `A and B if and only if C`: the equivalence may be one of `B` alone or of both
+        raise Open
+    return iff(xs[i], joined(xs[i + 1 :], r))
 
 
 def whole(xs, js):
@@ -97,7 +97,7 @@ def whole(xs, js):
         # behind a comma: about all before it. `A, so B, if and only if C`: of both, or of `B`
         if any(o == "so" for _, o, _ in js[i + 1 :]) or op == "iff" and any(o == "so" for _, o, _ in js[:i]):
             raise Open
-        r = block(xs[i + 1 :], js[i + 1 :], True)
+        r = block(xs[i + 1 :], js[i + 1 :])
         l = whole(xs[: i + 1], js[:i])
         return imp(r, l) if op == "if" else iff(l, r)
     r = block(xs[i + 1 :], js[i + 1 :])

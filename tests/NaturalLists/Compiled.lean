@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def NaturalLists.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "arithmetic", "complex", "realsets", "realfunctions"]
 
-#leanify_article NaturalLists "article.tex" "fnv1a64:0000000000000000" with NaturalLists.vocabulary
+#leanify_article NaturalLists "article.tex" "fnv1a64:2c7229e3d45cd6f8" with NaturalLists.vocabulary

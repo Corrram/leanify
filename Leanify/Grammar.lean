@@ -931,11 +931,56 @@ def isEnd : List Chunk → Bool
   | [.p 46] => true
   | _ => false
 
+/-- Words with which a sentence does not claim what stands after them: a negation, an aim, a wish, a doubt, the judgement that an argument is wrong, an
+assumption (`This does not show that $x>2$.`, `The naive argument would give $x>2$.`). -/
+def wWithheld : List Codes :=
+  [w!"not", w!"cannot", w!"no", w!"none", w!"nothing", w!"nobody", w!"nowhere", w!"neither", w!"nor", w!"never", w!"hardly", w!"scarcely", w!"barely",
+   w!"rarely", w!"seldom", w!"little", w!"almost", w!"nearly", w!"partly", w!"partially", w!"could", w!"may", w!"might", w!"must", w!"should", w!"would",
+   w!"ought", w!"need", w!"needs", w!"do", w!"does", w!"did", w!"fail", w!"fails", w!"failed", w!"failing", w!"hope", w!"hopes", w!"hoped", w!"hoping",
+   w!"want", w!"wants", w!"wanted", w!"wanting", w!"wish", w!"wishes", w!"wished", w!"wishing", w!"try", w!"tries", w!"tried", w!"trying", w!"attempt",
+   w!"attempts", w!"attempted", w!"attempting", w!"aim", w!"aims", w!"aimed", w!"aiming", w!"goal", w!"goals", w!"seek", w!"seeks", w!"seeking",
+   w!"expect", w!"expects", w!"expecting", w!"believe", w!"believes", w!"believing", w!"conjecture", w!"conjectures", w!"conjecturally", w!"guess",
+   w!"perhaps", w!"possibly", w!"maybe", w!"presumably", w!"probably", w!"supposedly", w!"seemingly", w!"seem", w!"seems", w!"appear", w!"appears",
+   w!"apparently", w!"unclear", w!"doubtful", w!"unlikely", w!"whether", w!"wrong", w!"wrongly", w!"false", w!"falsely", w!"incorrect", w!"incorrectly",
+   w!"naive", w!"naively", w!"flawed", w!"erroneous", w!"erroneously", w!"fallacious", w!"invalid", w!"heuristic", w!"heuristics", w!"heuristically",
+   w!"informal", w!"informally", w!"unless", w!"if", w!"when", w!"whenever", w!"provided", w!"suppose", w!"supposing", w!"assume", w!"assuming",
+   w!"otherwise", w!"until", w!"let"]
+
+/-- Whether one of the words withholds the claim after them (`wWithheld`), or is `few` alone (`Few arguments show that`; not `A few steps show that`). -/
+def withholds (ws : List Codes) : Bool :=
+  ws.any wWithheld.contains ||
+    ((([] : Codes) :: ws).zip ws).any fun (a, b) => b == w!"few" && ![w!"a", w!"the", w!"these"].contains a
+
+/-- Words that state a contradiction. -/
+def wAbsurd : List Codes :=
+  [w!"contradiction", w!"contradictions", w!"contradicts", w!"contradict", w!"contradicting", w!"contradictory", w!"absurd", w!"absurdity",
+   w!"impossible", w!"impossibility"]
+
+/-- Whether the words state a contradiction, `This is absurd, so $x<1$.`, `This cannot happen, so $x<1$.`: they are no reason that a reader may leave out.
+The contradiction ends an assumption, and what follows is said without it. -/
+def refutes (ws : List Codes) : Bool :=
+  ws.any wAbsurd.contains || (ws.zip (ws.drop 1)).any fun (a, b) =>
+    (a == w!"cannot" && [w!"happen", w!"occur", w!"exist"].contains b) || (a == w!"not" && [w!"possible", w!"happen", w!"occur"].contains b)
+
+/-- Words that settle a case, `For $x>2$ we are done, so $x\le2$.`: what follows them is about the other cases, and that is an assumption which the
+sentence does not state. `front`: the words stand behind a binder or a condition. -/
+def settles (front : Bool) (ws : List Codes) : Bool :=
+  let stated : List Codes := [w!"claim", w!"claims", w!"statement", w!"statements", w!"assertion", w!"conclusion", w!"theorem", w!"lemma",
+    w!"proposition", w!"corollary", w!"result", w!"inequality", w!"identity", w!"equality", w!"estimate", w!"bound"]
+  ws.any [w!"done", w!"finished", w!"settled", w!"trivial", w!"trivially", w!"nothing"].contains ||
+    ((front || ws.any [w!"case", w!"cases", w!"for"].contains) &&
+      (ws.any [w!"clear", w!"obvious", w!"immediate", w!"evident", w!"easy", w!"known", w!"proved", w!"proven", w!"shown"].contains ||
+        (ws.zip (ws.drop 1)).any fun (a, b) => stated.contains a && [w!"is", w!"are", w!"holds", w!"hold", w!"follows", w!"follow"].contains b))
+
+/-- The words among the chunks. -/
+def spokenWords (cs : List Chunk) : List Codes := cs.filterMap fun c => match c with | .w w => some w | _ => none
+
 /-- Words, and formulas that state nothing (no relation: `$(U_i,V_i)$`, `$t\mapsto1-t$`), at the
-start of `cs`: a reason or a description in words. The number of words, and the rest. -/
+start of `cs`: a reason or a description in words. The number of words, and the rest. A word that states a contradiction is none of them
+(`By contradiction, $x<1$.`). -/
 def reasonSpan (cs : List Chunk) : Nat × List Chunk :=
   let part := cs.takeWhile fun c => match c with
-    | .w w => ![w!"give", w!"gives", w!"yields"].contains w
+    | .w w => ![w!"give", w!"gives", w!"yields"].contains w && !wAbsurd.contains w
     | .p 45 | .p 39 => true
     | .m ts => match Math.parseFormula ts with
       | some (.chain _ _) | some (.land _ _) | some (.lor _ _) | some (.limp _ _) | some (.liff _ _)
@@ -963,10 +1008,13 @@ def statesSomething (w : Codes) : Bool :=
 
 /-- `the function $q_t$ takes the values $1$, $0$, and $-1$ on …, so CLAUSES`: a description in
 words (with formulas that state nothing, and commas) before `, so`, which asserts nothing, as a
-reason in words. The chunks after `so`. -/
-def descSo (cs : List Chunk) : Option (List Chunk) :=
+reason in words. The chunks after `so`. Not words that state a contradiction (`refutes`) or settle a case (`settles`); `front`: whether the words stand
+behind a binder. -/
+def descSo (cs : List Chunk) (front : Bool := false) : Option (List Chunk) :=
   match cs with
-  | .w _ :: _ => go 64 cs 0
+  | .w _ :: _ => (go 64 cs 0).bind fun r =>
+    let ws := spokenWords (cs.take (cs.length - r.length))
+    if refutes ws || settles front ws then none else some r
   | _ => none
 where
   go : Nat → List Chunk → Nat → Option (List Chunk)
@@ -1005,25 +1053,111 @@ where
       match kw stop cs with
       | some r => if n ≥ 2 then some r else none
       | none => match cs with
-        | c :: r => if descChunk c then go f r (match c with | .w _ => n + 1 | _ => n) else none
+        | c :: r => if descChunk c && !(match c with | .w w => wWithheld.contains w | _ => false) then go f r (match c with | .w _ => n + 1 | _ => n) else none
         | [] => none
 
-/-- A subject in words that introduces a claim: `Comparing the two terms in the maximum
+/-- Words that a sentence may have beside its subject and its verb, and that change nothing: `We now show that`, `This clearly shows that`. -/
+def wAside : List Codes :=
+  [w!"now", w!"next", w!"first", w!"firstly", w!"then", w!"also", w!"finally", w!"lastly", w!"here", w!"further", w!"furthermore", w!"moreover", w!"hence",
+   w!"thus", w!"therefore", w!"thereby", w!"consequently", w!"again", w!"indeed", w!"clearly", w!"easily", w!"directly", w!"immediately", w!"readily",
+   w!"already", w!"actually", w!"together", w!"similarly", w!"likewise", w!"below", w!"briefly", w!"however", w!"nevertheless", w!"instead"]
+
+/-- The subjects without a noun that claim what follows `show that`: the authors, or the text before. -/
+def wShowers : List (List Codes) :=
+  [[w!"we"], [w!"one"], [w!"i"], [w!"let", w!"us"], [w!"we", w!"will"], [w!"we", w!"shall"], [w!"we", w!"can"], [w!"one", w!"can"], [w!"this"],
+   [w!"these"], [w!"it"], [w!"they"], [w!"the", w!"above"], [w!"the", w!"following"], [w!"the", w!"latter"], [w!"the", w!"former"],
+   [w!"the", w!"foregoing"]]
+
+/-- Nouns for what shows a statement: `A direct computation shows that`, `The next lemma shows that`. -/
+def wShowing : List Codes :=
+  [w!"argument", w!"arguments", w!"proof", w!"proofs", w!"computation", w!"computations", w!"calculation", w!"calculations", w!"calculus", w!"algebra",
+   w!"analysis", w!"arithmetic", w!"induction", w!"integration", w!"differentiation", w!"multiplication", w!"comparison", w!"comparisons", w!"inspection",
+   w!"check", w!"evaluation", w!"manipulation", w!"manipulations", w!"optimization", w!"minimization", w!"maximization", w!"lemma", w!"lemmas", w!"theorem",
+   w!"theorems", w!"proposition", w!"propositions", w!"corollary", w!"corollaries", w!"claim", w!"claims", w!"result", w!"results", w!"fact", w!"facts",
+   w!"example", w!"examples", w!"counterexample", w!"counterexamples", w!"identity", w!"identities", w!"equality", w!"equalities", w!"inequality",
+   w!"inequalities", w!"equation", w!"equations", w!"estimate", w!"estimates", w!"bound", w!"bounds", w!"formula", w!"formulas", w!"formulae", w!"relation",
+   w!"relations", w!"observation", w!"observations", w!"remark", w!"remarks", w!"discussion", w!"construction", w!"constructions", w!"reasoning",
+   w!"consideration", w!"considerations", w!"derivation", w!"derivations", w!"statement", w!"statements", w!"assumption", w!"assumptions", w!"hypothesis",
+   w!"hypotheses", w!"condition", w!"conditions", w!"definition", w!"definitions", w!"step", w!"steps", w!"method", w!"trick", w!"approach",
+   w!"symmetry", w!"duality", w!"continuity", w!"monotonicity", w!"convexity", w!"concavity", w!"linearity", w!"compactness", w!"reciprocity",
+   w!"representation", w!"representations", w!"decomposition", w!"expansion", w!"expansions", w!"reduction", w!"substitution", w!"transformation",
+   w!"reflection", w!"change", w!"choice", w!"application", w!"test", w!"criterion", w!"principle", w!"rule", w!"law", w!"property", w!"properties",
+   w!"diagram", w!"table", w!"figure", w!"above", w!"following", w!"foregoing", w!"preceding"]
+
+/-- Participles for what is done to see a statement: `Comparing the two terms in the maximum shows that`. -/
+def wWorking : List Codes :=
+  [w!"comparing", w!"multiplying", w!"dividing", w!"adding", w!"subtracting", w!"summing", w!"integrating", w!"differentiating", w!"expanding",
+   w!"rearranging", w!"simplifying", w!"squaring", w!"combining", w!"applying", w!"using", w!"computing", w!"calculating", w!"evaluating", w!"iterating",
+   w!"collecting", w!"inserting", w!"substituting", w!"averaging", w!"unfolding", w!"unwinding", w!"rewriting", w!"repeating", w!"estimating",
+   w!"inspecting", w!"examining", w!"counting", w!"factoring", w!"completing", w!"conjugating", w!"inverting", w!"exchanging", w!"interchanging",
+   w!"plugging", w!"solving", w!"checking", w!"taking"]
+
+/-- Adjectives of a part of the numbers: behind `for`, they say of which numbers alone something holds. -/
+def wPartial : List Codes :=
+  [w!"odd", w!"even", w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"large", w!"small", w!"special"]
+
+/-- Words that make of a subject a statement of its own, or say of what alone it holds: `The argument for negative numbers shows that`. -/
+def wLimits : List Codes :=
+  wPartial ++ [w!"for", w!"where", w!"only", w!"under", w!"case", w!"cases", w!"which", w!"that", w!"who", w!"what", w!"how", w!"why", w!"is", w!"are",
+    w!"was", w!"were", w!"be", w!"been", w!"has", w!"have", w!"had"]
+
+/-- Whether the words in front of `show that` claim what follows. They do only if they are of one of these forms (there is no end to the words that do
+not: `This does not show that`, `It remains to show that`, `We would like to show that`, `It is not known how to show that`):
+
+* the authors or the text before, `We now show that`, `This clearly shows that` (`wShowers`, with the adverbs of `wAside`);
+* `By WORDS we show that`, `In this section we show that`;
+* a subject that names an argument or a result (`wShowing`), or that says what is done (`wWorking`): `A direct computation shows that`, `Comparing the
+  two terms in the maximum shows that`. No word of it is one of `wWithheld` or `wLimits`, and none states a contradiction. -/
+def claimingFront (front : List Chunk) : Bool :=
+  let ws := spokenWords front
+  let core := ws.filter fun w => !wAside.contains w
+  if ws.length < 2 then false
+  else if wShowers.contains core && front.all (fun c => match c with | .w _ => true | _ => false) then true
+  else if !front.all descChunk || withholds ws || refutes ws then false
+  else
+    let limited (ws : List Codes) : Bool := ws.any fun w => statesSomething w || wLimits.contains w || [w!"will", w!"shall", w!"can"].contains w
+    -- what stands before `we` or `we will` at the end
+    let before : Option (List Codes) := [[w!"we"], [w!"one"], [w!"we", w!"will"], [w!"we", w!"shall"], [w!"we", w!"can"], [w!"one", w!"can"]].findSome? fun t =>
+      if t.length < core.length && core.drop (core.length - t.length) == t then some (core.take (core.length - t.length)) else none
+    let place : List Codes := [w!"section", w!"subsection", w!"paper", w!"article", w!"note", w!"chapter", w!"part", w!"step", w!"appendix", w!"lemma",
+      w!"theorem", w!"proposition", w!"remark", w!"example", w!"proof", w!"paragraph", w!"work"]
+    match core, before with
+    | p :: _, some b =>
+      if p == w!"in" then (match b with
+        | _ :: a :: r => [w!"this", w!"the", w!"our"].contains a && (r.getLast?).any place.contains &&
+            r.dropLast.all [w!"present", w!"last", w!"final", w!"second", w!"third", w!"whole"].contains
+        | _ => false)
+      else [w!"by", w!"with", w!"via", w!"from", w!"through"].contains p && b.length ≥ 2 && !limited b
+    | p :: _, none => !limited core && core.getLast? != some w!"to" && (core.any wShowing.contains ||
+        -- (not `Taking $a$ and $b$ shows that`: of these alone)
+        (wWorking.contains p && !(p == w!"taking" && (match front.dropWhile (fun c => match c with | .w w => w != w!"taking" | _ => true) with
+          | _ :: .m _ :: _ => true
+          | _ => false))))
+    | [], _ => false
+
+/-- A subject in words that introduces a claim, before `show that`: `Comparing the two terms in the maximum
 shows that`, `a direct computation shows that` (at least two words, and formulas that state
-nothing). It asserts nothing; the chunks after `that` (and an optional comma). -/
+nothing, `claimingFront`). It asserts nothing; the chunks after `that` (and an optional comma). -/
 def showsThat (cs : List Chunk) : Option (List Chunk) :=
   match cs with
-  | .w _ :: _ => go 32 cs 0
+  | .w _ :: _ => go 32 cs []
   | _ => none
 where
-  go : Nat → List Chunk → Nat → Option (List Chunk)
+  go : Nat → List Chunk → List Chunk → Option (List Chunk)
     | 0, _, _ => none
-    | f + 1, cs, n =>
+    | f + 1, cs, front =>
       match kw [w!"shows", w!"that"] cs <|> kw [w!"show", w!"that"] cs with
-      | some r => if n ≥ 2 then some (optPunct 44 r) else none
+      | some r => if claimingFront front.reverse then some (optPunct 44 r) else none
       | none => match cs with
-        | c :: r => if descChunk c && !(match c with | .w w => statesSomething w | _ => false) then go f r (match c with | .w _ => n + 1 | _ => n) else none
+        | c :: r => if (match c with | .w _ | .m _ | .p 45 | .p 39 => true | _ => false) then go f r (c :: front) else none
         | [] => none
+
+/-- Whether the words in front of `give $φ$` claim the formula (`The bounds for $D$ and $\Phi^2$ give …`): not after a negation, an aim or a doubt
+(`wWithheld`), and not where they speak of one case or a part of the numbers alone. -/
+def givingFront (front : List Chunk) : Bool :=
+  let ws := spokenWords front
+  !(withholds ws || refutes ws || ws.any [w!"will", w!"shall", w!"can", w!"case"].contains || ws.getLast? == some w!"to" ||
+    ws.take 2 == [w!"it", w!"is"] || (ws.dropWhile (· != w!"for")).any wPartial.contains)
 
 /-- Further citations after a first one: `CITE, CITE and CITE` (`By \eqref{a} and
 Lemma~\ref{l}, …`). -/
@@ -1084,7 +1218,7 @@ def topicPhrase (cs : List Chunk) : Option (List Chunk) := do
         w!"example", w!"instance"].contains w0 then none else
     let ws := r.takeWhile (fun c => match c with | .w _ => true | _ => false)
     match r.drop ws.length with
-    | .p 44 :: r' => if ws.length ≤ 4 then some r' else none
+    | .p 44 :: r' => if ws.length ≤ 4 && !refutes (spokenWords ws) then some r' else none
     | _ => none
   | _ => none
 
@@ -1094,7 +1228,7 @@ def withReason (cs : List Chunk) : Option (List Chunk) := do
   let r ← kw [w!"with"] cs
   let ws := r.takeWhile descChunk
   let nw := (ws.filter fun c => match c with | .w _ => true | _ => false).length
-  if nw < 2 then none else
+  if nw < 2 || refutes (spokenWords ws) then none else
   match r.drop ws.length with
   | .p 44 :: r' => some r'
   | _ => none
@@ -1174,6 +1308,24 @@ by none of these words. -/
 inductive Lead where
   | cond | range | every | keep | other
   deriving DecidableEq, Repr, Inhabited, Lean.ToExpr
+
+/-- What the words of a sentence say of the assumptions before it. -/
+structure Turn where
+  /-- `Conversely, …` -/
+  converse : Bool := false
+  /-- `Suppose first that …`: the first of several cases. -/
+  first : Bool := false
+  /-- `Without loss of generality, assume that …`, `We may assume that …`: not the assumption that a contradiction refutes, nor one that another
+  case replaces. -/
+  costless : Bool := false
+  /-- `Now let $x\le1$.`, `Then let …`: the sentence goes on to something else. -/
+  next : Bool := false
+  /-- `On the other hand, let $x\le1$.`: the opposite of the case before it. -/
+  opposite : Bool := false
+  /-- The sentence has a word such as `suppose`. A condition that it states without one belongs to the object that it introduces (`Let $c>0$ be such
+  that …`): no assumption either. -/
+  assumes : Bool := false
+  deriving Repr, Inhabited, Lean.ToExpr
 
 /-- The letters that a binder names, as far as its formulas show them: those that it binds, and those of its bounds, domains and conditions. -/
 def namedBy (b : Bind) : List Codes :=
@@ -2244,8 +2396,8 @@ inductive Clause where
   | adjectives (s : MT) (adjs : List (List Codes × Option MT))
   /-- `Both constants are sharp.`, `The bound is sharp.`: each inequality `a ≤ b` of
   the preceding claim about every element of a domain cannot be improved: for every
-  `ε > 0`, some element has `b - a < ε`. -/
-  | sharp
+  `ε > 0`, some element has `b - a < ε`. `count`: 1 for `the constant`, 2 for `both constants`, 0 for `the constants`. -/
+  | sharp (count : Nat)
   /-- `$x$ is NAME[, NAME] and|or NAME`: notions the article defines (`disj`: `or`). -/
   | notions (s : MT) (names : List (List Codes)) (disj : Bool)
   /-- `every NP is NAME [and|or NAME]`. -/
@@ -3143,15 +3295,94 @@ def notionList (cs : List Chunk) : Option (List (List Codes) × Bool × List Chu
     else if !clauseEnd r3 then none else some ([n1, n2], disj, r3)
   | none => if clauseEnd r1 then some ([n1], false, r1) else none
 
-/-- `[the WORDS] $X$`, possibly `$X\coloneqq e$`: a term named by a phrase. -/
-def namedTerm (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chunk) := do
-  let r ← match kw [w!"the"] cs with
+/-! ### Nouns before a formula
+
+`the integer $x$ is positive` says two things of `x`. The clause of the noun is `.isA x (@noun integer)`, and it is joined to the clause of the verb (`.both`). A noun
+that says nothing of a formula (`the number $x$`) has no clause. Where the text has said it before, or the type of the formula says it, the compiler
+leaves it out (`Compile.nounTm`, `Elab.withoutSaid`). -/
+
+/-- The word before the words of a noun, in the clause that says what the noun says of a formula. -/
+def nounMark : Codes := w!"@noun"
+
+/-- Whether the clause is what a noun before a formula says of it. -/
+def Clause.isNoun : Clause → Bool
+  | .isA _ (.w m :: _) _ => m == nounMark
+  | _ => false
+
+/-- The clause without what the nouns before its formulas say. -/
+def Clause.bare : Clause → Clause
+  | .both cs => match cs.filter (!·.isNoun) with
+    | [c] => c
+    | _ => .both cs
+  | c => c
+
+/-- Nouns that say nothing of a formula (`the number $x$`, `the point $x$`). -/
+def plainNouns : List Codes := [w!"number", w!"numbers", w!"value", w!"values", w!"quantity", w!"quantities", w!"expression", w!"expressions", w!"point",
+  w!"points", w!"element", w!"elements", w!"object", w!"objects", w!"term", w!"terms"]
+
+/-- Nouns for a value that something has (`the length $x$`): the sentence is about the value. -/
+def valueNouns : List Codes := [w!"distance", w!"distances", w!"length", w!"lengths", w!"norm", w!"norms", w!"degree", w!"degrees", w!"size", w!"sizes",
+  w!"cardinality", w!"cardinalities", w!"maximum", w!"maxima", w!"minimum", w!"minima", w!"supremum", w!"suprema", w!"infimum", w!"infima"]
+
+/-- The operation that words name (`the sum $a+b$`, `the square roots $\sqrt a$ and $\sqrt b$`), in the singular. -/
+def operationNoun (ws : List Codes) : Option Codes :=
+  let one (w : Codes) : Codes := if w.getLast? == some 115 then w.dropLast else w
+  match ws with
+  | [w] =>
+    if [w!"sum", w!"product", w!"quotient", w!"ratio", w!"fraction", w!"difference", w!"power", w!"composition", w!"composite", w!"union",
+      w!"intersection", w!"integral", w!"limit", w!"factorial", w!"derivative"].contains (one w) then some (one w) else none
+  | [a, w] =>
+    if (a == w!"binomial" && one w == w!"coefficient") || (a == w!"absolute" && one w == w!"value") || (a == w!"square" && one w == w!"root") then some a
+    else none
+  | _ => none
+
+/-- Whether a formula may stand after the name of an operation: it is written with this operation, or shows none (`the sum $S_n$`), not `the sum $ab$`. -/
+def fitsOperation (n : Codes) (m : MT) : Bool :=
+  let has : List Codes := match m with
+    | .add _ _ | .bigop true _ _ _ _ => [w!"sum"]
+    | .minus _ _ => [w!"sum", w!"difference"]
+    | .mul _ _ | .bigop false _ _ _ _ => [w!"product"]
+    | .div _ _ | .frac _ _ => [w!"quotient", w!"ratio", w!"fraction"]
+    | .abs _ => [w!"absolute"]
+    | .int _ _ _ _ => [w!"integral"]
+    | .limit _ _ _ => [w!"limit"]
+    | .app (.id s) _ =>
+      if s == w!"\\cup" || s == w!"@bigcup" then [w!"union"]
+      else if s == w!"\\cap" || s == w!"@bigcap" then [w!"intersection"]
+      else if s == w!"\\circ" then [w!"composition", w!"composite"]
+      else if s == w!"\\setminus" then [w!"difference"]
+      else [n]
+    | _ => [n]
+  has.contains n
+
+/-- What the words `ws` before the formula `m` say of it, as a clause; none for a noun that says nothing. -/
+def nounClause (ws : List Chunk) (m : MT) : List Clause :=
+  let idle := [w!"given", w!"arbitrary", w!"chosen", w!"fixed", w!"resulting", w!"corresponding", w!"above"]
+  let words := ws.map fun (c : Chunk) => match c with | .w w => lower w | _ => w!"-"
+  -- (`the fixed point $x$`: a term of its own)
+  let ws' := if (words.zip (words.drop 1)).any fun (a, b) => a == w!"fixed" && (b == w!"point" || b == w!"points") then ws else
+    ws.dropWhile fun (c : Chunk) => match c with | .w w => idle.contains (lower w) | _ => false
+  let x := match m with | .chain x (_ :: _) => x | m => m
+  let keys := ws'.map fun (c : Chunk) => match c with | .w w => lower w | _ => w!"-"
+  let plain : Bool := match keys with
+    | [] => true
+    | [w] => plainNouns.contains w || valueNouns.contains w
+    | _ => false
+  if plain || (operationNoun keys).any (fitsOperation · x) then [] else
+  [.isA x (.w nounMark :: ws') false]
+
+/-- The clause `c` with those of the nouns in it. -/
+def withNouns (ns : List Clause) (c : Clause) : Clause := if ns.isEmpty then c else .both (ns ++ [c])
+
+/-- `[the WORDS] $X$`, possibly `$X\coloneqq e$`: a term named by a phrase, with what the words say of it (`nounClause`). -/
+def namedTerm (cs : List Chunk) (obj : Bool := false) : Option (List Clause × MT × List Chunk) := do
+  match kw [w!"the"] cs with
     | some r' =>
       -- (`the $n$th coefficient of $f$`: an ordinal number first, a notion of the vocabulary)
       if (match r' with
           | .m _ :: .w o :: _ => o == w!"th" || o == w!"st" || o == w!"nd" || o == w!"rd"
           | _ => false) then
-        if let some r := notionSubj cs <|> notionSubj cs true then return r
+        if let some (m, r) := notionSubj cs <|> notionSubj cs true then return ([], m, r)
       let ws := r'.takeWhile (fun c => match c with | .w _ | .p 45 => true | _ => false)
       -- (the words name the term: `the arithmetic mean $\frac{a+b}{2}$`; after a
       -- preposition the formula is not what they name: `the probability of an exit at $-1$`)
@@ -3163,10 +3394,13 @@ def namedTerm (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chunk
       let preps := if obj then preps ++ [w!"modulo"] else preps
       -- (or a notion of the vocabulary with its arguments: `the distance between $P$ and $Q$`)
       if ws.any (fun c => match c with | .w w => preps.contains (lower w) | _ => false) then
-        return ← (if obj then notionSubj cs true <|> notionSubj cs else notionSubj cs <|> notionSubj cs true)
-      else some (r'.drop ws.length)
-    | none => some cs
-  formula r
+        let (m, r) ← (if obj then notionSubj cs true <|> notionSubj cs else notionSubj cs <|> notionSubj cs true)
+        return ([], m, r)
+      let (m, r) ← formula (r'.drop ws.length)
+      some (nounClause ws m, m, r)
+    | none =>
+      let (m, r) ← formula cs
+      some ([], m, r)
 
 /-- `is at most`, `is at least`, `is less than`, `is greater than`, `is equal to`,
 `does not exceed`, `equals`. -/
@@ -3559,17 +3793,22 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let r1 ← [w!"constants", w!"constant", w!"bounds", w!"bound", w!"inequalities", w!"inequality",
         w!"estimates", w!"estimate"].findSome? (fun w => kw [w] r0)
       let r2 ← kw [w!"are", w!"sharp"] r1 <|> kw [w!"is", w!"sharp"] r1
-      some (Clause.sharp, r2)) with
+      let count : Nat := if (kw [w!"both"] cs).isSome then 2 else
+        if [w!"constant", w!"bound", w!"inequality", w!"estimate"].any fun w => (kw [w] r0).isSome then 1 else 0
+      some (Clause.sharp count, r2)) with
   | some res => some res
   | none =>
   -- [the function|map|set] $X$ is ADJ, ADJ and ADJ
   match (do
       let fn := (kw [w!"the", w!"function"] cs <|> kw [w!"the", w!"map"] cs).isSome
+      let interval := (kw [w!"the", w!"interval"] cs).isSome
       let cs := match kw [w!"the", w!"function"] cs <|> kw [w!"the", w!"map"] cs <|> kw [w!"the", w!"set"] cs <|>
           kw [w!"the", w!"interval"] cs <|>
           kw [w!"the", w!"number"] cs <|> kw [w!"the", w!"class"] cs with
         | some r => r | none => cs
       let (m, r) ← formula cs
+      -- (`the interval $A$` says that `A` is one, `nounSubject`)
+      if interval && !(match m with | .interval _ _ | .ival _ _ _ _ => true | _ => false) then none
       -- (`the function $f(x)=e^x$`: the map `x\mapsto e^x`)
       let m := match fn, m with
         | true, .chain (.app (.id _) [.id x]) [(.eq, e)] => MT.mapsto (.id x) e
@@ -3594,11 +3833,16 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   | none =>
   match (do
       let r ← kw [w!"equality", w!"holds", w!"exactly"] cs <|> kw [w!"it", w!"holds", w!"exactly"] cs
+      -- (`Equality holds if and only if $x=0$ or $x=1$.`: the condition does not end before `or`)
+      let whole (r : List Chunk) : Option Unit := match r with
+        | .w a :: _ => if a == w!"or" || a == w!"and" then none else some ()
+        | _ => some ()
       match kw [w!"on"] r with
-      | some r1 => do let (m, r2) ← formula r1; some (Clause.equalityOn m, r2)
+      | some r1 => do let (m, r2) ← formula r1; whole r2; some (Clause.equalityOn m, r2)
       | none => do
         let r1 ← kw [w!"when"] r
         let (m, r2) ← formula r1
+        whole r2
         some (Clause.equalityWhen m, r2)) with
   | some res => some res
   | none =>
@@ -3893,9 +4137,9 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   | none =>
   -- [the WORDS] $X$ is at most [the WORDS] $Y$
   match (do
-      let (l, r) ← namedTerm cs
+      let (ns, l, r) ← namedTerm cs
       let (rel, r1) ← compareRel r
-      let (rr, r2) ← namedTerm r1 true
+      let (ns', rr, r2) ← namedTerm r1 true
       -- (`$f$ is smaller than $g$ in the hazard rate order`: a stochastic order of the
       -- vocabulary, an adjective below)
       let isOrder := (do
@@ -3903,8 +4147,8 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
         (r3.take 6).find? fun (c : Chunk) => match c with | .w w => w == w!"order" | _ => false).isSome
       if isOrder then none
       -- (membership, `lies in`, is the formula's `\in`)
-      if rel == Rel.mem || rel == Rel.nmem || rel == Rel.dvd || rel == Rel.ndvd then return (Clause.fact (.chain l [(rel, rr)]), r2)
-      some (Clause.compare l rel rr, r2)) with
+      if rel == Rel.mem || rel == Rel.nmem || rel == Rel.dvd || rel == Rel.ndvd then return (withNouns (ns ++ ns') (Clause.fact (.chain l [(rel, rr)])), r2)
+      some (withNouns (ns ++ ns') (Clause.compare l rel rr), r2)) with
   | some res => some res
   | none =>
   -- `the equation $x^4+y^4=z^4$ has no solution in positive integers`, `has a solution in
@@ -4493,18 +4737,20 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
             | _ => false
           -- (`$x$ is the integer with $2x=2$ and $x>0$`: the conditions on `x` say which integer it is, `Compile.theNoun`)
           let definite := match np.head? with | some (.w t) => t == w!"the" | _ => false
-          if definite && withAt.isSome then
+          if definite && np.any (fun c => match c with | .w w => [w!"with", w!"such", w!"satisfying"].contains w | _ => false) then
             let onSubject (ts : List MTok) : Bool := match f with
               | .id v => (Math.parseFormula ts).any fun m => states m && MT.mentions v 64 m
               | _ => false
+            -- (also `… and $xe=x$ for all $x\in G$`, `everyNPAfter`, and `… and $x>0$ if and only if $x=2$`)
+            let ends (r : List Chunk) : Bool := clauseEnd r || (kw [w!"and"] r <|> kw [w!"if", w!"and", w!"only", w!"if"] r <|> kw [w!"iff"] r).isSome ||
+              match r with | .w u :: .w q :: _ => u == w!"for" && [w!"all", w!"every", w!"each", w!"any", w!"some"].contains q | _ => false
             let rec andOnSubject : Nat → List Chunk → List Chunk → List Chunk × List Chunk
               | 0, np, r => (np, r)
               | g + 1, np, r => match r with
-                | .w a :: .m us :: r' =>
-                  if a == w!"and" && onSubject us && (clauseEnd r' || (kw [w!"and"] r').isSome) then andOnSubject g (np ++ [.w a, .m us]) r' else (np, r)
+                | .w a :: .m us :: r' => if a == w!"and" && onSubject us && ends r' then andOnSubject g (np ++ [.w a, .m us]) r' else (np, r)
                 | _ => (np, r)
             let (np, r3) := match np.getLast? with | some (.m ts) => if onSubject ts then andOnSubject 4 np r3 else (np, r3) | _ => (np, r3)
-            return (.isA f np neg, r3)
+            return (if withAt.isSome then .isA f np neg else isNP f np neg, r3)
           match withAt with
           | some i =>
             match np.drop (i + 1) with
@@ -4555,10 +4801,11 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
         | some (v :: vs) =>
           let nat := (v :: vs).all fun w => mtIndexedBy w 16 f
           -- (`for every $n$` of no index of a sequence: nothing says what `n` is, `aloneIssue`)
-          -- (and the terms with the letter say where it lies, `valueDom`)
+          -- (and the terms with the letter say where it lies, `valueDom`, also those of a condition: `for every $x$ with $f(x)=0$`)
           let dflt : MT := if nat then .id w!"\\mathbb{N}" else if (v :: vs).any Math.isIndexLetter then Math.alone Math.unstatedReals
             else Math.alone (.id w!"\\mathbb{R}")
-          some (v :: vs, Math.valueDom dflt (v :: vs) f)
+          let says : List MT := f :: ((r : List Chunk).take 16).filterMap fun (c : Chunk) => match c with | .m ts => Math.parseFormula ts | _ => none
+          some (v :: vs, Math.valueDom dflt (v :: vs) (.conj says))
         | _ => none
       -- `$φ$ for some integer $k$`, `… for some $x\in A$`, `… for some integers $p$ and $q$ with
       -- $q\ne0$`, `… for some $x$`: there is such an object, with `φ`
@@ -4879,7 +5126,7 @@ def npVerbClause (cs : List Chunk) : Option (Clause × List Chunk) := do
 whole list (`$S$ is compact and perfect`, `compact` a standard adjective and `perfect`
 one of a field) reads further. And where the clause is a formula alone that words follow
 which no form of a clause reads (`$x$ dominates $y$`): a verb, for the article to define. -/
-def clause2 (cs : List Chunk) : Option (Clause × List Chunk) :=
+def clause2Core (cs : List Chunk) : Option (Clause × List Chunk) :=
   match clause1 cs with
   | some (.adjectives m adjs, r2) =>
     if moreWords r2 then
@@ -4897,21 +5144,57 @@ def clause2 (cs : List Chunk) : Option (Clause × List Chunk) :=
 def furtherVerbs : List Codes := [w!"is", w!"has", w!"contains", w!"divides", w!"lies", w!"belongs", w!"converges", w!"diverges",
   w!"satisfies", w!"equals", w!"does"]
 
+/-- `the integer $x$ is positive`: the words before a formula and its verb, the formula, and the clause from the formula on. The formula is a letter with its
+indices, or any value of an integer (`the integer $2k$ is even`). The names of operations and values (`the sum $a+b$`, `the length $x$`) are left to the other
+wordings of the sentence. -/
+def nounSubject (cs : List Chunk) : Option (List Chunk × MT × List Chunk) := do
+  let stops := [w!"that", w!"which", w!"such", w!"whose", w!"than", w!"only", w!"same", w!"other", w!"following", w!"be", w!"has", w!"have", w!"contains",
+    w!"satisfies", w!"lies", w!"belongs", w!"does", w!"over", w!"under", w!"into", w!"onto"]
+  let r ← kw [w!"the"] cs
+  let ws := r.takeWhile fun (c : Chunk) => match c with
+    | .w w => !notionStops.contains w && !stops.contains w
+    | .p 45 => true
+    | _ => false
+  let names := ws.filterMap fun (c : Chunk) => match c with | .w w => some (lower w) | _ => none
+  if names.isEmpty || names.length > 4 || (operationNoun names).isSome || (match names with | [w] => valueNouns.contains w | _ => false) then none
+  let rest := r.drop ws.length
+  let (ts, r1) ← mathChunk rest
+  let m ← Math.parseFormula ts
+  let integer : Bool := match ws with | [.w w] => w == w!"integer" | _ => false
+  let fits : Bool := match m with
+    | .id _ | .sub (.id _) _ | .sup (.id _) _ => true
+    | .chain _ (_ :: _) | .conj _ => false
+    | _ => integer
+  if !fits then none
+  let v ← r1.head?
+  if !(match v with
+      | .w w => [w!"is", w!"are", w!"has", w!"have", w!"contains", w!"satisfies", w!"admits", w!"lies", w!"belongs", w!"does", w!"equals", w!"exceeds",
+          w!"divides", w!"converges", w!"diverges"].contains w
+      | _ => false) then none
+  some (ws, m, rest)
+
+/-- `clause2Core`, or the clause of a formula with a noun before it (`nounSubject`). -/
+def clause2 (cs : List Chunk) : Option (Clause × List Chunk) :=
+  (clause2Core cs).orElse fun _ => do
+    let (ws, m, r) ← nounSubject cs
+    let (c, r') ← clause2Core r
+    some (withNouns (nounClause ws m) c, r')
+
 /-- `$G$ is connected and has no cycle`: after a clause about a formula, `and` and a verb go on
 with the same subject (`$G$ is connected and $G$ has no cycle`), both. -/
 def ellipticMore (cs : List Chunk) (res : Clause × List Chunk) : Clause × List Chunk :=
   match cs, res.2 with
   | .m s :: .w _ :: _, .w a :: r@(.w v :: _) =>
     if a == w!"and" && furtherVerbs.contains v then
-      match clause2 (.m s :: r) with
+      match clause2Core (.m s :: r) with
       | some (c2, r2) => (.both [res.1, c2], r2)
       | none => res
     else res
   | _, _ => res
 
-/-- `clause2`, and `$G$ is finite and has order $4$` (where the words after `is` would swallow
+/-- `clause2Core`, and `$G$ is finite and has order $4$` (where the words after `is` would swallow
 `and has …`): the clause before `and`, then the same subject with the verb after it. -/
-def clause2E (cs : List Chunk) : Option (Clause × List Chunk) :=
+def clause2E0 (cs : List Chunk) : Option (Clause × List Chunk) :=
   let split : Option (Clause × List Chunk) := do
     let .m _ :: .w _ :: _ := cs | none
     let i ← (List.range cs.length).find? fun i => match (cs[i]? : Option Chunk), (cs[i + 1]? : Option Chunk) with
@@ -4920,12 +5203,27 @@ def clause2E (cs : List Chunk) : Option (Clause × List Chunk) :=
     if i == 0 then none
     -- (not inside `if and only if`)
     if (cs.take i).any (fun c => match c with | .w w => w == w!"if" || w == w!"iff" || w == w!"or" | _ => false) then none
-    let (p, r) ← clause2 (cs.take i ++ [.p 46])
+    let (p, r) ← clause2Core (cs.take i ++ [.p 46])
     if !(match r with | [] | [.p 46] => true | _ => false) then none
     let res := ellipticMore cs (p, cs.drop i)
     if res.2.length == (cs.drop i).length then none
     some res
-  split <|> (clause2 cs).map (ellipticMore cs)
+  split <|> (clause2Core cs).map (ellipticMore cs)
+
+/-- `clause2E0`, or the clause of a formula with a noun before it (`nounSubject`): also where the reading with the noun ends before `and` and a second verb (`the
+integer $x$ is at least $1$ and is odd`). -/
+def clause2E (cs : List Chunk) : Option (Clause × List Chunk) :=
+  let noun : Option (Clause × List Chunk) := do
+    let (ws, m, r) ← nounSubject cs
+    let (c, r') ← clause2E0 r
+    some (withNouns (nounClause ws m) c, r')
+  match clause2E0 cs with
+  | some (c, r) =>
+    let more : Bool := match r with
+      | .w a :: .w v :: _ => a == w!"and" && furtherVerbs.contains v
+      | _ => false
+    if more then noun.orElse fun _ => some (c, r) else some (c, r)
+  | none => noun
 
 /-- A clause, or two of them joined by `if and only if` or by `or`
 (`$S$ is compact if and only if $S$ is closed and bounded`, `$G$ is cyclic or $G$ is
@@ -5064,12 +5362,16 @@ def countedOf (cs : List Chunk) : Option (Clause × List Chunk) := do
   let (mode, r) ← (kw [w!"exactly", w!"one", w!"of"] cs).map (0, ·) <|> (kw [w!"at", w!"least", w!"one", w!"of"] cs).map (1, ·) <|>
     (kw [w!"at", w!"most", w!"one", w!"of"] cs).map (2, ·) <|> (kw [w!"each", w!"of"] cs).map (3, ·) <|>
     (kw [w!"neither", w!"of"] cs).map (4, ·) <|> (kw [w!"none", w!"of"] cs).map (4, ·)
-  -- (`of the integers $n$ and $n+1$`: the words before the formulas name them)
-  let r := match kw [w!"the"] r with
+  -- (`of the integers $n$ and $n+1$`: the words before the formulas say what each of them is; not `of the statements $a<b$ and $b<a$`)
+  let (names, r) : List Chunk × List Chunk := match kw [w!"the"] r with
     | some r1 =>
       let ws := r1.takeWhile fun c => match c with | .w _ => true | _ => false
-      if ws.length ≤ 2 && (match r1.drop ws.length with | .m _ :: _ => true | _ => false) then r1.drop ws.length else r
-    | none => r
+      let stated : Bool := match ws.getLast? with
+        | some (.w w) => [w!"statements", w!"conditions", w!"inequalities", w!"equations", w!"relations", w!"properties", w!"assertions", w!"identities",
+            w!"formulas", w!"claims", w!"cases", w!"alternatives", w!"equalities", w!"inclusions", w!"assumptions", w!"possibilities"].contains w
+        | _ => false
+      if ws.length ≤ 2 && (match r1.drop ws.length with | .m _ :: _ => true | _ => false) then (if stated then [] else ws, r1.drop ws.length) else ([], r)
+    | none => ([], r)
   -- the formulas: separated by commas, `and`, `or`
   let rec items : Nat → List Chunk → List (List MTok) → Option (List (List MTok) × List Chunk)
     | 0, _, _ => none
@@ -5128,7 +5430,10 @@ def countedOf (cs : List Chunk) : Option (Clause × List Chunk) := do
       .both pairs
     | 3 => .both cs'
     | _ => .both (cs'.map Clause.noneExist)
-  some (result, rest)
+  let ns := fs.flatMap fun f => match Math.parseFormula f with
+    | some (.chain _ (_ :: _)) | none => []
+    | some m => nounClause names m
+  some (withNouns ns result, rest)
 
 /-- A clause: one about several formulas and how many of them hold (`countedOf`), or `clause0`. -/
 def clause (cs : List Chunk) : Option (Clause × List Chunk) :=
@@ -6067,7 +6372,7 @@ def wordsReason (cs : List Chunk) : Option (List Chunk) :=
   let rest := cs.drop part.length
   match rest with
   | .p 44 :: r =>
-    if nw < 2 then none else
+    if nw < 2 || refutes (spokenWords part) then none else
     -- (a relative clause in words after a comma belongs to the reason: `since the
     -- hypothesis applies to $C_\varepsilon$, whose maximal correlation is $1$,`)
     match r with
@@ -6151,6 +6456,7 @@ def cclause (cs : List Chunk) : Option (CClause × List Chunk) :=
       let (n, r1) := reasonSpan r0
       if n < 2 then none
       let r2 ← kw [w!"gives"] r1 <|> kw [w!"give"] r1
+      if !givingFront (r0.take (r0.length - r1.length)) then none
       let (m, r3) ← formula r2
       some (m, r3)) with
   | some (m, r3) => some (⟨pre, .fact m, [], [], []⟩, r3)
@@ -6461,7 +6767,7 @@ def clauses : Nat → List Chunk → List CClause → Option (List CClause)
           let ws := r2.takeWhile (fun (c : Chunk) => match c with | .w _ | .p 45 => true | _ => false)
           if ws.isEmpty || ws.length > 6 then none
           if !(match ws.getLast? with
-              | some (.w w) => [w!"satisfy", w!"satisfies", w!"obey", w!"obeys", w!"fulfil", w!"fulfill"].contains w
+              | some (.w w) => [w!"satisfy", w!"satisfies", w!"obey", w!"obeys", w!"fulfil", w!"fulfill"].contains w && !withholds (spokenWords ws)
               | _ => false) then none
           match r2.drop ws.length with | .m t :: r3 => some (.m t :: r3) | .d t l :: r3 => some (.d t l :: r3) | _ => none)
       let next := lead r <|> next
@@ -8435,7 +8741,9 @@ def wForContradiction : List (List Codes) :=
    [w!"for", w!"the", w!"sake", w!"of", w!"contradiction"], [w!"for", w!"a", w!"contradiction"],
    [w!"for", w!"contradiction"], [w!"by", w!"way", w!"of", w!"contradiction"],
    [w!"by", w!"contradiction"], [w!"to", w!"the", w!"contrary"], [w!"on", w!"the", w!"contrary"],
-   [w!"towards", w!"a", w!"contradiction"], [w!"toward", w!"a", w!"contradiction"]]
+   [w!"towards", w!"a", w!"contradiction"], [w!"toward", w!"a", w!"contradiction"], [w!"to", w!"obtain", w!"a", w!"contradiction"],
+   [w!"to", w!"get", w!"a", w!"contradiction"], [w!"to", w!"derive", w!"a", w!"contradiction"], [w!"to", w!"reach", w!"a", w!"contradiction"],
+   [w!"aiming", w!"for", w!"a", w!"contradiction"], [w!"seeking", w!"a", w!"contradiction"], [w!"arguing", w!"by", w!"contradiction"]]
 
 /-- The words around `assume`: whether they add a hypothesis, begin a case, or make the
 hypothesis for contradiction; and the rest. -/
@@ -8534,7 +8842,10 @@ def supposeSent (cs : List Chunk) : Option Sent := do
 /-- The words of a contradiction. -/
 def wContradiction : List (List Codes) :=
   [[w!"this", w!"is", w!"a", w!"contradiction"], [w!"this", w!"is", w!"absurd"],
-   [w!"this", w!"is", w!"impossible"], [w!"this", w!"gives", w!"a", w!"contradiction"],
+   [w!"this", w!"is", w!"impossible"], [w!"this", w!"is", w!"not", w!"possible"], [w!"this", w!"is", w!"contradictory"],
+   [w!"this", w!"cannot", w!"happen"], [w!"this", w!"cannot", w!"occur"], [w!"this", w!"cannot", w!"hold"], [w!"this", w!"cannot", w!"be"],
+   [w!"this", w!"leads", w!"to", w!"a", w!"contradiction"], [w!"this", w!"results", w!"in", w!"a", w!"contradiction"],
+   [w!"we", w!"derive", w!"a", w!"contradiction"], [w!"we", w!"find", w!"a", w!"contradiction"], [w!"this", w!"gives", w!"a", w!"contradiction"],
    [w!"this", w!"yields", w!"a", w!"contradiction"], [w!"this", w!"contradicts"],
    [w!"we", w!"get", w!"a", w!"contradiction"], [w!"we", w!"reach", w!"a", w!"contradiction"],
    [w!"we", w!"have", w!"a", w!"contradiction"], [w!"we", w!"arrive", w!"at", w!"a", w!"contradiction"],
@@ -8558,7 +8869,7 @@ def contradictionSent (cs : List Chunk) : Option Sent := do
     if isEnd r then some (.contradiction []) else none
 
 /-- The sentence without a final `, a contradiction.` (`, which is a contradiction.`, `,
-which is absurd.`, `, which is impossible.`), if it ends so. -/
+which is absurd.`, `, which is impossible.`, `, which cannot happen.`, `, contradicting our assumption.`), if it ends so. -/
 def stripContradiction (cs : List Chunk) : Option (List Chunk) :=
   let strip (ws : List Codes) : Option (List Chunk) :=
     let n := ws.length + 2
@@ -8569,8 +8880,11 @@ def stripContradiction (cs : List Chunk) : Option (List Chunk) :=
       | some [.p 46] => some (cs.take (cs.length - n) ++ [.p 46])
       | _ => none
     | _ => none
-  [[w!"a", w!"contradiction"], [w!"which", w!"is", w!"a", w!"contradiction"],
-    [w!"which", w!"is", w!"absurd"], [w!"which", w!"is", w!"impossible"]].findSome? strip
+  let ofAssumption : List (List Codes) := [[w!"contradicting"], [w!"which", w!"contradicts"], [w!"a", w!"contradiction", w!"to"]].flatMap fun p =>
+    [[w!"our", w!"assumption"], [w!"the", w!"assumption"], [w!"our", w!"hypothesis"], [w!"the", w!"hypothesis"]].map (p ++ ·)
+  ([[w!"a", w!"contradiction"], [w!"which", w!"is", w!"a", w!"contradiction"],
+    [w!"which", w!"is", w!"absurd"], [w!"which", w!"is", w!"impossible"], [w!"which", w!"is", w!"not", w!"possible"],
+    [w!"which", w!"cannot", w!"happen"], [w!"which", w!"cannot", w!"occur"], [w!"which", w!"cannot", w!"be"]] ++ ofAssumption).findSome? strip
 
 /-- The heading of a case, after `\item`: `\emph{$x\ge0$.}`, `\emph{Case 1: $x\ge0$ and
 $y<0$.}`, `\emph{Case (b): $n$ is even.}` -/
@@ -8621,11 +8935,15 @@ def organizeSent (cs : List Chunk) : Option Sent :=
       [w!"the", w!"proof", w!"is", w!"by", w!"contradiction"],
       [w!"we", w!"argue", w!"by", w!"way", w!"of", w!"contradiction"]] cs
     if done r then some .organizes else none
-  -- `We argue by induction on $n$.`
+  -- `We argue by induction on $n$.`, `We argue by strong induction on $n$.`
+  let kinds : List Codes := [w!"strong", w!"complete", w!"mathematical"]
+  let unkind := (cs.zipIdx.filter fun (c, i) => !(match c, cs[i + 1]? with
+    | .w w, some (.w u) => u == w!"induction" && kinds.contains w
+    | _, _ => false)).map (·.1)
   let induction : Option Sent := do
     let r ← anyKw [[w!"we", w!"argue", w!"by", w!"induction", w!"on"], [w!"we", w!"proceed", w!"by", w!"induction", w!"on"],
       [w!"the", w!"proof", w!"is", w!"by", w!"induction", w!"on"], [w!"we", w!"use", w!"induction", w!"on"],
-      [w!"by", w!"induction", w!"on"]] cs
+      [w!"by", w!"induction", w!"on"]] unkind
     match r with
     | .m [.id v] :: r' => if done r' then some (.inductionOn v) else none
     | _ => none
@@ -9276,7 +9594,7 @@ where
           let (pre, r2) := sincePart.getD ([], r2)
           -- (`For B, the function $q_t$ takes the values …, so CLAUSES`: the description asserts
           -- nothing)
-          let (topic, cs) ← claimsAfter topic r2
+          let (topic, cs) ← claimsAfter topic r2 true
           let cs := pre ++ cs
           let cs := match cs with
             | c :: rest => { c with defs := bdefs ++ c.defs } :: rest
@@ -9291,11 +9609,11 @@ where
       (do
         let (topic, cs) ← claimsAfter topic cs
         some (.claims topic [] cs))
-  /-- `CLAUSES`, or `WORDS, so CLAUSES`, where the reading leaves the words out (`Topic.words`). -/
-  claimsAfter (topic : Topic) (cs : List Chunk) : Option (Topic × List CClause) :=
+  /-- `CLAUSES`, or `WORDS, so CLAUSES`, where the reading leaves the words out (`Topic.words`). `front`: behind a binder. -/
+  claimsAfter (topic : Topic) (cs : List Chunk) (front : Bool := false) : Option (Topic × List CClause) :=
     match clauses 24 cs [] with
     | some cls => some (topic, cls)
-    | none => if topic != .none then none else (descSo cs >>= fun r => clauses 24 r []).map (Topic.words, ·)
+    | none => if topic != .none then none else (descSo cs front >>= fun r => clauses 24 r []).map (Topic.words, ·)
   /-- `and $s\coloneqq e$` after a binder: definitions made with the sentence's binders. -/
   binderDefs : Nat → List Chunk → List MT → List MT × List Chunk
     | 0, cs, acc => (acc.reverse, cs)
@@ -10270,29 +10588,10 @@ def asInSent (cs : List Chunk) : Option Sent := do
 `the NOUN` says of it (`x` is a NOUN) as a part of what is stated. -/
 def theNounSubjSent (cs : List Chunk) : Option Sent := do
   let (topic, cs) := marker cs
-  let r ← kw [w!"the"] cs
-  let ws := r.takeWhile fun c => match c with
-    | .w w => !notionStops.contains w
-    | .p 45 => true
-    | _ => false
-  let nw := (ws.filter fun c => match c with | .w _ => true | _ => false).length
-  if nw == 0 || nw > 4 then none
-  let rest := r.drop ws.length
-  let (ts, r1) ← mathChunk rest
-  -- (a symbol: a letter, a command, with indices)
-  let single := match Math.parseFormula ts with
-    | some (.id _) | some (.sub (.id _) _) | some (.sup (.id _) _) => true
-    | _ => false
-  if !single then none
-  let v ← r1.head?
-  if !(match v with
-      | .w w => [w!"is", w!"are", w!"has", w!"have", w!"contains", w!"satisfies", w!"admits", w!"lies", w!"belongs", w!"does"].contains w
-      | _ => false) then none
-  let (pre, e1) ← clause ([.m ts, .w w!"is", .w w!"a"] ++ ws ++ [.p 46])
-  if !isEnd e1 then none
-  let (c, e2) ← andClauses ([.m ts] ++ r1)
+  let (ws, m, r) ← nounSubject cs
+  let (c, e2) ← andClauses r
   if !isEnd e2 then none
-  some (.claims topic [] [{ cites := [], clause := .both [pre, c] }])
+  some (.claims topic [] [{ cites := [], clause := withNouns (nounClause ws m) c }])
 
 /-- `No NP VP.` as `There is no NP $x$ such that $x$ VP.` (`No integer $n$ satisfies $n^2=2$.`,
 `No perfect square is negative.`, `No prime greater than $2$ is even.`): the noun phrase's
@@ -11495,7 +11794,7 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
     if (match f with | [.id _] => true | _ => false) then none
     let .w v :: _ := after | none
     if ![w!"is", w!"are", w!"has", w!"divides", w!"converges", w!"diverges", w!"satisfies"].contains v then none
-    let trivial := [[w!"number"], [w!"real", w!"number"], [w!"integer"]].contains (plain ws)
+    let trivial := [[w!"number"], [w!"real", w!"number"]].contains (plain ws)
     if trivial then some ([.m f] ++ after)
     else some ([.m f, .w w!"is", .w (if (match (plain ws).head? >>= List.head? with
         | some ch => [97, 101, 105, 111, 117].contains ch | none => false) then w!"an" else w!"a")] ++ ws ++ [.w w!"and", .m f] ++ after)
@@ -13337,6 +13636,14 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
     let pos : Nat := (toks[k]?.map fun (t : PTok) => t.pos).getD 0
     let w (c : Codes) : PTok := ⟨.word c, pos, false⟩
     let first ← mid.head?
+    -- (`For $t>0$, let $A_t$ be the set of all real numbers $x$ with $x^2<t$.`: a family, one set for each `t`, and not one set for one number)
+    let family : Bool := match chunks (toks.length + 1) toks [] with
+      | some (.w _ :: .m r :: .p 44 :: .w l :: .m x :: .w be :: .w art :: _) =>
+        l == w!"let" && [w!"be", w!"denote"].contains be && art == w!"the" && (match familyVar x with
+          | some (_, n, _) => r.contains (.id n)
+          | none => false)
+      | _ => false
+    if w0 == w!"for" && family then none
     let binder : List PTok ← if first.tok == Tok.mopen then some ([w w!"let"] ++ mid ++ [⟨.punct 46, pos, false⟩]) else do
       let a ← textWord first
       if ![w!"a", w!"an", w!"any"].contains a then none

@@ -116,7 +116,7 @@ def main():
     ap.add_argument("--sample", type=sample, default="1", metavar="[K/]N", help="every N-th sentence, from the K-th on")
     ap.add_argument("--update", action="store_true", help="record the numbers of sentences that are right")
     args = ap.parse_args()
-    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     if unknown := [t for t in args.tests if t not in TESTS]:
         ap.error("no test " + ", ".join(unknown) + "; the tests are " + ", ".join(TESTS))
     recorded = {}
