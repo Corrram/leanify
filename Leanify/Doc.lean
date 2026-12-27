@@ -40014,7 +40014,7 @@ def announcesClaims (front : List PTok) : Bool :=
     if !ph!"the following".isPrefixOf ws then none else
     let ws := optional ph!"two three four five six seven eight nine ten" (ws.drop 2)
     some (optional ph!"statements statement assertions assertion claims claim properties property facts fact results result relations relation inequalities inequality identities identity equalities equality equations equation formulas formulae formula estimates estimate bounds bound conclusions conclusion" ws)
-  let holds (ws : List Codes) : Bool := [ph!"hold", ph!"holds", ph!"hold true", ph!"holds true", ph!"are true", ph!"is true", ph!"are valid", ph!"is valid"].contains (optional ph!"all both" ws)
+  let holds (ws : List Codes) : Bool := [ph!"hold", ph!"holds", ph!"hold true", ph!"holds true", ph!"are true", ph!"is true", ph!"are valid", ph!"is valid"].contains (ws.filter (!ph!"all both".contains ·))
   let ws := opener (opener ws)
   ws.isEmpty || (following ws).any holds ||
     [ph!"we have", ph!"one has", ph!"it holds"].any fun p => p.isPrefixOf ws &&
@@ -40043,6 +40043,81 @@ def listInLine (toks : List PTok) : Option (List PTok × List PTok) := do
   if (list.filter fun (t : PTok) => t.tok == .cmd w!"item").length < 2 then none
   some (toks.take k, list)
 
+/-- The list of the sentence, in an environment or in the line (`listInLine`): the words in front of it, and the list. -/
+def listOf (s : Sentence) : Option (List PTok × List PTok) :=
+  let opens (t : PTok) : Bool := !t.math && match t.tok with | .begin e => Lex.wListEnvs.contains e | _ => false
+  match s.toks.findIdx? opens with
+  | some k => some (s.toks.take k, s.toks.drop k)
+  | none => (listInLine s.toks).map fun x =>
+    let mark (t : Tok) : PTok := ⟨t, (x.1.getLast?.map (·.pos)).getD s.start, false⟩
+    (x.1, mark (.begin w!"enumerate") :: x.2 ++ [mark (.finish w!"enumerate")])
+
+/-- The items of a list, without what stands in front of the first one. -/
+def itemsOf (list : List PTok) : List (List PTok) :=
+  (list.foldr (fun (t : PTok) (acc : List PTok × List (List PTok)) =>
+    if !t.math && t.tok == .cmd w!"item" then ([], acc.1 :: acc.2) else (t :: acc.1, acc.2)) ([], [])).2
+
+/-- Whether a word begins a condition. -/
+def beginsCondition (t : PTok) : Bool := !t.math && match t.tok with | .word w => ph!"if when whenever".contains (w.map Lex.lower) | _ => false
+
+/-- The words in front of a list that begin with a condition, cut behind it: `If $x>1$,` and `then the following hold:`. -/
+def conditionInFront (front : List PTok) : Option (List PTok × List PTok) := do
+  let lead := front.takeWhile (!beginsCondition ·)
+  if lead.length == front.length || !announcesClaims lead then none
+  let k ← (List.range front.length).find? fun k => lead.length < k &&
+    (front[k]?).any (fun (t : PTok) => !t.math && t.tok == .punct 44) && announcesClaims (front.drop (k + 1))
+  some (front.take (k + 1), front.drop (k + 1))
+
+/-- The letters that a condition names: not the `x` of `If $f(x)>0$ for all $x\in A$`. -/
+def lettersOfCondition (cond : List PTok) : List Codes :=
+  let is := Natural.items cond
+  let own := Natural.phraseLetters is
+  (Natural.lettersIn is).filter (!own.contains ·)
+
+/-- The finding about a letter that the condition in front of a list names and the range of an item takes up again: `$x$` of `If $x>1$, then (a) $x^2>1$, and (b) for $x<5$ we have $x^2<25$.` The
+condition holds in each item, and the forms of a sentence with several statements would bind another letter there, or drop the condition. So each item is read as a sentence of its own with the
+condition in front of it (`itemSentences`), or the sentence is not read. -/
+def conditionAgain (s : Sentence) : Option Codes := do
+  let rec marked : List PTok → Bool
+    | [] => false
+    | o :: r => (!o.math && match o.tok with
+      | .begin e => Lex.wListEnvs.contains e
+      | .punct 40 => (match r with
+        | w :: c :: _ => c.tok == .punct 41 && (match w.tok with | .word l => Grammar.inlineLabels.any (·.contains l) | _ => false)
+        | _ => false)
+      | _ => false) || marked r
+  if s.ctx.kind == .text || !s.toks.any beginsCondition || !marked s.toks then none
+  let again (x : List PTok × List PTok) : Option Codes := do
+    let (cond, _) ← conditionInFront ((x.1.reverse.takeWhile fun (t : PTok) => t.math || t.tok != .punct 46).reverse)
+    let named := lettersOfCondition cond
+    ((itemsOf x.2).flatMap (Compile.lettersBehind ph!"for all every each any no")).find? named.contains
+  let (front, list) ← listOf s
+  -- (also of a list in the line inside an item)
+  let v ← (again (front, list)).orElse fun _ => (itemsOf list).findSome? fun it => if it.any beginsCondition then (listInLine it).bind again else none
+  let q := w!"$" ++ v ++ w!"$"
+  some (w!"the condition in front of these statements is about " ++ q ++ w!", and one of them has a range of its own for " ++ q ++
+    w!": the words do not say whether the condition still holds there. State all conditions in this statement (If $x>1$ and $x<5$, then …), or use another letter in it")
+
+/-- The finding for a sentence with an item whose label is a word that joins it with the other items (`Lex.joinsItems`): `\item[Either] $A$. \item[Or] $B$.` The items of a list are read as
+statements that all hold. -/
+def joinedLabel (s : Sentence) : Option Codes :=
+  let label (ts : List PTok) : Option Codes := match ts with
+    | o :: r =>
+      if o.math || o.tok != .punct 91 then none else
+      let inside := r.takeWhile fun (p : PTok) => p.tok != .punct 93
+      if inside.length == r.length || inside.any (·.math) then none else
+      match inside.filterMap fun (p : PTok) => match p.tok with | .word w => some w | _ => none with
+      | [w] => if Lex.joinsItems w then some w else none
+      | _ => none
+    | [] => none
+  let rec go : List PTok → Option Codes
+    | [] => none
+    | t :: r => match (if !t.math && t.tok == .cmd w!"item" then label r else none) with
+      | some w => some w
+      | none => go r
+  (match (if s.ctx.items.isEmpty then none else label s.toks) with | some w => some w | none => go s.toks).map fun w =>
+    w!"the label of an item is the word \"" ++ w ++ w!"\", which joins the items, and the items of a list are read as statements that all hold: write one sentence (Either $A$ or $B$; If $A$, then $B$), or give the items other labels"
+
 /-- The last sentence of an item without the comma, the semicolon or the `and` that joins the item with the next one: a full stop ends it. Nothing for a sentence that has one. -/
 def closedItem (toks : List PTok) : Option (List PTok) :=
   let back := (Flex.punctuationOut toks).reverse
@@ -40053,31 +40128,44 @@ def closedItem (toks : List PTok) : Option (List PTok) :=
   | [] => none
 
 /-- The items of the list that is all that the sentence `s` with the number `n` says (`announcesClaims`), as sentences: each of them stands in an item of its own. Sentences in front of a list in
-the line (`Let $x$ be a real number. (a) If …`) come first. With them, how many items there are. -/
+the line (`Let $x$ be a real number. (a) If …`) come first. A condition in front of the list (`conditionInFront`) stands in front of each item, which is one sentence then. With them, how many
+items there are. -/
 def itemSentences (n : Nat) (s : Sentence) : Option (Nat × List Sentence) := do
   if !(match s.ctx.kind with | .result _ => true | _ => false) then none
   let opens (t : PTok) : Bool := !t.math && match t.tok with | .begin e => Lex.wListEnvs.contains e | _ => false
-  let (front, list) ← match s.toks.findIdx? opens with
-    | some k => some (s.toks.take k, s.toks.drop k)
-    | none => (listInLine s.toks).map fun x =>
-      let mark (t : Tok) : PTok := ⟨t, (x.1.getLast?.map (·.pos)).getD s.start, false⟩
-      (x.1, mark (.begin w!"enumerate") :: x.2 ++ [mark (.finish w!"enumerate")])
+  let (front, list) ← listOf s
   -- (a list in an item of the list: the sentence ends with it, and nothing says that the sentences behind it stand in the other items)
   let ends (t : PTok) : Bool := !t.math && match t.tok with | .finish e => Lex.wListEnvs.contains e | _ => false
   if (list.filter opens).length != (list.filter ends).length then none
   let ctx : Context := { s.ctx with partLabels := [] }
   let before := if announcesClaims front then [] else (front.reverse.dropWhile fun (t : PTok) => t.math || t.tok != .punct 46).reverse
-  if !announcesClaims (front.drop before.length) then none
+  let said := front.drop before.length
+  let cond ← if announcesClaims said then some [] else
+    (conditionInFront said).map fun x => x.1 ++ [⟨.word w!"then", (x.1.getLast?.map (·.pos)).getD s.start, false⟩]
   -- (numbers that no item of the article has, `Compile.itemEnv`)
   let first := 100000000 + 1000 * n
   let st := Segment.flush (Segment.go (list.length + 1) list { ctx, items := s.ctx.items, itemCount := first })
   let ss := st.out.reverse
   let count := st.itemCount - first
   let isLast (k : Nat) (t : Sentence) : Bool := (ss[k + 1]?).all fun u => u.ctx.items != t.ctx.items
-  if ss.any (fun t => t.ctx.items.length != s.ctx.items.length + 1) || count == 0 then none
+  if ss.any (fun t => t.ctx.items.length != s.ctx.items.length + 1) || count == 0 || (!cond.isEmpty && ss.length != count) then none
+  let letters := lettersOfCondition cond
+  -- (`$x^2<25$ for every $x\in(0,5)$` behind `If $x>1$, then` would bind another $x$: the finding stands)
+  let another (ts : List PTok) : Bool := (Compile.quantifiedRanges ph!"for all every each any no" (ts.dropWhile (!·.math))).any fun (vs, d, _) =>
+    vs.any letters.contains && !Math.boundAlone d
+  if ss.any (fun t => another t.toks) then none
+  let behind (ts : List PTok) : List PTok := if cond.isEmpty then ts else cond ++ match ts with
+    | ⟨.word w, p, false⟩ :: r =>
+      let w := if ph!"For If The There We Every Each All Any No A An It One When Whenever".contains w then w.map Lex.lower else w
+      -- (`for $x<5$ we have` behind `If $x>1$, then`: one more condition on this $x$, as `if $x<5$ we have`)
+      let one := w == w!"for" && r.head?.any (fun (t : PTok) => t.math || t.tok == .mopen) && match Compile.quantifiedRanges ph!"for" ts with
+        | (vs, d, _) :: _ => vs.all letters.contains && Compile.saysMore d
+        | [] => false
+      ⟨.word (if one then w!"if" else w), p, false⟩ :: r
+    | ts => ts
   let named := ss.zipIdx.map fun (t, k) =>
     let own := (s.ctx.partLabels[t.ctx.items.headD 0 - first - 1]?).getD []
-    { t with toks := if isLast k t then (closedItem t.toks).getD t.toks else t.toks
+    { t with toks := behind (if isLast k t then (closedItem t.toks).getD t.toks else t.toks)
              ctx := { t.ctx with itemLabels := (if own.isEmpty then [] else [own]) ++ s.ctx.itemLabels, headings := s.ctx.headings } }
   some (count, (if before.isEmpty then [] else [{ s with toks := before, ctx }]) ++ named)
 
@@ -40085,6 +40173,7 @@ def itemSentences (n : Nat) (s : Sentence) : Option (Nat × List Sentence) := do
 def compileItems (envs : List (Codes × Nat)) (c r0 : CState) (s : Sentence) (count : Nat) (ss : List Sentence) : Option CState := do
   let step (acc : Option (CState × List Nat × List Nat × List Nat)) (t : Sentence) : Option (CState × List Nat × List Nat × List Nat) := do
     let (d, ds, cs, said) ← acc
+    if (conditionAgain t).isSome then none
     let r := compileSaid envs { d with idx := c.idx, outcomesRev := c.outcomesRev } t
     match r.outcomesRev with
     | .compiled ds' cs' :: _ => some (r, ds ++ ds', cs ++ cs', if cs'.isEmpty then said else (t.ctx.items.headD 0) :: said)
@@ -40098,11 +40187,24 @@ def compileItems (envs : List (Codes × Nat)) (c r0 : CState) (s : Sentence) (co
     passed := if places.isEmpty then c.passed else c.passed ++ [(c.idx, places)] }
 
 /-- `compileSaid`, and what it does not read once more: an item of a list in a result without the comma, the semicolon or the `and` at its end (`closedItem`), and a sentence that only announces a
-list as the items of this list (`itemSentences`). -/
+list as the items of this list (`itemSentences`). Two sorts of lists are not read by `compileSaid`: `joinedLabel`, `conditionAgain`. -/
 def compileNoted (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
-  let r := compileSaid envs c s
+  let refused (msg : Codes) : CState :=
+    let r := compileUnread envs c s msg
+    -- (a finding also where no form of a proof reads the sentence)
+    let r := match s.ctx.kind, r.outcomesRev with
+      | .proof, .prose :: before => { r with outcomesRev := .failed ⟨E.finding, msg⟩ :: before }
+      | _, _ => r
+    { c.goOn r s (some (s.ctx.env, s.ctx.items, s.toks, c.inForce envs s)) with passed := c.passed, ofLetters := c.ofLetters, saidOfLetters := [] }
+  match (if s.ctx.kind == .text then none else joinedLabel s) with
+  | some msg => refused msg
+  | none =>
+  let again := conditionAgain s
+  let r := match again with
+    | some msg => refused msg
+    | none => compileSaid envs c s
   if r.wasRead || !(match s.ctx.kind with | .result _ => true | _ => false) then r else
-  let ended : Option CState := if s.ctx.items.isEmpty then none else do
+  let ended : Option CState := if s.ctx.items.isEmpty || again.isSome then none else do
     let r' := compileSaid envs c { s with toks := ← closedItem s.toks }
     if r'.wasRead then some { r' with prev := r.prev } else none
   match ended with

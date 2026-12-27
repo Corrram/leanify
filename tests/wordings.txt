@@ -10919,7 +10919,7 @@ Let $X$ be a topological space. Then a subset of $X$ is open if and only if it i
 = \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x>0$.\end{theorem}
 
 \begin{theorem}Let $n$ be an integer. If $n$ is even, then the following hold: \begin{enumerate} \item $n\ne1$. \item If $n>5$, then $n>4$. \end{enumerate}\end{theorem}
-! its form is read, and what it says is not
+= \begin{theorem}Let $n$ be an integer. If $n$ is even, then $n\ne1$. If $n$ is even and $n>5$, then $n>4$.\end{theorem}
 
 \begin{theorem}Every real number $x$ satisfies \begin{enumerate} \item $x^2\ge0$; \item if $x>1$, then $x^2>1$. \end{enumerate}\end{theorem}
 = \begin{theorem}For every real number $x$ we have $x^2\ge0$. If $x>1$, then $x^2>1$.\end{theorem}
@@ -11100,4 +11100,58 @@ Let $X$ be a topological space. Then a subset of $X$ is open if and only if it i
 
 \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for some $x\in\mathbb{R}$, then $f(2x)>0$ for $x>0$.\end{theorem}
 ! is not defined outside the phrase that introduces it
+
+# A condition in front of statements with labels, and a range for its letter in one of them
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then (a) $x^2>1$, and (b) for $x<5$ we have $x^2<25$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x^2<25$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then (a) for every $x<5$ we have $x^2<25$, and (b) $x^2>1$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$ and $x<5$, then $x^2<25$. If $x>1$, then $x^2>1$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then the following hold: (a) $x^2>1$; (b) $x^2<25$ for all $x<5$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x^2<25$.\end{theorem}
+
+\begin{theorem}Let $x$ and $y$ be real numbers. If $x>y$, then (a) $x-y>0$, and (b) for $y>0$ we have $x>0$.\end{theorem}
+= \begin{theorem}Let $x$ and $y$ be real numbers. If $x>y$, then $x-y>0$. If $x>y$ and $y>0$, then $x>0$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then the following hold: \begin{enumerate} \item $x^2>1$. \item For $x<5$ we have $x^2<25$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x^2<25$.\end{theorem}
+
+\begin{theorem}If $x>1$, then (a) $x^2>1$, and (b) for every $x<5$ we have $x^2<25$.\end{theorem}
+! the condition in front of these statements is about $x$, and one of them has a range of its own for $x$
+
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for all $x\in\mathbb{R}$, then (a) $f(0)>0$, and (b) for every $x>1$ we have $f(2x)>0$.\end{theorem}
+= \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for all $x\in\mathbb{R}$, then (a) $f(0)>0$, and (b) for every $y>1$ we have $f(2y)>0$.\end{theorem}
+
+\begin{theorem}If $x>1$, then (a) for $x<5$ we have $x^2<25$, and (b) $x^2>1$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$ and $x<5$, then $x^2<25$. If $x>1$, then $x^2>1$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then (a) $x^2>1$, and (b) $x^2<25$ for every $x\in(0,5)$.\end{theorem}
+! the condition in front of these statements is about $x$, and one of them has a range of its own for $x$
+
+# An item whose label is a word that joins it with the other items
+
+\begin{theorem}Let $x$ be a real number. \begin{enumerate} \item[Either] $x<5$. \item[Or] $x^2>1$. \end{enumerate}\end{theorem}
+! the label of an item is the word "Either", which joins the items
+
+\begin{theorem}Let $x$ be a real number. \begin{description} \item[If] $x>5$, \item[then] $x^2>1$. \end{description}\end{theorem}
+! the label of an item is the word "then", which joins the items
+
+\begin{theorem}Let $x$ be a real number. Then the following hold: \begin{enumerate} \item $x<5$, \item[(or)] $x^2>1$. \end{enumerate}\end{theorem}
+! the label of an item is the word "or", which joins the items
+
+\begin{theorem}Let $x$ be a real number. \begin{enumerate} \item[Upper] $x^2\ge0$. \item[(ii)] $x^4\ge0$. \item[Lower bound.] $x^6\ge0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. \begin{enumerate} \item $x^2\ge0$. \item $x^4\ge0$. \item $x^6\ge0$. \end{enumerate}\end{theorem}
+
+# Words with a number that announce a list
+
+\begin{theorem}Let $x$ be a real number. The following three statements are true: \begin{enumerate} \item If $x>1$, then $x^2>1$. \item $x^2\ge0$. \item $x^4\ge0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>1$. \item $x^2\ge0$. \item $x^4\ge0$. \end{enumerate}\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then the following two assertions are both true. \begin{enumerate} \item $x^2>1$. \item $x^3>1$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>1$. \item If $x>1$, then $x^3>1$. \end{enumerate}\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. One of the following three statements is true: \begin{enumerate} \item $x>1$. \item $x=1$. \item $x<1$. \end{enumerate}\end{theorem}
+! no form reads its beginning "One of the following
 
