@@ -9253,6 +9253,70 @@ For $n\ge1$ let $c_n=\frac1n$. \begin{theorem} The sequence $(c_n)$ is decreasin
 Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $0$.
 ~ Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $1$.
 
+# A recursion whose values stand in a list behind `defined by`, and one that `define` or `let` states without the name of the sequence
+
+The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$, and $F_{n+2}=F_{n+1}+F_n$ for all $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and $F_n=F_{n-1}+F_{n-2}$ for $n\ge2$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_n=F_{n-1}+F_{n-2}$ for $n\ge2$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+\begin{definition} The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \end{definition} \begin{theorem} We have $F_2=1$. \end{theorem}
+= \begin{definition} Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \end{definition} \begin{theorem} We have $F_2=1$. \end{theorem}
+
+The sequence $(F_n)$ is given by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. Then $F_2=1$.
+= Let $(F_n)$ be the sequence given by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. Then $F_2=1$.
+
+Define $a_0=1$ and $a_{n+1}=2a_n$ for all $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+= Let $a_0=1$ and $a_{n+1}=2a_n$ for $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+
+Define $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+Let $a_0=1$ and let $a_{n+1}=2a_n$ for $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+= Let $a_0=1$ and $a_{n+1}=2a_n$ for $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+
+# The index of a series that is written without its bounds
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum_na_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If the series $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+= Let $(a_n)$ be a sequence of real numbers. If the series $\sum_{n=0}^\infty a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $a_n\to0$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $a_n\to0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $a_n\to0$ as $n\to\infty$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $a_n\to0$ as $n\to\infty$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges and $a_n\ge0$ for all $n$, then $\sum a_n^2$ converges.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges and $a_n\ge0$ for all $n$, then $\sum_{n=0}^\infty a_n^2$ converges.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$ and $\sum a_n$ converges, then $\sum a_n^2$ converges.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$ and $\sum_{n=0}^\infty a_n$ converges, then $\sum_{n=0}^\infty a_n^2$ converges.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then for every $\varepsilon>0$ there exists an integer $N$ such that $|a_n|<\varepsilon$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then for every $\varepsilon>0$ there exists an integer $N$ such that $|a_n|<\varepsilon$ for all $n\ge N$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $\sum a_n$ and $\sum b_n$ converge, then $\sum(a_n+b_n)$ converges.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $\sum_{n=0}^\infty a_n$ and $\sum_{n=0}^\infty b_n$ converge, then $\sum_{n=0}^\infty(a_n+b_n)$ converges.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ diverges, then $\sum|a_n|$ diverges.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ diverges, then $\sum_{n=0}^\infty|a_n|$ diverges.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+~ Let $(a_n)$ be a sequence of real numbers. If $\sum a_n^2$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$, then $\sum a_n$ converges.
+! nothing says whether the condition is meant for every $n$ or for one $n$
+
 # Words in front of a definition that say something of its value
 
 The increasing function $f(x)=-x$ is concave.

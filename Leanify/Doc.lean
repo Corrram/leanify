@@ -22670,7 +22670,10 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let s : MT := match s with
       | .app (.id k) args =>
         if k != w!"@sumall" || !(names.all fun n => n == [w!"convergent"] || n == [w!"divergent"] || n == [w!"absolutely", w!"convergent"]) then s else
-        let body := args.headD (.num 0)
+        -- (with the index that the sum binds, `Math.seriesTerms`)
+        let (index, body) : Option Codes × MT := match args with
+          | [.mapsto (.id v) b] => (some v, b)
+          | _ => (none, args.headD (.num 0))
         let isSeq (a : Codes) : Bool := (Elab.lookupLocal sc a).isSome &&
           st.infSeqs.any fun (e, n) => n == a && (e == st.curEnv || st.curProved == some e)
         let rec idxs : Nat → MT → List Codes
@@ -22681,11 +22684,9 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
             | .neg x | .abs x => idxs f x
             | .app _ xs => xs.flatMap (idxs f)
             | _ => []
-        let v? : Option Codes := match args with
-          | [_, .id v] => some v
-          | _ => match (idxs 30 body).eraseDups with
-            | [v] => some v
-            | _ => none
+        let v? : Option Codes := index.orElse fun _ => match (idxs 30 body).eraseDups with
+          | [v] => some v
+          | _ => none
         match v? with
         | some v =>
           if (Elab.lookupLocal sc v).isSome || (idxs 30 body).isEmpty then s

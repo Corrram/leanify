@@ -2574,6 +2574,21 @@ def rangeBehindIf (e : Env) (is : Items) : Bool := match condFront is with
     | none => false
   | _ => false
 
+/-- Whether several equations about the terms of one sequence stand behind `defined by` or `given by`: `The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and
+$F_{n+2}=F_{n+1}+F_n$ for $n\ge0$.` They are the values of one object, and no statements of their own. -/
+def valuesBehindBy (is : Items) : Bool :=
+  let base (x : Item) : Option Tok := match x with
+    | .mt ts => if ![[Tok.msym 61], [Tok.cmd w!"coloneqq"]].contains (relsOf ts) then none else match bodyOf ts with
+      | a :: u :: _ => if u.tok == .msym 95 then some a.tok else none
+      | _ => none
+    | _ => none
+  (List.range is.length).any fun k => match is.drop k with
+    | v :: b :: r => v.isIn [w!"defined", w!"given", w!"recursively"] && b.key == w!"by" &&
+      match ((r.takeWhile fun x => x.isM || x.isIn [[44], w!"and"]).filter (·.isM)).map base with
+      | some a :: more => !more.isEmpty && more.all (· == some a)
+      | _ => false
+    | _ => false
+
 /-- The reading of a sentence made of several statements (`none`: it is not one, or it is not read here). `vars`: the letters in force; `names`: the
 names of the article; `constants`: the letters among them that are numbers, `\pi`. `reworded`: the sentence is not the author's but one that small steps made of it, and
 `A and B if and only if C` gets no reading (the author's sentence may say it of one statement, `$a$ divides both $b$ and $c$ if and only if $C$`). An
@@ -2591,7 +2606,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   if is.length > 200 || !(joined || has [w!"suppose", w!"assume"] (is.take 4)) ||
       is.head?.any (·.isIn [w!"let", w!"define", w!"denote", w!"write", w!"set", w!"put", w!"fix", w!"call"]) ||
       has [w!"called", w!"say", w!"said", w!"call", w!"denote", w!"denotes", w!"means", w!"write", w!"equality", [59]] is ||
-      toks.any (·.tok == .cmd w!"coloneqq") then none else
+      toks.any (·.tok == .cmd w!"coloneqq") || valuesBehindBy is then none else
   let fuel := 6 * is.length + 60
   let compound (rs : List Run) : Bool := match rs with
     | [r] => !r.fronts.isEmpty || r.tail.isSome || r.done.isSome
