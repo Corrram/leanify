@@ -4260,10 +4260,10 @@ def npOwn (np : List Chunk) : List Codes :=
     | _ => []
   (npVars np).filter (!others.contains ·) ++ maps
 
-/-- A noun phrase without its sizes: `graph $G$` of `$d$-regular graph $G$`. -/
+/-- A noun phrase without its sizes: `graph $G$` of `$d$-regular graph $G$`, `differentiable function $f$` of `$n$ times differentiable function $f$`. -/
 def withoutSizes : List Chunk → List Chunk
   | .m _ :: .p 45 :: r => withoutSizes r
-  | .m t :: .w w :: r => if Notation.ordinalSuffix w then withoutSizes r else .m t :: withoutSizes (.w w :: r)
+  | .m t :: .w w :: r => if Notation.ordinalSuffix w || w == w!"times" then withoutSizes r else .m t :: withoutSizes (.w w :: r)
   | c :: r => c :: withoutSizes r
   | [] => []
 
@@ -17954,9 +17954,11 @@ def walkRanges (definition lets supposes : Bool) (inForce : Codes → List PTok 
           Natural.say i.pos [openListMark ++ ((further.head?.bind (·.2.head?)).getD [])] ++ i :: go w'
         else
         let object := s == .noun || Natural.has [w!"satisfy", w!"satisfies"] prev
+        -- (`for every integer $n$ and $x>0$`: the noun is the one of `n` alone)
+        let one : Bool := words.head? == some w!"every" && words.length > 1
         -- (`for all integers $n>0$ and $m>0$`: the forms read the noun for both)
-        let each := if commas then closed && inside else (object && words.length == 1) || further.length ≥ 2
-        i :: go { w' with each := if each then further.length else 0, words }
+        let each := if commas then closed && inside else (object && words.length == 1) || further.length ≥ 2 || (one && (object || inside))
+        i :: go { w' with each := if each then further.length else 0, words := if one then [w!"every"] else words }
       else
         i :: go { w with said := if states && !w.opens then w.said else w.said ++ names, stated := ts }
     | _ =>
@@ -24576,6 +24578,69 @@ def boundBesideRange (known isInt : Codes → Bool) (toks : List PTok) : Option 
       | _, _ => none
     | _, _ => none
 
+/-- `Suppose that $ab>c$ for all $a>1$ and $b>1$.` where `a` and `b` are letters of the text (`known`): the range takes `a` anew, and `b` with it. It stands in front then,
+`Suppose that for all $a>1$ and all $b>1$ we have $ab>c$`, where the forms read it for both letters. A finding where a bound compares a letter with another one of the statement
+(`for all $a\ge b$ and $b>1$`, `for all $a>1$ and $b>c$`): it may be a condition on the `b` from before. A claim is read for both letters as it stands, and so is `If … for all …, then …`
+(`defining`: the sentence is a definition). -/
+def rangesInForce (known isInt : Codes → Bool) (defining : Bool) (toks : List PTok) : Except Codes (List PTok) :=
+  let body := Flex.sentenceBody toks
+  let is := Natural.items body
+  let all : List Codes := [w!"all", w!"every", w!"each", w!"any"]
+  let integers : List Codes := [w!"integer", w!"integers", w!"natural"]
+  let kinds : List Codes := all ++ integers ++ [w!"real", w!"number", w!"numbers", w!"reals", w!"rational", w!"rationals", w!"positive", w!"negative", w!"nonnegative", w!"nonzero"]
+  let conditions : List Codes := [w!"suppose", w!"assume", w!"let", w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"such", w!"with", w!"where", w!"satisfying"]
+  let openers : List Codes := [w!"that", w!"with", w!"satisfying", w!"suppose", w!"assume"] ++ if defining then [w!"if", w!"when", w!"whenever"] else []
+  -- the ranges of a list: what stands between them, their words, and their formulas
+  let rec ranges : Nat → Natural.Items → List (Natural.Items × Natural.Items × List PTok) × Natural.Items
+    | 0, r => ([], r)
+    | f + 1, r =>
+      let sep := r.takeWhile fun i => i.key == [44] || i.key == w!"and"
+      let ws := (r.drop sep.length).takeWhile fun i => i.isIn kinds
+      match r.drop (sep.length + ws.length) with
+      | .mt ts :: r' =>
+        if sep.isEmpty || (Flex.rangeOf (Natural.bodyOf ts)).1.isEmpty then ([], r) else
+        let (l, r'') := ranges f r'
+        ((sep, ws, ts) :: l, r'')
+      | _ => ([], r)
+  let at' (i : Nat) : Option (Except Codes Natural.Items) := do
+    if i < 2 || !(is[i]?).any (·.key == w!"for") then none
+    let r := is.drop (i + 1)
+    let ws := r.takeWhile (!·.isM)
+    if !ws.head?.any (·.isIn all) || !ws.all (·.isIn kinds) then none
+    match (is.take i).reverse, r.drop ws.length with
+    | .mt ss :: o :: before, .mt ps :: r' =>
+      let claim : Bool := match (o :: before).find? (·.isIn (w!"then" :: conditions)) with | some c => c.isIn [w!"then"] | none => true
+      if claim || !o.isIn openers || !Natural.isStatement ss then none
+      let (more, rest) := ranges (r'.length + 1) r'
+      if more.isEmpty || rest.head?.any (·.isIn Natural.verbWords) then none
+      let introduced (v : Codes) : Bool := known v || before.any fun j => match j with | .mt us => (Natural.headLetters us).contains v || ((Natural.singles us).getD []).contains v | _ => false
+      let said := Natural.letters ss
+      let named (ts : List PTok) : List Codes := (Flex.rangeOf (Natural.bodyOf ts)).1
+      let first := named ps
+      let further := more.flatMap fun (_, _, ts) => named ts
+      let v ← further.find? introduced
+      if first.isEmpty || !further.all said.contains then none
+      -- (another letter of the statement in a bound, or a letter that is no integer behind `integers`)
+      let compared : Bool := (ps :: more.map fun (_, _, ts) => ts).any fun ts => (Natural.letters ts).any fun w => !(named ts).contains w && said.contains w
+      let mixed : Bool := compared || (Natural.has integers ws && (first ++ further).any (!isInt ·))
+      if !first.all introduced then (if more.length < 2 || mixed then none else some (.error (secondBoundText v)))
+      else if mixed then some (.error (secondBoundText v))
+      else
+      let ands := Natural.has [w!"and"] ((more.getLast?.map (·.1)).getD [])
+      if !ands || (more.length == 1 && more.any fun (sep, _, _) => sep.length > 1) then some (.error (openListText v)) else
+      -- (`for all real numbers $a>1$ and $b>1$`: the noun for both; `for every real number $a>1$ and $b>1$`: every `b`)
+      let plural : Bool := ws.length > 1 && ws.getLast?.any fun x => x.key.getLast? == some 115
+      let word : List Codes := if plural then ws.map (·.key) else if ws.head?.any (·.key == w!"all") then [w!"all"] else [w!"every"]
+      let list := more.flatMap fun (sep, own, ts) => sep ++ (if own.isEmpty then Natural.say (Natural.posOf [.mt ts]) word else own) ++ [.mt ts]
+      let p := o.pos
+      let open_ : Natural.Items := if o.isIn [w!"with", w!"satisfying"] then Natural.say p [w!"such", w!"that"] else if o.isIn [w!"suppose", w!"assume"] then o :: Natural.say p [w!"that"] else [o]
+      some (.ok (before.reverse ++ open_ ++ Natural.say p [w!"for"] ++ ws ++ [.mt ps] ++ list ++ Natural.say p [w!"we", w!"have"] ++ [.mt ss] ++ rest))
+    | _, _ => none
+  match (List.range is.length).findSome? at' with
+  | some (.ok out) => .ok (Natural.flat out ++ toks.drop body.length)
+  | some (.error msg) => .error msg
+  | none => .ok toks
+
 /-- What `displayRanges` says of a sentence with a display that has two readings. In the line it has none either. -/
 def refusedDisplay (sec : Nat) (st : St) (toks : List PTok) : Option Codes := match ((displayRanges sec toks).run.run st).1 with
   | .ok (.error msg) => some msg
@@ -29972,12 +30037,16 @@ def statesResult (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List C
 /-- A statement after contradictions under conditions of their own (`St.partsRefuted`), `Suppose that $x>1$. If $y>1$, then …, a contradiction. …` Where it is the opposite of the
 assumption, the assumption has ended: `Hence $x\le1$.` Where it is the opposite of such a condition, it is said under the assumption: `Hence $y\le1$.` An assumption for
 contradiction has also ended behind a list of cases with a contradiction in each of them, and where the statement is what the result says. In the other cases the
-words of a conclusion do not say whether the assumption still holds. -/
+words of a conclusion do not say whether the assumption still holds.
+
+The opposite of an assumption also ends it behind cases that are all refuted: `Suppose that $x\ne0$. Suppose first that $x>0$. …, a contradiction. Suppose now that $x<0$. …, a
+contradiction. Hence $x=0$.` -/
 def concludeIn (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause) : M Unit := do
   let st ← get
   let parts := if c.ctx.kind == .text then [] else st.partsRefuted c.ctx.env
+  let ofCases : Bool := c.ctx.kind != .text && st.frames.head?.any fun fr => fr.closed && !fr.before.isEmpty && fr.before.all (·.refuted)
   let some k := refutedFrame st.frames | return
-  if parts.isEmpty || (st.frames.take (k + 1)).any fun fr => !fr.closed && (fr.kind == .unread || fr.kind == .costless) then return
+  if (parts.isEmpty && !ofCases) || (st.frames.take (k + 1)).any fun fr => !fr.closed && (fr.kind == .unread || fr.kind == .costless) then return
   let isResult : Bool := c.ctx.kind matches .result _
   -- (an assumption around cases ends with them)
   let reached (j : Nat) : Bool := j ≤ k || (st.frames.take j).all fun fr => fr.closed || fr.isCase || fr.kind.isHeading
@@ -29993,6 +30062,7 @@ def concludeIn (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CCl
         modify (·.refuteFrame isResult j)
         return
       if excluded ts then contrary := true
+  if parts.isEmpty then return
   if !contrary then
     for a in parts do
       if excluded (← statedSince c a.sent (a.conds.getD [])) then
@@ -35363,6 +35433,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- other wordings of the forms that are read, then the words of the article's conventions
   let unbased : List PTok := s.toks
   let asWritten := if Notation.declares s.toks then s.toks else Notation.logBases (s.toks.length + 1) s.toks
+  let asWritten := if made then asWritten else Natural.timesHyphen asWritten
+  let naming : Bool := (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) || Natural.has [w!"called", w!"call", w!"say", w!"said"] (Natural.items asWritten)
+  -- (`Then we can find a real number $C$ such that …`, `$A$ has an element $x$ with $x\le y$ for all $y\in A$.`)
+  let asWritten := if made || s.ctx.kind == .text && !naming then asWritten else
+    Natural.hasAsThere (Natural.foundThere (naming || match s.ctx.kind with | .result _ => true | _ => false) asWritten)
   -- (`Let $\pi<x$.`: `Let $x>\pi$.`)
   let asWritten := if made then asWritten else
     Natural.constantsBehind (fun n => Compile.constName n || (n != w!"e" && n != w!"i" && st0.vocab.symbols.any (·.sym == n))) avoidVars asWritten
@@ -35387,6 +35462,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`Suppose that $ab>1$ for all $a>1$ and $b>1$.` about a letter `b` in force)
   let st0 := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") then st0 else
     { st0 with pendingFinding := Compile.boundBesideRange (fun v => (st0.envBinders ++ st0.fixedAt s.ctx.sec).any (·.name == v)) (Elab.isIndex st0) asWritten }
+  -- (`Suppose that $ab>1$ for all $a>1$ and $b>1$.` about letters `a` and `b` in force)
+  let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") then (asWritten, st0) else
+    match Compile.rangesInForce (fun v => (st0.envBinders ++ st0.fixedAt s.ctx.sec).any (·.name == v)) (Elab.isIndex st0) naming asWritten with
+    | .ok ts => (ts, st0)
+    | .error msg => (asWritten, { st0 with pendingFinding := some msg })
   -- (`Let $w(s)=s+1$, $g(s)=s^2$ for $s\ge5$, and $m(v)=v+2$.`)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") ||
       !(asWritten.any fun t => t.tok == .msym 61 || t.tok == .cmd w!"coloneqq") then (asWritten, st0) else
@@ -35484,8 +35564,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`For every integer $n\ge1$ we have …, and … for $n\ge2$`: the second range, and the noun)
   let asWritten := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else Natural.rangeAgain asWritten
   -- (`There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a`)
-  let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else
-    Natural.conditionOutside (avoidVars ++ renew.map fun (x : Codes × Bool) => x.1) asWritten (Marks.ownNames avoidVars [])
+  -- (`There is a constant $C$ such that $f(x)\le C$ if $x>0$.`; numbers with a name, `\pi`, need no introduction)
+  let numbers : List Codes := if made then [] else (standingLetters (fun n => Compile.constName n || st0.vocab.symbols.any (·.sym == n)) avoidVars asWritten).1
+  let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"if") then asWritten else
+    Natural.conditionOutside (avoidVars ++ (renew.map fun (x : Codes × Bool) => x.1) ++ numbers) asWritten (Marks.ownNames avoidVars [])
   -- (`$f(x)=2$ for $x=1$`, `$a+b>2$ for $a>1$ and $b>1$`)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome ||
       !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then (asWritten, st0) else
@@ -35591,7 +35673,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`There is no prime $p$ with $n<p\le2n$ for $n\ge1$.`, `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.`)
   let st0 := if made || st0.pendingFinding.isSome then st0 else
     let named := Marks.ownNames avoidVars [] asWritten
-    { st0 with pendingFinding := ((Natural.existenceIssue (avoidVars ++ renew.map fun (x : Codes × Bool) => x.1) named).orElse fun _ => Natural.whereBelow avoidVars asWritten).orElse fun _ => Natural.idleSet avoidVars named }
+    { st0 with pendingFinding := ((Natural.existenceIssue (avoidVars ++ (renew.map fun (x : Codes × Bool) => x.1) ++ numbers) named).orElse fun _ => Natural.whereBelow avoidVars asWritten).orElse fun _ => Natural.idleSet avoidVars named }
   -- (`Then for continuous functions, $f$ is bounded.`)
   let st0 := if made || st0.pendingFinding.isSome || s.ctx.kind == .text || !Natural.restrictingFront asWritten (s.ctx.kind == .proof) then st0 else
     { st0 with pendingFinding := some w!"the words before the comma may say where this claim holds, and they are not read: say it of a letter (Let $f$ be a continuous function., If $f$ is continuous, then …), or leave them out" }
@@ -35793,7 +35875,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match read { e with skeleton := true } with
     | .error (.unclear msg) =>
         -- (`… is called good if $x>1$ and $x>2$ if and only if $x>3$`)
-        if Compose.linkFindings.contains msg then some (.error (msg, true)) else
+        if Compose.linkFindings.contains msg || msg == Compose.unclearDisplay then some (.error (msg, true)) else
         if !Compose.mixFindings.contains msg then none else
         some (.error (msg, match read { e with lenient := true } with | .ok _ => true | .error _ => false))
     | .error .unread => none
@@ -38743,10 +38825,10 @@ def numberSetsOf (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Sent
 or a proof declares (`We write $x\preceq y$ if $f(x)=f(y)$.`) is a notation of that result
 and its proof: its right side may name their variables, and in another result these letters
 are other objects. A notation of the running text, of a definition, a remark or an example
-is one of the article. -/
-def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+is one of the article. `shown`: the places of displays whose statements stand in the line here (`compileOneNamed`). -/
+def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (shown : List (Nat × Nat) := []) : CState :=
   -- (the punctuation that ends a formula is that of the sentence; `for all $x$ in $S$`, `on the interval $[0,1]$`)
-  let s := { s with toks := Natural.inFormulas (Flex.arrowsOut (Flex.punctuationOut s.toks)) }
+  let s := { s with toks := Natural.inFormulas (Flex.arrowsOut (Flex.rangeDisplaysInline (Flex.punctuationOut s.toks))) }
   let s := if s.ctx.kind == .text then s else match Natural.sayConversely (Natural.items s.toks) with
     | some is => { s with toks := Natural.flat is }
     | none => s
@@ -38800,7 +38882,7 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
   -- (a definition of the text that was made with such a letter is not about the one of the result, `Elab.notHidden`)
   let aside : List Codes := if s.ctx.kind == .text then [] else
     ((c.st.fixed.filter fun (e : Nat × BindInfo) => inForce e && !here.any fun (h : Nat × BindInfo) => h.2.name == e.2.name).map fun (e : Nat × BindInfo) => e.2.name).eraseDups
-  let c := { c with st := { c.st with fixed := here, again := { aside }, dropped := lost ++ c.st.dropped, fixedNow := [], needed := [], together := Flex.joinedDisplays s.toks,
+  let c := { c with st := { c.st with fixed := here, again := { aside }, dropped := lost ++ c.st.dropped, fixedNow := [], needed := [], together := Flex.joinedDisplays s.toks ++ shown,
                                       existsNow := [], madeNew := [],
                                       headOnly := Natural.onlyApplied s.toks,
                                       rangesBehind := Compose.rangesBehind asWritten,
@@ -39231,12 +39313,15 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
         (r.st.symMacros.drop m0).map fun (t : SymMacro) => { t with env := some s.ctx.env } } }
 
 /-- `compileOneLine`, for a sentence with a display that is a condition (`Let $x$ be a real number with \[x>y.\]`): first with its formula in the line
-(`Compile.givenInline`), and with the display where no form reads that. -/
+(`Compile.givenInline`), and with the display where no form reads that. Beside `if` and `or`, the display still says what belongs together: `Suppose that $a>1$ if
+\[b>2\quad\text{and}\quad c>3.\]` -/
 def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let toks := Flex.punctuationOut s.toks
   let line := Compile.givenInline toks
   if line == toks then compileOneLine envs c s else
-  let r := compileOneLine envs c { s with toks := line }
+  let links : Bool := Natural.has [w!"if", w!"iff", w!"only", w!"unless", w!"when", w!"whenever", w!"provided", w!"assuming", w!"once", w!"implies", w!"imply", w!"or"]
+    (Natural.items line)
+  let r := compileOneLine envs c { s with toks := line } (if links then Flex.joinedDisplays toks else [])
   match r.outcomesRev.head? with
   | some (.compiled _ _) =>
     -- (the label of an `equation` stands for all its formulas)

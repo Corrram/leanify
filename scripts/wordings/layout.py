@@ -63,6 +63,8 @@ def tail(start, end, style):
             rest, behind = behind[: stop.start()], behind[stop.start() + 1 :]
             if "$" not in rest or "\\" in re.sub(r"\$[^$]+\$", "", rest):
                 continue
+            if style == "one text" and not re.search(r"[a-z]", re.sub(r"\$[^$]+\$", "", rest)):
+                continue
             body = m.group(1) + ("," if rest.startswith(",") else "")
             rest = rest.lstrip(",")
             if style == "one text":

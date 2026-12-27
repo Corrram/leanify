@@ -2447,9 +2447,23 @@ def impliedInside (e : Env) (is : Items) : Option Codes :=
     | .error (.unclear msg) => if msg == unclearBoth then some msg else none
     | _ => none
 
-/-- The finding about a condition inside a sentence (`mixed`, `ended`, `impliedInside`, `listedInside`): what stands behind one of the `links`, up to the next comma or link. -/
+/-- The finding about a condition inside a sentence of which a display holds the last statements, where the words group them in another way: `such that $x>0$ and
+\[x<1,\text{ or }x=-2.\]`. -/
+def displayedInside (links : List (List Codes)) (e : Env) (is : Items) : Option Codes :=
+  if e.together.isEmpty then none else
+  (List.range is.length).findSome? fun i => do
+    let r ← after links (is.drop i)
+    let here := (opening r).takeWhile fun x => !x.isIn [[59], [58], w!"then", w!"we", w!"let", w!"such"]
+    let here := (here.reverse.dropWhile (·.isIn [[44], w!"and"])).reverse
+    if !startsStatement here then none else
+    match condition { e.with (lettersIn (is.take i)) with skeleton := true } here with
+    | .error (.unclear msg) => if msg == unclearDisplay then some msg else none
+    | _ => none
+
+/-- The finding about a condition inside a sentence (`mixed`, `ended`, `impliedInside`, `listedInside`, `displayedInside`): what stands behind one of the `links`, up to the next
+comma or link. -/
 def mixedInside (links : List (List Codes)) (e : Env) (is : Items) : Option Codes :=
-  (impliedInside e is).orElse fun _ => (listedInside e is).orElse fun _ =>
+  (impliedInside e is).orElse fun _ => (listedInside e is).orElse fun _ => (displayedInside links e is).orElse fun _ =>
   if !has [w!"and"] is || !has [w!"or", w!"for"] is then none else
   (List.range is.length).findSome? fun i => do
     let r ← after links (is.drop i)
