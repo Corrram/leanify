@@ -12172,7 +12172,7 @@ Reasons and consequences:
 | `Then $x^2+1>0$ by Lemma~\ref{positive}.` | the statement and its reason: the label is one of an earlier result. The claim still needs a proof |
 | `The conditions $A$ and $B$ are equivalent.`, `$A$ is equivalent to $B$.`, for formulas | `$A$ if and only if $B$.` |
 | `$A$, or equivalently, $B$.` | both are claimed |
-| `$A$ if and only if $B$, which is equivalent to $C$.` (also after `is equivalent to` and `implies`; `which in turn is equivalent to`, `and this is equivalent to`, `or equivalently,`) | a chain: the first statement, and `$B$ if and only if $C$`. After a condition (`$A$ if $B$, which is equivalent to $C$`, `$A$ whenever $B$, that is, $C$`), and where `that is` or `which means that` stands behind two joined statements (`$A$ implies $B$, that is, $C$`), the words do not say what they explain, and the sentence is not read: write a sentence of its own |
+| `$A$ if and only if $B$, which is equivalent to $C$.` (also after `is equivalent to` and `implies`; `which in turn is equivalent to`, `and this is equivalent to`, `or equivalently,`) | a chain: the first statement, and `$B$ if and only if $C$`. After a condition (`$A$ if $B$, which is equivalent to $C$`, `$A$ whenever $B$, that is, $C$`), and where `that is` or `which means that` stands behind two joined statements (`$A$ implies $B$, that is, $C$`), the words do not say what they explain, and the sentence is not read. [Restatements](#restatements-with-that-is) says what to write |
 | `$A$ for all $x>1$, that is, $B$.` | both hold for all `x>1`, also where the result has introduced an `x` before |
 | `$A$ implies $B$, hence $C$.` in a result | not read where `$C$` names a letter of `$A$`: `$C$` may be claimed under the condition `$A$` or without it. Write `If $A$, then $B$, and hence $C$.` or two sentences |
 
@@ -12417,8 +12417,8 @@ Graphs, with the field `types`:
 | `$P$ contains a vertex of $S$` | `there is a vertex $v$ of $P$ with $v\in S$` |
 
 `tests/wordings.txt` has pairs of wordings that must get the same reading, and wordings that must be
-refused. These test articles have examples of the rows above, each with the reading of every sentence
-in its `check.txt`:
+refused. These test articles have examples of this section and of the next ones, each with the
+reading of every sentence in its `check.txt`:
 
 | article | examples of |
 | --- | --- |
@@ -12557,9 +12557,6 @@ after `are not`:
 | `$A$ is not empty and bounded above.` | is the set bounded above, or is it denied that it is both? | `is not empty and is bounded above`, or `is not both empty and bounded above` |
 | `$n$ is not even or prime.` | neither of the two, or not one of them? | `is neither even nor prime`, or `is not even or not prime` |
 | `a set that is not empty, closed and bounded` | is `not` about the first item, or about the whole list? | the word with `not` behind another one: `closed, not empty and bounded` |
-
-`tests/NaturalScope` has examples of these rules and refusals, and of the ranges and conditions
-above.
 
 ### Displays in a sentence
 
@@ -12788,10 +12785,6 @@ A second statement that does not name the object of the first one says what it s
 | `For every $x\in A$ we have $x>0$, and $B$ is not empty.`, `For every $x\in A$ there is $y\in A$ with $y>x$, and $B$ is not empty.`, `for every $x\in A$ we have $x<0$ and $n>3$` | a phrase in front is about the whole sentence, in a claim, in an assumption and after `if`. On the second side of `if and only if`, the sentence gets a finding if its last statement does not name `x` |
 | `For every $x\in A$ we have $x>0$. Moreover, every $x\in B$ is negative.` | the second sentence binds `x` itself, and is not about the first `x` |
 | `Every $x\in A$ satisfies $x>0$, and $x_0>0$.`, `There is $x\in A$ with $x>0$, or $\bar x>0$.`, where `x_0` and `\bar x` have been introduced | the second statement is about another object: a name with an index or an accent that the article has introduced is a letter of its own. `x_2` of a vector or a sequence `x` is about `x` |
-
-`tests/NaturalWordings` has an example of each reading, `tests/NaturalStatements` of what stands in
-front of several statements and of several formulas in one display, `tests/NaturalRefused` of each
-refusal.
 
 ### Letters that nothing introduces
 
@@ -13486,10 +13479,8 @@ path some color occurs exactly once. The centered chromatic number requires this
 subgraph. A palette with one color per vertex always suffices, and the empty graph needs zero colors.
 The article chooses the symbol: `We write $l(G)$ for the linear chromatic number of a graph $G$.`
 
-The readings are fixed and documented next to each construction in
-`Leanify/Grammar.lean` (parsing) and `Leanify/Doc.lean` (meaning). Run
-`lake exe leanify check article.tex --claims` to see the formal reading of
-every claim while you write.
+The readings are documented next to each construction in `Leanify/Grammar.lean` (parsing) and
+`Leanify/Doc.lean` (meaning).
 
 ## Proofs
 
