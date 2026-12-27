@@ -3341,6 +3341,50 @@ Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 ~ Suppose that $a,b\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 
+# Families whose range stands in front
+
+For $t>0$, let $A_t$ be the set of all real numbers $x$ with $x^2<t$. Then $0\in A_1$.
+= For $t>0$, let $A_t=\{x\in\mathbb{R}:x^2<t\}$. Then $0\in A_1$.
+
+For all $t>0$, let $A_t$ denote the set of all real numbers $x$ with $x^2<t$. If $0<s<t$, then $A_s\subseteq A_t$.
+= For all $t>0$, let $A_t=\{x\in\mathbb{R}:x^2<t\}$. If $0<s<t$, then $A_s\subseteq A_t$.
+
+For $n\in\mathbb{N}$, let $a_n$ be the number of primes $p$ with $p\le n$. Then $a_2=1$.
+~ Let $n\in\mathbb{N}$. Let $a$ be the number of primes $p$ with $p\le n$. Then $a=1$.
+
+# Constants
+
+Let $C>0$ be a constant. Then $C^2>0$.
+= Let $C>0$ be a real number. Then $C^2>0$.
+
+Let $C$ be a positive constant. Then $C^2>0$.
+= Let $C$ be a positive real number. Then $C^2>0$.
+
+Let $a$ and $b$ be fixed constants. Then $(a+b)^2\ge0$.
+= Let $a$ and $b$ be real numbers. Then $(a+b)^2\ge0$.
+
+There is an absolute constant $C>0$ such that $\sin x\le C$ for all $x\in\mathbb{R}$.
+= There is a real number $C>0$ such that $\sin x\le C$ for all $x\in\mathbb{R}$.
+
+There are constants $a,b>0$ such that $a+b<1$.
+= There are real numbers $a,b>0$ such that $a+b<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x\in\mathbb{R}$, where $C$ is a constant. Then $f$ is bounded.
+= Let $C$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x\in\mathbb{R}$. Then $f$ is bounded.
+
+Let $f$ be a constant function. Then $f$ is bounded.
+~ Let $f$ be a constant. Then $f^2\ge0$.
+
+# A sequence as a whole beside one of its terms
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.
+= Let $(a_n)$ be a sequence of real numbers. If $a_i=a_m$ for some $i\ne m$, then $(a_n)$ is not strictly increasing.
+
+# Letters with an accent or an index are letters of their own
+
+Let $a>-1$. Then for any integer $k\ge0$, there exists $x_0\in(0,1)$ such that $x^{a+1}\le1$ for $0<x\le x_0$.
+= Let $a>-1$. Then for any integer $k\ge0$, there exists $y\in(0,1)$ such that $x^{a+1}\le1$ for $0<x\le y$.
+
 #vocab structures
 
 Let $H$ be a subgroup of a cyclic group. Then $H$ is cyclic.

@@ -12141,6 +12141,7 @@ Conditions and the objects of `Let`:
 | `If $x=0$ or $y=0$, we have $xy=0$.` | `If $x=0$ or $y=0$, then $xy=0$.` |
 | `Let $a<b<c$.`, `Let $x\neq y$ be real numbers.` | `Let $a$, $b$ and $c$ be real numbers with $a<b<c$.`, and so on. Beside a type of the article (`Let $K$ be an ordered field.`) the first has to say what the letters are |
 | `Let $a$ and $b$ be real.`, `Let $m$ and $n$ be odd.` | `Let $a$ and $b$ be real numbers.`, `Let $m$ and $n$ be odd integers.` |
+| `Let $C>0$ be a constant.`, `There is an absolute constant $C$ such that …`, `for some constants $a,b>0$`, `…, where $c$ is a constant.` (also `fixed`, `universal`, `numerical`; `Let $t>0$ be a parameter.`) | a real number: `Let $C>0$ be a real number.`, and so on. `a constant function` is about functions, and so is `$f$ is constant` |
 | `If $x$ is a real number and $x>1$, then …`, `If $f\colon X\to Y$ is injective, then …`, `If $n$ is odd, then …`, where nothing has introduced the letter | `Let $x$ be a real number.`, and the rest of the condition. `Let $n$ be odd.` is about an odd integer |
 | `If a real number $x$ is positive, then …`, `If two integers $a$ and $b$ are odd, then …`, `Suppose that a real number $x$ satisfies $x>1$.` | the object first (`Let $x$ be a real number.`), and what is said of it. The statement is about every such object |
 | `If $U\subseteq X$ is open and $V\subseteq X$ is open, then …`, `Suppose that $x,y\in G$ are central.` | the memberships, and what is said of the letters |
@@ -12244,7 +12245,7 @@ Definitions:
 | `Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$.`, `Let $n$ be a positive integer. The height of $n$ is $h(n)=2n$.` | the formula defines the symbol. The words are its name. In a result `H_n` is one object, with the `n` of the sentence that names it: `$H_n>0$ for every integer $n\ge1$` gets a finding there. Define it for every `n` in the text before the result (`We write $H_n$ for …`) |
 | `Then $m\ge4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.`, `Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.` in the statement of a result or in a proof | the definition first: `Let $m$ be the smallest positive integer $k$ with $k^2>10$.` The letter is new |
 | `the number of all primes $p$ with $p<10$`, `the number of integers $k$ that satisfy $0<k<5$` | `the number of primes $p$ with $p<10$`, `the number of integers $k$ with $0<k<5$` |
-| `Given an integer $n\ge1$, let $m_n$ be the smallest …` | `For an integer $n\ge1$, let $m_n$ be the smallest …`, a number for each `n` |
+| `Given an integer $n\ge1$, let $m_n$ be the smallest …`, `For $t>0$, let $A_t$ be the set of all …` | `For an integer $n\ge1$, let $m_n$ be the smallest …`, a number for each `n`, a set for each `t` |
 | `Let $f\colon A\to B$ be a sub-additive function.` for a word that the article defines | `Let $f\colon A\to B$ be a function.`, and `$f$ is a sub-additive function` |
 
 These are refused:
