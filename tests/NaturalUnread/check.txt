@@ -1,70 +1,81 @@
-tests/NaturalUnread/article.tex:18:1: warning: Lemma "Consider the wibble $x$ of the p…" is only partly checked: Leanify cannot read 1 of its 3 sentences (line 18); no reading for "wibble" (docs/writing.md lists the forms that are read)
-tests/NaturalUnread/article.tex:18:78: info: claim 0: \forall x\in \mathbb{R}\text{ with }0<x\land x<1,\ \neg (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land \neg (s=0)\land x=\frac{z}{s}))\Rightarrow 0<x
-tests/NaturalUnread/article.tex:18:78: info: claim 0 follows a sentence that Leanify does not read (line 18): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
-tests/NaturalUnread/article.tex:22:1: warning: Lemma "Consider the wibble $n$ of the p…" is only partly checked: Leanify cannot read 1 of its 3 sentences (line 22); no reading for "wibble" (docs/writing.md lists the forms that are read)
-tests/NaturalUnread/article.tex:22:77: info: claim 1: \forall x\in \mathbb{N},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z+1)\Rightarrow \neg (x=0)
-tests/NaturalUnread/article.tex:22:77: info: claim 1 follows a sentence that Leanify does not read (line 22): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalUnread/article.tex:18:1: warning: Lemma "Consider the wibble $x$ of the p…" is not checked: Leanify cannot read any of its 3 sentences; no reading for "wibble" (docs/writing.md lists the forms that are read)
+tests/NaturalUnread/article.tex:18:39: warning: x is not defined: sentence not checked; the same at line 18
+tests/NaturalUnread/article.tex:22:1: warning: Lemma "Consider the wibble $n$ of the p…" is not checked: Leanify cannot read any of its 3 sentences; no reading for "wibble" (docs/writing.md lists the forms that are read)
+tests/NaturalUnread/article.tex:22:39: warning: n is not defined: sentence not checked; the same at line 22
 tests/NaturalUnread/article.tex:26:1: warning: Lemma "Consider the wibble $M$ of the p…" is not checked: Leanify cannot read any of its 3 sentences; no reading for "wibble" (docs/writing.md lists the forms that are read)
 tests/NaturalUnread/article.tex:26:39: warning: M is not defined: sentence not checked; x is then undefined at line 26
-tests/NaturalUnread/article.tex:30:41: info: claim 2: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x\le y,\ x-1\le y
+tests/NaturalUnread/article.tex:30:41: info: claim 0: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x\le y,\ x-1\le y
 tests/NaturalUnread/article.tex:36:1: warning: unknown noun: wibble of the plane: sentence not checked
 tests/NaturalUnread/article.tex:36:39: warning: a sentence that is not read says what $\pi$ means in this article (`Let $\pi$ be the wibble of the plane.`), so its usual meaning is not used here: say it in words that are read, or use another symbol: sentence not checked
-tests/NaturalUnread/article.tex:40:1: info: claim 3: 3<\pi
+tests/NaturalUnread/article.tex:40:1: info: claim 1: 3<\pi
 tests/NaturalUnread/article.tex:44:1: warning: "element" is read with its complement: say which object it is of (an element of $X$): sentence not checked
 tests/NaturalUnread/article.tex:44:51: warning: a sentence that is not read says what $e$ means in this article (`There is an element $e$ of the plane with $ee=e$.`), so its usual meaning is not used here: say it in words that are read, or use another symbol: sentence not checked
 tests/NaturalUnread/article.tex:48:1: warning: unknown noun: wild wibble: sentence not checked
 tests/NaturalUnread/article.tex:48:55: warning: a sentence that is not read says what $e$ means in this article (`For $0\le e\le\frac12$, there is a wild wibble $B_e$.`), so its usual meaning is not used here: say it in words that are read, or use another symbol: sentence not checked
 tests/NaturalUnread/article.tex:51:1: warning: unknown noun: the wibble of the plane: sentence not checked
 tests/NaturalUnread/article.tex:54:1: warning: a sentence that is not read says what $\Gamma$ means in this article (`The wibble of the plane is denoted by $\Gamma$.`), so its usual meaning is not used here: say it in words that are read, or use another symbol: sentence not checked
-tests/NaturalUnread/article.tex:60:1: info: claim 4: 2<\exp(1)
+tests/NaturalUnread/article.tex:60:1: info: claim 2: 2<\exp(1)
 tests/NaturalUnread/article.tex:66:1: warning: $\pi$ is a fixed symbol, so that $f(…)=…$ would give one value of $f$ and not say what $f$ is: define $f$ with a letter for its argument ($f(x)=…$), or write the value as a condition (Suppose that $f(…)=…$): sentence not checked
 tests/NaturalUnread/article.tex:70:1: warning: $\mathbb{Q}$ is a fixed symbol, so that $h(…)=…$ would give one value of $h$ and not say what $h$ is: define $h$ with a letter for its argument ($h(x)=…$), or write the value as a condition (Suppose that $h(…)=…$): sentence not checked
 tests/NaturalUnread/article.tex:74:1: warning: $\infty$ is a fixed symbol, so that $k(…)=…$ would give one value of $k$ and not say what $k$ is: define $k$ with a letter for its argument ($k(x)=…$), or write the value as a condition (Suppose that $k(…)=…$): sentence not checked
 tests/NaturalUnread/article.tex:78:32: info: defines u (u)
 tests/NaturalUnread/article.tex:78:32: info: definition of u: (x\in \mathbb{R}\,[x\in \mathbb{Z}\land 0<x]\mapsto 1)
 tests/NaturalUnread/article.tex:84:1: warning: f is not defined: sentence not checked
-tests/NaturalUnread/article.tex:88:1: info: claim 5: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ x\,(y+z)=x\,y+x\,z
+tests/NaturalUnread/article.tex:88:1: info: claim 3: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ x\,(y+z)=x\,y+x\,z
 tests/NaturalUnread/article.tex:92:1: warning: $R$ is not introduced: say what it is before (Let $R$ be a ring.): sentence not checked; M is then undefined at line 92
-tests/NaturalUnread/article.tex:96:49: info: claim 6: \top
+tests/NaturalUnread/article.tex:96:49: info: claim 4: \top
 tests/NaturalUnread/article.tex:102:1: info: defines q (q)
 tests/NaturalUnread/article.tex:102:1: info: definition of q: 5
 tests/NaturalUnread/article.tex:102:20: info: defines \operatorname{tame} (tame)
 tests/NaturalUnread/article.tex:102:20: info: definition of \operatorname{tame}: (x\in \mathbb{R}\mapsto 2<x)
-tests/NaturalUnread/article.tex:106:1: info: claim 7: 4<q
-tests/NaturalUnread/article.tex:106:16: info: claim 8: \forall x\in \mathbb{R}\text{ with }\operatorname{tame}(x),\ 0<x
-tests/NaturalUnread/article.tex:112:1: info: claim 9: 3<q
+tests/NaturalUnread/article.tex:106:1: info: claim 5: 4<q
+tests/NaturalUnread/article.tex:106:16: info: claim 6: \forall x\in \mathbb{R}\text{ with }\operatorname{tame}(x),\ 0<x
+tests/NaturalUnread/article.tex:112:1: info: claim 7: 3<q
 tests/NaturalUnread/article.tex:115:1: warning: unknown noun: nice exponent of the plane: sentence not checked
 tests/NaturalUnread/article.tex:118:1: warning: a sentence of the running text that is not read introduces $q$ anew, so that what the text has said of it before does not hold any more: change that sentence, or say here what $q$ is: sentence not checked
 tests/NaturalUnread/article.tex:124:1: warning: a sentence that is not read says what `tame` means in this article (`A real number is called tame if it is a nice wibble.`), so what the text has said of it before is not used here: say it in words that are read, or use another word: sentence not checked
-tests/NaturalUnread/article.tex:132:1: info: claim 10: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<x
-tests/NaturalUnread/article.tex:135:1: warning: the text has introduced $c$ before, and this assumption about it is not read, so that the results after it are read without it: say it where the letter is introduced (as in `Let $x$ be a real number with $1<x<5$.`), or in each result (`Suppose that $x<5$.`): sentence not checked
+tests/NaturalUnread/article.tex:132:1: info: claim 8: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<x
+tests/NaturalUnread/article.tex:135:1: warning: the text has introduced $c$ before, and this assumption about it is not read: say it where the letter is introduced (as in `Let $x$ be a real number with $1<x<5$.`), or in each result (`Suppose that $x<5$.`): sentence not checked
 tests/NaturalUnread/article.tex:137:1: warning: a sentence of the running text about all objects of a kind (groups) can be a convention, and the results are not read with it: say it in each result (as in `Let $G$ be a finite group.`), or state it in a result if it is a claim: sentence not checked
-tests/NaturalUnread/article.tex:139:1: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{IsCyclic}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\,z=z\,y
+tests/NaturalUnread/article.tex:139:1: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{IsCyclic}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\,z=z\,y
 tests/NaturalUnread/article.tex:144:1: warning: the article has a convention that is not read (`All graphs in this article are finite, simple, and undirected.`), and this sentence does not say it (`finite`) of the objects that it introduces: say it here (as in `Let $G$ be a finite group.`): sentence not checked; V is then undefined at line 144
-tests/NaturalUnread/article.tex:148:41: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{Finite}(X)\Rightarrow \forall y\in \operatorname{SimpleGraph}(X),\ \forall z\in \operatorname{Sym2}(X)\to \mathrm{Prop}\text{ with }(\forall s\in \operatorname{Sym2}(X),\ z(s)\Leftrightarrow \operatorname{SimpleGraph.edgeSet}(y)(s)),\ \operatorname{Finite}(X)
-tests/NaturalUnread/article.tex:154:1: info: claim 13: \exists x\in \mathbb{R},\ x\in \mathbb{N}\land 2\,x=x
+tests/NaturalUnread/article.tex:148:41: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{Finite}(X)\Rightarrow \forall y\in \operatorname{SimpleGraph}(X),\ \forall z\in \operatorname{Sym2}(X)\to \mathrm{Prop}\text{ with }(\forall s\in \operatorname{Sym2}(X),\ z(s)\Leftrightarrow \operatorname{SimpleGraph.edgeSet}(y)(s)),\ \operatorname{Finite}(X)
+tests/NaturalUnread/article.tex:154:1: info: claim 11: \exists x\in \mathbb{R},\ x\in \{0,1,2,\dots\}\land 2\,x=x
 tests/NaturalUnread/article.tex:157:1: info: defines \mathbb{N} (mathbbN)
 tests/NaturalUnread/article.tex:157:1: info: definition of \mathbb{N}: (x\in \mathbb{R}\mapsto x\in \mathbb{Z}\land 0<x)
-tests/NaturalUnread/article.tex:160:1: info: claim 14: \neg (\exists x\in \mathbb{R},\ \mathbb{N}(x)\land 2\,x=x)
-tests/NaturalUnread/article.tex:166:1: info: claim 15: \exists x\in \mathbb{R},\ x\in \mathbb{Z}\land 2\,x=x
+tests/NaturalUnread/article.tex:160:1: info: claim 12: \neg (\exists x\in \mathbb{R},\ \mathbb{N}(x)\land 2\,x=x)
+tests/NaturalUnread/article.tex:166:1: info: claim 13: \exists x\in \mathbb{R},\ x\in \mathbb{Z}\land 2\,x=x
 tests/NaturalUnread/article.tex:172:1: warning: the article specifies a logarithm base. Write the base explicitly using $\ln(x)/\ln(b)$: sentence not checked
 tests/NaturalUnread/article.tex:178:1: warning: the article specifies a logarithm base. Write the base explicitly using $\ln(x)/\ln(b)$: sentence not checked
-tests/NaturalUnread/article.tex:182:1: info: claim 16: 1<\log(3)
-tests/NaturalUnread/article.tex:190:36: info: claim 17: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (x=0)
+tests/NaturalUnread/article.tex:182:1: info: claim 14: 1<\log(3)
+tests/NaturalUnread/article.tex:190:1: warning: a sentence that is not read says what `positive` means in this article (`A real number $x$ is called positive if it is a good wibble.`), so its usual meaning is not used here: say it in words that are read, or use another word; if it is the usual meaning, say so in the running text (`Recall that …`): sentence not checked; x is then undefined at line 190
 tests/NaturalUnread/article.tex:193:1: warning: unknown noun: good wibble that is strictly increasing: sentence not checked
-tests/NaturalUnread/article.tex:196:65: info: claim 18: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{nondecreasing}(x)\text{ on }\{y:\top\},\ x(0)<x(1)
-tests/NaturalUnread/article.tex:200:73: info: claim 19: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{strictly\ increasing}(x)\text{ on }\{y:\top\},\ x(0)<x(1)
+tests/NaturalUnread/article.tex:196:1: warning: a sentence that is not read says what `increasing function` means in this article (`By an increasing function we mean a good wibble that is strictly increasing.`), so its usual meaning is not used here: say it in words that are read, or use another word; if it is the usual meaning, say so in the running text (`Recall that …`): sentence not checked
+tests/NaturalUnread/article.tex:196:65: warning: g is not defined: sentence not checked
+tests/NaturalUnread/article.tex:200:73: info: claim 15: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{strictly\ increasing}(x)\text{ on }\{y:\top\},\ x(0)<x(1)
 tests/NaturalUnread/article.tex:206:1: warning: a sentence that is not read says what `rings` means in this article (`In this article, rings need not have an identity.`), so its usual meaning is not used here: say it in words that are read, or use another word: sentence not checked; R is then undefined at line 206
 tests/NaturalUnread/article.tex:212:24: warning: a sentence that is not read says what `even` means in this article (`Throughout, an integer is called even if it is twice a good wibble.`), so its usual meaning is not used here: say it in words that are read, or use another word: sentence not checked
-tests/NaturalUnread/article.tex:216:24: info: claim 20: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z+1)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x+2=2\,z+1)
-tests/NaturalUnread/article.tex:224:1: warning: the article has a convention that is not read (`Unless otherwise stated, groups are finite.`), and this sentence does not say it (`finite`) of the objects that it introduces: say it here (as in `Let $G$ be a finite group.`): sentence not checked; x is then undefined at line 224
-tests/NaturalUnread/article.tex:228:45: info: claim 21: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{Finite}(X)\Rightarrow \forall y\in X,\ \exists z\in \mathbb{R},\ (z\in \mathbb{Z}\land 1\le z)\land {y}^{z}=1
-tests/NaturalUnread/article.tex:231:1: warning: the article says this of all of its letters, and no result is read with it: say it where a result introduces a letter (as in `Let $x$ be a positive real number.`): sentence not checked
-tests/NaturalUnread/article.tex: 4 definitions, 22 claims
-  text: 3 compiled, 6 failed, 13 prose (of 22)
-  results: 37 compiled, 26 failed, 3 prose (of 66)
-  all: 40 compiled, 32 failed, 16 prose (of 88)
-tests/NaturalUnread/article.tex: 2 of the 22 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
-tests/NaturalUnread/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): tame real number
-tests/NaturalUnread/article.tex: defined here in sentences that are not read, and read with the meaning of the vocabulary (compare the two): positive real number, even integer, increasing function, rings
+tests/NaturalUnread/article.tex:216:24: info: claim 16: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z+1)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x+2=2\,z+1)
+tests/NaturalUnread/article.tex:222:1: warning: a sentence that is not read says what `rational` means in this article (`A real number is rational if it is a good wibble.`), so its usual meaning is not used here: say it in words that are read, or use another word; if it is the usual meaning, say so in the running text (`Recall that …`): sentence not checked
+tests/NaturalUnread/article.tex:222:31: warning: a sentence that is not read says what `rational` means in this article (`A real number is rational if it is a good wibble.`), so its usual meaning is not used here: say it in words that are read, or use another word; if it is the usual meaning, say so in the running text (`Recall that …`): sentence not checked
+tests/NaturalUnread/article.tex:230:39: warning: a sentence that is not read says what `close` means for several objects together (`We call two real numbers $x$ and $y$ close if they are a good wibble.`), so no sentence with the word is read: say it in words that are read (Let $x$ and $y$ be real numbers. We say that $x$ and $y$ are close if …), or use another word: sentence not checked
+tests/NaturalUnread/article.tex:237:30: info: claim 17: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{Z},\ \operatorname{lucky}(x)\land \operatorname{lucky}(y)\Rightarrow \operatorname{lucky}(x+y)
+tests/NaturalUnread/article.tex:243:30: warning: nothing that is read says what `friendly` means, and it is said here of several objects: this can be a property of each of them, or a relation between them. If each of them has it, say so (`both $x$ and $y$ are friendly`); for a relation, define it in words that are read (Let $x$ and $y$ be real numbers. We say that $x$ and $y$ are friendly if …): sentence not checked
+tests/NaturalUnread/article.tex:249:30: info: claim 18: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{Z},\ \operatorname{gentle}(x)\land \operatorname{gentle}(y)\Rightarrow 2\le x+y
+tests/NaturalUnread/article.tex:253:37: info: claim 19: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land \operatorname{gentle}(x),\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land \operatorname{gentle}(y),\ 3\le x+2\,y
+tests/NaturalUnread/article.tex:256:1: info: defines \operatorname{near} (near)
+tests/NaturalUnread/article.tex:256:1: info: definition of \operatorname{near}: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto x\in \mathbb{Z}\land y\in \mathbb{Z}\land \lvert x-y\rvert<2))
+tests/NaturalUnread/article.tex:259:30: info: claim 20: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{Z},\ \operatorname{near}(x,y)\Rightarrow \lvert x-y\rvert<3
+tests/NaturalUnread/article.tex:267:1: warning: the article has a convention that is not read (`Unless otherwise stated, groups are finite.`), and this sentence does not say it (`finite`) of the objects that it introduces: say it here (as in `Let $G$ be a finite group.`): sentence not checked; x is then undefined at line 267
+tests/NaturalUnread/article.tex:271:45: info: claim 21: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{Finite}(X)\Rightarrow \forall y\in X,\ \exists z\in \mathbb{R},\ (z\in \mathbb{Z}\land 1\le z)\land {y}^{z}=1
+tests/NaturalUnread/article.tex:274:1: warning: the article says this of all of its letters, and no result is read with it: say it where a result introduces a letter (as in `Let $x$ be a positive real number.`): sentence not checked
+tests/NaturalUnread/article.tex:277:1: warning: the article says of all of its letters what they are (`In what follows, all variables are positive.`), and no result is read with that: say here what $a$ and $b$ are (as in `Let $a$ be a positive integer.`): sentence not checked
+tests/NaturalUnread/article.tex:281:1: warning: a sentence that is not read says what `positive` means in this article (`A real number $x$ is called positive if it is a good wibble.`), so its usual meaning is not used here: say it in words that are read, or use another word; if it is the usual meaning, say so in the running text (`Recall that …`): sentence not checked; a is then undefined at line 281
+tests/NaturalUnread/article.tex:285:1: warning: the article says of all of its letters what they are (`In what follows, all variables are positive.`), and no result is read with that: say here what $x$ is (as in `Let $x$ be a positive integer.`): sentence not checked
+tests/NaturalUnread/article.tex: 5 definitions, 22 claims
+  text: 4 compiled, 6 failed, 18 prose (of 28)
+  results: 39 compiled, 42 failed, 3 prose (of 84)
+  all: 43 compiled, 48 failed, 21 prose (of 112)
+tests/NaturalUnread/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): tame real number, lucky integer, friendly integer, gentle integer
+tests/NaturalUnread/article.tex: defined here in sentences that are not read, and read with the meaning of the vocabulary (compare the two): positive real number, even integer, rational real number, increasing function, rings
 tests/NaturalUnread/article.tex: nouns without a reading: wild wibble (to use a noun without defining it: \usepackage[notions={…}]{leanify}, docs/writing.md)
