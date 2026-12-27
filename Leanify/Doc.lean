@@ -37725,6 +37725,10 @@ def saidOfAllLetters (V : Vocab) (convention : Option (List Codes × List Codes)
         | v :: r =>
           let clause := (r.takeWhile (!·.isIn (ends.filter (· != w!"and")))).length
           let whole := r.take clause
+          -- (`The indices are either integers $q\le N$ or reduced fractions.` is about some numbers)
+          if whole.any (fun (i : Natural.Item) => i.isIn [w!"either"] || (match i with
+              | .mt m => (m.any fun t => Flex.isRelTok t.tok) && (m.any fun t => match t.tok with | .mvar _ => true | _ => false) && !m.any (·.tok == .cmd w!"mathbb")
+              | _ => false)) then [] else
           -- (`Small letters denote integers and capital letters denote sets.`)
           let part := match whole.findIdx? (·.isIn (plural ++ single)) with
             | some k => match (whole.take k).findIdx? (fun (i : Natural.Item) => i.key == w!"and") with | some j => whole.take j | none => whole
@@ -40141,6 +40145,8 @@ def restricts (toks : List PTok) : Bool :=
   let freely : Bool := phrase [ph!"without loss of generality", ph!"without any loss of generality", ph!"without loss", ph!"without restriction"]
   if has [w!"not", w!"no", w!"never", w!"neither", w!"nor", w!"need", w!"unnecessary"] && !ended && !phrase [ph!"we need that", ph!"shall need that", ph!"will need that"] then false else
   if has [w!"without"] && !freely then false else
+  -- (`We argue by contradiction: suppose that $x<y$.`)
+  if has [w!"contradiction", w!"contrary", w!"contradict"] then false else
   let following : Bool := phrase [ph!"the following", ph!"the next", ph!"all results", ph!"everything"]
   if at? 0 [w!"if", w!"when", w!"whenever", w!"since", w!"because", w!"as", w!"while", w!"although", w!"though", w!"assuming", w!"supposing", w!"recall", w!"clearly", w!"suppose",
       w!"assume", w!"for"] || (at? 0 [w!"under", w!"given", w!"with"] && !following) || has [w!"if", w!"then", w!"whenever", w!"implies", w!"unless"] then false else
@@ -40162,7 +40168,10 @@ def restricts (toks : List PTok) : Bool :=
   -- (`we require $x<y$`, `$x<y$ is assumed`, `the standing hypothesis is $x<y$`; not `$p=s$ would require $q<1$`, nor `the condition $x<y$ reads $z<0$`)
   let near (k : Nat) (ws : List Codes) : Bool := [1, 2, 3].any fun d => d ≤ k && at? (k - d) ws
   let words : Bool := freely || has [w!"wlog"] || phrase [ph!"we only consider", ph!"we consider only"] || (List.range is.length).any fun k =>
-    (at? k [w!"assume", w!"suppose", w!"require", w!"impose", w!"restrict", w!"confine", w!"limit", w!"exclude", w!"make", w!"add", w!"keep", w!"drop", w!"adopt"] && near k [w!"we"]) ||
+    (at? k [w!"assume", w!"suppose", w!"require", w!"impose", w!"exclude"] && near k [w!"we"]) ||
+    -- (`we restrict ourselves to $x<y$`, not `we restrict $f$ to $x<y$`; `we make the assumption $x<y$`, not `we make use of $x<y$`)
+    (at? k [w!"restrict", w!"confine", w!"limit"] && near k [w!"we"] && at? (k + 1) [w!"ourselves", w!"to", w!"attention", w!"our", w!"the", w!"us"]) ||
+    (at? k [w!"make", w!"add", w!"keep", w!"drop", w!"adopt"] && near k [w!"we"] && [1, 2, 3, 4].any fun d => at? (k + d) nouns) ||
     (at? k [w!"assumed", w!"supposed", w!"required", w!"imposed", w!"excluded"] && near k [w!"is", w!"are", w!"be"]) ||
     (at? k nouns && (at? (k + 1) [w!"is", w!"are"] || following))
   -- (these also stand in a sentence that says what holds: `By Lemma 1, the numbers $x$ and $y$ satisfy $x<y$.`)
@@ -40175,9 +40184,16 @@ def restricts (toks : List PTok) : Bool :=
         w!"integer", w!"integers", w!"function", w!"functions", w!"parameter", w!"parameters", w!"constant", w!"constants", w!"variable", w!"variables", w!"always", w!"will", w!"here",
         w!"sequence", w!"sequences", w!"set", w!"sets"]
     | none => false
-  let weak : Bool := !derived && (ofLetters ||
-    phrase [ph!"by symmetry", ph!"here and below", ph!"here and in", ph!"here and throughout", ph!"throughout", ph!"always have", ph!"in all results", ph!"in every result", ph!"in the results",
-      ph!"the case", ph!"work with", ph!"from now on", ph!"henceforth", ph!"hereafter"])
+  -- (`We work with real numbers $x<y$.`, not `We work with the cone over $T$, whose vertex $0\in C$ is good.`)
+  let working : Bool := (List.range is.length).any fun k => match Natural.after [ph!"work with"] (is.drop k) with
+    | some r => r.all fun i => i.isM || i.isIn (lasting ++ [w!"and", w!"with", w!"such", w!"that", w!"satisfying", w!"real", w!"positive", w!"nonnegative", w!"number", w!"numbers",
+        w!"integer", w!"integers", w!"parameter", w!"parameters", w!"constant", w!"constants", w!"variable", w!"variables", w!"values", w!"case", w!"a", w!"an", w!"two", w!"fixed"])
+    | none => false
+  let weak : Bool := !derived && (ofLetters || working ||
+    -- (`By symmetry, we may take $x<y$.`, not `By symmetry, $f(x)=f(y)$.`)
+    (phrase [ph!"by symmetry"] && has [w!"may", w!"can", w!"take", w!"consider", w!"treat", w!"suffices", w!"enough", w!"sufficient"]) ||
+    phrase [ph!"here and below", ph!"here and in", ph!"here and throughout", ph!"throughout", ph!"always have", ph!"in all results", ph!"in every result", ph!"in the results",
+      ph!"the case", ph!"from now on", ph!"henceforth", ph!"hereafter"])
   clause || (relation && (words || weak) && tail.all (·.isIn lasting))
 
 /-- The entries of an article. A letter that nothing in force introduces, and that no earlier sentence names, is introduced by the assumption or the bound
