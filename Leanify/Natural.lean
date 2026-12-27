@@ -3057,6 +3057,74 @@ def boundUnder (v : Codes) (ts : List PTok) : Bool :=
   go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"mapsto" || t.tok == .csym 123) &&
     ((Math.simplify (b.length + 1) b).bind Math.parseFormula).any fun m => !standsFree v 64 m)
 
+/-- A formula without its subscripts. -/
+def withoutSubscripts : Nat → List PTok → List PTok
+  | 0, _ | _, [] => []
+  | f + 1, t :: r => if t.tok == .msym 95 then withoutSubscripts f (((takeGroup r).map (·.2)).getD r) else t :: withoutSubscripts f r
+
+/-- The front of a sentence that runs through a list, and the items of this list (`\item …`, `(i) …`). -/
+def frontAndItems (is : Items) : List Items :=
+  let numerals : List Codes := [w!"i", w!"ii", w!"iii", w!"iv", w!"v", w!"vi", w!"vii", w!"viii", w!"a", w!"b", w!"c", w!"d", w!"e", w!"f"]
+  let rec go : Nat → Items → List Items → List Items
+    | f + 1, i :: r, acc =>
+      let marked : Bool := match i with | .ot p => p.tok == .cmd w!"item" | _ => false
+      if marked then go f r ([] :: acc) else
+      if i.key == [40] && r.head?.any (·.isIn numerals) && (r[1]?).any (·.key == [41]) then go f (r.drop 2) ([] :: acc) else
+      match acc with
+      | a :: acc => go f r ((i :: a) :: acc)
+      | [] => go f r [[i]]
+    | _, _, acc => (acc.map List.reverse).reverse
+  go (is.length + 1) is [[]]
+
+/-- The letters of which a formula says something without another new letter, `a` in `0<a<b`, `c` and `d` in `c,d>0`, none in `c<d`. `known`: the letters of which the sentence has said
+something before. `heads`: the letters that the formula is about (`headLetters`); it may say something of these with a letter from before the sentence. `news`: the new letters of a formula. -/
+def boundedAlone (news : List PTok → List Codes) (heads known : List Codes) (ts : List PTok) : List Codes :=
+  let rec parts : Nat → List PTok → List (List PTok)
+    | 0, p => [p]
+    | f + 1, p => match splitTop isRelTok p with
+      | some (l, _, r) => l :: parts f r
+      | none => [p]
+  let ps := parts (ts.length + 1) (bodyOf ts)
+  let side (p q : List PTok) : List Codes :=
+    ((listedIn p).getD []).filter fun v => (news p).contains v && (if heads.contains v then news q else letters q).all known.contains
+  (ps.zip (ps.drop 1)).flatMap fun (p, q) => side p q ++ side q p
+
+/-- The letter of another item of a list that a sentence takes for a known one, `$c$` in `\item Let $c>0$. Then …. \item Let $d>c$.` What an item introduces ends with it, so that the letter
+would be any number here. `old`: the letters that the other items name, each with the number of its sentence, and whether that sentence assumes something of the letter for the rest of its
+item (`Let $c>0$.`). `new`: whether a letter is new here. None is a letter of which the sentence itself says what it is (`a real number $c$`, `let $c<0$`, `if $c>1$`). And none is the letter
+of a statement with a range or a condition of its own (`If $b>0$, then $-b<0$.`) in the condition of another one (`If $a<b$, then …`), or together with the letters beside which it stood
+there (`for all $x<y$`). -/
+def borrowed (new : Codes → Bool) (old : List (Codes × Nat × Bool)) (is : Items) : Option Codes :=
+  if old.isEmpty then none else
+  let pieces := introducedIn is
+  let news (ts : List PTok) : List Codes := (letters (withoutSubscripts (ts.length + 1) ts)).filter fun v => new v && !boundUnder v ts
+  let formula (x : New) : List PTok := match is[x.place]? with | some (.mt ts) => ts | _ => []
+  let heads (x : New) : List Codes := x.letters.map (·.1)
+  let alone : List Codes := pieces.foldl (fun before x =>
+    let more := before ++ boundedAlone news (heads x) before (formula x)
+    if x.noun || x.said || x.own || (news (formula x)).all (heads x ++ before).contains then more ++ heads x else more) []
+  let together (ns : List Codes) (k : Nat) : Bool := ns.all fun u => old.any fun (w, k', _) => w == u && k' == k
+  -- (`let $a,b>0$`, and then `let $0<a<b$`: the two letters again)
+  let alone := alone ++ pieces.flatMap fun x => let ns := news (formula x)
+    if ns.any alone.contains && old.any fun (_, k, _) => together ns k then ns else []
+  let apart (v : Codes) (k : Nat) : Bool := pieces.any fun x => let ns := news (formula x)
+    ns.contains v && (x.cond || (heads x).contains v || together ns k)
+  let here : List Codes := (is.flatMap fun i => match i with | .mt ts => news ts | _ => []).eraseDups
+  here.find? fun v => !alone.contains v && old.any fun (w, k, stays) => w == v && (stays || !apart v k)
+
+/-- `borrowed` for the items of a list in one sentence (`Then the following hold: \item For every $x>1$ we have $x^2>1$. \item For all $y>x$ we have $y>1$.`): the letter that an item takes from
+one before it. Not where the items are the parts of a condition or of an assumption (`Suppose that \item …`). -/
+def borrowedInList (new : Codes → Bool) (is : Items) : Option Codes := match frontAndItems is with
+  | front :: items =>
+    let opens : List Codes := [w!"if", w!"suppose", w!"assume", w!"let", w!"whenever", w!"when", w!"such", w!"where", w!"with", w!"satisfying", w!"provided", w!"given"]
+    if items.length < 2 || (front.reverse.takeWhile (!·.isIn [w!"then"])).any (·.isIn opens) then none else
+    let ofFront := lettersIn front
+    let new (v : Codes) : Bool := new v && !ofFront.contains v
+    let named (it : Items) (k : Nat) : List (Codes × Nat × Bool) := (introducedIn it).flatMap fun x =>
+      (match it[x.place]? with | some (.mt ts) => (letters ts).filter new | _ => []).map (·, k, false)
+    items.zipIdx.findSome? fun (it, k) => borrowed new ((items.take k).zipIdx.flatMap fun (it, j) => named it j) it
+  | [] => none
+
 /-- The letter that only a range behind a statement introduces (`own`) and that a formula `φ` behind it takes up, `x` of `for $x>0$ and $x^2<1$`. It has the same name in both:
 `$x_0>0$` and `$\tilde x>0$` are about other letters than `x`, and `$x_2>0$` about another one than `x_1`. -/
 def takesUp (known own : List Codes) (range φ : List PTok) : Option Codes :=

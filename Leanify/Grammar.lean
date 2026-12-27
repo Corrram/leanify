@@ -9950,12 +9950,10 @@ where
           | _ => some (acc.reverse, cs)
       | none => some (acc.reverse, cs)
 
-/-- A sentence that runs through a list (`Then \begin{enumerate}[(i)] \item $φ$, $ψ$,
-\item $χ$. \end{enumerate}`): the same sentence with its items one after the other,
-joined by `, and`. An item is what stands between two markers of the list, without its
-label and its final comma, semicolon or `and`. Words that only announce the list (`the
-following hold:`) are dropped. -/
-def joinList (cs : List Chunk) : Option (List Chunk) :=
+/-- The words in front of a list and its items. An item is what stands between two markers of
+the list, without its label and its final comma, semicolon or `and`. Words that only announce
+the list (`the following hold:`) are dropped. -/
+def listParts (cs : List Chunk) : Option (List Chunk × List (List Chunk)) :=
   let isX (c : Chunk) : Bool := match c with | .x => true | _ => false
   if !cs.any isX then none else
   match listItems cs [] [] with
@@ -9986,6 +9984,18 @@ def joinList (cs : List Chunk) : Option (List Chunk) :=
         (kw a (pre.drop (pre.length - a.length))).any (·.isEmpty)) with
       | some a => pre.take (pre.length - a.length)
       | none => pre
+    some (pre, items)
+  | [] => none
+
+/-- Whether the words in front of a list count its items: `at least one of`. -/
+def countsItems (pre : List Chunk) : Bool := pre.getLast?.any (fun (c : Chunk) => match c with | .w w => w == w!"of" | _ => false)
+
+/-- A sentence that runs through a list (`Then \begin{enumerate}[(i)] \item $φ$, $ψ$,
+\item $χ$. \end{enumerate}`): the same sentence with its items one after the other,
+joined by `, and`. -/
+def joinList (cs : List Chunk) : Option (List Chunk) :=
+  match listParts cs with
+  | some (pre, items) =>
     -- (`at least one of the following holds: \item $x>1$ and $x<5$; \item $x<-1$`: an item is one of the statements that are counted, `$(x>1)\land(x<5)$`)
     let rec one : Nat → List Chunk → Option (List MTok)
       | 0, _ => none
@@ -9993,13 +10003,51 @@ def joinList (cs : List Chunk) : Option (List Chunk) :=
       | f + 1, .m ts :: .w a :: r =>
         if a == w!"and" then (one f r).map fun us => [.sym 40] ++ ts ++ [.sym 41, .cmd w!"land", .sym 40] ++ us ++ [.sym 41] else none
       | _, _ => none
-    let counted : Bool := pre.getLast?.any (fun (c : Chunk) => match c with | .w w => w == w!"of" | _ => false)
+    let counted : Bool := countsItems pre
     let whole := items.filterMap fun it => (one (it.length + 1) it).map fun ts => [Chunk.m ts]
     if counted && whole.length != items.length then none else
     let items := if counted then whole else items
     let joined := items.foldl (fun acc it => if acc.isEmpty then it else acc ++ [.p 44, .w w!"and"] ++ it) []
     some (pre ++ joined ++ [.p 46])
-  | [] => none
+  | none => none
+
+/-- The ranges and conditions in front of a statement: one in `if $φ$, CLAUSE`. -/
+def Clause.fronts : Nat → Clause → Nat
+  | 0, _ => 0
+  | f + 1, c => match c with
+    | .under _ c | .ifThen _ c | .forEveryNP c _ => Clause.fronts f c + 1
+    | .thereIs _ c | .aliased _ c => Clause.fronts f c
+    | _ => 0
+
+/-- `Then the following hold: \item For every $x>1$ we have $x^2>1$. \item If $x<5$, then
+$x>0$.`: an item is a sentence of its own, and its range or its condition does not hold in the
+next one. `s` is the reading of the items one after the other (`joinList`). It stays if each of
+its statements stands under the same binders as in the sentence that the words in front of the
+list make with that item alone, `one`. Otherwise the statements are those of these sentences. -/
+def itemsApart (one : List Chunk → Option Sent) (cs : List Chunk) (s : Sent) : Option Sent :=
+  match s, listParts cs with
+  | .claims t bs cls, some (pre, items) =>
+    let word (c : Chunk) : Codes := match c with | .w w => lower w | _ => []
+    -- (a range or a condition in front of the statement of the item)
+    let ranged : List Bool := items.map fun it =>
+      (it.takeWhile fun (c : Chunk) => match c with | .m _ | .d _ _ => false | _ => true).any fun c =>
+        [w!"for", w!"every", w!"each", w!"all", w!"any", w!"no", w!"some", w!"if", w!"whenever", w!"when", w!"given",
+          w!"unless", w!"provided", w!"under", w!"with"].contains (word c)
+    -- (`the following are equivalent`, `exactly one of the following two assertions holds`: the items are parts of one statement)
+    if items.length < 2 || countsItems pre || pre.any (fun c => word c == w!"following") || !ranged.any id ||
+      (bs.isEmpty && cls.length ≥ items.length) then some s else
+    let own (it : List Chunk) : Option (List CClause) := match one (pre ++ it ++ [.p 46]) with
+      | some (.claims t' bs' cls') => if t' == t then some (cls'.map fun c => { c with binds := bs' ++ c.binds }) else none
+      | _ => none
+    let sents := items.map own
+    let all := sents.flatMap (·.getD [])
+    -- (`Every real number $x$ satisfies \item $x^2\ge0$; \item …`, `There is a real number $c$ such that \item …`: the items share an object. The
+    -- range of one of them would hold in the next one: only the last one may have a range.)
+    if sents.any (·.isNone) || all.length != cls.length then (if ranged.dropLast.any id then none else some s) else
+    if (all.zip cls).all fun (a, c) => a.binds.length + a.clause.fronts 8 == bs.length + c.binds.length + c.clause.fronts 8 &&
+        c.clause.fronts 8 ≤ a.clause.fronts 8 then some s
+    else some (.claims t [] all)
+  | _, _ => some s
 
 /-- `Every NP satisfies CLAUSES` as `For every NP, CLAUSES` (several statements about each
 object of the noun phrase: `Every copula $C$ satisfies $φ$, $ψ$, and $χ$.`). -/
@@ -11295,14 +11343,15 @@ def sentence (cs : List Chunk) : Option Sent :=
   let cs := if cs.any (fun c => match c with | .w s => s == w!"but" | _ => false) then
     butAsAnd (cs.length + 1) cs else cs
   let cs := if cs.any (fun c => match c with | .w s => s == w!"not" | _ => false) then andNotSubj cs else cs
+  -- (the range of an item of a list does not hold in the next one)
   match sentence1 cs with
-  | some s => some s
+  | some s => itemsApart sentence1 cs s
   | none =>
     match skipThatIs cs >>= sentence1 with
     | some s => some s
     -- (a list in the running text, `The following are equivalent: (i) $φ$; (ii) $ψ$.`: as
     -- the same list in an `enumerate`)
-    | none => inlineList cs >>= sentence1
+    | none => inlineList cs >>= fun cs => sentence1 cs >>= itemsApart sentence1 cs
 
 /-- `[We] let $L$ denote|be the WORDS [of NP [and|of NP]]`, `[we] write $L$ for the WORDS …`,
 `[we] denote by $L$ the WORDS …`: a symbol for a quantity that the article does not
