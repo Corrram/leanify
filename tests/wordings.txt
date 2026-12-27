@@ -5255,6 +5255,18 @@ The number $e$ of edges is large. Then $e>2$.
 There is a sequence $(a_n)$ of real numbers such that $a_n>n$ for all $n$.
 = There is a sequence $(a_k)$ of real numbers such that $a_n>n$ for all $n$.
 
+Fix $c>0$.
+\begin{definition}For $b\in(0,1)$, let $c_b\coloneqq2-b$.\end{definition}
+\begin{theorem}For every $b\in(0,1)$, we have $c_b+c>1$.\end{theorem}
+= Fix $a>0$.
+\begin{definition}For $b\in(0,1)$, let $c_b\coloneqq2-b$.\end{definition}
+\begin{theorem}For every $b\in(0,1)$, we have $c_b+a>1$.\end{theorem}
+
+Let $(a_n)$ be a sequence of real numbers.
+\begin{definition}For every positive integer $n$, let $a_n\coloneqq n^2$.\end{definition}
+\begin{theorem}We have $a_3=9$.\end{theorem}
+! the text of the section has introduced the letter before
+
 #vocab structures
 
 Let $H$ be a subgroup of a cyclic group. Then $H$ is cyclic.
