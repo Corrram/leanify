@@ -19184,12 +19184,16 @@ def eachWith {α β : Type} (one : α → α → β → List β) : List α → L
     | none => []
   | [], _ :: _, _ => []
 
+/-- A term without the conditions under which it is defined. -/
+def unguarded : Tm → Tm
+  | .guard _ e => unguarded e
+  | t => t
+
 /-- The terms for the first `k` locals of `p` with which it is the term `t`, for all ways to order the terms of a sum and the factors of a product. -/
 def matchValue (k : Nat) : Nat → Tm → Tm → List (Nat × Tm) → List (List (Nat × Tm))
   | 0, _, _, _ => []
   | f + 1, p, t, σ =>
-    let p := match p with | .guard _ e => e | p => p
-    let t := match t with | .guard _ e => e | t => t
+    let (p, t) := (unguarded p, unguarded t)
     let (sums, sums') := (summandsOf p, summandsOf t)
     let (above, below) := factorsOf p
     let (above', below') := factorsOf t
@@ -19242,10 +19246,14 @@ def calledSo (st : St) (s : MT) (ws : List Codes) : Bool :=
     | [] => []
   !key.isEmpty && !ws.isEmpty && st.called.any fun (e, v, us) => v == key && (own e || (e == 0 && !introduced)) && (words ws).isPrefixOf (words us)
 
-/-- A term with the value of the name that it begins with: `x^2` for `$y$` after `Set $y\coloneqq x^2$`. -/
+/-- A term with the value of the name that it begins with: `x^2` for `$y$` after `Set $y\coloneqq x^2$`. The conditions on the letters of the definition say nothing
+here (`Set $g\coloneqq\sqrt{ab}$` for positive numbers). -/
 def headValue (values : List Tm) : Tm → Tm
   | .glob i => (values[i]?).getD (.glob i)
-  | .app f a => .app (headValue values f) a
+  | .guard _ e => headValue values e
+  | .app f a => match headValue values f with
+    | .lam _ _ b => Tm.subst a 0 b
+    | f' => .app f' a
   | t => t
 
 /-- What a noun before a formula says of it: `the integer $x$ is positive`, with the words `np` before `s`. Nothing where the type of the formula says it (`the function

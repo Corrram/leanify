@@ -1072,6 +1072,27 @@ Let $x$ be a real number. If the denominator $x^2-1$ is nonzero, then $x\ne1$.
 Let $a$ be a real number. Then the weight $a$ is at least $0$.
 ! the vocabulary does not know these words
 
+Let $a$ and $b$ be positive real numbers and set $g\coloneqq\sqrt{ab}$. Then the geometric mean $g$ is at least $0$.
+= Let $a$ and $b$ be positive real numbers and set $g\coloneqq\sqrt{ab}$. Then $g\ge0$.
+
+Let $n\ge1$ be an integer, let $A$ be a real $n\times n$ matrix and set $\delta\coloneqq\det A$. Then the determinant $\delta$ is at most $1$.
+= Let $n\ge1$ be an integer, let $A$ be a real $n\times n$ matrix and set $\delta\coloneqq\det A$. Then $\delta\le1$.
+
+Let $a$ and $b$ be positive integers. We denote $\gcd(a,b)$ by $d$. Then the greatest common divisor $d$ is at least $1$.
+= Let $a$ and $b$ be positive integers. We denote $\gcd(a,b)$ by $d$. Then $d\ge1$.
+
+Let $a$ and $b$ be positive integers and set $d\coloneqq a+b$. Then the greatest common divisor $d$ is at least $1$.
+! is not written as the value that the vocabulary gives this notion
+
+The polynomial $x^2+a$ has no real root for $a>0$.
+= For $a>0$, the polynomial $x^2+a$ has no real root.
+
+The polynomial $x^2-a$ has a real root for every $a>0$.
+= Let $a>0$ be a real number. The equation $x^2-a=0$ has a real solution.
+
+The polynomial $x^2+x+1$ is at least $\frac34$ for every real number $x$.
+= For every real number $x$, $x^2+x+1\ge\frac34$.
+
 # Notations with and without braces
 
 \begin{definition}For every real number $x$ and every positive integer $n$, let $a_{n}(x)\coloneqq nx$.\end{definition}

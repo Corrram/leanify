@@ -4722,6 +4722,11 @@ def called (is : Items) : List (Codes × List Codes) :=
     | .ot t => t.tok == .punct 45
     | _ => false
   let names (l : Items) : List Codes := l.filterMap fun x => match x with | .wd w _ => some w | _ => none
+  let operator (d : List PTok) : List (List Codes) := (((Math.simplify (4 * d.length + 16) d).bind Math.parseFormula).map Grammar.operatorNames).getD []
+  -- (`We denote $\gcd(a,b)$ by $d$.`, `Let $d$ denote $\gcd(a,b)$.`: of two formulas one is the name of the other)
+  let two : List (Nat × List PTok) := if !is.any (·.isIn [w!"denote", w!"denotes"]) then [] else
+    let all := (List.range is.length).filterMap fun j => match (is[j]? : Option Item) with | some (.mt ts) => some (j, ts) | _ => none
+    if all.length == 2 then all else []
   (List.range is.length).flatMap fun i => match (is[i]? : Option Item) with
     | some (.mt ts) => match frontLetter ts with
       | none => []
@@ -4746,8 +4751,8 @@ def called (is : Items) : List (Codes × List Codes) :=
           | none => []
         -- (`$d=\gcd(a,b)$`, `$\sigma^2\coloneqq\operatorname{Var}(X)$`: the letter has the names of the operator)
         let value : List (List Codes) := match splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts) with
-          | some (_, _, d) => (((Math.simplify (4 * d.length + 16) d).bind Math.parseFormula).map Grammar.operatorNames).getD []
-          | none => []
+          | some (_, _, d) => operator d
+          | none => (two.filter (·.1 != i)).flatMap fun (_, d) => operator (bodyOf d)
         (if new && !(names ws).isEmpty then [(v, names ws)] else []) ++ (if (names ws').isEmpty then [] else [(v, names ws')]) ++
           natural.map (·, [w!"natural", w!"number"]) ++ value.map (v, ·)
     | _ => []
