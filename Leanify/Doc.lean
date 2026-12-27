@@ -12330,9 +12330,11 @@ def saidWithout (st : St) (vars : List Codes) : List (Nat × List Codes) :=
   -- (not the index that a definition has left bound: its range is part of the definition)
   let index (v : Codes) : Bool := st.ofDefs.any fun (e, n, _) => n == v && (e == st.curEnv || st.curProved == some e)
   -- (a bound alone says nothing, for such a number exists; but it is meant of the symbol that the article defines with this letter,
-  -- `Let $M\coloneqq2k+1$.` before a result with `Let $M>5$. Then $k\ge3$.`)
+  -- `Let $M\coloneqq2k+1$.` before a result with `Let $M>5$. Then $k\ge3$.`, also where another result states this definition)
+  let ofArticle (v : Codes) : Bool := st.defines v ||
+    st.globs.zipIdx.any fun (g, i) => g.key == v && ((st.locals.lookup i).isNone || st.locals.contains (i, Elab.noEnv))
   let bs := st.envBinders.filter fun b => !vars.contains b.name && !st.openBinders.contains b && !index b.name &&
-    (conditioned b || (b.pred.isSome && st.defines b.name)) && b.name.take 2 != [92, 64] && b.name.head? != some 0 && (match b.ty with | .kind _ => false | _ => true)
+    (conditioned b || (b.pred.isSome && ofArticle b.name)) && b.name.take 2 != [92, 64] && b.name.head? != some 0 && (match b.ty with | .kind _ => false | _ => true)
   let hs := st.envHyps.filterMap fun h =>
     let ns := hypAbout (st.envBinders.map (·.name)) h
     if h.heading || h.contra || ns.isEmpty || ns.any vars.contains then none else some (h.sent + 1, ns)
@@ -12818,6 +12820,10 @@ def localDef (c : SentCtx) : Bool := match c.ctx.kind with
   | .text => false
   | .result n => n != w!"definition"
   | _ => true
+
+/-- What `St.locals` says of the definition `i` of a sentence, where it is local (`localDef`). One of the running text that the result states (`Standing`) has a
+second entry behind the first, which hides nothing: the symbol is one of the article (`saidWithout`). -/
+def localEntries (c : SentCtx) (i : Nat) : List (Nat × Nat) := (i, c.ctx.env) :: if c.ctx.standing then [(i, Elab.noEnv)] else []
 
 /-- Where the real function is defined that the text writes as `s`, if that is less than the line: of `$f+g$`, `$2f$`, `$f'$` and `$g\circ f$`,
 where the functions are that it is written with (`Elab.fnDomains`); of a map `$x\mapsto f(x)+1$`, the values of the letter at which its terms
@@ -13864,7 +13870,7 @@ def inlineDef (c : SentCtx) (bs : List BindInfo) (m : MT) : M Nat := do
     let all := Elab.dropKinds all
     if !imp.isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, imp.map (·.name))] }
     if !all.isEmpty then modify fun st => { st with telescopes := st.telescopes ++ [(i, all)] }
-    if localDef c then modify fun st => { st with locals := st.locals ++ [(i, c.ctx.env)] }
+    if localDef c then modify fun st => { st with locals := st.locals ++ localEntries c i }
     pure i
   | _ => fail E.unsupported
 
@@ -23490,7 +23496,7 @@ def descDef (c : SentCtx) (bs : List BindInfo) (lhs : MT) (kind : DescKind) (np 
   let ty := all.foldr (fun b acc => Ty.fn b.ty acc) Ty.real
   let i ← addGlob ⟨key, ty, all.map (·.pred), family, 1⟩ value
   if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
-  if localDef c then modify fun st => { st with locals := st.locals ++ [(i, c.ctx.env)] }
+  if localDef c then modify fun st => { st with locals := st.locals ++ localEntries c i }
   pure ([i], [])
 
 /-- The conditions that say which numbers are the indices of a family, formulas of the letter
@@ -24636,7 +24642,7 @@ def rangedDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes) 
   -- constant defined there (`localDef`: not in a definition environment)
   if localDef c then
     modify fun st => { st with locals := st.locals ++
-      (res.1.filter fun i => (st.locals.lookup i).isNone).map fun i => (i, c.ctx.env) }
+      (res.1.filter fun i => (st.locals.lookup i).isNone).flatMap (localEntries c) }
   keepIndex c bis defs res.1
   pure res
 
