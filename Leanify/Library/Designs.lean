@@ -56,7 +56,7 @@ def vocab : Vocab where
   consts := [.real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real,
     .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .prop,
     .real ⟶ .prop]
-  constNames := [w!"r_{#1,#2,#3}", w!"b_{#1,#2,#3}", w!"\\operatorname{STS}", w!"\\#\\operatorname{PG}_{#}", w!"\\#\\operatorname{PL}_{#}",
+  constNames := [w!"\\operatorname{rep}(#1,#2,#3)", w!"b_{#1,#2,#3}", w!"\\operatorname{STS}", w!"\\#\\operatorname{PG}_{#}", w!"\\#\\operatorname{PL}_{#}",
     w!"\\#\\operatorname{AG}_{#}", w!"\\#\\operatorname{AL}_{#}", w!"\\exists D_{#1,#2,#3}", w!"\\exists\\operatorname{STS}_{#}",
     w!"\\exists\\operatorname{PG}_{#}", w!"\\exists\\operatorname{AG}_{#}"]
   constLean := [w!"Leanify.Designs.replication", w!"Leanify.Designs.numBlocks", w!"Leanify.Designs.numTriples",

@@ -898,6 +898,13 @@ srcDir = "tests"
 globs = ["NaturalWordings.+"]
 
 [[lean_lib]]
+# Sequences by first values and a step or a formula, their index in later sentences, and ranges behind
+# several definitions.
+name = "NaturalSequences"
+srcDir = "tests"
+globs = ["NaturalSequences.+"]
+
+[[lean_lib]]
 # The same for definitions, with properties of sequences and words that the article defines in
 # sentences that are not read.
 name = "NaturalDefinitions"
@@ -912,10 +919,71 @@ srcDir = "tests"
 globs = ["NaturalObjects.+"]
 
 [[lean_lib]]
+# The values that a letter without a domain ranges over: those at which its terms exist. The letter of
+# a phrase that says that there is an object.
+name = "NaturalRanges"
+srcDir = "tests"
+globs = ["NaturalRanges.+"]
+
+[[lean_lib]]
+# The lists of words and names that several readings share: verbs of a second statement, letters in
+# fonts and with accents, dots, long lists, the index of a name.
+name = "NaturalLists"
+srcDir = "tests"
+globs = ["NaturalLists.+"]
+
+[[lean_lib]]
+# Functions on a part of the line: points of the domain, functions made of functions, ranges of
+# the argument, functions on the natural numbers, multiples.
+name = "NaturalDomains"
+srcDir = "tests"
+globs = ["NaturalDomains.+"]
+
+[[lean_lib]]
+# Descriptions with a condition: how far the condition reaches, the letter of the description, and
+# the kind of a letter that nothing introduces.
+name = "NaturalDescriptions"
+srcDir = "tests"
+globs = ["NaturalDescriptions.+"]
+
+[[lean_lib]]
 # Wordings that readers take in two ways: each has a finding that names the edit.
 name = "NaturalRefused"
 srcDir = "tests"
 globs = ["NaturalRefused.+"]
+
+[[lean_lib]]
+# How far a word reaches inside one sentence: `not`, `and`, `or`, a range, a condition, an exponent;
+# what is read, and what gets a finding because it has two meanings.
+name = "NaturalScope"
+srcDir = "tests"
+globs = ["NaturalScope.+"]
+
+[[lean_lib]]
+# What a sentence that is not read says of a symbol, a letter or a word counts for the sentences after it.
+name = "NaturalUnread"
+srcDir = "tests"
+globs = ["NaturalUnread.+"]
+
+[[lean_lib]]
+# The object of a kind, clauses behind a new object, classes with two descriptions, products of ideals, numerals of a ring.
+name = "NaturalDescribed"
+srcDir = "tests"
+globs = ["NaturalDescribed.+"]
+
+[[lean_lib]]
+# What a letter stands for: the condition of a letter that a claim takes up, products of letters,
+# numbers or elements of a type, words without a noun.
+name = "NaturalLetters"
+srcDir = "tests"
+globs = ["NaturalLetters.+"]
+
+[[lean_lib]]
+# Notations with their arguments, signs between two terms, letters with two meanings, signs with a
+# fixed meaning, conditions of notions, references to conditions, and chains of statements.
+name = "NaturalNotations"
+srcDir = "tests"
+globs = ["NaturalNotations.+"]
 
 [[lean_lib]]
 # Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.

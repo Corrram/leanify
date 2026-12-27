@@ -7,8 +7,14 @@ from itertools import islice
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
+
+# What no reading has: the author compares it with the text.
+NEVER = [("the place of an argument (#)", re.compile(r"(?<!\\)#")),
+         ("a key of the compiler (@)", re.compile("@")),
+         ("the elements of a type without its name", re.compile(r"\\mapsto \\top"))]
 
 
 def cases(paths):
@@ -86,6 +92,15 @@ def run(checker, batch):
     return result
 
 
+def never(output):
+    """The readings (`article.tex:9:1: info: …`) with a sign that belongs in none."""
+    for line in output.splitlines():
+        if ": info: " in line:
+            for what, sign in NEVER:
+                if sign.search(line):
+                    yield what, line
+
+
 def read_all(checker, items, jobs):
     results = []
     with ThreadPoolExecutor(jobs) as pool:
@@ -112,6 +127,9 @@ def main():
     results = read_all([checker], items, args.jobs)
     failures = 0
     for path, output in sorted(results):
+        for what, line in never(output):
+            failures += 1
+            print(f"SIGN {path}: a reading has {what}: {line}")
         old = path.read_text(encoding="utf-8")
         if old == output:
             continue

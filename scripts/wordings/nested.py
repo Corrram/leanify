@@ -155,8 +155,8 @@ def objects():
                 yield tuple(cap(place.replace("{P}", t)) for place, t in zip(places, (text, fill(plain, names))))
 
 
-def test(read, every=1):
-    cases = [*sentences(), *objects()][::every]
+def test(read, part=slice(None)):
+    cases = [*sentences(), *objects()][part]
     texts = sorted({t for c in cases for t in c})
     res = dict(zip(texts, read(texts)))
     for text, plain in cases:

@@ -9,6 +9,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECKER = os.path.join(ROOT, ".lake", "build", "bin", "leanify" + (".exe" if os.name == "nt" else ""))
+TIMEOUT = 1800  # seconds for the articles of one process
 HEAD = (
     "\\documentclass{article}\n\\usepackage{amsmath,amssymb,amsthm}\n\\newtheorem{theorem}{Theorem}\n"
     "\\newtheorem{definition}{Definition}\n\\newtheorem{lemma}{Lemma}\n\\begin{document}\n"
@@ -28,18 +29,36 @@ def article(text):
 
 
 def digest(output):
-    """What a test needs of a report: is every sentence read, the readings, and the reasons for what is not read."""
+    """What a test needs of a report: is every sentence read, the readings, and the reasons for what is not read. `broken`: why there is no
+    report that can be used."""
     try:
         report = json.loads(output)
-    except ValueError:
-        return {"read": False, "claims": [], "definitions": [], "why": [("", output[-300:])]}
-    unread = [s for s in report["sentences"] if s["outcome"] != "compiled"]
-    return {
-        "read": bool(report["sentences"]) and not unread,
-        "claims": [c["reading"] for c in report["claims"]],
-        "definitions": [{k: v for k, v in d.items() if k not in PLACE} for d in report.get("definitions", [])],
-        "why": [(s["text"], (s.get("message", "") + " " + s.get("reason", "")).strip() or "not read") for s in unread],
-    }
+        unread = [s for s in report["sentences"] if s["outcome"] != "compiled"]
+        return {
+            "read": bool(report["sentences"]) and not unread,
+            "claims": [c["reading"] for c in report["claims"]],
+            "definitions": [{k: v for k, v in d.items() if k not in PLACE} for d in report.get("definitions", [])],
+            "why": [(s["text"], (s.get("message", "") + " " + s.get("reason", "")).strip() or "not read") for s in unread],
+            "broken": "",
+        }
+    except (ValueError, KeyError, TypeError):
+        return no_report("this is no report: " + output[:300])
+
+
+def no_report(why):
+    return {"read": False, "claims": [], "definitions": [], "why": [("", why)], "broken": why}
+
+
+def records(lines):
+    """The outputs of the records of `check-batch`, by the names of the files."""
+    found = {}
+    for line in lines:
+        try:
+            record = json.loads(line)
+            found[record["file"]] = record["output"]
+        except (ValueError, KeyError, TypeError):
+            continue  # (a line that is no record: the article that it belongs to has none)
+    return found
 
 
 def run(checker, texts, vocab=None, jobs=None, size=40):
@@ -63,21 +82,20 @@ def run(checker, texts, vocab=None, jobs=None, size=40):
                     f.write(article(texts[k]))
             while ks:
                 names = "".join(f"{k}.tex\n" for k in ks)
-                p = subprocess.run(command, input=names.encode(), capture_output=True, cwd=folder)
-                records = p.stdout.splitlines()
-                for k, record in zip(ks, records):
-                    out[k] = digest(json.loads(record)["output"])
-                if len(records) >= len(ks):
-                    return
+                try:
+                    p = subprocess.run(command, input=names.encode(), capture_output=True, cwd=folder, timeout=TIMEOUT)
+                    lines, error = p.stdout.splitlines(), p.stderr.decode("utf-8", "replace")[-300:] or f"exit code {p.returncode}"
+                except subprocess.TimeoutExpired as stopped:
+                    lines, error = (stopped.stdout or b"").splitlines(), f"stopped after {TIMEOUT} s"
+                found = records(lines)
+                for k in ks:
+                    if f"{k}.tex" in found:
+                        out[k] = digest(found[f"{k}.tex"])
                 # the checker stopped at an article: this one has no report, the others are read again
-                error = p.stderr.decode("utf-8", "replace")[-300:]
-                out[ks[len(records)]] = {
-                    "read": False,
-                    "claims": [],
-                    "definitions": [],
-                    "why": [("", "no report " + error)],
-                }
-                ks = ks[len(records) + 1 :]
+                ks = [k for k in ks if f"{k}.tex" not in found]
+                if ks:
+                    out[ks[0]] = no_report("the checker gave no report: " + error)
+                    ks = ks[1:]
 
     with concurrent.futures.ThreadPoolExecutor(jobs or min(os.cpu_count() or 4, 26)) as pool:
         list(pool.map(some, [list(range(i, min(i + size, len(texts)))) for i in range(0, len(texts), size)]))

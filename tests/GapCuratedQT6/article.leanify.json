@@ -952,7 +952,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapCuratedQT6",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCuratedQT6.Proofs",
  "definitions": [],
  "claims":
@@ -1145,20 +1145,20 @@
    "status": "companion",
    "sentence": 40,
    "satisfiable":
-   "∃ X inst y,\n  (∃ G, ∀ (n : ℕ), {s | MeasurableSet s} = y ↑n) ∧\n    ∃ z, MeasureTheory.IsZeroOrProbabilityMeasure z ∧ ∃ s, ∀ (t : ℝ), 0 ≤ t → ∀ (a : X), s t a = 0",
+   "∃ X inst y,\n  (∃ G, ∀ (n : ℕ), {s | MeasurableSet s} = y ↑n) ∧\n    ∃ z,\n      MeasureTheory.IsZeroOrProbabilityMeasure z ∧\n        ∃ s, ∀ (t : ℝ), isInt t ∧ 0 ≤ t → ∀ (a : X), s t a = 0",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsDiscreteFiltrationOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(z),\\ \\forall s\\in \\mathbb{R}\\to X\\to \\mathbb{R}\\text{ with }(\\forall t\\in \\mathbb{R}\\text{ with }0\\le t,\\ \\forall a\\in X,\\ s(t,a)=0),\\ \\operatorname{Integrable}((b\\mapsto (p\\in \\mathbb{R}\\,[\\operatorname{QTPredictablePartDomOf}(s)(y)(b)(p)]\\mapsto \\operatorname{QTPredictablePartOf}(s)(y)(b)(p)))(z)(1))(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsDiscreteFiltrationOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(z),\\ \\forall s\\in \\mathbb{R}\\to X\\to \\mathbb{R}\\text{ with }(\\forall t\\in \\mathbb{Z}\\text{ with }0\\le t,\\ \\forall a\\in X,\\ s(t,a)=0),\\ \\operatorname{Integrable}((b\\mapsto (p\\in \\mathbb{R}\\,[\\operatorname{QTPredictablePartDomOf}(s)(y)(b)(p)]\\mapsto \\operatorname{QTPredictablePartOf}(s)(y)(b)(p)))(z)(1))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCuratedQT6.Proofs",
    "meaningful":
-   "∀ (X : Type) [inst : MeasurableSpace X] (y : ℝ → Set (Set X)),\n  (∃ G, ∀ (n : ℕ), {s | MeasurableSet s} = y ↑n) →\n    ∀ (z : MeasureTheory.Measure X),\n      MeasureTheory.IsZeroOrProbabilityMeasure z →\n        ∀ (s : ℝ → X → ℝ),\n          (∀ (t : ℝ), 0 ≤ t → ∀ (a : X), s t a = 0) →\n            (∃ k, ↑k = 1) ∧\n              (QTIsFiltrationOf fun n => y ↑n) ∧\n                MeasureTheory.SigmaFiniteFiltration z (QTFiltOf fun n => y ↑n) ∧\n                  ∀ (n : ℕ), MeasureTheory.Integrable (s ↑n) z",
+   "∀ (X : Type) [inst : MeasurableSpace X] (y : ℝ → Set (Set X)),\n  (∃ G, ∀ (n : ℕ), {s | MeasurableSet s} = y ↑n) →\n    ∀ (z : MeasureTheory.Measure X),\n      MeasureTheory.IsZeroOrProbabilityMeasure z →\n        ∀ (s : ℝ → X → ℝ),\n          (∀ (t : ℝ), isInt t ∧ 0 ≤ t → ∀ (a : X), s t a = 0) →\n            (∃ k, ↑k = 1) ∧\n              (QTIsFiltrationOf fun n => y ↑n) ∧\n                MeasureTheory.SigmaFiniteFiltration z (QTFiltOf fun n => y ↑n) ∧\n                  ∀ (n : ℕ), MeasureTheory.Integrable (s ↑n) z",
    "lean":
-   "∀ (X : Type) [inst : MeasurableSpace X] (z : ℝ → Set (Set X)),\n  (∃ G, ∀ (n : ℕ), {s | MeasurableSet s} = z ↑n) →\n    ∀ (μ : MeasureTheory.Measure X),\n      MeasureTheory.IsZeroOrProbabilityMeasure μ →\n        ∀ (f : ℝ → X → ℝ),\n          (∀ (q : ℝ), 0 ≤ q → ∀ (w : X), f q w = 0) →\n            MeasureTheory.Integrable (MeasureTheory.predictablePart (fun n => f ↑n) (QTFiltOf fun n => z ↑n) μ ⌊1⌋₊) μ",
+   "∀ (X : Type) [inst : MeasurableSpace X] (z : ℝ → Set (Set X)),\n  (∃ G, ∀ (n : ℕ), {s | MeasurableSet s} = z ↑n) →\n    ∀ (μ : MeasureTheory.Measure X),\n      MeasureTheory.IsZeroOrProbabilityMeasure μ →\n        ∀ (f : ℝ → X → ℝ),\n          (∀ (q : ℝ), isInt q ∧ 0 ≤ q → ∀ (w : X), f q w = 0) →\n            MeasureTheory.Integrable (MeasureTheory.predictablePart (fun n => f ↑n) (QTFiltOf fun n => z ↑n) μ ⌊1⌋₊) μ",
    "justification": "GapCuratedQT6.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -1173,15 +1173,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsDiscreteFiltrationOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(z),\\ \\forall s\\in \\mathbb{R}\\to X\\to \\mathbb{R}\\text{ with }(\\forall t\\in \\mathbb{R}\\text{ with }0\\le t,\\ \\forall a\\in X,\\ s(t,a)=0),\\ \\operatorname{Integrable}((b\\mapsto (p\\in \\mathbb{R}\\,[\\operatorname{QTMartingalePartDomOf}(s)(y)(b)(p)]\\mapsto \\operatorname{QTMartingalePartOf}(s)(y)(b)(p)))(z)(1))(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsDiscreteFiltrationOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(z),\\ \\forall s\\in \\mathbb{R}\\to X\\to \\mathbb{R}\\text{ with }(\\forall t\\in \\mathbb{Z}\\text{ with }0\\le t,\\ \\forall a\\in X,\\ s(t,a)=0),\\ \\operatorname{Integrable}((b\\mapsto (p\\in \\mathbb{R}\\,[\\operatorname{QTMartingalePartDomOf}(s)(y)(b)(p)]\\mapsto \\operatorname{QTMartingalePartOf}(s)(y)(b)(p)))(z)(1))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCuratedQT6.Proofs",
    "meaningful":
-   "∀ (X : Type) [inst : MeasurableSpace X] (y : ℝ → Set (Set X)),\n  (∃ G, ∀ (n : ℕ), {s | MeasurableSet s} = y ↑n) →\n    ∀ (z : MeasureTheory.Measure X),\n      MeasureTheory.IsZeroOrProbabilityMeasure z →\n        ∀ (s : ℝ → X → ℝ),\n          (∀ (t : ℝ), 0 ≤ t → ∀ (a : X), s t a = 0) →\n            (∃ k, ↑k = 1) ∧\n              (QTIsFiltrationOf fun n => y ↑n) ∧\n                MeasureTheory.SigmaFiniteFiltration z (QTFiltOf fun n => y ↑n) ∧\n                  ∀ (n : ℕ), MeasureTheory.Integrable (s ↑n) z",
+   "∀ (X : Type) [inst : MeasurableSpace X] (y : ℝ → Set (Set X)),\n  (∃ G, ∀ (n : ℕ), {s | MeasurableSet s} = y ↑n) →\n    ∀ (z : MeasureTheory.Measure X),\n      MeasureTheory.IsZeroOrProbabilityMeasure z →\n        ∀ (s : ℝ → X → ℝ),\n          (∀ (t : ℝ), isInt t ∧ 0 ≤ t → ∀ (a : X), s t a = 0) →\n            (∃ k, ↑k = 1) ∧\n              (QTIsFiltrationOf fun n => y ↑n) ∧\n                MeasureTheory.SigmaFiniteFiltration z (QTFiltOf fun n => y ↑n) ∧\n                  ∀ (n : ℕ), MeasureTheory.Integrable (s ↑n) z",
    "lean":
-   "∀ (X : Type) [inst : MeasurableSpace X] (z : ℝ → Set (Set X)),\n  (∃ G, ∀ (n : ℕ), {s | MeasurableSet s} = z ↑n) →\n    ∀ (μ : MeasureTheory.Measure X),\n      MeasureTheory.IsZeroOrProbabilityMeasure μ →\n        ∀ (f : ℝ → X → ℝ),\n          (∀ (q : ℝ), 0 ≤ q → ∀ (w : X), f q w = 0) →\n            MeasureTheory.Integrable (MeasureTheory.martingalePart (fun n => f ↑n) (QTFiltOf fun n => z ↑n) μ ⌊1⌋₊) μ",
+   "∀ (X : Type) [inst : MeasurableSpace X] (z : ℝ → Set (Set X)),\n  (∃ G, ∀ (n : ℕ), {s | MeasurableSet s} = z ↑n) →\n    ∀ (μ : MeasureTheory.Measure X),\n      MeasureTheory.IsZeroOrProbabilityMeasure μ →\n        ∀ (f : ℝ → X → ℝ),\n          (∀ (q : ℝ), isInt q ∧ 0 ≤ q → ∀ (w : X), f q w = 0) →\n            MeasureTheory.Integrable (MeasureTheory.martingalePart (fun n => f ↑n) (QTFiltOf fun n => z ↑n) μ ⌊1⌋₊) μ",
    "justification": "GapCuratedQT6.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 8,

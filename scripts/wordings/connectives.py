@@ -454,7 +454,6 @@ def place(pos, s):
 
 
 FRONT = re.compile(r"\b(if|iff|whenever|when|unless|provided|then|precisely|exactly)\b|;")
-COMMA = re.compile(r",(?! ?(?:\{[A-DPQ]\}, )*(?:and|or|both|either)? ?\{[A-DPQ]\}$)")
 LIST = re.compile(r"^(?:\{[A-DPQ]\}, )+(?:and |or )?\{[A-DPQ]\}")
 
 
@@ -485,7 +484,7 @@ def models(names):
 
 
 def sentences():
-    """(the place of the sentence, its pattern, the theorem, the meanings of the theorem)"""
+    """(the pattern of the sentence, the theorem, the meanings of the theorem)"""
     seen = set()
     for atoms in (ATOMS, NATURAL):
         for pat, ms, only in T:
@@ -496,7 +495,7 @@ def sentences():
                     text = place(pos, s)
                     if text not in seen:
                         seen.add(text)
-                        yield pos, pat, text, [wanted(pos, m) for m in ms]
+                        yield pat, text, [wanted(pos, m) for m in ms]
 
 
 def judge(pat, meanings, claims):
@@ -514,7 +513,13 @@ def judge(pat, meanings, claims):
     return "wrong" if meanings else "guess"
 
 
-def test(read, every=1):
-    cases = list(sentences())[::every]
-    for (pos, pat, text, ms), r in zip(cases, read([c[2] for c in cases])):
+def judged(read, cases):
+    """The kind of each sentence, given as `sentences` has them; the meanings `None`: the test does not know them."""
+    known = [c for c in cases if c[2] is not None]
+    yield from (("skipped", text[len(CTX) :], []) for _, text, ms in cases if ms is None)
+    for (pat, text, ms), r in zip(known, read([c[1] for c in known])):
         yield (judge(pat, ms, r["claims"]) if r["read"] else "unread"), text[len(CTX) :], r["claims"]
+
+
+def test(read, part=slice(None)):
+    yield from judged(read, list(sentences())[part])

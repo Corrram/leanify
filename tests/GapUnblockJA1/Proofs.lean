@@ -27,8 +27,8 @@ theorem proof4 : obligation4 := ⟨True.intro, by
 theorem proof5 : obligation5 := ⟨True.intro, by
   unfold claim5; rintro R _ G _ g h x y rfl; simp⟩
 theorem proof6 : obligation6 := ⟨by
-  unfold meaningful6; rintro S _ R _ A _ _ G _ t _ a ⟨φ, rfl⟩ b p _; exact ⟨φ, rfl⟩, by
-  unfold claim6; rintro S _ R _ A _ _ G _ f _ p ⟨φ, rfl⟩ g x rfl
+  unfold meaningful6; rintro R _ A _ _ G _ a ⟨φ, rfl⟩ b p _; exact ⟨φ, rfl⟩, by
+  unfold claim6; rintro R _ A _ _ G _ f ⟨φ, rfl⟩ g x rfl
   have h : ∃ ψ : G →* A, ⇑ψ = ⇑φ := ⟨φ, rfl⟩
   rw [dite_eq_left h, ← congrFun h.choose_spec g]; simp⟩
 

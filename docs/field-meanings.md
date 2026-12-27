@@ -393,7 +393,7 @@ if its text names a copula, a coupling or the unit square
 certificate keeps the fields of its certificate. `vocab=core` is the core vocabulary alone.
 
 A *bundle* names several fields (`vocab=probability`, `vocab=algebra`, …), and the bundles
-form a tree ([Libraries](libraries.md#the-tree-of-libraries) draws it): `math` has every
+form a tree ([Libraries](library-guide.md#the-tree-of-libraries) draws it): `math` has every
 field, and its seven *realms* are the branches of mathematics, `analysis`, `algebra`,
 `topology`, `numerics`, `stochastic`, `discrete` and `numbertheory`. A bundle has no words
 of its own: the article is read with its fields. No two fields of a bundle give a phrase

@@ -91,14 +91,15 @@ grammar.
    to hold together (`satisfiedK`). The definitions of the article are not
    covered yet: a notion that no object satisfies makes every statement about it
    true.
-4. **Defaults of the grammar.** Where a limit, a sum, a set or a threshold
-   states no domain, the letters `n`, `m`, `k`, `j`, `i`, `N`, `M`, `K` are
-   integers and every other letter is a real number. A convention sentence
-   declares further letters to be integers (`Throughout, $p$ and $q$ denote
-   integers.`), counting the elements of a set whose letter has no stated domain
-   is refused, and `\leanifyreadings` prints the convention. Declaring an index
-   letter to be a real number, or a letter to be a prime or a positive integer,
-   is not read yet.
+4. **Defaults of the grammar.** Where a limit, a sum or a set states no domain,
+   and after `for all sufficiently large`, the letters `n`, `m`, `k`, `j`, `i`,
+   `N`, `M`, `K` are integers and every other letter is a real number. After a
+   bound alone (`for $M\ge5$`) `M` and `K` are real numbers, too. A convention
+   sentence declares further letters to be integers (`Throughout, $p$ and $q$
+   denote integers.`), counting the elements of a set whose letter has no stated
+   domain is refused, and `\leanifyreadings` prints the convention. Declaring an
+   index letter to be a real number, or a letter to be a prime or a positive
+   integer, is not read yet.
 5. **Readings in the PDF name the vocabulary of the package option.** The
    vocabulary an article is compiled with is named in its Lean file, and
    `\leanifyreport` prints the option `vocab` of `leanify.sty`. The two should be
