@@ -117,8 +117,8 @@
 \newcommand*\leanifystatus[2]{\expandafter\gdef\csname leanify@st@#1\endcsname{#2}}
 \newcommand*\leanifysummary[6]{%
   \gdef\leanify@summary{#2 of #1 claims verified (#3 derived in the text from
-    their citations)\leanify@context; #5 of #6 sentences compiled; #4
-    \ifnum#4=1 definition\else definitions\fi\ well defined}}
+    their citations)\leanify@context; #5 of #6 sentences compiled\leanify@passed; #4
+    \ifnum#4=1 definition\else definitions\fi\ well defined\leanify@assumed}}
 \newcommand*\leanify@summary{no status file (build the Lean module first)}
 % The verified claims that follow a sentence of their result or proof that is not read:
 % their readings have the hypotheses of the sentences that are read. They are verified
@@ -127,6 +127,18 @@
     are\fi\ verified as read, after a sentence of \ifnum#1=1 its\else their\fi\ result
     or proof that is not read}}
 \newcommand*\leanify@context{}
+% The sentences that have words which no claim says (a reason in words, the words before
+% `that is'): the report of the article lists them. The definitions that are assumed to be
+% well defined. The words that the article defines in sentences that are not read, and
+% that are read with the meaning of the vocabulary.
+\newcommand*\leanifypassed[1]{\gdef\leanify@passed{, #1 of them with words that no claim
+    says}}
+\newcommand*\leanify@passed{}
+\newcommand*\leanifyassumed[1]{\gdef\leanify@assumed{, and #1 assumed to be (no proof yet)}}
+\newcommand*\leanify@assumed{}
+\newcommand*\leanifyknown[1]{\gdef\leanify@known{; defined here in sentences that are not
+    read, and read with the meaning of the vocabulary: #1}}
+\newcommand*\leanify@known{}
 % the MD5 sums of the article that the status file is of
 \newcommand*\leanifysource[1]{\gdef\leanify@source{#1}}
 \newcommand*\leanify@source{}
@@ -151,7 +163,7 @@
     or in the vocabulary (a kind of object among them is assumed to have an element): #1}}
 \newcommand*\leanify@notdefined{}
 \newcommand*\leanifyreport{\textsf{Leanify}\leanify@version\ (vocabulary: \leanify@vocab):
-  \leanify@summary\leanify@steps\leanify@hyps\leanify@quoted\leanify@notdefined.}
+  \leanify@summary\leanify@steps\leanify@hyps\leanify@quoted\leanify@notdefined\leanify@known.}
 
 % The readings: what Lean was asked to prove. \leanifyreadings prints them where it
 % stands. A reading is the reading of a version of the grammar with a vocabulary,
