@@ -16556,6 +16556,17 @@ def noteExisting (c : SentCtx) (ks : List Clause) : M Unit := do
   let denied := (ks.flatMap (deniedIn 16)).eraseDups
   if !denied.isEmpty then modify fun st => { st with denied := denied.map ((c.place, ·)) ++ st.denied }
 
+/-- After a sentence of a result or a proof: the names that it writes with their values in passing and that have no definition (`There is $a>0$ such that the function
+$E(x)=ax^2$ is convex.`) hold in this sentence alone, as the letters of `noteExisting`. Not `n` of `the case $n=2$`. -/
+def noteNamed (env : Nat) (items : List Nat) (toks : List PTok) : M Unit := do
+  let st ← get
+  let known (v : Codes) : Bool := (st.envBinders ++ st.fixed.map (·.2)).any (fun (b : BindInfo) => b.name == v) || (st.globs.zipIdx.any fun (g, i) => g.key == v && Elab.visibleIn st i) ||
+    st.existing.any fun (x : Existing) => x.env == env && x.name == v
+  let names (noun : Codes) : Bool := noun != w!"value" && (Flex.namedValues ++ [w!"function", w!"map", w!"mapping", w!"sequence", w!"constant", w!"set", w!"interval", w!"polynomial",
+    w!"matrix", w!"vector", w!"operator", w!"measure"]).contains noun
+  let new := ((((Flex.valuedInFront (Flex.sentenceBody toks)).filter fun x => names x.2).map (·.1)).eraseDups).filter fun v => !known v
+  unless new.isEmpty do set { st with existing := new.map (fun v => ({ env, items, name := v } : Existing)) ++ st.existing }
+
 /-- The letters of the objects of which an earlier sentence says that there are such (`St.existing`), where the sentence with the pieces `is` may mean them: it stands in
 the same result or proof (`env`), in the proof of that result, or behind that sentence of the running text. A sentence of another place, or in another item of a
 list, introduces such a letter with a range or with `let` (`Let $c>0$.`). -/
@@ -20666,9 +20677,22 @@ def onOwnDomain (sc : Scope) (φ : MT) : M MT := do
           w!"\\colon D\\to\\mathbb{R}$ be a function.), or name the set (attains its maximum on $D$)")
   | _ => pure φ
 
+/-- Whether the term is a function on the line by its name: one that the vocabulary names, `\sin`, or a symbol that the article defines as one (`f` after `Let $f=\sin$.`).
+`values`: those of the definitions; `ofLine`: the definitions whose values are written with a letter for a real number, also with parameters (`g` after `Let $g(x)=ax$.`);
+`consts`: whether a constant of the vocabulary is one, and not a function of integers. -/
+def namedOfLine (values : List Tm) (ofLine : Nat → Bool) (consts : Bool) : Nat → Tm → Bool
+  | 0, _ => false
+  | k + 1, t => match t with
+    | .guard _ g | .lam .real _ (.app g (.loc 0)) => namedOfLine values ofLine consts k g
+    | .prim (.realFn _) => true
+    | .const _ => consts
+    | .glob i | .globAt i _ => ofLine i || (values[i]?).any (namedOfLine values ofLine consts k)
+    | _ => false
+
 /-- `convergent`, `summable`, `multiplicative`, said of a function of a real variable that the text writes by its values (`Let $f(x)=\sin(\pi x)$ for
-$x\in\mathbb{R}$.`, `the function $f(x)=\sin(\pi x)$`): the words are about the terms of a sequence, and a function on the line has none. Refused (`notOfTerms`). Not of a
-letter for a function, of a function of integers, or of a map of an index letter (`the function $f(n)=n^2$`). `ms`: the entries of the vocabulary with the words. -/
+$x\in\mathbb{R}$.`, `the function $f(x)=\sin(\pi x)$`) or names (`Let $f=\sin$.`): the words are about the terms of a sequence, and a function on the line has none. Refused
+(`notOfTerms`). Not of a letter for a function, of a function of integers, or of a map of an index letter (`the function $f(n)=n^2$`). `ms`: the entries of the vocabulary with
+the words. -/
 def notOfValues (sc : Scope) (s : Option MT) (x : Tm × Ty) (d : Option Tm) (ms : List Modifier) (words : List Codes) : M Unit := do
   if x.2 != .fn .real .real || d.any onIntegers then return
   let st ← get
@@ -20680,8 +20704,12 @@ def notOfValues (sc : Scope) (s : Option MT) (x : Tm × Ty) (d : Option Tm) (ms 
   let ofLine (i : Nat) : Bool := (((st.telescopes.lookup i).getD []).getLast?).any fun b => !Math.isIndexName b.name
   let byValues : Bool := match s with
     | some (.mapsto (.id v) b) => !Math.isIndexName v && !(MT.names 64 b).any isFn
-    | _ => match spineOf 64 x.1 [] with
-      | (.glob i, as) | (.globAt i _, as) => ofLine i && !as.any isSeq
+    | _ =>
+      let rec free : Tm → Tm | .guard _ g => free g | t => t
+      match spineOf 64 (free x.1) [] with
+      | (.glob i, a :: as) | (.globAt i _, a :: as) => ofLine i && !(a :: as).any isSeq
+      -- (a constant only where its domain is known: `d` is none of integers here)
+      | (g, []) => namedOfLine st.values ofLine d.isSome 16 g
       | _ => false
   -- (`converging to $0$` says a limit, and not where on the line it is meant, as `at $0$` does)
   let placed (m : Modifier) : Bool := m.onDomain || m.field == Vocab.articleField || (Elab.phraseWords m.phrase).any [w!"on", w!"at", w!"from", w!"near"].contains
@@ -30517,6 +30545,51 @@ def calledBy (noun : Codes → Codes → Bool) (is : Natural.Items) : List Codes
           else if v.isM && words.getLast?.any (·.isIn [w!"a", w!"an"]) then names v else []
         | [] => []
 
+/-- The vectors and matrices in force (`bs`) and those that the pieces `is` of a sentence introduce, each with its noun: `x` of `$x\in\mathbb{R}^n$` and of `every vector $x$`, and
+not of `$x_1,x_2\in\mathbb{R}^n$`. -/
+def vectorsHere (V : Vocab) (bs : List BindInfo) (is : Natural.Items) : List (Codes × Codes) :=
+  let noun (t : Ty) : Option Codes := match t with
+    | .base k => [(w!"\\mathrm{Vec}", w!"vector"), (w!"\\mathrm{RVec}", w!"random vector"), (w!"\\mathrm{Mat}", w!"matrix")].lookup ((V.types[k]?).getD [])
+    | _ => none
+  let ofSpace (i : Natural.Item) : List Codes := match i with
+    | .mt ts => match partsAt (· == .cmd w!"in") (Natural.bodyOf ts) with
+      | l :: r :: _ => if ((r.filter fun t => t.tok != .lbrace && t.tok != .rbrace).map (·.tok)).take 3 == [.cmd w!"mathbb", .mvar 82, .msym 94] then
+          (Natural.commaParts l).filterMap fun p => match p with | [t] => some (Flex.symKey t) | _ => none
+        else []
+      | _ => []
+    | _ => []
+  let called (ws : List Codes) : List Codes := (calledBy (fun _ w => ws.contains w) is).filter fun v => !v.isEmpty && !v.contains 95
+  bs.filterMap (fun b => (noun b.ty).map (b.name, ·)) ++ ((is.flatMap ofSpace).filter (!·.isEmpty) ++ called [w!"vector", w!"vectors"]).map (·, w!"vector") ++
+    (called [w!"matrix", w!"matrices"]).map (·, w!"matrix")
+
+/-- The finding about a name `v`, `x_1`, beside a vector `x` (`vs`: those of `vectorsHere`) where the article does not say how it writes the coordinates of a vector: for a number of
+its own, what the sentence says of the vector would be lost. Also `a_{11}` beside a matrix `A`. -/
+def coordinateText (vs : List (Codes × Codes)) (v : Codes) : Option Codes := do
+  let x := v.takeWhile (· != 95)
+  let k := v.drop (x.length + 1)
+  if x.isEmpty || k.isEmpty then none
+  let upper : Codes := match x with | [c] => if 97 ≤ c && c ≤ 122 then [c - 32] else x | _ => x
+  let (y, noun) ← (vs.find? (·.1 == x)).orElse fun _ => if k.length < 2 then none else vs.find? fun (y, n) => y == upper && n == w!"matrix"
+  let name := w!"$" ++ x ++ w!"_" ++ (if k.length > 1 then w!"{" ++ k ++ w!"}" else k) ++ w!"$"
+  let isMatrix := noun == w!"matrix"
+  let i : Codes := if y == w!"i" then w!"j" else w!"i"
+  some (w!"the article does not say what " ++ name ++ w!" is, " ++ (if isMatrix then w!"an entry" else w!"a coordinate") ++ w!" of the " ++ noun ++ w!" $" ++ y ++
+    w!"$ or a number of its own: " ++
+    (if noun == w!"random vector" then w!"the coordinates of a random vector are not read, so " else
+      w!"say before the result how it writes the " ++ (if isMatrix then
+        w!"entries (We write $" ++ y ++ w!"_{i,j}$ for the entry of $" ++ y ++ w!"$ in row $i$ and column $j$.) and write them so"
+      else w!"coordinates (We write $" ++ y ++ w!"_" ++ i ++ w!"$ for the $" ++ i ++ w!"$th coordinate of $" ++ y ++ w!"$.)") ++ w!", or ") ++
+    w!"introduce a number of its own by a noun (Let " ++ name ++ w!" be a real number.)")
+
+/-- The same finding for a sentence that is not read because nothing says what `x_1` or `x_i` is. -/
+def aboutCoordinates (st : St) (sec : Nat) (ts : List PTok) (e : Err) : Err :=
+  if e.code != E.undefined then e else
+  let vs := vectorsHere st.vocab (st.envBinders ++ st.fixedAt sec) (Natural.items (Flex.sentenceBody ts))
+  let indexed : Bool := (ts.zip (ts.drop 1)).any fun (a, b) => Flex.symKey a == e.detail && b.tok == .msym 95
+  match coordinateText vs (if e.detail.contains 95 || !indexed then e.detail else e.detail ++ w!"_i") with
+  | some m => ⟨E.finding, m⟩
+  | none => e
+
 /-- The letters of the formulas `$a,b\in\mathbb{R}$` of a sentence, with a set among `sets`: `R`, `Q`, `Z`, `N`. -/
 def calledIn (sets : List Nat) (is : Natural.Items) : List Codes := is.flatMap fun i => match i with
   | .mt ts => (match Natural.introOf ts with
@@ -35843,6 +35916,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         if let some v := ((Compile.noNumberByWords (Natural.items part.toks) numbers).orElse fun _ => Compile.noNumberInFormulas (Natural.items part.toks) numbers).orElse fun _ =>
             Compile.noNumberByMean ownName (Natural.items part.toks) numbers then
           fail E.finding (Compile.unsaidText v [])
+        -- (`Let $x\in\mathbb{R}^n$ with $x_1>0$.`, where nothing says what the coordinates of `x` are: the reading takes `x_1` for a number of its own)
+        let vectors := Compile.vectorsHere after.vocab (after.envBinders ++ after.fixedAt s.ctx.sec) (Natural.items (Flex.sentenceBody asWritten))
+        if let some msg := numbers.findSome? (Compile.coordinateText vectors) then fail E.stop msg
         -- (`Let $a$ and $b$ be real numbers. Suppose that $a$ divides $b$.`: divisors are read of integers)
         if let some (cong, v) := Compile.realDivisor (Elab.realByText before) (before.nouns.any fun (ws, _) => ws.any [w!"multiple", w!"divisor", w!"factor"].contains) (Natural.items part.toks) then
           fail E.stop (Elab.ofIntegersText v cong)
@@ -36075,6 +36151,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       Compile.valueNotLoose asWritten st0.globs.length (envs.filterMap fun (k, i) => match k with | 1 :: a => if i == c.idx then some a else none | _ => none)
       Compile.termsNotBeside st0 s.ctx.sec (s.ctx.kind == .text) written asWritten r.2
       Compile.noteValueLetters asWritten st0.globs.length
+      if s.ctx.kind != .text then Compile.noteNamed s.ctx.env s.ctx.items asWritten
       Compile.markGuard st0.envBinders
       anewEnough st0 r.2
       Compile.elementsFit r.2
@@ -36164,7 +36241,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let ofCase : Bool := isKnown && s.ctx.kind != .text && (st0.ended.contains e.detail || (s.ctx.kind != .proof && c.st.proofEnv == s.ctx.env && c.st.ended.contains e.detail))
       let o : Outcome := if ofCase && !ofTwo then
           .failed ⟨E.finding, w!"the assumption that introduced $" ++ e.detail ++ w!"$ has ended: say again what $" ++ e.detail ++ w!"$ is"⟩
-        else if e.code == E.prose || thatIsOnly || (proofLocal && !ofTwo) then .prose else .failed (aboutUndefined st0 asWritten e)
+        else if e.code == E.prose || thatIsOnly || (proofLocal && !ofTwo) then .prose else .failed (aboutUndefined st0 asWritten (Compile.aboutCoordinates st0 s.ctx.sec asWritten e))
       { c with st := st0u, idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := incomplete ps, stopped := e.code }
 
 /-- The symbols that other results define (`St.resultConsts`) and that this sentence names: each with the result and its key. A symbol that
