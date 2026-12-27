@@ -27379,6 +27379,8 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     pure (d1 ++ d2 ++ d3, c1 ++ c2 ++ c3)
   | .assume b => letIn c [b] []
   | .suppose hyps additive caseLike contra asBinder => do
+    -- (`On the other hand, suppose that $y>0$.` begins another case, also where a wording of the sentence without these words is read)
+    let caseLike := caseLike || ((← get).turn.opposite && (← get).sentWords.contains w!"hand")
     let hyps ← match hyps with
       | _ :: _ :: _ => do
         let st ← get

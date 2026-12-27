@@ -4053,6 +4053,9 @@ Let $x$ and $y$ be real numbers. Suppose that $x>0$. Suppose instead that $y>0$.
 Let $x$ and $y$ be real numbers. Suppose that $x>0$. Now suppose further that $y>0$. Then $x+y>0$.
 = Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $x+y>0$.
 
+Let $x$ be a real number. Suppose that $x>0$. Let $y$ be a real number with $y>x$. Then $y>0$. On the other hand, suppose that $y<5$. Then $y<6$.
+! this sentence begins another case, which ends the case before it, and $y$ was introduced there
+
 # Statements before `, so` in a proof
 
 \begin{theorem} Let $x$ be a real number with $x<0$. Then $x\le0$. \end{theorem}
