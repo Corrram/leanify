@@ -12653,6 +12653,8 @@ numbers:
 | `Suppose that $m>1$.`, `Suppose that $m\in\{1,2,3\}$ and $m>1$.`, `Suppose that $m=2a$.` for an integer `a` | `n`, `m`, `k`, `j`, `i` and `N` are integers, also with an index (`n_0`). Every other letter is a real number |
 | `Suppose that $m$ is an element of $[1,9]$.`, `Suppose that $m>1$ and $m\in A$.`, `If $m\notin A$, then …` for a set `A` of real numbers | `m` is a real number |
 | `Suppose that $m$ is the supremum of $A$.` (`the maximum of $f$`, `a zero of $f$`, `the square root of $2$`), `Suppose that $m=\max\{a,b\}$.` for real numbers `a` and `b`, `Suppose that $m=f(0)$.` for a real function `f`, `Suppose that $m$ is irrational.`, `… is not an integer.` | `m` is a real number |
+| `Let $H_n$ denote the $n$-th harmonic number.`, `Let $p_n$ be the $n$-th prime number.`, `Suppose that $q$ is the $n$th prime.` | `n` is an integer with `$n\ge1$`: `the $n$-th … number` and `the $n$-th prime` count from one. For `$n\ge0$`, introduce the letter before (`Let $n\ge0$ be an integer.`); a later `for all $n\ge0$` is refused |
+| `Let $d$ be the square root of $n$.`, `Let $g$ be the $n$-th derivative of $f$.` | `n` is an integer, and one for which the vocabulary gives the words a meaning |
 | `If $0<k<1$, then …`, `Suppose that $0\le k<1$.`, `Suppose that $k\ge0$ and $k<1$.` | refused: no integer lies between the two numbers, or none but the end, so `k` is hardly an integer. Write `Let $k$ be a real number with $0\le k<1$.` |
 
 The first sentence with the letter decides. After `Suppose that $m>1$.`, `m` is an integer, and a

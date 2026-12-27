@@ -4144,6 +4144,41 @@ Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$. Fo
 Let $p_n$ be the $n$-th prime number. If $n\ge1$, then $p_n>n$.
 ~ Let $p_n$ be the $n$-th prime number. Then $p_n>n$.
 
+# The $n$-th number, for an `n` that nothing introduces: an integer, from one on
+
+Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$. Then $H_n>0$.
+= Let $n\ge1$ be an integer. Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$. Then $H_n>0$.
+
+Let $p_n$ be the $n$-th prime number. Then $p_n>n$.
+= Let $n\ge1$ be an integer. Let $p_n$ be the $n$-th prime number. Then $p_n>n$.
+
+Let $q$ be the $k$th prime. Then $q>k$.
+= Let $k\ge1$ be an integer. Let $q$ be the $k$th prime. Then $q>k$.
+
+Let $F_n$ denote the $n$-th Fibonacci number. Then $F_n\ge0$.
+= Let $n\ge1$ be an integer. Let $F_n$ denote the $n$-th Fibonacci number. Then $F_n\ge0$.
+
+Let $F_n$ denote the $n$-th Fibonacci number. Then $F_n\ge0$ for all $n\ge0$.
+! which counts from one, and here it has other values too
+
+Let $n\ge0$ be an integer. Let $F_n$ denote the $n$-th Fibonacci number. Then $F_n\ge0$.
+~ Let $F_n$ denote the $n$-th Fibonacci number. Then $F_n\ge0$.
+
+Let $p_n$ be the $n$-th prime number. Then $p_n>n$ for all $n\ge2$.
+= Let $n\ge1$ be an integer. Let $p_n$ be the $n$-th prime number. If $n\ge2$, then $p_n>n$.
+
+Let $q$ be the $(n+1)$-th prime number. Then $q>n$.
+= Let $n$ be an integer with $1\le n+1$. Let $q$ be the $(n+1)$-th prime number. Then $q>n$.
+
+Let $p$ be the $m$-th prime number and let $q$ be the $n$-th prime number. If $m<n$, then $p<q$.
+= Let $m\ge1$ be an integer. Let $p$ be the $m$-th prime number. Let $n\ge1$ be an integer. Let $q$ be the $n$-th prime number. If $m<n$, then $p<q$.
+
+Let $d$ be the square root of $n$. Then $d\ge0$.
+= Let $n\ge0$ be an integer. Let $d$ be the square root of $n$. Then $d\ge0$.
+
+Let $d$ be the square root of $a$. Then $d\ge0$.
+= Let $a$ be a real number. Let $d$ be the square root of $a$. Then $d\ge0$.
+
 # Findings that name the edit
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f\ne1$, then $f(0)\ne1$.
@@ -5353,6 +5388,9 @@ Let $x>0$. Then $x^3>0$. For all $x<0$, if $x\ne-1$, then $x^3<0$.
 
 Let $x>0$. Then $x^3>0$. Every $x\in[-2,-1]$ satisfies $x^3<0$.
 = Let $x>0$. Then $x^3>0$. Let $y\in[-2,-1]$. Then $y^3<0$.
+
+Let $x>0$. Then $x^3>0$. For any given $x<0$ we have $x^3<0$.
+= Let $x>0$. Then $x^3>0$. For any $x<0$ we have $x^3<0$.
 
 # `is less than $b$ or $c$` in a condition: `less than` is said of both numbers
 
