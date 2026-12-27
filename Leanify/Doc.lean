@@ -12011,8 +12011,9 @@ def clauseUses : Nat → Clause → List MT
     | .scoped m vs d e => (if vs.isEmpty then [m] else [.quant true vs (d.getD (.tuple [])) m]) ++ e.toList
     | .every vs d b => [.quant true vs d b]
     | .under b c | .thereIs b c => around (lettersOfBind b) ((rangeOfBind b).2 ++ clauseUses f c)
-    | .ifThen h c => h :: clauseUses f c
-    | .ifClause h c => clauseUses f h ++ clauseUses f c
+    -- (what is assumed stays marked: its quantifiers are of the other sort, `Elab.rangedLetters`)
+    | .ifThen h c => .limp h (.tuple []) :: clauseUses f c
+    | .ifClause h c => (clauseUses f h).map (.limp · (.tuple [])) ++ clauseUses f c
     | .iffC p q | .orC p q | .xorC p q | .firstOf p q => clauseUses f p ++ clauseUses f q
     | .aliased _ c | .noneExist c => clauseUses f c
     | .both cs => cs.flatMap (clauseUses f)
@@ -16823,7 +16824,8 @@ def phraseConditions (cs : List Chunk) : Option (List MT) :=
 def rangeSetOf (sc : Scope) (b : Bind) : M (Option (List Codes × RangeSet)) := do
   let ofDomain (v : Codes) (d : MT) : List Codes × RangeSet :=
     let (d, _) := Math.aloneOf d
-    if Math.isUnstatedReals d then ([v], .all) else ([v], .set d (openSet d))
+    -- (`$f$ is positive for all $x$` of a function on `(0,\infty)`: wherever it is defined)
+    if Math.isUnstatedReals d || (match d with | .id n => n == w!"\\mathbb{R}" | _ => false) then ([v], .all) else ([v], .set d (openSet d))
   match b with
   | .every vs d => do
     if vs.isEmpty || (Math.valueUses d).isSome || (← vs.anyM fun v => do pure (← newLetters sc (.id v)).isEmpty) then return none
@@ -16895,6 +16897,20 @@ def listedWords (np : List Chunk) : Option (List (List Codes)) :=
     | _, _, _ => none
   go np [] []
 
+/-- Whether the set of a range has `-x` with `x`, as it is written: `|x|<1`, `-1<x<1`, `x\ne0`, `[-a,a]`. -/
+def symmetricRange (A : MT) : Bool := match A with
+  | .setCond _ [.chain (.abs _) _] | .setCond _ [.chain _ [(.ne, .num 0)]] => true
+  | .setCond _ [.chain (.neg a) [_, (_, b)]] | .ival (.neg a) b _ _ | .interval (.neg a) b | .tuple [.neg a, b] => Math.sameTerm 32 a b
+  | A => match Math.otherThanOf A with | some [.num 0] => true | _ => false
+
+/-- Whether a property of functions on the line is one that can be said on a set: one of the standard words, or one that the vocabulary has for sets
+(`injective on $A$`). -/
+def saidOnSets (st : St) (ws : List Codes) : Bool :=
+  let ws := ws.map Grammar.lower
+  (fnAdjectiveOnNeg (.loc 0) ws (.lam .real .tt (.le (.num 0) (.loc 0)))).isSome ||
+  st.vocab.adjectives.any (fun e => e.ty == .fn .real .real && e.onDomain && e.words == ws) ||
+  st.vocab.mods.any fun m => m.ty == .fn .real .real && m.phrase == ws.map PItem.w ++ [PItem.w w!"on", PItem.v]
+
 /-- The statement `k` under a range of the letters `vs`, with the statements about functions at no argument said on the set `S` of the range.
 `none`: `k` has no such statement. Where a part of `k` names a letter of the range and another part is about such a function, the range may be meant
 for the first part alone, and the statement is not read. -/
@@ -16922,6 +16938,13 @@ def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → 
       if adjs.any (·.2.isSome) || !(← aboutFunction sc 16 s) then return none
       readable [s]
       let .set A isOpen := S | return some k
+      -- (`$f$ is additive for all $x>0$`)
+      if let some a := adjs.find? fun a => !saidOnSets st a.1 then
+        fail E.stop (w!"`" ++ (a.1.intersperse [32]).flatten ++ w!"` is not read with a range behind it: write what holds for the values (for all $" ++ v ++ w!">0$, …)")
+      -- (`even for $x>0$` is not said on the set of these numbers, which has no number with its negative)
+      if !symmetricRange A then
+        if let some a := adjs.find? fun a => a.1 == [w!"even"] || a.1 == [w!"odd"] then
+          fail E.stop (w!"`" ++ a.1.flatten ++ w!"` with this range may be meant for the function as a whole: write what holds for the values ($f(-x)=f(x)$ for all $x>0$), or leave out the range")
       let has (ws : List Codes) : Option Codes := (adjs.flatMap (·.1)).find? ws.contains
       -- (at each point, or on the set: for an open set it is the same)
       if !isOpen then
@@ -17780,9 +17803,10 @@ def attachNew (before out : List BindInfo) (φ : MT) : M (List BindInfo) := do
 (`Elab.valueDomain`) as a condition on the letters that a bound alone (`alone`) or a condition (`named`) introduces, where these conditions `conds` do not
 give the letter a first and a last value. An index of infinite sequences is a natural number (`there is $n<5$ such that $a_n=0$`): with `nat` always if
 `fs` has a term with it, otherwise where no numeral is below it (`$n\ge1$` is then read as an integer from `1` on). `given` are more conditions that the text
-says of the letters, and that stay conditions of their own (`If $C>0$ and …`). -/
-def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : List Codes) (conds says fs : List MT) (given : List MT := []) :
-    M (List BindInfo) := do
+says of the letters, and that stay conditions of their own (`If $C>0$ and …`). `isAll`: whether `fs` holds for all these letters, or for some
+(`Elab.rangedLetters`). -/
+def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : List Codes) (conds says fs : List MT) (given : List MT := [])
+    (isAll : Bool := true) : M (List BindInfo) := do
   let all := bs.map (·.name)
   let names := alone ++ named
   let conds := conds.map (MT.withNames names)
@@ -17801,7 +17825,7 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
       let carry := ((all.drop (j + 1)).filter fun w =>
         if names.contains w then !Elab.boundedBoth all w conds
         else says.any fun φ => match φ with | .chain (.tuple []) [(.mem, d)] => MT.mentions b.name 32 d | _ => false) ++
-          (fs ++ says).flatMap (Elab.rangedLetters b.name 64)
+          fs.flatMap (Elab.rangedLetters b.name 64 isAll) ++ says.flatMap (Elab.rangedLetters b.name 64 false)
       if let some d ← Elab.valueDomain sc all b.name terms (bound := true) (given := conds ++ given.map (MT.withNames names)) (carry := carry) then
         let isNumber : Bool := match d.base with | .type t _ => t == Ty.real | _ => true
         let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && Math.isIndexLetter b.name | _ => false
@@ -17822,19 +17846,21 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
 
 /-- The binders `bs` that the phrases `from_` introduce, with the ranges that the terms of `fs`, of these phrases and of `more` say
 (`rangedBinders`). -/
-def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) (fs : List MT) (more : List MT := []) : M (List BindInfo) :=
+def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) (fs : List MT) (more : List MT := []) (isAll : Bool := true) :
+    M (List BindInfo) :=
   let (alone, named, conds) := boundConds from_
   if alone.isEmpty && named.isEmpty then pure bs else
-    rangedBinders nat sc bs alone named conds (from_.flatMap (fun b => (rangeOfBind b).2) ++ more) fs
+    rangedBinders nat sc bs alone named conds (from_.flatMap (fun b => (rangeOfBind b).2) ++ more) fs (isAll := isAll)
 
 /-- The numbers `vs` that a result uses and nothing introduces (`numberIn`): those for the front of the result, and those that lie where their terms
-in `fs` exist (`Suppose that $f(x)=0$.` for `$f\colon[a,b]\to\mathbb{R}$`). These come after the letters in force, which such a range may name. -/
-def newNumbers (sc : Scope) (hs : List Clause) (vs : List Codes) (fs : List MT) : M (List BindInfo × List BindInfo) := do
+in `fs` exist (`Suppose that $f(x)=0$.` for `$f\colon[a,b]\to\mathbb{R}$`). These come after the letters in force, which such a range may name. `isAll`:
+whether `fs` is what the result claims, or what it assumes. -/
+def newNumbers (sc : Scope) (hs : List Clause) (vs : List Codes) (fs : List MT) (isAll : Bool := false) : M (List BindInfo × List BindInfo) := do
   let mut front : List BindInfo := []
   let mut late : List BindInfo := []
   for v in vs do
     let bs ← numberIn sc hs v
-    let r ← rangedBinders true (scopeOf ((← get).envBinders ++ late)) bs [] [v] [] [] fs (given := hs.flatMap (factsIn 8))
+    let r ← rangedBinders true (scopeOf ((← get).envBinders ++ late)) bs [] [v] [] [] fs (given := hs.flatMap (factsIn 8)) (isAll := isAll)
     if r == bs then front := front ++ bs else late := late ++ r
   pure (front, late)
 
@@ -19753,14 +19779,14 @@ of it, whose terms may say its range. -/
 def letterObject (sc : Scope) (v : Codes) (d : MT) (fs : List MT) : M BindInfo := do
   let b : Bind := .every [v] d
   let bs ← binderInfosRaw (valueBinder fs b) (sc.reverse.map fun (n, t) => ⟨n, t, none⟩)
-  match ← rangedOf false sc bs [b] fs with
+  match ← rangedOf false sc bs [b] fs (isAll := false) with
   | [b] => pure b
   | _ => fail E.unsupported
 
 /-- The objects `bs` of the noun phrases `nps`. Where a phrase is a letter with a bound alone (`infinitely many $x>0$ with $f(x)=0$`), the terms of the
 phrases and of `fs`, what is said of the objects, say where it lies too. -/
 def objectsOf (nps : List (List Chunk)) (sc : Scope) (bs : List BindInfo) (fs : List MT) : M (List BindInfo) :=
-  rangedOf false sc bs (nps.filterMap fun np => (phraseLetter np).map fun (v, d) => .every [v] d) fs (nps.flatMap npSays)
+  rangedOf false sc bs (nps.filterMap fun np => (phraseLetter np).map fun (v, d) => .every [v] d) fs (nps.flatMap npSays) (isAll := false)
 
 /-- The object of a noun phrase (`objectsOf`). -/
 def phraseObject (np : List Chunk) (sc : Scope) (fs : List MT) : M BindInfo := do
@@ -20558,7 +20584,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
               w!"$ first (if $n>5$ and $n=k^2$ for some integer $k$), or use another letter")
     let fs := clauseUses 16 cl
     let bs ← binderInfos (valueBinder ((rangeOfBind b).2 ++ fs) b) (sc.reverse.map fun (n, t) => ⟨n, t, none⟩)
-    let bs ← rangedOf false sc bs [b] fs
+    let bs ← rangedOf false sc bs [b] fs (isAll := false)
     checkDependence sc cl
     let p ← clauseTm c (scopeOf bs ++ sc) onVar lastRhs cl
     pure (bs.foldr (fun b acc => Tm.ex b.ty (match b.pred with
@@ -24489,7 +24515,7 @@ def missingNumber (maths : List MT) (name : Codes) : M (Option Codes) := do
 /-- The numbers `vs` that the claims of a sentence use and nothing introduces, bound before these claims. `hs` are the hypotheses of the claims, and `fs`
 is what the sentence says (`newNumbers`). -/
 def openNumbers (c : SentCtx) (how : Introduced) (sc : Scope) (hs : List Clause) (vs : List Codes) (fs : List MT) : M Unit := do
-  let (front, late) ← newNumbers sc hs vs fs
+  let (front, late) ← newNumbers sc hs vs fs true
   noteLetters c how (vs.map fun v => .every [v] (Grammar.bareDomain v)) (front ++ late)
   modify fun st => { st with envBinders := front ++ st.envBinders ++ late, openBinders := front ++ late ++ st.openBinders }
 
@@ -27050,11 +27076,12 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
       o.how == .byLet && !usedSince st c.idx o
     let uses := clauseUses 16 hyp
     -- (`Let $j<5$ be such that $x_j=0$.`: an index letter with a bound, of which the terms say more)
-    let bounded : Option (Bind × List Clause) := match hyp with
+    let given : Option (Bind × List Clause) := match hyp with
       | .both (.fact φ :: rest) => (match Math.boundOf φ with
-        | some (w, d) => if w == v && Math.isIndexLetter v && !rest.isEmpty && !known then some (.every [v] (Math.alone d), rest) else none
+        | some (w, d) => if w == v && !rest.isEmpty && !known then some (.every [v] (Math.alone d), rest) else none
         | none => none)
       | _ => none
+    let bounded := given.filter fun _ => Math.isIndexLetter v
     let more : Bool ← match bounded with
       | some (b, _) => tryCatch (do
           let bs ← bindersInfos [b] st.envBinders
@@ -27065,7 +27092,14 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     let (dom, hyps) : Bind × List Clause := match more, bounded with
       | true, some (b, rest) => (b, rest)
       | _, _ => (.every [v] dom, [hyp])
-    let (d1, c1) ← if known then pure ([], []) else assumeIn c [dom] [] uses
+    let (d1, c1, hyps) ← if known then pure ([], [], hyps) else
+      tryCatch (do let (d1, c1) ← assumeIn c [dom] [] uses; pure (d1, c1, hyps)) fun e => do
+        -- (`Let $C>0$ be such that $f(x+C)\ge f(x)$ for all $x\ge0$.`: where the terms do not say alone what the letter ranges over, its bound says it)
+        let some (b, rest) := given | throw e
+        if more || e.code != E.final then throw e
+        set st
+        let (d1, c1) ← assumeIn c [b] [] uses
+        pure (d1, c1, rest)
     let (d2, c2) ← supposeIn c hyps false false false none (choice := true)
     let (d3, c3) ← if defs.isEmpty then pure ([], []) else assumeIn c [] defs
     pure (d1 ++ d2 ++ d3, c1 ++ c2 ++ c3)

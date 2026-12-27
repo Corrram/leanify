@@ -5967,7 +5967,7 @@ def ValueRange.ends : ValueRange → Bool × Bool
   | .total t => (t != .real, t != .real)
   | .set d => setEnds d
   | .family _ n cs => saidSides n cs
-  | .defined _ p => (Tm.conjuncts (match p with | .lam _ .tt b => b | p => p)).foldl (fun (a, b) c => match c with
+  | .defined _ p => (factsOf (match p with | .lam _ .tt b => b | p => p)).foldl (fun (a, b) c => match c with
       | .le x y | .lt x y => (a || y == .loc 0, b || x == .loc 0)
       | .app (.prim .isInt) _ | .not (.eq _ _) | .tt => (a, b)
       | .app (.prim .isNat) _ => (true, b)
@@ -6209,18 +6209,24 @@ def boundedBoth (vs : List Codes) (v : Codes) (cs : List MT) : Bool :=
   named || (below && above)
 
 /-- The letters that the quantifiers of a formula, its sums, integrals and sets bind and that take care of the terms that have one of them beside `v`:
-they lie where these terms exist (without a domain, or with a bound on one side), or the text gives them a range with `v` (`$\sum_{i=1}^{n-k}x_{i+k}$`). -/
-def rangedLetters (v : Codes) : Nat → MT → List Codes
-  | 0, _ => []
-  | f + 1, m =>
+they lie where these terms exist (without a domain, or with a bound on one side), or the text gives them a range with `v` (`$\sum_{i=1}^{n-k}x_{i+k}$`).
+A quantifier counts if it is of the sort of the one of `v`, which `isAll` is: in `there is $C>0$ with $f(x+C)\ge f(x)$ for all $x\ge0$`, for an `f` on `[0,1]`,
+there is no such `x` for `C=2`. What an implication assumes has the other sort. -/
+def rangedLetters (v : Codes) : Nat → Bool → MT → List Codes
+  | 0, _, _ => []
+  | f + 1, isAll, m =>
     let here : List Codes := match m with
-      | .quant _ vs d _ =>
+      | .quant q vs d _ =>
+        if q != isAll then [] else
         if (Math.valueUses d).isSome || MT.mentions v 32 d then vs
         else if Math.boundAlone d then vs.filter fun w => !boundedBoth vs w [boundsOf w d] else []
       | .bigop _ w lo hi _ | .int lo hi _ w => if MT.mentions v 32 lo || MT.mentions v 32 hi then [w] else []
       | .setOf p d cs => if (d :: cs).any (MT.mentions v 32) then MT.names 16 p else []
       | _ => []
-    here ++ (MT.children m).flatMap (rangedLetters v f)
+    here ++ match m with
+      | .limp a b => rangedLetters v f (!isAll) a ++ rangedLetters v f isAll b
+      | .lnot a => rangedLetters v f (!isAll) a
+      | m => (MT.children m).flatMap (rangedLetters v f isAll)
 
 /-- Whether the bounds `cs` of the text on `v` (`$x\ge2$`) already say that `v` is at least `m` (`lower`) or at most `m`, or
 strictly so (`strict`): numerals are compared, other bounds are the same term. -/
@@ -9572,7 +9578,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let bound : List MT := [boundsOf v dom]
         let (isNat, more) : Bool × List Tm ← if !Math.boundAlone marked || boundedBoth vs v bound then pure (false, []) else do
           match ← valueDomain sc vs v (MT.valueTerms v 64 body) (bound := true) (given := bound)
-              (carry := (vs.dropWhile (· != v)).drop 1 ++ rangedLetters v 64 body) with
+              (carry := (vs.dropWhile (· != v)).drop 1 ++ rangedLetters v 64 isAll body) with
           | none => pure (false, [])
           | some d =>
             let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && ints | _ => false
