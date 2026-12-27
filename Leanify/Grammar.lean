@@ -1325,6 +1325,8 @@ structure Turn where
   /-- The sentence has a word such as `suppose`. A condition that it states without one belongs to the object that it introduces (`Let $c>0$ be such
   that …`): no assumption either. -/
   assumes : Bool := false
+  /-- The sentence joins two statements by `and` without a comma in front of a range: `Suppose that $f\ge0$ and $g\ge0$ for $x>0$.` -/
+  joined : Bool := false
   /-- `Hence …`, `Therefore …`, `It follows that …`, `This shows that …`: the sentence draws a conclusion from those before it. -/
   concludes : Bool := false
   deriving Repr, Inhabited, Lean.ToExpr

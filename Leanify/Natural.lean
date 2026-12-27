@@ -1205,6 +1205,13 @@ def joinedByAnd (a : Items) : Bool := match cutLast [ph!"and"] a with
   | some (p, _, q) => !(p.getLast?).any (·.key == [44]) && startsClause p && startsClause q && (clausesOf a).length ≥ 2
   | none => false
 
+/-- `Suppose that $A$ and $B$ for $x>0$.`: the range may be one of the last statement alone. -/
+def joinedBeforeRange (toks : List PTok) : Bool :=
+  let (_, b, _) := leadOf (items (sentenceBody toks))
+  match cut [ph!"for", ph!"whenever"] b with
+  | some (a, _, _) => joinedByAnd a
+  | none => false
+
 /-- A finding about the grouping of a sentence, and the sentences that the author would write instead. Where one of these is not read, the grouping
 is not what stops the sentence, and nothing is said about it. -/
 structure Unclear where
@@ -2666,6 +2673,21 @@ def rangeWithConditions (known : List Codes) (lists : Bool) (is : Items) : Optio
     | φs => formulaOf p ((φs.map fun φ => [t (.msym 40)] ++ bodyOf φ ++ [t (.msym 41)]).intersperse [t (.cmd w!"land")]).flatten
   some (r.before.reverse ++ (if r.words.length == 1 then say p ph!"for all" else r.words) ++ .mt r.range :: say p ph!"with" ++ .mt cond :: r.rest)
 
+/-- Whether an operator binds the letter `v` in a formula, `\limsup_{t\to1}f(t)`: such a letter is none of the text. -/
+def boundUnder (v : Codes) (ts : List PTok) : Bool :=
+  let ops : List Codes := [w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap"]
+  let rec go : List PTok → Bool
+    | p :: q :: r =>
+      (match p.tok with | .cmd n => ops.contains n | _ => false) && q.tok == .msym 95 &&
+        (match takeGroup r with | some (g, _) => (lettersGo (g.length + 1) g).contains v | none => false) || go (q :: r)
+    | _ => false
+  go ts
+
+/-- Whether a range goes on with a formula that names its letter, `for $x>0$ and $x<a$` with an unknown `a`: this formula is no statement of its own. -/
+def rangeGoesOn (known : List Codes) (is : Items) : Bool := (rangesBehind known is).any fun r => match r.rest with
+  | i :: .mt φ :: r' => i.isIn [[44], w!"and"] && isStatement φ && (letters φ).any (fun v => r.own.contains v && !boundUnder v φ) && endsBefore r'
+  | _ => false
+
 /-- The finding about a formula behind a range that names the letter which only this range introduces, `$f(x)>0$ for $x>0$ and $x^2<1$`: it can be one more condition on the letter, or
 a second statement. -/
 def statementOrCondition (known : List Codes) (toks : List PTok) : Option Codes :=
@@ -2673,7 +2695,7 @@ def statementOrCondition (known : List Codes) (toks : List PTok) : Option Codes 
     let (comma, r1) : Bool × Items := match r.rest with | i :: r1 => if i.key == [44] then (true, r1) else (false, r.rest) | [] => (false, [])
     let (last, r2) : Bool × Items := match r1 with | i :: r2 => if i.key == w!"and" then (true, r2) else (false, r1) | [] => (false, r1)
     let .mt φ :: r3 := r2 | none
-    let v ← (letters φ).find? r.own.contains
+    let v ← (letters φ).find? fun v => r.own.contains v && !boundUnder v φ
     if !(comma || last) || !isStatement φ || isSignature φ || isAlso φ || !(introduces { avoid := known ++ r.own } φ).isEmpty then none
     -- (a range, a condition or a verb of its own: `… and $f(x)<1$ for all $x<0$`, `… and $f(x)=0$ otherwise`)
     if !endsBefore r3 then none
@@ -4622,7 +4644,7 @@ def supposeStep (c : Ctx) (is : Items) : Step :=
     -- (`Suppose that $f$ is positive for $x>0$ and $x<1$.`: one assumption)
     let r := (rangeWithConditions c.avoid false r).getD r
     -- (`Suppose that $x>1$, so $x>0$.`: a consequence is no assumption)
-    if (cut drawnLinks r).isSome || cutsInside r (clausesOf r) then [] else
+    if (cut drawnLinks r).isSome || cutsInside r (clausesOf r) || rangeGoesOn c.avoid r then [] else
     let p := posOf is
     -- (the words of the sentence before its first condition: `Suppose now that` replaces the assumptions before it)
     let own := is.take (is.length - r.length)
