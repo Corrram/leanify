@@ -12006,6 +12006,7 @@ every sentence in its `check.txt`:
 | `tests/NaturalContext` | letters and assumptions that several sentences share |
 | `tests/NaturalLetters` | letters that the text does not introduce, or not fully |
 | `tests/NaturalUnread` | symbols and letters to which a sentence that is not read gives a meaning |
+| `tests/NaturalListFronts` | the items of a list behind a sentence that is not read |
 | `tests/NaturalNotations` | notations, signs between two terms, notions, references and chains |
 | `tests/NaturalDescriptions`, `tests/NaturalDescribed` | an object by a description (`the smallest integer $k$ with …`, `the set of all …`), and the clauses behind it |
 | `tests/NaturalNouns` | noun phrases of several objects, and words about a part of a structure |
@@ -13131,6 +13132,10 @@ following statements:`).
 Behind a sentence that announces cases (`We distinguish two cases.`), an item says as a condition
 which case it is about: `\item Suppose that $x>1$. Then $x^2>1$.` or `\item If $x>1$, then $x^2>1$.`
 In `\item $x>1$. Then $x^2>1$.`, the case looks like a claim, and the item is refused.
+
+In `\item $x>1$, or \item $x\le1$.`, the items are alternatives and state nothing by themselves. Write
+them in one sentence (`$x>1$ or $x\le1$`), or say in front of the list how many of them hold (`Exactly
+one of the following holds:`).
 
 **Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words `Let
 $a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Suppose that $a_0\le1$.`

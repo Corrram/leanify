@@ -1,0 +1,160 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,realsets,realfunctions,vectors}]{leanify}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+The items of a list behind a sentence that is not read may be conditions, or parts of what this
+sentence says. Then they state nothing, and an item that would be a claim gets a finding. The items
+behind a sentence that only announces statements, or that does not speak of the list, are read.
+
+\section{Items that may be conditions or parts of a definition}
+
+\begin{definition}
+A \emph{norm} on $\mathbb{R}^n$ is a function $\|\cdot\|\colon\mathbb{R}^n\to[0,\infty)$ with the
+following properties:
+\begin{enumerate}
+\item $\|x\|=0$ if and only if $x=0$.
+\item $\|x+y\|\le\|x\|+\|y\|$ for all $x,y\in\mathbb{R}^n$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We call $f$ a \emph{gauge} if it wobbles and
+\begin{enumerate}
+\item $f(x)\ge 0$ for all $x\in\mathbb{R}$,
+\item $f(0)=0$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}
+Let $x$, $y$ and $z$ be real numbers. Suppose that one of the following conditions is satisfied:
+\begin{enumerate}
+\item $x\le y$ and $y\le z$;
+\item $x\le0$ and $z\ge0$.
+\end{enumerate}
+Then $x\le z$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Suppose that we are in one of the following situations.
+\begin{enumerate}
+\item We have $x>1$.
+\item We have $x<-1$.
+\end{enumerate}
+Then $x^2>1$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ wobbles in one of the following ways:
+\begin{enumerate}
+\item $f(0)=0$ and $f(1)=1$;
+\item $f(0)=1$ and $f(1)=0$.
+\end{enumerate}
+\end{theorem}
+
+The line wobbles if one of the following conditions is satisfied:
+\begin{enumerate}
+\item $x\le y$ for all real numbers $x$ and $y$.
+\item $x^2>1$ for all real numbers $x$.
+\end{enumerate}
+
+\begin{theorem}
+Let $x$ be a real number. The wobbling of $x$ is strong.
+\begin{enumerate}
+\item $x>1$, or
+\item $x\le1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then $x>1$, or
+\begin{enumerate}
+\item $x\le1$ and $x<2$.
+\item $x\le1$.
+\end{enumerate}
+\end{theorem}
+
+\section{Cases}
+
+\begin{theorem}
+Let $x$ be a real number. We distinguish two cases.
+\begin{enumerate}
+\item $x>1$. Then $x^2>1$.
+\item $x\le1$. Then $x^3\le1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. We distinguish two cases.
+\begin{enumerate}
+\item Suppose that $x>1$. Then $x^2>1$.
+\item Suppose that $x\le1$. Then $x^3\le1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. There are two cases:
+\begin{enumerate}
+\item If $x>1$, then $x^2>1$.
+\item If $x\le1$, then $x^3\le1$.
+\end{enumerate}
+\end{theorem}
+
+\section{Alternatives}
+
+\begin{theorem}
+Let $x$ be a real number. Then exactly one of the following holds:
+\begin{enumerate}
+\item $x>1$ and $x<5$;
+\item $x\le1$;
+\item $x\ge5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Suppose that at least one of the following holds:
+\begin{enumerate}
+\item $x>1$ and $x<5$;
+\item $x<-1$.
+\end{enumerate}
+Then $x^2>1$.
+\end{theorem}
+
+\section{Items that are statements}
+
+\begin{theorem}
+Let $x$ be a real number. The following statements hold.
+\begin{enumerate}
+\item $x^2\ge0$.
+\item $x^4\ge0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. We prove the following statements:
+\begin{enumerate}
+\item $x^2\ge0$.
+\item $x^4\ge0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. The number $x^2$ has the following properties:
+\begin{enumerate}
+\item $x^2\ge0$.
+\item $x^4\ge0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. The wobbling of $x$ is strong.
+\begin{enumerate}
+\item $x^2\ge0$.
+\item $x^4\ge0$.
+\end{enumerate}
+\end{theorem}
+
+\end{document}

@@ -37548,7 +37548,11 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
         x.item == i && (c.st.envHyps.length > x.hyps.length || c.st.envBinders.any fun (b : BindInfo) => b.pred.isSome && !x.binders.contains b)
     | none => false
   let stated : Bool := assumed || Natural.has [w!"if", w!"whenever", w!"when", w!"for", w!"every", w!"each", w!"all", w!"any"] (Natural.items s.toks)
-  let r := if inside.any (fun cases => !(cases && stated)) && states r then
+  -- (`\item $x>1$, or \item $x\le1$.`: the item before goes on with this one)
+  let joined : Bool := c.said.any fun (e, items, before, _) =>
+    e == s.ctx.env && !items.isEmpty && items != s.ctx.items && items.drop 1 == s.ctx.items.drop 1 && Natural.leavesOpen before
+  let r := if joined && states r then { compileRefused envs c s Natural.openItemText with forced := none }
+    else if inside.any (fun cases => !(cases && stated)) && states r then
       { compileRefused envs c s (if inside == some true then Natural.unreadCasesText else Natural.unreadFrontText) with forced := none } else r
   c.goOn r s (if again.isSome && !r.wasRead then c.said else some (s.ctx.env, s.ctx.items, s'.toks, c.inForce envs s))
 

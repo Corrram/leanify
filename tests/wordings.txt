@@ -8388,6 +8388,9 @@ We have $n+a>c$ for all $a>1$, and every integer $n>a$ is even.
 \begin{theorem}Let $x$ be a real number. Then $x>1$, or \begin{enumerate} \item $x<5$. \item $x>-5$. \end{enumerate}\end{theorem}
 ! the sentence in front of this list is not read
 
+\begin{theorem}Let $x$ be a real number. \begin{enumerate} \item $x>1$, or \item $x\le1$. \end{enumerate}\end{theorem}
+! ends with a word that joins the two
+
 # Restatements in a sentence of their own
 
 Let $x$ be a real number. If $x>1$, then $x^2>1$. That is, $x^2-1>0$.

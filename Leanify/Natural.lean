@@ -7469,6 +7469,14 @@ def beginsApart (toks : List PTok) : Bool := match toks with
   | ⟨.punct 40, _, _⟩ :: ⟨.word w, _, _⟩ :: ⟨.punct 41, _, _⟩ :: _ => w.length ≤ 4
   | _ => false
 
+/-- Whether a sentence ends with a word that joins the next one to it: `\item $x>1$, or \item $x\le1$.` The second item is an alternative, no statement. -/
+def leavesOpen (toks : List PTok) : Bool :=
+  (items toks).getLast?.any (·.isIn ph!"or nor not either neither if iff unless when whenever where that assuming provided except until")
+
+/-- The finding for the item behind such an item. -/
+def openItemText : Codes :=
+  w!"the item in front of this one ends with a word that joins the two ($A$, or): write them in one sentence ($A$ or $B$), or say in front of the list how many of its items hold (At least one of the following holds:)"
+
 /-- The finding for an item that states something behind such a sentence. -/
 def unreadFrontText : Codes :=
   w!"the sentence in front of this list is not read, and its words do not say that the items are statements: they may be conditions, or a part of what it says. Change that sentence (The following hold:), or end it with a full stop where it says nothing of the list"

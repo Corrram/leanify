@@ -7034,6 +7034,8 @@ def clauses : Nat → List Chunk → List CClause → Option (List CClause)
     if (segs.dropLast ++ [last.dropWhile (isW w!"or")]).any starts then none
     if segs.dropLast.any (fun sg => sg.any (isW w!"or") || sg.any (isW w!"and")) then none
     let last := last.dropWhile (isW w!"or")
+    -- (`Then $x>1$, or`, before a list: the sentence goes on)
+    if last.isEmpty || last.getLast?.any (isW w!"or") then none
     -- (the parts of the last item, around its `or`)
     let lastParts : List (List Chunk) := (last.foldr (fun ch (acc : List (List Chunk)) =>
       if isW w!"or" ch then [] :: acc else match acc with
