@@ -28233,6 +28233,16 @@ where stated (hyps : List Clause) : M (List Nat × List Nat) := do
   endAssumption stated (st.envBinders.map (·.name))
   pure r
 
+/-- The letters that the phrase `b` of a `Let` introduces, for `St.letGroups`: with the names of its maps, `$f$` of `function $f\colon X\to Y$`. -/
+def lettersOfLet (st : St) (b : Bind) : List Codes :=
+  let one (b : Bind) : List Codes := (bindNames1 st [] b ++ match b with
+    | .noun np => npOwn np
+    | _ => []).eraseDups.map (asIntroduced st b)
+  match b with
+  | .many bs | .hyp (.many bs) => bs.flatMap one
+  | .hyp b => one b
+  | b => one b
+
 /-- Record the letters `vs` that a `Let` of the sentence introduces (`St.letGroups`). -/
 def noteLet (c : SentCtx) (vs : List Codes) : M Unit :=
   if vs.isEmpty || c.ctx.kind == .text then pure () else modify fun st => { st with letGroups := (st.curEnv, c.idx, vs) :: st.letGroups }
@@ -28248,7 +28258,7 @@ def letIn (c : SentCtx) (binds : List Bind) (defs : List MT) : M (List Nat × Li
   if !isByName c then rebind c binds
   -- (`Let $n\ge1$ and let $k\ge1$ be such that $n=2k$.`: each `let`)
   let st ← get
-  for b in binds do noteLet c ((bindNames st [] [b]).map (asIntroduced st b))
+  for b in binds do noteLet c (lettersOfLet st b)
   let (rest, hyps) ← letParts c binds
   if hyps.isEmpty && rest.isEmpty && defs.isEmpty then return ([], [])
   if hyps.isEmpty then assumeIn c rest defs else
@@ -29257,7 +29267,7 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     -- the object, then the property it is chosen with
     let st ← get
     let (d1, c1) ← assumeIn c [.noun np] [] (also := clauseFree st [] { cites := [], clause := hyp })
-    let (d2, c2) ← chosenWith c ((bindNames st [] [.noun np]).map (asIntroduced st (.noun np))) [hyp]
+    let (d2, c2) ← chosenWith c (lettersOfLet st (.noun np)) [hyp]
     pure (d1 ++ d2, c1 ++ c2)
   | .letSuchThat v hyp defs => do
     -- the variable, then the property it is chosen with, then the definitions

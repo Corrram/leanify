@@ -4925,9 +4925,17 @@ Let $n$ be an integer. Let $k$ be an integer and suppose that $n=2k$. Then $n$ i
 = \begin{theorem} Let $n$ be an integer. Let $k$ be an integer such that $n=2k$. Then $n$ is even. \end{theorem}
 \begin{theorem} Let $n$ be an integer. Let $k$ be an integer such that $n=3k$. Then $n$ is divisible by $6$. \end{theorem}
 
+Let $x$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=1$. Then $f(x)>0$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=-1$. Then $f(x)<0$.
+= \begin{theorem} Let $x$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=1$. Then $f(x)>0$. \end{theorem}
+\begin{theorem} Let $x$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=-1$. Then $f(x)<0$. \end{theorem}
+
 Let $x$ be a real number. Let $f$ be a real function such that $f(x)=1$. Then $f(x)>0$. Let $f$ be a real function such that $f(x)=-1$. Then $f(x)<0$.
 = \begin{theorem} Let $x$ be a real number. Let $f$ be a real function such that $f(x)=1$. Then $f(x)>0$. \end{theorem}
 \begin{theorem} Let $x$ be a real number. Let $f$ be a real function such that $f(x)=-1$. Then $f(x)<0$. \end{theorem}
+
+Let $a$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a constant function such that $f(0)=a$ and $f(1)=2$. Then $a=2$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(a)^2\ge0$.
+= \begin{theorem} Let $a$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a constant function such that $f(0)=a$ and $f(1)=2$. Then $a=2$. \end{theorem}
+\begin{theorem} Let $a$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(a)^2\ge0$. \end{theorem}
 
 Let $n$ be a positive integer. Let $d$ be a divisor of $n$ such that $n=2d$. Then $n$ is even. Let $d$ be a divisor of $n$ such that $n=3d$. Then $n$ is divisible by $6$.
 = \begin{theorem} Let $n$ be a positive integer. Let $d$ be a divisor of $n$ such that $n=2d$. Then $n$ is even. \end{theorem}
