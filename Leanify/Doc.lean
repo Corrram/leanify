@@ -16269,16 +16269,19 @@ structure Within where
 /-- The bounds of a range under the letters `vs`, and the letters that hold behind it. -/
 def boundsOfRange (vs : List Codes) (there : Bool) (b : Bind) : List Within × List Codes :=
   let parts : List (List Codes × List MT × List Codes × List Codes) := (eachBind 8 b).map fun b => match b with
-    | .ifCond φ => (aboutOf 8 φ, [φ], freeIds 64 [] φ, match φ with | .chain (.id v) [_] => if vs.contains v then [] else [v] | _ => [])
+    | .ifCond φ => (aboutOf 8 φ, [φ], freeIds 64 [] φ, match φ with | .chain (.id v) [_] => [v] | _ => [])
     | .noun np =>
-      let own := npOwn np
+      -- (`integers $m<n$`)
+      let own := (npOwn np ++ npNew np ++ ((pluralChain np).elim [] fun x => x.2.1.map (·.1))).eraseDups
       let names := (mathsOf np).flatMap fun ts => ts.filterMap fun t => match t with | .id v => some v | _ => none
       (own, (npSays np).filter fun m => (match m with | .chain .. | .conj _ | .land .. => true | _ => false) && (freeIds 64 [] m).any own.contains, own ++ names, [])
     | b =>
       let (own, ms) := rangeOfBind b
       (own, ms, own ++ ms.flatMap (freeIds 64 []), [])
   let own := parts.flatMap (·.1)
-  (parts.flatMap fun (_, ms, _, about) => ms.map fun m => { around := vs ++ own, bound := m, there, about }, vs ++ parts.flatMap (·.2.2.1))
+  let known := vs ++ (parts.filter (·.2.2.2.isEmpty)).flatMap (·.1)
+  (parts.flatMap fun (_, ms, _, about) => ms.map fun m => { around := vs ++ own, bound := m, there, about := about.filter (!known.contains ·) },
+    vs ++ parts.flatMap (·.2.2.1))
 
 /-- The bounds of the ranges in a clause under the letters `vs`. `claim`: the clause is claimed, and no condition. A letter that one part of the clause names holds in the
 others too (`If $x>0$, then there is an integer $n>x$.`). -/
@@ -26902,12 +26905,6 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     -- (`If $f(x)=x^2$, then $f$ is convex.`)
     let own : Scope := (bs.flatMap (eachBind 8)).flatMap fun b => match b with | .ifCond _ => [] | b => scopeOfBind b
     openArgument (own ++ scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) (([], conds, [cl.clause]) :: conditionals 16 [] cl.clause)
-  -- (`There is a real number $M$ with $M>5$, and every $x>M$ satisfies $x>5$.`)
-  let front := boundsOfRange [] false (.many binds)
-  let bounds := front.1 ++ cls.flatMap fun (cl : CClause) =>
-    let (out, vs) := boundsOfRange (front.2 ++ (cl.defs ++ cl.forDefs).flatMap (freeIds 64 [])) false (.many cl.binds)
-    out ++ boundsWithin 16 true vs cl.clause
-  boundsKnown (scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) bounds (cls.map (·.clause))
   -- (`Suppose that $f(x)=x^2$. Then $f$ is convex.`)
   if c.ctx.kind matches .result _ then
     let names := (cls.flatMap (statedIn 16 ·.clause) ++ bindMaths (binds ++ cls.flatMap (·.binds))).flatMap (freeIds 64 [])
@@ -26924,6 +26921,12 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     pure (out.eraseDups, ks)
   let (out, cls') ← settle .claim sc cls
   for cl in cls' do rangesInside sc out cl.clause
+  -- (`There is a real number $M$ with $M>5$, and every $x>M$ satisfies $x>5$.`)
+  let front := boundsOfRange [] false (.many binds)
+  let bounds := front.1 ++ cls'.flatMap fun (cl : CClause) =>
+    let (out, vs) := boundsOfRange (front.2 ++ (cl.defs ++ cl.forDefs).flatMap (freeIds 64 [])) false (.many cl.binds)
+    out ++ boundsWithin 16 true vs cl.clause
+  boundsKnown (scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) bounds (cls'.map (·.clause))
   if let some v := out.head? then
     if !(c.ctx.kind matches .result _) then fail E.undefined v
     if let some v := out.find? st0.unreadHere then fail E.undefined v
