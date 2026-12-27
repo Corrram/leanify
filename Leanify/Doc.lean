@@ -23302,6 +23302,15 @@ def twoMeanings (v : Codes) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
   w!"the sentence introduces " ++ q ++ w!" anew for a part of it, and " ++ q ++ w!" in the rest of it is the letter introduced before, of which something is assumed: use another letter for the new one"
 
+/-- Whether what holds of the letter `n` says something of the letter `v` (`Let $n>v$.`, `Suppose that $n>v$.` about two numbers, a list `$n_1,\ldots,n_v$`): the words
+that introduce `n` or an assumption. -/
+def isDescribedBy (st : St) (v n : Codes) : Bool :=
+  let names := st.envBinders.map (·.name)
+  let number (x : Codes) : Bool := st.envBinders.any fun (b : BindInfo) => b.name == x && b.ty == .real
+  n != v && names.contains v && names.contains n && (!((notHidden st.envBinders (sameVariable st v)).any fun (x : Nat × BindInfo) => x.2.name == n) ||
+    (st.seqs.any fun (x, lo, hi) => x == n && (freeIds 64 [] lo ++ freeIds 64 [] hi).contains v) ||
+    (number v && number n && st.envHyps.any fun h => let ls := hypLetters st names h; ls.contains v && ls.contains n))
+
 /-- The letters of the result that the sentence introduces anew, and the conditions that it puts in the place of older ones (the rule above).
 `binds` and `front` are its binders and its conditions, `range`: whether they are the range of a quantifier, `named`: the letters of the sentence,
 `phrases`: its binders in front of the statement, `outside`: the letters that it names outside of these (`outsidePhrases`).
@@ -23364,11 +23373,7 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
   -- which `a` is meant)
   let ofText : List Codes := if c.ctx.standing then [] else (parts.flatMap (saysAnew st) ++ bounds).eraseDups.filter fun v => st.ofText.contains v && !mine.contains v
   for v in ofText do
-    let names := st.envBinders.map (·.name)
-    let left := (notHidden st.envBinders (sameVariable st v)).map (·.2.name)
-    let number (n : Codes) : Bool := st.envBinders.any fun (b : BindInfo) => b.name == n && b.ty == .real
-    let besides (n : Codes) : Bool := number v && number n && st.envHyps.any fun h => let ls := hypLetters st names h; ls.contains v && ls.contains n
-    if let some n := named.find? fun n => n != v && names.contains n && (!left.contains n || besides n) then
+    if let some n := named.find? (isDescribedBy st v) then
       let q := w!"$" ++ v ++ w!"$"
       let p := w!"$" ++ n ++ w!"$"
       fail E.stop (w!"the sentence introduces " ++ q ++ w!" anew, and the running text describes " ++ p ++ w!" with the " ++ q ++ w!" before it: say here what " ++ p ++
@@ -23525,7 +23530,8 @@ def noteConditions (c : SentCtx) (front : List Clause) (opens : Bool) (within : 
     | _ => [y])
   let about := (((ofClaims.filter (·.sent == c.idx)).map (·.name)) ++ parts.flatMap fun x => x.2.flatMap fun y => y.1.filter loose.contains).eraseDups
   let split : List Said := parts.flatMap fun x => x.2.filterMap fun y =>
-    let along := about.filter (!x.1.contains ·)
+    -- (`For all real numbers $c$, if $c>0$ and $a<b$, …`: the condition is about `c` too)
+    let along := about.filter fun v => !x.1.contains v || x.2.any (·.1.contains v)
     -- (with the letters of a symbol that the condition names, `$d>0$` after `Let $d=b-a$.`)
     let ls := (y.1 ++ (clauseFree st [] { cites := [], clause := y.2.2 }).filter inForce.contains).eraseDups
     if along.isEmpty || ls.isEmpty || !ls.all inForce.contains || ls.any loose.contains then none else
@@ -24577,12 +24583,15 @@ def withFormula (np : List Chunk) (v : Codes) (ts : List MTok) : List Chunk :=
 $x>1$.`, `a positive integer $n$`): the claim is about all values of the range, and not about those alone that the older bound leaves. The letter is what it was: `every
 real number $x>0$`, `every integer $n\ge0$`. So it is where something is assumed of the letter and the rest of the sentence names it (`outside`), `We have $x>0$, and
 $x^3>0$ for every $x>0$.` Where the older words say more than a bound (`$x\in(1,2)$`, `an odd integer $n>3$`), it is open whether that holds for the values of the
-range. So it is with a letter of the running text that the result has used (`binderSorts`). `ts`: the formula of the range. `none`: the range as it is. -/
-def rangeAnew (c : SentCtx) (outside : List Codes) (vs : List Codes) (d : MT) (ts : List MTok) : M (Option Bind) := do
+range. So it is with a letter of the running text that the result has used (`binderSorts`). Where another letter of the sentence is described with the
+letter (`Let $a>0$. Let $b>a$. For every $a>1$ we have $b>1$.`), the range is a condition on it. `ts`: the formula of the range, `named`: the letters of the sentence.
+`none`: the range as it is. -/
+def rangeAnew (c : SentCtx) (outside named : List Codes) (vs : List Codes) (d : MT) (ts : List MTok) : M (Option Bind) := do
   let st ← get
   let names := st.envBinders.map (·.name)
   let mine := (st.opened.filter fun o => o.env == st.curEnv && (o.sent == c.idx || o.how != .byLet)).map (·.name)
   if vs.isEmpty || !vs.all (fun v => names.contains v && !mine.contains v && !st.infSeqs.any (·.2 == v)) then return none
+  if vs.any fun v => named.any (isDescribedBy st v) then return none
   let mut ends : Bool := false
   let mut kinds : List Bind := []
   for v in vs do
@@ -24624,11 +24633,12 @@ def rangesOfKind (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (Lis
     | .every vs d => if Math.boundAlone d then some vs else none
     | _ => none
   let outside := outsidePhrases st binds cls
+  let named : List Codes := (cls.flatMap (clauseFree st []) ++ (bindMaths (binds ++ cls.flatMap (·.binds))).flatMap (freeIds 64 [])).eraseDups
   let change (vs : List Codes) (d : MT) : M (Option Bind) := do
     if !Math.boundAlone d then return none
     let alone : Bool := (bounds.filter (· == vs)).length == 1
     let some (_, _, ts) := st.quantified.find? (fun (vs', d', _) => vs' == vs && (alone || (mtMatch [] 64 d' d []).isSome)) | return none
-    rangeAnew c outside vs d ts
+    rangeAnew c outside named vs d ts
   let single (b : Bind) : M (List Bind) := match b with
     | .every vs d => do
       match ← change vs d with
@@ -24670,7 +24680,8 @@ all values of the range, and the assumptions end for this sentence.
 
 * In a proof, `For every positive integer $n$ we have …`, `… for every positive integer $n$.`: a new `n` (in a result, `Compile.renewals`).
 * `For every $x>0$ we have …`, `… for all $n\ge1$.`: a bound alone behind `every` or `all`. The letter is what it was. The bound takes the place of a bound
-  or of a value (`Let $n=1$.`) that was assumed. Of an assumption of another sort (`Suppose that $n$ is even.`) the words do not say whether it holds.
+  or of a value (`Let $n=1$.`) that was assumed. Of an assumption of another sort (`Suppose that $n$ is even.`) the words do not say whether it holds. Where another
+  letter of the sentence is described with the letter (`Suppose that $b>a$. For every $a>1$ we have $b>1$.`), the bound is a condition on it.
 
 Where something ends, the state before it, and the letters. -/
 def rangesAnew (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (Option (St × List Codes)) := do
@@ -24703,7 +24714,8 @@ def rangesAnew (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (Optio
   let new := if isProof then (whole front).eraseDups.filter fun v => known v && !(assumed v).isEmpty else []
   if let some v := new.find? (outsidePhrases st binds cls).contains then fail E.stop (twoMeanings v)
   let last := if isProof then (whole behind).eraseDups.filter fun v => known v && !new.contains v && !free.contains v && !(assumed v).isEmpty else []
-  let again := (bounds (front ++ behind)).eraseDups.filter fun v => known v && st.quantified.any (·.1.contains v) && !new.contains v && !(assumed v).isEmpty
+  let again := (bounds (front ++ behind)).eraseDups.filter fun v => known v && st.quantified.any (·.1.contains v) && !new.contains v && !(assumed v).isEmpty &&
+    !free.any (isDescribedBy st v)
   if new.isEmpty && last.isEmpty && again.isEmpty then return none
   -- a bound in the place of a bound
   for v in again do
@@ -25701,6 +25713,7 @@ def wholeCondition (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Un
     !(still s).isEmpty && s.letters.all fun v => (latest v).all fun (o : Opened) => o.env == s.env && o.how == .byLet
   if parts.isEmpty then return
   let known := (st.envBinders ++ st.fixedAt c.ctx.sec).map (·.name)
+  let loose : List Codes := (st.opened.filter fun (o : Opened) => places.contains o.env && o.how != .byLet).map (·.name)
   let conditions (bs : List Bind) : List Clause := (bs.flatMap (singleBinds st 6 false)).flatMap fun (x : Bind × Bool) => match x with
     | (.many bs, true) => bs.filterMap (ofKnown st known)
     | (b, true) => (ofKnown st known b).toList
@@ -25713,7 +25726,14 @@ def wholeCondition (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Un
     let new := (around.flatMap (singleBinds st 6 false)).flatMap fun (x : Bind × Bool) => if x.2 then [] else saysAnew st x.1 ++ match x.1 with
       | .every vs d => if Math.boundAlone d && vs.all (fun v => st.quantified.any (·.1.contains v)) then vs else []
       | _ => []
-    let named := ((clauseFree st [] cl ++ (bindMaths around).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).filter (!new.contains ·)).eraseDups
+    -- (with the letters with which these are described: `H is finite` after `If $G$ is finite and $H$ is a subgroup of $G$, …`)
+    let rec close : Nat → List Codes → List Codes
+      | 0, u => u
+      | f + 1, u =>
+        let u' := (u ++ (st.envBinders.zipIdx.flatMap fun (b, j) => if u.contains b.name && !new.contains b.name then binderAbout st.envBinders j else []) ++
+          (st.said.filter fun (s : Said) => places.contains s.env && s.along.isEmpty && s.letters.any fun v => u.contains v && loose.contains v).flatMap (·.letters)).eraseDups
+        if u'.length == u.length then u else close f u'
+    let named := close 16 ((clauseFree st [] cl ++ (bindMaths around).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).filter (!new.contains ·)).eraseDups
     let mine := parts.filter fun s => (still s).any named.contains && s.letters.any named.contains
     if mine.isEmpty then continue
     let implied : List Clause := match cl.clause with
@@ -33476,12 +33496,20 @@ def isObjectNoun (w : Codes) : Bool :=
     (w.drop (w.length - 2) == w!"es" && objectNouns.contains (w.take (w.length - 2))) || (w.drop (w.length - 3) == w!"ies" && objectNouns.contains (w.take (w.length - 3) ++ [121]))))
 
 /-- The letters that a sentence of a result or a proof introduces, and those that it takes from before: `$n$` is the letter of the sentence itself in `Consider a
-positive integer $n$.` and `If a real number $n$ is positive, …`, and one from before in `Fix $n$.` -/
+positive integer $n$.` and `If a real number $n$ is positive, …`, and one from before in `Fix $n$.` So is `$b$` in `Consider a real number $c>b$.` -/
 def infoIn (toks : List PTok) : List Codes × List Codes :=
   let given := onlyFixed toks
   if !given.isEmpty then ([], given) else
   let (b, m) := info toks
-  let new := (Natural.announced isObjectNoun (Natural.items toks)).filter (!b.contains ·)
+  let is := Natural.items toks
+  if is.any (·.isIn [w!"every", w!"each", w!"any", w!"all", w!"no", w!"there", w!"for", w!"the"]) then (b, m) else
+  -- (whether the letter stands in front of the relation of the first formula that names it)
+  let heads (v : Codes) : Bool := match is.findSome? (fun (x : Natural.Item) => match x with | .mt ts => if (Natural.letters ts).contains v then some ts else none | _ => none) with
+    | some ts => match Flex.splitTop Flex.isRelTok (Natural.bodyOf ts) with
+      | some (l, _, _) => (Natural.letters l).contains v
+      | none => true
+    | none => false
+  let new := (Natural.announced isObjectNoun is).filter fun v => !b.contains v && heads v
   (b ++ new, m.filter (!new.contains ·))
 
 /-- The entries of an article. A letter that nothing in force introduces, and that no earlier sentence names, is introduced by the assumption or the bound

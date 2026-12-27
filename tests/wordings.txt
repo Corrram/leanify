@@ -1210,10 +1210,10 @@ If $x>0$ and $y>0$, then $xy>0$. If $x<0$, then $xy<0$.
 ! the words do not say whether the earlier condition on $y$ still holds
 
 Let $x$ be a real number. If $x>0$ and $y>0$, then $xy>0$. If $x<0$, then $xy<0$.
-! the words do not say whether the earlier condition on $y$ still holds
+! the words do not say whether
 
 Let $x$ be a real number. If $x>0$ and $y>0$, then $xy>0$. If $x<0$ and $y>0$, then $xy<0$. If $x=0$, then $xy=0$.
-! the words do not say whether the earlier condition on $y$ still holds
+! the words do not say whether
 
 Let $x$ be a real number. If $y>0$, then $x^2y\ge0$. If $x>0$, then $xy>0$.
 = Let $x$ be a real number. If $y>0$, then $x^2y\ge0$. If $x>0$ and $y>0$, then $xy>0$.
@@ -1227,7 +1227,7 @@ Let $x$ be a real number. If $x>0$ and $y>0$, then $xy>0$. If, in addition, $y<1
 \begin{theorem}Let $x$ be a real number. If $x>0$ and $y>0$, then $x+y>0$.\end{theorem}
 
 Let $x$ be a real number. If $x>0$ and $y>0$, then $xy>0$. If $x=0$, then $xy=0$.
-! the words do not say whether the earlier condition on $y$ still holds
+! the words do not say whether
 
 If $x>0$ and $y>0$, then $xy>0$. If $x<0$, then $x^3<0$.
 = Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$. If $x<0$, then $x^3<0$.
@@ -3418,6 +3418,39 @@ Let $n$ be an integer. If $n$ is even and $m$ is an odd integer, then $n+m$ is o
 Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
 \begin{theorem} For every $a>1$ we have $b>1$. \end{theorem}
 ! describes $b$ with the $a$ before it
+
+Let $a>0$. Let $b>a$. For every $a>1$ we have $b>1$.
+= Let $a>0$. Let $b>a$. If $a>1$, then $b>1$.
+
+Let $a>0$. Let $b$ be a real number. Suppose that $b>a$. We have $b>1$ for all $a>1$.
+= Let $a>0$. Let $b$ be a real number. Suppose that $b>a$. If $a>1$, then $b>1$.
+
+Let $a>0$. Let $b>a$. For every $a>1$ we have $a^2>1$.
+= Let $a>1$. Then $a^2>1$.
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+\begin{theorem} For every $b>2a$ we have $b>0$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} Let $a$ be a positive real number. Let $b$ be a real number with $b>2a$. Then $b>0$. \end{theorem}
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+\begin{theorem} Consider a real number $c>b$. Then $c>0$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. Let $c$ be a real number with $c>b$. Then $c>0$. \end{theorem}
+
+\begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+\begin{theorem} We have $c>0$ for every $c>b$. \end{theorem}
+= \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
+\begin{theorem} Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. For every $c>b$ we have $c>0$. \end{theorem}
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous and $a<b$, then $f$ is bounded on $[a,b]$. Moreover, $f(a)<f(a)+b-a$.
+! with a condition that also says
+
+Let $X$ be a topological space. If $X$ is compact and $f\colon X\to\mathbb{R}$ is a continuous function, then $f$ is bounded. Moreover, $f$ attains its maximum.
+! with a condition that also says
 
 \begin{theorem} Let $x>1$. Then $x>0$. \end{theorem}
 Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
