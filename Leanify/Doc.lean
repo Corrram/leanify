@@ -5527,6 +5527,12 @@ def namesFunction (np : List Chunk) : Bool :=
 def ontoOf (dom cod : Option Tm) : Option Tm :=
   cod.orElse fun _ => if dom.any (· != wholeLine) then some wholeLine else none
 
+/-- A word that asks for an inverse on the line, of a function whose signature has a smaller codomain, `f\colon\mathbb{R}\to(0,\infty)`: refused. -/
+def ontoLineOnly (words : List Codes) (cod : Option Tm) : M Unit := do
+  let words := words.map Grammar.lower
+  if [[w!"invertible"], [w!"with", w!"an", w!"inverse"]].contains words && cod.any (· != wholeLine) then
+    fail E.stop (Elab.ontoLineText words)
+
 /-- `fnAdjectiveOn`, and `nonX` (`non-constant`, `nonconstant`): not `X`, for the words
 that it reads other than `positive`, `negative`, `increasing` and `decreasing` (whose `non`
 words it reads itself). -/
@@ -8012,6 +8018,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         if !slots then
           if let some body := fnAdjectiveOnNeg (.loc 0) words (shift 1 0 d) then return some (Tm.lam ty .tt body)
       wholeLineOnly ms words d
+    ontoLineOnly words st.sigCod
     if namesFunction np && st.sigDom.getD wholeLine == wholeLine then notOfTerms ms words
     pure none
   let pms ← pmGroups.mapM fun (cs, ms) => do
@@ -14136,6 +14143,22 @@ def defBranch (f : Codes) (aty cty : Ty) : DefPiece → M (Tm × Tm)
     | _ => fail E.unsupported
   | _ => fail E.unsupported
 
+/-- Keeps the codomain `B` of `define $f\colon A\to B$ by …` with the definition `i` (`St.codomains`). -/
+def keepCodomain (i before : Nat) (cod : Option Tm) : M Unit := do
+  if let some p := cod then modify fun st => { st with codomains := (i, before, p) :: st.codomains }
+
+/-- The codomain that its definition gives the function `t`, `Define $f\colon A\to B$ by …`, where that is less than the whole type; of a member `f_n` of a family
+as well. -/
+def definedCodomain (t : Tm) : M (Option Tm) := do
+  let st ← get
+  let rec head : Nat → Nat → Tm → Option Tm
+    | 0, _, _ => none
+    | _ + 1, n, .glob i | _ + 1, n, .globAt i _ => (st.codomains.find? fun (j, k, _) => j == i && k == n).map (·.2.2)
+    | f + 1, n, .guard _ e => head f n e
+    | f + 1, n, .app e _ => head f (n + 1) e
+    | _, _, _ => none
+  pure (head 64 0 t)
+
 /-- `define $f:A\to B$ by PIECES [and observe that φ for every x∈A]`: `f` is the
 function on `A` given by its pieces (point values, formulas on subdomains and
 parametric pieces), each applying where its condition holds; it is defined only
@@ -14180,6 +14203,7 @@ def defBy (c : SentCtx) (sg : MT) (pieces : List DefPiece) (labels : List Codes)
         pure (bs.foldr (fun (cnd, v) acc => Tm.cases cnd v acc) (.undef cty))
     let value := Tm.lam aty (holdsAt apred (.loc 0)) body
     let i ← addGlob ⟨f, .fn aty cty, [apred], false, 1⟩ value
+    keepCodomain i 0 cpred
     let applied := Tm.guard (holdsAt apred (.loc 0)) (.app (.glob i) (.loc 0))
     let codomain := match cpred with
       | some p => [Tm.all aty (.imp (holdsAt apred (.loc 0)) (.app p applied))]
@@ -14222,6 +14246,7 @@ def defByFamily (c : SentCtx) (b : BindInfo) (sg : MT) (pieces : List DefPiece) 
     let body ← coerce body bty cty
     let value := Tm.lam b.ty (holdsAt b.pred (.loc 0)) (.lam aty (holdsAt apred (.loc 0)) body)
     let i ← addGlob ⟨f, .fn b.ty (.fn aty cty), [b.pred, apred], true, 1⟩ value
+    keepCodomain i 1 cpred
     let ids ← match cpred with
       | some q => do
         let applied := Tm.guard (holdsAt b.pred (.loc 1))
@@ -19988,7 +20013,11 @@ def pointwise (sc : Scope) (s : MT) : M MT := do
 def exprCodomain (sc : Scope) : Nat → MT → M (Option Tm)
   | 0, _ => pure none
   | f + 1, m => match m with
-    | .id k => sigCodomain sc k
+    | .id k => do
+      if (Elab.lookupLocal sc k).isSome then sigCodomain sc k else
+      match ← lookupGlob k with
+      | some (i, _) => definedCodomain (.glob i)
+      | none => pure none
     | .app (.id c) [g, _] => if c == w!"\\circ" then exprCodomain sc f g else pure none
     | _ => pure none
 
@@ -20168,6 +20197,8 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
       | none => pure none
     | _, some s => if x.2 == .fn .real .real then exprCodomain sc 32 s else pure none
     | _, none => pure none
+  -- (of a function that a formula defines, `Define $f\colon A\to B$ by …`)
+  let subjCod ← match subjCod with | some c => pure (some c) | none => definedCodomain x.1
   -- (an adjective of the vocabulary meant on the domain of the subject's signature,
   -- `$f$ is holomorphic` for `f\colon U\to\mathbb{C}`)
   if x.2 != .fn .real .real then
@@ -20429,12 +20460,16 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
           let onOwn : Option Tm := plain.orElse fun _ => if x.2 != .fn .real .real || Notation.hasSlots m.phrase then none else subjDom.bind fun d =>
             if d == .lam .real .tt .tt then none else
             (if isSeq then seqAdjective x.1 words termNumbers else none).orElse fun _ => fnAdjectiveOnNeg x.1 words d
-          if let some body := onOwn then return ← adjs f r (body :: acc)
+          -- (`$f$ is surjective and continuous at $0$`: onto the codomain of the signature)
+          let onto : Option Tm := if x.2 != .fn .real .real || isSeq || Notation.hasSlots m.phrase || [subjDom, subjCod].all (·.all (· == wholeLine)) then none else
+            (ontoOf subjDom subjCod).bind (fnOnto x.1 words (subjDom.getD wholeLine))
+          if let some body := onto.orElse fun _ => onOwn then return ← adjs f r (body :: acc)
           if x.2 == .fn .real .real then
             if !isPoly && words.map Grammar.lower == [w!"nonzero"] then fail E.stop Elab.nonzeroText
             if !isSeq then notOfValues sc s x subjDom ((cands.filter (·.2.length == r.length)).map (·.1)) words
             if let some d := subjDom then
               wholeLineOnly ((cands.filter (·.2.length == r.length)).map (·.1)) (Elab.phraseWords m.phrase) d
+            ontoLineOnly words subjCod
           -- (`$G$ is $3$-regular`: a modifier with variables, of their values)
           let some (args, _) := (if Notation.hasSlots m.phrase then Notation.matchPrefix m.phrase cs [] else some ([], r))
             | fail E.type
@@ -20646,6 +20681,7 @@ def adjectiveTm (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : List C
         if a == [w!"nonzero"] && !isPoly then fail E.stop Elab.nonzeroText
         if let some d := defDom then
           wholeLineOnly (st0.vocab.mods.filter fun m => m.ty == ty && m.phrase == a.map PItem.w) a d
+        ontoLineOnly a defCod
       pure (Tm.app m.pred t)
     | none => throw e
   if on.isSome then pure r else saidOfSubject sc (t, ty) [] (a.map PItem.w) r
@@ -22509,6 +22545,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
         | some _ => pure none
         | none => sigCodomain sc k
       | none => if ty == .fn .real .real then exprCodomain sc 32 s else pure none
+    let defCod ← match defCod with | some c => pure (some c) | none => definedCodomain t
     -- (an infinite sequence, `$(a_n)$ is increasing`: a property of its terms)
     let stS ← get
     let seqKey : Option Codes := match s with
@@ -32303,9 +32340,13 @@ def coversDefinition (known : List Codes) (s : Sentence) (parts : List Sentence)
     (isW p w!"if" && !(naming && (before.reverse.take 1).contains p && before.all (fun q => !q.math)))
   let droppedBound := before.any fun p => !retained p && (match p.tok with
     | .msym 60 | .msym 62 | .msym 61 => true
-    | .cmd n => [w!"le", w!"ge", w!"leq", w!"geq", w!"neq"].contains n
+    | .cmd n => [w!"le", w!"ge", w!"leq", w!"geq", w!"neq", w!"ne"].contains n
     | _ => false)
-  narrative && explanation && !droppedBound &&
+  -- (`The weight of the integer $n$ is $w(n)\coloneqq n^2$`: what the words say of the letters of the definition)
+  let dropped := Natural.items (before.filter (!retained ·))
+  let droppedWords := (groups.filter isDef).any fun g => (Natural.definedSymbol g.2).any fun (_, own) =>
+    Natural.nameSays [] own (Natural.beyondKept own (Natural.items kept) dropped)
+  narrative && explanation && !droppedBound && !droppedWords &&
     !(src.any fun p => restriction p && !retained p && !(isW p w!"given" && (afterWords [w!"as", w!"given"] after).isSome)) &&
     !(after.any fun p => !cited && isWs p [w!"for", w!"on", w!"where", w!"with", w!"at"] && !retained p) &&
     (groups.filter isDef).all (fun g => g.2.all covered)

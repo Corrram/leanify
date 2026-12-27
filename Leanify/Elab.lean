@@ -734,6 +734,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The definitions of functions whose formula does not say simply for which arguments it is meant (`F(x)=\int_0^xf(t)\,dt` with `f` on a smaller
   set than the line, and no range for `x`). -/
   openDoms : List Nat := []
+  /-- The codomains of the functions that the text defines with a signature, `Define $f\colon A\to B$ by …`, where `B` is less than the whole type: the number of
+  the definition and how many arguments come before the one of the function (an index of a family) (`Doc.definedCodomain`). -/
+  codomains : List (Nat × Nat × Tm) := []
   /-- A noun of sequences was read in the current noun phrase. -/
   pendingSeq : Bool := false
   /-- The objects bound by a noun with a complement (`Let $H$ be a subgroup of $G$`): the
@@ -5287,6 +5290,11 @@ def wholeLineText (words : List Codes) : Codes :=
   w!"`" ++ (words.intersperse [32]).flatten ++
     w!"` is said of a function on the whole line, and this function has a smaller domain: Leanify does not read it on the domain. Bind the function on $\\mathbb{R}$, or state the property on the domain in a formula"
 
+/-- Words about the inverse of a function on the line (`invertible`, `the inverse of $f$`), of a function whose signature has a smaller codomain. -/
+def ontoLineText (words : List Codes) : Codes :=
+  w!"`" ++ (words.intersperse [32]).flatten ++
+    w!"` is said of a function onto $\\mathbb{R}$, and the signature of this function has a smaller codomain: say `bijective`, which is from its domain onto its codomain, or write the values of its inverse function ($f^{-1}(y)$)"
+
 /-- Words with a blank between two of them, and none beside a hyphen. -/
 def joinedWords : List Codes → Codes
   | [] => []
@@ -6091,6 +6099,16 @@ def isOnlyMember (x y : Tm × Ty) : Option Tm :=
     | _ => none
   (one x y).orElse fun _ => one y x
 
+/-- Whether the signature that the text gives the function `f` has a codomain smaller than the line, `f\colon\mathbb{R}\to(0,\infty)`. -/
+def smallerCodomain (sc : Scope) (f : MT) : M Bool := do
+  let st ← get
+  let .id k := f | return false
+  let line (c : MT) : Bool := match c with | .id s => s == w!"\\mathbb{R}" | _ => false
+  if (lookupLocal sc k).isSome then return st.sigDoms.any fun (e, h, _, c) => h == k && (e == st.curEnv || st.curProved == some e) && !line c
+  match ← lookupGlob k with
+  | some (i, _) => return st.codomains.any (·.1 == i)
+  | none => return false
+
 /-- The value that words of the vocabulary give a function that the text defines on a smaller set than the line: the image, the zeros and the fixed
 points of the function are those on its set, and other words are refused (`wholeLineArgs`). And the value of words about vertices in the graph that the text names
 (`ofVertices`). `none`: the function is one on the line. -/
@@ -6110,7 +6128,10 @@ def valueOnDomain (mem : Scope → Tm × Ty → MT → M Tm) (val : MT → M (Tm
   -- (a sum over `ℕ₀` of a function that the text defines there)
   let low (d : Tm) : Tm := match d with | .app (.lam _ .tt b) (.loc 0) => Tm.subst (.loc 0) 0 b | d => d
   let ds := if [w!"distributions", w!"information"].contains n.field then ds.filter fun d => low d != .app (.prim .isNat) (.loc 0) else ds
-  if ds.isEmpty then return none
+  if ds.isEmpty then
+    if n.field == w!"realfunctions" && phraseWords p == [w!"inverse", w!"of"] then
+      if ← args.anyM fun (m, _, _) => smallerCodomain sc m then fail E.stop (ontoLineText (phraseWords p))
+    return none
   let d := conjAll ds
   let words := (phraseWords p).map fun w => w
   let set (b : Tm) : M (Option (Tm × Ty)) := pure (some (.lam .real .tt b, .fn .real .prop))
