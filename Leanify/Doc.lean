@@ -29161,7 +29161,7 @@ def conventionNoun (V : Vocab) (isRead : Bool) (ts : List PTok) : Option (List C
     | _ => said
   if said.isEmpty || said.length > 7 || !(said.all fun (j : Natural.Item) => match j with | .wd _ _ => true | j => j.isIn [[44], [45]]) ||
       said.head?.any (·.isIn [w!"a", w!"an", w!"the", w!"in", w!"of", w!"at", w!"called", w!"said", w!"denoted", w!"equal", w!"given", w!"defined"]) then none
-  let sure : Bool := placed || assumed || taken.isSome
+  let sure : Bool := placed || assumed || taken.isSome || all.head?.any (·.isIn [w!"here"])
   let isNumber : Bool := noun.any Natural.numberNouns.contains
   if isNumber && !sure then none
   -- (`Groups are finite.`; `Throughout, a graph is finite and simple.`)
@@ -29840,9 +29840,9 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   -- (what a sentence that is not read says of its symbols)
   let tells : List Marks.Telling := if read r || !s.toks.any (·.math) then [] else Marks.tellings s.toks
   let r := if tells.isEmpty then r else { r with st := noteUnread s tells r.st }
-  -- (and of its words; a definition that is read says it anew)
+  -- (and of its words, but `Throughout, groups are finite.` does not say what a group is; a definition that is read says it anew)
   let isOfText : Bool := match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false
-  let r := if !read r then { r with ownWords := ownWordsOf c.st s ++ r.ownWords } else if !isOfText then r else
+  let r := if !read r then (if convention.isSome then r else { r with ownWords := ownWordsOf c.st s ++ r.ownWords }) else if !isOfText then r else
     let r := if c.ownWords.isEmpty then r else
       let defined : List (List Codes) := (Marks.wordTellings true s.toks).map fun (t : Marks.WordTelling) => t.name
       { r with ownWords := c.ownWords.filter fun (w : OwnWord) => !defined.any (sameWords w.name) }
@@ -30941,7 +30941,8 @@ def definedTermsIn (V : Vocab) (src : Source) (ss : List Sentence) (d : Doc) : L
         match DefinedTerms.nameWords name with
         | some ws => if hasMeaning V ws then some { words := ws } else none
         | none => none
-      ((Marks.wordTellings inDef s.toks).filter fun t => !t.recalled && hasMeaning V t.name).map (fun t => { words := t.name }) ++ named
+      let isConvention : Bool := s.ctx.kind == .text && (conventionNoun V false s.toks).isSome
+      ((Marks.wordTellings inDef s.toks).filter fun t => !isConvention && !t.recalled && hasMeaning V t.name).map (fun t => { words := t.name }) ++ named
     let known := known ++ words.eraseDups.filter fun dcl => !known.any fun e => dcl.words.isPrefixOf e.words
     (ds, known.filter fun dcl => !ds.any fun e => e.words == dcl.words)
 
