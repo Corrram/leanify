@@ -12906,6 +12906,9 @@ the sentence `For every $x>0$ we have $x^2>0$.` is about every real number `$x>0
 introduction says more than bounds (`Let $x\in A$.`, `Let $n>3$ be an odd integer.`), the words do not
 say whether this still holds, and the sentence is refused: write `For every real number $x>0$ …`. So
 it is with a letter of the running text. Without `every`, `For $x>2$ we have …` adds a condition.
+So does a condition on the letter in a sentence that begins with `every` and another letter: after
+`Let $a>0$.`, the sentence `For all $x>0$ we have $x+a>0$ if $a\ne1$.` is about all numbers `$a>0$`
+with `$a\ne1$`, and so are the sentences with `whenever $a\ne1$` or `for $a\ne1$` at the end.
 
 A bound after `every` is a condition too where another letter of the sentence is described with the
 letter. After `Let $a>0$. Let $b>a$.`, the sentence `For every $a>1$ we have $b>1$.` means `If $a>1$,

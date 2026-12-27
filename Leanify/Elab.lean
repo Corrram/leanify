@@ -868,6 +868,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The ranges that the sentence binds behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`): the letters, the range, and the
   formula. -/
   quantified : List (List Codes × MT × List MTok) := []
+  /-- The letters that stand behind `all`, `every`, `each`, `any` or `no` in the sentence, with a bound, a set, or alone (`for all $n\ge1$`, `every $x\in A$`). -/
+  everyOf : List Codes := []
   /-- The sentence begins with `now` or `next` and a `Let` (`Now let $x<0$.`): another case (`Compile.otherCase`). -/
   another : Bool := false
   /-- The assumptions about letters that a later sentence has introduced anew, each as it has been read, with its letters and their types

@@ -23666,6 +23666,12 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
     | some ⟨_, .real, p⟩ => if (p.map fun p => (Tm.conjuncts (Elab.atLetter p)).any fun t => t == .app (.prim .isInt) (.loc 0) || t == .app (.prim .isNat) (.loc 0)).getD false
         then w!" (If " ++ quoted v ++ w!" is an integer with …)" else w!" (If " ++ quoted v ++ w!" is a real number with …)"
     | _ => []
+  -- (the letters to which a phrase of the sentence gives a range, and those of them behind `every` or with a noun. Not a letter of which the sentence only states a
+  -- condition, or that the bound of another one names: `a` in `For all $x>a$ we have $x>0$ if $a\ne1$.` What an earlier sentence says of it holds)
+  let ofPhrase (every : Bool) : List Codes := singles.flatMap fun x => if x.2 then [] else match x.1 with
+    | .noun np => npOwn np
+    | .every vs _ => if every then vs.filter st.everyOf.contains else vs
+    | _ => []
   let mut out : List (Codes × Bool) := again.map (·, false)
   let mut ended : List Codes := []
   for o in loose do
@@ -23680,17 +23686,18 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
       out := out ++ [(v, false)]
       continue
     if mine.isEmpty then continue
-    let (intro, keeps) := if o.how != .byFor || range then (conds, isKept) else if fixed then ([value], isKept) else ([], true)
+    let (intro, keeps) := if o.how != .byFor || (range && (ofPhrase false).contains v) then (conds, isKept) else if fixed then ([value], isKept) else ([], true)
     let said := (st.said.filter fun s => s.env == st.curEnv && s.sent != c.idx && s.letters.contains v).map fun s => (s.letters, s.sort)
     if intro.isEmpty && said.isEmpty then continue
     if (intro ++ said).all fun old => old == value || old.1.all valued.contains || mine.any (meets old) then
       if intro.isEmpty then ended := ended ++ [v] else out := out ++ [(v, keeps)]
     else fail E.stop (w!"an earlier sentence states a condition on " ++ quoted v ++ w!", and the words do not say whether this one is added to it or takes its place: say again what " ++
       quoted v ++ w!" is" ++ kindOf v ++ w!", or that the condition is added (If, in addition, …)")
-  -- (`Let $x>0$. … For every $x<0$, …`. A letter of the running text comes back with the text: `rangeAnew`)
+  -- (`Let $x>0$. … For every $x<0$, …`. A letter of the running text comes back with the text: `rangeAnew`. A condition is added to what a `Let` says of the
+  -- letter: `Let $a>0$. For all $x>0$ we have $x+a>0$ if $a\ne1$.`)
   if st.lead == .every then
     for o in letters do
-      if o.how == .byLet && o.bare && o.more.isEmpty && own.any (·.1.contains o.name) && !(st.fixedAt c.ctx.sec).any (·.name == o.name) then
+      if o.how == .byLet && o.bare && o.more.isEmpty && (ofPhrase true).contains o.name && own.any (·.1.contains o.name) && !(st.fixedAt c.ctx.sec).any (·.name == o.name) then
         -- (not where another letter of the sentence is described with it, `Let $b>a$.`, `Suppose that $b>a$.`)
         if !named.any (isDescribedBy st o.name) then out := out ++ [(o.name, false)]
   -- (`Let $x$ be a real number. If $x>0$ and $y>0$, …. If $x<0$, then $xy<0$.`: the letters in force on which this sentence has a condition)
@@ -23729,22 +23736,29 @@ def twiceText (v : Codes) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
   w!"two parts of this sentence introduce " ++ q ++ w!", and the second would drop what the first says of it: introduce it once, with everything that is assumed (Let $x\\in(0,1)$ be an irrational number.)"
 
-/-- The ranges that a sentence binds behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`, `for every $x>0$ and $y>0$`): the
-letters, the range, and the formula. -/
-def quantifiedBounds (toks : List PTok) : List (List Codes × MT × List MTok) := match Grammar.chunks (toks.length + 1) toks [] with
+/-- The ranges that a sentence binds behind one of the words `ws` (`for all $n\ge1$`, `for every $x>0$ and $y\in A$`): the letters, the range, and the formula. -/
+def quantifiedRanges (ws : List Codes) (toks : List PTok) : List (List Codes × MT × List MTok) := match Grammar.chunks (toks.length + 1) toks [] with
   | some cs =>
     -- (the place: `1` behind the quantifier, `2` behind a formula of it, `3` behind the comma or the `and` after that)
     (cs.foldl (fun (acc : Nat × List (List Codes × MT × List MTok)) (k : Chunk) => match k with
       | .w q =>
         let q := Grammar.lower q
-        (if [w!"all", w!"every", w!"each", w!"any"].contains q then 1 else if q == w!"and" && 2 ≤ acc.1 then 3 else 0, acc.2)
+        (if ws.contains q then 1 else if q == w!"and" && 2 ≤ acc.1 then 3 else 0, acc.2)
       | .p 44 => (if acc.1 == 2 then 3 else 0, acc.2)
       | .m ts =>
         if acc.1 != 1 && acc.1 != 3 then (0, acc.2) else match Grammar.binderMath ts with
-        | some (vs, d) => (2, if Math.boundAlone d then acc.2 ++ [(vs, d, ts)] else acc.2)
+        | some (vs, d) => (2, acc.2 ++ [(vs, d, ts)])
         | none => (if acc.1 == 1 then 2 else 0, acc.2)
       | _ => (0, acc.2)) (0, [])).2
   | none => []
+
+/-- The ranges behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`). -/
+def quantifiedBounds (toks : List PTok) : List (List Codes × MT × List MTok) :=
+  (quantifiedRanges [w!"all", w!"every", w!"each", w!"any"] toks).filter fun (_, d, _) => Math.boundAlone d
+
+/-- The letters that stand behind `all`, `every`, `each`, `any` or `no` (`St.everyOf`). -/
+def lettersOfEvery (toks : List PTok) : List Codes :=
+  (quantifiedRanges [w!"all", w!"every", w!"each", w!"any", w!"no"] toks).flatMap fun (x : List Codes × MT × List MTok) => x.1
 
 /-- Record how the binders `binds` of a sentence introduce the letters `bs` (called before these are bound). -/
 def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) : M Unit := do
@@ -30445,6 +30459,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     before.length < pieces.length && before.length < 4 &&
       (before.any (·.isIn [w!"now", w!"next"]) || ((pieces.drop (before.length + 1)).head?).any (·.isIn [w!"now", w!"next"]))
   let st0 := { st0 with additive := added.isSome, lead := Natural.sentenceLead pieces, loose := loose, quantified := quantifiedBounds s.toks, another := another,
+                        everyOf := lettersOfEvery s.toks,
                         turn := Natural.turnOf pieces, addsNotion := !ofProof && (Natural.adding pieces).isSome }
   -- the letters that the running text has bound and that hold here (`Let $G$ be a group.`
   -- before the result, in its section; `Throughout, $K$ denotes a field.`), where the

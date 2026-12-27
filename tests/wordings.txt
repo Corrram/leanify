@@ -5307,6 +5307,52 @@ Let $n\ge5$ be an integer. Let $(a_n)$ be a sequence of real numbers. Suppose th
 Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x+1)=f(x)$ for $x\ge5$. Then $f(8)=f(7)$.
 ! is one number here
 
+# A condition on a letter in force in a sentence with `for all`: what a `Let`, a `Suppose` or an earlier range says of the letter holds
+
+Let $a>0$. For all $x>0$ we have $x+a>0$ if $a\ne1$.
+= Let $a>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Let $a>0$. For every $x>0$ we have $x+a>0$ whenever $a\ne1$.
+= Let $a>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Suppose that $a>0$. For all $x>0$ we have $x+a>0$ provided that $a\ne1$.
+= Let $a>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Let $a>0$. For all $x>0$, if $a\ne1$, then $x+a>0$.
+= Let $a>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Let $a>0$. Every $x>0$ satisfies $x+a>0$ if $a\ne1$.
+= Let $a>0$. If $a\ne1$, then $x+a>0$ for all $x>0$.
+
+Let $a>0$. For all $x>0$ with $a\ne1$ we have $x+a>0$.
+= Let $a>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Let $a>0$. For all $x>0$ we have $x+a>0$ for $a\le1$.
+= Let $a>0$. Let $x>0$. If $a\le1$, then $x+a>0$.
+
+Let $n\ge2$. For all $x>0$ we have $x+n>0$ if $n$ is even.
+= Let $n\ge2$. Let $x>0$. If $n$ is even, then $x+n>0$.
+
+Let $a>0$. For all $x>a$ we have $x>0$, with $a^2\ne1$ if $a\ne1$.
+= Let $a>0$. For $x>a$ we have $x>0$. For $x>a$, if $a\ne1$, then $a^2\ne1$.
+
+Let $x$ be a real number. Let $a>0$. For all $x>a$ we have $x>0$.
+= Let $x$ be a real number. Let $a>0$. If $x>a$, then $x>0$.
+
+For every $a>0$ we have $a+1>0$. For all $x>0$ we have $x+a>0$ if $a\le1$.
+= Let $a>0$. Then $a+1>0$. Let $x>0$. If $a\le1$, then $x+a>0$.
+
+For every $a>0$ we have $a+1>0$. For all $x>0$, if $a\ne1$, then $x+a>0$.
+= Let $a>0$. Then $a+1>0$. Let $x>0$. If $a\ne1$, then $x+a>0$.
+
+Let $a>0$. For all $x>0$ we have $x+a>0$ for all $a\ge1$.
+= Let $x>0$. For every real number $a\ge1$ we have $x+a>0$.
+
+Let $x>0$. Then $x^3>0$. For all $x<0$, if $x\ne-1$, then $x^3<0$.
+= Let $x>0$. Then $x^3>0$. Let $y<0$. If $y\ne-1$, then $y^3<0$.
+
+Let $x>0$. Then $x^3>0$. Every $x\in[-2,-1]$ satisfies $x^3<0$.
+= Let $x>0$. Then $x^3>0$. Let $y\in[-2,-1]$. Then $y^3<0$.
 
 # `is less than $b$ or $c$` in a condition: `less than` is said of both numbers
 
