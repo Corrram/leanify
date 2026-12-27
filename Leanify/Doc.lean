@@ -10389,10 +10389,55 @@ def dimensionsIn : Nat → MT → List Codes
 def scalarsText (v kind : Codes) : Codes :=
   w!"$" ++ v ++ w!"$ is not introduced: say what it is before (Let $" ++ v ++ w!"$ be a " ++ kind ++ w!".)"
 
+/-- The formula in front of the ending of the ordinal in a described value `the $n$-th … number`, `the $(n+1)$-st prime` (the noun phrase
+`@the $n$-th prime number $p$`): these words count from one. -/
+def ordinalNumber (np : List Chunk) : Option MT :=
+  let counts (t e : Codes) (r : List Chunk) : Bool := t == w!"@the" && Notation.ordinalSuffix e && r.dropLast.getLast?.any fun c => match c with
+    | .w w => w == w!"number" || w == w!"prime"
+    | _ => false
+  match np with
+  | .w t :: .m ts :: .p 45 :: .w e :: r => if counts t e r then Math.parseFormula ts else none
+  | .w t :: .m ts :: .w e :: r => if counts t e r then Math.parseFormula ts else none
+  | _ => none
+
+/-- What the vocabulary says of the letter `v` in the words of a described value, conditions on `loc 0`: the positive integers for `the $n$-th prime number`. The
+letter alone is an argument of the words, and all readings of the words agree. -/
+def placeInWords (V : Vocab) (np : List Chunk) (v : Codes) : List Tm := match np with
+  | .w t :: rest => if t != w!"@the" then [] else
+    let doms : List (Option Tm) := V.notions.flatMap fun (n : Notion) => match Notation.matchSlots n.name rest.dropLast [] with
+      | some args => ((args.zip (n.doms ++ List.replicate args.length none)).filter fun (x : List MTok × Option Tm) => x.1 == [MTok.id v]).map (·.2)
+      | none => []
+    match doms.eraseDups with
+    | [some d] => Elab.conjunctsOf 64 (betaDeep 64 (.app d (.loc 0)))
+    | _ => []
+  | _ => []
+
+/-- The conditions on a letter `v` that nothing introduces and that the words `np` of a described value name; `conds` are those that the words state. An index letter
+is an integer (`Let $d$ be the square root of $n$.`), one for which the vocabulary knows the value (`placeInWords`), and `the $n$-th … number` counts from one. -/
+def indexInWords (np : List Chunk) (outer : Scope) (v : Codes) (conds : List Tm) : M (List Tm) := do
+  let isValue : Bool := match np with | .w w :: _ => w == w!"@the" | _ => false
+  if !isValue || !conds.isEmpty || !Math.isIndexLetter v then return conds
+  let st ← get
+  let int : Tm := .app (.prim .isInt) (.loc 0)
+  let one : Tm := Tm.le (.num 1) (.loc 0)
+  let own := (placeInWords st.vocab np v).filter (· != int)
+  let kind : List Tm := if st.letters.contains v then [] else [int]
+  match ordinalNumber np with
+  | some (.id w) => return kind ++ (if w == v then one :: own.filter (fun t => ![one, Tm.le (.num 0) (.loc 0), Tm.lt (.num 0) (.loc 0)].contains t) else own)
+  | some e =>
+    if !(freeIds 64 [] e).contains v then return kind ++ own
+    let more ← tryCatch (do
+      let (p, _) ← Elab.term 100000 ((v, .real) :: outer) none (.chain (.num 1) [(.le, e)])
+      pure [shift 1 0 p]) fun _ => pure []
+    set st
+    return kind ++ own ++ more
+  | none => return kind ++ own
+
 /-- `nounBinders`; and where a letter that nothing defines stands in a formula of the noun
 phrase (`Let $G$ be a graph with $n$ vertices`, `an $n\times n$ matrix`), the letter is a
 number bound with it, before it. An end of an interval of the phrase (`a continuous function on
-$[a,b]$`, `$f\colon(a,b)\to\mathbb{R}$`) is below the other end, as the notation presupposes. -/
+$[a,b]$`, `$f\colon(a,b)\to\mathbb{R}$`) is below the other end, as the notation presupposes. In a described value, an index letter is an integer
+(`indexInWords`). -/
 def nounBindersImplicitN (np : List Chunk) : Nat → Scope → M (List BindInfo)
   | 0, outer => nounBinders np outer
   | f + 1, outer => do
@@ -10465,6 +10510,7 @@ def nounBindersImplicitN (np : List Chunk) : Nat → Scope → M (List BindInfo)
       let conds := if isSet && np.any (fun c => match c with | .m ts => (npFormula ts).any fun m => (dimensionsIn 32 m).contains v | _ => false) then
           (match lengthPred (some (.num 0)) with | .lam _ _ p => p :: conds | _ => conds)
         else conds
+      let conds ← indexInWords np outer v conds
       pure ((⟨v, .real, if conds.isEmpty then none else some (.lam .real .tt (Elab.conjAll conds))⟩ : BindInfo) :: bs)
 
 /-- The parts of an object that is named with them (`Let $G=(V,E)$ be a graph`, the noun
@@ -13076,6 +13122,8 @@ structure SentCtx where
   idx : Nat
   /-- Whether the clause is the condition of a definition. -/
   defining : Bool := false
+  /-- The letters that stand behind `for` in the sentence (`For $x<0$ we have …`, `… for $n=1$`). -/
+  forOf : List Codes := []
 
 def claimRole (c : SentCtx) : Role :=
   match c.ctx.kind with
@@ -17868,8 +17916,18 @@ def numberInfo (v : Codes) : M (List BindInfo) := do
   let int : Option Tm := if Math.isIndexLetter v && !st.letters.contains v then some (.lam .real .tt (.app (.prim .isInt) (.loc 0))) else none
   declaredInts [⟨v, .real, int⟩]
 
+/-- Whether a hypothesis says that a number is `the $v$-th … number`, which counts from one (`ordinalNumber`). -/
+def countsWith (v : Codes) : Nat → Clause → Bool
+  | 0, _ => false
+  | f + 1, c => match c with
+    | .isA _ (.w t :: np) _ => t == w!"the" && match ordinalNumber (.w w!"@the" :: (np ++ [.p 46])) with | some (.id w) => w == v | _ => false
+    | .both cs => cs.any (countsWith v f)
+    | .orC p q | .xorC p q | .firstOf p q => countsWith v f p || countsWith v f q
+    | .aliased _ c => countsWith v f c
+    | _ => false
+
 /-- The number that the hypotheses `hs` of a sentence use and nothing introduces: a real number where they put it in a set of real numbers
-(`$m>1$ and $m\in A$`), and what its letter says otherwise. -/
+(`$m>1$ and $m\in A$`), and what its letter says otherwise. The letter of `the $n$-th … number` is an integer from one on. -/
 def numberIn (sc : Scope) (hs : List Clause) (v : Codes) : M (List BindInfo) := do
   let st ← get
   if ← realByPlace sc (st.envBinders ++ st.fixed.map (·.2)) hs v then do
@@ -17877,7 +17935,13 @@ def numberIn (sc : Scope) (hs : List Clause) (v : Codes) : M (List BindInfo) := 
     pure [⟨v, .real, none⟩]
   else
     if Math.isIndexLetter v && !st.letters.contains v then betweenIntegers hs v
-    numberInfo v
+    let bs ← numberInfo v
+    if !(Math.isIndexLetter v && hs.any (countsWith v 8)) then return bs
+    let one : Tm := Tm.le (.num 1) (.loc 0)
+    return bs.map fun b => if b.ty != .real then b else { b with pred := match b.pred with
+      | some (.lam a g p) => some (.lam a g (.and p one))
+      | none => some (.lam .real .tt one)
+      | q => q }
 
 /-- The condition of a definition: the text has to introduce each number of it. -/
 def definedLetters (sc : Scope) (cl : Clause) : M Clause := do
@@ -23949,6 +24013,21 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
   let loose := letters.filter (·.how != .byLet)
   let known := st.envBinders.map (·.name) ++ (st.fixedAt c.ctx.sec).map (·.name)
   let singles := binds.flatMap (singleBinds st 6 false)
+  -- (`Let $F_n$ be the $n$-th Fibonacci number. Then $F_n\ge0$ for all $n\ge0$.`: the words count from one, and the case `$n=0$` would be lost, `indexInWords`)
+  for o in letters do
+    if let .noun np := o.bind then
+      if let some (.id w) := ordinalNumber np then
+        if w == o.name && Math.isIndexLetter w && !(npNew np).contains w then
+          let says : List MT := (singles.flatMap fun (x : Bind × Bool) => match x.1 with
+            | .every vs d => if vs.contains w then [condOfDomain w d] else []
+            | .ifCond φ => [φ]
+            | _ => []) ++ (front.flatMap (conditionsOf st 8)).flatMap fun (x : List Codes × Nat × Clause) => match x.2.2 with | .fact m => [m] | _ => []
+          let wider (x : Bool × Bool × MT) : Bool := x.1 && match Math.numeralOf x.2.2 with
+            | some (a, _) => a < 0 || (a == 0 && !x.2.1)
+            | none => false
+          if (says.flatMap (numeralBounds w 16)).any wider then
+            fail E.stop (w!"an earlier sentence introduces $" ++ w ++ w!"$ with an ordinal (`the $" ++ w ++ w!"$-th … number`), which counts from one, and here it has other values too: say before it what $" ++
+              w ++ w!"$ is (Let $" ++ w ++ w!"\\ge0$ be an integer.)")
   -- what the sentence says that a letter is: in a range, and after `if`
   let kinds (hyp : Bool) : List Codes := singles.flatMap fun x => if x.2 != hyp then [] else match x.1 with
     | .noun np => npOwn np
@@ -24020,6 +24099,13 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
     | some ⟨_, .real, p⟩ => if (p.map fun p => (Tm.conjuncts (Elab.atLetter p)).any fun t => t == .app (.prim .isInt) (.loc 0) || t == .app (.prim .isNat) (.loc 0)).getD false
         then w!" (If " ++ quoted v ++ w!" is an integer with …)" else w!" (If " ++ quoted v ++ w!" is a real number with …)"
     | _ => []
+  -- (the letters to which a phrase of the sentence gives a range: behind `every`, with a noun, or behind `for`. Not a letter of which the sentence only states a
+  -- condition, or that the bound of another one names: `a` in `For all $x>a$ we have $x>0$ if $a\ne1$.` What an earlier sentence says of it holds)
+  let ofEvery : List Codes := singles.flatMap fun x => if x.2 then [] else match x.1 with
+    | .noun np => npOwn np
+    | .every vs _ => vs.filter st.everyOf.contains
+    | _ => []
+  let ofRange : List Codes := ofEvery ++ st.everyOf ++ c.forOf
   let mut out : List (Codes × Bool) := again.map (·, false)
   let mut ended : List Codes := []
   for o in loose do
@@ -24034,17 +24120,18 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
       out := out ++ [(v, false)]
       continue
     if mine.isEmpty then continue
-    let (intro, keeps) := if o.how != .byFor || range then (conds, isKept) else if fixed then ([value], isKept) else ([], true)
+    let (intro, keeps) := if o.how != .byFor || (range && ofRange.contains v) then (conds, isKept) else if fixed then ([value], isKept) else ([], true)
     let said := (st.said.filter fun s => s.env == st.curEnv && s.sent != c.idx && s.letters.contains v).map fun s => (s.letters, s.sort)
     if intro.isEmpty && said.isEmpty then continue
     if (intro ++ said).all fun old => old == value || old.1.all valued.contains || mine.any (meets old) then
       if intro.isEmpty then ended := ended ++ [v] else out := out ++ [(v, keeps)]
     else fail E.stop (w!"an earlier sentence states a condition on " ++ quoted v ++ w!", and the words do not say whether this one is added to it or takes its place: say again what " ++
       quoted v ++ w!" is" ++ kindOf v ++ w!", or that the condition is added (If, in addition, …)")
-  -- (`Let $x>0$. … For every $x<0$, …`. A letter of the running text comes back with the text: `rangeAnew`)
+  -- (`Let $x>0$. … For every $x<0$, …`. A letter of the running text comes back with the text: `rangeAnew`. A condition is added to what a `Let` says of the
+  -- letter: `Let $a>0$. For all $x>0$ we have $x+a>0$ if $a\ne1$.`)
   if st.lead == .every then
     for o in letters do
-      if o.how == .byLet && o.bare && o.more.isEmpty && own.any (·.1.contains o.name) && !(st.fixedAt c.ctx.sec).any (·.name == o.name) then
+      if o.how == .byLet && o.bare && o.more.isEmpty && ofEvery.contains o.name && own.any (·.1.contains o.name) && !(st.fixedAt c.ctx.sec).any (·.name == o.name) then
         -- (not where another letter of the sentence is described with it, `Let $b>a$.`, `Suppose that $b>a$.`)
         if !named.any (isDescribedBy st o.name) then out := out ++ [(o.name, false)]
   -- (`Let $x$ be a real number. If $x>0$ and $y>0$, …. If $x<0$, then $xy<0$.`: the letters in force on which this sentence has a condition)
@@ -24083,22 +24170,42 @@ def twiceText (v : Codes) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
   w!"two parts of this sentence introduce " ++ q ++ w!", and the second would drop what the first says of it: introduce it once, with everything that is assumed (Let $x\\in(0,1)$ be an irrational number.)"
 
-/-- The ranges that a sentence binds behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`, `for every $x>0$ and $y>0$`): the
-letters, the range, and the formula. -/
-def quantifiedBounds (toks : List PTok) : List (List Codes × MT × List MTok) := match Grammar.chunks (toks.length + 1) toks [] with
+/-- The letters of a range and their domain, also of one with a single value, `$n=2$`. -/
+def rangeOfFormula (ts : List MTok) : Option (List Codes × MT) := (Grammar.binderMath ts).orElse fun _ => match Math.parseFormula ts with
+  | some (.chain x [(.eq, e)]) => (Elab.symKey x).map fun v => ([v], .finset [e])
+  | _ => none
+
+/-- The ranges that a sentence binds behind one of the words `ws` (`for all $n\ge1$`, `for every $x>0$ and $y\in A$`): the letters, the range, and the formula.
+`between`: words that may stand behind the quantifier (`for any given $x<0$`). -/
+def quantifiedRanges (ws : List Codes) (toks : List PTok) (between : List Codes := []) : List (List Codes × MT × List MTok) := match Grammar.chunks (toks.length + 1) toks [] with
   | some cs =>
     -- (the place: `1` behind the quantifier, `2` behind a formula of it, `3` behind the comma or the `and` after that)
     (cs.foldl (fun (acc : Nat × List (List Codes × MT × List MTok)) (k : Chunk) => match k with
       | .w q =>
         let q := Grammar.lower q
-        (if [w!"all", w!"every", w!"each", w!"any"].contains q then 1 else if q == w!"and" && 2 ≤ acc.1 then 3 else 0, acc.2)
+        (if ws.contains q || (acc.1 == 1 && between.contains q) then 1 else if q == w!"and" && 2 ≤ acc.1 then 3 else 0, acc.2)
       | .p 44 => (if acc.1 == 2 then 3 else 0, acc.2)
       | .m ts =>
-        if acc.1 != 1 && acc.1 != 3 then (0, acc.2) else match Grammar.binderMath ts with
-        | some (vs, d) => (2, if Math.boundAlone d then acc.2 ++ [(vs, d, ts)] else acc.2)
+        if acc.1 != 1 && acc.1 != 3 then (0, acc.2) else match rangeOfFormula ts with
+        | some (vs, d) => (2, acc.2 ++ [(vs, d, ts)])
         | none => (if acc.1 == 1 then 2 else 0, acc.2)
       | _ => (0, acc.2)) (0, [])).2
   | none => []
+
+/-- The ranges behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`). -/
+def quantifiedBounds (toks : List PTok) : List (List Codes × MT × List MTok) :=
+  (quantifiedRanges [w!"all", w!"every", w!"each", w!"any"] toks).filter fun (_, d, _) => Math.boundAlone d
+
+/-- The letters of the ranges behind the words `ws`, also `for any given $x<0$`, `for every choice of $x<0$`. -/
+def lettersBehind (ws : List Codes) (toks : List PTok) : List Codes :=
+  (quantifiedRanges ws toks (between := [w!"given", w!"fixed", w!"arbitrary", w!"possible", w!"choice", w!"choices", w!"value", w!"values", w!"of"])).flatMap
+    fun (x : List Codes × MT × List MTok) => x.1
+
+/-- The letters that stand behind `all`, `every`, `each`, `any` or `no` (`St.everyOf`). -/
+def lettersOfEvery (toks : List PTok) : List Codes := lettersBehind [w!"all", w!"every", w!"each", w!"any", w!"no"] toks
+
+/-- The letters that stand behind `for` alone (`SentCtx.forOf`). -/
+def lettersOfFor (toks : List PTok) : List Codes := lettersBehind [w!"for"] toks
 
 /-- Record how the binders `binds` of a sentence introduce the letters `bs` (called before these are bound). -/
 def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) : M Unit := do
@@ -30946,7 +31053,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
                  ofText := [],
                  envHyps := hyps, openBinders := loose, frames := [], ended := [] }
     else st0
-  let here : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx }
+  let here : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks) }
   let st0 := if s.ctx.kind == .text then st0 else
     (s.ctx.items.reverse.filter fun i => !st0.itemStates.any fun (x : ItemState) => x.item == i).foldl (fun (st : St) i => st.beginItem s.ctx.env c.idx i) st0
   -- (a sentence of the running text that introduces letters anew after a result, `Standing.expand`: in this result they are its letters from the beginning)
@@ -31041,6 +31148,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     before.length < pieces.length && before.length < 4 &&
       (before.any (·.isIn [w!"now", w!"next"]) || ((pieces.drop (before.length + 1)).head?).any (·.isIn [w!"now", w!"next"]))
   let st0 := { st0 with additive := added.isSome, lead := Natural.sentenceLead pieces, loose := loose, quantified := quantifiedBounds (Flex.displaysInLine s.toks), another := another,
+                        everyOf := lettersOfEvery (Flex.displaysInLine s.toks),
                         turn := Natural.turnOf pieces, addsNotion := !ofProof && (Natural.adding pieces).isSome }
   -- the letters that the running text has bound and that hold here (`Let $G$ be a group.`
   -- before the result, in its section; `Throughout, $K$ denotes a field.`), where the
@@ -31844,7 +31952,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let sent : Grammar.Sent := match parts with
       | [(_, sn)] => sn
       | _ => .constDefs none [] []
-    let sc : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx }
+    let sc : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks) }
     -- (`Let $f$ be a continuous function on $[a,b]$ and let $a<b$.`: a condition on the `a` and the `b` before it)
     let phrased : List Codes := if made then [] else
       Natural.phraseLetters ((Natural.items (Flex.sentenceBody asWritten)).filter (!·.isIn [w!"let", w!"fix"]))
