@@ -608,6 +608,8 @@ def manyPhrase (e : Env) (q : Items) : Option Scope := do
 force, `for $x\ne0$`, is one of the statement; `for all $x\ne0$` would bind the letter again, and is left to the forms of the grammar. -/
 def phraseAlone (e : Env) (q : Items) : Option Scope :=
   if starts ph!"for infinitely many" q then manyPhrase e q else
+  -- (`for some $n<m$`: both letters)
+  let q := if starts ph!"for some" q then (allNamed e.known [] q).getD q else q
   let pos := posOf q
   -- (`for $ab>0$`, `for $\lvert c\rvert<1$`: no phrase of the grammar, and a condition as `for $c>0$` is, where all its letters are in force)
   let given : Option Scope := match q with
@@ -744,6 +746,8 @@ def Env.older (e : Env) (is : Items) : List Codes :=
 /-- `there is NP such that …`: the words up to the condition, and the condition. -/
 def existFront (e : Env) (is : Items) : Option (Scope × Items) := do
   if !(starts ph!"there is" is || starts ph!"there are" is || starts ph!"there exists" is || starts ph!"there exist" is) then none
+  -- (`there are $x<y$ with …`: both letters)
+  let is := (allNamed e.known [] is).getD is
   let here := is.takeWhile fun i => i.key != [44]
   let links : List (List Codes) := [ph!"with", ph!"satisfying", ph!"for which"]
   let (a, w, r) ← (cut [ph!"such that"] here).orElse fun _ =>

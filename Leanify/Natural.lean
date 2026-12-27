@@ -8407,6 +8407,43 @@ def pairFormula (bound : List Codes) (ts : List PTok) : Option (PTok × PTok × 
     some (a, b, ends)
   | _ => none
 
+/-- The letters of `$x<y$`, `$0<x<y$`, `$x_1\ne x_2$` and `$x<y<z$`, where nothing else binds them, and whether the formula gives their first and last value.
+`plural`: also those of `$x>y$` and `$0<x<y$`. Not those of `$1\le i\le n$` and `$1\le i<j\le n$` where nothing says what `n` is: this `n` is meant as a known number. -/
+def chainLetters (bound : List Codes) (plural : Bool) (ts : List PTok) : Option (List (List PTok) × Bool) := do
+  let rs := relsOf ts
+  let ne := match rs with | [r] => [Tok.cmd w!"ne", .cmd w!"neq"].contains r | _ => false
+  if rs.isEmpty || !(ne || rs.all (fun r => isLe r || r == .msym 60) || (plural && rs.all fun r => isGe r || r == .msym 62)) then none
+  let terms := chainTerms (rs.length + 1) (bodyOf ts)
+  let named (x : List PTok) : Option Codes := match single (formulaOf 0 x), x with
+    | some v, _ => some v
+    | none, [_, u, n] => if u.tok == .msym 95 && (match n.tok with | .mnum _ => true | _ => false) then (letters (formulaOf 0 x)).head? else none
+    | _, _ => none
+  let news := terms.filter fun x => (named x).any (!bound.contains ·)
+  let keys := news.filterMap named
+  if news.length < 2 || news.length > 4 || (news.map fun x => x.map (·.tok)).eraseDups.length != news.length || (letters ts).any (fun l => !bound.contains l && !keys.contains l) then none
+  let isNew (x : List PTok) : Bool := (named x).any (!bound.contains ·)
+  let first := terms.head?.any isNew
+  let last := terms.getLast?.any isNew
+  if !first && last && !(plural && news.length == 2 && rs.getLast? == some (.msym 60)) then none
+  some (news, !first && !last)
+
+/-- `there are $x<y$ with $φ$`, `for some $x<y<z$`: `there are $x$ and $y$ with $x<y$ such that $φ$`, `for some $x,y,z$ with $x<y<z$`. The words introduce all letters of the
+formula that nothing else binds. Not `for some $y>x$`, `there is $x<y$`: there `y` or `x` is a number from before. `unread`: letters of sentences that are not read. -/
+def allNamed (bound unread : List Codes) (is : Items) : Option Items := do
+  let p := posOf is
+  let there := starts ph!"there" is
+  let q ← [ph!"there are some", ph!"there exist some", ph!"there are", ph!"there exist", ph!"for some"].find? (starts · is)
+  let .mt ts :: more := is.drop q.length | none
+  let (news, ends) ← chainLetters bound there ts
+  if !ends && news.any (fun x => (letters (formulaOf p x)).any unread.contains) then none
+  let ints := ends && news.all fun x => (letters (formulaOf p x)).all Math.isIndexLetter
+  let more ← if there then (after [ph!"such that", ph!"with", ph!"satisfying", ph!"for which"] more).map (say p ph!"such that" ++ ·) else some more
+  let names : Items := match news with
+    | [a, b] => [fm p a] ++ say p ph!"and" ++ [fm p b]
+    | xs => if there then xs.dropLast.flatMap (fun x => fm p x :: say p [[44]]) ++ say p ph!"and" ++ (xs.getLast?.toList.map (fm p ·))
+      else [fm p ((xs.intersperse [⟨.msym 44, p, true⟩]).flatten)]
+  some (say p (if there then ph!"there are" else ph!"for some") ++ (if ints then say p ph!"integers" else []) ++ names ++ say p ph!"with" ++ [.mt ts] ++ more)
+
 /-- `for $i=1,\dots,n$`, `for every $i=1,\dots,n$`: `for all $i\in\{1,\dots,n\}$`. `$x_i\neq x_j$ for all $i\neq j$`: `for all $i$ and $j$ with
 $i\neq j$`, where the words introduce both letters. `for at least one $i$`: `for some $i$`. -/
 def indexStep (c : Ctx) (is : Items) : Step :=
@@ -8433,7 +8470,10 @@ def indexStep (c : Ctx) (is : Items) : Step :=
                 say p ph!"with" ++ [.mt ts] ++ more)
             | none => if q == ph!"for at least one" then some (acc.reverse ++ say p out ++ r) else none
         | _ => if q == ph!"for at least one" then some (acc.reverse ++ say p out ++ r) else none
-      match here with
+      -- (`there are $i<j$ with $x_i\ge x_j$`, `… for some $x_1<x_2$`)
+      let named (_ : Unit) : Option Items := if !i.isIn [w!"there", w!"for"] then none else
+        (allNamed (c.avoid ++ lettersIn (clausesOf acc.reverse).dropLast.flatten) c.unread (i :: rest)).map (acc.reverse ++ ·)
+      match here.orElse named with
       | some r => some r
       | none => go (i :: acc) rest
   -- (`$x_i\ge0$ whenever $i<j$`: the condition introduces both letters)
