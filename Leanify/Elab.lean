@@ -909,6 +909,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The letters that ended with another one, with which they were described, and which a later sentence introduces anew: the environment, the letter and the
   other one. -/
   dropped : List (Nat × Codes × Codes) := []
+  /-- The letters that one phrase has introduced together, with a condition on both that is written with the second one: `a` and `b` of `Let $a$ and $b$ be real numbers with $a<b$.`, each pair with its
+  environment (that of all sections for the running text). A `Let` that introduces `b` anew leaves nothing of this condition to the `a`: they end together. -/
+  tied : List (Nat × Codes × Codes) := []
   /-- The letters of which the running text assumes something in a sentence that is not read, with the environment of the text. -/
   assumedOf : List (Nat × Codes) := []
   /-- The items of lists that the current sentence is in, the innermost first, each with what held in front of it. -/

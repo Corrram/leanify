@@ -12084,8 +12084,9 @@ Openings of sentences, reasons and consequences:
 
 `In both cases, $A$.` (`in either case`, `in each case`, `in all cases`) is claimed for the cases that the
 result has just named: after `If $x>0$, then …. If $x<0$, then ….`, or after `Suppose first that $x>0$. … Suppose now
-that $x<0$. …`, it is `If $x>0$ or $x<0$, then $A$.` Where the cases are not certain (none is named, or a number in
-the words is not theirs, `in all three cases`), the sentence gets a finding that asks for the condition.
+that $x<0$. …`, it is `If $x>0$ or $x<0$, then $A$.` Where the cases are not certain (none is named, a number in
+the words is not theirs, `in all three cases`, or a condition is added to the one before it, `If moreover $x<1$, then
+…`), the sentence gets a finding that asks for the condition.
 
 `In general,`, `Otherwise,`, `Instead,` and, except after an equivalence, `In this case,` say under
 which conditions a sentence holds. Leanify does not guess them: write the condition (`If $x>0$, then
@@ -12908,7 +12909,11 @@ has described with the earlier letter ends with it. After `Let $a$ be a positive
 $b$ be a real number with $b>a$.`, the sentence `Now let $a$ be a negative real number.` introduces a
 new `a`, and a later result that uses `b` is refused, because `b` was described with the earlier `a`.
 The same holds in a result that introduces the `a` of the text again: say there what `b` is, or use
-another letter. So `For every $a>1$ we have $b>1$.` is refused after the first two sentences: the
+another letter. It holds also where an assumption of the text describes the later letter (`Let $b$ be a
+real number. Suppose that $b>a$.`). Two letters that one phrase introduces with a condition on both
+(`Let $a$ and $b$ be real numbers with $a<b$.`) end together, whichever of them is introduced again.
+After `There is a real number $a$ with $a<0$.` in a result, `Moreover, $ab>0$.` is refused, because this
+`a` may be the one of the text. So `For every $a>1$ we have $b>1$.` is refused after the first two sentences: the
 words do not say which `a` is meant. For a condition on the `a` of the text, write `If $a>1$, then
 $b>1$.` A `Let` that introduces `a` anew and names `b` itself (`Let $a$ be a real number with
 $a>b$.`) speaks of the `b` from before, which stays described with the earlier `a`. Bounds alone (`Let

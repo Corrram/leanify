@@ -50,7 +50,7 @@ tests/NaturalContext/article.tex:147:87: info: claim 39: \forall x\in \mathbb{R}
 tests/NaturalContext/article.tex:151:54: info: claim 40: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y\land x<y,\ 0<y
 tests/NaturalContext/article.tex:151:103: info: claim 41: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y\land x<y,\ \forall z\in \mathbb{R}\text{ with }y<z,\ 0<z
 tests/NaturalContext/article.tex:155:73: info: claim 42: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }x<y,\ 0<y
-tests/NaturalContext/article.tex:155:96: warning: this statement repeats a condition that still holds here, so that it says nothing: for the converse of the statements before it, write `Conversely, suppose that …. Then …`, which ends the assumption before it: sentence not checked
+tests/NaturalContext/article.tex:155:96: warning: this statement repeats a condition that still holds here, so that it says nothing: for the converse of the statements before it, write what its letters are, without this condition (Conversely, let $x$ be a … with …. Then …): sentence not checked
 tests/NaturalContext/article.tex:159:70: info: claim 43: \forall x\in \mathbb{Z},\ 1<x\Rightarrow 2\le x
 tests/NaturalContext/article.tex:163:73: info: claim 44: \forall x\in \mathbb{R}\text{ with }0<x,\ x<5\Rightarrow x<6
 tests/NaturalContext/article.tex:167:125: info: claim 45: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall z\in \mathbb{R}\text{ with }x(z),\ y(z)),\ (\forall z\in \mathbb{R}\text{ with }y(z),\ x(z))\Rightarrow \forall z\in \mathbb{R},\ x(z)\Leftrightarrow y(z)
@@ -207,14 +207,26 @@ tests/NaturalContext/article.tex:686:1: info: claim 162: \forall x\in \mathbb{R}
 tests/NaturalContext/article.tex:695:1: info: claim 163: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }\neg (y\in \mathbb{Z}\land 0\le y),\ x(y)=0),\ (\forall y\in \mathbb{N},\ 0<x(y))\Rightarrow 0<x(0)
 tests/NaturalContext/article.tex:699:69: info: claim 164: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{R}\text{ with }\neg (z\in \mathbb{Z}\land 0\le z),\ x(z)=0)\land (\forall z\in \mathbb{N},\ x(z)<1),\ x(0)<1
 tests/NaturalContext/article.tex:703:1: info: claim 165: \forall x\in \mathbb{R},\ 0\le {x}^{2}
-tests/NaturalContext/article.tex:708:91: warning: "sets" is read, but not the words after it ("in this section"): sentence not checked
-tests/NaturalContext/article.tex:708:24: warning: the running text assumes this of letters of this result, and the sentence is not read: state the condition in the result in other words (Suppose that …): sentence not checked
-tests/NaturalContext/article.tex:712:1: info: claim 166: \forall x\in \mathbb{Z},\ 0<x
-tests/NaturalContext/article.tex:712:1: info: claim 166 follows a sentence that Leanify does not read (line 708): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
-tests/NaturalContext/article.tex: 3 definitions, 167 claims
-  text: 26 compiled, 1 failed, 16 prose (of 43)
-  results: 269 compiled, 25 failed, 0 prose (of 294)
+tests/NaturalContext/article.tex:709:1: info: claim 166: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalContext/article.tex:709:46: info: claim 167: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{3}
+tests/NaturalContext/article.tex:709:70: info: claim 168: \forall x\in \mathbb{R},\ 0\le {x}^{4}
+tests/NaturalContext/article.tex:717:26: info: claim 169: \forall x\in \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }1<y,\ \forall z\in \mathbb{R}\text{ with }1<z,\ x<y\,z),\ x\le 1
+tests/NaturalContext/article.tex:721:34: info: claim 170: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 1<x\land 1<y\Rightarrow 2<x+y
+tests/NaturalContext/article.tex:731:1: info: claim 171: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalContext/article.tex:731:15: warning: this statement repeats a condition that still holds here, so that it says nothing: for the converse of the statements before it, write what its letters are, without this condition (Conversely, let $x$ be a … with …. Then …): sentence not checked
+tests/NaturalContext/article.tex:735:1: warning: the condition says of $q$ only what it is, and more is known of $q$ from the sentences before: the words do not say whether this still holds. Write `For every … $q$ we have …` for a statement about all of them, or leave this condition out: sentence not checked
+tests/NaturalContext/article.tex:739:1: info: claim 172: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalContext/article.tex:739:46: warning: this statement repeats a condition that still holds here, so that it says nothing: for the converse of the statements before it, write what its letters are, without this condition (Conversely, let $x$ be a … with …. Then …): sentence not checked
+tests/NaturalContext/article.tex:743:1: info: claim 173: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalContext/article.tex:743:97: info: claim 174: \forall x\in \mathbb{R}\text{ with }1<{x}^{3},\ 1<x
+tests/NaturalContext/article.tex:748:91: warning: "sets" is read, but not the words after it ("in this section"): sentence not checked
+tests/NaturalContext/article.tex:748:24: warning: the running text assumes this of letters of this result, and the sentence is not read: state the condition in the result in other words (Suppose that …): sentence not checked
+tests/NaturalContext/article.tex:752:1: info: claim 175: \forall x\in \mathbb{Z},\ 0<x
+tests/NaturalContext/article.tex:752:1: info: claim 175 follows a sentence that Leanify does not read (line 748): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended
+tests/NaturalContext/article.tex: 3 definitions, 176 claims
+  text: 27 compiled, 1 failed, 16 prose (of 44)
+  results: 282 compiled, 28 failed, 0 prose (of 310)
   proofs: 65 compiled, 6 failed, 2 prose (of 73)
-  all: 360 compiled, 32 failed, 18 prose (of 410)
+  all: 374 compiled, 35 failed, 18 prose (of 427)
   complete proofs: 13 of 19 (a result is derived from a proof that is read completely)
-tests/NaturalContext/article.tex: 7 of the 167 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
+tests/NaturalContext/article.tex: 7 of the 176 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
