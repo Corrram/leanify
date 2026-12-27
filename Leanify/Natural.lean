@@ -6938,11 +6938,11 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
       if join.isEmpty || join.length > 2 then none
       let (ms, last, rest) ← members f (r'.drop join.length)
       some ((m, join) :: ms, last, rest)
-  let at' (v : Nat) : Option SharedRange := do
+  -- (`start`: where the words begin, right behind the verb or behind another range, `is A on $S$, and B and C on $T$`)
+  let at' (v start : Nat) : Option SharedRange := do
     let verb ← is[v]?
-    if v == 0 || !verb.isIn [w!"is", w!"are", w!"be", w!"remains", w!"remain"] then none
-    let r := is.drop (v + 1)
-    let lead : Codes := match r with | i :: _ => if i.isIn [w!"both", w!"either", w!"neither"] then i.key else [] | [] => []
+    let r := is.drop start
+    let lead : Codes := match r with | i :: _ => if start == v + 1 && i.isIn [w!"both", w!"either", w!"neither"] then i.key else [] | [] => []
     let r := if lead.isEmpty then r else r.drop 1
     let (ms, last, rest) ← members 6 r
     let point := rest.head?.any (·.key == w!"at")
@@ -6956,7 +6956,7 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
     let (names, domains) := subjectBefore before
     if later then do
       -- (`is continuous on $[0,1]$ but not uniformly continuous`)
-      if point || !ms.isEmpty then none
+      if point || !ms.isEmpty || start != v + 1 then none
       let r ← after [ph!"but not", ph!", but not"] after'
       let m := r.takeWhile word
       if !(localWords.contains (plainWords last) && localWords.contains (plainWords m)) || (r.drop m.length).head?.any (·.isIn [w!"on", w!"at", w!"in", w!"near", w!"for", w!"of"]) then none
@@ -6995,15 +6995,22 @@ def sharedRange (later : Bool) (toks : List PTok) : Option SharedRange :=
     let out : Option Items :=
       if kinds.contains 2 || !whole || more || phrase.any (·.isIn quantifiers) then none
       else if either then match before.getLast? with
-        | some (.mt t) => if verb.key != w!"is" || isStatement t || !subjectStarts true before.dropLast then none else
+        | some (.mt t) => if verb.key != w!"is" || isStatement t || start != v + 1 || !subjectStarts true before.dropLast then none else
           let one (m : Items) : Items := [.mt t, verb] ++ withRange m
           some (before.dropLast ++ apart.flatMap (fun (m, j) => .mt t :: verb :: m ++ j) ++ ms.flatMap (fun (m, j) => one m ++ j) ++ one last ++ after')
         | _ => none
-      else some (before ++ [verb] ++ (if lead == w!"neither" then say verb.pos [lead] else []) ++ apart.flatMap (fun (m, j) => m ++ j) ++
+      else some (is.take start ++ (if lead == w!"neither" then say verb.pos [lead] else []) ++ apart.flatMap (fun (m, j) => m ++ j) ++
         ms.flatMap (fun (m, j) => withRange m ++ j) ++ last ++ range ++ after')
     some { names, domains, range := bodyOf d, out := out.map fun o => flat o ++ ending,
            msg := w!"the range at the end may belong to every word before it or to the last one alone: say it with each of them (`continuous on $S$ and positive on $S$`), or give each word a sentence of its own" }
-  (List.range is.length).findSome? at'
+  let verbs := (List.range is.length).filter fun v => v > 0 && (is[v]?).any (·.isIn [w!"is", w!"are", w!"be", w!"remains", w!"remain"])
+  verbs.findSome? fun v =>
+    -- (the words behind a range of the same verb)
+    let stop := (((is.drop (v + 1)).findIdx? (·.isIn (verbWords ++ [w!"if", w!"iff", w!"then", w!"that", w!"which", w!"we", w!"it", [59]]))).map (· + v + 1)).getD is.length
+    let more := (List.range stop).filter fun s => s > v + 3 && (is[s]?).any word && (is[s - 1]?).any (·.isIn [[44], w!"and", w!"but"]) &&
+      (let p := if (is[s - 2]?).any (·.key == [44]) then s - 3 else s - 2
+       (is[p]?).any (·.isM) && (((is.take p).drop (v + 1)).reverse.dropWhile (·.isIn places)).head?.any (·.isIn [w!"on", w!"at"]))
+    ((v + 1) :: more).findSome? (at' v)
 
 /-- The set behind the second of two statements about one function, `$f$ is increasing or $f$ is decreasing on $[0,1]$`, where the first one has none: it may be meant for both of them.
 Not where a comma parts the two, nor where the words of the first say something of the function as a whole (`$f$ is even and $f$ is increasing on $[0,\infty)$`). -/
