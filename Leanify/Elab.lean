@@ -4967,6 +4967,8 @@ structure Around where
   interval : Bool := false
   /-- it consists of integers or of rational numbers -/
   scattered : Bool := false
+  /-- the words `compact`, `closed` and `open` that the text says of it, but not where it introduces it: `Suppose that $K$ is compact.` -/
+  later : List Codes := []
   /-- it is dense in the line -/
   dense : Bool := false
   /-- it is a structure of its own, as a subgroup is -/
@@ -5005,6 +5007,7 @@ def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
               vertices := (t == .real && said ws vertexWords) || up.any (·.vertices)
               closed := said ws [w!"closed"] || (compactIsClosed st t && said ws [w!"compact"]) || up.any fun u => u.scattered && u.closed
               opened := said ws [w!"open"]
+              later := [w!"compact", w!"closed", w!"open"].filter fun w => (w != w!"compact" || compactIsClosed st t) && !ws.contains w && o'.said.any (hasWords · w)
               interval := said ws [w!"interval"]
               scattered := up.any (·.scattered)
               own := t.bound && ws.any fun w => (w!"sub").isPrefixOf w && w != w!"subset" && w != w!"subsets" }
@@ -5100,9 +5103,15 @@ def aroundText (real : Bool) (whole x : Codes) (a : Around) (s : Codes) : Codes 
   else
     let sort (l : Codes) : Codes := if real then w!"set " ++ m l ++ w!" of real numbers" else w!"subset " ++ m l ++ w!" of " ++ m whole
     let inside : Codes := w!" with " ++ m (letter ++ w!"\\subseteq " ++ base)
+    -- (`closed` says the same in a closed set as around it, but the text says that it is one in another place than its introduction)
+    let same (l : Codes) : Bool := sameTopology { a with closed := a.closed || l != w!"open", opened := a.opened || l == w!"open" } s == some true
+    let differ : Codes := w!", and the two can differ: " ++ (match a.formula, a.later.find? same with
+      | some y, some l => w!"introduce " ++ m y ++ w!" as " ++ withArticle (l ++ (if real then w!" set of real numbers" else w!" subset of " ++ m whole)) ++
+          w!", where they are the same, or "
+      | _, _ => [])
     if s.drop (s.length - 3) == w!" of" then
-      w!"the " ++ s ++ [32] ++ m x ++ w!" can be taken in " ++ places ++ w!", and the two differ: for the second, introduce " ++ withArticle (sort letter) ++ inside ++
-        w!"; for the first, write the set in a formula" ++ given
+      w!"the " ++ s ++ [32] ++ m x ++ w!" can be taken in " ++ places ++ differ ++ w!"introduce " ++ withArticle (sort letter) ++ inside ++
+        w!" for the second; for the first, write the set in a formula" ++ given
     else
       -- (`open` in `S`: `U=S\cap V` with an open set `V`)
       let trace : Codes := if s == w!"open" || s == w!"closed" then
@@ -5110,7 +5119,7 @@ def aroundText (real : Bool) (whole x : Codes) (a : Around) (s : Codes) : Codes 
           w!" for the second, and " ++ withArticle (sort letter) ++ w!" with " ++ m (letter ++ [61] ++ (if base.contains 32 then w!"(" ++ base ++ w!")" else base) ++ w!"\\cap " ++ v) ++
             w!" for some " ++ s ++ (if real then w!" set " ++ m v else w!" subset " ++ m v ++ w!" of " ++ m whole) ++ w!" for the first"
         else w!" for the second; for the first, state the property in a formula"
-      w!"`" ++ s ++ w!"` can be meant in " ++ places ++ w!", and the two differ: write " ++ withArticle (s ++ [32] ++ sort letter) ++ inside ++ trace ++ given
+      w!"`" ++ s ++ w!"` can be meant in " ++ places ++ differ ++ w!"write " ++ withArticle (s ++ [32] ++ sort letter) ++ inside ++ trace ++ given
 
 /-- The letters of a set that is made of sets by unions, intersections, differences and complements. -/
 def setLetters : Nat → MT → List Codes

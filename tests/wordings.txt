@@ -3770,6 +3770,15 @@ Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every su
 Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset of $K$ is compact.
 = Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed set $A\subseteq K$ is compact.
 
+Let $K$ be a compact subset of $\mathbb{R}^n$. Then every closed subset of $K$ is compact.
+= Let $K\subseteq\mathbb{R}^n$ be compact, and let $A$ be a closed subset of $K$. Then $A$ is compact.
+
+Let $K\subseteq\mathbb{R}^n$. Suppose that $K$ is compact. Then every closed subset of $K$ is compact.
+! the two can differ: introduce $K$ as a compact subset of $\mathbb{R}^n$, where they are the same
+
+If $K\subseteq\mathbb{R}^n$ is compact, then every closed subset of $K$ is compact.
+! the two can differ: introduce $K$ as a compact subset of $\mathbb{R}^n$, where they are the same
+
 Let $K\subseteq\mathbb{R}^n$ be bounded. Then every closed subset of $K$ is compact.
 ! `closed` can be meant in $K$ or in $\mathbb{R}^n$
 
