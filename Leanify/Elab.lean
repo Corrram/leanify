@@ -471,6 +471,13 @@ structure St where
   lastAttained : List PTok := []
   globs : List Glob := []
   values : List Tm := []
+  /-- The words among the definitions that say something of objects in a smaller domain (`A positive integer $n$ is called \emph{tame} if $n<10$.`), each with its
+  type and the domains of its arguments (`Elab.withDomains`). -/
+  wordDoms : List (Nat × Ty × List (Option Tm)) := []
+  /-- The sentences that define the words of the article, as findings quote them, each with its definition. -/
+  wordSaid : List (Nat × Codes) := []
+  /-- The words of the article that are nouns (`A real number $x$ is called a \emph{gem} if …`), by their definitions. -/
+  nounDefs : List Nat := []
   claims : List Claim := []
   /-- Noun phrases naming a predicate (a class). -/
   nouns : List (List Codes × Nat) := []
@@ -1004,6 +1011,49 @@ def visibleIn (st : St) (i : Nat) : Bool :=
     st.imports.contains (st.curEnv, e)
   | none => true
 
+/-- The type of the objects that a word of the article is said of: the last argument of its definition. `none`: it is said of a type (`A ring is called neat if …`). -/
+def _root_.Leanify.St.saidOf (st : St) (i : Nat) : Option Ty :=
+  let rec last : Ty → Option Ty
+    | .fn a .prop => some a
+    | .fn _ b => last b
+    | _ => none
+  (st.globs[i]?).bind fun g => last g.ty
+
+/-- Whether two types are the same, up to the types that the article binds. -/
+def sameShape : Ty → Ty → Bool
+  | .tvar _, .tvar _ | .kind _, .kind _ => true
+  | .fn a b, .fn c d | .tapp a b, .tapp c d => sameShape a c && sameShape b d
+  | a, b => a == b
+
+/-- Whether the word `i` is said of objects of the type `t`. A type of the article is also the set of its elements. -/
+def _root_.Leanify.St.isAbout (st : St) (i : Nat) (t : Ty) : Bool := match st.saidOf i with
+  | some a => sameShape a t
+  | none => match t with | .fn (.tvar _) .prop => true | _ => false
+
+/-- Whether two words of the article can be said of one object. -/
+def _root_.Leanify.St.alike (st : St) (i j : Nat) : Bool := match st.saidOf i, st.saidOf j with
+  | none, none => true
+  | some a, _ => st.isAbout j a
+  | none, some b => st.isAbout i b
+
+/-- The definition of the words `name` for objects of the type `t`: the article may define them for objects of several types (`Compile.notTwice`). If none is about
+such objects, the first. -/
+def _root_.Leanify.St.notionOn (st : St) (name : List Codes) (t : Ty) : Option Nat :=
+  let all := (st.notions.filter (·.1 == name)).map (·.2)
+  (all.find? (st.isAbout · t)).orElse fun _ => all.head?
+
+/-- Whether two definitions have the same type, domain and value, up to the types that the article binds. -/
+def _root_.Leanify.St.sameMeaning (st : St) (i j : Nat) : Bool :=
+  i == j || match st.globs[i]?, st.globs[j]?, st.values[i]?, st.values[j]? with
+  | some g, some h, some v, some w =>
+    let tvs := Tm.defTvars st.values
+    let σ := (tvs.getD j []).zip ((tvs.getD i []).map Ty.tvar)
+    let classes (n : Nat) : List Ty := ((st.tyVars[n]?).map (·.2)).getD []
+    (tvs.getD i []).length == (tvs.getD j []).length && h.ty.substTvars σ == g.ty && Tm.atTypes tvs σ w == v &&
+      h.doms.map (·.map (Tm.atTypes tvs σ)) == g.doms &&
+      ((tvs.getD i []).zip (tvs.getD j [])).all fun (n, m) => (classes m).map (Ty.substTvars σ) == classes n
+  | _, _, _, _ => false
+
 /-- Whether a visible definition names `key`. -/
 def _root_.Leanify.St.defines (st : St) (key : Codes) : Bool := st.globs.zipIdx.any fun (g, i) => g.key == key && visibleIn st i
 
@@ -1253,6 +1303,190 @@ def withoutSaid (hs : List Tm) (t : Tm) : Tm :=
   | .not x => .not (withoutSaid hs x)
   | t => t
 
+/-- The domains of the arguments that follow, once the argument before them is `a`. The
+domain of an argument is a predicate written where the argument itself (`loc 0`) and the
+arguments before it (`loc 1` the latest, and so on) are bound, as inside the definition:
+a domain may speak about the arguments before it (`Let $n\ge1$ and $x\in[0,n]$. Set
+$r\coloneqq\frac1{x+1}$.` makes `r` a function of `n` and of `x\in[0,n]`). The `k`-th
+following domain names `a` by `loc (k+1)`. -/
+def domsAfter (a : Tm) (doms : List (Option Tm)) : List (Option Tm) :=
+  doms.zipIdx.map fun (p, k) => p.map (Tm.subst a (k + 1))
+
+/-! ### The domains of the words of the article
+
+A word that the article defines for objects in a smaller domain (`A positive integer $n$ is called \emph{tame} if $n<10$.`) says two things of an object: that it is in the
+domain, and the rest. Where a statement claims that `n` is tame, the domain is asked (`Tm.guard`), for the claim has a meaning only there. Where the word is a condition (`Let
+$n$ be a tame integer.`, `If $n$ is tame, …`, `every tame integer`, `the set of all tame integers`), the domain is a condition too. The readings of the phrases say only the
+rest; `withDomains` adds what is missing when a statement is complete, for then it is known what the conditions around the word say already. -/
+
+/-- Where a part of a statement stands. -/
+structure Spot where
+  /-- In a condition: on the left of an implication. -/
+  cond : Bool := false
+  /-- For each bound variable, the innermost first, whether the words around the part speak of the objects for which it holds: there is one, or their set. -/
+  own : List Bool := []
+  /-- What is known there. -/
+  before : List Tm := []
+  /-- What the same condition says after the part. -/
+  after : List Tm := []
+
+/-- Under a further variable. -/
+def Spot.under (s : Spot) (own : Bool) : Spot :=
+  { s with own := own :: s.own, before := s.before.map (Tm.shift 1 0), after := s.after.map (Tm.shift 1 0) }
+
+/-- In a term, or in a statement that is denied or compared: no condition. -/
+def Spot.inside (s : Spot) : Spot := { s with cond := false, own := s.own.map fun _ => false, after := [] }
+
+/-- Whether the facts `hs` say `c`: as `impliedBy`, and for a number also a better upper bound. -/
+def saysAlready (hs : List Tm) (c : Tm) : Bool :=
+  let atMost (t : Tm) (a : Nat) (strict : Bool) : Bool := (match t with | .num b => if strict then b < a else b ≤ a | _ => false) || hs.any fun h => match h with
+    | .lt t' (.num b) => t' == t && b ≤ a
+    | .le t' (.num b) => t' == t && (if strict then b < a else b ≤ a)
+    | _ => false
+  impliedBy hs c || match c with
+    | .lt t (.num a) => atMost t a true
+    | .le t (.num a) => atMost t a false
+    | _ => false
+
+/-- The definition of the article at the head of a term, with its types, the arguments and the conditions that are asked around it. -/
+def appliedWord : Tm → List Tm → List Tm → Option (Nat × List (Nat × Ty) × List Tm × List Tm)
+  | .guard c e, as, cs => appliedWord e as (cs ++ factsOf c)
+  | .app f x, as, cs => appliedWord f (x :: as) cs
+  | .glob i, as, cs => some (i, [], as, cs)
+  | .globAt i σ, as, cs => some (i, σ, as, cs)
+  | _, _, _ => none
+
+/-- The term without the conditions `cs` that are asked around its head. -/
+def unguarded (cs : List Tm) : Tm → Tm
+  | .guard c e => if (factsOf c).all cs.contains then unguarded cs e else .guard c (unguarded cs e)
+  | .app f x => .app (unguarded cs f) x
+  | t => t
+
+/-- What the domains `doms` say of the arguments, one by one, each with the argument that it is about. -/
+def asksOf : List (Option Tm) → List Tm → List (Tm × Tm)
+  | _, [] => []
+  | [], _ => []
+  | p :: ps, a :: as =>
+    (match p with
+      | some p => (factsOf (.app (Tm.subst a 0 p) a)).map fun c => (c, a)
+      | none => []) ++ asksOf (domsAfter a ps) as
+
+/-- The term with the variable `k` as one that is bound directly around it. -/
+def boundLoc (k : Nat) (t : Tm) : Tm :=
+  let mark := 1000000000
+  Tm.abstractGlob mark 0 (Tm.shift 1 0 (Tm.subst (.glob mark) k (Tm.shift 1 (k + 1) t)))
+
+/-- A word of the article that is said of its arguments, with the parts of its domain that nothing around it says: as a condition where it is one (`Spot.cond`,
+`Spot.own`), and else asked. What a phrase does not ask, and what the same condition says after it, is not said again. -/
+def saidWhere (W : List (Nat × Ty × List (Option Tm))) (tvs : List (List Nat)) (s : Spot) (t : Tm) : Tm :=
+  match appliedWord t [] [] with
+  | none => t
+  | some (i, σ, as, asked) =>
+    match W.lookup i with
+    | none => t
+    | some (_, doms) =>
+      if doms.length != as.length then t else
+      let doms := if σ.isEmpty then doms else doms.map (·.map (Tm.atTypes tvs σ))
+      let all := asksOf doms as
+      let new := all.filter fun (c, _) => !saysAlready s.before c && (saysAlready asked c || !saysAlready (s.before ++ s.after) c)
+      let isCond (a : Tm) : Bool := s.cond || match a with | .loc k => s.own.getD k false | _ => false
+      let conds := ((new.filter fun (_, a) => isCond a).map (·.1)).eraseDups
+      let still := ((new.filter fun (_, a) => !isCond a).map (·.1)).eraseDups
+      if conds.isEmpty && still.all (saysAlready asked) then t else
+      let t := unguarded (all.map (·.1)) t
+      let t := if still.isEmpty then t else .guard (still.foldr Tm.mkAnd .tt) t
+      if conds.isEmpty then t else .and (conds.foldr Tm.mkAnd .tt) t
+
+/-- The same for a word without its object, as the noun of `the set of all gems` is: it is said of a variable of its own. -/
+def saidAlone (W : List (Nat × Ty × List (Option Tm))) (tvs : List (List Nat)) (s : Spot) (t : Tm) : Tm :=
+  let rec argTy : Nat → Ty → Option Ty
+    | 0, .fn a _ => some a
+    | n + 1, .fn _ b => argTy n b
+    | _, _ => none
+  match appliedWord t [] [] with
+  | none => t
+  | some (i, σ, as, _) =>
+    match W.lookup i with
+    | none => t
+    | some (ty, doms) =>
+      if doms.length != as.length + 1 then saidWhere W tvs s t else
+      match argTy as.length ty with
+      | none => t
+      | some a =>
+        let b := Tm.app (Tm.shift 1 0 t) (.loc 0)
+        let b' := saidWhere W tvs (s.under true) b
+        if b' == b then t else .lam (a.substTvars σ) .tt b'
+
+/-- What the conditions in front of a statement say, `If $A$, then if $B$, …`. -/
+def conditionsAhead : Nat → Tm → List Tm
+  | n + 1, .imp p q => factsOf p ++ conditionsAhead n q
+  | _, _ => []
+
+/-- The statement in which every word of the article (`W`, `St.wordDoms`) stands with its domain. `part`: the term is the head of a longer one, or a condition is asked
+around it. A term without such words stays as it is. -/
+def withDomains (W : List (Nat × Ty × List (Option Tm))) (tvs : List (List Nat)) : Nat → Spot → Bool → Tm → Tm
+  | 0, _, _, t => t
+  | n + 1, s, part, t =>
+    let go := withDomains W tvs n
+    let i := s.inside
+    let whole (t : Tm) : Tm := if part then t else saidAlone W tvs s t
+    let isPhrase : Tm → Bool
+      | .app (.lam _ _ _) _ | .app (.app (.lam _ _ _) _) _ => true
+      | _ => false
+    match t with
+    | .glob _ | .globAt _ _ => whole t
+    | .app f x =>
+      -- (a phrase that is said of an object: its words are about the object)
+      match f with
+      | .lam ty .tt b =>
+        let r := Tm.subst x 0 b
+        let r' := go s part r
+        if r' == r then t else (match x with
+          | .loc k => .app (.lam ty .tt (boundLoc k r')) x
+          | _ => r')
+      | .app (.lam _ .tt (.lam _ .tt b)) y =>
+        let r := Tm.subst x 0 (Tm.subst y 1 b)
+        let r' := go s part r
+        if r' == r then t else r'
+      | _ => whole (.app (go i true f) (go i false x))
+    | .guard c e => whole (.guard (go i false c) (go { s with before := s.before ++ factsOf c } (!isPhrase e) e))
+    | .and p q =>
+      let p' := go { s with after := factsOf q ++ s.after } false p
+      .and p' (go { s with before := s.before ++ factsOf p' } false q)
+    | .or p q => .or (go s false p) (go s false q)
+    | .imp p q =>
+      let p' := go { s with cond := true, after := conditionsAhead 64 q } false p
+      .imp p' (go { s with before := s.before ++ factsOf p' } false q)
+    | .iff p q => .iff (go i false p) (go i false q)
+    | .not p => .not (go i false p)
+    | .all ty b => .all ty (go (s.under false) false b)
+    | .ex ty b => .ex ty (go (s.under true) false b)
+    | .the ty b => .the ty (go (s.under true) false b)
+    | .lam ty d b =>
+      let s := s.under true
+      let d' := go { s with cond := true } false d
+      .lam ty d' (go { s with before := s.before ++ factsOf d' } false b)
+    | .cases c v r => .cases (go i false c) (go { i with before := s.before ++ factsOf c } false v) (go i false r)
+    | .add x y => .add (go i false x) (go i false y)
+    | .sub x y => .sub (go i false x) (go i false y)
+    | .mul x y => .mul (go i false x) (go i false y)
+    | .div x y => .div (go i false x) (go i false y)
+    | .eq x y => .eq (go i false x) (go i false y)
+    | .lt x y => .lt (go i false x) (go i false y)
+    | .le x y => .le (go i false x) (go i false y)
+    | .neg x => .neg (go i false x)
+    | .abs x => .abs (go i false x)
+    | .powNat x k => .powNat (go i false x) k
+    | t => t
+
+/-- Whether a definition is a word with a domain: a statement about its arguments without a symbol. -/
+def hasWordDomain (g : Glob) : Bool :=
+  let rec says : Nat → Ty → Bool
+    | 0, .prop => true
+    | n + 1, .fn _ b => says n b
+    | _, _ => false
+  g.key.isEmpty && says g.doms.length g.ty && g.doms.any fun p => p.any fun p => !(factsOf (.app p (.loc 0))).isEmpty
+
 /-- A number in figures, as a fraction. -/
 def figure : Tm → Option (Int × Nat)
   | .num n => some (n, 1)
@@ -1327,8 +1561,13 @@ def noIntegerText : Codes :=
   w!"multiples, divisors and congruences are about integers here, and a number with $\\pi$, $e$, a root or a fraction is none: " ++
     w!"write the equation ($x=2k\\pi$ for some integer $k$)"
 
+/-- A statement or a value with the domains of the words that it says (`withDomains`). -/
+def fullWords (st : St) (t : Tm) (s : Spot := {}) : Tm :=
+  if st.wordDoms.isEmpty then t else withDomains st.wordDoms (Tm.defTvars st.values) 4096 s false t
+
 def addGlob (g : Glob) (v : Tm) : M Nat := do
-  let (g, v) := ({ g with doms := g.doms.map (·.map (withoutSaid [])) }, withoutSaid [] v)
+  let st ← get
+  let (g, v) := ({ g with doms := g.doms.map (·.map fun p => withoutSaid [] (fullWords st p { cond := true })) }, withoutSaid [] (fullWords st v))
   let V := (← get).vocab
   -- (a quantity that the article does not define is a constant after those of the vocabulary)
   let named : Bool := match v with | .const j => V.consts.length ≤ j | _ => false
@@ -1388,7 +1627,8 @@ def addGlob (g : Glob) (v : Tm) : M Nat := do
       let cname := ((p.conApp.map (·.1)).bind fun j => (st.vocab.tycon? j).map (·.name)).getD w!"property"
       fail E.finding (w!"a word of this definition is said of a type with the property `" ++ cname ++
         w!"`: a definition is made for the structures of its types; state the notion in a result that names the property")
-    set { st with globs := st.globs ++ [g], values := st.values ++ [v] }
+    set { st with globs := st.globs ++ [g], values := st.values ++ [v],
+                  wordDoms := if hasWordDomain g then st.wordDoms ++ [(st.globs.length, g.ty, g.doms)] else st.wordDoms }
     pure st.globs.length
 
 /-- The notation of the article for the symbol `h` between two terms that is read here: the
@@ -1536,6 +1776,7 @@ def bindsTapp : Tm → Bool
 
 def addClaim (c : Claim) : M Nat := do
   let st ← get
+  let c := { c with body := fullWords st c.body }
   if wellFormed st.vocab (st.globs.map (·.ty)) [] c.body != some .prop then fail E.type
   if speaksOfNoInteger c.body then fail E.stop noIntegerText
   -- (an equation or a composite of morphisms whose ends do not fit: refused, not given to Lean,
@@ -3321,15 +3562,6 @@ def measGuard (ivs : List IntervalType) (fnTy : Ty) (arg : Tm) : Option Tm :=
     if fnTy == .fn (.fn iv.ty .prop) .real then some (.app (.const iv.measurable1) arg)
     else if fnTy == .fn (.fn iv.ty (.fn iv.ty .prop)) .real then some (.app (.const iv.measurable2) arg)
     else none
-
-/-- The domains of the arguments that follow, once the argument before them is `a`. The
-domain of an argument is a predicate written where the argument itself (`loc 0`) and the
-arguments before it (`loc 1` the latest, and so on) are bound, as inside the definition:
-a domain may speak about the arguments before it (`Let $n\ge1$ and $x\in[0,n]$. Set
-$r\coloneqq\frac1{x+1}$.` makes `r` a function of `n` and of `x\in[0,n]`). The `k`-th
-following domain names `a` by `loc (k+1)`. -/
-def domsAfter (a : Tm) (doms : List (Option Tm)) : List (Option Tm) :=
-  doms.zipIdx.map fun (p, k) => p.map (Tm.subst a (k + 1))
 
 /-- The types of the article that are bound where the sentence is read: those of the
 variables of the result and of the running text. -/

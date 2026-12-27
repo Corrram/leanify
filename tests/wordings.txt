@@ -2141,6 +2141,50 @@ Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
 \begin{theorem} Let $x$ be a real number satisfying \begin{equation}\label{e} x^2<4. \end{equation} Then $x<2$. \end{theorem} \begin{theorem} Let $y$ be a real number satisfying \eqref{e}. Then $y<2$. \end{theorem}
 ! write the condition with $y$
 
+\begin{definition}A positive integer $n$ is called \emph{tame} if $n<10$.\end{definition} \begin{theorem}Let $n$ be a tame integer. Then $0<n<10$.\end{theorem}
+= \begin{definition}A positive integer $n$ is called \emph{tame} if $n<10$.\end{definition} \begin{theorem}Let $n$ be a tame positive integer. Then $0<n<10$.\end{theorem}
+
+\begin{definition}A positive integer $n$ is called \emph{tame} if $n<10$.\end{definition} \begin{theorem}Let $n$ be an integer. If $n$ is tame, then $n>0$.\end{theorem}
+= \begin{definition}A positive integer $n$ is called \emph{tame} if $n<10$.\end{definition} \begin{theorem}Let $n$ be an integer. If $n>0$ and $n$ is tame, then $n>0$.\end{theorem}
+
+\begin{definition}A positive integer $n$ is called \emph{tame} if $n<10$.\end{definition} \begin{theorem}Every tame integer is positive.\end{theorem}
+= \begin{definition}A positive integer $n$ is called \emph{tame} if $n<10$.\end{definition} \begin{theorem}Every tame positive integer is positive.\end{theorem}
+
+\begin{definition}A positive integer $n$ is called \emph{tame} if $n<10$.\end{definition} \begin{theorem}Let $T$ be the set of all tame integers. Then $5\in T$.\end{theorem}
+= \begin{definition}A positive integer $n$ is called \emph{tame} if $n<10$.\end{definition} \begin{theorem}Let $T$ be the set of all tame positive integers. Then $5\in T$.\end{theorem}
+
+\begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{definition}A set $A$ of real numbers is called \emph{small} if $x<2$ for all $x\in A$.\end{definition} \begin{theorem}Let $A$ be a small set of real numbers. Then $3\notin A$.\end{theorem}
+= \begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{definition}A set $A$ of real numbers is called \emph{small} if $x<2$ for all $x\in A$.\end{definition} \begin{theorem}Let $A$ be a set of real numbers. Suppose that $A$ is small. Then $3\notin A$.\end{theorem}
+
+\begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{definition}A positive integer $n$ is called \emph{small} if $n<10$.\end{definition} \begin{theorem}Let $n$ be a small positive integer. Then $n<10$.\end{theorem}
+! give this notion a word of its own
+
+\begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{theorem}Let $x$ be small. Then $x<1$.\end{theorem}
+= \begin{definition}A real number $x$ is called \emph{small} if $|x|<1$.\end{definition} \begin{theorem}Let $x$ be small. Then $x<1$.\end{theorem}
+
+\begin{theorem}We call a real number $x$ \emph{good} if $x>0$. Every good real number is nonzero.\end{theorem} \begin{theorem}We call a real number $x$ \emph{good} if $x>1$. Every good real number is positive.\end{theorem}
+! give this notion a word of its own
+
+# Words behind the formula of a definition
+
+Let $I=(0,1)$ be the closed interval. Then $\frac12\in I$.
+! do not say the same
+
+Let $I=(0,1)$ be the open interval. Then $\frac12\in I$.
+= Let $I$ be the open interval $(0,1)$. Then $\frac12\in I$.
+
+Let $D=(0,1)$ be the rescaled surface. Then $\frac12\in D$.
+! can be a pair or the open interval
+
+Let $c=5$ be the negative number. Then $c>4$.
+! say something of the value
+
+Let $n=8$ be the number of vertices of the cube. Then $n>4$.
+! say what the value is
+
+Let $c=5$ be the critical constant. Then $c>4$.
+= Let $c=5$. Then $c>4$.
+
 # Definitions inside a claim
 
 Let $f(t)=t^2$. The derivative of $f$ is $g(t)\coloneqq2t$.

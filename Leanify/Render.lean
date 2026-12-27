@@ -1430,9 +1430,17 @@ where
 
 /-- The symbol of each definition as the text writes it, with places for the arguments that stand in the symbol itself (`NamePart`): the
 subscripts of a family, `C_{#1,#2}`, a letter under an accent, `\widehat{#}`, or with a mark, `{#}^\top`, and the arguments of a notation,
-`\deg_{#2}(#1)`. A definition named by a phrase has its abbreviation (`\operatorname{LTD}`), its word, or its phrase set as text. -/
+`\deg_{#2}(#1)`. A definition named by a phrase has its abbreviation (`\operatorname{LTD}`), its word, or its phrase set as text. Where the article defines a word for
+objects of two types (`small`, of a number and of a set), the second definition has its Lean name (`small1`, `defName`). -/
 def Doc.placedNames (d : Doc) : List String :=
-  d.globs.zipIdx.map fun (g, i) =>
+  let clean (w : Codes) : String := String.ofList (((Codes.toString w).replace "*" "Star").toList.filter Char.isAlphanum)
+  let leanName (i : Nat) : String := match ((d.names.find? (·.2 == i)).map (·.1)).getD [] with
+    | w :: ws => String.join (clean w :: ws.map fun w => (clean w).capitalize) ++ toString i
+    | [] => s!"def{i}"
+  let twice (ns : List String) : List String := ns.zipIdx.map fun (n, i) =>
+    let isWord (j : Nat) : Bool := (d.globs[j]?).any (·.key.isEmpty)
+    if isWord i && (ns.take i).zipIdx.any (fun (m, j) => m == n && isWord j) then "\\operatorname{" ++ leanName i ++ "}" else n
+  twice <| d.globs.zipIdx.map fun (g, i) =>
     let k := Codes.toString g.key
     if k.isEmpty then
       let named := (d.names.filter (·.2 == i)).map (·.1)
