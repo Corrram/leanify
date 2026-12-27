@@ -4539,12 +4539,12 @@ def valueBehind (is : Items) : Step := (do
   let p := posOf (is.drop (k + 1))
   some [is.take (k + 1) ++ fm p (bodyOf x ++ [⟨.msym 61, p, true⟩] ++ bodyOf v) :: rest] : Option (List Items)).toList
 
-/-- The words behind the formula of a definition, `rescaled surface` of `Let $D=(0,1)$ be the rescaled surface.`, each time with the value. -/
+/-- The words behind the formula of a definition, `rescaled surface` of `Let $D=(0,1)$ be the rescaled surface.` (or `denote`), each time with the value. -/
 def wordsBehind (toks : List PTok) : List (Items × List PTok) :=
   let is := items (sentenceBody toks)
   (List.range is.length).filterMap fun k => do
     let .mt ts ← is[k]? | none
-    if !(is[k + 1]?).any (·.isIn [w!"be"]) || !(is[k + 2]?).any (·.isIn [w!"the", w!"a", w!"an", w!"its", w!"their"]) then none
+    if !(is[k + 1]?).any (·.isIn [w!"be", w!"denote", w!"denotes"]) || !(is[k + 2]?).any (·.isIn [w!"the", w!"a", w!"an", w!"its", w!"their"]) then none
     let (_, _, v) ← splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts)
     let ws := (is.drop (k + 3)).takeWhile fun i => match i with | .wd w _ => ![w!"and", w!"let"].contains w | i => i.key == [45]
     if ws.isEmpty then none else some (ws, formulaOf 0 v)
