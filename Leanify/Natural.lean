@@ -1602,6 +1602,22 @@ def unclearThatIs : Codes :=
 def unclearInserted : Codes :=
   w!"`or equivalently` stands inside a statement here, and the words do not say where that statement goes on: write two sentences ($A$ if and only if $C$. Moreover, $A$ if and only if $B$)"
 
+/-- Whether words without a formula behind `suppose` deny what is claimed: `the contrary`, `otherwise`, `not`, `the claim is false`, `this is not the case`. -/
+def denied (r : Items) : Bool :=
+  let r := r.filter fun i => !i.isIn [w!"that", w!"now", [44]]
+  let nouns : List Codes := [w!"claim", w!"statement", w!"assertion", w!"conclusion", w!"theorem", w!"lemma", w!"proposition", w!"corollary", w!"result", w!"this", w!"it"]
+  !r.any (·.isM) && ((after [ph!"the contrary", ph!"to the contrary", ph!"the opposite", ph!"the negation", ph!"otherwise", ph!"not"] r).isSome ||
+    (has nouns (r.take 3) && has [w!"false", w!"wrong", w!"untrue", w!"incorrect", w!"fails", w!"fail", w!"not"] r))
+
+/-- Whether the words in front of a restatement choose a case, or say what the text does with one: `We first consider the easy case, that is, $x\le1$.`, `We exclude the
+trivial case, that is, $x\le1$.`, `The second case is similar, that is, $x>1$.` They state nothing, and no more does the restatement. -/
+def choosesCase (a : Items) : Bool :=
+  let ws := a.filter fun i => !i.isIn [w!"first", w!"now", w!"next", w!"then", w!"finally", w!"also", w!"again", w!"only", w!"here", w!"may", w!"can", w!"will", w!"shall", [44]]
+  let ws := (after [ph!"we", ph!"one", ph!"i", ph!"let us", ph!"it remains to", ph!"we have to"] ws).getD ws
+  ws.head?.any (·.isIn [w!"consider", w!"treat", w!"discuss", w!"study", w!"examine", w!"turn", w!"restrict", w!"exclude", w!"omit", w!"skip", w!"ignore", w!"disregard",
+      w!"take", w!"choose", w!"pick", w!"fix", w!"start", w!"begin", w!"continue", w!"proceed", w!"deal", w!"handle", w!"pass", w!"focus", w!"concentrate", w!"distinguish"]) ||
+    ((ws.takeWhile fun i => !i.isM && !i.isIn verbWords).getLast?).any (·.isIn [w!"case", w!"cases"])
+
 /-- The sentence with the restatement in the place of what it restates, or a restated statement as two claims. Not where the restatement speaks of an object
 that only the words before it introduce. -/
 def restatedStep (c : Ctx) (is : Items) : Step :=
@@ -1614,6 +1630,12 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
     -- (not inside the phrase in front)
     if has ph!"is" (front 4 is).1 && (cut [ph!", that is ,"] (front 4 is).1).isSome then none
     if ownForce r || definition || !(c.inResult || c.inProof) then none
+    -- (`Assume the contrary, that is, $x>1$.`, `Suppose the claim is false, that is, $x>1$.`: what is assumed, and no claim)
+    if let some i := (a.take 6).findIdx? (·.isIn [w!"suppose", w!"assume"]) then
+      if !(a.take i).any fun x => x.isM || x.isIn [w!"if", w!"when", w!"whenever", w!"since", w!"because", w!"not"] then
+        let against := c.inProof && (denied (a.drop (i + 1)) || has [w!"contradiction"] (a.take i))
+        return [[(if against then say p ph!"suppose , for contradiction , that" else a.take (i + 1) ++ say p ph!"that") ++ r]]
+    if choosesCase a && !has [w!"or"] r then none
     if starts ph!"let" a then
       -- `Let $n$ be an even integer, that is, B`: the phrase introduces the object, and stays. `Let $f\\colon A\\to B$ be tame, that is, B`: words after `be`
       -- without a noun only say what the restatement explains
@@ -1696,6 +1718,14 @@ def unclearRestatement (definition : Bool) (toks : List PTok) : Option Unclear :
     if ownForce r || definition || has [w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided"] r then none
     let _ ← conditionAtEnd (front 4 a).2
     some ⟨unclearThatIs, [sentence a, sentence r]⟩
+
+/-- The finding about a restatement behind words that choose a case (`choosesCase`): `We first consider the easy case, that is, $x\le1$.` -/
+def unclearCase (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  let is := match thatIsStep is with | [[s]] => s | _ => is
+  let (a, _, r) ← cut [ph!", that is ,", ph!"; that is ,"] is
+  if !choosesCase a || has [w!"or", w!"suppose", w!"assume"] r || has [w!"suppose", w!"assume"] (a.take 6) then none
+  some ⟨w!"these words speak of a case, and they do not claim what stands behind `that is`: write the case as an assumption (Suppose first that $x\\le1$.)", [flat r ++ [period (posOf r)]]⟩
 
 /-- `If A, B` where the front does not find the comma, and `Assuming that A, B`, `Whenever A, B`,
 `Provided that A, B`: `If A, then B`. -/
@@ -4161,6 +4191,24 @@ def introduction (c : Ctx) (is : Items) : Option (List Items) :=
       | .mt _ :: .wd n _ :: _ => if !one && (Grammar.DefForm.singular n).isSome then some [lets r] else none
       | _ => none
 
+/-- The kind of number that an adjective is said of: `$n$ is even` of an integer, `$x$ is irrational` of a real number. -/
+def adjectiveKind (w : Codes) : Option (List Codes) :=
+  if [w!"odd", w!"even", w!"prime", w!"composite"].contains w then some ph!"an integer"
+  else if [w!"rational", w!"irrational"].contains w then some ph!"a real number" else none
+
+/-- In a proof, what an adjective alone says of new letters, `$n$ is even`, `$m$ and $n$ are odd`: the letters with the kind of number that it is said of (`Let $n$
+be an integer.`). The adjective itself stays a condition, which ends with its sentence or its case: in `If $n$ is even, then A. If $n$ is odd, then B.` nothing
+is said of an integer that is even and odd. -/
+def kindsAlone (c : Ctx) (is : Items) : Option (List Items) := do
+  if !c.inProof then none
+  let .wd a _ ← is.getLast? | none
+  let kind ← adjectiveKind a
+  if !(is.take 1).all (fun x => match x with | .mt ts => (single ts).isSome | _ => false) then none
+  let lets ← introduction c is
+  lets.mapM fun l => match l with
+    | w :: x :: b :: _ => if x.isM && b.key == w!"be" then some (w :: x :: b :: say b.pos kind) else none
+    | _ => none
+
 /-- `If $x$ is a real number and $x>1$, then B`, `If an integer $n$ is even, then B`: the objects that the condition introduces first
 (`Let $x$ be a real number.`), then what remains of it. The objects of a statement's front are
 variables of the result either way. -/
@@ -4176,6 +4224,7 @@ def introductionStep (c : Ctx) (is : Items) : Step :=
       let more := r.drop (i + 1)
       let step (s : Ctx × List Items × List Items) (cl : Items) : Ctx × List Items × List Items :=
         let (c, lets, rest) := s
+        if let some l := kindsAlone c cl then ({ c with avoid := c.avoid ++ lettersIn cl }, lets ++ l, rest ++ [cl]) else
         match introduction c cl with
         | some l => ({ c with avoid := c.avoid ++ lettersIn cl }, lets ++ l, rest)
         | none => match objectClause c is cl with
@@ -4578,10 +4627,19 @@ def adjectiveObjects (c : Ctx) (o : Items) : Option Items := do
   let np ← [(w!"real", ph!"real numbers"), (w!"odd", ph!"odd integers"), (w!"even", ph!"even integers")].lookup a
   some (s ++ say (posOf o) (w!"be" :: np))
 
+/-- `Let $n$ be even.` about a new letter in a proof: `Let $n$ be an integer. Suppose that $n$ is even.` (`kindsAlone`), so that the condition ends with its case,
+`Let $n$ be even. Then A. Let $n$ be odd. Then B.` `o`: the words behind `let`. -/
+def letAdjective (c : Ctx) (o : Items) : Option (List Items) := match o with
+  | [.mt ts, .wd b t, .wd a u] => if b != w!"be" then none else
+    let said : Items := .mt ts :: say t.pos ph!"is" ++ [.wd a u]
+    (kindsAlone c said).map (· ++ [say (posOf o) ph!"suppose that" ++ said])
+  | _ => none
+
 /-- One object of `Let …`: with its verb, and with a noun for an adjective alone. -/
 def objectSentences (c : Ctx) (o : Items) : List Items :=
   let p := posOf o
   let l := say p ph!"let"
+  if let some ls := letAdjective c o then ls else
   if let some o' := adjectiveObjects c o then [l ++ o'] else
   match o with
   | .mt ts :: x :: _ =>
@@ -5406,6 +5464,8 @@ def supposeStep (c : Ctx) (is : Items) : Step :=
     let lead := if has [w!"that"] own then own else say p ph!"suppose that"
     let step (s : Ctx × List Items) (cl : Items) : Ctx × List Items :=
       let (c, out) := s
+      if let some l := kindsAlone c cl then
+        ({ c with avoid := c.avoid ++ lettersIn cl }, out ++ l ++ [(if out.isEmpty then lead else say p ph!"suppose that") ++ cl]) else
       match introduction c cl with
       | some l => ({ c with avoid := c.avoid ++ lettersIn cl }, out ++ l)
       | none => match (if cl.any (·.isM) then objectClause c is cl else none) with
@@ -5414,7 +5474,7 @@ def supposeStep (c : Ctx) (is : Items) : Step :=
         -- which would introduce `x` again and drop the interval)
         | none => ({ c with avoid := c.avoid ++ lettersIn cl }, out ++ [(if out.isEmpty then lead else say p ph!"suppose that") ++ cl])
     let out := ((clausesOf r).foldl step (c, [])).2
-    let lost : Bool := has [w!"now"] own && !out.head?.any (starts (lead.map (·.key)))
+    let lost : Bool := has [w!"now"] own && !out.any (starts (lead.map (·.key)))
     (if lost || out == [is] || (out.length == 1 && (out.head?.map (·.map (·.key))) == some (is.map (·.key))) then [] else [out]) ++
     -- (`Suppose that A for every NP`: the binder in front)
     match clausesOf r with
@@ -7644,6 +7704,52 @@ def inAllCases : Items → Option (Nat × Items)
       | some (n, r') => some (n, if r'.head?.any (·.key == [44]) then dropComma r' else i :: r')
       | none => (inAllCases r).map fun (n, r') => (n, i :: r')
 
+/-- `This is wrong, so $x<1$.`, `Our assumption cannot be true, so $x<1$.` in a proof: the words refute the assumption, `This is a contradiction, so $x<1$.` They are no reason that a
+reader may leave out: what follows `so` is said without the assumption. -/
+def sayRefuted (is : Items) : Option Items := do
+  let links : List (List Codes) := [ph!", so", ph!", and so", ph!", hence", ph!", and hence", ph!", therefore", ph!", and therefore", ph!", thus", ph!", and thus"]
+  let i ← (List.range (min is.length 14)).find? fun i => links.any (starts · (is.drop i))
+  let a := is.take i
+  let a := ((after [ph!"but", ph!"hence", ph!"thus", ph!"therefore", ph!"so", ph!"however", ph!"and", ph!"now", ph!"consequently"] a).map dropComma).getD a
+  let its : List (List Codes) := [w!"the", w!"our"].flatMap fun t => [w!"assumption", w!"hypothesis"].map fun n => [t, n]
+  let false' : List (List Codes) := [ph!"false", ph!"wrong", ph!"untrue", ph!"incorrect", ph!"not true", ph!"not correct"]
+  let ofThis : List (List Codes) := false'.map (w!"is" :: ·) ++ [ph!"is not the case", ph!"cannot be true", ph!"cannot be the case", ph!"cannot be right", ph!"cannot be correct"] ++
+    [ph!"is against", ph!"violates"].flatMap fun v => its.map (v ++ ·)
+  let ofIt : List (List Codes) := [ph!"is", ph!"was", ph!"must be"].flatMap (fun v => false'.map (v ++ ·)) ++
+    [ph!"cannot be true", ph!"cannot be right", ph!"cannot be correct", ph!"cannot hold", ph!"fails", ph!"does not hold", ph!"is violated", ph!"is not satisfied"]
+  let says : Bool := (after [ph!"this", ph!"that"] a).any (fun r => ofThis.any fun w => starts w r && r.length == w.length) ||
+    (after (ph!"this assumption" :: ph!"this hypothesis" :: its) a).any fun r => ofIt.any fun w => starts w r && r.length == w.length
+  if says then some (say (posOf is) ph!"this is a contradiction" ++ is.drop i) else none
+
+/-- `If $y\ge0$, then $x+y>1$, and we have a contradiction.`: one sentence, and so its last part stands under the condition, `If $y\ge0$, then $x+y>1$, a contradiction.` -/
+def sayReached (is : Items) : Option Items := do
+  let (a, _, r) ← cutLast [ph!", and so", ph!", and", ph!", so", ph!"and"] is
+  if !a.any (·.isM) || !has [w!"if", w!"whenever", w!"when", w!"for", w!"implies"] a then none
+  let got ← after [ph!"we have", ph!"we get", ph!"we reach", ph!"we obtain", ph!"we arrive at", ph!"we come to", ph!"we are led to", ph!"this is", ph!"that is"] r
+  let ends ← after [ph!"a contradiction", ph!"the desired contradiction", ph!"the contradiction"] got
+  some (dropCommaEnd a ++ say (posOf r) ph!", a contradiction" ++ ends)
+
+/-- `Both cases give $x^2\ge0$.`, `Combining the two cases gives $x^2\ge0$.`, `The two cases are exhaustive, so $x^2\ge0$.`, `One of the two cases holds, so $x^2\ge0$.`:
+`In both cases, $x^2\ge0$.` -/
+def sayInCases (is : Items) : Option Items := do
+  let gives : List (List Codes) := [ph!"give", ph!"gives", ph!"yield", ph!"yields", ph!"show", ph!"shows", ph!"imply", ph!"implies", ph!"prove", ph!"proves"].flatMap fun v => [v ++ ph!"that", v]
+  let group : List (List Codes) := [ph!"the two", ph!"these two", ph!"both", ph!"the", ph!"these", ph!"all", ph!"all the", ph!"all three", ph!"the three", ph!"these three"]
+  let i ← (is.take 9).findIdx? (·.isIn [w!"cases"])
+  let a := ((after [ph!"hence", ph!"thus", ph!"therefore", ph!"so", ph!"now", ph!"finally"] (is.take i)).map dropComma).getD (is.take i)
+  let r := is.drop (i + 1)
+  let is' (ws : List (List Codes)) (a : Items) : Bool := ws.any fun w => starts w a && a.length == w.length
+  let both : Bool := a.any (·.isIn [w!"both", w!"two"])
+  let rest ← if is' [ph!"both", ph!"the two", ph!"all", ph!"all three"] a then
+      (after gives r).orElse fun _ => if is' [ph!"the two"] a then after [ph!"are complete , so", ph!"are exhaustive , so"] r else none
+    else if is' (group.map (w!"combining" :: ·)) a then after (gives ++ [ph!", we get", ph!", we obtain", ph!", we have", ph!", we see that", ph!", we conclude that"]) r
+    else if is' group a then after [ph!"are complete , so", ph!"are exhaustive , so", ph!"exhaust all possibilities , so"] r
+    else if is' ([ph!"the two", ph!"these two", ph!"these", ph!"the"].map (ph!"one of" ++ ·)) a then
+      after [ph!"holds , so", ph!"must hold , so", ph!"occurs , so", ph!"must occur , so", ph!"applies , so"] r
+    else none
+  let rest := dropComma rest
+  if !startsClause rest then none
+  some (say (posOf is) (if both then ph!"in both cases ," else ph!"in all cases ,") ++ rest)
+
 /-- Whether a statement has a condition of its own (`If $B$, then $A$.`), or compares two sets: `Conversely, …` after it is the converse of this statement. -/
 def statesCondition (is : Items) : Bool :=
   let arrows : List Codes := [w!"Rightarrow", w!"implies", w!"Longrightarrow", w!"iff", w!"Leftrightarrow", w!"Longleftrightarrow", w!"subseteq", w!"subset", w!"supseteq",
@@ -9769,9 +9875,9 @@ def search {α : Type} (read : List Codes → List PTok → List (List α)) (eve
 
 /-- The readings of a sentence that has none of its own. -/
 def readings {α : Type} (read : List Codes → List PTok → List (List α)) (every : Bool) (limit : Nat) (c : Ctx) (ts : List PTok) : List (List α) :=
-  -- (its own readings were tried)
+  -- (its own readings were tried, without what a sentence in front of it says of its letters: `Let $n$ be an integer. Suppose that $n$ is even.`)
   let key := ts.map (·.tok)
-  (search (fun given t => if t.map (·.tok) == key then [] else read given t) every limit 6 c [(key, [])] ts).2
+  (search (fun given t => if t.map (·.tok) == key && !(letters t).any given.contains then [] else read given t) every limit 6 c [(key, [])] ts).2
 
 /-! ### Before every reading
 
