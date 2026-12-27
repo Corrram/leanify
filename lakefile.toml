@@ -960,6 +960,12 @@ srcDir = "tests"
 globs = ["NaturalRefused.+"]
 
 [[lean_lib]]
+# What stands in front of a statement and behind it, how far it reaches, and displays of several formulas.
+name = "NaturalStatements"
+srcDir = "tests"
+globs = ["NaturalStatements.+"]
+
+[[lean_lib]]
 # How far a word reaches inside one sentence: `not`, `and`, `or`, a range, a condition, an exponent;
 # what is read, and what gets a finding because it has two meanings.
 name = "NaturalScope"
