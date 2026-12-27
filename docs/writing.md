@@ -81,9 +81,9 @@ the hat of `S_s` where `\widehat` is defined, `\min\{a,b,c\}` takes three argume
   `\sin{x+1}` as `\sin x+1`. Where the formula says something else without them, it is refused:
   write `(2x)^2` and `\sin(x+1)`. In `\sin{x}`, `1/{x^2}` and `{(x+1)}^2` they change nothing.
 * An index or an exponent in parentheses names another object, such as the order statistic `x_{(1)}`
-  or the derivative `f^{(2)}`. It is refused unless the article defines the notation
-  (`We write $x_{(1)}$ for $\min\{x,y\}$.`). Powers of numbers are read with it: `2^{(n)}`,
-  `e^{(x+1)}`.
+  or the derivative `f^{(2)}`. It is refused unless the article introduces the notation with
+  `We write`: `We write $x_{(1)}$ for $\min\{x,y\}$.` Powers of a numeral and of `e` are read with
+  it: `2^{(n)}`, `e^{(x+1)}`.
 
 Functions:
 
@@ -13210,7 +13210,8 @@ for two things, and are refused:
 
 * two phrases introduce the letter, one inside the other: `For every real number $x$, $f(x)>0$ for
   all $x\in A$.`, `For every integer $n>3$ there is an integer $n>5$.`, `For every real number $x$,
-  $f(x)>0$ if $f(x)>1$ for all $x\in A$.`;
+  $f(x)>0$ if $f(x)>1$ for all $x\in A$.` Behind a comma, a range at the end is one more condition:
+  `For every $x\in A$ we have $x>0$, for every $x\in B$.`;
 * the claim binds the letter of its condition anew, and would lose the condition;
 * the sentence introduces a letter anew with which another letter of the sentence is described:
   after `Let $a>0$ and let $f$ be a continuous function on $[0,a]$.`,
