@@ -1064,6 +1064,66 @@ introduces its letter again, `Suppose that $f(x)>0$, and $f(x)>1$ for all $x\in 
 the range). -/
 def grouped (e : Env) (rs : List Run) : Bool := !listed rs || (takenAgain e rs true).isSome
 
+/-! ### Descriptions
+
+`$e$ is the element of $G$ with $ex=x$ for all $x\in G$` says that no other element is such. The range belongs to the condition, and so does each further
+condition on `e` (`with $ex=x$ and $e\in H$`): cut off from it, it would leave a condition that other objects meet too. -/
+
+/-- A statement that says which object it is about, `$x$ is [not] the integer with $2x=4$`: what stands in front of `is`, and the words behind `the`. -/
+def description (is : Items) : Option (Items × Items) := do
+  let k ← is.findIdx? (·.isIn [w!"is", w!"are", w!"be"])
+  let r := is.drop (k + 1)
+  let r := if r.head?.any (·.key == w!"not") then r.drop 1 else r
+  if k == 0 || !r.head?.any (·.key == w!"the") then none
+  some (is.take k, r.drop 1)
+
+/-- Whether the words with which a statement says which object it is about name one of the letters `vs`, and the object does not: `$e$ is the element of $G$
+with $ex=x$` for `x`. `inCondition`: a condition among the words names it. -/
+def describes (inCondition : Bool) (vs : List Codes) (is : Items) : Bool := match description is with
+  | some (s, np) => !meet vs (lettersIn s) && meet vs (lettersIn (if inCondition then np.dropWhile fun i =>
+      !i.isIn [w!"with", w!"such", w!"satisfying", w!"satisfies", w!"that", w!"which", w!"whose", w!"where"] else np))
+  | none => false
+
+/-- What stands behind `$x$ is the integer with $x^2=4$` where it is about `x` again: `and $x>0$` is one more condition that says which integer it is
+(`some (some r)`: what follows it). A list (`, $x>0$ and $x<9$`), `or $x=1$` and `and $x$ is positive` can be that or a statement of their own
+(`some none`). -/
+def furtherCondition (cur is : Items) : Option (Option Items) := do
+  let ([.mt s], np) ← description cur | none
+  let some [v] := Natural.singles s | none
+  let states (i : Item) : Bool := match i with | .mt ts => isStatement ts && (Natural.letters ts).contains v | _ => false
+  if !has [w!"with", w!"such", w!"satisfying"] np || !(cur.getLast?).any states then none
+  let comma := is.head?.any (·.key == [44])
+  let i :: rest := dropComma is | none
+  let joined := i.isIn [w!"and", w!"or", w!"but"]
+  let r := if joined then rest else i :: rest
+  let stated := r.head?.any states
+  if comma then (if !joined && stated then some none else none) else
+  if i.key == w!"and" && stated then
+    let r := r.drop 1
+    -- (`… and $x>0$ if $C$`, `… and $x>0$ or $C$`: `unclearCond`, `unclearMix`)
+    if r.isEmpty || r.head?.any (·.isIn [[44], [59], w!"and", w!"then"]) || iffWords.any (starts · r) ||
+        (r.head?.any (·.key == w!"for") && (r[1]?).any (·.isIn rangeWords)) then some (some r) else none
+  else
+    let again : Bool := match r with | .mt ts :: w :: _ => Natural.singles ts == some [v] && w.isIn verbWords | _ => false
+    if joined && (stated || again) then some none else none
+
+def unclearFurther : Codes :=
+  w!"what stands behind the condition of `is the …` names the object again: it may be one more condition that says which object it is, or a statement of its own. Join conditions with `and`, as formulas ($x$ is the integer with $x^2=4$ and $x>0$), or write two sentences"
+
+def unclearDescribed : Codes :=
+  w!"the range at the end may belong to the condition that says which object it is, or to the whole statement: write it directly behind this condition, with `for all` ($e$ is the element of $G$ with $ex=x$ for all $x\in G$), or give the statement a sentence of its own"
+
+/-- The letters of the ranges that stand behind words that name them and say which object a statement is about: `n` of `$S$ is the set of integers less
+than $n$ for all $n\in A$` (`Compile.theNoun`). -/
+def rangesBehind (is : Items) : List Codes :=
+  ((List.range is.length).flatMap fun k => match description (is.drop k) with
+    | some ([_], np) => (List.range np.length).flatMap fun j => match np.drop j with
+      | a :: q :: r => if j > 0 && a.key == w!"for" && q.isIn rangeWords && !(np[j - 1]?).any (·.isIn [w!"and", w!"or", w!"but", w!"that", w!"then"]) then
+          (Natural.newLetters { avoid := [] } r).filter (lettersIn (np.take j)).contains
+        else []
+      | _ => []
+    | _ => []).eraseDups
+
 /-! ### What stands in front of the first statement, and the later ones
 
 `If $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$.`: the condition is one of every statement behind it. The same holds for a
@@ -1317,8 +1377,14 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
       if r.isEmpty then .ok none else match connective e true cur r with
         | some x => .ok (some x)
         | none => unread
+    match furtherCondition cur is with
+    | some (some r) => return ← scan f e (cur ++ is.take (is.length - r.length)) r
+    | some none => if !e.lenient then unclear unclearFurther
+    | none => pure ()
     let anew ← if Natural.endsInWith cur then pure [] else e.anewBehind cond (dropComma is)
     if let some (s, r) ← rangeAt cond (e.without anew) (dropComma is) then
+      -- (`$e$ is the element of $G$ with $ex=x$ for all $x\in G$`: a part of the condition, `Grammar.everyNPAfter`)
+      if describes true s.own cur then return (cur ++ s.words, none, ← next r)
       return (cur, some s, ← next r)
     match connective e false cur is with
     | some (.cond, comma, r) =>
@@ -1433,6 +1499,8 @@ def one : Nat → Env → Place → Run → R Got
   | f + 1, e, pl, r => do
     match r.tail with
     | some t =>
+      -- (`$e$ is the element of $G$ with $ex=x$ whenever $x\in G$`)
+      if !e.lenient && describes true t.own (r.group ++ r.body) then unclear unclearDescribed
       -- (the letters of a range, and of what stands in front, are in force in the statement: `for every $a>0$ the equation $x^2=a$ has …` is not
       -- about an unknown `a`)
       let r' := { r with tail := none }
@@ -1492,6 +1560,8 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     -- (`every $x\in A$ satisfies $x<k$ for some integer $k$`: the range stands under the words of its own statement, `one`)
     let alone := k == i && n == 0 && (r.above t || r.introduces t)
     if !alone && grp.any fun s => s.introduces t || (s.above t && meet (s.names e) t.own) then unread
+    -- (`$e$ is the element of $G$ with $ex=x$, and $ey=y$ for all $x,y\in G$`)
+    if !e.lenient && grp.any (fun s => describes true t.own (s.group ++ s.body)) then unclear unclearDescribed
     let r0 := (rs[k]?).getD default
     -- (not across what joins them more loosely than what stands before)
     if k > start && (grp.drop 1).any (·.weight > r0.weight) then unread
