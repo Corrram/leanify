@@ -24542,7 +24542,7 @@ def valueFrame (c : SentCtx) (ks : List Clause) : M (Option (Nat × Codes × Boo
 
 /-- Whether a range that is a bound alone behind `every` or `all` takes the place of what was assumed of its letters (`rangesAnew`): they stood before the sentence. -/
 def takesPlace (c : SentCtx) (st : St) : Bind → Bool
-  | .every vs d => Math.boundAlone d && !st.additive && vs.all fun v => st.quantified.contains v &&
+  | .every vs d => Math.boundAlone d && !st.additive && vs.all fun v => st.quantified.any (·.1.contains v) &&
       !st.opened.any fun o => o.env == st.curEnv && o.name == v && (o.sent == c.idx || o.how != .byLet)
   | _ => false
 
