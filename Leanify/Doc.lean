@@ -24016,6 +24016,46 @@ def knownOf (ws : List Codes) (x : Codes) : M Bool := do
   set st
   pure known
 
+/-- The words in front of the formula of a definition, which a definition does not say: `convex function` of `the convex function $f(x)=x^2$`, of `the convex function $f$
+given by $f(x)=x^2$` and of `Let $f$ be the convex function defined by $f(x)=x^2$.`, `positive number` of `$c$ denotes the positive number $2$` and of `We denote the positive
+number $2$ by $c$.` `made`: whether the sentence defines the symbol. -/
+def wordsInFront (toks : List PTok) (made : Codes → Bool) : List Natural.Items :=
+  let is := Natural.items (Flex.sentenceBody toks)
+  let arts : List Codes := [w!"the", w!"a", w!"an"]
+  let inNoun (i : Natural.Item) : Bool := match i with
+    | .wd w _ => !(arts ++ Flex.apposStops ++ Flex.notInName ++ [w!"be", w!"and", w!"defined", w!"given"]).contains w
+    | i => i.key == [45]
+  -- (`given by $…$`, `be defined on $D$ by $…$`, `on $D$ given by $…$`)
+  let byFormula (r : Natural.Items) : Bool :=
+    let r := r.takeWhile fun (i : Natural.Item) => !i.isIn (Flex.notInName.filter (![w!"is", w!"are"].contains ·) ++ [w!"and", w!"let"])
+    ((r.dropWhile fun (i : Natural.Item) => !i.isIn [w!"given", w!"defined"]).any fun (i : Natural.Item) => i.isIn [w!"by"])
+  -- the words before the piece `k`, after their article, and the words behind an article that `r` begins with, with what follows them
+  let front (k : Nat) : Natural.Items :=
+    let ws := ((is.take k).reverse.takeWhile inNoun).reverse
+    if ws.length < k && ((is[k - ws.length - 1]? : Option Natural.Item).any fun i => i.isIn arts) then ws else []
+  let behind (r : Natural.Items) : Natural.Items × Natural.Items := match r with
+    | a :: r => if a.isIn arts then (r.takeWhile inNoun, r.dropWhile inNoun) else ([], r)
+    | [] => ([], [])
+  let value (r : Natural.Items) : Bool := match r with
+    | .mt _ :: more => match more with | [] => true | i :: _ => i.isIn [[44], w!"for"]
+    | _ => byFormula r
+  (List.range is.length).filterMap fun k => do
+    let .mt ts ← (is[k]? : Option Natural.Item) | none
+    let b := Natural.bodyOf ts
+    let parts : Option (List PTok × PTok × List PTok) := Flex.splitTop (fun (t : Tok) => t == .msym 58 || t == .cmd w!"colon" || Flex.isRelTok t) b
+    let eq : Bool := parts.any fun (x : List PTok × PTok × List PTok) => x.2.1.tok == .msym 61 || x.2.1.tok == .cmd w!"coloneqq"
+    if !made (← Flex.defHead ((parts.map (·.1)).getD b)).key then none
+    let r := is.drop (k + 1)
+    let ws : Natural.Items := if eq || byFormula r && !(front k).isEmpty then front k else
+      if k > 0 && ((is[k - 1]? : Option Natural.Item).any fun i => i.isIn [w!"by"]) then
+        -- (`denote by $c$ the positive number $2$`, `denote the positive number $2$ by $c$`)
+        let (ws, r) := behind r
+        if ws.isEmpty then (if k > 1 && ((is[k - 2]? : Option Natural.Item).any fun i => i.isM) then front (k - 2) else []) else if value r then ws else []
+      else match r with
+        | v :: r => let (ws, r) := behind r; if v.isIn [w!"be", w!"is", w!"denote", w!"denotes"] && value r then ws else []
+        | [] => []
+    if ws.isEmpty then none else some ws
+
 /-- A sentence that defines a symbol by a formula which can say two things: a pair, which is also an open interval (`Natural.loosePairs`), and a value
 without the argument of the function, `Let $f(x)=0$.`, where the text has written `f` before in a sentence that is not read (`Natural.constantValues`): it
 can say where `f` has this value. `globs`: the number of the definitions before the sentence; `sets`: the names of the pairs that the article uses as sets
@@ -24051,6 +24091,18 @@ def valueNotLoose (toks : List PTok) (globs : Nat) (sets : List Codes) : M Unit 
           pure (match b.pred with | none | some (.lam _ .tt .tt) => false | _ => true)) fun _ => pure false
       set st
       if says then fail E.finding (named ++ w!"something of the value that is not read: leave them out, or say it in a sentence of its own")
+  -- (the words in front of a definition: an adjective of the vocabulary says something of the value, `convex function`, `positive number`, and so does `integer`.
+  -- Other words are its name, `the kinetic energy`, `the positive part`, `the convex conjugate`)
+  let general : List Codes := Flex.namedValues ++ [w!"function", w!"functional", w!"map", w!"mapping", w!"polynomial", w!"sequence", w!"constant", w!"scalar", w!"parameter", w!"real",
+    w!"set", w!"matrix", w!"vector", w!"operator"]
+  let types : List Ty := [.real, .fn .real .real] ++ (st.globs.drop globs).map (·.ty)
+  let adjectives : List (List Codes) := [w!"natural"] :: (st.vocab.mods.filter fun m => types.contains m.ty).filterMap fun m =>
+    (m.phrase.mapM fun (i : PItem) => match i with | .w c => some c | _ => none).map List.reverse
+  for ws in wordsInFront toks made do
+    let words : List Codes := (ws.map (·.key)).reverse
+    let before := (words.drop 1).dropWhile [w!"real", w!"valued", [45], w!"auxiliary", w!"corresponding", w!"associated", w!"standard", w!"usual"].contains
+    if words.head?.any [w!"integer", w!"prime", w!"rational"].contains || (words.head?.any general.contains && adjectives.any fun a => !a.isEmpty && before.take a.length == a) then
+      fail E.finding (w!"the words \"" ++ Natural.wordsText ws ++ w!"\" in front of the formula say something of the value that is not read: leave them out, or say it in a sentence of its own")
   -- (`Let $f(x)=\{x\}$.`: values that are sets of numbers)
   let rec ofSets : Ty → Bool
     | .fn .real .prop => true

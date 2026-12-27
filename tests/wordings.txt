@@ -6440,3 +6440,35 @@ For $n\ge1$ let $c_n=\frac1n$. \begin{theorem} The sequence $(c_n)$ is decreasin
 
 Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $0$.
 ~ Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $1$.
+
+# Words in front of a definition that say something of its value
+
+The increasing function $f(x)=-x$ is concave.
+! the words "increasing function" in front of the formula
+
+Consider the convex function $f(x)=-x^2$. Then $f(1)=-1$.
+! the words "convex function" in front of the formula
+
+Let $f$ be the convex function on $\mathbb{R}$ given by $f(x)=-x^2$. Then $f(1)=-1$.
+! the words "convex function" in front of the formula
+
+Define the integer $c=\frac12$. Then $c<2$.
+! the words "integer" in front of the formula
+
+Let $c$ denote the positive number $-1$. Then $c<2$.
+! the words "positive number" in front of the formula
+
+We denote the positive number $-1$ by $c$. Then $c<2$.
+! the words "positive number" in front of the formula
+
+For every $x\in\mathbb{R}$, the positive number $f(x)=x$ is at most $x^2+1$.
+! the words "positive number" in front of the formula
+
+Consider the real function $f(x)=-x^2$. Then $f(1)=-1$.
+= Let $f(x)=-x^2$. Then $f(1)=-1$.
+
+Consider the positive part $g(x)=\max(x,0)$. Then $g(1)=1$.
+= Let $g(x)=\max(x,0)$. Then $g(1)=1$.
+
+Let $f$ be the kinetic energy given by $f(x)=x^2$. Then $f(1)=1$.
+= Let $f$ be the function given by $f(x)=x^2$. Then $f(1)=1$.
