@@ -265,11 +265,17 @@ def quantified (vars : List Codes) : Items → List Codes
     (if i.isIn [w!"every", w!"each", w!"all", w!"any", w!"no", w!"some", w!"there", w!"exists", w!"exist", w!"many"] then boundBy vars rest else []) ++
       quantified vars rest
 
+/-- The letters that a phrase names. The `n` of `there is a sequence $(a_n)$` is the index of the sequence, and none of them: a range behind it (`such that $a_n\ge0$ for
+all $n$`) does not introduce it again. -/
+def namedBy (q : Items) : List Codes := (q.flatMap fun i => match i with
+  | .mt ts => (match Natural.sequenceLetter ts with | some a => [a] | none => Natural.letters ts)
+  | _ => []).eraseDups
+
 /-- The letters that a phrase introduces: those that nothing has named so far, and those that it binds, also if the article has given them a
 meaning (`for every $\gamma\in\Gamma$` beside a map `\gamma_C`). -/
 def Env.introduced (e : Env) (q : Items) : List Codes :=
   let bs := bound e.settled q
-  (lettersIn q).filter fun n => !e.known.contains n || bs.contains n
+  (namedBy q).filter fun n => !e.known.contains n || bs.contains n
 
 /-- The letters that the operators of a formula bind. -/
 def bindersOf : Nat → MT → List Codes
@@ -280,21 +286,24 @@ def bindersOf : Nat → MT → List Codes
     | .quant _ vs _ _ => vs
     | _ => []) ++ m.children.flatMap (bindersOf f)
 
-/-- The letters that stand in a formula only under an operator that binds them: `k` in `\sum_{k=1}^na_k`, and `t` in `\int_0^1f(t)\,dt`, with the `d` of
+/-- The letters that stand in a formula only under an operator that binds them: `k` in `\sum_{k=1}^na_k`, `n` in `a_n\to0`, and `t` in `\int_0^1f(t)\,dt`, with the `d` of
 the differential. The condition `if $f\ge0$ and $\int_0^1f(t)\,dt=0$` introduces neither of them. -/
 def boundOnly (ts : List PTok) : List Codes :=
-  let ops : List Codes := [w!"int", w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap", w!"mapsto"]
+  let ops : List Codes := [w!"int", w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap", w!"mapsto", w!"to"]
   let b := bodyOf ts
   if !b.any (fun t => match t.tok with | .cmd n => ops.contains n | _ => false) then [] else
-  match (Math.simplify (b.length + 1) b).bind Math.parseFormula with
+  match (Math.simplify (b.length + 1) b).bind fun ts => Math.parseFormula ts <|> Grammar.seqLimitMT ts with
   | some m => let own := bindersOf 64 m; (Natural.letters ts).filter fun v => (v == w!"d" || own.contains v) && !standsFree v 64 m
   | none => []
 
-/-- The letters that a statement names and does not bind, also not in a set (`$A\subseteq\{x\in\mathbb{R}:x>0\}$`), a sum or an integral. -/
+/-- The letters that a statement names and does not bind, also not in a set (`$A\subseteq\{x\in\mathbb{R}:x>0\}$`), a sum or an integral. `$(a_n)$` names the sequence
+`a`, and no index. -/
 def freeIn (e : Env) (is : Items) : List Codes :=
   let q := quantified e.settled is
   let ls := is.flatMap fun i => match i with
-    | .mt ts => let own := Natural.setLetters ts ++ boundOnly ts; (Natural.letters ts).filter (!own.contains ·)
+    | .mt ts => (match Natural.sequenceLetter ts with
+      | some a => [a]
+      | none => let own := Natural.setLetters ts ++ boundOnly ts; (Natural.letters ts).filter (!own.contains ·))
     | _ => []
   ls.eraseDups.filter (!q.contains ·)
 
@@ -598,7 +607,7 @@ def manyPhrase (e : Env) (q : Items) : Option Scope := do
   let _ ← plug .absurd 8 c
   let own := e.introduced r
   if own.isEmpty then none
-  some { kind := .some, many := true, own, names := (lettersIn r).filter (!own.contains ·), uses := usesOf r, wrap := fun x => (plug x 8 c).getD .absurd,
+  some { kind := .some, many := true, own, names := (namedBy r).filter (!own.contains ·), uses := usesOf r, wrap := fun x => (plug x 8 c).getD .absurd,
          given := own.map fun v => { letter := v, kind := true, more := true } }
 
 /-- The quantifier phrase `q` (`for all $x\in X$ with $x>0$`) as what it says of a statement, as the grammar reads it. A condition on letters in
@@ -625,7 +634,7 @@ def phraseAlone (e : Env) (q : Items) : Option Scope :=
   | some (bs, hs) =>
     -- (`for $a>1$` of a constant `a` of the article is a condition)
     let binds := (q[1]?).any (fun i => !i.isM) || (match q.find? (·.isM) with | some (.mt ts) => ts.any (·.tok == .cmd w!"in") | _ => false)
-    let ls := lettersIn q
+    let ls := namedBy q
     let own := if binds then e.introduced q else ls.filter (!e.known.contains ·)
     let names := ls.filter (!own.contains ·)
     let large := has [w!"sufficiently", w!"enough"] q
@@ -766,7 +775,7 @@ def existFront (e : Env) (is : Items) : Option (Scope × Items) := do
   let _ ← plug .absurd 8 c
   let own := e.introduced a
   if own.isEmpty then none
-  some ({ kind := .exist, own, names := (lettersIn a).filter (!own.contains ·), wrap := fun x => (plug x 8 c).getD .absurd, object := w == ph!"with",
+  some ({ kind := .exist, own, names := (namedBy a).filter (!own.contains ·), wrap := fun x => (plug x 8 c).getD .absurd, object := w == ph!"with",
           given := own.map fun v => { letter := v, kind := true, more := true } }, r')
 
 /-- `every NP $x$ satisfies φ`, `every NP $x$ is …`: the phrase `for every NP $x$`, what the words after it say of its object, and the letter. -/
@@ -2447,9 +2456,23 @@ def impliedInside (e : Env) (is : Items) : Option Codes :=
     | .error (.unclear msg) => if msg == unclearBoth then some msg else none
     | _ => none
 
-/-- The finding about a condition inside a sentence (`mixed`, `ended`, `impliedInside`, `listedInside`): what stands behind one of the `links`, up to the next comma or link. -/
+/-- The finding about a condition inside a sentence of which a display holds the last statements, where the words group them in another way: `such that $x>0$ and
+\[x<1,\text{ or }x=-2.\]`. -/
+def displayedInside (links : List (List Codes)) (e : Env) (is : Items) : Option Codes :=
+  if e.together.isEmpty then none else
+  (List.range is.length).findSome? fun i => do
+    let r ← after links (is.drop i)
+    let here := (opening r).takeWhile fun x => !x.isIn [[59], [58], w!"then", w!"we", w!"let", w!"such"]
+    let here := (here.reverse.dropWhile (·.isIn [[44], w!"and"])).reverse
+    if !startsStatement here then none else
+    match condition { e.with (lettersIn (is.take i)) with skeleton := true } here with
+    | .error (.unclear msg) => if msg == unclearDisplay then some msg else none
+    | _ => none
+
+/-- The finding about a condition inside a sentence (`mixed`, `ended`, `impliedInside`, `listedInside`, `displayedInside`): what stands behind one of the `links`, up to the next
+comma or link. -/
 def mixedInside (links : List (List Codes)) (e : Env) (is : Items) : Option Codes :=
-  (impliedInside e is).orElse fun _ => (listedInside e is).orElse fun _ =>
+  (impliedInside e is).orElse fun _ => (listedInside e is).orElse fun _ => (displayedInside links e is).orElse fun _ =>
   if !has [w!"and"] is || !has [w!"or", w!"for"] is then none else
   (List.range is.length).findSome? fun i => do
     let r ← after links (is.drop i)
@@ -2578,6 +2601,21 @@ def rangeBehindIf (e : Env) (is : Items) : Bool := match condFront is with
     | none => false
   | _ => false
 
+/-- Whether several equations about the terms of one sequence stand behind `defined by` or `given by`: `The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and
+$F_{n+2}=F_{n+1}+F_n$ for $n\ge0$.` They are the values of one object, and no statements of their own. -/
+def valuesBehindBy (is : Items) : Bool :=
+  let base (x : Item) : Option Tok := match x with
+    | .mt ts => if ![[Tok.msym 61], [Tok.cmd w!"coloneqq"]].contains (relsOf ts) then none else match bodyOf ts with
+      | a :: u :: _ => if u.tok == .msym 95 then some a.tok else none
+      | _ => none
+    | _ => none
+  (List.range is.length).any fun k => match is.drop k with
+    | v :: b :: r => v.isIn [w!"defined", w!"given", w!"recursively"] && b.key == w!"by" &&
+      match ((r.takeWhile fun x => x.isM || x.isIn [[44], w!"and"]).filter (·.isM)).map base with
+      | some a :: more => !more.isEmpty && more.all (· == some a)
+      | _ => false
+    | _ => false
+
 /-- The reading of a sentence made of several statements (`none`: it is not one, or it is not read here). `vars`: the letters in force; `names`: the
 names of the article; `constants`: the letters among them that are numbers, `\pi`. `reworded`: the sentence is not the author's but one that small steps made of it, and
 `A and B if and only if C` gets no reading (the author's sentence may say it of one statement, `$a$ divides both $b$ and $c$ if and only if $C$`). An
@@ -2595,7 +2633,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   if is.length > 200 || !(joined || has [w!"suppose", w!"assume"] (is.take 4)) ||
       is.head?.any (·.isIn [w!"let", w!"define", w!"denote", w!"write", w!"set", w!"put", w!"fix", w!"call"]) ||
       has [w!"called", w!"say", w!"said", w!"call", w!"denote", w!"denotes", w!"means", w!"write", w!"equality", [59]] is ||
-      toks.any (·.tok == .cmd w!"coloneqq") then none else
+      toks.any (·.tok == .cmd w!"coloneqq") || valuesBehindBy is then none else
   let fuel := 6 * is.length + 60
   let compound (rs : List Run) : Bool := match rs with
     | [r] => !r.fronts.isEmpty || r.tail.isSome || r.done.isSome

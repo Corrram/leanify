@@ -41,6 +41,10 @@ def top(s, sep):
             i += len(sep)
             j = i
             continue
+        elif s.startswith("\\,", i):
+            # a thin space is no comma
+            i += 2
+            continue
         i += 1
     out.append(s[j:])
     return out

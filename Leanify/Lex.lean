@@ -553,6 +553,16 @@ def afterItem (out : List PTok) : Bool :=
     | _ => false
   | _ => false
 
+/-- Words that join an item of a list with the others, or say when it holds: `\item[Either] … \item[Or] …`, `\item[If] … \item[Then] …`. -/
+def joiningWords : List Codes := [w!"either", w!"or", w!"neither", w!"nor", w!"and", w!"but", w!"if", w!"iff", w!"then", w!"else", w!"otherwise", w!"unless", w!"except",
+  w!"not", w!"only", w!"when", w!"whenever", w!"while", w!"whereas", w!"where", w!"for", w!"case", w!"cases", w!"suppose", w!"assume", w!"assuming", w!"let", w!"given",
+  w!"since", w!"because", w!"provided", w!"thus", w!"hence", w!"therefore", w!"so"]
+
+/-- Whether the label of an item is such a word, also `(or)` and `Or.`: it is a word of the text, and no name of the item (`Compile.joinedLabel`). -/
+def joinsItems (label : Codes) : Bool :=
+  let r := label.dropWhile w!"().:,-* ".contains
+  joiningWords.contains (((r.reverse.dropWhile w!"().:,-* ".contains).reverse).map lower)
+
 /-- The heading in the optional argument of `\item`, which ends with a period:
 `[\emph{Monotonicity.}]`, `[\textbf{Step 1.}]`, `[Title.]`, `[\emph{Case $x\ge0$.}]`. Its
 offset in the text, its text (without the font), the text after `]` and the number of code
@@ -573,7 +583,8 @@ def itemTitle (rest : Codes) : Option (Nat × Codes × Codes × Nat) :=
           if t.getLast? == some 125 then (sp2 + fo.length, t.dropLast) else (0, [92])
         | none => (0, inner)
       let t := (core.reverse.dropWhile isSpace).reverse
-      if t.getLast? == some 46 && t.any isLetter then
+      -- (`\item[If.]`, `\item[Only if.]`: the heading of a direction)
+      if t.getLast? == some 46 && t.any isLetter && (!joinsItems t || t.map lower == w!"if.") then
         some (sp + 1 + off, core, after, sp + inner.length + 2)
       else none
     | _ => none
@@ -582,7 +593,7 @@ def itemTitle (rest : Codes) : Option (Nat × Codes × Codes × Nat) :=
 /-- The mark of an item, `\item[(i)]`, `\item[(a)]`, `\item[b)]`, `\item[2.]`, `\item[\textbf{(c)}]`:
 the number of characters through its `]`. A mark is a label of at most six letters, digits and
 `().-*` without a space; it is layout, not a word of the text (`\item[Step 1.]` is a heading,
-`itemTitle`). -/
+`itemTitle`, and `\item[Or]` a word of the text, `joinsItems`). -/
 def itemMark (rest : Codes) : Option Nat :=
   let (r, sp) := spaces rest
   match r with
@@ -596,7 +607,7 @@ def itemMark (rest : Codes) : Option Nat :=
         | some fo => if core.getLast? == some 125 then (core.drop fo.length).dropLast else core
         | none => core
       let markChar (c : Nat) : Bool := isLetter c || isDigit c || [40, 41, 46, 45, 42].contains c
-      if !core.isEmpty && core.length ≤ 6 && core.all markChar then some (sp + inner.length + 2) else none
+      if !core.isEmpty && core.length ≤ 6 && core.all markChar && !joinsItems core then some (sp + inner.length + 2) else none
     | _ => none
   | _ => none
 

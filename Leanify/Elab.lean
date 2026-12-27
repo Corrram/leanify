@@ -4631,6 +4631,8 @@ def lcmTm (a b : Tm) : Tm :=
 /-- Standard constants and sets: `\pi`, `\emptyset`, `\mathbb{R}` and its rays. -/
 def builtinConst (n : Codes) : Option (Tm × Ty) :=
   if n == w!"\\pi" then some (.prim .pi, .real)
+  -- (Euler's number, where the article has a letter `e` and a function `\exp` of its own, `UprightE`)
+  else if n == w!"\\mathrm e" then some (.app (.prim (.realFn .exp)) (.num 1), .real)
   else if n == w!"\\emptyset" || n == w!"\\varnothing" then some (.lam .real .tt (.not .tt), .fn .real .prop)
   else if n == w!"\\mathbb{R}" then some (.lam .real .tt .tt, .fn .real .prop)
   else if n == w!"\\mathbb{Z}" then some (.lam .real .tt (.app (.prim .isInt) (.loc 0)), .fn .real .prop)
@@ -4643,8 +4645,21 @@ def builtinConst (n : Codes) : Option (Tm × Ty) :=
   else if n == w!"\\mathbb{N}" || n == w!"\\mathbb{N}_0" then
     some (.lam .real .tt (.app (.prim .isNat) (.loc 0)), .fn .real .prop)
   else if n == w!"\\mathbb{R}_{>0}" then some (.lam .real .tt (.lt (.num 0) (.loc 0)), .fn .real .prop)
-  else if n == w!"\\mathbb{R}_{\\ge0}" then some (.lam .real .tt (.le (.num 0) (.loc 0)), .fn .real .prop)
+  -- (`\mathbb{R}_+` where the article does not say that it is `(0,\infty)`)
+  else if n == w!"\\mathbb{R}_{\\ge0}" || n == w!"\\mathbb{R}_+" then some (.lam .real .tt (.le (.num 0) (.loc 0)), .fn .real .prop)
   else none
+
+/-- The ray that a name for a set of real numbers stands for: `some true` for the positive numbers, `some false` for the nonnegative ones. What the article says of
+the name counts, and without that its usual meaning. -/
+def rayNamed (st : St) (n : Codes) : Option Bool :=
+  let own : List Nat := (st.globs.zipIdx.filter fun (g, i) => g.key == n && !g.family && visibleIn st i).map (·.2)
+  let value : Option Tm := match own.getLast? with
+    | some i => st.values[i]?
+    | none => if n == w!"\\mathbb{R}_{++}" then (builtinConst w!"\\mathbb{R}_{>0}").map (·.1) else (builtinConst n).map (·.1)
+  match value with
+  | some (.lam .real .tt (.lt (.num 0) (.loc 0))) => some true
+  | some (.lam .real .tt (.le (.num 0) (.loc 0))) => some false
+  | _ => none
 
 /-- An index: one of the index names, or a letter the article declares to be an integer. -/
 def isIndex (st : St) (v : Codes) : Bool := Math.isIndexName v || st.letters.contains v
@@ -5862,8 +5877,8 @@ def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
         if n == w!"\\mathbb{R}" then none
         else if (w!"\\mathbb{N}").isPrefixOf n || (w!"\\mathbb{Z}").isPrefixOf n then some { a with closed := true, scattered := true }
         else if (w!"\\mathbb{Q}").isPrefixOf n then some { a with scattered := true, dense := n == w!"\\mathbb{Q}" }
-        else if [w!"\\mathbb{R}_{>0}", w!"\\mathbb{R}_{++}"].contains n then some { a with opened := true, interval := true }
-        else if [w!"\\mathbb{R}_{\\ge0}", w!"\\mathbb{R}_{\\geq0}", w!"\\mathbb{R}_{\\geqslant0}"].contains n then some { a with closed := true, interval := true }
+        else if (w!"\\mathbb{R}_").isPrefixOf n && (rayNamed st n).isSome then
+          some (if rayNamed st n == some true then { a with opened := true, interval := true } else { a with closed := true, interval := true })
         else match originOf st n with
           | none => some { a with own := t.bound }
           | some o' =>
@@ -6697,6 +6712,64 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
       | .defined ty p => return some { base := .type ty (some p), conds }
       | .total ty => return some { base := .type ty none, conds }
       | _ => return none
+
+/-- The mark of the last term of a sum in the domain of a letter (`withEnds`). -/
+def endMark : Codes := w!"@end"
+
+/-- The first or the last term of the sums and products of a formula that begin or end at the letter `v`: `a_v` of `\sum_{k=0}^va_k`, of
+`\prod_{k=v}^\infty a_k` and of `\sum_{j=0}^v\sum_{k=0}^ja_k`. -/
+def endTerms (v : Codes) : Nat → MT → List MT
+  | 0, _ => []
+  | f + 1, m =>
+    let binds : Bool := match m with
+      | .bigop _ w _ _ _ | .int _ _ _ w | .limit w _ _ | .image _ w _ => w == v
+      | .quant _ vs _ _ => vs.contains v
+      | .mapsto p _ | .setOf p _ _ | .setCond p _ => MT.mentions v 32 p
+      | _ => false
+    let is (m : MT) : Bool := match m with | .id w => w == v | _ => false
+    if binds then [] else
+    (match m with
+      | .bigop _ w lo hi b =>
+        if !(is lo || is hi) then [] else (MT.valueTerms w 64 b ++ endTerms w f b).filterMap fun u => match u with
+          | .sub (.id x) (.id i) => if i == w then some (.sub (.id x) (.id v)) else none
+          | _ => none
+      | _ => []) ++ (MT.children m).flatMap (endTerms v f)
+
+/-- The domain `d` of the letters `vs` with the terms of the formulas `fs` that say it (`Math.withUses`). For a letter that no term has in a subscript, these are
+the last terms of the sums (`endTerms`), with a mark. -/
+def withEnds (vs : List Codes) (fs : List MT) (d : MT) (later : List Codes := []) : MT :=
+  let d' := Math.withUses vs fs d later
+  let (dflt, uses, ls) := (Math.valueUses d').getD (d', [], later)
+  let (dom, isAlone) := Math.aloneOf dflt
+  if !isAlone || !Math.isUnstatedReals dom then d' else
+  let ends := (vs.filter fun v => fs.all fun m => (MT.valueTerms v 64 m).isEmpty).flatMap fun v => fs.flatMap (endTerms v 64)
+  if ends.isEmpty then d' else .app (.id w!"@values") (dflt :: .tuple (ls.map .id) :: (uses ++ ends.map fun t => .app (.id endMark) [t]))
+
+/-- The terms with the mark of `withEnds`. -/
+def endsOf (uses : List MT) : List MT := uses.filterMap fun u => match u with
+  | .app (.id s) [t] => if s == endMark then some t else none
+  | _ => none
+
+/-- What an index letter `v` ranges over that the text gives without a domain `d` (`for all $n$`) and that no term has in a subscript (`valueDomain`): the indices of the
+last terms `ends` of the sums, `n` of `$\sum_{k=0}^na_k\ge0$ for all $n$`. Where there are none, the indices of the sequences of the scope whose index has this letter: it is the
+one of `Let $(a_n)$ be a sequence`, as in `$a_0\le n$ for some $n$`. The letter is an integer, and a family with other indices does not say what it is. A letter that the
+article declares has its kind from there. -/
+def indexDomain (sc : Scope) (v : Codes) (d : MT) (ends : List MT) : M (Option ValueDomain) := do
+  let (dom, isAlone) := Math.aloneOf d
+  let st ← get
+  if !isAlone || !Math.isUnstatedReals dom || !Math.isIndexLetter v || st.letters.contains v then return none
+  let integers (r : ValueRange) : Bool := match r with
+    | .nat _ | .list .. => true
+    | .defined .real p => (factsOf (match p with | .lam _ .tt b => b | p => p)).any fun c => match c with
+      | .app (.prim .isInt) (.loc 0) | .app (.prim .isNat) (.loc 0) => true
+      | _ => false
+    | _ => false
+  let ofEnds ← ends.filterM fun t => do pure ((← valueRanges sc v [t]).any fun u => integers u.range)
+  let ofSeqs : List MT := (st.seqIndex.filter fun (e, x, n, _) =>
+    n == v && (e == st.curEnv || st.curProved == some e) && (lookupLocal sc x).isSome).map fun (_, x, _, _) => .sub (.id x) (.id v)
+  let terms := if ofEnds.isEmpty then ofSeqs else ofEnds
+  if terms.isEmpty then return none
+  valueDomain sc [v] v terms
 
 /-! ### Limits and derivatives at the end of a domain
 
@@ -10154,6 +10227,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             vs.all (fun w => Math.isIndexLetter w && onlyStarts w 64 body) then .id w!"\\mathbb{R}" else marked
         let st0 ← get
         if let some m := bindLoose (explained sc st0) isAll vs marked body then return ← term f sc pf m
+        -- (`$\sum_{k=0}^na_k\ge0$ for all $n$`: an index of the sequence)
+        if let some d ← indexDomain sc v marked (endTerms v 64 body) then
+          if let .inl s ← d.close v then
+            noteUnsaid [v]
+            return ← term f sc pf (.quant isAll [v] s (if rest.isEmpty then body else .quant isAll rest marked body))
         let (dom, ints) ← aloneDom vs marked
         -- (in the second reading of a sentence, `for all $x$` is about the elements of a type of the article)
         if (Math.aloneOf marked).2 && (Math.sharedWith dom).isNone then
@@ -10938,6 +11016,7 @@ where
         | .id [101] => do
           pure ((lookupLocal sc [101]).isNone && ((← lookupGlob [101]).all fun (_, g) => g.family) &&
             !(← get).unreadMeaning [101] && !(← get).anew.contains [101])
+        | .id n => pure (n == w!"\\mathrm e")
         | _ => pure false
       if isE then do
         let a ← term f sc pf e
