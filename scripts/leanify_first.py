@@ -12,7 +12,7 @@ from leanify_suggest import Files, check, checker, compiled_texts
 def classify(message):
     if re.search(r"ambiguous|different meanings|several meanings", message):
         return "author choice"
-    if re.search(r"is not defined|is then undefined|unbound variable|say what kind", message):
+    if re.search(r"is not defined|is then undefined|is not introduced|say what kind", message):
         return "missing declaration"
     if re.search(r"unknown noun|unknown notation|unknown adjective", message):
         return "unsupported vocabulary"

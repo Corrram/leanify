@@ -282,6 +282,9 @@ def failedMessage (e : Err) : String :=
   else if e.code == E.ambiguous then
     s!"{d}; say which is meant in the text (By a … we mean …)"
   else if e.isFinding || e.code == E.nounWords then d
+  -- (a letter that the sentence takes from the text, or that a symbol of the sentence was defined with, `For $x<1$, let $y=1-x$.`)
+  else if e.code == E.free && !d.isEmpty then
+    s!"{d} is not introduced at this place, and the sentence or a symbol in it depends on it: say before what {d} is (Let ${d}$ be …)"
   else if e.code == E.dependence then
     s!"the dependence of a constant is stated by variables ($k$, $I$) or the fixed data, not by \"{d}\"; name the variables it stands for"
   else errMessage e
@@ -855,6 +858,10 @@ inductive Stop where
   | upTo (before after : List String)
   /-- No form reads its beginning, the words `first`. -/
   | start (first : List String)
+  /-- A form reads its words with another formula in the place of `text`, which is not read. -/
+  | formula (text : String)
+  /-- A form reads it without a condition in parentheses. -/
+  | aside
   /-- It ends without a period, and a form reads it with one. -/
   | period
   /-- It is a question, which claims nothing. -/
@@ -877,27 +884,61 @@ def endStop (ctx : Context) (ts : List PTok) : Option Stop :=
     some .period
   else none
 
-/-- The words and the places of the formulas of a sentence. -/
+/-- The words and the places of the formulas of a sentence, with the signs at them that can stop its reading: `Then:`, `($…$)`. -/
 def shownWords (ps : List PTok) : List String :=
   let showTok (p : PTok) : Option String := match p.tok with
     | .word w => some (Codes.toString w)
     | .mopen => some "$…$"
     | .begin e => if Lex.wDisplayEnvs.contains e then some "\\[…\\]" else none
     | _ => none
-  ps.filterMap fun p => if p.math && p.tok != .mopen then none else showTok p
+  let rec go : List PTok → List String → String → List String
+    | [], acc, _ => acc.reverse
+    | p :: ps, acc, front =>
+      if p.math && p.tok != .mopen then go ps acc front else
+      match p.tok with
+      | .punct 40 => go ps acc (front ++ "(")
+      -- (`by the bound (\ref{…}) we have …`: a reference is left out, and nothing stands in its parentheses)
+      | .punct 41 =>
+        if front.endsWith "(" then go ps ((front ++ "…)") :: acc) "" else
+        match acc with
+        | a :: rest => go ps ((a ++ ")") :: rest) front
+        | [] => go ps acc front
+      | .punct c =>
+        match acc with
+        | a :: rest => go ps (if [58, 59].contains c then (a ++ String.singleton (Char.ofNat c)) :: rest else acc) front
+        | [] => go ps acc front
+      | _ => match showTok p with
+        | some w => go ps ((front ++ w) :: acc) ""
+        | none => go ps acc front
+  go ps [] ""
+
+/-- A sentence without the conditions that stand in parentheses, `Let $x$ be a real number ($x\ne1$).`, `Set $a_n=\frac1n$ (for $n\ge1$).` -/
+def withoutAsides : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _ + 1, [] => []
+  | f + 1, t :: ts =>
+    if t.math || t.tok != .punct 40 then t :: withoutAsides f ts else
+    let r := match ts with
+      | w :: r => if Flex.isWs w [w!"for", w!"with", w!"if", w!"where"] then r else ts
+      | [] => []
+    if (r.head?.map (·.tok)) != some .mopen then t :: withoutAsides f ts else
+    let inner := r.takeWhile (·.tok != .mclose)
+    match r.drop (inner.length + 1) with
+    | c :: rest => if !c.math && c.tok == .punct 41 && inner.any (Flex.isRelTok ·.tok) then withoutAsides f rest else t :: withoutAsides f ts
+    | [] => t :: withoutAsides f ts
 
 /-- Where the reading of the sentence with the tokens `ts` stops: its longest beginning that
 is a sentence of a form that is read, cut before a word of the text. -/
 def proseStop (ctx : Context) (ts : List PTok) : Stop :=
   let shown := shownWords
-  -- (a cut before a word of the text, not inside a formula)
+  -- (a cut before a word of the text or a parenthesis, not inside a formula)
   let cuts := (List.range ts.length).filter fun k => k > 0 && (match ts[k]? with
-    | some p => !p.math && (match p.tok with | .word _ => true | _ => false)
+    | some p => !p.math && (match p.tok with | .word _ => (ts[k - 1]?).all (·.tok != .punct 40) | .punct 40 => true | _ => false)
     | none => false)
   -- (in the standard forms of its words, `whenever` for `as soon as`)
   let standard (ts : List PTok) : List PTok :=
     let n := 2 * ts.length + 20
-    let ts := Notation.satisfiesForm n (Notation.seqRanges n (Notation.andOver n (Notation.familyVars (Notation.rewriteWords Notation.standardWords n none ts))))
+    let ts := Notation.satisfiesForm n (Notation.seqRanges n (Notation.andOver n (Notation.familyVars (Notation.rewriteWords Notation.standardWords n none (Notation.plainWordings ts)))))
     Notation.unbraceFont n (Notation.oneToOne n (Notation.dropCounts (Notation.dropUnconstraining n (Notation.standardForms n false false none ts))))
   let parsed (ts : List PTok) : Bool := (Grammar.parseSentence { ctx, toks := standard ts, start := 0, stop := 0 }).isSome
   -- (also by a small step, `Since $x>3$, we have $x>2$.`: not many words without a formula, nor the beginnings of a very long sentence, which would
@@ -914,6 +955,23 @@ def proseStop (ctx : Context) (ts : List PTok) : Stop :=
   | some e => e
   | none =>
   if read 40 ts then .form else
+  let bare := withoutAsides (ts.length + 1) ts
+  if bare.length != ts.length && read 16 bare then .aside else
+  -- (`Then there is $x$ with $f(x)=\max f$.`: a form reads the words, with another formula in this place)
+  let unreadFormula (f : List PTok) : Bool :=
+    let inner := (f.drop 1).dropLast
+    !inner.isEmpty && (match Math.simplify (inner.length + 1) inner with
+      | none => true
+      | some ms =>
+        let ms := (Grammar.hoist ms).1
+        (Math.parseFormula ms).isNone && (Math.parseSig ms).isNone && (Grammar.binderMath ms).isNone && (Grammar.splitVars ms).isNone && (Grammar.seqBound ms).isNone) &&
+      ![[w!"We", w!"have"], [w!"Let"]].any fun front => parsed (front.map (⟨.word ·, 0, false⟩) ++ f ++ [⟨.punct 46, 0, false⟩])
+  let parts := (Flex.segs ts).map fun s => (s.2, s.1 && unreadFormula s.2)
+  let simple (f : List PTok) : List PTok :=
+    f.take 1 ++ [⟨.mvar 120, 0, true⟩] ++ (if f.any (Flex.isRelTok ·.tok) then [⟨.msym 61, 0, true⟩, ⟨.mnum 1, 0, true⟩] else []) ++
+      ((f.dropLast.getLast?.toList.filter (·.tok == .msym 46)) ++ (f.getLast?).toList)
+  let other := parts.find? (·.2)
+  if other.isSome && read 16 (parts.flatMap fun s => if s.2 then simple s.1 else s.1) then .formula (Codes.toString (Marks.quoteOf ((other.map (·.1)).getD []))) else
   match cuts.reverse.find? reads with
   | some k => .upTo ((shown (ts.take k)).reverse.take 4 |>.reverse) ((shown (ts.drop k)).take 4)
   | none =>
@@ -987,15 +1045,63 @@ def conditionReason (ts : List PTok) : Option String := do
   let x := Codes.toString (own.headD [])
   some s!"the definition would lose what the name says of ${x}$: write it in front, and ${x}$ alone in the name (For a real number $x$ with $x>1$, the weight of $x$ is $w(x)=…$)"
 
+/-- What to write instead of a definition under a condition in words, `If $x$ is positive, let $y=\sqrt x$.` -/
+def underReason (ts : List PTok) : Option String := do
+  let wordOf (p : PTok) : Codes := match p.tok with | .word w => if p.math then [] else Grammar.lower w | _ => []
+  let begins : Bool := match (ts.take 3).map wordOf with
+    | [a, b, c] => [w!"if", w!"when", w!"whenever", w!"assuming", w!"provided"].contains a || (a == w!"in" && (b == w!"case" || (b == w!"the" && c == w!"case")))
+    | _ => false
+  if !begins then none
+  let r := (ts.dropWhile fun p => p.math || p.tok != .punct 44).drop 1
+  let r := r.dropWhile fun p => [w!"then", w!"we"].contains (wordOf p)
+  let verb :: next :: _ := r | none
+  if ![w!"let", w!"set", w!"put", w!"define", w!"write", w!"denote"].contains (wordOf verb) || next.tok != .mopen then none
+  -- (`…, let $y=\sqrt x$.`: a formula that gives a value, and nothing behind it)
+  let formula := (r.drop 2).takeWhile (·.tok != .mclose)
+  if !(formula.any fun p => p.tok == .msym 61 || p.tok == .cmd w!"coloneqq") then none
+  if (r.drop (formula.length + 3)).any fun p => !(wordOf p).isEmpty then none
+  some "a definition under a condition is not read: for one object that the text has introduced, state the condition first as an assumption (Suppose that $x$ is positive. Set $y=\\sqrt x$.); \
+    for every such object, give a range (For every positive real number $x$, set $f(x)=\\sqrt x$.)"
+
+/-- What to write instead of `Let $x$ and $y$ be such that $x+y=1$.`, which does not say what the letters are, and of `Prove that $x^2>0$.`, which claims nothing. -/
+def openReason (ts : List PTok) : Option String := do
+  let wordOf (p : PTok) : Codes := match p.tok with | .word w => if p.math then [] else Grammar.lower w | _ => []
+  let first := wordOf (← ts.head?)
+  if [w!"prove", w!"show"].contains first && (ts[1]?.map wordOf).any [w!"that", w!"the"].contains then
+    some "it asks for a proof, and claims nothing: state the claim itself (Then $x^2>0$.)"
+  else
+  if first != w!"let" then none
+  let objects := (ts.drop 1).takeWhile fun p => p.math || p.tok == .mopen || p.tok == .mclose || p.tok == .punct 44 || wordOf p == w!"and"
+  let letters := objects.filterMap fun p => match p.tok with | .mvar c => some [c] | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none | _ => none
+  let alone := objects.all fun p => !p.math || match p.tok with
+    | .mvar _ | .mnum _ | .mopen | .mclose | .lbrace | .rbrace | .msym 44 | .msym 95 => true
+    | .cmd n => Math.greekNames.contains n
+    | _ => false
+  let next := ((ts.drop (1 + objects.length)).take 3).map wordOf
+  if !alone || letters.isEmpty || objects.any (·.tok == .msym 95) ||
+    !(next == ph!"be such that" || next.take 2 == ph!"such that" || [w!"with", w!"satisfy", w!"satisfying"].contains (next.headD [])) then none
+  let names := (letters.eraseDups).map fun n => s!"${Codes.toString n}$"
+  -- (`Let $f$ satisfy $f(1)=2$.`)
+  let applied : Bool := (ts.zip (ts.drop 1)).any fun (p, q) => q.math && q.tok == .msym 40 && (match p.tok with | .mvar c => p.math && letters.contains [c] | .cmd n => p.math && letters.contains (92 :: n) | _ => false)
+  let (all, are, one) := if names.length == 1 then (names.headD "", "is", if applied then "a function on $\\mathbb{R}$" else "a real number") else
+    (s!"{", ".intercalate names.dropLast} and {names.getLast?.getD ""}", "are", if applied then "functions on $\\mathbb{R}$" else "real numbers")
+  some s!"it does not say what {all} {are}: introduce {all} with a noun (Let {all} be {one} such that …), or, where the text has done so before, assume the condition (Suppose that …)"
+
+/-- What to write instead of a condition in parentheses. -/
+def asideText : String :=
+  "it is read without the condition in parentheses, which no form reads: write the condition with a word (a real number $x$ with $x\\ne1$, $a_n=\\frac1n$ for $n\\ge1$)"
+
 /-- Why a sentence is prose, in plain words: where its reading stops, and its words that
 have no reading (`leanify check --prose --json`). -/
 def proseReason (known : Std.HashSet String) (ctx : Context) (ts : List PTok) : String :=
   let q (ws : List String) : String := "\"" ++ " ".intercalate ws ++ "\""
-  if let some r := productReason ts <|> conditionReason ts then r else
+  if let some r := productReason ts <|> conditionReason ts <|> underReason ts <|> openReason ts then r else
   let stop := match proseStop ctx ts with
     | .form => "its form is read, and what it says is not"
     | .upTo b a => s!"a form reads it up to {q b}, and none reads it with {q a} after that"
     | .start f => s!"no form reads its beginning {q (f ++ ["…"])}"
+    | .formula f => s!"a form reads its words, and the formula {f} is not read"
+    | .aside => asideText
     | .period => "it ends without a period, and a form reads it with one"
     | .question => "it is a question, which claims nothing"
     | .empty => "it has no words that a form reads"
@@ -1329,13 +1435,15 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
           let stopHint : String := match unread.head? with
             | none => ""
             | some t =>
-              if let some r := productReason (toks[t]?.getD []) <|> conditionReason (toks[t]?.getD []) then s!"; {r}" else
+              if let some r := productReason (toks[t]?.getD []) <|> conditionReason (toks[t]?.getD []) <|> underReason (toks[t]?.getD []) <|> openReason (toks[t]?.getD []) then s!"; {r}" else
               match proseStop (S[t]!).1 (toks[t]?.getD []) with
               | .form | .empty => "; docs/writing.md lists the forms it reads"
               | .upTo before after =>
                 s!"; a form reads it up to \"{" ".intercalate before}\", and none reads it with \"{" ".intercalate after}\" after that (docs/writing.md lists the forms that are read)"
               | .start first =>
                 s!"; no form reads its beginning \"{" ".intercalate first} …\" (docs/writing.md lists the forms that are read)"
+              | .formula f => s!"; a form reads the words of the sentence, and the formula {f} is not read (docs/writing.md lists the notations that are read)"
+              | .aside => "; " ++ asideText
               | .period => "; it ends without a period, and a form reads it with one: write the period"
               | .question => "; it is a question, which claims nothing: state the answer as a claim"
           -- (what the end of the sentence says comes first)
