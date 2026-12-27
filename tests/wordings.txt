@@ -3965,8 +3965,8 @@ Let $(a_n)$ be a sequence of real numbers. Then for all $n\ge1$ we have $a_n\le 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then every real number $x$ satisfies $f(x)\le C$ for some constant $C$.
 ! one constant for all of its values or a number for each
 
-Let $(a_n)$ be a sequence of real numbers. Then $a_n\le C$ for some constant $C$ and all $n\ge1$.
-= Let $(a_n)$ be a sequence of real numbers. Then there is a constant $C$ such that $a_n\le C$ for all $n\ge1$.
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\le C$ for some constant $C$ and every integer $n\ge1$.
+= Let $(a_n)$ be a sequence of real numbers. Then there is a constant $C$ such that $a_n\le C$ for every integer $n\ge1$.
 
 Let $x$ be a real number. Then $x\le C$ for some constant $C$.
 = Let $x$ be a real number. Then there is a real number $C$ with $x\le C$.
