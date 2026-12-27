@@ -265,11 +265,17 @@ def quantified (vars : List Codes) : Items → List Codes
     (if i.isIn [w!"every", w!"each", w!"all", w!"any", w!"no", w!"some", w!"there", w!"exists", w!"exist", w!"many"] then boundBy vars rest else []) ++
       quantified vars rest
 
+/-- The letters that a phrase names. The `n` of `there is a sequence $(a_n)$` is the index of the sequence, and none of them: a range behind it (`such that $a_n\ge0$ for
+all $n$`) does not introduce it again. -/
+def namedBy (q : Items) : List Codes := (q.flatMap fun i => match i with
+  | .mt ts => (match Natural.sequenceLetter ts with | some a => [a] | none => Natural.letters ts)
+  | _ => []).eraseDups
+
 /-- The letters that a phrase introduces: those that nothing has named so far, and those that it binds, also if the article has given them a
 meaning (`for every $\gamma\in\Gamma$` beside a map `\gamma_C`). -/
 def Env.introduced (e : Env) (q : Items) : List Codes :=
   let bs := bound e.settled q
-  (lettersIn q).filter fun n => !e.known.contains n || bs.contains n
+  (namedBy q).filter fun n => !e.known.contains n || bs.contains n
 
 /-- The letters that the operators of a formula bind. -/
 def bindersOf : Nat → MT → List Codes
@@ -280,13 +286,13 @@ def bindersOf : Nat → MT → List Codes
     | .quant _ vs _ _ => vs
     | _ => []) ++ m.children.flatMap (bindersOf f)
 
-/-- The letters that stand in a formula only under an operator that binds them: `k` in `\sum_{k=1}^na_k`, and `t` in `\int_0^1f(t)\,dt`, with the `d` of
+/-- The letters that stand in a formula only under an operator that binds them: `k` in `\sum_{k=1}^na_k`, `n` in `a_n\to0`, and `t` in `\int_0^1f(t)\,dt`, with the `d` of
 the differential. The condition `if $f\ge0$ and $\int_0^1f(t)\,dt=0$` introduces neither of them. -/
 def boundOnly (ts : List PTok) : List Codes :=
-  let ops : List Codes := [w!"int", w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap", w!"mapsto"]
+  let ops : List Codes := [w!"int", w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap", w!"mapsto", w!"to"]
   let b := bodyOf ts
   if !b.any (fun t => match t.tok with | .cmd n => ops.contains n | _ => false) then [] else
-  match (Math.simplify (b.length + 1) b).bind Math.parseFormula with
+  match (Math.simplify (b.length + 1) b).bind fun ts => Math.parseFormula ts <|> Grammar.seqLimitMT ts with
   | some m => let own := bindersOf 64 m; (Natural.letters ts).filter fun v => (v == w!"d" || own.contains v) && !standsFree v 64 m
   | none => []
 
@@ -601,7 +607,7 @@ def manyPhrase (e : Env) (q : Items) : Option Scope := do
   let _ ← plug .absurd 8 c
   let own := e.introduced r
   if own.isEmpty then none
-  some { kind := .some, many := true, own, names := (lettersIn r).filter (!own.contains ·), uses := usesOf r, wrap := fun x => (plug x 8 c).getD .absurd,
+  some { kind := .some, many := true, own, names := (namedBy r).filter (!own.contains ·), uses := usesOf r, wrap := fun x => (plug x 8 c).getD .absurd,
          given := own.map fun v => { letter := v, kind := true, more := true } }
 
 /-- The quantifier phrase `q` (`for all $x\in X$ with $x>0$`) as what it says of a statement, as the grammar reads it. A condition on letters in
@@ -628,7 +634,7 @@ def phraseAlone (e : Env) (q : Items) : Option Scope :=
   | some (bs, hs) =>
     -- (`for $a>1$` of a constant `a` of the article is a condition)
     let binds := (q[1]?).any (fun i => !i.isM) || (match q.find? (·.isM) with | some (.mt ts) => ts.any (·.tok == .cmd w!"in") | _ => false)
-    let ls := lettersIn q
+    let ls := namedBy q
     let own := if binds then e.introduced q else ls.filter (!e.known.contains ·)
     let names := ls.filter (!own.contains ·)
     let large := has [w!"sufficiently", w!"enough"] q
@@ -769,7 +775,7 @@ def existFront (e : Env) (is : Items) : Option (Scope × Items) := do
   let _ ← plug .absurd 8 c
   let own := e.introduced a
   if own.isEmpty then none
-  some ({ kind := .exist, own, names := (lettersIn a).filter (!own.contains ·), wrap := fun x => (plug x 8 c).getD .absurd, object := w == ph!"with",
+  some ({ kind := .exist, own, names := (namedBy a).filter (!own.contains ·), wrap := fun x => (plug x 8 c).getD .absurd, object := w == ph!"with",
           given := own.map fun v => { letter := v, kind := true, more := true } }, r')
 
 /-- `every NP $x$ satisfies φ`, `every NP $x$ is …`: the phrase `for every NP $x$`, what the words after it say of its object, and the letter. -/
