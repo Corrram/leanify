@@ -4625,6 +4625,8 @@ def lcmTm (a b : Tm) : Tm :=
 /-- Standard constants and sets: `\pi`, `\emptyset`, `\mathbb{R}` and its rays. -/
 def builtinConst (n : Codes) : Option (Tm × Ty) :=
   if n == w!"\\pi" then some (.prim .pi, .real)
+  -- (Euler's number, where the article has a letter `e` and a function `\exp` of its own, `UprightE`)
+  else if n == w!"\\mathrm e" then some (.app (.prim (.realFn .exp)) (.num 1), .real)
   else if n == w!"\\emptyset" || n == w!"\\varnothing" then some (.lam .real .tt (.not .tt), .fn .real .prop)
   else if n == w!"\\mathbb{R}" then some (.lam .real .tt .tt, .fn .real .prop)
   else if n == w!"\\mathbb{Z}" then some (.lam .real .tt (.app (.prim .isInt) (.loc 0)), .fn .real .prop)
@@ -4637,8 +4639,21 @@ def builtinConst (n : Codes) : Option (Tm × Ty) :=
   else if n == w!"\\mathbb{N}" || n == w!"\\mathbb{N}_0" then
     some (.lam .real .tt (.app (.prim .isNat) (.loc 0)), .fn .real .prop)
   else if n == w!"\\mathbb{R}_{>0}" then some (.lam .real .tt (.lt (.num 0) (.loc 0)), .fn .real .prop)
-  else if n == w!"\\mathbb{R}_{\\ge0}" then some (.lam .real .tt (.le (.num 0) (.loc 0)), .fn .real .prop)
+  -- (`\mathbb{R}_+` where the article does not say that it is `(0,\infty)`)
+  else if n == w!"\\mathbb{R}_{\\ge0}" || n == w!"\\mathbb{R}_+" then some (.lam .real .tt (.le (.num 0) (.loc 0)), .fn .real .prop)
   else none
+
+/-- The ray that a name for a set of real numbers stands for: `some true` for the positive numbers, `some false` for the nonnegative ones. What the article says of
+the name counts, and without that its usual meaning. -/
+def rayNamed (st : St) (n : Codes) : Option Bool :=
+  let own : List Nat := (st.globs.zipIdx.filter fun (g, i) => g.key == n && !g.family && visibleIn st i).map (·.2)
+  let value : Option Tm := match own.getLast? with
+    | some i => st.values[i]?
+    | none => if n == w!"\\mathbb{R}_{++}" then (builtinConst w!"\\mathbb{R}_{>0}").map (·.1) else (builtinConst n).map (·.1)
+  match value with
+  | some (.lam .real .tt (.lt (.num 0) (.loc 0))) => some true
+  | some (.lam .real .tt (.le (.num 0) (.loc 0))) => some false
+  | _ => none
 
 /-- An index: one of the index names, or a letter the article declares to be an integer. -/
 def isIndex (st : St) (v : Codes) : Bool := Math.isIndexName v || st.letters.contains v
@@ -5856,8 +5871,8 @@ def aroundOf (st : St) (t : Ty) : Nat → Origin → Option Around
         if n == w!"\\mathbb{R}" then none
         else if (w!"\\mathbb{N}").isPrefixOf n || (w!"\\mathbb{Z}").isPrefixOf n then some { a with closed := true, scattered := true }
         else if (w!"\\mathbb{Q}").isPrefixOf n then some { a with scattered := true, dense := n == w!"\\mathbb{Q}" }
-        else if [w!"\\mathbb{R}_{>0}", w!"\\mathbb{R}_{++}"].contains n then some { a with opened := true, interval := true }
-        else if [w!"\\mathbb{R}_{\\ge0}", w!"\\mathbb{R}_{\\geq0}", w!"\\mathbb{R}_{\\geqslant0}"].contains n then some { a with closed := true, interval := true }
+        else if (w!"\\mathbb{R}_").isPrefixOf n && (rayNamed st n).isSome then
+          some (if rayNamed st n == some true then { a with opened := true, interval := true } else { a with closed := true, interval := true })
         else match originOf st n with
           | none => some { a with own := t.bound }
           | some o' =>
@@ -10909,6 +10924,7 @@ where
         | .id [101] => do
           pure ((lookupLocal sc [101]).isNone && ((← lookupGlob [101]).all fun (_, g) => g.family) &&
             !(← get).unreadMeaning [101] && !(← get).anew.contains [101])
+        | .id n => pure (n == w!"\\mathrm e")
         | _ => pure false
       if isE then do
         let a ← term f sc pf e

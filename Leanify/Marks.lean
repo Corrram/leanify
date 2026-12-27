@@ -954,7 +954,7 @@ def numberSymbol (ts : List PTok) : Option (Codes × NumberSet) :=
     | 81, [] => some (w!"\\mathbb{Q}", .rationals)
     | 82, [] => some (w!"\\mathbb{R}", .reals)
     | 67, [] => some (w!"\\mathbb{C}", .complex)
-    | 82, [.msym 95, .msym 43] => some (w!"\\mathbb{R}_{\\ge0}", .nonnegativeReals)
+    | 82, [.msym 95, .msym 43] => some (w!"\\mathbb{R}_+", .nonnegativeReals)
     | 82, [.msym 95, .msym 62, .mnum 0] => some (w!"\\mathbb{R}_{>0}", .positiveReals)
     | 82, [.msym 95, .cmd g, .mnum 0] => if [w!"ge", w!"geq", w!"geqslant"].contains g then some (w!"\\mathbb{R}_{\\ge0}", .nonnegativeReals) else none
     | _, _ => none
@@ -1082,7 +1082,7 @@ def usualWords : List (List Codes × List (List Codes)) := [
 
 /-- Whether a symbol has a meaning that `agrees` knows in words. -/
 def hasUsual (key : Codes) : Bool := usualWords.any (·.1.contains key) || [w!"\\mathbb{N}", w!"\\mathbb{N}_0", w!"\\mathbb{Z}", w!"\\mathbb{Q}", w!"\\mathbb{R}", w!"\\mathbb{C}",
-  w!"\\mathbb{R}_{\\ge0}", w!"\\mathbb{R}_{>0}"].contains key
+  w!"\\mathbb{R}_{\\ge0}", w!"\\mathbb{R}_{>0}", w!"\\mathbb{R}_+"].contains key
 
 /-- Whether what a sentence says of a symbol is what the symbol means already: `the circle number` of `\pi`, `the absolute value of $x$` of `|x|`. -/
 def agrees (key : Codes) (formula : List PTok) (what : Items) : Bool :=

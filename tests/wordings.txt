@@ -3683,6 +3683,157 @@ We write $s(n)$ for $n^2+1$. Put $s=3$. \begin{theorem} We have $s(2)=6$. \end{t
 We write $s(n)$ for $n^2+1$. \begin{theorem} Suppose that $s=3$. Then $s(1+1)=6$. \end{theorem}
 = \begin{theorem} Suppose that $s=3$. Then $s\cdot(1+1)=6$. \end{theorem}
 
+# Names of sets and signs that an article defines: two that differ in print are two, and two spellings that print the same are one
+
+We write $\mathbb{R}_+$ for the set of positive real numbers. \begin{theorem} Let $x\in\mathbb{R}_{\ge0}$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+$ for the set of positive real numbers. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+Throughout, $\mathbb{R}_+$ denotes the set of positive real numbers. \begin{theorem} Let $x\in\mathbb{R}_{\ge0}$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+$ for the set of positive real numbers. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+Let $\mathbb{R}_+=(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{\geq 0}$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} For every $x\in\mathbb{R}_{\ge0}$ we have $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} For every real number $x\ge0$ we have $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $\sqrt x>0$. \end{theorem}
+~ We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{\ge0}$. Then $\sqrt x>0$. \end{theorem}
+
+We write $\mathbb{R}_{\ge0}=[0,\infty)$ and $\mathbb{R}_+=(0,\infty)$. \begin{theorem} We have $0\in\mathbb{R}_+$. \end{theorem}
+~ We write $\mathbb{R}_{\ge0}=[0,\infty)$ and $\mathbb{R}_+=(0,\infty)$. \begin{theorem} We have $0\in\mathbb{R}_{\ge0}$. \end{theorem}
+
+We write $\mathbb{R}_{+}$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $\sqrt x>0$. \end{theorem}
+= We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{+}$. Then $\sqrt x>0$. \end{theorem}
+
+\begin{theorem} Let $x\in\mathbb{R}_+$. Then $\sqrt x\ge0$. \end{theorem}
+= \begin{theorem} Let $x\in\mathbb{R}_{\ge0}$. Then $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}^+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}^+$ for $(0,\infty)$. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}^+$. Then $\sqrt x>0$. \end{theorem}
+! nothing says what $\mathbb{R}^+$ is
+
+We write $\mathbb{R}_{>0}$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{\ge0}$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_{>0}$ for $(0,\infty)$. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}_+^*$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+^*$ for $(0,\infty)$. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}_+^*$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}^\ast_+$. Then $\sqrt x>0$. \end{theorem}
+= We write $\mathbb{R}_+^*$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+^*$. Then $\sqrt x>0$. \end{theorem}
+
+We write $\mathbb{R}^*$ for $\mathbb{R}\setminus\{0\}$. \begin{theorem} Let $x\in\mathbb{R}^\ast$. Then $x^2>0$. \end{theorem}
+= We write $\mathbb{R}^*$ for $\mathbb{R}\setminus\{0\}$. \begin{theorem} Let $x\in\mathbb{R}^*$. Then $x^2>0$. \end{theorem}
+
+We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}_0$. Then $n^2\ge0$. \end{theorem}
+~ We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n^2\ge0$. \end{theorem}
+
+We write $\mathbb{N}_0$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n^2\ge0$. \end{theorem}
+~ We write $\mathbb{N}_0$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}_0$. Then $n^2\ge0$. \end{theorem}
+
+We write $\mathbb{N}^*$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}^\ast$. Then $n^2\ge1$. \end{theorem}
+= We write $\mathbb{N}^*$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}^*$. Then $n^2\ge1$. \end{theorem}
+
+We write $\mathbb{N}^*$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}^*$. Then $n^2\ge0$. \end{theorem}
+~ We write $\mathbb{N}^*$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n^2\ge0$. \end{theorem}
+
+We write $\mathbb{N}_{\geq 1}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}_{\ge1}$. Then $n^2\ge1$. \end{theorem}
+= We write $\mathbb{N}_{\geq 1}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}_{\geq 1}$. Then $n^2\ge1$. \end{theorem}
+
+We write $\mathbb{Z}_{\geq 0}$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{Z}_{\ge0}$. Then $n^2\ge n$. \end{theorem}
+= We write $\mathbb{Z}_{\geq 0}$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{Z}_{\geq 0}$. Then $n^2\ge n$. \end{theorem}
+
+We write $\mathbb{Z}_+$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{Z}_{\ge0}$. Then $n^2\ge n$. \end{theorem}
+! no form reads its beginning
+
+We write $\mathbb{Z}_+$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{Z}^+$. Then $n^2\ge n$. \end{theorem}
+! nothing says what $\mathbb{Z}^+$ is
+
+We write $\varnothing$ for $\{0\}$. \begin{theorem} We have $0\notin\emptyset$. \end{theorem}
+~ We write $\varnothing$ for $\{0\}$. \begin{theorem} We have $0\notin\varnothing$. \end{theorem}
+
+We write $a\leq b$ if $a<b+1$. \begin{theorem} We have $2\le\frac32$. \end{theorem}
+= \begin{theorem} We have $2<\frac32+1$. \end{theorem}
+
+We write $a\ge b$ if $a>b-1$. \begin{theorem} We have $2\geq\frac52$. \end{theorem}
+= \begin{theorem} We have $2>\frac52-1$. \end{theorem}
+
+We write $a\ne b$ if $a<b$. \begin{theorem} We have $1\neq2$. \end{theorem}
+= \begin{theorem} We have $1<2$. \end{theorem}
+
+We write $a|b$ if $a<b$. \begin{theorem} We have $2\mid3$. \end{theorem}
+= \begin{theorem} We have $2<3$. \end{theorem}
+
+We write $a\mid b$ if $a<b$. \begin{theorem} We have $2\in\{x\in\mathbb{R}\mid x>1\}$. \end{theorem}
+= \begin{theorem} We have $2\in\{x\in\mathbb{R}:x>1\}$. \end{theorem}
+
+We write $A\setminus B$ for $A\cap B$. \begin{theorem} We have $0\in\mathbb{R}\backslash\{0\}$. \end{theorem}
+= \begin{theorem} We have $0\in\mathbb{R}\cap\{0\}$. \end{theorem}
+
+We write $\|x\|$ for $x^2$. \begin{theorem} We have $\lVert3\rVert=9$ and $\Vert2\Vert=4$. \end{theorem}
+= \begin{theorem} We have $3^2=9$ and $2^2=4$. \end{theorem}
+
+We write $\lVert x\rVert$ for $x^2$. \begin{theorem} We have $\|3\|=9$ and $\lvert3\rvert=3$. \end{theorem}
+= \begin{theorem} We have $3^2=9$ and $\lvert3\rvert=3$. \end{theorem}
+
+We write $\lvert x\rvert$ for $x^2$. \begin{theorem} We have $|3|=9$. \end{theorem}
+= \begin{theorem} We have $3^2=9$. \end{theorem}
+
+We write $\mathbb{P}(x)$ for $x^2$. We write $P(x)$ for $x^3$. \begin{theorem} We have $\mathbb{P}(2)=4$ and $P(2)=8$. \end{theorem}
+= \begin{theorem} We have $2^2=4$ and $2^3=8$. \end{theorem}
+
+We write $E(x)$ for $x^2$. \begin{theorem} We have $\mathbb{E}(2)=2$. \end{theorem}
+= \begin{theorem} We have $\mathbb{E}(2)=2$. \end{theorem}
+
+Let $x$ be a real number. Let $\bar x=x+1$ and let $\overline x=x+2$. \begin{theorem} We have $\bar x>x$. \end{theorem}
+~ Let $x$ be a real number. Let $\bar x=x+1$ and let $\overline x=x+2$. \begin{theorem} We have $\overline x>x$. \end{theorem}
+
+Let $x$ be a real number. Let $\tilde x=x+1$ and let $\widetilde x=x+2$. \begin{theorem} We have $\tilde x>x$. \end{theorem}
+~ Let $x$ be a real number. Let $\tilde x=x+1$ and let $\widetilde x=x+2$. \begin{theorem} We have $\widetilde x>x$. \end{theorem}
+
+Let $x$ be a real number. Let $\hat x=x+1$ and let $\widehat x=x+2$. \begin{theorem} We have $\hat x>x$. \end{theorem}
+~ Let $x$ be a real number. Let $\hat x=x+1$ and let $\widehat x=x+2$. \begin{theorem} We have $\widehat x>x$. \end{theorem}
+
+Let $\hat f(x)=x+1$. Let $\widehat f(x)=x+2$. \begin{theorem} We have $\widehat{f}(1)=3$. \end{theorem}
+~ Let $\hat f(x)=x+1$. Let $\widehat f(x)=x+2$. \begin{theorem} We have $\hat{f}(1)=3$. \end{theorem}
+
+We write $f^{-1}$ for $\frac1f$. \begin{theorem} Let $f(x)=2$. Then $f^{-1}(1)=\frac12$. \end{theorem}
+= \begin{theorem} Let $f(x)=2$. Then $\frac1{f(1)}=\frac12$. \end{theorem}
+
+Let $f\colon\mathbb{R}\rightarrow\mathbb{R}$ be a function. \begin{theorem} We have $f(0)^2\ge0$. \end{theorem}
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. \begin{theorem} We have $f(0)^2\ge0$. \end{theorem}
+
+We write $a|b$ if there is an odd integer $k$ with $b=ka$. \begin{theorem} We have $2\mid4$. \end{theorem}
+! gives the sign $a\mid b$ another meaning than the usual one
+
+Let $e>0$ be a real number. \begin{theorem} We have $\mathrm{e}^{e}>1$. \end{theorem}
+= Let $t>0$ be a real number. \begin{theorem} We have $\exp(t)>1$. \end{theorem}
+
+Let $e>0$ be a real number. \begin{theorem} We have $e+1<\mathrm{e}^e$ and $2<\mathrm{e}$. \end{theorem}
+= Let $t>0$ be a real number. \begin{theorem} We have $t+1<\exp(t)$ and $2<\exp(1)$. \end{theorem}
+
+We write $\exp(x)$ for $2^x$. Let $e>0$ be a real number. \begin{theorem} We have $\mathrm{e}^3=8$. \end{theorem}
+= \begin{theorem} We have $e^3=8$. \end{theorem}
+
+We write $\exp(x)$ for $2^x$. Let $e>0$ be a real number. \begin{theorem} If $x>\mathrm{e}$ and $\frac1{\mathrm{e}}<x$, then $\exp(x)>2$. \end{theorem}
+= \begin{theorem} If $x>e$ and $\frac1e<x$, then $2^x>2$. \end{theorem}
+
+Let $\mathrm{e}=3$. \begin{theorem} We have $\mathrm{e}<4$. \end{theorem}
+~ \begin{theorem} We have $\exp(1)<4$. \end{theorem}
+
+\begin{theorem} Let $t>0$ be a real number. Then $\mathrm{e}^{-t}<1$. \end{theorem}
+= \begin{theorem} Let $t>0$ be a real number. Then $e^{-t}<1$. \end{theorem}
+
+#vocab vectors
+
+We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{\ge0}^n$. Then $x\ge0$. \end{theorem}
+~ We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+^n$. Then $x\ge0$. \end{theorem}
+
+\begin{theorem} Let $x\in\mathbb{R}_+^n$. Then $x\ge0$. \end{theorem}
+= \begin{theorem} Let $x\in\mathbb{R}_{\ge0}^n$. Then $x\ge0$. \end{theorem}
+
 # Definitions inside a claim
 
 Let $f(t)=t^2$. The derivative of $f$ is $g(t)\coloneqq2t$.

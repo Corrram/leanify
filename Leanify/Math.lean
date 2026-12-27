@@ -298,9 +298,10 @@ def natsSub : List MTok → Option (Codes × List MTok)
   | .lb :: .digit 0 :: .rb :: rest => some (w!"\\mathbb{N}_0", rest)
   | _ => none
 
-/-- The subscript of a ray of real numbers: `\mathbb{R}_+` (also `_{+}`), `_{>0}`, `_{\ge0}`. -/
+/-- The subscript of a ray of real numbers: `\mathbb{R}_+` (also `_{+}`), `_{>0}`, `_{\ge0}`. The first and the last one are two names, for an article can say
+what `\mathbb{R}_+` is; without that they are one set (`Elab.builtinConst`). -/
 def realsSub : List MTok → Option (Codes × List MTok)
-  | .sym 43 :: rest | .lb :: .sym 43 :: .rb :: rest => some (w!"\\mathbb{R}_{\\ge0}", rest)
+  | .sym 43 :: rest | .lb :: .sym 43 :: .rb :: rest => some (w!"\\mathbb{R}_+", rest)
   | .lb :: .sym 62 :: .digit 0 :: .rb :: rest => some (w!"\\mathbb{R}_{>0}", rest)
   | .lb :: .cmd c :: .digit 0 :: .rb :: rest =>
     if c == w!"ge" || c == w!"geq" then some (w!"\\mathbb{R}_{\\ge0}", rest) else none
