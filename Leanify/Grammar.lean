@@ -8747,6 +8747,41 @@ def hypClauses : Nat → List Chunk → List Clause → List (List Chunk) → Op
     | some r' => hypClauses f r' (h :: acc) (cs.take (cs.length - r.length) :: spans)
     | none => some ((h :: acc).reverse, r)
 
+/-- Whether each range in a condition of several statements belongs to the statement before it alone, `$n=k^2$ for some integer $k$ and $n>5$`: at its end the
+condition ends, or `and` stands before a statement that is no second object of the range (`Math.hasAlso`, a verb, a left side that is no letter) and that does
+not name its letters. `wide`: words that may reach over several statements. -/
+def rangesApart (wide : List Codes) : Nat → List Chunk → Bool
+  | 0, _ => false
+  | _ + 1, [] => true
+  | f + 1, .w w :: rest =>
+    if w != w!"for" then !wide.contains w && rangesApart wide f rest else
+    match rest with
+    | .w q :: r =>
+      let words := r.takeWhile fun c => match c with | .w w => !wide.contains w && w != w!"and" | _ => false
+      match r.drop words.length with
+      | .m ts :: r =>
+        let own := ((nounMath ts).map (·.1)).orElse fun _ => lettersAlone ts
+        -- (`for some integers $a$ and $b$`)
+        let second : Option (List Codes × List Chunk) := match r with
+          | .w a :: .m us :: r' => if a != w!"and" || Math.hasAlso us || (match r' with | [] => false | .w b :: _ => b != w!"and" | _ => true) then none else
+            (lettersAlone us).map (·, r')
+          | _ => none
+        let letters := own.getD [] ++ (second.map (·.1)).getD []
+        let names (cs : List Chunk) : Bool := cs.any fun c => match c with
+          | .m ts | .d ts _ => letters.any fun v => ts.contains (.id v) || (v.head? == some 92 && ts.contains (.cmd (v.drop 1)))
+          | _ => false
+        [w!"some", w!"every", w!"each", w!"all"].contains q && own.isSome && match (second.map (·.2)).getD r with
+          | [] => true
+          | .w a :: r' => a == w!"and" && !names r' && rangesApart wide f r' && (match r' with
+            | .m us :: .w v :: _ => Math.hasAlso us || (nounMath us).isNone && ((lettersAlone us).isNone || statementVerbs.contains v)
+            | .m us :: _ => Math.hasAlso us || (nounMath us).isNone && (lettersAlone us).isNone
+            | _ => false)
+          | _ => false
+      | _ => false
+    | _ => false
+  | _ + 1, .p _ :: _ => false
+  | f + 1, _ :: rest => rangesApart wide f rest
+
 /-- The condition of a description: a statement, an existence, a statement with its range behind it (`such that $k^2>50$ for every integer $k>m$`), or
 several statements joined by `and`. Not several with a word that may reach over more than one of them. -/
 def descCondition (cs : List Chunk) : Option (Clause × List Chunk) := do
@@ -8756,8 +8791,7 @@ def descCondition (cs : List Chunk) : Option (Clause × List Chunk) := do
   | _ =>
     let wide : List Codes := [w!"or", w!"if", w!"iff", w!"either", w!"neither", w!"nor", w!"unless", w!"when", w!"whenever", w!"provided", w!"every", w!"each",
       w!"all", w!"any", w!"some", w!"no", w!"there", w!"for", w!"not", w!"with", w!"such", w!"where"]
-    if (cs.take (cs.length - r.length)).any fun c => match c with | .w w => wide.contains w | .p _ => true | _ => false then none
-    else some (Clause.both hs, r)
+    if rangesApart wide (cs.length + 1) (cs.take (cs.length - r.length)) then some (Clause.both hs, r) else none
 
 /-- `the least|smallest|minimal NP [such that|for which CLAUSE]`, `the largest|greatest|maximal
 …`, `the unique|only NP …`, `the number of NPs [such that|for which CLAUSE]` (the clause may be a

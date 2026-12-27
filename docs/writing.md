@@ -11181,7 +11181,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `… for all $(x,y)\in K$`, `there is $(x,y)\in K$ such that …`, `Let $(A,B)\in T$.`, `For every $(a,b)\in A\times B$, …` | the components of a pair in a set of pairs, each of the kind of its place (`(x,y)\in A^2` is still `x,y\in A`) |
 | `Then there exists a function $w\colon V\to\mathbb{R}$ such that $w(v)>0$ for every $v\in V$.` | an object that exists, with a signature or a condition on a set that the result binds (`Let $V$ be a finite set of real numbers.`) |
 | `Let $M$ be a finitely generated $R$-module.`, `a finite-dimensional $K$-vector space` | `a … module over $R$`: a formula and a hyphen before a noun that has a complement after `over` |
-| `Let $X$ be a complete and separable metric space.` | adjectives before a noun joined by `and` |
+| `Let $X$ be a complete and separable metric space.`, `Let $m$ and $n$ be positive and odd integers.` | adjectives before a noun joined by `and`: each object has both properties. `Let $m$ and $n$ be even and odd integers.` is refused |
 | `Then either $n$ is even or $n$ is odd.`, `Then $n$ has a prime factor $p\le\sqrt{n}$ or $n$ is prime.` | one of the clauses (`either` is left out; the noun phrase after `has a` ends before `or`) |
 | `Let $(a_n)$ be a sequence of real numbers that is either non-decreasing or non-increasing.`, `a sequence that is bounded above or bounded below` | an object with the one property or the other, after `that is` (`either` is left out; of a sequence, the properties of its terms, as before the noun). Each side is a modifier without `and` or a comma: with them the text does not say how far `or` reaches. Behind `and`, `either` shows it (`a sequence that is bounded and either increasing or decreasing`); without `either` the sentence is refused |
 | `$x<0$, $x=0$ or $x>0$`, `$x<0$ or $x=0$ or $x>0$`, `$x$ is positive, $x$ is negative or $x=0$`, `$x$ is positive, negative or zero` | one of them: a list whose last word is `or` is read as one, or not at all (a list with `and`, `$x^2\ge0$, $x^4\ge0$ and $x^6\ge0$`, is several claims) |
@@ -11564,6 +11564,7 @@ description, and it is no assumption of the result.
 | `Let $m$ be the smallest positive integer with $m^2>10$.` | the same. In a description without a letter of its own, the letter that is being defined stands for the number |
 | `For an integer $n\ge1$, let $m_n$ be the smallest positive integer with $m_n>n$.`, `… let $m(n)$ be …` | the same for each `n` |
 | `Let $m$ be the smallest positive integer $k$ such that $k>3$ and $k$ is even.`, `… $k$ such that there is a prime $p$ with $5<p<k$.`, `… $k$ such that $j^2>50$ for every integer $j>k$.` | the whole condition belongs to the description, up to the next comma. Behind a comma, a formula with the letter of the description still belongs to it: `$k$ with $k>3$, and $k^2\ne16$` |
+| `Let $m$ be the smallest integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$.` | both statements are about `n`, and `for some integer $k$` belongs to the first one: `m` is `9` |
 | `Let $x$ be the unique positive real number with $x^2=2$.` (`the only`) | the number with this property |
 | `Let $n$ be a positive integer, and let $k$ be the number of primes $p$ such that $p<n$.` | the primes below `n` are counted. What is counted has a letter of its own |
 | `Let $d$ be the smallest divisor of $n$ with $d>1$.` | the least of the divisors that are greater than `1` |
@@ -11758,6 +11759,7 @@ citations.
 | one of several values, a negated noun | `$x$ is $0$ or $1$`, `$p$ is either $2$, $3$ or $5$` (equal to one of them: `x=0` or `x=1`; values, not conditions); `$0$ is not a divisor of $n$`, `$H$ is not a normal subgroup of $G$`, `$0$ is not an eigenvalue of $A$` (the negation of `is a divisor of $n$`) |
 | containing | `$[0,1]$ contains $1/2$`, `$(0,1)$ does not contain $0$`, `the kernel of $\varphi$ contains $1$`, `$C$ contains $B$` (an element, `x\in S`; a set of the same elements, `B\subseteq C`: the types decide); `Let $A$ be a set of real numbers containing $0$.`, `Let $H$ be a subgroup of $G$ containing $g$.`, `every open subset of $X$ containing $x$` (the same, of the object of the noun) |
 | of the form | `There are infinitely many primes of the form $4k+3$.`, `Every prime of the form $4k+1$ is a sum of two squares.`, `$n$ is of the form $2k+1$`, `primes of the form $2^n-1$` (a number that is the value of the formula for some values of its letters that nothing else binds: integers, natural numbers where they stand in an exponent) |
+| of the form, with a condition | `Let $x$ be a real number of the form $n^2$ with $n>2$.`, `… of the form $2t$ with $t\in[0,1]$`, `… of the form $a+b\sqrt2$, where $a$ and $b$ are integers with $b>0$` (the words are about the letters of the form, and say what they are: `t` is a real number here. Refused: a bound alone on a letter that is not one of the usual names of integers, `… of the form $2t$ with $t>1$`) |
 | membership and divisibility in words | `the identity of $G$ lies in $H$`, `$g$ belongs to $H$`, `does not lie in`, `the order of $H$ divides the order of $G$`, `does not divide`, `exceeds` (either side a formula or a notion of the vocabulary with its arguments) |
 | having an object | with a vocabulary: `$f$ has a fixed point`, `$f$ has a unique fixed point`, `$G$ has an element of order $2$` (there is a `fixed point of $f$`, an `element of $G$ of order $2$`: the noun's complement is the subject). `$B$ spans $V$`, `$S$ generates $V$`: a spanning or generating set of it |
 | having an object with a condition, the value of a notion | `$n$ has a divisor $d$ with $1<d<n$`, `$n$ has a divisor $e$ such that $e^2\le n$` (there is a `divisor $d$ of $n$` with the condition); `$A$ has determinant zero`, `every nilpotent matrix has trace $0$`, `$G$ has exponent $6$` (the value of the notion `determinant of $A$`: `the determinant of $A$ is zero`; only a notion of the vocabulary, not a noun of several objects: `$A$ has eigenvalue $2$` is not read); `every orthogonal matrix has determinant $1$ or $-1$` (one of two values) |
@@ -12331,7 +12333,7 @@ object if it names the object, and to the whole sentence if it names a letter th
 | written | read as |
 | --- | --- |
 | `There is a real number $N$ such that $\frac1n<1$ for $n\ge N$.` | the range is a part of the statement about `N` |
-| `Let $a$ be a real number. There is no real number $x$ with $x^2=a$ for $a<0$.` (`if`, `whenever`) | `If $a<0$, then there is no real number $x$ with $x^2=a$.` |
+| `Let $a$ be a real number. There is no real number $x$ with $x^2=a$ for $a<0$.` (`if`, `whenever`; also after `Let $a<1$.`) | `If $a<0$, then there is no real number $x$ with $x^2=a$.` |
 
 These are refused:
 
@@ -13056,6 +13058,7 @@ each meaning:
 | `Every subgroup of a group $G$ of index $2$ is normal in $G$.` | `Let $G$ be a group. Every subgroup of $G$ of index $2$ is normal in $G$.` (a group has no index) |
 | `Every zero of a polynomial $p$ in $[0,1]$ is positive.` | the zero lies in $[0,1]$, and the zero is positive |
 | `Let $H$ be a subgroup of a group $G$ of order $n$.` (`of prime order`; `that is abelian`, `that is finite`) | refused: write `Let $G$ be a group of order $n$ and let $H$ be a subgroup of $G$.`, or `Let $G$ be a group and let $H$ be a subgroup of $G$ of order $n$.` |
+| `Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.` | the divisor is less than `n`, as `n` is not less than itself |
 | `Every divisor of an integer $n$ greater than $1$ is positive.` | refused: write `a divisor $d$ of an integer $n>1$`, or `a divisor $d>1$ of an integer $n$` |
 | `Every divisor of an integer $n$ coprime to $6$ is odd.` (`that is coprime to $6$`), `Every spanning subgraph of a graph $G$ with $5$ edges is connected.` | refused in the same way |
 

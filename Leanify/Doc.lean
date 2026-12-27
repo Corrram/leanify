@@ -1827,6 +1827,86 @@ def adjectiveCommas (V : Vocab) (notions : List (List Codes)) (ts : List PTok) :
     V.mods.filterMap (fun m => match m.phrase.getLast? with | some (.w w) => some w | _ => none) ++ notions.filterMap (·.getLast?)
   adjCommasAux firsts lasts [] ts
 
+/-- Adjectives that are said of several objects together. -/
+def jointAdjectives : List (List Codes) := [[w!"distinct"], [w!"coprime"], [w!"relatively", w!"prime"], [w!"disjoint"], [w!"independent"], [w!"linearly", w!"independent"],
+  [w!"identically", w!"distributed"], [w!"orthogonal"], [w!"consecutive"]] ++ ([[w!"distinct"], [w!"coprime"], [w!"relatively", w!"prime"], [w!"disjoint"], [w!"independent"],
+  [w!"orthogonal"]].map ([w!"pairwise"] ++ ·)) ++ [[w!"mutually", w!"disjoint"], [w!"mutually", w!"independent"]]
+
+/-- Adjectives of which an object has one at most: `even and odd integers` are some of the one and some of the other kind. -/
+def apartAdjectives : List (Codes × Codes) := [(w!"even", w!"odd"), (w!"positive", w!"negative"), (w!"positive", w!"nonpositive"), (w!"negative", w!"nonnegative"),
+  (w!"nonnegative", w!"nonpositive"), (w!"open", w!"closed"), (w!"left", w!"right"), (w!"upper", w!"lower"), (w!"inner", w!"outer"), (w!"first", w!"second"),
+  (w!"increasing", w!"decreasing"), (w!"nondecreasing", w!"nonincreasing"), (w!"increasing", w!"nonincreasing"), (w!"decreasing", w!"nondecreasing"), (w!"convex", w!"concave"),
+  (w!"minimal", w!"maximal"), (w!"prime", w!"composite"), (w!"algebraic", w!"transcendental"), (w!"real", w!"complex"), (w!"real", w!"imaginary"), (w!"initial", w!"terminal"),
+  (w!"projective", w!"injective"), (w!"injective", w!"surjective"), (w!"symmetric", w!"alternating"), (w!"discrete", w!"continuous"), (w!"singular", w!"regular"),
+  (w!"singular", w!"invertible"), (w!"singular", w!"continuous"), (w!"small", w!"large"), (w!"covariant", w!"contravariant"), (w!"nilpotent", w!"semisimple"), (w!"local", w!"global"), (w!"free", w!"torsion"),
+  (w!"finite", w!"infinite"), (w!"rational", w!"irrational"), (w!"row", w!"column")]
+
+/-- Whether no object has both adjectives, or one of them denies the other (`compact`, `noncompact`). -/
+def areApart (a b : List Codes) : Bool :=
+  let (x, y) := (a.getLast?.getD [], b.getLast?.getD [])
+  let denies (x y : Codes) : Bool := [w!"non", w!"un", w!"in", w!"im", w!"ir", w!"dis", w!"anti", w!"skew"].any fun p => p ++ y == x
+  -- (`Let $X$ and $Y$ be exponential and normal random variables.`)
+  let laws : List Codes := [w!"normal", w!"gaussian", w!"exponential", w!"poisson", w!"bernoulli", w!"binomial", w!"geometric", w!"uniform"]
+  apartAdjectives.any (fun (u, v) => (u == x && v == y) || (u == y && v == x)) || denies x y || denies y x || (x == y && a != b) ||
+    (laws.contains x && laws.contains y)
+
+/-- The adjectives at the head of the tokens, one after the other, each with its words (a hyphen as `-`), and the tokens behind them: those of the vocabulary, of
+real functions, the notions of the article and the adjectives of several objects. -/
+def adjectivesAt (V : Vocab) (notions : List (List Codes)) : Nat → List PTok → List (List Codes) × List PTok
+  | 0, ts => ([], ts)
+  | f + 1, ts =>
+    let word (t : PTok) : Option Codes := if t.math then none else if t.tok == .punct 45 then some [45] else Grammar.textWord t
+    let ws : List Codes := (ts.map word).takeWhile (·.isSome) |>.filterMap id
+    if ws.isEmpty || [w!"a", w!"an", w!"the", w!"two", w!"three", w!"and"].contains (ws.headD []) then ([], ts) else
+    let fits (p : List Codes) (n : Nat) : Nat := if !p.isEmpty && p.isPrefixOf ws then max n p.length else n
+    let n := V.adjectives.foldl (fun n a => fits a.words n) 0
+    let n := V.mods.foldl (fun n m => if m.prenominal then fits (m.phrase.map fun i => match i with | .w w => w | _ => []) n else n) n
+    let n := (notions ++ jointAdjectives ++ Grammar.wAdjectivesOn).foldl (fun n p => fits p n) n
+    let cs : List Chunk := ws.map fun w => if w == [45] then .p 45 else .w w
+    let n := match Grammar.adjective cs with | some (_, r) => max n (cs.length - r.length) | none => n
+    if n == 0 then ([], ts) else
+    let (more, r) := adjectivesAt V notions f (ts.drop n)
+    (ws.take n :: more, r)
+
+/-- `Let $m$ and $n$ be positive and odd integers.`: behind `be`, the adjectives that commas and `and` join before a noun in the plural, list by list, their tokens
+without the words between the lists, and the tokens behind them. -/
+def joinedAdjectives (V : Vocab) (notions : List (List Codes)) (ts : List PTok) : Option (List (List (List Codes)) × List PTok × List PTok) :=
+  let word (t : PTok) : Option Codes := if t.math then none else Grammar.textWord t
+  let rec go : Nat → List PTok → List (List (List Codes)) → List PTok → Option (List (List (List Codes)) × List PTok × List PTok)
+    | 0, _, _, _ => none
+    | f + 1, ts, lists, front =>
+      let (as, r) := adjectivesAt V notions 6 ts
+      if as.isEmpty then none else
+      let lists := lists ++ [as]
+      let front := front ++ ts.take (ts.length - r.length)
+      let comma : Bool := r.head?.any fun t => !t.math && t.tok == .punct 44
+      let r1 := if comma then r.drop 1 else r
+      let both : Bool := (r1.head?.bind word) == some w!"and"
+      if comma || both then go f (if both then r1.drop 1 else r1) lists front else
+      let stops : List Codes := [w!"of", w!"on", w!"in", w!"with", w!"such", w!"that", w!"from", w!"to", w!"over", w!"for", w!"or", w!"at", w!"by"]
+      let next := (r.take 3).map word
+      let i := next.findIdx fun w => w.any Grammar.pluralWord
+      if lists.length > 1 && i < next.length && (next.take i).all (fun w => w.any (!stops.contains ·)) then some (lists, front, r) else none
+  go 6 ts [] []
+
+/-- `Let $m$ and $n$ be positive and odd integers.`: `positive odd integers`, each of the objects is both. Where the adjectives exclude each other, the words say
+that there are objects of either kind and not which: they stay. So does the name `independent and identically distributed`. -/
+def adjectiveAnds (V : Vocab) (notions : List (List Codes)) (ts : List PTok) : List PTok :=
+  let isW (w : Codes) (t : PTok) : Bool := !t.math && Grammar.textWord t == some w
+  if !(ts.any (isW w!"be") && ts.any (isW w!"and")) || ts.any (isW w!"respectively") then ts else
+  let rec go : Nat → List PTok → List PTok
+    | 0, ts => ts
+    | _, [] => []
+    | f + 1, t :: ts =>
+      if !isW w!"be" t || !((ts.takeWhile (!·.math)).any (isW w!"and")) then t :: go f ts else
+      match joinedAdjectives V notions ts with
+      | none => t :: go f ts
+      | some (lists, front, rest) =>
+        let apart : Bool := (lists.zipIdx.any fun (a, i) => (lists.drop (i + 1)).any fun b => a.any fun x => b.any (areApart x)) ||
+          lists.any (·.contains [w!"identically", w!"distributed"])
+        if apart then t :: go f ts else t :: front ++ go f rest
+  go (ts.length + 1) ts
+
 /-- Whether a condition goes on after its first formula, with which `ts` begins: `$ψ$ and $χ$`, `$ψ$ or $n$ is odd`, `$ψ$, $χ$, and $ω$`. Not if the
 words after it have a condition of their own (`$φ$ whenever $ψ$ and $χ$ whenever $ω$` are two statements). -/
 def joinedConditions (ts : List PTok) : Bool :=
@@ -5014,17 +5094,63 @@ def seqAdjective (t : Tm) (a : List Codes) (termNumbers : Tm := termNumbers) : O
   if ofRealVariable a || [[w!"continuous"], [w!"lower", w!"semicontinuous"], [w!"upper", w!"semicontinuous"]].contains a' then none
   else (fnAdjectiveOn t a termNumbers).orElse fun _ => fnAdjectiveSmaller t a termNumbers
 
-/-- `of the form $E$` at the start of the chunks: the formula, and the chunks after it. -/
-def ofFormOf (cs : List Chunk) : Option (MT × List Chunk) := match cs with
+/-- What stands behind the formula of a form about its letters (`Natural.formConditions`): a statement, or the words for the kind of number that a letter is. -/
+inductive FormSaid where
+  | says (φ : MT)
+  | isA (v : Codes) (words : List Chunk)
+
+/-- The formula of a form, and the statements about its letters that it takes with it. -/
+def formSaid (ts : List MTok) : Option (MT × List FormSaid) := do
+  let own (t : MTok) : Option PTok := match t with
+    | .cmd n => (Natural.uncarried n).map fun t => ⟨t, 0, true⟩
+    | _ => none
+  let e := ts.takeWhile fun t => (own t).isNone
+  let more ← (ts.drop e.length).mapM own
+  let parts : List (List PTok) := more.foldr (fun t acc => if t.tok == .punct 44 then [] :: acc else match acc with
+    | p :: ps => (t :: p) :: ps
+    | [] => [[t]]) []
+  let said ← (parts.filter (!·.isEmpty)).mapM fun p => do
+    let words := p.filterMap fun t => match t.tok with | .word w => some (Chunk.w w) | _ => none
+    if words.isEmpty then (Math.simplify (p.length + 1) p).bind fun ts => (Math.parseFormula ts).map FormSaid.says else
+    let v ← p.head?
+    if words.length + 1 != p.length then none else some (FormSaid.isA (Flex.symKey v) words)
+  some (← Math.parseFormula e, said)
+
+/-- `of the form $E$` at the start of the chunks: the formula, what is said of its letters, and the chunks after it. -/
+def ofFormOf (cs : List Chunk) : Option (MT × List FormSaid × List Chunk) := match cs with
   | .w o :: .w t :: .w fm :: .m ts :: rest =>
     if o != w!"of" || t != w!"the" || fm != w!"form" then none else
-    (Math.parseFormula ts).map (·, rest)
+    (formSaid ts).map fun (e, said) => (e, said, rest)
   | _ => none
+
+/-- The words for a kind of number (`positive odd integer`, `odd`) as properties of a number: that of the noun, with a mark, and those of the adjectives. -/
+def numberProperties (words : List Chunk) : M (List (Tm × Bool)) := do
+  let V := (← get).vocab
+  let rec go : Nat → List Chunk → List (Tm × Bool) → M (List (Tm × Bool))
+    | 0, _, _ => fail E.unsupported
+    | f + 1, cs, acc => do
+      if cs.isEmpty then return acc
+      let nouns := V.nouns.filterMap fun n => if n.ty != .real || n.arg.isSome then none else
+        match matchPhrase n.sing cs <|> matchPhrase n.plural cs with
+        | some (none, []) => some (n, [])
+        | _ => none
+      match ← theMeaning (fun (n : Noun) => n.pred) (·.field) cs nouns with
+      | some (n, _) => pure ((n.pred, true) :: acc)
+      | none =>
+        let mods := V.mods.filterMap fun m => if m.ty != .real || Notation.hasSlots m.phrase then none else
+          match matchPhrase m.phrase cs with
+          | some (none, r) => some (m, r)
+          | _ => none
+        match ← theMeaning (fun (m : Modifier) => m.pred) (·.field) cs mods with
+        | some (m, r) => go f r (acc ++ [(m.pred, false)])
+        | none => fail E.noun ((wordsOf words).intersperse [32]).flatten
+  go (words.length + 1) words []
 
 /-- `of the form $E$` (`primes of the form $4k+3$`, `of the form $2^n-1$`): the number `obj`
 (bound first in `sc`) is the value of `E` for some values of its letters that nothing else
-binds, integers, or natural numbers where they stand in an exponent. -/
-def ofFormBody (sc : Scope) (obj : Codes) (e : MT) : M Tm := do
+binds, integers, or natural numbers where they stand in an exponent, unless `said` says what
+they are (`of the form $2t$ with $t\in[0,1]$`). -/
+def ofFormBody (sc : Scope) (obj : Codes) (e : MT) (said : List FormSaid := []) : M Tm := do
   let rec lets : Nat → Bool → MT → List (Codes × Bool)
     | 0, _, _ => []
     | k + 1, ex, m => match m with
@@ -5042,12 +5168,34 @@ def ofFormBody (sc : Scope) (obj : Codes) (e : MT) : M Tm := do
   let names := (free.map (·.1)).eraseDups
   if names.isEmpty then fail E.unsupported
   let natural (n : Codes) : Bool := free.any fun (m, ex) => m == n && ex
-  let body := names.foldr (fun n acc =>
-    MT.quant false [n] (.id (if natural n then w!"\\mathbb{N}" else w!"\\mathbb{Z}")) acc)
-    (MT.chain (.id obj) [(.eq, e)])
-  let (p, pty) ← Elab.term 100000 sc none body
+  -- (the words said of a letter, as sets of numbers with names of their own)
+  let mut kinds : List (Codes × Codes × Bool) := []
+  let mut preds : List Tm := []
+  for s in said do
+    if let .isA v ws := s then
+      for (p, noun) in ← numberProperties ws do
+        kinds := kinds ++ [(v, w!"@kind" ++ [48 + preds.length], noun)]
+        preds := preds ++ [p]
+  let stated := said.filterMap fun s => match s with | .says φ => some φ | _ => none
+  -- (a statement about two letters belongs to the one that is bound last)
+  let ofLetter (φ : MT) : Option Codes := names.reverse.find? fun n => MT.mentions n 64 φ
+  if stated.any (fun φ => (ofLetter φ).isNone) || kinds.any (fun (k : Codes × Codes × Bool) => !names.contains k.1) then fail E.unsupported
+  let inSet (n : Codes) (φ : MT) : Option MT := match φ with
+    | .chain (.id m) [(.mem, d)] => if m == n then some d else none
+    | _ => none
+  let domain (n : Codes) : MT :=
+    let sets := stated.filterMap (inSet n)
+    let mine := kinds.filter (·.1 == n)
+    let base : MT := sets.head?.getD (.id (if mine.any (·.2.2) then w!"\\mathbb{R}" else if natural n then w!"\\mathbb{N}" else w!"\\mathbb{Z}"))
+    let conds : List MT := (mine.map (fun (k : Codes × Codes × Bool) => MT.id k.2.1) ++ sets.drop 1).map (fun d => MT.chain (.id n) [(.mem, d)]) ++
+      stated.filter fun φ => ofLetter φ == some n && (inSet n φ).isNone
+    if conds.isEmpty then base else .setOf (.id n) base conds
+  let body := names.foldr (fun n acc => MT.quant false [n] (domain n) acc) (MT.chain (.id obj) [(.eq, e)])
+  let (p, pty) ← Elab.term 100000 ((kinds.reverse.map fun (k : Codes × Codes × Bool) => (k.2.1, Ty.fn .real .prop)) ++ sc) none body
   if pty != .prop then fail E.type
-  pure p
+  modify fun (st : St) => { st with ofForms := names.map (st.curEnv, ·) ++ st.ofForms }
+  if preds.isEmpty then pure p else
+  pure (Elab.betaDeep 64 (Notation.betaApply (preds.foldl (fun t _ => .lam (.fn .real .prop) .tt t) p) preds))
 
 /-- The words `cs` begin an entry of the vocabulary that is written for types with a class
 (`open`, of a subset of a topological space; `continuous`, of a map between two) and is not
@@ -7286,11 +7434,11 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       -- (`primes of the form $4k+3$`, `of the form $2^n-1$`: a number that is the value of the
       -- formula for some values of its letters that nothing else binds, integers, natural numbers
       -- in an exponent)
-      if let some (e, rest) := ofFormOf cs then
+      if let some (e, said, rest) := ofFormOf cs then
         if ty != .real then fail E.type
         let v : Codes := w!"@obj"
         let sc : Scope := [(v, ty)] ++ (if outer.isEmpty then [] else [([], ty)]) ++ outer
-        post f rel rest (Tm.lam ty .tt (← ofFormBody sc v e) :: acc) else
+        post f rel rest (Tm.lam ty .tt (← ofFormBody sc v e said) :: acc) else
       -- (`not coprime to $n$`: the negation of a modifier, as `that is not coprime to $n$`)
       let negated : Option (List Chunk) := if !cands.isEmpty then none else match cs with
         | .w n :: rest => if n == w!"not" then some rest else none
@@ -15037,10 +15185,12 @@ def lettersInside (sc : Scope) (others : List MT) (cs : List Clause) (isResult :
         fail E.undefined v
 
 /-- The letters `vs` that nothing introduces, where a result would bind them as new numbers: none is the letter of an object that a hypothesis of the
-result says there is (`Suppose that $n$ has a divisor $d$. Suppose that $d>1$.`). -/
+result says there is (`Suppose that $n$ has a divisor $d$. Suppose that $d>1$.`), or of a form (`Let $x$ be a real number of the form $n^2$. Suppose that
+$n>2$.`). -/
 def notOfPhrase (vs : List Codes) : M Unit := do
   let st ← get
-  let held := (st.envHyps.filter fun h => h.env == st.curEnv && !h.contra).flatMap fun h => existing false 8 h.clause
+  let held := ((st.envHyps.filter fun h => h.env == st.curEnv && !h.contra).flatMap fun h => existing false 8 h.clause) ++
+    (st.ofForms.filter (·.1 == st.curEnv)).map (·.2)
   if let some v := vs.find? fun v => held.contains v && !inForce st v then fail E.final (outsideText v)
 
 /-- The conditions of a clause that are clauses of their own, each with the letters that the clause binds around it and with the statement under it. -/
@@ -18240,9 +18390,9 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
   -- $X$`, the notion before the noun)
   let cs := objNounWords (← get).objNouns cs
   -- (`$n$ is of the form $2k+1$`: the number is a value of the formula)
-  if let some (e, []) := ofFormOf cs then
+  if let some (e, said, []) := ofFormOf cs then
     if x.2 != .real then fail E.type
-    let p ← ofFormBody ((w!"@obj", .real) :: sc) w!"@obj" e
+    let p ← ofFormBody ((w!"@obj", .real) :: sc) w!"@obj" e said
     return Notation.betaApply (.lam .real .tt p) [x.1]
   let cs := (kw [w!"a"] cs <|> kw [w!"an"] cs <|> kw [w!"the"] cs).getD cs
   -- (`$\lambda$ is real`, `… is a real number`, of a real number: every real number is one, and
@@ -29262,8 +29412,15 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match Compile.rangesOfLists asWritten with
     | .ok ts => (ts, st0)
     | .error msg => (asWritten, { st0 with pendingFinding := some msg })
+  -- (`Let $x$ be a real number of the form $n^2$ with $n>2$.`)
+  let (asWritten, st0) := if made || !(asWritten.any fun t => t.tok == .word w!"form") then (asWritten, st0) else
+    match Natural.formConditions (fun v => Compile.constName v || avoidVars.contains v) asWritten with
+    | (ts, some msg) => (ts, if st0.pendingFinding.isSome then st0 else { st0 with pendingFinding := some msg })
+    | (ts, none) => (ts, st0)
   -- (`Let $m$ be the smallest positive integer with $m^2>10$.`)
   let asWritten := if made then asWritten else Natural.joinedConditions (Natural.described (Compose.introduced avoidVars asWritten))
+  -- (`Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.`)
+  let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"than") then asWritten else Natural.boundOfOuter avoidVars asWritten
   -- (`A and B hold if C`: the condition first, as one of both)
   let asWritten := if made then asWritten else Natural.jointly asWritten
   -- (`Suppose that $x$ is large, that is, $x>5$`: what the restatement says)
@@ -29317,7 +29474,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let asWritten := if made || !(asWritten.any fun t => t.tok == .msym 61) then asWritten else
     Compile.conditionOnBound (st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []) asWritten
   -- (`There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a`)
-  let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else Natural.conditionOutside avoidVars asWritten (Marks.ownNames avoidVars [])
+  let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else
+    Natural.conditionOutside (avoidVars ++ renew.map fun (x : Codes × Bool) => x.1) asWritten (Marks.ownNames avoidVars [])
   -- (`$f(x)=2$ for $x=1$`, `$a+b>2$ for $a>1$ and $b>1$`)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome ||
       !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then (asWritten, st0) else
@@ -29403,7 +29561,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`There is no prime $p$ with $n<p\le2n$ for $n\ge1$.`, `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.`)
   let st0 := if made || st0.pendingFinding.isSome then st0 else
     let named := Marks.ownNames avoidVars [] asWritten
-    { st0 with pendingFinding := ((Natural.existenceIssue avoidVars named).orElse fun _ => Natural.whereBelow avoidVars asWritten).orElse fun _ => Natural.idleSet avoidVars named }
+    { st0 with pendingFinding := ((Natural.existenceIssue (avoidVars ++ renew.map fun (x : Codes × Bool) => x.1) named).orElse fun _ => Natural.whereBelow avoidVars asWritten).orElse fun _ => Natural.idleSet avoidVars named }
   -- (`Then for continuous functions, $f$ is bounded.`)
   let st0 := if made || st0.pendingFinding.isSome || s.ctx.kind == .text || !Natural.restrictingFront asWritten (s.ctx.kind == .proof) then st0 else
     { st0 with pendingFinding := some w!"the words before the comma may say where this claim holds, and they are not read: say it of a letter (Let $f$ be a continuous function., If $f$ is continuous, then …), or leave them out" }
@@ -29462,6 +29620,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let ts := Notation.annotatedRel (ts.length + 1) (Notation.chooseBinom (ts.length + 1) ts)
     let ts := Notation.unbraceFont (ts.length + 1) ts
     let ts := Notation.adjectiveCommas st0.vocab (st0.notions.map (·.1)) ts
+    let ts := Notation.adjectiveAnds st0.vocab (st0.notions.map (·.1)) ts
     if st0.wordAliases.isEmpty then ts else Notation.rewriteWords st0.wordAliases (ts.length + 1) none ts
   let s := { s with toks := finish stdToks }
   -- (`Let $H$ be a subgroup of a group $G$ of order $n$.`)
