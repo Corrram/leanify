@@ -484,6 +484,17 @@ structure OwnMeaning where
   said : Codes
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- The letters in force that the sentence which is read binds anew, `c` of `For all real numbers $a$ and $c$, …` after `Let $c>0$.`: those that it names beside
+the phrase that introduces them, and those that stand in this phrase alone (`For every integer $k\ge5$ we have $u\ge10$.`). `outer`: how many variables of a scope
+were in force before the sentence. They are the outermost ones. `aside`: the letters of the running text that are not in force while the sentence is read, because
+the result has introduced them itself. -/
+structure Again where
+  letters : List Codes := []
+  idle : List Codes := []
+  outer : Nat := 0
+  aside : List Codes := []
+  deriving Inhabited, Repr, Lean.ToExpr
+
 /-- The letter of an object of which a sentence says that there is one, `c` of `There is a real number $c>0$ with $c^2=2$.`, with the environment and the items
 of that sentence, and whether it is read. The letter holds in that sentence alone. -/
 structure Existing where
@@ -593,6 +604,11 @@ structure St where
   standing : List Codes := []
   /-- The number of definitions before the sentence that is read. -/
   defsBefore : Nat := 0
+  /-- The letters in force that this sentence binds anew: a definition that was made with one of them is not about the new letter (`Elab.notHidden`). -/
+  again : Again := {}
+  /-- The letters at which a result or a proof takes the definitions of the text, with its environment, although it binds them itself: they stand in the phrase
+  alone that introduces them (`Again.idle`), which would say nothing otherwise. -/
+  takenAt : List (Nat × Codes) := []
   /-- The letters in force that words without a noun do not introduce anew (`Compile.keptLetters`). -/
   kept : List Codes := []
   /-- The letters of the running text that a sentence of a result or proof has bound itself (`There is a real number $x$ with …`), with the environment:
@@ -2001,12 +2017,55 @@ def productHead (sc : Scope) : Nat → MT → M Bool
 /-- Shift free local indices `≥ c` by `k`. -/
 abbrev shift := Tm.shift
 
+/-- Whether the name `key` of a symbol shows the letter `n`, as `\delta_n` and `C_{r,n}` do. -/
+def keyShows (key n : Codes) : Bool :=
+  let behind := key.dropWhile fun c => c != 95 && c != 94
+  let isLetter (c : Nat) : Bool := (97 ≤ c && c ≤ 122) || (65 ≤ c && c ≤ 90) || c == 92
+  let rec words : List Nat → Codes → List Codes
+    | [], w => [w]
+    | c :: cs, w => if isLetter c then words cs (w ++ [c]) else w :: words cs []
+  (words behind []).contains n
+
+/-- The name of a definition of the article in a message: a word (`small`), or a symbol (`$N$`). -/
+def saidName (st : St) (i : Nat) : Codes :=
+  match ((st.notions ++ st.nouns ++ st.preds ++ st.prefixed).find? (·.2 == i)).map (·.1) with
+  | some ws => [96] ++ (ws.intersperse [32]).flatten ++ [96]
+  | none => match st.verbs.find? (·.2.2 == i) with
+    | some (ws, _) => [96] ++ (ws.intersperse [32]).flatten ++ [96]
+    | none => [36] ++ ((st.globs[i]?).map (·.key)).getD [] ++ [36]
+
+/-- The finding about the symbol or the word `name`, which was defined with a letter `n` that the sentence binds anew. -/
+def hiddenSaid (name n : Codes) : Codes :=
+  w!"the sentence binds $" ++ n ++ w!"$ again, and " ++ name ++ w!" was defined with the earlier $" ++ n ++ w!"$: use another letter for the new one"
+
+/-- Whether a finding is `hiddenSaid`. -/
+def isHiddenSaid (said : Codes) : Bool := w!"the sentence binds $".isPrefixOf said
+
+/-- The definition `i` takes its letter `n` from the place `j` of the scope: `N` of `Put $N=2n$.`, and `small` of `We call a real number $x$ \emph{small} if $x<c$.`
+It was made with the letter in force there, and is not about another one that the sentence binds (`For all positive integers $m$ and $n$ we have $mn<N$.`, `For
+all real numbers $a$ and $c$, if $a$ is small, then $a<c$.`), or that an earlier claim of the result has bound. The name of a symbol may show the letter
+(`\delta_n`), and a letter that the sentence only introduces is the one of the definition (`For every integer $n\ge5$ we have $N\ge10$.`). -/
+def notHidden (sc : Scope) (i : Nat) (n : Codes) (j : Nat) : M Unit := do
+  let st ← get
+  if st.defsBefore ≤ i || st.takenAt.any (fun (e, v) => v == n && st.holdsIn (some e)) || ((st.globs[i]?).any fun g => keyShows g.key n) then return
+  let ofResult : Bool := (st.locals.lookup i).isSome
+  let ofText : Bool := st.textLetters.contains n || st.again.aside.contains n
+  let anew : Bool := st.again.outer + j < sc.length
+  if anew && st.again.letters.contains n && (if ofResult then st.standing.contains n else ofText) then
+    fail E.final (hiddenSaid (saidName st i) n)
+  if ofResult || !ofText then return
+  if anew && st.again.idle.contains n then modify fun st => { st with takenAt := (st.curEnv, n) :: st.takenAt }
+  else if !st.again.letters.contains n && !st.again.idle.contains n && !st.ofText.contains n && st.openBinders.any (·.name == n) then
+    fail E.final (w!"an earlier sentence binds $" ++ n ++ w!"$ again, and " ++ saidName st i ++ w!" was defined with the $" ++ n ++ w!"$ of the text: use another letter for the new one")
+
 /-- The implicit parameters of definition `i`, as locals of the scope. -/
 def implicitArgs (sc : Scope) (i : Nat) : M (List (Tm × Ty)) := do
   match (← get).implicits.lookup i with
-  | some ns => ns.mapM fun n =>
+  | some ns => ns.mapM fun n => do
     match lookupLocal sc n with
-    | some (j, t) => pure (.loc j, t)
+    | some (j, t) => do
+      notHidden sc i n j
+      pure (.loc j, t)
     | none => fail E.free n
   | none => pure []
 
@@ -10818,7 +10877,9 @@ where
                   if n == x then
                     let (v, vt) ← term g sc none i
                     args := args ++ [(← coerce v vt t, t)]
-                  else args := args ++ [(.loc k, t)]
+                  else
+                    notHidden sc j n k
+                    args := args ++ [(.loc k, t)]
                 | none => fail E.free n
               return ← applyAllD (.glob j) gl.ty gl.doms args
         let isLetter : Bool := (lookupLocal sc key).isSome
