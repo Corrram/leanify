@@ -12152,8 +12152,10 @@ def saidWithout (st : St) (vars : List Codes) : List (Nat × List Codes) :=
     | some _ => true
   -- (not the index that a definition has left bound: its range is part of the definition)
   let index (v : Codes) : Bool := st.ofDefs.any fun (e, n, _) => n == v && (e == st.curEnv || st.curProved == some e)
+  -- (a bound alone says nothing, for such a number exists; but it is meant of the symbol that the article defines with this letter,
+  -- `Let $M\coloneqq2k+1$.` before a result with `Let $M>5$. Then $k\ge3$.`)
   let bs := st.envBinders.filter fun b => !vars.contains b.name && !st.openBinders.contains b && !index b.name &&
-    conditioned b && b.name.take 2 != [92, 64] && b.name.head? != some 0 && (match b.ty with | .kind _ => false | _ => true)
+    (conditioned b || (b.pred.isSome && st.defines b.name)) && b.name.take 2 != [92, 64] && b.name.head? != some 0 && (match b.ty with | .kind _ => false | _ => true)
   let hs := st.envHyps.filterMap fun h =>
     let ns := hypAbout (st.envBinders.map (·.name)) h
     if h.heading || h.contra || ns.isEmpty || ns.any vars.contains then none else some (h.sent + 1, ns)
@@ -14994,14 +14996,45 @@ def termsOf (isTerm : Codes → Bool) (ts : List PTok) : List Codes :=
   | l :: r => if !(terms l).isEmpty then terms l else if (symbols l).all constName then r.flatMap terms else []
   | [] => []
 
+/-- The bounds behind `let` that introduce nothing: `Let $2n+1>5$.` after `Let $n$ be an integer.`, and so `Let $\Delta>0$.` where the article writes `\Delta`
+for `b^2-4ac`. They are about a term, all their letters are in force, and a letter that stands alone on a side is one of the result itself. Not where another
+formula of the sentence introduces one of the letters (`Let $n\ge1$ and $2n+1>5$.`), and only where a comma, `and`, `let` or the end of the sentence follows. -/
+def boundsInForce (sc : Scope) (is : Natural.Items) : M (List (List PTok)) := do
+  if !(is.take 4).any (·.isIn [w!"let", w!"fix", w!"choose", w!"take"]) then return []
+  let st ← get
+  let bounds (ts : List PTok) : Bool :=
+    let rels := Natural.relsOf ts
+    !rels.isEmpty && rels.all fun t => Natural.isBound t || [Tok.cmd w!"ne", .cmd w!"neq"].contains t
+  -- (the letters that are a side of a relation)
+  let sides (ts : List PTok) : List Codes := ((partsAt Flex.isRelTok (Natural.bodyOf ts)).filterMap fun l =>
+    ((Math.simplify (l.length + 1) l).bind Math.parseDisplay).bind Elab.symKey).filter fun v => !constName v
+  let pieces : List (Nat × List PTok) := is.zipIdx.filterMap fun (i, k) => match i with | .mt ts => some (k, ts) | _ => none
+  let found ← pieces.filterM fun (k, ts) => do
+    let ends : Bool := match is[k + 1]? with
+      | none => true
+      | some j => j.key == [44] || j.isIn [w!"and", w!"let"]
+    if !ends || !bounds ts then return false
+    let some ms := Math.simplify (ts.length + 1) (Natural.bodyOf ts) | return false
+    let some m := Math.parseFormula ms | return false
+    let own : List Codes := pieces.flatMap fun (j, us) => if j == k then [] else if bounds us then sides us else Natural.introduces { avoid := [] } us
+    let ids := freeIds 64 [] m
+    -- (a letter that the result itself defines is no new one either, `Let $M\coloneqq2k+1$. Let $M>5$.`)
+    let defined (v : Codes) : Bool := st.curProved.isNone && st.globs.zipIdx.any fun (g, i) =>
+      g.key == v && !g.family && st.locals.lookup i == some st.curEnv
+    if ((Grammar.binderMath ms).isSome && !(sides ts).any defined) || ids.isEmpty || ids.any (fun v => own.contains v && !defined v) ||
+      !(← newLetters sc m).isEmpty then return false
+    pure ((sides ts).all fun v => defined v || (st.envBinders.any (·.name == v) && !st.ofText.contains v))
+  pure (found.map (·.2))
+
 /-- `Let $(a_n)$ be a sequence of real numbers, and let $a_0\le1$.`, `… and $a_1=1$.`, `Let $a_0\le1$.` after `Let $(a_n)$ be a sequence …`: the term of a
 sequence is no new letter, and these words state a condition, `suppose that $a_0\le1$`. In the running text (`text`) the condition belongs to the words that
-introduce the sequence, `with $a_0\le1$`. -/
-def conditionsOnTerms (text : Bool) (isTerm : Codes → Bool) (toks : List PTok) : Except Codes (List PTok) :=
+introduce the sequence, `with $a_0\le1$`. `known`: other formulas that introduce nothing (`boundsInForce`). -/
+def conditionsOnTerms (text : Bool) (isTerm : Codes → Bool) (toks : List PTok) (known : List (List PTok) := []) : Except Codes (List PTok) :=
   let body := Flex.sentenceBody toks
   let is := Natural.items body
   let lets : List Codes := [w!"let", w!"fix", w!"choose", w!"take"]
-  if !(is.take 4).any (·.isIn lets) || !is.any (fun i => match i with | .mt ts => !(termsOf isTerm ts).isEmpty | _ => false) then .ok toks else
+  let states (ts : List PTok) : Bool := known.contains ts || !(termsOf isTerm ts).isEmpty
+  if !(is.take 4).any (·.isIn lets) || !is.any (fun i => match i with | .mt ts => states ts | _ => false) then .ok toks else
   let comma (l : Natural.Items) : Bool := l.head?.any (·.key == [44])
   -- (the pieces before, the latest first, and whether a condition goes on there, `such that $a_n\ge0$ for all $n$ and $a_0\le1$`)
   let step (x : Natural.Items × Bool) (i : Natural.Item) : Except Codes (Natural.Items × Bool) :=
@@ -15011,7 +15044,7 @@ def conditionsOnTerms (text : Bool) (isTerm : Codes → Bool) (toks : List PTok)
     match i, acc with
     | .mt ts, w :: before =>
       let isLet := w.isIn lets
-      if (termsOf isTerm ts).isEmpty || !(isLet || (w.isIn [w!"and"] && (!given || comma before))) then .ok plain else
+      if !states ts || !(isLet || (w.isIn [w!"and"] && (!given || comma before))) then .ok plain else
       if !text then .ok (i :: ((Natural.say i.pos [w!"suppose", w!"that"]).reverse ++ if isLet then before else acc), true) else
       let before := if isLet && before.head?.any (·.isIn [w!"and"]) then before.drop 1 else before
       let before := if comma before then before.drop 1 else before
@@ -27409,6 +27442,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | .ok ts => (ts, st0)
       | .error msg => (asWritten, { st0 with pendingFinding := some msg }))
     | .error _ => (asWritten, st0)
+  -- (`Let $2n+1>5$.` about the `n` in force, `Let $\Delta>0$.` where the article writes `\Delta` for a term: a condition)
+  let asWritten := if made || st0.pendingFinding.isSome || s.ctx.kind == .text then asWritten else
+    match ((Compile.boundsInForce scText (Natural.items (Flex.sentenceBody asWritten))).run.run st0).1 with
+    | .ok (known@(_ :: _)) => (match Compile.conditionsOnTerms false (fun _ => false) asWritten known with
+      | .ok ts => ts
+      | .error _ => asWritten)
+    | _ => asWritten
   -- (`Let $a=2b$.` about a variable `a`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .msym 61) then asWritten else
     Compile.conditionOnBound (st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []) asWritten
