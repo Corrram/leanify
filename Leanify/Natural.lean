@@ -4240,6 +4240,16 @@ def cutsInside (r : Items) (cs : List Items) : Bool :=
     | _, _ => false
   (List.range r.length).any (fun i => (r[i]?).any (·.isIn joints) && startsClause (r.take i) && startsClause (r.drop (i + 1))) && go r cs
 
+/-- Whether the formula `b` goes on with the range at the end of the condition `a` before it, `$f$ is positive for $x>0$ and $x<1$`: it is about the letter
+of this range, which is none of the letters `known`. -/
+def rangeGoesOn (known : List Codes) (a b : Items) : Bool := match b, cutLast [ph!"for", ph!"whenever", ph!"when", ph!"if"] a with
+  | [.mt ts], some (_, _, r) => match r.filterMap fun i => match i with | .mt us => some us | _ => none with
+    | [us] =>
+      let first : Option Codes := (splitTop isRelTok (bodyOf ts)).bind fun (l, _, _) => single (formulaOf 0 l)
+      (r.getLast?).any (·.isM) && first.any fun v => !known.contains v && (headLetters us).contains v
+    | _ => false
+  | _, _ => false
+
 /-- `Suppose that A, that B, and that C`: a sentence for each condition. A condition that introduces its
 object is `Let …`. -/
 def supposeStep (c : Ctx) (is : Items) : Step :=
@@ -4251,7 +4261,7 @@ def supposeStep (c : Ctx) (is : Items) : Step :=
   | none => []
   | some r =>
     -- (`Suppose that $x>1$, so $x>0$.`: a consequence is no assumption)
-    if (cut drawnLinks r).isSome || cutsInside r (clausesOf r) then [] else
+    if (cut drawnLinks r).isSome || cutsInside r (clausesOf r) || ((clausesOf r).zip ((clausesOf r).drop 1)).any (fun (a, b) => rangeGoesOn c.avoid a b) then [] else
     let p := posOf is
     -- (the words of the sentence before its first condition: `Suppose now that` replaces the assumptions before it)
     let own := is.take (is.length - r.length)
@@ -5548,7 +5558,8 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   -- (a word that binds, and the letter behind its phrase)
   let below : Bool := (List.range p).any fun b => (before[b]?).any fun x =>
     let since := before.drop (b + 1)
-    if x.isIn universal then since.any ends
+    -- (`Not every group $G$ of order $n$, where $n$ is a prime, is cyclic.`)
+    if x.isIn universal then since.any ends || (b ≥ 1 && (before[b - 1]?).any (·.isIn [w!"not"]))
     -- (`with exactly $n$ elements`: the letter is the number itself)
     else if x.isIn [w!"exactly", w!"precisely"] then !since.isEmpty
     else if x.isIn [w!"some", w!"exists", w!"exist", w!"infinitely", w!"finitely"] then true

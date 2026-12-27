@@ -1206,6 +1206,43 @@ def impliedBy (hs : List Tm) (c : Tm) : Bool :=
 /-- What a condition says, one by one. -/
 def factsOf (p : Tm) : List Tm := (betaDeep 16 p).conjuncts
 
+/-- The value of a numeral, of a fraction of numerals or of the negative of one. -/
+def rationalOf : Tm → Option (Int × Nat)
+  | .num n => some (n, 1)
+  | .neg t => (rationalOf t).map fun (p, q) => (-p, q)
+  | .div a b => match rationalOf a, rationalOf b with
+    | some (p, q), some (p', q') => if p' > 0 then some (p * (q' : Int), q * p'.toNat) else none
+    | _, _ => none
+  | _ => none
+
+/-- The bounds that a condition gives the number `loc 0`: whether it is one from below, whether it is strict, and the term. -/
+def boundsIn : Tm → List (Bool × Bool × Tm)
+  | .lt (.abs (.loc 0)) b => [(true, true, .neg b), (false, true, b)]
+  | .le (.abs (.loc 0)) b => [(true, false, .neg b), (false, false, b)]
+  | .lt (.loc 0) b => [(false, true, b)]
+  | .le (.loc 0) b => [(false, false, b)]
+  | .lt a (.loc 0) => [(true, true, a)]
+  | .le a (.loc 0) => [(true, false, a)]
+  | _ => []
+
+/-- Whether numbers with the conditions `hs` may lie outside of a domain with the condition `c`: `hs` give no bound where `c` is one (`x>0` for a function on
+`(-1,1)`), or a weaker one. `false` where the terms do not decide it. -/
+def leavesDomain (hs : List Tm) (c : Tm) : Bool :=
+  let hs := hs.filter (· != .tt)
+  let other (h : Tm) : Bool := match h with | .not (.eq (.loc 0) _) => true | _ => false
+  if hs.contains c || hs.any fun h => (boundsIn h).isEmpty && !other h then false else
+  let said := hs.flatMap boundsIn
+  -- (whether the bound `b` says that the number is above `m`, or below)
+  let says (lower strict : Bool) (m : Tm) (b : Bool × Bool × Tm) : Option Bool := match rationalOf m, rationalOf b.2.2 with
+    | some (p, q), some (p', q') =>
+      let l := p * (q' : Int)
+      let r := p' * (q : Int)
+      some ((if lower then l < r else r < l) || (l == r && (b.2.1 || !strict)))
+    | _, _ => if m == b.2.2 then some (b.2.1 || !strict) else none
+  match c, boundsIn c with
+  | .not (.eq (.loc 0) a), _ => said.all fun b => says b.1 true a b == some false
+  | _, ms => ms.any fun (lower, strict, m) => (said.filter (·.1 == lower)).all fun b => says lower strict m b == some false
+
 /-- The term without the parts of its nouns that `hs`, or the conditions before them, say already. A term without nouns stays as it is. -/
 def withoutSaid (hs : List Tm) (t : Tm) : Tm :=
   if !hasNounPart t then t else
@@ -1676,6 +1713,12 @@ def subConstKey (sc : Scope) (m i : MT) : M (Option Codes) := do
 /-- Closed terms (predicates of globals) used under `n` binders need no shift,
 but a predicate applied to a local must be written as an application. -/
 def applyPred (p : Tm) (x : Tm) : Tm := .app p x
+
+/-- The domain of the first argument of a definition without parameters, as a predicate. A condition that is written as a formula, `for $|x|<1$`, is stored as one on
+the argument itself (`loc 0`). -/
+def firstDomain (g : Glob) : Option Tm := (g.doms.head?).join.map fun p => match g.ty with
+  | .fn a _ => if Tm.subst (.num 0) 0 p == Tm.subst (.num 1) 0 p then p else .lam a .tt (betaDeep 16 (.app p (.loc 0)))
+  | _ => p
 
 /-! ## Notation on the vocabulary's types
 
@@ -5540,7 +5583,7 @@ def ValueRange.ends : ValueRange → Bool × Bool
   | .total t => (t != .real, t != .real)
   | .set d => setEnds d
   | .family _ n cs => saidSides n cs
-  | .defined _ p => (Tm.conjuncts (match p with | .lam _ .tt b => b | p => p)).foldl (fun (a, b) c => match c with
+  | .defined _ p => (factsOf (match p with | .lam _ .tt b => b | p => p)).foldl (fun (a, b) c => match c with
       | .le x y | .lt x y => (a || y == .loc 0, b || x == .loc 0)
       | .app (.prim .isInt) _ | .not (.eq _ _) | .tt => (a, b)
       | .app (.prim .isNat) _ => (true, b)
@@ -5782,18 +5825,24 @@ def boundedBoth (vs : List Codes) (v : Codes) (cs : List MT) : Bool :=
   named || (below && above)
 
 /-- The letters that the quantifiers of a formula, its sums, integrals and sets bind and that take care of the terms that have one of them beside `v`:
-they lie where these terms exist (without a domain, or with a bound on one side), or the text gives them a range with `v` (`$\sum_{i=1}^{n-k}x_{i+k}$`). -/
-def rangedLetters (v : Codes) : Nat → MT → List Codes
-  | 0, _ => []
-  | f + 1, m =>
+they lie where these terms exist (without a domain, or with a bound on one side), or the text gives them a range with `v` (`$\sum_{i=1}^{n-k}x_{i+k}$`).
+A quantifier counts if it is of the sort of the one of `v`, which `isAll` is: in `there is $C>0$ with $f(x+C)\ge f(x)$ for all $x\ge0$`, for an `f` on `[0,1]`,
+there is no such `x` for `C=2`. What an implication assumes has the other sort. -/
+def rangedLetters (v : Codes) : Nat → Bool → MT → List Codes
+  | 0, _, _ => []
+  | f + 1, isAll, m =>
     let here : List Codes := match m with
-      | .quant _ vs d _ =>
+      | .quant q vs d _ =>
+        if q != isAll then [] else
         if (Math.valueUses d).isSome || MT.mentions v 32 d then vs
         else if Math.boundAlone d then vs.filter fun w => !boundedBoth vs w [boundsOf w d] else []
       | .bigop _ w lo hi _ | .int lo hi _ w => if MT.mentions v 32 lo || MT.mentions v 32 hi then [w] else []
       | .setOf p d cs => if (d :: cs).any (MT.mentions v 32) then MT.names 16 p else []
       | _ => []
-    here ++ (MT.children m).flatMap (rangedLetters v f)
+    here ++ match m with
+      | .limp a b => rangedLetters v f (!isAll) a ++ rangedLetters v f isAll b
+      | .lnot a => rangedLetters v f (!isAll) a
+      | m => (MT.children m).flatMap (rangedLetters v f isAll)
 
 /-- Whether the bounds `cs` of the text on `v` (`$x\ge2$`) already say that `v` is at least `m` (`lower`) or at most `m`, or
 strictly so (`strict`): numerals are compared, other bounds are the same term. -/
@@ -9131,7 +9180,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let bound : List MT := [boundsOf v dom]
         let (isNat, more) : Bool × List Tm ← if !Math.boundAlone marked || boundedBoth vs v bound then pure (false, []) else do
           match ← valueDomain sc vs v (MT.valueTerms v 64 body) (bound := true) (given := bound)
-              (carry := (vs.dropWhile (· != v)).drop 1 ++ rangedLetters v 64 body) with
+              (carry := (vs.dropWhile (· != v)).drop 1 ++ rangedLetters v 64 isAll body) with
           | none => pure (false, [])
           | some d =>
             let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && ints | _ => false
