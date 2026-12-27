@@ -28626,7 +28626,7 @@ def hasMeaning (V : Vocab) (name : List Codes) : Bool :=
     (V.adjectives ++ V.generic.adjectives).any (fun (a : Adjective) => !isOwn a.field && sameWords a.words ws) ||
     Grammar.wAdjectives.any (fun (p : List Codes × List Codes) => p.1 == ws) || Grammar.wAdjectivesOn.contains ws ||
     (match ws with | [w] => Compile.signWords.contains w || [w!"prime", w!"composite", w!"even", w!"odd", w!"rational", w!"irrational", w!"finite", w!"infinite", w!"empty",
-      w!"nonempty", w!"natural", w!"coprime"].contains w | _ => false)
+      w!"nonempty", w!"natural", w!"coprime", w!"disjoint", w!"consecutive"].contains w | _ => false)
   let notion (ws : List Codes) : Bool := (V.notions ++ V.generic.notions).any fun (n : Notion) => !isOwn n.field && sameWords (head n.name) ws
   let known (ws : List Codes) : Bool := !ws.isEmpty && (noun ws || adjective ws || notion ws ||
     (match ws with | [w] => Natural.numberNouns.contains w || [w!"function", w!"set", w!"sequence", w!"map", w!"interval", w!"graph"].any (sameWord w) | _ => false))
@@ -28694,18 +28694,26 @@ def markPhrase (names : List (List Codes)) (p : Phrase) : Option Phrase :=
   let r := markToks names (p.length + 1) 0 (p.map fun i => match i with | .w w => ⟨.word w, 0, false⟩ | _ => ⟨.punct 0, 0, false⟩)
   if r.2 then some ((p.zip r.1).map fun (x : PItem × PTok) => match x.1, x.2.tok with | .w _, .word w => .w w | i, _ => i) else none
 
-/-- The entries for the article's notions of two objects with the words `names`: `twice`, as the article writes them and with the marks; or with the marks
-only. -/
+/-- The entries for the article's notions of two objects with the words `names`: `twice`, as the article writes them and with the marks, also where `V` has them
+with the marks only (after a sentence that is read with these); or with the marks only. -/
 def markEntries (names : List (List Codes)) (twice : Bool) (V : Vocab) : Vocab :=
-  let bare (p : Phrase) : Bool := p.all fun i => match i with | .w w => unmark w == w | _ => true
+  let plain (p : Phrase) : Phrase := p.map fun i => match i with | .w w => .w (unmark w) | i => i
   let nouns := V.nouns.flatMap fun (n : Noun) => if n.field != relationField then [n] else
-    match markPhrase names (n.sing.map fun i => match i with | .w w => .w (unmark w) | i => i) with
+    match markPhrase names (plain n.sing) with
     | none => [n]
-    | some p => if twice then (if bare n.sing then [n, { n with sing := p, plural := (markPhrase names n.plural).getD n.plural }] else []) else if bare n.sing then [] else [n]
+    | some p =>
+      let isBare : Bool := plain n.sing == n.sing
+      if !twice then (if isBare then [] else [n]) else
+      if !isBare && V.nouns.any (fun (o : Noun) => o.field == relationField && o.sing == plain n.sing && o.ty == n.ty && o.arg == n.arg) then [] else
+      [{ n with sing := plain n.sing, plural := plain n.plural }, { n with sing := p, plural := (markPhrase names (plain n.plural)).getD (plain n.plural) }]
   let mods := V.mods.flatMap fun (m : Modifier) => if m.field != relationField then [m] else
-    match markPhrase names (m.phrase.map fun i => match i with | .w w => .w (unmark w) | i => i) with
+    match markPhrase names (plain m.phrase) with
     | none => [m]
-    | some p => if twice then (if bare m.phrase then [m, { m with phrase := p }] else []) else if bare m.phrase then [] else [m]
+    | some p =>
+      let isBare : Bool := plain m.phrase == m.phrase
+      if !twice then (if isBare then [] else [m]) else
+      if !isBare && V.mods.any (fun (o : Modifier) => o.field == relationField && o.phrase == plain m.phrase && o.ty == m.ty && o.pred == m.pred) then [] else
+      [{ m with phrase := plain m.phrase }, { m with phrase := p }]
   { V with nouns, mods }
 
 /-- Whether one of the article's notions of two objects has a word of `names`. -/
@@ -28753,12 +28761,14 @@ def valuesAt (f : Tm) (t : Nat) : Tm → Tm
   | .mul a b => .mul (valuesAt f t a) (valuesAt f t b)
   | x => x
 
-/-- Whether `value` defines the word `w` as everyone does: `increasing` by `$f(x)\le f(y)$ whenever $x\le y$`, `convex` by `$f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$`. -/
-def saysUsual (w : Codes) (value : Tm) : Bool :=
+/-- Whether `value` defines the word `w` as everyone does: `increasing` by `$f(x)\le f(y)$ whenever $x\le y$`, `convex` by `$f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$`.
+`exact`: of a function, for all its points. -/
+def saysUsual (w : Codes) (value : Tm) (exact : Bool := false) : Bool :=
   let (n, hyps, rel) := relationOf (match betaDeep 64 value with | .lam _ _ b => b | v => v) 0 []
   let f : Tm := .loc n
-  let grows (a b : Tm) : Bool := hyps.any (fun p => p == .le a b || p == .lt a b) || b == .add a (.num 1)
-  let between (l r : Tm) : Bool := n == 3 && [0, 1, 2].any fun t => r == valuesAt f t l && r != valuesAt f 3 l
+  let grows (a b : Tm) : Bool := (hyps.any (fun p => p == .le a b || p == .lt a b) || b == .add a (.num 1)) && (!exact || (n == 2 && hyps.length == 1))
+  let ratio (t : Nat) (p : Tm) : Bool := [Tm.le (.num 0) (.loc t), .lt (.num 0) (.loc t), .le (.loc t) (.num 1), .lt (.loc t) (.num 1)].contains p
+  let between (l r : Tm) : Bool := n == 3 && [0, 1, 2].any fun t => r == valuesAt f t l && r != valuesAt f 3 l && (!exact || (hyps.length == 2 && hyps.all (ratio t)))
   match rel with
   | .le (.app g a) r =>
     if w == w!"convex" then g == f && between a r else
@@ -33413,11 +33423,8 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
   let verbs : List Codes := [w!"converges", w!"converge", w!"diverges", w!"diverge", w!"divides", w!"divide", w!"vanishes", w!"vanish", w!"tends", w!"tend", w!"intersects",
     w!"intersect", w!"increases", w!"decreases"]
   let head := is.take first
-  -- (with the adjectives that say the same)
-  let alike : List (Codes × List Codes) := [(w!"converge", [w!"convergent"]), (w!"diverge", [w!"divergent"]), (w!"divide", [w!"divisible", w!"divisor"]),
-    (w!"increase", [w!"increasing"]), (w!"decrease", [w!"decreasing"])]
   let v : List (List Codes × List Nat) := if links.isEmpty || head.any (·.isIn (w!"called" :: copulas)) then [] else
-    ((keys.take first).filter verbs.contains).flatMap fun w => (w :: (alike.filter fun x => sameWord x.1 w).flatMap (·.2)).map fun x => ([x], [])
+    ((keys.take first).filter verbs.contains).map fun w => ([w], [])
   -- (`The derivative of a function $f$ is …`, `An increasing function is a function that …`)
   let opens : List (List Codes × List Nat) := if !inDef || !at? 0 [w!"a", w!"an", w!"the"] then [] else
     let name := Marks.nameWords (is.drop 1)
@@ -33438,7 +33445,14 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
           | some k => if hasMeaning st.vocab name then [(name, [k])] else []
           | none => []
       | none => []
-  (a ++ said ++ within ++ b ++ meant ++ v ++ opens).foldl (fun acc x => if x.1.isEmpty || acc.any fun (y : List Codes × List Nat) => y.1 == x.1 then acc else acc ++ [x]) []
+  -- (with the words that say the same: `$n$ is divisible by $a$`, where the sentence says when `$a$ divides $n$`)
+  let families : List (List Codes) := [[w!"divide", w!"divides", w!"divisible", w!"divisor", w!"multiple"], [w!"converge", w!"converges", w!"convergent"],
+    [w!"diverge", w!"diverges", w!"divergent"], [w!"increases", w!"increasing"], [w!"decreases", w!"decreasing"]]
+  let found := a ++ said ++ within ++ b ++ meant ++ v ++ opens
+  let others := found.flatMap fun x => match x.1 with
+    | [w] => ((families.find? fun l => l.any (sameWord w)).getD []).map fun o => ([o], x.2)
+    | _ => []
+  (found ++ others).foldl (fun acc x => if x.1.isEmpty || acc.any fun (y : List Codes × List Nat) => y.1 == x.1 then acc else acc ++ [x]) []
 
 /-- The words that a sentence which is not read gives a meaning of its own (`OwnWord`): those that the article has defined before, and those of the vocabulary
 where the sentence says it for the article (`Throughout, an integer is called even if …`), explains the word by itself (`By an increasing function we mean a
@@ -34439,11 +34453,31 @@ def compileRefused (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (msg
   let r := compileOneSaid envs { c with forced := some msg } s
   if r.wasRead then { c with idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, prev := s.toks, prevEnv := s.ctx.env, prevItems := s.ctx.items } else r
 
+/-- A word that the article defines for sequences, where the sentence says it of `(b_n)`, which the article gives by a formula for its terms: it would be said of the
+numbers `b_n`, with its usual meaning. -/
+def saidOfTerms (c : CState) (toks : List PTok) : Option CoreWord :=
+  let is := Natural.items toks
+  let named (m : List PTok) : Option Codes := match m.filter fun t => t.tok != .mopen && t.tok != .mclose with
+    | o :: x :: s :: r => if o.tok != .msym 40 || s.tok != .msym 95 || !r.any (·.tok == .msym 41) then none else match x.tok with
+      | .mvar v => some [v]
+      | _ => none
+    | _ => none
+  (List.range is.length).findSome? fun k => match (is[k]? : Option Natural.Item), (is[k + 1]? : Option Natural.Item) with
+    | some (.mt m), some v => do
+      let x ← named m
+      if !v.isIn [w!"is", w!"are", w!"be"] || !c.st.globs.any (fun (g : Glob) => g.key == x && g.family) then none
+      let ws : List Codes := ((is.drop (k + 2)).takeWhile fun (i : Natural.Item) => match i with | .wd .. => true | _ => false).map fun (i : Natural.Item) => i.key
+      c.ownCore.find? fun (o : CoreWord) => (markToks [o.name] (ws.length + 1) 0 (ws.map fun w => ⟨.word w, 0, false⟩)).2 &&
+        c.st.notions.any fun (n : List Codes × Nat) => n.1 == o.name && c.st.isAbout n.2 (.fn .real .real)
+    | _, _ => none
+
 /-- The sentence `s` in an article that defines words with a usual meaning (`CState.ownCore`): read with the meaning of the article, or refused. -/
 def compileOwn (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   if c.ownCore.isEmpty then compileOneSaid envs c s else
+  let s := if (ownNames c.ownCore).any (·.any [w!"injective", w!"bijection"].contains) then { s with toks := Notation.oneToOne (s.toks.length + 1) s.toks } else s
   let marked := markToks (ownNames c.ownCore) (s.toks.length + 1) 0 s.toks
   if !marked.2 then (compileOneSaid envs c s).unmarked else
+  if let some o := saidOfTerms c s.toks then compileRefused envs c s o.message else
   let a := (compileOneSaid envs { c with st := onlyMarks (ownNames c.ownCore) c.st } { s with toks := marked.1 }).unmarked
   if a.wasRead then { a with st := withMarks (ownNames c.ownCore) a.st } else
   let b := (compileOneSaid envs c s).unmarked
@@ -34475,11 +34509,37 @@ def withAdjectives (old st : St) : St :=
       [x, (x.1.dropLast ++ (x.1.getLast?.map (· ++ [115])).toList, x.2)] else []
   { st with notions := st.notions ++ new, nouns := st.nouns ++ nouns }
 
+/-- Whether the article's notion `i` of two objects says what the vocabulary says with its words `name`: `zero of $f$` by `$f(x)=0$`, `upper bound of $A$` by
+`$x\le M$ for all $x\in A$`. Such a definition leaves the word its usual meaning. -/
+def saysTheSame (st : St) (V : Vocab) (name : List Codes) (i : Nat) : Bool :=
+  let bare (t : Tm) : Tm := match t with | .and .tt p => p | p => p
+  match st.values[i]?, (st.globs[i]?).map fun (g : Glob) => g.ty with
+  | some value, some (Ty.fn a (Ty.fn b _)) =>
+    -- (the first object in the place `0`, the second in the place `1`, as below the binders of an entry)
+    let mine := bare (betaDeep 64 (.app (.app value (.loc 0)) (.loc 1)))
+    let under (t : Tm) : Option Tm := match betaDeep 64 t with | .lam _ _ (.lam _ _ p) => some (bare p) | _ => none
+    let words := name.map PItem.w
+    let nouns := V.nouns.filterMap fun (n : Noun) => if n.sing != words || n.ty != a then none else n.arg.bind fun (_, t, rel) =>
+      if t != b then none else under (if n.argOnDomain then .app rel (.lam .real .tt .tt) else rel)
+    let mods := V.mods.filterMap fun (m : Modifier) => if m.ty != a || m.phrase.length != words.length + 2 || !words.isPrefixOf m.phrase || m.phrase.getLast? != some .v then none else under m.pred
+    (nouns ++ mods).contains mine
+  | _, _ => false
+
+/-- Whether the article's notion `i` of one object says what the vocabulary says with its words `name`: `bounded` by `$|f(x)|\le M$ for all $x$` and some `$M$`. -/
+def saysAsUsual (st : St) (name : List Codes) (i : Nat) : Bool :=
+  let words := name.map PItem.w
+  match (st.values[i]?).map (betaDeep 64), (st.globs[i]?).map fun (g : Glob) => g.ty with
+  | some (.lam _ .tt p), some (Ty.fn a .prop) =>
+    (match name with | [w] => a == .fn .real .real && saysUsual w (.lam a .tt p) true | _ => false) ||
+    st.vocab.mods.any fun (m : Modifier) => m.field != relationField && m.field != Vocab.articleField && m.ty == a && m.prenominal && !m.onDomain && m.phrase == words &&
+      match betaDeep 64 m.pred with | .lam _ .tt q => q == p | _ => false
+  | _, _ => false
+
 /-- The words with a usual meaning that the last sentence `s` defines, with those known before. -/
 def ownCoreAfter (c r : CState) (s : Sentence) : List CoreWord :=
   let new := (newNotions c.st r.st).filterMap fun x =>
     let name := x.1
-    if (r.st.globs[x.2]?).any (fun g => g.ty != .prop) && hasMeaning r.st.vocab name && (adjectiveOf r.st.vocab name).isNone then some (name, x.2) else none
+    if (r.st.globs[x.2]?).any (fun g => g.ty != .prop) && hasMeaning r.st.vocab name && (adjectiveOf r.st.vocab name).isNone && !saysAsUsual r.st name x.2 then some (name, x.2) else none
   -- (`zero` of `A number $x$ is called a zero of $f$ if …`: of numbers, functions and sets)
   let rec plain : Ty → Bool
     | .real | .prop => true
@@ -34489,7 +34549,9 @@ def ownCoreAfter (c r : CState) (s : Sentence) : List CoreWord :=
   let relations := if r.st.preds.length ≤ c.st.preds.length then [] else
     let old := c.st.preds.map fun x => (x.1.map unmark, x.2)
     let V := usual r.st.vocab
-    ((r.st.preds.map fun x => (x.1.map unmark, x.2)).filter fun x => !old.contains x && (r.st.globs[x.2]?).any (fun g => plain g.ty) && hasMeaning V x.1).eraseDups
+    let new := ((r.st.preds.map fun x => (x.1.map unmark, x.2)).filter fun x => !old.contains x && (r.st.globs[x.2]?).any (fun g => plain g.ty) && !saysTheSame r.st V x.1 x.2).eraseDups
+    -- (`is called the supremum of $A$`)
+    (new.map fun x => (if x.1.head? == some w!"the" then x.1.drop 1 else x.1, x.2)).filter fun x => hasMeaning V x.1
   if new.isEmpty && relations.isEmpty then c.ownCore else
   let said := Marks.quoteOf s.toks
   let own : List CoreWord := (new ++ relations).map fun x => { name := x.1, said }

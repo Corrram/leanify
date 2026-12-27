@@ -2662,7 +2662,13 @@ Let $c=5$ be the critical constant. Then $c>4$.
 ~ \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number with $f(x)=0$. Then $f(x)=1$.\end{theorem}
 
 \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function that has a zero. Then $f(x)=1$ for some $x\in\mathbb{R}$.\end{theorem}
-! unknown noun
+~ \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)=0$ for some $x\in\mathbb{R}$. Then $f(x)=1$ for some $x\in\mathbb{R}$.\end{theorem}
+
+\begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ has a zero. Then $f(x)=1$ for some $x\in\mathbb{R}$.\end{theorem}
+~ \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=0$ for some $x\in\mathbb{R}$. Then $f(x)=1$ for some $x\in\mathbb{R}$.\end{theorem}
+
+\begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ has no zero. Then $f(0)\ne1$.\end{theorem}
+~ \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne0$ for all $x\in\mathbb{R}$. Then $f(0)\ne1$.\end{theorem}
 
 \begin{definition}A real number $M$ is called an \emph{upper bound} of a set $A\subseteq\mathbb{R}$ if $x<M$ for all $x\in A$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ and let $M$ be an upper bound of $A$. Then $x<M$ for all $x\in A$.\end{theorem}
 ~ \begin{definition}A real number $M$ is called an \emph{upper bound} of a set $A\subseteq\mathbb{R}$ if $x<M$ for all $x\in A$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ and let $M$ be a real number with $x\le M$ for all $x\in A$. Then $x<M$ for all $x\in A$.\end{theorem}
@@ -2729,6 +2735,57 @@ Let $x>0$ and let $x<1$. Then $x^2<x$.
 
 \begin{definition}Let $\mathbb{R}$ be the set of real numbers.\end{definition} \begin{theorem}Let $x\in\mathbb{R}$. Then $x^2\ge0$.\end{theorem}
 = \begin{theorem}Let $x$ be a real number. Then $x^2\ge0$.\end{theorem}
+
+\begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $a+b=1$.\end{definition} \begin{theorem}Let $a$ and $b$ be consecutive integers. Then $a+b=1$.\end{theorem}
+~ \begin{definition}Two integers $a$ and $b$ are called \emph{consecutive} if $a+b=1$.\end{definition} \begin{theorem}Let $a$ and $b$ be integers with $b=a+1$. Then $a+b=1$.\end{theorem}
+
+\begin{definition}An integer $a$ is called \emph{coprime} to an integer $b$ if $a+b=1$.\end{definition} \begin{theorem}Let $a$ and $b$ be coprime integers. Then $a+b=1$.\end{theorem}
+~ \begin{definition}An integer $a$ is called \emph{coprime} to an integer $b$ if $a+b=1$.\end{definition} \begin{theorem}Let $a$ and $b$ be integers with $\gcd(a,b)=1$. Then $a+b=1$.\end{theorem}
+
+\begin{definition}Two sets $A,B\subseteq\mathbb{R}$ are called \emph{disjoint} if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A$ and $B$ be disjoint sets of real numbers. Then $0\in A$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}A set $A\subseteq\mathbb{R}$ is called \emph{disjoint} from a set $B\subseteq\mathbb{R}$ if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A$ and $B$ be disjoint sets of real numbers. Then $0\in A$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A set $A\subseteq\mathbb{R}$ is called \emph{disjoint} from a set $B\subseteq\mathbb{R}$ if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ be disjoint from $[0,1]$. Then $0\in A$.\end{theorem}
+~ \begin{definition}A set $A\subseteq\mathbb{R}$ is called \emph{disjoint} from a set $B\subseteq\mathbb{R}$ if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ be a set with $A\cap[0,1]=\emptyset$. Then $0\in A$.\end{theorem}
+
+\begin{definition}A real number $x$ is called the \emph{supremum} of a set $A\subseteq\mathbb{R}$ if $x+7\in A$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ and let $x$ be the supremum of $A$. Then $x\in A$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A real number $M$ is called an \emph{upper bound} of a set $A\subseteq\mathbb{R}$ if $x<M$ for all $x\in A$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ be nonempty and bounded above. Then $\sup A$ is the least upper bound of $A$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A sequence $(a_n)$ of real numbers is called \emph{positive} if $a_1=1$.\end{definition} \begin{theorem}Let $b_n=\frac1n$ for $n\ge1$. Then $(b_n)$ is positive.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{one-to-one} if $f(0)=0$.\end{definition} \begin{theorem}Let $f$ be a one-to-one function. Then $f(0)=0$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{one-to-one} if $f(0)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is one-to-one. Then $f(0)=0$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{one-to-one} if $f(0)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be one-to-one on $\mathbb{R}$. Then $f(0)=0$.\end{theorem}
+! has a meaning of its own in this article
+
+\begin{definition}We say that an integer $a$ \emph{divides} an integer $b$ if there is nothing left over.\end{definition} \begin{theorem}Let $n$ be an integer that is divisible by $4$. Then $n^2\ge0$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}We say that an integer $a$ \emph{divides} an integer $b$ if there is nothing left over.\end{definition} \begin{theorem}Let $n$ be a multiple of $4$. Then $n^2\ge0$.\end{theorem}
+! its usual meaning is not used here
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)\le f(y)$ whenever $x\le y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is increasing on $[0,1]$, then $f(0)\le f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)\le f(y)$ whenever $x\le y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is nondecreasing on $[0,1]$, then $f(0)\le f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)\le f(y)$ whenever $x\le y$.\end{definition} \begin{theorem}Let $f$ be a strictly increasing function. Then $f(0)<f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)\le f(y)$ whenever $x\le y$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is strictly increasing. Then $f(0)<f(1)$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and $t\in[0,1]$.\end{definition} \begin{theorem}The function $x\mapsto x^2$ is convex on $[0,1]$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and $t\in[0,1]$.\end{definition} \begin{theorem}The map $x\mapsto x^2$ is convex on $[0,1]$.\end{theorem}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{bounded} if there is a real number $M$ with $|f(x)|\le M$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}The function $x\mapsto x^2$ is bounded on $[0,1]$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{bounded} if there is a real number $M$ with $|f(x)|\le M$ for all $x\in\mathbb{R}$.\end{definition} \begin{theorem}The map $x\mapsto x^2$ is bounded on $[0,1]$.\end{theorem}
+
+\begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then the set of zeros of $f$ is $\{x\in\mathbb{R}:f(x)=0\}$.\end{theorem}
+= \begin{definition}A real number $x$ is called a \emph{zero} of a function $f\colon\mathbb{R}\to\mathbb{R}$ if $f(x)=0$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\{x\in\mathbb{R}:f(x)=0\}=\{x\in\mathbb{R}:f(x)=0\}$.\end{theorem}
 
 # Definitions inside a claim
 
