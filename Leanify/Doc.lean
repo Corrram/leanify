@@ -21274,10 +21274,13 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
         | some bs, some b => (match bs.getLast? with | some b' => b'.ty == b.ty && b'.pred == b.pred | none => false)
         | _, _ => false)
     pure same
+  -- (a formula of the display without the spaces and the comma behind it)
+  let formulaOf (p : List PTok) : Option MT :=
+    let p := (p.reverse.dropWhile fun t => Flex.isWide t || match t.tok with | .msym c => [44, 46, 59].contains c | _ => false).reverse
+    (Math.simplify (p.length + 1) p).bind Math.parseFormula
   -- (`a\le b`: a relation between two letters and nothing else)
   let twoLetters (p : List PTok) : Option (Codes × Codes) :=
-    let p := (p.reverse.dropWhile fun t => Flex.isWide t || match t.tok with | .msym c => [44, 46, 59].contains c | _ => false).reverse
-    match (Math.simplify (p.length + 1) p).bind Math.parseFormula with
+    match formulaOf p with
     | some (.chain x [(_, y)]) => match x, y with
       | .id a, .id b => if a == b || constName a || constName b then none else some (a, b)
       | _, _ => none
@@ -21378,9 +21381,14 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
       if let some v := vs.head? then
         if !same && !(rs.any (·.2)) && (sides.map twoLetters).all (·.isSome) && vs.all fun v => letters.contains v && (binders.any (·.name == v) || here.contains v) then
           return .error (displayRangeText v)
+      -- (the letters behind the names of the first formulas: after `set $f(x)=x+b$` the value `f(1)` is about `b`)
+      let lettersOf (q : List PTok) : List Codes := match formulaOf q with
+        | some m => clauseFree st vs { cites := [], clause := .fact m }
+        | none => []
+      let hidden := head.flatMap lettersOf
       -- (`\[a>1,\qquad b>2\]`)
       if (same && vs.all fun v => binders.any (·.name == v) || here.contains v) ||
-          ((vs.all fun v => binders.any (·.name == v)) && !(vs.any fun v => letters.contains v || here.contains v)) then
+          ((vs.all fun v => binders.any (·.name == v)) && !(vs.any fun v => letters.contains v || here.contains v || kind v == .plain && hidden.contains v)) then
         out := out ++ (Flex.lastStatement ts).getD ts
         continue
       -- (`\[x^2\ge0,\qquad x\le|x|\]`: what is said of `x` by means of `x` is rather a statement than a condition)
@@ -21399,8 +21407,13 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
         let about := vs.filter fun v => kind v == .plain
         if let some v := about.head? then
           -- (`Let $x$ be a real number. Then \[|x|=x,\qquad x\ge0\]`, `For every real number $x$ we have \[|x|=x,\qquad x\ge0\]`)
-          if parts.any ofItself || head.dropLast.any fun q => names q about then return .error (displayRangeText v)
-          if !inFront && head.length == 1 then out := out ++ ts; continue
+          if parts.any ofItself || head.dropLast.any fun q => names q about || (lettersOf q).any about.contains then return .error (displayRangeText v)
+          -- (a claim may keep the letter of the range: of `Let $b$ and $c$ be real numbers. Let $a>c$.` the later condition keeps the letters before it, and so does a
+          -- name behind which it stands. The display would be two statements then. The words `for $b\ge0$` are a condition on it)
+          let kept : Bool := about.any fun v =>
+            let around := if st.envBinders.any (·.name == v) then st.envBinders else st.fixedAt sec
+            hidden.contains v || ((around.dropWhile (·.name != v)).drop 1).any fun b => b.pred.any fun p => shift 1 0 p != p
+          if !inFront && head.length == 1 && !kept then out := out ++ ts; continue
           let some line := Flex.displayAsText ts (some true) | return .error (displayRangeText v)
           if goesOn then return .error (displayRangeText v)
           out := out ++ line

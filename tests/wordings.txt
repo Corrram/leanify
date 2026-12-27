@@ -3514,6 +3514,15 @@ Let $a$ and $b$ be real numbers with $a>b$. Then \[ b-1<a,\qquad a\ge0. \]
 Let $n$ be an integer and let $m\ge n$ be an integer. Then \[ m+1>n,\qquad n\ge0. \]
 ! the display ends with a formula about $n$
 
+Let $b$ and $c$ be real numbers. Let $a>c$. Then \[ b<a+b-c,\qquad b\ge0. \]
+= Let $b$ and $c$ be real numbers. Let $a>c$. Then $b<a+b-c$ for $b\ge0$.
+
+Let $a$, $b$ and $c$ be real numbers with $a>c$. Then \[ b<a+b-c,\qquad b\neq0. \]
+= Let $a$, $b$ and $c$ be real numbers with $a>c$. If $b\neq0$, then $b<a+b-c$.
+
+Let $b$ be a real number, and set $f(x)=x+b$. Then \[ f(1)\ge1,\qquad b\ge0. \]
+= Let $b$ be a real number, and set $f(x)=x+b$. Then $f(1)\ge1$ for $b\ge0$.
+
 Let $x$ be a real number. Then \[ x^2\ge0,\qquad x^4\ge0,\qquad x>0. \]
 ! it may be one more statement or a condition of the first one
 
