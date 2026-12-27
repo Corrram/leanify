@@ -872,6 +872,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The ranges that the sentence binds behind `all`, `every`, `each` or `any` with a bound alone (`for all $n\ge1$`): the letters, the range, and the
   formula. -/
   quantified : List (List Codes × MT × List MTok) := []
+  /-- The letters that stand behind `all`, `every`, `each`, `any` or `no` in the sentence, with a bound, a set, or alone (`for all $n\ge1$`, `every $x\in A$`). -/
+  everyOf : List Codes := []
   /-- The sentence begins with `now` or `next` and a `Let` (`Now let $x<0$.`): another case (`Compile.otherCase`). -/
   another : Bool := false
   /-- The assumptions about letters that a later sentence has introduced anew, each as it has been read, with its letters and their types
@@ -1914,6 +1916,12 @@ def lookupLocalTy (p : Ty → Bool) : Scope → Codes → Option (Nat × Ty)
   | [], _ => none
   | (n, t) :: sc, x => if n == x && p t then some (0, t) else (lookupLocalTy p sc x).map fun (i, t) => (i + 1, t)
 
+/-- Whether the letter `k` of the scope has terms `$k_i$`: a sequence, a list `$x_1,\dots,x_n$`, or a family that the result introduces (`For every integer $n$ let
+$a_n$ be …`). A function has none: beside a function `$f$`, `$f_t(x)\coloneqq f(tx)$` is another function, and `$f_2(x)$` is not `$f(2)\cdot x$`. -/
+def hasTerms (st : St) (k : Codes) : Bool :=
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  st.seqs.any (·.1 == k) || st.infSeqs.any (fun (e, n) => n == k && here e) || st.families.any fun (e, n, _, _) => n == k && here e
+
 /-- Is `h` a number, so that `h(a)` is a product: a bound real variable (`c`, `B_I` of a
 convention), a sequence of real numbers at an index (`x_n`), or a defined real constant
 (`d_0`)? -/
@@ -1930,7 +1938,7 @@ def numberHead (sc : Scope) (h : MT) : M Bool := do
     | some (_, t) => pure (num t)
     | none =>
       match lookupLocal sc k with
-      | some (_, t) => pure (t == .fn .real .real)
+      | some (_, t) => pure (t == .fn .real .real && hasTerms (← get) k)
       | none => match symKey h with
         | some key => pure ((← lookupGlob key).any fun (_, g) => g.ty == .real)
         | none => pure false
@@ -3099,6 +3107,11 @@ def ownTy (t : Ty) : M Bool := do
 def numTy (t : Ty) : M Bool := do
   pure (t == .real || (← get).vocab.intervals.any (·.ty == t))
 
+/-- Whether `$k_i$` names a family that the article defines, also beside a letter `k` of the scope: this letter has no terms (`hasTerms`), as the function `f` in
+`$f_t(x)\coloneqq f(tx)$` and the number `c` in `$c_b\coloneqq c+b$`. -/
+def besideFamily (k : Codes) : M Bool := do
+  if hasTerms (← get) k then pure false else pure ((← lookupFam k).any (·.2.family))
+
 /-- The result type of a function type applied to `n` arguments. -/
 def resultTy : Nat → Ty → Ty
   | 0, t => t
@@ -4163,19 +4176,22 @@ def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
         pure (t, t', [])
       else fail E.type
 
+/-- The type `t` if it is one with a product whose elements are not applied to anything. -/
+def elementTy (t : Ty) : M (Option Ty) := do
+  match t with
+  | .fn _ _ | .real | .prop => pure none
+  -- (not of a type whose elements are applied, `p(x)^2` of a polynomial, `\sigma(i)^2` of a
+  -- permutation: the square of the value)
+  | _ => if (← ownTy t) && (← get).vocab.methods.any (fun m => m.ty == t && m.op == .mul) &&
+      (← method t .call).isNone then pure (some t) else pure none
+
 /-- The type of `h` if it is an element of a type with a product, so that `h(a)` may be a
 product (`applyArgs`): a variable or a constant, a term of a family of them, the value of a map,
 a power, or a product of such elements by juxtaposition. -/
 def elementHead (sc : Scope) : Nat → MT → M (Option Ty)
   | 0, _ => pure none
   | fuel + 1, h => do
-    let elem (t : Ty) : M (Option Ty) := do
-      match t with
-      | .fn _ _ | .real | .prop => pure none
-      -- (not of a type whose elements are applied, `p(x)^2` of a polynomial, `\sigma(i)^2` of a
-      -- permutation: the square of the value)
-      | _ => if (← ownTy t) && (← get).vocab.methods.any (fun m => m.ty == t && m.op == .mul) &&
-          (← method t .call).isNone then pure (some t) else pure none
+    let elem (t : Ty) : M (Option Ty) := elementTy t
     let nameTy (n : Codes) : M (Option Ty) := do
       match lookupLocal sc n with
       | some (_, t) => pure (some t)
@@ -4462,6 +4478,30 @@ def ValueRange.same : ValueRange → ValueRange → Bool
   | .set d, .set d' => Math.sameTerm 32 d d'
   | .total t, .total t' => t == t'
   | _, _ => false
+
+/-- What an interval of the article says of its element `loc 0`, where its ends are numerals or real letters of the scope `sc`: `0\le x` for `[0,\infty)`. -/
+def intervalFacts (sc : Scope) (d : MT) : Option (List Tm) :=
+  let end_ (m : MT) : Option Tm := match m with
+    | .num n => some (.num n)
+    | .neg (.num n) => some (.neg (.num n))
+    | .id v => (lookupLocal sc v).bind fun (j, ty) => if ty == .real then some (.loc (j + 1)) else none
+    | _ => none
+  match d with
+  | .ival lo hi lopen ropen => do
+    let below ← if isInfty false lo then some [] else (end_ lo).map fun a => [if lopen then Tm.lt a (.loc 0) else .le a (.loc 0)]
+    let above ← if isInfty true hi then some [] else (end_ hi).map fun b => [if ropen then Tm.lt (.loc 0) b else .le (.loc 0) b]
+    some (below ++ above)
+  | _ => none
+
+/-- Whether two ranges are one set, by the way the article writes them or by their bounds (`[0,\infty)`, and `t\ge0` for a definition). -/
+def ValueRange.agrees (sc : Scope) (r r' : ValueRange) : Bool :=
+  let facts (r : ValueRange) : Option (List Tm) := match r with
+    | .set d => intervalFacts sc d
+    | .defined .real p => some ((factsOf (match p with | .lam _ .tt b => b | p => p)).filter (· != .tt))
+    | _ => none
+  r.same r' || match facts r, facts r' with
+    | some a, some b => a.all b.contains && b.all a.contains
+    | _, _ => false
 
 /-- Whether the range says something of the letter: not the one of an infinite sequence or of a function on all real numbers. -/
 def ValueRange.says : ValueRange → Bool
@@ -5037,7 +5077,7 @@ def plainIndex (sc : Scope) : Nat → MT → Option Tm
 /-- Where the member `f_n` of the family `f` is defined, by the definition of the family: what it says of the point `loc 0`, of type `a`, with which
 the scope `sc` begins. -/
 def memberDomain (sc : Scope) (a : Ty) (f : Codes) (ix : MT) : M (List Tm) := do
-  let some (i, gl) ← lookupGlob f | return []
+  let some (i, gl) ← lookupFam f | return []
   if !gl.family then return []
   let st ← get
   let own := sc.drop 1
@@ -5164,19 +5204,53 @@ def phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with
 /-- Whether the term names the variable `loc j`. -/
 def namesLoc (j : Nat) (t : Tm) : Bool := Tm.subst (.num 0) j t != Tm.subst (.num 1) j t
 
-/-- Whether an assumption may say of the letter more than how large it is (one in words may). -/
-def saysMore (n : Codes) : Clause → Bool
-  | .fact (.chain x rs) => !(rs.all fun (r, _) => r matches .lt | .le | .gt | .ge | .ne) && mentionsLetter n 64 (.chain x rs)
+/-- The parts of a condition (`$p>1$ and $a$ is an integer`). -/
+def clauseParts : Nat → Clause → List Clause
+  | f + 1, .both cs => cs.flatMap (clauseParts f)
+  | _, c => [c]
+
+/-- Whether a condition of one part names the letter `n`, as far as its form shows it. -/
+def partNames (n : Codes) : Clause → Bool
   | .fact m => mentionsLetter n 64 m
+  | .isA s np _ => mentionsLetter n 64 s || np.any fun c => match c with
+    | .m ts | .d ts _ => (Math.parseFormula ts).all (mentionsLetter n 64)
+    | _ => false
+  | .adjectives s as => mentionsLetter n 64 s || as.any fun a => a.2.any (mentionsLetter n 64)
+  | .notions s _ _ => mentionsLetter n 64 s
+  | .compare a _ b => mentionsLetter n 64 a || mentionsLetter n 64 b
   | _ => true
 
+/-- Whether a condition names the letter `n`. -/
+def clauseNames (n : Codes) (c : Clause) : Bool := (clauseParts 16 c).any (partNames n)
+
+/-- Whether an assumption of one part may say of the letter `n` more than that it is a real number and how large it is (one in words that name it may). -/
+def partSaysMore (n : Codes) : Clause → Bool
+  | .fact (.chain x rs) =>
+    let line (d : MT) : Bool := match d with
+      | .ival .. => true
+      | .id s | .sub (.id s) _ | .sup (.id s) _ => s == w!"\\mathbb{R}"
+      | _ => false
+    !(rs.all fun (r, d) => (r matches .lt | .le | .gt | .ge | .ne) || r == .mem && line d) && mentionsLetter n 64 (.chain x rs)
+  | .isA s np neg =>
+    let real : Bool := !neg && np.all fun c => match c with
+      | .w w => [w!"a", w!"an", w!"real", w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"number", w!"numbers"].contains (lower w)
+      | _ => false
+    !real && partNames n (.isA s np neg)
+  | .compare .. => false
+  | c => partNames n c
+
+/-- Whether an assumption may say of the letter `n` more than that it is a real number and how large it is. -/
+def saysMore (n : Codes) (c : Clause) : Bool := (clauseParts 16 c).any (partSaysMore n)
+
 /-- Whether a letter is a real number by the text: what its result, or the sentence itself, says of it is at most how large it is. The condition of a letter
-stands with its binder, or with the one of a letter after it (`If $p$ is a prime and $a$ is an integer, …`). -/
+stands with its binder, or with the one of a letter after it (`If $p$ is a prime and $a$ is an integer, …`). A letter that only the words themselves introduce
+(`If $a$ is a multiple of $b$, …`) is what they say. -/
 def realByText (st : St) (n : Codes) : Bool :=
   let bs := st.newBinders.reverse ++ st.envBinders.reverse
   match bs.findIdx? (·.name == n) with
   | none => false
   | some k =>
+    !(st.numbersMade.contains (st.curEnv, n) && (bs[k]?).all (·.pred.isNone) && !(st.under ++ st.envHyps.map (·.clause)).any (clauseNames n)) &&
     ((bs[k]?).any fun (b : BindInfo) => b.ty == .real) && !st.envHyps.any (saysMore n ·.clause) && !st.under.any (saysMore n) &&
       (List.range (k + 1)).all fun (j : Nat) => match (bs[j]?).bind (·.pred) with
         | none => true
@@ -5910,7 +5984,8 @@ def fnChain (ts : List (Tm × Ty)) (rels : List Rel) : M Tm := do
 def indexRange (sc : Scope) (x : Codes) : M (Option ValueRange) := do
   let st ← get
   let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
-  match lookupLocal sc x with
+  let letter := if ← besideFamily x then none else lookupLocal sc x
+  match letter with
   | some (_, t) =>
     if st.infSeqs.any fun (e, k) => k == x && here e then return some (.nat (st.firstIndex x))
     if let some (_, _, n, conds) := st.families.find? fun (e, k, _, _) => k == x && here e then
@@ -5934,7 +6009,8 @@ def argumentRange (sc : Scope) (g : Codes) (k n : Nat) (family : Bool) : M (Opti
     | 0, .fn a _ => some a
     | i + 1, .fn _ b => argTy i b
     | _, _ => none
-  match lookupLocal sc g with
+  let letter := if family && (← besideFamily g) then none else lookupLocal sc g
+  match letter with
   | some (_, t) =>
     if family then return none
     let ty := argTy k t
@@ -6096,7 +6172,7 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
       | _, none => false
     let at0 := own.filter fun (_, e, r) => direct e r
     if let (x, _, r) :: rest := at0 then
-      if let some (y, _, _) := rest.find? fun (_, _, r') => !r.same r' then
+      if let some (y, _, _) := rest.find? fun (_, _, r') => !r.agrees sc r' then
         fail E.final (w!"the terms of $" ++ x ++ w!"$ and of $" ++ y ++ w!"$ do not exist for the same values" ++ give)
     let others := own.filter fun (_, e, r) => !direct e r
     -- (what the other terms need of the letter)
@@ -6346,6 +6422,19 @@ def isProduct (sc : Scope) (h a : MT) : M Bool := do
   | some .factor => pure true
   | some _ => pure false
   | none => productHead sc 8 h
+
+/-- The type of what stands before the bracket of `h(a)`, if `h(a)` is a product before an exponent or the sign of a factorial: `.real` for a number, also where
+`isProduct` does not know the form of `h`, which `typeOf` elaborates by itself (`$\pi(R-r)^2$`, `$\sin(x)(x+1)^2$`, `$f'(x)(x-a)^2$`, `$a_n(n+1)^2$` with a sequence
+that the article defines), and the type of an element of a structure. `some none`: `h` is no factor (`$f(x)^2$`, `$\sin(x)^2$`); `none`: not known here. -/
+def factorTy (typeOf : MT → M Ty) (sc : Scope) (h a : MT) : M (Option (Option Ty)) := do
+  if ← isProduct sc h a then return some (some .real)
+  let st0 ← get
+  if (namedNumber st0.aliases h [a]).isSome then return none
+  let t? ← tryCatch (some <$> typeOf h) fun (_ : Err) => pure none
+  set st0
+  match t? with
+  | some t => if ← numTy t then pure (some (some .real)) else some <$> elementTy t
+  | none => pure none
 
 /-- Whether an argument is a letter or a numeral: `Q(\nu)` with a number `Q` is a product, or a name that says on what the number depends. -/
 def isSingle : MT → Bool
@@ -8705,7 +8794,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- (`n(n+1)!^2` is `n\cdot((n+1)!)^2`)
       let factor ← match h, a with
         | .id n, .app g [b] => do
-          if n == w!"@factorial" && (← isProduct sc g b) then pure (some (n, g, b)) else pure none
+          if n == w!"@factorial" && (← factorTy (fun m => do pure (← term f sc none m).2) sc g b) == some (some .real) then pure (some (n, g, b)) else pure none
         | _, _ => pure none
       if let some (n, g, b) := factor then term f sc pf (.mul g (.sup (.app (.id n) [Math.asFactor b]) e)) else
       -- (`C(n)^2` with a number `C`: of `n`, or of the number `C(n)`)
@@ -8716,10 +8805,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         | _ => pure none
       if let some n := named then fail E.finding (numberBefore n)
       -- (the bracket is one factor: `x(y(z+1))^2` is `x\cdot(y(z+1))^2`)
-      if ← isProduct sc h a then term f sc pf (.mul h (.sup (Math.asFactor a) e)) else
+      let front ← factorTy (fun m => do pure (← term f sc none m).2) sc h a
+      if front == some (some .real) then term f sc pf (.mul h (.sup (Math.asFactor a) e)) else
       -- (and an element of a type of the vocabulary or of the article: `x(y+1)^2` in a ring,
       -- `a(ba)^{-1}` in a group, `c(v+w)^2` for a scalar `c`)
-      match ← elementHead sc 8 h with
+      match ← (match front with | some t => pure t | none => elementHead sc 8 h) with
       | none => supTerm f sc pf (.app h [a]) e
       | some t => do
         let st0 ← get
@@ -8921,7 +9011,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- `n(n+1)!`: the factorial is the bracket's where `n(n+1)` is a product, as an exponent is
       let factor ← match a with
         | .app h [b] => do
-          if n == w!"@factorial" && (← isProduct sc h b) then pure (some (h, b)) else pure none
+          if n == w!"@factorial" && (← factorTy (fun m => do pure (← term f sc none m).2) sc h b) == some (some .real) then pure (some (h, b)) else pure none
         | _ => pure none
       if let some (h, b) := factor then term f sc pf (.mul h (.app (.id n) [Math.asFactor b])) else
       if n == w!"@card" then do
@@ -10516,7 +10606,7 @@ where
           -- (a function with implicit parameters, `f(t)\coloneqq\frac tc` among the
           -- variables of a result, takes them from the scope)
           withImplicit sc i gl
-      -- `x_n` for a real function `x` of the scope (the weights of a distribution): `x(n)`
+      -- `x_n` for a sequence `x` of the scope: `x(n)`
       | .sub (.id key) i =>
         -- a bound variable with a subscript in its name (`B_I` of a convention): a number
         -- before parentheses is a factor
@@ -10530,7 +10620,12 @@ where
           let (t, ty) ← term g sc none hd
           pure (t, ty, [])
         else
-        match lookupLocal sc key with
+        -- (not for a function: `$f_t(x)$` beside `$f$` is what the article defines as `$f_t$`, `hasTerms`)
+        let beside ← besideFamily key
+        let own : Option (Nat × Ty) := match lookupLocal sc key with
+          | some (j, .fn a b) => if beside || (a == .real && !hasTerms stF key) then none else some (j, .fn a b)
+          | o => o
+        match own with
         | some (j, .fn .real b) => do
           let a ← asReal (← term g sc none i)
           pure (.app (.loc j) a, b, [])
@@ -10572,7 +10667,10 @@ where
                   else args := args ++ [(.loc k, t)]
                 | none => fail E.free n
               return ← applyAllD (.glob j) gl.ty gl.doms args
-        let (h, gl) ← liftO (← lookupFam key) E.undefined (match i with | .num _ => (symKey hd).getD key | _ => key)
+        let isLetter : Bool := (lookupLocal sc key).isSome
+        let (h, gl) ← liftO (← lookupFam key) E.undefined (match i with | .num _ => (symKey hd).getD key | _ => if isLetter then (symKey hd).getD key else key)
+        -- (`$f_2(x)$` where the article defines only `$f$`)
+        if !gl.family then fail E.undefined ((symKey hd).getD key)
         -- (a family with several subscripts, `C_{r,g}`, at all of them)
         let as ← match i with
           | .tuple xs => if gl.family && gl.indices == xs.length then xs.mapM (term g sc none) else fail E.unsupported key
@@ -11189,8 +11287,9 @@ where
         -- `A_i` for a family `A` of the scope indexed by the elements of a type of the article
         -- (`Let $(A_i)_{i\in I}$ be a family of subsets of $X$`, `Let $A\colon I\to X$ be a
         -- map`): its member at the index `i`
+        let beside ← besideFamily key
         if let some (j, .fn it et) := lookupLocal sc key then
-          if it != .real then
+          if it != .real && !beside then
             let stI ← get
             match ← tryCatch (some <$> term f sc none i) (fun _ => do set stI; pure none) with
             | some (ti, tty) => if tty == it then return (.app (.loc j) ti, et) else set stI
@@ -11206,7 +11305,7 @@ where
             return (.guard (conjAll [.app (.prim .isInt) a, .le l a, .le a h]) (.app (.loc j) a), et)
         -- `U_i` for a sequence of points of a vocabulary's type (a sample, `\mathbb{E}_C[\ldots]`):
         -- its term at the natural number `i`
-        if let some (j, .fn .real (.base bt)) := lookupLocal sc key then
+        if let some (j, .fn .real (.base bt)) := (if beside then none else lookupLocal sc key) then
           let a ← asReal (← term f sc none i)
           return (.guard (.app (.prim .isNat) a) (.app (.loc j) a), .base bt)
         -- a constant with a subscript (`d_0`), unless the index is a variable
