@@ -3629,6 +3629,13 @@ def arith (op : OpKey) (a b : Tm × Ty) : M (Tm × Ty) := do
 def sumAllMsg : Codes :=
   w!"a sum without bounds, `\\sum a_n`, is read only as a series of an infinite sequence that converges or diverges (`$\\sum a_n$ converges`, `converges absolutely`); elsewhere write its bounds, `\\sum_{n=0}^{\\infty} a_n`"
 
+/-- What `consecutive` leaves open before the noun `ws`, of which `Grammar.consecutiveStep` has no number. -/
+def consecutiveText (ws : Codes) : Codes :=
+  if [w!"integers", w!"natural numbers", w!"whole numbers"].any (·.isSuffixOf ws) then
+    w!"`consecutive` with a further property of the integers can mean the next integer or the next one with this property: write `consecutive odd integers` (or even) where they are $2$ apart, or say what the second one is ($b=a+1$)"
+  else
+    w!"`consecutive " ++ ws ++ w!"`: the next one is not a fixed number further, as it is for integers, for odd or even integers and for multiples of $3$. Say that none lies between them (Let $p<q$ be primes such that no prime $r$ satisfies $p<r<q$.)"
+
 /-- The finding for `\mathbb{F}_p` and `\mathbb{Z}/p\mathbb{Z}`. -/
 def finiteField : Codes :=
   w!"finite fields and residue rings ($\\mathbb{F}_p$, $\\mathbb{Z}/p\\mathbb{Z}$) are not read: write their elements as integers and equations between them as congruences ($a\\equiv b\\pmod p$)"
@@ -7403,6 +7410,7 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
       fail E.finding w!"the exponent $-1$ of a function name is read as the inverse function by some and as the reciprocal by others: write $\\arcsin(x)$ or $\\frac{1}{\\sin(x)}$"
     if h == w!"@opchain" then
       fail E.finding w!"an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\\star y)\\star z$ or $x\\star(y\\star z)$"
+    if h == w!"@consecutive" then if let .id ws := a then fail E.stop (consecutiveText ws)
   | .sup (.app (.id h) [a]) e =>
     -- (`\mathbb{E}(X-Y)^2`: the square of the expectation, or the expectation of the square. With one letter in the parentheses it is the first)
     -- (`\mathbb{E}(X\mid Y)^2`: what stands in the parentheses is no term that has a square)

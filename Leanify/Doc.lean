@@ -20369,6 +20369,55 @@ def calledSo (st : St) (s : MT) (ws : List Codes) : Bool :=
     | [] => []
   !key.isEmpty && !ws.isEmpty && st.called.any fun (e, v, us) => v == key && (own e || (e == 0 && !introduced)) && (words ws).isPrefixOf (words us)
 
+/-- Whether a condition on a number, or on the terms of a sequence, says that it is an integer, and whether it says more than that and where the number lies. -/
+def integerAndMore : Nat → Tm → Bool × Bool
+  | 0, _ => (false, true)
+  | f + 1, p => match p with
+    | .and p q =>
+      let (a, b) := integerAndMore f p
+      let (c, d) := integerAndMore f q
+      (a || c, b || d)
+    | .lam _ _ p | .all _ (.imp _ p) | .guard _ p => integerAndMore f p
+    | .app (.prim .isInt) _ | .app (.prim .isNat) _ => (true, false)
+    | .lt .. | .le .. | .eq .. | .tt | .not (.eq ..) => (false, false)
+    | _ => (false, true)
+
+/-- What the sentences before say of the letter `v`: `odd`, `positive integer`. -/
+def saidBefore (st : St) (v : Codes) : List (List Chunk) := st.envHyps.flatMap fun h => (Compose.conjuncts 8 h.clause).flatMap fun (c : Grammar.Clause) => match c with
+  | .isA (.id x) np false => if x == v then [np.filter fun c => match c with | .w w => w != w!"a" && w != w!"an" | _ => true] else []
+  | .adjectives (.id x) adjs => if x == v then adjs.map fun a => a.1.map Chunk.w else []
+  | _ => []
+
+/-- `odd` or `even`, where the sentences before say so of the letter `v` in force. -/
+def parityWords (st : St) (v : Codes) : List Codes :=
+  let words := (saidBefore st v).flatMap fun np => np.filterMap fun c => match c with | .w w => some w | _ => none
+  [w!"odd", w!"even"].filter words.contains ++ match (st.envBinders.find? (·.name == v)).bind (·.pred) with
+    | some (.lam _ _ p) => p.conjuncts.filterMap fun q => match parityOf q with
+      | some (.loc 1, even) => some (if even then w!"even" else w!"odd")
+      | _ => none
+    | _ => []
+
+/-- Whether the letter `v` in force is no integer, or one with a further property (`odd`, `prime`): `consecutive` alone does not say then what is meant. -/
+def moreThanInteger (st : St) (v : Codes) : Bool := match st.envBinders.find? (·.name == v) with
+  | none => false
+  | some b =>
+    let steps := (saidBefore st v).map fun np => Grammar.consecutiveStep (Grammar.collectiveWords 8 np).1
+    let (whole, more) := (b.pred.map (integerAndMore 64)).getD (false, false)
+    more || steps.any (· != some 1) || !(whole || steps.contains (some 1))
+
+/-- The letters in force of which the text says that the second is the first plus a number, as it does of consecutive ones, with this number. -/
+def consecutivePairs (st : St) : List (Codes × Codes × Nat) :=
+  let bs := st.envBinders
+  let said (b : BindInfo) : List Tm := match b.pred with | some (.lam _ _ p) => p.conjuncts | _ => []
+  (bs.zipIdx.flatMap fun ((b, j) : BindInfo × Nat) => (said b).filterMap fun p => match p with
+    | .eq (.loc 0) (.add (.loc k) (.num n)) => if k == 0 || k > j then none else (bs[j - k]?).map fun a => (a.name, b.name, n)
+    | _ => none) ++
+  st.envHyps.flatMap fun h => (Compose.conjuncts 8 h.clause).flatMap fun (c : Grammar.Clause) => match c with
+    | .fact (.conj ms) => ms.filterMap fun m => match m with
+      | .chain (.id b) [(.eq, .add (.id a) (.num n))] => some (a, b, n)
+      | _ => none
+    | _ => []
+
 /-- A term with the value of the name that it begins with: `x^2` for `$y$` after `Set $y\coloneqq x^2$`. The conditions on the letters of the definition say nothing
 here (`Set $g\coloneqq\sqrt{ab}$` for positive numbers). -/
 def headValue (values : List Tm) : Tm → Tm
@@ -28283,7 +28332,7 @@ def hasMeaning (V : Vocab) (name : List Codes) : Bool :=
     (V.adjectives ++ V.generic.adjectives).any (fun (a : Adjective) => !isOwn a.field && sameWords a.words ws) ||
     Grammar.wAdjectives.any (fun (p : List Codes × List Codes) => p.1 == ws) || Grammar.wAdjectivesOn.contains ws ||
     (match ws with | [w] => Compile.signWords.contains w || [w!"prime", w!"composite", w!"even", w!"odd", w!"rational", w!"irrational", w!"finite", w!"infinite", w!"empty",
-      w!"nonempty", w!"natural", w!"coprime"].contains w | _ => false)
+      w!"nonempty", w!"natural", w!"coprime", w!"consecutive"].contains w | _ => false)
   let notion (ws : List Codes) : Bool := (V.notions ++ V.generic.notions).any fun (n : Notion) => !isOwn n.field && sameWords (head n.name) ws
   let known (ws : List Codes) : Bool := !ws.isEmpty && (noun ws || adjective ws || notion ws ||
     (match ws with | [w] => Natural.numberNouns.contains w || [w!"function", w!"set", w!"sequence", w!"map", w!"interval", w!"graph"].any (sameWord w) | _ => false))
@@ -28426,6 +28475,13 @@ def saysUsual (w : Codes) (value : Tm) : Bool :=
       else w == w!"concave" && h == f && between b (.app g a)
     | _ => false
   | .le l (.app h b) => w == w!"concave" && h == f && between b l
+  | _ => false
+
+/-- Whether `value` says of two integers `$x$` and `$y$` that `$y=x+1$`: this is `consecutive` without a definition too. -/
+def saysNext : Tm → Bool
+  | .lam _ _ (.lam _ _ p) => p.conjuncts.all fun q => match q with
+    | .app (.prim .isInt) _ | .app (.prim .isNat) _ | .eq (.loc 0) (.add (.loc 1) (.num 1)) | .eq (.sub (.loc 0) (.loc 1)) (.num 1) | .eq (.loc 1) (.sub (.loc 0) (.num 1)) => true
+    | _ => false
   | _ => false
 
 /-- The words whose usual meaning goes with that of the word `w`, which the article defines by `value`. -/
@@ -31111,6 +31167,18 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match Natural.formConditions (fun v => Compile.constName v || avoidVars.contains v) asWritten with
     | (ts, some msg) => (ts, if st0.pendingFinding.isSome then st0 else { st0 with pendingFinding := some msg })
     | (ts, none) => (ts, st0)
+  -- (`Let $a>b$ be consecutive integers.`, `Let $p$ and $q$ be consecutive primes.`, `Suppose that $a$ and $b$ are consecutive.` for odd integers, `Suppose that $a>b$.` where
+  -- `b` is the one after `a`)
+  let (asWritten, st0) := if made then (asWritten, st0) else
+    -- (not where a sentence that is not read says what the word means in the article)
+    let own := c.ownWords.any (·.name.contains w!"consecutive")
+    let named := !own && asWritten.any fun t => (Grammar.textWord t).any [w!"consecutive", w!"successive"].contains
+    let asWritten := if named then Natural.consecutiveOfKind avoidVars (Natural.consecutiveWords asWritten) else asWritten
+    let is := Natural.items (Flex.sentenceBody asWritten)
+    let before := if s.ctx.kind == .proof || !Natural.has [w!"suppose", w!"assume", w!"let", w!"if", w!"when", w!"whenever", w!"for"] (is.take 4) then [] else
+      Compile.consecutivePairs st0
+    if st0.pendingFinding.isSome || !(named || !before.isEmpty) then (asWritten, st0) else
+    (asWritten, { st0 with pendingFinding := (Natural.consecutiveIssue (Compile.moreThanInteger st0) is).orElse fun _ => Natural.contraryStep before (Compile.parityWords st0) is })
   -- (`Let $m$ be the smallest positive integer with $m^2>10$.`)
   let asWritten := if made then asWritten else Natural.joinedConditions (Natural.described (Compose.introduced avoidVars asWritten))
   -- (`Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.`)
@@ -34145,7 +34213,8 @@ def ownCoreAfter (c r : CState) (s : Sentence) : List CoreWord :=
   let relations := if r.st.preds.length ≤ c.st.preds.length then [] else
     let old := c.st.preds.map fun x => (x.1.map unmark, x.2)
     let V := usual r.st.vocab
-    ((r.st.preds.map fun x => (x.1.map unmark, x.2)).filter fun x => !old.contains x && (r.st.globs[x.2]?).any (fun g => plain g.ty) && hasMeaning V x.1).eraseDups
+    ((r.st.preds.map fun x => (x.1.map unmark, x.2)).filter fun x => !old.contains x && (r.st.globs[x.2]?).any (fun g => plain g.ty) && hasMeaning V x.1 &&
+      !(x.1 == [w!"consecutive"] && (r.st.values[x.2]?).any saysNext)).eraseDups
   if new.isEmpty && relations.isEmpty then c.ownCore else
   let said := Marks.quoteOf s.toks
   let own : List CoreWord := (new ++ relations).map fun x => { name := x.1, said }
