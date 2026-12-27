@@ -1507,6 +1507,71 @@ Let $x$ be a real number. Then $x+1=0$ for $x=-1$.
 Let $x$ be a real number. Then $2x=1$ for $x=\frac12$.
 = Let $x$ be a real number. If $x=\frac12$, then $2x=1$.
 
+# Values of a letter in force
+
+Let $n\in[-1,1]$, and let $a\coloneqq n^2$. For $n=1$, we have $a=1$.
+= Let $n\in[-1,1]$, and let $a\coloneqq n^2$. If $n=1$, then $a=1$.
+
+Let $n\in[-1,1]$, and let $b\ge n$ be a real number. For $n=1$, we have $b\ge1$.
+= Let $n\in[-1,1]$, and let $b\ge n$ be a real number. If $n=1$, then $b\ge1$.
+
+Let $x$ and $y$ be real numbers with $x<y$. For $y=1$, we have $x<1$.
+= Let $x$ and $y$ be real numbers with $x<y$. If $y=1$, then $x<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $t>0$. Suppose that $f(x)\ge t$ for all $x$. For $t=1$, we have $f(0)\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $t>0$. Suppose that $f(x)\ge t$ for all $x$. If $t=1$, then $f(0)\ge1$.
+
+Let $n\in[-1,1]$, and let $b\ge n$ be a real number. For $n=1$, this number is not negative, that is, $b\ge0$.
+= Let $n\in[-1,1]$, and let $b\ge n$ be a real number. If $n=1$, then $b\ge0$.
+
+Let $n\in[-1,1]$. For $n=-1$, we have $-1<0$.
+= Then $-1<0$.
+
+Let $n\in[-1,1]$. Then $2>1$ for $n=1$.
+= Then $2>1$.
+
+For every $n\in[-1,1]$, we have $n^2\le1$. For $n=-1$, this number is $1$, that is, $1>0$.
+= For every $n\in[-1,1]$, we have $n^2\le1$. Moreover, $1>0$.
+
+For every $n\in[-1,1]$, we have $n^2\le1$. For $n=1$, we have $2>1$. Moreover, $n^2=1$.
+= For every $n\in[-1,1]$, we have $n^2\le1$. Moreover, $2>1$. For $n=1$, we have $n^2=1$.
+
+For all integers $m<n$, we have $m<n+1$. For $n=1$, we have $m<1$.
+! an earlier sentence states a condition on $n$
+
+# Notations with a letter of the text
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}For every $a>0$, we have $s(1)>1$.\end{theorem}
+= \begin{theorem}For every $a>0$, we have $1+a>1$.\end{theorem}
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}Let $a>0$. Then $s(1)>1$. Moreover, $s(2)>2$.\end{theorem}
+= \begin{theorem}Let $a>0$. Then $1+a>1$. Moreover, $2+a>2$.\end{theorem}
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}For every $a>0$, we have $s(1)>1$.\end{theorem}
+\begin{theorem}For every $a>0$, we have $s(1)>a$.\end{theorem}
+= \begin{theorem}For every $a>0$, we have $1+a>1$.\end{theorem}
+\begin{theorem}For every $a>0$, we have $1+a>a$.\end{theorem}
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}For every $a>0$, we have $s(1)>a$.\end{theorem}
+! $a$ is introduced anew here
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}Let $a>0$. Then $s(1)>1$. Moreover, $s(2)>a$.\end{theorem}
+! $a$ is introduced anew here
+
+\begin{definition}For $b\in(0,1)$, set $z_b\coloneqq\frac b2$. Set $f(z)\coloneqq z^2$.\end{definition}
+\begin{theorem}We have $f(1)=1$.\end{theorem}
+= \begin{definition}Set $f(x)\coloneqq x^2$.\end{definition}
+\begin{theorem}We have $f(1)=1$.\end{theorem}
+
+\begin{definition}Set $z\coloneqq\frac12$. Set $f(z)\coloneqq z^2$.\end{definition}
+\begin{theorem}We have $f(1)=1$.\end{theorem}
+! $z$ is defined before
+
 # Several ranges behind a statement
 
 Let $a$ and $b$ be real numbers. Then $a+b>2$ for $a>1$ and $b>1$.

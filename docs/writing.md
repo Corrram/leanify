@@ -50,7 +50,7 @@ around it read as they do without it (`tests/NotText`):
 | --- | --- |
 | `\iffalse … \fi`, also over blank lines, in the preamble and inside a sentence; `\iffalse A \else B \fi`, `\iftrue A \else B \fi` | nothing; `B`; `A`. A macro defined inside `\iffalse … \fi` is not defined |
 | figures, tables, `tikzpicture`, `tikzcd`, `CD`, `xy`, `pspicture`, `circuitikz`, `\xymatrix@C=2pc{…}`, `\tikz[…]{…}`, `\tikz \draw …;`, `\tikzset{…}`, a macro that begins a drawing (`\newcommand{\bpic}{\begin{tikzpicture}}`) up to its end | nothing; a display with nothing else in it (`\[\begin{tikzcd}…\end{tikzcd}\]`) is not part of the sentence before it. A claim before it (`Then $x^2\ge0$`) needs a period of its own, as at the end of a paragraph |
-| `\item[\emph{Monotonicity.}] …`, `\item[Scaling.] …`, `\item\label{i}\emph{Positivity.} …`, `\item \textbf{Symmetry.} …`, `\emph{Notation.}` at the start of a paragraph | the heading of an item or a paragraph, words that end with a period: nothing in a result or in the running text; in a proof it organizes the proof. A heading that begins with `Case`, `Base` or `Induction` is that of a case, also in `\item[\emph{Case $x\ge0$.}]` (see the cases of a proof) |
+| `\item[\emph{Monotonicity.}] …`, `\item[Scaling.] …`, `\item\label{i}\emph{Positivity.} …`, `\item \textbf{Symmetry.} …`, `\emph{Notation.}` at the start of a paragraph | the heading of an item or a paragraph, words that end with a period: nothing in a result or in the running text; in a proof it organizes the proof. A heading that begins with `Case`, `Base` or `Induction` is that of a case, also in `\item[\emph{Case $x\ge0$.}]` and at the start of a paragraph (see the [cases of a proof](#hypotheses-assumptions-cases-contradictions)) |
 | `\item[(i)] If $x>0$, then $x^3>0$.`, `\item[(a)] …`, `\item[b)] …`, `\item[2.] …`, `\item[\textbf{(c)}] …` | the mark of an item (at most six letters, digits and `().-*`, without a space) is layout: the sentence of the item is read without it (`tests/HeldOut`) |
 | `\item\label{i} If $x>0$, then $x^3>0$.`, `\item[(i)]\label{i} …`, `\item $x^2\ge0$. \label{i}`, and in a list that is the statement of the sentence, `Then: \begin{enumerate} \item\label{i} $x^2\ge0$, …` | the label of an item says nothing, and names the claims of the item (`tests/NaturalContext`) |
 
@@ -201,7 +201,7 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | --- | --- |
 | `We write $\langle a,b\rangle$ for $\frac{a+b}{2}$.` | later formulas `\langle x,y\rangle` are read as `\frac{x+y}{2}`; the letters and commands of the pattern that occur on the right are its arguments (`Let us write …` too) |
 | `We write $a\sim b$ if $|a-b|\le1$.` | a relation, read the same way |
-| `We write $r_k$ for $R(C^{\ast k})$.`, `We write $x^+$ for $\max\{x,0\}$.` | an argument in a subscript or a superscript is one symbol or one group, as in TeX: `r_k^{1/k}` is `r_k` to the power `1/k`, and `r_{k+1}` has the argument `k+1`. Braces around one symbol make no difference: `r_{k}` is `r_k`. An argument before a script is the symbol or group before it, with the scripts the notation does not use: `x_1^+` is `\max\{x_1,0\}`. A letter on the right that is not an argument (`C`) is the one of the sentence that uses the notation |
+| `We write $r_k$ for $R(C^{\ast k})$.`, `We write $x^+$ for $\max\{x,0\}$.` | an argument in a subscript or a superscript is one symbol or one group, as in TeX: `r_k^{1/k}` is `r_k` to the power `1/k`, and `r_{k+1}` has the argument `k+1`. Braces around one symbol make no difference: `r_{k}` is `r_k`. An argument before a script is the symbol or group before it, with the scripts the notation does not use: `x_1^+` is `\max\{x_1,0\}`. A letter on the right that is not an argument (`C`) is the one of the sentence that uses the notation. If the article has introduced a `C` before the notation and a result introduces another one, the notation is about the new one if the statement names it nowhere else: the words of `For every copula $C$, we have $r_2\le r_1^2$.` would say nothing otherwise. The results after this one are read in the same way. In all other cases there is a finding |
 | `We write $a_n$ for $2n+1$.`, then `a_3`, `a_{n+1}` | an argument is one factor of the formula that it is put into: `2\cdot3+1`, `2(n+1)+1` |
 | `We write $x\star y$ for $\min\{x,y\}$.` | a sign between two terms. The terms are the products beside it: `2x\star y` is `(2x)\star y`, and `x\star y^2` is `x\star(y^2)`. Where the text does not say what comes first, the formula is **not read**: beside a sum (`x\star y+1`), a minus sign (`-x\star y`), a quotient with a slash, a function without parentheses, or a second sign of this kind. Write parentheses |
 | `We write $\bar x$ for $1-x$.` | an accent belongs to the symbol or the group below it, with the index and the primes: `\bar x_1` is `1-x_1`. An exponent belongs to the whole: `\bar x^2` is `(1-x)^2`, as it is typeset |
@@ -218,9 +218,11 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | `We write $\mathcal P$ for the set of probability distributions on $\mathbb{N}_0$.` | a symbol for the class of a vocabulary noun |
 | `For a real number $x$, let $\|x\|=|x|+1$.` | the article's own `\|x\|`: from here on it is this function, for the objects of its definition. `|x|`, `|A|`, `\sqrt{x}`, `\max(a,b)`, `\min(a,b)` and `a\mid b` have a fixed meaning. A sentence that gives one of these signs another meaning by a formula gets a finding, and so does every later sentence with the sign: take a name of your own, `N(x)`. A sentence that writes down the usual meaning (`$|x|=\max\{x,-x\}$`) stops no later sentence |
 | `We write $|A|$ for the capacity of $A$.`, `Let $\|\cdot\|$ be a norm on $\mathbb{R}^n$.` | words that give `|A|`, `|x|` or `\|x\|` another meaning than the number of elements, the absolute value and the Euclidean norm. If such a sentence is not read, no later sentence is read with the usual meaning of the sign, and the finding says so |
-| `By a distribution we mean a probability distribution on $\mathbb{N}_0$.` | a noun of the article (`Let $\nu$ be a distribution.`) |
+| `Throughout, $p$ and $q$ denote integers.`, `In this paper, the letters $s,t$ always denote integers.`, `Here and below, $d$ is an integer.` | from here on, each of the letters is an integer wherever it is bound: `For every $p\ge2$`, `If $q>2$`, `Let $p\in[1,3]$`, `\{1\le p\le5 : φ\}`, `\max_{1\le p\le3}`, `\forall p\in A`; `\lim_{q\to\infty}` is the limit of a sequence, and an exponent built from them is an integer power. Without the convention, a letter that is bounded by inequalities alone is an integer if it is `n`, `m`, `k`, `j`, `i` or `N`, and a real number otherwise. In a set, an extremum or a limit (`\{1\le K\le5 : φ\}`, `\max_{1\le K\le3}`, `\lim_{K\to\infty}`) and after `for all sufficiently large`, `M` and `K` are integers too |
+| `By a distribution we mean a probability distribution on $\mathbb{N}_0$.`, `By an increasing function we mean a strictly increasing function.` | a noun of the article (`Let $\nu$ be a distribution.`), also where the vocabulary has these words with another meaning. The adjective alone (`$f$ is increasing`) is then refused |
 | `A dynamical system is a pair $(X,T)$ where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.`, `A pair $(X,\rho)$ is called a pointed space if $X$ is a metric space and $\rho\in X$.`, `A flow $(G,X,\varphi)$ consists of a topological group $G$, a topological space $X$ and a continuous map $\varphi\colon X\to X$.`, `A weighted Lie ring is a pair $(\mathfrak{g},B)$ consisting of a Lie ring $\mathfrak{g}$ and a map $B\colon\mathfrak{g}\to\mathbb{R}$.` | **a noun of the article for a tuple** (`pair`, `triple`, `tuple`, `quadruple`): the definition says what each component is, one after the other, as `$X$ is a NP`, `$T\colon X\to X$ is a NP`, `$\rho\in X$`, `$\delta\colon X\to\mathbb{R}$ satisfies …`, or as `a NP $X$`, each with one condition after `with` (`such that`, `satisfying`) at most. The noun names that list of binders. `Let $(Y,S)$ be a dynamical system.`, `For every dynamical system $(X,T)$, …` (`each`, `any`), `For all flows $(H,Y,\psi)$, …` bind the components one by one, with the names of the tuple in place of those of the definition: `Let $Y$ be a compact metric space and let $S\colon Y\to Y$ be a continuous map.` The definition is read only if that sentence is read with its own names; otherwise it says which noun phrase is not. Said of a tuple (`$(X,T)$ is a dynamical system`), after `there is`, or with one letter for the tuple (`Let $D$ be a dynamical system`), the noun is not read yet, and the sentence says so. `tests/TupleNouns` has the forms |
 | `Throughout, increasing means non-decreasing.`, `In this paper, …` | the words stand for the others in the following sentences (`strictly increasing` is unchanged) |
+| `Throughout, $\mathbb{N}$ denotes the set of positive integers.`, `Here $\mathbb{N}=\{1,2,\dots\}$.`, `In this paper, $\mathbb{N}$ does not contain $0$.`, `We write $\mathbb{R}_+$ for the set of positive real numbers.` | the symbol stands for this set from there on. Without such a sentence, `\mathbb{N}` contains `0`, and `\mathbb{R}_+` is the set of nonnegative real numbers. A sentence with the usual meaning (`As usual, $\mathbb{Z}$ denotes the integers.`) changes nothing |
 | `Throughout, $p$ and $q$ denote integers.`, `In this paper, the letters $s,t$ always denote integers.`, `Here and below, $d$ is an integer.` | from here on, each of the letters is an integer wherever it is bound: `For every $p\ge2$`, `If $q>2$`, `Let $p\in[1,3]$`, `\{1\le p\le5 : φ\}`, `\max_{1\le p\le3}`, `\forall p\in A`; `\lim_{q\to\infty}` is the limit of a sequence, and an exponent built from them is an integer power. Without the convention, a letter that is bounded by inequalities alone is an integer if it is `n`, `m`, `k`, `j`, `i` or `N`, and a real number otherwise. In a set, an extremum or a limit (`\{1\le K\le5 : φ\}`, `\max_{1\le K\le3}`, `\lim_{K\to\infty}`) and after `for all sufficiently large`, `M` and `K` are integers too |
 | In the running text: `Let $G$ be a group.`, `Fix $b\in(0,1)$.`, `We fix a commutative ring $R$.`, `We consider a topological space $Y$ and a continuous map $f\colon Y\to Y$.`, `Throughout this section, let $a>0$ be a real number.`, `In this section, $X$ is a metric space.`; `Throughout, $K$ denotes a field.`, `In this paper, let $V$ be a vector space over $K$.`, `From now on, $G$ and $H$ are groups.` | **a letter that the running text binds** holds to the end of its section; after `Throughout`, `In this paper` (`article`, `note`), `From now on`, `In the sequel`, `In what follows`, `Henceforth`, `For the rest of this paper`, to the end of the article. Every result after it that uses the letter and does not bind it has the binder as its first hypothesis, with the types that the binder is about: after `Let $G$ be a group.`, the lemma `For all $x\in G$, $xx^{-1}=1$.` is `∀ (G : Type) [Group G] (x : G), x * x⁻¹ = 1`, and its proof has the same `G`. A result that uses none of the letters has none of the binders. A result that binds the letter itself (`Let $G$ be an abelian group.`, `For every $b\in(2,3)$`, `There is a real number $b$ …`, `Consider a real number $b$.`, `If a real number $b$ is positive, then …`) has its own; `If $b>\frac12$, then …` is a hypothesis about the `b` of the text ([Where a letter holds](#where-a-letter-holds)). The convention says what the letters are with `denotes`, `denote`, `is`, `are`, `will denote`, `will be`, `stands for`, or with `let … be`, `fix`, `we fix`. `Throughout this subsection` is not read (a letter would hold longer than the sentence says); bind the letter in the section, or in the results. `tests/RunningText` has the forms |
 | In the running text: `Let $V$ be a finite set. Let $P$ be the set of all subsets of $V$. Let $K$ be a subset of $P$. Let $v\in V$.`, `Throughout, let $f\colon W\to W$ be a map.` | **a standing context**: sentences of the running text that begin with `Let` or `Fix` (after `Throughout,`, `In this paper,`, `From now on,` … to the end of the article; otherwise to the end of their section) where one is about a letter of another. Every result of their scope that uses one of these letters begins with all of them, in their order, as if it stated them itself (`Let $V$ be …. Let $P$ be …. Let $K$ be ….` before its first sentence), and its proof has them. So a notion that a definition makes with `K` takes the `K` of every later result. A result that binds one of the letters itself (`Let $K$ be a subset of $P$ with …`) has its own and not that sentence; a result that uses none of the letters has none of the sentences. A finding about a sentence of the context names its place in the text. `tests/StandingContext` has the forms |
@@ -11805,7 +11807,7 @@ citations.
 | several facts | `We have $(\sqrt a)^2=a$, $(\sqrt b)^2=b$ and $\sqrt a\sqrt b=\sqrt{ab}$.` (each fact is a claim of the same sentence) |
 | facts used by a step | `Since $G\le A$ and $G>0$, it follows that $H=G\cdot\frac{G}{A}\le G$.` (the facts after "Since" are premises of the step, so the step may use them) |
 | a reason in words | `Moreover, $\sqrt a=\sqrt b$ if and only if $a=b$, since the square root is injective.` (the reason is prose, the claim before it is checked) |
-| equality sets | `If $w>\frac12$, equality holds exactly on $S_w$, and if $w=\frac12$, it holds exactly on $S_{1/2}\cup([\frac12,1]\times\{\frac12\})$.`, `…, and equality holds exactly when $x=R_b(z)$.`, `For every $x\in(0,\infty)$, $f(x)\ge2$. Equality holds exactly when $x=1$.` (about the preceding inequality, for every point of its domain) |
+| equality sets | `If $w>\frac12$, equality holds exactly on $S_w$, and if $w=\frac12$, it holds exactly on $S_{1/2}\cup([\frac12,1]\times\{\frac12\})$.`, `…, and equality holds exactly when $x=R_b(z)$.`, `For every $x\in(0,\infty)$, $f(x)\ge2$. Equality holds exactly when $x=1$.` (about the inequality of the statement before it, for every point of its domain and under its conditions) |
 
 In `If $φ$, then …` the free variables of `φ` range over the real numbers (over the
 [values at which their terms exist](#letters-that-nothing-introduces)), except the
@@ -11975,7 +11977,7 @@ every sentence in its `check.txt`:
 | `tests/NaturalSequences` | sequences by their first values and a step |
 | `tests/NaturalDomains` | functions on a part of the line, ranges of the argument, multiples |
 | `tests/NaturalRanges`, `tests/NaturalIntervals` | ranges of letters, and intervals |
-| `tests/NaturalProofs` | assumptions, cases and contradictions in proofs |
+| `tests/NaturalProofs` | assumptions, cases, contradictions and converses |
 
 Statements and their links:
 
@@ -12012,7 +12014,7 @@ Statements and their links:
 | `The sum of the series $\sum_{n\ge1}a_n$ is $1$.`, `The value of the integral $\int_0^1x\,dx$ equals $\frac12$.` | `$\sum_{n\ge1}a_n=1$`, `$\int_0^1x\,dx=\frac12$` |
 | `$x$ is even, and it is positive.` | `it` and `its` stand for the only formula before them. With two formulas before it, the sentence is not read |
 | `$x$ and $y$ satisfy $x+y=1$` | `$x+y=1$`. The word `and` between objects is never the operation `\wedge` |
-| `$a\le b$, with equality if and only if $a=0$ or $b=0$.` (`exactly when`, `if`, `only if`), `…, and equality holds if and only if $a=0$.` (`occurs`; `, where equality holds`), `…, and equality holds at $x=0$.`, `Equality holds if and only if $a=0$.` after the sentence of the inequality | the inequality, and when its sides are equal: `$a=b$ if and only if …`, `If …, then $a=b$.`, or, after `only if` alone, `If $a=b$, then …` |
+| `$a\le b$, with equality if and only if $a=0$ or $b=0$.` (`exactly when`, `if`, `only if`), `…, and equality holds if and only if $a=0$.` (`occurs`; `, where equality holds`), `…, and equality holds at $x=0$.`, `Equality holds if and only if $a=0$.` after the sentence of the inequality | the inequality, and when its sides are equal: `$a=b$ if and only if …`, `If …, then $a=b$.`, or, after `only if` alone, `If $a=b$, then …`. `Equality holds …` is about the last statement and keeps its conditions: after `If $a>0$ and $b>0$, then $\sqrt{ab}\le\frac{a+b}2$.` it is claimed for these `a` and `b`. If that statement has no inequality, or several (`$a\le|a|$ and $b\le|b|$`), the sentence gets a finding: write the equation out |
 | `The converse holds.` after `If A, then B.`; `In this case, B.` after `A if and only if C.` | `If B, then A.`; `If A, then B.` |
 | `The following are equivalent: $φ$; $ψ$; $χ$.` in one sentence | each statement is equivalent to the next |
 
@@ -12021,8 +12023,11 @@ Openings of sentences, reasons and consequences:
 | written | read as |
 | --- | --- |
 | `Moreover, $A$.`, `Hence $A$.`, `In particular, …`, `Similarly, …`, `Clearly, …`, `But …`, `So …`, `By definition, …`, `As before, …` | `$A$.` The word places the sentence in the text. `we have` may follow it |
-| `This shows that $A$.` (`implies`, `means`, `proves`, `gives`), `It follows that $A$.`, `We see that $A$.`, `One easily checks that $A$.`, `It is easy to see that $A$.`, `Note, however, that $A$.`, `This is because $A$.` | `$A$.` The words assert nothing: `$A$` needs a proof like any other claim |
-| `Moreover, suppose that $y>0$.` (`furthermore`, `in addition`, `also`, `hence`, `thus`), `We further assume that $y>0$.` | `Suppose further that $y>0$.` After `similarly`, `but` or `however`, an assumption may begin another case, and the sentence is not read. Write `Suppose further that …` or `Suppose now that …` |
+| `This shows that $A$.` (`implies`, `means`, `proves`, `gives`), `It follows that $A$.`, `We see that $A$.`, `One easily checks that $A$.`, `It is easy to see that $A$.`, `Note, however, that $A$.`, `This is because $A$.`, `Comparing the two sides shows that $A$.` | `$A$.` The words assert nothing: `$A$` needs a proof like any other claim |
+| `This does not show that $A$.`, `It suffices to show that $A$.`, `It remains to show that $A$.`, `We want to prove that $A$.`, `We cannot conclude that $A$.`, `It is not clear whether $A$.`, `If we could show that $A$, …` | nothing. A denial, an aim, a plan or a doubt does not claim `$A$`: the sentence is not read, and in a proof it leaves the proof incomplete. Only a fixed list of openings is left out in front of a claim |
+| `Conversely, if $B$, then $A$.` after `Suppose that $A$. Then $B$.` | the assumption `$A$` ends before it. This is certain only where the sentence concludes exactly what the assumption says. In the other cases the words do not say whether the assumption still holds, and the finding proposes `Conversely, suppose that $B$. Then $A$.` After `If $A$, then $B$.` there is no assumption that could end |
+| `For the converse, suppose that $B$.` (`for the other direction`, `for the reverse inclusion`, `to prove the converse`) | `Conversely, suppose that $B$.` So it is with `assume`, `let` and `if` |
+| `Moreover, suppose that $y>0$.` (`furthermore`, `in addition`, `also`, `hence`, `thus`), `We further assume that $y>0$.` | `Suppose further that $y>0$.` After `similarly`, `but`, `however` or `on the other hand`, an assumption may begin another case, and the sentence is not read. Write `Suppose further that …` or `Suppose now that …` |
 | `More generally, for every $x\in A$ …` | the rest of the sentence. Without `for every`, `every`, … after them, the words may give up a condition, and the sentence is not read |
 | `$x^2>1$, so that $x^2-1>0$.` (`so`, `hence`, `and thus`, `which implies that`, `which shows that`, `which gives`, `implying that`, `and this shows that`), `$A$, whereas $B$.` (`while`) | two claims, each behind the front of the sentence (`If $x>1$, then …`). Without the comma, `so that` is not read: it may be a condition (`such that`) |
 | `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason. A reason in words (`because squaring keeps the order`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
@@ -12033,6 +12038,11 @@ Openings of sentences, reasons and consequences:
 | `$A$ if and only if $B$, which is equivalent to $C$.` (also after `is equivalent to` and `implies`; `which in turn is equivalent to`, `and this is equivalent to`, `or equivalently,`) | a chain: the first statement, and `$B$ if and only if $C$`. After a condition (`$A$ if $B$, which is equivalent to $C$`, `$A$ whenever $B$, that is, $C$`), and where `that is` or `which means that` stands behind two joined statements (`$A$ implies $B$, that is, $C$`), the words do not say what they explain, and the sentence is not read: write a sentence of its own |
 | `$A$ for all $x>1$, that is, $B$.` | both hold for all `x>1`, also where the result has introduced an `x` before |
 | `$A$ implies $B$, hence $C$.` in a result | not read where `$C$` names a letter of `$A$`: `$C$` may be claimed under the condition `$A$` or without it. Write `If $A$, then $B$, and hence $C$.` or two sentences |
+
+`In both cases, $A$.` (`in either case`, `in each case`, `in all cases`) is claimed for the cases that the
+result has just named: after `If $x>0$, then …. If $x<0$, then ….`, or after `Suppose first that $x>0$. … Suppose now
+that $x<0$. …`, it is `If $x>0$ or $x<0$, then $A$.` Where the cases are not certain (none is named, or a number in
+the words is not theirs, `in all three cases`), the sentence gets a finding that asks for the condition.
 
 `In general,`, `Otherwise,`, `Instead,` and, except after an equivalence, `In this case,` say under
 which conditions a sentence holds. Leanify does not guess them: write the condition (`If $x>0$, then
@@ -12230,6 +12240,7 @@ These are refused:
 | --- | --- | --- |
 | `Let $P=(a,b)$.`, `For $r>0$, let $D_r=(C,r)$.`, where no sentence uses the symbol as a set | the open interval, or the pair of its two parts? | `Let $I$ be the open interval $(a,b)$.` A pair as a value is not read. `$[a,b]$`, `$(a,b]$` and `$(0,\infty)$` need no words |
 | `Let $I$ denote the open interval $[0,1]$.` | the words and the formula do not say the same | the one that is meant |
+| `Let $f(\pi)=1$.`, `Set $h(\infty)=1$.`, `Set $f(a)=1$.` for an `a` that the text has introduced | what stands in the parentheses is fixed, and no name of a variable | `Suppose that $f(\pi)=1$.`, or the definition for every `x`: `Let $f(x)=1$ for all $x$.` |
 | `Let $f(x)=0$.`, where an earlier sentence, which is not read, writes `f(…)` or `f_…` | the definition of a constant function, or a condition on `x`? | `Define $f(x)=0$ for all $x$.`, `Suppose that $f(x)=0$.` |
 | `$(1)\ge(2)$`, `$\lambda=(5)$` | a number, the statement with this label, or an ideal? | the number without parentheses, or the reference of the statement (`\eqref{…}`) |
 
@@ -12257,6 +12268,8 @@ introduces the letter itself, as in `We have $x^2\ge1$ if $x\ge1$.`, the letter 
 | `Then $x^2>1$ for $x>1$, and $f(0)=0$.`, `Then $x^2>1$ for $x>1$ and $f(0)=0$.` | two statements |
 | `Then $x^2>1$ whenever $x>1$ and $f(0)=0$.` (`if`) | two conditions |
 | `Then $x^2=1$ for $x=1$.`, `For $n=2$, we have $n^2=4$.` | the value that the statement is about: `If $x=1$, then $x^2=1$.` |
+| `Let $a\coloneqq n^2$. For $n=1$, we have $a=1$.`, `Let $b\ge n$. For $n=1$, we have $b\ge1$.` | the statement is about `n` without naming it, by way of a symbol, a condition or an assumption: `If $n=1$, then $a=1$.` |
+| `For $n=1$, we have $2>1$.` | the statement is not about `n`, and the reading is that of `We have $2>1$.` In a later sentence that names `n`, the letter still has this value, unless a `Let` has introduced it |
 | `Then $x^2\le4$ for $x=1$ and $x=2$.` | `for $x\in\{1,2\}$` |
 | `Then $x^2+y^2\ge\frac12$ for $x+y=1$.` | every other equation is a condition |
 | `We have $\lvert A\rvert=2$ for $A=\{1,2\}$.`, `We have $F(2)=4$ for $F(x)=x^2$.` | the equation says what a new symbol stands for, if it is no number |
@@ -12564,6 +12577,10 @@ Such a letter is a number. As a side of an equation with a vector, a matrix or a
 it is not defined. In `If $x\in\mathbb{R}^n$, then …`, `n` is the dimension. A value for `n` comes
 first: `Let $x\in\mathbb{R}^n$ and let $n=2$.` is refused.
 
+A name that stands only in front of parentheses is a function, which the text has to introduce: `If
+$f(2x)=1$, then $f(4x)=2$.` is refused. A letter that is a number elsewhere in the sentence is a
+factor (`$a(b+c)=ab+ac$`). `Let $M$ be an $R$-module.` needs `Let $R$ be a ring.` before it.
+
 A letter without a domain ranges over the values at which its terms in the same sentence exist. For
 `$f\colon[0,1]\to\mathbb{R}$`, `$f(x)\le f(y)$ for all $x\le y$` and `If $f(x)=f(y)$, then $x=y$.`
 are about all `x` and `y` in `[0,1]`, and after `Suppose that $f(x_0)=0$.`, `x_0` lies in `[0,1]`.
@@ -12629,6 +12646,30 @@ refused if only such a sentence says what `m` is. The letter is new where a late
 sentence introduces it itself: after `let`, `fix` or a word like these (`Let $M\ne0$.`), with a
 signature (`If $f\colon A\to B$ is injective, …`), or as the letter of a range (`x` of `for all
 $x>0$`).
+
+Such a sentence can also give a meaning to a symbol or a word that has one already. From there on
+the usual meaning, or the one of an earlier definition, is not used. A later sentence with the
+symbol or the word is refused, and the finding quotes the sentence that is not read:
+
+| not read | refused after it |
+| --- | --- |
+| `Let $\pi$ be the wibble of $G$.`, `There is an element $e$ with $ee=e$.`, `The wibble of $G$ is denoted by $\Gamma$.` | `$\pi>3$`, `$e>2$`, `$\Gamma(3)=2$` |
+| `Here $\pi(x)$ denotes the number of primes up to $x$.`, `We write $\lVert x\rVert$ for the distance from $x$ to the next integer.` | `$\pi(x)$`, but not `$\pi$`; `$\lVert x\rVert$` |
+| `Let $q$ be the nice exponent of $G$.`, where `q` is defined before | `$q>4$` |
+| `Throughout, an integer is called \emph{even} if it is twice a wibble.` | `$n$ is even` |
+| `In this article, rings need not have an identity.` | `Let $R$ be a ring.`, but not `Let $R$ be a ring with identity.` |
+| `All graphs in this article are finite, simple, and undirected.` | `Let $G$ be a graph.`, but not `Let $G$ be a finite graph.` |
+
+A sentence that says the usual meaning (`Here $\pi$ is the circle number.`), one that recalls what a
+symbol is (`Recall that $q$ is …`) and one that only uses it (`The area is $\pi r^2$.`) change
+nothing. What a result or its proof says counts there.
+
+A convention about all objects of a kind is never applied to the results. After `Throughout, all
+groups are finite.`, `Unless otherwise stated, groups are finite.` or `We only consider finite
+groups.`, a claim that introduces a group and does not say `finite` is refused: write `Let $G$ be a
+finite group.` `All groups are finite.` can also be read as a statement, and in the running text it is
+refused itself. So is a sentence about all letters (`All variables are positive.`): say it where a
+result introduces a letter (`Let $x$ be a positive real number.`).
 
 ### Where a letter holds
 
@@ -12699,7 +12740,7 @@ assume that $X$ is compact.`).
 | `We may assume that $n\ge3$.`, `For simplicity, let us assume …`, `In this example we assume …`, `Suppose that $n\ge3$. Then …` | refused: the words do not say whether the condition holds in the result |
 | a second assumption about the letter behind a result (`Suppose that $n\ge3$.`, a theorem, `Suppose now that $n$ is even.`) | refused, unless a word says that it is added (`Suppose, in addition, that …`): the first one may have ended |
 | `We assume that $n$ is large.`, which is not read | refused: the condition would be lost |
-| `We assume that all groups are finite.`, `Throughout this paper, all groups are finite.` | the sentence is refused. A claim is only about the objects that it names, so write the condition where each of them is introduced |
+| `We assume that all groups are finite.`, `Throughout this paper, all groups are finite.` | no condition: a result that introduces a group and does not say `finite` is refused. Write `Let $G$ be a finite group.` |
 
 The words that say how far an assumption or a `Let` holds may also stand at its end: `Let $G$ be a
 finite group throughout this section.`, `… from now on.`, `… in what follows.`
@@ -12934,7 +12975,10 @@ constant.
 
 A word that such a sentence names and that the vocabulary has is read with the meaning of the
 vocabulary. The check lists these words as well (`readFromVocabulary` in its JSON). Compare the
-two meanings, or write the definition in words that are read.
+two meanings, or write the definition in words that are read. Where the sentence says that the
+word has a meaning of its own in the article (`Throughout, an integer is called \emph{even} if …`,
+`A function is called \emph{increasing} if it is strictly increasing and …`), the later sentences
+with the word are refused ([Letters that nothing introduces](#letters-that-nothing-introduces)).
 
 ### Notions that the article does not define
 
@@ -13060,7 +13104,7 @@ place. `tests/Arguments/article.tex` uses each form.
 | Sentence | Reading |
 | --- | --- |
 | `Assume that $x>1$.`, `Suppose $0<x$ and $x<y$.`, `We assume that $n$ is even.`, `Let us assume …` | hypotheses of the following sentences of the result or proof (inside an item of a list: of the item). In the statement of a result they are hypotheses of the result, and its proof starts with them; a claim of the result that uses none of the variables of a hypothesis (nor of the hypotheses that it is made under) is made without it, as it is made without the conditions of the binders that it does not use (`Let $f\colon\mathbb{R}\to\mathbb{R}$ be differentiable at $x_0$. Then … . Every function $g$ differentiable at $x_1$ is continuous at $x_1$.`). A binder with a condition whose objects are of types that the claim is about stays, since it says something about these types: `Let $G$ and $H$ be groups. Let $\varphi\colon G\to H$ be an isomorphism. Then $G$ is isomorphic to $H$.`, `Let $g\in G$ with $g\ne1$. Then $G$ is infinite.` |
-| `Assume $c>0$.`, `Suppose $x\in A$.` about a variable that is not bound yet | the variable, as `Let $c>0$.` |
+| `Assume $c>0$.`, `Suppose $x\in A$.` about a variable that is not bound yet | the variable, as `Let $c>0$.` In a proof it is an assumption too: what ends an assumption ends this one with its variable, and the next assumption (`Conversely, suppose that $x\in B$.`) introduces the letter again |
 | `Let $G$ and $H$ be groups, with $H$ abelian.`, `…, with $n\ge3$.` | the variables, then the hypothesis `Suppose that $H$ is abelian.` |
 | `Assume that $a>0$ and let $n$ be an integer such that $n>a$.` | the hypothesis, then the variable (each part read as a sentence of its own, and split again where it needs to be) |
 | `For a group $G$, let $H$ be a subgroup of $G$.`, `Given $x\in A$, let …` (in a result or a proof) | `Let $G$ be a group.`, then the rest |
@@ -13068,13 +13112,20 @@ place. `tests/Arguments/article.tex` uses each form.
 | `Let $G$, $n$ and $H$ be as in Theorem~\ref{t}.` | the variables of the result `t`, with its hypotheses: the letters name all of its variables, and they are the first of this result |
 | `Under Assumption~\ref{a}, …`, `Suppose that Assumptions~\ref{a} and~\ref{b} hold.`, `Assume Assumption~\ref{a} and that $m<1$.`, `… under Assumption~\ref{a}.` | the sentences of `\begin{assumption}\label{a} … \end{assumption}` are hypotheses of this result, each as it stands there (`Let …`, `Suppose that …`) or after `Suppose that`. The assumption comes before the result. If one of its sentences is not read, the claims after it are reported as made after an unread sentence |
 | `Fix $a>0$, $b\in A$ and $c$.` | each of them fixed, as `Fix $a>0$.` |
-| a second `Assume that $y>x$.` | one more hypothesis: assumptions add up. Each can end on its own |
+| a second `Assume that $y>x$.` | one more hypothesis: assumptions add up. Each can end on its own. A second assumption that excludes the first one begins another case (below) |
+| `Let $x<0$.` about an `x` that is there, after `Suppose that $x\ge0$. …` | another case, if the condition stands in the place of the one before it: a bound in the place of a bound, a set in the place of a set, and any condition after `now`, `next` or `on the other hand`. After an assumption of another sort (`Suppose that $n$ is even. …. Let $n>2$.`) the words do not say whether it still holds: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` A condition on other letters is added |
 | `Assume further that $y>0$.` (`moreover`, `furthermore`, `in addition`, `also`) | one more hypothesis, which belongs to the assumption before it: the two end together |
 | `Assume now that $x<0$.` (`next`, `instead`, `conversely`, `otherwise`, `secondly`, `finally`, `on the other hand`) | another case: the hypothesis takes the place of the latest assumption (with what `further` added to it). `Assume first that …` is an assumption like any other, which the next case replaces |
 | `Without loss of generality, assume that $y\le x$.`, `We may assume that …`, `We can assume …` | an assumption like any other. That it costs nothing is not a sentence of the proof: the result has to follow, in Lean, from the steps made under it |
 | `\item \emph{$x\ge0$.} …`, `\item \emph{Case 2: $x<0$ and $y>0$.} …`, `\item \textbf{Case (b): $n$ is even.} …`, `\item[\emph{Case $x\ge0$.}] …` | the heading of a case: a hypothesis of the sentences of its item of an `enumerate`, `itemize` or `description`. It ends with the item, so the sentence after the list (`In both cases, …`) is made without it |
+| `\textbf{Case 1.} Suppose that $x\ge0$. …`, `\emph{Case 2: $x<0$.} …`, `Case 3. …`, `(b) …`, `\textbf{Part (b).} …`, `\textbf{Step 2.} …`, `$(\Leftarrow)$ …` at the start of a paragraph | the heading of a part of the proof. It ends the assumptions made since the heading of the same kind before it, as the next `\item` does. `In both cases, …` in a paragraph after the last case ends the cases |
+| `\textbf{Case 1.} $x\ge0$. Then …`, `\emph{Base case.} $n=1$. Then …`; `We distinguish two cases:` before a list with `\item $x\ge0$. Then …` | a condition alone behind the heading of a case is the condition of the case. Behind a heading that names no case (`(i) $x\ge0$. Then …`), where it may as well be a claim, the sentence gets a finding: write `(i) Suppose that $x\ge0$.` or `(i) We have $x\ge0$.` |
+| `Suppose first that $x\ge0$. … Suppose now that $x<0$. … In both cases, $A$.` (`in either case`, `in each case`, `in any case`) | the sentence after the cases is made without their conditions, as after a list. After one assumption alone the sentence gets a finding, unless a statement under the assumption names the cases (`Then $x>0$ or $x<0$. In both cases, …`) |
 | `Suppose, for contradiction, that $x\ge1$.` (`for a contradiction`, `by contradiction`, `to the contrary`) | a hypothesis made to be refuted |
-| `This is a contradiction.`, `We obtain a contradiction.`, `This is absurd.`, `This contradicts Lemma~\ref{l}.`, `Then $0\le x^2<0$, a contradiction.` (`, which is impossible.`) | the false statement under the hypotheses made (`∀ x, x² < 1 → 1 ≤ x → ⊥`), after the claims of the sentence. It ends the latest hypothesis made for contradiction, with the hypotheses made after it; if none was, the latest assumption. The assumptions before it remain |
+| `This is a contradiction.`, `We obtain a contradiction.`, `This is absurd.`, `This contradicts Lemma~\ref{l}.`, `Then $0\le x^2<0$, a contradiction.` (`, which is impossible.`) | the false statement under the hypotheses made (`∀ x, x² < 1 → 1 ≤ x → ⊥`), after the claims of the sentence. It ends the latest hypothesis made for contradiction, with the hypotheses made after it and the objects chosen under it; if none was, the latest assumption or case. All of the assumption is refuted: after `Suppose, for contradiction, that $x\ge1$ and $y\ge1$.`, both conditions end. The assumptions before it remain |
+| `This is a contradiction, so $x<1$.` (`this is absurd`, `this is impossible`), `This contradiction shows that $x<1$.` | the contradiction as above, then the claim, without the refuted hypothesis |
+| `If $x>1$, then $x^2>x$, a contradiction.`, `For $x>1$ we get $x^2>x$, which is impossible.` | the condition of the sentence is refuted: `1 < x → ⊥`. The hypotheses around it remain. `This is a contradiction.` as a sentence of its own behind it gets a finding |
+| `Suppose, for contradiction, that $x\ne0$. Suppose first that $x>0$. …, a contradiction. Suppose now that $x<0$. …, a contradiction. Hence $x=0$.` | when each case is refuted, the hypothesis that the cases divide is refuted with them |
 | `We distinguish two cases:`, `There are three cases.`, `We argue by contradiction.`, `The proof is by contradiction.` | a sentence that says how the proof is organized: it asserts nothing, and does not leave the proof incomplete |
 | `We argue by induction on $n$.` | organizes the proof, and names the variable of the induction: a variable of the result (`Let $n$ be a positive integer.`, `For every positive integer $n$, …`) |
 | `\item \emph{Base case: $n=1$.} …`, `\item \emph{Induction step: $n\ge2$.} …`, `\item \emph{Induction step.} …` | the cases of an induction: cases like any other; the heading `Induction step.` makes no hypothesis |
@@ -13084,18 +13135,31 @@ place. `tests/Arguments/article.tex` uses each form.
 | `Let $x$ and $y$ be positive real numbers.`, `Let $a$, $b$ and $c$ be integers.`, `Suppose that $a$ and $b$ are positive real numbers.`, `Suppose that $n$ is a positive integer.` | several variables of one kind; an assumption about variables that are not bound yet introduces them, as `Let` does |
 | `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $f(0)=1$.`, `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a function with $f(x)\ge x^2$ for all $x\in\mathbb{R}$.` | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)=1$.`: a map with its signature is a new variable. A letter without a signature (`Suppose that $g$ is a NOUN with …`) is read so where nothing else reads the sentence and the letter is not bound; of a letter that is bound, the sentence is not read |
 
-**The rules can be applied to a text that meant something else.** In a proof, `Assume that
-$x\ge0$. … Assume that $x<0$. …`, meant as two cases, is read as one assumption
-added to the other, and every step after the second is then made under `x ≥ 0`
-and `x < 0`: it is true whatever it says, and would pass unchecked. Leanify
-guards against this, whatever the cause. For every set of hypotheses under which
-a claim is made it states that they can hold together (`satisfiableK`: here
-`∃ x, 0 ≤ x ∧ x < 0`, which nobody can prove), and a result with a claim under
-hypotheses that are not shown to hold together is not marked *derived*
+**Conditions that exclude each other.** In `Assume that $x\ge0$. … Assume that $x<0$. …` the second
+assumption excludes the first one. So it begins the next case, also without `now`. Leanify sees this
+in the form of the two conditions: bounds in figures that leave no number (`$x\ge0$` and `$x<0$`), a
+condition and its denial (`$x\in A$` and `$x\notin A$`), an order and its contrary (`$x<y$` and `$y\le
+x$`), `even` and `odd`. If the words leave open what ends, the sentence gets a finding: where the
+assumption excludes another one than the assumption directly before it, and where the condition of a
+statement excludes an assumption (`Suppose that $x>1$. …. If $x\le1$, then ….`). Write `Suppose now
+that $x\le1$. Then ….`, or the statement before the assumption.
+
+**Statements that repeat an assumption.** In `Suppose that $A$. Then $B$. Suppose that $B$. Then $A$.` the
+writer means the converse, and no word says that the first assumption ends. The last statement would
+be made under `$A$`, and say nothing. It gets a finding: write `Conversely, suppose that $B$. Then $A$.`
+So it is with `If $B$, then $A$.` after `Suppose that $A$. Then $B$.`, and with a condition of `Let`. A
+sentence that recalls a condition (`Since $x>1$, …`, `By assumption, $x>1$.`) may repeat it.
+
+Other conditions can exclude each other too. `Assume that $x>y$. … Assume that $x+1<y$. …` is read as
+one assumption added to the other. Every step after the second one is then made under `y < x` and `x +
+1 < y`: it is true whatever it says, and would pass unchecked. Leanify guards against this, whatever
+the cause. For every set of hypotheses under which a claim is made it states that they can hold
+together (`satisfiableK`: here `∃ x y, y < x ∧ x + 1 < y`, which nobody can prove), and a result with
+a claim under hypotheses that are not shown to hold together is not marked *derived*
 ([What a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)).
 The steps of a proof by contradiction are exempt: their hypotheses are refuted,
-and that is their point. Write the second case as `Assume now that $x<0$.`, or
-both as the items of a list.
+and that is their point. They are so only where the text states the contradiction: under `Suppose, for
+contradiction, that …` without one, the hypotheses have to be shown to hold together as elsewhere.
 
 **A sentence that is not read may have said something.** A hypothesis lasts
 until a sentence that Leanify reads ends it. If the sentence that ends a case or
@@ -13136,8 +13200,10 @@ Lean argument and not a step of the text; the standard tactic does not apply it,
 so a result that it cannot prove otherwise is *argued*. The statement for another
 value is not read when no sentence names the variable of the induction (the finding
 says so; `for all smaller values of $n$` names it itself). When another variable of
-the result depends on the variable of the induction, write the hypothesis out
-(`Assume that $(n-1)^2\ge n-1$.`).
+the result depends on the variable of the induction (`Let $n$ be a positive integer and let $x$ be a real
+number with $x<n$.`), the words do not say which `x` they are about, and the sentence gets a finding: write the
+hypothesis out (`Assume that $(n-1)^2\ge n-1$.`). `We argue by strong induction on $n$.` (`complete`) is read as
+`We argue by induction on $n$.`
 
 **A definition under a hypothesis.** A definition made among the variables of a
 result or proof is a function of the variables it uses: after `Let $x$ be a real
@@ -13175,7 +13241,7 @@ elementary analysis, `tests/Operators/article.tex` with operators on `L^2`.
 | `Hence $(x-y)^2\ge0$ by Section~\ref{sec:squares}, and since the square is the expansion above, $x^2+y^2-2xy\ge0$.` | a second claim of the sentence with its own reason in words. A section (`Section~\ref{s}`, also an item `Section~\ref{s}~(d)`) is cited as a reason: it names no result, and the step may use no claim through it |
 | `The number $c$ is the distance from $b$ to $1$, so $b^2=b(1-c)$.`, `…, so, by Lemma~\ref{l}, …` | a description in words before `, so`: a reason; the clauses after `so` are claims |
 | `With the Markov operator $\frac{r+g}2\id+\frac{r-g}2J$ of $C_{r,g}$, this gives DISPLAY` | the words after `With` are a reason, the display is the claim (also `this yields`) |
-| `Let $c>0$ be such that $b+c=1$.`, `Let $n$ be such that $T$ is a function of the first $n$ observations.` | a variable of the rest of the proof, and the condition it is chosen with: a hypothesis of the steps after it, which has to be shown to hold together with the others (`satisfiableK`) |
+| `Let $c>0$ be such that $b+c=1$.`, `Let $n$ be such that $T$ is a function of the first $n$ observations.` | a variable of the rest of the proof (inside a case, an item or under a hypothesis that is refuted later: of that part), and the condition it is chosen with: a hypothesis of the steps after it, which has to be shown to hold together with the others (`satisfiableK`) |
 | `By the Archimedean property of the real numbers, we can find a positive integer $n$ such that $n>\frac1\varepsilon$.`, `…, we may choose $c>0$ such that …`, `Taking the integer part of $x$, we obtain an integer $k$ such that $k\le x<k+1$.` | as `Let`: the object of the noun phrase, and the condition it is chosen with. The words before it are a description and assert nothing; the step after it is checked under the condition |
 | `For Kendall's tau, we use the kernel $F=F_{\{1\}}+F_{\{2\}}+F_{\{1,2\}}$ from the proof of Theorem~\ref{t}.` | the definitions of another proof, available in this one; `$Q_{r^2}$ from Lemma~\ref{l} has $R=r$ and $D=0$` states the formulas about an object a result defines |
 | `Here $A_a$ is the ordinal sum of Section~\ref{sec:prelim}.` | a reminder of a definition the article made: it organizes the proof and asserts nothing |

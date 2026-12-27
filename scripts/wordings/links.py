@@ -34,7 +34,7 @@ We show that|We now show that|We first show that|We have shown that|We will show
 One sees that|One can check that|One easily checks that|It follows that|It then follows that|Hence it follows that|It turns out that|It is clear that|
 It is easy to see that|It is easy to check that|It is not hard to see that|It is well known that|It is easily seen that|It can be shown that|
 This implies that|This shows that|This means that|This proves that|This gives that|This yields that|This is because|Our claim is that|
-It remains to show that|It suffices to show that|A direct computation shows that"""
+A direct computation shows that"""
 # phrases before a formula or `there is`
 HAVE = "We have|We also have|We then have|We thus have|We now have|We must have|Hence we have|Now we have|One has|We get|We obtain|This implies|This gives|This yields"
 
