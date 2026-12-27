@@ -928,6 +928,125 @@ Let $a$, $b$ and $c$ be integers. Suppose that $a$, $b$ and $c$ are coprime. The
 Let $A$ and $B$ be finite sets of real numbers. Then the sets $A$ and $B$ are bounded.
 = Let $A$ and $B$ be finite sets of real numbers. Then $A$ and $B$ are bounded.
 
+# Nouns that say more than the text
+
+Let $x$ be a real number. Then the integer $x$ is positive.
+= Let $x$ be a real number. Then $x$ is a positive integer.
+
+Let $x$ be a real number. Then the integer $x$ is positive.
+~ Let $x$ be a real number. Then $x$ is positive.
+
+Let $x$ be a real number. Then the integer $x$ is at least $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x\ge5)$.
+
+Let $x$ be a real number. Then the integer $x$ is at least $5$.
+~ Let $x$ be a real number. Then $x\ge5$.
+
+Let $x$ be a real number. Then the integer $x$ equals $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x=5)$.
+
+Let $x$ be a real number. Then the integer $x$ is equal to $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x=5)$.
+
+Let $x$ be a real number. Then the integer $x$ exceeds $5$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x>5)$.
+
+Let $x$ be a real number. Then the integer $x$ lies in $[0,1]$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(0\le x\le1)$.
+
+Let $x$ be a real number. Then the integer $x$ belongs to $[0,1]$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(0\le x\le1)$.
+
+Let $x$ be a real number. Then the integer $x$ divides $6$.
+= Let $x$ be a real number. Then $x$ divides $6$.
+
+Let $x$ be a real number. Then the even number $x$ divides $6$.
+~ Let $x$ be a real number. Then $x$ divides $6$.
+
+Let $x$ be a real number. Then $x-1$ is less than the integer $x$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x-1<x)$.
+
+Let $x$ be a real number. Then $x-1$ is less than the integer $x$.
+~ Let $x$ be a real number. Then $x-1<x$.
+
+Let $x$ be a real number. Then the negative number $x^2$ is at least $0$.
+= Let $x$ be a real number. Then $(x^2<0)\land(x^2\ge0)$.
+
+Let $x$ be a real number. Then the negative number $x^2$ is at least $0$.
+~ Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $x$ be a real number. If the integer $x$ is positive, then $x\ge1$.
+= Let $x$ be a real number. If $x$ is an integer and $x$ is positive, then $x\ge1$.
+
+Let $x$ be a real number. If the integer $x$ is positive, then $x\ge1$.
+~ Let $x$ be a real number. If $x$ is positive, then $x\ge1$.
+
+Let $x$ be a real number. Suppose that the integer $x$ is at least $1$. Then $x^2\ge1$.
+= Let $x$ be a real number. Suppose that $x$ is an integer and $x\ge1$. Then $x^2\ge1$.
+
+There is a prime $p$ such that the even number $p$ is greater than $1$.
+= There is a prime $p$ such that $p$ is even and $p>1$.
+
+Let $n\ge1$ be an integer and set $p\coloneqq n^2+n+41$. Then the prime $p$ is at least $43$.
+~ Let $n\ge1$ be an integer and set $p\coloneqq n^2+n+41$. Then $p\ge43$.
+
+Let $f$ be a function on $\mathbb{R}$. If the convex function $f$ is equal to $f$, then $f(0)\le1$.
+= Let $f$ be a function on $\mathbb{R}$. If $f$ is convex and $f=f$, then $f(0)\le1$.
+
+Let $f$ be a function on $\mathbb{R}$. If the convex function $f$ is equal to $f$, then $f(0)\le1$.
+~ Let $f$ be a function on $\mathbb{R}$. If $f=f$, then $f(0)\le1$.
+
+Let $x$ be a real number. Then the integer $x$ is positive or $x=0$.
+= Let $x$ be a real number. Then $(x\in\mathbb{Z})\land(x>0\lor x=0)$.
+
+Let $n$ be an integer. Then the integer $n$ is at least $5$.
+= Let $n$ be an integer. Then $n\ge5$.
+
+Let $n$ be an even integer. Then the even integer $n$ is at least $5$.
+= Let $n$ be an even integer. Then $n\ge5$.
+
+Let $x$ be a real number. If the integer $x$ is positive, then the positive number $x$ is at least $1$.
+= Let $x$ be a real number. If $x$ is an integer and $x$ is positive, then $x\ge1$.
+
+Let $x$ be a real number. Then the number $x$ is at least $5$.
+= Let $x$ be a real number. Then $x\ge5$.
+
+Let $x$ be a real number. Then the value $x^2$ is at least $0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $a$ and $b$ be real numbers. Then the length $a+b$ is at least $0$.
+= Let $a$ and $b$ be real numbers. Then $a+b\ge0$.
+
+Let $n\in\mathbb{N}$. Then the natural number $n$ is at least $0$.
+= Let $n\in\mathbb{N}$. Then $n\ge0$.
+
+Let $n\ge2$ be an integer. Then the index $n$ is at least $2$.
+= Let $n\ge2$ be an integer. Then $n\ge2$.
+
+Let $V$ be a vector space over $\mathbb{R}$ and let $v\in V$. Then the vector $v$ is equal to $v$.
+= Let $V$ be a vector space over $\mathbb{R}$ and let $v\in V$. Then $v=v$.
+
+Let $x$ be a real number and set $y\coloneqq x^2$. Then the square $y$ is at least $0$.
+= Let $x$ be a real number and set $y\coloneqq x^2$. Then $y\ge0$.
+
+Let $a$ and $b$ be positive integers and set $d\coloneqq\gcd(a,b)$. Then the greatest common divisor $d$ is at least $1$.
+= Let $a$ and $b$ be positive integers and set $d\coloneqq\gcd(a,b)$. Then $d\ge1$.
+
+Let $a$ and $b$ be real numbers. Then the greatest common divisor $a+b$ is at least $1$.
+! is not written as the value that the vocabulary gives this notion
+
+Let $x$ be a real number. Then the power $x^2$ is at least $0$.
+= Let $x$ be a real number. Then $x^2\ge0$.
+
+Let $a$ and $b$ be real numbers. Then the power $ab$ is at least $0$.
+! is written with another operation
+
+Let $x$ be a real number. Then the blob $x$ is at least $0$.
+! the vocabulary does not know these words
+
+Let $x$ be a real number. Then the function $x$ is at least $0$.
+! is not such an object
+
 # Notations with and without braces
 
 \begin{definition}For every real number $x$ and every positive integer $n$, let $a_{n}(x)\coloneqq nx$.\end{definition}
@@ -1748,6 +1867,70 @@ Suppose that $A$ and $B$ are $n\times n$ matrices with $\det A=\det B$. Then $\d
 
 Let $n$ be a positive integer and let $A$ be an $n\times n$ matrix satisfying $\det A=1$. Then $\det A\ne0$.
 = Let $n$ be a positive integer and let $A$ be an $n\times n$ matrix with $\det A=1$. Then $\det A\ne0$.
+
+# Sharp constants of the last claim
+
+Every real number $x$ satisfies $x^2\ge0$. The constant is sharp.
+= Every real number $x$ satisfies $x^2\ge0$. For every $\varepsilon>0$ there is a real number $y$ with $y^2-0<\varepsilon$.
+
+Every real number $x$ satisfies $-1\le\sin x\le1$. Both bounds are sharp.
+= Every real number $x$ satisfies $-1\le\sin x\le1$. The bounds are sharp.
+
+Every real number $x$ satisfies $x^2\ge0$. Every real number $x$ satisfies $x^2+1>0$. The constant is sharp.
+= Every real number $x$ satisfies $x^2\ge0$. Every real number $x$ satisfies $x^2+1>0$. For every $\varepsilon>0$ there is a real number $y$ with $y^2+1-0<\varepsilon$.
+
+Every real number $x$ satisfies $x^2\ge0$. Moreover, $2>1$. The constant is sharp.
+! no referent
+
+Every real number $x$ satisfies $x^2\ge0$. Both constants are sharp.
+! no referent
+
+Every real number $x$ satisfies $-1\le\sin x\le1$. The constant is sharp.
+! no referent
+
+Let $x$ be a real number. Then $x^2\ge-5$. The constant is sharp.
+! no referent
+
+Every real number $x$ satisfies $x^2\ge-3$ and $x^2\ge-5$. Both bounds are sharp.
+! no referent
+
+Suppose that every $x\in[0,1]$ satisfies $x\le5$. Then $2>1$. The constant is sharp.
+! no referent
+
+Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$. The bound is sharp.
+= Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$. For every $\varepsilon>0$ there is $y\in[0,m]$ with $m-y<\varepsilon$.
+
+Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. The bound is sharp.
+= Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. For every $\varepsilon>0$ there is $y\in[0,a]$ with $a-y<\varepsilon$.
+
+Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. Equality holds if and only if $x=a$.
+= Let $a$ be a real number. Suppose that $a>0$. Every $x\in[0,a]$ satisfies $x\le a$. For every $x\in[0,a]$, we have $x=a$ if and only if $x=a$.
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}Let $x$ be a real number. Then $x^2\ge-5$. The constant is sharp.\end{theorem}
+! no referent
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}Every real number $x$ satisfies $-1\le\sin x\le1$. Both constants are sharp.\end{theorem}
+~ \begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}Every real number $x$ satisfies $-1\le\sin x\le1$. For every $\varepsilon>0$ there is a real number $y$ with $y^2-0<\varepsilon$.\end{theorem}
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}The constant is sharp.\end{theorem}
+! no referent
+
+\begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{remark}The constant is sharp.\end{remark}
+= \begin{theorem}Every real number $x$ satisfies $x^2\ge0$.\end{theorem}
+\begin{theorem}For every $\varepsilon>0$ there is a real number $y$ with $y^2-0<\varepsilon$.\end{theorem}
+
+\begin{theorem}Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$.\end{theorem}
+\begin{remark}The bound is sharp.\end{remark}
+= \begin{theorem}Let $m>0$ be a real number. Every $x\in[0,m]$ satisfies $x\le m$.\end{theorem}
+\begin{theorem}Let $m>0$ be a real number. For every $\varepsilon>0$ there is $y\in[0,m]$ with $m-y<\varepsilon$.\end{theorem}
+
+For every real number $x$, we have $x^2(x-1)^2\ge0$. Equality holds if and only if $x=0$ or $x=1$.
+= For every real number $x$, we have $x^2(x-1)^2\ge0$. For every real number $x$, we have $x^2(x-1)^2=0$ if and only if $x=0$ or $x=1$.
 
 # Restatements of the last clause
 
