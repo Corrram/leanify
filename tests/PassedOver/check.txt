@@ -1,0 +1,75 @@
+tests/PassedOver/article.tex:20:1: info: claim 0: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:20:1: info: passed over, no claim says it: "The Riemann hypothesis holds"
+tests/PassedOver/article.tex:24:27: info: claim 1: \forall x\in \mathbb{R}\text{ with }5<x,\ 0<x+1
+tests/PassedOver/article.tex:24:27: info: passed over, no claim says it: "$x$ is a small number"
+tests/PassedOver/article.tex:29:1: info: claim 2: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:29:1: info: passed over, no claim says it: "The square is harmless"
+tests/PassedOver/article.tex:30:1: info: claim 3: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:30:1: info: passed over, no claim says it: "The square is harmless"
+tests/PassedOver/article.tex:31:1: info: claim 4: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:31:1: info: passed over, no claim says it: "The square is harmless"
+tests/PassedOver/article.tex:36:38: info: claim 5: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<x
+tests/PassedOver/article.tex:36:38: info: claim 6: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<x
+tests/PassedOver/article.tex:42:38: info: claim 7: \forall x\in \mathbb{R}\text{ with }1<x,\ \neg (x=0)
+tests/PassedOver/article.tex:46:38: info: claim 8: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:50:1: info: claim 9: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:50:1: info: passed over, no claim says it: "Since the number $a$ is known to be small"
+tests/PassedOver/article.tex:51:1: info: claim 10: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:51:1: info: passed over, no claim says it: "because the square of a number is larger than the number"
+tests/PassedOver/article.tex:52:1: info: claim 11: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:52:1: info: passed over, no claim says it: "In view of the smallness of $a$"
+tests/PassedOver/article.tex:53:1: info: claim 12: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:53:1: info: passed over, no claim says it: "By the smallness of $a$"
+tests/PassedOver/article.tex:54:1: info: claim 13: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:54:1: info: passed over, no claim says it: "The smallness of $a$"
+tests/PassedOver/article.tex:56:1: info: claim 14: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:57:1: info: claim 15: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:59:1: info: claim 16: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<x
+tests/PassedOver/article.tex:59:1: info: claim 17: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:64:38: info: claim 18: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:68:1: info: claim 19: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:68:1: info: passed over, no claim says it: "Since $a$ is not special by Lemma~\ref{lem:nonzero}"
+tests/PassedOver/article.tex:72:38: info: claim 20: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:76:1: info: claim 21: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<{x}^{2}
+tests/PassedOver/article.tex:76:1: info: passed over, no claim says it: "the square is harmless"
+tests/PassedOver/article.tex:82:1: info: defines g (g)
+tests/PassedOver/article.tex:82:1: info: passed over, no claim says it: "\approx0.67"
+tests/PassedOver/article.tex:86:1: info: passed over, no claim says it: the heading "for $a\ge5$"
+tests/PassedOver/article.tex:86:27: info: claim 22: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:90:1: info: passed over, no claim says it: the heading "only for positive numbers"
+tests/PassedOver/article.tex:90:27: info: claim 23: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:95:27: info: claim 24: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:99:27: info: claim 25: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:103:27: info: claim 26: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:103:27: info: passed over, no claim says it: "if $a\ge7$"
+tests/PassedOver/article.tex:105:1: info: claim 27: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/PassedOver/article.tex:105:1: info: passed over, no claim says it: "only for $a>1$"
+tests/PassedOver/article.tex:110:27: info: claim 28: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:118:24: info: claim 29: \forall x\in \mathbb{Z},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:118:24: info: claim 30: \forall x\in \mathbb{Z},\ x\le {x}^{2}
+tests/PassedOver/article.tex:129:13: info: claim 31: \forall x\in \mathbb{Z}\text{ with }0<x,\ 0\le x
+tests/PassedOver/article.tex:130:13: info: claim 32: \forall x\in \mathbb{Z}\text{ with }0<x,\ 0\le x
+tests/PassedOver/article.tex:131:13: info: claim 33: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:132:15: info: claim 34: \forall x\in \mathbb{R},\ 0\le x\lor x<0
+tests/PassedOver/article.tex:135:1: info: claim 35: \forall x\in \mathbb{Z}\text{ with }0<x,\ 0\le x
+tests/PassedOver/article.tex:142:38: info: claim 36: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:142:38: info: passed over, no claim says it: the heading "Only for large numbers"
+tests/PassedOver/article.tex:143:22: info: claim 37: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/PassedOver/article.tex:146:37: info: claim 38: \forall x\in \mathbb{R},\ 0<{x}^{2}+2
+tests/PassedOver/article.tex:146:37: info: passed over, no claim says it: the heading "Only for positive numbers"
+tests/PassedOver/article.tex:150:27: info: claim 39: \forall x\in \mathbb{R},\ 0<{x}^{2}+3
+tests/PassedOver/article.tex:154:47: info: claim 40: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/PassedOver/article.tex:154:47: info: passed over, no claim says it: the heading "The square of a number is nonnegative"
+tests/PassedOver/article.tex:156:20: info: claim 41: \forall x\in \mathbb{R},\ 0<{x}^{2}+3
+tests/PassedOver/article.tex:165:1: warning: \cond is defined behind \begin{document}, and Leanify reads the definitions of the preamble: define it there, once: sentence not checked; x is then undefined at line 165
+tests/PassedOver/article.tex:171:1: warning: \newer is defined behind \begin{document}, and Leanify reads the definitions of the preamble: define it there, once: sentence not checked; x is then undefined at line 171
+tests/PassedOver/article.tex:180:43: info: claim 42: \forall x\in \mathbb{R}\text{ with }5<x,\ 5<x
+tests/PassedOver/article.tex:190:1: info: claim 43: \forall x\in \mathbb{R}\text{ with }5<x,\ 4<x
+tests/PassedOver/article.tex:194:1: warning: the sentence breaks off after "with": sentence not checked; x is then undefined at line 196
+tests/PassedOver/article.tex: 1 definitions, 44 claims
+  text: 0 compiled, 0 failed, 3 prose (of 3)
+  results: 49 compiled, 6 failed, 0 prose (of 55)
+  proofs: 14 compiled, 0 failed, 0 prose (of 14)
+  all: 63 compiled, 6 failed, 3 prose (of 72)
+  complete proofs: 4 of 4 (a result is derived from a proof that is read completely)
+tests/PassedOver/article.tex: 20 sentences have words that no claim says (named above)
