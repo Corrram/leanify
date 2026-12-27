@@ -23500,9 +23500,8 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
   if st.lead == .every then
     for o in letters do
       if o.how == .byLet && o.bare && o.more.isEmpty && own.any (·.1.contains o.name) && !(st.fixedAt c.ctx.sec).any (·.name == o.name) then
-        -- (not where another letter of the sentence is about it)
-        let rest := (st.forget st.curEnv [o.name]).envBinders.map (·.name)
-        if named.all fun n => n == o.name || !known.contains n || rest.contains n || !(st.envBinders.any (·.name == n)) then out := out ++ [(o.name, false)]
+        -- (not where another letter of the sentence is described with it, `Let $b>a$.`, `Suppose that $b>a$.`)
+        if !named.any (isDescribedBy st o.name) then out := out ++ [(o.name, false)]
   -- (`Let $x$ be a real number. If $x>0$ and $y>0$, …. If $x<0$, then $xy<0$.`: the letters in force on which this sentence has a condition)
   let older : List Codes := (own.flatMap (·.1)).eraseDups.filter (!names.contains ·)
   if out.isEmpty && ended.isEmpty && older.isEmpty then return
