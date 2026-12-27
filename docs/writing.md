@@ -207,7 +207,7 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | `We write $\bar x$ for $1-x$.` | an accent belongs to the symbol or the group below it, with the index and the primes: `\bar x_1` is `1-x_1`. An exponent belongs to the whole: `\bar x^2` is `(1-x)^2`, as it is typeset |
 | `We write $d(n)$ for $n^2+n$.`, then in a result `Let $d$ be an integer. Then $d(d+1)$ is even.` | a letter that the result or the sentence introduces is this letter, and no notation: `d(d+1)` is a product. If a condition names it and does not say by a noun what it is (`If $d>0$, then $d(d+1)>0$.`), the sentence is not read: write `If $d$ is a positive integer, …`, or use another letter |
 | `We write $a_n$ for $2n+1$.`, then in a result `Let $n$ be an integer, and let $a_n>5$. Then $n\ge3$.` | a relation about a letter that is itself the notation is a condition on what it means: `2n+1>5`. The letter is another one where the words say that there is such an object (`there is a real number $a_1$ with …`), and after `let` and `for every` if neither the relation nor the notation contains another letter, so that no condition is possible (`Let $a_1$ and $a_2$ be real numbers.`, `Let $a_1>0$.`). `Let $a_n$ be a real number.` is not read: use another letter |
-| `Let $b$ be a positive real number. We write $s(x)$ for $x+b$.` | a letter of the text in a notation stays the letter of the text. If a result introduces another `b`, its sentences with `s(x)` are not read: use another letter |
+| `Let $b$ be a positive real number. We write $s(x)$ for $x+b$.` | a letter of the text in a notation stays the letter of the text, and `If $b>1$, then $s(x)>x+1$.` is a condition on it. If a result introduces another `b`, the notation is about the new one only where the statement names it nowhere else, as said above for `r_k`. Otherwise its sentences with `s(x)` are not read: use another letter |
 | `We write $w(n)$ instead of $n^2+1$.`, `We denote $n^2+1$ by $w(n)$.` | `We write $w(n)$ for $n^2+1$.` |
 | `We write $h_a$ for $a^2+1$.`, then in a result `Let $y$ be a real number. For $x\in\mathbb R$, let $h_y(x)\coloneqq x+y$.` | a symbol that a result or its proof defines hides a notation of the article written with the same letter: in the sentence that defines it and after it, in the result and its proof, `h_y` is that symbol; elsewhere `h_2` is the notation |
 | `We write $\ell_A(x)$ for $\min\{R(C) : C\in\mathcal C,\ A(C)=x\}$.` | a notation may bind a variable (the `C` of the set, the variable of an integral, a sum or a limit). Where it is written with a formula that uses the same letter, `\ell_\beta(\beta(C))`, the bound variable is another one: the minimum is over the copulas whose `\beta` is `\beta(C)` |
@@ -11616,7 +11616,7 @@ abbreviation after a `where`. Leanify reads these where they stand.
 | the subject of a notion | a noun phrase with its letter last (`a group $G$`, `an element $g\in G$`), with the complement of its noun after the letter (`A subset $A$ of $X$ is called …`, `a point $x$ in $X$`, `A relation $\sim$ on $X$ is called …`, `A set $S$ of real numbers is called …`), or with a signature (`A map $f\colon X\to Y$ is called …`); or a letter that the result binds (`Let $f\colon X\to Y$ be a map. We say that $f$ is …`) |
 | the same subject again | `Similarly, $F$ is called \emph{NAME} (\emph{ABBR}) if …` (`$F$` is the NOUN of the previous notion) |
 | conditions of several sentences | `Suppose that $x>0$. We say that $x$ is \emph{nice} if $x<1$.` (an assumption of the definition is a condition of the notion: `0<x` and `x<1`; also `Suppose that $a>0$. We say that a real number $x$ is \emph{big} for $a$ if $x>a$.`); `A real number $x$ is called \emph{low} if $x<1$. If, in addition, $x>0$, then $x$ is called \emph{fine}.` (`moreover`, `also`, `further`: the condition of the notion before it, and this one) |
-| a condition behind `for some … and` | `An integer $n$ is called \emph{tame} if $n>5$ and $n=k^2$ for some integer $k$.` The other order, `if $n=k^2$ for some integer $k$ and $n>5$`, gets a finding: the words `for some integer $k$ and $n>5$` would introduce `n` again. The same holds in a claim (`Then $x<y$ for some real number $y$ and $x>z$.`) |
+| a condition behind `for some … and` | `An integer $n$ is called \emph{tame} if $n>5$ and $n=k^2$ for some integer $k$.` In the other order, `if $n=k^2$ for some integer $k$ and $n>5$`, the relation behind the range is a second condition on `n`, which has been introduced before, and in a claim a second claim (`Then $x<y$ for some real number $y$ and $x>z$.`) ([What a range or a condition is about](#what-a-range-or-a-condition-is-about)) |
 | a word that the vocabulary has too | `A real number $x$ is called \emph{positive} if $x>5$.`: from here on the word is the article's notion for objects of that kind, wherever it is said (`$3$ is positive` says `3>5`, `a positive real number`); of an object of another kind it is as the vocabulary has it (`Let $f(x)\coloneqq x^2+1$. Then $f$ is positive.`) |
 | the negation of a notion | `$x$ is not NAME`, `If $h$ is not central, then …`; after `is`, `nonNAME` and `non-NAME` where the article defines `NAME` and no notion of that name. Before a noun, write the condition after it: `a real number that is not NAME` |
 | using a notion | `Every RM NOUN is DOM.`, `Let $F$ be an RM NOUN, and let $u,v\in[0,1]$.`, `For every RM NOUN $F$, …`, `If $F$ is an RM NOUN, then …`, `Every RM NOUN $F$ satisfies $F(u,v)\ge uv$ for all $u,v\in[0,1]$.`, `$F$ is RM`, `both RM and DOM` |
@@ -11691,6 +11691,13 @@ where the block is read, and the sentence is reported as not read. Findings and 
 name the places of the file as it is written. Write one such block in an article. A second
 one is read where it stands, so the text before it does not know its notions, and the check
 says so.
+
+The running text may introduce the same notions in words that are not read. A term that the
+block defines (`facet`) has the meaning of the block in the whole article. So has a symbol, if
+the text names it with the words of the block: `The charge of $G$ is denoted by $q(G)$.` in the
+text and `For a graph $G$, the charge of $G$ is $q(G)\coloneqq …$.` in the block. If the words
+are others, nothing says that both symbols are the same. The statements with the symbol are then
+refused.
 
 ## Claims
 
@@ -11979,7 +11986,8 @@ every sentence in its `check.txt`:
 | `tests/NaturalLists` | the verbs of a second statement, letters in fonts, dots, long lists, the index of a name |
 | `tests/NaturalSequences` | sequences by their first values and a step |
 | `tests/NaturalDomains` | functions on a part of the line, ranges of the argument, multiples |
-| `tests/NaturalRanges`, `tests/NaturalIntervals` | ranges of letters, and intervals |
+| `tests/NaturalRanges` | ranges of letters |
+| `tests/NaturalIntervals` | formulas and phrases with two readings where another place of the text says which one is meant: intervals written as pairs, values of letters, notations with a letter of the text, notions of an appendix |
 | `tests/NaturalProofs` | assumptions, cases, contradictions and converses |
 
 Statements and their links:
@@ -12333,6 +12341,7 @@ These are refused:
 | `$f$ is positive and decreasing on $(0,\infty)$`, `$f$ is neither increasing nor decreasing on $[-1,1]$`, `$f$ is continuous and differentiable at $0$` | each of the two on this set, or at this point |
 | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be positive, continuous and decreasing on $[1,\infty)$.`, `a function that is continuous and positive on $[0,1]$` | the same |
 | `$f$ is positive on $[0,1]$ and decreasing on $[1,2]$` | each word with its own range |
+| `$f$ is continuous but not differentiable at $0$` (`and not`) | the point is about the denied word alone: `$f$ is continuous, and $f$ is not differentiable at $0$.` |
 
 These are refused:
 
@@ -12674,7 +12683,8 @@ symbol or the word is refused, and the finding quotes the sentence that is not r
 
 A sentence that says the usual meaning (`Here $\pi$ is the circle number.`), one that recalls what a
 symbol is (`Recall that $q$ is …`) and one that only uses it (`The area is $\pi r^2$.`) change
-nothing. What a result or its proof says counts there.
+nothing. What a result or its proof says counts there. The notions of an
+[appendix](#notions-in-an-appendix) keep their meaning if the sentence has the words of the appendix.
 
 A convention about all objects of a kind is never applied to the results. After `Throughout, all
 groups are finite.`, `Unless otherwise stated, groups are finite.` or `We only consider finite
@@ -12868,15 +12878,16 @@ of the list. The proof of the result knows the letters of the items that a singl
 
 **Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words `Let
 $a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Suppose that $a_0\le1$.`
-So it is with the terms of a list (`$x_1$` and `$x_n$` after `Let $x_1,\ldots,x_n$ be real numbers.`), and
-with `$a_k$` where `k` is in force. `Let $x_n\in[0,1]$.` is refused: write `Suppose that $x_n\in[0,1]$.` A
-name that is no term introduces a letter: `$a_0$` beside `$(a_n)_{n\ge1}$`, or `Let $a_0$ be a real number.`
+So it is with the terms of a list (`Let $x_n\in[0,1]$.` after `Let $x_1,\ldots,x_n$ be real numbers.`), and
+with `$a_k$` where `k` is in force. `Let $a_0$ be a real number.` is refused there: a term is no new letter.
+A name that is no term introduces a letter, as `$a_0$` beside `$(a_n)_{n\ge1}$`.
 
 **A number and a sequence with one letter.** In `Let $x>0$. Let $(x_n)$ be a sequence of real numbers
 with $x_n\to x$.`, the number `x` and the sequence `(x_n)` are two objects. The second sentence
 introduces the sequence, and `$x>0$` still holds. In the same way, `For every real number $x$ we have …`
 introduces a new number: what was assumed of the older number ends for this sentence, and what was
-assumed of the sequence (`$x_n>0$ for all $n$`) does not.
+assumed of the sequence (`$x_n>0$ for all $n$`, `$x_0>0$`) does not. That ends when a sentence
+introduces the sequence `$(x_n)$` or the list `$x_1,\ldots,x_n$` again.
 
 A list `$x_1,\ldots,x_n$` has no number `$x$` beside it. In a comparison, `$x$` alone is refused, and so are
 `$2x\le1$` of a list and `$2a\le1$` of a sequence without a number `$a$`: write the relation of the terms
@@ -13191,6 +13202,7 @@ place. `tests/Arguments/article.tex` uses each form.
 | `Fix $a>0$, $b\in A$ and $c$.` | each of them fixed, as `Fix $a>0$.` |
 | a second `Assume that $y>x$.` | one more hypothesis: assumptions add up. Each can end on its own. A second assumption that excludes the first one begins another case (below) |
 | `Let $x<0$.` about an `x` that is there, after `Suppose that $x\ge0$. …` | another case, if the condition stands in the place of the one before it: a bound in the place of a bound, a set in the place of a set, and any condition after `now`, `next` or `on the other hand`. After an assumption of another sort (`Suppose that $n$ is even. …. Let $n>2$.`) the words do not say whether it still holds: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` A condition on other letters is added |
+| `Let $n=1$.`, `Let $a=2b$.` about letters that are there | an assumption, as `Suppose that $n=1$.` The next case ends it: `Let $n=1$. …. Let $n>1$. …`, `Let $n=1$. …. Suppose now that $n>1$. …` |
 | `Assume further that $y>0$.` (`moreover`, `furthermore`, `in addition`, `also`) | one more hypothesis, which belongs to the assumption before it: the two end together |
 | `Assume now that $x<0$.` (`next`, `instead`, `conversely`, `otherwise`, `secondly`, `finally`, `on the other hand`) | another case: the hypothesis takes the place of the latest assumption (with what `further` added to it). `Assume first that …` is an assumption like any other, which the next case replaces |
 | `Without loss of generality, assume that $y\le x$.`, `We may assume that …`, `We can assume …` | an assumption like any other. That it costs nothing is not a sentence of the proof: the result has to follow, in Lean, from the steps made under it |
