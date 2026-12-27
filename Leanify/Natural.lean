@@ -4539,11 +4539,30 @@ def valueBehind (is : Items) : Step := (do
   let p := posOf (is.drop (k + 1))
   some [is.take (k + 1) ++ fm p (bodyOf x ++ [⟨.msym 61, p, true⟩] ++ bodyOf v) :: rest] : Option (List Items)).toList
 
-/-- The finding about a definition whose words say another interval than its formula: `Let $I$ denote the open interval $[0,1]$.` -/
+/-- The words behind the formula of a definition, `rescaled surface` of `Let $D=(0,1)$ be the rescaled surface.`, each time with the value. -/
+def wordsBehind (toks : List PTok) : List (Items × List PTok) :=
+  let is := items (sentenceBody toks)
+  (List.range is.length).filterMap fun k => do
+    let .mt ts ← is[k]? | none
+    if !(is[k + 1]?).any (·.isIn [w!"be"]) || !(is[k + 2]?).any (·.isIn [w!"the", w!"a", w!"an", w!"its", w!"their"]) then none
+    let (_, _, v) ← splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts)
+    let ws := (is.drop (k + 3)).takeWhile fun i => match i with | .wd w _ => ![w!"and", w!"let"].contains w | i => i.key == [45]
+    if ws.isEmpty then none else some (ws, formulaOf 0 v)
+
+/-- Words as a finding quotes them, `half-open interval`. -/
+def wordsText (ws : Items) : Codes :=
+  (ws.map (·.key)).foldl (fun acc w => if acc.isEmpty || w == [45] || acc.getLast? == some 45 then acc ++ w else acc ++ [32] ++ w) []
+
+/-- The finding about a definition whose words say another interval than its formula: `Let $I$ denote the open interval $[0,1]$.`, `Let $I=(0,1)$ be the closed
+interval.` -/
 def wrongInterval (toks : List PTok) : Option Codes :=
   let is := items (sentenceBody toks)
   let kinds : List Codes := [w!"open", w!"closed", w!"compact", w!"half", w!"semi", w!"unit"]
-  (List.range is.length).findSome? fun k => do
+  let behind : Option Codes := (wordsBehind toks).findSome? fun (ws, v) =>
+    let kind := (ws.dropLast.reverse.takeWhile fun i => i.isIn kinds || i.key == [45]).reverse
+    if !(ws.getLast?).any (·.isIn [w!"interval"]) || kind.isEmpty || (intervalOf v).isNone || fitsInterval kind v then none else
+      some (w!"the words \"" ++ wordsText kind ++ w!" interval\" and the formula before them do not say the same")
+  behind.orElse fun _ => (List.range is.length).findSome? fun k => do
     if !(is[k]?).any (·.isIn [w!"interval"]) then none
     let .mt ts ← is[k + 1]? | none
     let v := match splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts) with
@@ -4551,8 +4570,11 @@ def wrongInterval (toks : List PTok) : Option Codes :=
       | none => ts
     let ws := ((is.take k).reverse.takeWhile fun i => i.isIn kinds || i.key == [45]).reverse
     if ws.isEmpty || (intervalOf v).isNone || fitsInterval ws v then none
-    some (w!"the words \"" ++ (ws.map (·.key)).foldl (fun acc w => if acc.isEmpty || w == [45] || acc.getLast? == some 45 then acc ++ w else acc ++ [32] ++ w) [] ++
-      w!" interval\" and the formula after them do not say the same")
+    some (w!"the words \"" ++ wordsText ws ++ w!" interval\" and the formula after them do not say the same")
+
+/-- Nouns for sets of numbers: a pair that has such a name is an interval. -/
+def setNouns : List Codes :=
+  [w!"interval", w!"set", w!"subset", w!"subinterval", w!"segment", w!"range", w!"domain", w!"neighborhood", w!"neighbourhood", w!"ball", w!"support", w!"region"]
 
 /-- `the [open|closed|half-open|…] interval $…$` at the front, where the words agree with the formula: the formula with what follows. -/
 def intervalInWords (is : Items) : Option (Item × Items) := do

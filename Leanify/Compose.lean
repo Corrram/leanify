@@ -1136,9 +1136,37 @@ def withBehindIf (rs : List Run) : Bool :=
     | some t => r.going && meet (t.own ++ t.conds.flatMap (·.letters)) new
     | none => r.done.isNone && Natural.endsInWith r.body && meet ((Natural.sayings (Natural.ownTail r.body)).map (·.1)) new
 
+/-- The finding about `B` of `A, with B`, where `B` is a condition on a letter that the sentence introduces before. -/
+def unclearLetter (x : Codes) : Codes :=
+  w!"what stands behind `, with` is a condition on $" ++ x ++ w!"$, and the sentence introduces $" ++ x ++
+  w!"$ before it: say it in the phrase that introduces the letter (for all $x>0$ with $x<3$; if $n=2k$ for some integer $k$)"
+
+/-- The letter among `new` that the words `b` behind `A, with` put into a set, or of which alone they say something in formulas: `x` of `$f(x)>0$ for $x>0$,
+with $x<3$` and of `… with $x\in A$`. `about`: the letters of `A`; a claim about `x` alone may go on with one more, `every $x\in A$ satisfies $x\ge0$, with
+$x\ne1$`. -/
+def conditionBehind (new about : List Codes) (b : Items) : Option Codes :=
+  let b := b.takeWhile (!·.isIn [[44]])
+  let fs := b.filterMap fun i => match i with | .mt ts => some ts | _ => none
+  if fs.isEmpty || !b.all (fun i => i.isM || i.isIn [w!"and", w!"or"]) then none else
+  let inSet (ts : List PTok) : Bool := placed ts && !(Natural.headLetters ts).isEmpty && (Natural.headLetters ts).all new.contains
+  let ls := lettersIn b
+  if fs.any inSet || (!ls.isEmpty && ls.all new.contains && (about.isEmpty || !about.all new.contains)) then ls.find? new.contains else none
+
+/-- `conditionBehind` for the letters of a phrase or a condition in front: `For $x>0$ we have $f(x)>0$, with $x<3$`. -/
+def withOnLetter : List Codes → Items → List Run → Option Codes
+  | _, _, [] => none
+  | new, before, r :: rest =>
+    let new := if r.fronts.isEmpty then new else (r.fronts.filter fun s => s.kind == .all || s.kind == .cond).flatMap (·.own)
+    let here : Option Codes := if r.done.isSome || r.tail.isSome || rest.head?.any (·.op.isLink) then none else
+      if r.going then conditionBehind new (lettersIn before) r.body else match cutLast [ph!", with"] r.body with
+      | some (a, _, b) => conditionBehind new (lettersIn a) b
+      | none => none
+    here.orElse fun _ => withOnLetter new r.body rest
+
 /-- The statements with `but` as `and`. `A if B but C`: a part of the condition, or a further statement. -/
 def settle (e : Env) (rs : List Run) : R (List Run) :=
   if !e.lenient && (withBehindLink false rs || withBehindIf rs) then unclear unclearWithRange else
+  if let some x := (if e.lenient then none else withOnLetter [] [] rs) then unclear (unclearLetter x) else
   let rec go : Bool → List Run → R (List Run)
     | _, [] => .ok []
     | cond, r :: rest =>
@@ -1228,7 +1256,8 @@ def unclearDescribed : Codes :=
   w!"the range at the end may belong to the condition that says which object it is, or to the whole statement: write it directly behind this condition, with `for all` ($e$ is the element of $G$ with $ex=x$ for all $x\\in G$), or give the statement a sentence of its own"
 
 /-- The letters of the ranges that stand behind words that name them and say which object a statement is about: `n` of `$S$ is the set of integers less
-than $n$ for all $n\in A$` (`Compile.theNoun`). `true`: of a range without `all`, `for $n>2$`, which is a condition where `n` is known. -/
+than $n$ for all $n\in A$` (`Compile.theNoun`). `true`: of a range without `all`, `for $n>2$`, which is a condition where `n` is known: not one whose letter stands
+in front of `the`. -/
 def rangesBehind (is : Items) : List (Codes × Bool) :=
   ((List.range is.length).flatMap fun k => match isThe (is.drop k) with
     | some ([_], np) =>
@@ -1237,7 +1266,8 @@ def rangesBehind (is : Items) : List (Codes × Bool) :=
         | a :: q :: r => if j == 0 || a.key != w!"for" || !(q.isM || q.isIn rangeWords) ||
               (np[j - 1]?).any (·.isIn [w!"and", w!"or", w!"but", w!"that"]) then [] else
             match (q :: r).find? (·.isM) with
-            | some (.mt ts) => ((headLetters ts).filter (lettersIn (np.take j)).contains).map (·, q.isM)
+            | some (.mt ts) =>
+              ((headLetters ts).filter fun v => (lettersIn (np.take j)).contains v && !(q.isM && (lettersIn (is.take k)).contains v)).map (·, q.isM)
             | _ => []
         | _ => []
     | _ => []).eraseDups
@@ -1517,6 +1547,9 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
         let named := meet (b.names e) ls
         let own := b.tail.any (fun t => meet (t.own ++ t.conds.flatMap (·.letters)) ls) ||
           behind.head?.any fun u => (u.op == .cond || u.op == .unless) && meet (u.names e) ls
+        -- (`$n$ is even if $n=2k$, with $k\in\mathbb{Z}$`, `$f(x)>0$ for $x>0$, with $x<3$`)
+        if !e.lenient && b.tail.isNone && !behind.head?.any (·.op.isLink) then
+          if let some x := conditionBehind s.own [] b.body then unclear (unclearLetter x)
         if own || (named && (s.own.isEmpty || mine.length > 1 || behind.any (·.comma))) then
           if !e.lenient then unclear unclearWithRange
         if named then return { r with tail := none, fronts := [{ s with hard := true }] } :: { b with going := true } :: behind
@@ -1922,7 +1955,7 @@ def eval : Nat → Env → Place → List Run → R Got
           pure n
         else
           -- (after `such that`: the statements up to a comma, a list, and what names the object, with a condition of its own. `at'`: 0 before
-          -- the first comma, 1 in a list, 2 after a comma and `and`, 3 after a list)
+          -- the first comma, 1 in a list, 2 after a comma and `and`, 3 after a list, 4 behind `$A$, $B$ and $C$`, a list to which `, and $D$` adds nothing)
           -- (`with $x>0$ and $B$ is not empty`: a clause in words that does not name the object is no object of `with`)
           let object := (r.fronts.getLast?).any (·.object)
           let words (s : Run) : Bool := s.done.isNone && (s.op == .and || s.op == .or) && (!s.fronts.isEmpty || s.body.length > 1)
@@ -1933,13 +1966,14 @@ def eval : Nat → Env → Place → List Run → R Got
               -- (`such that $A$ implies $B$`: the implication is what holds of the object, also where `B` does not name it)
               if s.op == .implies || s.op == .imply then go (n + 1) at' ss
               else if s.op.isLink then (if ownIn (s :: ss) then n + 1 + ss.length else if at' == 2 && !s.comma then go (n + 1) 2 ss else n)
-              else if !s.comma then go (n + 1) at' ss
+              else if !s.comma then go (n + 1) (if at' == 1 && s.op == .and then 4 else at') ss
               else if s.op == .list then
-                (if ((s :: ss).dropWhile fun u => u.op == .list).head?.any (fun u => u.op == .and || u.op == .or) then go (n + 1) 1 ss
-                 -- (`such that $s\ge0$, $x\ge-s$ and $x\le s$ for all $x\in A$`: the end of the list stands under the range)
+                -- (`such that $s\ge0$, $x\ge-s$ and $x\le s$ for all $x\in A$`: the end of the list stands under the range)
+                (if s.lastOp == some .and then go (n + 1) 4 ss
+                 else if ((s :: ss).dropWhile fun u => u.op == .list).head?.any (fun u => u.op == .and || u.op == .or) then go (n + 1) 1 ss
                  else if s.lastOp.isSome then go (n + 1) 3 ss
                  else if (((s :: ss).takeWhile fun u => u.op == .list).getLast?).any (·.lastOp.isSome) then go (n + 1) 1 ss else n)
-              else if at' == 1 then go (n + 1) 3 ss
+              else if at' == 1 || (at' == 4 && s.op == .or) then go (n + 1) 3 ss
               else if ownIn [s] then go (n + 1) 2 ss else n
           pure (go 0 0 rest)
       let (kept, n) : Nat × Nat ← if thereIs || subject then pure (r.fronts.length - outer.length, n) else groupOf e rest r.fronts.reverse
@@ -1977,7 +2011,9 @@ def eval : Nat → Env → Place → List Run → R Got
       let g : Got := { g with hard := g.hard || anew }
       let kinds := r.fronts.map (·.kind)
       -- (`Suppose that for every $x\in A$ we have B and C`, where `C` does not name `x`: the phrase in front is about both, as in a claim)
-      let g := { g with hard := g.hard || (last == .all && pl != .claim && under.any fun s => !ownIn [s]) || (last == .exist && ((rest[n]?).any (·.op.isLink) || under.any (·.op.isLink))) || (i > 0 && r.comma && last != .exist) ||
+      -- (`there is no $s$ such that A, B, and C, and D`, where `D` does not name `s`: the forms of the grammar read a list of four)
+      let g := { g with hard := g.hard || (last == .exist && under.any (·.op == .list) && (rest[n]?).any (·.op == .and)) ||
+        (last == .all && pl != .claim && under.any fun s => !ownIn [s]) || (last == .exist && ((rest[n]?).any (·.op.isLink) || under.any (·.op.isLink))) || (i > 0 && r.comma && last != .exist) ||
         (!under.isEmpty && kinds.contains .exist && kinds.contains .cond) || (!inside.isEmpty && under.any fun s => !s.fronts.isEmpty) || (subject && (rest[n]?).any fun s => match s.op with
           | .cond | .unless => false
           -- (`every $x\in A$ satisfies $x>0$ and $x<9$, or $B$ is empty`)
