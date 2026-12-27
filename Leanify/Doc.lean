@@ -25495,8 +25495,8 @@ def splitText (v : Codes) (part : Said) : Codes :=
       some (w!"$" ++ a ++ s ++ (if s.length > 1 && b.head?.any Lex.isLetter then [32] else []) ++ b ++ w!"$")
     | _ => none
   w!"an earlier statement introduces $" ++ v ++ w!"$ with a condition that also says " ++ short.getD (w!"something of $" ++ part.letters.headD [] ++ w!"$") ++
-    w!", and the words do not say whether this holds here too: say it again (If " ++ short.getD w!"…" ++
-    w!", then …), say here what $" ++ v ++ w!"$ is, or write the whole condition as an assumption before the statements (Suppose that …)"
+    w!", and the words do not say whether this holds here too: repeat the whole condition here (If …, then …), say here what $" ++ v ++
+    w!"$ is, or write the condition as an assumption before the statements (Suppose that …)"
 
 /-- `If $c>0$ and $a<b$, then $ac<bc$. Moreover, $ac<bc+1$.` after `Let $a$ and $b$ be real numbers.`: the condition of the first statement introduces `c`,
 and what it says of `c` holds for the second statement too. The words do not say whether `$a<b$` does. A statement that names such a letter and a letter of the
