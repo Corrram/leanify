@@ -240,7 +240,7 @@ a phrase alone. Introduce its letters before it, with the structure that its wor
 | --- | --- |
 | `Let $G$ be a graph on $n$ vertices.`, `For every positive integer $n$ and every tree $T$ on $n$ vertices, …`, `For every $k$-regular graph $G$ on $n$ vertices, …` | a modifier with numbers (`on $v$ vertices`, `$v$-regular`): its formulas are terms of the sentence, here the variable `n` of the result, and not variables that the noun phrase binds |
 | `Let $p$ be a polynomial of degree $n$.`, `Let $A$ and $B$ be $n\times n$ matrices.`, `Let $A$ be an invertible $n\times n$ matrix.` | the same before the noun (a formula with `\times`, or followed by a hyphen) and after it |
-| `$\sigma(i)$`, `$\sigma\tau$`, `$\sigma^k$` | a permutation applied to a number, a composition and a power: the field's notation, defined where it fits (`\sigma(i)` for `1\le i\le n`, `\sigma\tau` for permutations of the same degree) |
+| `$\sigma(i)$`, `$\sigma\tau$`, `$\sigma^k$` | a permutation applied to a number, a composition and a power: the field's notation, defined where it fits (`\sigma(i)` for `1\le i\le n`, `\sigma\tau` for permutations of the same degree). A composition or a power is not applied to a number: write `$\sigma(\tau(1))$`, not `$(\sigma\tau)(1)$` or `$\sigma^2(1)$` |
 | `$AB$`, `$2A$`, `$A+B$`, `$A^{-1}$`, `$A^\top$` (or `$A^T$`), `$\det A$`, `$\operatorname{tr}(A)$` | the algebra of matrices: `AB` asks that the columns of `A` are as many as the rows of `B`, `A^{-1}` that `A` is invertible; a claim that uses them is meaningful only then |
 | `$\deg p$`, `$\deg(pq)=\deg p+\deg q$` | `\deg` and `\det` apply to what follows them, as `\sin` does; the product of two real functions, or of a number and a real function, is taken value by value |
 | `$\overline{G}$` | the complement of a graph (a decoration of the field's type) |
@@ -11450,8 +11450,8 @@ unavailable as a delimiter.
    a Lean justification that uses anything more.
 8. **Split a statement into its claims.** "Both constants are sharp. The
    maximum $\frac{27}{128}$ of $\beta-\alpha$ is attained only by $A_{3/4}$, …"
-   is two sentences, and each is a claim. The first is about the claims with a constant
-   before it (*sharpness* in the table of the [claims](#claims)); without one it is not read.
+   is two sentences, and each is a claim. The first is about the last claim before it
+   (*sharpness* in the table of the [claims](#claims)); if that has not two constants, it is not read.
 9. **Decimal values are approximations.** Write `g_*\coloneqq\frac{173-16\sqrt3}{363}\approx0.4002`,
    not `=0.4002\ldots`: an `\approx` value is an illustration and asserts
    nothing.
@@ -11748,7 +11748,7 @@ citations.
 | image sets | `\{\alpha(x):x\in\mathcal{X},\ \beta(x)=0\}=[-r_0,r_0]` |
 | extrema at a fixed value | `For every $n\in[-1,1]$, the maximum $\Lambda(n)$ and the minimum $\Lambda^{-1}(n)$ of $\alpha(x^\top)$ over all NOUNS $x$ with $\alpha(x)=n$ are each attained by exactly one NOUN.` |
 | an inequality on a square | `Then every $(x,z)\in[0,1]^2$ satisfies \begin{equation}\varphi_w(x)+\psi_w(z)\ge d_{\kappa_w}(x,z).\end{equation}` |
-| sharpness | `Both constants are sharp.` (after a claim `a\le c` about every element of a domain: for every `ε > 0` some element has `c - a < ε`) |
+| sharpness | `Every real number $x$ satisfies $f(x)\le1$. The constant is sharp.` (`bound`): for every `ε > 0` some real number has `1 - f(x) < ε`. `Both constants are sharp.` is about two inequalities, as in `$-1\le f(x)\le1$`. The sentence is about the last claim before it in the same result. At the beginning of a remark or of a proof, or in the text directly after a result, it is about the last claim of that result. It is not read where this claim has another form or another number of inequalities |
 | shape | `Moreover, $\Om$ is compact, convex and centrally symmetric, and $\rhoup$ is continuous, concave and strictly increasing.` (a function on the domain its definition states) |
 | standard properties | `The function $g$ is convex, nondecreasing on $[0,\infty)$ and Lipschitz on $[0,1]$.`, `Then $c$ is positive.`, `Moreover, $\xi$ is convex on $\CC$ and lower semicontinuous with respect to uniform convergence.` (see [Standard notions](#standard-notions)) |
 | comparison in words | `$Q$ is at least the arithmetic mean $\frac{a+b}{2}$`, `is at most`, `is less than`, `is greater than`, `is equal to`, `does not exceed` |
@@ -11825,7 +11825,7 @@ only); the domains of binders may use the variables of the result as well. A sym
 that an earlier sentence introduces in words that Leanify does not read (`Let $q$
 denote the charge of the surface.`, `Consider the idempotent $e$.`) is an object of the
 article, not such a variable: the claim is refused (`q is not defined`), and so is `e^2`
-with that `e`, which otherwise is the exponential. Words before a formula name it only
+with that `e`, which otherwise is the exponential. Words before a formula say something of it (the table of the [natural wordings](#natural-wordings)) only
 without a preposition: `the arithmetic mean $\frac{a+b}{2}$ is at least …` compares the
 mean. With a preposition, the words and formulas are a notion of the vocabulary with its
 arguments, the subject of the claim as a formula would be: `The kernel of $\varphi$ is a
@@ -12020,7 +12020,8 @@ Statements and their links:
 | `$2$ and $3$ are the prime numbers less than $5$.` | each of the two is one, and every prime number less than `5` is one of the two |
 | `$S$ is the set of positive integers.` | the two sets are equal. `$S$ is a set of positive integers.` says only that every element of `S` is a positive integer |
 | `(a) $a>0$; (b) $b>0$; and (c) $ab>0$.` | a statement for each label, behind the same front |
-| `the integer $n$ is even`, `the number $x$ is positive` | `$n$ is even`, `$x$ is positive`. A noun that says more than the text (`the integer $x$` of a real number `x`) is a part of the claim |
+| `the integer $n$ is even`, `the number $x$ is positive` | `$n$ is even`, `$x$ is positive`, after `Let $n$ be an integer.` |
+| `the integer $x$ is positive` of a real number `x`, `the even number $p$ exceeds $2$`, `If the prime $p$ divides $x$, then …` | `$x$ is an integer and $x$ is positive`, `$p$ is even and $p>2$`, `If $p$ is a prime and $p$ divides $x$, then …`. A noun or an adjective before a formula that says more than the text is a part of the claim or of the condition, with every verb. `the function $f$` has to be a function, `the set $A$` a set. Words for the role of a number say nothing (`the number $x$`, `the value $f(x)$`, `the length $a+b$`, `the index $n$`). The same holds for the name of what the formula is written with (`the geometric mean $\sqrt{ab}$`, `the variance $\operatorname{Var}(X)$`, `the denominator $x^2+1$`), but `the geometric mean $\frac{a+b}{2}$` gets a finding. So do words that the vocabulary does not know, unless the text has called the letter so: `Let $d$ be a divisor of $n$.`, and then `the divisor $d$` |
 | `the product $ab$ is even`, `the sum $a+b$ is odd`, `the factorial $n!$`, `the absolute value $|x|$`, `the derivative $f'$ of $f$`, `the product $xy$ of $x$ and $y$` | `$ab$ is even`, `$a+b$ is odd`, where the formula has the shape that the noun names. Letters after `of` have to be the letters of the formula |
 | `$x$ satisfies either $x>2$ or $x<-2$` | `$x>2$ or $x<-2$` |
 | `Then we can find $x\in A$ with $x>1$.`, `Then one can always find an integer $n$ with $n>x$.` in the statement of a result | `Then there is $x\in A$ with $x>1$.` In a proof these words choose the object |
