@@ -4745,6 +4745,11 @@ def called (is : Items) : List (Codes × List Codes) :=
     | .ot t => t.tok == .punct 45
     | _ => false
   let names (l : Items) : List Codes := l.filterMap fun x => match x with | .wd w _ => some w | _ => none
+  let operator (d : List PTok) : List (List Codes) := (((Math.simplify (4 * d.length + 16) d).bind Math.parseFormula).map Grammar.operatorNames).getD []
+  -- (`We denote $\gcd(a,b)$ by $d$.`, `Let $d$ denote $\gcd(a,b)$.`: of two formulas one is the name of the other)
+  let two : List (Nat × List PTok) := if !is.any (·.isIn [w!"denote", w!"denotes"]) then [] else
+    let all := (List.range is.length).filterMap fun j => match (is[j]? : Option Item) with | some (.mt ts) => some (j, ts) | _ => none
+    if all.length == 2 then all else []
   (List.range is.length).flatMap fun i => match (is[i]? : Option Item) with
     | some (.mt ts) => match frontLetter ts with
       | none => []
@@ -4769,8 +4774,8 @@ def called (is : Items) : List (Codes × List Codes) :=
           | none => []
         -- (`$d=\gcd(a,b)$`, `$\sigma^2\coloneqq\operatorname{Var}(X)$`: the letter has the names of the operator)
         let value : List (List Codes) := match splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts) with
-          | some (_, _, d) => (((Math.simplify (4 * d.length + 16) d).bind Math.parseFormula).map Grammar.operatorNames).getD []
-          | none => []
+          | some (_, _, d) => operator d
+          | none => (two.filter (·.1 != i)).flatMap fun (_, d) => operator (bodyOf d)
         (if new && !(names ws).isEmpty then [(v, names ws)] else []) ++ (if (names ws').isEmpty then [] else [(v, names ws')]) ++
           natural.map (·, [w!"natural", w!"number"]) ++ value.map (v, ·)
     | _ => []
@@ -7573,6 +7578,32 @@ def constantStep (c : Ctx) (is : Items) : Step :=
   match (List.range is.length).findSome? one with
   | some r => [[r]]
   | none => []
+
+/-- The finding about `For all $n\ge1$ we have $a_n\le C$ for some constant $C$.`: a constant can be one number for all `n`, or a number for each. Not behind a range over
+other objects (`every continuous function $f$ on $[0,1]$ satisfies $|f|\le C$ for some constant $C$`), nor where the words say what it depends on. -/
+def unclearConstant (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  let idle : List Codes := [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"rational", w!"irrational", w!"absolute", w!"universal", w!"numerical",
+    w!"fixed", w!"real", w!"finite", w!"arbitrary"]
+  let k ← (List.range is.length).find? fun k => starts ph!"for some" (is.drop k) &&
+    (((is.drop k).drop 2).dropWhile (·.isIn idle)).head?.any (·.isIn [w!"constant", w!"constants"])
+  let tail := is.drop k
+  let .mt cs ← tail.find? (·.isM) | none
+  if has [w!"depending", w!"depends", w!"independent", w!"dependent"] tail then none
+  -- (the clause in front of it)
+  let front := is.take k
+  let clause := (front.reverse.takeWhile fun i => !i.isIn [w!"then", [59], w!"so", w!"hence", w!"thus", w!"therefore", w!"implies", w!"such"]).reverse
+  let kinds : List Codes := [w!"number", w!"numbers", w!"integer", w!"integers", w!"prime", w!"primes", w!"index", w!"indices"]
+  let behind : List Codes := [w!"of", w!"in", w!"on", w!"with", w!"from", w!"that", w!"satisfies", w!"we"]
+  let overNumbers (j : Nat) : Bool := match clause.drop j with
+    | q :: rest => q.isIn [w!"every", w!"each", w!"all", w!"any"] && (match rest with
+      | .mt ts :: _ => ((letters ts).head?).any fun v => !functionLetter v && (match v with | [x] => 97 ≤ x | _ => true)
+      | _ => (rest.takeWhile fun i => !i.isM && !i.isIn behind).any (·.isIn kinds))
+    | [] => false
+  if !(List.range clause.length).any overNumbers then none
+  let c := w!"$" ++ ((letters cs).headD w!"C") ++ w!"$"
+  some ⟨w!"behind a range, `for some constant " ++ c ++ w!"` can mean one constant for all of its values or a number for each: write `there is a constant " ++ c ++
+      w!" such that … for all $n$`, or `for every $n$ there is a real number " ++ c ++ w!" such that …`", []⟩
 
 /-- The steps for a phrase that may stand in every sentence. -/
 def phraseSteps (c : Ctx) (is : Items) : Step := constantStep c is ++ whereObject c is ++ numberOfStep is ++ letterList is ++ allOneStep is ++ arbitraryStep is ++ nonzeroStep is ++ hypothesisWith is ++ suchFormulaStep is ++ signatureStep is ++ ((signatureValue c.avoid is).toList.map ([·])) ++ thenWeHaveStep is ++ determinerStep c is ++ monotoneStep is ++ shorterStep c is ++ eachVerbStep is ++ sameSubjectStep is ++ objectButNot is ++ limitStep is ++ limitName c is ++ numberSetStep is ++ deniedEachStep is ++ butNotStep is ++ strictStep is ++ vanishStep is ++ vanishAtStep is ++ equivStep is ++ numberPredicate is ++ onStep c is ++ setOffStep is ++ distinctStep is ++ distinctCondition is ++ countStep is ++ jointStep is ++ differentStep is ++ disjointStep is ++ unequalPair c is ++ indexStep c is ++ termsStep c is ++ togetherStep c is ++

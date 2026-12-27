@@ -87,12 +87,12 @@ a type are read alike: in a ring `x(y+1)^2` is `x\cdot(y+1)^2`, in a group `a(ba
 | `\sum_{x\in A} e`, `\prod_{x\in A} e` | over the elements of a finite set `A` of real numbers (`\sum_{u\in U}w(u)`, `\sum_{k\in\{1,2\}}k^n`). `e` has to be defined at each of them, and the claim is meaningful only where `A` is finite: an infinite set has no sum (`Let $A$ be a finite set of real numbers.`) |
 | `\sum_{1\le i\le n} e`, `\sum_{\substack{1\le i\le n\\ i\ne k}} e`, `\sum_{i\in A,\ φ} e`, `\sum_{\substack{v\in V\\ w(v)>0}}w(v)`; `\sum_{1\le i<j\le n} e`; `\sum_{i,j=1}^{n} e`; `\prod` alike | **a sum over the indices that conditions say**: one formula, formulas after commas, or the rows of a `\substack`. The letter of the first condition is the index, as in `\max_{…}`: a letter with a set is an element of it (also of a set of the article), and a letter that inequalities bound is an integer whatever its name (`\sum_{0\le b<d}` is `\sum_{b=0}^{d-1}`; in `\max_{…}` only an index letter is). The other conditions are conditions on it. The set of these indices has to be finite, which the claim is meaningful by. In a chain with two letters, a second letter that is bound nowhere is an index too: the sum is over the pairs (`\sum_{1\le i<j\le n}`); a second letter that is bound is a bound of the first. `\sum_{i,j=1}^{n}` is the sum over each letter from the first number to the last |
 | `\sum_{v\in A}f(v)`, `\prod_{v\in A}f(v)` for a set `A` of elements of a type that the article binds (a subset, a set that the article defines such as `N(v)`, a product `X\times Y`), `\sum_{g\in G}f(g)` over all elements of a type | the sum (product) of the real numbers `f(v)` over the elements of the set: Mathlib's `∑ᶠ v ∈ A, f v` (`∏ᶠ`), and over all elements of a type the sum over `Set.univ`. The claim is meaningful where the set is finite (`Let $V$ be a finite set.`, `a finite subset $A$ of $V$`); the number of its elements is `\lvert A\rvert` |
-| `f^\prime`, `f^{\prime\prime}` | as `f'` and `f''`: the derivatives |
+| `f^\prime`, `f^{\prime\prime}` | as `f'` and `f''`: the derivatives. Of a function that the text gives on a set with an end point, they are taken within the set: `f'(0)` of `$f\colon[0,1]\to\mathbb{R}$` is the derivative from the right |
 | `\sum_{i=1}^n x_i^2\sum_{i=1}^n y_i^2` | a sum over the same index after the terms of a sum ends it: the product of the two sums |
-| `\lim_{x\to a} e`, `\lim_{x\to\infty} e` | the limit within the points where `e` is defined (`x\ne a`), defined only when it exists and the points accumulate at `a`. The reading names these points where they matter: `\lim_{x\to 0,\ 0<x}` for `\lim_{x\to0}\log x` |
+| `\lim_{x\to a} e`, `\lim_{x\to\infty} e` | the limit within the points where `e` is defined (`x\ne a`), defined only when it exists and the points accumulate at `a`. The reading names these points where they matter: `\lim_{x\to 0,\ 0<x}` for `\lim_{x\to0}\log x`. A function that the text gives on a set is defined there: of `$f\colon[0,1]\to\mathbb{R}$` (`a function $f$ on $[0,1]$`), `\lim_{x\to0}f(x)` is the limit within `[0,1]`, from the right |
 | `\limsup_{n\to\infty} a_n`, `\liminf_{x\to\infty} f(x)` | the number `L` such that for every `ε>0` the values exceed `L-ε` beyond every bound and eventually stay below `L+ε` (`\liminf`: the reverse); defined only when it is finite. An index runs through the natural numbers |
 | `$a_n\to L$ as $n\to\infty$`, `$f(x)\to L$ as $x\to\infty$`, `$f(x)\sim g(x)$ as $x\to\infty$`, `$f(x)=o(g(x))$ as $x\to c$` | **the limit exists and is** `L` (`1` for `\lim\frac{f}{g}`, `0` for `o`), as limits are read: the statement says that the limit exists, so that as a hypothesis (`If $f(x)\to0$ as $x\to\infty$, then …`) it needs no side condition. The terms of a sequence converge, as `$a_n\to L$` without `as` (below). A limit `\infty` is read as `\lim … =\infty` (`tests/HeldOut`) |
-| `$a_n=O(1/n)$ as $n\to\infty$`, `$\sin(x)=O(x)$ as $x\to0$`, `$f(x)=O(g(x))$ as $x\to-\infty$` | **big O along the variable**: there are `C` and a bound `N` (for a finite `c`, a `δ>0`) such that at every point `x\ge N` (`x\le N`; `0<\lvert x-c\rvert<δ`) both sides are defined and `\lvert f(x)\rvert\le C\lvert g(x)\rvert`; an index runs through the natural numbers. This is Mathlib's `f =O[atTop] g` (`𝓝[≠] c`) with the definedness of both sides, as for limits the point `c` itself does not count. Without `as`, `$A=O(B)$` is the bound with the implied constant of the article's convention, as before |
+| `$a_n=O(1/n)$ as $n\to\infty$`, `$\sin(x)=O(x)$ as $x\to0$`, `$f(x)=O(g(x))$ as $x\to-\infty$` | **big O along the variable**: there are `C` and a bound `N` (for a finite `c`, a `δ>0`) such that at every point `x\ge N` (`x\le N`; `0<\lvert x-c\rvert<δ`) both sides are defined and `\lvert f(x)\rvert\le C\lvert g(x)\rvert`; an index runs through the natural numbers. This is Mathlib's `f =O[atTop] g` (`𝓝[≠] c`) with the definedness of both sides, as for limits the point `c` itself does not count, and the points lie in the domains of the functions. Without `as`, `$A=O(B)$` is the bound with the implied constant of the article's convention, as before |
 | `\[\frac{c}{n}\to0\qquad\text{as }n\to\infty.\]`, `\[f(x)=O(x^2)\quad\text{as }x\to0\]` | the display formula `as $n\to\infty$`, as in the two rows above |
 | `$b_n\sim\frac{n^2}{2}$`, `$a_n\sim b_n$`, `If $a_n\sim b_n$, then …` | where the article has no relation `\sim` and the index `n` is not bound: `$a_n\sim b_n$ as $n\to\infty$` (as `$a_n\to L$` is `$a_n\to L$ as $n\to\infty$`) |
 | `with $a_n\to0$`, `with $a_n\to L$ as $n\to\infty$`, `Suppose $a_n\to L$.`, `If $a_n\to0$, then …` | the terms converge to `L`: for every `ε>0` there is `N` with `|a_n-L|<ε` for every natural number `n\ge N` (as `converging to $L$`); no limit has to exist beforehand, so a hypothesis needs no side condition |
@@ -12021,7 +12021,7 @@ Statements and their links:
 | `$S$ is the set of positive integers.` | the two sets are equal. `$S$ is a set of positive integers.` says only that every element of `S` is a positive integer |
 | `(a) $a>0$; (b) $b>0$; and (c) $ab>0$.` | a statement for each label, behind the same front |
 | `the integer $n$ is even`, `the number $x$ is positive` | `$n$ is even`, `$x$ is positive`, after `Let $n$ be an integer.` |
-| `the integer $x$ is positive` of a real number `x`, `the even number $p$ exceeds $2$`, `If the prime $p$ divides $x$, then …` | `$x$ is an integer and $x$ is positive`, `$p$ is even and $p>2$`, `If $p$ is a prime and $p$ divides $x$, then …`. A noun or an adjective before a formula that says more than the text is a part of the claim or of the condition, with every verb. `the function $f$` has to be a function, `the set $A$` a set. Words for the role of a number say nothing (`the number $x$`, `the value $f(x)$`, `the length $a+b$`, `the index $n$`). The same holds for the name of what the formula is written with (`the geometric mean $\sqrt{ab}$`, `the variance $\operatorname{Var}(X)$`, `the denominator $x^2+1$`), but `the geometric mean $\frac{a+b}{2}$` gets a finding. So do words that the vocabulary does not know, unless the text has called the letter so: `Let $d$ be a divisor of $n$.`, and then `the divisor $d$` |
+| `the integer $x$ is positive` of a real number `x`, `the even number $p$ exceeds $2$`, `If the prime $p$ divides $x$, then …` | `$x$ is an integer and $x$ is positive`, `$p$ is even and $p>2$`, `If $p$ is a prime and $p$ divides $x$, then …`. A noun or an adjective before a formula that says more than the text is a part of the claim or of the condition, with every verb. `the function $f$` has to be a function, `the set $A$` a set. Words for the role of a number say nothing (`the number $x$`, `the value $f(x)$`, `the length $a+b$`, `the index $n$`). The same holds for the name of what the formula is written with (`the geometric mean $\sqrt{ab}$`, `the variance $\operatorname{Var}(X)$`, `the denominator $x^2+1$`), but `the geometric mean $\frac{a+b}{2}$` gets a finding. `the polynomial $x^2+x+1$` is its value before a comparison or a sign (`is at least $\frac34$`, `is positive`), and the polynomial itself elsewhere (`has no real root`). So do words that the vocabulary does not know, unless the text has called the letter so: `Let $d$ be a divisor of $n$.`, and then `the divisor $d$` |
 | `the product $ab$ is even`, `the sum $a+b$ is odd`, `the factorial $n!$`, `the absolute value $|x|$`, `the derivative $f'$ of $f$`, `the product $xy$ of $x$ and $y$` | `$ab$ is even`, `$a+b$ is odd`, where the formula has the shape that the noun names. Letters after `of` have to be the letters of the formula |
 | `$x$ satisfies either $x>2$ or $x<-2$` | `$x>2$ or $x<-2$` |
 | `Then we can find $x\in A$ with $x>1$.`, `Then one can always find an integer $n$ with $n>x$.` in the statement of a result | `Then there is $x\in A$ with $x>1$.` In a proof these words choose the object |
@@ -12144,6 +12144,8 @@ Conditions and the objects of `Let`:
 | `Let $a<b<c$.`, `Let $x\neq y$ be real numbers.` | `Let $a$, $b$ and $c$ be real numbers with $a<b<c$.`, and so on. Beside a type of the article (`Let $K$ be an ordered field.`) the first has to say what the letters are |
 | `Let $a$ and $b$ be real.`, `Let $m$ and $n$ be odd.` | `Let $a$ and $b$ be real numbers.`, `Let $m$ and $n$ be odd integers.` |
 | `Let $C>0$ be a constant.`, `There is an absolute constant $C$ such that …`, `for some constants $a,b>0$`, `…, where $c$ is a constant.` (also `fixed`, `universal`, `numerical`; `Let $t>0$ be a parameter.`) | a real number: `Let $C>0$ be a real number.`, and so on. `a constant function` is about functions, and so is `$f$ is constant` |
+| `$a_n\le C$ for some constant $C$ and all $n\ge1$.`, `There is a constant $C$ such that $a_n\le C$ for all $n\ge1$.` | one constant for all `n` |
+| `For all $n\ge1$ we have $a_n\le C$ for some constant $C$.`, `Every real number $x$ satisfies $f(x)\le C$ for some constant $C$.` | a finding: behind a range over numbers, a constant can be one for all of them or a number for each. Write `there is a constant $C$ such that … for all $n$`, or `for every $n$ there is a real number $C$ such that …` |
 | `If $x$ is a real number and $x>1$, then …`, `If $f\colon X\to Y$ is injective, then …`, `If $n$ is odd, then …`, where nothing has introduced the letter | `Let $x$ be a real number.`, and the rest of the condition. `Let $n$ be odd.` is about an odd integer |
 | `If a real number $x$ is positive, then …`, `If two integers $a$ and $b$ are odd, then …`, `Suppose that a real number $x$ satisfies $x>1$.` | the object first (`Let $x$ be a real number.`), and what is said of it. The statement is about every such object |
 | `If $U\subseteq X$ is open and $V\subseteq X$ is open, then …`, `Suppose that $x,y\in G$ are central.` | the memberships, and what is said of the letters |
@@ -12256,7 +12258,7 @@ These are refused:
 | --- | --- | --- |
 | `Let $P=(a,b)$.`, `For $r>0$, let $D_r=(C,r)$.`, where no sentence uses the symbol as a set | the open interval, or the pair of its two parts? | `Let $I$ be the open interval $(a,b)$.` A pair as a value is not read. `$[a,b]$`, `$(a,b]$` and `$(0,\infty)$` need no words |
 | `Let $I$ denote the open interval $[0,1]$.` | the words and the formula do not say the same | the one that is meant |
-| `Let $f(\pi)=1$.`, `Set $h(\infty)=1$.`, `Set $f(a)=1$.` for an `a` that the text has introduced | what stands in the parentheses is fixed, and no name of a variable | `Suppose that $f(\pi)=1$.`, or the definition for every `x`: `Let $f(x)=1$ for all $x$.` |
+| `Let $f(\pi)=1$.`, `Set $h(\infty)=1$.`, `Set $f(a)=1$.` after `Let $a=2$.`, `Set $f(\mathcal{A})=1$.` | what stands in the parentheses is fixed, or can be the name of one object, and is no name of a variable. A letter in a font of its own is a variable where the formula behind the sign has it too: `Let $f(\mathbf{x})=\mathbf{x}+1$.` | `Suppose that $f(\pi)=1$.`, or the definition for every `x`: `Let $f(x)=1$ for all $x$.` |
 | `Let $f(x)=0$.`, where an earlier sentence, which is not read, writes `f(…)` or `f_…` | the definition of a constant function, or a condition on `x`? | `Define $f(x)=0$ for all $x$.`, `Suppose that $f(x)=0$.` |
 | `$(1)\ge(2)$`, `$\lambda=(5)$` | a number, the statement with this label, or an ideal? | the number without parentheses, or the reference of the statement (`\eqref{…}`) |
 
@@ -12761,8 +12763,10 @@ has described with the earlier letter ends with it. After `Let $a$ be a positive
 $b$ be a real number with $b>a$.`, the sentence `Now let $a$ be a negative real number.` introduces a
 new `a`, and a later result that uses `b` is refused, because `b` was described with the earlier `a`.
 The same holds in a result that introduces the `a` of the text again: say there what `b` is, or use
-another letter. Bounds alone (`Let $a>2$.`) are a condition on an `a` with which the text has
-described another letter, if no result stands between the two sentences.
+another letter. A `Let` that introduces `a` anew and names `b` itself (`Let $a$ be a real number with
+$a>b$.`) speaks of the `b` from before, which stays described with the earlier `a`. Bounds alone (`Let
+$a>2$.`) are a condition on an `a` with which the text has described another letter, if no result
+stands between the two sentences.
 
 `In this example, let $a$ be a real number.` (`subsection`, `remark`, `proof`, …) does not say whether
 it holds in a later result. A result that uses the `a` without introducing it is refused.
@@ -12846,6 +12850,7 @@ write it:
 | `If $x\in[0,1]$, then …. If $x$ is irrational, then …`: a set and a property. Does `$x\in[0,1]$` still hold? | `If, in addition, $x$ is irrational, …`, or `If $x$ is an irrational real number, …` |
 | `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
 | `Let $x>0$. …. If $x<0$, then …`: the two conditions exclude each other, so the statement would say nothing | `Let $x$ be a real number.`, and both conditions with `if` |
+| `Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then …. Let $x>y$. Then …`: `$y>x$` and `$x>y$` exclude each other | `Let $x$ be a real number with $x>y$.`, which introduces `x` anew, or another letter |
 | `If, in addition, $x<1$, …` after a sentence that is not read | all conditions in this sentence |
 
 **One letter in one sentence.** What stands in front of a sentence is about all of its statements,
@@ -12879,6 +12884,7 @@ what a `Suppose` between them assumes. A statement ends what a bound alone says 
 | `Let $x$ be an integer. Then …. Let $x>5$. Then …` | `x` is still an integer: a bound does not say what a letter is |
 | `Let $x$ be an integer. Then …. Let $x\in[0,1]$. Then …` | the second `Let` introduces `x` anew. So does a noun (`Let $x$ be a real number.`) |
 | `Let $k$ be an integer with $n=2k$. Then …. Let $k$ be an integer with $n=3k$. Then …` | the second `Let` introduces `k` anew, and `$n=2k$` ends. So it is with `Let $x\in[0,a]$.` and `Let $x\in[-1,a+1]$.` |
+| `Let $x$ and $y$ be positive real numbers with $x<y$. Then …. Let $x$ be a real number with $x>y$. Then …` | `x` is new. The second `Let` names `y`, so `y` is the number from before: positive, and greater than the earlier `x` |
 
 Where a noun of the second sentence cannot be a condition on the letter, and no statement stands
 between the two, the sentence is refused: say in one sentence what the letter is. (After
@@ -13036,6 +13042,7 @@ Words that say the same in the part and in the whole structure are read as befor
 | `Let $x\in H$. Then $x$ is central in $G$.`, `Let $A\subseteq\mathbb{Q}$. Then $A$ is closed in $\mathbb{R}$.` | the words of the whole group, of the real line. Without `in $G$` (`in $\mathbb{R}$`), these sentences are refused |
 | `Let $S$ be a generating set of $H$.`, `the exponent of $H$` | refused in the same way: these words are read of a whole structure only |
 | `Let $U$ be an open subset of $A$.` (`closed`, `dense`) with a subset `A` of a space `X` | read if `A` is introduced as an open (closed) subset of `X`, where `open in $A$` and `open in $X$` are the same (a compact set of real numbers or of points of `\mathbb{R}^n` is closed). Otherwise refused: write `an open subset $U$ of $X$ with $U\subseteq A$`, or `$U=A\cap V$ for some open subset $V$ of $X$` |
+| `Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset of $K$ is compact.` (`Let $K$ be a compact subset of $\mathbb{R}^n$.`, `Let $K$ be a compact set of real numbers.`) | read, as `K` is closed. The sentence that introduces `K` has to say it. After `Let $K\subseteq\mathbb{R}^n$. Suppose that $K$ is compact.`, and in `If $K$ is compact, then every closed subset of $K$ is compact.`, the phrase `closed subset of $K$` is refused, and the finding says how to introduce `K` |
 | `Let $A\subseteq P$ and let $B\subseteq A$. If $A$ is bounded above, then $B$ is bounded above.`, `Let $A$ be a nowhere dense set of real numbers and let $B\subseteq A$. Then $B$ is nowhere dense.` | words that the text says of the subset `A` too are meant in the structure around `A`. Without them, `$B$ is bounded above` is refused |
 | `$A$ contains a unit.`, `$I$ contains no prime ideal.` | a unit, a prime ideal of the ring that lies in `A`, in `I` |
 | `$H$ contains a normal subgroup.` | refused: write `a normal subgroup of $G$` or `a normal subgroup of $H$` |
@@ -13222,6 +13229,7 @@ place. `tests/Arguments/article.tex` uses each form.
 | `Let $n=1$.`, `Let $a=2b$.` about letters that are there | an assumption, as `Suppose that $n=1$.` The next case ends it: `Let $n=1$. …. Let $n>1$. …`, `Let $n=1$. …. Suppose now that $n>1$. …` |
 | `Assume further that $y>0$.` (`moreover`, `furthermore`, `in addition`, `also`) | one more hypothesis, which belongs to the assumption before it: the two end together |
 | `Assume now that $x<0$.` (`next`, `instead`, `conversely`, `otherwise`, `secondly`, `finally`, `on the other hand`) | another case: the hypothesis takes the place of the latest assumption (with what `further` added to it). `Assume first that …` is an assumption like any other, which the next case replaces |
+| `Let $x$ be a real number with $x>y$.` under a case, about an `x` that stood before the case | the new `x` ends with the case. After it, in `Suppose now that $y>0$. Then $x>0$.`, the words do not say which `x` they mean: the sentence gets a finding, and has to say what `x` is. After a contradiction, and under the next heading (`Case 2.`), the older `x` holds again |
 | `Without loss of generality, assume that $y\le x$.`, `We may assume that …`, `We can assume …` | an assumption like any other. That it costs nothing is not a sentence of the proof: the result has to follow, in Lean, from the steps made under it |
 | `\item \emph{$x\ge0$.} …`, `\item \emph{Case 2: $x<0$ and $y>0$.} …`, `\item \textbf{Case (b): $n$ is even.} …`, `\item[\emph{Case $x\ge0$.}] …` | the heading of a case: a hypothesis of the sentences of its item of an `enumerate`, `itemize` or `description`. It ends with the item, so the sentence after the list (`In both cases, …`) is made without it |
 | `\textbf{Case 1.} Suppose that $x\ge0$. …`, `\emph{Case 2: $x<0$.} …`, `Case 3. …`, `(b) …`, `\textbf{Part (b).} …`, `\textbf{Step 2.} …`, `$(\Leftarrow)$ …` at the start of a paragraph | the heading of a part of the proof. It ends the assumptions made since the heading of the same kind before it, as the next `\item` does. `In both cases, …` in a paragraph after the last case ends the cases |
@@ -13249,6 +13257,16 @@ x$`), `even` and `odd`. If the words leave open what ends, the sentence gets a f
 assumption excludes another one than the assumption directly before it, and where the condition of a
 statement excludes an assumption (`Suppose that $x>1$. …. If $x\le1$, then ….`). Write `Suppose now
 that $x\le1$. Then ….`, or the statement before the assumption.
+
+So it is with an assumption that gives a letter a value. After `Let $n=1$. Then ….` a condition about
+`$n$` alone would say nothing, or exclude the value. `Suppose that $n$ is even.` begins the next case,
+also without `now`. In `For every $n\ge1$ we have …` the range takes the place of the value. `If $n$ is
+even, then ….` gets a finding.
+
+The step of an induction begins the next case too, after a first case such as `Let $n=1$.`, `Suppose
+that $n\le2$.` or `Suppose that $n\in\{0,1\}$.` and its statement. `Suppose that the claim holds for
+$n$.`, `… for all smaller values.` and the hypothesis written out (`Suppose that $2^n>n$.`) are read
+without the condition of the first case. `If the claim holds for $n$, then ….` gets a finding there.
 
 **Statements that repeat an assumption.** In `Suppose that $A$. Then $B$. Suppose that $B$. Then $A$.` the
 writer means the converse, and no word says that the first assumption ends. The last statement would
