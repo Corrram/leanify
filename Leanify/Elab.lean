@@ -10929,6 +10929,10 @@ where
       let isOpen (d : MT) : Bool := match d with
         | .ival _ _ lopen ropen => lopen && ropen
         | .tuple [_, _] => true
+        -- (`Let $I$ be an open interval …`: what the text says of the letter, unless the sentence binds it again)
+        | .id s => (sc.filter (·.1 == s)).length ≤ 1 && (st.envBinders.reverse.find? (·.name == s)).any fun b => match b.pred with
+          | some (.lam _ _ p) => (Tm.conjuncts p).contains (.app (.prim (.setProp .isOpen)) (.loc 0))
+          | _ => false
         | _ => false
       let doms := st.sigDoms.filter fun (e, h, d, _) => (e == st.curEnv || st.curProved == some e) && (openNames 64 [] b).contains h && (lookupLocal sc h).isSome && !isOpen d
       let ds ← withLetters sc (doms.flatMap fun (_, _, d, _) => openNames 64 [] d) do
