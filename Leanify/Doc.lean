@@ -3039,6 +3039,10 @@ def onlyKey (a : Codes) : Codes := 2 :: a
 /-- The key under which the same table has a label that stands at several places of the article (`labelsTwice`). -/
 def twiceKey (l : Codes) : Codes := 3 :: l
 
+/-- The key under which the same table has the name of a function that a statement writes with its values, `the function $h(x)=x^2$ is convex`, and that the same
+result has again (`namedAndUsed`). -/
+def namedKey (a : Codes) : Codes := 5 :: a
+
 /-- The name at the head of the tokens of a formula, as a binder has it, with the number of
 its tokens: a letter, a Greek letter, a letter in a font (`\mathcal{A}`). -/
 def nameAt : List PTok → Option (Codes × Nat)
@@ -19855,12 +19859,17 @@ def notOfValues (sc : Scope) (s : Option MT) (x : Tm × Ty) (d : Option Tm) (ms 
   let isSeq (t : Tm) : Bool := match t with
     | .loc j => (sc[j]?).any fun (p : Codes × Ty) => st.infSeqs.any fun (e, n) => n == p.1 && (e == st.curEnv || st.curProved == some e)
     | _ => false
+  -- (`$-a$ is summable` of a function `a`: not the text writes the map; and the definition says with which letter the function is written, `$u(n)\coloneqq3n+1$`)
+  let isFn (n : Codes) : Bool := (Elab.lookupLocal sc n).any (·.2 == .fn .real .real) || st.globs.any fun g => g.key == n && g.ty == .fn .real .real
+  let ofLine (i : Nat) : Bool := (((st.telescopes.lookup i).getD []).getLast?).any fun b => !Math.isIndexName b.name
   let byValues : Bool := match s with
-    | some (.mapsto (.id v) _) => !Math.isIndexName v
+    | some (.mapsto (.id v) b) => !Math.isIndexName v && !(MT.names 64 b).any isFn
     | _ => match spineOf 64 x.1 [] with
-      | (.glob _, as) | (.globAt _ _, as) => !as.any isSeq
+      | (.glob i, as) | (.globAt i _, as) => ofLine i && !as.any isSeq
       | _ => false
-  if byValues then notOfTerms ms words
+  -- (`converging to $0$` says a limit, and not where on the line it is meant, as `at $0$` does)
+  let placed (m : Modifier) : Bool := m.onDomain || m.field == Vocab.articleField || (Elab.phraseWords m.phrase).any [w!"on", w!"at", w!"from", w!"near"].contains
+  if byValues && !ms.isEmpty && ms.all onlyOfTerms && !ms.any placed then fail E.stop (Elab.ofTermsText words)
 
 /-- `[a|an] NP` or `ADJ[, ADJ] [and ADJ]` about the term `x`: a noun of the vocabulary
 (with its modifiers), or prenominal modifiers alone. The type of `x` decides between
@@ -22214,7 +22223,10 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       else if adjs.all (fun (_, on) => on.isNone) then
         let (fn, _) ← Elab.lam F sc (.id v) [.real] (some .real) body
         let own ← exprDomain sc s (.fn .real .real)
-        let ps ← adjs.mapM fun (a, _) => adjectiveTm sc fn (.fn .real .real) (some (own.getD (.lam .real .tt .tt))) a none
+        let mods := (← get).vocab.mods
+        let ps ← adjs.mapM fun (a, _) => do
+          notOfValues sc (some s) (fn, .fn .real .real) own (mods.filter fun m => m.ty == .fn .real .real && m.phrase == a.map PItem.w) a
+          adjectiveTm sc fn (.fn .real .real) (some (own.getD (.lam .real .tt .tt))) a none
         return conjAll ps
       else pure ()
     | _ => pure ()
@@ -30573,6 +30585,19 @@ def pairSets (ss : List Sentence) : List (Codes × Nat) :=
       go (i + 1) rest
   go 0 ss
 
+/-- The names of the functions that the statement of a result writes with their values, `the function $h(x)=x^2$ is convex` (`Flex.namedInPassing`), and has again,
+each with the number of the sentence. Not a name with two such functions in the result. -/
+def namedAndUsed (ss : List Sentence) : List (Codes × Nat) :=
+  let named : List (Nat × Sentence × Option (PTok × List PTok × Bool)) := ss.zipIdx.map fun (s, i) =>
+    (i, s, match s.ctx.kind with | .result _ => Flex.namedInPassing [] (Flex.sentenceBody s.toks) | _ => none)
+  let rec again (env : Nat) (t : PTok) : List Sentence → Bool
+    | [] => false
+    | s :: rest => s.ctx.env == env && !renames (Flex.symKey t) s.toks && (s.toks.any (fun p => p.math && p.tok == t.tok) || again env t rest)
+  named.filterMap fun (i, s, n) => do
+    let (t, d, own) ← n
+    let another := named.any fun (_, s', n') => s'.ctx.env == s.ctx.env && n'.any fun (t', d', _) => t'.tok == t.tok && d'.map (·.tok) != d.map (·.tok)
+    if another || !(own || again s.ctx.env t (ss.drop (i + 1))) then none else some (Notation.namedKey (Flex.symKey t), i)
+
 /-- Whether a sentence says that logarithms have a base other than `e` (`Marks.logBase`). -/
 def saysLogBase (ts : List PTok) : Bool :=
   (ts.any fun t => match t.tok with
@@ -30629,7 +30654,7 @@ def envTable (V : Vocab) (ss : List Sentence) : List (Codes × Nat) :=
     | .result _ => (Notation.domainLetters s.toks).map fun g => (Notation.domainKey g, s.ctx.env)
     | _ => []) ++
   -- (the names of open intervals that a sentence writes as pairs, each with the number of the sentence)
-  pairSets ss ++ introducedOnly ss ++ (labelsTwice ss).map (fun l => (Notation.twiceKey l, 0)) ++
+  pairSets ss ++ introducedOnly ss ++ namedAndUsed ss ++ (labelsTwice ss).map (fun l => (Notation.twiceKey l, 0)) ++
   -- (the sentences that give the logarithm a base, also behind the results that use it: each with the result for which it does, `logKey`)
   (ss.filterMap fun s => if saysLogBase s.toks then some (logKey, if isWide s then Elab.everySection else s.ctx.env) else none) ++
   -- (the words that the article takes as given and says of several objects only)
@@ -33801,8 +33826,34 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         tryCatch (runOwn parts) fun e => do
           set st
           if e.code == E.stop then throw e else tryNested e
+    -- (`The function $h(x)=x^2$ is convex. Moreover, $h(2)=4$.`: the statement is read with the map, and its name is defined for the rest of the
+    -- result, `namedAndUsed`)
+    let named : Option (Codes × List (Sentence × Grammar.Sent)) := if made || !(envs.any fun (k, i) => i == c.idx && k.head? == some 5) then none else do
+      let (t, d, _) ← Flex.namedInPassing avoidVars (Flex.sentenceBody s.toks)
+      let key := Flex.symKey t
+      if st0.globs.zipIdx.any (fun (g, i) => g.key == key && Elab.visibleIn st0 i) || (st0.envBinders ++ st0.fixed.map (·.2)).any (·.name == key) then none
+      else some (key, ← reworded d)
+    let withName : M (List Nat × List Nat) := match named with
+      | none => labelled
+      | some (key, d) => do
+        let st ← get
+        -- (the definition comes first: the rest of the sentence may have the name. A reading with a definition of its own needs none)
+        tryCatch (do
+          let (ds, _) ← runOwn d
+          if (← get).numbersMade.length != st.numbersMade.length then fail E.unsupported
+          let (own, cs) ← labelled
+          if !own.isEmpty then fail E.unsupported
+          pure (ds, cs)) fun _ => do
+        set st
+        let (own, cs) ← labelled
+        if !own.isEmpty then pure (own, cs) else do
+        let st1 ← get
+        -- (`If $a>0$, then the function $h(x)=ax^2$ is convex.`: a letter of the sentence itself. Without a definition, the name has no other meaning)
+        tryCatch (do let (ds, _) ← runOwn d; pure (ds, cs)) fun _ => do
+          set { st1 with unreadLocal := st1.unreadLocal ++ [(s.ctx.env, key)] }
+          pure (own, cs)
     let (r, st) := (do
-      let r ← labelled
+      let r ← withName
       Compile.endBehind st0 c.idx behind
       Compile.boundNotDefined (st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []) st0.globs.length
       Compile.valueNotLoose asWritten st0.globs.length (envs.filterMap fun (k, i) => match k with | 1 :: a => if i == c.idx then some a else none | _ => none)
