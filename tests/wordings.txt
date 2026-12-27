@@ -5426,6 +5426,14 @@ Let $p$ and $a$ be real numbers. Suppose that $p$ is an integer. Then $2p$ is a 
 If $p>1$ and $a$ is an integer, then $ap$ is a multiple of $p$.
 ! $p$ is introduced as a real number
 
+# A bound at the end of a display on a letter with a condition of a later letter
+
+Let $a$ and $b$ be real numbers with $a>b>0$. Then \[ a>0,\quad a>b. \]
+! the display ends with a formula about $a$, which the text has introduced before
+
+Let $a$ and $b$ be real numbers with $a>b$. Then \[ a^2\ge0,\qquad a\ge0. \]
+! the display ends with a formula about $a$, which the text has introduced before
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.

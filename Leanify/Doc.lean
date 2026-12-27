@@ -22099,9 +22099,9 @@ def displayRanges (sec : Nat) (toks : List PTok) : M (Except Codes (List PTok)) 
   let st ← get
   let binders := st.envBinders ++ st.fixedAt sec
   let said (v : Codes) : Bool := st.saysOf sec v || st.envHyps.any fun h => (clauseMaths h.clause).any fun m => (freeIds 64 [] m ++ subKeys 64 m).contains v
-  -- (`Let $a$ and $b$ be real numbers with $a>b$.`: a condition on `a` too, which a statement about `b` keeps)
+  -- (`Let $a$ and $b$ be real numbers with $a>b$.`: a condition on `a` too. That of an object that is no number counts where a formula names it)
   let through (v : Codes) (letters : List Codes) : Bool := match st.envBinders.findIdx? (·.name == v) with
-    | some j => st.envBinders.zipIdx.any fun (b, k) => k > j && letters.contains b.name && b.pred.any (usesLoc (k - j))
+    | some j => st.envBinders.zipIdx.any fun (b, k) => k > j && (b.ty == .real || letters.contains b.name) && b.pred.any (usesLoc (k - j))
     | none => false
   let special (v : Codes) : Bool := match binders.find? (·.name == v) with
     | some b => said v || !(b.ty == .real && (b.pred.isNone || (plainNumber b == some b && Elab.isIndex st v)))
