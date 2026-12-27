@@ -1109,6 +1109,14 @@ def Scope.reach (e : Env) (s : Scope) (u : Run) : Reach :=
   else if t.byIf && !u.drawn && !meet names about then .free
   else .under
 
+/-- Whether `u` is a condition behind a statement, or has a range behind it, on a letter of the condition `s` in front of an earlier one and of the same
+kind: `if $a>1$, then $P$, and $Q$ if $a<0$`. It may take the place of `s` or be added to it (`Natural.unclearFront`, for the words in front of a sentence). -/
+def Scope.repeatedBy (s : Scope) (u : Run) : Bool :=
+  let heads := match u.body with | [.mt ts] => headsOf ts | is => lettersIn (is.takeWhile fun i => !i.isIn verbWords)
+  let behind := (if (u.op == .cond || u.op == .unless) && u.fronts.isEmpty then [(heads, sortOf u.body)] else []) ++
+    (u.tail.toList.flatMap (·.conds)).map fun d => (d.heads, d.sort)
+  s.conds.any fun c => behind.any fun (vs, sort) => sameSort c.sort sort && meet c.heads vs
+
 /-- How many of the statements `rest` behind its own what stands in front is about, and how many it can be about. -/
 def Scope.count (e : Env) (s : Scope) (rest : List Run) : R (Nat × Nat) :=
   let ks := rest.map (s.reach e)
@@ -1621,6 +1629,9 @@ def eval : Nat → Env → Place → List Run → R Got
       let g := joinAll .and (← grp.mapM fun s => one f e .inner s)
       return ← eval f e pl (put k (i + 1 - k) { op := r0.op, comma := r0.comma, drawn := r0.drawn, fronts := r0.fronts, tail := r.tail, done := some { g with hard := true },
                                                 again := againOf (r0 :: grp) })
+    -- (`there is $y$ such that if $a>1$, then $P$, and $Q$ if $a<0$`)
+    if !e.lenient && (List.range rs.length).any (fun i => (rs[i]?).any fun r => r.fronts.any (·.kind == .exist) &&
+        (r.fronts.reverse.takeWhile (·.kind != .exist)).any fun s => (rs.drop (i + 1)).any (s.repeatedBy ·)) then unclear unclearReach
     -- a range after a statement: of the statements from the first that names one of its letters
     if rs.any (·.tail.isSome) then return ← eval f e pl (← spans f e pl rs)
     -- what stands in front of a statement: of it and of those after it

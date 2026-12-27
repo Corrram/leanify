@@ -666,8 +666,6 @@ Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$, if $c>3$.
 Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ if and only if $c>3$.
 ! the equivalence may be about the last statement alone or about both
 
-! the last statement alone or about both
-
 Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ hold if and only if $c>3$.
 = Let $a$, $b$, $c$ and $d$ be real numbers. Then $c>3$ if and only if $a>1$ and $b>2$ hold.
 
@@ -2948,6 +2946,9 @@ Let $a$ and $b$ be real numbers and let $S$ be a set of real numbers. Then there
 
 Let $a$ and $b$ be real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and if $a<0$, then $b<y$.
 = Let $a$ and $b$ be real numbers. Then there is a real number $y$ such that whenever $a>1$, we have $b>y$, and whenever $a<0$, we have $b<y$.
+
+Let $a$, $b$ and $c$ be real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and $c>y$ if $a<0$.
+! what stands in front of the first statement still holds for it
 
 Let $a$ be a real number and let $A$ and $S$ be sets of real numbers. For every $x\in A$ we have $x>0$, and if $a>1$, then $x>2$, and for every $z\in S$ we have $z>0$.
 ! what stands in front of the first statement still holds for it
