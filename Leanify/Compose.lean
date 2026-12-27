@@ -718,11 +718,11 @@ def atom (e : Env) (is : Items) : R Got :=
     | some g => .ok g
     | none => unread
 
-/-- The clauses that `and` joins. -/
+/-- The clauses that `and` joins. What a noun before a formula says of it (`the integer $x$ is positive`) is no clause of its own. -/
 def conjuncts : Nat → Clause → List Clause
   | 0, c => [c]
   | f + 1, c => match c with
-    | .both cs => cs.flatMap (conjuncts f)
+    | .both cs => if cs.any (·.isNoun) then [c] else cs.flatMap (conjuncts f)
     | c => [c]
 
 def joinAll (o : Op) (gs : List Got) : Got :=
