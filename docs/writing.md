@@ -12910,6 +12910,12 @@ letter. After `Let $a>0$. Let $b>a$.`, the sentence `For every $a>1$ we have $b>
 then $b>1$.`: `b` is still greater than this `a`. So it is where an assumption describes the other
 letter: `Let $a>0$. Let $b$ be a real number. Suppose that $b>a$.`
 
+The words `for all $x$` alone, without a bound or a set, are refused where an earlier sentence says
+more of `x` than that it is a real number. After `Let $p$ be a prime number.`, the words `For all $p$
+we have $p\ge2$.` do not say whether `p` is still a prime number: write `for every prime number $p$`,
+or leave the range out (`Then $p\ge2$.`). Where the letter is the argument of a function, as in
+`$f(x)=0$ for all $x$`, the domain of the function says which values are meant.
+
 The table above is about letters that the condition itself introduces. **If an earlier sentence has
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,
 $x^4\ge0$.`), the condition after `if`, `whenever` or `for` belongs to its own statement, and the

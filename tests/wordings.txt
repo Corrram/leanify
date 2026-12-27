@@ -3608,6 +3608,18 @@ Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
 Let $a>0$. Let $b$ be a real number. Suppose that $b>a$. For every $a>1$ we have $b>1$.
 = Let $a>0$. Let $b$ be a real number. Suppose that $b>a$. If $a>1$, then $b>1$.
 
+Let $p$ be a prime number. For all $p$ we have $p\ge2$.
+! do not say whether this holds here too
+
+Let $x$ be an integer. We have $x^2\ge x$ for all $x$.
+! do not say whether this holds here too
+
+Let $x$ be a real number. For all $x$ we have $x^2\ge0$.
+= For every real number $x$ we have $x^2\ge0$.
+
+Let $x$ be a positive real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(y)=y$ for all $y\in\mathbb{R}$. We have $f(x)=x$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(y)=y$ for all $y\in\mathbb{R}$. We have $f(z)=z$ for all $z\in\mathbb{R}$.
+
 Let $a>0$. Let $b>a$. For every $a>1$ we have $b>1$.
 = Let $a>0$. Let $b>a$. If $a>1$, then $b>1$.
 
