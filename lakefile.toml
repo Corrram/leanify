@@ -953,6 +953,12 @@ srcDir = "tests"
 globs = ["NaturalScope.+"]
 
 [[lean_lib]]
+# What a sentence that is not read says of a symbol, a letter or a word counts for the sentences after it.
+name = "NaturalUnread"
+srcDir = "tests"
+globs = ["NaturalUnread.+"]
+
+[[lean_lib]]
 # The object of a kind, clauses behind a new object, classes with two descriptions, products of ideals, numerals of a ring.
 name = "NaturalDescribed"
 srcDir = "tests"

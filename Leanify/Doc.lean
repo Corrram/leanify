@@ -16375,10 +16375,14 @@ def subjectName (cs : List Chunk) : Option Codes := match cs with
 def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
     (clauseBody : Option (Scope → M Tm) := none) (noun : Bool := false) : M (List Nat × List Nat) := do
   -- (`is called a NAME`: the name of a kind of object, `Let $G$ be a NAME`, `every NAME`)
-  let asNoun (i : Nat) : List (List Codes × Nat) :=
-    if !noun then [] else
-    [(name, i), (name.dropLast ++ (name.getLast?.map (· ++ [115])).toList, i)]
   let st0 ← get
+  -- (nor `is called prime` where `prime` is also a noun of the vocabulary: `a prime`, `prime numbers` are the article's)
+  let ofVocab (ws : List Codes) : Bool := st0.vocab.nouns.any fun n => n.arg.isNone && n.sing == ws.map PItem.w
+  let asNoun (i : Nat) : List (List Codes × Nat) :=
+    let plural (ws : List Codes) : List Codes := ws.dropLast ++ (ws.getLast?.map (· ++ [115])).toList
+    let numbers := name ++ [w!"number"]
+    if !(noun || ofVocab name) then [] else
+    [(name, i), (plural name, i)] ++ (if ofVocab name && ofVocab numbers then [(numbers, i), (plural numbers, i)] else [])
   -- `Let $G$ be a group. An element $g\in G$ is called NAME if …`: a notion of the objects
   -- of the result's variables (`G`): an object is NAME if it is, for some values of them
   let env := st0.envBinders
@@ -23949,6 +23953,81 @@ def introducedSymbols (ts : List PTok) : List Codes :=
         | _ => go rest ws [] acc
   go ts [] [] []
 
+/-- A word to which a sentence that is not read gives a meaning of its own (`Marks.wordTellings`), `rings` of `In this article, rings need not have an
+identity.`: the reading has only the meaning of the vocabulary or of an earlier definition, so that no later sentence with the word is read. -/
+structure OwnWord where
+  /-- The result for which the sentence says it, with its proof; `none`: from there on. -/
+  env : Option Nat := none
+  name : List Codes
+  /-- The finding for a sentence that uses the word. -/
+  message : Codes
+  /-- It says what the objects need not have: `a ring with identity` has its usual meaning. -/
+  loosens : Bool := false
+  /-- Only where no noun follows, `$f$ is increasing` after `By an increasing function we mean a strictly increasing function.` -/
+  alone : Bool := false
+  /-- For a convention about all objects of a noun (`All groups considered are finite.`): the words that a claim has to say itself where it introduces one, `a
+  finite group`. A definition may be more general. -/
+  needs : List Codes := []
+  deriving Inhabited, Lean.ToExpr
+
+/-- Whether two words are the same up to the plural. -/
+def sameWord (a b : Codes) : Bool := a == b || Grammar.DefForm.singular a == some b || Grammar.DefForm.singular b == some a
+
+def sameWords (a b : List Codes) : Bool := a.length == b.length && (a.zip b).all fun (x : Codes × Codes) => sameWord x.1 x.2
+
+/-- The finding for a sentence that uses the words `name`, after the sentence `said` that is not read. `anew`: the article has defined them before. -/
+def ownWordMessage (name : List Codes) (said : Codes) (anew : Bool) : Codes :=
+  w!"a sentence that is not read says what `" ++ (name.intersperse [32]).flatten ++ w!"` means in this article (`" ++ said ++
+    (if anew then w!"`), so what the text has said of it before is not used here: " else w!"`), so its usual meaning is not used here: ") ++
+    w!"say it in words that are read, or use another word"
+
+/-- Whether pieces use the word: not where a word before it makes it another one (`strictly increasing`, `weakly closed`, `semi-open`). -/
+def OwnWord.usedIn (w : OwnWord) (is : Natural.Items) : Bool :=
+  let keys : List Codes := is.map fun (i : Natural.Item) => i.key
+  let n := w.name.length
+  (List.range keys.length).any fun i =>
+    let another : Bool := i > 0 && (match keys[i - 1]? with
+      | some k => (k.length > 4 && k.drop (k.length - 2) == w!"ly") || (k == [45] && (i < 2 || keys[i - 2]? != some w!"non"))
+      | none => false)
+    let usual : Bool := w.loosens && ((i > 0 && keys[i - 1]? == some w!"unital") || (Natural.after [ph!"with identity", ph!"with an identity", ph!"with a unit", ph!"with unit",
+      ph!"with unity", ph!"with one", [w!"with", [0]]] (is.drop (i + n))).isSome)
+    let withNoun : Bool := w.alone && (match (is.drop (i + n)).head? with
+      | some (.wd v _) => ![w!"if", w!"on", w!"and", w!"or", w!"then", w!"for", w!"with", w!"by", w!"because", w!"since", w!"but", w!"at", w!"in", w!"when", w!"whenever",
+          w!"unless", w!"so", w!"as", w!"while", w!"where", w!"which", w!"that", w!"is", w!"are", w!"implies", w!"of", w!"over", w!"such", w!"whose", w!"satisfying", w!"has",
+          w!"have"].contains v
+      | _ => false)
+    let before := (is.take i).reverse
+    let words := (before.takeWhile fun (j : Natural.Item) => match j with
+      | .wd v _ => ![w!"a", w!"an", w!"the", w!"every", w!"each", w!"any", w!"all", w!"some", w!"no", w!"two", w!"three", w!"be", w!"are", w!"is", w!"for", w!"of", w!"in"].contains v
+      | j => j.isIn [[44], [45]]).map fun (j : Natural.Item) => j.key
+    let introduced : Bool := (before.drop words.length).head?.any (·.isIn [w!"a", w!"an", w!"every", w!"each", w!"any", w!"all", w!"some", w!"no", w!"two", w!"three", w!"be", w!"for"])
+    let said : Bool := !w.needs.isEmpty && (!introduced || w.needs.all keys.contains)
+    sameWords ((keys.drop i).take n) w.name && !another && !usual && !withNoun && !said
+    -- (`Let $f\colon A\to B$.`: a function without the word)
+    || (i == 0 && !w.needs.isEmpty && !w.needs.all keys.contains && [w!"function", w!"map"].any (fun (x : Codes) => sameWords [x] w.name) &&
+      Natural.has [w!"let", w!"every", w!"all", w!"any", w!"each", w!"there", w!"if", w!"suppose", w!"assume", w!"fix", w!"consider"] is &&
+      is.any fun (j : Natural.Item) => match j with | .mt m => Natural.isSignature m | _ => false)
+
+/-- Whether the vocabulary has a meaning for the words of a name, of a noun, an adjective or a notion: not for a notion of the article that is taken as
+given. -/
+def hasMeaning (V : Vocab) (name : List Codes) : Bool :=
+  let preps : List Codes := [w!"of", w!"in", w!"on", w!"over", w!"for", w!"to", w!"with", w!"between", w!"at", w!"from", w!"by", w!"relative", w!"under"]
+  let word (i : PItem) : Option Codes := match i with | .w w => if preps.contains w then none else some (Grammar.lower w) | _ => none
+  let head (p : Phrase) : List Codes := (p.takeWhile fun (i : PItem) => (word i).isSome).filterMap word
+  let isOwn (f : Codes) : Bool := f == Vocab.articleField
+  let noun (ws : List Codes) : Bool := (V.nouns ++ V.generic.kinds ++ V.generic.nouns).any fun (n : Noun) =>
+    !isOwn n.field && (sameWords (head n.sing) ws || sameWords (head n.plural) ws)
+  let adjective (ws : List Codes) : Bool :=
+    (V.mods ++ V.generic.kindMods ++ V.generic.mods).any (fun (m : Modifier) => !isOwn m.field && sameWords (head m.phrase) ws) ||
+    (V.adjectives ++ V.generic.adjectives).any (fun (a : Adjective) => !isOwn a.field && sameWords a.words ws) ||
+    Grammar.wAdjectives.any (fun (p : List Codes × List Codes) => p.1 == ws) || Grammar.wAdjectivesOn.contains ws ||
+    (match ws with | [w] => Compile.signWords.contains w || [w!"prime", w!"composite", w!"even", w!"odd", w!"rational", w!"irrational", w!"finite", w!"infinite", w!"empty",
+      w!"nonempty", w!"natural", w!"coprime"].contains w | _ => false)
+  let notion (ws : List Codes) : Bool := (V.notions ++ V.generic.notions).any fun (n : Notion) => !isOwn n.field && sameWords (head n.name) ws
+  let known (ws : List Codes) : Bool := !ws.isEmpty && (noun ws || adjective ws || notion ws ||
+    (match ws with | [w] => Natural.numberNouns.contains w || [w!"function", w!"set", w!"sequence", w!"map", w!"interval", w!"graph"].any (sameWord w) | _ => false))
+  known name || (List.range name.length).any fun k => k > 0 && adjective (name.take k) && known (name.drop k)
+
 /-! ### Signs with a fixed meaning
 
 `|x|`, `\sqrt{x}`, `\max(a,b)`, `a\mid b` have a fixed meaning for numbers. An article that defines such a sign anew (`For $x\in\mathbb{R}$, let
@@ -24141,6 +24220,8 @@ structure CState where
   sentence before it, `Natural.steps`). -/
   prev : List PTok := []
   prevEnv : Nat := 0
+  /-- The words to which sentences that are not read give a meaning of their own. -/
+  ownWords : List OwnWord := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The sentence with `, that is,` turned into `; that is,`: no longer read through its
@@ -26357,6 +26438,16 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match (Marks.numberSymbolsIn (asWritten.length + 1) asWritten).findSome? fun k => if st0.defines k then none else st0.ownMeaning? k with
     | some o => { st0 with pendingFinding := some o.message }
     | none => st0
+  -- (`rings` after `In this article, rings need not have an identity.`)
+  let st0 := if c.ownWords.isEmpty || st0.pendingFinding.isSome then st0 else
+    let is := Natural.items asWritten
+    let isDef : Bool := match s.ctx.kind with | .result n => n == w!"definition" | _ => false
+    let defined : List (List Codes) := (Marks.wordTellings isDef asWritten).map fun (t : Marks.WordTelling) => t.name
+    let defines : Bool := isDef || Natural.definesSomething asWritten
+    let holds (w : OwnWord) : Bool := (w.needs.isEmpty || !defines) && match w.env with | none => true | some e => e == s.ctx.env || proved == some e
+    match c.ownWords.find? fun (w : OwnWord) => holds w && w.usedIn is && !defined.any (sameWords w.name) with
+    | some w => { st0 with pendingFinding := some w.message }
+    | none => st0
   -- the symbols this sentence introduces, if it is not read
   let unread : List Codes := introducedSymbols s.toks
   let applied := (Natural.appliedSymbols asWritten).filter (!st0.usedUnread.contains ·)
@@ -26891,7 +26982,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let o : Outcome := match sent with
         | .notionSubject _ => if ds.isEmpty && cs.isEmpty then .prose else .compiled ds cs
         | _ => .compiled ds cs
-      { st, idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := ps }
+      { st, idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := ps, ownWords := c.ownWords }
     | .error e =>
       -- An inclusion sign that no convention of the article resolves: if the sentence is
       -- read, or stops elsewhere, with `\subseteq` in its place, the sign is what stopped
@@ -27770,7 +27861,9 @@ def noteUnread (s : Sentence) (tells : List Marks.Telling) (st : St) : St :=
     let ks := t.keys.filter fun k => Marks.hasUsual k && (!Marks.agrees k t.formula t.what || (isNumbers k && st.defines k))
     if ks.isEmpty then [] else
     let head := match Flex.splitTop Marks.saysOf t.formula with | some (l, _, _) => l | none => t.formula
-    ks.map fun k => { env := place t, key := k, shown := Marks.quoteOf (Flex.formulaOf 0 head), said := Marks.quoteOf s.toks }
+    -- (`For $0\le e\le\frac12$, …`: the symbol does not stand on the left)
+    let shown (k : Codes) : Codes := if (Marks.headKeys t.formula t.what).contains k then Marks.quoteOf (Flex.formulaOf 0 head) else w!"$" ++ k ++ w!"$"
+    ks.map fun k => { env := place t, key := k, shown := shown k, said := Marks.quoteOf s.toks }
   let visible := st.globs.zipIdx.filter fun (_, i) => Elab.visibleIn st i
   -- (in the running text only words that introduce a name again, `Let $q$ be …`, `We write $q$ for …`, end what it was before, and `V(P)`, written for the
   -- vertices of a path, is not the set `V`: a name with arguments replaces a function alone)
@@ -27801,41 +27894,173 @@ def noteUnread (s : Sentence) (tells : List Marks.Telling) (st : St) : St :=
     hiddenIn := (gone.map (·.2)) ++ st.hiddenIn
     boundIn := (gone.map fun (k, _, e) => (e.getD (Elab.textEnv Elab.everySection), k)) ++ anew.map (s.ctx.env, ·) ++ st.boundIn }
 
+/-- The words that a sentence which is not read gives a meaning of its own (`OwnWord`): those that the article has defined before, and those of the vocabulary
+where the sentence says it for the article (`Throughout, an integer is called even if …`), explains the word by itself (`By an increasing function we mean a
+strictly increasing function.`) or asks for less (`Here, rings need not have an identity.`). `ownWordsOf` is about the words as `hasMeaning` is. -/
+def ownWordsOf (st : St) (s : Sentence) : List OwnWord :=
+  let inDef : Bool := match s.ctx.kind with | .result n => n == w!"definition" | _ => false
+  let env (t : Marks.WordTelling) : Option Nat := match s.ctx.kind with
+    | .text => none
+    | .result n => if n == w!"definition" || (t.lasting && (n == w!"remark" || n == w!"example")) then none else some s.ctx.env
+    | .proof => some s.ctx.env
+  let defined (name : List Codes) : Bool :=
+    let isIt (x : List Codes × Nat) : Bool := sameWords x.1 name
+    st.notions.any isIt || st.nouns.any isIt || st.classes.any isIt || st.named.any isIt || st.ops.any isIt || st.preds.any isIt || st.prefixed.any isIt ||
+      st.verbs.any fun (v : List Codes × List (List Codes) × Nat) => v.1 == name || v.2.1.contains name
+  (Marks.wordTellings inDef s.toks).flatMap fun (t : Marks.WordTelling) =>
+    if t.recalled then [] else
+    let anew := (t.names || inDef) && defined t.name
+    if !anew && !((t.lasting || t.narrows || t.loosens) && hasMeaning st.vocab t.name) then [] else
+    -- (`By an increasing function we mean …`: `$f$ is increasing`, too)
+    let front : List (List Codes) := if anew then [] else (List.range t.name.length).filterMap fun k =>
+      if k > 0 && ![[w!"natural"], [w!"real"], [w!"complex"]].contains (t.name.take k) && hasMeaning st.vocab (t.name.take k) && hasMeaning st.vocab (t.name.drop k) then some (t.name.take k) else none
+    (t.name :: front).map fun (ws : List Codes) => { env := env t, name := ws, message := ownWordMessage ws (Marks.quoteOf s.toks) anew, loosens := t.loosens }
+
+/-- `By an increasing function we mean a strictly increasing function.`, and is read: a noun of the vocabulary with a meaning of its own in the article. In
+the sentences after it, the words stand for those that explain them, as in `Throughout, increasing means strictly increasing.` The adjective alone (`$f$ is
+increasing`) has not been explained. -/
+def narrowedNouns (V : Vocab) (s : Sentence) : List (List Codes × List Tok) × List OwnWord :=
+  let plural (ws : List Codes) : List Codes := ws.dropLast ++ (ws.getLast?.map (· ++ [115])).toList
+  let toks (ws : List Codes) : List Tok := ws.map fun (w : Codes) => if w == [45] then Tok.punct 45 else Tok.word w
+  ((Marks.wordTellings false s.toks).filter fun (t : Marks.WordTelling) => t.names && !t.recalled && t.narrows && t.name != t.means && t.name.getLast? == t.means.getLast? &&
+      hasMeaning V t.name).foldl (fun (acc : List (List Codes × List Tok) × List OwnWord) (t : Marks.WordTelling) =>
+    let q (ws : List Codes) : Codes := w!"`" ++ (ws.intersperse [32]).flatten ++ w!"`"
+    let front := t.name.dropLast
+    let message : Codes := w!"the article says what " ++ q t.name ++ w!" means (`" ++ Marks.quoteOf s.toks ++ w!"`), and here " ++ q front ++
+      w!" stands without the noun: write it with the noun, or say what the word means (Throughout, increasing means strictly increasing.)"
+    let own : List OwnWord := if front.isEmpty || !hasMeaning V front then [] else [{ name := front, message, alone := true }]
+    (acc.1 ++ [(t.name, toks t.means), (plural t.name, toks (plural t.means))], acc.2 ++ own)) ([], [])
+
+/-- Whether the words are a noun, in the singular or the plural, for the objects that a convention can be about. -/
+def isConventionNoun (V : Vocab) (noun : List Codes) : Bool :=
+  let words (p : Phrase) : List Codes := p.filterMap fun (i : PItem) => match i with | .w w => some (Grammar.lower w) | _ => none
+  let known : List Codes := [w!"function", w!"map", w!"set", w!"sequence", w!"matrix", w!"relation", w!"vector", w!"operator", w!"measure", w!"space", w!"module",
+    w!"algebra", w!"graph", w!"group", w!"ring", w!"field", w!"manifold"]
+  noun.any Natural.numberNouns.contains || (match noun with | [w] => known.any (sameWord w) | _ => false) ||
+    (V.nouns ++ V.generic.kinds ++ V.generic.nouns).any fun (n : Noun) => n.arg.isNone && (words n.sing == noun || words n.plural == noun)
+
+/-- Whether a word of a convention is known as an adjective (`commutative` of `All rings are commutative.`), or joins two. -/
+def isConventionAdjective (V : Vocab) (w : Codes) : Bool :=
+  [w!"finite", w!"infinite", w!"commutative", w!"simple", w!"undirected", w!"directed", w!"connected", w!"smooth", w!"separable", w!"unital",
+    w!"associative", w!"abelian", w!"compact", w!"hausdorff", w!"real", w!"complex", w!"nonempty", w!"noetherian", w!"loopless", w!"measurable", w!"continuous", w!"countable",
+    w!"nontrivial", w!"irreducible", w!"square", w!"symmetric", w!"bounded", w!"closed", w!"dimensional", w!"positive", w!"nonzero", w!"even", w!"odd", w!"and", w!"non"].contains w ||
+  hasMeaning V [w] || w == [44] || w == [45]
+
+/-- What a sentence of the running text about all letters says of them, `positive` of `Throughout, all variables are positive.`, `positive integers` of `All letters
+denote positive integers.`: a convention that no result is read with. -/
+def conventionOnLetters (V : Vocab) (ts : List PTok) : Bool :=
+  let all := Natural.items (Flex.sentenceBody ts)
+  let (is, _) := Marks.withoutPlaces (all.length + 1) all
+  let is := (Natural.after [ph!"we assume that", ph!"we suppose that", ph!"we shall assume that", ph!"we will assume that", ph!"here", ph!"assume that", ph!"suppose that"] is).getD is
+  let is := is.dropWhile (·.key == [44])
+  match is with
+  | a :: .wd w _ :: r =>
+    let said := Natural.after [ph!"are assumed to be", ph!"are supposed to be", ph!"are taken to be", ph!"are understood to be", ph!"will be", ph!"are always", ph!"are",
+      ph!"is assumed to be", ph!"is", ph!"denote", ph!"denotes", ph!"stand for", ph!"represent", ph!"will denote"] r
+    a.isIn [w!"all", w!"every", w!"each", w!"any", w!"our"] &&
+      [w!"variables", w!"variable", w!"parameters", w!"parameter", w!"letters", w!"letter", w!"constants", w!"constant", w!"quantities", w!"unknowns", w!"indices"].contains w &&
+      said.any fun (said : Natural.Items) => !said.isEmpty && said.length ≤ 5 && said.all fun (j : Natural.Item) => match j with
+        | .wd v _ => isConventionAdjective V v || isConventionNoun V [v]
+        | j => j.isIn [[44], [45]]
+  | _ => false
+
 /-- The noun of a sentence of the running text that says something of every object of a kind and can be a convention: `groups` of `All groups are finite.`,
-`function` of `Every function is measurable.` A noun with a word before it (`All cyclic groups are abelian.`) makes a statement, and so does one of numbers
-(`All primes are positive.`), unless the sentence says that this is assumed. -/
-def conventionNoun (V : Vocab) (ts : List PTok) : Option Codes := do
-  let is := Natural.items (Flex.sentenceBody ts)
-  let i := is.findIdx (·.isIn [w!"all", w!"every", w!"each", w!"any"])
-  let front := is.take i
-  let placed := !front.isEmpty
-  if placed && Marks.placeOf front != some true then none
-  let noun ← match is[i + 1]? with | some (.wd w _) => some w | _ => none
-  let rest := is.drop (i + 2)
+`function` of `Every function is measurable.`, `rings` of `We only consider commutative rings.` A noun with a word before it (`All cyclic groups are abelian.`)
+makes a statement, and so does one of numbers (`All primes are positive.`), unless the sentence says that this is assumed. Of a sentence that no form reads
+(`isRead`), only with adjectives that are known (`In this paper all groups are finite.`). With the noun, the words that the sentence says of its objects. -/
+def conventionNoun (V : Vocab) (isRead : Bool) (ts : List PTok) : Option (List Codes × List Codes) := do
+  let all := Natural.items (Flex.sentenceBody ts)
+  let (is, placed) := Marks.withoutPlaces (all.length + 1) all
+  -- (words that only lead to it)
+  let rec front : Nat → Natural.Items → Natural.Items × Bool
+    | 0, is => (is, false)
+    | f + 1, is => match Natural.after [ph!"we assume that", ph!"we suppose that", ph!"we always assume that", ph!"we tacitly assume that", ph!"we shall assume that",
+        ph!"we will assume that", ph!"we also assume that", ph!"we agree that", ph!"it is assumed that", ph!"assume that", ph!"suppose that", ph!"we assume",
+        ph!"we always assume", ph!"we shall assume", ph!"we will assume"] is with
+      | some r => ((front f r).1, true)
+      | none => match Natural.after [ph!"here", ph!"moreover", ph!"furthermore", ph!"further", ph!"also", ph!"finally", ph!"in addition", ph!"as usual", ph!"for simplicity",
+          ph!"by convention", [[44]]] is with
+        | some r => front f r
+        | none => (is, false)
+  let (is, assumed) := front 6 is
+  -- (a graph of the vocabulary is simple and undirected, a ring is associative and has an identity)
+  let needed (noun said : List Codes) : List Codes :=
+    let implied : List Codes := if noun.getLast?.any (sameWord w!"graph") then [w!"simple", w!"undirected", w!"loopless"]
+      else if noun.getLast?.any (fun (w : Codes) => sameWord w!"ring" w || sameWord w!"field" w) then [w!"unital", w!"associative"] else []
+    said.filter fun w => ![[44], [45], w!"and", w!"non"].contains w && !implied.contains w
+  -- (`We only consider commutative rings.`, `We restrict ourselves to finite sets.`)
+  let only := Natural.after [ph!"we only consider", ph!"we consider only", ph!"we only study", ph!"we study only", ph!"we only work with", ph!"we work only with",
+      ph!"we only deal with", ph!"we deal only with", ph!"we restrict ourselves to", ph!"we restrict our attention to", ph!"we restrict attention to",
+      ph!"we confine ourselves to", ph!"we limit ourselves to", ph!"we restrict to"]
+    ((is.take 5).filter (!·.isIn [w!"shall", w!"will", w!"always", w!"therefore", w!"thus", w!"hence"]) ++ is.drop 5)
+  if let some r := only then
+    let ws := r.map fun (j : Natural.Item) => j.key
+    if ws.length > 7 || !(r.all fun (j : Natural.Item) => match j with | .wd _ _ => true | j => j.isIn [[44], [45]]) then none
+    let k ← (List.range ws.length).find? fun k => k > 0 && isConventionNoun V (ws.drop k)
+    if !(ws.take k).all (isConventionAdjective V) then none
+    return (ws.drop k, needed (ws.drop k) (ws.take k))
+  let every : Bool := is.head?.any (·.isIn [w!"all", w!"every", w!"each", w!"any", w!"our"])
+  let one_ : Bool := is.head?.any (·.isIn [w!"a", w!"an"])
+  let is := if every || one_ then is.drop 1 else is
+  let is := if every && is.head?.any (·.isIn [w!"our", w!"the", w!"considered"]) then is.drop 1 else is
+  let stops : List Codes := [w!"is", w!"are", w!"will", w!"shall", w!"considered", w!"in", w!"here", w!"below", w!"under", w!"we", w!"that", w!"of", w!"with", w!"on", w!"over", w!"have",
+    w!"to"]
+  let noun : List Codes := (is.takeWhile fun (i : Natural.Item) => match i with | .wd w _ => !stops.contains w | _ => false).map fun (i : Natural.Item) => i.key
+  if noun.isEmpty || noun.length > 3 then none
+  let rest := is.drop noun.length
   let rest := (Natural.after [ph!"considered here", ph!"considered in this paper", ph!"considered in this article", ph!"considered below", ph!"considered", ph!"in this paper",
     ph!"in this article", ph!"in this section", ph!"in this note", ph!"here", ph!"below", ph!"in question", ph!"under consideration", ph!"we consider", ph!"that we consider",
     ph!"in the sequel", ph!"that appear", ph!"in what follows"] rest).getD rest
-  let rest ← Natural.after [ph!"is", ph!"are", ph!"will be", ph!"shall be"] rest
+  -- (`We assume all rings to be commutative.`)
+  let rest ← Natural.after ([ph!"is", ph!"are", ph!"will be", ph!"shall be", ph!"will always be"] ++ if assumed then [ph!"to be", ph!"to always be"] else []) rest
   let rest := match rest with | w :: r => if w.isIn [w!"always", w!"tacitly", w!"implicitly", w!"usually"] then r else rest | [] => rest
   let taken := Natural.after [ph!"assumed to be", ph!"supposed to be", ph!"understood to be", ph!"taken to be", ph!"assumed", ph!"supposed"] rest
   let said := taken.getD rest
-  if said.isEmpty || said.length > 5 || !(said.all fun j => match j with | .wd _ _ => true | j => j.isIn [[44], [45]]) ||
+  -- (`All rings are commutative with identity.`, `All rings are commutative and have a unit.`)
+  let said := match Natural.cut [ph!"with identity", ph!"with an identity", ph!"with unit", ph!"with a unit", ph!"with unity", ph!"with one", [w!"with", [0]], ph!"and have an identity element",
+      ph!"and have an identity", ph!"and have identity", ph!"and have a unit element", ph!"and have a unit", ph!"and have unit", ph!"and have unity", [w!"and", w!"have", [0]],
+      ph!"and contain an identity", ph!"and contain a unit", ph!"and possess an identity", ph!"and possess a unit"] said with
+    | some (l, _, []) => l
+    | _ => said
+  if said.isEmpty || said.length > 7 || !(said.all fun (j : Natural.Item) => match j with | .wd _ _ => true | j => j.isIn [[44], [45]]) ||
       said.head?.any (·.isIn [w!"a", w!"an", w!"the", w!"in", w!"of", w!"at", w!"called", w!"said", w!"denoted", w!"equal", w!"given", w!"defined"]) then none
-  let isNumber : Bool := Natural.numberNouns.contains noun
-  if isNumber && !(placed || taken.isSome) then none
-  let one (p : Phrase) : Bool := (match p with | [.w w] => Grammar.lower w == noun | _ => false)
-  let known : List Codes := [w!"function", w!"functions", w!"map", w!"maps", w!"set", w!"sets", w!"sequence", w!"sequences", w!"matrix", w!"matrices", w!"relation",
-    w!"relations", w!"vector", w!"vectors", w!"operator", w!"operators", w!"measure", w!"measures", w!"space", w!"spaces", w!"variable", w!"variables", w!"module", w!"modules",
-    w!"algebra", w!"algebras"]
-  if isNumber || known.contains noun || V.nouns.any (fun n => one n.sing || one n.plural) then some noun else none
+  let sure : Bool := placed || assumed || taken.isSome
+  let isNumber : Bool := noun.any Natural.numberNouns.contains
+  if isNumber && !sure then none
+  -- (`Groups are finite.`; `Throughout, a graph is finite and simple.`)
+  if !every && !(if one_ then sure else noun.getLast?.any fun (w : Codes) => (Grammar.DefForm.singular w).isSome) then none
+  if noun.length > 1 && !sure && !is.isEmpty && !all.head?.any (·.isIn [w!"all"]) then none
+  if !isConventionNoun V noun then none
+  if !isRead && !(said.all fun (j : Natural.Item) => isConventionAdjective V j.key) then none
+  some (noun, needed noun (said.map fun (j : Natural.Item) => j.key))
 
 /-- The letter of the running text that an assumption of the running text is about: `x` of `Assume $x<5$.` after `Let $x$ be a real number with $x>1$.` -/
-def assumedOf (is : Natural.Items) (inForce : List Codes) : Option Codes :=
+def assumedLetter (is : Natural.Items) (inForce : List Codes) : Option Codes :=
   let lead := is.takeWhile fun i => !i.isM && !i.isIn [w!"assume", w!"suppose"]
   if !(is.drop lead.length).head?.any (·.isIn [w!"assume", w!"suppose"]) ||
       !lead.all (fun i => i.isIn (Marks.placeWords ++ [[44], w!"shall", w!"will", w!"further", w!"furthermore", w!"addition", w!"additionally", w!"finally", w!"tacitly", w!"therefore",
         w!"so", w!"hence", w!"us", w!"let"])) then none else
-  (Natural.lettersIn is).find? inForce.contains
+  let rec parts : Nat → List PTok → List (List PTok)
+    | 0, _ => []
+    | f + 1, ts => match Flex.splitTop Marks.saysOf ts with
+      | some (l, _, r) => l :: parts f r
+      | none => [ts]
+  -- (a letter that the formula is about: alone, or in a part of a relation in which every letter is one of the text, `$0<x+y<5$`)
+  let about (m : List PTok) (next : Option Natural.Item) : Option Codes :=
+    let b := Natural.bodyOf m
+    let ps := parts (b.length + 1) b
+    if ps.length < 2 then
+      match Natural.lettersIn [.mt m] with
+      | [v] => if inForce.contains v && b.length == 1 && next.any (·.isIn [w!"is", w!"are", w!"has", w!"have", w!"satisfies", w!"satisfy", w!"lies", w!"contains", w!"does", w!"and", [44]]) then some v else none
+      | _ => none
+    else ps.findSome? fun p => match Natural.lettersIn [.mt p] with
+      | [] => none
+      | v :: vs => if (v :: vs).all inForce.contains then some v else none
+  let rec go : Natural.Items → Option Codes
+    | [] => none
+    | .mt m :: r => (about m r.head?).orElse fun _ => go r
+    | i :: r => if i.isIn [w!"choose", w!"let", w!"define", w!"set", w!"put", w!"take", w!"write", w!"consider", w!"fix", w!"then", w!"so", w!"hence", w!"which", w!"where"] then none else go r
+  go (is.drop (lead.length + 1))
 
 /-- The numbers of the environments that the reading makes for the definitions of the running text begin here. -/
 def ownEnv : Nat := 1000000
@@ -28305,18 +28530,41 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
     if made.isEmpty then r else { r with st := { r.st with madeUp := (made ++ r.st.madeUp).eraseDups } }
   let refuse (msg : Codes) : CState := { c with idx := r.idx, proofs := r.proofs, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev }
   -- (`All groups are finite.` in the running text: a statement, or a convention that no result is read with)
-  let r := match (if s.ctx.kind == .text && read r then conventionNoun c.st.vocab s.toks else none) with
-    | some noun => refuse (w!"a sentence of the running text about all objects of a kind (" ++ noun ++ w!") can be a convention, and the results are not read with it: say it in each result (as in `Let $G$ be a finite group.`), or state it in a result if it is a claim")
+  let convention := if s.ctx.kind == .text && !(match r.outcomesRev.head? with | some (.failed e) => e.isFinding | _ => false) then conventionNoun c.st.vocab (read r) s.toks else none
+  let r := match convention with
     | none => r
+    | some (noun, says) =>
+      let name : Codes := (noun.intersperse [32]).flatten
+      if read r then refuse (w!"a sentence of the running text about all objects of a kind (" ++ name ++ w!") can be a convention, and the results are not read with it: say it in each result (as in `Let $G$ be a finite group.`), or state it in a result if it is a claim")
+      else if says.isEmpty then r else
+        -- (a convention that is not read: a finding where a later sentence introduces such an object and does not say it)
+        let message : Codes := w!"the article has a convention that is not read (`" ++ Marks.quoteOf s.toks ++ w!"`), and this sentence does not say it (`" ++
+          (says.intersperse w!"`, `").flatten ++ w!"`) of the objects that it introduces: say it here (as in `Let $G$ be a finite group.`)"
+        { r with ownWords := { name := noun, needs := says, alone := true, message := message } :: r.ownWords }
+  -- (`All letters denote positive integers.`)
+  let ofLetters : Bool := s.ctx.kind == .text && convention.isNone && !(match r.outcomesRev.head? with | some (.failed e) => e.isFinding | _ => false) &&
+    conventionOnLetters c.st.vocab s.toks
+  let r := if !ofLetters then r else refuse (w!"the article says this of all of its letters, and no result is read with it: say it where a result introduces a letter (as in `Let $x$ be a positive real number.`)")
   -- (`Assume $x<5$.` about a letter that the running text has introduced)
   let r := match r.outcomesRev with
-    | .prose :: _ => match (if s.ctx.kind == .text then assumedOf is ((c.st.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name) else none) with
+    | .prose :: _ => match (if s.ctx.kind == .text then assumedLetter is ((c.st.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name) else none) with
       | some v => { r with outcomesRev := .failed ⟨E.finding, w!"the text has introduced $" ++ v ++ w!"$ before, and this assumption about it is not read, so that the results after it are read without it: say it where the letter is introduced (as in `Let $x$ be a real number with $1<x<5$.`), or in each result (`Suppose that $x<5$.`)"⟩ :: r.outcomesRev.drop 1 }
       | none => r
     | _ => r
   -- (what a sentence that is not read says of its symbols)
   let tells : List Marks.Telling := if read r || !s.toks.any (·.math) then [] else Marks.tellings s.toks
   let r := if tells.isEmpty then r else { r with st := noteUnread s tells r.st }
+  -- (and of its words; a definition that is read says it anew)
+  let isOfText : Bool := match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false
+  let r := if !read r then { r with ownWords := ownWordsOf c.st s ++ r.ownWords } else if !isOfText then r else
+    let r := if c.ownWords.isEmpty then r else
+      let defined : List (List Codes) := (Marks.wordTellings true s.toks).map fun (t : Marks.WordTelling) => t.name
+      { r with ownWords := c.ownWords.filter fun (w : OwnWord) => !defined.any (sameWords w.name) }
+    let (aliases, own) := if r.st.nouns.length == c.st.nouns.length then ([], []) else narrowedNouns c.st.vocab s
+    if aliases.isEmpty then r else { r with st := { r.st with wordAliases := r.st.wordAliases ++ aliases }, ownWords := own ++ r.ownWords }
+  -- (`Throughout, natural numbers start at $1$.`: nothing says whether `\mathbb{N}` has the `0`)
+  let r := if read r || !isOfText || !Marks.naturalsFromOne s.toks then r else
+    { r with st := { r.st with ownMeanings := { env := none, key := w!"\\mathbb{N}", shown := w!"$\\mathbb{N}$", said := Marks.quoteOf s.toks } :: r.st.ownMeanings } }
   -- (a sentence of the running text that says anew what a letter is, and that is not read: the letter is no longer what the text has said before)
   -- (and one that assumes something of a letter and is not read, `We assume that $x$ is large.`: the results cannot take the letter from the text)
   let isText : Bool := s.ctx.kind == EnvKind.text && s.ctx.label.isEmpty
@@ -28337,7 +28585,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       let isNoun (w : Codes) : Bool := Natural.numberNouns.contains w ||
         c.st.vocab.nouns.any fun (n : Noun) => n.sing.getLast? == some (PItem.w w) || n.plural.getLast? == some (PItem.w w)
       let ofAll : Bool := (isAssumption && Standing.assumptionOnAll s.toks) || (isText && Standing.conventionOnAll isNoun s.toks)
-      if !assumed.isEmpty || !ofAll then r else
+      if !assumed.isEmpty || !ofAll || convention.isSome then r else
         { r with outcomesRev := .failed ⟨E.finding, w!"this assumption about all objects of a kind is in no result, for a claim is only about the objects that it names: say it of each of them (Let $G$ be a finite group.), or as a condition of the results (Suppose that …)"⟩ :: more }
     | _ => r
   let boundIn := (if assumed.isEmpty then ended else []) ++ r.st.boundIn
@@ -29321,6 +29569,21 @@ def definedTermsIn (V : Vocab) (src : Source) (ss : List Sentence) (d : Doc) : L
             match DefinedTerms.declaredBy acc.1 before name after (inDef || named) with
             | some dcl => add acc dcl
             | none => acc) acc)) (V, [], [])
+    -- (any other word that such a sentence defines and that the vocabulary has, `A real number $x$ is called positive if …`; and a word whose objects need not
+    -- have what the vocabulary says of them, `Here, rings need not have an identity.`)
+    let words : List Declared := unread.flatMap fun (s, _) =>
+      let inDef := match s.ctx.kind with | .result e => e.take 3 == w!"def" | _ => false
+      -- (`An \emph{antichain} of $P$ is …`, `The \emph{center} of a group is …`)
+      let text := (all.drop s.start).take (s.stop + 1 - s.start)
+      let named : List Declared := (DefinedTerms.emphasized (text.length + 1) text [] []).filterMap fun (name, before, after) =>
+        let bw := DefinedTerms.wordsOfText (before.length + 1) before []
+        let aw := DefinedTerms.wordsOfText (after.length + 1) after []
+        if ![[w!"a"], [w!"an"], [w!"the"]].contains bw || !aw.any [w!"is", w!"are", w!"consists"].contains then none else
+        match DefinedTerms.nameWords name with
+        | some ws => if hasMeaning V ws then some { words := ws } else none
+        | none => none
+      ((Marks.wordTellings inDef s.toks).filter fun t => !t.recalled && hasMeaning V t.name).map (fun t => { words := t.name }) ++ named
+    let known := known ++ words.eraseDups.filter fun dcl => !known.any fun e => dcl.words.isPrefixOf e.words
     (ds, known.filter fun dcl => !ds.any fun e => e.words == dcl.words)
 
 /-- The notions of `definedTermsIn` that the vocabulary does not have. -/
