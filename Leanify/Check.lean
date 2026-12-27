@@ -172,7 +172,7 @@ def errMessage (e : Err) : String :=
     else if e.code == E.type then "type mismatch"
     else if e.code == E.unsupported then "unsupported construction"
     else if e.code == E.noun then "unknown noun"
-    else if e.code == E.label then "unknown label"
+    else if e.code == E.label then "no statement with this label is read before this sentence"
     else if e.code == E.free then "unbound variable"
     else if e.code == E.redefined then "symbol defined twice"
     else if e.code == E.referent then "no referent"
