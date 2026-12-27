@@ -240,7 +240,7 @@ a phrase alone. Introduce its letters before it, with the structure that its wor
 | --- | --- |
 | `Let $G$ be a graph on $n$ vertices.`, `For every positive integer $n$ and every tree $T$ on $n$ vertices, …`, `For every $k$-regular graph $G$ on $n$ vertices, …` | a modifier with numbers (`on $v$ vertices`, `$v$-regular`): its formulas are terms of the sentence, here the variable `n` of the result, and not variables that the noun phrase binds |
 | `Let $p$ be a polynomial of degree $n$.`, `Let $A$ and $B$ be $n\times n$ matrices.`, `Let $A$ be an invertible $n\times n$ matrix.` | the same before the noun (a formula with `\times`, or followed by a hyphen) and after it |
-| `$\sigma(i)$`, `$\sigma\tau$`, `$\sigma^k$` | a permutation applied to a number, a composition and a power: the field's notation, defined where it fits (`\sigma(i)` for `1\le i\le n`, `\sigma\tau` for permutations of the same degree) |
+| `$\sigma(i)$`, `$\sigma\tau$`, `$\sigma^k$` | a permutation applied to a number, a composition and a power: the field's notation, defined where it fits (`\sigma(i)` for `1\le i\le n`, `\sigma\tau` for permutations of the same degree). A composition or a power is not applied to a number: write `$\sigma(\tau(1))$`, not `$(\sigma\tau)(1)$` or `$\sigma^2(1)$` |
 | `$AB$`, `$2A$`, `$A+B$`, `$A^{-1}$`, `$A^\top$` (or `$A^T$`), `$\det A$`, `$\operatorname{tr}(A)$` | the algebra of matrices: `AB` asks that the columns of `A` are as many as the rows of `B`, `A^{-1}` that `A` is invertible; a claim that uses them is meaningful only then |
 | `$\deg p$`, `$\deg(pq)=\deg p+\deg q$` | `\deg` and `\det` apply to what follows them, as `\sin` does; the product of two real functions, or of a number and a real function, is taken value by value |
 | `$\overline{G}$` | the complement of a graph (a decoration of the field's type) |
@@ -11450,8 +11450,8 @@ unavailable as a delimiter.
    a Lean justification that uses anything more.
 8. **Split a statement into its claims.** "Both constants are sharp. The
    maximum $\frac{27}{128}$ of $\beta-\alpha$ is attained only by $A_{3/4}$, …"
-   is two sentences, and each is a claim. The first is about the claims with a constant
-   before it (*sharpness* in the table of the [claims](#claims)); without one it is not read.
+   is two sentences, and each is a claim. The first is about the last claim before it
+   (*sharpness* in the table of the [claims](#claims)); if that has not two constants, it is not read.
 9. **Decimal values are approximations.** Write `g_*\coloneqq\frac{173-16\sqrt3}{363}\approx0.4002`,
    not `=0.4002\ldots`: an `\approx` value is an illustration and asserts
    nothing.
@@ -11748,7 +11748,7 @@ citations.
 | image sets | `\{\alpha(x):x\in\mathcal{X},\ \beta(x)=0\}=[-r_0,r_0]` |
 | extrema at a fixed value | `For every $n\in[-1,1]$, the maximum $\Lambda(n)$ and the minimum $\Lambda^{-1}(n)$ of $\alpha(x^\top)$ over all NOUNS $x$ with $\alpha(x)=n$ are each attained by exactly one NOUN.` |
 | an inequality on a square | `Then every $(x,z)\in[0,1]^2$ satisfies \begin{equation}\varphi_w(x)+\psi_w(z)\ge d_{\kappa_w}(x,z).\end{equation}` |
-| sharpness | `Both constants are sharp.` (after a claim `a\le c` about every element of a domain: for every `ε > 0` some element has `c - a < ε`) |
+| sharpness | `Every real number $x$ satisfies $f(x)\le1$. The constant is sharp.` (`bound`): for every `ε > 0` some real number has `1 - f(x) < ε`. `Both constants are sharp.` is about two inequalities, as in `$-1\le f(x)\le1$`. The sentence is about the last claim before it in the same result. At the beginning of a remark or of a proof, or in the text directly after a result, it is about the last claim of that result. It is not read where this claim has another form or another number of inequalities |
 | shape | `Moreover, $\Om$ is compact, convex and centrally symmetric, and $\rhoup$ is continuous, concave and strictly increasing.` (a function on the domain its definition states) |
 | standard properties | `The function $g$ is convex, nondecreasing on $[0,\infty)$ and Lipschitz on $[0,1]$.`, `Then $c$ is positive.`, `Moreover, $\xi$ is convex on $\CC$ and lower semicontinuous with respect to uniform convergence.` (see [Standard notions](#standard-notions)) |
 | comparison in words | `$Q$ is at least the arithmetic mean $\frac{a+b}{2}$`, `is at most`, `is less than`, `is greater than`, `is equal to`, `does not exceed` |
@@ -11825,7 +11825,7 @@ only); the domains of binders may use the variables of the result as well. A sym
 that an earlier sentence introduces in words that Leanify does not read (`Let $q$
 denote the charge of the surface.`, `Consider the idempotent $e$.`) is an object of the
 article, not such a variable: the claim is refused (`q is not defined`), and so is `e^2`
-with that `e`, which otherwise is the exponential. Words before a formula name it only
+with that `e`, which otherwise is the exponential. Words before a formula say something of it (the table of the [natural wordings](#natural-wordings)) only
 without a preposition: `the arithmetic mean $\frac{a+b}{2}$ is at least …` compares the
 mean. With a preposition, the words and formulas are a notion of the vocabulary with its
 arguments, the subject of the claim as a formula would be: `The kernel of $\varphi$ is a
@@ -12020,7 +12020,8 @@ Statements and their links:
 | `$2$ and $3$ are the prime numbers less than $5$.` | each of the two is one, and every prime number less than `5` is one of the two |
 | `$S$ is the set of positive integers.` | the two sets are equal. `$S$ is a set of positive integers.` says only that every element of `S` is a positive integer |
 | `(a) $a>0$; (b) $b>0$; and (c) $ab>0$.` | a statement for each label, behind the same front |
-| `the integer $n$ is even`, `the number $x$ is positive` | `$n$ is even`, `$x$ is positive`. A noun that says more than the text (`the integer $x$` of a real number `x`) is a part of the claim |
+| `the integer $n$ is even`, `the number $x$ is positive` | `$n$ is even`, `$x$ is positive`, after `Let $n$ be an integer.` |
+| `the integer $x$ is positive` of a real number `x`, `the even number $p$ exceeds $2$`, `If the prime $p$ divides $x$, then …` | `$x$ is an integer and $x$ is positive`, `$p$ is even and $p>2$`, `If $p$ is a prime and $p$ divides $x$, then …`. A noun or an adjective before a formula that says more than the text is a part of the claim or of the condition, with every verb. `the function $f$` has to be a function, `the set $A$` a set. Words for the role of a number say nothing (`the number $x$`, `the value $f(x)$`, `the length $a+b$`, `the index $n$`). The same holds for the name of what the formula is written with (`the geometric mean $\sqrt{ab}$`, `the variance $\operatorname{Var}(X)$`, `the denominator $x^2+1$`), but `the geometric mean $\frac{a+b}{2}$` gets a finding. So do words that the vocabulary does not know, unless the text has called the letter so: `Let $d$ be a divisor of $n$.`, and then `the divisor $d$` |
 | `the product $ab$ is even`, `the sum $a+b$ is odd`, `the factorial $n!$`, `the absolute value $|x|$`, `the derivative $f'$ of $f$`, `the product $xy$ of $x$ and $y$` | `$ab$ is even`, `$a+b$ is odd`, where the formula has the shape that the noun names. Letters after `of` have to be the letters of the formula |
 | `$x$ satisfies either $x>2$ or $x<-2$` | `$x>2$ or $x<-2$` |
 | `Then we can find $x\in A$ with $x>1$.`, `Then one can always find an integer $n$ with $n>x$.` in the statement of a result | `Then there is $x\in A$ with $x>1$.` In a proof these words choose the object |
@@ -12412,7 +12413,7 @@ line:
 | `Let $a$ and $b$ be real numbers. Then \[ a>1, \qquad b>2. \]` | two statements. The first formula does not have the letter of the second one |
 | `Let $x$ be a real number. Then \[ x^2>1, \qquad x>1. \]`, `For every real number $x$ we have \[ \lvert x\rvert=x, \qquad x\ge0. \]` | a condition on `x` |
 | `\begin{align*} \lvert x\rvert&=x, &&x\ge0,\\ \lvert x\rvert&=-x, &&x<0 \end{align*}`, with an `x` as before or a new one (`\qquad(x\ge0)`, `\text{for }x\ge0`) | what stands at the end of a row is about this row: two statements, one for `$x\ge0$` and one for `$x<0$`. In one row (`\[ \lvert x\rvert=x\quad(x\ge0),\qquad \lvert x\rvert=-x\quad(x<0) \]`) this is refused |
-| `Let $x$ be a real number with $x^3>1$. Then \[ x^2>1, \qquad x>0. \]` | refused: the text has a condition on `x`, so `$x>0$` may be one more statement or one more condition. Write `\quad\text{and}\quad` or `\quad\text{if }` in front of it. The same after `For every $x>1$ we have`, behind several formulas that name `x` (`\[ x^2\ge0, \qquad x^4\ge0, \qquad x>0. \]`), and with a bound that names its own letter (`$x\le\lvert x\rvert$`) |
+| `Let $x$ be a real number with $x^3>1$. Then \[ x^2>1, \qquad x>0. \]` | refused: the text has a condition on `x`, so `$x>0$` may be one more statement or one more condition. Write `\quad\text{and}\quad` or `\quad\text{if }` in front of it. A condition of a later letter counts too: after `Let $a$ and $b$ be real numbers with $a>b$.`, `$a\ge0$` at the end of a display is refused. The same after `For every $x>1$ we have`, behind several formulas that name `x` (`\[ x^2\ge0, \qquad x^4\ge0, \qquad x>0. \]`), and with a bound that names its own letter (`$x\le\lvert x\rvert$`) |
 
 ### Terms of a sequence
 
@@ -13019,10 +13020,13 @@ Words that say the same in the part and in the whole structure are read as befor
 | --- | --- |
 | `Let $m$ be a maximal element of $A$.`, `$A$ has a minimal element.` | an element of `A` such that no element of `A` is larger (smaller) |
 | `Let $K$ be a subgroup of $H$ of index $2$.` (`of finite index`), `a normal subgroup of $H$`, `a unit of $S$`, `a prime ideal of $S$` | the index in `H`, normal in `H`, a unit and a prime ideal of `S` |
+| `Let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal.` | refused, as the text says `normal` of `H` too, and there it is meant in `G`: write `normal in $G$` or `normal in $H$` |
 | `Let $x$ be an element of $H$ of order $2$.`, `Let $B$ be a finite subset of $A$.`, `Let $K$ be a compact subset of $A$.` | these words say the same in the part and in the whole structure |
 | `Let $B$ be a basis of $W$.` with a subspace `W` of `V`; `a prime element of $S$`, `a central element of $H$` | refused: the vocabulary has these words for the whole structure. Write `a basis $B$ of $V$ with $B\subseteq W$` for that meaning. For the other one, introduce `W` as a structure of its own, or write formulas |
+| `Let $x\in H$. Then $x$ is central in $G$.`, `Let $A\subseteq\mathbb{Q}$. Then $A$ is closed in $\mathbb{R}$.` | the words of the whole group, of the real line. Without `in $G$` (`in $\mathbb{R}$`), these sentences are refused |
 | `Let $S$ be a generating set of $H$.`, `the exponent of $H$` | refused in the same way: these words are read of a whole structure only |
-| `Let $U$ be an open subset of $A$.` (`closed`, `dense`) with a subset `A` of a space `X` | read if `A` is introduced as an open (closed) subset of `X`, where `open in $A$` and `open in $X$` are the same. Otherwise refused: write `an open subset $U$ of $X$ with $U\subseteq A$`, or `$U=A\cap V$ for some open subset $V$ of $X$` |
+| `Let $U$ be an open subset of $A$.` (`closed`, `dense`) with a subset `A` of a space `X` | read if `A` is introduced as an open (closed) subset of `X`, where `open in $A$` and `open in $X$` are the same (a compact set of real numbers or of points of `\mathbb{R}^n` is closed). Otherwise refused: write `an open subset $U$ of $X$ with $U\subseteq A$`, or `$U=A\cap V$ for some open subset $V$ of $X$` |
+| `Let $A\subseteq P$ and let $B\subseteq A$. If $A$ is bounded above, then $B$ is bounded above.`, `Let $A$ be a nowhere dense set of real numbers and let $B\subseteq A$. Then $B$ is nowhere dense.` | words that the text says of the subset `A` too are meant in the structure around `A`. Without them, `$B$ is bounded above` is refused |
 | `$A$ contains a unit.`, `$I$ contains no prime ideal.` | a unit, a prime ideal of the ring that lies in `A`, in `I` |
 | `$H$ contains a normal subgroup.` | refused: write `a normal subgroup of $G$` or `a normal subgroup of $H$` |
 | after `Let $A\subseteq\mathbb{N}$.` (`Let $A$ be a set of positive integers.`): `the complement of $A$`, `$A^c$`, `$A$ is dense` | refused: write `$\mathbb{N}\setminus A$` or `$\mathbb{R}\setminus A$`, `dense in $\mathbb{R}$` |
