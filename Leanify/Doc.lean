@@ -4260,10 +4260,10 @@ def npOwn (np : List Chunk) : List Codes :=
     | _ => []
   (npVars np).filter (!others.contains ·) ++ maps
 
-/-- A noun phrase without its sizes: `graph $G$` of `$d$-regular graph $G$`. -/
+/-- A noun phrase without its sizes: `graph $G$` of `$d$-regular graph $G$`, `differentiable function $f$` of `$n$ times differentiable function $f$`. -/
 def withoutSizes : List Chunk → List Chunk
   | .m _ :: .p 45 :: r => withoutSizes r
-  | .m t :: .w w :: r => if Notation.ordinalSuffix w then withoutSizes r else .m t :: withoutSizes (.w w :: r)
+  | .m t :: .w w :: r => if Notation.ordinalSuffix w || w == w!"times" then withoutSizes r else .m t :: withoutSizes (.w w :: r)
   | c :: r => c :: withoutSizes r
   | [] => []
 
@@ -35357,6 +35357,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- other wordings of the forms that are read, then the words of the article's conventions
   let unbased : List PTok := s.toks
   let asWritten := if Notation.declares s.toks then s.toks else Notation.logBases (s.toks.length + 1) s.toks
+  let asWritten := if made then asWritten else Natural.timesHyphen asWritten
   -- (`Let $\pi<x$.`: `Let $x>\pi$.`)
   let asWritten := if made then asWritten else
     Natural.constantsBehind (fun n => Compile.constName n || (n != w!"e" && n != w!"i" && st0.vocab.symbols.any (·.sym == n))) avoidVars asWritten
@@ -35787,7 +35788,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match read { e with skeleton := true } with
     | .error (.unclear msg) =>
         -- (`… is called good if $x>1$ and $x>2$ if and only if $x>3$`)
-        if Compose.linkFindings.contains msg then some (.error (msg, true)) else
+        if Compose.linkFindings.contains msg || msg == Compose.unclearDisplay then some (.error (msg, true)) else
         if !Compose.mixFindings.contains msg then none else
         some (.error (msg, match read { e with lenient := true } with | .ok _ => true | .error _ => false))
     | .error .unread => none
@@ -38737,7 +38738,7 @@ are other objects. A notation of the running text, of a definition, a remark or 
 is one of the article. -/
 def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   -- (the punctuation that ends a formula is that of the sentence; `for all $x$ in $S$`, `on the interval $[0,1]$`)
-  let s := { s with toks := Natural.inFormulas (Flex.arrowsOut (Flex.punctuationOut s.toks)) }
+  let s := { s with toks := Natural.inFormulas (Flex.arrowsOut (Flex.rangeDisplaysInline (Flex.punctuationOut s.toks))) }
   let s := if s.ctx.kind == .text then s else match Natural.sayConversely (Natural.items s.toks) with
     | some is => { s with toks := Natural.flat is }
     | none => s

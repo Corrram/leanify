@@ -5637,6 +5637,12 @@ def wheneverEvery (c : Ctx) (is : Items) : Step := (do
   if (lettersIn (a.take i)).any ls.contains then none
   some [a ++ say (posOf r) ph!"for every" ++ r] : Option (List Items)).toList
 
+/-- `an $n$-times differentiable function`: `an $n$ times differentiable function`. -/
+def timesHyphen : List PTok → List PTok
+  | a :: h :: b :: r =>
+    if a.tok == .mclose && h.tok == .punct 45 && b.tok == .word w!"times" then a :: b :: timesHyphen r else a :: timesHyphen (h :: b :: r)
+  | ts => ts
+
 /-! The objects of a definition: `The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=(x-1)^2$.` defines the weight of these numbers alone, `For a real number
 $x$ with $x>1$, the weight of $x$ is $w(x)=(x-1)^2$.` An object goes to the front with all that is said of it (`objectInFront`). Behind the name nothing
 reads these words, and the definition would lose them (`nameSays`, `Grammar.nameRestricts`). -/
@@ -8436,6 +8442,9 @@ def allNamed (bound unread : List Codes) (is : Items) : Option Items := do
   let (news, ends) ← chainLetters bound there ts
   if !ends && news.any (fun x => (letters (formulaOf p x)).any unread.contains) then none
   let ints := ends && news.all fun x => (letters (formulaOf p x)).all Math.isIndexLetter
+  -- (`for some $x_1<x_2$`: `for some real numbers $x_1<x_2$`)
+  if !there && ends && news.any (·.length > 1) then
+    return say p ph!"for some" ++ say p (if ints then ph!"integers" else ph!"real numbers") ++ [.mt ts] ++ more
   let more ← if there then (after [ph!"such that", ph!"with", ph!"satisfying", ph!"for which"] more).map (say p ph!"such that" ++ ·) else some more
   let names : Items := match news with
     | [a, b] => [fm p a] ++ say p ph!"and" ++ [fm p b]

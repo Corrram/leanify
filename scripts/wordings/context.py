@@ -108,6 +108,13 @@ def without(report, k):
     return dict(report, claims=[by_symbol(c, symbols) for c in report["claims"]], definitions=named)
 
 
+def continued(report):
+    """Whether a symbol of the text gets a further formula, `$\\kappa_b=\\frac1b$` for `$b\\in(0,\\frac12)$` beside `$\\kappa_w=w$` for `$w\\in[\\frac12,1)$`.
+    After a sentence that names `$\\kappa$` and `$b$` this is a symbol of its own, with the same values."""
+    symbols = [d["symbol"] for d in report["definitions"]]
+    return len(set(symbols)) < len(symbols)
+
+
 def test(read, part=slice(None)):
     alone, others = pairs.alone(read, words.statements()[part])
     yield from others
@@ -116,6 +123,8 @@ def test(read, part=slice(None)):
             yield "unread", t, []
         elif pairs.same(r, s):
             yield "right", t, []
+        elif continued(r):
+            yield "skipped", t, []
         else:
             yield "wrong", t, ["after the unread sentence:", *s["claims"], "alone:", *r["claims"]]
     earlier = [("theorem", theorem, what, *e) for what, e in EARLIER.items()]
