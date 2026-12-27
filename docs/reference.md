@@ -74,8 +74,9 @@ lake exe leanify check-batch [--vocab FIELDS] [OPTIONS]
 Checks many articles in one process: one path in each line of the standard input. The options are
 those of `check`. For each article it prints one line, a JSON object with the path (`file`), the exit status
 (`status`) and what `check` prints (`output`). Without `--vocab` each article is read with its own fields.
-For a path without a file the line has the status 1 and the error, and the run goes on. The exit status
-of the command is 0, and 2 if it knows no field of a given name.
+For a path without a file the line has the status 1 and the error, for an article that names an unknown
+field the status 2 and the error, and the run goes on. The exit status of the command is 0, and 2 if
+`--vocab` names an unknown field.
 
 ### `leanify fields`
 

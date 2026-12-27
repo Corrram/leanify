@@ -293,20 +293,59 @@ def DisplayEnd.opening : DisplayEnd → List Codes
   | .words ((true, ws) :: _) => ws.filterMap fun p => match p.tok with | .word w => some (Grammar.lower w) | _ => Option.none
   | _ => []
 
+/-- The words of an arrow between two statements. -/
+def arrowWords (t : Tok) : Option (List Codes) := match t with
+  | .cmd n =>
+    if [w!"iff", w!"Leftrightarrow", w!"Longleftrightarrow"].contains n then some [w!"if", w!"and", w!"only", w!"if"]
+    else if [w!"implies", w!"Rightarrow", w!"Longrightarrow"].contains n then some [w!"implies"] else none
+  | _ => none
+
+/-- The inside of a formula with the arrows between its statements as words of the sentence: `b>2\iff c>3` is `b>2$ if and only if $c>3`. None where it has no
+arrow, or a side that says nothing (`X_n\Rightarrow N(0,1)`). -/
+def arrowsAsWords (ts : List PTok) : Option (List PTok) := do
+  let says (q : List PTok) : Bool := (withTop 0 q).any fun (p, top) => top && match p.tok with
+    | .msym c => [60, 61, 62].contains c
+    | .cmd n => [w!"in", w!"notin", w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant", w!"ne", w!"neq", w!"equiv", w!"sim", w!"simeq", w!"cong",
+        w!"approx", w!"subset", w!"subseteq", w!"supset", w!"supseteq", w!"to", w!"mid", w!"ll", w!"gg", w!"prec", w!"succ", w!"preceq", w!"succeq", w!"neg",
+        w!"lnot", w!"forall", w!"exists"].contains n
+    | _ => false
+  let sides := partsTop (fun p => (arrowWords p.tok).isSome) 0 [] ts
+  if sides.length < 2 || !sides.all says then none
+  some ((withTop 0 ts).flatMap fun (p, top) => match (if top then arrowWords p.tok else none) with
+    | some ws => ⟨.mclose, p.pos, true⟩ :: ws.map (W p.pos) ++ [⟨.mopen, p.pos, true⟩]
+    | none => [p])
+
+/-- Whether these are the words `and`, `or`, `and that`. -/
+def joinWords (ws : List PTok) : Bool :=
+  [[w!"and"], [w!"or"], [w!"and", w!"that"], [w!"or", w!"that"]].contains (ws.filterMap fun p => match p.tok with | .word w => some (Grammar.lower w) | _ => none)
+
+/-- Whether `and` or `or` stands between the formulas of a display without a wide space, `A\iff B\text{ and }C`: it parts them no more than an arrow does. -/
+def tightJoin (seg : List PTok) : Bool :=
+  (List.range seg.length).any fun i =>
+    let ws := (seg.drop (i + 2)).takeWhile fun p => match p.tok with | .word _ => true | _ => false
+    (seg[i]?).any (·.tok == .cmd w!"text") && (seg[i + 1]?).any (·.tok == .lbrace) && (seg[i + 2 + ws.length]?).any (·.tok == .rbrace) && joinWords ws &&
+      !(i > 0 && (seg[i - 1]?).any isWide) && !(seg[i + 3 + ws.length]?).any isWide
+
 /-- A display of one row as a piece of the sentence: the words in it are words of the sentence, and its formulas are formulas of the line, with the commas
 between them. `\[x^2\ge x\quad\text{for all }x\ge1\]` and `\[x^2\ge x\quad\forall x\ge1\]` are `$x^2\ge x$ for all $x\ge1$`, `\[x^2\ge x\qquad(x\ge1)\]` is
 `$x^2\ge x$ for $x\ge1$`, and `\[x>0,\qquad y>0\quad\text{if }z>0\]` is `$x>0$, $y>0$ if $z>0$`. A label stays in the first formula. A display with a
 formula alone at the end that may be a condition or one more statement (`\[φ,\qquad x>0\]`) has no other form, unless `bare` says what it is: the range of the
 formulas before it, or one more statement (`some false`). Nor has a display of several formulas with `or` before the last one: it does not say what the cases
-are. `every`: the range introduces its letters, `for all $x\in A$`. -/
+are. `every`: the range introduces its letters, `for all $x\in A$`. An arrow beside `\text{ and }` is a word too, so that the statements group as in the line:
+`\[C\iff A\text{ and }B\]` is `$C$ if and only if $A$ and $B$`. -/
 def displayAsText (seg : List PTok) (bare : Option Bool := none) (every : Bool := false) : Option (List PTok) := do
   let (o, _, labels, c) ← displayBody seg
   let (sides, last) ← displaySides seg
   if sides.isEmpty && !labels.isEmpty then none
   if sides.length > 1 && last.opening.head? == some w!"or" then none
   let posOf (ts : List PTok) : Nat := (ts.head?.map (·.pos)).getD o.pos
-  let formula (first : Bool) (ts : List PTok) : List PTok :=
+  let ps : List (Bool × List PTok) := match last with | .words ps => if tightJoin seg then ps else [] | _ => []
+  -- (`and` or `or` at this place in the words, and not between two ranges)
+  let joins (k : Nat) : Bool := (ps[k]?).any (fun (w, ws) => w && joinWords ws) &&
+    !(ps.take k).any fun (w, ws) => w && ws.any fun p => match p.tok with | .word w => Grammar.lower w == w!"for" | _ => false
+  let formula (first : Bool) (ts : List PTok) (arrows : Bool := false) : List PTok :=
     let own := (ts.reverse.dropWhile fun p => p.tok == .msym 44 || p.tok == .msym 59 || isWide p).reverse
+    let own := if arrows then (arrowsAsWords own).getD own else own
     if own.isEmpty then [] else ⟨.mopen, if first then o.pos else posOf own, true⟩ :: own ++ (if first then labels else []) ++ [⟨.mclose, posOf own, true⟩]
   let signOf (ts : List PTok) : List PTok := match ts.getLast? with
     | some p => (match p.tok with | .msym 44 => [⟨.punct 44, p.pos, false⟩] | .msym 59 => [⟨.punct 59, p.pos, false⟩] | _ => [])
@@ -321,7 +360,7 @@ def displayAsText (seg : List PTok) (bare : Option Bool := none) (every : Bool :
   if bare.isNone && last.isNone && (sides.drop 1).any fun q => (rangeParts q).any fun p => !(rangeOf p).1.isEmpty then none
   let opening : List PTok := match last with | .words ((true, ws) :: _) => ws | _ => []
   let n := sides.length
-  let front := sides.zipIdx.flatMap fun (q, i) => (if i == 0 then [] else if i + 1 == n && last.isNone then [W (posOf q) w!"and"] else [comma (posOf q)]) ++ formula (i == 0) q
+  let front := sides.zipIdx.flatMap fun (q, i) => (if i == 0 then [] else if i + 1 == n && last.isNone then [W (posOf q) w!"and"] else [comma (posOf q)]) ++ formula (i == 0) q (i + 1 == n && joins 0)
   -- (the comma before a range in signs, `φ,\qquad(x\in A)`, parts nothing)
   let gap : List PTok := match sides.getLast?, last with
     | some q, .ranges .. => if n > 1 || bare.isSome then [] else signOf q
@@ -329,7 +368,8 @@ def displayAsText (seg : List PTok) (bare : Option Bool := none) (every : Bool :
     | none, _ => []
   match last with
   | .none => some front
-  | .words ps => some (front ++ gap ++ ps.flatMap fun (w, ts) => if w then ts else formula false ts ++ signOf ts)
+  | .words ps => some (front ++ gap ++ ps.zipIdx.flatMap fun ((w, ts), j) =>
+      if w then ts else formula false ts ((j > 0 && joins (j - 1)) || joins (j + 1)) ++ signOf ts)
   | .ranges all rs => some (front ++ gap ++ rs.zipIdx.flatMap fun (r, i) =>
       (if i == 0 then [W c.pos w!"for"] else if i + 1 == rs.length then [W c.pos w!"and"] else [comma c.pos]) ++
         (if all || every then [W c.pos w!"all"] else []) ++ formula false r)
@@ -497,6 +537,22 @@ def splitTop (p : Tok → Bool) (ts : List PTok) : Option (List PTok × PTok × 
   | none => none
 
 def hasTopRel (ts : List PTok) : Bool := (withTop 0 ts).any fun (t, top) => top && isRelTok t.tok
+
+/-- `$A$ and $B\iff C$` in the line: in print the arrow stands beside the words as `if and only if` does, and the sentence is read, or refused, as with these
+words. Not after a comma (`$A$, and $B\iff C$`). -/
+def arrowsOut (ts : List PTok) : List PTok :=
+  let ss := segs ts
+  unsegs (ss.zipIdx.map fun (s, i) =>
+    if !s.1 || i == 0 then s else
+    let ws := ((ss[i - 1]?).map (·.2.reverse)).getD []
+    let ws := if ws.head?.any (isW · w!"that") then ws.drop 1 else ws
+    let joined : Bool := ws.head?.any (isWs · [w!"and", w!"or"]) && !(ws.drop 1).head?.any (isP · 44) &&
+      (ws.length > 1 || (i > 1 && (ss[i - 2]?).any fun p => p.1 && hasTopRel p.2))
+    if !joined then s else match s.2.head?, s.2.getLast? with
+      | some o, some c => if o.tok != .mopen || c.tok != .mclose then s else match arrowsAsWords ((s.2.drop 1).dropLast) with
+        | some b => (true, o :: b ++ [c])
+        | none => s
+      | _, _ => s)
 
 /-- Letters separated by commas, without braces around them. -/
 def lettersOf : List PTok → Option (List Tok)
