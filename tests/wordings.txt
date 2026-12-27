@@ -8457,3 +8457,17 @@ Let $x$ be a real number with $x>1$. Then $x^2>1$. That is, $x^2-1>0$.
 
 \begin{theorem}Let $x$ be a real number. Assume that at least one of the following holds: \begin{enumerate} \item $x>1$, $x<5$; \item $x<-1$. \end{enumerate} Then $x^2>1$.\end{theorem}
 ! no form reads its beginning
+
+# What the running text says of all letters: a result behind it has to say what its letters are
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} Unless stated otherwise, all variables in this section are positive integers. \begin{lemma} If $a$ divides $b$, then $a\le b$. \end{lemma}
+! say here what $a$ and $b$ are
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} Lower case letters denote positive integers. \begin{lemma} For all $a$ and $b$ with $a<b$ we have $a^2<b^2$. \end{lemma}
+! say here what $a$ and $b$ are
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} We work with positive integers only. \begin{lemma} If $n$ is even, then $n\ge2$. \end{lemma}
+! say here what $n$ is
+
+\begin{theorem} If $a<b$, then $a+1<b+1$. \end{theorem} In what follows, all numbers are assumed to be positive. \begin{lemma} If $x\ne y$, then $x+y>0$. \end{lemma}
+! say here what $x$ and $y$ are

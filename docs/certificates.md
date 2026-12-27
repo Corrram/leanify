@@ -73,8 +73,9 @@ not read about a new `M` ([Letters that nothing
 introduces](writing.md#letters-that-nothing-introduces)). Any other condition that only an
 unread sentence of the running text states is not in the claims. The common ones are findings: a
 convention about all objects of a kind (`Throughout, all groups are finite.`), at each result that
-introduces such an object without the words, and an assumption about a letter that the text has
-introduced (`Assume that $c$ is a wibble.`). State them in each result.
+introduces such an object without the words, one about all letters (`All variables are positive.`),
+at each result that does not say what its letters are, and an assumption about a letter that the
+text has introduced (`Assume that $c$ is a wibble.`). State them in each result.
 
 **No words are passed over.** A claim is made without the words that state nothing a claim can say, such
 as a reason in words or an informal statement before `that is`. The report lists them at the

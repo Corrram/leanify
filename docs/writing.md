@@ -12865,8 +12865,14 @@ A convention about all objects of a kind is never applied to the results. After 
 groups are finite.`, `Unless otherwise stated, groups are finite.` or `We only consider finite
 groups.`, a claim that introduces a group and does not say `finite` is refused: write `Let $G$ be a
 finite group.` `All groups are finite.` can also be read as a statement, and in the running text it is
-refused itself. So is a sentence about all letters (`All variables are positive.`): say it where a
-result introduces a letter (`Let $x$ be a positive real number.`).
+refused itself.
+
+So is a sentence about all letters: `All variables are positive.`, `Lower case letters denote positive
+integers.`, `We work with positive integers only.` Behind it, up to the end of the section that it
+names (`In this section, …`) or of the article, a result has to say what its letters are: `If $a<b$,
+then $a^2<b^2$.` is refused there, and `Let $a$ and $b$ be positive integers. If $a<b$, then
+$a^2<b^2$.` is read. After `All variables are real numbers.` only the letters that Leanify takes for
+integers have to be introduced (`$n$`, or `$a$` in `$a$ is even`).
 
 ### Where a letter holds
 
