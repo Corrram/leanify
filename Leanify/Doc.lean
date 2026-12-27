@@ -6009,6 +6009,20 @@ def notionParams (sc : Scope) (i : Nat) (name : List Codes) (obj : Option MT := 
 /-- Whether the variable at the index `k` of its scope occurs in the term. -/
 def occursLoc (k : Nat) (t : Tm) : Bool := shift 1 k (Tm.subst .tt k t) != t
 
+/-- The variables among `env` (outermost first) that are used, with those that the binders of such variables name. The types are no such variables. -/
+def withBinders (env : List BindInfo) (uses : List Bool) : List Bool :=
+  let n := env.length
+  let isVar (j : Nat) : Bool := match (env[j]? : Option BindInfo) with
+    | some b => (match b.ty with | .kind _ => false | _ => true)
+    | none => false
+  -- (from the last to the first: a binder names earlier variables only; in the predicate of
+  -- the variable `j`, the variable `i < j` is at the index `j - i`)
+  (List.range n).reverse.foldl (fun (used : List Bool) j =>
+    if !(used.getD j false) then used else
+    match ((env[j]? : Option BindInfo).bind fun b => b.pred) with
+    | none => used
+    | some q => (List.range n).map fun i => used.getD i false || (i < j && isVar i && occursLoc (j - i) q)) uses
+
 /-- The variables of a result that the notion defined in it names, among `env` (outermost
 first; in the term `t`, the last of them is at the index `0`): those that occur in `t`, and
 those that the binders of such variables name. The types are no such variables. -/
@@ -6017,14 +6031,25 @@ def notionUses (env : List BindInfo) (t : Tm) : List Bool :=
   let isVar (j : Nat) : Bool := match (env[j]? : Option BindInfo) with
     | some b => (match b.ty with | .kind _ => false | _ => true)
     | none => false
-  let direct : List Bool := (List.range n).map fun j => isVar j && occursLoc (n - 1 - j) t
-  -- (from the last to the first: a binder names earlier variables only; in the predicate of
-  -- the variable `j`, the variable `i < j` is at the index `j - i`)
-  (List.range n).reverse.foldl (fun (used : List Bool) j =>
-    if !(used.getD j false) then used else
-    match ((env[j]? : Option BindInfo).bind fun b => b.pred) with
-    | none => used
-    | some q => (List.range n).map fun i => used.getD i false || (i < j && isVar i && occursLoc (j - i) q)) direct
+  withBinders env ((List.range n).map fun j => isVar j && occursLoc (n - 1 - j) t)
+
+/-- Whether the binder of a variable says the value of the one `d` places before it: `n`, in `Let $G$ be a graph with $n$ vertices`. -/
+def countedByBinder (b : BindInfo) (d : Nat) : Bool := match b.pred with
+  | none => false
+  | some p => (betaDeep 64 (.app p (.loc 0))).conjuncts.any fun c => match c with
+    | .eq l r => (r == .loc d && occursLoc 0 l && !occursLoc d l) || (l == .loc d && occursLoc 0 r && !occursLoc d r)
+    | .app (.app (.prim .cardIs) s) r => r == .loc d && occursLoc 0 s && !occursLoc d s
+    | _ => false
+
+/-- The parameters of a notion, where the words of an object say what a number is: `Let $G$ be a graph with $n$ vertices. We call $G$ sparse if $G$ has at most $2n-3$ edges`,
+`Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called full if the order of $g$ is $n$.` The number goes with the object, and the notion that names it is
+one of the object: it does not take another number of the name `n` where it is used. `own`: the places of the subject and of the variables that its words name. -/
+def withoutCounted (env : List BindInfo) (own : Nat → Bool) (uses : List Bool) : List Bool :=
+  let n := env.length
+  let giver (j : Nat) : Option Nat := (List.range n).find? fun i => j < i && own i && (env[i]? : Option BindInfo).any fun b => countedByBinder b (i - j)
+  if !((List.range n).any fun j => uses.getD j false && (giver j).isSome) then uses else
+  let marked := (List.range n).map fun i => uses.getD i false || (List.range n).any fun j => uses.getD j false && giver j == some i
+  (withBinders env marked).zipIdx.map fun (u, j) => u && (giver j).isNone
 
 /-- Whether the binder of a variable says which object it is (`E` of `$G=(V,E)$`: the set of the edges of `G`). -/
 def determinedByBinder (b : BindInfo) : Bool := match b.pred with
@@ -19015,7 +19040,8 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
         let given : List Codes := match chunksShape subj with
           | some p => (env.map (·.name)).filter fun v => shapeNames v p
           | none => []
-        let uses := withoutDetermined env given (notionUses env (Tm.subst (.loc n) 0 body))
+        let uses := withoutCounted env (fun i => (env[i]? : Option BindInfo).any fun a => given.contains a.name)
+          (withoutDetermined env given (notionUses env (Tm.subst (.loc n) 0 body)))
         let params : List BindInfo := (env.zip uses).filterMap fun (b, u) => if u then some b else none
         let m := params.length
         let ex := ((List.range n).zip (env.zip extras)).foldr (fun (kbx : Nat × BindInfo × Tm) acc =>
@@ -19082,7 +19108,8 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
       | some p => (env.map (·.name)).filter fun v => shapeNames v p
       | none => []
     let uses : List Bool := if ofType then env.map fun _ => false else
-      ((List.range env.length).zip (withoutDetermined env given (notionUses env body))).map fun (j, d) => j != k && d
+      ((List.range env.length).zip (withoutCounted env (fun i => i == k || (env[i]? : Option BindInfo).any fun a => given.contains a.name)
+        (withoutDetermined env given (notionUses env body)))).map fun (j, d) => j != k && d
     let params : List BindInfo := (env.zip uses).filterMap fun (e, u) => if u then some e else none
     let m := params.length
     let chain := ((List.range env.length).zip (env.zip extras)).foldr (fun (jbx : Nat × BindInfo × Tm) acc =>
@@ -29114,6 +29141,34 @@ def converseIn (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit :
     fail E.final (w!"an earlier sentence introduces " ++ quoted o.name ++ w!" with a condition, and the words do not say whether it still holds for this converse: write it with an object of its own (Conversely, let " ++
       quoted o.name ++ w!" be a … with …. Then …), or leave out `Conversely` where the condition holds")
 
+/-- Whether the words of a sentence, up to its condition, announce a statement like the one before: `similarly`, `by symmetry`, `the same argument shows that`. -/
+def announcesParallel (ws : List Codes) : Bool :=
+  let ws := (ws.takeWhile fun w => ![w!"if", w!"whenever", w!"when"].contains w).take 8
+  ws.any [w!"similarly", w!"likewise", w!"analogously", w!"symmetrically"].contains ||
+    (List.range ws.length).any fun k => [[w!"by", w!"symmetry"], [w!"same", w!"argument"], [w!"same", w!"way"], [w!"same", w!"reasoning"], [w!"same", w!"proof"],
+      [w!"similar", w!"argument"], [w!"other", w!"hand"]].contains ((ws.drop k).take 2)
+
+/-- `Suppose that $a$ is even. Then $ab$ is even. Similarly, if $b$ is even, then $ab$ is even.`: this can be the parallel case, without the assumption, or a statement under
+it. A finding where the assumption is about a letter of the sentence. If the statement before has a condition of its own (`If $y>0$, then …. Similarly, if $y<0$, then …`), the
+two are parallel, and the assumption holds for both. -/
+def parallelIn (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit := do
+  let st ← get
+  if c.ctx.kind == .text || !announcesParallel st.sentWords then return
+  let ranges := binds ++ cls.flatMap (·.binds)
+  let isCondition (b : Bind) : Bool := match b with
+    | .ifCond _ | .hyp _ => true
+    | .many bs => bs.any fun b => (b matches .ifCond _ | .hyp _)
+    | _ => false
+  if !ranges.any isCondition && !cls.any (fun cl => (conclusionOf 8 cl.clause).1) then return
+  let last := (st.claims.drop st.claimsBefore).foldl (fun n cl => max n cl.sent) 0
+  if st.place.given || (st.lastConds.lookup st.curEnv).any (·.contains last) then return
+  let named := (cls.flatMap (clauseFree st []) ++ (bindMaths ranges).flatMap (fun m => freeIds 64 [] m ++ subKeys 64 m) ++ ranges.flatMap lettersOfBind).eraseDups
+  let names := st.envBinders.map (·.name)
+  let about (fr : Frame) : Bool :=
+    fr.letters.any named.contains || (st.envHyps.filter fun h => !fr.hyps.any fun h' => h'.sent == h.sent && h'.env == h.env).any fun h => (hypAbout names h).any named.contains
+  if ((st.frames.takeWhile fun fr => fr.kind != .contra && fr.kind != .headed && fr.kind != .part).filter fun fr => fr.kind == .plain && !fr.closed).any about then
+    fail E.final w!"the words do not say whether the last assumption still holds for this parallel statement: write it with an assumption of its own (Suppose now that …. Then …), or with `moreover` where the assumption holds"
+
 /-- A convention of the article: a noun the article names (`By a distribution we mean
 a probability distribution on $\mathbb{N}_0$.`), which is a class like the article's
 own, or words that stand for other words in the following sentences (`Throughout,
@@ -29729,6 +29784,7 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     if topic == .words then modify fun st => { st with leftOut := some c.idx }
     let topic := if topic == .words then .none else topic
     converseIn c binds cls
+    parallelIn c binds cls
     concludeIn c topic binds cls
     checkAssumptions c binds cls
     for cl in cls do leaveCommon c (conditionsGiven c (← get) binds cl) false

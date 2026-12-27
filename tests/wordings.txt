@@ -7833,6 +7833,49 @@ A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if for a const
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for a certain real number $c$ we have $f(c)=0$. Then $f(0)=0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for some real number $c$ we have $f(c)=0$. Then $f(0)=0$.
 
+# A parallel statement behind an assumption
+
+Let $x$ and $y$ be real numbers. Suppose that $x=0$. Then $xy=0$. Similarly, if $y=0$, then $xy=0$.
+! the words do not say whether the last assumption still holds for this parallel statement
+
+Let $a$ and $b$ be integers. Suppose that $a$ is even. Then $ab$ is even. Similarly, if $b$ is even, then $ab$ is even.
+! the words do not say whether the last assumption still holds for this parallel statement
+
+Let $x$ and $y$ be real numbers. Suppose that $x=0$. Then $xy=0$. Likewise, $xy=0$ if $y=0$.
+! the words do not say whether the last assumption still holds for this parallel statement
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$. Then $xy>0$ if $y>0$. Similarly, $xy<0$ if $y<0$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>0$. If $y>0$, then $xy>0$. If $y<0$, then $xy<0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>1$. If $y>0$, then $xy>y$. Similarly, if $y<0$, then $xy<y$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>1$. If $y>0$, then $xy>y$. If $y<0$, then $xy<y$.
+
+Let $x>1$ be a real number, and let $y$ be a real number. If $y>0$, then $xy>y$. Similarly, if $y<0$, then $xy<y$.
+= Let $x>1$ be a real number, and let $y$ be a real number. If $y>0$, then $xy>y$. If $y<0$, then $xy<y$.
+
+Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. Similarly, $x^3>1$.
+= Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$ and $x^3>1$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x>1$. Then $x^2>1$. Moreover, if $y>1$, then $xy>1$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>1$. Then $x^2>1$. If $y>1$, then $xy>1$.
+
+# A number that the words of an object give, in a notion of the object
+
+\begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $H$ be a finite group and let $n\ge1$ be an integer. If $h\in H$ is full, then $h^n=1$. \end{theorem}
+= \begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $H$ be a finite group and let $m\ge1$ be an integer. If $h\in H$ is full, then $h^m=1$. \end{theorem}
+
+\begin{definition} Let $G$ be a graph with $n$ vertices. We call $G$ \emph{sparse} if $G$ has at most $2n-3$ edges. \end{definition} \begin{theorem} Let $n\ge1$ be an integer, and let $T$ be a tree with at least two vertices. Then $T$ is sparse. \end{theorem}
+= \begin{definition} Let $G$ be a graph with $n$ vertices. We call $G$ \emph{sparse} if $G$ has at most $2n-3$ edges. \end{definition} \begin{theorem} Let $m\ge1$ be an integer, and let $T$ be a tree with at least two vertices. Then $T$ is sparse. \end{theorem}
+
+\begin{definition} Let $n\ge1$ be an integer, and let $G$ be a graph with $n$ vertices. We call $G$ \emph{sparse} if $G$ has at most $2n-3$ edges. \end{definition} \begin{theorem} Let $n\ge1$ be an integer, and let $T$ be a tree with at least two vertices. Then $T$ is sparse. \end{theorem}
+= \begin{definition} Let $n\ge1$ be an integer, and let $G$ be a graph with $n$ vertices. We call $G$ \emph{sparse} if $G$ has at most $2n-3$ edges. \end{definition} \begin{theorem} Let $m\ge1$ be an integer, and let $T$ be a tree with at least two vertices. Then $T$ is sparse. \end{theorem}
+
+\begin{definition} Let $A$ be a set of real numbers with $n$ elements. We call $A$ \emph{small} if $n<5$. \end{definition} \begin{theorem} Let $n$ be an integer. If $\{1,2\}$ is small, then $n^2\ge0$. \end{theorem}
+= \begin{definition} Let $A$ be a set of real numbers with $n$ elements. We call $A$ \emph{small} if $n<5$. \end{definition} \begin{theorem} Let $m$ be an integer. If $\{1,2\}$ is small, then $m^2\ge0$. \end{theorem}
+
+\begin{definition} Let $p$ be a polynomial of degree $n$. We call $p$ \emph{tame} if $p(n)=0$. \end{definition} \begin{theorem} Let $q$ be a polynomial of degree $2$ with $q(2)=0$. Then $q$ is tame. \end{theorem}
+~ \begin{definition} Let $p$ be a polynomial of degree $n$. We call $p$ \emph{tame} if $p(n)=1$. \end{definition} \begin{theorem} Let $q$ be a polynomial of degree $2$ with $q(2)=0$. Then $q$ is tame. \end{theorem}
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
