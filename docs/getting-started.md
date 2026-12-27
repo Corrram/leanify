@@ -177,7 +177,7 @@ Note/article.tex:81:1: info: claim 6: \forall x\in \mathbb{R}\text{ with }0<x,\ 
 
 Every sentence of the results and proofs now has a reading.
 [`leanify check`](reference.md#leanify-check) has the other options, and
-[`leanify_suggest.py`](reference.md#leanify_suggestpy) lets a model propose a rewrite of a
+[`leanify_suggest.py`](reports.md#leanify_suggestpy) lets a model propose a rewrite of a
 sentence without a reading.
 
 ## Verify and share
@@ -279,7 +279,7 @@ while its proofs are being written.
 ### 6. Prove the claims
 
 Replace each `sorry` by a proof. Most proof steps are routine, and
-[`leanify_prove.py`](reference.md#leanify_provepy) proves those with standard tactics, and
+[`leanify_prove.py`](reports.md#leanify_provepy) proves those with standard tactics, and
 the rest with a model if you give it one:
 
 ```sh
@@ -368,11 +368,11 @@ follows from what it cites, and each result from its proof.
   margin, and `\leanifyreadings`, in an appendix, prints the formal reading of every
   definition and statement. Compiled with shell escape, the package runs the check of
   step 3 at every compile and reports its findings as LaTeX warnings
-  ([`leanify.sty`](reference.md#the-pdf-leanifysty)).
+  ([`leanify.sty`](latex.md#the-pdf-leanifysty)).
 * **The web reader.** `lake exe leanify reader Note/article.tex` writes
   `Note/article-reader/index.html`: the article with a marker at every sentence, and for
   each one its formal reading, Lean statement, premises and justification. It needs
-  Node.js ([the options](reference.md#the-web-reader)). The [live demo](demo.md) has the
+  Node.js ([the options](web-reader.md#the-web-reader)). The [live demo](demo.md) has the
   reader of the finished note.
 * **The diagnostics.** `leanify_diagnostics.py … --verified` exits with an error unless
   every compiled claim is verified, so it can gate CI.
@@ -421,7 +421,7 @@ every `x` with `0<x<0` is true and says nothing, and so is a step of a proof
 under a case that cannot occur), and for a step of a proof,
 whether one fixed tactic closes it or it needed a longer Lean argument that the
 article does not print. A result with neither reservation is marked *derived*
-([What a verified claim does not say](reference.md#what-a-verified-claim-does-not-say)).
+([What a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)).
 
 The compiler that turns the article into Lean statements is run by Lean's
 evaluator, in about a second. `lake exe leanify audit Note/article.tex` has the

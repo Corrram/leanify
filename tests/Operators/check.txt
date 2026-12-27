@@ -15,3 +15,4 @@ tests/Operators/article.tex: 1 definitions, 10 claims
   proofs: 3 compiled, 0 failed, 0 prose (of 3)
   all: 15 compiled, 0 failed, 2 prose (of 17)
   complete proofs: 1 of 1 (a result is derived from a proof that is read completely)
+tests/Operators/article.tex: defined here in sentences that are not read, and read with the meaning of the vocabulary (compare the two): statistic

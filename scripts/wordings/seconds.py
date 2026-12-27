@@ -16,7 +16,7 @@ such sentences are not here. What a phrase in front says, it says of the whole s
 import itertools
 import re
 
-from .readings import agree, mk, tree
+from .readings import compared, mk, tree
 
 CTX = "Let $A$ and $B$ be sets of real numbers and let $b$ be a real number. "
 # (singular, plural, article): with a letter, and without one
@@ -171,9 +171,9 @@ def either(readings):
     return [t]
 
 
-def test(read, every=1):
-    cases = [*sentences(), *between()][::every]
-    names = list(marked())[::every]
+def test(read, part=slice(None)):
+    cases = [*sentences(), *between()][part]
+    names = list(marked())[part]
     texts = sorted({t for text, plains, _ in cases for t in [text] + plains} | {t for both in names for t in both})
     res = dict(zip(texts, read(texts)))
     for text, plains, claim in cases:
@@ -185,8 +185,8 @@ def test(read, every=1):
         else:
             alone = [res[p]["claims"] for p in plains]
             goal = either(alone) if claim else [c for cs in alone for c in cs]
-            yield "right" if agree(r["claims"], goal) else "wrong", text, [r["claims"], "the two statements:", alone]
+            yield compared(r["claims"], goal), text, [r["claims"], "the two statements:", alone]
     for text, plain in names:
         r, p = res[text], res[plain]
-        kind = "unread" if not (r["read"] and p["read"]) else "right" if agree(r["claims"], p["claims"]) else "wrong"
+        kind = "unread" if not r["read"] else "skipped" if not p["read"] else compared(r["claims"], p["claims"])
         yield kind, text, [r["claims"], "the same with `b`:", p["claims"]]

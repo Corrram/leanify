@@ -51,15 +51,19 @@ The statement has words that are in no form of [Writing for Leanify](writing.md)
 
 Every word of the statement is known, and its wording is no form of [Writing for Leanify](writing.md). The first names the longest beginning of the first unread sentence that is a sentence of a form that is read, and the words after it: the wording to change starts there, or is the way the two parts are joined. The second: no form reads how the sentence begins
 
+`…; it ends without a period, and a form reads it with one: write the period`
+
+The statement or paragraph ends, or a drawing begins, before the sentence has its period.
+
 ## Nouns without a reading
 
-`nouns without a reading: polynomial, …` (last line of the check)
+`nouns without a reading: quiver, …` (last line of the check)
 
-The article uses nouns of a subject that the vocabulary does not have. Name them in the preamble, `\usepackage[notions={polynomial}]{leanify}`: each is then a kind of object of which nothing is known, and results about it can be quoted from the literature ([Writing for Leanify](writing.md#notions-that-the-article-does-not-define)).
+The article uses nouns of a subject that the vocabulary does not have. Name them in the preamble, `\usepackage[notions={quiver}]{leanify}`: each is then a kind of object of which nothing is known, and results about it can be quoted from the literature ([Writing for Leanify](writing.md#notions-that-the-article-does-not-define)).
 
 ## Extra words after a noun
 
-`"positive integer" is read, but not the words after it ("with at least two divisors")`
+`"positive integer" is read, but not the words after it ("with many divisors")`
 
 The noun is known, and the words after it are not a modifier of the vocabulary. State them as a condition (`with $d(n)\ge2$`, `such that …`).
 
@@ -95,7 +99,7 @@ A step of its proof is verified, but not by the standard tactic: the sentence sk
 
 ## Inconsistent hypotheses
 
-`hypotheses: not shown to hold together`
+`its hypotheses are not shown to hold together`
 
 Prove `satisfiedK` with values for the variables (`leanify_values 1 2`, or `exact ⟨1, by norm_num⟩` after `unfold satisfiableK`). If no values exist, the statement is true for an empty reason: fix its hypotheses.
 

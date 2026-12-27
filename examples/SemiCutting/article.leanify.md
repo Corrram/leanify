@@ -7,7 +7,6 @@ Written by Leanify 0.16.0 for the article with pin `fnv1a64:21a0fe822304b53b`, e
 - **Claims:** 11 read from the article: 1 derived in the text from the claims they cite, 10 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 16, of which 16 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Taken as given, not defined in the article:** semi - cutting simplex.
 - **Sentences:** 49 of 224 are read. Of the 162 sentences of results and proofs, 115 are not read; the other sentences that are not read are running text.
 
 ## Results
