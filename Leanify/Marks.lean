@@ -1469,4 +1469,258 @@ def unfused (n : Codes) : List PTok :=
     | m => m.map sign)
 
 end Marks
+
+/-! ## Words that a reading passes over
+
+A sentence is read as a whole or not at all, but some of its words may state nothing that a claim has: a reason in words (`Since the function is constant,`),
+an informal statement before `that is`, the digits after `\approx`. The claims are made without them, and the reports list them. This part finds the words
+that a reading may have passed over, and writes the sentence without them. `Compile.compileNoted` reads this shorter sentence too: the words are passed over
+if it gives the same claims. -/
+
+namespace Passed
+open Flex Natural
+
+/-- Words of a sentence that its reading may have passed over. -/
+structure Part where
+  /-- Their place in the source. -/
+  start : Nat
+  stop : Nat
+  /-- The results that they cite. -/
+  cites : List Codes
+  /-- The sentence without them, or the sentences. -/
+  without : List Items
+  /-- Of words that others say again (`$A$, that is, $B$`): the sentence with these words alone. -/
+  alone : Option Items := none
+  /-- Whether they state something, and are listed. The other ones are looked at for what they cite. -/
+  listed : Bool := true
+  deriving Inhabited
+
+/-- Whether a formula states something in a way that the grammar reads, or is a display. No reason in words has one. -/
+def states (i : Item) : Bool := match i with
+  | .mt ts => !ts.head?.any (·.tok == .mopen) ||
+    let b := bodyOf ts
+    match (Math.simplify (b.length + 1) b).bind Math.parseFormula with
+    | some (.chain _ _) | some (.land _ _) | some (.lor _ _) | some (.limp _ _) | some (.liff _ _) | some (.lnot _) | some (.quant ..) => true
+    | _ => false
+  | _ => false
+
+/-- What a phrase can stand behind without being a part of it: a comma, or a word that joins it to the text before it. -/
+def joining : List Codes := [[44], [59], w!"and", w!"but", w!"that", w!"then", w!"hence", w!"thus", w!"therefore", w!"so", w!"now", w!"moreover", w!"also",
+  w!"furthermore", w!"consequently", w!"indeed", w!"finally", w!"here", w!"again", w!"similarly", w!"conversely", w!"however", w!"further"]
+
+/-- The places of the pieces where `p` holds, of a piece and of those behind it. -/
+def placesOf (p : Item → Items → Bool) : Nat → Items → List Nat
+  | _, [] => []
+  | n, i :: r => if p i r then n :: placesOf p (n + 1) r else placesOf p (n + 1) r
+
+/-- The labels in the pieces. -/
+def labels (is : Items) : List Codes := (is.filterMap fun i => match i with
+  | .ot p => (match p.tok with | .ref .ref l | .ref .eqref l => some l | _ => none)
+  | _ => none).eraseDups
+
+/-- The words of a citation, `Lemma~\ref{l} and \eqref{e}`. -/
+def isCited (is : Items) : Bool := !(labels is).isEmpty && is.all fun i => match i with
+  | .wd w _ => [w!"lemma", w!"lemmas", w!"theorem", w!"theorems", w!"corollary", w!"proposition", w!"propositions", w!"equation", w!"equations", w!"section",
+      w!"claim", w!"fact", w!"observation", w!"definition", w!"remark", w!"and"].contains w
+  | .ot p => (match p.tok with | .ref _ _ => true | .punct c => [44, 40, 41].contains c | _ => false)
+  | .mt _ => false
+
+/-- The sentence without its pieces from `i` up to `j`: a phrase that a comma, a word or the end of the sentence closes. -/
+def cutOut (is : Items) (i j : Nat) : Items :=
+  let a := is.take i
+  let b := is.drop j
+  -- (`$A$, which holds since WORDS`)
+  let a := match cutLast [ph!", which holds", ph!", which is true", ph!", which follows"] a with | some (x, _, []) => x | _ => a
+  if b.isEmpty then dropCommaEnd a
+  else if a.getLast?.all (·.isIn joining) then a ++ dropComma b else a ++ b
+
+/-- Where words that begin at `i` may end, the farthest place first: at one of the words `stops` or at the end, before a formula that states something. -/
+def ends (is : Items) (i : Nat) (stops : List Codes) : List Nat :=
+  let n := ((List.range is.length).find? fun k => i ≤ k && (is[k]?).any states).getD (is.length + 1)
+  ((List.range n).filter fun k => i + 2 ≤ k && (is[k]?).all (·.isIn stops)).reverse
+
+/-- Where words that end at `i` may begin, the farthest place first: at the start or behind a joining word, with no formula between that states something. -/
+def begins (is : Items) (i : Nat) : List Nat :=
+  (List.range i).filter fun j => (j == 0 || (is[j - 1]?).any (·.isIn joining)) && !((is.take i).drop j).any states
+
+/-- Phrases that begin a reason that is no clause: `in view of the positivity of $a$`. -/
+def reasonOf : List (List Codes) := [ph!"because of", ph!"due to", ph!"thanks to", ph!"owing to", ph!"in view of", ph!"by virtue of", ph!"in light of"]
+
+/-- `as we have seen for $f$`, `as is well known`: words that point to the text and state nothing. -/
+def pointsBack (r : Items) : Bool :=
+  has [w!"seen", w!"saw", w!"see", w!"sees", w!"shown", w!"showed", w!"proved", w!"proven", w!"noted", w!"mentioned", w!"observed", w!"known", w!"claimed",
+    w!"desired", w!"stated", w!"required", w!"remarked", w!"explained", w!"expected", w!"wanted", w!"announced", w!"needed"] r &&
+  !has [w!"that", w!"from", w!"by", w!"since", w!"because"] r
+
+/-- Nouns and participles of a phrase that says what is used or done, and nothing of an object: `By the definition of $f$,`, `By the triangle inequality for
+$d$,`, `Comparing $a$ and $b$`. -/
+def usedWords : List Codes :=
+  (Grammar.wShowing.filter fun w => ![w!"symmetry", w!"duality", w!"continuity", w!"monotonicity", w!"convexity", w!"concavity", w!"linearity", w!"compactness",
+    w!"reciprocity", w!"representation", w!"representations", w!"decomposition"].contains w) ++ (Grammar.wWorking.filter (· != w!"using")) ++
+  [w!"notation", w!"notations", w!"convention", w!"conventions", w!"choices", w!"case", w!"cases", w!"section", w!"methods", w!"rules", w!"laws", w!"axiom",
+    w!"axioms", w!"division", w!"addition", w!"subtraction", w!"letting", w!"setting"]
+
+/-- Whether a phrase says something of an object of the text: a part of it has a formula, a noun, and no word of `usedWords`. -/
+def saysOf (r : Items) : Bool :=
+  let small : List Codes := [w!"the", w!"a", w!"an", w!"of", w!"on", w!"in", w!"for", w!"to", w!"at", w!"with", w!"its", w!"our", w!"this", w!"that", w!"and"]
+  let rec go : Nat → Items → Bool
+    | 0, _ => false
+    | f + 1, r =>
+      let q := r.takeWhile fun i => !i.isIn [[44], w!"and"]
+      let rest := r.drop (q.length + 1)
+      (q.any (·.isM) && q.any (fun i => match i with | .wd w _ => !small.contains w | _ => false) && !has usedWords q) || (!rest.isEmpty && go f rest)
+  go (r.length + 1) r
+
+/-- The place of the pieces from `i` up to `j` in the source, without the words in front of them that join them to the text or cite a result. -/
+def placeOf (is : Items) (stop i j : Nat) : Nat × Nat :=
+  let rec lead : Nat → Nat → Nat
+    | 0, i => i
+    | f + 1, i =>
+      if i + 1 < j && (is[i]?).any (·.isIn joining) then lead f (i + 1) else
+      if !(is[i]?).any (·.key == w!"by") then i else
+      match (List.range j).find? fun k => i < k && ((is[k]?).any (·.key == [44]) || (is[k + 1]?).any (·.isIn [w!"since", w!"because", w!"as"])) with
+      | some k => if isCited ((is.take k).drop (i + 1)) then lead f (k + 1) else i
+      | none => i
+  let at' (i : Nat) : Nat := ((is[i]?).map (·.pos)).getD stop
+  (at' (lead 6 i), at' (if i + 1 < j && (is[j - 1]?).any (·.key == [44]) then j - 1 else j))
+
+/-- The part from `i` up to `j`. -/
+def part (is : Items) (stop i j : Nat) (without : List Items) (alone : Option Items := none) (listed : Bool := true) : Part :=
+  let (a, b) := placeOf is stop i j
+  { start := a, stop := b, cites := labels ((is.take j).drop i), without, alone, listed }
+
+/-- Reasons: `Since WORDS, $B$`, `$B$ because WORDS`, `In view of WORDS, $B$`, `By WORDS, $B$`, `With WORDS, $B$`. -/
+def reasons (is : Items) (stop : Nat) : List (List Part) :=
+  let clause : List Codes := [[44], [59], w!"and", w!"so", w!"hence", w!"thus", w!"we", w!"it", w!"there", w!"one"]
+  let phrase : List Codes := [[44], [59], w!"we", w!"it", w!"there", w!"one"]
+  let begin (x : Item) (r : Items) : Bool := x.isIn [w!"since", w!"because", w!"by", w!"with"] || (x.key == w!"as" && asReason r) ||
+    (x.isIn [w!"due", w!"thanks", w!"owing", w!"in"] && reasonOf.any (starts · (x :: r)))
+  (placesOf begin 0 is).filterMap fun i => do
+    let x ← is[i]?
+    let r := is.drop i
+    let free : Bool := i == 0 || (is[i - 1]?).any (·.isIn joining)
+    match reasonOf.find? (starts · r) with
+    | some w => some ((ends is (i + w.length) phrase).filterMap fun j =>
+        let q := (is.take j).drop (i + w.length)
+        if saysOf q || !(labels q).isEmpty then some (part is stop i j [cutOut is i j] none (saysOf q)) else none)
+    | none =>
+      if x.isIn [w!"since", w!"because", w!"as"] then
+        -- (`By Lemma~\ref{l} and since WORDS, $B$`)
+        let i' : Nat := if !(1 ≤ i && (is[i - 1]?).any (·.key == w!"and")) then i else
+          match (List.range (i - 1)).reverse.find? fun k => (is[k]?).any (·.key == w!"by") with
+          | some k => if isCited ((is.take (i - 1)).drop (k + 1)) then k else i
+          | none => i
+        some ((ends is (i + 1) clause).filterMap fun j =>
+          let q := (is.take j).drop (i + 1)
+          if x.key == w!"as" && pointsBack q then none else some (part is stop i' j [cutOut is i' j]))
+      else if x.isIn [w!"by", w!"with"] && free then
+        let more := (ends is (i + 1) phrase).filterMap fun j =>
+          let q := (is.take j).drop (i + 1)
+          if saysOf q then some (part is stop i j [cutOut is i j]) else none
+        some more
+      -- (`Lemma~\ref{l} with $m=1$ gives $B$`)
+      else if x.key == w!"with" && 1 ≤ i && !(labels ((is[i - 1]?).toList)).isEmpty then
+        match r with
+        | _ :: .mt ts :: _ => some [{ part is stop i (i + 2) [is.take i ++ is.drop (i + 2)] with listed := isStatement ts }]
+        | _ => none
+      else none
+
+/-- `The positivity of $a$ gives $B$`, `Continuity of $f$ shows that $B$`, and in a proof `WORDS, so $B$`. -/
+def fronts (inProof : Bool) (is : Items) (stop : Nat) : List (List Part) :=
+  (placesOf (fun x _ => x.isIn [w!"gives", w!"give", w!"yields", w!"shows", w!"show"] || (inProof && x.key == w!"so")) 0 is).filterMap fun i => do
+    let x ← is[i]?
+    let r := is.drop (i + 1)
+    if x.key == w!"so" then
+      if i < 2 || !(is[i - 1]?).any (·.isIn [[44], [59], w!"and"]) then none
+      let b := dropComma ((after [ph!"that"] r).getD r)
+      some ((begins is (i - 1)).filterMap fun j =>
+        if (((is.take (i - 1)).drop j).filter fun y => match y with | .wd _ _ => true | _ => false).length < 3 then none else
+        some (part is stop j (i - 1) [is.take j ++ b]))
+    else
+      let b ← if x.isIn [w!"shows", w!"show"] then (after [ph!"that"] r).map dropComma else if r.head?.any (·.isM) then some r else none
+      some ((begins is i).filterMap fun j =>
+        if saysOf ((is.take i).drop j) then some (part is stop j i [is.take j ++ b]) else none)
+
+/-- `For $t=1$, $B$`, and `For the WORDS, whose WORDS, $B$`. -/
+def topics (is : Items) (stop : Nat) : List (List Part) :=
+  let first := (List.range is.length).find? fun i => !(is[i]?).any (·.isIn joining)
+  match first with
+  | none => []
+  | some i => match is.drop i with
+    | f :: .mt ts :: c :: _ =>
+      let value : Bool := match bodyOf ts with
+        | x :: e :: n => e.tok == .msym 61 && (match x.tok with | .mvar _ | .cmd _ => true | _ => false) && n.all fun t => match t.tok with | .mnum _ => true | _ => false
+        | _ => false
+      if f.key == w!"for" && c.key == [44] && value then [[part is stop i (i + 2) [is.take i ++ is.drop (i + 3)]]] else []
+    | f :: t :: r =>
+      if f.key != w!"for" || t.key != w!"the" then [] else
+      let j := i + 2 + (r.takeWhile fun y => match y with | .wd _ _ => true | _ => false).length
+      match is.drop j with
+      | c :: w :: r' =>
+        if c.key != [44] || !w.isIn [w!"whose", w!"which", w!"where"] then [] else
+        let k := j + 2 + (r'.takeWhile fun y => match y with | .wd _ _ => true | _ => false).length
+        if (is[k]?).any (·.key == [44]) then [[part is stop (j + 1) k [is.take j ++ is.drop k]]] else []
+      | _ => []
+    | _ => []
+
+/-- `$x=\frac23\approx0.67$`: the digits. -/
+def digits (is : Items) (stop : Nat) : List (List Part) :=
+  let approx (x : Item) : Bool := match x with | .mt ts => ts.any (·.tok == .cmd w!"approx") | _ => false
+  (placesOf (fun x _ => approx x) 0 is).flatMap fun i => match (is[i]? : Option Item) with
+    | some (.mt ts) =>
+      (List.range ts.length).filterMap fun k =>
+        if (ts[k]?).any (·.tok == .cmd w!"approx") then
+          let n := ((ts.drop (k + 1)).takeWhile fun t => match t.tok with
+            | .mnum _ | .msym 46 | .cmd [108, 100, 111, 116, 115] | .cmd [100, 111, 116, 115] => true
+            | _ => false).length
+          if n == 0 then none else
+          let at' (j : Nat) : Nat := ((ts[j]?).map (·.pos)).getD stop
+          some [{ start := at' k, stop := at' (k + 1 + n), cites := [], without := [is.take i ++ [.mt (ts.take k ++ ts.drop (k + 1 + n))] ++ is.drop (i + 1)] }]
+        else none
+    | _ => []
+
+/-- `WORDS, that is, $B$`: what `$B$` restates. -/
+def restated (defining : Bool) (is : Items) (stop : Nat) : List (List Part) :=
+  if (placesOf (fun x r => (x.key == w!"that" && r.head?.any (·.key == w!"is")) || (x.key == w!"i" && r.head?.any (·.key == [46]))) 0 is).isEmpty then [] else
+  let written := is
+  let is := match thatIsStep is with | [[s]] => s | _ => is
+  (placesOf (fun x r => starts ph!", that is ," (x :: r)) 0 is).filterMap fun i => do
+    if i == 0 then none
+    let a := is.take i
+    -- (the end of the words as they are written, also in front of `(i.e.,`)
+    let last ← a.getLast?
+    let part (is : Items) (j i : Nat) (without : List Items) (alone : Option Items) : Part :=
+      { part is stop j i without alone with stop := ((written.dropWhile (·.pos ≤ last.pos)).head?.map (·.pos)).getD stop }
+    let r := is.drop (i + 4)
+    if r.isEmpty then none
+    let known := (List.range i).filter fun j => (is[j]?).any (·.isIn joining)
+    let one : List Part := match restatedPart (defining || has [w!"called", w!"call", w!"say", w!"said"] is) is with
+      | some p => if p.old.isEmpty || p.new.isEmpty then [] else
+          let j := (a.findIdx? fun x => some x.pos == p.old.head?.map (·.pos)).getD 0
+          [part is j i [p.before ++ p.new ++ p.rest] (some (p.before ++ p.old ++ p.rest))]
+      | none => []
+    -- (`Let $f\colon A\to B$ be tame, that is, $B$`, `There is an element $x$ of $A$ that is large, that is, $B$`: what stays of the words before)
+    let split : List Part := (restatedStep { defining } is).filterMap fun ss => do
+      let kept := (ss.flatten.map (·.pos))
+      let gone := (List.range i).filter fun j => (is[j]?).any fun x => !kept.contains x.pos
+      let j ← gone.head?
+      let k ← gone.getLast?
+      if j == 0 || k + 1 != i || gone.length != i - j then none else some (part is j i ss (some a))
+    -- (`if $A$, that is, if $B$`)
+    let again (j : Nat) : Items := match is[j - 1]?, r with
+      | some x, y :: r' => if 0 < j && x.key == y.key && !x.isIn [[44]] then r' else r
+      | _, _ => r
+    let opening : List Codes := [w!"if", w!"when", w!"whenever", w!"with", w!"since", w!"because", w!"have"]
+    let inner := (List.range i).filter fun j => 0 < j && (known.contains (j - 1) || (is[j - 1]?).any (·.isIn opening))
+    let whole : Part := part is 0 i [r] (some a)
+    some (one ++ [whole] ++ split ++ (inner.filter (fun j => !(is.take j).all (·.isIn joining))).map fun j => part is j i [is.take j ++ again j] (some a))
+
+/-- The words of a sentence that its reading may have passed over: for each place where they may stand, the parts that they may be, the largest first. -/
+def parts (inProof defining : Bool) (stop : Nat) (toks : List PTok) : List (List Part) :=
+  let is := items (sentenceBody toks)
+  let stop := match toks.getLast? with | some t => if t.tok == .punct 46 then t.pos else stop | none => stop
+  (reasons is stop ++ fronts inProof is stop ++ topics is stop ++ digits is stop ++ restated defining is stop).filter (!·.isEmpty)
+
+end Passed
+
 end Leanify

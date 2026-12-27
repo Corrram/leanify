@@ -5,7 +5,7 @@ import Leanify.Library.Fields
 
 /-! The `leanify` command line.
 
-* `leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--prose] [--claims] [--definitions] [--defined] [--json]`
+* `leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--prose] [--claims] [--definitions] [--defined] [--entries] [--json]`
   compiles the article natively, with the files it inputs, and prints its
   diagnostics (fast; certifies nothing); `--json` prints them for tools, with every
   sentence, its place and its text. Projects with their own vocabulary define a
@@ -50,7 +50,7 @@ copulas or the unit square); `--vocab core` is the core vocabulary alone. -/
 open Leanify
 
 def usage : String :=
-  "usage: leanify check ARTICLE.tex [--vocab FIELD,FIELD,…] [--notions NOUN,NOUN,…] [--quantities WORD,…] [--prose] [--claims] [--definitions] [--defined] [--json]\n" ++
+  "usage: leanify check ARTICLE.tex [--vocab FIELD,FIELD,…] [--notions NOUN,NOUN,…] [--quantities WORD,…] [--prose] [--claims] [--definitions] [--defined] [--entries] [--json]\n" ++
   "       leanify check-batch [--vocab FIELD,FIELD,…] [the other options of check] (one path per line of the input; a JSON record for each)\n" ++
   "       leanify fields ARTICLE.tex [--vocab FIELD,FIELD,…] [--notions NOUN,NOUN,…] [--quantities WORD,…] (the fields of the vocabulary that read more of it)\n" ++
   "       leanify certify ARTICLE.tex [--vocab FIELD,FIELD,…] [--name NAME] [--leanify REV|PATH]\n" ++
@@ -625,7 +625,7 @@ def checkRecs (V : Vocab) (path : System.FilePath) : IO (Array Rec) := do
   let lines := src.lines.toList
   match readArticle V lines with
   | none => pure #[.warn "Leanify could not read the article (no \\begin{document}, or unbalanced math)"]
-  | some { vocab := V, doc := d, .. } =>
+  | some { vocab := V, doc := d, known, .. } =>
     let origin (l : Nat) : String × Nat := src.origin[l - 1]?.getD (path.toString, l)
     let (out, cov) := diagnostics V path.toString lines d false false origin
     let mut recs : Array Rec := #[]
@@ -635,6 +635,28 @@ def checkRecs (V : Vocab) (path : System.FilePath) : IO (Array Rec) := do
         if sev != "info" then
           recs := recs.push (if file == path.toString then .at line msg else .inFile file line msg)
       | none => pure ()
+    -- (the words that no claim says: once for a result, and their number for proofs and the running text)
+    let all := (joinLines lines).toArray
+    let starts := lineStarts lines
+    let S := d.listed
+    let over := d.passedOver all
+    let (stated, others) := over.partition fun p => match (S[p.sentence]!).1.kind with | .result _ => true | _ => false
+    let place (s : Nat) : String × Nat := origin (lineColAt starts (S[s]!).2.1).1
+    for e in (stated.map fun p => (S[p.sentence]!).1.env).eraseDups do
+      let ps := stated.filter fun p => (S[p.sentence]!).1.env == e
+      let first := (ps.map (·.sentence)).headD 0
+      let shown := ps.map fun p => if p.heading then s!"its heading \"{p.text}\"" else s!"\"{p.text}\" (line {(place p.sentence).2})"
+      let msg := s!"{d.envName all first}: no claim says {fewOf 4 shown}. If the words matter, state them in a sentence of their own"
+      let (file, line) := place first
+      recs := recs.push (if file == path.toString then .at line msg else .inFile file line msg)
+    match passedCount others with
+    | 0 => pure ()
+    | n => recs := recs.push (.warn s!"{n} {if n == 1 then "sentence" else "sentences"} of proofs and of the running text \
+        {if n == 1 then "has" else "have"} words that no claim says (leanify check lists them)")
+    -- (the words that the article defines in sentences that are not read, and that the vocabulary has)
+    match declaredNames known with
+    | [] => pure ()
+    | ws => recs := recs.push (.warn s!"Defined here in sentences that are not read, and read with the meaning of the vocabulary (compare the two): {", ".intercalate ws}")
     recs := recs.push (.say s!"{d.globs.length} definitions, {d.claims.length} claims")
     let total := cov.rows.foldl (fun (x, y, z) (_, a, b, p) => (x + a, y + b, z + p)) (0, 0, 0)
     recs := recs.push (.say s!"sentences: {total.1} compiled, {total.2.1} failed, {total.2.2} prose (of {total.1 + total.2.1 + total.2.2})")
@@ -967,7 +989,7 @@ private def checkWith (vocab : Vocab) (path : String) (opts : List String) : IO 
       (((optArg opts "--quantities").getD "").splitOn ",").filterMap fun e =>
         (Declared.ofEntry (Codes.ofString e)).map fun d => { d with number := true }
     let failed ← checkArticle vocab path (opts.contains "--prose") (opts.contains "--claims")
-      (opts.contains "--json") (opts.contains "--defined") extra (opts.contains "--definitions")
+      (opts.contains "--json") (opts.contains "--defined") extra (opts.contains "--definitions") (opts.contains "--entries")
     pure (if failed == 0 then 0 else 1)
 
 /-- Reuse only the immutable vocabularies, one for each list of fields. Each source goes through the
