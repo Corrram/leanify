@@ -11861,6 +11861,23 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
     if x.any (fun ch => match ch with | .w w => w == w!"not" | _ => false) then none
     -- (`SUBJ is even or odd if and only if …`, `… or odd and …`: a statement joined to another one)
     if hasLink x || hasLink y || y.any (fun ch => match ch with | .w w => w == w!"and" | _ => false) then none
+    -- (`every integer $n$ is X or Y`: `for every integer $n$, $n$ is X or $n$ is Y`. The subject twice would say that all of them are X, or all of them are Y)
+    let isW (ws : List Codes) (ch : Chunk) : Bool := match ch with | .w w => ws.contains w | _ => false
+    let quantifiers : List Codes := [w!"every", w!"each", w!"any", w!"all", w!"some", w!"no", w!"a", w!"an", w!"one", w!"both"]
+    let (pre, subj) ← if !subj.any (isW quantifiers) then some (pre, subj) else match subj with
+      | .w q :: np =>
+        if ![w!"every", w!"each", w!"any"].contains q || np.isEmpty || np.any (isW quantifiers) then none else
+        let binder (np : List Chunk) (v : Codes) : List Chunk × List Chunk := (pre ++ [.w w!"for", .w w!"every"] ++ np ++ [.p 44], [.m [.id v]])
+        match npFormula np with
+        | some (.id v :: _, false) => some (binder np v)
+        | some (_, false) => none
+        | _ =>
+          -- (`every element of $A$`: `every element $X$ of $A$`)
+          let k := (np.findIdx? (isW [w!"of", w!"in", w!"on", w!"over", w!"with", w!"without", w!"such", w!"that", w!"which", w!"from", w!"to", w!"between", w!"satisfying",
+            w!"containing", w!"dividing", w!"greater", w!"less", w!"larger", w!"smaller", w!"at", w!"not", w!"divisible", w!"different", w!"equal", w!"coprime"])).getD np.length
+          let v := nestVar avoid cs
+          if k == 0 then none else some (binder (np.take k ++ [.m [.id v]] ++ np.drop k) v)
+      | _ => none
     -- (`SUBJ is less than $a$ or $b$`: `less than` is said of `b` too. `SUBJ is even or $b>1$`: two statements)
     let items ← (xs ++ [y]).foldlM (fun (acc : List (List Chunk)) (it : List Chunk) => match it, acc.getLast? with
       | [.m b], some prev =>

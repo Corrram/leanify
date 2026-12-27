@@ -2965,6 +2965,18 @@ Let $A$ be the set of all real numbers of the form $a+b\sqrt2$ with $a,b\in\math
 Let $A$ be the set of all real numbers of the form $a+b\sqrt2$, where $a$ and $b$ are integers with $b>0$. Then $\sqrt2\in A$.
 = Let $A$ be the set of all real numbers $x$ such that $x=a+b\sqrt2$ for some integers $a$ and $b$ with $b>0$. Then $\sqrt2\in A$.
 
+Let $x$ be a real number of the form $n^2$, where $n>2$ is an integer. Then $x>4$.
+= Let $x$ be a real number such that $x=n^2$ for some integer $n>2$. Then $x>4$.
+
+Let $x$ be a real number of the form $a+b\sqrt2$, where $a,b>0$ are integers. Then $x>2$.
+= Let $x$ be a real number such that $x=a+b\sqrt2$ for some integers $a>0$ and $b>0$. Then $x>2$.
+
+Every prime $p>3$ is of the form $6k\pm1$ with $k\ge1$.
+= For every prime $p>3$ there is an integer $k\ge1$ such that $p=6k+1$ or $p=6k-1$.
+
+Every prime $p>3$ is of the form $6k\pm1$, where $k\ge1$ is an integer.
+= For every prime $p>3$ there is an integer $k\ge1$ such that $p=6k+1$ or $p=6k-1$.
+
 Let $x$ be a real number of the form $2t$ with $t>0$. Then $x>0$.
 ! do not say what kind of number $t$ is
 
@@ -3004,6 +3016,32 @@ Let $m$ and $n$ be even and odd integers. Then $m+n$ is odd.
 
 Let $X$ and $Y$ be integrable and independent random variables. Then $\mathbb{E}[XY]=\mathbb{E}[X]\mathbb{E}[Y]$.
 = Let $X$ and $Y$ be independent integrable random variables. Then $\mathbb{E}[XY]=\mathbb{E}[X]\mathbb{E}[Y]$.
+
+# Predicates joined by `or` behind `every`
+
+Every integer is of the form $2k$ or $2k+1$.
+= For every integer $n$, $n$ is of the form $2k$ or $n$ is of the form $2k+1$.
+
+Every integer is of the form $2k$ or $2k+1$.
+~ Every integer is of the form $2k$, or every integer is of the form $2k+1$.
+
+Every prime $p>3$ is of the form $6k+1$ or of the form $6k-1$.
+= For every prime $p>3$, $p$ is of the form $6k+1$ or $p$ is of the form $6k-1$.
+
+Every integer is either even or of the form $2k+1$.
+= For every integer $n$, $n$ is even or $n$ is of the form $2k+1$.
+
+Every integer $n$ is a multiple of $2$ or odd.
+= For every integer $n$, $n$ is a multiple of $2$ or $n$ is odd.
+
+Every real number is at most $0$ or positive.
+= For every real number $x$, $x\le0$ or $x>0$.
+
+Every element of $[0,1]$ is equal to $0$ or positive.
+= For every $x\in[0,1]$, $x=0$ or $x>0$.
+
+Let $A$ be a set of real numbers. Then every element of $A$ is at most $0$ or positive.
+= Let $A$ be a set of real numbers. Then for every $x\in A$, $x\le0$ or $x>0$.
 
 # Conditions that name a letter in force
 

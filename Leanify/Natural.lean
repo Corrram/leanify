@@ -3992,7 +3992,14 @@ def saidOfForm (own : List Codes) (is : Items) : Option (List (List PTok) × Ite
   else
     let .mt ts :: r1 := is | none
     if isStatement ts then
-      if (names ts).isEmpty then none else some (eachOwn ts, r1)
+      if (names ts).isEmpty then none else
+      -- (`where $n>2$ is an integer`)
+      let left := match splitTop isRelTok (bodyOf ts) with | some (l, _, _) => l.filter fun t => own.contains (symKey t) | none => []
+      let vs := if left.isEmpty && (names ts).length == 1 then names ts else left
+      let (ws, r) := match after [ph!"is", ph!"are"] r1 with
+        | some r => formKindAt (r.length + 1) ((after [ph!"both", ph!"an", ph!"a"] r).getD r)
+        | none => ([], r1)
+      if ws.isEmpty || vs.isEmpty then some (eachOwn ts, r1) else some (withKind vs ws ++ eachOwn ts, r)
     else
       let (ms, r) := formulasAt (is.length + 1) is
       let vs := ms.flatMap names
@@ -4059,6 +4066,8 @@ def formConditions (held : Codes → Bool) (toks : List PTok) : List PTok × Opt
         let b := b ++ is.take (a.length + 3)
         let own := (letters e).filter fun v => v.length == 1 && !held v
         let plain := go f (b ++ [.mt e]) r
+        -- (`is of the form $6k\pm1$ with $k\ge1$`: `there is $k\ge1$ with …`, an equation for each sign, `writtenStep`)
+        if a.getLast?.any (·.isIn [w!"is"]) && e.any (fun t => t.tok == .cmd w!"pm" || t.tok == .cmd w!"mp") then plain else
         -- (`Let $f$ be a function of the form $ax+b$ with $a>0$.`)
         if (a.filter (!·.isM)).getLast?.any (·.isIn formObjects) then
           (b ++ .mt e :: r, some w!"a form is read of numbers alone (a real number of the form $n^2$): say with an equation what a function, a matrix or a group is (such that $f(x)=ax+b$ for every real number $x$)") else
