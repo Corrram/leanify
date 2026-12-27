@@ -12064,7 +12064,7 @@ Openings of sentences, reasons and consequences:
 | `Moreover, $A$.`, `Hence $A$.`, `In particular, …`, `Similarly, …`, `Clearly, …`, `But …`, `So …`, `By definition, …`, `As before, …` | `$A$.` The word places the sentence in the text. `we have` may follow it |
 | `This shows that $A$.` (`implies`, `means`, `proves`, `gives`), `It follows that $A$.`, `We see that $A$.`, `One easily checks that $A$.`, `It is easy to see that $A$.`, `Note, however, that $A$.`, `This is because $A$.`, `Comparing the two sides shows that $A$.` | `$A$.` The words assert nothing: `$A$` needs a proof like any other claim |
 | `This does not show that $A$.`, `It suffices to show that $A$.`, `It remains to show that $A$.`, `We want to prove that $A$.`, `We cannot conclude that $A$.`, `It is not clear whether $A$.`, `If we could show that $A$, …` | nothing. A denial, an aim, a plan or a doubt does not claim `$A$`: the sentence is not read, and in a proof it leaves the proof incomplete. Only a fixed list of openings is left out in front of a claim |
-| `Conversely, if $B$, then $A$.` after `Suppose that $A$. Then $B$.` | the assumption `$A$` ends before it. This is certain only where the sentence concludes exactly what the assumption says. In the other cases the words do not say whether the assumption still holds, and the finding proposes `Conversely, suppose that $B$. Then $A$.` After `If $A$, then $B$.` there is no assumption that could end |
+| `Conversely, if $B$, then $A$.` after `Suppose that $A$. Then $B$.` | the assumption `$A$` ends before it. This is certain only where the sentence concludes exactly what the assumption says. In the other cases the words do not say whether the assumption still holds, and the finding proposes `Conversely, suppose that $B$. Then $A$.` After `If $A$, then $B$.` there is no assumption that could end. After `If $a<b$, then $ac<bc$ for every $c>0$.` the converse `Conversely, if $ac<bc$, then $a<b$.` is refused in a result: it does not say which `$c$` it means. Write the range here too (`Conversely, if $ac<bc$ for some $c>0$, then $a<b$.`) |
 | `For the converse, suppose that $B$.` (`for the other direction`, `for the reverse inclusion`, `to prove the converse`) | `Conversely, suppose that $B$.` So it is with `assume`, `let` and `if` |
 | `Moreover, suppose that $y>0$.` (`furthermore`, `in addition`, `also`, `hence`, `thus`), `We further assume that $y>0$.` | `Suppose further that $y>0$.` After `similarly`, `but` or `however`, an assumption may begin another case, and the sentence is not read. Write `Suppose further that …` or `Suppose now that …` |
 | `On the other hand, suppose that $y>0$.` (`now`, `next`, `finally`) | `Suppose now that $y>0$.` It begins another case where a statement stands between the assumption before it and this one. Where none does, the sentence gets a finding ([Hypotheses](#hypotheses-assumptions-cases-contradictions)) |
@@ -13067,7 +13067,12 @@ Words that say what the new letter is have to be said again too: after `If $a>0$
 then …` write `If $a=1$ and $n$ is an integer, then …`. A sentence also speaks of the letters with which
 its own letters are described: after `Let $G$ be a group. If $G$ is finite and $H$ is a subgroup of $G$,
 then …`, the sentence `Moreover, $H$ is finite.` is refused, because it does not say whether `G` is still
-finite. The same rules hold in the proof of the result.
+finite.
+
+In a proof, a letter that only a condition introduces ends with its sentence. After `If $a<b$ and
+$\varepsilon>0$, then $a<b+\varepsilon$.` a later sentence of the proof says again what `$\varepsilon$` is, with all of
+its conditions. `Moreover, $a<b+2\varepsilon$.`, `If, in addition, $\varepsilon<1$, then …` and `Conversely, if
+$a-\varepsilon<b$, then …` are refused there.
 
 **Two sentences with `Let` about one letter.** If no statement stands between them, both hold, with
 what a `Suppose` between them assumes. A statement ends what a bound alone says of the letter:
@@ -13078,7 +13083,7 @@ what a `Suppose` between them assumes. A statement ends what a bound alone says 
 | `Let $x>1$. Then …. Let $x<0$. Then …` | the second `Let` introduces `x` anew |
 | `Let $x$ be an integer. Then …. Let $x>5$. Then …` | `x` is still an integer: a bound does not say what a letter is |
 | `Let $x$ be an integer. Then …. Let $x\in[0,1]$. Then …` | the second `Let` introduces `x` anew. So does a noun (`Let $x$ be a real number.`) |
-| `Let $k$ be an integer with $n=2k$. Then …. Let $k$ be an integer with $n=3k$. Then …` | the second `Let` introduces `k` anew, and `$n=2k$` ends. So it is with `such that`, `so that` and `for which` in the place of `with`, and with `Let $x\in[0,a]$.` and `Let $x\in[-1,a+1]$.` |
+| `Let $k$ be an integer with $n=2k$. Then …. Let $k$ be an integer with $n=3k$. Then …` | the second `Let` introduces `k` anew, and `$n=2k$` ends. So it is with `such that`, `so that`, `for which` and `and suppose that` in the place of `with`, and with `Let $x\in[0,a]$.` and `Let $x\in[-1,a+1]$.` |
 | `Let $n$ and $k$ be integers. Suppose that $n=2k$. Then …. Let $k$ be an integer. Then $n$ …` | refused in a result: the words do not say whether the assumption `$n=2k$` still holds of this `n`. Use another letter for the second `k` |
 | `Let $a_n=n$ for $n\ge1$. Then …. Let $(a_n)$ be a sequence of real numbers. Then …` | the second `Let` introduces another sequence, and the definition ends there. An assumption in front of it is still about the defined sequence |
 | `Let $f(x)=x^2$. Suppose that $f$ is a continuous function.` | refused: with a noun these words introduce another `f`. Write `Suppose that $f$ is continuous.` |

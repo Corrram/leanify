@@ -906,8 +906,15 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   rangedHere : Nat × List Codes := (0, [])
   /-- Those of the sentence before it in the same result or proof. -/
   rangedBefore : List Codes := []
-  /-- The sentences `Let $k$ be an integer such that $n=2k$.` with a condition on a letter that they introduce, each with its environment. -/
-  letConds : List (Nat × Nat) := []
+  /-- The letters of which a condition of the sentence states a bound or a set (`If $a<b$ and $c>0$, …`), and its environment. -/
+  condHere : Nat × List Codes := (0, [])
+  /-- Those of the sentence before it in the same result or proof. -/
+  condBefore : List Codes := []
+  /-- The letters that each `Let` has introduced, with its environment and its sentence, the newest first (`Let $n$ be an integer and let $k$ be an integer such
+  that $n=2k$.` has two). -/
+  letGroups : List (Nat × Nat × List Codes) := []
+  /-- The letters that the sentence names, without those that it binds behind `all` or `every`. -/
+  written : List Codes := []
   /-- The assumptions of a result (`Suppose that $n=2k$.`) about a letter that a later `Let` has introduced anew and about another one that is still in
   force: the places in `readBefore`, with the letter. -/
   halfEnded : List (Nat × Codes) := []
