@@ -926,6 +926,13 @@ srcDir = "tests"
 globs = ["NaturalProofs.+"]
 
 [[lean_lib]]
+# The values that a letter without a domain ranges over: those at which its terms exist. The letter of
+# a phrase that says that there is an object.
+name = "NaturalRanges"
+srcDir = "tests"
+globs = ["NaturalRanges.+"]
+
+[[lean_lib]]
 # The lists of words and names that several readings share: verbs of a second statement, letters in
 # fonts and with accents, dots, long lists, the index of a name.
 name = "NaturalLists"
@@ -958,6 +965,12 @@ globs = ["NaturalRefused.+"]
 name = "NaturalScope"
 srcDir = "tests"
 globs = ["NaturalScope.+"]
+
+[[lean_lib]]
+# What a sentence that is not read says of a symbol, a letter or a word counts for the sentences after it.
+name = "NaturalUnread"
+srcDir = "tests"
+globs = ["NaturalUnread.+"]
 
 [[lean_lib]]
 # The object of a kind, clauses behind a new object, classes with two descriptions, products of ideals, numerals of a ring.

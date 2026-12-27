@@ -533,6 +533,44 @@ Let $n$ be an integer. Whenever $n>3$, we have $n^2>9$.
 Let $n$ be an integer. Then $n>5$ if and only if whenever $n>3$, $n>4$.
 = Let $n$ be an integer. Then $n>5$ if and only if $n>3$ implies $n>4$.
 
+Let $n$ be a positive integer. If $n$ has a prime divisor $p$, then $p\le n$.
+! p is not defined outside the phrase
+
+Let $n$ be a positive integer. If $n$ has a divisor $d$ and $d>1$, then $n>1$.
+! d is not defined outside the phrase
+
+Let $n$ be a positive integer. Suppose that $n$ has a divisor $d$. Suppose that $d>1$. Then $n>1$.
+! d is not defined outside the phrase
+
+Let $m$ be an integer. If there are exactly two integers $k>m$, then $k$ is even.
+! k is not defined outside the phrase
+
+For every integer $n>3$ there is an integer $n>5$.
+! two phrases introduce $n$
+
+# The values at which terms exist
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for all $x\le y$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for all $x,y$ with $x\le y$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. If $f(x)=f(y)$, then $x=y$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. For all $x,y\in[0,1]$ with $f(x)=f(y)$, we have $x=y$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. For all $x$ and all $y>f(x)$, we have $y>-5$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. For all $x\in[0,1]$ and all $y>f(x)$, we have $y>-5$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $x=1$ for all $x$ with $f(x)=0$. Then $f(0)\ne0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $x=1$ for all $x\in[0,1]$ with $f(x)=0$. Then $f(0)\ne0$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is an $x>0$ such that $f(x)=0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is $x\in(0,1]$ such that $f(x)=0$.
+
+Let $x_1,\dots,x_n$ be real numbers. If $x_i=x_j$, then $i=j$.
+= Let $x_1,\dots,x_n$ be real numbers. For all $1\le i,j\le n$ with $x_i=x_j$, we have $i=j$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ and $g\colon[0,2]\to\mathbb{R}$ be functions. If $f(x)>0$, then $g(x)>0$.
+! do not exist for the same values
+
 # Every word counts
 
 Let $a$ and $b$ be integers. Then $a$ and $b$ are even and nonnegative.
@@ -1468,6 +1506,71 @@ Let $x$ be a real number. Then $x+1=0$ for $x=-1$.
 
 Let $x$ be a real number. Then $2x=1$ for $x=\frac12$.
 = Let $x$ be a real number. If $x=\frac12$, then $2x=1$.
+
+# Values of a letter in force
+
+Let $n\in[-1,1]$, and let $a\coloneqq n^2$. For $n=1$, we have $a=1$.
+= Let $n\in[-1,1]$, and let $a\coloneqq n^2$. If $n=1$, then $a=1$.
+
+Let $n\in[-1,1]$, and let $b\ge n$ be a real number. For $n=1$, we have $b\ge1$.
+= Let $n\in[-1,1]$, and let $b\ge n$ be a real number. If $n=1$, then $b\ge1$.
+
+Let $x$ and $y$ be real numbers with $x<y$. For $y=1$, we have $x<1$.
+= Let $x$ and $y$ be real numbers with $x<y$. If $y=1$, then $x<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $t>0$. Suppose that $f(x)\ge t$ for all $x$. For $t=1$, we have $f(0)\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $t>0$. Suppose that $f(x)\ge t$ for all $x$. If $t=1$, then $f(0)\ge1$.
+
+Let $n\in[-1,1]$, and let $b\ge n$ be a real number. For $n=1$, this number is not negative, that is, $b\ge0$.
+= Let $n\in[-1,1]$, and let $b\ge n$ be a real number. If $n=1$, then $b\ge0$.
+
+Let $n\in[-1,1]$. For $n=-1$, we have $-1<0$.
+= Then $-1<0$.
+
+Let $n\in[-1,1]$. Then $2>1$ for $n=1$.
+= Then $2>1$.
+
+For every $n\in[-1,1]$, we have $n^2\le1$. For $n=-1$, this number is $1$, that is, $1>0$.
+= For every $n\in[-1,1]$, we have $n^2\le1$. Moreover, $1>0$.
+
+For every $n\in[-1,1]$, we have $n^2\le1$. For $n=1$, we have $2>1$. Moreover, $n^2=1$.
+= For every $n\in[-1,1]$, we have $n^2\le1$. Moreover, $2>1$. For $n=1$, we have $n^2=1$.
+
+For all integers $m<n$, we have $m<n+1$. For $n=1$, we have $m<1$.
+! an earlier sentence states a condition on $n$
+
+# Notations with a letter of the text
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}For every $a>0$, we have $s(1)>1$.\end{theorem}
+= \begin{theorem}For every $a>0$, we have $1+a>1$.\end{theorem}
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}Let $a>0$. Then $s(1)>1$. Moreover, $s(2)>2$.\end{theorem}
+= \begin{theorem}Let $a>0$. Then $1+a>1$. Moreover, $2+a>2$.\end{theorem}
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}For every $a>0$, we have $s(1)>1$.\end{theorem}
+\begin{theorem}For every $a>0$, we have $s(1)>a$.\end{theorem}
+= \begin{theorem}For every $a>0$, we have $1+a>1$.\end{theorem}
+\begin{theorem}For every $a>0$, we have $1+a>a$.\end{theorem}
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}For every $a>0$, we have $s(1)>a$.\end{theorem}
+! $a$ is introduced anew here
+
+Let $a$ be a real number. We write $s(x)$ for $x+a$.
+\begin{theorem}Let $a>0$. Then $s(1)>1$. Moreover, $s(2)>a$.\end{theorem}
+! $a$ is introduced anew here
+
+\begin{definition}For $b\in(0,1)$, set $z_b\coloneqq\frac b2$. Set $f(z)\coloneqq z^2$.\end{definition}
+\begin{theorem}We have $f(1)=1$.\end{theorem}
+= \begin{definition}Set $f(x)\coloneqq x^2$.\end{definition}
+\begin{theorem}We have $f(1)=1$.\end{theorem}
+
+\begin{definition}Set $z\coloneqq\frac12$. Set $f(z)\coloneqq z^2$.\end{definition}
+\begin{theorem}We have $f(1)=1$.\end{theorem}
+! $z$ is defined before
 
 # Several ranges behind a statement
 
@@ -2451,6 +2554,12 @@ Suppose that $N$ is the number of primes $p$ with $p<10$, and $p>3$. Then $N=2$.
 Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even. Then $m=4$.
 = Let $m$ be the smallest positive integer $k$ with $k>3$. Suppose that $m$ is even. Then $m=4$.
 
+Suppose that $m$ is the smallest positive integer $k$ such that $k>3$ and $m$ is even. Then $m=4$.
+= Let $m$ be the smallest positive integer $k$ with $k>3$. Suppose that $m$ is even. Then $m=4$.
+
+Let $n$ be a positive integer. Suppose that $m$ is the largest integer $k$ such that $k<n$ and $n>4$. Then $m=n-1$.
+= Let $n$ be a positive integer. Let $m$ be the largest integer $k$ with $k<n$. Suppose that $n>4$. Then $m=n-1$.
+
 Let $n$ be an integer. If $m$ is the smallest positive integer $k$ with $k>3$, and $n>4$, then $n>m$.
 = Let $n$ be an integer. Let $m$ be the smallest positive integer $k$ with $k>3$. If $n>4$, then $n>m$.
 
@@ -2521,6 +2630,12 @@ Suppose that $n$ is irrational. Then $n^2>0$.
 
 Let $a$ and $b$ be real numbers. Suppose that $m=\max\{a,b\}$. Then $m\ge a$.
 = Let $a$ and $b$ be real numbers. Let $x$ be a real number. Suppose that $x=\max\{a,b\}$. Then $x\ge a$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that $m=f(0)$. Then $m^2=f(0)^2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Let $x$ be a real number. Suppose that $x=f(0)$. Then $x^2=f(0)^2$.
+
+Let $a$ and $b$ be positive real numbers. Suppose that $m=\sqrt{ab}$. Then $m^2=ab$.
+= Let $a$ and $b$ be positive real numbers. Let $x$ be a real number. Suppose that $x=\sqrt{ab}$. Then $x^2=ab$.
 
 Suppose that $n_1$ and $n_2$ are elements of $[0,1]$. Then $n_1+n_2\le2$.
 = Let $x$ and $y$ be real numbers. Suppose that $x$ and $y$ are elements of $[0,1]$. Then $x+y\le2$.
@@ -2778,6 +2893,15 @@ Let $f$ be odd. Then $f\ne0$.
 If $f$ is odd, then $f\ne0$.
 ! say what kind of object $f$ is
 
+Then $f^2>0$ if $f$ is positive.
+! say what kind of object $f$ is
+
+If $T>0$ and $T$ is rational, then $T^2$ is rational.
+= Let $T$ be a real number. If $T>0$ and $T$ is rational, then $T^2$ is rational.
+
+Let $I$ be prime. Then $I>1$.
+! say what kind of object $I$ is
+
 Let $f$ and $g$ be even. Then $f+g$ is even.
 ! say what kind of object $f$ is
 
@@ -2877,6 +3001,9 @@ Let $K$ be an ordered field. Let $x$ be positive. Then $x^2>0$.
 
 Let $K$ be an ordered field. If $x$ is positive, then $x^2>0$.
 ! a real number or an element of $K$
+
+Let $K$ be an ordered field. Suppose that $x$ and $y$ are positive. Then $xy>0$.
+! real numbers or elements of $K$
 
 Let $G$ be a group with $x^2=1$ for all $x$. Then $x=1$ for all $x$.
 ! a real number or an element of $G$

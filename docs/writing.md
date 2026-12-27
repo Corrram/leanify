@@ -201,7 +201,7 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | --- | --- |
 | `We write $\langle a,b\rangle$ for $\frac{a+b}{2}$.` | later formulas `\langle x,y\rangle` are read as `\frac{x+y}{2}`; the letters and commands of the pattern that occur on the right are its arguments (`Let us write …` too) |
 | `We write $a\sim b$ if $|a-b|\le1$.` | a relation, read the same way |
-| `We write $r_k$ for $R(C^{\ast k})$.`, `We write $x^+$ for $\max\{x,0\}$.` | an argument in a subscript or a superscript is one symbol or one group, as in TeX: `r_k^{1/k}` is `r_k` to the power `1/k`, and `r_{k+1}` has the argument `k+1`. Braces around one symbol make no difference: `r_{k}` is `r_k`. An argument before a script is the symbol or group before it, with the scripts the notation does not use: `x_1^+` is `\max\{x_1,0\}`. A letter on the right that is not an argument (`C`) is the one of the sentence that uses the notation |
+| `We write $r_k$ for $R(C^{\ast k})$.`, `We write $x^+$ for $\max\{x,0\}$.` | an argument in a subscript or a superscript is one symbol or one group, as in TeX: `r_k^{1/k}` is `r_k` to the power `1/k`, and `r_{k+1}` has the argument `k+1`. Braces around one symbol make no difference: `r_{k}` is `r_k`. An argument before a script is the symbol or group before it, with the scripts the notation does not use: `x_1^+` is `\max\{x_1,0\}`. A letter on the right that is not an argument (`C`) is the one of the sentence that uses the notation. If the article has introduced a `C` before the notation and a result introduces another one, the notation is about the new one if the statement names it nowhere else: the words of `For every copula $C$, we have $r_2\le r_1^2$.` would say nothing otherwise. The results after this one are read in the same way. In all other cases there is a finding |
 | `We write $a_n$ for $2n+1$.`, then `a_3`, `a_{n+1}` | an argument is one factor of the formula that it is put into: `2\cdot3+1`, `2(n+1)+1` |
 | `We write $x\star y$ for $\min\{x,y\}$.` | a sign between two terms. The terms are the products beside it: `2x\star y` is `(2x)\star y`, and `x\star y^2` is `x\star(y^2)`. Where the text does not say what comes first, the formula is **not read**: beside a sum (`x\star y+1`), a minus sign (`-x\star y`), a quotient with a slash, a function without parentheses, or a second sign of this kind. Write parentheses |
 | `We write $\bar x$ for $1-x$.` | an accent belongs to the symbol or the group below it, with the index and the primes: `\bar x_1` is `1-x_1`. An exponent belongs to the whole: `\bar x^2` is `(1-x)^2`, as it is typeset |
@@ -218,9 +218,11 @@ for the rest of the article (`tests/Vocabulary/article.tex` uses each form):
 | `We write $\mathcal P$ for the set of probability distributions on $\mathbb{N}_0$.` | a symbol for the class of a vocabulary noun |
 | `For a real number $x$, let $\|x\|=|x|+1$.` | the article's own `\|x\|`: from here on it is this function, for the objects of its definition. `|x|`, `|A|`, `\sqrt{x}`, `\max(a,b)`, `\min(a,b)` and `a\mid b` have a fixed meaning. A sentence that gives one of these signs another meaning by a formula gets a finding, and so does every later sentence with the sign: take a name of your own, `N(x)`. A sentence that writes down the usual meaning (`$|x|=\max\{x,-x\}$`) stops no later sentence |
 | `We write $|A|$ for the capacity of $A$.`, `Let $\|\cdot\|$ be a norm on $\mathbb{R}^n$.` | words that give `|A|`, `|x|` or `\|x\|` another meaning than the number of elements, the absolute value and the Euclidean norm. If such a sentence is not read, no later sentence is read with the usual meaning of the sign, and the finding says so |
-| `By a distribution we mean a probability distribution on $\mathbb{N}_0$.` | a noun of the article (`Let $\nu$ be a distribution.`) |
+| `Throughout, $p$ and $q$ denote integers.`, `In this paper, the letters $s,t$ always denote integers.`, `Here and below, $d$ is an integer.` | from here on, each of the letters is an integer wherever it is bound: `For every $p\ge2$`, `If $q>2$`, `Let $p\in[1,3]$`, `\{1\le p\le5 : φ\}`, `\max_{1\le p\le3}`, `\forall p\in A`; `\lim_{q\to\infty}` is the limit of a sequence, and an exponent built from them is an integer power. Without the convention, a letter that is bounded by inequalities alone is an integer if it is `n`, `m`, `k`, `j`, `i` or `N`, and a real number otherwise. In a set, an extremum or a limit (`\{1\le K\le5 : φ\}`, `\max_{1\le K\le3}`, `\lim_{K\to\infty}`) and after `for all sufficiently large`, `M` and `K` are integers too |
+| `By a distribution we mean a probability distribution on $\mathbb{N}_0$.`, `By an increasing function we mean a strictly increasing function.` | a noun of the article (`Let $\nu$ be a distribution.`), also where the vocabulary has these words with another meaning. The adjective alone (`$f$ is increasing`) is then refused |
 | `A dynamical system is a pair $(X,T)$ where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.`, `A pair $(X,\rho)$ is called a pointed space if $X$ is a metric space and $\rho\in X$.`, `A flow $(G,X,\varphi)$ consists of a topological group $G$, a topological space $X$ and a continuous map $\varphi\colon X\to X$.`, `A weighted Lie ring is a pair $(\mathfrak{g},B)$ consisting of a Lie ring $\mathfrak{g}$ and a map $B\colon\mathfrak{g}\to\mathbb{R}$.` | **a noun of the article for a tuple** (`pair`, `triple`, `tuple`, `quadruple`): the definition says what each component is, one after the other, as `$X$ is a NP`, `$T\colon X\to X$ is a NP`, `$\rho\in X$`, `$\delta\colon X\to\mathbb{R}$ satisfies …`, or as `a NP $X$`, each with one condition after `with` (`such that`, `satisfying`) at most. The noun names that list of binders. `Let $(Y,S)$ be a dynamical system.`, `For every dynamical system $(X,T)$, …` (`each`, `any`), `For all flows $(H,Y,\psi)$, …` bind the components one by one, with the names of the tuple in place of those of the definition: `Let $Y$ be a compact metric space and let $S\colon Y\to Y$ be a continuous map.` The definition is read only if that sentence is read with its own names; otherwise it says which noun phrase is not. Said of a tuple (`$(X,T)$ is a dynamical system`), after `there is`, or with one letter for the tuple (`Let $D$ be a dynamical system`), the noun is not read yet, and the sentence says so. `tests/TupleNouns` has the forms |
 | `Throughout, increasing means non-decreasing.`, `In this paper, …` | the words stand for the others in the following sentences (`strictly increasing` is unchanged) |
+| `Throughout, $\mathbb{N}$ denotes the set of positive integers.`, `Here $\mathbb{N}=\{1,2,\dots\}$.`, `In this paper, $\mathbb{N}$ does not contain $0$.`, `We write $\mathbb{R}_+$ for the set of positive real numbers.` | the symbol stands for this set from there on. Without such a sentence, `\mathbb{N}` contains `0`, and `\mathbb{R}_+` is the set of nonnegative real numbers. A sentence with the usual meaning (`As usual, $\mathbb{Z}$ denotes the integers.`) changes nothing |
 | `Throughout, $p$ and $q$ denote integers.`, `In this paper, the letters $s,t$ always denote integers.`, `Here and below, $d$ is an integer.` | from here on, each of the letters is an integer wherever it is bound: `For every $p\ge2$`, `If $q>2$`, `Let $p\in[1,3]$`, `\{1\le p\le5 : φ\}`, `\max_{1\le p\le3}`, `\forall p\in A`; `\lim_{q\to\infty}` is the limit of a sequence, and an exponent built from them is an integer power. Without the convention, a letter that is bounded by inequalities alone is an integer if it is `n`, `m`, `k`, `j`, `i` or `N`, and a real number otherwise. In a set, an extremum or a limit (`\{1\le K\le5 : φ\}`, `\max_{1\le K\le3}`, `\lim_{K\to\infty}`) and after `for all sufficiently large`, `M` and `K` are integers too |
 | In the running text: `Let $G$ be a group.`, `Fix $b\in(0,1)$.`, `We fix a commutative ring $R$.`, `We consider a topological space $Y$ and a continuous map $f\colon Y\to Y$.`, `Throughout this section, let $a>0$ be a real number.`, `In this section, $X$ is a metric space.`; `Throughout, $K$ denotes a field.`, `In this paper, let $V$ be a vector space over $K$.`, `From now on, $G$ and $H$ are groups.` | **a letter that the running text binds** holds to the end of its section; after `Throughout`, `In this paper` (`article`, `note`), `From now on`, `In the sequel`, `In what follows`, `Henceforth`, `For the rest of this paper`, to the end of the article. Every result after it that uses the letter and does not bind it has the binder as its first hypothesis, with the types that the binder is about: after `Let $G$ be a group.`, the lemma `For all $x\in G$, $xx^{-1}=1$.` is `∀ (G : Type) [Group G] (x : G), x * x⁻¹ = 1`, and its proof has the same `G`. A result that uses none of the letters has none of the binders. A result that binds the letter itself (`Let $G$ be an abelian group.`, `For every $b\in(2,3)$`, `There is a real number $b$ …`, `Consider a real number $b$.`, `If a real number $b$ is positive, then …`) has its own; `If $b>\frac12$, then …` is a hypothesis about the `b` of the text ([Where a letter holds](#where-a-letter-holds)). The convention says what the letters are with `denotes`, `denote`, `is`, `are`, `will denote`, `will be`, `stands for`, or with `let … be`, `fix`, `we fix`. `Throughout this subsection` is not read (a letter would hold longer than the sentence says); bind the letter in the section, or in the results. `tests/RunningText` has the forms |
 | In the running text: `Let $V$ be a finite set. Let $P$ be the set of all subsets of $V$. Let $K$ be a subset of $P$. Let $v\in V$.`, `Throughout, let $f\colon W\to W$ be a map.` | **a standing context**: sentences of the running text that begin with `Let` or `Fix` (after `Throughout,`, `In this paper,`, `From now on,` … to the end of the article; otherwise to the end of their section) where one is about a letter of another. Every result of their scope that uses one of these letters begins with all of them, in their order, as if it stated them itself (`Let $V$ be …. Let $P$ be …. Let $K$ be ….` before its first sentence), and its proof has them. So a notion that a definition makes with `K` takes the `K` of every later result. A result that binds one of the letters itself (`Let $K$ be a subset of $P$ with …`) has its own and not that sentence; a result that uses none of the letters has none of the sentences. A finding about a sentence of the context names its place in the text. `tests/StandingContext` has the forms |
@@ -11203,7 +11205,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `Let $F$ be a field with at least four elements.`, `with at most $n$ elements`, `a commutative ring with $1$` (`with identity`, `with unity`) | infinite or of order at least `n`; finite of order at most `n`; every ring of the vocabulary has an identity |
 | `Let $X$ be a random variable with values in $\{0,1\}$.` | `X\in\{0,1\}` almost surely |
 | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous at $0$.` | the map, then the hypothesis `Suppose that $f$ is continuous at $0$.` |
-| `Let $f$ be continuous on $[a,b]$.`, `Let $n$ be odd.`, `Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.` | words without a noun: read where the words or the letter leave one kind of object. A number, where the words fit one and authors use the letter for numbers (`x`, `n`, `K`, `\varepsilon`; not `f`, `T`, `\mu`). A function, for a letter such as `f`, `g`, `u`, `F` or `\varphi` or with a place (`continuous on $[a,b]$`), where the words fit no number. A sequence, for `convergent` or a letter such as `$(a_n)$`. Of several kinds that are no numbers, the one of the field of the words where it has one, else the most general of one type (`twice differentiable` of the field `calculus`: a function, not a sequence or a polynomial). `Let $f$ and $g$ be differentiable at $x_0$.`, `Let $f,g$ be continuous.`: each of them; after `and`, the hypothesis `Suppose that $f$ is differentiable on $(a,b)$.` Everything else is refused, also after `Suppose that` and `If`: `Let $f$ be odd.`, `Let $X$ be normal.`, `Let $P$ be irreducible.`, `Suppose that $S$ and $T$ are independent.` The text has to say what the letter is, with a noun (`Let $f$ be an odd function.`). Words that are a noun themselves are that noun: `Let $x$ be real with $x\le D$.` binds a real number, not a `real function` |
+| `Let $f$ be continuous on $[a,b]$.`, `Let $n$ be odd.`, `Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$.` | words without a noun: read where the words or the letter leave one kind of object. A number, where the words fit one and authors use the letter for numbers (`x`, `n`, `K`, `\varepsilon`; not `f`, `T`, `\mu`), or where a bound introduces the letter (`If $T>0$ and $T$ is rational, …`). A function, for a letter such as `f`, `g`, `u`, `F` or `\varphi` or with a place (`continuous on $[a,b]$`), where the words fit no number. A sequence, for `convergent` or a letter such as `$(a_n)$`. Of several kinds that are no numbers, the one of the field of the words where it has one, else the most general of one type (`twice differentiable` of the field `calculus`: a function, not a sequence or a polynomial). `Let $f$ and $g$ be differentiable at $x_0$.`, `Let $f,g$ be continuous.`: each of them; after `and`, the hypothesis `Suppose that $f$ is differentiable on $(a,b)$.` Everything else is refused, also after `Suppose that` and `If`: `Let $f$ be odd.`, `Let $X$ be normal.`, `Let $P$ be irreducible.`, `Suppose that $S$ and $T$ are independent.` The text has to say what the letter is, with a noun (`Let $f$ be an odd function.`). Words that are a noun themselves are that noun: `Let $x$ be real with $x\le D$.` binds a real number, not a `real function` |
 | `$\operatorname{Var}(X_1+\dots+X_n)$`, `$\frac{x_1+\cdots+x_n}{n}$` | a sum (product) with an ellipsis inside brackets as well |
 | `Let $S$ be a finite set with $n$ elements.`, `Let $G$ be a group with $6$ elements.`, `every nonzero element of $K$ is invertible` | a finite set with `n` elements; a finite structure of order `n`; elements `a\ne0`, and with an inverse |
 | `Let $U$ be a nonempty open set. Then there is $x\in U$ such that …`, `$\sigma(S)\in S$`, `… for every $x\in U$` | membership in a set that the result binds |
@@ -11569,8 +11571,9 @@ or be an assumption of its own. The letter of the description decides:
 | written | read as |
 | --- | --- |
 | `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $k^2\ne16$.`, `… the smallest positive integer for which $m>3$ and $m^2\ne16$` | both statements are about the numbers described, and `m` is `5` |
-| `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even.`, `… and $n>4$.` | the second statement does not name `k`. It is an assumption of its own |
+| `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $m$ is even.`, `… $k$ such that $k>3$ and $n>4$.` | the second statement does not name `k`. It is an assumption of its own |
 | `Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $r$ is the largest integer $k$ with $k<5$.` | two descriptions, each with its own `k` |
+| `Suppose that $N$ is the number of primes $p$ such that $p<n$ and $n>4$.` for an `n` from the text | behind `such that`, both statements say what is counted. `N` is `0` where `$n\le4$`. Behind `with`, `$n>4$` is an assumption |
 
 These are refused. The first three findings are quoted:
 
@@ -12236,6 +12239,7 @@ These are refused:
 | --- | --- | --- |
 | `Let $P=(a,b)$.`, `For $r>0$, let $D_r=(C,r)$.`, where no sentence uses the symbol as a set | the open interval, or the pair of its two parts? | `Let $I$ be the open interval $(a,b)$.` A pair as a value is not read. `$[a,b]$`, `$(a,b]$` and `$(0,\infty)$` need no words |
 | `Let $I$ denote the open interval $[0,1]$.` | the words and the formula do not say the same | the one that is meant |
+| `Let $f(\pi)=1$.`, `Set $h(\infty)=1$.`, `Set $f(a)=1$.` for an `a` that the text has introduced | what stands in the parentheses is fixed, and no name of a variable | `Suppose that $f(\pi)=1$.`, or the definition for every `x`: `Let $f(x)=1$ for all $x$.` |
 | `Let $f(x)=0$.`, where an earlier sentence, which is not read, writes `f(…)` or `f_…` | the definition of a constant function, or a condition on `x`? | `Define $f(x)=0$ for all $x$.`, `Suppose that $f(x)=0$.` |
 | `$(1)\ge(2)$`, `$\lambda=(5)$` | a number, the statement with this label, or an ideal? | the number without parentheses, or the reference of the statement (`\eqref{…}`) |
 
@@ -12263,6 +12267,8 @@ introduces the letter itself, as in `We have $x^2\ge1$ if $x\ge1$.`, the letter 
 | `Then $x^2>1$ for $x>1$, and $f(0)=0$.`, `Then $x^2>1$ for $x>1$ and $f(0)=0$.` | two statements |
 | `Then $x^2>1$ whenever $x>1$ and $f(0)=0$.` (`if`) | two conditions |
 | `Then $x^2=1$ for $x=1$.`, `For $n=2$, we have $n^2=4$.` | the value that the statement is about: `If $x=1$, then $x^2=1$.` |
+| `Let $a\coloneqq n^2$. For $n=1$, we have $a=1$.`, `Let $b\ge n$. For $n=1$, we have $b\ge1$.` | the statement is about `n` without naming it, by way of a symbol, a condition or an assumption: `If $n=1$, then $a=1$.` |
+| `For $n=1$, we have $2>1$.` | the statement is not about `n`, and the reading is that of `We have $2>1$.` In a later sentence that names `n`, the letter still has this value, unless a `Let` has introduced it |
 | `Then $x^2\le4$ for $x=1$ and $x=2$.` | `for $x\in\{1,2\}$` |
 | `Then $x^2+y^2\ge\frac12$ for $x+y=1$.` | every other equation is a condition |
 | `We have $\lvert A\rvert=2$ for $A=\{1,2\}$.`, `We have $F(2)=4$ for $F(x)=x^2$.` | the equation says what a new symbol stands for, if it is no number |
@@ -12558,15 +12564,20 @@ numbers:
 | --- | --- |
 | `Suppose that $m>1$.`, `Suppose that $m\in\{1,2,3\}$ and $m>1$.`, `Suppose that $m=2a$.` for an integer `a` | `n`, `m`, `k`, `j`, `i` and `N` are integers, also with an index (`n_0`). Every other letter is a real number |
 | `Suppose that $m$ is an element of $[1,9]$.`, `Suppose that $m>1$ and $m\in A$.`, `If $m\notin A$, then …` for a set `A` of real numbers | `m` is a real number |
-| `Suppose that $m$ is the supremum of $A$.` (`the maximum of $f$`, `a zero of $f$`, `the square root of $2$`), `Suppose that $m=\max\{a,b\}$.` for real numbers `a` and `b`, `Suppose that $m$ is irrational.`, `… is not an integer.` | `m` is a real number |
+| `Suppose that $m$ is the supremum of $A$.` (`the maximum of $f$`, `a zero of $f$`, `the square root of $2$`), `Suppose that $m=\max\{a,b\}$.` for real numbers `a` and `b`, `Suppose that $m=f(0)$.` for a real function `f`, `Suppose that $m$ is irrational.`, `… is not an integer.` | `m` is a real number |
+| `If $0<k<1$, then …`, `Suppose that $0\le k<1$.`, `Suppose that $k\ge0$ and $k<1$.` | refused: no integer lies between the two numbers, or none but the end, so `k` is hardly an integer. Write `Let $k$ be a real number with $0\le k<1$.` |
 
 The first sentence with the letter decides. After `Suppose that $m>1$.`, `m` is an integer, and a
-later `Suppose that $m\in A$.` does not change that. Introduce the letter to be sure: `Let $m$ be a
-real number.`
+later `Suppose that $m\in A$.` does not change that. To be sure, introduce the letter:
+`Let $m$ be a real number.`
 
 Such a letter is a number. As a side of an equation with a vector, a matrix or a set (`$AB=I$`),
 it is not defined. In `If $x\in\mathbb{R}^n$, then …`, `n` is the dimension. A value for `n` comes
 first: `Let $x\in\mathbb{R}^n$ and let $n=2$.` is refused.
+
+A name that stands only in front of parentheses is a function, which the text has to introduce: `If
+$f(2x)=1$, then $f(4x)=2$.` is refused. A letter that is a number elsewhere in the sentence is a
+factor (`$a(b+c)=ab+ac$`). `Let $M$ be an $R$-module.` needs `Let $R$ be a ring.` before it.
 
 **Beside a group, a ring or another type of the article**, such a letter may also be one of its
 elements. If the sentence is a statement about numbers and one about elements as well, it is
@@ -12624,6 +12635,30 @@ refused if only such a sentence says what `m` is. The letter is new where a late
 sentence introduces it itself: after `let`, `fix` or a word like these (`Let $M\ne0$.`), with a
 signature (`If $f\colon A\to B$ is injective, …`), or as the letter of a range (`x` of `for all
 $x>0$`).
+
+Such a sentence can also give a meaning to a symbol or a word that has one already. From there on
+the usual meaning, or the one of an earlier definition, is not used. A later sentence with the
+symbol or the word is refused, and the finding quotes the sentence that is not read:
+
+| not read | refused after it |
+| --- | --- |
+| `Let $\pi$ be the wibble of $G$.`, `There is an element $e$ with $ee=e$.`, `The wibble of $G$ is denoted by $\Gamma$.` | `$\pi>3$`, `$e>2$`, `$\Gamma(3)=2$` |
+| `Here $\pi(x)$ denotes the number of primes up to $x$.`, `We write $\lVert x\rVert$ for the distance from $x$ to the next integer.` | `$\pi(x)$`, but not `$\pi$`; `$\lVert x\rVert$` |
+| `Let $q$ be the nice exponent of $G$.`, where `q` is defined before | `$q>4$` |
+| `Throughout, an integer is called \emph{even} if it is twice a wibble.` | `$n$ is even` |
+| `In this article, rings need not have an identity.` | `Let $R$ be a ring.`, but not `Let $R$ be a ring with identity.` |
+| `All graphs in this article are finite, simple, and undirected.` | `Let $G$ be a graph.`, but not `Let $G$ be a finite graph.` |
+
+A sentence that says the usual meaning (`Here $\pi$ is the circle number.`), one that recalls what a
+symbol is (`Recall that $q$ is …`) and one that only uses it (`The area is $\pi r^2$.`) change
+nothing. What a result or its proof says counts there.
+
+A convention about all objects of a kind is never applied to the results. After `Throughout, all
+groups are finite.`, `Unless otherwise stated, groups are finite.` or `We only consider finite
+groups.`, a claim that introduces a group and does not say `finite` is refused: write `Let $G$ be a
+finite group.` `All groups are finite.` can also be read as a statement, and in the running text it is
+refused itself. So is a sentence about all letters (`All variables are positive.`): say it where a
+result introduces a letter (`Let $x$ be a positive real number.`).
 
 ### Where a letter holds
 
@@ -12694,7 +12729,7 @@ assume that $X$ is compact.`).
 | `We may assume that $n\ge3$.`, `For simplicity, let us assume …`, `In this example we assume …`, `Suppose that $n\ge3$. Then …` | refused: the words do not say whether the condition holds in the result |
 | a second assumption about the letter behind a result (`Suppose that $n\ge3$.`, a theorem, `Suppose now that $n$ is even.`) | refused, unless a word says that it is added (`Suppose, in addition, that …`): the first one may have ended |
 | `We assume that $n$ is large.`, which is not read | refused: the condition would be lost |
-| `We assume that all groups are finite.`, `Throughout this paper, all groups are finite.` | the sentence is refused. A claim is only about the objects that it names, so write the condition where each of them is introduced |
+| `We assume that all groups are finite.`, `Throughout this paper, all groups are finite.` | no condition: a result that introduces a group and does not say `finite` is refused. Write `Let $G$ be a finite group.` |
 
 The words that say how far an assumption or a `Let` holds may also stand at its end: `Let $G$ be a
 finite group throughout this section.`, `… from now on.`, `… in what follows.`
@@ -12929,7 +12964,10 @@ constant.
 
 A word that such a sentence names and that the vocabulary has is read with the meaning of the
 vocabulary. The check lists these words as well (`readFromVocabulary` in its JSON). Compare the
-two meanings, or write the definition in words that are read.
+two meanings, or write the definition in words that are read. Where the sentence says that the
+word has a meaning of its own in the article (`Throughout, an integer is called \emph{even} if …`,
+`A function is called \emph{increasing} if it is strictly increasing and …`), the later sentences
+with the word are refused ([Letters that nothing introduces](#letters-that-nothing-introduces)).
 
 ### Notions that the article does not define
 

@@ -221,6 +221,9 @@ structure Template where
   owes : List BindInfo := []
   /-- The text had a letter with the name of the notation (`d` of `d(n)`) when it was declared: the letter does not hide the notation. -/
   over : Bool := false
+  /-- A sentence has shown that the letters of `owes` are those that hold where the notation is used: `For every $a>0$, we have $s(1)>1$.` would say
+  nothing of its `a` otherwise (`Natural.onlyIntroduced`). -/
+  settled : Bool := false
   /-- The arguments that are functions (`f` of `We write $\mathcal{L}f$ for the Laplace transform of $f$.`): `\mathcal{L}f(s)` is a value of
   `\mathcal{L}f`, while `\lg f(x)` is the notation for `f(x)`. -/
   maps : List Nat := []
@@ -242,6 +245,8 @@ structure SymMacro where
   on : Option Nat := none
   /-- `Template.owes`. -/
   owes : List BindInfo := []
+  /-- `Template.settled`. -/
+  settled : Bool := false
   deriving Repr, Lean.ToExpr, Inhabited
 
 /-- A hypothesis of a result or a proof: `Assume that …`, or the heading of a case. -/
@@ -276,7 +281,7 @@ structure Opened where
   deriving Repr, Inhabited, Lean.ToExpr
 
 /-- A condition of a claim about letters bound before it (`If $x>0$, …` after `Let $x$ be a real number.`): the sentence, the letters that it
-is about, its sort (`Compile.formulaSort`), and the condition. -/
+is about, its sort (`Compile.conditionSort`), and the condition. -/
 structure Said where
   env : Nat
   sent : Nat
@@ -5308,7 +5313,8 @@ values at which the terms `uses` that have it as an index or an argument exist. 
 integers from `1` to `n` (with `x_i<x_{i+1}`, those with `1\le i` and `i+1\le n`), of a family the indices that its
 introduction or its definition says, of a map the elements of its domain. Terms that exist at different values do not say
 it, nor does a term with two of the letters `vs` that the same words bind. `none`: no term says it. With `bound`, the text gives a
-bound (`for all $x>0$`): a term of a definition at a formula of `v` (`f(2x)`) then asks for its value there, and says no more of `v`. -/
+bound (`for all $x>0$`): a term of a definition at a formula of `v` (`f(2x)`) then asks for its value there, and says no more of `v`. The findings are
+final: another wording of the sentence would lose the range. -/
 def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bound : Bool := false) : M (Option ValueDomain) := do
   let found ← valueRanges sc v uses
   let later := (vs.dropWhile (· != v)).drop 1
@@ -5319,11 +5325,11 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
   let int : MT := .id w!"\\mathbb{Z}"
   let at_ (k : Int) : MT := if k == 0 then .id v else if k < 0 then .minus (.id v) (.num (-k).toNat) else .add (.id v) (.num k.toNat)
   if let some t := ranged.find? (·.beside == some false) then
-    fail E.finding (w!"a term of $" ++ t.name ++ w!"$ has a letter beside $" ++ v ++ w!"$ that the formula binds" ++ give)
+    fail E.final (w!"a term of $" ++ t.name ++ w!"$ has a letter beside $" ++ v ++ w!"$ that the formula binds" ++ give)
   match own with
   | [] =>
     if let some t := ranged.head? then
-      fail E.finding (w!"no term of $" ++ t.name ++ w!"$ has $" ++ v ++ w!"$ without another new letter" ++ give)
+      fail E.final (w!"no term of $" ++ t.name ++ w!"$ has $" ++ v ++ w!"$ without another new letter" ++ give)
     let nats := found.filterMap fun t => match t.range with | .nat first => some (t.at_, first) | _ => none
     if nats.isEmpty then return none
     -- (`a_{n-1}` of an infinite sequence: from the index on at which it exists)
@@ -5333,7 +5339,7 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
     return some { base := .set (.id w!"\\mathbb{N}"), conds := (if back == 0 then [] else [.chain (.id v) [(.ge, .num back)]]) ++ more }
   | _ =>
     if let some (x, _, _) := own.find? fun (_, _, r) => match r with | .tuples => true | _ => false then
-      fail E.finding (w!"$" ++ x ++ w!"$ is defined on a set of pairs, or its domain at one argument depends on another" ++ give)
+      fail E.final (w!"$" ++ x ++ w!"$ is defined on a set of pairs, or its domain at one argument depends on another" ++ give)
     -- (the terms at the letter itself, or at an index next to it)
     let direct (e : MT) (r : ValueRange) : Bool := match r, offsetOf v e with
       | .list .., some _ => true
@@ -5342,7 +5348,7 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
     let at0 := own.filter fun (_, e, r) => direct e r
     if let (x, _, r) :: rest := at0 then
       if let some (y, _, _) := rest.find? fun (_, _, r') => !r.same r' then
-        fail E.finding (w!"the terms of $" ++ x ++ w!"$ and of $" ++ y ++ w!"$ do not exist for the same values" ++ give)
+        fail E.final (w!"the terms of $" ++ x ++ w!"$ and of $" ++ y ++ w!"$ do not exist for the same values" ++ give)
     let others := own.filter fun (_, e, r) => !direct e r
     -- (what the other terms need of the letter)
     let mut conds : List MT := []
@@ -5364,7 +5370,7 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
           | .chain (.id w) [(.ge, _)] | .chain (.id w) [(.gt, _)] => !(w == n && up)
           | _ => true).map (MT.substId n e 32)
       -- (an argument that is no number, a set `\lambda(\{x : |x|\le v\})`, says nothing of `v`)
-      | .defined ty _ => if !bound && ty == .real then fail E.finding (w!"an index or an argument of $" ++ x ++ w!"$ is a formula of $" ++ v ++ w!"$" ++ give)
+      | .defined ty _ => if !bound && ty == .real then fail E.final (w!"an index or an argument of $" ++ x ++ w!"$ is a formula of $" ++ v ++ w!"$" ++ give)
       | _ => pure ()
     match at0 with
     | [] =>
@@ -5404,7 +5410,7 @@ def ValueDomain.close (v : Codes) (d : ValueDomain) : M (MT ⊕ (Ty × Option Tm
   | .set s, [] => pure (.inl s)
   | .set s, _ => pure (.inl (.setOf x s cs))
   | .type ty p, [] => pure (.inr (ty, p))
-  | .type .., _ => fail E.finding (w!"a term is taken at a formula of $" ++ v ++ w!"$: say what $" ++ v ++ w!"$ ranges over (for all $" ++ v ++ w!"\\in A$)")
+  | .type .., _ => fail E.final (w!"a term is taken at a formula of $" ++ v ++ w!"$: say what $" ++ v ++ w!"$ ranges over (for all $" ++ v ++ w!"\\in A$)")
 
 /-- The condition that the letter `v` lies in the domain `d` of a binder, as a formula: an interval by its bounds
 (`$b\ge0$` is the binder of `b` over `[0,\infty)`, and the condition `b\ge0`), another domain by membership. -/

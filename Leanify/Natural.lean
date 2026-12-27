@@ -387,6 +387,13 @@ def speaksOf (k : Codes) (r : Items) : Bool :=
       | _ => go [] rest
   go [] r
 
+/-- Whether a word of the pieces binds. Not the `such that` of the one number whose condition they end in, `$m$ is the smallest integer $k$ such that
+$k>3$`: behind `and`, the letter `k` says what goes on with the condition (`speaksOf`), as behind `with`. -/
+def binds (cur : Items) : Bool := has binderWords cur && match cut [ph!"such that"] cur with
+  | some (a, _, r) => has binderWords (a ++ r) || (describedIn cur).isNone ||
+      !((cutLast [ph!"is the", ph!"be the", ph!"denote the", ph!"denotes the"] a).any fun (_, _, np) => np.head?.any (·.isIn (w!"only" :: w!"unique" :: Grammar.superlatives)))
+  | none => true
+
 /-- The clauses of `A, B, and C`: a comma or an `and` separates two of them where the part before it
 is a clause and one starts after it. In a part with a word that binds, `and` may go on with what is
 bound, so nothing is split there. Nor in the condition of a description, `$m$ is the smallest integer $k$ with $k>3$ and $k^2\ne25$`: it goes on with
@@ -408,7 +415,7 @@ def clauses : Nat → List Codes → Items → Items → List Items
       -- (a signature alone is a clause of a condition, `$f\colon A\to B$ and $f$ is …`)
       let whole : Bool := startsClause cur || (match cur with | [.mt s] => isSignature s | _ => false)
       let within : Bool := (describedIn cur).any fun (k, own) => (own || i.key != [44]) && speaksOf k r
-      if whole && startsClause r && !has binderWords cur && !within then
+      if whole && startsClause r && !binds cur && !within then
         cur :: clauses f (seen ++ cur.flatMap fun x => match x with | .mt ts => introNames ts | _ => []) [] r
       else clauses f seen (cur ++ [i]) rest
     | none => clauses f seen (cur ++ [i]) rest
@@ -1785,17 +1792,19 @@ def introducedIn (is : Items) : List New :=
   let rec go : Nat → (q : Option (Option (List Codes))) → (whole cond sign list there : Bool) → Items → List New
     | _, _, _, _, _, _, _, [] => []
     | k, q, whole, cond, sign, list, _, .mt ts :: r =>
-      let binds : Bool := list || match q with
+      -- (`every $n$-dimensional subspace $V$`, `for $\lambda$-almost every $t$`: the letter before a hyphen is none that the phrase introduces)
+      let hyphen : Bool := r.head?.any (·.isIn [[45]])
+      let binds : Bool := !hyphen && (list || match q with
         | some none => true
         | some (some ws) => ws.getLast?.any plural
-        | none => false
+        | none => false)
       let new := (if binds then namedAlone ts else []) ++ params sign ts
       -- (`every integer $n$, $C_n\le4^n$`: one letter, and then the claim)
       let one : Bool := ((is.take k).reverse.takeWhile fun i => match i with | .mt _ => false | _ => true).any (·.isIn [w!"every", w!"each", w!"a", w!"an"])
       let more : Bool := !new.isEmpty && match r.head? with
         | some i => if i.isIn [[44]] then sign || (!one && listGoesOn (new.map (·.1)) r) else i.isIn [w!"and", w!"or"]
         | none => false
-      (if new.isEmpty then [] else [{ place := k, whole, cond := cond && !noun r, letters := new }]) ++ go (k + 1) none whole cond (sign && more) more false r
+      (if new.isEmpty then [] else [{ place := k, whole, cond := cond && !noun r, letters := new }]) ++ go (k + 1) (if hyphen then q else none) whole cond (sign && more) more false r
     | k, q, whole, cond, sign, list, there, i :: r =>
       let w := i.key
       let begun : Bool := q == some none
@@ -1811,6 +1820,30 @@ def introducedIn (is : Items) : List New :=
         | .wd .. => go (k + 1) (q.map fun ws => ws.map (· ++ [w])) whole cond sign false false r
         | _ => go (k + 1) (if i.isIn [[45]] then q else none) whole cond false false false r
   go 0 none false false false false false is
+
+/-- What a sentence states, without the phrases and conditions in front of it: `$r_k\le r_1^k$` of `For every copula $C$ and every $k\ge1$, $r_k\le r_1^k$.`
+Of `Let …` and `Suppose …`, what stands behind `then`. -/
+def statementOf (is : Items) : Items :=
+  let body := is.dropWhile fun i => i.isIn [[44], w!"now", w!"next", w!"then", w!"moreover", w!"furthermore", w!"finally", w!"also", w!"hence", w!"thus",
+    w!"therefore", w!"consequently", w!"in", w!"particular", w!"addition"]
+  if body.head?.any (·.isIn [w!"let", w!"fix", w!"suppose", w!"assume", w!"consider", w!"choose", w!"take", w!"pick"]) then
+    (body.dropWhile fun i => !i.isIn [w!"then"]).drop 1
+  else (front 8 body).2
+
+/-- The letters that the sentences `iss` introduce and that no statement among them names: `C` of `For every copula $C$ and every integer $k\ge1$, we have
+$r_k\le r_1^k$.` The words that introduce such a letter say something only if a notation of the article is about it. -/
+def onlyIntroduced (iss : List Items) : List Codes :=
+  let one (is : Items) : List Codes × List Codes :=
+    let new := introducedIn is
+    let said := statementOf is
+    let start := is.length - said.length
+    let named := said.zipIdx.flatMap fun (i, k) => match i with
+      | .mt ts => (letters ts).filter fun v => !new.any fun x => x.place == start + k && x.letters.any (·.1 == v)
+      | _ => []
+    (new.flatMap fun x => x.letters.map (·.1), named)
+  let all := iss.map one
+  let named := all.flatMap (·.2)
+  ((all.flatMap (·.1)).filter fun v => !named.contains v).eraseDups
 
 /-- The tokens up to the `\}` that closes a set. -/
 def untilClosed : Nat → List PTok → List PTok
