@@ -348,21 +348,45 @@ partial def nameLetters (ps : List NamePart) : List String :=
     | .script _ _ b | .group b => nameLetters b
     | .place _ | .command .. => []
 
+/-- The parts of a name without its braces. Signs that look the same are one: `\ast` and `*`, an accent and its wide form. -/
+partial def flatParts (ps : List NamePart) : List NamePart := ps.flatMap fun p => match p with
+  | .group b => flatParts b
+  | .sign " " => []
+  | .sign "\\ast" => [.sign "*"]
+  | .command c as => [.command ((wideAccent c).getD c) as]
+  | p => [p]
+
 /-- What two names share that cannot be told apart in a reading: the name without the places at its end (`B` for `B_{#}`), and with `\cdot`
 in the others. -/
 partial def nameKey (n : String) : String :=
-  let ps := (flat (nameParts n)).reverse.dropWhile (fun p => match p with
+  let ps := (flatParts (nameParts n)).reverse.dropWhile (fun p => match p with
     | .script _ _ b => !(placesIn b).isEmpty && b.all fun q => match q with | .place _ | .sign "," => true | _ => false
     | _ => false) |>.reverse
   if ps.isEmpty then n else text ps
 where
-  flat (ps : List NamePart) : List NamePart := ps.flatMap fun p => match p with | .group b => flat b | .sign " " => [] | p => [p]
   text (ps : List NamePart) : String := String.join <| ps.map fun p => match p with
     | .place _ => "\\cdot"
     | .sign s => s
-    | .script m _ b => String.singleton m ++ "{" ++ text (flat b) ++ "}"
+    | .script m _ b => String.singleton m ++ "{" ++ text (flatParts b) ++ "}"
     | .group b => text b
-    | .command c as => c ++ String.join (as.map fun a => "{" ++ text a ++ "}")
+    | .command c as => c ++ String.join (as.map fun a => "{" ++ text (flatParts a) ++ "}")
+
+/-- The letters that stand in the places of the name `n` where it looks as the name `g`: `x` for `#^{\ast}` and `x^*`, `s` for `#1^{#2}` and `s^2`. -/
+partial def lettersAt (n g : List NamePart) : Option (List String) :=
+  let letter (p : NamePart) : Option (List String) := match p with
+    | .place _ => some []
+    | .sign s => if s.toList.all Char.isDigit then some [] else if s.length == 1 && s.toList.all Char.isAlpha then some [s] else none
+    | _ => none
+  match flatParts n, flatParts g with
+  | [], [] => some []
+  -- (a numeral has several digits)
+  | [.place _], g => if !g.isEmpty && g.all (letter · == some []) then some [] else match g with | [p] => letter p | _ => none
+  | .place _ :: n, p :: g => do some ((← letter p) ++ (← lettersAt n g))
+  | .sign s :: n, .sign t :: g => if s == t then lettersAt n g else none
+  | .script m _ a :: n, .script m' _ b :: g => if m == m' then do some ((← lettersAt a b) ++ (← lettersAt n g)) else none
+  | .command c as :: n, .command c' bs :: g => if c == c' && as.length == bs.length then do
+      some ((← (as.zip bs).mapM fun (a, b) => lettersAt a b).flatten ++ (← lettersAt n g)) else none
+  | _, _ => none
 
 /-- The types of the arguments of a function. -/
 def Ty.argTypes : Ty → List Ty
@@ -377,8 +401,9 @@ structure PrintNames where
   /-- The classes that a constant needs of its types, which name all of them. -/
   needs : Nat → List Ty := fun _ => []
   lean : Nat → String := fun _ => ""
-  /-- The names of all definitions of the article (`nameKey`). -/
+  /-- The names of all definitions of the article (`nameKey`), and their parts. -/
   keys : List String := []
+  parts : List (List NamePart) := []
   /-- The letters of the types that the article binds. -/
   letters : List String := []
   /-- The classes of the structures that are made with a type (the pairs of the elements of two types): such a type has the others in it. -/
@@ -1210,17 +1235,19 @@ where
   trimComma (pre : String) : String :=
     if pre.endsWith ",\\ " then (pre.dropEnd 2).toString else pre
 
-/-- Whether a term binds a type, whose name is a capital (`typeName`). -/
-def Tm.bindsType : Tm → Bool
-  | .all (.kind _) _ | .ex (.kind _) _ => true
-  | .app f x => bindsType f || bindsType x
-  | .lam _ d b => bindsType d || bindsType b
-  | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y | .and x y | .or x y | .imp x y | .iff x y | .guard x y =>
-    bindsType x || bindsType y
-  | .neg x | .abs x | .powNat x _ | .not x => bindsType x
-  | .cases c v r => bindsType c || bindsType v || bindsType r
-  | .all _ b | .ex _ b | .the _ b => bindsType b
+/-- Whether a part of a term has the property `p`. -/
+def Tm.anyPart (p : Tm → Bool) (t : Tm) : Bool := p t || match t with
+  | .app x y | .lam _ x y | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y
+  | .and x y | .or x y | .imp x y | .iff x y | .guard x y => anyPart p x || anyPart p y
+  | .neg x | .abs x | .powNat x _ | .not x | .all _ x | .ex _ x | .the _ x => anyPart p x
+  | .cases c v r => anyPart p c || anyPart p v || anyPart p r
   | _ => false
+
+/-- Whether a term binds a type, whose name is a capital (`typeName`). -/
+def Tm.bindsType : Tm → Bool := anyPart fun t => match t with | .all (.kind _) _ | .ex (.kind _) _ => true | _ => false
+
+/-- Whether a term has a power with an exponent in figures. -/
+def Tm.hasPower : Tm → Bool := anyPart fun t => match t with | .powNat .. => true | _ => false
 
 /-- The term without what says nothing: the condition `\top` beside another one or in front of a statement, and the exponent 1. -/
 def Tm.plain : Tm → Tm
@@ -1283,8 +1310,10 @@ def leanTex (n : String) : String :=
   "\\operatorname{" ++ n.replace "_" "\\_" ++ "}"
 
 /-- The reading of a term. Its variables have the letters that stand in no name of a definition or constant of the term (`y` for `Let $x=1$.`),
-so that a letter stands for one thing. Two notions do not share a name: a constant of the vocabulary with the name of a definition of the
-article, and the second of two definitions with one name, has its Lean name. (A notion that the article declares has none.) -/
+so that a letter stands for one thing; and none of them makes the name of a definition with a mark of the term: where the article defines `x^*`
+and `s^2`, the conjugate `#^*` is not that of an `x`, and a square not that of an `s`. Two notions do not share a name: a constant of the
+vocabulary with the name of a definition of the article, and the second of two definitions with one name, has its Lean name. (A notion that
+the article declares has none.) -/
 def Tm.tex (cs gs : PrintNames) (ls : List String) (t : Tm) : String :=
   let t := t.plain
   let globs := t.globs.eraseDups
@@ -1298,8 +1327,10 @@ def Tm.tex (cs gs : PrintNames) (ls : List String) (t : Tm) : String :=
   let several := consts.filter fun i => (uses.filter (·.1 == i)).length > 1
   let cs := { rename cs taken with several }
   let types := t.bindsType
-  let letters := (((globs.map gs.name ++ consts.map cs.name).flatMap fun n => nameLetters (nameParts n)) ++
-    (if types then [] else gs.letters)).eraseDups
+  let names := (globs.map gs.name ++ consts.map cs.name).map nameParts
+  let marks := ((if t.hasPower then [nameParts "#1^{#2}"] else []) ++ names).filter (·.any fun p => match p with | .place _ => false | _ => true)
+  let formed := marks.flatMap fun n => gs.parts.flatMap fun g => (lettersAt n g).getD []
+  let letters := (names.flatMap nameLetters ++ formed ++ (if types then [] else gs.letters)).eraseDups
   let free (v : String) : Bool := !letters.contains v && !(types && letters.contains (typeName v))
   let gs := { rename gs twice with
     vars := varNames.filter free, more := (["v", "u", "r", "h"].find? (!letters.contains ·)).getD "v" }
@@ -1488,6 +1519,6 @@ def Doc.printNames (d : Doc) : PrintNames :=
   let names := d.placedNames.toArray
   let types := (d.globs.map (·.ty)).toArray
   { name := fun i => names.getD i s!"g_\{{i}}", type := fun i => types.getD i .prop, lean := defName d
-    keys := names.toList.map nameKey, letters := d.tyVars.map fun e => typeKeyTex e.1 }
+    keys := names.toList.map nameKey, parts := names.toList.map nameParts, letters := d.tyVars.map fun e => typeKeyTex e.1 }
 
 end Leanify

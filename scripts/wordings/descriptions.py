@@ -815,10 +815,12 @@ def in_front(claims, symbol):
 def given(f):
     """An object that a claim defines: the definition, its letter, the quantifiers of the letters that it depends on, and the claim about it. A
     set stands there as `∀S (∀y (S(y) ⇔ P(y)) ⇒ …)`, a number of objects as `∀x (x = #{y : P(y)} ⇒ …)`, and the only object as
-    `∀x (P(x) ⇒ ∀y (P(y) ⇒ y = x) ⇒ …)`."""
+    `∀x (P(x) ⇒ ∀y (P(y) ⇒ y = x) ⇒ …)`. The set may also stand in front of the letters that it depends on (`described`)."""
     before = []
     while f[0] == "\\forall":
-        _, v, _, h, rest = f
+        _, v, T, h, rest = f
+        if "Prop" in T and (found := described(v, h, before, rest)):
+            return found
         if h and h[0] == "\\forall" and h[4][0] == "iff" and h[4][1] == ("holds", ("app", v, ("var", h[1]))):
             return (depends(before), "set", ((h[1], h[4][2]),)), v, before, rest
         if h and h[:3] == ("rel", "=", ("var", v)) and h[3][0] == "count":
@@ -837,6 +839,43 @@ def given(f):
                         others.append((k, *x, ("and", c, h) if c else h, g))
                 return (depends(others), *found), q[1], others, f
     return None
+
+
+def described(v, h, before, f):
+    """A set in front of the letters that it depends on, `∀S ∀n (∀y (S(y) ⇔ P(y)) ⇒ …)`: what `given` finds. Where `h` is `∀y (S(y) ⇒ y ∈ ℤ)`,
+    the condition speaks of the whole numbers alone."""
+
+    def holds(y):
+        return "holds", ("app", v, ("var", y))
+
+    integers = h and h[0] == "\\forall" and h[3:] == (holds(h[1]), ("num", "\\mathbb{Z}", ("var", h[1])))
+    if h and not integers:
+        return None
+    while f[0] == "\\forall":
+        before, f = [*before, f], f[4]
+    assumed = []
+    while f[0] == "imp":
+        assumed, f = [*assumed, *parts(f[1])], f[2]
+    T = "\\mathbb{Z}" if integers else "\\mathbb{R}"
+    says = [a for a in assumed if a[0] == "\\forall" and a[2] == T and not a[3] and a[4][:2] == ("iff", holds(a[1]))]
+    if len(says) != 1:
+        return None
+    y, means = says[0][1], says[0][4][2]
+    condition = shared(("and", ("num", T, ("var", y)), means))
+    names = {*letters(condition)} - {y}
+    for q in reversed(before):
+        if q[1] in names and q[3]:
+            names |= {*letters(q[3])}
+    own, others = [q for q in before if q[1] in names], [q for q in before if q[1] not in names]
+    for a in reversed([a for a in assumed if a is not says[0]]):
+        if own and {*letters(a)} <= names:  # (a condition on the letters that the set depends on)
+            *start, (k, x, X, c, g) = own
+            own = [*start, (k, x, X, shared(("and", c, a)) if c else a, g)]
+        else:
+            f = ("imp", a, f)
+    for q in reversed(others):
+        f = (*q[:4], f)
+    return (depends(own), "set", ((y, condition),)), v, own, f
 
 
 def depends(quantifiers):

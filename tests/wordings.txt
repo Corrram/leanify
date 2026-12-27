@@ -566,10 +566,19 @@ Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is an $x>0$ such that $f(x)
 = Let $f\colon[0,1]\to\mathbb{R}$ be a function. There is $x\in(0,1]$ such that $f(x)=0$.
 
 Let $x_1,\dots,x_n$ be real numbers. If $x_i=x_j$, then $i=j$.
-= Let $x_1,\dots,x_n$ be real numbers. For all $1\le i,j\le n$ with $x_i=x_j$, we have $i=j$.
+= Let $x_1,\dots,x_n$ be real numbers. For all $i,j\in\{1,\dots,n\}$ with $x_i=x_j$, we have $i=j$.
 
 Let $f\colon[0,1]\to\mathbb{R}$ and $g\colon[0,2]\to\mathbb{R}$ be functions. If $f(x)>0$, then $g(x)>0$.
 ! do not exist for the same values
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $f(x_1)<f(x_2)$ for all $x_1<x_2$. Then $f(0)<f(1)$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that, for all $y\in[0,1]$ and all $x<y$ with $0\le x\le 1$, $f(x)<f(y)$. Then $f(0)<f(1)$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x<1$ be such that $f(x)=0$. Then $x>0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Let $x\in[0,1]$ be such that $x<1$ and $f(x)=0$. Then $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(y)>f(x)$ for all $y\ne x$, then $x=0$.
+! nothing says whether the condition is meant for every $x$
 
 # Every word counts
 
@@ -3684,6 +3693,20 @@ Let $H$ be a subgroup of a cyclic group. Let $G$ be a finite group. Then $H$ is 
 
 Let $H$ be a subgroup of a cyclic group. Let $K$ be a subgroup of a finite group. Then $H$ is cyclic and $K$ is finite.
 = Let $G$ be a cyclic group, and let $H$ be a subgroup of $G$. Let $L$ be a finite group, and let $K$ be a subgroup of $L$. Then $H$ is cyclic and $K$ is finite.
+
+Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal.
+! `normal` can be meant in $H$ or in $G$
+
+Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal in $G$.
+~ Let $G$ be a group and let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal in $H$.
+
+#vocab vectors
+
+Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset of $K$ is compact.
+= Let $K\subseteq\mathbb{R}^n$ be compact. Then every closed subset $A$ of $\mathbb{R}^n$ with $A\subseteq K$ is compact.
+
+Let $K\subseteq\mathbb{R}^n$ be bounded. Then every closed subset of $K$ is compact.
+! `closed` can be meant in $K$ or in $\mathbb{R}^n$
 
 #vocab types
 

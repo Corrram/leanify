@@ -2,8 +2,8 @@
 
 Each word is exchanged for one that no form knows, and for known words of its kind (`KINDS`), each formula for an unknown symbol. Then
 the statement is not read, or it is read as something else. A word that can be exchanged without an effect was `ignored`, unless the
-statement has the same reading without its whole sentence (a hypothesis that no claim uses), or docs/writing.md says that the word has
-no effect there (`FREE`)."""
+statement has the same reading without the sentence, or the part of it, in which the word stands (`shorter`: a hypothesis that no claim
+uses), or docs/writing.md says that the word has no effect there (`FREE`). A letter that the statement names once may have any name."""
 
 import os
 import re
@@ -157,15 +157,33 @@ def documented(text, i):
     return any(re.search(b, before) and re.fullmatch(p, parts[i]) and re.search(a, after) for b, p, a in FREE)
 
 
-def without(text, i):
-    """The statement without the sentence of its part `i`."""
-    at = len("".join(TOKEN.findall(text)[:i]))
-    out, start = [], 0
+def shorter(text, i):
+    """The statement without the sentence of its part `i`. Then without less: its part of `Let $b$ be an integer, and let …`, or the range
+    in front of the sentence, `For $n=1$, we have …`."""
+    at, start = len("".join(TOKEN.findall(text)[:i])), 0
     for s in sentences(text):
-        if not start <= at < start + len(s):
-            out.append(s)
+        if start <= at < start + len(s):
+            break
         start += len(s)
-    return "".join(out).strip()
+    before, after, at = text[:start], text[start + len(s) :], at - start
+    yield (before + after).strip()
+    lets = [m.start() for m in re.finditer(r"(,? and|,) let ", s)]
+    if lets and at < lets[0]:
+        yield (before + " Let " + s[lets[0] :].split(" let ", 1)[1] + after).strip()
+    for a, b in zip(lets, [*lets[1:], None]):
+        if a <= at and (b is None or at < b):
+            yield before + s[:a] + ("." if b is None else s[b:]) + after
+    if (m := re.match(rf"\s*For {FORMULA}, ", s)) and at < m.end():
+        yield (before + " " + s[m.end()].upper() + s[m.end() + 1 :] + after).strip()
+
+
+def once(text, part):
+    """Whether a formula is one letter, and the statement has no other formula with it (a statement with an environment is not looked at)."""
+    m = re.fullmatch(r"\$([A-Za-z]|\\[A-Za-z]+)\$", part)
+    if not m or "\\begin{" in text:
+        return False
+    names = [x for p in TOKEN.findall(text) if "$" in p or p.startswith("\\[") for x in re.findall(r"\\[A-Za-z]+|[A-Za-z]", p)]
+    return names.count(m[1]) == 1
 
 
 def statements():
@@ -186,6 +204,8 @@ def test(read, part=slice(None)):
             kept.append((t, i, part, new))
         else:
             yield "right", new, []
-    for (t, i, part, new), r in zip(kept, read([without(t, i) or "$1=1$." for t, i, _, _ in kept])):
-        unused = documented(t, i) or r["read"] and meaning(r) == meaning(res[t])
+    less = [[x or "$1=1$." for x in shorter(t, i)] for t, i, _, _ in kept]
+    reports = dict(zip(sum(less, []), read(sum(less, []))))
+    for (t, i, part, new), texts in zip(kept, less):
+        unused = documented(t, i) or once(t, part) or any(reports[x]["read"] and meaning(reports[x]) == meaning(res[t]) for x in texts)
         yield "right" if unused else "ignored", new, [f"`{part}` is ignored", *res[t]["claims"]]
