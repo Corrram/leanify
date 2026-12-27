@@ -4453,7 +4453,7 @@ def otherObjectText (v : Codes) : Codes :=
 
 /-- Note letters that the sentence takes for numbers, and of which no word says what they are (`St.unsaid`). A letter that the article declares has its kind
 from there. -/
-def noteUnsaid (vs : List Codes) : M Unit := modify fun st => { st with unsaid := vs.filter (fun v => !st.letters.contains v) ++ st.unsaid }
+def noteUnsaid (vs : List Codes) : M Unit := modify fun st => { st with unsaid := (vs.filter fun v => !st.letters.contains v).reverse ++ st.unsaid }
 
 /-- The domain of the quantified variables `vs` without the mark of a bound alone (`for all
 $n\ge1$`, `Math.alone`), and whether they are integers: index letters are, others are real

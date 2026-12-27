@@ -13436,6 +13436,7 @@ def subjTerm (sc : Scope) (s : MT) : M (Tm × Ty) := do
   -- (`the function $f(x)=x^2$ is differentiable at $0$`, `the map $x\mapsto|x|$ is even`: the
   -- real function of `x` on the line, its values defined where the claim uses them)
   if let .mapsto (.id v) body := s then
+    Elab.noteUnsaid [v]
     return ← Elab.lam F sc (.id v) [.real] (some .real) body
   if let some i ← Elab.seqTermVar sc s then
     let b ← Elab.asReal (← term F ((i, .real) :: sc) none s)
@@ -13445,7 +13446,9 @@ def subjTerm (sc : Scope) (s : MT) : M (Tm × Ty) := do
 def subjectTm (sc : Scope) : Subj → M (Tm × Ty)
   -- (`the function $f(x)=x^2$ is differentiable at $0$`: the real function of `x`, its values
   -- defined where the claim uses them)
-  | .math (.mapsto (.id v) body) => Elab.lam F sc (.id v) [.real] (some .real) body
+  | .math (.mapsto (.id v) body) => do
+    Elab.noteUnsaid [v]
+    Elab.lam F sc (.id v) [.real] (some .real) body
   | .math m => term F sc none m
   | .its name => do
     let some (s, sty) := (← get).subject | fail E.referent
@@ -18524,7 +18527,9 @@ def monoTm (sc : Scope) (m : MT) (mono : Mono) : M Tm := do
     | _ => fail E.unsupported
   let (ty, p) ← match dom with
     | some d => domainOf true d
-    | none => pure (.real, none)
+    | none => do
+      Elab.noteUnsaid [x]
+      pure (.real, none)
   if ty != .real then fail E.unsupported
   let et ← asReal (← term F ((x, ty) :: (w!"", ty) :: sc) none e)
   let es ← asReal (← term F ((w!"", ty) :: (x, ty) :: sc) none e)
@@ -22226,6 +22231,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
         return conjAll ps
       -- (without a domain, `the function $x\mapsto e^x$ is strictly increasing`: on the line, or where its terms exist)
       else if adjs.all (fun (_, on) => on.isNone) then
+        Elab.noteUnsaid [v]
         let (fn, _) ← Elab.lam F sc (.id v) [.real] (some .real) body
         let own ← exprDomain sc s (.fn .real .real)
         let ps ← adjs.mapM fun (a, _) => adjectiveTm sc fn (.fn .real .real) (some (own.getD (.lam .real .tt .tt))) a none
@@ -30553,7 +30559,7 @@ structure CState where
   /-- What the running text has said of all letters. No result is read with it. -/
   ofLetters : List LettersSaid := []
   /-- What the last sentence says of all letters. -/
-  saidOfLetters : Option LettersSaid := none
+  saidOfLetters : List LettersSaid := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The sentence with `, that is,` turned into `; that is,`: no longer read through its
@@ -35236,65 +35242,98 @@ def conventionOnLetters (V : Vocab) (ts : List PTok) : Bool :=
         | j => j.isIn [[44], [45]]
   | _ => false
 
-/-- What a sentence of the running text says of all letters: `Throughout, all variables are positive.`, `Lower case letters denote positive integers.`, `We work with
-positive integers only.`, and `All numbers are assumed to be positive.` with the noun of `conventionNoun`. The words have to say what the letters are, and
-`All constants are independent of $n$.` does not. No result is read with such a sentence: a letter behind it that a result takes for a number has to be
-introduced there (`unsaidLetters`). -/
-def saidOfAllLetters (V : Vocab) (convention : Option (List Codes × List Codes)) (s : Sentence) : Option LettersSaid :=
+/-- What a sentence of the running text says of all letters: `Throughout, all variables are positive.`, `Lower case letters denote positive integers, and capital
+letters denote sets.`, `We work with positive integers only.`, and `All numbers are assumed to be positive.` with the noun of `conventionNoun`. The words have to
+say what the letters are, and `All constants are independent of $n$.` does not. No result is read with such a sentence: a letter behind it that a result takes for
+a number has to be introduced there (`unsaidLetters`). -/
+def saidOfAllLetters (V : Vocab) (convention : Option (List Codes × List Codes)) (s : Sentence) : List LettersSaid :=
   let all := Natural.items (Flex.sentenceBody s.toks)
   let ws := all.map fun (i : Natural.Item) => i.key
   let named : Bool := ((ws.zip (ws.drop 1)).any fun x => [w!"this", w!"present", w!"current"].contains x.1 && [w!"section", w!"subsection"].contains x.2) &&
     !ws.any [w!"next", w!"later", w!"subsequent", w!"sections", w!"paper", w!"article"].contains
   let to : LettersSaid := { sec := if named then s.ctx.sec else Elab.everySection, said := Marks.quoteOf s.toks }
   let (is, _) := Marks.withoutPlaces (all.length + 1) all
-  let is := (Natural.after [ph!"we assume that", ph!"we suppose that", ph!"we shall assume that", ph!"we will assume that", ph!"we always assume that",
-    ph!"we tacitly assume that", ph!"here", ph!"assume that", ph!"suppose that"] is).getD is
-  let is := is.dropWhile (·.key == [44])
+  -- (the words of a kind of numbers, and of `natural numbers`, `positive numbers`)
   let kinds : List Codes := [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"real", w!"complex", w!"rational", w!"irrational", w!"natural",
-    w!"integral", w!"integer", w!"integers", w!"number", w!"numbers", w!"reals", w!"prime", w!"primes", w!"even", w!"odd", w!"finite"]
-  let reals (is : Natural.Items) : Bool := match is with
+    w!"integral", w!"integer", w!"integers", w!"reals", w!"rationals", w!"naturals", w!"prime", w!"primes", w!"even", w!"odd"]
+  let small : List Codes := [w!"the", w!"a", w!"an", w!"all", w!"set", w!"of", w!"be", w!"to", w!"as", w!"for", w!"in", w!"over", w!"through", w!"values", w!"always", w!"tacitly",
+    w!"implicitly", w!"assumed", w!"supposed", w!"taken", w!"understood", w!"considered", w!"meant", w!"regarded", w!"used", w!"reserved", w!"denote", w!"denotes", w!"stand",
+    w!"stands", w!"range", w!"ranges", w!"run", w!"runs", w!"mean", w!"represent", w!"elements", w!"members", w!"element", w!"member", w!"from"]
+  let reals (is : Natural.Items) : Bool := match is.filter (!·.isIn small) with
     | [.mt ts] => (Natural.bodyOf ts).map (·.tok) == [.cmd w!"mathbb", .lbrace, .mvar 82, .rbrace]
-    | _ => is.any (·.isIn [w!"real", w!"reals"]) && is.all (·.isIn [w!"real", w!"reals", w!"number", w!"numbers", w!"the", w!"a", w!"all", w!"set", w!"of"])
+    | js => js.any (·.isIn [w!"real", w!"reals"]) && js.all (·.isIn [w!"real", w!"reals", w!"number", w!"numbers"])
+  let isSet (i : Natural.Item) : Bool := match i with | .mt ts => ts.any (·.tok == .cmd w!"mathbb") | _ => false
   let (noun, says) := convention.getD ([], [])
   -- (`All numbers are assumed to be positive.`)
   if [[w!"numbers"], [w!"number"], [w!"real", w!"numbers"], [w!"real", w!"number"]].contains noun then
-    (if says.isEmpty then none else some { to with reals := says == [w!"real"] }) else
+    (if says.isEmpty then [] else [{ to with reals := says == [w!"real"] }]) else
   -- (`We work with positive integers only.`)
+  let short := (is.take 8).filter (!·.isIn [w!"shall", w!"will", w!"always", w!"therefore", w!"thus", w!"hence", w!"here", w!"now", [44]]) ++ is.drop 8
   let only : Option Natural.Items := match Natural.after [ph!"we only work with", ph!"we work only with", ph!"we only consider", ph!"we consider only", ph!"we only deal with",
       ph!"we deal only with", ph!"we only study", ph!"we study only", ph!"we restrict ourselves to", ph!"we restrict to", ph!"we restrict attention to",
-      ph!"we restrict our attention to", ph!"we confine ourselves to", ph!"we limit ourselves to"] is with
+      ph!"we restrict our attention to", ph!"we confine ourselves to", ph!"we limit ourselves to", ph!"we work over", ph!"we work in"] short with
     | some r => some r
-    | none => if is.getLast?.any (·.isIn [w!"only", w!"exclusively"]) then
-        Natural.after [ph!"we work with", ph!"we consider", ph!"we deal with", ph!"we study", ph!"we will work with", ph!"we shall work with"] is.dropLast else none
-  let numbers (r : Natural.Items) : Bool := r.length ≤ 5 && r.getLast?.any (·.isIn [w!"integers", w!"numbers"]) &&
-    r.dropLast.all fun (j : Natural.Item) => match j with | .wd v _ => isConventionAdjective V v || [w!"natural", w!"rational"].contains v | j => j.isIn [[44], [45]]
-  if only.any numbers then some { to with reals := only.any reals } else
-  if noun == [w!"integers"] || noun == [w!"integer"] then (if says.isEmpty then none else some { to with integers := true }) else
-  -- (`All variables are positive.`, `Lower case letters denote positive integers.`)
-  let every : Bool := is.head?.any (·.isIn [w!"all", w!"every", w!"each", w!"any", w!"our"])
-  let is := if every then is.drop 1 else is
-  let is := if every && is.head?.any (·.isIn [w!"the", w!"our"]) then is.drop 1 else is
-  let fonts : List Codes := [w!"lower", w!"lowercase", w!"small", w!"upper", w!"uppercase", w!"capital", w!"case", w!"latin", w!"roman", w!"italic", w!"greek", w!"and", [45]]
-  let front := is.takeWhile (·.isIn fonts)
-  match is.drop front.length with
-  | .wd w _ :: r =>
-    let plural : Bool := [w!"variables", w!"letters", w!"parameters", w!"unknowns", w!"indices"].contains w
-    if front.length > 6 || !(plural || (every && [w!"variable", w!"letter", w!"parameter", w!"constant", w!"constants", w!"quantities", w!"index"].contains w)) then none else
-    let r := (Natural.after [ph!"that occur", ph!"that appear", ph!"which occur", ph!"which appear", ph!"occurring", ph!"appearing", ph!"considered", ph!"that we use",
-      ph!"that we consider", ph!"we use", ph!"we consider", ph!"used"] r).getD r
-    let within := Natural.after [ph!"range over", ph!"ranges over", ph!"run over", ph!"runs over", ph!"run through", ph!"runs through", ph!"are elements of", ph!"is an element of",
-      ph!"belong to", ph!"belongs to", ph!"lie in", ph!"lies in", ph!"are in", ph!"take values in", ph!"takes values in", ph!"are taken from"] r
-    let said := Natural.after [ph!"are assumed to be", ph!"are supposed to be", ph!"are taken to be", ph!"are understood to be", ph!"are tacitly assumed to be",
-      ph!"will be", ph!"will always be", ph!"are always", ph!"are", ph!"is assumed to be", ph!"is always", ph!"is", ph!"denote", ph!"denotes", ph!"always denote", ph!"always denotes",
-      ph!"will denote", ph!"will always denote", ph!"stand for", ph!"stands for", ph!"represent", ph!"are used for", ph!"are reserved for", ph!"take"] r
-    if !(within.any (fun (r : Natural.Items) => !r.isEmpty) || said.any fun (r : Natural.Items) => r.length ≤ 12 && r.any (·.isIn kinds)) then none else
+    | none => if short.getLast?.any (·.isIn [w!"only", w!"exclusively"]) then
+        Natural.after [ph!"we work with", ph!"we consider", ph!"we deal with", ph!"we study"] short.dropLast else none
+  let numbers (r : Natural.Items) : Bool := r.length ≤ 6 && r.getLast?.any (·.isIn [w!"integers", w!"numbers", w!"reals", w!"rationals"]) &&
+    r.dropLast.all fun (j : Natural.Item) => match j with | .wd v _ => isConventionAdjective V v || v == w!"the" || kinds.contains v | j => j.isIn [[44], [45]]
+  if only.any numbers then [{ to with reals := only.any reals }] else
+  if noun == [w!"integers"] || noun == [w!"integer"] then (if says.isEmpty then [] else [{ to with integers := true }]) else
+  -- (`All variables are positive.`, `Convention: lower case letters denote positive integers.`)
+  let plural : List Codes := [w!"variables", w!"letters", w!"parameters", w!"unknowns", w!"indices"]
+  let single : List Codes := [w!"variable", w!"letter", w!"parameter", w!"unknown", w!"index", w!"constant", w!"constants", w!"quantities",
+    w!"number", w!"numbers", w!"integer", w!"integers"]
+  let fonts : List Codes := [w!"lower", w!"lowercase", w!"small", w!"upper", w!"uppercase", w!"capital", w!"case", w!"latin", w!"roman", w!"italic", w!"greek"]
+  let leads : List Codes := fonts ++ [[44], [45], [58], w!"and", w!"we", w!"it", w!"that", w!"assume", w!"assumed", w!"suppose", w!"supposed", w!"understood", w!"agree", w!"agreed",
+    w!"recall", w!"use", w!"reserve", w!"shall", w!"will", w!"always", w!"tacitly", w!"is", w!"here", w!"by", w!"default", w!"as", w!"usual", w!"for", w!"simplicity", w!"convenience",
+    w!"convention", w!"conventions", w!"notation", w!"now", w!"also", w!"moreover", w!"furthermore", w!"further", w!"finally", w!"below", w!"above", w!"in", w!"this", w!"the", w!"our",
+    w!"all", w!"every", w!"each", w!"any", w!"a", w!"an", w!"other", w!"remaining", w!"occurring", w!"appearing"]
+  let naming : List Codes := [w!"denote", w!"denotes", w!"stand", w!"stands", w!"represent", w!"represents", w!"range", w!"ranges", w!"run", w!"runs", w!"belong", w!"belongs",
+    w!"lie", w!"lies", w!"mean", w!"means", w!"take", w!"takes", w!"for"]
+  let being : List Codes := [w!"are", w!"is", w!"will", w!"shall"]
+  let ends : List Codes := [[44], [59], [40], w!"because", w!"since", w!"if", w!"when", w!"whenever", w!"unless", w!"where", w!"but", w!"while", w!"so", w!"and"]
+  let isKind (is : Natural.Items) : Bool := is.any (fun i => i.isIn kinds || isSet i) || (is.zip (is.drop 1)).any fun x => x.2.isIn [w!"number", w!"numbers"] && !x.1.isIn small
+  let sort (front : Natural.Items) : LettersSaid :=
     let has (l : List Codes) : Bool := front.any (·.isIn l)
-    let small := has [w!"lower", w!"lowercase", w!"small"]
-    let capital := has [w!"upper", w!"uppercase", w!"capital"]
+    let low := has [w!"lower", w!"lowercase", w!"small"]
+    let high := has [w!"upper", w!"uppercase", w!"capital"]
     let latin := has [w!"latin", w!"roman", w!"italic"]
-    let greek := has [w!"greek"]
-    some { to with small := small && !capital, capital := capital && !small, latin := latin && !greek, greek := greek && !latin, reals := (within.orElse fun _ => said).any reals }
-  | _ => none
+    { to with small := low && !high, capital := high && !low, latin := latin && !has [w!"greek"], greek := has [w!"greek"] && !latin }
+  let rec go : Nat → Natural.Items → List LettersSaid
+    | 0, _ => []
+    | f + 1, is =>
+      let front := is.takeWhile (!·.isIn (plural ++ single))
+      match is.drop front.length with
+      | [] => []
+      | n :: r =>
+        -- (`Positive integers are denoted by lower case letters.`)
+        if front.any (·.isIn [w!"denote", w!"denoted"]) && front.any (·.key == w!"by") && isKind front && !front.any (·.isM) then
+          let named := (front.takeWhile fun (i : Natural.Item) => i.key != w!"by").filter fun (i : Natural.Item) => !i.isIn [w!"we", w!"are", w!"denoted"]
+          [{ sort front with reals := reals named }] else
+        if !front.all (·.isIn leads) || !(n.isIn plural || front.any (·.isIn [w!"all", w!"every", w!"each", w!"any", w!"our", w!"a", w!"an", w!"other", w!"remaining"])) then [] else
+        let about := r.takeWhile (!·.isIn (naming ++ being))
+        -- (`Letters such as $a$ and $b$ denote integers.`, but `The letters $a$ and $b$ denote integers.` is about these)
+        if about.any (·.isM) && !about.any (·.isIn [w!"such", w!"like", w!"except", w!"than"]) then [] else
+        match r.drop about.length with
+        | [] => []
+        | v :: r =>
+          let clause := (r.takeWhile (!·.isIn (ends.filter (· != w!"and")))).length
+          let whole := r.take clause
+          -- (`Small letters denote integers and capital letters denote sets.`)
+          let part := match whole.findIdx? (·.isIn (plural ++ single)) with
+            | some k => match (whole.take k).findIdx? (fun (i : Natural.Item) => i.key == w!"and") with | some j => whole.take j | none => whole
+            | none => whole
+          let what := part.dropWhile (·.isIn (small.filter (![w!"elements", w!"element", w!"members", w!"member"].contains ·)))
+          let isNoun (i : Natural.Item) : Bool := match i with
+            | .wd w _ => isConventionNoun V [w] || [w!"elements", w!"element", w!"members", w!"member", w!"points", w!"vectors", w!"matrices", w!"sets", w!"functions"].contains w
+            | _ => false
+          let ofIntegers : Bool := n.isIn [w!"integer", w!"integers"]
+          -- (`All integers are positive.`, but `Every integer is a rational number.` is true of all integers)
+          let usual : Bool := what.all (·.isIn [w!"number", w!"numbers"]) ||
+            (ofIntegers && !what.any (·.isIn [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"even", w!"odd", w!"prime"]))
+          let says : Bool := !what.isEmpty && !usual && (isKind what || (if v.isIn naming then what.any (fun i => i.isM || isNoun i) || what.length ≤ 3 else what.any isNoun))
+          (if says then [{ sort front with integers := ofIntegers || n.isIn [w!"indices", w!"index"], reals := reals what }] else []) ++ go f (r.drop part.length)
+  go (is.length + 1) is
 
 /-- Whether a sentence about all letters is about the letter `v` of the sentence `toks`. The letters of integers are those of an index, and all of a sentence
 about divisors, and a sentence that calls all letters real numbers is about them too: the reading takes the other letters for real numbers. -/
@@ -35311,7 +35350,9 @@ def LettersSaid.isAbout (x : LettersSaid) (toks : List PTok) (v : Codes) : Bool 
 /-- The finding for the sentence `s`, read in the step from `c` to `r`, that takes a letter for a number and does not say what it is, where the running text says it of
 all letters. -/
 def unsaidLetters (c r : CState) (s : Sentence) : Option Codes :=
-  let vs := r.st.unsaid.eraseDups.reverse.filter (Compile.writes s.toks)
+  let unsaid := r.st.unsaid.eraseDups.reverse
+  -- (in the order in which the sentence writes them, `$x_1$` as `$x$`)
+  let vs := (s.toks.flatMap fun t => unsaid.filter fun v => Compile.writes [t] v || Compile.writes [t] (v.takeWhile (· != 95))).eraseDups
   (c.ofLetters.filter fun x => x.sec == s.ctx.sec || x.sec == Elab.everySection).findSome? fun x =>
     match vs.filter (x.isAbout s.toks) with
     | [] => none
@@ -36283,9 +36324,9 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
         { r with ownWords := { name := noun, needs := says, alone := true, message := message } :: r.ownWords }
   -- (`All letters denote positive integers.`)
   let final : Bool := match r.outcomesRev.head? with | some (.failed e) => e.isFinding | _ => false
-  let saidOfLetters : Option LettersSaid := if s.ctx.kind != .text || (convention.isNone && final) then none else
+  let saidOfLetters : List LettersSaid := if s.ctx.kind != .text || (convention.isNone && final) then [] else
     saidOfAllLetters c.st.vocab convention s
-  let ofLetters : Bool := s.ctx.kind == .text && convention.isNone && !final && (saidOfLetters.isSome || conventionOnLetters c.st.vocab s.toks)
+  let ofLetters : Bool := s.ctx.kind == .text && convention.isNone && !final && (!saidOfLetters.isEmpty || conventionOnLetters c.st.vocab s.toks)
   let r := if !ofLetters then r else refuse (w!"the article says this of all of its letters, and no result is read with it: say it where a result introduces a letter (as in `Let $x$ be a positive real number.`)")
   -- (`Assume $x<5$.` about a letter that the running text has introduced)
   let r := match r.outcomesRev with
@@ -36895,7 +36936,7 @@ together with all others (`unsaidLetters`). -/
 def compileNoted (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let refused (msg : Codes) (ofLetters : List LettersSaid := c.ofLetters) : CState :=
     { c.goOn (compileUnread envs c s msg) s (some (s.ctx.env, s.ctx.items, s.toks, c.inForce envs s)) with
-      passed := c.passed, ofLetters, saidOfLetters := none }
+      passed := c.passed, ofLetters, saidOfLetters := [] }
   match BodyMacros.usedIn s.toks with
   | some n => refused (BodyMacros.message n)
   | none =>
@@ -36903,12 +36944,12 @@ def compileNoted (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CSta
   | some w => refused (w!"the sentence breaks off after \"" ++ w ++ w!"\"")
   | none =>
   let r := compileOne envs { c with st := { c.st with unsaid := [] } } s
-  let ofLetters := r.saidOfLetters.toList ++ c.ofLetters
+  let ofLetters := r.saidOfLetters ++ c.ofLetters
   match (if r.wasRead && !c.ofLetters.isEmpty then unsaidLetters c r s else none) with
   | some msg => refused msg ofLetters
   | none =>
   let (places, cites) := if !r.wasRead || s.ctx.standing then ([], []) else passedOver envs c r s
-  { CState.withCites c r s cites with passed := if places.isEmpty then c.passed else c.passed ++ [(c.idx, places)], ofLetters, saidOfLetters := none }
+  { CState.withCites c r s cites with passed := if places.isEmpty then c.passed else c.passed ++ [(c.idx, places)], ofLetters, saidOfLetters := [] }
 
 /-- Compile a list of sentences, starting from a compiler state. -/
 def compileAll (envs : List (Codes × Nat)) (c : CState) (ss : List Sentence) : CState :=
