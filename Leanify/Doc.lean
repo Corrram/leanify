@@ -3842,10 +3842,29 @@ def wordsFor (st : St) (t : Ty) (ws : List Codes) : List Codes :=
   let mine (v : Codes) : Bool := marked.any fun w => v == w || Grammar.DefForm.singular w == some v || (counterparts w).contains v
   if st.notions.any fun (x : List Codes × Nat) => x.1.any (fun v => unmark v != v && mine (unmark v)) && st.isAbout x.2 t then ws else ws.map unmark
 
+/-- Whether the marked words among `ws`, a phrase that is said of an object of the type `t`, have their usual meaning: the article does not define them for such
+objects, nor, behind a preposition (`a sequence of positive real numbers`), for those of the noun there. -/
+def usualIn (st : St) (t : Ty) (ws : List Codes) : Bool :=
+  let preps : List Codes := [w!"of", w!"in", w!"on", w!"with", w!"from", w!"to", w!"into", w!"for", w!"over", w!"between", w!"by", w!"whose", w!"that", w!"which",
+    w!"such", w!"where"]
+  let parts := ws.foldr (fun w (acc : List Codes × List (List Codes)) => if preps.contains w then ([], acc.1 :: acc.2) else (w :: acc.1, acc.2)) ([], [])
+  let usual (t : Ty) (part : List Codes) : Bool := part.map unmark == part || wordsFor st t part == part.map unmark
+  let typeOf (part : List Codes) : Option Ty := (part.getLast?.map unmark).bind fun w =>
+    let is (l : List Codes) : Bool := l.any fun n => w == n || Grammar.DefForm.singular w == some n
+    if is [w!"number", w!"integer", w!"real", w!"prime", w!"rational"] then some .real
+    else if is [w!"function", w!"map", w!"sequence"] then some (.fn .real .real)
+    else if is [w!"set", w!"subset", w!"interval"] then some (.fn .real .prop) else none
+  usual t parts.1 && parts.2.all fun part => part.map unmark == part || (typeOf part).any fun u => usual u part
+
 /-- `wordsFor`, of the words of a phrase. -/
 def phraseFor (st : St) (t : Ty) (cs : List Chunk) : List Chunk :=
   let ws := cs.filterMap fun c => match c with | .w w => some w | _ => none
-  if ws.map unmark == ws || wordsFor st t ws == ws then cs else cs.map fun c => match c with | .w w => .w (unmark w) | c => c
+  if ws.map unmark == ws || !usualIn st t ws then cs else cs.map fun c => match c with | .w w => .w (unmark w) | c => c
+
+/-- Whether `x` is a numeral, and a marked word among `ws` is said of the elements of a type of the article: `$1$ is central`. -/
+def isElementOf (st : St) (x : Tm × Ty) (ws : List Codes) : Bool := match x.1 with
+  | .num _ => st.notions.any fun (n : List Codes × Nat) => n.1.any (fun w => unmark w != w && ws.contains w) && match st.saidOf n.2 with | some (.tvar _) => true | _ => false
+  | _ => false
 
 /-- The entries of `all`, in their order, that may have a phrase that begins at `cs`: those that are
 left out have none (`matchPhrase`). `t` are the entries by their words (`Generic.phrases`) without
@@ -7631,6 +7650,15 @@ def nounPhraseOwn (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         set st0
         let r ← tryCatch (some <$> nounPhrase1Core np' outer) fun e' => if e'.isFinding then throw e' else pure none
         if let some b := r then return b
+        set st0
+      -- (a word of the article that is a noun of the vocabulary too, `prime`: before another noun it is the adjective, `a prime real number`)
+      let both := st0.nouns.filter fun x => st0.notions.contains x && (wordsOf np).any fun w => x.1.contains w
+      if !both.isEmpty then
+        set { st0 with nouns := st0.nouns.filter fun x => !both.contains x }
+        let r ← tryCatch (some <$> nounPhrase1Core np outer) fun e' => if e'.isFinding then throw e' else pure none
+        if let some b := r then
+          modify fun st => { st with nouns := st0.nouns }
+          return b
         set st0
     let some np' := variableRight np | throw e
     if !(e.code == E.nounWords || e.code == E.noun || e.code == E.type) then throw e
@@ -18225,7 +18253,8 @@ def onOwnDomain (sc : Scope) (φ : MT) : M MT := do
 modifiers with the same words. `s` is the subject as the text writes it: a function that it writes by a formula, `$f+g$`, has the domain that the
 formula says (`exprDomain`). -/
 def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT := none) : M Tm := do
-  let cs := phraseFor (← get) x.2 cs
+  let stw ← get
+  let cs := if isElementOf stw x (wordsOf cs) then cs else phraseFor stw x.2 cs
   -- (`$\{u,v\}$ is an edge of $G$`: the unordered pair, where the words are a noun of such pairs and of no set)
   let x ← match Elab.twoElements x.1 x.2 with
     | some (_, _, a) => do
@@ -19275,7 +19304,7 @@ def isATm (c : SentCtx) (sc : Scope) (s : MT) (np : List Chunk) (neg : Bool) : M
       let st ← get
       let x ← tryCatch (some <$> subjTerm sc s) fun _ => pure none
       set st
-      pure (match x with | some x => phraseFor st x.2 np | none => np)
+      pure (match x with | some x => if isElementOf st x (wordsOf np) then np else phraseFor st x.2 np | none => np)
     -- (the form after `is` of a verb of the article before `by` and a noun phrase: `$x$ is
     -- dominated by every positive integer`)
     if !(← get).verbs.isEmpty then
@@ -20024,7 +20053,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       | none => pure st
     unless names.all (fun n => (notionOf st n).isSome || knownStart st (nameChunks n)) do fail E.prose
     let x ← subjTerm sc s
-    let names := names.map (wordsFor st x.2)
+    let names := names.map fun n => if isElementOf st x n then n else wordsFor st x.2 n
     for n in names do
       if (notionOf st n).isNone then realOfReal x.2 n
     -- a name the article does not define is an adjective of the vocabulary
@@ -20533,7 +20562,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
         pure none)
     if let some p := typeFirst then return p
     tryCatch (do
-    let ps ← (adjs.map fun x => (wordsFor stAdj ty x.1, x.2)).mapM fun (a, on) =>
+    let ps ← (adjs.map fun x => (if isElementOf stAdj (t, ty) x.1 then x.1 else wordsFor stAdj ty x.1, x.2)).mapM fun (a, on) =>
       match seqKey, on, (if ty == .fn .real .real then seqAdjective t a termNumbers else none) with
       | some _, none, some p => pure p
       | _, _, _ => do
@@ -26176,7 +26205,8 @@ the usual meaning of the word, and is refused. -/
 open Compile (ownMark unmark)
 
 /-- A word with a usual meaning that the article defines, and the sentence that does so. `beside`: the word of the article for a word that has no definition
-of its own, and whose usual meaning is that of a pair (`decreasing`, where the article says `increasing` with `<`; `unbounded`, where it defines `bounded`). -/
+of its own, and whose usual meaning is that of a pair (`decreasing`, where the article says `increasing` with `<`; `concave`, where it calls a function convex that is
+so at midpoints; `unbounded`, where it defines `bounded`). -/
 structure CoreWord where
   name : List Codes
   said : Codes
@@ -26237,19 +26267,49 @@ def onlyMarks (names : List (List Codes)) (st : St) : St :=
   { st with notions := keep st.notions, nouns := keep st.nouns, classes := keep st.classes, named := keep st.named, ops := keep st.ops, preds := keep st.preds,
             prefixed := keep st.prefixed, objNouns := st.objNouns.filter fun x => usual x.1 }
 
-/-- Whether a condition on functions compares values by `<` in the end: `$f(x)<f(y)$ whenever $x<y$`. -/
-def endsStrictly : Tm → Bool
-  | .lam _ _ b | .all _ b | .ex _ b => endsStrictly b
-  | .imp _ q | .guard _ q => endsStrictly q
-  | .and p q => endsStrictly p && endsStrictly q
-  | .lt _ _ => true
+/-- The relation behind the ranges of a condition, with their number and the hypotheses behind the last one: `$f(x)\le f(y)$` of `$f(x)\le f(y)$ whenever
+$x\le y$`. -/
+def relationOf : Tm → Nat → List Tm → Nat × List Tm × Tm
+  | .all _ b, n, _ => relationOf b (n + 1) []
+  | .imp p q, n, hyps =>
+    let rec parts : Tm → List Tm
+      | .and a b => parts a ++ parts b
+      | a => [a]
+    relationOf q n (parts p ++ hyps)
+  | .guard _ q, n, hyps => relationOf q n hyps
+  | p, n, hyps => (n, hyps, p)
+
+/-- A linear expression with the values of `f` in the place of its points, `$tf(x)+(1-t)f(y)$` of `$tx+(1-t)y$`. `t`: the letter that is no point. -/
+def valuesAt (f : Tm) (t : Nat) : Tm → Tm
+  | .loc i => if i == t then .loc i else .app f (.loc i)
+  | .add a b => .add (valuesAt f t a) (valuesAt f t b)
+  | .sub a b => .sub (valuesAt f t a) (valuesAt f t b)
+  | .mul a b => .mul (valuesAt f t a) (valuesAt f t b)
+  | x => x
+
+/-- Whether `value` defines the word `w` as everyone does: `increasing` by `$f(x)\le f(y)$ whenever $x\le y$`, `convex` by `$f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$`. -/
+def saysUsual (w : Codes) (value : Tm) : Bool :=
+  let (n, hyps, rel) := relationOf (match value with | .lam _ _ b => b | v => v) 0 []
+  let f : Tm := .loc n
+  let grows (a b : Tm) : Bool := hyps.any (fun p => p == .le a b || p == .lt a b) || b == .add a (.num 1)
+  let between (l r : Tm) : Bool := n == 3 && [0, 1, 2].any fun t => r == valuesAt f t l && r != valuesAt f 3 l
+  match rel with
+  | .le (.app g a) r =>
+    if w == w!"convex" then g == f && between a r else
+    match r with
+    | .app h b =>
+      if w == w!"increasing" then g == f && h == f && grows a b
+      else if w == w!"decreasing" then g == f && h == f && grows b a
+      else w == w!"concave" && h == f && between b (.app g a)
+    | _ => false
+  | .le l (.app h b) => w == w!"concave" && h == f && between b l
   | _ => false
 
 /-- The words whose usual meaning goes with that of the word `w`, which the article defines by `value`. -/
 def besideWords (V : Vocab) (w : Codes) (value : Tm) : List Codes :=
   let pairs : List (Codes × List Codes) := [(w!"increasing", [w!"decreasing", w!"monotone", w!"monotonic"]), (w!"decreasing", [w!"increasing", w!"monotone", w!"monotonic"]),
     (w!"convex", [w!"concave"]), (w!"concave", [w!"convex"])]
-  (([w!"un", w!"dis", w!"in", w!"ir"].map (· ++ w)).filter fun x => hasMeaning V [x]) ++ (if endsStrictly value then (pairs.lookup w).getD [] else [])
+  (([w!"un", w!"dis", w!"in", w!"ir"].map (· ++ w)).filter fun x => hasMeaning V [x]) ++ (if saysUsual w value then [] else (pairs.lookup w).getD [])
 
 /-- The finding for a sentence that is read with the usual meaning of a word only. -/
 def CoreWord.message (o : CoreWord) : Codes :=
@@ -30297,7 +30357,9 @@ def noteUnread (s : Sentence) (tells : List Marks.Telling) (behind : Nat → Boo
   let isNumbers (k : Codes) : Bool := (w!"\\mathbb{").isPrefixOf k
   let own : List OwnMeaning := tells.flatMap fun t =>
     -- (`\ln` and `\log` are one function for the reader)
-    let ks := (t.keys.map fun k => if k == w!"\\ln" then w!"\\log" else k).filter fun k => Marks.hasUsual k && (!Marks.agrees k t.formula t.what || (isNumbers k && st.defines k))
+    let isLn := t.formula.any (·.tok == .cmd w!"ln")
+    let ks := (t.keys.map fun k => if k == w!"\\ln" then w!"\\log" else k).filter fun k =>
+      Marks.hasUsual k && (!Marks.agrees k t.formula t.what || (isNumbers k && st.defines k) || (isLn && k == w!"\\log" && Marks.otherBase t.what))
     if ks.isEmpty then [] else
     let head := match Flex.splitTop Marks.saysOf t.formula with | some (l, _, _) => l | none => t.formula
     -- (`For $0\le e\le\frac12$, …`: the symbol does not stand on the left)
@@ -31362,7 +31424,8 @@ def hasAll : Tm → Bool
   | .lam _ _ b | .all _ b => hasAll b
   | .and p q => hasAll p && hasAll q
   | .imp _ q | .guard _ q => hasAll q
-  | .iff _ q => q == .tt
+  | .iff _ q => hasAll q
+  | .app f _ => hasAll f
   | .tt => true
   | _ => false
 
