@@ -12513,8 +12513,8 @@ letter goes on with the range. A term of a sequence is never an object of a rang
 | `Let $a$ and $b$ be real numbers. If $a\le b+\varepsilon$ for all $\varepsilon>0$ and $b\le a$, then $a=b$.` (`Suppose that`) | two conditions |
 | `We have $x+y>0$ for all $x>0$ and $y>0$.` | one range for both letters |
 
-**Behind an existence.** A range or a condition behind `there is …`, `there is no …`,
-`No integer $n$ satisfies …`, `at most one …` or `exactly two …` belongs to the statement about the
+**Behind an existence.** A range or a condition behind `there is …` (also with `at most one` or
+`exactly two`), `there is no …` or `No integer $n$ satisfies …` belongs to the statement about the
 object if it names the object, and to the whole sentence if it names a letter that is known.
 
 | written | read as |
@@ -12549,12 +12549,13 @@ These are refused:
 | --- | --- | --- |
 | `Let $f\colon[0,1]\to\mathbb{R}$ be continuous and differentiable on $(0,1)$.` | the function has a domain of its own: on which set is it continuous? | `continuous on $[0,1]$ and differentiable on $(0,1)$` |
 | `$f$ is continuous on $[0,1]$ but not uniformly continuous.` | is the set meant for both? | `continuous on $[0,1]$ but not uniformly continuous on $[0,1]$` |
-| `$f$ is continuous and zero on $[1,2]$.` | is `f` continuous on `[1,2]`, or everywhere? | the set behind each word |
+| `$f$ is continuous and zero on $[1,2]$.` | is `f` continuous on `[1,2]`, or everywhere? | `$f$ is continuous on $[1,2]$ and $f$ is zero on $[1,2]$` |
 | `$f$ is increasing or $f$ is decreasing on $[0,1]$.`, `$f$ is bounded and attains its maximum on $[0,1]$.` | is the set meant for both statements? | the set of each: `$f$ is increasing on $[0,1]$ or $f$ is decreasing on $[0,1]$` |
 
-With a comma, `$f$ is convex, and $f$ is increasing on $[0,1]$`, the set belongs to the last statement
-alone. So it does where the words of the first are about the whole function (`$f$ is even and $f$ is
-increasing on $[0,1]$`), and where the set is the domain of the function, nothing is open.
+Behind a comma (`$f$ is convex, and $f$ is increasing on $[0,1]$`), the set belongs to the last
+statement alone. So it does where the words of the first one are about the whole function
+(`$f$ is even and $f$ is increasing on $[0,1]$`). Where the set is the domain of the function, both
+readings agree, and the sentence is read.
 
 ### Negated lists
 
@@ -12578,7 +12579,8 @@ after `are not`:
 | `$n$ is not even or prime.` | neither of the two, or not one of them? | `is neither even nor prime`, or `is not even or not prime` |
 | `a set that is not empty, closed and bounded` | is `not` about the first item, or about the whole list? | the word with `not` behind another one: `closed, not empty and bounded` |
 
-`tests/NaturalScope` has examples of these rules and refusals, and of the ranges and conditions above.
+`tests/NaturalScope` has examples of these rules and refusals, and of the ranges and conditions
+above.
 
 ### Displays in a sentence
 
@@ -12618,7 +12620,7 @@ line:
 | `Let $x>5$. Then \[ x^2>1 \quad\text{for all }x>1. \]` (`every`, `each`, `any`, `\qquad\forall x>1`; in each row of a display) | about all numbers `$x>1$`, as in the line: behind `for all`, the new bound takes the place of the older one ([Letters that several sentences share](#letters-that-several-sentences-share)) |
 | `Let $a$ and $b$ be real numbers. Then \[ a>1, \qquad b>2. \]` | two statements. The first formula does not have the letter of the second one. After `Set $f(x)=x+b$.`, `$f(1)\ge1$` has the letter `b` |
 | `Let $x$ be a real number. Then \[ x^2>1, \qquad x>1. \]`, `For every real number $x$ we have \[ \lvert x\rvert=x, \qquad x\ge0. \]` | a condition on `x` |
-| `\begin{align*} \lvert x\rvert&=x, &&x\ge0,\\ \lvert x\rvert&=-x, &&x<0 \end{align*}`, with an `x` as before or a new one (`\qquad(x\ge0)`, `\text{for }x\ge0`) | what stands at the end of a row is about this row: two statements, one for `$x\ge0$` and one for `$x<0$`. In one row (`\[ \lvert x\rvert=x\quad(x\ge0),\qquad \lvert x\rvert=-x\quad(x<0) \]`) this is refused |
+| `\begin{align*} \lvert x\rvert&=x, &&x\ge0,\\ \lvert x\rvert&=-x, &&x<0 \end{align*}`, with the `x` of the text or a new one (`\qquad(x\ge0)`, `\text{for }x\ge0`) | what stands at the end of a row is about this row: two statements, one for `$x\ge0$` and one for `$x<0$`. In one row (`\[ \lvert x\rvert=x\quad(x\ge0),\qquad \lvert x\rvert=-x\quad(x<0) \]`) this is refused |
 | `Let $x$ be a real number with $x^3>1$. Then \[ x^2>1, \qquad x>0. \]` | refused: the text has a condition on `x`, so `$x>0$` may be one more statement or one more condition. Write `\quad\text{and}\quad` or `\quad\text{if }` in front of it. A condition of a later letter counts too: after `Let $a$ and $b$ be real numbers with $a>b$.`, `$a\ge0$` at the end of a display is refused. The same after `For every $x>1$ we have`, behind several formulas that name `x` (`\[ x^2\ge0, \qquad x^4\ge0, \qquad x>0. \]`), and with a bound that names its own letter (`$x\le\lvert x\rvert$`) |
 
 **A letter that the text has not introduced** gets its range from the last formula:
@@ -12640,7 +12642,7 @@ After `Let $(a_n)$ be a sequence of real numbers.`, `a_n` is the general term. A
 | `Let $(a_n)$ be a sequence with $a_n>0$.`, `Suppose that $a_n\le a_{n+1}$.`, `Then $a_n^2\ge0$.` | the same with `for all $n$` |
 | `Let $(a_n)_{n\ge1}$ be a sequence with $a_n>0$.` | for all `$n\ge1$`: a sequence begins at the index that it is introduced with, and at `0` without one |
 | `If $a_n>1$, then $a_n^2>1$.` | for every index `n`, the condition and the claim |
-| `$(a_n)$ is bounded`, `$a_n\to0$`, in a claim `$a_n=O(1)$` (after `Implied constants are absolute.`) | said of the sequence |
+| `$(a_n)$ is bounded`, `$a_n\to0$`, in a claim `$a_n=O(1/n)$ as $n\to\infty$` | said of the sequence |
 | `Let $(x_n)$ be a sequence of real numbers that converges to $x$. Then $x_n\le x$ for all $n$.` | the limit may have the letter of the sequence: `$x$` alone is the number |
 
 A condition on the sequence has to be written with its own index letter. In a claim, any one
@@ -12668,22 +12670,24 @@ letter will do. These are refused:
 | `$A$ if and only if $B$, that is, if and only if $C$.` | two equivalences |
 | `There is $x\in A$ with $x>5$, that is, $x-5>0$.` | `There is $x\in A$ with $x>5$ and $x-5>0$.` |
 | `Let $n$ be an even integer, that is, $2$ divides $n$.` | the object, and `Suppose further that $2$ divides $n$.` |
-| `Let $\mathcal P$ denote the class of even integers, that is, integers divisible by $2$.` | the class. The two descriptions are both read, and that they agree is a claim. If the first one has no reading (`the class of tame integers, that is, …`), the second one defines the class. If the second one is not read, the sentence gets a finding. Also `, that is, all integers …`, `, i.e., of the integers …` |
+| `Let $\mathcal P$ denote the class of even integers, that is, integers divisible by $2$.` | the class. The two descriptions are both read, and that they agree is a claim. If the first one has no reading (`the class of tame integers, that is, …`), the second one defines the class. If the second one is not read, the sentence gets a finding. Also `, that is, all integers …`, `, i.e., of all integers …` |
 
 These are refused:
 
 | written | what it may mean | write |
 | --- | --- | --- |
 | `If $A$ or $B$, that is, $C$, then …` | does `$C$` restate `$B$`, or both? | `If $A$ or $B$, that is, if $C$, then …`, or the restated condition first: `If $B$, that is, $C$, or $A$, then …` |
-| `$A$ if $B$, that is, $C$.` | does `$C$` restate the condition, or the whole statement? | `$A$ if $B$, that is, if $C$.`, or a sentence of its own: `$A$ if $B$. That is, $C$.` |
+| `$A$ if $B$, that is, $C$.` | does `$C$` restate the condition, or the whole statement? | `$A$ if $B$, that is, if $C$.`, or `If $B$, then $A$, that is, $C$.` A new sentence `That is, $C$.` would not have the condition |
 
 ### Statements made of statements
 
-What a sentence can claim, it can also assume, and it can stand after `if`, on either side of
-`if and only if`, and after `such that`. So each of the wordings above also works inside a
-longer sentence: `Suppose that every element of $A$ is positive.`, `If no $x\in A$ is
-negative, then …`, `$A$ is empty if and only if every element of $A$ is negative and
-positive.`
+What a sentence can claim can also be assumed. It can stand after `if`, on either side of
+`if and only if`, and after `such that`. So the wordings above also work inside a longer sentence:
+`Suppose that every element of $A$ is positive.`, `If no $x\in A$ is negative, then …`, `$A$ is
+empty if and only if every element of $A$ is negative and positive.` Two wordings are read as claims
+only: write `If there is no real number $M$ with …` for `If no real number $M$ satisfies …`, and
+`Suppose that there is $x\in A$ with …` for `Suppose that some $x\in A$ satisfies $x\le y$ for every
+$y\in A$.`
 
 The words that join statements bind in a fixed order, the tightest first:
 
@@ -12694,21 +12698,23 @@ The words that join statements bind in a fixed order, the tightest first:
    Each of them is about all that stands before it.
 
 In front of a word of the second group, `and` and `or` without a comma leave the grouping open. The
-tables below say which of these sentences are read. A condition or a phrase in front of a sentence
-(`If A, then …`, `For every $x\in X$, …`) is about all of it, up to a new `if … then …` or a range of
-its own on the same letter ([Letters that several sentences share](#letters-that-several-sentences-share)).
+tables below say which of these sentences are read. A sentence that the order leaves open is
+refused, and the finding names the words that settle it.
 
-What stands between `either` and its `or` is one alternative. A condition or an equivalence after
-`either A or B` or after `both A and B` is about both statements.
+* A condition or a phrase in front of a sentence (`If A, then …`, `For every $x\in X$, …`) is about
+  all of it, up to a new `if … then …` or a range of its own on the same letter
+  ([Letters that several sentences share](#letters-that-several-sentences-share)).
+* What stands between `either` and its `or` is one alternative. A condition or an equivalence after
+  `either A or B` or after `both A and B` is about both statements.
+* Words with one subject and one verb are one statement, whatever stands around them:
+  `$x^2>0$ and $x$ is positive or negative` is `A`, and `B or C`;
+  `$n>7$ or $n$ is even but not prime` is `A`, or `B and not C`; and in
+  `$n$ is even but not prime if and only if $n>7$` the first side is `B and not C`. If such words
+  share a range (`$f$ is increasing or decreasing on $[0,1]$`), the statement next to them needs a
+  comma: `$n>7$, and $f$ is increasing or decreasing on $[0,1]$`.
 
-Words with one subject and one verb are one statement, whatever stands around them:
-`$x^2>0$ and $x$ is positive or negative` is `A`, and `B or C`; `$n>7$ or $n$ is even but not prime`
-is `A`, or `B and not C`; and in `$n$ is even but not prime if and only if $n>7$` the first side is
-`B and not C`. If such words share a range (`$f$ is increasing or decreasing on $[0,1]$`), the
-statement next to them needs a comma: `$n>7$, and $f$ is increasing or decreasing on $[0,1]$`.
-
-A sentence that this order leaves open is refused, and the finding names the words that settle
-it. With `A`, `B`, `C`, `D` for statements:
+In these tables, `A`, `B`, `C` and `D` stand for statements. A condition or an equivalence at the
+end:
 
 | written | read as |
 | --- | --- |
@@ -12716,32 +12722,44 @@ it. With `A`, `B`, `C`, `D` for statements:
 | `A if B, and C.`, `A only if B, and C.`, `A if and only if B, and C.` | two statements. The second one is `C`: a new statement begins after a comma. So it does behind a range, `$f$ is positive for $x>0$ if $b>2$, and $f(0)=0$.`, and with `, but C`, `, while C` and `, whereas C`. In a definition, all of it is the condition: `$x$ is called good if B, and C.` |
 | `A, and B if C.` | `A`, and `If C, then B.` Also in an assumption and after `such that` |
 | `A, B if C.`, `A, B if and only if C.` (`only if`, `unless`, `whenever`) | the same without the `and`: what stands behind `B` is about `B` |
+| `A, or B if C.` | both groupings say the same |
+| `Both A and B if C.`, `A and B hold if C.` | `both` and `hold` join `A` and `B`, so the condition is of both |
+| `A and B, if C.`, `A, and B, if C.`, `A, so B, if C.` | the comma does the same |
+| `A or B, if and only if C.` | the first side is `A or B` |
 | `A if and only if B and C.`, `A if and only if B, C, and D.` | the second side is all of them |
+| `A if and only if B but C.` | the second side is `B and C` |
+| `A if and only if B if C.` | `If C, then A if and only if B.` |
+| `A if B, so C.`, `A if and only if B, so C.` | two claims, and `C` is one without the condition. If `C` names a letter of the condition, the sentence gets a finding ([Conditions at the end](#conditions-at-the-end)) |
+| `$|x|\ge0$ and $|x|=0$ if and only if $x=0$.` | an inequality and its case of equality: two claims |
+| `$n^2$ is even if $n$ is even, and odd if $n$ is odd.` (`when`, `whenever`, `if and only if`; `and is odd if …`) | two claims: `If $n$ is even, then $n^2$ is even.` and `If $n$ is odd, then $n^2$ is odd.` With `otherwise` it is not read |
+
+A condition or a range in front of statements:
+
+| written | read as |
+| --- | --- |
 | `If A, then B and C.`, `If A, then B, and C.` | `B` and `C` both have the hypothesis `A`, also where `C` begins with a phrase of its own: `If $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$.` ([Letters that several sentences share](#letters-that-several-sentences-share)) |
 | `If A, then B, and if C, then D.`, `A if B and C if D.` | two statements. In the first one, a letter that `A` introduces may not stand in `C`: introduce it before the sentence. With `and if moreover C` (`in addition`, `also`, `further`), `D` has both conditions |
 | `Suppose that if A, then B and that C.` | two assumptions: `that` begins the second one |
+| `For $x<y$ and $x>0$, A.`, `A for all $x<y$ and $x>0$.` | both formulas are about the same `x` |
+
+Other links:
+
+| written | read as |
+| --- | --- |
 | `A if and only if B implies C.` | the second side is `B implies C` |
 | `A implies B if C.` | `If A and C, then B.` |
 | `For $0<v<1$ we have A, with B for $v\ge\frac12$.` (`if`, `whenever`, `provided that`, `unless`, `if and only if`), `A, with B if C.`, and after `Let $a$ be a real number.` also `If $a>0$, then A, with B if $a\ge1$.` | two statements, `A` and `B`, both under what stands in front. What stands behind `B` is about `B` alone, also where `A` binds the letter itself (`$\lim_{x\to\infty}f(x)=1$, with $f(x)\ge1$ for $x\ge1$.`), and with a comma before it (`A, with B, if C.`) about both |
 | `A for $0<v<1$, with B if and only if C.`, where `B` names `v` | the range is one of both statements |
-| `A, or B if C.` | both groupings say the same |
-| `A if and only if B but C.` | the second side is `B and C` |
-| `Both A and B if C.`, `A and B hold if C.` | `both` and `hold` join `A` and `B`, so the condition is of both |
-| `A and B, if C.`, `A, and B, if C.`, `A, so B, if C.` | the comma does the same |
-| `A or B, if and only if C.` | the first side is `A or B` |
-| `A if and only if B if C.` | `If C, then A if and only if B.` |
-| `A if B, so C.`, `A if and only if B, so C.` | two claims, and `C` is one without the condition. If `C` names a letter of the condition, the sentence gets a finding ([Conditions at the end](#conditions-at-the-end)) |
+| `A or B, with C if D.` | two statements: `A or B`, and `If D, then C.` |
 | `Either A and B, or C.`, `If either A and B or C, then D.` | the first alternative is `A and B` |
 | `Either A or B if and only if C.` | the first side is `A or B` |
 | `Either A or B or C.`, `Both A and B and C.` | one of the three, all of the three |
-| `$|x|\ge0$ and $|x|=0$ if and only if $x=0$.` | an inequality and its case of equality: two claims |
-| `For $x<y$ and $x>0$, A.`, `A for all $x<y$ and $x>0$.` | both formulas are about the same `x` |
 
-The same order holds for a condition inside another sentence: in a definition (`An integer $n$ is
-called good if A and B, or C.`, `We say that …`, `By a good number we mean a real number $x$ such
-that A, or B and C.`, also after `provided that` and `if and only if`), after `such that`, `with` and
-`satisfying`, and in an assumption. `A and B, or C` is `(A and B) or C`, and `A, or B and C` is
-`A or (B and C)`.
+The same order holds for a condition inside another sentence: in a definition
+(`An integer $n$ is called good if A and B, or C.`, `We say that …`, `By a good number we mean a
+real number $x$ such that A, or B and C.`, also after `provided that` and `if and only if`), after
+`such that`, `with` and `satisfying`, and in an assumption. `A and B, or C` is `(A and B) or C`, and
+`A, or B and C` is `A or (B and C)`.
 
 These are refused:
 
@@ -12758,7 +12776,7 @@ These are refused:
 | `A, or B if and only if C.` | is the first side `B`, or `A or B`? | `Either A or B if and only if C.` |
 | `If A and hence B, then C.`, `Suppose that A if B, so C.` | the consequence would be assumed together with the condition | a sentence of its own for the consequence, or `and` alone if it is one more condition |
 | `A if B and C if and only if D.` | is `C` a condition of `A`, or a side of the equivalence? | `A if B, and C if and only if D.` |
-| `A if B, with C for D.`, `A or B, with C if D.`, `A for $0<v<1$, with B for $v\ge\frac12$.`, `If $0<v<1$, then A, with B for $v\ge\frac12$.` with a new letter `v` | is `B` a condition of `C` too, and `0<v<1` a range of `B`? | what holds for both in front (`For $0<v<1$ we have A, with B for $v\ge\frac12$.`), or two sentences |
+| `A if B, with C for D.`, `A for $0<v<1$, with B for $v\ge\frac12$.`, `If $0<v<1$, then A, with B for $v\ge\frac12$.` with a new letter `v` | is `B` a condition of `C` too, and `0<v<1` a range of `B`? | what holds for both in front (`For $0<v<1$ we have A, with B for $v\ge\frac12$.`), or two sentences |
 | `$f(x)>0$ for $x>0$, with $x<3$.`, `$n$ is even if $n=2k$, with $k\in\mathbb{Z}$.` | a condition on the new letter, behind the statement that it is for | the condition where the letter is introduced: `for all $x>0$ with $x<3$`, `if $n=2k$ for some integer $k$` |
 | `$f(x)\ge0$, with $f(x)=0$ for $x\ge1$.`, where nothing introduces `x` | for which `x` does the first statement hold? | `For every real number $x$ we have $f(x)\ge0$, with $f(x)=0$ for $x\ge1$.` |
 | `A, B, and C if D.`, `A, B, C if D.` | is `D` a condition of all three? | `If D, then A, B, and C.` |
@@ -12781,16 +12799,18 @@ letter for this statement only:
 not name the object, as in `There is $x\in A$ such that $x>0$ if $n>1$.`, is a condition of the
 whole statement.
 
-`Leanify/Compose.lean` has these rules. `tests/NaturalWordings` has an example of each reading,
-`tests/NaturalStatements` of what stands in front of several statements and of several formulas in
-one display, and `tests/NaturalRefused` of each refusal.
+`tests/NaturalWordings` has an example of each reading, `tests/NaturalStatements` of what stands in
+front of several statements and of several formulas in one display, `tests/NaturalRefused` of each
+refusal.
 
 ### Letters that nothing introduces
 
-An author may write `Suppose that $f(x)>0$ for all $x>M$.` without saying what `M` is. In a
-claim, such a letter is a number, and the claim holds for every value of it. In an assumption, in
-the condition of a claim, after `such that` and in a definition, it matters where the number is
-bound: one number `M`, or every `M`. The place where the sentence writes the letter decides it:
+An author may write `Suppose that $f(x)>0$ for all $x>M$.` without saying what `M` is. In the range
+or the condition of a claim, such a letter is a number, and the claim holds for every value of it. A
+letter that only the statement itself names is not defined, and the sentence is refused. In an
+assumption, in the condition of a claim, after `such that` and in a definition, it matters where the
+number is bound: one number `M`, or every `M`. The place where the sentence writes the letter
+decides it:
 
 | written | read as |
 | --- | --- |
@@ -12805,7 +12825,10 @@ bound: one number `M`, or every `M`. The place where the sentence writes the let
 | `If $f(y)>f(x)$ for all $y\ne x$, then $x=0$.` | refused: the range introduces `x` for the condition alone, and the statement names it. Introduce it before: `Let $x$ be a real number. If …`, or `For every $x$, if …` |
 | `If $n$ has a prime divisor $p$, then $p\le n$.`, `If there is an integer $k>m$, then $k>0$.`, `If $n$ has a divisor $d$ and $d>1$, then …` | refused: a phrase that says that there is an object introduces its letter for itself alone. Write `If $p$ is a prime divisor of $n$, then $p\le n$.`, `If $n$ has a divisor $d$ with $d>1$, then …` |
 
-The letters `e` and `i` can also be constants:
+A number that only a hypothesis of the claim names (`If $a_n>c$ for all $n\ge N$, then …`) is
+bound in front of the whole claim. The index of a sequence is a natural number in every range.
+
+**The letters `e` and `i`** can also be constants:
 
 | written | read as |
 | --- | --- |
@@ -12815,8 +12838,8 @@ The letters `e` and `i` can also be constants:
 | `If $e^{i\theta}=1$, then …` | the imaginary unit (field `complex`) |
 | `If $z=a+ib$, then …` | refused: the unit or an integer. Write `\mathrm{i}` for the unit, or `Let $i$ be an integer.` before |
 
-The kind of the number comes from the letter, unless the sentence puts the letter in a set of real
-numbers:
+**The kind of the number** comes from the letter, unless the sentence puts the letter in a set of
+real numbers:
 
 | written | read as |
 | --- | --- |
@@ -12829,23 +12852,28 @@ The first sentence with the letter decides. After `Suppose that $m>1$.`, `m` is 
 later `Suppose that $m\in A$.` does not change that. To be sure, introduce the letter:
 `Let $m$ be a real number.`
 
-Such a letter is a number. As a side of an equation with a vector, a matrix or a set (`$AB=I$`),
-it is not defined. In `If $x\in\mathbb{R}^n$, then …`, `n` is the dimension. A value for `n` comes
-first: `Let $x\in\mathbb{R}^n$ and let $n=2$.` is refused.
+**Not every letter is such a number.** As a side of an equation with a vector, a matrix or a set
+(`$AB=I$`), the letter is not defined. In `If $x\in\mathbb{R}^n$, then …`, `n` is the dimension. A
+value for `n` comes first: `Let $x\in\mathbb{R}^n$ and let $n=2$.` is refused.
 
 A name that stands only in front of parentheses is a function, which the text has to introduce: `If
 $f(2x)=1$, then $f(4x)=2$.` is refused. A letter that is a number elsewhere in the sentence is a
 factor (`$a(b+c)=ab+ac$`). `Let $M$ be an $R$-module.` needs `Let $R$ be a ring.` before it.
 
-A letter without a domain ranges over the values at which its terms in the same sentence exist. For
-`$f\colon[0,1]\to\mathbb{R}$`, `$f(x)\le f(y)$ for all $x\le y$` and `If $f(x)=f(y)$, then $x=y$.`
-are about all `x` and `y` in `[0,1]`, and after `Suppose that $f(x_0)=0$.`, `x_0` lies in `[0,1]`.
-For `$x_1,\dots,x_n$`, `$i=j$ whenever $x_i=x_j$` is about the integers from `1` to `n`. The term may
-stand in the statement, in a condition or in the bound of another letter. If the terms exist for
-different values (`$f(x)$`, and `$g(x)$` for `$g\colon[0,2]\to\mathbb{R}$`), the sentence is refused:
-say what `x` ranges over. Where every term of a letter has another letter in it that the sentence
-introduces later, `C` in `For all $C>0$, we have $f(x+C)\ge f(x)$ for all $x\ge0$.`, the bound that the
-text gives is its range; without a bound (`For all $C$, we have …`) the sentence is refused.
+Juxtaposed letters are a product, and a product introduces no letters. `Let $xy\in\mathbb{Z}$.` is
+not read: write `Let $x,y\in\mathbb{Z}$.` for two integers, or `Suppose that $xy\in\mathbb{Z}$.` for
+the condition.
+
+**The values of a letter without a domain** are those at which its terms in the same sentence exist.
+For `$f\colon[0,1]\to\mathbb{R}$`, `$f(x)\le f(y)$ for all $x\le y$` and
+`If $f(x)=f(y)$, then $x=y$.` are about all `x` and `y` in `[0,1]`, and after
+`Suppose that $f(x_0)=0$.`, `x_0` lies in `[0,1]`. For `$x_1,\dots,x_n$`, `$i=j$ whenever $x_i=x_j$`
+is about the integers from `1` to `n`. The term may stand in the statement, in a condition or in the
+bound of another letter. If the terms exist for different values (`$f(x)$`, and `$g(x)$` for
+`$g\colon[0,2]\to\mathbb{R}$`), the sentence is refused: say what `x` ranges over. Where every term
+of a letter has another letter in it that the sentence introduces later, `C` in `For all $C>0$, we
+have $f(x+C)\ge f(x)$ for all $x\ge0$.`, the bound that the text gives is its range; without a bound
+(`For all $C$, we have …`) the sentence is refused.
 
 A word in front of the letter is its domain. `$f(x)>0$ for all positive $x$` and `… for every real
 number $x$` are about every such number, also outside of `[0,1]`, and so is `$f(x)>0$` after `Let
@@ -12863,55 +12891,17 @@ refused, and the finding says how to introduce the letters:
 | `Let $K$ be an ordered field. Then $x^2>0$ for every positive $x$.` | refused: `for every positive real number $x$`, or `for every $x\in K$ with $x>0$` |
 | `Let $G$ be a group. If $t>0$, then $t^2>0$.` | a real number: a group has no order. A letter that is an exponent, an index or the number of elements is a number too |
 
-Juxtaposed letters are a product, and a product introduces no letters. `Let $xy\in\mathbb{Z}$.` is not
-read: write `Let $x,y\in\mathbb{Z}$.` for two integers, or `Suppose that $xy\in\mathbb{Z}$.` for the
-condition.
+**After a sentence that is not read.** Such a sentence may introduce a letter too:
+`Let $M$ be the wibble of $G$.`, `The wibble of $G$ is denoted by $M$.`,
+`The limit $M\coloneqq\lim_{r\to0}\dots$ exists.` After it, `M` is not taken for a new number. A
+sentence that only uses it, such as `Suppose that $f(x)>0$ for all $x>M$.`, is refused with
+`M is not defined`, and `Suppose that $a_m\ge1$.` is refused if only such a sentence says what `m`
+is. The letter is new where a later sentence introduces it itself: after `let`, `fix` or a word like
+these (`Let $M\ne0$.`), with a signature (`If $f\colon A\to B$ is injective, …`), or as the letter
+of a range (`x` of `for all $x>0$`).
 
-A letter that the claim names again is the letter of the condition: in `If $n=4$, then every group
-$G$ of order $n$ is abelian.`, the order is the `n` with `$n=4$`. Where the claim binds the letter
-anew, so that it would lose the condition, the sentence is refused.
-
-A letter is bound once. Where two phrases of a statement introduce one letter, one inside the
-other, the sentence is refused (`For every real number $x$, $f(x)>0$ for all $x\in A$.`, `For every
-integer $n>3$ there is an integer $n>5$.`). It is
-refused too where it introduces a letter anew with which another letter of the sentence is
-described: after `Let $a>0$ and let $f$ be a continuous function on $[0,a]$.`, `$f$ is bounded for
-every integer $a$.` uses `a` for two things.
-
-**A letter that a phrase introduces again.** The range of `$f(x)>1$ for all $x\in A$` binds an `x`
-of its own, also where the result has an `x`. A statement beside it that names `x` could be about
-either one. A comma says that it is about the `x` from before, and without a comma the sentence is
-refused:
-
-| written, after `Let $x$ be a real number.` | read as |
-| --- | --- |
-| `Then $f(x)>0$, and $f(x)>1$ for all $x\in A$.` (`, but`, `, so`, `, if`, `, if and only if`; also after `Suppose that`) | `Then $f(x)>0$, and $f(z)>1$ for all $z\in A$.` |
-| `Then $f(x)>0$ if $f(x)>1$ for all $x\in A$.` (every other word that joins statements, and `, or`) | refused: is the range about both statements? Put it in front (`Then for all $x\in A$ we have …`), or take another letter |
-| `Then every $x\in A$ is positive if $f(x)>0$.` | refused: is the condition about the object of `every`? |
-| `Then for every $x\in A$ we have $f(x)>0$ if $f(x)>1$.` | a phrase in front governs the whole sentence: both statements are about each `x` in `A` |
-| `Then there is $x\in A$ such that $f(x)>1$ and $f(x)<4$.` (`with`, `satisfying`, `for which`) | `such that` governs both statements: they are about the new `x` |
-| `Then every $x\in A$ satisfies $f(x)>1$ or $f(x)<0$.` (`and`, `either … or`) | `satisfies` governs both formulas: they are about the `x` of `every` |
-
-A phrase in front of the sentence introduces a letter in the same way: `For every real number $x$,
-$f(x)>0$ if $f(x)>1$ for all $x\in A$.` is refused.
-
-A number that only a hypothesis of the claim names (`If $a_n>c$ for all $n\ge N$, then …`) is
-bound in front of the whole claim. The index of a sequence is a natural number in every range. A
-letter that the result has introduced is always this object. Where the words bind the letter of a
-set, a function or a vector again without saying what it is, the sentence is refused: `There is
-$x\in A$ and $B$ with $x>0$.` after `Let $A$ and $B$ be sets of real numbers.`
-
-A sentence that Leanify does not read may introduce a letter too: `Let $M$ be the wibble of $G$.`,
-`The wibble of $G$ is denoted by $M$.`, `The limit $M\coloneqq\lim_{r\to0}\dots$ exists.`
-After it, `M` is not taken for a new number. A sentence that only uses it, such as `Suppose that
-$f(x)>0$ for all $x>M$.`, is refused with `M is not defined`, and `Suppose that $a_m\ge1$.` is
-refused if only such a sentence says what `m` is. The letter is new where a later
-sentence introduces it itself: after `let`, `fix` or a word like these (`Let $M\ne0$.`), with a
-signature (`If $f\colon A\to B$ is injective, …`), or as the letter of a range (`x` of `for all
-$x>0$`).
-
-Such a sentence can also give a meaning to a symbol or a word that has one already. From there on
-the usual meaning, or the one of an earlier definition, is not used. A later sentence with the
+Such a sentence can also give a meaning to a symbol or a word that has one already. After it, the
+usual meaning, or the one of an earlier definition, is not used. A later sentence with the
 symbol or the word is refused, and the finding quotes the sentence that is not read:
 
 | not read | refused after it |
@@ -12929,14 +12919,16 @@ symbol or the word is refused, and the finding quotes the sentence that is not r
 A sentence that says the usual meaning (`Here $\pi$ is the circle number.`), one that recalls what a
 symbol is (`Recall that $q$ is …`) and one that only uses it (`The area is $\pi r^2$.`) change
 nothing. What a result or its proof says counts there. The notions of an
-[appendix](#notions-in-an-appendix) keep their meaning if the sentence has the words of the appendix.
+[appendix](#notions-in-an-appendix) keep their meaning if the sentence has the words of the
+appendix.
 
-A convention about all objects of a kind is never applied to the results. After `Throughout, all
-groups are finite.`, `Unless otherwise stated, groups are finite.` or `We only consider finite
-groups.`, a claim that introduces a group and does not say `finite` is refused: write `Let $G$ be a
-finite group.` `All groups are finite.` can also be read as a statement, and in the running text it is
-refused itself. So is a sentence about all letters (`All variables are positive.`): say it where a
-result introduces a letter (`Let $x$ be a positive real number.`).
+**A convention about all objects of a kind** is never applied to the results. After
+`Throughout, all groups are finite.`, `Unless otherwise stated, groups are finite.` or
+`We only consider finite groups.`, a claim that introduces a group and does not say `finite` is
+refused: write `Let $G$ be a finite group.` `All groups are finite.` can also be read as a
+statement, and in the running text it is refused itself. So is a sentence about all letters
+(`All variables are positive.`): say it where a result introduces a letter
+(`Let $x$ be a positive real number.`).
 
 ### Where a letter holds
 
@@ -12949,11 +12941,12 @@ result introduces a letter (`Let $x$ be a positive real number.`).
 
 A result is read as if the letters of the other results and of the other sections did not exist.
 After a theorem with `Let $y=1$.`, the sentence `If $f(x)<f(y)$ for all $x<y$, then …` of the next
-theorem is about every `y`. There is one exception: a result that uses a letter without any
-meaning of its own has the symbol that an earlier result defines
-([Definitions in the running text](#definitions-in-the-running-text)).
+theorem is about every `y`. There is one exception: a result that uses a letter without any meaning
+of its own has the symbol that an earlier result defines ([Definitions in the running
+text](#definitions-in-the-running-text)).
 
-A result may introduce a letter that its section has introduced too. Then it has its own:
+**A letter of the result and of its section.** A result may introduce a letter that its section has
+introduced too. Then it has its own:
 
 | written, after `Let $x$ be a real number with $x>1$.` in the text | read as |
 | --- | --- |
@@ -12964,24 +12957,25 @@ A result may introduce a letter that its section has introduced too. Then it has
 | `Let $x=2$.` | a condition on the `x` of the text |
 | `Let $x\coloneqq2$.`, `Here $x$ denotes …`, and `Let $f(x)=x^2$.` about a letter `f` of the text | a symbol that the result defines for itself. A `definition` environment that defines such a letter is refused |
 
-The word `every` introduces the letter of its own noun, and no letter behind a word such as `of`, `in`
-or `than`. So `Every subgroup of $G$ is finite.`, `Every divisor of $n$ is at most $n$.` and `Every
-group of order $n$ is finite.` speak about the `G` and the `n` of the text, with all that the text
-says of them. `Every subgroup of a finite group $G$ is finite.` introduces `G`.
-
-An object without a letter stays without one. After `Let $H$ be a subgroup of a cyclic group.`, no
-letter means the cyclic group, and a sentence that names it by a letter is refused (`G is not
-defined`). A later sentence can introduce any letter for a new object.
-
-`Fix $x$.`, `Fix $x$ and $y$.`, `Let $x$ be fixed.` and `Let $n$ be arbitrary.` say nothing about a
-letter in force, in a result, in a proof and in the running text: the letter keeps its kind and all
-of its conditions. After the theorem `Let $x>1$. Then $x^2>1$.`, the proof `Fix $x$. Then $x^2>x$.` is
-about an `x` with `$x>1$`. In a proof, such a sentence about a letter that is not in force is refused.
-Say there what the letter is, with the conditions of the statement (`Fix a real number $x>1$.`).
+The word `every` introduces the letter of its own noun, and no letter behind a word such as `of`,
+`in` or `than`. So `Every subgroup of $G$ is finite.`, `Every divisor of $n$ is at most $n$.` and
+`Every group of order $n$ is finite.` speak about the `G` and the `n` of the text, with all that the
+text says of them. `Every subgroup of a finite group $G$ is finite.` introduces `G`.
 
 Once a sentence of the result has introduced a letter itself, the sentences after it do not go back
 to the letter of the text. After `There is a real number $x$ with $x^2=2$.`, the sentence `Moreover,
 $x^4>0$.` is refused if the text has introduced an `x` too: it can mean either.
+
+**Sentences that introduce no letter.** `Fix $x$.`, `Fix $x$ and $y$.`, `Let $x$ be fixed.` and
+`Let $n$ be arbitrary.` say nothing about a letter in force, in a result, in a proof and in the
+running text: the letter keeps its kind and all of its conditions. After the theorem
+`Let $x>1$. Then $x^2>1$.`, the proof `Fix $x$. Then $x^2>x$.` is about an `x` with `$x>1$`. In a
+proof, such a sentence about a letter that is not in force is refused. Say there what the letter is,
+with the conditions of the statement (`Fix a real number $x>1$.`).
+
+An object without a letter stays without one. After `Let $H$ be a subgroup of a cyclic group.`, no
+letter means the cyclic group, and a sentence that names it by a letter is refused (`G is not
+defined`). A later sentence can introduce any letter for a new object.
 
 A `Let` can also speak about letters without introducing them:
 
@@ -12991,26 +12985,32 @@ A `Let` can also speak about letters without introducing them:
 | `Let $X$ be compact.`, `Let $f$ and $g$ be continuous.`, `Let $f$ be increasing with $f(0)=0$.` | `Let $X$ be a topological space.`, `Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions.` | `Suppose that $X$ is compact.`: words without a noun do not say what a letter is |
 | `Let $f$ be a continuous function.` | `Let $f\colon[0,1]\to\mathbb{R}$ be a function.` | refused: the words introduce `f` again and do not say again where it is defined. Write `Suppose that $f$ is continuous.`, or the whole introduction |
 
-The last two rows hold in the same way for a letter that an earlier sentence of the result has introduced.
+The same holds for a letter that an earlier sentence of the result has introduced. (If this sentence
+stands directly before `Let $f$ be a continuous function.`, both hold: [Letters that several
+sentences share](#letters-that-several-sentences-share).)
 
 In the running text, a later `Let` about a letter takes the place of the earlier one. What the text
 has described with the earlier letter ends with it. After `Let $a$ be a positive real number. Let
-$b$ be a real number with $b>a$.`, the sentence `Now let $a$ be a negative real number.` introduces a
-new `a`, and a later result that uses `b` is refused, because `b` was described with the earlier `a`.
-The same holds in a result that introduces the `a` of the text again: say there what `b` is, or use
-another letter. So `For every $a>1$ we have $b>1$.` is refused after the first two sentences: the
-words do not say which `a` is meant. For a condition on the `a` of the text, write `If $a>1$, then
-$b>1$.` A `Let` that introduces `a` anew and names `b` itself (`Let $a$ be a real number with
-$a>b$.`) speaks of the `b` from before, which stays described with the earlier `a`. Bounds alone (`Let
-$a>2$.`) are a condition on an `a` with which the text has described another letter, if no result
-stands between the two sentences.
+$b$ be a real number with $b>a$.`, the sentence `Now let $a$ be a negative real number.` introduces
+a new `a`, and a later result that uses `b` is refused, because `b` was described with the earlier
+`a`. The same holds in a result that introduces the `a` of the text again: say there what `b` is, or
+use another letter. So `For every $a>1$ we have $b>1$.` is refused after the first two sentences:
+the words do not say which `a` is meant. For a condition on the `a` of the text, write
+`If $a>1$, then $b>1$.` A `Let` that introduces `a` anew and names `b` itself
+(`Let $a$ be a real number with $a>b$.`) speaks of the `b` from before, which stays described with
+the earlier `a`. Bounds alone (`Let $a>2$.`) are a condition on an `a` with which the text has
+described another letter, if no result stands between the two sentences.
 
-`In this example, let $a$ be a real number.` (`subsection`, `remark`, `proof`, …) does not say whether
-it holds in a later result. A result that uses the `a` without introducing it is refused.
+`In this example, let $a$ be a real number.` (`subsection`, `remark`, `proof`, …) does not say
+whether it holds in a later result. A result that uses the `a` without introducing it is refused.
 
-A `Let` of the running text does not add to an earlier one, so `Let $X$ be compact.` is refused there.
-Say it all in one sentence (`Let $X$ be a compact topological space.`), or write an assumption (`We
-assume that $X$ is compact.`).
+A `Let` of the running text does not add to an earlier one, so `Let $X$ be compact.` is refused
+there. Say it all in one sentence (`Let $X$ be a compact topological space.`), or write an
+assumption (`We assume that $X$ is compact.`).
+
+A sentence of the running text may say anew what a letter is and not be read (`Let $x$ be the wibble
+of the grok.`, `From now on, $x$ denotes …`). What the text has said of the letter before does not
+hold any more, and a result that uses the letter without introducing it is refused.
 
 **An assumption of the running text** adds a condition to a letter:
 
@@ -13025,10 +13025,6 @@ assume that $X$ is compact.`).
 
 The words that say how far an assumption or a `Let` holds may also stand at its end: `Let $G$ be a
 finite group throughout this section.`, `… from now on.`, `… in what follows.`
-
-A sentence of the running text may say anew what a letter is and not be read (`Let $x$ be the wibble
-of the grok.`, `From now on, $x$ denotes …`). What the text has said of the letter before does not
-hold any more, and a result that uses the letter without introducing it is refused.
 
 ### Letters that several sentences share
 
@@ -13059,43 +13055,6 @@ first. These rules decide it:
 | `For $n=1$, …`, `If $n=1$, then …` | `For $n\in(0,1)$, …`, `If $n>1$, then …` | the condition takes the place of the value |
 | `If $a>0$, then …` | `If $x>a$, then …` | `x` is new, and `a` is the number from before, with its condition |
 
-**A phrase that introduces a letter again** (`For every real number $x$ we have …`, `… for every
-positive integer $n$.`) ends for its sentence all that is known of the earlier letter: what its
-`Let` says, what `Suppose that $x>1$` assumes, and the hypothesis of an induction. So `Hence $2^n>n$
-for every positive integer $n$.` at the end of an induction is a claim about every `n`.
-
-| written, after `Let $x$ and $y$ be real numbers. Suppose that $x<y$ and $x>1$.` | read as |
-| --- | --- |
-| `For every real number $x$ we have $x^2\ge0$.` | a claim about every `x`, without a condition |
-| `For every real number $x$ we have $x+y\ge y$.` | `x` is new. `y` keeps the condition that it is greater than the earlier `x` |
-| `For every $x>2$ we have $x^2>4$.` | the bound takes the place of the bound `$x>1$` |
-| `Then $x>0$, and $x^2\ge0$ for every real number $x$.` | two statements: the first one about the earlier `x`, the second one about every `x` |
-| `For every real number $x$ we have $x+y\ge x$, and $x>1$.` | `x` is new in the whole sentence |
-| a later sentence, `Then $x>0$.`, after a phrase in front of such a claim | refused: `x` may be either. Say what `x` is in this sentence, or use another letter |
-
-A bound after `every` ends the bounds that the introduction of the letter states, and the letter
-keeps its kind. After `Let $x>1$.`, `Let $x\in(1,2)$.`, `Let $x$ be a real number in $(1,2)$.` or
-`Let $x$ be a real number with $x^3>1$.`, the sentence `For every $x>0$ we have $x^2>0$.` is about
-every real number `$x>0$`, and after `Let $n$ be a positive integer.`, `For every $n\ge0$ we have
-$n+1>0$.` is about every integer `$n\ge0$`. A bound behind the statement has the same meaning: `We have
-$x^2>0$ for all $x>0$.` If the introduction says more than bounds (`Let $x\in A$.`,
-`Let $n\in\{1,2,3\}$.`, `Let $n>3$ be an odd integer.`), the words do not say whether this still holds,
-and the sentence is refused: write `For every real number $x>0$ …`. So it is with a letter of the
-running text. Without `every`, `For $x>2$ we have …` adds a condition.
-
-A bound after `every` is a condition too where another letter of the sentence is described with the
-letter. After `Let $a>0$. Let $b>a$.`, the sentence `For every $a>1$ we have $b>1$.` means `If $a>1$,
-then $b>1$.`: `b` is still greater than this `a`. So it is where an assumption describes the other
-letter: `Let $a>0$. Let $b$ be a real number. Suppose that $b>a$.` And so it is with other objects:
-after `Let $a>0$ and let $f$ be a continuous function on $[0,a]$.`, the sentence `Then $f$ is bounded
-for every $a>1$.` means `If $a>1$, then $f$ is bounded.`
-
-The words `for all $x$` alone, without a bound or a set, are refused where an earlier sentence says
-more of `x` than that it is a real number. After `Let $p$ be a prime number.`, the words `For all $p$
-we have $p\ge2$.` do not say whether `p` is still a prime number: write `for every prime number $p$`,
-or leave the range out (`Then $p\ge2$.`). Where the letter is the argument of a function, as in
-`$f(x)=0$ for all $x$`, the domain of the function says which values are meant.
-
 The table above is about letters that the condition itself introduces. **If an earlier sentence has
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,
 $x^4\ge0$.`), the condition after `if`, `whenever` or `for` belongs to its own statement, and the
@@ -13113,26 +13072,9 @@ write it:
 | `Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then …. Let $x>y$. Then …`: `$y>x$` and `$x>y$` exclude each other | `Let $x$ be a real number with $x>y$.`, which introduces `x` anew, or another letter |
 | `If, in addition, $x<1$, …` after a sentence that is not read | all conditions in this sentence |
 
-**One letter in one sentence.** What stands in front of a sentence is about all of its statements,
-up to one that has a range or a condition of its own on the same letter:
-
-| written | read as |
-| --- | --- |
-| `For every $a>2$ we have $a^2>4$, and for every $a>1$ we have $a^2>1$.`, `For every $x\in A$ we have …, and for every $x\in B$ we have …` | two statements, each about its own letter |
-| `For every integer $n>1$ we have $n^2>n$, and for every divisor $d$ of $n$ we have $d\le n$.` | the first phrase is about both statements: the second one names `n`, and introduces `d` alone |
-| `If $a>2$, then $a^2>4$, and for $a<0$ we have $a^2>0$.`, `If $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.` after `Let $a$ be a real number.` | two statements, each with its own condition or range |
-| `If $a>1$, then $a^2>1$, and if moreover $a<2$, then $a^2<4$.` (`in addition`, `also`, `further`, `if $a<2$ as well`), `If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.` after `Let $a$ be a real number.`, `Let $n$ be an integer.` | in the second statement both conditions hold |
-| `If $a>2$, then …; if $a<0$, then …`, `For every $a>2$ we have …; for every $a>1$ we have …`, `If $a>2$, then …, while if $a<0$, then …` (`, but if`, `, whereas if`) | two sentences: what stands in front of the first one ends |
-| `For every prime $p$ we have $p\ge2$, and for $p>2$ we have $p\ge3$.` | one more condition: the first phrase says what `p` is, and nothing more |
-| `For every integer $n>2$ we have …, and for every $n>1$ we have …`, `If $a\in B$, then …, and for $a>1$ we have …` | refused: is the second `n` an integer, does `$a\in B$` still hold? Write two sentences, or say all of it again (`and for every integer $n>1$ we have …`) |
-| `If $a>2$, then …, and for every $a>1$ we have …`, `If $a>2$, then …, and … for every $a>1$` where no sentence has introduced `a` | refused: write `For every $a>2$ we have …, and for every $a>1$ we have …` |
-| `… there is a real number $y$ such that if $a>1$, then $b>y$, and if $a<0$, then $b<y$.` | the same behind `such that`: the words there are read as those in front of a sentence, and the object is one for all the statements |
-| `For every $x\in A$ we have $x>0$, and if $a>1$, then $x>2$, and for every $z\in B$ we have $z>0$.` | refused: the last statement would have the condition of the second one, which stands inside the first range. Write it as a sentence of its own |
-| `If $a>0$, then $a^3>0$, and $a^3<1$ if $a<1$.`, `If $n$ is even, then …, and … if $n$ is odd.` | refused: the condition at the end is of the same kind as the first one, so that it may take its place or be added to it. After `Let $a$ be a real number.` write `…, and if $a<1$, then $a^3<1$.` or `…, and if moreover $a<1$, then $a^3<1$.` |
-
-A condition after `if` can introduce a new letter and also speak of letters in force: `Let $a$ and
-$b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$.` A later sentence that
-names `$\varepsilon$` has the condition `$\varepsilon>0$`. The words do not say whether it has
+**A condition on a new letter and on letters in force.** A condition after `if` can do both: `Let
+$a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$.` A later sentence
+that names `$\varepsilon$` has the condition `$\varepsilon>0$`. The words do not say whether it has
 `$a<b$` too. After this sentence:
 
 | written | read as |
@@ -13143,11 +13085,43 @@ names `$\varepsilon$` has the condition `$\varepsilon>0$`. The words do not say 
 | `Moreover, $a<b+2\varepsilon$.` | refused: repeat the whole condition (`If $a<b$ and $\varepsilon>0$, then …`), or write it as an assumption before the statements (`Suppose that $a<b$ and $\varepsilon>0$.`) |
 | `If $a<b$, then $a<b+2\varepsilon$.`, `If $a>b$, then $a>b-\varepsilon$.` | refused: the sentence has a condition of its own on `a` and `b`, and does not say whether `$\varepsilon>0$` still holds. State both conditions |
 
-Words that say what the new letter is have to be said again too: after `If $a>0$ and $n$ is an integer,
-then …` write `If $a=1$ and $n$ is an integer, then …`. A sentence also speaks of the letters with which
-its own letters are described: after `Let $G$ be a group. If $G$ is finite and $H$ is a subgroup of $G$,
-then …`, the sentence `Moreover, $H$ is finite.` is refused, because it does not say whether `G` is still
-finite. The same rules hold in the proof of the result.
+Words that say what the new letter is have to be said again too: after
+`If $a>0$ and $n$ is an integer, then …` write `If $a=1$ and $n$ is an integer, then …`. A sentence
+also speaks of the letters with which its own letters are described: after `Let $G$ be a group. If
+$G$ is finite and $H$ is a subgroup of $G$, then …`, the sentence `Moreover, $H$ is finite.` is
+refused, because it does not say whether `G` is still finite. The same rules hold in the proof of
+the result.
+
+**A phrase that introduces a letter again** (`For every real number $x$ we have …`, `… for every
+positive integer $n$.`) ends for its sentence all that is known of the earlier letter: what its
+`Let` says, what `Suppose that $x>1$` assumes, and the hypothesis of an induction. So `Hence $2^n>n$
+for every positive integer $n$.` at the end of an induction is a claim about every `n`.
+
+| written, after `Let $x$ and $y$ be real numbers. Suppose that $x<y$ and $x>1$.` | read as |
+| --- | --- |
+| `For every real number $x$ we have $x^2\ge0$.` | a claim about every `x`, without a condition |
+| `For every real number $x$ we have $x+y\ge y$.` | `x` is new. `y` keeps the condition that it is greater than the earlier `x` |
+| `For every $x>2$ we have $x^2>4$.` | the bound takes the place of the bound `$x>1$` |
+| `Then $x>0$, and $x^2\ge0$ for every real number $x$.` | two statements: the first one about the earlier `x`, the second one about every `x` |
+| `For every real number $x$ we have $x+y\ge x$, and $x>1$.` | `x` is new in the whole sentence |
+| a later sentence, `Then $x>0$.`, after a phrase in front of such a claim | refused: `x` may be either. Say what `x` is in this sentence, or use another letter |
+
+**A bound after `every`** (`For every $x>2$ we have …`, and behind the statement `… for all $x>2$`)
+ends the bounds that the introduction of the letter states, and the letter keeps its kind. Where the
+introduction says more than bounds, the words do not say whether this still holds.
+
+| written before | then | read as |
+| --- | --- | --- |
+| `Let $x>1$.`, `Let $x\in(1,2)$.`, `Let $x$ be a real number in $(1,2)$.`, `Let $x$ be a real number with $x^3>1$.` | `For every $x>0$ we have $x^2>0$.`, `We have $x^2>0$ for all $x>0$.` | for every real number `$x>0$` |
+| `Let $n$ be a positive integer.` | `For every $n\ge0$ we have $n+1>0$.` | for every integer `$n\ge0$` |
+| `Let $x\in A$.`, `Let $n\in\{1,2,3\}$.`, `Let $n>3$ be an odd integer.` | `For every $x>0$ …`, `For every $n>0$ …` | refused: write `For every real number $x>0$ …`, `For every integer $n>0$ …` |
+| `Let $x>1$.` | `For $x>2$ we have …` | without `every`, one more condition |
+| `Let $a>0$. Let $b>a$.`, `Let $a>0$. Let $b$ be a real number. Suppose that $b>a$.` | `For every $a>1$ we have $b>1$.` | `If $a>1$, then $b>1$.`: another letter of the sentence is described with `a`, so `b` is still greater than this `a` |
+| `Let $a>0$ and let $f$ be a continuous function on $[0,a]$.` | `Then $f$ is bounded for every $a>1$.` | `If $a>1$, then $f$ is bounded.`, for the same reason |
+| `Let $p$ be a prime number.` | `For all $p$ we have $p\ge2$.` | refused, as every `for all $x$` without a bound or a set where an earlier sentence says more of `x` than that it is a real number: is `p` still a prime number? Write `for every prime number $p$`, or leave the range out (`Then $p\ge2$.`). Where the letter is the argument of a function, as in `$f(x)=0$ for all $x$`, the domain of the function says which values are meant |
+
+A result that binds a letter of the running text in one of these ways has a letter of its own
+([Where a letter holds](#where-a-letter-holds)).
 
 **Two sentences with `Let` about one letter.** If no statement stands between them, both hold, with
 what a `Suppose` between them assumes. A statement ends what a bound alone says of the letter:
@@ -13166,30 +13140,6 @@ what a `Suppose` between them assumes. A statement ends what a bound alone says 
 Where a noun of the second sentence cannot be a condition on the letter, and no statement stands
 between the two, the sentence is refused: say in one sentence what the letter is. (After
 `Let $x$ be a real number.`, which says nothing more of `x`, the second sentence counts.)
-
-**The items of a list.** What an item introduces, assumes or defines holds in this item. The next
-item, and the sentences behind the list, begin with what holds in front of the list. So `\item Let
-$x>0$. …` and `\item Let $x<0$. …` are two cases, and two items may define the same symbol. A letter
-that only an item introduces is refused in a later item and behind the list: introduce it in front
-of the list. The proof of the result knows the letters of the items that a single item introduces.
-
-**Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words `Let
-$a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence: `Suppose that $a_0\le1$.`
-So it is with the terms of a list (`Let $x_n\in[0,1]$.` after `Let $x_1,\ldots,x_n$ be real numbers.`), and
-with `$a_k$` where `k` is in force. `Let $a_0$ be a real number.` is refused there: a term is no new letter.
-A name that is no term introduces a letter, as `$a_0$` beside `$(a_n)_{n\ge1}$`.
-
-**A number and a sequence with one letter.** In `Let $x>0$. Let $(x_n)$ be a sequence of real numbers
-with $x_n\to x$.`, the number `x` and the sequence `(x_n)` are two objects. The second sentence
-introduces the sequence, and `$x>0$` still holds. In the same way, `For every real number $x$ we have …`
-introduces a new number: what was assumed of the older number ends for this sentence, and what was
-assumed of the sequence (`$x_n>0$ for all $n$`, `$x_0>0$`) does not. That ends when a sentence
-introduces the sequence `$(x_n)$` or the list `$x_1,\ldots,x_n$` again.
-
-A list `$x_1,\ldots,x_n$` has no number `$x$` beside it. In a comparison, `$x$` alone is refused, and so are
-`$2x\le1$` of a list and `$2a\le1$` of a sequence without a number `$a$`: write the relation of the terms
-(`$x_i\ge0$ for all $i$`), or use another letter for the number (`Let $c>0$. Let $x_1,\ldots,x_n$ be real
-numbers with $x_i\le c$ for all $i$.`).
 
 **A letter that is defined again.** After `Let $a$ and $b$ be real numbers.`, the sentence `Let
 $a=2b$.` (`set`, `put`, `take`) is the condition `Suppose that $a=2b$.` For an object that is no
@@ -13216,10 +13166,82 @@ the letter (`For every integer $n>2$ we have …. For all integers $m<n$ we have
 whether `n` is the same. Write the singular if the letter keeps its meaning (`for every integer
 $m<n$`), and name both letters if it does not (`for all integers $m$ and $n$ with $m<n$`).
 
+**One letter in one sentence.** What stands in front of a sentence is about all of its statements,
+up to one that has a range or a condition of its own on the same letter:
+
+| written | read as |
+| --- | --- |
+| `For every $a>2$ we have $a^2>4$, and for every $a>1$ we have $a^2>1$.`, `For every $x\in A$ we have …, and for every $x\in B$ we have …` | two statements, each about its own letter |
+| `For every integer $n>1$ we have $n^2>n$, and for every divisor $d$ of $n$ we have $d\le n$.` | the first phrase is about both statements: the second one names `n`, and introduces `d` alone |
+| `If $a>2$, then $a^2>4$, and for $a<0$ we have $a^2>0$.`, `If $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.` after `Let $a$ be a real number.` | two statements, each with its own condition or range |
+| `If $a>1$, then $a^2>1$, and if moreover $a<2$, then $a^2<4$.` (`in addition`, `also`, `further`, `if $a<2$ as well`), `If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.` after `Let $a$ be a real number.`, `Let $n$ be an integer.` | in the second statement both conditions hold |
+| `If $a>2$, then …; if $a<0$, then …`, `For every $a>2$ we have …; for every $a>1$ we have …`, `If $a>2$, then …, while if $a<0$, then …` (`, but if`, `, whereas if`) | two sentences: what stands in front of the first one ends |
+| `For every prime $p$ we have $p\ge2$, and for $p>2$ we have $p\ge3$.` | one more condition: the first phrase says what `p` is, and nothing more |
+| `For every integer $n>2$ we have …, and for every $n>1$ we have …`, `If $a\in B$, then …, and for $a>1$ we have …` | refused: is the second `n` an integer, does `$a\in B$` still hold? Write two sentences, or say all of it again (`and for every integer $n>1$ we have …`) |
+| `If $a>2$, then …, and for every $a>1$ we have …`, `If $a>2$, then …, and … for every $a>1$` where no sentence has introduced `a` | refused: write `For every $a>2$ we have …, and for every $a>1$ we have …` |
+| `… there is a real number $y$ such that if $a>1$, then $b>y$, and if $a<0$, then $b<y$.` | the same behind `such that`: the words there are read as those in front of a sentence, and the object is one for all the statements |
+| `For every $x\in A$ we have $x>0$, and if $a>1$, then $x>2$, and for every $z\in B$ we have $z>0$.` | refused: the last statement would have the condition of the second one, which stands inside the first range. Write it as a sentence of its own |
+| `If $a>0$, then $a^3>0$, and $a^3<1$ if $a<1$.`, `If $n$ is even, then …, and … if $n$ is odd.` | refused: the condition at the end is of the same kind as the first one, so that it may take its place or be added to it. After `Let $a$ be a real number.` write `…, and if $a<1$, then $a^3<1$.` or `…, and if moreover $a<1$, then $a^3<1$.` |
+
+A letter that a claim names again is the letter of its condition: in `If $n=4$, then every group $G$
+of order $n$ is abelian.`, the order is the `n` with `$n=4$`. A letter that the result has
+introduced is always this object. A letter is bound once. These sentences use it for two things, and
+are refused:
+
+* two phrases introduce the letter, one inside the other: `For every real number $x$, $f(x)>0$ for
+  all $x\in A$.`, `For every integer $n>3$ there is an integer $n>5$.`, `For every real number $x$,
+  $f(x)>0$ if $f(x)>1$ for all $x\in A$.`;
+* the claim binds the letter of its condition anew, and would lose the condition;
+* the sentence introduces a letter anew with which another letter of the sentence is described:
+  after `Let $a>0$ and let $f$ be a continuous function on $[0,a]$.`,
+  `$f$ is bounded for every integer $a$.`;
+* the words bind the letter of a set, a function or a vector again without saying what it is:
+  `There is $x\in A$ and $B$ with $x>0$.` after `Let $A$ and $B$ be sets of real numbers.`
+
+**A range beside a statement about the same letter.** The range of `$f(x)>1$ for all $x\in A$` binds
+an `x` of its own, also where the result has an `x`. A statement beside it that names `x` could be
+about either one. A comma says that it is about the `x` from before, and without a comma the
+sentence is refused:
+
+| written, after `Let $x$ be a real number.` | read as |
+| --- | --- |
+| `Then $f(x)>0$, and $f(x)>1$ for all $x\in A$.` (`, but`, `, so`, `, if`, `, if and only if`; also after `Suppose that`) | `Then $f(x)>0$, and $f(z)>1$ for all $z\in A$.` |
+| `Then $f(x)>0$ if $f(x)>1$ for all $x\in A$.` (every other word that joins statements, and `, or`) | refused: is the range about both statements? Put it in front (`Then for all $x\in A$ we have …`), or take another letter |
+| `Then every $x\in A$ is positive if $f(x)>0$.` | refused: is the condition about the object of `every`? |
+| `Then for every $x\in A$ we have $f(x)>0$ if $f(x)>1$.` | a phrase in front governs the whole sentence: both statements are about each `x` in `A` |
+| `Then there is $x\in A$ such that $f(x)>1$ and $f(x)<4$.` (`with`, `satisfying`, `for which`) | `such that` governs both statements: they are about the new `x` |
+| `Then every $x\in A$ satisfies $f(x)>1$ or $f(x)<0$.` (`and`, `either … or`) | `satisfies` governs both formulas: they are about the `x` of `every` |
+
+**The items of a list.** What an item introduces, assumes or defines holds in this item. The next
+item, and the sentences behind the list, begin with what holds in front of the list. So `\item Let
+$x>0$. …` and `\item Let $x<0$. …` are two cases, and two items may define the same symbol. A letter
+that only an item introduces is refused in a later item and behind the list: introduce it in front
+of the list. The proof of the result knows the letters of the items that a single item introduces.
+
+**Terms of a sequence.** After `Let $(a_n)$ be a sequence of real numbers.`, the words
+`Let $a_0\le1$.` and `…, and let $a_0=1$.` state a condition on the sequence:
+`Suppose that $a_0\le1$.` So it is with the terms of a list (`Let $x_n\in[0,1]$.` after
+`Let $x_1,\ldots,x_n$ be real numbers.`), and with `$a_k$` where `k` is in force.
+`Let $a_0$ be a real number.` is refused there: a term is no new letter. A name that is no term
+introduces a letter, as `$a_0$` beside `$(a_n)_{n\ge1}$`.
+
+**A number and a sequence with one letter.** In `Let $x>0$. Let $(x_n)$ be a sequence of real
+numbers with $x_n\to x$.`, the number `x` and the sequence `(x_n)` are two objects. The second
+sentence introduces the sequence, and `$x>0$` still holds. In the same way,
+`For every real number $x$ we have …` introduces a new number: what was assumed of the older number
+ends for this sentence, and what was assumed of the sequence (`$x_n>0$ for all $n$`, `$x_0>0$`) does
+not. That ends when a sentence introduces the sequence `$(x_n)$` or the list `$x_1,\ldots,x_n$`
+again.
+
+A list `$x_1,\ldots,x_n$` has no number `$x$` beside it. In a comparison, `$x$` alone is refused,
+and so are `$2x\le1$` of a list and `$2a\le1$` of a sequence without a number `$a$`: write the
+relation of the terms (`$x_i\ge0$ for all $i$`), or use another letter for the number (`Let $c>0$.
+Let $x_1,\ldots,x_n$ be real numbers with $x_i\le c$ for all $i$.`).
+
 **In a proof**, the letters of the statement keep what the statement says of them at its end.
 `Let $x<0$.` is a condition on them. `Let $x\in[0,1]$.` and `Let $x$ be an integer.` introduce `x`
-anew. A second `Let` with a condition of the same sort begins another case, as `Suppose now` does: in
-`Let $x\ge0$. Then …. Let $x<0$. Then …` the second case is made without `$x\ge0$`. If the first
+anew. A second `Let` with a condition of the same sort begins another case, as `Suppose now` does:
+in `Let $x\ge0$. Then …. Let $x<0$. Then …` the second case is made without `$x\ge0$`. If the first
 condition is of another sort (`Suppose that $n$ is even. Then …. Let $n>2$.`), the sentence is
 refused: write `Suppose, in addition, that $n>2$.` or `Suppose now that $n>2$.` The rules for
 assumptions are in [Hypotheses](#hypotheses-assumptions-cases-contradictions).
