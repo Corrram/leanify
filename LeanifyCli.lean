@@ -971,8 +971,8 @@ private def checkWith (vocab : Vocab) (path : String) (opts : List String) : IO 
     pure (if failed == 0 then 0 else 1)
 
 /-- Reuse only the immutable vocabularies, one for each list of fields. Each source goes through the
-ordinary checker with fresh per-article definitions, declarations and diagnostics. An article that cannot be checked (it names
-a field which is none, or the file is not there) gets a record with the status 2. -/
+ordinary checker with fresh per-article definitions, declarations and diagnostics. A path without a file gets a record with the
+status 1, and an article that cannot be checked (it names a field which is none) one with the status 2. -/
 private def checkBatch (opts : List String) : IO UInt32 := do
   if opts.contains "--vocab" then
     if let .error e := vocabOf (fieldsOf opts) then

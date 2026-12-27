@@ -919,6 +919,13 @@ srcDir = "tests"
 globs = ["NaturalObjects.+"]
 
 [[lean_lib]]
+# Proofs: which words claim something, how far an assumption, a case and a chosen object reach,
+# headings of cases, contradictions, converses, `In both cases` and `Equality holds`.
+name = "NaturalProofs"
+srcDir = "tests"
+globs = ["NaturalProofs.+"]
+
+[[lean_lib]]
 # The values that a letter without a domain ranges over: those at which its terms exist. The letter of
 # a phrase that says that there is an object.
 name = "NaturalRanges"
@@ -984,6 +991,18 @@ globs = ["NaturalLetters.+"]
 name = "NaturalNotations"
 srcDir = "tests"
 globs = ["NaturalNotations.+"]
+
+[[lean_lib]]
+# Letters that several sentences share: introduced again, in the items of a list, assumed something of in the running text.
+name = "NaturalContext"
+srcDir = "tests"
+globs = ["NaturalContext.+"]
+
+[[lean_lib]]
+# Noun phrases with several objects (`a subgroup $H$ of a group $G$ of order $n$`), words about a part of a structure, ranges of their own.
+name = "NaturalNouns"
+srcDir = "tests"
+globs = ["NaturalNouns.+"]
 
 [[lean_lib]]
 # Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.

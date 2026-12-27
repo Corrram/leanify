@@ -286,7 +286,8 @@ where
     | .sign s :: r =>
       -- (`C^{\ast n}`: the operator says what the script is; `C^{\ast (n+1)}`)
       let first := match r.dropWhile (fun p => p matches .sign " ") with | [.sign "{"] => true | _ => false
-      if s == "{" then 0
+      -- (`\left]a,b\right[`: the sign after `\left` opens)
+      if s == "{" || r.head?.any (fun p => p matches .sign "\\left") then 0
       else if first && (operatorStrength s).isSome then (if s == "-" then 8 else 7)
       else (sideStrengths s).2
   /-- The strength that the parts on the right ask for, and the script or the sign that would take the end of the argument. -/
@@ -1224,12 +1225,9 @@ def Tm.bindsType : Tm → Bool
 /-- The term without what says nothing: the condition `\top` beside another one or in front of a statement, and the exponent 1. -/
 def Tm.plain : Tm → Tm
   | .and p q => match p.plain, q.plain with
-    | .tt, q => q
-    | p, .tt => p
-    | p, q => .and p q
+    | p, q => if holds q 0 then p else if holds p 0 then q else .and p q
   | .imp p q => match p.plain with
-    | .tt => q.plain
-    | p => .imp p q.plain
+    | p => if holds p 0 then q.plain else .imp p q.plain
   | .powNat x n => if n == 1 then x.plain else .powNat x.plain n
   | .app f x => if holds (.app f x) 0 then .tt else .app f.plain x.plain
   | .lam t d b => .lam t d.plain b.plain
@@ -1254,12 +1252,16 @@ def Tm.plain : Tm → Tm
     | e => .guard c e
   | t => t
 where
-  /-- Whether `t`, applied to `k` arguments, is `\top`: an element of a type is in the set of all its elements. -/
+  /-- Whether `t`, applied to `k` arguments, says nothing: it is `\top` (an element of a type is in the set of all its elements), or
+  `\top` is all that it claims (a set is a part of the set of all elements). -/
   holds : Tm → Nat → Bool
     | .app f _, k => holds f (k + 1)
     | .guard _ e, k => holds e k
     | .lam _ _ b, k + 1 => holds b k
     | .tt, 0 => true
+    | .imp _ q, 0 => holds q 0
+    | .all _ b, 0 => holds b 0
+    | .and p q, 0 => holds p 0 && holds q 0
     | _, _ => false
 
 /-- The constants of the vocabulary in a term, with their types. -/
