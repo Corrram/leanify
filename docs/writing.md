@@ -12876,7 +12876,8 @@ refused: write `For every real number $x>0$ …`. So it is with a letter of the 
 
 A bound after `every` is a condition too where another letter of the sentence is described with the
 letter. After `Let $a>0$. Let $b>a$.`, the sentence `For every $a>1$ we have $b>1$.` means `If $a>1$,
-then $b>1$.`: `b` is still greater than this `a`.
+then $b>1$.`: `b` is still greater than this `a`. So it is where an assumption describes the other
+letter: `Let $a>0$. Let $b$ be a real number. Suppose that $b>a$.`
 
 The table above is about letters that the condition itself introduces. **If an earlier sentence has
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,

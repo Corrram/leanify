@@ -3272,7 +3272,7 @@ Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. \begin{t
 = \begin{theorem} Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then $y>0$. \end{theorem}
 \begin{theorem} Let $z$ be a positive real number. Let $y$ be a real number with $y>z$. Let $x$ be a real number with $x>y$. Then $x>0$. \end{theorem}
 
-Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then $y>0$. Let $x>y$. Then $x>0$.
+Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then $y>0$. Let $x>y$. Then $x^2>0$.
 ! two conditions of this statement exclude each other
 
 Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Then $n$ is even. Let $k$ be an integer with $n=3k$. Then $n$ is divisible by $3$.
@@ -3299,7 +3299,7 @@ Let $a$ and $b$ be real numbers. If $a<b$ and $c>0$, then $a<b+c$. Moreover, $a+
 ! with a condition that also says $a<b$
 
 Let $a$ and $b$ be real numbers. If $a<b$ and $c>0$, then $a<b+c$. Moreover, $c^2>0$.
-= Let $a$ and $b$ be real numbers. For every $c>0$ with $a<b$ we have $a<b+c$. For every $c>0$ we have $c^2>0$.
+= Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $a<b+c$. Moreover, $c^2>0$.
 
 Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$. If $a<b$, then $ac<bc+1$.
 ! whether the earlier condition on $c$ still holds
@@ -3331,6 +3331,9 @@ Let $n$ be an integer. If $n$ is even and $m$ is an odd integer, then $n+m$ is o
 Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
 \begin{theorem} For every $a>1$ we have $b>1$. \end{theorem}
 ! describes $b$ with the $a$ before it
+
+Let $a>0$. Let $b$ be a real number. Suppose that $b>a$. For every $a>1$ we have $b>1$.
+= Let $a>0$. Let $b$ be a real number. Suppose that $b>a$. If $a>1$, then $b>1$.
 
 Let $a>0$. Let $b>a$. For every $a>1$ we have $b>1$.
 = Let $a>0$. Let $b>a$. If $a>1$, then $b>1$.
