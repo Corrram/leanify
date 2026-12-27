@@ -10,9 +10,12 @@ The letter of the condition is one of the description (`the smallest positive in
 or there is none (`the smallest positive integer whose square is greater than $10$`). A condition about a letter from before is an
 assumption where the description names that letter as well (`the smallest divisor of $n$ with $n>4$`).
 
+Behind a form (`the smallest integer of the form $2t$ with $t\\in[0,3]$`), the condition is about the letters of the form, and says what they
+are. Without it they are integers.
+
 Some sentences have no clear meaning and must not be read (`unclear`): a condition that names nothing of the description, a condition on
-the objects that are counted that names their number, `and` next to `or`, and a claim with the letter of the description, which is
-unknown behind it."""
+the objects that are counted that names their number, `and` next to `or`, a claim with the letter of the description, which is unknown
+behind it, and a bound on the letter of a form that does not say what kind of number the letter is (`of the form $2t$ with $t>1$`)."""
 
 import collections
 import functools
@@ -307,6 +310,7 @@ CONDITIONS = [
     ("$K$ is greater than $n$", "words", "n", lambda x, e: x > e["n"]),
     ("$K$ is even and $K>3$", "words", "", lambda x, e: divides(2, x) and x > 3),
     ("$K>3$ and $K$ divides $n$", "words", "n", lambda x, e: x > 3 and divides(x, e["n"])),
+    ("$K=i^2$ for some integer $i$ and $K>n$", "words", "n", lambda x, e: x > e["n"] and any(x == i * i for i in WHOLE)),
     ("$K$ is even or $K>5$", "words", "", lambda x, e: divides(2, x) or x > 5),
     ("every integer $j>K$ satisfies $j^2>50$", "words", "", lambda x, e: all(j * j > 50 for j in WHOLE if j > x)),
     ("$j^2>50$ for every integer $j>K$", "words", "", lambda x, e: all(j * j > 50 for j in WHOLE if j > x)),
@@ -329,6 +333,25 @@ NAMELESS = [
     (" whose square is greater than $10$", "", lambda x, e: x * x > 10),
     (" whose square is less than $n$", "n", lambda x, e: x * x < e["n"]),
 ]
+# (a form with what the words behind it say of its letters, the letter of the text that they name, the numbers of this form)
+FORMS = [
+    ("$3k+1$", "", lambda e: {3 * k + 1 for k in WHOLE}),
+    ("$3k+1$ with $k\\in\\mathbb{Z}$", "", lambda e: {3 * k + 1 for k in WHOLE}),
+    ("$k^2$ with $k>2$", "", lambda e: {k * k for k in WHOLE if k > 2}),
+    ("$3k+1$, where $k\\ge1$", "", lambda e: {3 * k + 1 for k in WHOLE if k >= 1}),
+    ("$2k$ with $k$ odd", "", lambda e: {2 * k for k in WHOLE if not divides(2, k)}),
+    ("$k^2$ for some integer $k>1$", "", lambda e: {k * k for k in WHOLE if k > 1}),
+    ("$2k$ with $k>n$", "n", lambda e: {2 * k for k in WHOLE if k > e["n"]}),
+    ("$2^k$ with $k\\ge1$", "", lambda e: {2**k for k in WHOLE if k >= 1}),
+    ("$ij$ with integers $i>1$ and $j>2$", "", lambda e: {i * j for i in WHOLE for j in WHOLE if i > 1 and j > 2}),
+    # (a letter that is no integer)
+    ("$2t$ with $t\\in[0,3]$", "", lambda e: {2 * t for t in D if 0 <= t <= 3}),
+    ("$2t$, where $t$ is a real number with $-1<t\\le3$", "", lambda e: {2 * t for t in D if -1 < t <= 3}),
+    ("$t+1$ with $t\\in A$", "A", lambda e: {t + 1 for t in e["A"]}),
+    ("$st$ with $s,t\\in[0,2]$", "", lambda e: {s * t for s in D for t in D if 0 <= s <= 2 and 0 <= t <= 2}),
+]
+# (the words do not say what kind of number the letter is, or how far they reach)
+VAGUE = ["$2t$ with $t>1$", "$2t$, where $t>1$", "$2^k$ with $k\\ge-3$", "$k^2$ with $k>2$ or $k<-3$", "$st$ with $s>1$ and $t>2$"]
 NUMBERS = [
     ("the smallest", "least"),
     ("the least", "least"),
@@ -382,6 +405,8 @@ BEFORE = {
         ("Let $n$ be an integer. ", whole),
         ("Suppose that $n$ is a positive integer. ", lambda x: whole(x) and x > 0),
         ("Let $n$ be an integer with $n<8$. ", lambda x: whole(x) and x < 8),
+        ("Let $n$ be an integer of the form $3k+1$ with $k\\ge1$. ", lambda x: x in {3 * k + 1 for k in WHOLE if k >= 1}),
+        ("Let $n$ be an integer of the form $2t$ with $t\\in[0,3]$. ", lambda x: x in {2 * t for t in D if 0 <= t <= 3}),
     ],
     "A": [
         ("Let $A$ be a finite set of integers. ", lambda x: x.finite and all(map(whole, x))),
@@ -538,6 +563,11 @@ def sentences():
         if (the, kind) in MANY:
             description = f"{the} {noun[2]}{noun[1]}{words.replace('that is ', 'that are ').replace('divides', 'divide')}"
         yield texts.case(texts.opening(), kind, description, sorted({*on, *noun[3]}), both(noun[4], means))
+    # numbers of a form
+    nouns = [NOUN[x] for x in ("integer", "real number", "positive integer", "prime")]
+    for opening, (the, kind), noun, (form, on, values) in some(5, OPENINGS, NUMBERS[::3] + MANY, nouns, FORMS):
+        description = f"{the} {noun[2] if (the, kind) in MANY else noun[0]} of the form {form}"
+        yield texts.case(opening, kind, description, list(on), both(noun[4], lambda x, e, values=values: x in values(e)))
     # the letter of the description stands for something else before it
     noun = NOUN["positive integer"]
     for (words, on, means), (the, kind) in itertools.product(LINKED, NUMBERS[::3]):
@@ -641,6 +671,9 @@ def unclear(texts):
         description = f"{the} {named((noun[2], noun[1]) if many else noun, own)}{link.format(words)}"
         text = fill(opening, C="$n>2$" if kind == "set" else "${m}\\le n$", D=description)
         yield Case(texts.next("n", before) + text.replace("{m}", "S" if kind == "set" else "m"))
+    # the letter of a form
+    for opening, (the, _), noun, form in some(3, OPENINGS, NUMBERS[::3], ("integer", "real number"), VAGUE):
+        yield Case(fill(opening, C="$m>2$", D=f"{the} {noun} of the form {form}", m="m"))
     # the number of the objects in their condition
     for opening, noun, (words, link, on, _) in some(2, OPENINGS, nouns[:2], CONDITIONS[:10]):
         description = f"the number of {noun[2]}{LINKS[link][0].format(words.replace('K', 'm'))}"

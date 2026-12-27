@@ -11181,7 +11181,7 @@ Further forms that the fields use (they are read for any vocabulary):
 | `… for all $(x,y)\in K$`, `there is $(x,y)\in K$ such that …`, `Let $(A,B)\in T$.`, `For every $(a,b)\in A\times B$, …` | the components of a pair in a set of pairs, each of the kind of its place (`(x,y)\in A^2` is still `x,y\in A`) |
 | `Then there exists a function $w\colon V\to\mathbb{R}$ such that $w(v)>0$ for every $v\in V$.` | an object that exists, with a signature or a condition on a set that the result binds (`Let $V$ be a finite set of real numbers.`) |
 | `Let $M$ be a finitely generated $R$-module.`, `a finite-dimensional $K$-vector space` | `a … module over $R$`: a formula and a hyphen before a noun that has a complement after `over` |
-| `Let $X$ be a complete and separable metric space.` | adjectives before a noun joined by `and` |
+| `Let $X$ be a complete and separable metric space.`, `Let $m$ and $n$ be positive and odd integers.` | adjectives before a noun joined by `and`: each object has both properties. `Let $m$ and $n$ be even and odd integers.` is refused |
 | `Then either $n$ is even or $n$ is odd.`, `Then $n$ has a prime factor $p\le\sqrt{n}$ or $n$ is prime.` | one of the clauses (`either` is left out; the noun phrase after `has a` ends before `or`) |
 | `Let $(a_n)$ be a sequence of real numbers that is either non-decreasing or non-increasing.`, `a sequence that is bounded above or bounded below` | an object with the one property or the other, after `that is` (`either` is left out; of a sequence, the properties of its terms, as before the noun). Each side is a modifier without `and` or a comma: with them the text does not say how far `or` reaches. Behind `and`, `either` shows it (`a sequence that is bounded and either increasing or decreasing`); without `either` the sentence is refused |
 | `$x<0$, $x=0$ or $x>0$`, `$x<0$ or $x=0$ or $x>0$`, `$x$ is positive, $x$ is negative or $x=0$`, `$x$ is positive, negative or zero` | one of them: a list whose last word is `or` is read as one, or not at all (a list with `and`, `$x^2\ge0$, $x^4\ge0$ and $x^6\ge0$`, is several claims) |
@@ -11564,6 +11564,7 @@ description, and it is no assumption of the result.
 | `Let $m$ be the smallest positive integer with $m^2>10$.` | the same. In a description without a letter of its own, the letter that is being defined stands for the number |
 | `For an integer $n\ge1$, let $m_n$ be the smallest positive integer with $m_n>n$.`, `… let $m(n)$ be …` | the same for each `n` |
 | `Let $m$ be the smallest positive integer $k$ such that $k>3$ and $k$ is even.`, `… $k$ such that there is a prime $p$ with $5<p<k$.`, `… $k$ such that $j^2>50$ for every integer $j>k$.` | the whole condition belongs to the description, up to the next comma. Behind a comma, a formula with the letter of the description still belongs to it: `$k$ with $k>3$, and $k^2\ne16$` |
+| `Let $m$ be the smallest integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$.` | both statements are about `n`, and `for some integer $k$` belongs to the first one: `m` is `9` |
 | `Let $x$ be the unique positive real number with $x^2=2$.` (`the only`) | the number with this property |
 | `Let $n$ be a positive integer, and let $k$ be the number of primes $p$ such that $p<n$.` | the primes below `n` are counted. What is counted has a letter of its own |
 | `Let $d$ be the smallest divisor of $n$ with $d>1$.` | the least of the divisors that are greater than `1` |
@@ -11758,6 +11759,7 @@ citations.
 | one of several values, a negated noun | `$x$ is $0$ or $1$`, `$p$ is either $2$, $3$ or $5$` (equal to one of them: `x=0` or `x=1`; values, not conditions); `$0$ is not a divisor of $n$`, `$H$ is not a normal subgroup of $G$`, `$0$ is not an eigenvalue of $A$` (the negation of `is a divisor of $n$`) |
 | containing | `$[0,1]$ contains $1/2$`, `$(0,1)$ does not contain $0$`, `the kernel of $\varphi$ contains $1$`, `$C$ contains $B$` (an element, `x\in S`; a set of the same elements, `B\subseteq C`: the types decide); `Let $A$ be a set of real numbers containing $0$.`, `Let $H$ be a subgroup of $G$ containing $g$.`, `every open subset of $X$ containing $x$` (the same, of the object of the noun) |
 | of the form | `There are infinitely many primes of the form $4k+3$.`, `Every prime of the form $4k+1$ is a sum of two squares.`, `$n$ is of the form $2k+1$`, `primes of the form $2^n-1$` (a number that is the value of the formula for some values of its letters that nothing else binds: integers, natural numbers where they stand in an exponent) |
+| of the form, with a condition | `Let $x$ be a real number of the form $n^2$ with $n>2$.`, `… of the form $2t$ with $t\in[0,1]$`, `… of the form $a+b\sqrt2$, where $a$ and $b$ are integers with $b>0$` (the words are about the letters of the form, and say what they are: `t` is a real number here. Refused: a bound alone on a letter that is not one of the usual names of integers, `… of the form $2t$ with $t>1$`) |
 | membership and divisibility in words | `the identity of $G$ lies in $H$`, `$g$ belongs to $H$`, `does not lie in`, `the order of $H$ divides the order of $G$`, `does not divide`, `exceeds` (either side a formula or a notion of the vocabulary with its arguments) |
 | having an object | with a vocabulary: `$f$ has a fixed point`, `$f$ has a unique fixed point`, `$G$ has an element of order $2$` (there is a `fixed point of $f$`, an `element of $G$ of order $2$`: the noun's complement is the subject). `$B$ spans $V$`, `$S$ generates $V$`: a spanning or generating set of it |
 | having an object with a condition, the value of a notion | `$n$ has a divisor $d$ with $1<d<n$`, `$n$ has a divisor $e$ such that $e^2\le n$` (there is a `divisor $d$ of $n$` with the condition); `$A$ has determinant zero`, `every nilpotent matrix has trace $0$`, `$G$ has exponent $6$` (the value of the notion `determinant of $A$`: `the determinant of $A$ is zero`; only a notion of the vocabulary, not a noun of several objects: `$A$ has eigenvalue $2$` is not read); `every orthogonal matrix has determinant $1$ or $-1$` (one of two values) |
@@ -12297,6 +12299,7 @@ introduces the letter itself, as in `We have $x^2\ge1$ if $x\ge1$.`, the letter 
 | `We have $\lvert A\rvert=2$ for $A=\{1,2\}$.`, `We have $F(2)=4$ for $F(x)=x^2$.` | the equation says what a new symbol stands for, if it is no number |
 | `If $\varepsilon>0$, then $x^2+\varepsilon>0$ for all $x\in\mathbb{R}$.` | the range is about the statement after `then` |
 | `If $n>2$, then $n^2>4$ for all integers $n$.` | `For all integers $n$, if $n>2$, then $n^2>4$.`: the condition names the letter of the range, and nothing else introduces it |
+| `Then $a\ge0$, $x\ge-a$ and $x\le a$ for all $x\in A$.` (`or`; also after `such that`, `with`, `if` and `Suppose that`) | the range introduces `x`, and it is about the statements from the first one that names `x`: `Then $a\ge0$, and for all $x\in A$ we have $x\ge-a$ and $x\le a$.` |
 | `Then $f(0)>0$ whenever $f(x)>1$ for all $x\in A$.` (`if`; `whenever $f(x)>1$ holds for all $x\in A$`) | the range belongs to the condition: `If $f(x)>1$ for all $x\in A$, then $f(0)>0$.` |
 | `Let $A$ be a set of real numbers such that $x>0$ for some $x\in A$, and $x<1$ for all $x\in A$.` (`with`, `Suppose that`; without the comma, `and that`) | two conditions, each with its own range |
 
@@ -12331,7 +12334,8 @@ object if it names the object, and to the whole sentence if it names a letter th
 | written | read as |
 | --- | --- |
 | `There is a real number $N$ such that $\frac1n<1$ for $n\ge N$.` | the range is a part of the statement about `N` |
-| `Let $a$ be a real number. There is no real number $x$ with $x^2=a$ for $a<0$.` (`if`, `whenever`) | `If $a<0$, then there is no real number $x$ with $x^2=a$.` |
+| `Let $a$ be a real number. There is no real number $x$ with $x^2=a$ for $a<0$.` (`if`, `whenever`; also after `Let $a<1$.`) | `If $a<0$, then there is no real number $x$ with $x^2=a$.` |
+| `No integer $n$ satisfies $n=2k+1$ and $n=2k$ for some integer $k$.` (`there is no integer $n$ such that …`) | the range introduces `k` for both formulas: `There is no integer $n$ such that for some integer $k$ we have $n=2k+1$ and $n=2k$.` |
 
 These are refused:
 
@@ -12396,6 +12400,7 @@ Words in a display are words of the sentence:
 | `\[ x^2>1 \quad\text{and}\quad x>0. \]` (`if and only if`, `or`, `if`) | the statements with this word between them |
 | `Suppose that \[ f(x)<f(y) \quad\text{whenever }x<y. \]` after `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.` | for all `x` and `y`, as `$f(x)<f(y)$ whenever $x<y$` |
 | `\[ x^2\ge0, \qquad x^2>0 \quad\text{if }x\ne0. \]` (`if and only if`, `only if`, `unless`; `for all`; also in two rows) | `$x^2\ge0$, $x^2>0$ if $x\ne0$.`: the words are about the formula before them, and the first formula is a statement without them. With three formulas, and with `or` in the place of `if`, the display is refused: give a statement without the condition a display of its own |
+| `There is a real number $s$ such that \[ s\ge0, \qquad x\le s \quad\text{for all }x\in A. \]` (`with`, `satisfying`; `if`) | `There is a real number $s\ge0$ such that $x\le s$ for all $x\in A$.`: `such that` is about both formulas, and the range about the one that names its letter |
 | `\[ x>0 \iff x^3>0\text{ and }x^5>0. \]` (`\implies`, `\Rightarrow`; `\text{ or }`) | as with words, `$x>0$ if and only if $x^3>0$ and $x^5>0$.` With a wide space around the word, `\quad\text{and}\quad`, a new statement begins, and `A\text{ and }B\iff C` is refused as `A and B if and only if C` is |
 
 The words in a display group the statements of the sentence as they do in the line
@@ -12868,7 +12873,7 @@ write it:
 | written | write |
 | --- | --- |
 | `If $x\in[0,1]$, then …. If $x$ is irrational, then …`: a set and a property. Does `$x\in[0,1]$` still hold? | `If, in addition, $x$ is irrational, …`, or `If $x$ is an irrational real number, …` |
-| `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
+| `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.`, also after `Let $x$ be a real number.` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
 | `Let $x>0$. …. If $x<0$, then …`: the two conditions exclude each other, so the statement would say nothing | `Let $x$ be a real number.`, and both conditions with `if` |
 | `Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then …. Let $x>y$. Then …`: `$y>x$` and `$x>y$` exclude each other | `Let $x$ be a real number with $x>y$.`, which introduces `x` anew, or another letter |
 | `If, in addition, $x<1$, …` after a sentence that is not read | all conditions in this sentence |
@@ -12900,11 +12905,13 @@ names `$\varepsilon$` has the condition `$\varepsilon>0$`. The words do not say 
 | written | read as |
 | --- | --- |
 | `Moreover, $\varepsilon^2>0$.` | the statement for every `$\varepsilon>0$`: it does not name `$a$` or `$b$` |
-| `If $a<b$, then $a<b+2\varepsilon$.`, `Suppose that $a<b$. Then $a<b+2\varepsilon$.` | the statement says the condition again |
+| `Suppose that $a<b$. Then $a<b+2\varepsilon$.` | the assumption says the condition on `a` and `b` again |
 | `If, in addition, $\varepsilon<1$, then $a<b+1$.` | the statement with all three conditions |
 | `Moreover, $a<b+2\varepsilon$.` | refused: say the condition again, or write it as an assumption before the statements (`Suppose that $a<b$ and $\varepsilon>0$.`) |
+| `If $a<b$, then $a<b+2\varepsilon$.`, `If $a>b$, then $a>b-\varepsilon$.` | refused: the sentence has a condition of its own on `a` and `b`, and does not say whether `$\varepsilon>0$` still holds. State both conditions |
 
-The same holds in the proof of the result.
+Words that only say what the new letter is (`If $a>0$ and $n$ is an integer, then …`) hold for it in
+any case. The same rules hold in the proof of the result.
 
 **Two sentences with `Let` about one letter.** If no statement stands between them, both hold, with
 what a `Suppose` between them assumes. A statement ends what a bound alone says of the letter:
@@ -13056,6 +13063,7 @@ each meaning:
 | `Every subgroup of a group $G$ of index $2$ is normal in $G$.` | `Let $G$ be a group. Every subgroup of $G$ of index $2$ is normal in $G$.` (a group has no index) |
 | `Every zero of a polynomial $p$ in $[0,1]$ is positive.` | the zero lies in $[0,1]$, and the zero is positive |
 | `Let $H$ be a subgroup of a group $G$ of order $n$.` (`of prime order`; `that is abelian`, `that is finite`) | refused: write `Let $G$ be a group of order $n$ and let $H$ be a subgroup of $G$.`, or `Let $G$ be a group and let $H$ be a subgroup of $G$ of order $n$.` |
+| `Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.` | the divisor is less than `n`, as `n` is not less than itself |
 | `Every divisor of an integer $n$ greater than $1$ is positive.` | refused: write `a divisor $d$ of an integer $n>1$`, or `a divisor $d>1$ of an integer $n$` |
 | `Every divisor of an integer $n$ coprime to $6$ is odd.` (`that is coprime to $6$`), `Every spanning subgraph of a graph $G$ with $5$ edges is connected.` | refused in the same way |
 
@@ -13081,7 +13089,8 @@ Words that say the same in the part and in the whole structure are read as befor
 | after `Let $A\subseteq\mathbb{N}$.` (`Let $A$ be a set of positive integers.`): `the complement of $A$`, `$A^c$`, `$A$ is dense` | refused: write `$\mathbb{N}\setminus A$` or `$\mathbb{R}\setminus A$`, `dense in $\mathbb{R}$` |
 | `a closed subset of $[0,1]$`, `Let $A$ be a set of positive real numbers. If $A$ is open, …` | the words of the real line, which say the same in this set |
 | `an open subset of $[0,1]$`, `a dense subset of $[0,1]$` | refused: write `an open set $A$ of real numbers with $A\subseteq[0,1]$`, `a subset of $[0,1]$ that is dense in $[0,1]$` |
-| after `Let $S$ be a set of vertices of $G$.`: `$S$ is connected`, `the diameter of $S$` (`closed`, `convex`, …); after `Let $v$ be a vertex of $G$.`: `the degree of $v$`, `$v$ is even` | refused: these are words about real numbers. Write `the degree of $v$ in $G$` |
+| after `Let $S$ be a set of vertices of $G$.`: `$S$ is connected`, `the diameter of $S$` (`closed`, `convex`, …); after `Let $v$ be a vertex of $G$.`: `$v$ is even` | refused: these are words about real numbers |
+| after `Let $v$ be a vertex of $G$.`: `the degree of $v$`; `For a vertex $v$ of $G$, let $d(v)$ denote the degree of $v$.`, `the degree of every vertex of $G$`; `The degree of a vertex $v$ of a graph $G$ is denoted by $d_G(v)$.` | the degree in `G`, the graph that the text names with the vertex. Refused if another graph is in force (`Let $H$ be a graph.`): write `the degree of $v$ in $G$` |
 
 ### Notions that the article defines in words that are not read
 
