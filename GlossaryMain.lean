@@ -390,10 +390,10 @@ partial def shownParts (ps : List NamePart) : List NamePart :=
     | .command c as => [.command (if c == "\\mathrm" then "\\operatorname" else c) (as.map shownParts)]
     | p => [p]
 
-/-- The parts of a reading as a text. -/
+/-- The parts of a reading as a text, without the dots and spaces of its products: `a\cdot b` and `a\,b` say the same. -/
 partial def partsText (ps : List NamePart) : String := String.join <| ps.map fun p => match p with
   | .place k => s!"#{k + 1}"
-  | .sign s => s
+  | .sign s => if ["\\cdot", "\\,", "\\;", "\\:", "\\ "].contains s then "" else s
   | .script m _ b => String.singleton m ++ "{" ++ partsText b ++ "}"
   | .group b => partsText b
   | .command c as => c ++ String.join (as.map fun a => "{" ++ partsText a ++ "}")
@@ -406,6 +406,8 @@ partial def takenApart (s t : String) (ps : List NamePart) : Bool :=
     | _ => false
 where
   here (before : Option NamePart) : List NamePart → Bool
+    -- (the sign after `\left` opens, also in `\left]s,t\right[`)
+    | .sign "\\left" :: .sign _ :: r => here (some (.sign "(")) r
     | .sign a :: .sign "+" :: .sign b :: r =>
       if a == s && b == t then !(before.all left && r.head?.all right)
       else here (some (.sign a)) (.sign "+" :: .sign b :: r)
@@ -420,7 +422,7 @@ where
   left (p : NamePart) : Bool :=
     between p || match p with | .sign x => openingSigns.contains x || ["\\bigl", "\\Bigl"].contains x | _ => false
   right (p : NamePart) : Bool :=
-    between p || match p with | .sign x => closingSigns.contains x || ["-", "\\bigr", "\\Bigr"].contains x | _ => false
+    between p || match p with | .sign x => closingSigns.contains x || ["-", "\\bigr", "\\Bigr", "\\right"].contains x | _ => false
 
 /-- The parameters of a type in the order in which they occur. -/
 def parOrder (acc : List Nat) : Ty → List Nat
@@ -435,6 +437,41 @@ def renamePars (o : List Nat) : Ty → Ty
   | .tapp a b => .tapp (renamePars o a) (renamePars o b)
   | t => t
 
+/-- A type as a pattern: a parameter with its number, of which the constant may ask a class (`classy`), or a sign with its parts. -/
+inductive TyPat where
+  | hole (n : Nat) (classy : Bool)
+  | node (s : String) (as : List TyPat)
+  deriving Inhabited, BEq
+
+/-- The pattern of a type of the vocabulary `V`; the parameters get the numbers `2 j + side`,
+so that two constants have none in common. `classy`: the parameters of which the constant asks a class. -/
+def tyPat (V : Vocab) (classy : List Nat) (side : Nat) : Ty → TyPat
+  | .par j => .hole (2 * j + side) (classy.contains j)
+  | .fn a b => .node "→" [tyPat V classy side a, tyPat V classy side b]
+  | .tapp f a => .node "@" [tyPat V classy side f, tyPat V classy side a]
+  | t => .node (leanTy V t) []
+
+/-- Whether two rows of types have a common case, with the choices `σ` made so far. A type of functions or of statements has no class of
+its own, and is no case of a parameter that needs one. -/
+partial def commonCase (σ : List (Nat × TyPat)) : List (TyPat × TyPat) → Bool
+  | [] => true
+  | (a, b) :: r =>
+    match value a, value b with
+    | .hole i c, .hole j d =>
+      commonCase (if i == j then σ else if d then (i, .hole j d) :: σ else (j, .hole i c) :: σ) r
+    | .hole i c, b | b, .hole i c => !within i b && !(c && bare b) && commonCase ((i, b) :: σ) r
+    | .node s as, .node t bs => s == t && as.length == bs.length && commonCase σ (as.zip bs ++ r)
+where
+  value : TyPat → TyPat
+    | .hole i c => match σ.find? (·.1 == i) with | some (_, t) => value t | none => .hole i c
+    | t => t
+  within (i : Nat) (t : TyPat) : Bool := match value t with
+    | .hole j _ => i == j
+    | .node _ as => as.any (within i)
+  bare : TyPat → Bool
+    | .node s _ => s == "→" || s == "Prop"
+    | _ => false
+
 /-- Constants of several vocabularies that are one notion, and share a printed name (their
 Lean names, without `Leanify.` and `Types.`). -/
 def oneNotion : List (List String) :=
@@ -445,18 +482,42 @@ def oneNotion : List (List String) :=
    ["IsCompleteIn", "IsCompleteSet"], ["JCWholeSetOf", "QCWholeSetOf"],
    ["KNFiniteSupportOf", "HasFiniteSupportMap"], ["KSMvPSConstantCoeffFOf", "KSMvPSConstantCoeffOf"],
    ["MNdfEraseOf", "MNfsEraseOf"], ["MNdfFilterOf", "MNfsFilterOf"],
-   ["MNdfNeLocusOf", "MNfsNeLocusOf"], ["MNdfSupportOf", "MNfsSupportOf"],
+   ["MNdfNeLocusOf", "MNfsNeLocusOf"], ["MNdfSupportOf", "MNfsSupportOf", "supportOf"],
    ["MapFactorsThroughOf", "FactorsThroughOf"],
    ["OZPreservesCofilteredLimitsOf", "ZPreservesCofilteredLimitsOf"],
    ["QNAddSubmonoidSumSqOf", "QNSubsemiringSumSqOf"],
    ["QNSubalgebraAlgebraicClosureOf", "ZAlgebraicClosureOf"],
    ["VDComposesToZeroOf", "VZComposesToZeroOf"],
    ["VZPreservesPullbacksOfInclusionsOf", "ZPreservesPullbacksOfInclusionsOf"],
-   ["VZsmulOf", "VNsmulOf"], ["WNFLogHeight1Of", "WPFLogHeight1Of"],
+   ["VZsmulOf", "VNsmulOf", "VTorsorActOf", "actOf", "smulOf", "smul"], ["WNFLogHeight1Of", "WPFLogHeight1Of"],
    ["WNFLogHeightOf", "WPFLogHeightOf"], ["WNFMulHeight1Of", "WPFMulHeight1Of"],
    ["WNFMulHeightOf", "WPFMulHeightOf"], ["XIsUniversalColimitPointOf", "OZUniversalColimitPointOf"],
    ["XIsVanKampenColimitPointOf", "OZVanKampenColimitPointOf"], ["ZSelfAdjointOf", "IsSelfAdjointOf"],
-   ["actOf", "smulOf"], ["finInf1Of", "finInfOf"], ["idealSumOf", "setAdd"]]
+   ["finInf1Of", "finInfOf"], ["UNatHomOf", "HomOf"], ["UNatIsIsoOf", "IsIsoOf"],
+   ["SMultisetCardMSSOf", "SMultisetCardOf"], ["SListLengthLLOf", "SListLengthOf"],
+   ["KNWithTopLeOf", "KNWithBotLeOf", "KSENNLeOf", "KSENatLeOf", "KTERealLeOf", "le"],
+   ["KNWithTopLtOf", "KNWithBotLtOf", "KSENNLtOf", "KSENatLtOf", "KTERealLtOf", "lt"],
+   ["VZProdHomPairOf", "VZFunctorPairOf", "pairOf"],
+   ["KNFinsuppValueOf", "KNMultiIndexValueOf", "VZFunCatObjOf", "VZFunCatMapOf", "UFunctorObjOf", "UFunctorMapOf"],
+   ["UOpObjOf", "UUnopObjOf", "UHomOpOf", "UHomUnopOf", "UFunctorOpOf"],
+   ["IsLinear", "IsLinearOver"], ["inner", "innerOver"], ["IsIrreducibleOf", "IsIrreduciblePoly"],
+   ["PrimrecMapOf", "PNatPrimrecOf"], ["NonTorsionWeightOf", "NonTorsionWeightFam"],
+   ["LieIsRegularOf", "LieModuleIsRegularOf"], ["intMultichooseOf", "ringMultichooseOf"],
+   ["GradedSMulFam", "GradedSMulFamB"], ["ZIsAdicCompleteOf", "QNAdicCompleteIdealOf"],
+   ["ZIsPrecompleteOf", "QNAdicPrecompleteIdealOf"], ["KTAnalyticAtOf", "AnalyticAtOf"],
+   ["star", "conjTransposeOf"], ["modByMonicOf", "euclRemOf"], ["OZPushoutProductOf", "OXPushoutProductOf"],
+   ["KSENNOfRealOf", "KSENatOfRealOf", "KTERealOfRealOf"], ["KSENNTopOf", "KSENatTopOf", "KTERealTopOf"]]
+
+/-- Constants that share a printed name, and whose types have a common case that no article has:
+no type has the classes of both (a family of matrices that is an object of a category). -/
+def apart : List (List String) :=
+  [["nilpotentExpOf", "KTERealExpOf"], ["cfcAbsOf", "KTERealAbsOf"],
+   ["IsLinearSetOf", "IsLinear", "IsLinearOver"], ["IsLinearIndep", "LinIndepFam"],
+   ["IsLocIntegerOf", "JFIsIntegerOf"], ["jordanHolderIsoOf", "LZSchemeIsoRelOf"],
+   ["IsIndecomposableMatB", "IndecomposableObj"], ["XCounitOf", "VYComonCounitOf"],
+   ["XAntipodeOf", "VYHopfAntipodeOf"], ["KNMultiIndexUnitOf", "tensorUnitOf"],
+   ["MNtmulOf", "tensorObjOf"], ["MNcomulOf", "VYComonComulOf"], ["MNmulMapOf", "VYMonMulOf"],
+   ["IsPrimitivePoly", "IsPrimitiveElemOver"], ["UObjIsoClosureOf", "UMorphIsoClosureOf"]]
 
 /-- `glossary --names`: the author compares the reading with the text, and a constant is in
 it by its printed name. So every constant is printed here with signs as arguments. The exit
@@ -467,6 +528,8 @@ def checkNames : IO UInt32 := do
   let gs : PrintNames := { name := fun _ => "?" }
   -- (a reading with the types of its arguments, and the constants with it: their field and Lean name)
   let mut seen : Std.HashMap String (List (String × String)) := {}
+  -- (a reading, and the constants with it: their field and Lean name, and the types as patterns)
+  let mut rows : Std.HashMap String (List (String × String × (Nat → List TyPat))) := {}
   let mut done : Std.HashSet String := {}
   let mut bad := 0
   for (f, V) in ("core", Vocab.core) :: Fields.all do
@@ -506,8 +569,14 @@ def checkNames : IO UInt32 := do
         IO.println s!"{f}: the reading {r} of {cs.lean i} {w}"
         bad := bad + 1
       unless (cs.name i).isEmpty do
-        let key := partsText (shownParts (nameParts r)) ++ "\t" ++ types
+        let text := partsText (shownParts (nameParts r))
+        let key := text ++ "\t" ++ types
         seen := seen.insert key ((f, cs.lean i) :: (seen.get? key).getD [])
+        -- (the signs of the operations are those of every type)
+        unless ["+", "-", "\\cdot", "/", "^"].contains (cs.name i) do
+          let classy := (cs.needs i).foldl parOrder []
+          let row := fun side => (if n == 0 then [t] else ts).map (tyPat V classy side)
+          rows := rows.insert text ((f, cs.lean i, row) :: (rows.get? text).getD [])
   -- the operations and functions that every article has
   let one := [Tm.app (.prim .floor) (.loc 0), .app (.prim .ceil) (.loc 0), .app (.prim .factorial) (.loc 0), .abs (.loc 0), .neg (.loc 0)] ++
     [RealFn.exp, .log, .sin, .cos, .tan].map fun f => .app (.prim (.realFn f)) (.loc 0)
@@ -523,6 +592,18 @@ def checkNames : IO UInt32 := do
     if ls.length > 1 && !(oneNotion.any fun g => ls.all g.contains) then
       IO.println s!"{key.replace "\t" " of "}: one reading for {", ".intercalate (xs.map fun (f, l) => s!"{l} ({f})")}"
       bad := bad + 1
+  -- (types that differ, but have a common case: `\operatorname{supp}(f)(x)` of `f : α → β` and of `f : α → α`)
+  for (text, xs) in rows.toList do
+    let mut told : List (String × String) := []
+    for ((f, l, p), (g, m, q)) in xs.zipIdx.flatMap fun (x, k) => (xs.drop (k + 1)).map (x, ·) do
+      let (a, b) := (short l, short m)
+      if a != b && (f == g || f == "core" || g == "core") && !(told.contains (a, b)) &&
+          !((oneNotion ++ apart).any fun g => g.contains a && g.contains b) then
+        let (as, bs) := (p 0, q 1)
+        if as.length == bs.length && commonCase [] (as.zip bs) then
+          told := (a, b) :: told
+          IO.println s!"{text}: one reading for {l} ({f}) and {m} ({g}), whose types have a common case"
+          bad := bad + 1
   if bad == 0 then IO.println s!"{done.size} constants: each reading shows all arguments, and is the reading of one notion"
   pure (if bad == 0 then 0 else 1)
 

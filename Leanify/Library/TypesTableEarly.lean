@@ -79,7 +79,7 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ P) ⟶ (P ⟶ P) ⟶ .prop, w!"\\operatorname{Disjoint}", w!"Leanify.Types.PermDisjointOf", []),  -- C0 + 69
   ((P ⟶ P) ⟶ SP ⟶ .prop, w!"\\operatorname{IsCycleOn}", w!"Leanify.Types.IsCycleOnOf", []),  -- C0 + 70
   ((P ⟶ P) ⟶ .prop, w!"\\operatorname{IsThreeCycle}", w!"Leanify.Types.IsThreeCycleOf", [cls 21]),  -- C0 + 71
-  ((P ⟶ P) ⟶ SP, w!"\\operatorname{supp}", w!"Leanify.Types.permSupportOf", [cls 21]),  -- C0 + 72
+  ((P ⟶ P) ⟶ SP, w!"\\operatorname{supp}_{\\mathrm{perm}}", w!"Leanify.Types.permSupportOf", [cls 21]),  -- C0 + 72
   ((P ⟶ (Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{Equicontinuous}", w!"Leanify.Types.EquicontFamOf", [cls 13 Q, cls 144 (.par 2)]),  -- C0 + 73
   ((P ⟶ (Q ⟶ .par 2)) ⟶ Q ⟶ .prop, w!"\\operatorname{EquicontinuousAt}", w!"Leanify.Types.EquicontAtFamOf", [cls 13 Q, cls 144 (.par 2)]),  -- C0 + 74
   ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{EquicontinuousOn}", w!"Leanify.Types.EquicontOnFamOf", [cls 13 Q, cls 144 (.par 2)]),  -- C0 + 75
@@ -215,7 +215,7 @@ def table3 : List (Ty × Codes × Codes × List Ty) := [
   (.prop, w!"\\operatorname{IsNormalClosure}", w!"Leanify.Types.IsNormalClosureOf", [cls 12 (.par 2), cls 12 Q, clsOver 37 (.par 2) Q, cls 12, clsOver 37 (.par 2)]),  -- C0 + 201
   (.prop, w!"\\operatorname{VAddCommClass}", w!"Leanify.Types.VAddCommClassOf", [cls 167 (.par 2), cls 167 Q, clsOver (SegB1.K0 + 54) Q, clsOver (SegB1.K0 + 54) (.par 2)]),  -- C0 + 202
   (.prop, w!"\\operatorname{VAddAssocClass}", w!"Leanify.Types.VAddAssocClassOf", [cls 167 (.par 2), cls 167 Q, clsOver (SegB1.K0 + 54) (.par 2) Q, clsOver (SegB1.K0 + 54) Q, clsOver (SegB1.K0 + 54) (.par 2)]),  -- C0 + 203
-  ((P ⟶ .par 2) ⟶ PQ ⟶ Q ⟶ .par 2, w!"\\operatorname{extend}", w!"Leanify.Types.denseExtendOf", [cls 13, cls 13 Q, cls 13 (.par 2), cls 20 (.par 2)]),  -- C0 + 204
+  ((P ⟶ .par 2) ⟶ PQ ⟶ Q ⟶ .par 2, w!"\\operatorname{denseExtend}", w!"Leanify.Types.denseExtendOf", [cls 13, cls 13 Q, cls 13 (.par 2), cls 20 (.par 2)]),  -- C0 + 204
   (.real, w!"\\operatorname{nilpotencyLength}", w!"Leanify.Types.lieNilpotencyLengthOf", [cls 96 Q, cls 24, clsOver (SegB1.K0 + 55) Q]),  -- C0 + 205
   (P ⟶ .real, w!"\\operatorname{quadraticCharFun}", w!"Leanify.Types.quadraticCharFunOf", [cls 185]),  -- C0 + 206
   (.real ⟶ .real ⟶ SP, w!"\\operatorname{approxAddOrderOf}", w!"Leanify.Types.approxAddOrderOfOf", [cls 210]),  -- C0 + 207
@@ -2125,7 +2125,7 @@ def table23 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ Q) ⟶ (P ⟶ Q) ⟶ (P ⟶ .prop), w!"\\operatorname{neLocus}", w!"Leanify.Types.MNfsNeLocusOf", [cls 169 Q]),  -- C0 + 2079
   ((P ⟶ Q) ⟶ Q, w!"\\operatorname{sum}", w!"Leanify.Types.MNfsSumOf", [cls 169 Q]),  -- C0 + 2080
   ((P ⟶ Q) ⟶ Q, w!"\\operatorname{prod}", w!"Leanify.Types.MNfsProdOf", [cls 11 Q]),  -- C0 + 2081
-  ((P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ (.par 2 ⟶ Q), w!"\\operatorname{mapDomain}", w!"Leanify.Types.MNfsMapDomainOf", [cls 169 Q]),  -- C0 + 2082
+  ((P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ (.par 2 ⟶ Q), w!"\\operatorname{mapDomain}(#2)(#1)", w!"Leanify.Types.MNfsMapDomainOf", [cls 169 Q]),  -- C0 + 2082
   ((P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ Q, w!"\\operatorname{linComb}", w!"Leanify.Types.MNlinCombOf", [cls 24 Q, cls 10 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 2083
   ((Q ⟶ P) ⟶ .prop, w!"\\operatorname{IsDFinsupp}", w!"Leanify.Types.MNIsDfOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2084
   (P ⟶ (Q ⟶ P), w!"\\operatorname{piSingle}", w!"Leanify.Types.MNdfSingleOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2085
@@ -2580,8 +2580,8 @@ def table28 : List (Ty × Codes × Codes × List Ty) := [
   ((.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{MvPolynomial.IsWeightedHomogeneous}", w!"Leanify.Types.MPMvIsWeightedHomOf", [cls 11 Q, cls 169 (.par 2)]),  -- C0 + 2529
   ((.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)), w!"\\operatorname{MvPolynomial.weightedHomogeneousComponent}", w!"Leanify.Types.MPMvWeightedHomCompOf", [cls 11 Q, cls 169 (.par 2)]),  -- C0 + 2530
   ((.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (Q ⟶ .prop) ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ .prop), w!"\\operatorname{MvPolynomial.weightedHomogeneousSubmodule}", w!"Leanify.Types.MPMvWeightedHomSubOf", [cls 11 Q, cls 169 (.par 2)]),  -- C0 + 2531
-  (.real ⟶ P ⟶ PQ ⟶ .prop, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderIsOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2532
-  (P ⟶ PQ ⟶ .prop, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderTopOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2533
+  (.real ⟶ P ⟶ PQ ⟶ .prop, w!"\\operatorname{MeromorphicOfOrder}_{#1}(#3)(#2)", w!"Leanify.Types.MPMeroOrderIsOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2532
+  (P ⟶ PQ ⟶ .prop, w!"\\operatorname{MeromorphicOfOrder}_{\\infty}(#2)(#1)", w!"Leanify.Types.MPMeroOrderTopOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2533
   (PQ ⟶ P ⟶ .prop, w!"\\operatorname{FiniteMeromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderFiniteOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2534
   (PQ ⟶ P ⟶ .real, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2535
   ((C ⟶ P) ⟶ .prop, w!"\\operatorname{MeromorphicOn}", w!"Leanify.Types.MPMeroOnPlaneOf", [cls 26, clsOver 40 C]),  -- C0 + 2536

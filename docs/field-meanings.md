@@ -128,7 +128,9 @@ Further fields cover other branches of mathematics:
   finite, Noetherian, algebraically closed, Hausdorff, compact, connected, complete; the
   order of a group and of an element, index, centre, exponent, Sylow numbers,
   characteristic, dimension; cyclic, symmetric, alternating and dihedral groups, the Klein
-  four-group, direct products (also loaded as `groups`, `rings`, `spaces`);
+  four-group, direct products (also loaded as `groups`, `rings`, `spaces`). A numeral is an
+  element where it stands beside one. A formula with numerals alone (`a field with $1+1=0$`)
+  gets a finding here: write `Let $e$ be the identity of $K$.` and `$e+e=0$`;
 * `means`: the arithmetic, geometric, harmonic, quadratic, contraharmonic, Heronian,
   centroidal, logarithmic and identric means of two numbers, the power and Lehmer means of
   order `p`, each defined for the numbers its formula needs;

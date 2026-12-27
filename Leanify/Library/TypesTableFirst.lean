@@ -427,7 +427,7 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   (TOP ⟶ SP ⟶ .prop, w!"\\operatorname{Dense}_{#1}(#2)", w!"Leanify.Types.DenseIn", []),       -- 15
   (TOP ⟶ SP ⟶ SP, w!"\\operatorname{cl}_{#1}(#2)", w!"Leanify.Types.closureIn", []),           -- 16
   (TOP ⟶ SP ⟶ SP, w!"\\operatorname{int}_{#1}(#2)", w!"Leanify.Types.interiorIn", []),         -- 17
-  (TOP ⟶ TOP ⟶ .prop, w!"#1\\le #2", w!"Leanify.Types.Finer", []),                             -- 18
+  (TOP ⟶ TOP ⟶ .prop, w!"\\operatorname{Finer}(#1,#2)", w!"Leanify.Types.Finer", []),                             -- 18
   (TOP ⟶ .prop, w!"\\operatorname{T_2}", w!"Leanify.Types.HausdorffIn", []),                   -- 19
   (TOP ⟶ .prop, w!"\\operatorname{CompactSpace}", w!"Leanify.Types.CompactIn", []),            -- 20
   (TOP ⟶ .prop, w!"\\operatorname{ConnectedSpace}", w!"Leanify.Types.ConnectedIn", []),        -- 21
@@ -608,11 +608,11 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ .prop, w!"\\operatorname{AddThreeAPFree}", w!"Leanify.Types.IsAddThreeAPFree", [cls 24]),      -- 158
   (SP ⟶ SP, w!"\\sqrt{#}", w!"Leanify.Types.radicalOf", [cls 11]),                                         -- 159
   (SP ⟶ SP, w!"\\operatorname{Jac}(#)", w!"Leanify.Types.jacobsonOf", [cls 11]),                          -- 160
-  (SP ⟶ SP ⟶ SP, w!"#1 + #2", w!"Leanify.Types.idealSumOf", [cls 11]),                                      -- 161
-  (SP ⟶ SP ⟶ SP, w!"#1 \\cdot #2", w!"Leanify.Types.idealProdOf", [cls 11]),                                -- 162
+  (SP ⟶ SP ⟶ SP, w!"(#1)+(#2)", w!"Leanify.Types.idealSumOf", [cls 11]),                                      -- 161
+  (SP ⟶ SP ⟶ SP, w!"(#1)\\cdot(#2)", w!"Leanify.Types.idealProdOf", [cls 11]),                                -- 162
   (SP ⟶ SP, w!"#^{\\perp}", w!"Leanify.Types.orthComplementOf", [cls 26, clsR 28]),                     -- 163
   (P ⟶ P ⟶ SP, w!"[#1, #2]", w!"Set.Icc", [cls 32]),                                                     -- 164
-  (P ⟶ P ⟶ SP, w!"(#1, #2)", w!"Set.Ioo", [cls 32]),                                                    -- 165
+  (P ⟶ P ⟶ SP, w!"\\left]#1,#2\\right[", w!"Set.Ioo", [cls 32]),                                                    -- 165
   (P ⟶ P ⟶ .prop, w!"#1\\sim #2", w!"Associated", [cls 3]),                                                  -- 166
   (SP ⟶ .prop, w!"\\operatorname{Subsingleton}", w!"Set.Subsingleton", []),                                -- 167
   (SP ⟶ SP ⟶ SP, w!"#1 \\triangle #2", w!"Leanify.Types.symmDiffOf", []),                                  -- 168
@@ -2686,8 +2686,8 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (MAT ⟶ P, w!"\\operatorname{disc}", w!"Leanify.Types.discrMatOf", [cls 11, cls 182 Q, cls 183 Q]),      -- C0 + 22
   (MAT ⟶ .prop, w!"\\operatorname{Hadamard}", w!"Leanify.Types.IsHadamardMat", [cls 10, cls 93, cls 182 Q, cls 183 Q]), -- C0 + 23
   (MAT ⟶ .prop, w!"\\operatorname{TU}", w!"Leanify.Types.IsTotallyUnimodularMat", [cls 11]),              -- C0 + 24
-  (MAT ⟶ .prop, w!"\\operatorname{Irreducible}", w!"Leanify.Types.IsIrreducibleMat", [cls 10, cls 34]),   -- C0 + 25
-  (MAT ⟶ .prop, w!"\\operatorname{Primitive}", w!"Leanify.Types.IsPrimitiveMat", [cls 10, cls 34, cls 182 Q, cls 183 Q]), -- C0 + 26
+  (MAT ⟶ .prop, w!"\\operatorname{IrreducibleMatrix}", w!"Leanify.Types.IsIrreducibleMat", [cls 10, cls 34]),   -- C0 + 25
+  (MAT ⟶ .prop, w!"\\operatorname{PrimitiveMatrix}", w!"Leanify.Types.IsPrimitiveMat", [cls 10, cls 34, cls 182 Q, cls 183 Q]), -- C0 + 26
   (MAT ⟶ .prop, w!"\\operatorname{OrthRows}", w!"Leanify.Types.HasOrthogonalRowsMat", [cls 10, cls 182 Q]), -- C0 + 27
   (MAT ⟶ .prop, w!"\\operatorname{OrthCols}", w!"Leanify.Types.HasOrthogonalColsMat", [cls 10, cls 182 Q]), -- C0 + 28
   (Q ⟶ Q ⟶ MAT, w!"\\operatorname{swap}", w!"Leanify.Types.swapMatOf", [cls 10, cls 183 Q]),             -- C0 + 29

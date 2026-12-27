@@ -666,8 +666,6 @@ Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$, if $c>3$.
 Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ if and only if $c>3$.
 ! the equivalence may be about the last statement alone or about both
 
-! the last statement alone or about both
-
 Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b>2$ hold if and only if $c>3$.
 = Let $a$, $b$, $c$ and $d$ be real numbers. Then $c>3$ if and only if $a>1$ and $b>2$ hold.
 
@@ -1060,7 +1058,7 @@ Let $x>0$. Then $x^3>0$. If $x<0$, then $x^3<0$.
 ! the conditions on $x$ exclude each other
 
 Suppose that $x>0$. Then $x^3>0$. Suppose that $x<0$. Then $x^3<0$.
-! the conditions on $x$ exclude each other
+= Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
 
 # Phrases in the plural
 
@@ -1905,9 +1903,6 @@ Let $x$ be a real number and let $y=x+1$. Then $x\in\{t\in\mathbb{R}:t<y\}$.
 
 \begin{definition} A real number $x$ is called \emph{low} if $x<1$. If, in addition, $x>0$, then $x$ is called \emph{fine}. \end{definition}
 = \begin{definition} A real number $x$ is called \emph{low} if $x<1$. A real number $x$ is called \emph{fine} if $x$ is low and $x>0$. \end{definition}
-
-\begin{definition} An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$. \end{definition}
-! would introduce it again
 
 \begin{theorem}\label{p} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Under the assumptions of Theorem~\ref{p}, we have $x^3>1$. \end{theorem}
 = \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>1$. \end{theorem} \begin{theorem} Let $x$ be a real number with $x>1$. Then $x^3>1$. \end{theorem}
@@ -2788,6 +2783,19 @@ Let $(a_n)$ be a sequence of real numbers such that $a_{n+1}\le a_n$ for all $n\
 Let $x>0$. Let $(x_n)$ be a sequence of real numbers with $x_n\to x$. Then $x_n^2\to x^2$.
 = Let $c>0$. Let $(x_n)$ be a sequence of real numbers with $x_n\to c$. Then $x_n^2\to c^2$.
 
+Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. Let $x$ be a real number with $x_n\to x$. Then $x\ge0$.
+= Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. Let $c$ be a real number with $x_n\to c$. Then $c\ge0$.
+
+Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. Let $(x_n)$ be a sequence of real numbers. Then $x_0^2\ge0$.
+= \begin{theorem} Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. \end{theorem}
+\begin{theorem} Let $(x_n)$ be a sequence of real numbers. Then $x_0^2\ge0$. \end{theorem}
+
+Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. We have $x_1^2\ge0$ for all real numbers $x_1,\ldots,x_n$.
+= Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. For all real numbers $y_1,\ldots,y_n$ we have $y_1^2\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to a$. Then $a_n^2\to a^2$. Let $a$ be a real number. Then $a_0+a=a+a_0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to b$. Then $a_n^2\to b^2$. Let $c$ be a real number. Then $a_0+c=c+a_0$.
+
 Let $x$ be a positive real number. Let $x_1,\ldots,x_n$ be real numbers with $x_i\le x$ for all $i$. Then $x_1\le x$.
 ! alone is no number here
 
@@ -2831,6 +2839,21 @@ Let $a$ be a positive real number.
 \begin{proof} Let $x\ge0$. Then $x^2\ge0$. Let $x<0$. Then $-x>0$. \end{proof}
 = \begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
 \begin{proof} Suppose that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $-x>0$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} Let $n=1$. Then $2^n=2$. Suppose now that $n>1$. Then $2^n\ge4$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} Suppose that $n=1$. Then $2^n=2$. Suppose now that $n>1$. Then $2^n\ge4$. \end{proof}
+
+\begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Let $n=1$. Then $2^n>n$. Suppose now that $2^n>n$. Then $2^{n+1}>n+1$. \end{proof}
+= \begin{theorem} Let $n$ be a positive integer. Then $2^n>n$. \end{theorem}
+\begin{proof} We use induction on $n$. Suppose that $n=1$. Then $2^n>n$. Suppose now that $2^n>n$. Then $2^{n+1}>n+1$. \end{proof}
+
+\begin{theorem} Let $a$ and $b$ be real numbers. Then $(a-b)^2\ge0$. \end{theorem}
+\begin{proof} Let $a=b$. Then $(a-b)^2=0$. Let $a\ne b$. Then $(a-b)^2>0$. \end{proof}
+= \begin{theorem} Let $a$ and $b$ be real numbers. Then $(a-b)^2\ge0$. \end{theorem}
+\begin{proof} Suppose that $a=b$. Then $(a-b)^2=0$. Suppose now that $a\ne b$. Then $(a-b)^2>0$. \end{proof}
 
 # A statement after the statement of a phrase, with another verb
 
@@ -3030,6 +3053,21 @@ Let $n$ be an integer. If $n$ is even, then $n^2$ is even, and $n^2$ is odd if $
 
 Let $n$ be an integer. If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.
 = Let $n$ be an integer. If $n$ is even, then $n^2$ is even. Suppose that $n$ is even. If $n>3$, then $n^2>9$.
+
+Let $a$ and $b$ be real numbers and let $S$ be a set of real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and for all $x\in S$ we have $x>2$.
+~ Let $a$ and $b$ be real numbers and let $S$ be a set of real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$. Then for all $x\in S$ we have $x>2$.
+
+Let $a$ and $b$ be real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and if $a<0$, then $b<y$.
+= Let $a$ and $b$ be real numbers. Then there is a real number $y$ such that whenever $a>1$, we have $b>y$, and whenever $a<0$, we have $b<y$.
+
+Let $a$, $b$ and $c$ be real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and $c>y$ if $a<0$.
+! what stands in front of the first statement still holds for it
+
+Let $a$ be a real number and let $A$ and $S$ be sets of real numbers. For every $x\in A$ we have $x>0$, and if $a>1$, then $x>2$, and for every $z\in S$ we have $z>0$.
+! what stands in front of the first statement still holds for it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$, and $f$ is nonincreasing on $(0,1)$, with $f(v)=1$ for $v\le\frac12$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $0<v<1$ we have $f(v)\ge0$. For $v\le\frac12$, $f$ is nonincreasing on $(0,1)$ and $f(v)=1$.
 
 Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ and $b$ is positive if and only if $c$ is negative.
 ! the equivalence may be about the last statement alone or about both
@@ -3238,6 +3276,9 @@ For every integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$, we have 
 If $x$ is a real number such that $x\ne n$ for every integer $n$ and $x>0$, then $x\ne1$.
 = Let $x$ be a real number. If $x\ne n$ for every integer $n$, and $x>0$, then $x\ne1$.
 
+If $(a_n)$ is a sequence of real numbers such that $a_n>0$ for all $n$ and \[a_m<1\] for some $m$, then $a_0>0$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n>0$ for all $n$, and $a_m<1$ for some $m$, then $a_0>0$.
+
 \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$ and $n>5$.\end{definition}
 = \begin{definition}An integer $n$ is called \emph{tame} if $n=k^2$ for some integer $k$, and $n>5$.\end{definition}
 
@@ -3387,6 +3428,50 @@ Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 
 Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
 ~ Suppose that $a,b\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
+
+# Families whose range stands in front
+
+For $t>0$, let $A_t$ be the set of all real numbers $x$ with $x^2<t$. Then $0\in A_1$.
+= For $t>0$, let $A_t=\{x\in\mathbb{R}:x^2<t\}$. Then $0\in A_1$.
+
+For all $t>0$, let $A_t$ denote the set of all real numbers $x$ with $x^2<t$. If $0<s<t$, then $A_s\subseteq A_t$.
+= For all $t>0$, let $A_t=\{x\in\mathbb{R}:x^2<t\}$. If $0<s<t$, then $A_s\subseteq A_t$.
+
+For $n\in\mathbb{N}$, let $a_n$ be the number of primes $p$ with $p\le n$. Then $a_2=1$.
+~ Let $n\in\mathbb{N}$. Let $a$ be the number of primes $p$ with $p\le n$. Then $a=1$.
+
+# Constants
+
+Let $C>0$ be a constant. Then $C^2>0$.
+= Let $C>0$ be a real number. Then $C^2>0$.
+
+Let $C$ be a positive constant. Then $C^2>0$.
+= Let $C$ be a positive real number. Then $C^2>0$.
+
+Let $a$ and $b$ be fixed constants. Then $(a+b)^2\ge0$.
+= Let $a$ and $b$ be real numbers. Then $(a+b)^2\ge0$.
+
+There is an absolute constant $C>0$ such that $\sin x\le C$ for all $x\in\mathbb{R}$.
+= There is a real number $C>0$ such that $\sin x\le C$ for all $x\in\mathbb{R}$.
+
+There are constants $a,b>0$ such that $a+b<1$.
+= There are real numbers $a,b>0$ such that $a+b<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x\in\mathbb{R}$, where $C$ is a constant. Then $f$ is bounded.
+= Let $C$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x\in\mathbb{R}$. Then $f$ is bounded.
+
+Let $f$ be a constant function. Then $f$ is bounded.
+~ Let $f$ be a constant. Then $f^2\ge0$.
+
+# A sequence as a whole beside one of its terms
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.
+= Let $(a_n)$ be a sequence of real numbers. If $a_i=a_m$ for some $i\ne m$, then $(a_n)$ is not strictly increasing.
+
+# Letters with an accent or an index are letters of their own
+
+Let $a>-1$. Then for any integer $k\ge0$, there exists $x_0\in(0,1)$ such that $x^{a+1}\le1$ for $0<x\le x_0$.
+= Let $a>-1$. Then for any integer $k\ge0$, there exists $y\in(0,1)$ such that $x^{a+1}\le1$ for $0<x\le y$.
 
 #vocab structures
 
