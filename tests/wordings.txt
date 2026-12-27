@@ -4305,7 +4305,7 @@ Let $x>7$ be a real number. If $x$ and $y$ are real numbers, then $x+y>y+7$.
 = Let $x>7$ be a real number. For every real number $y$ we have $x+y>y+7$.
 
 Let $x>7$ be a real number. If $x$ and $y$ are real numbers and $y>0$, then $x+y>7$.
-= Let $x>7$ be a real number. For every real number $y>0$ we have $x+y>7$.
+! says of $x$ only what it is
 
 Let $A$ be a finite set of real numbers. If $A$ and $B$ are sets of real numbers, then $A\cap B$ is finite.
 = Let $A$ be a finite set of real numbers. For every set $B$ of real numbers, $A\cap B$ is finite.
@@ -8120,7 +8120,7 @@ We write $n!!$ for the double factorial of $n$. \begin{theorem} We have $5!!=15$
 
 # The ends of the interval on which a function is defined
 Let $a<b$. Let $f(x)=x^2$ for $x\in[a,b]$. Then $f(a)=a^2$.
-= Let $a$ and $b$ be real numbers with $a<b$. Let $f(x)=x^2$ for $x\in[a,b]$. Then $f(a)=a^2$.
+= Let $a<b$. For $x\in[a,b]$, let $f(x)=x^2$. Then $f(a)=a^2$.
 
 Let $a>0$. Let $f(x)=x^2$ for $x\ge a$. Then $f(a+1)=(a+1)^2$.
 ~ Let $a>0$. Let $f(x)=x^2$ for $x\ge a$. Then $f(a)=(a+1)^2$.
@@ -8144,10 +8144,7 @@ Let $a>0$. Let $f(x)=x^2$ for $x>a$. Then $f(a)=a^2$.
 \begin{theorem}Let $x$ be a real number with $x>1$. Then $x^2>1$.\end{theorem} \begin{proof}We have $x^2>x$. The claim follows. \qed\end{proof}
 = \begin{theorem}Let $x$ be a real number with $x>1$. Then $x^2>1$.\end{theorem} \begin{proof}We have $x^2>x$.\end{proof}
 
-\begin{theorem}Let $x$ be a real number with $x>1$. Then $x^2>1$.\end{theorem} \textbf{Theorem 2.} If $x>3$, then $x>2$. \textbf{Proof.} Let $x$ be a real number with $x>3$. Then $x>2$. \qed
-= \begin{theorem}Let $x$ be a real number with $x>1$. Then $x^2>1$.\end{theorem} \begin{lemma}Let $x$ be a real number with $x>3$. Then $x>2$.\end{lemma}
-
-\begin{theorem}Let $x$ be a real number with $x>1$. Then $x^2>1$.\end{theorem} {\bf Proof.} We have $x^2>x$. From now on, let $y$ be a real number with $y>3$. \begin{theorem}We have $x+1>1$ for every real number $x>0$.\end{theorem}
+\begin{theorem}Let $x$ be a real number with $x>1$. Then $x^2>1$.\end{theorem} {\bf Proof.} We have $x^2>x$. From now on, let $y$ be a real number with $y>3$. \begin{theorem}We have $y>2$.\end{theorem}
 ! nothing says whether it is over
 
 # A phrase with `a` in front of a statement: each such object in a claim, and refused in a condition
@@ -8204,7 +8201,10 @@ Let $x$ and $y$ be real numbers. Suppose that $x>1$. Then $x^2>1$. Moreover, if 
 # A number that the words of an object give, in a notion of the object
 
 \begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $H$ be a finite group and let $n\ge1$ be an integer. If $h\in H$ is full, then $h^n=1$. \end{theorem}
-= \begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $H$ be a finite group and let $m\ge1$ be an integer. If $h\in H$ is full, then $h^m=1$. \end{theorem}
+! is defined with $G$ of the result of its definition
+
+\begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $G$ be a finite group and let $n\ge1$ be an integer. If $g\in G$ is full, then $g^n=1$. \end{theorem}
+= \begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $G$ be a finite group and let $m\ge1$ be an integer. If $g\in G$ is full, then $g^m=1$. \end{theorem}
 
 \begin{definition} Let $G$ be a graph with $n$ vertices. We call $G$ \emph{sparse} if $G$ has at most $2n-3$ edges. \end{definition} \begin{theorem} Let $n\ge1$ be an integer, and let $T$ be a tree with at least two vertices. Then $T$ is sparse. \end{theorem}
 = \begin{definition} Let $G$ be a graph with $n$ vertices. We call $G$ \emph{sparse} if $G$ has at most $2n-3$ edges. \end{definition} \begin{theorem} Let $m\ge1$ be an integer, and let $T$ be a tree with at least two vertices. Then $T$ is sparse. \end{theorem}

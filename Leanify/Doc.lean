@@ -19335,7 +19335,8 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
         let given : List Codes := match chunksShape subj with
           | some p => (env.map (·.name)).filter fun v => shapeNames v p
           | none => []
-        let uses := withoutCounted env (fun i => (env[i]? : Option BindInfo).any fun a => given.contains a.name)
+        -- (`An element $g\in G$ is called full …`: the words of the object name `G`)
+        let uses := withoutCounted env (fun i => (env[i]? : Option BindInfo).any (fun a => given.contains a.name) || s.pred.any (occursLoc (n - i)))
           (withoutDetermined env given (notionUses env (Tm.subst (.loc n) 0 body)))
         let params : List BindInfo := (env.zip uses).filterMap fun (b, u) => if u then some b else none
         let m := params.length
@@ -39339,7 +39340,12 @@ def compileNoted (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CSta
   | some w => refused (w!"the sentence breaks off after \"" ++ w ++ w!"\"")
   | none =>
   match afterHandProof s with
-  | some msg => refused msg
+  | some msg =>
+    -- (a finding also where no form of a proof reads the sentence)
+    let r := refused msg
+    match r.outcomesRev with
+    | .prose :: before => { r with outcomesRev := .failed ⟨E.finding, msg⟩ :: before }
+    | _ => r
   | none =>
   let r := compileOne envs { c with st := { c.st with unsaid := [] } } s
   let ofLetters := r.saidOfLetters ++ c.ofLetters
