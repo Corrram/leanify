@@ -3891,7 +3891,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\sup_{x\in\mathbb{R}}f
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\sup_{x\in\mathbb{R}}f(x)=1$. Then $f(x)=1$ for some $x$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lim_{x\to\infty}f(x)=1$, with $f(x)\le1$ and $f(x)\ge0$ for $x\ge1$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lim_{x\to\infty}f(x)=1$. Then for all $x\ge1$ we have $f(x)\le1$ and $f(x)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lim_{x\to\infty}f(x)=1$. Then for all $x\ge1$ we have $f(x)\le1\land f(x)\ge0$.
 
 We have $x^2\ge0$, with $x^2\ge1$ for $x\ge1$.
 ! the words do not say whether it is about this statement as well
@@ -4863,3 +4863,9 @@ Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that
 
 Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers with $a_{n+1}=2a_n$ for $n\ge0$. Then $a_1=2a_0$.
 = Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers with $a_{k+1}=2a_k$ for $k\ge0$. Then $a_1=2a_0$.
+
+Let $n\ge5$ be an integer. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{n+1}=2a_n$ for $n\ge0$. Then $a_3=8a_0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{k+1}=2a_k$ for all $k\ge0$. Then $a_3=8a_0$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x+1)=f(x)$ for $x\ge5$. Then $f(8)=f(7)$.
+! is one number here
