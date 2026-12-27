@@ -12622,7 +12622,10 @@ def wordsAlone (st : St) (np : List Chunk) : Option (List Codes × MT × List Co
     | .w w, [] => [w]
     | _, acc => acc) []).reverse
   let (vs, d) ← Grammar.binderMath ts <|> Grammar.bareBinder ts
-  if ws.isEmpty || !(Math.aloneOf d).2 || !numberAdjectives st 6 ws then none else some (vs, d, ws)
+  if ws.isEmpty || !(Math.aloneOf d).2 || !numberAdjectives st 6 ws then none else
+  -- (`every odd prime $p$`: a noun that is an adjective too)
+  let isNoun (ws : List Codes) : Bool := st.vocab.nouns.any fun n => n.ty == .real && (n.sing == ws.map PItem.w || n.plural == ws.map PItem.w)
+  if (List.range ws.length).any fun k => isNoun (ws.drop k) then none else some (vs, d, ws)
 
 /-- What such words and a bound say of the letters, as relations. -/
 def wordsSay (vs : List Codes) (d : MT) (ws : List Codes) : List MT :=
