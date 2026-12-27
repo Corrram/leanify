@@ -19846,6 +19846,22 @@ def onOwnDomain (sc : Scope) (φ : MT) : M MT := do
           w!"\\colon D\\to\\mathbb{R}$ be a function.), or name the set (attains its maximum on $D$)")
   | _ => pure φ
 
+/-- `convergent`, `summable`, `multiplicative`, said of a function of a real variable that the text writes by its values (`Let $f(x)=\sin(\pi x)$ for
+$x\in\mathbb{R}$.`, `the function $f(x)=\sin(\pi x)$`): the words are about the terms of a sequence, and a function on the line has none. Refused (`notOfTerms`). Not of a
+letter for a function, of a function of integers, or of a map of an index letter (`the function $f(n)=n^2$`). `ms`: the entries of the vocabulary with the words. -/
+def notOfValues (sc : Scope) (s : Option MT) (x : Tm × Ty) (d : Option Tm) (ms : List Modifier) (words : List Codes) : M Unit := do
+  if x.2 != .fn .real .real || d.any onIntegers then return
+  let st ← get
+  let isSeq (t : Tm) : Bool := match t with
+    | .loc j => (sc[j]?).any fun (p : Codes × Ty) => st.infSeqs.any fun (e, n) => n == p.1 && (e == st.curEnv || st.curProved == some e)
+    | _ => false
+  let byValues : Bool := match s with
+    | some (.mapsto (.id v) _) => !Math.isIndexName v
+    | _ => match spineOf 64 x.1 [] with
+      | (.glob _, as) | (.globAt _ _, as) => !as.any isSeq
+      | _ => false
+  if byValues then notOfTerms ms words
+
 /-- `[a|an] NP` or `ADJ[, ADJ] [and ADJ]` about the term `x`: a noun of the vocabulary
 (with its modifiers), or prenominal modifiers alone. The type of `x` decides between
 modifiers with the same words. `s` is the subject as the text writes it: a function that it writes by a formula, `$f+g$`, has the domain that the
@@ -20177,6 +20193,7 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
           if let some body := onOwn then return ← adjs f r (body :: acc)
           if x.2 == .fn .real .real then
             if !isPoly && words.map Grammar.lower == [w!"nonzero"] then fail E.stop Elab.nonzeroText
+            if !isSeq then notOfValues sc s x subjDom ((cands.filter (·.2.length == r.length)).map (·.1)) words
             if let some d := subjDom then
               wholeLineOnly ((cands.filter (·.2.length == r.length)).map (·.1)) (Elab.phraseWords m.phrase) d
           -- (`$G$ is $3$-regular`: a modifier with variables, of their values)
@@ -20376,6 +20393,11 @@ def adjectiveTm (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : List C
     | some m =>
       set st0
       if ty == .fn .real .real then
+        -- (`nonzero` is meant as of polynomials only for a letter that the text introduces as one)
+        let isPoly : Bool := match t with
+          | .loc i => (sc[i]?).any fun (p : Codes × Ty) => st0.polys.any fun (e, n) => n == p.1 && (e == st0.curEnv || st0.curProved == some e)
+          | _ => false
+        if a == [w!"nonzero"] && !isPoly then fail E.stop Elab.nonzeroText
         if let some d := defDom then
           wholeLineOnly (st0.vocab.mods.filter fun m => m.ty == ty && m.phrase == a.map PItem.w) a d
       pure (Tm.app m.pred t)
@@ -22285,6 +22307,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
           set st0
           if e.isFinding then throw e else pure none)
       if let some p := own then return p
+      if on.isNone && seqKey.isNone then notOfValues sc (some s) (t, ty) defDom (stAdj.vocab.mods.filter fun m => m.ty == ty && m.phrase == a.map PItem.w) a
       -- the standard adjectives, else the vocabulary's (`even` of an integer)
       tryCatch (adjectiveTm sc t ty defDom a on defCod (some s)) fun e => if e.code == E.stop then throw e else
         -- (`$f$ is injective on $A$`: the vocabulary's modifier `injective on $v$`, of the
@@ -24605,6 +24628,46 @@ def knownOf (ws : List Codes) (x : Codes) : M Bool := do
   set st
   pure known
 
+/-- The words in front of the formula of a definition, which a definition does not say: `convex function` of `the convex function $f(x)=x^2$`, of `the convex function $f$
+given by $f(x)=x^2$` and of `Let $f$ be the convex function defined by $f(x)=x^2$.`, `positive number` of `$c$ denotes the positive number $2$` and of `We denote the positive
+number $2$ by $c$.` `made`: whether the sentence defines the symbol. -/
+def wordsInFront (toks : List PTok) (made : Codes → Bool) : List Natural.Items :=
+  let is := Natural.items (Flex.sentenceBody toks)
+  let arts : List Codes := [w!"the", w!"a", w!"an"]
+  let inNoun (i : Natural.Item) : Bool := match i with
+    | .wd w _ => !(arts ++ Flex.apposStops ++ Flex.notInName ++ [w!"be", w!"and", w!"defined", w!"given"]).contains w
+    | i => i.key == [45]
+  -- (`given by $…$`, `be defined on $D$ by $…$`, `on $D$ given by $…$`)
+  let byFormula (r : Natural.Items) : Bool :=
+    let r := r.takeWhile fun (i : Natural.Item) => !i.isIn (Flex.notInName.filter (![w!"is", w!"are"].contains ·) ++ [w!"and", w!"let"])
+    ((r.dropWhile fun (i : Natural.Item) => !i.isIn [w!"given", w!"defined"]).any fun (i : Natural.Item) => i.isIn [w!"by"])
+  -- the words before the piece `k`, after their article, and the words behind an article that `r` begins with, with what follows them
+  let front (k : Nat) : Natural.Items :=
+    let ws := ((is.take k).reverse.takeWhile inNoun).reverse
+    if ws.length < k && ((is[k - ws.length - 1]? : Option Natural.Item).any fun i => i.isIn arts) then ws else []
+  let behind (r : Natural.Items) : Natural.Items × Natural.Items := match r with
+    | a :: r => if a.isIn arts then (r.takeWhile inNoun, r.dropWhile inNoun) else ([], r)
+    | [] => ([], [])
+  let value (r : Natural.Items) : Bool := match r with
+    | .mt _ :: more => match more with | [] => true | i :: _ => i.isIn [[44], w!"for"]
+    | _ => byFormula r
+  (List.range is.length).filterMap fun k => do
+    let .mt ts ← (is[k]? : Option Natural.Item) | none
+    let b := Natural.bodyOf ts
+    let parts : Option (List PTok × PTok × List PTok) := Flex.splitTop (fun (t : Tok) => t == .msym 58 || t == .cmd w!"colon" || Flex.isRelTok t) b
+    let eq : Bool := parts.any fun (x : List PTok × PTok × List PTok) => x.2.1.tok == .msym 61 || x.2.1.tok == .cmd w!"coloneqq"
+    if !made (← Flex.defHead ((parts.map (·.1)).getD b)).key then none
+    let r := is.drop (k + 1)
+    let ws : Natural.Items := if eq || byFormula r && !(front k).isEmpty then front k else
+      if k > 0 && ((is[k - 1]? : Option Natural.Item).any fun i => i.isIn [w!"by"]) then
+        -- (`denote by $c$ the positive number $2$`, `denote the positive number $2$ by $c$`)
+        let (ws, r) := behind r
+        if ws.isEmpty then (if k > 1 && ((is[k - 2]? : Option Natural.Item).any fun i => i.isM) then front (k - 2) else []) else if value r then ws else []
+      else match r with
+        | v :: r => let (ws, r) := behind r; if v.isIn [w!"be", w!"is", w!"denote", w!"denotes"] && value r then ws else []
+        | [] => []
+    if ws.isEmpty then none else some ws
+
 /-- A sentence that defines a symbol by a formula which can say two things: a pair, which is also an open interval (`Natural.loosePairs`), and a value
 without the argument of the function, `Let $f(x)=0$.`, where the text has written `f` before in a sentence that is not read (`Natural.constantValues`): it
 can say where `f` has this value. `globs`: the number of the definitions before the sentence; `sets`: the names of the pairs that the article uses as sets
@@ -24640,6 +24703,18 @@ def valueNotLoose (toks : List PTok) (globs : Nat) (sets : List Codes) : M Unit 
           pure (match b.pred with | none | some (.lam _ .tt .tt) => false | _ => true)) fun _ => pure false
       set st
       if says then fail E.finding (named ++ w!"something of the value that is not read: leave them out, or say it in a sentence of its own")
+  -- (the words in front of a definition: an adjective of the vocabulary says something of the value, `convex function`, `positive number`, and so does `integer`.
+  -- Other words are its name, `the kinetic energy`, `the positive part`, `the convex conjugate`)
+  let general : List Codes := Flex.namedValues ++ [w!"function", w!"functional", w!"map", w!"mapping", w!"polynomial", w!"sequence", w!"constant", w!"scalar", w!"parameter", w!"real",
+    w!"set", w!"matrix", w!"vector", w!"operator"]
+  let types : List Ty := [.real, .fn .real .real] ++ (st.globs.drop globs).map (·.ty)
+  let adjectives : List (List Codes) := [w!"natural"] :: (st.vocab.mods.filter fun m => types.contains m.ty).filterMap fun m =>
+    (m.phrase.mapM fun (i : PItem) => match i with | .w c => some c | _ => none).map List.reverse
+  for ws in wordsInFront toks made do
+    let words : List Codes := (ws.map (·.key)).reverse
+    let before := (words.drop 1).dropWhile [w!"real", w!"valued", [45], w!"auxiliary", w!"corresponding", w!"associated", w!"standard", w!"usual"].contains
+    if words.head?.any [w!"integer", w!"prime", w!"rational"].contains || (words.head?.any general.contains && adjectives.any fun a => !a.isEmpty && before.take a.length == a) then
+      fail E.finding (w!"the words \"" ++ Natural.wordsText ws ++ w!"\" in front of the formula say something of the value that is not read: leave them out, or say it in a sentence of its own")
   -- (`Let $f(x)=\{x\}$.`: values that are sets of numbers)
   let rec ofSets : Ty → Bool
     | .fn .real .prop => true
@@ -32455,6 +32530,28 @@ def onlyFixed (toks : List PTok) : List Codes :=
     else []
   | [] => []
 
+/-- The finding for a letter that is not defined, where the sentence says more of it: it gives the letter a value itself (`The series $S=\sum_na_n$ converges to $2$.`), or the
+letter is the index of terms that a formula of an earlier sentence gives (`The sequence $(c_n)$ is decreasing.` after `Let $c_n=\frac1n$ for $n\ge1$.`). -/
+def aboutUndefined (st : St) (ts : List PTok) (e : Err) : Err :=
+  if e.code != E.undefined then e else
+  match (Flex.valuedInFront ts).find? (·.1 == e.detail) with
+  | some (x, noun) => ⟨E.finding, if noun == w!"sequence" then
+      w!"the sentence gives the terms of the sequence by a formula and says something of the sequence, and the two are not read together: write the terms with the range of their index (`The sequence $(\\frac1n)_{n\\ge1}$ …`)"
+    else w!"the sentence says what $" ++ x ++ w!"$ is and something of it at once, and the two are not read together: write two sentences (Let $" ++ x ++ w!"=\\dots$. Then …)"⟩
+  | none =>
+    let names := (Flex.segs ts).filterMap fun (x : Bool × List PTok) => if x.1 then Natural.sequenceLetter x.2 else none
+    match (st.globs.zipIdx.find? fun (x : Glob × Nat) => x.1.family && names.contains x.1.key && Elab.visibleIn st x.2) with
+    | some (g, _) => if !Math.isIndexName e.detail then e else
+      let first : Option Nat := ((g.doms.head?).join).bind fun d => match Elab.betaDeep 64 d with
+        | .lam _ _ p => (Tm.conjuncts p).findSome? fun c => match c with | .le (.num k) (.loc 0) => some k | _ => none
+        | _ => none
+      let term := g.key ++ w!"_" ++ e.detail
+      let from_ : Codes := e.detail ++ w!"\\ge" ++ (Nat.toDigits 10 (first.getD 1)).map Char.toNat
+      ⟨E.finding, w!"a formula gives the terms of $(" ++ term ++ w!")$, and of a sequence that is given so only `converges to` is read: say the rest of its terms ($" ++ g.key ++ w!"_{" ++
+        e.detail ++ w!"+1}\\le " ++ term ++ w!"$ for every integer $" ++ from_ ++ w!"$), or introduce the sequence with them (Let $(" ++ term ++ w!")_{" ++ from_ ++
+        w!"}$ be a sequence of real numbers with $" ++ term ++ w!"=\\dots$ for every integer $" ++ from_ ++ w!"$.)"⟩
+    | none => e
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 open Compile in
@@ -33798,7 +33895,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let ofCase : Bool := isKnown && s.ctx.kind != .text && (st0.ended.contains e.detail || (s.ctx.kind != .proof && c.st.proofEnv == s.ctx.env && c.st.ended.contains e.detail))
       let o : Outcome := if ofCase && !ofTwo then
           .failed ⟨E.finding, w!"the assumption that introduced $" ++ e.detail ++ w!"$ has ended: say again what $" ++ e.detail ++ w!"$ is"⟩
-        else if e.code == E.prose || thatIsOnly || (proofLocal && !ofTwo) then .prose else .failed e
+        else if e.code == E.prose || thatIsOnly || (proofLocal && !ofTwo) then .prose else .failed (aboutUndefined st0 asWritten e)
       { c with st := st0u, idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := incomplete ps, stopped := e.code }
 
 /-- The symbols that other results define (`St.resultConsts`) and that this sentence names: each with the result and its key. A symbol that
