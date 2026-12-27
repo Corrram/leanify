@@ -40266,33 +40266,44 @@ def ownExp (s : Sentence) : Bool :=
     | f + 1, prev, t :: r => (t.tok == .cmd w!"exp" && (prev.all fun p => [Tok.msym 44, .msym 40].contains p) && (given r || (prev.isNone && (argument r).any given))) || go f (some t.tok) r
   (Notation.formulas (s.toks.length + 1) s.toks []).any fun f => go (f.length + 1) none f
 
-/-- The upright `e` as `\exp(1)`, and its powers as values of `\exp`. A label stays: `T_{\mathrm{e}}`, `u^{\mathrm{e}}`. `own`: the article has a function of its own under the
+/-- Whether a sentence introduces a name with the upright `e` above it: `Let $u^{\mathrm{e}}>0$ be …`, `We write $W^{\mathrm{e}}$ for …`. -/
+def namesAbove (s : Sentence) : Bool :=
+  Natural.has [w!"let", w!"write", w!"define", w!"defines", w!"defined", w!"put", w!"set", w!"denote", w!"denotes", w!"denoted", w!"where", w!"call", w!"called", w!"fix",
+    w!"stands"] (Natural.items s.toks) && (Notation.formulas (s.toks.length + 1) s.toks []).any fun f => match f with
+    | a :: p :: r => p.tok == .msym 94 && (match a.tok with | .mvar _ => true | .cmd n => Math.greekNames.contains n | _ => false) && (Flex.takeGroup r).any fun (g, _) =>
+        (match g with | [m] => m.tok == .cmd w!"mathrm" || m.tok == .cmd w!"operatorname" | o :: g' => o.tok == .lbrace && (upright g').any (·.length == 1) | _ => false)
+    | _ => false
+
+/-- The upright `e` as `\exp(1)`, and its powers as values of `\exp`. A label stays: `T_{\mathrm{e}}`, and `u^{\mathrm{e}}` where the article introduces such a name (`above`). `own`: the article has a function of its own under the
 sign `\exp`. Then the upright `e` gets a private name, which is Euler's number too (`Elab.builtinConst`). -/
-def asExp (own : Bool) : Nat → List PTok → List PTok
+def asExp (own above : Bool) : Nat → List PTok → List PTok
   | 0, ts => ts
   | _, [] => []
   | f + 1, t :: r =>
-    let label : Option (List PTok × List PTok) := if !t.math || !(t.tok == .msym 95 || t.tok == .msym 94) then none else (Flex.takeGroup r).filter fun (g, _) =>
+    let label : Option (List PTok × List PTok) := if !t.math || !(t.tok == .msym 95 || (above && t.tok == .msym 94)) then none else (Flex.takeGroup r).filter fun (g, _) =>
       t.tok == .msym 95 || (match g with | [m] => m.tok == .cmd w!"mathrm" || m.tok == .cmd w!"operatorname" | o :: g' => o.tok == .lbrace && (upright g').any (·.length == 1) | _ => false)
     match label with
-    | some (g, r') => t :: (g ++ asExp own f r')
+    | some (g, r') => t :: (g ++ asExp own above f r')
+    | none =>
+    match (if t.math && t.tok == .msym 94 then upright r else none) with
+    | some r' => t :: { t with tok := .lbrace } :: (asExp own above f (r.take (r.length - r'.length)) ++ { t with tok := .rbrace } :: asExp own above f r')
     | none =>
     match number (t :: r) with
-    | none => t :: asExp own f r
-    | some r' => if own then { t with tok := .cmd w!"@:\\mathrm e" } :: asExp own f r' else
+    | none => t :: asExp own above f r
+    | some r' => if own then { t with tok := .cmd w!"@:\\mathrm e" } :: asExp own above f r' else
       let exp (x : List PTok) : List PTok := { t with tok := .cmd w!"exp" } :: { t with tok := .msym 40 } :: (x ++ [{ t with tok := .msym 41 }])
       let alone : List PTok := exp [{ t with tok := .mnum 1 }]
       match r' with
       | p :: q :: r2 =>
-        if p.tok != .msym 94 then alone ++ asExp own f r' else
+        if p.tok != .msym 94 then alone ++ asExp own above f r' else
         if q.tok == .lbrace then match Flex.takeGroup (q :: r2) with
-          | some (g, r3) => exp (asExp own f (Flex.dropLast (g.drop 1))) ++ asExp own f r3
-          | none => t :: asExp own f r
+          | some (g, r3) => exp (asExp own above f (Flex.dropLast (g.drop 1))) ++ asExp own above f r3
+          | none => t :: asExp own above f r
         else (match q.tok with
-          | .mvar _ | .mnum _ => exp [q] ++ asExp own f r2
-          | .cmd n => if Math.greekNames.contains n then exp [q] ++ asExp own f r2 else t :: asExp own f r
-          | _ => t :: asExp own f r)
-      | _ => alone ++ asExp own f r'
+          | .mvar _ | .mnum _ => exp [q] ++ asExp own above f r2
+          | .cmd n => if Math.greekNames.contains n then exp [q] ++ asExp own above f r2 else t :: asExp own above f r
+          | _ => t :: asExp own above f r)
+      | _ => alone ++ asExp own above f r'
 
 /-- An article that uses the letter `e` and writes `\mathrm{e}` too means Euler's number by the second one, unless it says what `\mathrm{e}` is: a letter `e` that a sentence
 introduces does not change it. -/
@@ -40303,7 +40314,8 @@ def apart (ss : List Sentence) : List Sentence :=
     (Notation.formulas (s.toks.length + 1) s.toks []).any fun f => object (f.length + 1) none f
   if ss.any says || !ss.any fun s => letter (s.toks.length + 1) s.toks then ss else
   let own : Bool := ss.any ownExp
-  ss.map fun s => if has s.toks then { s with toks := asExp own (s.toks.length + 1) s.toks } else s
+  let above : Bool := ss.any fun s => has s.toks && namesAbove s
+  ss.map fun s => if has s.toks then { s with toks := asExp own above (s.toks.length + 1) s.toks } else s
 
 end UprightE
 

@@ -3811,6 +3811,9 @@ We write $a|b$ if there is an odd integer $k$ with $b=ka$. \begin{theorem} We ha
 Let $e>0$ be a real number. \begin{theorem} We have $\mathrm{e}^{e}>1$. \end{theorem}
 = Let $t>0$ be a real number. \begin{theorem} We have $\exp(t)>1$. \end{theorem}
 
+Let $e>0$ be a real number. \begin{theorem} We have $e^{\mathrm{e}}>0$. \end{theorem}
+= Let $t>0$ be a real number. \begin{theorem} We have $t^{\exp(1)}>0$. \end{theorem}
+
 Let $e>0$ be a real number. \begin{theorem} We have $e+1<\mathrm{e}^e$ and $2<\mathrm{e}$. \end{theorem}
 = Let $t>0$ be a real number. \begin{theorem} We have $t+1<\exp(t)$ and $2<\exp(1)$. \end{theorem}
 
