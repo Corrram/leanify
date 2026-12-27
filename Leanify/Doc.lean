@@ -18626,8 +18626,9 @@ def lastClaimIn (sc : Scope) : M (List BindInfo × List BindInfo × LastClaim) :
   let own ← r.binders.zipIdx.mapM fun (b, i) => match b.pred with
     | none => pure b
     | some p => do
-      let targets := (List.range i).map (fun j => some (Tm.loc j)) ++ (scopeOf r.front).map fun (x : Codes × Ty) =>
-        (Elab.lookupLocalTy (· == x.2) sc x.1).map fun (j, _) => Tm.loc (j + i)
+      -- (the domain of a binder stands behind its letter)
+      let targets := (List.range (i + 1)).map (fun j => some (Tm.loc j)) ++ (scopeOf r.front).map fun (x : Codes × Ty) =>
+        (Elab.lookupLocalTy (· == x.2) sc x.1).map fun (j, _) => Tm.loc (j + i + 1)
       let some p := relocate targets p | fail E.referent
       pure { b with pred := some p }
   pure ([], own, r)
@@ -19129,30 +19130,55 @@ def intervalSays (s : MT) (ws : List Codes) : Option Bool :=
       | [] => none
     says ws
 
-/-- The terms for the first `k` locals of `p` with which it is the term `t` (a product `x x` is also `x^2`). -/
-def matchValue (k : Nat) : Tm → Tm → List (Nat × Tm) → Option (List (Nat × Tm))
-  | .loc i, t, σ =>
-    if i < k then match σ.lookup i with
-      | some t' => if t' == t then some σ else none
-      | none => some ((i, t) :: σ)
-    else if t == .loc (i - k) then some σ else none
-  | .mul x y, t, σ => match t with
-    | .mul x' y' => (matchValue k x x' σ).bind fun σ' => matchValue k y y' σ'
-    | .powNat z n => if n == 2 then (matchValue k x z σ).bind fun σ' => matchValue k y z σ' else none
-    | _ => none
-  | .add x y, t, σ => match t with
-    | .add x' y' => (matchValue k x x' σ).bind fun σ' => matchValue k y y' σ'
-    | _ => none
-  | .sub x y, t, σ => match t with
-    | .sub x' y' => (matchValue k x x' σ).bind fun σ' => matchValue k y y' σ'
-    | _ => none
-  | .div x y, t, σ => match t with
-    | .div x' y' => (matchValue k x x' σ).bind fun σ' => matchValue k y y' σ'
-    | _ => none
-  | .app x y, t, σ => match t with
-    | .app x' y' => (matchValue k x x' σ).bind fun σ' => matchValue k y y' σ'
-    | _ => none
-  | p, t, σ => if p == t then some σ else none
+/-- The factors of a term, above and below the bar. The conditions under which a term is defined say nothing here (`\sqrt{ab}` is defined for `0\le ab`). -/
+def factorsOf : Tm → List Tm × List Tm
+  | .guard _ e => factorsOf e
+  | .mul x y => ((factorsOf x).1 ++ (factorsOf y).1, (factorsOf x).2 ++ (factorsOf y).2)
+  | .div x y => ((factorsOf x).1 ++ (factorsOf y).2, (factorsOf x).2 ++ (factorsOf y).1)
+  | .powNat x n => if n ≤ 4 then ((List.replicate n (factorsOf x).1).flatten, (List.replicate n (factorsOf x).2).flatten) else ([.powNat x n], [])
+  | .num n => if n == 1 then ([], []) else ([.num n], [])
+  | t => ([t], [])
+
+/-- The terms of a sum, each with its sign. -/
+def summandsOf : Tm → List (Bool × Tm)
+  | .guard _ e => summandsOf e
+  | .add x y => summandsOf x ++ summandsOf y
+  | .sub x y => summandsOf x ++ (summandsOf y).map fun (s, t) => (!s, t)
+  | .neg x => (summandsOf x).map fun (s, t) => (!s, t)
+  | t => [(true, t)]
+
+/-- What `one` finds for all entries of two lists, in every order of the second. -/
+def eachWith {α β : Type} (one : α → α → β → List β) : List α → List α → β → List β
+  | [], [], s => [s]
+  | p :: ps, ts, s => (List.range ts.length).flatMap fun i => match ts[i]? with
+    | some t => (one p t s).flatMap (eachWith one ps (ts.eraseIdx i))
+    | none => []
+  | [], _ :: _, _ => []
+
+/-- The terms for the first `k` locals of `p` with which it is the term `t`, for all ways to order the terms of a sum and the factors of a product. -/
+def matchValue (k : Nat) : Nat → Tm → Tm → List (Nat × Tm) → List (List (Nat × Tm))
+  | 0, _, _, _ => []
+  | f + 1, p, t, σ =>
+    let p := match p with | .guard _ e => e | p => p
+    let t := match t with | .guard _ e => e | t => t
+    let (sums, sums') := (summandsOf p, summandsOf t)
+    let (above, below) := factorsOf p
+    let (above', below') := factorsOf t
+    if let .loc i := p then
+      if i < k then match σ.lookup i with
+        | some t' => if t' == t then [σ] else []
+        | none => [(i, t) :: σ]
+      else if t == .loc (i - k) then [σ] else []
+    else if sums.length != 1 || sums'.length != 1 || sums.any (!·.1) || sums'.any (!·.1) then
+      if sums.length != sums'.length || 6 < sums.length then [] else
+      eachWith (fun a b σ => if a.1 == b.1 then matchValue k f a.2 b.2 σ else []) sums sums' σ
+    else if above.length != 1 || above'.length != 1 || !below.isEmpty || !below'.isEmpty then
+      if above.length != above'.length || below.length != below'.length || 6 < above.length + below.length then [] else
+      (eachWith (matchValue k f) above above' σ).flatMap (eachWith (matchValue k f) below below')
+    else match p, t with
+      | .app g x, .app g' x' => (matchValue k f g g' σ).flatMap (matchValue k f x x')
+      | .abs x, .abs x' => matchValue k f x x' σ
+      | p, t => if p == t then [σ] else []
 
 /-- The body of a function of several arguments, and their number. -/
 def bodyOfLams : Nat → Tm → Nat × Tm
@@ -19166,7 +19192,7 @@ def notionSays (V : Vocab) (t : Tm) (ws : List Codes) : Option Bool :=
   let ns := V.notions.filter fun n => name n.name == ws && n.name.length > ws.length
   if ns.isEmpty then none else some (ns.any fun n =>
     let (k, b) := bodyOfLams 0 n.value
-    (matchValue k b (betaDeep 64 t) []).isSome)
+    !(matchValue k 64 b (betaDeep 64 t) []).isEmpty)
 
 /-- The letter that a formula begins with: `f` of `f(x)`, `a` of `a_n`. -/
 def headKey : Nat → MT → Codes
@@ -19567,7 +19593,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let k := bs.length
     -- for every ε > 0 (`loc k` under the binders), some element has `larger - smaller < ε`
     let sc' := scopeOf bs ++ (w!"", .real) :: (scopeOf front ++ sc)
-    let bs := bs.zipIdx.map fun (b, i) => { b with pred := b.pred.map (shift 1 i) }
+    let bs := bs.zipIdx.map fun (b, i) => { b with pred := b.pred.map (shift 1 (i + 1)) }
     let parts ← ms.mapM fun m => do
       let some (a, b) := ineqSides m | fail E.unsupported
       let at_ ← asReal (← term F sc' none a)
