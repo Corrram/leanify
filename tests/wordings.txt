@@ -2744,6 +2744,99 @@ Let $a$ be a positive real number.
 = \begin{theorem} Let $x$ be a real number. Then $x^2+1>0$. \end{theorem}
 \begin{proof} Suppose that $x\ge0$. Then $x^2\ge0$. Suppose now that $x<0$. Then $-x>0$. \end{proof}
 
+# A statement after the statement of a phrase, with another verb
+
+Let $A$ be a set of real numbers and let $c$ be a real number. Then every $x\in A$ satisfies $x>0$ and $c$ exceeds $3$.
+= Let $A$ be a set of real numbers and let $c$ be a real number. Then every $x\in A$ satisfies $x>0$. Moreover, $c>3$.
+
+Let $A$ and $B$ be sets of real numbers and let $c$ be a real number. Then every $x\in A$ satisfies $x>0$ and $c$ belongs to $B$.
+= Let $A$ and $B$ be sets of real numbers and let $c$ be a real number. Then every $x\in A$ satisfies $x>0$. Moreover, $c\in B$.
+
+Let $A$ be a set of real numbers and let $c$ be a real number. Then each element $x$ of $A$ is positive and $c$ equals $3$.
+= Let $A$ be a set of real numbers and let $c$ be a real number. Then every $x\in A$ is positive. Moreover, $c=3$.
+
+Let $A$ be a set of real numbers and let $c$ be a real number. Then there is no $x\in A$ with $x>0$ and $c$ exceeds $3$.
+= Let $A$ be a set of real numbers and let $c$ be a real number. Then there is no $x\in A$ with $x>0$. Moreover, $c>3$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Then every $x\in A$ is positive and $f$ vanishes at $0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $A$ be a set of real numbers. Then every $x\in A$ is positive. Moreover, $f(0)=0$.
+
+Let $x$ and $y$ be real numbers. Then $x$ and $y$ equal $5$.
+= Let $x$ and $y$ be real numbers. Then $x=5$ and $y=5$.
+
+Let $x$ and $y$ be real numbers. If both $x$ and $y$ equal $5$, then $x+y=10$.
+= Let $x$ and $y$ be real numbers. If $x=5$ and $y=5$, then $x+y=10$.
+
+# Names of letters
+
+There is a real number $\mathbf{x}$ with $\mathbf{x}>3$, and hence $\mathbf{x}>2$.
+= There is a real number $x$ with $x>3$, and hence $x>2$.
+
+Let $\bar{\mathbf{x}}$ be a real number. Then $\bar{\mathbf{x}}<\bar{\mathbf{x}}+1$.
+= Let $x$ be a real number. Then $x<x+1$.
+
+Let $\bm{x}'$ and $\bm{x}^*$ be real numbers. If $\bm{x}'<\bm{x}^*$, then $\bm{x}'\ne\bm{x}^*$.
+= Let $x$ and $y$ be real numbers. If $x<y$, then $x\ne y$.
+
+Let $A$ be a set of real numbers. Every element $\varsigma$ of $A$ is positive and hence $\varsigma>-1$.
+= Let $A$ be a set of real numbers. Every element $x$ of $A$ is positive and hence $x>-1$.
+
+Let $A$ be a set of real numbers. Every element $\pi$ of $A$ is positive and hence $\pi>-1$.
+= Let $A$ be a set of real numbers. Every element $x$ of $A$ is positive and hence $x>-1$.
+
+Let $A$ be a set of real numbers. Every element $e$ of $A$ is positive and hence $e>-1$.
+= Let $A$ be a set of real numbers. Every element $x$ of $A$ is positive and hence $x>-1$.
+
+Let $I$ be a set of real numbers. Every $i\in I$ is positive and hence $i\ne0$.
+= Let $I$ be a set of real numbers. Every $x\in I$ is positive and hence $x\ne0$.
+
+Let $x$ be a real number. If $0<x<\pi$, then $\sin x>0$, and hence $\sin x+\pi>3$.
+= Let $x$ be a real number. If $0<x<\pi$, then $\sin x>0$. If $0<x<\pi$, then $\sin x+\pi>3$.
+
+# Dots
+
+Let $x_1,\dotsc,x_n$ be positive real numbers. Then $x_1+\dotsb+x_n>0$ and $x_1\dotsm x_n>0$.
+= Let $x_1,\ldots,x_n$ be positive real numbers. Then $x_1+\cdots+x_n>0$ and $x_1\cdots x_n>0$.
+
+# Lists with many entries
+
+Let $a$, $b$, $c$, $d$, $e$, $r$, $s$, $t$, $u$, and $v$ be real numbers. If $a$, $b$, $c$, $d$, $e$, $r$, $s$, $t$, $u$, and $v$ are positive, then $a+v>0$.
+= Let $a,b,c,d,e,r,s,t,u,v$ be real numbers. If $a>0$, $b>0$, $c>0$, $d>0$, $e>0$, $r>0$, $s>0$, $t>0$, $u>0$, and $v>0$, then $a+v>0$.
+
+Let $x>9$. Then the following hold: (i) $x>0$; (ii) $x>1$; (iii) $x>2$; (iv) $x>3$; (v) $x>4$; (vi) $x>5$; (vii) $x>6$; (viii) $x>7$; (ix) $x>8$.
+= Let $x>9$. Then $x>0$. Moreover, $x>1$. Moreover, $x>2$. Moreover, $x>3$. Moreover, $x>4$. Moreover, $x>5$. Moreover, $x>6$. Moreover, $x>7$. Moreover, $x>8$.
+
+# The index of a name
+
+We write $p_n$ for the $n$-th prime number. \begin{theorem} Then $p_n>n$ for every integer $n\ge1$. \end{theorem}
+= We write $p_n$ for the $n$-th prime number. \begin{theorem} For every integer $n\ge1$ we have $p_n>n$. \end{theorem}
+
+Let $p_n$ be the $n$-th prime number. Then $p_n>n$ for every integer $n\ge1$.
+! $p_n$ is one object, named with the earlier $n$
+
+Let $p_n$ be the $n$-th prime number. Then $p_n>m$ for all integers $m$ and $n$ with $n>m>1$.
+! $p_n$ is one object, named with the earlier $n$
+
+Let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$. For every integer $n\ge1$, we have $H_n>0$.
+! define $H_n$ for every $n$ in the text before the result
+
+Let $p_n$ be the $n$-th prime number. If $n\ge1$, then $p_n>n$.
+~ Let $p_n$ be the $n$-th prime number. Then $p_n>n$.
+
+# Findings that name the edit
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f\ne1$, then $f(0)\ne1$.
+! write $f\not\equiv c$, or $f(x)\ne c$ for all $x$
+
+Suppose that $X$ is compact. Then $X$ is closed.
+! nothing says what $X$ is: introduce it first (Let $X$ be …)
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(i)>0$.
+! say first what it is (Let $i$ be an integer.)
+
+Let $x_1,\dots,x_m$ and $y_1,\dots,y_k$ be real numbers. Then $x_n\ge y_n$ for all $n$.
+! say what $n$ ranges over (for all $1\le n\le m$, for all $n\in A$)
+
 # Objects without a letter
 
 If an integer is even, then its square is even. Moreover, $n^2\ge0$.
