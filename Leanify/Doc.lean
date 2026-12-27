@@ -27064,6 +27064,7 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     let n0 := (← get).globs.length
     -- (a result says all of its sentence: `The set $A$ is empty, so $B$ is not empty.`)
     if topic == .words && (c.ctx.kind matches .result _) then fail E.prose
+    if topic == .words then modify fun st => { st with leftOut := some c.idx }
     let topic := if topic == .words then .none else topic
     converseIn c binds cls
     concludeIn c topic binds cls
@@ -28040,6 +28041,8 @@ structure CState where
   list : Option (List Nat × Nat × Bool) := none
   /-- The words to which sentences that are not read give a meaning of their own. -/
   ownWords : List OwnWord := []
+  /-- The kind of the error that has stopped the last sentence, if it is not read (`Outcome.prose` does not say it). -/
+  stopped : Nat := 0
   deriving Inhabited, Lean.ToExpr
 
 /-- The sentence with `, that is,` turned into `; that is,`: no longer read through its
@@ -31325,7 +31328,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let o : Outcome := if ofCase && !ofTwo then
           .failed ⟨E.finding, w!"the assumption that introduced $" ++ e.detail ++ w!"$ has ended: say again what $" ++ e.detail ++ w!"$ is"⟩
         else if e.code == E.prose || thatIsOnly || (proofLocal && !ofTwo) then .prose else .failed e
-      { c with st := st0u, idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := incomplete ps }
+      { c with st := st0u, idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := incomplete ps, stopped := e.code }
 
 /-- The symbols that other results define (`St.resultConsts`) and that this sentence names: each with the result and its key. A symbol that
 the vocabulary has too is not among them. -/
@@ -32118,7 +32121,7 @@ open Compile in
 domain or the codomain of a map in a later sentence (`envTable`), the domain of the set is
 bound as soon as the result has bound the set: what the result binds in the set after
 that (`Let $a\in A$.`), before the map too, is an element of the domain. -/
-def compileOneScoped (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+def compileOnePart (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let r := compileOneCore envs c s
   match s.ctx.kind with
   | .result _ =>
@@ -32150,6 +32153,29 @@ def compileOneScoped (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : 
       | none => whole)
     | [] => whole
   | _ => r
+
+open Compile in
+/-- A sentence, read (`compileOnePart`). In a proof, the reading of `S, so CLAUSES` may leave out the words `S` (`Topic.words`): a reason that asserts
+nothing. Where these words are read as a sentence, `The number $x$ is not positive, so $x\le0$.`, they are a statement, and its claims are claims of the
+sentence too. The sentence is not read where that statement is not (a finding, a letter that is not defined). Words without a reading are a reason, and
+so is a noun that the article does not know or that has several meanings. -/
+def compileOneScoped (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let c := if c.st.leftOut.isNone then c else { c with st := { c.st with leftOut := none } }
+  let r := compileOnePart envs c s
+  match r.outcomesRev.head?, (if r.st.leftOut == some c.idx then Flex.beforeSo [] s.toks else none) with
+  | some (.compiled _ _), some ts =>
+    let r1 := compileOnePart envs c { s with toks := ts }
+    (match r1.outcomesRev.head? with
+    | some (.compiled ds cs) =>
+      let r2 := compileOnePart envs { r1 with idx := c.idx, outcomesRev := c.outcomesRev } s
+      (match r2.outcomesRev.head? with
+      | some (.compiled ds' cs') => { r2 with outcomesRev := .compiled (ds ++ ds') (cs ++ cs') :: c.outcomesRev }
+      | some o => { c with idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := r2.proofs }
+      | none => r)
+    | some (.failed e) => if [E.noun, E.nounWords, E.ambiguous].contains e.code then r else r1
+    | some .prose => if r1.stopped == E.undefined then r1 else r
+    | none => r)
+  | _, _ => r
 
 /-- Whether the definition `i` stands behind the sentence `s` in the source: a notion of an appendix, which says formally what the text says in words. -/
 def CState.standsBehind (c : CState) (s : Sentence) (i : Nat) : Bool :=

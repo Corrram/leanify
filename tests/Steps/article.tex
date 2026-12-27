@@ -6,7 +6,7 @@
 \title{Reasons, restatements and chosen objects in proofs}
 % A test of proof sentences that give their reasons in words, restate an informal sentence,
 % or choose an object: `INFORMAL, that is, FORMAL`; `since WORDS` at the start and in the
-% middle of a sentence, with a relative clause; a description before `so`; `Let $c>0$ be
+% middle of a sentence, with a relative clause; a description or a statement before `so`; `Let $c>0$ be
 % such that …`; `we can find … such that …`; `we obtain a NP $X$ such that …`; headings of
 % paragraphs; a section as a citation; `for each of the WORDS $x\in S$`; `Letting
 % $\varepsilon\to0$ gives the claim.` The expected output of `leanify check --claims` is
@@ -68,6 +68,16 @@ Then $b^2<b$.
 Let $c>0$ be such that $b+c=1$.
 The number $c$ is the distance from $b$ to $1$, so $b^2=b(1-c)$.
 Since $c$ is positive, $b^2<b$.
+\end{proof}
+
+\begin{lemma}\label{lem:signs}
+Let $x$ and $y$ be real numbers with $x<0$ and $x+y>0$.
+Then $y>0$.
+\end{lemma}
+
+\begin{proof}
+The number $x$ is not positive, so $x\le0$.
+The sum $x+y$ is positive, so that $y>-x$.
 \end{proof}
 
 \end{document}
