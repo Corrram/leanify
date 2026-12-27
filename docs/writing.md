@@ -12063,6 +12063,7 @@ Openings of sentences, reasons and consequences:
 | `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason. A reason in words (`because squaring keeps the order`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
 | `For every $x>1$, because $x^2>1$, we have $x^2-1>0$.` | the same, each claim for every `$x>1$` |
 | `$x^2>1$ if $x>1$, because $x>0$.` (`whenever`, `provided that`, `unless`; `since`, `as`, `due to`) | `If $x>1$, then $x^2>1$, because $x>0$.`: the reason is no second condition, but a claim under the condition |
+| `$x^2>1$ for $x>1$, because $x>0$.` (`for all $x>1$`), `$x+a>1$ for $x>1$ and $a>0$, because $a>-1$.` (`$x+a>1$, because $a>-1$, for $x>1$ and $a>0$.`) | `For $x>1$ we have $x^2>1$, because $x>0$.`: a reason that names a letter of the range is a claim in this range. Another one, `because $b>0$`, is a claim of its own |
 | `$x^2>1$ if and only if $x>1$, because $x>0$.`, `$x^2>1$ or $x\le1$, because $x>0$.` | `Since $x>0$, we have …`: the reason is a claim of its own. Behind `or`, it needs the comma |
 | `$x^2>1$ if $x>1$, and $y^2>1$ if $y>1$, since $x>0$.` | refused: of which statement is this the reason? Write it in a sentence of its own |
 | `The inequality $x>1$ implies that $x^2>1$.` | `If $x>1$, then $x^2>1$.` |
@@ -12399,6 +12400,7 @@ whether `not` is about it too:
 | written | read as |
 | --- | --- |
 | `$A$ is not empty and not bounded.`, `$A$ is not empty and is not bounded.`, `$A$ is neither empty nor bounded.` | neither of the two |
+| `Every integer that is not prime is odd or even.`, `Every real number $x$ that is not positive satisfies $x<0$ or $x=0$.` | `not` denies `prime` and `positive`: what stands behind the second verb is said of these integers and of these real numbers |
 | `$A$ is not empty and is bounded above.` | `not` is about the first word alone |
 | `$n$ is not both even and prime.` | not both of them |
 | `$n$ is not prime or not even.` | at least one of the two does not hold |
