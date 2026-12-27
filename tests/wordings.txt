@@ -4196,6 +4196,19 @@ Let $R$ be a local commutative ring. Let $M$ be the unique maximal ideal of $R$.
 Let $G=(V,E)$ be a graph with $|V|=3$. Then $|V|>2$.
 = Let $G=(V,E)$ be a graph. Suppose that $|V|=3$. Then $|V|>2$.
 
+# The degree of a vertex is the one in the graph that the text names with it
+
+#vocab graphs,polynomials
+
+Let $G$ be a graph. Let $v$ be a vertex of $G$. Then the degree of $v$ is at least $1$.
+= Let $G$ be a graph. Let $v$ be a vertex of $G$. Then the degree of $v$ in $G$ is at least $1$.
+
+Let $G$ be a graph. Then the degree of every vertex of $G$ is at least $1$.
+= Let $G$ be a graph. Then for every vertex $v$ of $G$, the degree of $v$ in $G$ is at least $1$.
+
+Let $G$ and $H$ be graphs. Let $v$ be a vertex of $G$. Then the degree of $v$ is at least $1$.
+! can be meant in $G$ or in another graph of the text
+
 # The condition of a letter that the claim names
 
 #vocab types,numbers

@@ -423,6 +423,8 @@ structure Origin where
   words : List Codes := []
   isSet : Bool := false
   inside : Option MT := none
+  /-- The graph that the noun phrase of a vertex names: `G` of `a vertex $v$ of $G$`. -/
+  graph : Option MT := none
   /-- What the text says of the letter: the words of its noun phrase with the conditions, and those of later sentences. -/
   said : List Codes := []
   deriving Inhabited, Lean.ToExpr
@@ -513,6 +515,8 @@ structure St where
   names is said with the variables of its result that it was defined with (`implicits`), so
   these are variables that the sentence uses. -/
   sentWords : List Codes := []
+  /-- The words and the formulas (`$v$`) of this sentence, in the order of the text: a reading can put them in another one, and give an object a letter. -/
+  wrote : List Codes := []
   /-- The letters of ranges of this sentence that stand behind words that name them and say which object a statement is about (`Compose.rangesBehind`). -/
   rangesBehind : List (Codes × Bool) := []
   /-- The types built from the types of the article (the relations on a type, the maps between
@@ -4975,6 +4979,10 @@ def withArticle (t : Codes) : Codes :=
 /-- The letter `x` of an object as a finding can write it: none for an object that has only a letter of the grammar (`every open subset of $A$`). -/
 def shownLetter (x : Codes) : Codes := if x == w!"ve" || x == w!"\\everyobj" || x.contains 64 then [] else x
 
+/-- Does the text write the letter `v`? A reading gives letters of its own to objects that have none (`the degree of every vertex of $G$`). -/
+def isWritten (st : St) (v : Codes) : Bool :=
+  !(shownLetter v).isEmpty && (st.wrote.contains ([36] ++ v ++ [36]) || st.standing.contains v || (st.fixed.any (·.2.name == v) && !st.fixedNow.contains v))
+
 /-- The first of the letters `ls` that none of the texts `used` has. -/
 def freeLetter (ls used : List Codes) : Codes :=
   (ls.find? fun l => !used.any fun (t : Codes) => t.contains (l.headD 0)).getD (ls.headD [])
@@ -5188,10 +5196,6 @@ def wholeName (t : Ty) : M Codes := do
 /-- Notions of the subsets of a structure that are taken in the structure, of a set in a part of it. -/
 def structureNotions : List Codes := [w!"normalizer of", w!"centralizer of", w!"additive centralizer of", w!"commutant of", w!"commensurator of", w!"normal closure of", w!"normal core of", w!"annihilator of"]
 
-/-- The finding about a notion of numbers, `the degree of $v$` of a polynomial or `the distance between $v$ and $w$`, at a vertex `v` of a graph. -/
-def ofVertexText (v s : Codes) : Codes :=
-  w!"$" ++ v ++ w!"$ is a vertex of a graph, and the words `the " ++ s ++ w!"` without the graph are read of numbers: say it with the graph (the degree of $v$ in $G$)"
-
 /-- The type of the argument `i` of a notion of the type `t`. -/
 def argType : Nat → Ty → Option Ty
   | 0, .fn a _ => some a
@@ -5210,7 +5214,7 @@ def wholeOnlyText (words x : Codes) : Codes :=
   w!"`" ++ words ++ w!"` is read of a whole structure only, and " ++ x ++ w!" is a part of one: introduce " ++ x ++ w!" as a structure of its own, or state the property in formulas"
 
 /-- A notion of the vocabulary (`the closure of $A$`, `the complement of $A$`) at a set that the text has put into another one, where the notion is not the same there
-and in the whole line or structure; a notion of a whole structure (`the least element of $P$`) at a part of it; and `the degree of $v$` of a vertex, or of a number: a finding. -/
+and in the whole line or structure; and a notion of a whole structure (`the least element of $P$`) at a part of it: a finding. -/
 def insideArgs (p : Phrase) (args : List (MT × Tm × Ty)) : M Unit := do
   let st ← get
   let s := saidWords p
@@ -5222,23 +5226,20 @@ def insideArgs (p : Phrase) (args : List (MT × Tm × Ty)) : M Unit := do
     if part && st.vocab.notions.any (fun n => n.name == p && argType i n.ty == some ty && ignoresArg i n.value) then
       let words := if [w!" of", w!" on", w!" in"].contains (s.drop (s.length - 3)) then s.take (s.length - 3) else s
       fail E.stop (wholeOnlyText words (match shortText 16 m with | some x => [36] ++ x ++ [36] | none => w!"the set behind it"))
-  let inGraph : Bool := [w!"degree of", w!"order of"].contains s || st.vocab.notions.any (·.name == p ++ [.w w!"in", .v])
   for (m, _, ty) in args do
-    match m, ty with
-    | .id v, .real =>
-      if inGraph && args.all (·.2.2 == .real) then
-        if (originOf st v).any (fun o => !o.isSet && o.words.any vertexWords.contains) then fail E.stop (ofVertexText v s)
-        if s == w!"degree of" then
-          fail E.stop (w!"$" ++ v ++ w!"$ is a number, and a number has no degree: name the graph of a vertex (the degree of $v$ in $G$), or introduce the letter (Let $p$ be a polynomial.)")
-    | _, .fn t .prop =>
+    match ty with
+    | .fn t .prop =>
       -- (every letter of the set is a set in a part, `$A\cup B$` with `$A,B\subseteq\mathbb{N}$`)
       let parts := (setLetters 16 m).map (aroundLetter st t)
       let some a := (if parts.any (·.isNone) then none else parts.head?.bind fun x => x) | continue
       -- (`the neighbourhood of $S$ in $G$`: words about the graph)
       if a.vertices && args.any (fun x => x.2.2 != .real && x.2.2 != .fn .real .prop) then continue
       let same : Bool := if t == .real then sameOnLine a s else (sameTopology a s).getD (!(a.own && structureNotions.contains s))
-      if !same then fail E.stop (aroundText (t == .real) (← wholeName t) ((shortText 16 m).getD w!"A") a s)
-    | _, _ => pure ()
+      let unnamed : Codes := match m with
+        | .id x => if isWritten st x then [] else w!" ($" ++ x ++ w!"$ stands for the set, which has no letter in the text)"
+        | _ => []
+      if !same then fail E.stop (aroundText (t == .real) (← wholeName t) ((shortText 16 m).getD w!"A") a s ++ unnamed)
+    | _ => pure ()
 
 /-- The words of a phrase say where they are meant: `on $[a,b]$`, `at $c$`, `from $a$ to infinity`, `of the first $n$ terms`. -/
 def saysWhere (p : Phrase) : Bool :=
@@ -5368,6 +5369,59 @@ def shownPhrase (p : Phrase) : Codes :=
   let ws := p.map fun i => match i with | .w w => w | _ => w!"…"
   shownWords (ws.reverse.dropWhile (· == w!"…")).reverse
 
+/-- A phrase of the vocabulary with its arguments, `degree of $v$`; with `…` for one that is no short formula. -/
+def phraseAt : Phrase → List MT → Codes
+  | p, ms =>
+    let rec go : Phrase → List MT → List Codes
+      | [], _ => []
+      | .w w :: p, ms => w :: go p ms
+      | .v :: p, m :: ms => ((shortText 16 m).elim w!"…" fun t => [36] ++ t ++ [36]) :: go p ms
+      | _ :: p, ms => w!"…" :: go p ms
+    ((go p ms).intersperse [32]).flatten
+
+/-- The finding about words `p` that the vocabulary has of numbers and, with the graph, of vertices (`the degree of $v$`), at the vertex `v` of a graph. `g`: the
+graph that the text names with it, and whether nothing says at this place what the graph is; otherwise, other graphs are in force in which the words can be meant too. -/
+def ofVertexText (st : St) (p : Phrase) (args : List MT) (v : Codes) (g : Option (Codes × Bool)) : Codes :=
+  let written := isWritten st v
+  let words := phraseAt p (args.map fun m => match m with | .id y => if y == v && !written then .id w!"v" else m | m => m)
+  let graph := (g.map (·.1)).getD w!"G"
+  let whole := w!"the " ++ words ++ w!" in $" ++ graph ++ w!"$"
+  if let some (g, true) := g then
+    w!"`the " ++ words ++ w!"` is the one in the graph $" ++ g ++ w!"$, and nothing says here what $" ++ g ++
+      w!"$ is: name the graph in the symbol that the sentence defines (For a vertex $v$ of a graph $G$, let $d_G(v)$ denote the degree of $v$.)" else
+  let place := match g with
+    | some (g, _) => w!" can be meant in $" ++ g ++ w!"$ or in another graph of the text: "
+    | none => w!" without its graph is read of numbers: "
+  if written then w!"$" ++ v ++ w!"$ is a vertex of a graph, and `the " ++ words ++ w!"`" ++ place ++ w!"name the graph (" ++ whole ++ w!")"
+  else w!"`the " ++ words ++ w!"` of a vertex $v$" ++ place ++ w!"write it with a letter for the vertex and with the graph (for every vertex $v$ of $" ++ graph ++
+    w!"$, " ++ whole ++ w!")"
+
+/-- Words that the vocabulary has of numbers and, with the graph, of vertices (`the degree of $v$`), at vertices of a graph: they are meant in the graph that the text
+names with the vertices (`a vertex $v$ of $G$`), if no other graph is in force. Otherwise they are a finding, and so is the degree of a number. `none`: the words are
+not said of such arguments. -/
+def ofVertices (val : MT → M (Tm × Ty)) (sc : Scope) (p : Phrase) (args : List (MT × Tm × Ty)) : M (Option (Tm × Ty)) := do
+  let st ← get
+  let n? := st.vocab.notions.find? (·.name == p ++ [.w w!"in", .v])
+  let s := saidWords p
+  if !(n?.isSome || [w!"degree of", w!"order of"].contains s) || args.any (·.2.2 != .real) then return none
+  let letters := args.map fun a => match a.1 with | .id v => some v | _ => none
+  let vertex (v : Codes) : Option Origin := (originOf st v).bind fun o => if !o.isSet && o.words.any vertexWords.contains then some o else none
+  let some v := (letters.filterMap id).find? fun v => (vertex v).isSome
+    | if let (v :: _, true) := (letters.filterMap id, s == w!"degree of") then
+        fail E.stop (w!"$" ++ v ++ w!"$ is a number, and a number has no degree: name the graph of a vertex (the degree of $v$ in $G$), or introduce the letter (Let $p$ be a polynomial.)")
+      return none
+  let ms := args.map (·.1)
+  if let (some n, some g :: gs) := (n?, letters.map fun x => (x.bind vertex).bind (·.graph)) then
+    if let some k := symKey g then
+      if gs.all fun x => x.bind symKey == some k then
+        -- (a letter that nothing introduces is a number)
+        let some (a, t) := (← tryCatch (some <$> val g) fun _ => pure none).filter (·.2 != .real) | do set st; fail E.stop (ofVertexText st p ms v (some (k, true)))
+        if argType args.length n.ty == some t then
+          let inForce := sc ++ ((st.envBinders ++ (st.fixed.map (·.2)).filter fun b => st.textLetters.contains b.name).map fun b => (b.name, b.ty))
+          if inForce.any fun (x, u) => u == t && x != k && !x.isEmpty then fail E.stop (ofVertexText st p ms v (some (k, false)))
+          return some (← applyAll n.value n.ty n.doms (args.map (·.2) ++ [(a, t)]))
+  fail E.stop (ofVertexText st p ms v none)
+
 /-- `the mean of $f$`, `the entropy of $f$`: words about a probability distribution on `ℕ₀`, of a function of which the text does not say that it is one. -/
 def ofLawsText (p : Phrase) : Codes :=
   w!"`" ++ shownPhrase p ++ w!"` is a sum over the natural numbers here, for a probability distribution on $\\mathbb{N}_0$, and the text does not say that this function is one. " ++
@@ -5478,9 +5532,11 @@ def isOnlyMember (x y : Tm × Ty) : Option Tm :=
   (one x y).orElse fun _ => one y x
 
 /-- The value that words of the vocabulary give a function that the text defines on a smaller set than the line: the image, the zeros and the fixed
-points of the function are those on its set, and other words are refused (`wholeLineArgs`). `none`: the function is one on the line. -/
-def valueOnDomain (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (n : Notion) (args : List (MT × Tm × Ty)) : M (Option (Tm × Ty)) := do
+points of the function are those on its set, and other words are refused (`wholeLineArgs`). And the value of words about vertices in the graph that the text names
+(`ofVertices`). `none`: the function is one on the line. -/
+def valueOnDomain (mem : Scope → Tm × Ty → MT → M Tm) (val : MT → M (Tm × Ty)) (sc : Scope) (n : Notion) (args : List (MT × Tm × Ty)) : M (Option (Tm × Ty)) := do
   let p := n.name
+  if let some v ← ofVertices val sc p args then return some v
   insideArgs p args
   rightKind mem sc n.field p (args.map (·.2))
   integerQuotient sc n args
@@ -7576,7 +7632,7 @@ def wordValue (mem : Scope → Tm × Ty → MT → M Tm) (T : Scope → PF → M
     if ok && !fits.any fun n' => n'.ty == n.ty && n'.value == n.value then fits := fits ++ [n]
   match fits, cands with
   | [n], _ =>
-    match ← valueOnDomain mem sc n (args.zip ts) with
+    match ← valueOnDomain mem (T sc none) sc n (args.zip ts) with
     | some v => pure (some v)
     | none => some <$> applyAll n.value n.ty n.doms ts
   | [], [] => fail E.noun (s.drop 5)
@@ -8787,7 +8843,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             pure (if kept.isEmpty then fits else kept)
           let words := (pat.filterMap id).intersperse [32]
           let valueOf (n : Notion) : M (Tm × Ty) := do
-            match ← valueOnDomain (member f) sc n (actual.zip ts) with
+            match ← valueOnDomain (member f) (term f sc none) sc n (actual.zip ts) with
             | some v => pure v
             | none => applyAll n.value n.ty n.doms ts
           match fits with
