@@ -12539,7 +12539,7 @@ it. With `A`, `B`, `C`, `D` for statements:
 | `Suppose that if A, then B and that C.` | two assumptions: `that` begins the second one |
 | `A if and only if B implies C.` | the second side is `B implies C` |
 | `A implies B if C.` | `If A and C, then B.` |
-| `For $0<v<1$ we have A, with B for $v\ge\frac12$.` (`if`, `whenever`, `if and only if`), `A, with B if C.` | two statements, `A` and `B`, both under what stands in front. What stands behind `B` is about `B` alone, and with a comma before it (`A, with B, if C.`) about both |
+| `For $0<v<1$ we have A, with B for $v\ge\frac12$.` (`if`, `whenever`, `provided that`, `unless`, `if and only if`), `A, with B if C.`, and after `Let $a$ be a real number.` also `If $a>0$, then A, with B if $a\ge1$.` | two statements, `A` and `B`, both under what stands in front. What stands behind `B` is about `B` alone, also where `A` binds the letter itself (`$\lim_{x\to\infty}f(x)=1$, with $f(x)\ge1$ for $x\ge1$.`), and with a comma before it (`A, with B, if C.`) about both |
 | `A for $0<v<1$, with B if and only if C.`, where `B` names `v` | the range is one of both statements |
 | `A, or B if C.` | both groupings say the same |
 | `A if and only if B but C.` | the second side is `B and C` |
@@ -12930,8 +12930,6 @@ up to one that has a range or a condition of its own on the same letter:
 | `… there is a real number $y$ such that if $a>1$, then $b>y$, and if $a<0$, then $b<y$.` | the same behind `such that`: the words there are read as those in front of a sentence, and the object is one for all the statements |
 | `For every $x\in A$ we have $x>0$, and if $a>1$, then $x>2$, and for every $z\in B$ we have $z>0$.` | refused: the last statement would have the condition of the second one, which stands inside the first range. Write it as a sentence of its own |
 | `If $a>0$, then $a^3>0$, and $a^3<1$ if $a<1$.`, `If $n$ is even, then …, and … if $n$ is odd.` | refused: the condition at the end is of the same kind as the first one, so that it may take its place or be added to it. After `Let $a$ be a real number.` write `…, and if $a<1$, then $a^3<1$.` or `…, and if moreover $a<1$, then $a^3<1$.` |
-| `If $a>0$, then $a^3>0$, with $a^3\ge1$ if $a\ge1$.`, `For $0<v<1$ we have $v^2<1$, with $v^2\ge\frac14$ for $v\ge\frac12$.` (`whenever`, `provided that`, `unless`, `if and only if`) | what stands in front is about both statements, and what stands behind the statement after `with` is about this one alone: `$a^3>0$` for every `$a>0$`. So also where the first one binds the letter itself: `$\lim_{x\to\infty}f(x)=1$, with $f(x)\ge1$ for $x\ge1$` |
-| `We have $x^2\ge0$, with $x^2\ge1$ for $x\ge1$.` where nothing else introduces `x`, `$a^3\ge1$ if $a\ge1$, with $a^3\ge8$ if $a\ge2$` | refused: is the first statement about every `x`, and does `$a\ge1$` still hold? Write `For every real number $x$ we have $x^2\ge0$, with $x^2\ge1$ for $x\ge1$.` or `For $x\ge1$ we have …`, and `If $a\ge1$, then $a^3\ge1$, with $a^3\ge8$ if $a\ge2$.` |
 
 A condition after `if` can introduce a new letter and also speak of letters in force: `Let $a$ and
 $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$.` A later sentence that
