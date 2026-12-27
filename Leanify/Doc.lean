@@ -8868,11 +8868,97 @@ def ratioIndex (st : St) (m : MT) : Option Codes := match m with
     if (Elab.openTerms 32 x).any (fun (k, n) => n == v && numbers k) then some v else none
   | _ => none
 
+/-- The statements that a condition is made of, one by one. -/
+def atomsIn : Nat → MT → List MT
+  | 0, m => [m]
+  | f + 1, m => match m with
+    | .conj ms => ms.flatMap (atomsIn f)
+    | .land a b | .lor a b | .limp a b | .liff a b => atomsIn f a ++ atomsIn f b
+    | .lnot a => atomsIn f a
+    | m => [m]
+
+/-- Whether a name is a letter that can stand for a number (`x`, `\delta`, not `\pi`). -/
+def isPlainLetter (w : Codes) : Bool := match w with
+  | [c] => Lex.isLetter c
+  | 92 :: g => Math.greekNames.contains g && (Elab.builtinConst w).isNone
+  | _ => false
+
+/-- Whether the letter `v` stands in a formula as an index of a name (`a_v`), alone as an argument of a function of the article (`f(v)`, `d(x,v)`), or
+alone between bars (`|v|`): it is a letter of the text there, and no constant. -/
+def standsAsLetter (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m =>
+    let isV (x : MT) : Bool := match x with | .id w => w == v | _ => false
+    (match m with
+      | .sub (.id _) i => (plainLetters 32 i).contains v
+      | .app (.id g) as => (isPlainLetter g || g == w!"@norm") && as.any isV
+      | .abs x => isV x
+      | _ => false) || (mtChildren m).any (standsAsLetter v f)
+
+/-- The letters in the exponents of the powers of `e` in a formula, `x` in `e^{-x}`. -/
+def exponentLetters : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => (match m with
+    | .sup (.id [101]) x => (plainLetters 32 x).filter isPlainLetter
+    | _ => []) ++ (mtChildren m).flatMap (exponentLetters f)
+
+/-- What the letter `e` is in a condition, where nothing introduces it: `1` Euler's number (`$x>e$`, `$e^x>1$`, `$x\in[1,e]$`), `0` a letter that the
+condition introduces (`$0<e<1$`, `$e\in A$`, `$a,b,c,d,e>0$`, `$|e|<\delta$`, `$w(e)>0$`), `2` either of them (`$e=ab$`, `$a<e<b$`, `$x\ne e$`). -/
+def eulerIn (m : MT) : Nat :=
+  let e : Codes := [101]
+  let isE (x : MT) : Bool := match x with | .id w => w == e | _ => false
+  let letters (x : MT) : List Codes := (plainLetters 32 x).filter isPlainLetter
+  let kind (a : MT) : Option Nat :=
+    if !(plainLetters 32 a).contains e then none else
+    if standsAsLetter e 32 a || (letters a).all (· == e) then some 0 else
+    match a with
+    | .chain x rs =>
+      let all := x :: rs.map (·.2)
+      let others := all.filter (!isE ·)
+      if (match x with | .tuple xs | .finset xs | .conj xs => xs.any isE | _ => false) then some 0 else
+      if rs.any (fun (r, _) => r == .mem || r == .nmem) then some (if all.any isE then 0 else 1) else
+      if !all.any isE then some 1 else
+      if !(rs.all fun (r, _) => [Rel.eq, .ne, .lt, .le, .gt, .ge].contains r) || others.all (fun x => (letters x).all (· == e)) then some 0 else
+      if rs.any (·.1 == .ne) || (isE x && rs.head?.any (·.1 == .eq)) then some 2 else
+      if rs.dropLast.any (isE ·.2) then some (if others.any (fun x => match x with | .num 0 => true | _ => false) then 0 else 2) else some 1
+    | _ => some 1
+  let kinds := (atomsIn 16 m).filterMap kind
+  if kinds.contains 0 then 0 else
+  if !(exponentLetters 64 m).isEmpty then 1 else
+  -- (`$a<b<c<d<e$`, `$ae=bd$`: a letter among letters)
+  if (letters m).contains [100] then 0 else kinds.foldl max 0
+
+/-- What the letter `i` is in a condition, where nothing introduces it: `1` the imaginary unit (`$e^{i\theta}=1$`), `2` the unit or an integer (`$z=a+ib$`), `0` a
+letter (`$i<j$`, `$n=2i+1$`, `$a_i>0$`). -/
+def imaginaryIn (m : MT) : Nat :=
+  let i : Codes := [105]
+  let rec factors : Nat → MT → List MT
+    | 0, m => [m]
+    | f + 1, m => match m with
+      | .mul a b => factors f a ++ factors f b
+      | .app (.id v) [a] => if v == i then [.id v, a] else [m]
+      | .neg a => factors f a
+      | m => [m]
+  let isI (x : MT) : Bool := match x with | .id w => w == i | _ => false
+  let unitPart (x : MT) : Bool :=
+    let fs := factors 16 x
+    fs.any isI && fs.any fun y => !isI y && ((plainLetters 32 y).filter isPlainLetter).any fun w => !Math.isIndexLetter w
+  let rec inSum : Nat → MT → Bool
+    | 0, _ => false
+    | f + 1, m => (match m with | .add a b | .minus a b => unitPart a || unitPart b | _ => false) || (mtChildren m).any (inSum f)
+  if (exponentLetters 64 m).contains i then 1 else
+  if inSum 64 m && !standsAsLetter i 32 m then 2 else 0
+
 /-- The free identifiers `free` of a condition `m` (with repetitions) without the letters
 that occur in it only as the subscript of a name that the scope binds (`k` in `x_k`,
-after `Let $x_k>0$.`): such a letter is part of the name, not a variable. Nor is the index of a limit (`ratioIndex`). -/
+after `Let $x_k>0$.`): such a letter is part of the name, not a variable. Nor is the index of a limit (`ratioIndex`), nor `e` where it is Euler's number
+(`eulerIn`), nor `i` where it is the imaginary unit. -/
 def dropBoundIndices (st : St) (m : MT) (free : List Codes) : List Codes :=
   let free := match ratioIndex st m with | some v => free.filter (· != v) | none => free
+  let known (v : Codes) : Bool := st.envBinders.any (·.name == v) || st.fixed.any (·.2.name == v) || st.unreadHere v || st.anew.contains v ||
+    st.globs.zipIdx.any fun (g, i) => g.key == v && !g.family && Elab.visibleIn st i
+  let free := if free.contains [101] && !known [101] && eulerIn m == 1 then free.filter (· != [101]) else free
+  let free := if free.contains [105] && !known [105] && imaginaryIn m == 1 then free.filter (· != [105]) else free
   let keys := (subKeys 64 m).filter fun n =>
     st.envBinders.any (·.name == n) || st.fixed.any (·.2.name == n)
   -- (the letter of a symbol with a numeral as superscript, `\Phi` of `\Phi^2`, is no variable)
@@ -10885,6 +10971,12 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
   -- (`U_1` of a sequence `U` bound before is its term, not a variable)
   let free := free.filter fun n => (termOfSeq before n).isNone
   let free := (seqFree st [] φ free).filter fun n => !before.any (·.name == n)
+  -- (`If $a<e<b$, …`, `If $z=a+ib$, …`: a constant, or a letter that the condition introduces. Among the elements of a structure `Elab.term` has a finding of its own)
+  let free := if free.contains [101] && outer.any (fun (_, t) => Elab.ofElements st.vocab t) && eulerIn φ != 0 then free.filter (· != [101]) else free
+  if free.contains [101] && eulerIn φ == 2 then
+    fail E.final w!"nothing says whether $e$ is Euler's number here or a number that the condition introduces: introduce it before (Let $e$ be a real number.), or write $\\exp(1)$ for Euler's number"
+  if free.contains [105] && imaginaryIn φ == 2 then
+    fail E.final w!"nothing says whether $i$ is the imaginary unit here or an integer that the condition introduces: write $\\mathrm{i}$ for the unit, or introduce the integer before (Let $i$ be an integer.)"
   -- (a letter that the result or the text has bound is not bound again)
   if let some v := free.find? st.boundOutside then fail E.undefined v
   -- (a term `x_1` of a sequence is not a variable of its own)
@@ -14766,7 +14858,7 @@ def saidWith : Nat → Clause → List (MT × List Codes)
 /-- Whether the words are said of a sequence as a whole, as in `$(a_n)$ is increasing`: the index then belongs to its name. -/
 def ofWholeSequence (sc : Scope) (s : MT) (ws : List Codes) : Bool := match s with
   | .sub (.id a) (.id _) => ws.any [w!"increasing", w!"decreasing", w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"monotonic", w!"bounded", w!"unbounded",
-      w!"convergent", w!"divergent", w!"cauchy", w!"constant", w!"summable", w!"periodic"].contains &&
+      w!"convergent", w!"divergent", w!"cauchy", w!"constant", w!"summable", w!"periodic", w!"injective"].contains &&
     (match Elab.lookupLocal sc a with | some (_, .fn .real .real) => true | _ => false)
   | _ => false
 
@@ -14810,11 +14902,13 @@ def conditionsOver : Nat → List Codes → Clause → List (List Codes × Claus
 part of the sentence names such a letter (`…, then $x=0$.`), the text does not say which number it is. `single` are the letters of ranges that are one
 number each (`settleLetters`). -/
 def rangesInside (sc : Scope) (single : List Codes) (c : Clause) : M Unit := do
+  -- (`If $a_n=a_m$ for some $n\ne m$, then $(a_n)$ is not strictly increasing.`)
+  let sequences : List MT := ((saidWith 16 c).filter fun (s, ws) => ofWholeSequence sc s ws).map (·.1)
   for (vs, h, k) in conditionsOver 16 [] c do
     let own := ((statedIn 16 h).flatMap (quantified 64)).filter fun v => !single.contains v && !vs.contains v
     if own.isEmpty then continue
     for m in statedIn 16 h ++ statedIn 16 k do
-      if (freeIds 64 [] m).any own.contains then
+      if !sequences.any (Math.sameTerm 8 m) && (freeIds 64 [] m).any own.contains then
         if let some v := (← newLetters sc m).find? own.contains then fail E.final (openArgumentText v)
 
 /-- The finding for a phrase in the plural with a chain (`for all integers $m<n$`; `every` or `there are`) about a letter `v` that an earlier claim of
