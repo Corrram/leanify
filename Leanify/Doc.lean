@@ -22729,6 +22729,25 @@ def apart (p q : Tm) : Bool :=
         (!int && point (rangeBounds (a ++ b)) && !point (rangeBounds a) && !point (rangeBounds b))
   | _, _ => false
 
+/-- The ranges of the first variable of the definition `i`, each with the value there: those of a family that goes on with an earlier one are those of the two (`Elab.addGlob`). -/
+def rangesOf (st : St) : Nat → Nat → Option (List (Tm × Tm))
+  | 0, _ => none
+  | f + 1, i =>
+    let goesOn (j : Nat) : Bool := match st.globs[i]?, st.globs[j]? with
+      | some g, some o => g.family && o.family && g.key == o.key
+      | _, _ => false
+    match st.values[i]? with
+    | some (.lam _ d (.cases p (.app (.glob j) (.loc 0)) (.cases q b e))) =>
+      if goesOn j then (rangesOf st f j).map (· ++ [(q, b)]) else some [(d, .cases p (.app (.glob j) (.loc 0)) (.cases q b e))]
+    | some (.lam _ d b) => some [(d, b)]
+    | _ => none
+
+/-- Whether the definitions `i` and `j` may give one index, the first variable of each, two values: their formulas differ on two ranges that may have an index in common.
+(`For $w\in[\frac12,1)$ let $\kappa_w=w$. … Let $b\in(0,\frac12)$ and let $\kappa_b=\frac1b$.` give each index one value.) -/
+def twoValues (st : St) (i j : Nat) : Bool := match rangesOf st 16 i, rangesOf st 16 j with
+  | some ps, some qs => ps.any fun (p, a) => qs.any fun (q, b) => a != b && !apart p q
+  | _, _ => true
+
 /-- A term has one meaning. The definitions `ds` of a sentence go on with a family of an earlier sentence only where the two ranges have no index in common (`Let $a_n=1$ for $n\le0$. Let
 $a_n=n$ for $n\ge1$.`), and `$a_n$` is not a number defined with the variable `n` and a term of a family at once (`Let $n$ be a positive integer and let $a_n=n^2$. … For $n\ge1$ let
 $a_n=-n$.`). -/
@@ -22743,10 +22762,14 @@ def oneMeaning (ds : List Nat) : M Unit := do
       let v ← ((st.implicits.lookup i).getD []).find? fun v => (95 :: v).isSuffixOf o.key
       some (o.key.take (o.key.length - v.length - 1))
     let others := (List.range st.globs.length).filter fun i => i != d && Elab.visibleIn st i
+    -- (the number `a_n` of the definition `i` beside the family `j`, where `n` is the first variable of the number)
+    let clash (i j : Nat) : Bool := match (st.implicits.lookup i).getD [], st.globs[i]? with
+      | v :: _, some o => !(95 :: v).isSuffixOf o.key || twoValues st i j
+      | _, _ => true
     if g.family then
-      if let some i := others.find? fun i => atVariable i == some g.key then fail E.redefined (((st.globs[i]?).map (·.key)).getD g.key)
+      if let some i := others.find? fun i => atVariable i == some g.key && clash i d then fail E.redefined (((st.globs[i]?).map (·.key)).getD g.key)
     else if let some k := atVariable d then
-      if others.any fun i => (st.globs[i]?).any fun (o : Glob) => o.family && o.key == k then fail E.redefined g.key
+      if others.any fun i => (st.globs[i]?).any (fun (o : Glob) => o.family && o.key == k) && clash d i then fail E.redefined g.key
     -- (a family that goes on with the family `i`, `Elab.addGlob`: from here on the symbol means the two together)
     match st.values[d]? with
     | some (.lam _ _ (.cases (.app p (.loc 0)) (.app (.glob i) (.loc 0)) (.cases (.app q (.loc 0)) b _))) =>
