@@ -12761,8 +12761,10 @@ has described with the earlier letter ends with it. After `Let $a$ be a positive
 $b$ be a real number with $b>a$.`, the sentence `Now let $a$ be a negative real number.` introduces a
 new `a`, and a later result that uses `b` is refused, because `b` was described with the earlier `a`.
 The same holds in a result that introduces the `a` of the text again: say there what `b` is, or use
-another letter. Bounds alone (`Let $a>2$.`) are a condition on an `a` with which the text has
-described another letter, if no result stands between the two sentences.
+another letter. A `Let` that introduces `a` anew and names `b` itself (`Let $a$ be a real number with
+$a>b$.`) speaks of the `b` from before, which stays described with the earlier `a`. Bounds alone (`Let
+$a>2$.`) are a condition on an `a` with which the text has described another letter, if no result
+stands between the two sentences.
 
 `In this example, let $a$ be a real number.` (`subsection`, `remark`, `proof`, …) does not say whether
 it holds in a later result. A result that uses the `a` without introducing it is refused.
@@ -12846,6 +12848,7 @@ write it:
 | `If $x\in[0,1]$, then …. If $x$ is irrational, then …`: a set and a property. Does `$x\in[0,1]$` still hold? | `If, in addition, $x$ is irrational, …`, or `If $x$ is an irrational real number, …` |
 | `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
 | `Let $x>0$. …. If $x<0$, then …`: the two conditions exclude each other, so the statement would say nothing | `Let $x$ be a real number.`, and both conditions with `if` |
+| `Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then …. Let $x>y$. Then …`: `$y>x$` and `$x>y$` exclude each other | `Let $x$ be a real number with $x>y$.`, which introduces `x` anew, or another letter |
 | `If, in addition, $x<1$, …` after a sentence that is not read | all conditions in this sentence |
 
 **One letter in one sentence.** What stands in front of a sentence is about all of its statements,
@@ -12879,6 +12882,7 @@ what a `Suppose` between them assumes. A statement ends what a bound alone says 
 | `Let $x$ be an integer. Then …. Let $x>5$. Then …` | `x` is still an integer: a bound does not say what a letter is |
 | `Let $x$ be an integer. Then …. Let $x\in[0,1]$. Then …` | the second `Let` introduces `x` anew. So does a noun (`Let $x$ be a real number.`) |
 | `Let $k$ be an integer with $n=2k$. Then …. Let $k$ be an integer with $n=3k$. Then …` | the second `Let` introduces `k` anew, and `$n=2k$` ends. So it is with `Let $x\in[0,a]$.` and `Let $x\in[-1,a+1]$.` |
+| `Let $x$ and $y$ be positive real numbers with $x<y$. Then …. Let $x$ be a real number with $x>y$. Then …` | `x` is new. The second `Let` names `y`, so `y` is the number from before: positive, and greater than the earlier `x` |
 
 Where a noun of the second sentence cannot be a condition on the letter, and no statement stands
 between the two, the sentence is refused: say in one sentence what the letter is. (After
@@ -13222,6 +13226,7 @@ place. `tests/Arguments/article.tex` uses each form.
 | `Let $n=1$.`, `Let $a=2b$.` about letters that are there | an assumption, as `Suppose that $n=1$.` The next case ends it: `Let $n=1$. …. Let $n>1$. …`, `Let $n=1$. …. Suppose now that $n>1$. …` |
 | `Assume further that $y>0$.` (`moreover`, `furthermore`, `in addition`, `also`) | one more hypothesis, which belongs to the assumption before it: the two end together |
 | `Assume now that $x<0$.` (`next`, `instead`, `conversely`, `otherwise`, `secondly`, `finally`, `on the other hand`) | another case: the hypothesis takes the place of the latest assumption (with what `further` added to it). `Assume first that …` is an assumption like any other, which the next case replaces |
+| `Let $x$ be a real number with $x>y$.` under a case, about an `x` that stood before the case | the new `x` ends with the case. After it, in `Suppose now that $y>0$. Then $x>0$.`, the words do not say which `x` they mean: the sentence gets a finding, and has to say what `x` is. After a contradiction, and under the next heading (`Case 2.`), the older `x` holds again |
 | `Without loss of generality, assume that $y\le x$.`, `We may assume that …`, `We can assume …` | an assumption like any other. That it costs nothing is not a sentence of the proof: the result has to follow, in Lean, from the steps made under it |
 | `\item \emph{$x\ge0$.} …`, `\item \emph{Case 2: $x<0$ and $y>0$.} …`, `\item \textbf{Case (b): $n$ is even.} …`, `\item[\emph{Case $x\ge0$.}] …` | the heading of a case: a hypothesis of the sentences of its item of an `enumerate`, `itemize` or `description`. It ends with the item, so the sentence after the list (`In both cases, …`) is made without it |
 | `\textbf{Case 1.} Suppose that $x\ge0$. …`, `\emph{Case 2: $x<0$.} …`, `Case 3. …`, `(b) …`, `\textbf{Part (b).} …`, `\textbf{Step 2.} …`, `$(\Leftarrow)$ …` at the start of a paragraph | the heading of a part of the proof. It ends the assumptions made since the heading of the same kind before it, as the next `\item` does. `In both cases, …` in a paragraph after the last case ends the cases |
@@ -13249,6 +13254,16 @@ x$`), `even` and `odd`. If the words leave open what ends, the sentence gets a f
 assumption excludes another one than the assumption directly before it, and where the condition of a
 statement excludes an assumption (`Suppose that $x>1$. …. If $x\le1$, then ….`). Write `Suppose now
 that $x\le1$. Then ….`, or the statement before the assumption.
+
+So it is with an assumption that gives a letter a value. After `Let $n=1$. Then ….` a condition about
+`$n$` alone would say nothing, or exclude the value. `Suppose that $n$ is even.` begins the next case,
+also without `now`. In `For every $n\ge1$ we have …` the range takes the place of the value. `If $n$ is
+even, then ….` gets a finding.
+
+The step of an induction begins the next case too, after a first case such as `Let $n=1$.`, `Suppose
+that $n\le2$.` or `Suppose that $n\in\{0,1\}$.` and its statement. `Suppose that the claim holds for
+$n$.`, `… for all smaller values.` and the hypothesis written out (`Suppose that $2^n>n$.`) are read
+without the condition of the first case. `If the claim holds for $n$, then ….` gets a finding there.
 
 **Statements that repeat an assumption.** In `Suppose that $A$. Then $B$. Suppose that $B$. Then $A$.` the
 writer means the converse, and no word says that the first assumption ends. The last statement would

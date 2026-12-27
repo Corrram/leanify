@@ -61,6 +61,14 @@ Let $a$ be a positive real number. Let $x\in[0,a]$. Then $x\ge0$. Let $x\in[-1,a
 \end{theorem}
 
 \begin{theorem}
+Let $x$ and $y$ be positive real numbers with $x<y$. Then $y>0$. Let $x$ be a real number with $x>y$. Then $x>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then $y>0$. Let $x>y$. Then $x>0$.
+\end{theorem}
+
+\begin{theorem}
 Let $x$ be a real number. Suppose that $x>1$. Let $x$ be an integer. Then $x\ge2$.
 \end{theorem}
 
@@ -101,6 +109,66 @@ Let $a$ and $b$ be real numbers. Then $(a-b)^2\ge0$.
 \end{theorem}
 \begin{proof}
 Let $a=b$. Then $(a-b)^2=0$. Let $a\ne b$. Then $(a-b)^2>0$.
+\end{proof}
+
+An assumption that gives a letter a value ends with the next assumption about this letter:
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $2^n>n$.
+\end{theorem}
+\begin{proof}
+We use induction on $n$. Let $n=1$. Then $2^n=2$. Suppose that the claim holds for $n$. Then $2^{n+1}>n+1$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $2^n\ge n+1$.
+\end{theorem}
+\begin{proof}
+We use induction on $n$. Suppose that $n\le2$. Then $2^n\le4$. Suppose that $n\ge3$ and that the claim holds for
+$n-1$. Then $2^n\ge n+1$.
+\end{proof}
+
+\begin{theorem}
+Let $p$ be a prime number. Suppose that $p=2$. Then $p$ is even. Suppose that $p$ is odd. Then $p\ge3$.
+\end{theorem}
+
+\begin{theorem}
+Let $p$ be a prime number. Suppose that $p=2$. Then $p$ is even. If $p$ is odd, then $p\ge3$.
+\end{theorem}
+
+A letter that a case introduces ends with it:
+
+\begin{theorem}
+Let $n$ be an integer. Then $n^2\ge n$.
+\end{theorem}
+\begin{proof}
+Suppose first that $n>0$. Let $k$ be an integer with $k<n$. Then $k<n+1$. Suppose now that $n\le0$. Let $k$ be an
+integer with $k<n$. Then $k<0$.
+\end{proof}
+
+\begin{theorem}
+Let $x$ and $y$ be real numbers. Then $x+y=y+x$.
+\end{theorem}
+\begin{proof}
+Suppose that $x<y$. Then $x<y+1$. Let $x$ be a real number with $x>y$. Then $x>y-1$. Suppose now that $y>0$. Then
+$x>0$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Suppose that $k>0$. Then $n>0$. Let $k$ be an integer
+with $n=3k$. Then $n$ is divisible by $3$. Suppose now that $k<0$. Then $n<0$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be a positive integer. Suppose that $n>1$. Let $k$ be an integer with $k>n$. Then $k>2$. Suppose now that
+$n=1$. Then $\sum_{k=1}^nk=1$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $n^2\ge n$.
+\end{theorem}
+\begin{proof}
+Suppose that $n>1$. Let $k$ be an integer with $k<n$. Then $k+1\le n$. Suppose now that $n=1$. Then $k<2$.
 \end{proof}
 
 \section{The items of a list}
@@ -327,6 +395,20 @@ number.
 
 \begin{theorem}
 Then $a<1$.
+\end{theorem}
+
+\section{A new letter that is described with another one}
+
+Let $x$ be a positive real number. Let $y$ be a real number with $y>x$.
+
+\begin{theorem}
+Then $y>0$.
+\end{theorem}
+
+Let $x$ be a real number with $x>y$.
+
+\begin{theorem}
+Then $x>0$.
 \end{theorem}
 
 \section{Words that name a part of the text}
