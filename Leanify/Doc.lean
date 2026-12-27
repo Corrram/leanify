@@ -19424,7 +19424,7 @@ def notationDef (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat
       let call : List TItem := if slots.isEmpty then [] else
         [.fixed (.msym 40)] ++ (slots.intersperse (.fixed (.msym 44))) ++ [.fixed (.msym 41)]
       let maps : List Nat := (varTys.zipIdx.filter fun (t, _) => match t with | .fn .. => true | _ => false).map (·.2)
-      push ⟨pat', .fixed (match letter with | some c => .mvar c | none => .cmd key) :: call, [], none, [], false, maps⟩
+      push { pat := pat', repl := .fixed (match letter with | some c => .mvar c | none => .cmd key) :: call, maps }
       pure ([i], [])
     | none =>
       -- `the set|class of NOUNS`
@@ -19441,7 +19441,7 @@ def notationDef (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat
           | some k => if st.globs.any (·.key == [92] ++ k) then key else k
           | none => key
         let i ← addGlob ⟨[92] ++ key, .fn n.ty .prop, [], false, 1⟩ n.pred
-        push ⟨pat.map (TItem.fixed ·.tok), [.fixed (.cmd key)], [], none, [], false, []⟩
+        push { pat := pat.map (TItem.fixed ·.tok), repl := [.fixed (.cmd key)] }
         pure ([i], [])
       | none => fail E.noun (((wordsOf rest).intersperse [32]).flatten)
   else

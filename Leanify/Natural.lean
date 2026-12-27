@@ -1713,7 +1713,8 @@ def introducedIn (is : Items) : List New :=
        again := !at_.cond && (said || at_.exist || !at_.soft)
        own := at_.exist && fixed
        said := behind && !at_.cond && lets k
-       closed := fixed && !at_.weak && (if at_.cond then sequence && said else said || isStatement ts) &&
+       -- (`for every number $x$ and $a_3>5$`: a second range, or a second claim)
+       closed := fixed && !at_.weak && (if at_.cond then sequence && said else said || (isStatement ts && (!at_.list || lets k))) &&
          (row || (letters ts).all fun v => vs.any (·.1 == v)) }, said)
   let params (sign : Bool) (ts : List PTok) : List (Codes × Bool) :=
     match splitTop (fun t => t == .cmd w!"coloneqq" || (sign && t == .msym 61)) (bodyOf ts) with
