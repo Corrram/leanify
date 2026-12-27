@@ -31,8 +31,6 @@ abbrev sq : Ty := I01 ⟶ I01 ⟶ .real
 abbrev self : Ty := I01 ⟶ I01
 
 /-- Constant indices (in this vocabulary). -/
-def distFn : Nat := 0
-def distFnUniform : Nat := 1
 def probMeasure : Nat := 2
 def measUniform : Nat := 3
 /-- The constants of the type `[0,1]`: the number of a point, the point of a number,

@@ -351,26 +351,11 @@ def mapNoun (sing plural : Phrase) (pred : Tm) (doc : String) : Noun :=
 def mapN (sing plural : Phrase) (i : Nat) (doc : String) : Noun := { sing, plural, ty := M, pred := .const i, doc }
 def mapM (p : Phrase) (i : Nat) (doc : String) : Modifier := { phrase := p, prenominal := true, ty := M, pred := .const i, doc }
 
-/-- A noun of maps meant on the domain and the codomain: `pred : S → S → F → Prop`. -/
-def mapNoun2 (sing plural : Phrase) (pred : Tm) (doc : String) : Noun :=
-  { sing, plural, ty := F, pred, doc, onDomain := true, onCodomain := true }
-def mapAdj2 (p : Phrase) (pred : Tm) (doc : String) : Modifier :=
-  { phrase := p, prenominal := true, ty := F, pred, doc, onDomain := true, onCodomain := true }
-/-- For `$\varphi$ is ADJ` about the domain and codomain (the map first). -/
-def mapAdjective2 (ws : List Codes) (i : Nat) (doc : String) : Adjective :=
-  { words := ws, ty := F, pred := close (lamT F (fun _ => tt) fun f => lamT S (fun _ => tt) fun d => lamT S (fun _ => tt) fun c =>
-      app (app2 (const i) d c) f), onDomain := true, onCodomain := true, doc }
 /-- A sequence of elements: a function of the natural numbers. -/
 abbrev Q : Ty := .real ⟶ E
 
 def mapAdj (p : Phrase) (pred : Tm) (doc : String) : Modifier :=
   { phrase := p, prenominal := true, ty := F, pred, doc, onDomain := true }
-/-- The same, for `$\varphi$ is ADJ` (the map first, then its domain). -/
-def mapAdjective (ws : List Codes) (i : Nat) (doc : String) : Adjective :=
-  { words := ws, ty := F, pred := close (lamT F (fun _ => tt) fun f => lamT S (fun _ => tt) fun d => app2 (const i) d f),
-    onDomain := true, doc }
-/-- A property of a domain, a codomain and a map. -/
-def sP3 (p : B → B → B → B) : Tm := close <| lamT S (fun _ => tt) fun d => lamT S (fun _ => tt) fun c => lamT F (fun _ => tt) fun f => p d c f
 /-- Two structures with the same elements. -/
 def setEq (a b : B) : B := allT E fun x => iff (app a x) (app b x)
 

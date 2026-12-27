@@ -286,7 +286,8 @@ where
     | .sign s :: r =>
       -- (`C^{\ast n}`: the operator says what the script is; `C^{\ast (n+1)}`)
       let first := match r.dropWhile (fun p => p matches .sign " ") with | [.sign "{"] => true | _ => false
-      if s == "{" then 0
+      -- (`\left]a,b\right[`: the sign after `\left` opens)
+      if s == "{" || r.head?.any (fun p => p matches .sign "\\left") then 0
       else if first && (operatorStrength s).isSome then (if s == "-" then 8 else 7)
       else (sideStrengths s).2
   /-- The strength that the parts on the right ask for, and the script or the sign that would take the end of the argument. -/
@@ -463,6 +464,13 @@ def Tm.allConjuncts : Tm → List Tm
   | .tt => []
   | p => [p]
 
+/-- `p` and `q`, with `q` as the last condition. An implication of an implication, `A\Rightarrow (B\Rightarrow C)`, is printed as `A\land B\Rightarrow C`: a row of
+arrows, `A\Rightarrow B\Rightarrow C`, says to many readers that `A\Rightarrow B` and `B\Rightarrow C`. -/
+def Tm.andLast (p q : Tm) : Tm :=
+  match p with
+  | .and a b => .and a (b.andLast q)
+  | p => .and p q
+
 /-- Whether `t` takes each value at finitely many points only: the variable `loc 0` with signs, powers, and sums and products with numbers
 (`2y-1`, `y^2/2`). -/
 def Tm.finiteToOne : Tm → Bool
@@ -609,6 +617,23 @@ partial def Tm.openEnd (cs gs : PrintNames) (t : Tm) : Bool :=
       | "\\cdot", [_, y] | "", [y] | "-", [y] => y.openEnd cs gs
       | _, _ => named cs i args
     | (.glob i, args) | (.globAt i _, args) => named gs i args
+    | _ => false
+  | _ => false
+
+/-- Whether a sum, a product or a limit stands at the end of the term. In front of `+` and `-` the term has parentheses, `(\sum_{k=1}^{n}k)+1`: they say
+that the 1 is not in the sum. -/
+partial def Tm.endsInSum (cs : PrintNames) (t : Tm) : Bool :=
+  match t with
+  | .app (.app (.app (.prim .finSum) _) _) _ | .app (.app (.app (.prim .finProd) _) _) _
+  | .app (.app (.prim .sumOn) _) _ | .app (.app (.prim .prodOn) _) _ | .app (.app (.prim .series) _) _
+  | .app (.app (.app (.prim .limAt) _) _) _ | .app (.app (.prim .limTop) _) _ => true
+  | .add _ y | .sub _ y | .mul _ y | .neg y | .guard _ y => y.endsInSum cs
+  | .app .. => match t.spine with
+    | (.lam .., _) => t.betaSpine.1.endsInSum cs
+    | (.const i, args) | (.constAt i _, args) => match cs.name i, args with
+      | "\\sum", [_, _, _] | "\\prod", [_, _, _] | "\\sum_{#1}#2", [_, _] | "\\prod_{#1}#2", [_, _] => true
+      | "+", [_, y] | "-", [_, y] | "\\cdot", [_, y] | "-", [y] | "", [y] => y.endsInSum cs
+      | _, _ => false
     | _ => false
   | _ => false
 
@@ -832,8 +857,8 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
     let v := gs.var ls.length
     "(" ++ v ++ "\\in " ++ t.tex ++ "\\,[" ++ d.texCore cs gs (v :: ls) ++ "]" ++ "\\mapsto " ++ b.texCore cs gs (v :: ls) ++ ")"
   | .num n => toString n
-  | .add x y => wrap 6 x ++ "+" ++ wrapR 7 y
-  | .sub x y => wrap 6 x ++ "-" ++ wrapR 7 y
+  | .add x y => summand x ++ "+" ++ wrapR 7 y
+  | .sub x y => summand x ++ "-" ++ wrapR 7 y
   | .mul x y => times (left x) (wrapR 9 y)
   | .div x y => "\\frac{" ++ text x ++ "}{" ++ text y ++ "}"
   | .neg x => "-" ++ wrapR 9 x
@@ -864,9 +889,12 @@ partial def Tm.texCore (cs gs : PrintNames) (ls : List String) (t : Tm) : String
   | .not .tt => "\\bot"
   | .not p => "\\neg " ++ wrap 10 p
   | .and p q => wrap 5 p ++ "\\land " ++ wrap 4 q
-  | .or p q => wrap 4 p ++ "\\lor " ++ wrap 3 q
-  | .imp p q => wrap 3 p ++ "\\Rightarrow " ++ wrap 2 q
-  | .iff p q => wrap 2 p ++ "\\Leftrightarrow " ++ wrap 2 q
+  -- (`(A\land B)\lor C`, `A\Leftrightarrow (B\Rightarrow C)`: the parentheses say how the reading groups them)
+  | .or p q => wrap 5 p ++ "\\lor " ++ (if q.unguarded matches .or .. then text q else wrap 5 q)
+  | .imp p q => match q.unguarded with
+    | .imp q r => text (.imp (p.andLast q) r)
+    | _ => wrap 3 p ++ "\\Rightarrow " ++ wrap 2 q
+  | .iff p q => wrap 3 p ++ "\\Leftrightarrow " ++ wrap 3 q
   -- a type that the article binds: a capital letter, which the types of its elements name
   | .all (.kind n) b => let v := typeName (gs.var ls.length)
     "\\forall " ++ v ++ "\\in \\mathrm{Type},\\ " ++ (b.texCore cs gs (v :: ls)).replace (Ty.tex (.tvar n)) v
@@ -992,6 +1020,8 @@ where
   wrap (p : Nat) (t : Tm) : String :=
     let s := t.texCore cs gs ls
     if looser p t then "(" ++ s ++ ")" else s
+  /-- The left operand of a sum or a difference (`Tm.endsInSum`). -/
+  summand (t : Tm) : String := let s := t.texCore cs gs ls; if looser 6 t || t.endsInSum cs then "(" ++ s ++ ")" else s
   /-- The left factor of a product: one that goes on to the right, and a negative one, has parentheses. -/
   left (t : Tm) : String :=
     let s := t.texCore cs gs ls
@@ -1056,7 +1086,7 @@ where
     | "\\sum", a :: b :: f :: rest | "\\prod", a :: b :: f :: rest =>
       let v := gs.var ls.length
       behind (n ++ "_{" ++ v ++ "=" ++ text a ++ "}^{" ++ text b ++ "}" ++ cwrap 7 f.lamBody (v :: ls)) true rest
-    | "+", x :: y :: rest => behind (cwrap 6 x ls ++ "+" ++ right 7 y) true rest
+    | "+", x :: y :: rest => behind (summand x ++ "+" ++ right 7 y) true rest
     | "\\cdot", x :: y :: rest =>
       let s := text x
       behind (times (if x.openEnd cs gs || s.startsWith "-" || x.strength cs gs < 8 then "(" ++ s ++ ")" else s) (right 9 y)) true rest
@@ -1068,7 +1098,7 @@ where
     | _, _ =>
     if n == "-" && own == 2 && args.length ≥ 2 then
       match args with
-      | x :: y :: rest => behind (cwrap 6 x ls ++ "-" ++ right 7 y) true rest
+      | x :: y :: rest => behind (summand x ++ "-" ++ right 7 y) true rest
       | _ => n
     else if n == "-" && own == 1 && args.length ≥ 1 then
       match args with
@@ -1152,6 +1182,7 @@ where
       let (h, body) := binderHead cs gs ls (fun ls' u => u.texCore cs gs ls') t b
       chain (v :: ls) (pre ++ h) reps false body
     | .imp p q =>
+      if let .imp q r := q.unguarded then chain ls pre reps afterImp (.imp (p.andLast q) r) else
       let h := p.texCore cs gs ls
       chain ls (pre ++ (if p.strength cs gs < 3 then "(" ++ h ++ ")" else h) ++ "\\Rightarrow ") reps true q
     | .lam t d b =>
@@ -1194,14 +1225,11 @@ def Tm.bindsType : Tm → Bool
 /-- The term without what says nothing: the condition `\top` beside another one or in front of a statement, and the exponent 1. -/
 def Tm.plain : Tm → Tm
   | .and p q => match p.plain, q.plain with
-    | .tt, q => q
-    | p, .tt => p
-    | p, q => .and p q
+    | p, q => if holds q 0 then p else if holds p 0 then q else .and p q
   | .imp p q => match p.plain with
-    | .tt => q.plain
-    | p => .imp p q.plain
+    | p => if holds p 0 then q.plain else .imp p q.plain
   | .powNat x n => if n == 1 then x.plain else .powNat x.plain n
-  | .app f x => .app f.plain x.plain
+  | .app f x => if holds (.app f x) 0 then .tt else .app f.plain x.plain
   | .lam t d b => .lam t d.plain b.plain
   | .add x y => .add x.plain y.plain
   | .sub x y => .sub x.plain y.plain
@@ -1219,8 +1247,22 @@ def Tm.plain : Tm → Tm
   | .all t b => .all t b.plain
   | .ex t b => .ex t b.plain
   | .the t b => .the t b.plain
-  | .guard c e => .guard c e.plain
+  | .guard c e => match e.plain with
+    | .tt => .tt
+    | e => .guard c e
   | t => t
+where
+  /-- Whether `t`, applied to `k` arguments, says nothing: it is `\top` (an element of a type is in the set of all its elements), or
+  `\top` is all that it claims (a set is a part of the set of all elements). -/
+  holds : Tm → Nat → Bool
+    | .app f _, k => holds f (k + 1)
+    | .guard _ e, k => holds e k
+    | .lam _ _ b, k + 1 => holds b k
+    | .tt, 0 => true
+    | .imp _ q, 0 => holds q 0
+    | .all _ b, 0 => holds b 0
+    | .and p q, 0 => holds p 0 && holds q 0
+    | _, _ => false
 
 /-- The constants of the vocabulary in a term, with their types. -/
 def Tm.constUses : Tm → List (Nat × List Ty)
