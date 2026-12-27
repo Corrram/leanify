@@ -12580,6 +12580,7 @@ bound: one number `M`, or every `M`. The place where the sentence writes the let
 | `Suppose that $f(x)>M$ for all $x>M$.` | refused: nothing says whether `M` is one number or varies with `x`. Introduce it before (`Let $M$ be a real number.`), or name both in the range (`for all real numbers $x$ and $M$ with …`) |
 | `If $f(x)=0$ or $f(x)=1$, then $f(x)\ge0$.` | for every `x`: the statement takes up the letter of the condition |
 | `Suppose that $f(-x)=f(x)$.`, `If $f(x)=x^2$, then $f$ is convex.`, `Suppose that $f(-x)=0$ or $f(x)=1$.` | refused: nothing says whether the condition is meant for every `x` or for one. Write `for every $x$`, or introduce `x` before |
+| `If $f(y)>f(x)$ for all $y\ne x$, then $x=0$.` | refused: the range introduces `x` for the condition alone, and the statement names it. Introduce it before: `Let $x$ be a real number. If …`, or `For every $x$, if …` |
 | `If $n$ has a prime divisor $p$, then $p\le n$.`, `If there is an integer $k>m$, then $k>0$.`, `If $n$ has a divisor $d$ and $d>1$, then …` | refused: a phrase that says that there is an object introduces its letter for itself alone. Write `If $p$ is a prime divisor of $n$, then $p\le n$.`, `If $n$ has a divisor $d$ with $d>1$, then …` |
 
 The kind of the number comes from the letter, unless the sentence puts the letter in a set of real
@@ -13018,10 +13019,13 @@ Words that say the same in the part and in the whole structure are read as befor
 | --- | --- |
 | `Let $m$ be a maximal element of $A$.`, `$A$ has a minimal element.` | an element of `A` such that no element of `A` is larger (smaller) |
 | `Let $K$ be a subgroup of $H$ of index $2$.` (`of finite index`), `a normal subgroup of $H$`, `a unit of $S$`, `a prime ideal of $S$` | the index in `H`, normal in `H`, a unit and a prime ideal of `S` |
+| `Let $H$ be a cyclic normal subgroup of $G$. Then every subgroup of $H$ is normal.` | refused, as the text says `normal` of `H` too, and there it is meant in `G`: write `normal in $G$` or `normal in $H$` |
 | `Let $x$ be an element of $H$ of order $2$.`, `Let $B$ be a finite subset of $A$.`, `Let $K$ be a compact subset of $A$.` | these words say the same in the part and in the whole structure |
 | `Let $B$ be a basis of $W$.` with a subspace `W` of `V`; `a prime element of $S$`, `a central element of $H$` | refused: the vocabulary has these words for the whole structure. Write `a basis $B$ of $V$ with $B\subseteq W$` for that meaning. For the other one, introduce `W` as a structure of its own, or write formulas |
+| `Let $x\in H$. Then $x$ is central in $G$.`, `Let $A\subseteq\mathbb{Q}$. Then $A$ is closed in $\mathbb{R}$.` | the words of the whole group, of the real line. Without `in $G$` (`in $\mathbb{R}$`), these sentences are refused |
 | `Let $S$ be a generating set of $H$.`, `the exponent of $H$` | refused in the same way: these words are read of a whole structure only |
-| `Let $U$ be an open subset of $A$.` (`closed`, `dense`) with a subset `A` of a space `X` | read if `A` is introduced as an open (closed) subset of `X`, where `open in $A$` and `open in $X$` are the same. Otherwise refused: write `an open subset $U$ of $X$ with $U\subseteq A$`, or `$U=A\cap V$ for some open subset $V$ of $X$` |
+| `Let $U$ be an open subset of $A$.` (`closed`, `dense`) with a subset `A` of a space `X` | read if `A` is introduced as an open (closed) subset of `X`, where `open in $A$` and `open in $X$` are the same (a compact set of real numbers or of points of `\mathbb{R}^n` is closed). Otherwise refused: write `an open subset $U$ of $X$ with $U\subseteq A$`, or `$U=A\cap V$ for some open subset $V$ of $X$` |
+| `Let $A\subseteq P$ and let $B\subseteq A$. If $A$ is bounded above, then $B$ is bounded above.`, `Let $A$ be a nowhere dense set of real numbers and let $B\subseteq A$. Then $B$ is nowhere dense.` | words that the text says of the subset `A` too are meant in the structure around `A`. Without them, `$B$ is bounded above` is refused |
 | `$A$ contains a unit.`, `$I$ contains no prime ideal.` | a unit, a prime ideal of the ring that lies in `A`, in `I` |
 | `$H$ contains a normal subgroup.` | refused: write `a normal subgroup of $G$` or `a normal subgroup of $H$` |
 | after `Let $A\subseteq\mathbb{N}$.` (`Let $A$ be a set of positive integers.`): `the complement of $A$`, `$A^c$`, `$A$ is dense` | refused: write `$\mathbb{N}\setminus A$` or `$\mathbb{R}\setminus A$`, `dense in $\mathbb{R}$` |
