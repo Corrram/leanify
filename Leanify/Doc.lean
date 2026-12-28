@@ -3692,6 +3692,15 @@ def statementWordings (ts0 : List PTok) : List PTok :=
       | none => ts3)
     | [] => []
   -- `[Then] $φ$ and $ψ$ imply $χ$.`: `If $φ$ and $ψ$, then $χ$.`
+  -- (not in `$φ$ and $ψ$ imply $χ$, and $ω$.`, where `$ω$` stands for itself; `…, and hence $ω$` goes on with the condition)
+  let rec apart : List PTok → Bool
+    | a :: b :: r =>
+      let comma : Bool := (a.tok == .punct 44 || a.tok == .punct 59) && (!a.math || b.tok == .mclose)
+      if !comma then apart (b :: r) else (match (if a.math then r else b :: r) with
+        | c :: d :: _ => isW c [w!"and", w!"but", w!"while", w!"whereas", w!"moreover", w!"furthermore", w!"also"] &&
+          !isW d [w!"hence", w!"so", w!"thus", w!"therefore", w!"consequently"]
+        | _ => false)
+    | _ => false
   let ts3 : List PTok :=
     let (lead, body) : List PTok × List PTok := match ts3 with
       | t :: rest => if isW t [w!"then"] then ([t], rest) else ([], ts3)
@@ -3711,7 +3720,7 @@ def statementWordings (ts0 : List PTok) : List PTok :=
       (match mathAt concl with
       | some (_, _) =>
         let pos := (body.head?.map (·.pos)).getD 0
-        if ps.any (fun p => isW p [w!"and"]) && !concl.any (fun p => isW p [w!"imply", w!"implies"]) then
+        if ps.any (fun p => isW p [w!"and"]) && !concl.any (fun p => isW p [w!"imply", w!"implies"]) && !apart concl then
           (if lead.isEmpty then [] else lead ++ [⟨.punct 44, pos, false⟩]) ++ [word w!"if" pos] ++ ps ++
             [⟨.punct 44, pos, false⟩, word w!"then" pos] ++ concl
         else ts3

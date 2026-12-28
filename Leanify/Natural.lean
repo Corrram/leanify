@@ -618,6 +618,9 @@ def announcements : List (List Codes) :=
   [ph!"our claim is that", ph!"the claim is that", ph!"this is because", ph!"this is so because", ph!"this holds because", ph!"this holds since", ph!"this follows because", ph!"this follows since",
    ph!"this follows from the fact that"]
 
+/-- Words of an announcement that draws a consequence from the statement before it: `it follows that`, `we conclude that`. -/
+def drawingWords : List Codes := [w!"follows", w!"conclude", w!"deduce", w!"infer", w!"obtain", w!"obtains", w!"get", w!"gets"]
+
 /-- What follows a verb of consequence: after `that`, or a formula that says something (`this implies $x>0$`). -/
 def afterVerb (ws : List Codes) (is : Items) : Option Items :=
   afterWords (ws ++ [w!"that"]) is <|> match afterWords ws is with
@@ -1365,23 +1368,6 @@ def unclearCondition (avoid : List Codes) (toks : List PTok) : Option Unclear :=
   else if joinedByAnd a then
     some ⟨unclearCond, apart pre a b⟩
   else none
-
-/-- The finding about `A if C, and hence B`, `A for $x>1$, so B`: the consequence may be drawn under the condition or without it. Where `B` has a
-condition of its own or names no letter of `C`, there is nothing to ask. `avoid`: the bound letters. -/
-def unclearConsequence (avoid : List Codes) (toks : List PTok) : Option Unclear := do
-  let is := items (sentenceBody toks)
-  let (pre, b, _) := leadOf is
-  let (a, _, r) ← cut drawnLinks b
-  if (cut iffWords a).isSome || (cut (conditionWords ++ [ph!"unless", ph!"for"]) r).isSome || !startsClause r then none
-  let (x, y) ← match cut (conditionWords ++ [ph!"unless"]) a with
-    | some (x, w, y) => if w == ph!"unless" || endsEven x then none else some (x, y)
-    | none => match cutLast [ph!"for"] a with
-      | some (x, _, [.mt ts]) => if isStatement ts && (letters ts).all (avoid ++ lettersIn pre).contains then some (x, [.mt ts]) else none
-      | _ => none
-  if !startsClause x || !(lettersIn y).any (lettersIn r).contains then none
-  let under ← addCond pre y
-  some ⟨w!"the condition of the first statement may be one of its consequence too: put it first (If $C$, then $A$, and hence $B$), or give the consequence a sentence of its own ($A$ if $C$. Hence $B$)",
-    [under ++ x, pre ++ r].map fun is => flat is ++ [period (posOf is)]⟩
 
 /-- The finding about `A and B if and only if C` in a sentence without a reading: the equivalence may be one of `B` alone or of both. -/
 def unclearEquivalence (toks : List PTok) : Option Unclear := do
@@ -3397,6 +3383,54 @@ def boundUnder (v : Codes) (ts : List PTok) : Bool :=
   go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"sum" || t.tok == .cmd w!"mapsto" || t.tok == .csym 123) &&
     ((Math.simplify (b.length + 1) b).bind Math.parseFormula).any fun m => !standsFree v 64 m) ||
     (b.any (·.tok == .cmd w!"to") && ((Math.simplify (b.length + 1) b).bind Grammar.seqLimitMT).any fun m => !standsFree v 64 m)
+
+/-- The finding about `A if C, and hence B`, `A for $x>1$, so B`: the consequence may be drawn under the condition or without it. Where `B` has a
+condition of its own or names no letter of `C`, there is nothing to ask. So too `A for all $x>1$, hence B` where the letter has a meaning already, so that `B`
+could be about any `x`. `avoid`: the letters in force. -/
+def unclearConsequence (avoid : List Codes) (toks : List PTok) : Option Unclear :=
+  let (pre, b, _) := leadOf (items (sentenceBody toks))
+  go pre 4 b
+where
+  ends (is : Items) : List PTok := flat is ++ [period (posOf is)]
+  -- (not the `n` of `\lim_{n\to\infty}a_n=0`)
+  names (is : Items) (v : Codes) : Bool := is.any fun i => match i with | .mt ts => (letters ts).contains v && !boundUnder v ts | _ => false
+  -- (`a` stands before the link, `r` behind it)
+  about (pre a r : Items) : Option Unclear := do
+    -- (`$A$ for all $x>1$, hence $B$, and $C$ for all $x>2$`: `$B$` has no range)
+    let own := match cutClause r with | some (r, _, _) => r | none => r
+    if (cut iffWords a).isSome || (cut (conditionWords ++ [ph!"unless", ph!"for"]) own).isSome || !startsClause r then none
+    let range : Option Unclear := do
+      let (x, _, y) ← cutLast [ph!"for"] a
+      -- (`$A$ for all $x>1$, that is, $B$, and hence $C$`)
+      let words := y.takeWhile fun i => !i.isIn [[44], [59]]
+      let more := y.drop words.length
+      let q := say (posOf y) ph!"for" ++ words
+      -- (`$f(x)<1$ for all $x>1$, so $f(x_0)<1$` names another number)
+      let keys := (q.flatMap fun i => match i with | .mt ts => namesOf ts | _ => []).map nameKey
+      let same (v : Codes) : Bool := names r v && r.any fun i => match i with
+        | .mt ts => (namesOf ts).any fun n => n.1 == v && (if keys.contains v then nameKey n == v else keys.contains (nameKey n))
+        | _ => false
+      if !startsClause x || !overAll q || !(more.isEmpty || (explanation more).isSome) || !((sayings q).any fun v => avoid.contains v.1 && same v.1) then none
+      some ⟨w!"the range of the first statement may be one of its consequence too: put it first (For all $x>1$ we have $A$, and hence $B$), or give the consequence a sentence of its own ($A$ for all $x>1$. Hence $B$)",
+        [ends (pre ++ q ++ say (posOf y) ph!"we have" ++ x), ends (pre ++ r)]⟩
+    let (x, y) ← match cut (conditionWords ++ [ph!"unless"]) a with
+      | some (x, w, y) => if w == ph!"unless" || endsEven x then none else some (x, y)
+      | none => match cutLast [ph!"for"] a with
+        | some (x, _, [.mt ts]) => if isStatement ts && (letters ts).all (avoid ++ lettersIn pre).contains then some (x, [.mt ts]) else none
+        | _ => if range.isSome then return ← range else none
+    if !startsClause x || !(lettersIn y).any (names r) then none
+    let under ← addCond pre y
+    some ⟨w!"the condition of the first statement may be one of its consequence too: put it first (If $C$, then $A$, and hence $B$), or give the consequence a sentence of its own ($A$ if $C$. Hence $B$)",
+      [ends (under ++ x), ends (pre ++ r)]⟩
+  go (pre : Items) : Nat → Items → Option Unclear
+    | 0, _ => none
+    | f + 1, b =>
+      -- (`$A$ for all $x>1$, and it follows that $B$`, `…; we conclude that $B$`)
+      let drawing : List (List Codes) := announcements.filter (·.any drawingWords.contains) ++ [ph!"we get", ph!"we obtain", ph!"in particular", ph!"consequently"]
+      let links := drawnLinks ++ [ph!", and", ph!";", ph!",", ph!"and"].flatMap fun l => drawing.map (l ++ ·)
+      (cut links b).bind fun (a, _, r) =>
+      let r := dropComma r
+      (about pre a r).orElse fun _ => go pre f r
 
 /-- A formula without its subscripts. -/
 def withoutSubscripts : Nat → List PTok → List PTok
@@ -10763,10 +10797,14 @@ def definesSomething (toks : List PTok) : Bool := toks.any isDefSign || defines 
 (`$x^2>1$ for all $x>1$, that is, $x^2-1>0$`). -/
 def rangeTaken (avoid : List Codes) (a r : Items) : Option Items := do
   let (_, _, y) ← cutLast [ph!"for"] (front 4 a).2
-  let .mt ts ← y.getLast? | none
-  if y.length > 6 || y.dropLast.any (·.isM) || has [w!"some"] y || has [w!"for"] r || !startsClause r || (y.length == 1 && !isStatement ts) then none
-  if !((headLetters ts).any fun v => avoid.contains v && (lettersIn r).contains v) then none
-  some (say (posOf y) ph!"for" ++ y)
+  let q := say (posOf y) ph!"for" ++ y
+  if has [w!"some"] y || has [w!"for"] r || !startsClause r then none
+  let short : List Codes := match y.getLast? with
+    | some (.mt ts) => if y.length > 6 || y.dropLast.any (·.isM) || (y.length == 1 && !isStatement ts) then [] else headLetters ts
+    | _ => []
+  -- (`for all real numbers $x$ with $x>1$`)
+  let vs := if short.isEmpty && overAll q && !has [[44], [59]] y then (sayings q).map (·.1) else short
+  if vs.any fun v => avoid.contains v && (lettersIn r).contains v then some q else none
 
 /-- A statement with `$A$ is equivalent to $B$, which is equivalent to $C$` as `$A$ if and only if $B$, and $B$ if and only if $C$`. An error: an
 explanation behind two joined statements whose words do not say what it speaks of, with the words before it and what it says. `avoid`: the letters in
@@ -10784,8 +10822,10 @@ def chained (avoid : List Codes) : Nat → Items → Except (Codes × Items × I
       let said := a.any fun i => match i with | .mt ts => isStatement ts | _ => false
       -- (`$A$, which is equivalent to $B$, if and only if $C$`)
       let broken := (cut ((iffWords ++ [ph!"implies"]).map ([44] :: ·)) r1).isSome
-      let ranged : Items := if r1 != r || linked then b else match rangeTaken avoid a r with
-        | some q => dropCommaEnd a ++ say p ph!", and" ++ r ++ q
+      -- (the range is one of what the explanation says, and not of what follows it: `$A$ for all $x>1$, that is, $B$, and $C$`)
+      let own := match cutClause r1 with | some (x, _, _) => x | none => r1
+      let ranged : Items := if (lastJoined own).isSome then b else match rangeTaken avoid a own with
+        | some q => dropCommaEnd a ++ say p ph!", and" ++ own ++ q ++ r.drop own.length
         | none => b
       match how, lastJoined a with
       | .same _, some j =>
@@ -10810,8 +10850,10 @@ def unclearImplied (toks : List PTok) : Option Unclear := do
   let (pre, b, _) := leadOf (items (sentenceBody toks))
   let (a, _, r) ← cut drawnLinks b
   if (cut (conditionWords ++ iffWords ++ [ph!"unless", ph!"for"]) r).isSome || !startsClause r || hasCondition a then none
-  let j ← lastJoined a
-  if j.same || !(lettersIn j.first).any (lettersIn r).contains then none
+  -- (`$A$ and $B$ imply $C$, so $D$`)
+  let several : Option Items := (cutLast [ph!"imply that", ph!"imply"] a).bind fun (x, _, y) => if startsClause x && startsClause y then some x else none
+  let first ← several.orElse fun _ => (lastJoined a).bind fun j => if j.same then none else some j.first
+  if !(lettersIn first).any (lettersIn r).contains then none
   some ⟨w!"the condition may also be one of the consequence: put it first (If $A$, then $B$, and hence $C$), or give the consequence a sentence of its own ($A$ implies $B$. Hence $C$)",
     [pre ++ a, pre ++ r].map fun is => flat is ++ [period (posOf is)]⟩
 
