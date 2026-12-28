@@ -4619,6 +4619,9 @@ def listAtEnd (known : List Codes) (toks : List PTok) : Except Codes (List PTok)
     let indexed := heads.map (·.all Math.indexLetters.contains)
     let alike : Bool := signs.all (some · == signs.head?) && indexed.all (some · == indexed.head?) && heads.flatten.all (lettersIn before).contains &&
       (closed || ands || alphabetNeighbours heads.flatten)
+    -- (`Let $a,b\in\mathbb{R}$ with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$.`: the forms of the grammar take the third range for a further object of the `Let`)
+    let formulaLet : Bool := ψs.length > 1 && (after [ph!"let"] before).any fun r => r.head?.any (·.isM) && !has [w!"be"] r
+    if new && formulaLet && (closed || alike) then return .ok (0, eachRange (r.take w.length) φ ψs ++ tail)
     if new then return ← if !ands && (closed || alike) then some (.ok (0, withAnd ++ tail)) else none
     if older && (ands || alike) then some (.ok (0, eachRange (r.take w.length) φ ψs ++ tail)) else
     if (heads.drop 1).any (·.any known.contains) then some (.error unclearListAtEnd) else none
