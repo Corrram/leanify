@@ -26853,6 +26853,40 @@ def keepRead (c : SentCtx) (vs : List Codes) : M Unit := do
     | none => hyps := hyps ++ [h]
   if !read.isEmpty then modify fun st => { st with envHyps := hyps, readBefore := st.readBefore ++ read }
 
+/-- The assumptions in force with a condition that introduces one of the letters `vs` for itself, `$f(x)\ge0$ whenever $x\ge0$`, where a sentence introduces such a letter: the two are
+different letters, and the assumption stays as it has been read (`Clause.known`). -/
+def keepOwn (c : SentCtx) (vs : List Codes) : M Unit := do
+  let st ← get
+  let new := (vs.filter fun v => !(st.envBinders ++ st.fixedAt c.ctx.sec).any (·.name == v)).eraseDups
+  if new.isEmpty || st.envHyps.isEmpty then return
+  let sc := scopeOf st.envBinders
+  let within : Scope := new.map (·, Ty.real) ++ sc
+  let read (sc : Scope) (h : Hyp) : M (Option Tm) := do
+    let t ← tryCatch (some <$> clauseTm c sc none none h.clause) fun _ => pure none
+    set st
+    pure t
+  let mut hyps : List Hyp := []
+  let mut kept : List (Scope × Tm) := []
+  for h in st.envHyps do
+    let ids := (clauseMaths h.clause ++ clauseRanges 16 h.clause).flatMap fun m => freeIds 64 [] m ++ subBases 64 m
+    if (match h.clause with | .known .. => true | _ => false) || !ids.any new.contains then hyps := hyps ++ [h] else
+    -- (`$f(x)\ge0$ for all $x\ge0$` binds its letter wherever it stands)
+    let taken : Bool := match ← read within h with
+      | some t => (List.range new.length).any (usesLoc · t)
+      | none => true
+    if !taken then hyps := hyps ++ [h] else
+    match ← read sc h with
+    | some t =>
+      let used := (List.range sc.length).filter (usesLoc · t)
+      match relocate ((List.range sc.length).map fun j => (used.findIdx? (· == j)).map Tm.loc) t with
+      | some t' =>
+        let scope : Scope := used.filterMap (sc[·]?)
+        hyps := hyps ++ [{ h with clause := .known (st.readBefore.length + kept.length) (scope.map (·.1)) }]
+        kept := kept ++ [(scope, t')]
+      | none => hyps := hyps ++ [h]
+    | none => hyps := hyps ++ [h]
+  if !kept.isEmpty then modify fun st => { st with envHyps := hyps, readBefore := st.readBefore ++ kept }
+
 /-- Whether the definition `i` is one of this result, or of the one that is proved. -/
 def definesItself (st : St) (i : Nat) : Bool :=
   let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
@@ -28271,7 +28305,7 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
     -- (`For $n=2$, …`)
     let value : List Codes × Nat := ([v], 6)
     let fixed := conds.contains value
-    if inRange.contains v || (afterIf.contains v && (o.how == .byIf || fixed)) then
+    if inRange.contains v || (afterIf.contains v && (o.how == .byIf || o.subject || fixed)) then
       out := out ++ [(v, false)]
       continue
     if mine.isEmpty then continue
@@ -28422,8 +28456,9 @@ def lettersOfFor (toks : List PTok) : List Codes := lettersBehind [w!"for"] toks
 
 /-- Record how the binders `binds` of a sentence introduce the letters `bs` (called before these are bound). -/
 def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) : M Unit := do
-  let st ← get
   if c.ctx.kind == .text then return
+  keepOwn c (bs.map (·.name))
+  let st ← get
   let singles := (binds.flatMap (singleBinds st 6 false)).map (·.1)
   let introduces (b : Bind) : List Codes := match b with
     | .ifCond φ => conditionLetters st φ
@@ -28434,11 +28469,14 @@ def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List 
     | .every vs d => if Math.boundAlone d then vs.map (condOfDomain · d) else []
     | .ifCond φ => [φ]
     | _ => []).filter fun φ => (conditionLetters st φ).contains v
+  let quantifiers : List Codes := [w!"every", w!"each", w!"any", w!"all"]
+  let before := st.sentWords.takeWhile (!quantifiers.contains ·)
+  let subject : Bool := how != .byLet && st.lead == .every && before.length < st.sentWords.length && before.getLast? != some w!"for"
   let new : List Opened := bs.filterMap fun b => match singles.findIdx? fun x => (introduces x).contains b.name with
     | some i => do
       let bind ← singles[i]?
       let more := (singles.drop (i + 1)).filterMap fun x => match x with | .ifCond φ => if (introduces x).contains b.name then some φ else none | _ => none
-      pure { env := st.curEnv, name := b.name, sent := c.idx, how, bind, more }
+      pure { env := st.curEnv, name := b.name, sent := c.idx, how, bind, more, subject := subject && (match bind with | .noun _ => true | _ => false) }
     | none => if b.ty != .real || how == .byLet then none else
       some { env := st.curEnv, name := b.name, sent := c.idx, how, bind := .every [b.name] (Grammar.bareDomain b.name), more := besides b.name }
   let names := bs.map (·.name)
@@ -28503,18 +28541,46 @@ def openedBy (st : St) (binds : List Bind) : Introduced := match st.lead with
   | .keep | .other =>
     if (binds.flatMap (singleBinds st 6 false)).any fun (b, h) => !h && (match b with | .every .. | .noun _ => true | _ => false) then .byFor else .byIf
 
+/-- Whether two claims are cases of one another: the first hypothesis in which they differ is one that excludes that of the other (`If $n$ is even, then A, and if $n$ is odd, then B.`). -/
+def areCases : Nat → Tm → Tm → Bool
+  | 0, _, _ => false
+  | f + 1, t, u => match t, u with
+    | .all s p, .all s' q => s == s' && areCases f p q
+    | .imp p a, .imp q b => if p == q then areCases f a b else excludeEach (Tm.conjuncts (betaDeep 16 p)) (Tm.conjuncts (betaDeep 16 q))
+    | _, _ => false
+
+/-- The premise of a statement that is an implication itself, `$x<y$ implies $x^3<y^3$`. -/
+def premiseInside : Nat → Clause → List Clause
+  | 0, _ => []
+  | f + 1, k => match k with
+    | .ifClause _ k | .ifThen _ k | .under _ k => premiseInside f k
+    | .fact (.limp a _) | .holds (.limp a _) | .scoped (.limp a _) [] none none => [.fact a]
+    | _ => []
+
+/-- Whether a statement holds words that this reading does not take for what they are: a condition in the words behind `is` (`$n^2$ is even whenever $n$ is odd`), or a formula that is said to be
+`equivalent to` another one. Another wording of the sentence reads them. -/
+def hidesCondition : Nat → Clause → Bool
+  | 0, _ => false
+  | f + 1, k => match k with
+    | .ifClause _ k | .ifThen _ k | .under _ k => hidesCondition f k
+    | .isA (.chain _ (_ :: _)) _ _ => true
+    | .isA _ np _ => np.any fun c => match c with
+      | .w w => [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided"].contains w
+      | _ => false
+    | _ => false
+
 /-- `Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. In particular, $n^2-1$ is even.`: the condition belongs to the statement that makes it
 (`holdsLater`), but these words draw a consequence from that statement, so that it may hold here too. A finding where the claim `cl` names a letter of such a condition, or of a range, and says
 nothing of the letter itself. A condition on a letter that the claim does not name is none of it (`If $f(x)=f(y)$, then $x=y$. In particular, $f$ is injective.`), other than that a limit
 exists. `In particular` speaks of the statement before it. `Hence`, `therefore` and the like do so in a result; in a proof they may draw the conclusion from all that stands before them, and in a
-result from two statements whose conditions exclude each other (`If $x>0$, …. If $x<0$, …. Hence …`). `said`: what earlier sentences say of the letters (`Said.keyed`), `held`: what holds of it
-here. -/
+result from two statements whose conditions exclude each other (`Let $x$ be a real number. If $x>0$, …. If $x<0$, …. Hence …`, `areCases`). Where such conditions introduce the letter themselves,
+only the last one would hold here, and this is a finding too. `said`: what earlier sentences say of the letters (`Said.keyed`), `held`: what holds of it here. -/
 def consequenceIn (c : SentCtx) (binds : List Bind) (cl : CClause) (said held : List Said) : M Unit := do
   let st ← get
   let isResult : Bool := c.ctx.kind matches .result _
   let ws := st.sentWords.take 6
   let particular : Bool := (List.range ws.length).any fun k => (ws.drop k).take 2 == [w!"in", w!"particular"]
-  if c.ctx.kind == .text || st.additive || !(particular || (isResult && st.turn.concludes)) then return
+  if c.ctx.kind == .text || st.additive || !(particular || st.turn.concludes) || hidesCondition 8 cl.clause then return
   let before := (st.claims.drop st.claimsBefore).filter (·.sent < c.idx)
   if before.isEmpty then return
   let last := (before.map (·.sent)).foldl max 0
@@ -28525,17 +28591,23 @@ def consequenceIn (c : SentCtx) (binds : List Bind) (cl : CClause) (said held : 
   let phrases := binds ++ cl.binds ++ around ++ rangesBehind 8 cl.clause
   let own := phrases.flatMap lettersOfBind ++ (phrases.flatMap (singleBinds st 6 false)).flatMap (fun (x : Bind × Bool) => match x.1 with
     | .ifCond φ => conditionLetters st φ
-    | _ => []) ++ (front.flatMap (conditionsOf st 8)).flatMap (·.1)
+    | _ => []) ++ ((front ++ premiseInside 8 cl.clause).flatMap (conditionsOf st 8)).flatMap (·.1)
   let k := (conclusionOf 8 cl.clause).2
   let free := (clauseFree st [] { cites := [], clause := k }).eraseDups
   let all := lettersApart st (clauseMaths k) free
   let named := lettersApart st (clauseMaths k) (free.filter (!own.contains ·))
   let ofLast := st.opened.filter fun o => o.env == st.curEnv && o.how != .byLet && o.sent == last
+  let cases : Bool := !particular && before.any fun p => before.any fun q => q.sent == last && areCases 64 p.body q.body
+  if let some o := if cases then ofLast.find? fun o => named.contains (o.key st) else none then
+    let q := w!"$" ++ o.name ++ w!"$"
+    fail E.stop (w!"the statements before this one have conditions on " ++ q ++ w!" that exclude each other, and these words draw a conclusion from them, where only the last condition would hold: " ++
+      w!"say for which " ++ q ++ w!" it holds (Hence … for every real number " ++ q ++ w!"), or introduce " ++ q ++ w!" before the conditions (Let " ++ q ++ w!" be …)")
+  if !particular && !isResult then return
   let loose := (st.opened.filter fun o => o.env == st.curEnv && o.how != .byLet && st.envBinders.any (·.name == o.name)).map (·.key st)
   -- (`If $n$ is even, then $n^2$ is even. … Hence $n^2$ is even if and only if $n$ is even.`: the equivalence names the condition itself)
   let sides : List Clause := match k with
     | .iffC p q => [p, q]
-    | .fact (.liff p q) | .holds (.liff p q) => [.fact p, .fact q]
+    | .iff p q | .fact (.liff p q) | .holds (.liff p q) | .scoped (.liff p q) [] none none => [.fact p, .fact q]
     | _ => []
   let stated := (sides.flatMap (conditionsOf st 8)).map fun (x : List Codes × Nat × Clause) => (lettersApart st (clauseMaths x.2.2) x.1, x.2.1)
   let lost := said.filter fun s => s.sent == last && !(held.any fun h => h.sent == s.sent && h.sort == s.sort && h.letters == s.letters) &&
@@ -28547,12 +28619,10 @@ def consequenceIn (c : SentCtx) (binds : List Bind) (cl : CClause) (said held : 
   let ranged := st.rangedBefore.filter fun v => st.envBinders.any (·.name == v) && !ofLast.any (·.name == v)
   let some v := named.find? fun v => ranged.contains v || limits.contains v || lost.any (·.letters.contains v) | return
   if !particular && !ranged.contains v then
+    if cases then return
     let conds (n : Nat) : List Clause := (said.filter fun s => s.sent == n && s.letters.contains v).map (·.clause)
     let older := ((said.filter fun s => s.sent < last && s.letters.contains v).map (·.sent)).foldl max 0
-    let new ← statedTerms c (conds last)
-    if older != 0 && excludeEach (← statedTerms c (conds older)) new then return
-    -- (`If $n$ is even, then …, and if $n$ is odd, then …. Hence …`)
-    if (new.zipIdx.any fun (a, i) => (new.drop (i + 1)).any fun b => excludeEach [a] [b]) then return
+    if older != 0 && excludeEach (← statedTerms c (conds older)) (← statedTerms c (conds last)) then return
   let q := w!"$" ++ (if v.getLast? == some 95 then v.dropLast else v) ++ w!"$"
   fail E.stop (w!"the statement before this one has " ++ (if ranged.contains v then w!"a range for " else w!"a condition on ") ++ q ++
     w!", and these words draw a consequence from it, so that it may hold here too: say it here (In particular, if …, then …), or begin with `moreover` where the consequence holds without it")
@@ -28780,7 +28850,7 @@ def checkSaidAgain (c : SentCtx) (binds : List Bind) (front : List Clause) (name
   for (v, k) in says do
     let some j := st.envBinders.findIdx? (·.name == v) | continue
     -- (a letter of this sentence, and one that a condition has introduced, `renewals`)
-    if st.opened.any fun o => o.env == st.curEnv && o.name == v && (o.sent == c.idx || o.how == .byIf) then continue
+    if st.opened.any fun o => o.env == st.curEnv && o.name == v && (o.sent == c.idx || o.how == .byIf || o.subject) then continue
     -- (`$x$ is a real number`, which the reading refuses of a number)
     let isReal : Bool := (st.envBinders[j]?).any (·.ty == .real) && match k with
       | .isA _ np false => (wordsOf np).all [w!"a", w!"real", w!"number", w!"numbers", w!"reals"].contains && np.all fun ch => match ch with | .w _ => true | _ => false
@@ -29185,6 +29255,8 @@ def sameAsBefore (phrases : List Bind) (v : Codes) : M Bool := do
 def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause)
     (builtKept : List Codes := []) : M (List Nat) := do
   modify fun st => { st with topic := if topic == .none then st.topic else topic }
+  -- (`Let $f$ be a function such that $f(x)\le1$ whenever $x\ge0$. Then $f(x+1)\le1$ for all $x\ge0$.`)
+  keepOwn c (((binds ++ cls.flatMap (·.binds)).flatMap scopeOfBind).map (·.1))
   -- (`Hence the statement holds for $n+1$.`)
   let cls ← cls.mapM fun cl => do pure { cl with clause := ← expandStmt c cl.clause }
   let stI ← get
@@ -31557,6 +31629,7 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
   if !contra && c.ctx.kind matches .result _ then
     let st ← get
     let new ← newLimits (scopeOf st.envBinders) (hyps.flatMap statedFacts)
+    keepOwn c new
     if !new.isEmpty then modify fun st => { st with envBinders := withNew (new.map (⟨·, .real, none⟩)) st.envBinders }
   -- (`Suppose that $a$ and $b$ are even integers.` about an `a` in force: a condition on `a`, and `b` is new)
   let (hyps, asBinder) ← if contra then pure (hyps, asBinder) else match asBinder with
@@ -31624,6 +31697,7 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
       if let some v := out.find? stH.unreadHere then fail E.undefined v
       phraseEnds out
       let (front, late) ← newNumbers before hyps out.eraseDups (hyps.flatMap (clauseUses 16))
+      keepOwn c out
       modify fun st => { st with envBinders := withNew front (st.envBinders ++ late) }
     let h := h'
     let stN ← get
@@ -31666,6 +31740,7 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
           names := names ++ [name]
           phraseEnds [name]
           let (front, late) ← newNumbers before hyps [name] (hyps.flatMap (clauseUses 16))
+          keepOwn c [name]
           modify fun st => { st with envBinders := withNew front (st.envBinders ++ late) }
       checkHyp c h
       modify fun st => { st with
