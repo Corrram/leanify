@@ -7807,7 +7807,9 @@ def rangeWords (cs : List Chunk) : Option ((List Codes × MT) × List Chunk) := 
     if vs.all fun v => Math.isIndexLetter v == index then some (vs, Math.alone d) else none
   let inf : MT := .id w!"\\infty"
   let numbers (ws : List Codes) : Bool := [[w!"real", w!"number"], [w!"real", w!"numbers"], [w!"real"]].contains ws
-  let range ← if ws.isEmpty || numbers ws then binderMath ts else
+  let range ← if ws.isEmpty then binderMath ts else
+    -- (`for all real numbers $n\ge1$`: `withPoints` takes an `n` for an integer)
+    if numbers ws then (binderMath ts).bind fun (vs, d) => if vs.any Math.isIndexLetter then none else some (vs, d) else
     if [[w!"integer"], [w!"integers"]].contains ws then (binderMath ts).bind fun (vs, d) => if vs.all Math.isIndexLetter then some (vs, d) else none else
     match ws with
     | w :: rest =>
