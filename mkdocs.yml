@@ -33,6 +33,7 @@ nav:
           - Definitions: definitions.md
           - Claims and assumptions: claims.md
           - Proofs and citations: proofs.md
+          - Known gaps: gaps.md
           - Conventions: conventions.md
           - Check while writing: checking.md
       - Mathematical libraries:

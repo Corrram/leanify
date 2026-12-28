@@ -21,13 +21,12 @@ still counts when Leanify checks what a later claim depends on.
 
 ### Sentence openings and local names
 
-* Words that only place a sentence in the text add no hypothesis: `However,`,
-  `Nevertheless,`, `But`, `In contrast,`, `Moreover,`, `Hence`, `In particular,`,
-  `This shows that`, `It is easy to see that`. For instance, `Nevertheless,
-  $x^2\ge0$.` asserts the inequality. The table of openings in
-  [Natural wordings](writing.md#natural-wordings) has more of them.
-* `Let $x$ be real. Set $r\coloneqq x^2$. If $r>1$, then $r>0$.`
-  uses the value just defined in both parts of the conditional.
+* Words that only place a sentence in the text add no hypothesis: `However,`, `Nevertheless,`,
+  `But`, `In contrast,`, `Moreover,`, `Hence`, `In particular,`, `This shows that`,
+  `It is easy to see that`. For instance, `Nevertheless, $x^2\ge0$.` asserts the inequality. The
+  table of openings in [Natural wordings](writing.md#natural-wordings) has more of them.
+* `Let $x$ be real. Set $r\coloneqq x^2$. If $r>1$, then $r>0$.` uses the value just defined in both
+  parts of the conditional.
 
 Text that is not a sentence of the article is not read, and it is not prose. The sentences
 around it read as they do without it (`tests/NotText`):
@@ -46,17 +45,18 @@ around it read as they do without it (`tests/NotText`):
 | `\newif\ifmarked`, `\newcommand{\rev}[1]{\ifmarked{\color{magenta}#1}\else#1\fi}`, `\marginpar{…}` | the marks of a revision: a conditional of the preamble (`\newif`, `\…true`, `\…false`, `\ifdefined`) selects its branch, and color and margin notes are layout. The sentences are read as in the clean version |
 | `\footnote{…}`, `\textcolor{white}{…}` | A footnote is not read. In a result, `leanify check` warns about it, since it may state a condition: state a condition in the text. Text in white is not seen by a reader of the page, so a sentence that contains it is not read (`tests/Ambiguous`). |
 
-The examples come from the example articles of this documentation and from
-research articles compiled with Leanify. Where an example needs a word of the
-article's vocabulary, it is written NOUN (plural NOUNS): a noun of the
-vocabulary, such as *probability measure on $[0,1]^2$*, or of a class the
-article defines. NAME is a name that the article chooses, and DISPLAY a displayed
-formula. Symbols such as $\alpha$, $\beta$ or $\mathcal{X}$ stand for
-quantities and classes defined earlier in the article.
+The examples come from the example articles of this documentation and from research articles
+compiled with Leanify. Where an example needs a word of the article's vocabulary, it is written NOUN
+(plural NOUNS): a noun of the vocabulary, such as *probability measure on $[0,1]^2$*, or of a class
+the article defines. NAME is a name that the article chooses, and DISPLAY a displayed formula.
+Symbols such as $\alpha$, $\beta$ or $\mathcal{X}$ stand for quantities and classes defined earlier
+in the article.
 
 Some rows say that a wording is *refused*, is *not read* or gets *a finding*. Such a sentence states
 nothing: no claim and no hypothesis is made of it. In a result or a proof, the check names the
-sentence and the reason, and where it can, the wording to write instead.
+sentence and the reason, and where it can, the wording to write instead. [Known
+gaps](writing.md#known-gaps) lists usual sentences that are not read, or that are read with a
+meaning that you may not expect.
 
 ## Notation
 
@@ -11996,7 +11996,7 @@ An object, and what is said of it:
 | `$[0,1]$ contains $1/2$`, `$(0,1)$ does not contain $0$`, `the kernel of $\varphi$ contains $1$`, `$C$ contains $B$`, `$N$ contains the commutator subgroup of $G$` | an element, `x\in S`, or a set of the same elements, `B\subseteq C`: the types decide |
 | `Let $A$ be a set of real numbers containing $0$.`, `Let $H$ be a subgroup of $G$ containing $g$.`, `every open subset of $X$ containing $x$` | the same, of the object of the noun |
 | `the identity of $G$ lies in $H$`, `$g$ belongs to $H$`, `the order of $H$ divides the order of $G$` (`does not lie in`, `does not divide`, `exceeds`) | membership, divisibility and `>` in words. Either side is a formula or a notion of the vocabulary with its arguments |
-| `$A$ is contained in $B$`, `$x$ and $y$ are equal`, `$A$ and $B$ coincide`, `$f$ and $g$ agree on $A$` | not read. Write the formula, `$A\subseteq B$`, `$x=y$`, `$f=g$ on $A$`, or `$A$ is a subset of $B$`, `$x$ is equal to $y$` |
+| `$A$ is contained in $B$`, `$A$ is a proper subset of $B$`, `$A$ and $B$ have a common element`, `$x$ and $y$ are equal`, `$A$ and $B$ coincide`, `$f$ and $g$ agree on $A$` | not read. Write the formula (`$A\subseteq B$`, `$A\subsetneq B$`, `$A\cap B\ne\emptyset$`, `$x=y$`, `$A=B$`, `$f=g$ on $A$`), or `$A$ is a subset of $B$`, `$x$ is equal to $y$` |
 | `There are infinitely many primes of the form $4k+3$.`, `Every prime of the form $4k+1$ is a sum of two squares.`, `$n$ is of the form $2k+1$`, `primes of the form $2^n-1$` | the value of the formula for some values of its letters that nothing else binds: integers, and natural numbers where they stand in an exponent. The `e` of `$e^n$` is Euler's number |
 | `Let $x$ be a real number of the form $n^2$ with $n>2$.`, `… of the form $2t$ with $t\in[0,1]$`, `… of the form $a+b\sqrt2$, where $a$ and $b$ are integers with $b>0$` | the words behind the form are about its letters, and say what they are: `t` is a real number here. Refused is a bound alone on a letter that is not one of the usual names of integers (`… of the form $2t$ with $t>1$`) |
 
@@ -13021,7 +13021,7 @@ letter will do. These are refused:
 | `We first consider the easy case, that is, $x\le1$.`, `We exclude the trivial case, that is, $x\le1$.` | a finding: the words choose a case, and nothing is claimed. Write `Suppose first that $x\le1$.` |
 | `Suppose that $x>0$ and $y$ is positive, that is, $y>0$.`, `… is called neat if it is finite and has no negative elements, that is, …` | several conditions joined by `and`: all of them and the restatement. So each of them has to be read |
 | `If $x$ is zero or $y$ is zero, that is, if $xy=0$, then …` | the restatement repeats the word `if`, so it stands for the whole condition. The same with `Suppose that $A$ or $B$, that is, that $C$.` |
-| `$n^2+n$ is a multiple of $2$, that is, $n^2+n$ is even.` | two claims. If the words before `that is` have no reading, the restatement alone is the claim. If they define something (`The function $g\colon\mathbb{R}\to\mathbb{R}$ given by $g(x)=x^2$ is convex, that is, …`), the sentence is refused: write two sentences |
+| `$n^2+n$ is a multiple of $2$, that is, $n^2+n$ is even.` | two claims. If the words before `that is` have no reading, the restatement alone is the claim, and the check lists them as [passed over](writing.md#words-that-no-claim-says). If they define something (`The function $g\colon\mathbb{R}\to\mathbb{R}$ given by $g(x)=x^2$ is convex, that is, …`), the sentence is refused: write two sentences |
 | `If $x>2$, then $x^2>4$, so $x^2$ is large, that is, $x^2>3$.` | the restatement stands for the last clause alone. The formula before it, `$x^2>4$`, is a claim of its own, and the condition holds for both |
 | `$n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even.` (`and` without the comma, a semicolon; also behind a reason) | the same: `$n^2$ is even` is a claim of its own |
 | `Either $a<b$, that is, $b-a>0$, or $a\ge b$.` | the restatement belongs to its alternative: `Either $a<b$ and $b-a>0$, or $a\ge b$.` In a condition (`If either …, then`) the restatement takes the place of `$a<b$`. Without `either` the sentence is refused |
@@ -13462,12 +13462,12 @@ bind their letter themselves. If an earlier sentence says more of it than `integ
 and after `Let $p$ be a prime.`, the formulas `$\sum_{p\le x}\frac1p$`, `$\{p : p\le7\}$`,
 `$\max_{p\le7}p$` and `$\frac1p\to0$ as $p\to\infty$` are refused. Write the set
 (`Let $P$ be the set of all primes.`, `$\sum_{p\in P,\,p\le x}\frac1p$`), or take another letter. So
-it is with `$x\mapsto x^2$` after `Throughout, $x$ denotes a positive real number.`, and with
-`$\{n : n>1\}$`, `$\sup_{n\ge1}\frac1n$` and `$\frac1n\to0$ as $n\to\infty$` after
-`Throughout, $n$ is a real number.`, as `n` is an integer elsewhere. Read are a formula with a bound
-on the same side (`$\{x : 0<x\le7\}$`), with a first and a last number (`$\sum_{n=1}^7n$`) or with a
-set (`$\sup_{x\in[0,1]}x^2$`), and `$\frac1x\to0$ as $x\to\infty$` for a positive number or an
-integer.
+it is with `$x\mapsto x^2$` after `Throughout, $x$ denotes a positive real number.` Read are a
+formula with a bound on the same side (`$\{x : 0<x\le7\}$`), with a first and a last number
+(`$\sum_{n=1}^7n$`) or with a set (`$\sup_{x\in[0,1]}x^2$`), and `$\frac1x\to0$ as $x\to\infty$` for
+a positive number or an integer. An index letter stands for an integer in a set, an extremum and a
+limit, also after `Let $n$ be a real number.`: `$\{n : n>1\}$`, `$\sup_{n\ge1}\frac1n$`,
+`$\frac1n\to0$ as $n\to\infty$`.
 
 **Sentences that introduce no letter.** `Fix $x$.`, `Fix $x$ and $y$.`, `Let $x$ be fixed.` and
 `Let $n$ be arbitrary.` say nothing about a letter in force, in a result, in a proof and in the
@@ -13636,14 +13636,9 @@ it is refused. A condition may introduce the letter again. Then it has to say wh
 | `We have $g(x)\ge2$ for every $x>0$.`, for a function `g` on `$x>0$` | `Moreover, $g(x)=2$ if and only if $x=1$.`, `If $g(x)=2$, then $x=1$.` | for every `$x>0$`, as the definition of `g` says. After `for every $x\ge1$`, both are refused |
 | `Every continuous function $f\colon[0,1]\to\mathbb{R}$ is bounded.` (`map`) | `If $f\colon\mathbb{R}\to\mathbb{R}$ is even and differentiable, then …` | a new `f`: its signature says all of it. After another noun (`Every polynomial $p$ is continuous.`), it is refused |
 
-These sentences are read without the earlier range, although the words may mean it. Say it again in
-the second sentence:
-
-| written | read as | write |
-| --- | --- | --- |
-| `Every graph $G$ with $3$ vertices has at most $3$ edges. If $G$ is a tree, then $G$ has $2$ edges.` | about every tree | `If $G$ is a tree with $3$ vertices, then …` |
-| `We have $g(x)\ge2$ for every $x\ge1$. Moreover, $x=1$ whenever $g(x)=2$.`, `Suppose that $f(x)\ge1$ for every $x\ge1$. Suppose that $f(x)=1$ if and only if $x=1$.` | about every `x` for which `g` or `f` is defined | `Moreover, for every $x\ge1$ we have …` |
-| in a proof, `We have $n^2>n$ for every integer $n>1$. If $n$ is even, then $n^2\ge4$.` | about every even integer | `If $n>1$ is an even integer, then …` |
+The earlier range is not part of such a sentence, although its words may mean it: `If $G$ is a tree,
+…` behind `Every graph $G$ with $3$ vertices …` is about every tree. [Known
+gaps](writing.md#known-gaps) has more examples.
 
 **A condition on a new letter and on letters in force.** A condition after `if` can do both: `Let
 $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$.` A later sentence
@@ -14533,6 +14528,117 @@ names its objects, and it says what a letter is before it uses the letter:
 | `Then $x+c=c+x$, where $c$ is a constant.` | `Let $c$ be a real number. Then $x+c=c+x$.` |
 | `Consider a real number $x$.` (`Take`, `Pick`, `Choose`) | `Let $x$ be a real number.` |
 | a name inside the claim that a later sentence uses: `The function $g(x)=x^2$ is convex. Moreover, $g(2)=4$.` | the definition first: `Let $g(x)=x^2$. Then $g$ is convex.` |
+
+## Known gaps
+
+The grammar does not read every usual sentence. This chapter lists the gaps that are known, one
+entry for each kind of sentence, with the wording to write instead. Refused wordings that the other
+chapters name beside the ones that are read are not repeated. The list is not complete. What counts
+is the reading that `leanify check article.tex --claims --prose` prints: a sentence that is
+not read is named there, with the reason. A sentence that is read with another meaning than yours is
+not, so compare the readings with your text.
+
+### Read, perhaps with another meaning
+
+These sentences are read, and an author may mean something else:
+
+| written | read as | for the other meaning, write |
+| --- | --- | --- |
+| `Every graph $G$ with $3$ vertices has at most $3$ edges. If $G$ is a tree, then $G$ has $2$ edges.` | about every tree | `If $G$ is a tree with $3$ vertices, then …` |
+| `We have $g(x)\ge2$ for every $x\ge1$. Moreover, $x=1$ whenever $g(x)=2$.`; `Suppose that $f(x)\ge1$ for every $x\ge1$. Suppose that $f(x)=1$ if and only if $x=1$.` | the second sentence is about every `x` for which `g` or `f` is defined | `Moreover, for every $x\ge1$ we have …`, `Suppose that for every $x\ge1$ we have …` |
+| in a proof, `We have $n^2>n$ for every integer $n>1$. If $n$ is even, then $n^2\ge4$.` | about every even integer | `If $n>1$ is an even integer, then …` |
+| `If $x$ is an integer, then $x^2$ is an integer. For every $x>0$ we have $\log x\le x-1$.` | about every integer `$x>0$`: a bound does not say what `x` is | `For every real number $x>0$ we have …` |
+| `Let $A$ be a nonempty bounded set of real numbers. …. Suppose that $A$ is an infinite set of integers. …` | one more condition on the bounded set `A` | `Let $A$ be an infinite set of integers.` |
+| `Suppose that $f(n)\le n$ for all $n$ with $1\le n\le3$.`, for `f` on `$x>0$` | about real numbers `n` | `… for all integers $n$ with $1\le n\le3$` |
+| `Suppose that $f(n)\le n$ for $1\le n\le5$.`, for `f` on `$x>2$` | about the integers from 1 to 5, also where `f` has no value | `… for $3\le n\le5$` |
+| `$\sup_{n\ge1}\frac1n$`, `$\{n : n>1\}$` and `$\frac1n\to0$ as $n\to\infty$`, after `Let $n$ be a real number.` or `Throughout, $n$ is a real number.` | over the integers: so it is for every letter that is an [index letter](writing.md#letters-that-nothing-introduces) | another letter: `$\sup_{x\ge1}\frac1x$` |
+| `Every real number greater than $c$ is positive.`, where nothing introduces `c` | for every real number `c` | `Let $c=1$.` in front, or what else `c` is |
+| `The prime $p$ is odd, because $p=2$ if $p$ is even.` | the reason is about every number `p` | `Let $p$ be a prime.` in front |
+| `Recall that a group $G$ is called abelian if $ab=ba$ for all $a,b\in G$.` | `abelian` is a word that the article defines, with this meaning | leave the sentence out: `abelian` has this meaning without it |
+| `Let $x+y=x\cdot y$ for all real numbers $x$ and $y$.` | not read, and `+` keeps its usual meaning in the results | a sign of its own: `For real numbers $x$ and $y$ let $x\oplus y\coloneqq xy$.` |
+
+### Letters and ranges that are not read
+
+| written | write |
+| --- | --- |
+| `We have $x^3>1$ for every real number $x>1$. Conversely, if $x^3>1$, then $x>1$.` | `Conversely, if $x$ is a real number with $x^3>1$, then $x>1$.` More about a letter whose range has ended: [Letters that several sentences share](writing.md#letters-that-several-sentences-share) |
+| `If $n$ is an integer with $n^2$ even, then …` | `If $n$ is an integer such that $n^2$ is even, then …` |
+| `Every positive integer $n$ can be written as $n=2^km$, where …` | `Every positive integer $n$ is of the form $2^km$, where $k\ge0$ is an integer and $m$ is an odd integer.` |
+| `Let $G=(V,E)$ be a graph with $\lvert E\rvert\ge\lvert V\rvert$.` | `Let $G$ be a graph with $n$ vertices and at least $n$ edges.` |
+| `The prime $p$ is odd for every prime $p>2$.` | `Every prime $p>2$ is odd.` |
+| `Let $f(x)=x^2-2$ and let $a>0$ with $f(a)=0$.` | two sentences: `Let $f(x)=x^2-2$. Let $a>0$ with $f(a)=0$.` |
+| `Let $a$ and $b$ be divisors of an odd integer $n>1$.` | `Let $n>1$ be an odd integer. Let $a$ and $b$ be divisors of $n$.` |
+| `Let $a$ and $b$ be real numbers, $a+b=1$.` | `Let $a$ and $b$ be real numbers with $a+b=1$.` |
+| `If the integers $a$ and $b$ are odd, then …` | `If $a$ and $b$ are odd integers, then …` |
+| `Let $T>0$ be rational.` | `Let $T>0$ be a rational number.` |
+| `$f(x)=0$ for all $\lvert x\rvert>1$` | `$f(x)=0$ for $\lvert x\rvert>1$` |
+| `$x+y\le2$ for $\lvert x\rvert\le1$ and $\lvert y\rvert\le1$` | `$x+y\le2$ whenever $\lvert x\rvert\le1$ and $\lvert y\rvert\le1$` |
+| `$m+n\ge3$ for $m\ge1,\ n\ge2$`, `$x+y\ge0$ for $x\ge0$, $y\ge0$` | `$m+n\ge3$ for $m\ge1$ and $n\ge2$` |
+| `$f(x)\le1$ for all $x\in[0,M]$, where $M>0$`, also behind `if` | `Let $M>0$. Then $f(x)\le1$ for all $x\in[0,M]$.` |
+| `For $x\notin[a,b]$ we have $f(x)=0$.`, `$f(x)=0$ for all $x\notin[a,b]$` | `If $x\notin[a,b]$, then $f(x)=0$.`, `For every $x\in\mathbb{R}\setminus[a,b]$ we have $f(x)=0$.` |
+| `There is $B>0$ with $\lvert f(x)\rvert\le B$ for $\lvert x\rvert\le1$.` | `There is $B>0$ with $\lvert f(x)\rvert\le B$ for all $x\in[-1,1]$.` |
+| `There is an integer $x$ with $ax\equiv1\pmod n$ if $a$ and $n$ are coprime positive integers.` | `If $a$ and $n$ are coprime positive integers, then there is an integer $x$ with $ax\equiv1\pmod n$.` |
+
+### Several statements in one sentence
+
+| written | write |
+| --- | --- |
+| `If $f(x)>0$ for $x>0$, then there is no $x>0$ with $f(x)=0$.` | another letter behind `there is`: `… then there is no $y>0$ with $f(y)=0$.` |
+| `If $f(0)=0$ and $f(x)\le f(y)$ whenever $x\le y$, then $f(x)\ge0$ for all $x\ge0$.` | `Suppose that $f(0)=0$ and that $f(x)\le f(y)$ whenever $x\le y$. Then $f(x)\ge0$ for all $x\ge0$.` |
+| `$f(x)\ge0$ whenever $x>0$ or $f$ is constant`, `Suppose that $f(x)>0$ whenever $x>0$ and that $f(x)\to0$ as $x\to\infty$.`, `$x^2>1$ if $x>1$ and $x^2\le1$ for $\lvert x\rvert\le1$` | a comma before `or` and `and`: `$f(x)\ge0$ whenever $x>0$, or $f$ is constant` |
+| `$x>0$ and $x^2>0$ if $x>1$, $x\ne3$ and $x\ne2$` | `If $x>1$, $x\ne3$ and $x\ne2$, then $x>0$ and $x^2>0$.` |
+| `Either there is $x$ with $f(x)=0$ or there is $x$ with $f(x)=1$.`, `Either $f$ is constant or there is no $x$ with $f(x)=0$.` | without `either`: `There is $x\in\mathbb{R}$ with $f(x)=0$ or $f(x)=1$.`, `$f$ is constant or there is no $x$ with $f(x)=0$.` |
+| `If there is no $x$ with $f(x)=0$, and $f(x)\ge0$ whenever $x>1$, then …`, `Suppose that $f(x)<1$ for all $x<1$, and $f(x)>0$ if and only if $x>0$.` | a sentence for each assumption: `Suppose that there is no $x$ with $f(x)=0$. Suppose that $f(x)\ge0$ whenever $x>1$.` |
+| `There is $a$ with $f(a)=0$, and $f(x)<f(a)$ whenever $x<a$.` | `There is $a\in\mathbb{R}$ such that $f(a)=0$ and $f(x)<f(a)$ for all $x<a$.` |
+| `Let $(a_n)$ be a sequence of real numbers such that there is $n\ge1$ with $a_n=0$, or $a_n>0$ for all $n\ge1$.` | `Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n=0$ for some $n\ge1$, or that $a_n>0$ for all $n\ge1$.` |
+| `If there is $a>0$ such that $a_n\to a$, then …`, for a sequence `$(a_n)$` | another letter than the one of the sequence: `If there is $c>0$ such that $a_n\to c$, then …` |
+| `For $x>1$, $x^2>1$, and for $\lvert x\rvert\le1$, $x^2\le1$.` | `We have $x^2>1$ for $x>1$, and $x^2\le1$ for $\lvert x\rvert\le1$.` |
+| `$f$ is increasing for $x\ge0$ and decreasing for $x\le0$` | `$f$ is increasing on $[0,\infty)$ and decreasing on $(-\infty,0]$` |
+| `If $f\colon\mathbb{R}\to\mathbb{R}$ is a function, then $A$ if and only if $B$.`, `If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$ and $f(M)=0$, then …` | a `Let` in front: `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $A$ if and only if $B$.`, `Let $M>0$. If $f(x)\le1$ for all $x\in[0,M]$ and $f(M)=0$, then …` |
+
+### Openings that are not read
+
+| written | write |
+| --- | --- |
+| `After some computations, $A$.`, `At this point,`, `As an application,`, `Under these circumstances,`, `It is a standard fact that`, `Summing up,`, `Putting everything together,` | `$A$.`, or one of the openings in [Natural wordings](writing.md#natural-wordings) |
+| `By $a>0$, we have $a^2>0$.`, `Using $a>0$, we get $a^2>0$.` | `Since $a>0$, we have $a^2>0$.` |
+| `In this case, $A$.`, `Without loss of generality, $a>0$.` | the condition: `If $x>0$, then $A$.`, `Suppose that $a>0$.` |
+| `If $x>0$, then $x^3>0$. Otherwise, $x^3\le0$.` | `If $x>0$, then $x^3>0$. If $x\le0$, then $x^3\le0$.` |
+| `$x^2>0$, in other words, $x\ne0$`; `There is exactly one real number $x$ with $x^3=8$, namely $2$.` | `$x^2>0$, that is, $x\ne0$`; `$x^3=8$ if and only if $x=2$` |
+
+### Words that are not read
+
+| written | write |
+| --- | --- |
+| `Every element of $A$ is less than every element of $B$.`, `There is a real number greater than every element of $A$.` | `$x<y$ for all $x\in A$ and $y\in B$`, `There is a real number $c$ such that $x<c$ for all $x\in A$.` |
+| `$A$ and $B$ have a maximum`, `$x$ is positive, but $y$ is not` | each statement by itself: `$A$ has a maximum and $B$ has a maximum`, `$x$ is positive, but $y$ is not positive` |
+| `neither $x>0$ nor $y>0$`, `one of $x>0$ and $y>0$ holds`, `it is not true that $x>0$`, `$x>0$ does not hold` | `$x\le0$ and $y\le0$`, `$x>0$ or $y>0$`, `$x\le0$` |
+| `$x>0$ or $y>0$, but not both` | `Exactly one of $x>0$ and $y>0$ holds.` |
+| `Every prime other than $2$ is odd.` (`different from $2$`), `The only even prime is $2$.` | `Every prime $p\ne2$ is odd.`, `If $p$ is an even prime, then $p=2$.` |
+| `$n$ is divisible by $2$ and by $3$` | `$n$ is divisible by $2$ and $n$ is divisible by $3$` |
+| `the smallest prime that divides $n$`, `the largest integer not exceeding $x$` | `the smallest prime divisor of $n$`, `$\lfloor x\rfloor$` |
+| `Exactly one real number $x$ satisfies $x^3=1$.`, `$f$ has two zeros` | `There is exactly one real number $x$ with $x^3=1$.`, `There are exactly two real numbers $x$ with $f(x)=0$.` |
+| `The number of integers $k$ with $1\le k\le4$ is $4$.`, `There are only finitely many integers $n$ with $n^2<5$.`, `$f$ has finitely many zeros` | `There are exactly $4$ integers $k$ with $1\le k\le4$.`, `The set of all integers $n$ with $n^2<5$ is finite.`, `The set of all zeros of $f$ is finite.` |
+| `$a_n>0$ for all but finitely many $n$`, `$a_n>0$ for infinitely many $n$` | `$a_n>0$ for all sufficiently large $n$`, `There are infinitely many integers $n\ge1$ with $a_n>0$.` |
+| `$f$ vanishes at some point`, `$f$ takes the value $0$`, `The equation $f(x)=0$ has a solution.` | `There is $x\in\mathbb{R}$ with $f(x)=0$.` |
+| `The solutions of $x^2=4$ are $2$ and $-2$.`, `$f$ has a maximum at $0$` | `$x^2=4$ if and only if $x=2$ or $x=-2$`, `$f(x)\le f(0)$ for all $x\in\mathbb{R}$` |
+| `$n>1$, $n\ge2$ and $n+1>2$ are equivalent`, `The converse holds if $y>1$.` | a list behind `The following are equivalent:`, and the converse itself (`If $B$ and $y>1$, then $A$.`) |
+| `$A$ is an open set or a closed set`, `$f$ is a continuous function`, for a subset `A` of a space and a map `f` of the text | `$A$ is open or closed`, `$f$ is continuous` |
+| `$\{x\}$ is closed`, for a point `x` of a space `X` | `$\{y\in X : y=x\}$ is closed in $X$` |
+| `Let $f\colon\mathbb{R}\to\mathbb{R}$ be $L$-Lipschitz.` | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a Lipschitz function.`, or the inequality: `Let $L\ge0$. Suppose that $\lvert f(x)-f(y)\rvert\le L\lvert x-y\rvert$ for all $x,y\in\mathbb{R}$.` |
+| `Let $X$ be a metric space with metric $d$.` | `Let $(X,d)$ be a metric space.` |
+
+### Definitions and signs that are not read
+
+| written | write |
+| --- | --- |
+| `For a positive integer $n$ let $D(n)$ be the set of positive divisors of $n$.` | an index (`let $D_n$ be the set of positive divisors of $n$`), or `… let $D(n)$ denote the set of all positive integers $d$ with $d\mid n$.` |
+| `The \emph{triangular number} $T_n$ is defined by $T_n=\frac{n(n+1)}2$.` | `For $n\ge1$ let $T_n\coloneqq\frac{n(n+1)}2$.` |
+| `We define $(f*g)(x)=\int_0^1f(y)g(x-y)\,dy$.`, `For a function $f$ we write $f^\circ(x)\coloneqq f(-x)$.` | a letter for the new function: `For $x\in\mathbb{R}$ let $h(x)\coloneqq\int_0^1f(y)g(x-y)\,dy$.` |
+| `$f=f^+-f^-$`, where the text does not say what `$f^+$` is | `We write $x^+$ for $\max\{x,0\}$ and $x^-$ for $\max\{-x,0\}$.` in front, and `$f(x)=f(x)^+-f(x)^-$ for all $x\in\mathbb{R}$` |
+| `$\int f(x)\,dx$`, `$\int_{\mathbb{R}}f(x)\,dx$` | `$\int_0^1f(x)\,dx$`, `$\int_{-\infty}^\infty f(x)\,dx$` |
+| `$n\in\mathbb{Z}_{\ge0}$`, `$n\in\mathbb{Z}_+$`, `$x\in\mathbb{R}_{\ge1}$` | `Let $n\ge0$ be an integer.`, `$x\in[1,\infty)$` |
+| `$\sum_{1\le i,j\le n}a_{ij}$`, `$(\frac1n)_{n=1}^\infty$`, `$H\le G$` for a subgroup | `$\sum_{i=1}^n\sum_{j=1}^na_{ij}$`, `$(\frac1n)_{n\ge1}$`, `Let $H$ be a subgroup of $G$.` |
 
 ## Checking while writing
 
