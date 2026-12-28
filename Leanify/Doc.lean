@@ -17777,7 +17777,9 @@ def pairAgain (held : List Codes) (is : Natural.Items) : Option Codes :=
 
 /-- The finding of `takenForItself` about the sentence with the words `toks` and the reading `parts`. `st0`: the state in front of it. -/
 def forItselfIssue (c : SentCtx) (st0 : St) (toks : List PTok) (parts : List SaidPart) : Option Codes :=
-  let held := (heldLetters st0 c).filter fun v => !v.contains 64
+  -- (nor the index that a definition has left, `Let $a_n=\frac1n$ for $n\ge1$. Then $0<a_n\le1$ for all $n\ge1$, and $a_n=1$ if and only if $n=1$.`: what is said of
+  -- `$a_n$` without a range is said of every index)
+  let held := (heldLetters st0 c).filter fun v => !v.contains 64 && (boundIndex st0 v).isNone
   let is := Natural.items (Flex.sentenceBody toks)
   -- (without statements also a definition, `We say that $f$ is nice if $f(x)<f(y)$ for all $x<y$.`)
   let idle : Bool := parts.all fun p => p.kinds.isEmpty && (p.hyps ++ p.clause.toList).all fun k => (ownLetters (fun _ _ => true) false 16 k).isEmpty
@@ -32219,9 +32221,19 @@ def claimInPlace (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List C
   endRanges st own
   pure ids
 
+/-- The places of the binders in `env` whose conditions `here` are tied to those at the places `ps`: one of them is about the letter of the other. -/
+def tiedPlaces (env : List BindInfo) (here : Nat → List Tm) : Nat → List Nat → List Nat
+  | 0, ps => ps
+  | f + 1, ps =>
+    let about (i j : Nat) : Bool := (here i).any (usesLoc (env.length - 1 - j))
+    let more := (List.range env.length).filter fun i => ps.contains i || ps.any fun j => about i j || about j i
+    if more.length == ps.length then ps else tiedPlaces env here f more
+
 /-- `Conversely, if $B$, then $A$.` after `Suppose that $A$. … Then $B$.`: where the sentence concludes exactly what the latest assumption says, this assumption ends before
-it, with all that has been introduced under it. So does the condition of `Let $x>1$. Then $x^2>1$.` In the other cases the words do not say whether the assumption still holds,
-unless the statement before has a condition of its own (`If $A$, then $B$. Conversely, if $B$, then $A$.`): the converse is about that one. -/
+it, with all that has been introduced under it. So it is where the sentence concludes a part of it and has the rest in its own condition (`Suppose that $0\le x<y$. … Conversely, if
+$x,y\ge0$ and $x^2<y^2$, then $x<y$.`): under the assumption it would say nothing. So does the condition of `Let $x>1$. Then $x^2>1$.` and of `Let $x$ and $y$ be real numbers with
+$x<y$.` In the other cases the words do not say whether the assumption still holds, unless the statement before has a condition of its own (`If $A$, then $B$. Conversely, if $B$, then
+$A$.`): the converse is about that one. -/
 def converseIn (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit := do
   let st ← get
   if !st.turn.converse || c.ctx.kind == .text then return
@@ -32232,10 +32244,9 @@ def converseIn (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit :
   if ranges.isEmpty && says.all fun x => !x.1 && (withoutBinder x.2).isNone then return
   let whole ← statedTerms c (says.map (·.2))
   let bare ← statedTerms c (says.map fun x => (withoutBinder x.2).getD x.2)
-  let concluded (ks : List Clause) : M Bool := do
-    let ts ← statedTerms c ks
-    let same (us : List Tm) : Bool := !ts.isEmpty && ts.all us.contains && us.all ts.contains
-    pure (same whole || same bare)
+  let mine ← statedTerms c ((conditionsOfSentence c st binds cls).getD [])
+  let covered (ts : List Tm) : Bool := [whole, bare].any fun us => ts.any us.contains && us.all ts.contains && ts.all fun t => us.contains t || mine.contains t
+  let concluded (ks : List Clause) : M Bool := do return covered (← statedTerms c ks)
   let named := (cls.flatMap (clauseFree st []) ++ (bindMaths ranges).flatMap (fun m => freeIds 64 [] m ++ subKeys 64 m) ++ ranges.flatMap lettersOfBind).eraseDups
   let quoted (v : Codes) : Codes := w!"$" ++ v ++ w!"$"
   -- (what the conditions of the sentence say that a letter is, `if $x\in B$`)
@@ -32305,6 +32316,30 @@ def converseIn (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit :
               openBinders := st.openBinders.map fun b => if b.name == v then p else b
               opened := st.opened.map fun q => if q.env == st.curEnv && q.name == v then { q with bind := .every [v] (plainDomain p) } else q }
             return
+    -- (`Let $x$ and $y$ be real numbers with $x<y$. Then $e^x<e^y$. Conversely, if $e^x<e^y$, then $x<y$.`: what the `Let` says of these letters, besides what sort of number they
+    -- are. A letter with a condition of its own beside them, `Let $k$ be a positive integer.`, stays as it is)
+    let env := st.envBinders
+    let kind (t : Tm) : Bool := match t with | .app (.prim .isInt) (.loc _) | .app (.prim .isNat) (.loc _) => true | _ => false
+    let here (j : Nat) : List Tm := (binderFacts env j).filter (!kind ·)
+    let ps := tiedPlaces env here env.length ((List.range env.length).filter fun j => (here j).any fun t => whole.contains t || bare.contains t)
+    let vs := ps.filterMap fun j => (env[j]?).map (·.name)
+    let plain := ps.filterMap fun j => (env[j]?).bind plainNumber
+    let ofLet (v : Codes) : Bool := (env.filter (·.name == v)).length == 1 && st.opened.any fun o => o.env == st.curEnv && o.how == .byLet && o.sent != c.idx && o.name == v
+    if vs.length == ps.length && plain.length == ps.length && vs.all ofLet && intro.any (fun o => vs.contains o.name) && covered (ps.flatMap here) &&
+        !(st.envHyps.any fun h => (hypLetters st (env.map (·.name)) h).any vs.contains) then
+      let ours := vs.filter named.contains
+      if ours.all introduces then
+        modify fun st => st.forget st.curEnv vs
+        return
+      if !ours.any introduces then
+        let less (b : BindInfo) : BindInfo := if vs.contains b.name then (plainNumber b).getD b else b
+        modify fun st => { st with
+          envBinders := st.envBinders.map less
+          openBinders := st.openBinders.map less
+          opened := st.opened.map fun q => match plain.find? (·.name == q.name) with
+            | some p => if q.env == st.curEnv then { q with bind := .every [q.name] (plainDomain p) } else q
+            | none => q }
+        return
   let about (fr : Frame) : Bool :=
     let names := st.envBinders.map (·.name)
     fr.letters.any named.contains || (st.envHyps.filter fun h => !fr.hyps.any fun h' => h'.sent == h.sent && h'.env == h.env).any fun h => (hypAbout names h).any named.contains
@@ -38145,9 +38180,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let parseWritten (ts : List PTok) : Option Grammar.Sent := Grammar.parseSentence { s with toks := finish (standard ts) }
   let inLine (ts : List PTok) : List PTok := if st0.together.isEmpty then ts else Flex.joinedInline ts
   -- (`n` after `Let $a_n=\frac1n$ for $n\ge1$.`: no sentence has introduced it as an object)
+  let bound : List Codes := st0.envBinders.map (·.name)
   let indices : List Codes := match s.ctx.kind with
-    | .result _ => (st0.envBinders.map (·.name)).filter fun v => !st0.ofText.contains v && !st0.opened.any fun (o : Opened) => o.env == s.ctx.env && o.name == v
+    | .result _ => bound.filter fun v => !st0.ofText.contains v && !st0.opened.any fun (o : Opened) => o.env == s.ctx.env && o.name == v
+    | .proof => bound.filter fun v => (boundIndex st0 v).isSome
     | _ => []
+  -- (nor assumes anything of it)
+  let indices := indices.filter fun v => !st0.envHyps.any fun h => (hypLetters st0 [v] h).contains v
   let composeOf (ts : List PTok) (again : Bool := false) (given : List Codes := []) : Option (Except (Codes × Bool) Compose.Reading) :=
     -- (`If $x\in A$ satisfies $x\le y$ for all $y\in B$`: `$x\in A$ and $x\le y$ for all $y\in B$`, whose words are grouped)
     match Compose.read parseWritten varsHere (namesIn ts) constants (Notation.satisfiesFormOf false (ts.length + 1) (inLine ts)) again st0.together

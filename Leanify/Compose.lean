@@ -2953,7 +2953,11 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let is := items (sentenceBody (punctuationOut toks))
   let is := match is.getLast? with | some i => if i.key == [44] then is.dropLast else is | none => is
   let pos := posOf is
-  let e := { envOf parse vars names constants pos reworded together ofResult given loose with indices }
+  -- (`Then $a_n>0$ and $a_n\le1$ for all $n\ge1$.` after `Let $a_n=\frac1n$ for $n\ge1$.`: the range introduces `n`, and nothing has said of it before that it is an object)
+  let anew := indices.filter (Natural.phraseLetters is).contains
+  let less (ls : List Codes) : List Codes := if anew.isEmpty then ls else ls.filter (!anew.contains ·)
+  let ofText := less ofText
+  let e := { envOf parse (less vars) names constants pos reworded together (less ofResult) given (less loose) with indices := less indices }
   let joined := has (w!"such" :: enders.filter fun w => ![w!"as", w!"so", w!"given", w!"in", w!"just"].contains w) is
   -- (`Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.`)
   let sinceParted : Bool := is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) && rangeParted e is
