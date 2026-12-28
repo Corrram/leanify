@@ -4484,6 +4484,25 @@ def theMeaning {α β : Type} [BEq β] (key : α → β) (field : α → Codes) 
       fail E.ambiguous (quoted ws ++ w!" has several meanings (in " ++
         fieldsText (distinct.map (field ·.1)) ++ [41])
 
+/-- The noun of the vocabulary for the objects of a type: `vector`, `matrices`. -/
+def nounOfType (V : Vocab) (t : Ty) (plural : Bool) : Option Codes := (V.nouns.find? fun n => n.ty == t && n.arg.isNone && !Notation.hasSlots n.sing).map fun n =>
+  ((Elab.phraseWords (if plural then n.plural else n.sing)).intersperse [32]).flatten
+
+/-- The finding about the words `a` that neither the grammar nor the vocabulary has of an object of the type `ty`: `continuous` of a function of vectors, or of
+a random variable. -/
+def notSaidOf {α : Type} (a : List Codes) (ty : Ty) : M α := do
+  let V := (← get).vocab
+  let known : Option Codes := match ty with
+    | .base _ => (nounOfType V ty false).map Elab.withArticle
+    | .fn .real (.fn .real .real) => some w!"a function of two numbers"
+    | .fn t@(.base _) .prop => (nounOfType V t true).map (w!"a set of " ++ ·)
+    | .fn t@(.base _) .real => (nounOfType V t true).map (w!"a real function of " ++ ·)
+    | _ => none
+  let object ← match known with
+    | some o => pure o
+    | none => Elab.kindName ty
+  fail E.type (w!"`" ++ (a.intersperse [32]).flatten ++ w!"` is not read of " ++ object ++ w!": state the property in a formula, or define the word for such objects")
+
 /-- `theMeaning`, where the entries with the words that the type of their arguments does
 not fit are left out first (`fits` elaborates them; nothing it changes is kept): `the
 inverse of $A$` is the inverse of a matrix for a matrix `A` and of a permutation for a
@@ -4596,8 +4615,8 @@ def knownHead (V : Vocab) (own : List (List Codes × Nat)) (ws : List Codes) :
 
 /-- The finding for a phrase that was not read as a noun phrase. If its noun is known,
 the noun is not what stopped the sentence: the finding says which words were read and
-which were not. -/
-def nounFinding (V : Vocab) (own : List (List Codes × Nat)) (e : Err) : Err :=
+which were not. `wrote`: the words of the sentence. -/
+def nounFinding (V : Vocab) (own : List (List Codes × Nat)) (wrote : List Codes) (e : Err) : Err :=
   let ws := (e.detail.splitOn 32).filter (!·.isEmpty)
   -- (the names of the types of the vocabulary are nouns too: `group`, `topological spaces`)
   let types : List (List Codes × Nat) := V.tycons.flatMap fun c => [(c.name.splitOn 32, 0), ((c.name ++ [115]).splitOn 32, 0)]
@@ -4609,11 +4628,38 @@ def nounFinding (V : Vocab) (own : List (List Codes × Nat)) (e : Err) : Err :=
       if r.length < cs.length then some (ws.take (ws.length - r.length)) else none).head?
   if let some h := ofTypes then
     ⟨E.nounWords, quoted h ++ w!" is said in a structure that the text introduces: say before it what the structure is, in a sentence that is read (Let $R$ be a ring.)"⟩
-  else if head.isEmpty then e
+  else if head.isEmpty then
+    -- (`the rank of $x$` of a number: the vocabulary has the words of other objects. Not for `a complement of $U$ in $V$`, a noun)
+    let withThe (n : Notion) : Bool := match Elab.phraseWords n.name with
+      | w :: _ => (wrote.zip (wrote.drop 1)).any fun (a, b) => a == w!"the" && b == Grammar.lower w
+      | [] => false
+    match V.notions.filter fun n => Notation.hasSlots n.name && Elab.saidWords n.name == e.detail && withThe n with
+    | n :: ns =>
+      let words := w!"`" ++ Elab.shownPhrase n.name ++ w!"` is "
+      let advice := w!": state it in a formula, or define the words for such objects"
+      if (match n.ty with | .fn _ (.fn _ _) => true | _ => false) then ⟨E.nounWords, words ++ w!"not read of objects of these kinds here" ++ advice⟩ else
+      let kinds := ((n :: ns).filterMap fun n => match n.ty with
+        | .fn .real _ => some w!"a number"
+        | .fn (.fn .real .prop) _ => some w!"a set of numbers"
+        | .fn (.fn .real .real) _ => some w!"a function"
+        | .fn (.fn _ .prop) _ => some w!"a set in a structure"
+        | .fn a@(.base _) _ => (nounOfType V a false).map Elab.withArticle
+        | _ => none).eraseDups
+      let kinds : Codes := if kinds.isEmpty || 3 < kinds.length then w!"other objects" else (kinds.intersperse w!" or ").flatten
+      ⟨E.nounWords, words ++ w!"read of " ++ kinds ++ w!" here, and not of this object" ++ advice⟩
+    | [] =>
+    -- (`$f\colon\mathbb{R}\to\mathbb{R}$ be a function such that …`: the noun is the reader's word for a function with a signature)
+    match ws with
+    | m :: s :: t :: _ =>
+      if [w!"map", w!"maps"].contains m && s == w!"such" && t == w!"that" then
+        ⟨E.nounWords, w!"the condition after `such that` is not read here: write it in a sentence of its own (Suppose that …)"⟩
+      else e
+    | _ => e
   else if noun && rest.isEmpty then
     ⟨E.nounWords, quoted head ++ w!" is a noun of the vocabulary, but this use of it is not read"⟩
   else if noun then
-    ⟨E.nounWords, quoted head ++ w!" is read, but not the words after it (" ++ quoted rest ++ [41]⟩
+    ⟨E.nounWords, quoted head ++ w!" is read, but not the words after it (" ++ quoted rest ++ [41] ++
+      (if rest.take 2 == [w!"such", w!"that"] then w!": write the condition in a sentence of its own (Suppose that …)" else [])⟩
   else if rest.isEmpty then
     ⟨E.nounWords, quoted head ++ w!" has no noun here: say what it qualifies (every positive integer $n$)"⟩
   else e
@@ -4830,6 +4876,11 @@ def aloneKind (vs : List Codes) (d : MT) (p : Option Tm) : M (Option Tm) := do
     | some q => .and isInt (.app (shift 1 0 q) (.loc 0))
     | none => isInt)))
 
+/-- The set `X` in which the members of the set `d` lie, where the text introduces `d` as a set of subsets of `X`. -/
+def setsIn (st : St) (d : MT) : Option MT := match d with
+  | .id n => (st.complements.find? fun ((e, k, _) : Nat × Codes × List MTok) => k == n && (e == st.curEnv || st.curProved == some e)).bind fun x => Math.parseFormula x.2.2
+  | _ => none
+
 /-- The type and predicate of the domain of the variables `vs` of a binder: `domainOf`,
 or, for a sequence (`x_1,\ldots,x_n\in A`, `@seq lo hi A`), a real function whose terms
 `x_i`, for the integers `i` from `lo` to `hi`, are in `A`. The sequences are recorded
@@ -4882,6 +4933,7 @@ def binderDomain (vs : List Codes) (d : MT) (sc : Scope := []) : M (Ty × Option
       | .mul (.sup (.id c) (.num 1)) dm => if c == [67] then some dm else none
       | _ => none
     let r ← domainOf false d sc
+    let st0 ← get
     if let some dm := space? then
       -- (a set of real numbers as `D`; where `[0,1]` is a type of the vocabulary, the
       -- functions are of that type, and their adjectives are said on it anyway)
@@ -4899,6 +4951,8 @@ def binderDomain (vs : List Codes) (d : MT) (sc : Scope := []) : M (Ty × Option
     let origin : Option Origin := match r, d with
       | (.fn _ .prop, some (.lam _ _ b)), .app (.id s) [x] =>
         if s == w!"@subsets" || s == w!"@psubsets" then some { isSet := true, inside := if everything b then none else some x } else none
+      -- (`$A\in\mathcal{A}$` for a set `\mathcal{A}` of subsets of `X`)
+      | (.fn _ .prop, some _), .id _ => (setsIn st0 d).map fun x => { isSet := true, inside := some x }
       | (t, some _), d => if (t.bound || Elab.ofElements V t) && !(match t with | .fn _ _ => true | _ => false) then some { inside := some d } else none
       | _, _ => none
     Elab.noteOrigin vs origin
@@ -4939,12 +4993,21 @@ def lowerBy : Nat → Tm → Tm
   | 0, t => t
   | l + 1, t => lowerBy l (Tm.subst (.num 0) 0 t)
 
+/-- What a telescope says of its letters: the predicate of each, in the scope of all of them. -/
+def telescopeFacts (ps : List (Option Tm)) : List Tm :=
+  ps.zipIdx.flatMap fun (p, j) => match p with
+    | some p => Elab.sureFacts [Tm.shift (ps.length - 1 - j) 0 (.app p (.loc 0))]
+    | none => []
+
 /-- The natural domains of the `n` innermost variables of the body `v` (the arguments of a
 definition, the last one innermost), for those that have none in `given`: a condition of
-`v` is a condition on the last argument that it mentions. `more`: what the functions in the formula ask beside it (`argsOf`). -/
-def naturalPreds (given : List (Ty × Option Tm)) (v : Tm) (more : List Tm := []) : List (Ty × Option Tm) :=
+`v` is a condition on the last argument that it mentions. `more`: what the functions in the formula ask beside it (`argsOf`).
+`facts`: what is known of the letters outside the arguments, and `vals`: the definitions of the article. A condition that holds for all numbers there
+(`1+x^2\ne0`, `0<1+nx^2` for `n\ge1`, that a continuous function is integrable) is none on the argument, and the definition is well defined if it does hold. -/
+def naturalPreds (given : List (Ty × Option Tm)) (v : Tm) (more : List Tm := []) (facts : List Tm := []) (vals : List Tm := []) : List (Ty × Option Tm) :=
   let n := given.length
-  let conds := naturalConds v ++ more
+  let said : List Tm := facts ++ telescopeFacts (given.map (·.2)) ++ more.flatMap fun c => Elab.sureFacts [c]
+  let conds := (naturalConds v).filter (fun c => !Elab.surely vals 24 said c) ++ more
   given.zipIdx.map fun ((ty, p), j) =>
     match p with
     | some _ => (ty, p)
@@ -6896,7 +6959,7 @@ def partOf (np : List Chunk) (outer : Scope) (ty : Ty) (subject : Option Origin)
   | none => if named then pure none else pure (subject.bind fun s => (Elab.aroundOf st t 8 s).map fun a => (s.inside, a, some s))
 
 /-- The finding about words `s` that are read of the whole structure `whole` only, said of `x` in the part `a`. `noun`: the words of the noun phrase. -/
-def partText (isSet : Bool) (whole x : Codes) (a : Elab.Around) (s noun : Codes) : Codes :=
+def partText (isSet : Bool) (whole x : Codes) (a : Elab.Around) (s noun : Codes) (ofIt : Bool := false) : Codes :=
   let m (t : Codes) : Codes := [36] ++ t ++ [36]
   let hasIt : Bool := (List.range (noun.length + 1)).any fun i => s.isPrefixOf (noun.drop i)
   let phrase := if noun.isEmpty || hasIt then (if noun.isEmpty then s else noun) else s ++ [32] ++ noun
@@ -6905,6 +6968,10 @@ def partText (isSet : Bool) (whole x : Codes) (a : Elab.Around) (s noun : Codes)
   let inside := match a.formula with
     | some y => w!" with " ++ m (x ++ (if isSet then w!"\\subseteq " else w!"\\in ") ++ y)
     | none => []
+  -- (`a basis of $W$`, `a prime element of $S$`: the phrase says itself where it is meant)
+  if ofIt then w!"`" ++ phrase ++ w!" of " ++ a.text ++ w!"` is meant in " ++ a.text ++ w!", and `" ++ s ++ w!"` is read of a whole structure only: introduce " ++ a.text ++
+    w!" as a structure of its own, or state the property in formulas. (An object of " ++ m whole ++ w!" that lies in " ++ a.text ++ w!" is another one: " ++
+    Elab.withArticle phrase ++ [32] ++ m x ++ w!" of " ++ m whole ++ inside ++ w!".)" else
   w!"`" ++ s ++ w!"` can be meant in " ++ a.text ++ w!" or in " ++ m whole ++ w!", and only the meaning in " ++ m whole ++ w!" is read. For that one, write where the object lies as a condition (" ++
     Elab.withArticle phrase ++ [32] ++ m x ++ w!" of " ++ m whole ++ inside ++ w!"). For the other, introduce " ++ a.text ++ w!" as a structure of its own, or state the property in formulas"
 
@@ -6947,9 +7014,15 @@ where
     | .app (.loc _) (.loc 0) => true
     | _ => false
 
+/-- Whether the noun phrase says itself that its object is one of a set, `s` as a finding writes it: `basis $B$ of $W$`, `prime element of $S$`. -/
+def namesItsSet (s : Option Codes) : List Chunk → Bool
+  | .w w :: .m ts :: r => (w == w!"of" && s.isSome && (Math.parseFormula ts).bind (Elab.shortText 16) == s) || namesItsSet s r
+  | _ :: r => namesItsSet s r
+  | [] => false
+
 /-- What the words `p` of the vocabulary say of the object of a noun phrase, where the text puts it into the set `s`: `t`, a predicate stated where the object is bound (the scope
 `sc` begins with it), if the words say the same there, or what they say in the part, or a finding. -/
-def saidInPart (sc : Scope) (ty : Ty) (x noun : Codes) (s : Option MT) (a : Elab.Around) (p : Phrase) (t : Tm) : M Tm := do
+def saidInPart (sc : Scope) (ty : Ty) (x noun : Codes) (s : Option MT) (a : Elab.Around) (p : Phrase) (t : Tm) (ofIt : Bool := false) : M Tm := do
   let some (el, isSet) := elementType ty | return t
   let w := Elab.saidWords p
   let w := if isSet then withoutSetNoun w else w
@@ -6975,7 +7048,7 @@ def saidInPart (sc : Scope) (ty : Ty) (x noun : Codes) (s : Option MT) (a : Elab
       if r != t then return r
   let whole := a.whole.getD (← Elab.wholeName el)
   if (Elab.sameTopology a w).isSome && isSet then fail E.stop (Elab.aroundText false whole x a w)
-  fail E.stop (partText isSet whole x a w noun)
+  fail E.stop (partText isSet whole x a w noun ofIt)
 
 /-- The letters of a term: its own, or those of the sets of which it is made (`A` and `B` of `A\cup B`). -/
 def lettersOfSet (st : St) (sc : Scope) (x : Tm) : List Codes :=
@@ -7241,7 +7314,7 @@ def spaceAround (sc : Scope) (a : Codes) (aty : Ty) : Nat → MT → M (Option M
     | .app (.id op) args =>
       if op == w!"@the" then
         let formulas := args.filter fun x => match x with | .text _ => false | _ => true
-        let ofSet : Bool := match args with | .text w :: _ => [w!"closure", w!"interior", w!"boundary"].contains w | _ => false
+        let ofSet : Bool := match args with | .text w :: _ => [w!"closure", w!"interior", w!"boundary", w!"complement"].contains w | _ => false
         match ofSet, formulas with
         | true, [m] => common [m]
         | true, [_, m] => inSet m
@@ -7404,6 +7477,13 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       let some (.m vts) := rest.getLast? | fail E.unsupported
       let some v := varName vts | fail E.unsupported
       let cs0 := rest.dropLast
+      -- (`let $B$ be the complement of $A$`, of a subset `A` of a space or of a set `X`)
+      if let [.w a, .w o, .m ats] := cs0 then
+        if a == w!"complement" && o == w!"of" then
+          if let some m := Math.parseFormula ats then
+            if let some (val, .fn t .prop) ← Elab.complementValue (Elab.term 100000 outer none) m then
+              let k := if outer.isEmpty then 1 else 2
+              return ⟨v, .fn t .prop, some (.lam (.fn t .prop) .tt (.all t (.iff (.app (.loc 1) (.loc 0)) (.app (shift (k + 1) 0 val) (.loc 0)))))⟩
       let V := (← get).vocab
       let elabArgs (args : List (List MTok)) : M (List (Tm × Ty)) := args.mapM fun a => do
         let some m := Math.parseFormula a | fail E.unsupported
@@ -8079,7 +8159,11 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     -- (`Then $B$ is a strong antichain.`, of a subset `B` of a strong antichain `A` in `X`)
     let st ← get
     if (elementType ty).any (·.2) && !a.own && !a.vertices && subj.any (Elab.saidAround st · (withoutSetNoun w)) then return t
-    saidInPart ([([], ty)] ++ (if outer.isEmpty then [] else [([], ty)]) ++ outer) ty ((npOwn np).headD []) (nounText np) s a p t
+    -- (`a basis $B$ of $W$`, with the noun and its set in the sentence; not `let $x\in S$ be invertible`)
+    let written (w : Codes) : Bool := st.sentWords.any fun v => v.take (w.length - 2) == (Grammar.lower w).take (w.length - 2)
+    let ofIt := namesItsSet (s.bind (Elab.shortText 16)) np && st.sentWords.contains w!"of" &&
+      (wordsOf (np.takeWhile fun ch => match ch with | .w w => w != w!"of" | _ => true)).all written
+    saidInPart ([([], ty)] ++ (if outer.isEmpty then [] else [([], ty)]) ++ outer) ty ((npOwn np).headD []) (nounText np) s a p t (ofIt := ofIt)
   -- (`a generating set of $H$` with a subgroup `H` of `G`: the vocabulary has the noun for the whole structure only)
   if let some i := preds.findSome? asksWhole then
     let sc : Scope := (if outer.isEmpty then [] else [([], ty)]) ++ outer
@@ -8159,9 +8243,9 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     ontoLineOnly words st.sigCod
     if namesFunction np && st.sigDom.getD wholeLine == wholeLine then notOfTerms ms words
     pure none
-  let pms ← pmGroups.mapM fun (cs, ms) => do
-    let ms := ms.filter (·.ty == ty)
-    if ms.isEmpty then fail E.type
+  let pms ← pmGroups.mapM fun (cs, all) => do
+    let ms := all.filter (·.ty == ty)
+    if ms.isEmpty then notSaidOf ((all.head?.map fun m => Elab.phraseWords m.phrase).getD (wordsOf cs)) ty
     if let some p ← ofFunction ms then return p
     match ← theMeaning (fun (m : Modifier) => m.pred) (·.field) cs (ms.map (·, [])) with
     | some (m, _) => slotPred m cs
@@ -12355,11 +12439,12 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
   let tys := typed.reverse.map (·.2)
   -- (where the condition puts its letters, `If $A\subseteq\mathbb{N}$, …`: `St.origins`)
   let V := (← get).vocab
+  let stS ← get
   for (v, t) in typed do
     let (el, isSet) := (elementType t).getD (.real, false)
     let inside : Option MT := if !isSet && !el.bound && !Elab.ofElements V el then none else (mems.find? (·.1 == v)).bind fun (m : Codes × MT) => match m.2 with
       | .app (.id s) [x] => if s == w!"@subsets" then (if isSet then some x else none) else if isSet then none else some m.2
-      | d => if isSet then none else some d
+      | d => if isSet then setsIn stS d else some d
     let known ← match inside with | some s => isPart (typed ++ outer) el s | none => pure false
     Elab.noteOrigin [v] (if known then some { isSet, inside } else none)
   -- (an index letter about which the condition says no more than its bounds is an integer, `If
@@ -12448,7 +12533,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
   | .ifCond φ => condInfos φ before
   | .many bs => do
     let mut out : List BindInfo := []
-    for b in bs do
+    for (b, i) in bs.zipIdx do
       match b with
       | .every vs d =>
         -- (a product of types bound before it, `$p,q\in X\times Y$ with …`: bound before
@@ -12461,7 +12546,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
         out := out ++ (← ensureBuilts [d] (before ++ out))
         out := out ++ (← ensureBuiltsN [d] (before ++ out))
         out := out ++ (← ensureProducts [d] (before ++ out))
-        out ← once out (← everyAfter (before ++ out) vs (← placedDomain bs vs d (before ++ out)))
+        out ← once out (← everyAfter (before ++ out) vs (← placedDomain bs vs d (before ++ out)) ((bs.drop (i + 1)).filterMap fun b => match b with | .ifCond φ => some φ | _ => none))
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
       -- part of the domain of the last one
       | .ifCond φ => do
@@ -12493,12 +12578,13 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
 where
   /-- `Let $x\in(0,1]$ and $e\in[0,x]$`: a domain may use the variables bound
   before it; its predicate is applied where they and the variable are bound. -/
-  everyAfter (before : List BindInfo) (vs : List Codes) (d : MT) : M (List BindInfo) :=
-    everyIn (before.map fun b => (b.name, b.ty)).reverse vs d before
+  everyAfter (before : List BindInfo) (vs : List Codes) (d : MT) (premises : List MT := []) : M (List BindInfo) :=
+    everyIn (before.map fun b => (b.name, b.ty)).reverse vs d before premises
   /-- The same, with the domain in the scope `sc` of the binders around it (`known`: these
   binders, where the caller has them: `sc` is their scope). A letter that the text gives without a domain
-  (`Math.valueDom`) ranges over the values at which its terms exist, or over the indices of a sequence (`Elab.indexDomain`). -/
-  everyIn (sc : Scope) (vs : List Codes) (d : MT) (known : List BindInfo := []) : M (List BindInfo) := do
+  (`Math.valueDom`) ranges over the values at which its terms exist (`premises`: what the text says of it beside, `with $|x|<1$`), or over the indices of
+  a sequence (`Elab.indexDomain`). -/
+  everyIn (sc : Scope) (vs : List Codes) (d : MT) (known : List BindInfo := []) (premises : List MT := []) : M (List BindInfo) := do
     let (dflt, uses, later) := (Math.valueUses d).getD (d, [], [])
     let ends := Elab.endsOf uses
     if uses.length == ends.length && !(← vs.anyM fun v => do pure (← Elab.indexDomain sc v dflt ends).isSome) then return ← everyOf sc vs dflt known
@@ -12506,7 +12592,7 @@ where
     for v in vs do
       let sc' : Scope := (out.map fun b => (b.name, b.ty)).reverse ++ sc
       let kn := if known.isEmpty then [] else known ++ out
-      let said ← match ← Elab.valueDomain sc' (vs ++ later) v uses with
+      let said ← match ← Elab.valueDomain sc' (vs ++ later) v uses (premises := premises) with
         | some d => pure (some d)
         | none => Elab.indexDomain sc' v dflt ends
       match said with
@@ -13117,6 +13203,14 @@ def clauseUses : Nat → Clause → List MT
     | .everyIs np _ _ => phrase np []
     | .everyMod np md => phrase np ((mathsOf md).filterMap Math.parseFormula)
     | c => clauseMaths c
+
+/-- The conditions under which a clause holds that a phrase stands before: `x\ne1` of `$f(x)>g(x)$ for all $x>0$ with $x\ne1$` (`belowRanges`). -/
+def clausePremises : Nat → Clause → List MT
+  | 0, _ => []
+  | f + 1, c => match c with
+    | .ifThen φ c => φ :: clausePremises f c
+    | .under _ c => clausePremises f c
+    | _ => []
 
 /-- The letters that a binder introduces without a domain or with a bound alone. -/
 def bareOf (b : Bind) : List Codes :=
@@ -15560,6 +15654,7 @@ where setDefMain (m : MT) : M (List Nat × List Nat) := do
     let (asked, isOpen) ← argsOf sc names rhs
     let made ← if names.isEmpty then ownDomain sc rhs vty else pure none
     let argDoms := naturalPreds (infos.map fun x => (x.ty, if x.ty == .real then x.pred else some (x.pred.getD (.lam x.ty .tt .tt)))) v asked
+      (telescopeFacts (b.pred :: infos.map fun _ => none)) (← get).values
     -- (`Let $T_0(x)=1$ and $T_n(x)=nx$ for $n\ge1$.`)
     if family && b.ty == .real then if let some v := givenTwice (← get) key b.pred rhs then fail E.redefined v
     let given ← if family && !names.isEmpty && b.ty == .real && b.pred.isSome then firstTerms sc key b.name names else pure []
@@ -15578,6 +15673,7 @@ where setDefMain (m : MT) : M (List Nat × List Nat) := do
     let value := Tm.lam b.ty (holdsAt range (.loc 0)) (lamWrapD argDoms (onMade made v))
     let i ← addGlob ⟨key, .fn b.ty (tyWrap ats vty), range :: argDoms.map (·.2) ++ madeDoms made, family, 1⟩ value
     if isOpen then modify fun st => { st with openDoms := i :: st.openDoms }
+    if infos.any fun x => x.ty == .real && x.pred.isNone then modify fun st => { st with formulaDoms := i :: st.formulaDoms }
     if !firsts.isEmpty then modify fun st => { st with sequences := (i, firsts.map (·.1), b.pred) :: st.sequences }
     if !family then modify fun st => { st with implicits := st.implicits ++ [(i, [b.name])] }
     let x : Tm × Ty := (.guard (holdsAt b.pred (.loc 0)) (.app (.glob i) (.loc 0)), vty)
@@ -15678,12 +15774,14 @@ def inlineDef (c : SentCtx) (bs : List BindInfo) (m : MT) : M Nat := do
     let made ← if argNames.isEmpty then ownDomain (scopeOf all) rhs vty else pure none
     let argInfo : List BindInfo :=
       let nat := naturalPreds (argInfo.map fun b => (b.ty, if (bs.any (·.name == b.name)) then some (b.pred.getD (.lam b.ty .tt .tt)) else b.pred)) v asked
+        (telescopeFacts (imp.map (·.pred) ++ argInfo.map fun _ => none)) stI.values
       (argInfo.zip nat).map fun (b, (_, p)) => if bs.any (·.name == b.name) then b else { b with pred := p }
     let all := imp ++ argInfo
     let value := all.foldr (fun b acc => Tm.lam b.ty (holdsAt b.pred (.loc 0)) acc) (onMade made v)
     let ty := all.foldr (fun b acc => Ty.fn b.ty acc) vty
     let i ← addGlob ⟨key, ty, all.map (·.pred) ++ madeDoms made, false, 1⟩ value
     if isOpen then modify fun st => { st with openDoms := i :: st.openDoms }
+    if argNames.any fun n => !bs.any (·.name == n) then modify fun st => { st with formulaDoms := i :: st.formulaDoms }
     -- (a type that the result binds is no parameter: the definition is about it, `Elab.stripKinds`)
     let imp := Elab.dropKinds imp
     let all := Elab.dropKinds all
@@ -15814,10 +15912,11 @@ def multiDefs (bs0 : List BindInfo) (defs : List MT) (labels : List Codes) (imp 
           let front := imp ++ subs
           let (v, vty) ← term F ((argNames.zip ats).reverse ++ scopeOf front) none rhs
           let (asked, isOpen) ← argsOf ((argNames.zip ats).reverse ++ scopeOf front) argNames rhs
-          let argDoms := naturalPreds (ats.map (·, none)) v asked
+          let argDoms := naturalPreds (ats.map (·, none)) v asked (telescopeFacts (front.map (·.pred) ++ ats.map fun _ => none)) (← get).values
           let value := front.foldr (fun b t => Tm.lam b.ty (holdsAt b.pred (.loc 0)) t) (lamWrapD argDoms v)
           let i ← addGlob ⟨k, front.foldr (fun b t => Ty.fn b.ty t) (tyWrap ats vty), front.map (·.pred) ++ argDoms.map (·.2), true, names.length⟩ value
           if isOpen then modify fun st => { st with openDoms := i :: st.openDoms }
+          modify fun st => { st with formulaDoms := i :: st.formulaDoms }
           if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
           pure i
         else do
@@ -19857,9 +19956,9 @@ def attachNew (before out : List BindInfo) (φ : MT) : M (List BindInfo) := do
 give the letter a first and a last value. An index of infinite sequences is a natural number (`there is $n<5$ such that $a_n=0$`): with `nat` always if
 `fs` has a term with it, otherwise where no numeral is below it (`$n\ge1$` is then read as an integer from `1` on). `given` are more conditions that the text
 says of the letters, and that stay conditions of their own (`If $C>0$ and …`). `isAll`: whether `fs` holds for all these letters, or for some
-(`Elab.rangedLetters`). -/
+(`Elab.rangedLetters`). `premises`: conditions on the letters under which `fs` holds (`clausePremises`). -/
 def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : List Codes) (conds says fs : List MT) (given : List MT := [])
-    (isAll : Bool := true) : M (List BindInfo) := do
+    (isAll : Bool := true) (premises : List MT := []) : M (List BindInfo) := do
   let all := bs.map (·.name)
   let names := alone ++ named
   let conds := conds.map (MT.withNames names)
@@ -19879,7 +19978,8 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
         if names.contains w then !Elab.boundedBoth all w conds
         else says.any fun φ => match φ with | .chain (.tuple []) [(.mem, d)] => MT.mentions b.name 32 d | _ => false) ++
           fs.flatMap (Elab.rangedLetters b.name 64 isAll) ++ says.flatMap (Elab.rangedLetters b.name 64 false)
-      if let some d ← Elab.valueDomain sc all b.name terms (bound := true) (given := conds ++ given.map (MT.withNames names)) (carry := carry) then
+      if let some d ← Elab.valueDomain sc all b.name terms (bound := true) (given := conds ++ given.map (MT.withNames names)) (carry := carry)
+          (premises := premises) then
         let isNumber : Bool := match d.base with | .type t _ => t == Ty.real | _ => true
         let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && Math.isIndexLetter b.name | _ => false
         if isNumber then
@@ -19899,8 +19999,8 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
 
 /-- The binders `bs` that the phrases `from_` introduce, with the ranges that the terms of `fs`, of these phrases and of `more` say
 (`rangedBinders`). A letter with adjectives and no noun is one with a bound alone (`wordsAlone`). -/
-def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) (fs : List MT) (more : List MT := []) (isAll : Bool := true) :
-    M (List BindInfo) := do
+def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) (fs : List MT) (more : List MT := []) (isAll : Bool := true)
+    (premises : List MT := []) : M (List BindInfo) := do
   let st ← get
   let (alone, named, conds) := boundConds from_
   let parts : List Bind := from_.flatMap fun b => match b with | .many bs | .hyp (.many bs) => bs | .hyp b | b => [b]
@@ -19910,7 +20010,7 @@ def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) 
   let alone := alone ++ words.flatMap (·.1)
   if alone.isEmpty && named.isEmpty then return bs
   rangedBinders nat sc bs alone named (conds ++ words.flatMap fun (vs, d, ws) => wordsSay vs d ws) (from_.flatMap (fun b => (rangeOfBind b).2) ++ more) fs
-    (isAll := isAll)
+    (isAll := isAll) (premises := premises)
 
 /-- The numbers `vs` that a result uses and nothing introduces (`numberIn`): those for the front of the result, and those that lie where their terms
 in `fs` exist (`Suppose that $f(x)=0$.` for `$f\colon[a,b]\to\mathbb{R}$`). These come after the letters in force, which such a range may name. `isAll`:
@@ -21210,6 +21310,11 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
         | some (m, r) =>
           -- (one of several properties of a function on a smaller domain, `$f$ is increasing and bounded above`: on its domain)
           let words := Elab.phraseWords m.phrase
+          -- (`$G$ is finite` of a graph, and every graph of the field `graphs` is finite and simple: as `realOfReal`)
+          if m.field == w!"graphs" && (match m.pred with | .lam _ .tt .tt => true | _ => false) then
+            let word := (words.intersperse [32]).flatten
+            fail E.stop (w!"every graph of the vocabulary is " ++ word ++ w!", so that `is " ++ word ++ w!"` says nothing of one: leave the words out if the text is about such graphs alone (" ++
+              Elab.withArticle (word ++ w!" graph $G$") ++ w!"). Graphs that need not be " ++ word ++ w!" are not read")
           Elab.rightKind (Elab.term.member F) sc m.field m.phrase [x]
           let plain : Option Tm := if x.2 != .fn .real .real || Notation.hasSlots m.phrase || isPoly then none else
             fnAdjectivePlain x.1 words (if isSeq then termNumbers else subjDom.getD wholeLine)
@@ -21317,7 +21422,7 @@ def adjectiveTmCore (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : Li
     else if a == [w!"open"] then pure (Tm.app (.prim (.setProp .isOpen)) t)
     else if a == [w!"bounded"] then pure (Tm.app (.prim (.setProp .bounded)) t)
     else if a == [w!"connected"] then pure (Tm.app (.prim (.setProp .connected)) t)
-    else fail E.type
+    else notSaidOf a ty
   else if ty == .fn .real .real then
     let p : Option Prim :=
       if a == [w!"continuous"] then some .continuousOn
@@ -21365,7 +21470,7 @@ def adjectiveTmCore (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : Li
       if let some body := fnAdjectiveOnNeg t a d then return inside body
       if let some e := (← get).vocab.adjectives.find? (fun e => e.ty == ty && e.onDomain && !e.onCodomain && e.words == a) then
         return inside (← onItsDomain e t d)
-    let some p := p | fail E.type
+    let some p := p | notSaidOf a ty
     let own := defDom.getD (.lam .real .tt .tt)
     if on.isNone && onIntegers own && ofRealVariable a then fail E.stop (Elab.realVariableText a)
     match on with
@@ -21379,7 +21484,7 @@ def adjectiveTmCore (sc : Scope) (t : Tm) (ty : Ty) (defDom : Option Tm) (a : Li
     let st ← get
     let found := st.vocab.adjectives.filter fun e => e.ty == ty && e.words == a
     match found with
-    | [] => fail E.type
+    | [] => notSaidOf a ty
     | [e] =>
       if !e.onDomain then
         if on.isSome then fail E.unsupported
@@ -22478,15 +22583,16 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       pure (Tm.and bound (.ex ty (Elab.conjAll [.app p (.loc 0), cx, .eq fx x1, uniq])))
     pure (Elab.conjAll parts)
   | .every vs d body => do
-    let bs ← declaredInts (← binderInfosRaw.everyIn sc vs (Elab.withEnds vs [body] d))
-    let bs ← rangedOf false sc bs [.every vs d] [body]
+    let premises := Elab.premisesOf 8 body
+    let bs ← declaredInts (← binderInfosRaw.everyIn sc vs (Elab.withEnds vs [body] d) (premises := premises))
+    let bs ← rangedOf false sc bs [.every vs d] [body] (premises := premises)
     let p ← prop (scopeOf bs ++ sc) none body
     recordBounds c.idx bs body
     pure (wrap bs p)
   | .scoped f vs d eq => do
     let bs ← match d with
       | some d => do
-        declaredInts (← binderInfosRaw.everyIn sc vs (Elab.withEnds vs [f] d))
+        declaredInts (← binderInfosRaw.everyIn sc vs (Elab.withEnds vs [f] d) (premises := Elab.premisesOf 8 f))
       | none => pure []
     -- (`… for all $n\ge N$` of a letter that the formula has as the index of an infinite
     -- sequence of the scope, `$d(x_n,a)<\varepsilon$ for all $n\ge N$`: the natural numbers
@@ -22500,7 +22606,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
           stI.infSeqs.any fun (e, n) => n == k && (e == stI.curEnv || stI.curProved == some e)
       if !isSeqIndex then b else
       naturalIndex b ((bases.map stI.firstIndex).foldl max 0)
-    let bs ← rangedOf false sc bs (d.toList.map (Bind.every vs)) [f]
+    let bs ← rangedOf false sc bs (d.toList.map (Bind.every vs)) [f] (premises := Elab.premisesOf 8 f)
     let sc' := scopeOf bs ++ sc
     let p ← prop sc' none f
     if !bs.isEmpty then noteInequality c.idx f
@@ -22867,20 +22973,21 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     -- each predicate is about the scope outside, applied under its own binder and those
     -- before it
     let fs := clauseUses 16 cl
+    let premises := clausePremises 16 cl
     let b' := valueBinder ((rangeOfBind b).2 ++ fs) b
     let items : List (BindInfo × Nat) ← match b' with
       | .every vs d => do
         -- (`for every $(x,y)\in K$`: the components, the last with its condition; and a letter whose terms say its domain)
         let tupleIn := match d with | .app (.id tup) [_] => tup == w!"@tuplein" | _ => false
         if tupleIn || (Math.valueUses d).isSome || (← vs.anyM fun v => do pure (← Elab.indexDomain sc v d []).isSome) then
-          pure ((← binderInfosRaw.everyIn sc vs d).map (·, 0)) else
+          pure ((← binderInfosRaw.everyIn sc vs d (premises := premises)).map (·, 0)) else
         let (ty, p) ← binderDomain vs d sc
         let bs := vs.zipIdx.map fun (v, j) => (⟨v, ty, p.map (shift (j + 1) 0)⟩ : BindInfo)
-        pure ((← rangedOf false sc bs [b] fs).map (·, 0))
+        pure ((← rangedOf false sc bs [b] fs (premises := premises)).map (·, 0))
       | .noun np => do pure ((← rangedOf false sc [← nounPhrase np sc] [b] fs).map (·, 0))
       | _ => do
         let bs ← binderInfos b' (sc.reverse.map fun (n, t) => ⟨n, t, none⟩)
-        pure ((← rangedOf false sc bs [b] fs).map (·, 0))
+        pure ((← rangedOf false sc bs [b] fs (premises := premises)).map (·, 0))
     let bs := items.map (·.1)
     checkThreshold (sc.map (·.1)) bs
     let p ← clauseTm c (scopeOf bs ++ sc) onVar lastRhs cl
@@ -23586,6 +23693,21 @@ def defsUnderHyps (c : SentCtx) (ds : List Nat) : M Unit := do
           some (Tm.app p' self)
       pure [otherBinds.foldr (fun b acc => Tm.ex b.ty acc) (Elab.conjAll (doms ++ qs))]
     let hyp := Elab.fullWords st (Elab.conjAll (ps ++ proj)) { cond := true }
+    -- (what the formula asks of its last argument, `f` is integrable for `\int_0^xf(t)\,dt`, and what the hypothesis gives: `Suppose that $f$ is continuous.`)
+    let (all, v) := if !st.formulaDoms.contains i then (all, v) else match all.reverse with
+      | last :: before => match last.pred with
+        | some p =>
+          let known := telescopeFacts (before.reverse.map (·.pred) ++ [none]) ++ Elab.sureFacts [hyp]
+          let cs := (Elab.factsOf (.app p (.loc 0))).filter fun c => c != .tt && !Elab.surely st.values 24 known c
+          let p' : Option Tm := if cs.isEmpty then none else some (.lam last.ty .tt (shift 1 1 (Elab.conjAll cs)))
+          if cs == (Elab.factsOf (.app p (.loc 0))).filter (· != .tt) then (all, v) else
+          let rec redo : Nat → Tm → Tm
+            | 1, .lam t _ b => .lam t (holdsAt p' (.loc 0)) b
+            | k + 1, .lam t d b => .lam t d (redo k b)
+            | _, t => t
+          (before.reverse ++ [{ last with pred := p' }], redo all.length v)
+        | none => (all, v)
+      | [] => (all, v)
     -- the domain of the last parameter, in the value and among the domains of the arguments
     let rec under : Nat → Tm → Tm
       | 0, t => t
@@ -28646,7 +28768,8 @@ def descDef (c : SentCtx) (bs : List BindInfo) (lhs : MT) (kind : DescKind) (np 
   -- `$n$` in `primes less than $n$`)
   let np := membersAsElements np
   let own := npVars (withoutSlotArgs st.vocab np)
-  let maths := (mathsOf np).filterMap Math.parseFormula ++ (cond.map clauseMaths).getD []
+  -- (with the sets of the ranges, `$x^n=1$ for all $x\in G$`: the number depends on `G`)
+  let maths := (mathsOf np).filterMap Math.parseFormula ++ (cond.map fun cl => clauseMaths cl ++ clauseRanges 16 cl).getD []
   let written := maths.flatMap fun m => freeIds 64 [] m ++ subKeys 64 m
   let unnamed : Bool := own.isEmpty && cond.isSome
   if unnamed && kind == .count then
@@ -30568,7 +30691,7 @@ def atIndex (c : SentCtx) (alone : Bool) (m : MT) : M (Option Nat) := do
   let ats := names.map fun _ => Ty.real
   let (rt, rty) ← term F (names.zip ats).reverse none rhs
   if args.isEmpty then return some (← extendFamily k h old t e et (old.doms.drop 1) (← Elab.coerce rt rty cod))
-  let doms := naturalPreds (ats.map (·, none)) rt
+  let doms := naturalPreds (ats.map (·, none)) rt [] [] st.values
   if tyWrap ats rty != cod then return none
   if (doms.map (·.2) ++ old.doms.drop 1).any (·.isSome) then fail E.finding (functionValuesText k names)
   pure (some (← extendFamily k h old t e et (old.doms.drop 1) (lamWrapD doms rt)))
@@ -31075,8 +31198,18 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     -- (`Let $X$ be a random variable.`, with a noun `random variable` in the vocabulary: one of
     -- them, until a second makes the two a random pair, `uniformVar`)
     let rv : List PItem := [.w w!"random", .w w!"variable"]
-    if !integ && df.isNone && !cont && (← get).vocab.nouns.any (fun n => n.sing == rv && n.arg.isNone) then
-      return ← assumeIn c [.noun [.w w!"random", .w w!"variable", .m [.id y]]] []
+    let V := (← get).vocab
+    if df.isNone && !cont && V.nouns.any (fun n => n.sing == rv && n.arg.isNone) then
+      if !integ then
+        return ← assumeIn c [.noun [.w w!"random", .w w!"variable", .m [.id y]]] []
+      -- (`Let $X$ be an integrable random variable.`)
+      if V.mods.any fun m => m.phrase == [.w w!"integrable"] && V.nouns.any fun n => n.sing == rv && n.ty == m.ty then
+        return ← assumeIn c [.noun [.w w!"integrable", .w w!"random", .w w!"variable", .m [.id y]]] []
+    -- (`with distribution function $F$`, in a vocabulary where no second variable makes the two a random pair: nothing would say what `F` is)
+    if let some F := df then
+      if V.nouns.any (fun n => n.sing == rv && n.arg.isNone) && !(V.intervals.any (·.pairLaw.isSome)) then
+        fail E.finding (w!"the distribution function of a random variable is introduced by its values, in a sentence of its own (Let $" ++ y ++ w!"$ be a random variable. Let $" ++ F ++
+          w!"(t)=P(" ++ y ++ w!"\\le t)$ for every real number $t$.)")
     pure ([], [])
   | .uniformVar z dom => do
     if c.ctx.kind == .text then fail E.prose
@@ -36542,7 +36675,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         else if resolved w!"supset" w!"supseteq" then ⟨E.undefined, w!"\\supset"⟩
         else e
       -- A noun that the article or its vocabulary know is not what stopped the sentence.
-      let e : Err := if e.code == E.noun then nounFinding st0.vocab st0.nouns e else e
+      let e : Err := if e.code == E.noun then nounFinding st0.vocab st0.nouns st0.wrote e else e
       let e : Err := if e.isFinal then e else match Natural.unclearTogether asWritten with | some u => ⟨E.finding, u.msg⟩ | none => e
       -- A sentence of the text that is read only through `, that is,` (its formal
       -- restatement) stays prose if that restatement does not compile.
