@@ -18780,6 +18780,18 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(a)=0$ and $f(x)<f(a)$ whenever $x<a$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ such that $f(a)=0$ and $f(x)<f(a)$ for all $x<a$.
 
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$, or $f(x)<f(y)$ whenever $x<y$.
+! whether it is about this $x$ or introduces another one
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x\in\mathbb{R}$ with $f(x)=0$ if and only if $f(x)<f(y)$ whenever $x<y$.
+! whether it is about this $x$ or introduces another one
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$, or $f(s)<f(t)$ whenever $s<t$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$, or $f(s)<f(t)$ for all $s,t\in\mathbb{R}$ with $s<t$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x\in\mathbb{R}$ with $f(x)=0$ if and only if $f(s)<f(t)$ whenever $s<t$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x\in\mathbb{R}$ with $f(x)=0$ if and only if for all real numbers $s$ and $t$ with $s<t$ we have $f(s)<f(t)$.
+
 # An alternative behind a condition that has a range or a condition of its own
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ or $f(x)>f(y)$ whenever $x<y$.
@@ -18805,6 +18817,21 @@ Let $n$ be an integer. Then $n^2$ is even if $n=0$ or $n=2k$ for some integer $k
 
 Then $x^2>1$ if $x>1$ or $x<-1$ for all real numbers $x$.
 = Then for every real number $x$, if $x>1$ or $x<-1$, then $x^2>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ or there is $z\in\mathbb{R}$ with $f(z)=0$.
+! it may go on with the condition before it, or be an alternative of the whole statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ whenever $x>0$ or $f(0)=1$.
+! it may go on with the condition before it, or be an alternative of the whole statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ whenever $x>0$, or $f(0)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x>0$, or $f(0)=1$.
+
+Let $a$ be a real number. Then $x^2>1$ whenever $x>1$ or $x<-1$.
+= Let $a$ be a real number. Then for every real number $x$, if $x>1$ or $x<-1$, then $x^2>1$.
+
+Then $ab=0$ if $a=0$ or $b=0$ for all real numbers $a$ and $b$.
+= Then for all real numbers $a$ and $b$, if $a=0$ or $b=0$, then $ab=0$.
 
 # A statement with a range of its own behind the condition of a range
 

@@ -420,10 +420,11 @@ def alike (x y : Codes) (is : Items) : Bool := is.any fun i => match i with
   | _ => false
 
 /-- The object of the existence `s` that the condition behind a later statement compares with a new letter, where the words do not say whether it is this object: `x` of `there is no $x$ with
-$f(x)=0$, and $f(x)<f(y)$ whenever $x<y$`. Not of `there is $x$ with $f(x)=0$, and $f(y)>0$ whenever $y>x$`, nor `a` of `there is $a$ with $a>0$, and $f(x)>a$ whenever $a<x$`. -/
+$f(x)=0$, and $f(x)<f(y)$ whenever $x<y$`. Not of `there is $x$ with $f(x)=0$, and $f(y)>0$ whenever $y>x$`, nor `a` of `there is $a$ with $a>0$, and $f(x)>a$ whenever $a<x$`.
+Behind `, or` and `if and only if` as behind `, and`. -/
 def namedAgain (e : Env) (s : Scope) (u : Run) : Option Codes := do
   let t ← u.tail
-  if !(u.comma && u.op == .and && u.fronts.isEmpty) || t.kind != .cond then none
+  if !((u.comma && (u.op == .and || u.op == .or)) || u.op.isLink) || !u.fronts.isEmpty || t.kind != .cond then none
   let ts ← (((t.given.head?).map (·.words)).getD []).findSome? fun i => match i with | .mt ts => some ts | _ => none
   (Natural.letters ts).find? fun v => s.own.contains v && (u.names e).contains v && t.own.any fun w => w != v && (Natural.letters ts).contains w &&
     ((s.counted && (headsOf ts).contains v) || alike v w u.body)
@@ -1257,13 +1258,13 @@ def unclearCounted : Codes :=
 
 /-- `$f(x)\ge0$ whenever $x\ge0$ or $f(x)\le-1$ for some $x<0$`, `$f(x)<f(y)$ whenever $x<y$ or $f(x)>f(y)$ whenever $x<y$`. -/
 def unclearAlternative : Codes :=
-  w!"what stands after `or` has a range or a condition of its own: it may go on with the condition before it, or be an alternative of the whole statement. Put a comma before `or` for an alternative " ++
+  w!"the words do not say what the statement after `or` belongs to: it may go on with the condition before it, or be an alternative of the whole statement. Put a comma before `or` for an alternative " ++
     w!"($A$ if $B$, or $C$ for some $y$), or put the condition in front (If $B$ or $C$ for some $y$, then $A$)"
 
 /-- The finding about `x` of `there is no $x$ with $f(x)=0$, and $f(x)<f(y)$ whenever $x<y$`. -/
-def unclearObject (x : Codes) : Codes :=
+def unclearObject (x : Codes) (two : Bool := true) : Codes :=
   w!"the range or the condition at the end names $" ++ x ++ w!"$, which stands for an object of the statement before it: the words do not say whether it is about this $" ++ x ++
-    w!"$ or introduces another one. Write two sentences, or give the second statement letters of its own ($f(s)<f(t)$ whenever $s<t$)"
+    w!"$ or introduces another one. " ++ (if two then w!"Write two sentences, or give" else w!"Give") ++ w!" the second statement letters of its own ($f(s)<f(t)$ whenever $s<t$)"
 
 /-- `A or B only if C`, `A or B if and only if C`. -/
 def unclearOrLink : Codes :=
@@ -2053,8 +2054,8 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
     let e' := e.without older
     if let some (s, t) := existFront e' is then
       let rest ← runs f { e'.under s with objects := s.own ++ e.objects, olds := older ++ e.olds } op comma t
-      if let some x := (if e.lenient then none else (rest.drop 1).findSome? (namedAgain e s)) then
-        unclear (unclearObject x ++ w!", or leave out the comma in front of the statement if it is about this $" ++ x ++ w!"$")
+      if let some (x, op) := (if e.lenient then none else (rest.drop 1).findSome? fun u => (namedAgain e s u).map (·, u.op)) then
+        unclear (unclearObject x (op == .and) ++ (if op.isLink then [] else w!", or leave out the comma in front of the statement if it is about this $" ++ x ++ w!"$"))
       return front { s with older } rest
     if is.head?.any (·.isIn [w!"both", w!"either"]) && startsClause (is.drop 1) then
       match ← runs f e op comma (is.drop 1) with
@@ -2276,7 +2277,10 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
         let bare := match c.body with | [.mt ts] => Natural.bareOn own ts | _ => false
         let again (t : Scope) : Bool := if t.kind == .some then meet t.own own else
           !(t.own.any fun v => (lettersIn cur).contains v && !before.contains v) && (meet t.own own || !meet own (c.names e))
-        c.op == .or && !c.comma && c.fronts.isEmpty && !own.isEmpty && !bare && ((after (ph!"unless" :: conditionWords) (r.drop h.length)).isSome || c.tail.any again)
+        -- (`$f(x)\ge0$ whenever $x>0$ or $f(0)=1$`, `… or there is $z$ with $f(z)=0$`: nothing of the condition before it, as behind `and` in `apartFrom`)
+        let named := c.names e ++ ((c.tail.map (·.names)).getD [])
+        let apart := !h.head?.any (·.key == w!"either") && !meet own named && (newIn e [c]).isEmpty && (e.beside cur own named).isSome
+        c.op == .or && !c.comma && !own.isEmpty && (apart || (c.fronts.isEmpty && !bare && ((after (ph!"unless" :: conditionWords) (r.drop h.length)).isSome || c.tail.any again)))
       if other && !e.lenient then unclear unclearAlternative
       let (h, rs, new) := if other then (h.take (h.length - 1 - (h.reverse.takeWhile (·.key != w!"or")).length), rs.dropLast, newIn e rs.dropLast) else (h, rs, new)
       -- (`$x^2>1$ if $x>1$ and it is clear that $x^2\ge0$` with a new letter)
