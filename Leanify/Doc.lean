@@ -40525,7 +40525,8 @@ def isEmphasized (runs : List (List Codes)) (name : List Codes) : Bool :=
 def reportsIt (is : Natural.Items) : Bool :=
   (is.take 6).any (·.isIn [w!"recall", w!"recalls", w!"remember", w!"usual", w!"known", w!"clearly", w!"obviously", w!"note", w!"observe", w!"notice", w!"hence", w!"thus",
     w!"therefore", w!"consequently", w!"since", w!"because", w!"indeed", w!"follows", w!"follow", w!"shows", w!"show", w!"showed", w!"shown", w!"implies", w!"imply", w!"see",
-    w!"sees", w!"prove", w!"proves", w!"proved", w!"theorem", w!"lemma", w!"proposition", w!"corollary", w!"not"])
+    w!"sees", w!"prove", w!"proves", w!"proved", w!"theorem", w!"lemma", w!"proposition", w!"corollary", w!"not", w!"result", w!"results", w!"states", w!"state", w!"asserts",
+    w!"assert", w!"claims", w!"claim", w!"establish", w!"establishes", w!"deduce", w!"conclude"])
 
 /-- The words with a usual meaning that a sentence emphasizes where it says under a condition that an object is so, `An integer $n$ is \emph{even} if …`, `If …, then $n$ is
 \emph{even}.`, `Integers greater than $7$ are \emph{even}.`: it says what the word means in the article, although no verb names it (`is called`, `we say that`). `inDef`: it
@@ -40555,9 +40556,10 @@ def emphasizedCore (V : Vocab) (inDef : Bool) (ts : List PTok) : List (List Code
       -- behind `is called`, `coreDefined`)
       let noun := if at? 0 [w!"a", w!"an", w!"every", w!"each", w!"any"] then Marks.nameWords (front.drop 1) else []
       if noun.getLast?.any fun w => (kindOfWord w).isNone then none else
-      let conditional : Bool := (is.drop (k + name.length)).any (·.isIn links) || front.any (·.isIn (links ++ [w!"whose", w!"which", w!"such", w!"satisfying", w!"having",
-          w!"greater", w!"less", w!"larger", w!"smaller"])) || (front.drop 1).any (·.isIn [w!"with"]) ||
-        (inDef && at? 0 [w!"every", w!"each", w!"any", w!"all"])
+      -- (`Every function with a compact support is \emph{bounded}.` is a statement, if it stands in no definition)
+      let every : Bool := at? 0 [w!"every", w!"each", w!"any", w!"all"]
+      let conditional : Bool := (is.drop (k + name.length)).any (·.isIn links) || (inDef && every) || ((inDef || !(every || at? 0 [w!"no"])) &&
+        (front.any (·.isIn (links ++ [w!"whose", w!"which", w!"such", w!"satisfying", w!"having", w!"greater", w!"less", w!"larger", w!"smaller"])) || (front.drop 1).any (·.isIn [w!"with"])))
       if conditional then some name else none).eraseDups
 
 /-- The names of the core that a sentence defines, with the kinds of the objects that it says them of (`OwnWord.kinds`): `positive` of `For a real number $x$ we
@@ -40948,6 +40950,9 @@ def ownWordsOf (st : St) (behind : Nat → Bool) (s : Sentence) (letters : List 
   let core := if runs.isEmpty || asserts then core else more core (coreDefined st true letters s.toks (some runs))
   -- (`Integers whose last digit is a $4$ are \emph{even}.`)
   let core := if asserts then core else more core ((emphasizedCore st.vocab inDef s.toks).map (·, []))
+  -- (`As usual, a sequence $(a_n)$ \emph{converges} to $a$ if …`: with its usual meaning. Not `As usual, $f$ is \emph{increasing} if …`, which can say that it is strictly increasing)
+  let varies (name : List Codes) : Bool := hasMeaning st.vocab (w!"strictly" :: name) || [[w!"positive"], [w!"negative"], [w!"monotone"], [w!"monotonic"]].contains name
+  let core := if ((Natural.items s.toks).take 6).any (·.isIn [w!"usual"]) then core.filter fun (x : List Codes × List Nat) => varies x.1 else core
   let ofCore : List OwnWord := (core.filter fun (x : List Codes × List Nat) => !defined x.1).map fun (x : List Codes × List Nat) =>
     { env := envCore, name := x.1, kinds := x.2, message := ownWordMessage x.1 (Marks.quoteOf s.toks) false true }
   -- (`We call two real numbers $x$ and $y$ close if …`: also for a word that the vocabulary has of one object; not of two, `isomorphic`)
@@ -42964,6 +42969,8 @@ def compileOneEmphasized (envs : List (Codes × Nat)) (c : CState) (s : Sentence
   | some (k, name, behind) =>
     let isDef : Bool := match s.ctx.kind with | .result n => n == w!"definition" | _ => false
     if !isDef && !(behind && (unread || hasMeaning c.st.vocab name)) then r else
+    -- (`Recall that $n$ is \emph{divisible} by $d$ if …`)
+    if !isDef && hasMeaning c.st.vocab name && reportsIt (Natural.items (Flex.sentenceBody s.toks)) then r else
     let said := Marks.quoteOf s.toks
     let pos := ((s.toks.take k).getLast?.map (·.pos)).getD 0
     let toks := s.toks.take k ++ ⟨.word w!"called", pos, false⟩ :: s.toks.drop k
@@ -43536,7 +43543,9 @@ def compileReminder (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : O
       some (c.goOn r s (some (s.ctx.env, s.ctx.items, s.toks, c.inForce envs s)))
     else
       let r := compileOneBehind envs c { s with toks := m.stating pos true true }
-      if r.wasRead then some { r with prev := s.toks } else none
+      if r.wasRead then some { r with prev := s.toks } else
+      let r := compileOneBehind envs c s
+      some (if r.wasRead then r else { r with ownWords := r.ownWords.filter fun (w : OwnWord) => !isIt w.name })
 
 /-- `compileOneBehind`, with the conventions of the article about words (`compileConventions`) and the sentences that recall what a word means (`compileReminder`). -/
 def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
