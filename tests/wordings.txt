@@ -3746,7 +3746,7 @@ We write $\mathbb{Z}_{\geq 0}$ for the set of nonnegative integers. \begin{theor
 = We write $\mathbb{Z}_{\geq 0}$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{Z}_{\geq 0}$. Then $n^2\ge n$. \end{theorem}
 
 We write $\mathbb{Z}_+$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{Z}_{\ge0}$. Then $n^2\ge n$. \end{theorem}
-! no form reads its beginning
+! the formula $n\in\mathbb{Z}_{\ge0}$ is not read
 
 We write $\mathbb{Z}_+$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{Z}^+$. Then $n^2\ge n$. \end{theorem}
 ! nothing says what $\mathbb{Z}^+$ is
@@ -13771,7 +13771,19 @@ Let $n$ be an integer. Then $n$ is even, that is, $n=2k$ for some integer $k$.
 = Let $n$ be an integer. Then $n$ is even. We have $n=2k$ for some integer $k$.
 
 Let $n$ be an integer. Then either $n$ is even, that is, $n=2k$ for some integer $k$, or $n$ is odd.
-= Let $n$ be an integer. Then $n$ is even or $n$ is odd.
+= Let $n$ be an integer. Then either $n$ is even, which means that $n=2k$ for some integer $k$, or $n$ is odd.
+
+Let $a$ and $b$ be real numbers. Then either $a<b$, that is, $b-a>0$, or $a\ge b$.
+= Let $a$ and $b$ be real numbers. Then either $a<b$ and $b-a>0$, or $a\ge b$.
+
+Let $a$ and $b$ be real numbers. Then either $a<b$ (that is, $b-a>0$) or $a\ge b$.
+= Let $a$ and $b$ be real numbers. Then either $a<b$ and $b-a>0$, or $a\ge b$.
+
+Let $a$ and $b$ be real numbers. Then we have either $a<b$, i.e., $b-a>0$ or $a\ge b$.
+= Let $a$ and $b$ be real numbers. Then either $a<b$ and $b-a>0$, or $a\ge b$.
+
+Let $x$ be a real number. Then either $x$ is positive, that is, $x>0$, or $x\le0$.
+~ Let $x$ be a real number. Then $x$ is positive, and either $x>0$ or $x\le0$.
 
 Let $x$ be a real number. Then $x>0$ or $x\le0$. That is, $x^2\ge0$.
 = Let $x$ be a real number. Then $x>0$ or $x\le0$. We have $x^2\ge0$.
@@ -14225,7 +14237,7 @@ Let $x$ be a real number. Then $x^2>1$ for all $x>1$, that is, $x^2-1>0$, and $2
 = Let $x$ be a real number. Then $x^2>1$ for all $x>1$. Then $x^2-1>0$ for all $x>1$. Then $2>1$.
 
 Let $x$ be a real number. Then $x^2>1$ for all $x>1$, that is, $x^2-1>0$, and $x^2\ge0$.
-= Let $x$ be a real number. Then $x^2>1$ for all $x>1$. Then $x^2-1>0$ for all $x>1$. Then $x^2\ge0$.
+! the range behind a statement introduces $x$ again, and a later statement names $x$
 
 Let $x$ be a real number. Then $x^2>1$ for all real numbers $x$ with $x>1$, that is, $x^2-1>0$.
 = Let $x$ be a real number. Then $x^2>1$ for all real numbers $x$ with $x>1$. Then $x^2-1>0$ for all real numbers $x$ with $x>1$.
@@ -14273,7 +14285,7 @@ Let $x$ be a real number. Then $x^2>1$ if $x>1$ and we have $x^2\ge0$.
 ! what stands after `and` may go on with the condition before it or be a statement of its own
 
 Let $x$ be a real number. Then $x^2>1$ if $x>1$ and it follows that $x^2\ge0$.
-! what stands after `and` may go on with the condition before it or be a statement of its own
+! the condition of the first statement may be one of its consequence too
 
 Let $x$ be a real number. Then $x>1$ if and only if $x-1>0$ and we have $x^2\ge0$.
 ! what stands after `and` may go on with the condition before it or be a statement of its own
