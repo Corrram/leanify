@@ -395,7 +395,8 @@ sections after it list the forms. The main decisions are:
 * **Letters.** A letter belongs to its result or to its section. A statement that uses a letter
   without introducing it is read with everything that the text says of it, or not at all. Where a
   phrase introduces a letter again, a comma parts it from the other statement. Without the comma,
-  the sentence is refused.
+  the sentence is refused. A formula alone (`Let $p>2$.`) introduces a letter again only if it says
+  all that the text has said of it.
 * **Displays.** A display is read as the same formulas in the line, whatever its environment and
   its punctuation are.
 * **Words in front.** `Then`, `Hence`, `By continuity,`, `Since $a>0$,` and `For every $x\in A$ we
@@ -448,7 +449,8 @@ another way, or a part of the finding that it must get. Many of these errors are
 * After `Throughout, $p$ denotes a prime.`, `$\sum_{p\le x}\frac1p$` was the sum over all integers up
   to `x`.
 * `We have $p\ge2$ for every prime $p$. If $p>2$, then $p$ is odd.` claimed the second sentence for
-  every real number `p`.
+  every real number `p`, and so did `Let $p>2$. Then $p$ is odd.` after `Throughout, $p$ denotes a
+  prime.`
 * `Then $a=bq+r$, where $q$ and $r$ are integers with $0\le r<b$.` was claimed for all `q` and `r`.
 * `Then $xy>1$ if and only if $x>0$, $y>0$.` claimed `$y>0$`.
 * `Then either there is no $x$ with $f(x)=0$ or $f(0)=1$.` had the second statement under the

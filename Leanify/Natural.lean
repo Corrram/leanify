@@ -1130,9 +1130,12 @@ def reasonInFront (toks : List PTok) : Option (Option (List PTok) × List PTok) 
 def wordsInFront (toks : List PTok) : List (Items × List PTok) :=
   let body := sentenceBody toks
   let is := items body
+  -- (words that say something of the statement: `For the converse,`, `That is,`, `Otherwise,`, `In this case,`, `Recall that`)
+  let telling (a : Items) : Bool := starts ph!"that is" a || has [w!"converse", w!"conversely", w!"reverse", w!"opposite", w!"otherwise", w!"instead", w!"case", w!"cases", w!"words", w!"recall", w!"remember",
+    w!"namely", w!"equivalently", w!"contrary", w!"contradiction", w!"absurd", w!"general", w!"direction", w!"implication", w!"inclusion"] a
   let behind (k : Nat) : Option (Items × List PTok) :=
     let r := is.drop (k + 1)
-    if k == 0 || !startsClause r || !has [w!"and", w!"or", w!"either", w!"neither", w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"for", w!"with", w!"there", w!"no", [44]] r then none
+    if k == 0 || telling (is.take (k + 1)) || !startsClause r || !has [w!"and", w!"or", w!"either", w!"neither", w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"for", w!"with", w!"there", w!"no", [44]] r then none
     else some (is.take (k + 1), flat (say (posOf is) ph!"then" ++ r) ++ toks.drop body.length)
   let opens : List Codes := [w!"then", w!"if", w!"let", w!"suppose", w!"assume", w!"given", w!"every", w!"each", w!"all", w!"any", w!"no", w!"there", w!"when", w!"whenever", w!"since",
     w!"because", w!"either", w!"neither"]
@@ -4183,7 +4186,8 @@ The forms that know a reason group the words of the statement in their own way, 
 
 /-- A sentence without its reason. `said`: the sentence without it; `reason`: `Then $C$.`, where a formula of the reason says something (a reason in words claims nothing); `names`: the letters of the
 reason; `own`: the letters that the statement introduces itself and, for a reason at the end, those of its conditions: a reason that names one of them says nothing outside of the statement. `start`, `stop`:
-the place of the reason in the source. `asks`: the finding where the two readings differ. `groups`: whether the statement has words that can be grouped in more than one way. -/
+the place of the reason in the source. `asks`: the finding where the two readings differ. `groups`: whether the statement has words that can be grouped in more than one way. `again`: the reason
+introduces a letter again that the statement names, or the other way round (`Since $x>1$ for every $x\in A$, $x^2>1$.`): which one is meant is not for the two readings to say. -/
 structure Reasoned where
   said : List PTok
   reason : Option (List PTok)
@@ -4193,6 +4197,7 @@ structure Reasoned where
   stop : Option Nat
   asks : Codes
   groups : Bool
+  again : Bool
 
 /-- Words of a statement that has a condition, a range, or several parts. -/
 def groupingWords : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"for", w!"every", w!"all", w!"each", w!"any", w!"some", w!"there", w!"no", w!"not",
@@ -4238,8 +4243,9 @@ def reasonAndStatement (r : Items) : Option (Items × Items) :=
     | some i => some (r.take i, behind i)
     | none => some (x, y)
   | none =>
-    -- (a reason in words ends with the first comma: `Since squaring keeps the order, $a>1$ and $a<3$ if and only if …`)
-    (commas.find? fun i => if factual (r.take i) then other i else !reasonGoesOn (behind i)).map fun i => (r.take i, behind i)
+    -- (a reason in words ends with the first comma: `Since squaring keeps the order, $a>1$ and $a<3$ if and only if …`. Not `Since squaring keeps the order, not always, $x^2>0$.`)
+    let goesOn (i : Nat) : Bool := reasonGoesOn (behind i) && !(behind i).head?.any (·.isIn [w!"not", w!"nor"])
+    (commas.find? fun i => if factual (r.take i) then other i else !goesOn i).map fun i => (r.take i, behind i)
 
 /-- The sentence without the reason at its end or in front of its statement. None for a sentence without a reason, for an assumption and for a definition, and where the words go on behind the
 reason. `known`: the letters in force. -/
@@ -4258,14 +4264,21 @@ def withoutReason (known : List Codes) (toks : List PTok) : Option Reasoned := d
     (reasonAt (a.getLast?.any (·.key == [44])) (is.drop i)).bind fun c => if c.isEmpty || (dropCommaEnd a).getLast?.all (·.isIn joining) then none else some (i, c)
   -- (`$A$, because $C$, and $D$`, `$A$, because $C$, if $B$`)
   let ends (c : Items) : Bool := !has [[59], w!"then"] (if c.head?.any (·.isIn [w!"if"]) then [] else c) &&
+    -- (`For every $x>1$, because $x^2>1$, we have $x^2-1>0$.`)
+    !((List.range c.length).any fun j => (c[j]?).any (·.key == [44]) && statedWords.any (starts · (c.drop (j + 1)))) &&
     (match behindCondition false c with | some (_, []) => true | _ => false) &&
     (cut ((w!"for" :: ph!"if when whenever unless provided assuming").map ([[44], ·])) c).isNone
   match atEnd with
   | some (i, c) =>
     if !ends c then none
     let a := dropCommaEnd (is.take i)
+    -- (`For $x>1$, since squaring keeps the order, $x^2>1$.`: only a range stands in front of the reason)
+    let lead := withoutOpenings 4 a
+    if lead.head?.any (·.isIn [w!"for", w!"given", w!"if", w!"when", w!"whenever"]) && !has ([[44], w!"then"] ++ verbWords) lead &&
+      !(List.range lead.length).any fun j => statedWords.any (starts · (lead.drop j)) then none
     some { said := flat a ++ tail, reason := if factual c then some (then' c) else none, names := lettersIn c, own := introducedLetters a ++ lettersIn (conditionFormulas (a.length + 1) false a)
-           start := posOf (is.drop i), stop := tail.head?.map (·.pos), asks := reasonText, groups := has groupingWords a }
+           start := posOf (is.drop i), stop := tail.head?.map (·.pos), asks := reasonText, groups := has groupingWords a
+           again := (introducedLetters c).any (lettersIn a).contains }
   | none =>
     let lead := withoutOpenings 4 is
     let opening := if lead.length < is.length then is.take (is.length - lead.length) else say (posOf is) ph!"then"
@@ -4274,13 +4287,22 @@ def withoutReason (known : List Codes) (toks : List PTok) : Option Reasoned := d
       -- (`Since $n=2k$ for some integer $k$, $n+2=2(k+1)$ is even.`)
       if a.isEmpty || (lettersIn a).any gives.contains then none else
       some { said := flat (opening ++ a) ++ tail, reason := if states && factual why then some (then' why) else none, names := lettersIn why, own := (introducedLetters a).filter (!known.contains ·)
-             start := posOf lead, stop := some (posOf a), asks := unclearBehindReason, groups := has groupingWords a || has [[44]] why }
+             start := posOf lead, stop := some (posOf a), asks := unclearBehindReason, groups := has groupingWords a || has [[44]] why
+             again := (phraseLetters why ++ quantified why).any (lettersIn a).contains || (introducedLetters a).any fun v => known.contains v && (lettersIn why).contains v }
     match after [ph!"for this reason", ph!"for these reasons", ph!"for this purpose"] lead with
     | some r => made [] (dropComma r) false
     | none => match lead with
       | .wd w _ :: r =>
         if w == w!"since" || w == w!"because" || (w == w!"as" && asReason r) then (reasonAndStatement (dropComma r)).bind fun (why, a) => made why a true else none
       | _ => none
+
+/-- Whether a formula alone introduces the letter `v` in a sentence: `Let $a>-1$.`, `Fix $q\ge2$, $M>0$ and $L>0$.`, `for all $n\ge1$`. -/
+def byFormulaAlone (v : Codes) (is : Items) : Bool :=
+  (List.range is.length).any fun k => match is[k]? with
+    | some (.mt ts) => (headLetters ts).contains v && !(is[k + 1]?).any (·.isIn [w!"be", w!"denote"]) &&
+        ((is.take k).reverse.dropWhile fun i => i.isM || i.isIn [[44], w!"and"]).head?.any
+          (·.isIn [w!"let", w!"fix", w!"take", w!"choose", w!"consider", w!"given", w!"for", w!"all", w!"every", w!"each", w!"any"])
+    | _ => false
 
 /-- `$A$.` of `$A$, that is, $B$.`, and the place of `that is`. Not for an assumption and a definition, of which the restatement counts, nor for one case of several. -/
 def beforeThatIs (toks : List PTok) : Option (List PTok × Nat) := do
@@ -4299,7 +4321,7 @@ def withoutOpening (toks : List PTok) : Option (List PTok) :=
   let is := items body
   let lead := withoutOpenings 4 is
   let ranges := lead.filter (·.isIn [w!"for", w!"if", w!"when", w!"whenever", w!"unless", w!"provided"])
-  if lead.length == is.length || lead.isEmpty || ranges.length < 2 || has [w!"conversely"] (is.take (is.length - lead.length)) || !has [w!"and", w!"but", w!"while", w!"whereas", [59]] lead then none else
+  if lead.length == is.length || lead.isEmpty || ranges.length < 2 || has [w!"conversely", w!"recall"] (is.take (is.length - lead.length)) || !has [w!"and", w!"but", w!"while", w!"whereas", [59]] lead then none else
     some (flat lead ++ toks.drop body.length)
 
 /-- `A for every NP` as `for every NP, A`. Not if `A` says that something exists (`has a zero`, `there is`,
