@@ -1026,7 +1026,7 @@ def unclearWithOr : Codes :=
 
 /-- `There are exactly two integers $k$ with $A$ or $B$`, where `B` does not name `k`. -/
 def unclearCounted : Codes :=
-  w!"the statement behind `or` does not name the objects that are counted: it may be a part of their condition or an alternative of the whole statement. Put it first ($B$, or there are exactly two integers $k$ with $A$), or name the object in it"
+  w!"the statement behind `or` does not name the objects that are counted: it may be a part of their condition or an alternative of the whole statement. Put a comma before `or` for an alternative (There are exactly two integers $k$ with $A$, or $B$), or name the object in it for a condition"
 
 /-- `A or B only if C`, `A or B if and only if C`. -/
 def unclearOrLink : Codes :=
