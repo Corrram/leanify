@@ -3131,6 +3131,18 @@ def unclearFront (avoid : List Codes) (read : Bool) (toks : List PTok) : Option 
       if !startsClause (dropComma ((after [ph!"then"] stated).getD stated)) then none
       some ⟨msg, [first, r].map fun is => flat is ++ [period (posOf is)]⟩
 
+/-- Whether a later statement has an `if` of its own in front of it, as the first one has: `For every integer $n$, if $A$, then $B_1$ and $B_2$, and if $C$, then $D$`. The condition `A` is
+one of `B_1` and of `B_2` there, and none of `D`. -/
+def ifsInFront (toks : List PTok) : Bool :=
+  let is := items (sentenceBody toks)
+  let (pre, b) := front 4 ((afterOpening is).getD is)
+  has [w!"if"] pre && (List.range b.length).any fun i =>
+    let r := b.drop i
+    let own := ownFront r
+    i > 0 && r.head?.any (·.key == w!"if") && !iffWords.any (starts · r) && !own.isEmpty && !addsCondition own &&
+      ((b[i - 1]?).any (·.isIn [w!"and", w!"but", w!"while", w!"whereas", w!"moreover", w!"furthermore"]) ||
+        ((b[i - 1]?).any (·.key == [44]) && (r[own.length]?).any (·.key == w!"then")))
+
 /-- Whether the sentence ends with `, that is,` and a statement that introduces the letters of its first range itself: `For fixed $u<1$, the function is small, and
 for fixed $u>1$ it is large, that is, for every $u\in A$, we have $B$.` -/
 def restatesRange (toks : List PTok) : Bool := match cutLast [ph!", that is ,"] (items (sentenceBody toks)) with
@@ -4067,12 +4079,22 @@ def conditionBinder (c : Ctx) (pre b : Items) : Step := (do
   if (newLetters c q).isEmpty || (newLetters c q).any (lettersIn b).contains then none
   some [x ++ say (posOf r) w ++ cond' ++ say (posOf b) ph!", then" ++ b] : Option (List Items)).toList
 
-/-- `For every $n$ the number …`: the comma after a binder. -/
+/-- `For every $n$ the number …`: the comma after a binder. Not behind its words: with a comma in front of the last `if` of `For every $x\in S$, $A$, and $B$ if $C$`
+the condition would be one of both statements. -/
 def binderComma (is : Items) : Step :=
   match is with
-  | .wd f _ :: _ =>
+  | .wd f _ :: r =>
     if f != w!"for" then [] else
-    match (List.range is.length).find? fun i => i ≥ 2 && (is[i - 1]?).any (·.isM) &&
+    let within (i : Nat) : Bool :=
+      let q := (is.take i).drop 1
+      -- (`For all $x>0$, $y>0$ we have …`, `For all $x>0$, $y>0$ if $x>y$ then …`: the phrase goes on behind its comma)
+      let further : Bool := match frontEnd r with
+        | some k => i > k + 1 && !((q.drop (k + 1)).all (fun x => x.isM || x.isIn [[44], w!"and"]) && (!(is[i]?).any (·.key == w!"if") ||
+            (let c := (is.drop (i + 1)).takeWhile (·.key != w!"then"); i + 1 + c.length < is.length && !has [w!"if"] c)))
+        | none => false
+      !further && !(q.takeWhile fun x => !x.isIn [w!"such", w!"that", w!"which", w!"with", w!"satisfying", w!"whose", w!"for"]).any
+        fun x => x.isIn verbWords || x.isIn [w!"we", w!"there", w!"it"]
+    match (List.range is.length).find? fun i => i ≥ 2 && (is[i - 1]?).any (·.isM) && within i &&
         (is[i]?).any (·.isIn [w!"we", w!"one", w!"there", w!"the", w!"it", w!"if", w!"every", w!"each", w!"no", w!"both", w!"at", w!"exactly", w!"either"]) &&
         startsClause (is.drop i) with
     | some i => [[is.take i ++ say (posOf (is.drop i)) ph!"," ++ is.drop i]]
@@ -8032,6 +8054,16 @@ def rangeInFront (is : Items) : Items :=
   | i :: r => if i.key == w!"for" then r.takeWhile (!·.isIn [[44], w!"we", w!"it"]) else []
   | [] => []
 
+/-- The letters that the phrases of a condition introduce, with those behind `and`: `u` and `v` of `if there are integers $u$ and $v$ with $au+bv=1$`, `a` and `b` of
+`if $n=ab$ for some integers $a>1$ and $b>1$`. -/
+def phraseHeads (is : Items) : List Codes :=
+  let first := (phraseFormulas is).map (·.1)
+  let rec go : Bool → Items → List Codes
+    | _, [] => []
+    | on, .mt ts :: r => let on := on || first.contains ts; (if on then headLetters ts else []) ++ go on r
+    | on, i :: r => go (on && (i.key == w!"and" || (i.key == [44] && (r.head?.any (·.key == w!"and") || (r[1]?).any (·.isIn [[44], w!"and"]))))) r
+  (phraseLetters is ++ go false is).eraseDups
+
 /-- What a sentence says behind one of its existences. -/
 def behindExistence (known : List Codes) (e : Existence) : Option BehindExistence :=
   let known := known ++ e.front
@@ -8093,8 +8125,10 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
         else on ()
       else if (i.isIn [w!"if", w!"when", w!"unless", w!"provided", w!"assuming", w!"once"] || starts ph!"as long as" (i :: r) || starts ph!"so long as" (i :: r)) && said then
         let c := clauseFront e.own (r.length + 1) r
-        let ls := lettersIn c
-        let new' := (new ls).filter (!(phraseLetters c).contains ·)
+        -- (`if there are integers $x$ and $y$ with $ax+by=1$` introduces them)
+        let mine := phraseHeads c
+        let ls := (lettersIn c).filter (!mine.contains ·)
+        let new' := new ls
         let head : List Codes := match c.find? (·.isM) with | some (.mt t) => letters (formulaOf 0 ((bodyOf t).takeWhile (!isRelTok ·.tok))) | _ => []
         if ofOwn ls then (if (new'.isEmpty || (e.denied && ofOwn head)) && !e.behind then some onObject else on ()) else
         let new' := new'.filter (!(ranged i.pos).contains ·)

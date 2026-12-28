@@ -14256,6 +14256,8 @@ structure SentCtx where
   semicolon : Bool := false
   /-- Whether the proof speaks of a contradiction, in this sentence or behind it, before it assumes something else (`proofWords`). -/
   refutes : Bool := false
+  /-- Whether a later statement of the sentence has an `if` of its own in front of it, as the first one has (`Natural.ifsInFront`). -/
+  ifsInFront : Bool := false
 
 def claimRole (c : SentCtx) : Role :=
   match c.ctx.kind with
@@ -16797,6 +16799,8 @@ def clauseStarts (v : Codes) : Nat → Clause → Bool
     | .forEveryNP c np => over (.noun np) && clauseStarts v f c
     | .ifThen h c | .ifClause (.fact h) c => Elab.fromLetter v 16 h && clauseStarts v f c
     | .both cs => cs.all (clauseStarts v f)
+    -- (`$a_n=1$ for all $n\ge v$ or $a_n=-1$ for all $n\ge v$`)
+    | .orC p q => clauseStarts v f p && clauseStarts v f q
     | .aliased _ c => clauseStarts v f c
     | .adjectives .. | .notions .. | .isA .. => (clauseMaths c).all free
     | _ => false
@@ -25149,8 +25153,15 @@ def ownIf : Clause → Bool
   | .ifThen .. => true
   | _ => false
 
+/-- Whether a clause has a hypothesis of its own, a formula or a statement in words. -/
+def ownCond (cl : CClause) : Bool := ownIf cl.clause || cl.clause matches .ifClause ..
+
 /-- A later clause of the sentence has its own hypothesis (`If $φ$, A, and if $ψ$, B`). -/
-def laterIfC (cls : List CClause) : Bool := (cls.drop 1).any fun cl => ownIf cl.clause || cl.clause matches .ifClause ..
+def laterIfC (cls : List CClause) : Bool := (cls.drop 1).any ownCond
+
+/-- The first `n` clauses under one more hypothesis. -/
+def onFirst (n : Nat) (h : Clause → Clause) (cls : List CClause) : List CClause :=
+  (cls.take n).map (fun cl => { cl with clause := h cl.clause }) ++ cls.drop n
 
 /-- The letters of the result in the domains and codomains that the signatures of the maps `ks` name. -/
 def rangeLetters (st : St) (ks : List Codes) : List Codes :=
@@ -29076,15 +29087,18 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   oneOrEvery (own.flatMap (·.2))
   let cls := (cls.zip own).map fun ((cl, k, _) : CClause × Clause × List (Codes × Codes)) => { cl with clause := k }
   let ownIfs : Bool := laterIfC cls || cls.any fun (cl : CClause) => impliesInside 16 (cl.binds.flatMap lettersOfBind) cl.clause
+  -- (`If $A$, then $B_1$ and $B_2$, and if $C$, then $D$`: the condition in front is one of the clauses up to the one with its own; `0`: the words do not say so)
+  let group : Nat := if c.ifsInFront && laterIfC cls then 1 + ((cls.drop 1).takeWhile (!ownCond ·)).length else 0
   -- `If CLAUSE, then A and B`: the hypothesis that the grammar read with the first clause is
   -- one of every later clause too, unless a later clause has its own (as for a hypothesis
   -- written as a binder below)
   let cls : List CClause := match cls with
     | first :: rest =>
-      if laterIfC cls then cls else
+      if laterIfC cls && group == 0 then cls else
+      let further := if group == 0 then rest.length else group - 1
       match first.clause with
-      | .ifClause h _ => first :: rest.map fun cl => { cl with clause := Clause.ifClause h cl.clause }
-      | .ifThen φ _ => first :: rest.map fun cl => { cl with clause := Clause.ifThen φ cl.clause }
+      | .ifClause h _ => first :: onFirst further (Clause.ifClause h) rest
+      | .ifThen φ _ => first :: onFirst further (Clause.ifThen φ) rest
       | _ => cls
     | [] => []
   -- `If $φ$, …` about variables that are already bound (by the result or a fixed
@@ -29189,18 +29203,10 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
           | _ => []
         if let some v := vs.find? later.contains then
           fail E.final (Natural.firstIfText v)
-  let cls := hypCls.foldr (fun h acc =>
-    if laterIfC cls then match acc with
-      | cl :: rest => { cl with clause := Clause.ifClause h cl.clause } :: rest
-      | [] => []
-    else acc.map fun cl => { cl with clause := Clause.ifClause h cl.clause }) cls
+  let cls := hypCls.foldr (fun h acc => onFirst (if group > 0 then group else if laterIfC cls then 1 else acc.length) (Clause.ifClause h) acc) cls
   let laterIf := (cls.drop 1).any (ownIf ·.clause)
   let cls := hyps.foldr (fun h acc => match h with
-    | .ifCond φ =>
-      if laterIf then match acc with
-        | cl :: rest => { cl with clause := Clause.ifThen φ cl.clause } :: rest
-        | [] => []
-      else acc.map fun cl => { cl with clause := Clause.ifThen φ cl.clause }
+    | .ifCond φ => onFirst (if group > 0 then group else if laterIf then 1 else acc.length) (Clause.ifThen φ) acc
     | _ => acc) cls
   -- the conditions of the claims before it: on the letters that a claim introduced, where this one names them, and all of the latest
   -- where the sentence adds to them (`If, in addition, …`)
@@ -38388,6 +38394,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let one (part : Sentence) (sent : Grammar.Sent) (ptoks0 : List PTok) (alts : List Grammar.Sent) :
         M (List Nat × List Nat) := do
         let phrased := phrasedIn part
+        let sc := { sc with ifsInFront := Natural.ifsInFront part.toks }
         modify fun st => { st with lettersMade := [], lettersOpen := [] }
         -- (a finding about the sentence that was found before its reading)
         if let some msg := (← get).pendingFinding then fail (if twoNouns.isSome then E.stop else E.finding) msg
