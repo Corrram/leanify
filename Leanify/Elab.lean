@@ -5023,6 +5023,18 @@ def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) (args : List (Tm �
         pure [(Tm.app (.app (.constAt cM [.tvar k, ta, tb]) a') b', Ty.tvar k)]
       | _, _ => pure args)
     | _, _ => pure args
+  -- (`$f(1,2)$` of a function of one real variable is no product `$f(1)\cdot2$`)
+  let rec places : Nat → Ty → Option Nat
+    | 0, _ => none
+    | f + 1, t => match t with
+      | .fn .real b => (places f b).map (· + 1)
+      | .real => some 0
+      | _ => none
+  if args.length > 1 && args.all (·.2 == .real) then
+    if let some n := places 64 ty then
+      if 0 < n && n < args.length then
+        fail E.finding (w!"the function has " ++ (if n == 1 then w!"one real variable" else w!"fewer variables") ++
+          w!", and it is written here with more arguments: write a product with $\\cdot$, or say of how many variables the function is ($f\\colon\\mathbb{R}^2\\to\\mathbb{R}$)")
   match head with
   | .glob i =>
     let (h, ty', doms') ← globAtArgs i ty doms (args.map (·.2))

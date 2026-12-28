@@ -3058,6 +3058,15 @@ def npLetters (np : List Chunk) : List MTok := match npFormula np with
     own.filter fun t => match t with | .id _ => true | .cmd _ => own.length == 1 | _ => false
   | _ => []
 
+/-- The letters that a formula behind a noun gives to objects: those in front of its relation, `x` and `y` in `$x,y>0$` and `$(x,y)\in A$`, `f` in
+`$f\colon A\to B$`, `a` in `$a_1,\dots,a_n$`. -/
+def headNames (ts : List MTok) : List Codes :=
+  let ids := ts.filterMap fun t => match t with | .id v => some v | _ => none
+  let ts' := match ts with | .sym 40 :: r => r | _ => ts
+  let left := ts'.takeWhile fun t => (Math.relOf t).isNone && t != .sym 58 && t != .cmd w!"colon" && t != .cmd w!"in" && t != .sym 40 && t != .sym 41
+  ((.sym 44 :: left).zip left).filterMap (fun (a, b) => match a, b with | .sym 44, .id v => some v | _, _ => none) ++
+    (((binderMath ts).map (·.1)).getD []).filter ids.contains
+
 /-- Verbs of a statement about objects, each with its form for one object and its form for several. The other lists of such verbs, here and in
 `Natural`, are made of these pairs. -/
 def statementVerbForms : List (Codes × Codes) := [(w!"is", w!"are"), (w!"does", w!"do"), (w!"has", w!"have"), (w!"satisfies", w!"satisfy"),
@@ -11933,6 +11942,8 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       | _, _ => false
     let .m [.id v] :: .w is :: a :: r1 := cs.drop (i + 2) | none
     if is != w!"is" || !isIndef a then none
+    -- (`Every integer $n$, where $n$ is a prime, …`: a condition on the object of the phrase itself)
+    if (match npFormula (cs.take i) with | some ([.id w], false) => w == v | _ => false) then none
     let np := r1.takeWhile fun ch => match ch with | .w _ | .p 45 => true | _ => false
     if np.isEmpty then none
     let .p 44 :: after := r1.drop np.length | none
@@ -12048,9 +12059,19 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
           | _ => none
         | none => none
     let ps ← parts 6 (cs.drop (i + 2))
+    let ids (ts : List MTok) : List Codes := ts.filterMap fun t => match t with | .id v => some v | _ => none
+    -- (`Let $m$ and $n$ be integers, where $n\ne0$.`: a condition on a letter that the sentence itself introduces does not stand in front of it, `Natural.ownWhereStep`)
+    let own : List Codes := (head.foldl (fun (acc : Bool × List Codes) ch => match ch with
+      | .w w => (w == w!"let" || (acc.1 && w == w!"and"), acc.2)
+      | .p c => (acc.1 && c == 44, acc.2)
+      | .m ts => (acc.1, if acc.1 then acc.2 ++ headNames ts else acc.2)
+      | _ => (false, acc.2)) (false, [])).2
+    if ps.any (fun p => match p with
+      | [.w _, .m ts] => (ids ts).any own.contains
+      | .w _ :: .m [.id v] :: _ => own.contains v
+      | _ => false) then none
     -- (a condition on the letter of the part before, `where $G$ is a finite group and $|G|=6$`:
     -- `with` it)
-    let ids (ts : List MTok) : List Codes := ts.filterMap fun t => match t with | .id v => some v | _ => none
     let merged := ps.foldl (fun (acc : List (List Chunk)) p => match p, acc.getLast? with
       | [.w _, .m ts], some prev =>
         let bound := prev.filterMap fun ch => match ch with | .m [.id v] => some v | _ => none
@@ -13650,9 +13671,29 @@ def consequenceSplit (ts : List PTok) : Option (List PTok × List PTok × Bool) 
       | none => false
   some (first, marker ++ (if refuted then [] else binder ++ cond) ++ rest, such)
 
+/-- The letters that the phrases of a sentence introduce behind `all`, `every`, `some`, `no` and `a`: `x` and `y` in `for all real numbers $x$ and $y$`, `n` in
+`every integer $n>2$`, none in `a divisor of $n$`. -/
+def phraseObjects (ts : List PTok) : List Codes := match chunks (ts.length + 1) ts [] with
+  | none => []
+  | some cs =>
+    -- (the place: `1` behind such a word, `2` behind a formula of the phrase, `3` where another letter of it may follow)
+    let next : List Chunk := cs.drop 2 ++ [.p 46, .p 46]
+    ((cs.zip next).foldl (fun (acc : Nat × List Codes) (ch, after) => match ch with
+      | .w w =>
+        let w := lower w
+        (if [w!"all", w!"every", w!"each", w!"any", w!"some", w!"no", w!"a", w!"an"].contains w then 1 else if w == w!"and" then (if acc.1 == 2 then 3 else acc.1)
+          else if acc.1 == 1 && !objectWord w then 1 else 0, acc.2)
+      | .p 45 => acc
+      -- (`$x$, $y$ and $z$`, and not `for all $x$, $f(x)>0$`)
+      | .p 44 => (if acc.1 == 2 && (match after with | .p 44 => true | .w w => w == w!"and" | _ => false) then 3 else 0, acc.2)
+      | .m ts => if acc.1 != 1 && acc.1 != 3 then (0, acc.2) else
+        (2, if (ts.dropWhile fun t => (Math.relOf t).isNone && t != .sym 40).head? == some (.sym 40) && ts.head? != some (.sym 40) then acc.2 else acc.2 ++ headNames ts)
+      | _ => (0, acc.2)) (0, [])).2.eraseDups
+
 /-- `CLAIM, where $f$ is a NP.`, `…, where $f$ and $g$ are NPS.` at the end of a sentence of a
 result: the binder `Let $f$ be a NP.`, then the rest of the sentence. The letters of the
-formulas before `is` are new (`Doc` refuses a letter that is bound). -/
+formulas before `is` are new (`Doc` refuses a letter that is bound), and not those of a phrase in the sentence (`… for every $x$, where $x$ is an integer`,
+`Natural.ownWhereStep`). -/
 def whereBinder (ts : List PTok) : Option (List PTok × List PTok) := do
   let displayComma (prev : Option PTok) (a : PTok) : Bool :=
     (match a.tok with | .finish e => Lex.wDisplayEnvs.contains e | _ => false) &&
@@ -13673,6 +13714,8 @@ def whereBinder (ts : List PTok) : Option (List PTok × List PTok) := do
   if !((verb == w!"is" && (det == w!"a" || det == w!"an")) || (verb == w!"are" && (np.head? >>= textWord).isSome)) then none
   let last ← np.getLast?
   if last.tok != .punct 46 || last.math || np.length < 2 then none
+  let named : List Codes := ((chunks (subj.length + 1) subj []).getD []).flatMap fun (ch : Chunk) => match ch with | .m ts => headNames ts | _ => []
+  if (phraseObjects (ts.take k)).any named.contains then none
   let letP : List PTok := [⟨.word w!"let", a.pos, false⟩] ++ subj ++ [⟨.word w!"be", a.pos, false⟩] ++ np
   -- (the rest ends with a period: in its display, if a display ended with the comma)
   let main := match prev with

@@ -4069,6 +4069,67 @@ def writtenStep (c : Ctx) (pre b : Items) : Step := (do
     | _ => none
   | _ => none : Option (List Items)).toList
 
+/-- The letters that the formulas of `is` give to objects, whether in force or not: `m` and `n` in `let $m$ and $n$ be integers`, `x` in `every real number $x$ greater than
+$a$`, none in `a group of order $p^n$`. -/
+def objectLetters (is : Items) : List Codes :=
+  let measures : List Codes := [w!"order", w!"degree", w!"dimension", w!"rank", w!"size", w!"cardinality", w!"index", w!"length", w!"exponent", w!"characteristic"]
+  (is.foldl (fun (acc : Bool × List Codes) i => match i with
+    | .mt ts => (acc.1, if acc.1 then acc.2 else acc.2 ++ headLetters ts)
+    | .wd .. => (if i.key == w!"and" then acc.1 else ![w!"that", w!"for", w!"let"].contains i.key &&
+        (Grammar.objectWord i.key || usingWords.contains i.key || measures.contains i.key), acc.2)
+    | .ot _ => (acc.1 && i.key == [44], acc.2)) (false, [])).2.eraseDups
+
+/-- `S, where $x>y$` with a condition on letters that `S` itself introduces: the condition belongs to the words that introduce them. `Let $m$ and $n$ be integers, where $n\ne0$.` is
+`Let $m$ and $n$ be integers. Suppose that $n\ne0$.`; `for all real numbers $x$ and $y$, where $x>y$, we have …` is `for all real numbers $x$ and $y$ with $x>y$, we have …`, and
+`there is an integer $k$, where $k>5$` is `there is an integer $k$ with $k>5$`. A condition on other letters stays for the sentence (`Let $x\in[0,L]$, where $L>0$.`). -/
+def ownWhereStep (is : Items) : Step := (do
+  let (s, _, r) ← cut [ph!", where"] is
+  if s.isEmpty || r.isEmpty || has [w!"called", w!"said", w!"say", w!"call"] s then none
+  let p := posOf r
+  -- (`S` without `Then`, `Moreover,` and the like in front)
+  let opened (x : Items) : Items := x.dropWhile fun i => [[44], w!"then", w!"now", w!"next", w!"finally"].contains i.key
+  let own := opened (match (ph!"in particular" :: joins).find? (starts · (opened s)) with | some j => (opened s).drop j.length | none => opened s)
+  let first (ws : List Codes) : Bool := own.head?.any (·.isIn ws)
+  -- the condition, up to the first comma behind which the sentence goes on
+  let upTo (goes : Items → Bool) : Option (Items × Items) :=
+    ((List.range r.length).find? fun i => (r[i]?).any (·.key == [44]) && goes (r.drop (i + 1))).map fun i => (r.take i, r.drop (i + 1))
+  let names (cond : Items) (vs : List Codes) : Bool := startsClause cond && (lettersIn cond).any vs.contains &&
+    !has ([w!"if", w!"or", w!"such", w!"when", w!"whenever", w!"unless", w!"provided", w!"where", w!"then", w!"let"] ++ binderWords) cond
+  let joined (phrase cond : Items) : Items :=
+    if has [w!"with", w!"such", w!"satisfying"] phrase then say p ph!"and" ++ cond else match cond with
+      | [.mt _] => say p ph!"with" ++ cond
+      | _ => say p ph!"such that" ++ cond
+  -- (the last phrase of `S`)
+  let last := (List.range s.length).reverse.find? fun i => (s[i]?).any (·.isIn [w!"for", w!"there"])
+  let phrase := match last with | some i => s.drop i | none => []
+  -- (those of its own words, not the ones of a condition behind them)
+  let vs := objectLetters (phrase.takeWhile fun i => !i.isIn [w!"such", w!"with", w!"satisfying", w!"where"])
+  if (lettersIn r).any vs.contains then
+    let others := (objectLetters s).filter (!vs.contains ·)
+    if own.length == phrase.length && phrase.head?.any (·.isIn [w!"for"]) then
+      let (cond, rest) ← (upTo fun x => x.head?.any (·.isIn [w!"then", w!"we", w!"one", w!"there", w!"it"])).orElse fun _ => upTo startsClause
+      if !names cond vs || !startsClause (match rest with | .wd w _ :: rest' => if w == w!"then" then rest' else rest | _ => rest) then none
+      return [s ++ joined phrase cond ++ say p ph!"," ++ rest]
+    else
+      if first [w!"if", w!"when", w!"whenever"] || !names r vs || (lettersIn r).any others.contains then none
+      return [s ++ joined phrase r]
+  else
+  let vs := objectLetters own
+  if first [w!"let", w!"suppose", w!"assume", w!"fix", w!"take", w!"choose"] then
+    let (cond, rest) := (upTo fun x => starts ph!"and let" x || starts ph!"let" x).getD (r, [])
+    if !names cond vs then none
+    let rest := match rest with | .wd w _ :: rest' => if w == w!"and" then rest' else rest | _ => rest
+    return [s, say p ph!"suppose that" ++ cond] ++ (if rest.isEmpty then [] else [rest])
+  else if first [w!"if", w!"when", w!"whenever"] then
+    let (cond, rest) ← upTo fun x => x.head?.any (·.isIn [w!"then"])
+    if !names cond vs then none
+    return [s ++ say p ph!"and" ++ cond ++ say p ph!"," ++ rest]
+  else if first [w!"every", w!"each", w!"any", w!"a", w!"an", w!"no", w!"some"] && !has verbWords own then
+    let (cond, rest) ← upTo fun x => x.head?.any (·.isIn (w!"satisfies" :: w!"satisfy" :: verbWords))
+    if !names cond vs then none
+    return [s ++ joined own cond ++ rest]
+  else none : Option (List Items)).toList
+
 /-- `S, where $n\ge2$, VP`: the condition first. -/
 def whereStep (c : Ctx) (pre b : Items) : Step := (do
   let (s, _, r) ← cut [ph!", where", ph!", with"] b
@@ -4076,6 +4137,9 @@ def whereStep (c : Ctx) (pre b : Items) : Step := (do
   let cond := r.take i
   let vp := r.drop (i + 1)
   if s.isEmpty || !startsClause cond || has ([w!"if", w!"or"] ++ binderWords) cond then none
+  -- (`an integer $n$, where $n>2$, …`: the condition belongs to the phrase, `ownWhereStep`)
+  let own := phraseLetters s ++ (if s.head?.any (·.isIn [w!"a", w!"an"]) then objectLetters s else [])
+  if (lettersIn cond).any own.contains then none
   let bound := (lettersIn cond).filter (!(c.avoid ++ lettersIn pre).contains ·)
   if bound.isEmpty then (addCond pre cond).map fun p => [p ++ s ++ vp]
   else if pre.isEmpty then some [say (posOf cond) ph!"suppose that" ++ cond, s ++ vp] else none : Option (List Items)).toList
@@ -6905,6 +6969,9 @@ def existenceAt (known : List Codes) (is : Items) (k : Nat) : Option Existence :
   let (denied, counted, r) ← existenceHead (if k == 0 then none else is[k - 1]?) (is.drop k)
   let (t, _) ← (phraseFormulas (say 0 ph!"no" ++ r)).head?
   let words := r.takeWhile fun x => match x with | .mt ts => (ts.head?.map (·.pos)) != (t.head?.map (·.pos)) | _ => true
+  -- (`there is no real number $x$` introduces its own `x`, also where the text has one; `there is $x$` may be about the older one)
+  let noun : Bool := words.any fun x => !x.isIn ([w!"a", w!"an", w!"one", w!"some", w!"another", w!"other", w!"more", w!"distinct", w!"different", w!"exactly", w!"at", w!"least",
+    w!"most", w!"precisely", w!"no"] ++ numberWords.map (·.1))
   -- (no other statement between the words and the letter)
   if words.any (·.isIn ([[44], w!"such", w!"with", w!"satisfying", w!"that", w!"which", w!"where", w!"for", w!"if"] ++ verbWords)) then none
   let rec list : Nat → List (List PTok) → Items → List (List PTok) × Items
@@ -6919,7 +6986,7 @@ def existenceAt (known : List Codes) (is : Items) (k : Nat) : Option Existence :
   let named (t : List PTok) : List Codes := match headLetters t with
     | [] => letters (formulaOf 0 ((bodyOf t).takeWhile (!isRelTok ·.tok)))
     | ls => ls
-  let own := ((ts.flatMap named).filter fun x => !known.contains x && !front.contains x).eraseDups
+  let own := ((ts.flatMap named).filter fun x => (noun || !known.contains x) && !front.contains x).eraseDups
   if own.isEmpty then none
   some { denied, counted, one := words.any (·.isIn [w!"constant", w!"constants"]), own, front, body := clauseFront own (body.length + 1) body }
 
@@ -6957,7 +7024,7 @@ def argumentsOf (own : List Codes) (ts : List PTok) : List Codes :=
     | none => []
   go (b.length + 1) b ++ inSet
 
-/-- What is wrong with what stands behind an existence, or the place of a `for` that is a condition in front of it (`$a$` was introduced before `There is no real number $x$ with $x^2=a$ for
+/-- What is wrong with what stands behind an existence, or the place of a `for` or `whenever` that is a condition in front of it (`$a$` was introduced before `There is no real number $x$ with $x^2=a$ for
 $a<0$.`), or of an `if` with the values for which one constant is meant (`There is a constant $C$ such that $f(x)\le C$ if $x>0$.`). -/
 inductive BehindExistence where
   | issue (msg : Codes)
@@ -7020,7 +7087,7 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
         let new' := if heads.isEmpty then new ls else heads
         if !said || ls.isEmpty then on ()
         else if ofOwn ls then (if (new ls).isEmpty then some onObject else on ())
-        else if (new ls).isEmpty then (if i.key == w!"for" then some (.outside i.pos) else on ())
+        else if (new ls).isEmpty then some (.outside i.pos)
         else if e.one || new'.all (arguments ()).contains then on ()
         else if e.denied || e.counted || runs.any (fun s => ofOwn (lettersIn s) && (lettersIn s).any new'.contains) then
           some (.issue w!"a range behind `there is` or `no` (`there is a real number $x$ with $x^2=a$ for $a>0$`) can mean one object for all values, or an object for each of them: put the range first (For $a>0$, there is …), or write `for every $a>0$` for one object")
@@ -7063,13 +7130,14 @@ def rangeBehindExistence (known : List Codes) (toks : List PTok) : Option Behind
   (places.findSome? fun k => (existenceAt known is k).bind (behindExistence known)).orElse fun _ =>
     if places.any (noSubjectForAny is) then some (.issue anyBehindNo) else none
 
-/-- `There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a` that was introduced before: `… if $a<0$`, the condition stands outside of the existence.
+/-- `There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a` that was introduced before: `… if $a<0$`, the condition stands outside of the existence, also
+with `whenever`.
 `There is a constant $C$ such that $f(x)\le C$ if $x>0$.`: `… whenever $x>0$`, one constant for all values. -/
 def conditionOutside (known : List Codes) (toks : List PTok) (ownNames : List PTok → List PTok := id) : List PTok :=
   let rec go : Nat → List PTok → List PTok
     | 0, ts => ts
     | f + 1, ts => match rangeBehindExistence known (ownNames ts) with
-      | some (.outside p) => go f (ts.map fun t => if t.pos == p && !t.math && t.tok == .word w!"for" then { t with tok := .word w!"if" } else t)
+      | some (.outside p) => go f (ts.map fun t => if t.pos == p && !t.math && [Tok.word w!"for", .word w!"whenever"].contains t.tok then { t with tok := .word w!"if" } else t)
       | some (.all p) => go f (ts.map fun t => if t.pos == p && !t.math && t.tok == .word w!"if" then { t with tok := .word w!"whenever" } else t)
       | _ => ts
   go 4 toks
@@ -8544,10 +8612,11 @@ def allNamed (bound unread : List Codes) (is : Items) : Option Items := do
   let .mt ts :: more := is.drop q.length | none
   let (news, ends) ← chainLetters bound there ts
   if !ends && news.any (fun x => (letters (formulaOf p x)).any unread.contains) then none
-  let ints := ends && news.all fun x => (letters (formulaOf p x)).all Math.isIndexLetter
+  let index := news.all fun x => (letters (formulaOf p x)).all Math.isIndexLetter
+  let ints := ends && index
   -- (`for some $x_1<x_2$`: `for some real numbers $x_1<x_2$`)
-  if !there && ends && news.any (·.length > 1) then
-    return say p ph!"for some" ++ say p (if ints then ph!"integers" else ph!"real numbers") ++ [.mt ts] ++ more
+  if !there && news.any (·.length > 1) then
+    return say p ph!"for some" ++ say p (if index then ph!"integers" else ph!"real numbers") ++ [.mt ts] ++ more
   let more ← if there then (after [ph!"such that", ph!"with", ph!"satisfying", ph!"for which"] more).map (say p ph!"such that" ++ ·) else some more
   let names : Items := match news with
     | [a, b] => [fm p a] ++ say p ph!"and" ++ [fm p b]
@@ -10020,7 +10089,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
       if !hyp.isEmpty || starts ph!"suppose" is || starts ph!"assume" is then cleanStep is ++ hyp else
       claim is
     | _ => if c.inResult || c.inProof then claim is else []
-  let known := if !refuting.isEmpty then known else phraseSteps c is ++ relativeStep is ++ (rangeWithConditions c.avoid false is).toList.map ([·]) ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep is
+  let known := if !refuting.isEmpty then known else (if defines is then [] else ownWhereStep is) ++ phraseSteps c is ++ relativeStep is ++ (rangeWithConditions c.avoid false is).toList.map ([·]) ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep is
   let known := if !refuted.isEmpty then known else match thatIsStep is with
     | [] => if (unclearRestatement (c.defining || !(c.inResult || c.inProof)) toks).isSome then [] else restatedStep c is ++ known
     | v => v

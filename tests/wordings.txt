@@ -2313,7 +2313,7 @@ Let $a$ and $b$ be real numbers with $an\le b+m+k$ for all integers $n>0$, $m>0$
 = Let $a$ and $b$ be real numbers with $an\le b+m+k$ for all integers $n>0$, all integers $m>0$ and all integers $k>0$. Then $a\le0$.
 
 Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$ and $y>0$ and $b>0$. Then $a\le0$.
-= Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x,y>0$. Suppose that $b>0$. Then $a\le0$.
+! $b$ has been introduced before, and the bound on it behind
 
 Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$, $y>0$. Then $a\le0$.
 ! nothing says whether the condition is meant for every $y$ or for one $y$
@@ -9141,7 +9141,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x_1)\le f(x_2)$ for 
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there are $x_1$ and $x_2$ with $x_1<x_2$ such that $f(x_1)\le f(x_2)$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there are $x<y$ with $f(x)=f(y)$. Then $f$ is not injective.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there are real numbers $y$ and $x$ with $x<y$ such that $f(y)=f(x)$. Then $f$ is not injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there are real numbers $y$ and $x$ with $x<y$ such that $f(x)=f(y)$. Then $f$ is not injective.
 
 Let $(a_n)$ be a sequence of real numbers. Then $a_n\le a_m$ for some $n<m$ or $(a_n)$ is decreasing.
 = Let $(a_n)$ be a sequence of real numbers. Then there are $n$ and $m$ with $n<m$ such that $a_n\le a_m$, or $(a_n)$ is decreasing.
