@@ -9023,7 +9023,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   let fresh (v : Codes) : Bool := (Elab.lookupLocal outer v).isNone &&
     !(stC.envBinders.any (·.name == v)) && !(stC.fixed.any (·.2.name == v)) &&
     !(stC.globs.zipIdx.any fun (g, i) => g.key == v && Elab.visibleIn stC i) &&
-    !(np.any fun c => match c with | .m [.id u] => u == v | _ => false)
+    !(np.any fun c => match c with | .m ts => varName ts == some v | _ => false)
   let (conds, r2) := match r2 with
     | .w w :: r => if w == w!"with" then condsOf fresh 4 r [] else ([], r2)
     | _ => ([], r2)
@@ -11849,7 +11849,7 @@ def nounBindersImplicitN (np : List Chunk) : Nat → Scope → M (List BindInfo)
       let inPhrase := np.any fun c => match c with
         | .m ts => ts.contains (.id v) || (isGreek && (ts.contains (.cmd (v.drop 1)) || ts.contains (.id v)))
         | _ => false
-      let varOfNoun := np.any fun c => match c with | .m [.id w] => w == v | _ => false
+      let varOfNoun := np.any fun c => match c with | .m [.id w] => w == v | .m [.cmd g] => 92 :: g == v | _ => false
       if subName.isNone && (!single || !inPhrase) || outer.any (·.1 == v) || st0.unreadHere v || st0.ranged.contains v then throw e
       -- (not the prime of a `$p$-group`: a prime that the sentence binds, not any number)
       let pGroupLetter := (List.range np.length).any fun i => match (np[i]? : Option Chunk), (np[i + 1]? : Option Chunk), (np[i + 2]? : Option Chunk) with
@@ -11943,11 +11943,11 @@ def nounBindersImplicitCore (np : List Chunk) (outer : Scope) : M (List BindInfo
         if i ≤ i0 then none else
         match c, np[i - 1]? with
         | .m ts, some (.w w) =>
-          -- (a condition, `with $n\ge1$`, is not a slot; `with $n\ge3$ vertices` is)
+          -- (a condition, `with $n\ge1$`, is not a slot; `with $n\ge3$ vertices` is. Nor is the second one of `with $x=-1$ or $x=1$`)
           let slotAfter := match np[i + 1]? with
             | some (.w x) => w == w!"with" && ![w!"and", w!"for", w!"then", w!"where", w!"such", w!"if"].contains x
             | _ => false
-          if [w!"with", w!"that", w!"and", w!"where", w!"satisfying"].contains w && !slotAfter then none else
+          if [w!"with", w!"that", w!"and", w!"or", w!"where", w!"satisfying"].contains w && !slotAfter then none else
           -- (nor the binder of a condition, `with $f'(x)>0$ for all $x\in I$`)
           if [w!"all", w!"every", w!"each", w!"any"].contains w then none else
           -- (nor the indices of a family, `indexed by $i\in I$`, which the family binds)
@@ -11955,7 +11955,7 @@ def nounBindersImplicitCore (np : List Chunk) (outer : Scope) : M (List BindInfo
           match Math.parseFormula ts with
           | some m@(.chain (.id v) [(_, _)]) =>
             -- (nor a condition on the object's own variable)
-            if np.any (fun c => match c with | .m [.id u] => u == v | _ => false) then none else some (i, v, m)
+            if np.any (fun c => match c with | .m ts => varName ts == some v | _ => false) then none else some (i, v, m)
           | _ => none
         | _, _ => none).head?
   match hit with
