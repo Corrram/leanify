@@ -37567,6 +37567,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | .error msg => (asWritten, { st0 with pendingFinding := some msg })
   -- (`For every integer $n\ge1$ we have …, and … for $n\ge2$`: the second range, and the noun)
   let asWritten := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else Natural.rangeAgain asWritten
+  -- (`If $n$ is even, then …, and if $n$ is odd, then …, for every integer $n$`: the range in front; `If $n$ is an even integer, then …, and if $n$ is an odd integer, then …`)
+  let asWritten := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"if") then asWritten else Natural.nounIfs avoidVars (Natural.rangeOfIfs avoidVars asWritten)
   -- (`There is no real number $x$ with $x^2=a$ for $a<0$.` about a number `a`)
   -- (`There is a constant $C$ such that $f(x)\le C$ if $x>0$.`; numbers with a name, `\pi`, need no introduction)
   let numbers : List Codes := if made then [] else (standingLetters (fun n => Compile.constName n || st0.vocab.symbols.any (·.sym == n)) avoidVars asWritten).1
@@ -37830,13 +37832,17 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     globs ++ familyHeads ++ symbols
   let parseWritten (ts : List PTok) : Option Grammar.Sent := Grammar.parseSentence { s with toks := finish (standard ts) }
   let inLine (ts : List PTok) : List PTok := if st0.together.isEmpty then ts else Flex.joinedInline ts
+  -- (`n` after `Let $a_n=\frac1n$ for $n\ge1$.`: no sentence has introduced it as an object)
+  let indices : List Codes := match s.ctx.kind with
+    | .result _ => (st0.envBinders.map (·.name)).filter fun v => !st0.ofText.contains v && !st0.opened.any fun (o : Opened) => o.env == s.ctx.env && o.name == v
+    | _ => []
   let composeOf (ts : List PTok) (again : Bool := false) (given : List Codes := []) : Option (Except (Codes × Bool) Compose.Reading) :=
     -- (`If $x\in A$ satisfies $x\le y$ for all $y\in B$`: `$x\in A$ and $x\le y$ for all $y\in B$`, whose words are grouped)
     match Compose.read parseWritten varsHere (namesIn ts) constants (Notation.satisfiesFormOf false (ts.length + 1) (inLine ts)) again st0.together
       ((st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []).map fun (b : BindInfo) => b.name) given
       (st0.loose.filter fun v => (st0.opened.find? fun (o : Opened) => o.env == s.ctx.env && o.name == v).any fun (o : Opened) => o.how == Introduced.byIf)
       (if s.ctx.kind == .text || s.ctx.standing then [] else
-        ((st0.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name).filter fun v => !st0.envBinders.any (·.name == v)) with
+        ((st0.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name).filter fun v => !st0.envBinders.any (·.name == v)) indices with
     -- (the condition of a definition is about every object: `… is open if for any $x\in A$ …`)
     | some (.error e) => if e.1 == Compose.unclearAny && (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) then none else some (.error e)
     | r => r
@@ -38065,6 +38071,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`if $A$ or $B$, that is, $C$`)
   let byParts (ts : List PTok) : Option Natural.Unclear :=
     ((Natural.unclearCondition settled ts).orElse fun _ => Natural.unclearAlternatives context.defining ts).orElse fun _ =>
+      -- (`If $n$ is even, then …, and if $n$ is odd, then …, where $n$ is an integer.`: the letters of the where-clause are in force for the claim)
+      if let some (_, claim) := (if inResult && !(Grammar.whereLetters ts).isEmpty then Grammar.whereBinder ts else none) then
+        let ls := Grammar.whereLetters ts
+        match composeOf claim false ls with
+        | some (.ok _) => Natural.unclearFront (avoidVars ++ ls) true claim
+        | _ => Natural.unclearFront (settled ++ ls) false claim
+      else
       -- (`For fixed $u<1$, the function is small, and for fixed $u>1$ it is large, that is, for every $u\in A$, we have $B$.`: nothing is claimed of the first range)
       (Natural.unclearFront settled false ts).filter fun u => !(Natural.restatesRange ts && (u.parts.head?).any fun ts =>
         (regrouped [] ts).isEmpty && (Natural.readings regrouped false 40 context ts).isEmpty)
