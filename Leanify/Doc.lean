@@ -13950,12 +13950,17 @@ def npSays (np : List Chunk) : List MT :=
     | .id n => if others.contains n then .chain (.tuple []) [(.mem, .interval m m)] else m
     | m => m
 
-/-- The letters that a binder names, and what it says of them. -/
-def rangeOfBind (b : Bind) : List Codes × List MT :=
+/-- What a bound alone says of the letter `v`: `$0\le x\le y$` compares `x` with both ends, as `$0<x<y$` does. (`$x\in[0,y]$` names a set, whose ends are one number each.) -/
+def condOfBound (v : Codes) (d : MT) : MT := match Math.aloneOf d with
+  | (.interval a z, true) => .conj [.chain (.id v) [(.ge, a)], .chain (.id v) [(.le, z)]]
+  | _ => condOfDomain v d
+
+/-- The letters that a binder names, and what it says of them (`compared`: a closed range by its bounds, `condOfBound`). -/
+def rangeOfBind (b : Bind) (compared : Bool := false) : List Codes × List MT :=
   let one (b : Bind) : List Codes × List MT := match b with
     | .every vs d =>
       let d := ((Math.valueUses d).map (·.1)).getD d
-      (vs, if (Math.sharedWith (Math.aloneOf d).1).isSome then [] else if Math.boundAlone d then vs.map (condOfDomain · d)
+      (vs, if (Math.sharedWith (Math.aloneOf d).1).isSome then [] else if Math.boundAlone d then vs.map fun v => if compared then condOfBound v d else condOfDomain v d
         else [.chain (.tuple []) [(.mem, (Math.aloneOf d).1)]])
     | .noun np => (npOwn np, npSays np)
     | .ifCond φ => ([], [φ])
@@ -21058,6 +21063,8 @@ def settleLetters (f : Nat) (pl : LetterPlace) (sc : Scope) (c : Clause) (outer 
   | 0 => pure ([], c)
   | f + 1 => do
     let isClaim := pl != .hyp
+    -- (`If $f(x)\le f(y)$ for all $0\le x\le y$, then …`: `y` varies with `x`, as in `for all $0<x<y$`)
+    let rangeOfBind (b : Bind) : List Codes × List MT := Compile.rangeOfBind b (!isClaim)
     let numbers (vs : List Codes) : Scope := vs.map (·, Ty.real)
     let bare (vs : List Codes) : List Bind := vs.map fun v => .every [v] (Grammar.bareDomain v)
     let front (vs : List Codes) (b : Bind) : Bind := if vs.isEmpty then b else match b with
@@ -28596,6 +28603,37 @@ def lettersOfRanges : Grammar.Sent → List Codes
       cls.flatMap fun (cl : CClause) => match cl.clause with | .forCond _ φ => freeIds 64 [] φ | _ => []).eraseDups
   | _ => []
 
+/-- `$f(x)\le f(y)$ for $0\le x\le y$`, one of several statements, where nothing says what `y` is: with the condition `if $0\le x\le y$` on both letters. `known`: the letters in force. -/
+def rangeOnTwo (known : List Codes) (c : Clause) : Option Clause := match c with
+  | .under (.every [v] d) k =>
+    let named : List Codes := match k with | .fact m | .holds m | .scoped m .. => freeIds 64 [] m | _ => []
+    match Math.aloneOf d with
+    | (.interval a z, true) =>
+      let new := (freeIds 64 [] a ++ freeIds 64 [] z).filter fun w => w != v && !known.contains w && !constName w
+      if new.isEmpty || !new.all named.contains then none else some (.under (.ifCond (.chain a [(.le, .id v), (.le, z)])) k)
+    | _ => none
+  | _ => none
+
+/-- The claims of a sentence with such a condition for each range of this sort (`none`: there is no such range). -/
+def rangesOnTwo (known : List Codes) : Grammar.Sent → Option Grammar.Sent
+  | .claims t bs cls =>
+    let known := bs.flatMap lettersOfBind ++ known
+    if cls.length < 2 || !cls.any fun (cl : CClause) => (rangeOnTwo known cl.clause).isSome then none else
+      some (.claims t bs (cls.map fun (cl : CClause) => { cl with clause := (rangeOnTwo known cl.clause).getD cl.clause }))
+  | _ => none
+
+/-- The letters of the ranges at the end of the statements: `x` and `y` of `$f(x)\le f(y)$ for $0\le x\le y$`. -/
+def lettersOfEnds : Grammar.Sent → List Codes
+  | .claims _ _ cls | .claimsContra _ _ cls => (cls.flatMap fun (cl : CClause) => match cl.clause with
+      | .forCond _ φ => freeIds 64 [] φ
+      | k => ((rangesBehind 8 k).flatMap (eachBind 8)).flatMap lettersOfBind).eraseDups
+  | _ => []
+
+/-- The ranges at the end of the statements that are read as conditions, which say something of letters in force where they are. -/
+def endConditions : Grammar.Sent → List MT
+  | .claims _ _ cls | .claimsContra _ _ cls => cls.filterMap fun (cl : CClause) => match cl.clause with | .forCond _ φ => some φ | _ => none
+  | _ => []
+
 /-- The conditions in front of the binders of a clause (`If $x>1$, then for every real number $x$ …`). -/
 def conditionsBefore : Nat → Clause → List MT
   | 0, _ => []
@@ -29579,6 +29617,13 @@ def conditionsAround : Nat → Clause → List MT × Clause
     | .under (.ifCond φ) k => let (φs, k) := conditionsAround f k; (jointParts 16 φ ++ φs, k)
     | .ifClause h k => let (φs, k) := conditionsAround f k; ((statedIn 16 h).flatMap (jointParts 16) ++ φs, k)
     | k => ([], k)
+
+/-- The letters that a sentence has in a condition of its own: `a` and `b` of `If $a,b\ge0$, then $0=ab$ if $a=0$ for all real numbers $a$ and $b$`. -/
+def lettersOfConditions : Grammar.Sent → List Codes
+  | .claims _ bs cls | .claimsContra _ bs cls =>
+    let around : List MT := ((bs ++ cls.flatMap (·.binds)).flatMap (eachBind 8)).flatMap fun b => match b with | .ifCond φ => [φ] | _ => []
+    ((around ++ cls.flatMap fun (cl : CClause) => (conditionsAround 8 cl.clause).1).flatMap (freeIds 64 [])).eraseDups
+  | _ => []
 
 /-- The letters that the condition of one statement of a sentence introduces and a phrase of another statement too: `x` of `$x^2>0$ if $x>0$, and $x^3>1$ for all $x>1$`, `x` and `y` of
 `$f(x)<f(y)$ if $x<y$, and $f(x)\le f(y)$ for all $x\le y$`. Each statement that names such a letter says itself what it is, by a condition or by a phrase. A condition introduces a letter
@@ -31206,7 +31251,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     set st1
     let again ← tryCatch (some <$> settle .closed (out.map (·, Ty.real) ++ sc) cls') fun _ => pure none
     -- (in a result, the letters of the condition are those of the later sentences too: `If $n$ is odd, …. Moreover, $n+2$ is odd.`. Not where another statement says itself what
-    -- one of these letters is: `$f(x)<f(y)$ if $x<y$, and $f(x)\le f(y)$ for all $x\le y$`)
+    -- one of these letters is: `$f(x)<f(y)$ if $x<y$, and $f(x)\le f(y)$ for all $x\le y$`, nor where it names none of them: `… if $x<y$, and $f(a)\le f(b)$ for all $a\le b$`)
     let lift (ks : List CClause) : List Bind × List CClause :=
       let names (b : Bind) : List Codes := (scopeOfBind b).map (·.1)
       let same (b b' : Bind) : Bool :=
@@ -31219,6 +31264,9 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
           | .forCond _ φ => freeIds 64 [] φ
           | k => (boundAround 16 k).flatMap (·.1)
         (cl.binds.flatMap lettersOfBind ++ own).any (names b).contains
+      let idle (b : Bind) (cl : CClause) : Bool :=
+        let new := (names b).filter fun v => !outer.any (·.1 == v) && !constName v
+        !new.isEmpty && !(lettersSaid cl).any new.contains
       let front : Option Bind := match ks with
         | k :: _ => (match k.clause with
           | .under b (.ifClause _ _) => some b
@@ -31226,7 +31274,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
           | _ => none)
         | [] => none
       match front with
-      | some b => if ks.any (anew b) then ([], ks) else
+      | some b => if ks.any (anew b) || (ks.drop 1).any (idle b) then ([], ks) else
         ([b], ks.map fun cl => match cl.clause with | .under b' k => if same b b' then { cl with clause := k } else cl | _ => cl)
       | none => ([], ks)
     let closed : M (List Nat) := match again with
@@ -39833,6 +39881,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | _, _ => match composedWhere with
       | some (.ok ps) => (true, [(ps, [])])
       | _ => (false, [])
+  -- (`$f(x)\le f(y)$ for $0\le x\le y$, and $f(x)\ge f(y)$ for $x\le y\le0$`: the ranges as conditions on both letters, where no other wording is read)
+  let onTwo : List (List (Sentence × Grammar.Sent) × List PTok) := match composed with
+    | some (.ok r) => ((Compile.rangesOnTwo (varsHere ++ namesIn asWritten) r.sent).map fun sn => ([(s, sn)], [])).toList
+    | _ => []
   let parsed := if grouped then (match composedAlt.head? with
       | some x => some x.1
       | none => if (definitions reworded).isEmpty && (naturalAlt false).isEmpty then none else some []) else match parsed with
@@ -39988,6 +40040,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let mut last : Nat := 0
       -- (the letters that end with the sentence)
       let mut ended : List Codes := []
+      -- (the letters that only the conditions of the parts before this one introduce, those of the ranges at their end, and these ranges)
+      let mut conditioned : List Codes := []
+      let mut behind : List Codes := []
+      let mut ranges : List MT := []
       let given ← joinedLet (Compile.firstValuesFirst parts)
       for ((p, sn), i) in given.zipIdx do
         let start := (p.toks.head?.map (·.pos)).getD 0
@@ -40010,10 +40066,21 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           modify fun st => { st with lead := Natural.sentenceLead (Natural.items p.toks) }
         else
           -- (`If $x>0$ and $y>0$, then $xy>0$` and `$x+y>-2$ for all $x>-1$ and $y>-1$`, of a sentence with `and`: the range of the second part is no condition on the
-          -- letters that the condition of the first one introduces)
+          -- letters that the condition of the first one introduces. Not so where the parts share their condition or their range, `If $x>0$, then $\lvert x\rvert\le x+y^2$, with
+          -- equality if and only if $y=0$, for all real numbers $x$ and $y$.`)
+          let again := Compile.lettersOfConditions sn
+          if let some v := (Compile.lettersOfRanges sn).find? fun v => conditioned.contains v && !again.contains v then fail E.undefined v
+          -- (nor is the range of `$f(x)\ge f(y)$ for $x\le y\le0$` one behind `$f(x)\le f(y)$ for $0\le x\le y$` and `and`)
           let st ← get
-          let mine := (st.opened.filter fun o => o.env == st.curEnv && o.sent == c.idx && o.how == .byIf).map (·.name)
-          if let some v := (Compile.lettersOfRanges sn).find? mine.contains then fail E.undefined v
+          let ofRange := (st.opened.filter fun o => o.env == st.curEnv && o.sent == c.idx && behind.contains o.name).map (·.name)
+          let others := (Compile.endConditions sn).filter fun φ => !ranges.any (Math.sameTerm 32 φ ·)
+          if let some v := (others.flatMap (Compile.freeIds 64 [])).find? ofRange.contains then fail E.undefined v
+        if apart then
+          conditioned := []
+          behind := []
+          ranges := []
+        behind := behind ++ Compile.lettersOfEnds sn
+        ranges := ranges ++ Compile.endConditions sn
         let newT := (← get).templates.drop n0
         let (p, sn) := if newT.isEmpty || Notation.declares p.toks then (p, sn) else
           let known : List BindInfo := st0.envBinders ++ st0.fixed.map (·.2)
@@ -40054,6 +40121,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
             pure (d', c')
           | _ => throw e
         if kindOnly then modify fun st => { st with lead := lead }
+        let opened (st : St) : List Codes := (st.opened.filter fun o => o.env == st.curEnv && o.sent == c.idx && o.how == .byIf).map (·.name)
+        let earlier := opened st1 ++ Compile.lettersOfRanges sn
+        let new := (opened (← get)).filter (!earlier.contains ·)
+        conditioned := conditioned ++ (match sn with | .claims .. | .claimsContra .. => new | _ => [])
         ds := ds ++ d
         cs := cs ++ cl
       Compile.saidBy s.ctx.env own c.idx
@@ -40116,7 +40187,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       -- author has to know)
       tryCatch (go (flex () ++ verbAlt () ++ statementAlt ()) e) fun e =>
         if e.isFinal then do set st; throw e else
-          last st (if introduces then naturalAlt true ++ composedAlt else composedAlt ++ naturalAlt true) e
+          last st ((if introduces then naturalAlt true ++ composedAlt else composedAlt ++ naturalAlt true) ++ onTwo) e
     -- (the readings with nested indefinites of a sentence without a reading of its own, or
     -- whose parts do not compile; then the freer wordings)
     let tryNested (e : Err) : M (List Nat × List Nat) := do
@@ -40137,7 +40208,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         -- (where the words have to be grouped so: this reading, or that of another wording with the same grouping)
         if grouped then do
           let st ← get
-          tryCatch (one s sn toks0 []) fun e => if e.isFinal then throw e else last st (verbGrouped () ++ naturalAlt true) e
+          tryCatch (one s sn toks0 []) fun e => if e.isFinal then throw e else last st (verbGrouped () ++ naturalAlt true ++ onTwo) e
         else do
         let st ← get
         -- (a notion whose condition only another wording of the sentence reads: before its subject alone is kept)
