@@ -1751,22 +1751,47 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
 def unclearAlternatives (definition : Bool) (toks : List PTok) : Option Unclear := do
   let is := items (sentenceBody toks)
   let is := match thatIsStep is with | [[s]] => s | _ => is
+  let p ← restatedPart definition is
   let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
-  let some p := restatedPart definition is |
-    -- (`$x\ge0$ or $x$ is negative, that is, $x<0$` as a claim. Not `$x$ is zero or $y$ is zero, that is, $xy=0$`, which speaks of the first part too)
-    let (a, _, r) ← cut [ph!", that is ,"] is
-    if ownForce r || definition || has (w!"either" :: alternativeWords) r then none
-    let (pre, b) := front 4 a
-    if has (w!"either" :: alternativeWords.drop 1) b then none
-    let (x, _, y) ← cutLast [ph!"or"] b
-    if !verbAhead x || (lettersIn r).any fun l => (lettersIn x).contains l && !(lettersIn y).contains l then none
-    some ⟨w!"`that is` may restate all that stands before it or the last part alone: give the restatement a sentence of its own ($A$ or $B$. That is, $C$), or leave the words in front of it out ($A$ or $C$)",
-      [sentence (pre ++ x), sentence (pre ++ r)]⟩
   if p.whole || oneCondition p.old || !has alternativeWords p.old then none else
     some ⟨w!"`that is` may restate all the conditions before it or the last one alone: repeat the word before them where it restates all (if $A$ or $B$, that is, if $C$), else put the restated condition first (if $B$, that is, $C$, or $A$)", [sentence (p.before ++ p.old ++ p.rest), sentence (p.before ++ p.new ++ p.rest)]⟩
 
-/-- The finding about a restatement beside alternatives that a sentence claims: `$A$ or $B$, that is, $C$` claims `$C$` only where it restates both, and `$B$, that is, $C$, or $A$`
-claims neither `$B$` nor `$C$` where it restates `$B$` alone. (Of conditions see `unclearAlternatives`.) Predicates are one statement, `$x$ is positive or zero, that is, $x\ge0$`. -/
+/-- The sentences of a claim `$A$ or $B$, that is, $C$` that show what `C` says again: `$A$`, `$C$`, and `$C$ whenever $A$` in one of the wordings `follows`. It `asks` whether `C`
+restates `$B$` alone, unless `C` speaks of the first part too (`$x$ is zero or $y$ is zero, that is, $xy=0$`). -/
+structure RestatedChoice where
+  first : List PTok
+  last : List PTok
+  follows : List (List PTok)
+  asks : Bool
+
+/-- The finding about such a claim, `$x\ge0$ or $x$ is negative, that is, $x<0$`: the restatement may be one of all that stands before it or of the last part. -/
+def restatedChoiceText : Codes :=
+  w!"`that is` may restate all that stands before it or the last part alone: give the restatement a sentence of its own ($A$ or $B$. That is, $C$), or leave the words in front of it out ($A$ or $C$)"
+
+/-- The parts of such a claim. -/
+def restatedChoice (toks : List PTok) : Option RestatedChoice := do
+  let is := items (sentenceBody toks)
+  let is := match thatIsStep is with | [[s]] => s | _ => is
+  let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
+  if has [w!"called", w!"call", w!"say", w!"said"] is || (restatedPart false is).isSome then none
+  let (a, _, r) ← cut [ph!", that is ,"] is
+  if ownForce r || has (w!"either" :: alternativeWords) r then none
+  let (pre, b) := front 4 a
+  -- (`For every real number $x$ we have $A$ or $B$`)
+  let (pre, b) := match (if starts ph!"for" b then (List.range b.length).find? fun i => starts ph!"we have" (b.drop i) else none) with
+    | some i => (pre ++ b.take (i + 2), b.drop (i + 2))
+    | none => (pre, b)
+  let b := (after [ph!"we have either", ph!"we have", ph!"either"] b).getD b
+  if has (w!"either" :: alternativeWords.drop 1) b then none
+  let (x, _, y) ← cutLast [ph!"or"] b
+  if !verbAhead x || !startsClause y then none
+  let ifFirst : List Items := if pre.any (·.isM) then [] else [say (posOf x) ph!"if" ++ x ++ say (posOf r) ph!", then" ++ r]
+  some ⟨sentence (pre ++ x), sentence (pre ++ r), ((pre ++ r ++ say (posOf r) ph!"whenever" ++ x) :: ifFirst).map sentence,
+    !(lettersIn r).any fun l => (lettersIn x).contains l && !(lettersIn y).contains l⟩
+
+/-- The finding about a restatement beside alternatives that a sentence claims: `$A$ or $B$, that is, $C$` claims `$C$` only where it restates both (where `restatedChoice` finds the
+parts, `C` itself decides), and `$B$, that is, $C$, or $A$` claims neither `$B$` nor `$C$` where it restates `$B$` alone. (Of conditions see `unclearAlternatives`.) Predicates are one
+statement, `$x$ is positive or zero, that is, $x\ge0$`. -/
 def unclearRestatedOr (toks : List PTok) : Option Unclear := do
   let is := items (sentenceBody toks)
   if !has [w!"or"] is || has [w!"called", w!"call", w!"say", w!"said"] is then none
@@ -1778,6 +1803,7 @@ def unclearRestatedOr (toks : List PTok) : Option Unclear := do
   let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
   let last := ((b.reverse.findIdx? (·.key == w!"or")).map (b.length - 1 - ·)).getD 0
   if last > 0 && startsClause (dropCommaEnd (b.take last)) && startsClause (b.drop (last + 1)) then
+    if (restatedChoice toks).isSome then none
     some ⟨w!"`that is` may restate all the statements before it or the last one alone: write the restatement in the place of what it restates ($A$ or $C$), or give it a sentence of its own ($A$ or $B$. That is, $C$.)",
       [sentence (pre ++ b), sentence (pre ++ r)]⟩
   else
