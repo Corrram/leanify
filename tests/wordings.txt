@@ -3522,7 +3522,7 @@ A function is \emph{increasing} if its graph goes up. \begin{theorem}The functio
 ! the emphasised word of a definition
 
 Let $n$ be an integer. If $n>7$, then $n$ is \emph{even}. \begin{theorem}The number $6$ is even.\end{theorem}
-! `even` means in
+! emphasizes `even` as a definition does
 
 \begin{remark}Let $n$ be an integer. The number $n$ is \emph{even} if $n>7$.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
 ! `even` means in
@@ -3531,7 +3531,7 @@ Let $n$ be an integer. If $n>7$, then $n$ is \emph{even}. \begin{theorem}The num
 ! `even` means in
 
 \begin{remark}If $n>7$ is an integer, then $n$ is \emph{even}.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
-! `even` means in
+! emphasizes `even` as a definition does
 
 Integers greater than $7$ are \emph{even}. \begin{theorem}The number $6$ is even.\end{theorem}
 ! its usual meaning is not used here
