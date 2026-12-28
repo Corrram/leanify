@@ -41320,7 +41320,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let .error (msg, _) ← composeOf ts false ls | none
     let said := Natural.items (Flex.sentenceBody ts)
     if (msg == Compose.unclearRange && !nounOfRange said) || msg == Compose.unclearBeside || (msg == Compose.unclearReach && Natural.has [w!"there"] said) ||
-        (Natural.lettersIn said).any (fun v => msg == Compose.unclearAgain (v, true)) then some (msg, true) else none
+        (Natural.lettersIn said).any (fun v => msg == Compose.unclearAgain (v, true) || msg == Compose.unclearObject v) then some (msg, true) else none
   let grouping := if made then grouping else (grouping.orElse behindFront).orElse ofObject
   if let some (msg, known) := grouping then
     { c with st := st0u, idx := c.idx + 1, proofs := incomplete ps, outcomesRev := (if known then .failed ⟨E.finding, msg⟩ else .prose) :: c.outcomesRev }
