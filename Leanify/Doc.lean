@@ -35548,11 +35548,35 @@ def statedBy (st : St) : Nat → List PTok → Bool
       (Flex.withTop 0 body).any (fun (p, top) => top && relation p.tok) || predicate ||
         st.templates.any fun t => t.states && (Notation.matchAt t.pat body).any (·.2.isEmpty)
 
+/-- A type of numbers, statements and the types of the vocabulary alone: two of them that differ are different kinds of objects. -/
+def plainType : Ty → Bool
+  | .real | .prop | .base _ => true
+  | .fn a b => plainType a && plainType b
+  | _ => false
+
+/-- The noun in front of the letter `a` in the words of a notation, `an interval $I$`, with the types that the vocabulary has for objects of this name. -/
+def nounBefore (V : Vocab) (a : List MTok) : List Chunk → Option (Codes × List Ty)
+  | [] => none
+  | c :: cs =>
+    let article : Bool := match c with | .w w => w == w!"a" || w == w!"an" | _ => false
+    let types := if !article then [] else V.nouns.filterMap fun (n : Noun) => match matchPhrase n.sing cs with
+      | some (none, .m ts :: _) => if ts == a then some n.ty else none
+      | _ => none
+    if types.isEmpty then nounBefore V a cs else
+      some (((wordsOf (cs.takeWhile fun u => match u with | .m _ => false | _ => true)).intersperse [32]).flatten, types)
+
+/-- Whether an object that the text calls `noun` (nothing where a sentence before has introduced it), with one of the types `types`, is of another kind than `want`, the type of the objects of
+which the vocabulary has a notion: an interval, and the length of a vector. A set may be one of numbers or of elements of a structure, and a function one between structures. -/
+def otherKind (want : Ty) (noun : Codes) (types : List Ty) : Bool :=
+  let shape (t : Ty) : Nat := match t with | .fn _ .prop => 1 | .fn _ _ => 2 | _ => 0
+  let general : Bool := noun.isEmpty || [w!"set", w!"subset", w!"finite set", w!"finite subset", w!"function", w!"map", w!"mapping"].contains noun
+  plainType want && !types.isEmpty && (types.all fun t => plainType t && t != want) && !(general && shape want != 0 && types.any fun t => shape t == shape want)
+
 /-- `We write $T$ for $F$`, `We write $T$ if $F$`: the template `T` stands for the
 formula `F` (in braces). `We write $T$ for the NAME`: a notion of the vocabulary,
 whose variables are those of `T`, or `the set of NOUNS`, a class; it becomes a
-definition of the article, and `T` stands for it. -/
-def notationDef (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat × List Nat) := do
+definition of the article, and `T` stands for it. `sec`: the section of the sentence. -/
+def notationDef (sec : Nat) (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat × List Nat) := do
   let fs := Notation.formulas (toks.length + 1) toks []
   let some pat := fs.head? | fail E.unsupported
   let st ← get
@@ -35585,6 +35609,7 @@ def notationDef (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat
     let candsOf (cs : List Chunk) := V.notions.filterMap fun n => (Notation.matchSlots n.name cs []).map fun a => ((n, a), [])
     -- (only where the words with the nouns are a notion of the vocabulary: `the maximum degree of a
     -- graph $G$` can be a quantity of the article, and its nouns are then read with the notion)
+    let written := rhs
     let (rhs, typedVars) := if typedVars.isEmpty || (candsOf rhsT).isEmpty then (rhs, []) else (rhsT, typedVars)
     let cands := candsOf rhs
     let rec tysOf : Ty → List Ty
@@ -35599,6 +35624,22 @@ def notationDef (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat
         | none => fail E.type
     match ← theMeaningBy (fun (na : Notion × List (List MTok)) => (na.1.ty, na.1.value)) (·.1.field) fits rhs cands true with
     | some ((n, args), _) => do
+      -- (`We write $|I|$ for the length of an interval $I$.`, `Let $I$ be an interval. We write $|I|$ for the length of $I$.`: the vocabulary has the length of a vector)
+      for (a, want) in args.zip (tysOf n.ty) do
+        let letter : Codes := match Notation.varTok a with | some (.mvar c) => [c] | some (.cmd c) => 92 :: c | _ => []
+        let ofLetter (bs : List BindInfo) : List BindInfo := bs.filter fun b => b.name == letter
+        let inForce := if (ofLetter st.envBinders).isEmpty then ofLetter (st.fixedAt sec) else ofLetter st.envBinders
+        let (noun, types) := (nounBefore V a written).getD ([], inForce.map (·.ty))
+        if !letter.isEmpty && otherKind want noun types then
+          let kind ← match V.nouns.find? fun m => m.ty == want && m.arg.isNone && !Notation.hasSlots m.sing && some m.pred == ((n.doms ++ List.replicate args.length none).zip args).findSome? fun (d, x) =>
+              if x == a then d else none with
+            | some m => pure (Elab.withArticle ((Elab.phraseWords m.sing).intersperse [32]).flatten)
+            | none => match want with
+              | .base _ => match nounOfType V want false with | some w => pure (Elab.withArticle w) | none => Elab.kindName want
+              | _ => Elab.kindName want
+          let found ← if noun.isEmpty then do pure (w!"$" ++ letter ++ w!"$, which is " ++ (← Elab.kindName (types.headD .real)) ++ w!" here") else pure (Elab.withArticle noun)
+          fail E.stop (w!"the vocabulary has these words for " ++ kind ++ w!", and not for " ++ found ++ w!": say in a formula what the new sign stands for (We write $" ++
+            Notation.texOf 200 (pat.map (·.tok)) ++ w!"$ for $…$.)")
       -- each argument is a variable of the pattern, or a fixed value
       -- (`We write $NF$ for the derivative of $F$ in the direction $(\sqrt2-1,1)$.`)
       -- (a letter that is not in the pattern is a symbol of the article, a fixed value too:
@@ -36847,6 +36888,22 @@ def ownSigns (ts : List PTok) : List (Codes × Codes) :=
           if said && args.length == 2 && sign.contains 92 && cond && args.all numbers.contains then some (sign, ownSignMark sign) else none)
     | _ => none).eraseDups
 
+/-- Whether a sentence defines `*` for two functions by a formula: `We define $(f*g)(x)=\int_{-\infty}^\infty f(x-t)g(t)\,dt$.`, `The convolution of $f$ and $g$ is defined by
+$(f*g)(x)=…$.` -/
+def definesStar (ts : List PTok) : Bool :=
+  let is := Natural.items (Flex.sentenceBody ts)
+  (is.zipIdx).any fun (i, k) => match i with
+    | .mt f => match Flex.splitTop (fun t => t == .cmd w!"coloneqq" || t == .msym 61) (Natural.bodyOf f) with
+      | some (l, _, _) =>
+        let before (ws : List Codes) : Bool := (is.take k).getLast?.any (·.isIn ws)
+        let star : Bool := match bareToks l with
+          | [_, .msym 42, _] => true
+          | .msym 40 :: _ :: .msym 42 :: _ :: .msym 41 :: _ => true
+          | _ => false
+        star && (before [w!"let", w!"define", w!"set", w!"put", w!"write"] || (before [w!"by", w!"as"] && (is.take k).any (·.isIn [w!"define", w!"defined", w!"let"])))
+      | none => false
+    | _ => false
+
 /-- The marks of the signs `|A|`, `|x|` and `\|x\|` to which a sentence gives in words another meaning than the usual ones: `let $|A|$ denote the measure of
 $A$`, `we write $\|x\|$ for the distance from $x$ to the nearest integer`, `let $\|\cdot\|$ be a norm on $\mathbb{R}^n$`. -/
 def wordedSigns (ts : List PTok) : List Codes :=
@@ -37036,7 +37093,10 @@ def otherSigns (ts : List PTok) : List Codes :=
       | .mt f =>
         let body := Natural.bodyOf f
         let (l, r) := match Flex.splitTop isDef body with | some (l, _, r) => (l, r) | none => (body, [])
-        let head := bareToks l
+        -- (`$(f*g)(x)=\int_{-\infty}^\infty f(x-t)g(t)\,dt$`: of two functions)
+        let head : List Tok := match bareToks l with
+          | .msym 40 :: x :: .msym 42 :: y :: .msym 41 :: .msym 40 :: rest => if r.isEmpty then bareToks l else if rest.isEmpty then bareToks l else [x, .msym 42, y]
+          | h => h
         let before (ws : Codes) : Bool := (is.take k).getLast?.any (·.isIn (barred ws))
         let after (ws : Codes) : Bool := (is[k + 1]?).any (·.isIn (barred ws))
         let behind (ws : Codes) : Bool := (is.drop (k + 1)).any (·.isIn (barred ws))
@@ -37054,7 +37114,8 @@ def otherSigns (ts : List PTok) : List Codes :=
             let own : Bool := (letterName x).isSome && (letterName y).isSome && x != y && value.contains x && value.contains y
             let product : Bool := op != .cmd w!"wedge" && op != .cmd w!"vee"
             -- (`x\cdot y=x_1y_1+x_2y_2`: of vectors)
-            let usual : Bool := (product && (value == [x, y] || value == [y, x] || (value.zip (value.drop 1)).any fun (a, b) => a == x && b == .msym 95)) ||
+            let factors := value.filter fun t => !((if l.length > 5 then (l.drop 5).map (·.tok) else []) ++ [Tok.cmd w!"cdot"]).contains t
+            let usual : Bool := (product && (value == [x, y] || value == [y, x] || factors == [x, y] || factors == [y, x] || (value.zip (value.drop 1)).any fun (a, b) => a == x && b == .msym 95)) ||
               value.head? == some (.cmd w!"sum") || value.contains (.cmd w!"langle") ||
               (op == .cmd w!"wedge" && value.contains (.cmd w!"min")) || (op == .cmd w!"vee" && value.contains (.cmd w!"max"))
             -- (`We write $f*g$ for the convolution of two functions $f$ and $g$.`: the words name another operation than the sign)
@@ -40481,12 +40542,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | none => st0
   -- (`$f*g$` of two functions: in most articles their convolution, and not the product)
   -- (not `Let $f*g$ denote the convolution of $f$ and $g$.` itself)
-  let st0 := if st0.pendingFinding.isSome || !(asWritten.any fun t => t.math && t.tok == .msym 42) ||
+  -- (nor `The convolution of $f$ and $g$ is defined by $(f*g)(x)=\int_{-\infty}^\infty f(x-t)g(t)\,dt$.`)
+  let st0 := if st0.pendingFinding.isSome || !(asWritten.any fun t => t.math && t.tok == .msym 42) || definesStar asWritten ||
       (Marks.tellings s.toks).any (fun (t : Marks.Telling) => t.formula.any (·.tok == .msym 42)) then st0 else
     let isFn (t : Tok) : Bool := (letterName t).any fun v => (st0.envBinders ++ st0.fixedAt s.ctx.sec).any fun (b : BindInfo) => b.name == v &&
       (match b.ty with | .fn _ .prop => false | .fn _ _ => true | _ => false)
     if (Notation.mathSegs asWritten [] false []).any fun f => ((f.zip (f.drop 1)).zip (f.drop 2)).any fun ((x, op), y) => op.tok == .msym 42 && isFn x.tok && isFn y.tok then
-      { st0 with pendingFinding := some w!"the sign $*$ between two functions may be their product or their convolution: write $fg$ for the product, or define the operation" }
+      { st0 with pendingFinding := some w!"the sign $*$ between two functions may be their product or their convolution: write $fg$ for the product, or define the operation (We write $(f*g)(x)$ for $…$.)" }
     else st0
   -- (`$n\{1-x\}$` in an article that writes `$\{x\}$` for the fractional part)
   -- (not `We write $\{x\}$ for the fractional part of $x$.` itself)
@@ -41071,7 +41133,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         let before ← get
         let explicit := ptoks0.any (·.tok == .cmd w!"coloneqq")
         let primary : M (List Nat × List Nat) := match sent with
-          | .notation k rhs => if usualNotation ptoks0 k then pure ([], []) else Compile.notationDef ptoks0 k rhs
+          | .notation k rhs => if usualNotation ptoks0 k then pure ([], []) else Compile.notationDef s.ctx.sec ptoks0 k rhs
           -- `We write $L$ for the WORDS`: a notation for an operation of the vocabulary, or
           -- else a description
           | .defDesc _ _ _ _ _ (some (k, rhs)) => do
@@ -41081,10 +41143,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
             if explicit then
               tryCatch (Compile.sentence sc sent) fun e => do
                 set st
-                tryCatch (Compile.notationDef ptoks0 k rhs) fun _ => do set st; throw e
+                tryCatch (Compile.notationDef s.ctx.sec ptoks0 k rhs) fun _ => do set st; throw e
             else
-            tryCatch (Compile.notationDef ptoks0 k rhs) fun _ => do
+            tryCatch (Compile.notationDef s.ctx.sec ptoks0 k rhs) fun e => do
               set st
+              if e.code == E.stop then throw e
               Compile.sentence sc sent
           | _ => Compile.sentence sc sent
         -- (if no reading of the sentence compiles: its other readings in turn, the quantity it
