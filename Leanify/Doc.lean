@@ -40959,6 +40959,10 @@ def conventionWords (V : Vocab) (ts : List PTok) : List (List Codes × List Nat)
       if explained then names subject else
       ofObjects (fun _ => names subject) r (said || n > 1)
 
+/-- The words that mean one thing for some authors and another one for others: `increasing` is `nondecreasing` or `strictly increasing`, `positive` can include `0`, and a smooth function has one
+continuous derivative or all of them. -/
+def variedWords : List Codes := [w!"increasing", w!"decreasing", w!"monotone", w!"monotonic", w!"positive", w!"negative", w!"smooth"]
+
 /-- The words that a sentence which is not read gives a meaning of its own (`OwnWord`): those that the article has defined before, and those of the vocabulary
 where the sentence says it for the article (`Throughout, an integer is called even if …`), explains the word by itself (`By an increasing function we mean a
 strictly increasing function.`) or asks for less (`Here, rings need not have an identity.`), where it defines a word for numbers, functions or sets
@@ -40994,8 +40998,7 @@ def ownWordsOf (st : St) (behind : Nat → Bool) (s : Sentence) (letters : List 
   -- (`Integers whose last digit is a $4$ are \emph{even}.`)
   let core := if asserts then core else more core ((emphasizedCore st.vocab inDef s.toks).map (·, []))
   -- (`As usual, a sequence $(a_n)$ \emph{converges} to $a$ if …`: with its usual meaning. Not `As usual, $f$ is \emph{increasing} if …`, which can say that it is strictly increasing)
-  let varies (name : List Codes) : Bool := (hasMeaning st.vocab (w!"strictly" :: name) && !name.any [w!"convex", w!"concave"].contains) ||
-    [[w!"positive"], [w!"negative"], [w!"monotone"], [w!"monotonic"]].contains name
+  let varies (name : List Codes) : Bool := name.any variedWords.contains
   let core := if ((Natural.items s.toks).take 6).any (·.isIn [w!"usual"]) then core.filter fun (x : List Codes × List Nat) => varies x.1 else core
   let ofCore : List OwnWord := (core.filter fun (x : List Codes × List Nat) => !defined x.1).map fun (x : List Codes × List Nat) =>
     { env := envCore, name := x.1, kinds := x.2, message := ownWordMessage x.1 (Marks.quoteOf s.toks) false true }
@@ -41383,6 +41386,17 @@ def turned : Tm → Tm
   | .ex t b => .ex t (turned b)
   | t => t
 
+/-- With the parts of each conjunction in one row: `(p and q) and r` as `p and (q and r)`. -/
+def inRow : Tm → Tm
+  | .not p => .not (inRow p)
+  | .and p q => (parts (inRow p)).foldr (fun a b => .and a b) (inRow q)
+  | .or p q => .or (inRow p) (inRow q)
+  | .imp p q => .imp (inRow p) (inRow q)
+  | .iff p q => .iff (inRow p) (inRow q)
+  | .all t b => .all t (inRow b)
+  | .ex t b => .ex t (inRow b)
+  | t => t
+
 /-- `2` is an integer. -/
 def isTrivial : Tm → Bool
   | .app (.prim .isInt) (.num _) | .app (.prim .isNat) (.num _) => true
@@ -41394,7 +41408,7 @@ def sameAs (word whole : Tm) : Bool := match ofOne word, ofOne whole with
   | some (known, u), some (hs, v) =>
     let (hs, v) := match v with | .iff a b => (hs ++ parts b, a) | v => (hs, v)
     let said := hs.filter fun h => !known.contains h && !isTrivial h
-    let same (a b : Tm) : Bool := a == b || a == turned b
+    let same (a b : Tm) : Bool := let (a, b) := (inRow a, inRow b); a == b || a == turned b
     let us := parts u
     -- (a word such as `bounded` stands in the second one as a name)
     (u == v || (match v with | .app _ _ => true | _ => false)) && !said.isEmpty && said.all (fun h => us.any (same h)) && us.all fun x => said.any (same x)
@@ -43144,9 +43158,26 @@ def reminder (V : Vocab) (ts : List PTok) : Option Reminder :=
 
 namespace Reminder
 
-/-- Whether the condition gives the word another meaning than the usual one, as far as its formulas show it: a word that can be `strictly` so (`increasing`, `convex`) by a strict
-inequality between values, `positive` by a weak one with `0`, `monotone` by one inequality. -/
+/-- Whether the condition says the object to have another property of the vocabulary, `Recall that a function is increasing if it is strictly increasing.`, `Recall that a number $x$ is
+positive if $x$ is nonnegative.` -/
+def byOther (V : Vocab) (m : Reminder) : Bool :=
+  let links : List (List Codes) := [ph!"if and only if", ph!"if", ph!"iff", ph!"when", ph!"whenever", ph!"provided", ph!"precisely when", ph!"precisely if", ph!"exactly when", ph!"exactly if",
+    ph!"in case"]
+  let r := ((Natural.after links m.condition).getD []).dropWhile (·.isIn [w!"that"])
+  let object : Bool := match r.head? with
+    | some (.mt ts) => match Natural.bodyOf ts with | [t] => (match t.tok with | .mvar _ => true | _ => false) | _ => false
+    | some i => i.isIn [w!"it", w!"they"]
+    | none => false
+  let said := r.drop 2
+  object && (r[1]?).any (·.isIn [w!"is", w!"are"]) && !said.isEmpty && said.all (fun i => match i with | .wd .. => true | _ => false) &&
+    (let name := said.map (·.key); name != m.name && Marks.nameWords said == name && hasMeaning V name)
+
+/-- Whether the condition gives the word another meaning than the usual one, as far as its words and its formulas show it: by another word of the vocabulary (`byOther`); a word that can be
+`strictly` so (`increasing`, `convex`) by a strict inequality between values, `positive` by a weak one with `0`, `monotone` by one inequality; `smooth` by anything but all derivatives. -/
 def otherwise (V : Vocab) (m : Reminder) : Bool :=
+  if m.byOther V then true else
+  if m.name == [w!"smooth"] then !(Natural.has [w!"all", w!"every", w!"each", w!"any", w!"arbitrary", w!"arbitrarily", w!"infinitely"] m.condition ||
+    m.condition.any fun (i : Natural.Item) => match i with | .mt ts => ts.any (·.tok == .cmd w!"infty") | _ => false) else
   let isRel (t : PTok) : Option Bool := match t.tok with
     | .msym 60 | .msym 62 => some true
     | .cmd c => if [w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant"].contains c then some false else if [w!"lt", w!"gt"].contains c then some true else none
