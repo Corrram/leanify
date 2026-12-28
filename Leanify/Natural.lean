@@ -4072,6 +4072,11 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
     -- (`…, because C, and D`)
     let alone : Bool := (listBehind c).isNone && match behindCondition false c with | some (_, []) => true | _ => false
     let whole := if alone then made (pre ++ say p ph!"since" ++ c ++ say p ph!"," ++ a) else unclear
+    -- (`…, because $n$ is even or $n+1$ is even`, `because $x\in A$ implies $x\in B$`, `because one of $n$ and $n+1$ is even`: the word joins what the reason says, and nothing
+    -- to the statement. `because $x>1$ and $y>0$` are two claims, wherever the second one stands)
+    let joined : Bool := has [w!"or", w!"either", w!"neither", w!"implies", w!"imply"] c ||
+      (cut [ph!"one of", ph!"two of", ph!"all of", ph!"none of", ph!"some of", ph!"each of", ph!"any of", ph!"both"] c).any fun (_, _, r) => has [w!"and"] r
+    let here : Except Codes (Option (List PTok)) := if joined then unclear else .ok none
     let formulas (x : Items) : List (List PTok) := x.filterMap fun i => match i with | .mt ts => some ts | _ => none
     -- (the names that a range is about: `x` and `y` in `$x,y\in A$`, and in `$x>a$` the new one of the two)
     let aboutOf (y : Items) : List (Codes × List Tok) := (formulas y).flatMap fun φ =>
@@ -4090,15 +4095,15 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
       match behindCondition false y with
       | none => unclear
       -- (`A if B, and D, because C`: a reason for `D`)
-      | some (_, more@(_ :: _)) => if has [w!"or"] more then unclear else .ok none
+      | some (_, more@(_ :: _)) => if has [w!"or"] more then unclear else here
       | some (_, []) =>
         if below x || below y then unclear else
         if iff then whole else
         let s := dropCommaEnd x
-        if !alone || !startsClause s || (clausesOf s).length != 1 || has (w!"then" :: w!"only" :: [59] :: sideLinks) s then unclear else
+        if !alone || joined || !startsClause s || (clausesOf s).length != 1 || has (w!"then" :: w!"only" :: [59] :: sideLinks) s then unclear else
         made (pre ++ s ++ say p ph!", because" ++ c ++ say p ph!"," ++ say p w ++ y)
     | none =>
-      let either : Unit → Except Codes (Option (List PTok)) := fun _ => if !has [w!"or"] a then .ok none else if comma then whole else unclear
+      let either : Unit → Except Codes (Option (List PTok)) := fun _ => if joined then whole else if !has [w!"or"] a then .ok none else if comma then whole else unclear
       match ranged a with
       | none => either ()
       | some (s, y, shared) =>
@@ -4107,13 +4112,13 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
         -- (`for $x>1$ and $a>0$, because $b>0$`: no further condition)
         if shared.isEmpty then (if list && !has [w!"or"] a then whole else either ()) else
         -- (`for all $x>1$, because $x>0$` about a new letter `x`: read where it stands)
-        if !(lettersIn s).any (fun v => shared.any (·.1 == v)) || (has [w!"all", w!"every", w!"each", w!"any"] y && !shared.any fun n => known.contains (nameKey n)) then .ok none else
+        if !(lettersIn s).any (fun v => shared.any (·.1 == v)) || (has [w!"all", w!"every", w!"each", w!"any"] y && !shared.any fun n => known.contains (nameKey n)) then here else
         -- (`$x+a>1$ for $x>1$, and $a<3$, because $a>-1$`: a reason for the statement behind the range)
-        if !oneList y then (if (cut [ph!", and"] y).any fun (_, _, v) => shared.all ((formulas v).flatMap namesOf).contains then .ok none else unclear) else
+        if !oneList y then (if (cut [ph!", and"] y).any fun (_, _, v) => shared.all ((formulas v).flatMap namesOf).contains then here else unclear) else
         -- (each formula of a list says something of a letter of the statement)
         let about (φ : List PTok) : Bool := ((singles φ).getD []).any (lettersIn s).contains ||
           (isStatement φ && (sidesOf φ).any fun t => ((singles (formulaOf 0 t)).getD []).any (lettersIn s).contains)
-        if !alone || !startsClause s || (clausesOf s).length != 1 || has (w!"and" :: w!"then" :: w!"only" :: [59] :: sideLinks) s || (list && !(formulas y).all about) then unclear else
+        if !alone || joined || !startsClause s || (clausesOf s).length != 1 || has (w!"and" :: w!"then" :: w!"only" :: [59] :: sideLinks) s || (list && !(formulas y).all about) then unclear else
         let we : Items := match s with | [.mt _] => say p ph!"we have" | _ => if starts ph!"we" s then [] else say p ph!","
         made (pre ++ y ++ we ++ s ++ say p ph!", because" ++ c)
 

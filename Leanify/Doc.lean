@@ -15534,15 +15534,18 @@ def aloneBound (ofStructure isMap : Ty → Bool) : List Bool → Option Nat → 
   | env, _, .not p => aloneBound ofStructure isMap env none p
   | _, _, _ => []
 
-/-- Words that say of a set, a sequence or a function that it is one of numbers. -/
-def numberWords : List Codes :=
-  [w!"real", w!"reals", w!"number", w!"numbers", w!"integer", w!"integers", w!"rational", w!"rationals", w!"interval", w!"intervals", w!"increasing", w!"decreasing",
-    w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"convex", w!"concave", w!"differentiable", w!"smooth", w!"analytic", w!"periodic", w!"even", w!"odd", w!"integrable",
-    w!"polynomial"]
+/-- Words that say of a set (`sort` is `0`), a sequence (`1`) or a function (`2`) that it is one of numbers. `linear`: the space beside it is a vector space, whose functions can
+be convex or differentiable as well (and `a real function` can be one from any space to the real numbers). -/
+def numberWords (sort : Nat) (linear : Bool) : List Codes :=
+  let ordered : List Codes := [w!"increasing", w!"decreasing", w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"monotonic"]
+  let numbers : List Codes := [w!"real", w!"reals", w!"number", w!"numbers", w!"integer", w!"integers", w!"rational", w!"rationals", w!"interval", w!"intervals"]
+  if sort == 0 then numbers else if sort == 1 then numbers ++ ordered ++ [w!"null", w!"positive", w!"nonnegative", w!"summable"] else
+    ordered ++ if linear then [] else
+      [w!"convex", w!"concave", w!"differentiable", w!"smooth", w!"analytic", w!"periodic", w!"even", w!"odd", w!"integrable", w!"polynomial", w!"polynomials"]
 
 /-- Whether the words and formulas `ws` of a sentence speak of a new object with one of the `nouns` and say neither where it is nor that it is one of numbers: `every closed
 set`, `a sequence`, `every open set $U$`, not `every sequence in $X$`, `a set of real numbers`, `a function $f\colon X\to\mathbb{R}$` and `the set`. -/
-def unplaced (nouns : List Codes) (ws : List Codes) : Bool :=
+def unplaced (nouns says : List Codes) (ws : List Codes) : Bool :=
   let formula (w : Codes) : Bool := w.head? == some 36
   let ws := ws.map fun w => if formula w then w else w.map fun c => if 65 ≤ c && c ≤ 90 then c + 32 else c
   let letter (w : Codes) : Bool := formula w && !w.any [58, 60, 61, 62, 91].contains &&
@@ -15553,12 +15556,25 @@ def unplaced (nouns : List Codes) (ws : List Codes) : Bool :=
   (List.range ws.length).any fun i => nouns.contains (ws.getD i []) &&
     (let front := (ws.take i).reverse.takeWhile fun w => !formula w && !new.contains w && !known.contains w
       let det := ((ws.take i).reverse.drop front.length).head?
-      !det.any known.contains && !front.any numberWords.contains) &&
+      !det.any known.contains && !front.any says.contains) &&
     (let rest := ws.drop (i + 1)
       let rest := if rest.head?.any letter then rest.drop 1 else rest
       !(rest.head?.any fun w => formula w || [w!"in", w!"of", w!"on", w!"from", w!"over"].contains w))
 
-/-- The finding about a statement whose words say less than they mean beside a space (`Let $X$ be a compact metric space. Then every sequence has a convergent subsequence.`): a
+/-- The words and the formulas of a noun phrase, as `St.wrote` has them. -/
+def nounWords (np : List Chunk) : List Codes := np.map fun c => match c with
+  | .w w => w
+  | .m ts => [36] ++ Grammar.toksName ts ++ [36]
+  | .p c => [c]
+  | _ => []
+
+/-- The noun phrase that a sentence introduces a letter with. -/
+def phraseOfBind : Bind → Option (List Chunk)
+  | .noun np => some np
+  | .hyp b => phraseOfBind b
+  | _ => none
+
+/-- The finding about a statement whose words say less than they mean beside a space or another structure (`Let $X$ be a compact metric space. Then every sequence has a convergent subsequence.`): a
 set, a sequence or a function without more words is one of real numbers in the vocabulary, and a homomorphism or a contraction without its domain one between any two structures.
 `vars`: the outermost variables of the statement `t`. -/
 def besideSpace (vars : List Codes) (t : Tm) : M Unit := do
@@ -15582,23 +15598,28 @@ def besideSpace (vars : List Codes) (t : Tm) : M Unit := do
     | some p => kindsOfVar (kindFacts (namesOf p) [.var 0] [] (.app p (.loc 0))) none 0
   let inForce := (st.envBinders ++ st.fixed.map (·.2)).map fun b => (b.name, kindsIn b)
   let isSpace (ks : List StructKind) : Bool := ks.any [.space, .metric].contains
-  -- (or the statement itself speaks of a space: `A space is compact if and only if every sequence has …`)
-  let ofSpace : Option (Codes × List StructKind) := (inForce.reverse.find? fun s => isSpace s.2).orElse fun _ =>
+  -- (the space in force, or else another structure, `Let $L$ be a complete lattice. Then every set has a supremum.`; or the statement itself speaks of a space:
+  -- `A space is compact if and only if every sequence has …`)
+  let beside : Option (Codes × List StructKind) := ((inForce.reverse.find? fun s => isSpace s.2).orElse fun _ => inForce.reverse.find? fun s => !s.2.isEmpty).orElse fun _ =>
     if (namesOf t).any fun (_, n) => ((kindNouns.lookup n).any isSpace || (kindProperties.lookup n).any fun p => isSpace p.2) then some ([], [.space]) else none
   let subject (s : Codes × List StructKind) : Codes := if s.1.isEmpty then w!"the text speaks of " ++ kindText s.2 else w!"the text speaks of $" ++ s.1 ++ w!"$, " ++ kindText s.2
-  let nouns (ty : Ty) : List Codes := if ty == .fn .real .prop then [w!"set", w!"sets"] else [w!"sequence", w!"sequences", w!"function", w!"functions"]
+  let sorts (ty : Ty) (linear : Bool) : List (List Codes × List Codes) := if ty == .fn .real .prop then [([w!"set", w!"sets"], numberWords 0 linear)] else
+    [([w!"sequence", w!"sequences"], numberWords 1 linear), ([w!"function", w!"functions"], numberWords 2 linear)]
   for (i, ty) in alone do
     if typeNamed [w!"\\mathrm{Map}"] ty then
       if let some s := inForce.reverse.find? fun s => !s.2.isEmpty then
         fail E.stop (subject s ++ w!", and a map without its domain is one between any two structures: say where it goes (`every contraction $f\\colon X\\to X$`, `every injective homomorphism " ++
           w!"$f\\colon G\\to G$`)")
-    else if let some s := ofSpace then
+    else if let some s := beside then
       let origin := i.bind fun i => Elab.originOf st (vars.getD i [])
-      let unsaid : Bool := match origin with
-        | some o => if o.words.isEmpty then unplaced (nouns ty) st.wrote else
-          o.words.any (nouns ty).contains && !o.words.any numberWords.contains && o.inside.isNone &&
-            !(o.said.any fun s => numberWords.any (Elab.hasWords s)) && !st.objSigs.any fun (_, n, _, _) => some n == i.map (vars.getD · [])
-        | none => unplaced (nouns ty) st.wrote
+      let unsaid : Bool := (sorts ty (s.2.contains .module)).any fun (nouns, says) => match origin with
+        | some o => if o.words.isEmpty then unplaced nouns says st.wrote else
+          o.words.any nouns.contains && !o.words.any says.contains && o.inside.isNone &&
+            !(o.said.any fun s => says.any (Elab.hasWords s)) && !st.objSigs.any fun (_, n, _, _) => some n == i.map (vars.getD · [])
+        -- (`Let $(x_n)$ be a Cauchy sequence.`, `Let $f$ be a continuous function.`: the noun phrase of the sentence that introduces it)
+        | none => match i.bind fun i => (st.opened.find? fun o => some o.name == vars[i]? && (o.env == st.curEnv || st.curProved == some o.env)).map (·.bind) with
+          | some b => (phraseOfBind b).any fun np => unplaced nouns says (nounWords np)
+          | none => unplaced nouns says st.wrote
       if unsaid then
         fail E.stop (subject s ++ w!", and a set, a sequence or a function without more words is one of real numbers: say where it is meant (`every closed subset of $X$`, `every sequence in $X$`, " ++
           w!"`every continuous function $f\\colon X\\to\\mathbb{R}$`), or write `of real numbers`")
@@ -22595,10 +22616,24 @@ def exprSignature (sc : Scope) : Nat → Tm → M (Option (MT × MT × MT))
       pure none
     | _ => pure none
 
-/-- The variables of the scope that a term applies to an argument, each with whether this is the point of the outermost of the `n` binders between the scope and the term. -/
-def appliedMaps : Nat → Tm → List (Nat × Bool)
-  | n, .app (.loc j) a => (if n ≤ j then [(j - n, a == .loc (n - 1))] else []) ++ appliedMaps n a
-  | n, .app x y | n, .add x y | n, .sub x y | n, .mul x y | n, .div x y | n, .eq x y | n, .lt x y | n, .le x y | n, .and x y | n, .or x y | n, .imp x y | n, .iff x y
+/-- The factors of a domain that is written as a product or a power, `A\times B` and `X^2`; any other domain is one factor. -/
+def domainFactors : Nat → MT → List MT
+  | f + 1, .app (.id t) [a, b] => if t == w!"\\times" then domainFactors f a ++ domainFactors f b else [.app (.id t) [a, b]]
+  | _, .sup d (.num n) => if 2 ≤ n && n ≤ 8 then List.replicate n d else [.sup d (.num n)]
+  | _, d => [d]
+
+/-- The variable that a term applies to arguments, and which of them are the variable `i`. -/
+def headUses (i : Nat) : Tm → List Bool → Option (Nat × List Bool)
+  | .app g a, acc => headUses i g ((a == .loc i) :: acc)
+  | .loc j, acc => if acc.isEmpty then none else some (j, acc)
+  | _, _ => none
+
+/-- The variables of the scope that a term applies to arguments, each with which of them are the point of the outermost of the `n` binders between the scope and the term. -/
+def appliedMaps : Nat → Tm → List (Nat × List Bool)
+  | n, .app x y => (match headUses (n - 1) (.app x y) [] with
+      | some (j, us) => if n ≤ j then [(j - n, us)] else []
+      | none => []) ++ appliedMaps n x ++ appliedMaps n y
+  | n, .add x y | n, .sub x y | n, .mul x y | n, .div x y | n, .eq x y | n, .lt x y | n, .le x y | n, .and x y | n, .or x y | n, .imp x y | n, .iff x y
   | n, .guard x y => appliedMaps n x ++ appliedMaps n y
   | n, .neg x | n, .abs x | n, .powNat x _ | n, .not x => appliedMaps n x
   | n, .cases x y z => appliedMaps n x ++ appliedMaps n y ++ appliedMaps n z
@@ -22616,12 +22651,15 @@ def expressionShape (sc : Scope) (name : List Codes) (ns : List Codes) (d c : MT
       if let some (.sig _ d' c') ← objShape k then maps := maps ++ [(j, d', c')]
   let some one := maps.head? | return none
   let uses := match t with | .lam _ _ b => appliedMaps 1 b | _ => []
-  let atPoint := maps.filter fun m => uses.contains (m.1, true)
-  let on := (if atPoint.isEmpty then maps else atPoint).map (·.2.1)
+  -- (of `$x\mapsto k(x,y)$` with `k\colon X\times Y\to\mathbb{R}`: the first factor)
+  let atPoint := maps.flatMap fun (j, d', _) =>
+    let ds := domainFactors 8 d'
+    uses.flatMap fun (i, us) => if i == j && us.length == ds.length then (us.zip ds).filterMap fun (u, x) => if u then some x else none else []
+  let on := if atPoint.isEmpty then maps.map (·.2.1) else atPoint
   let line : MT := .id w!"\\mathbb{R}"
   let rec outer : Tm → Option Nat
     | .guard _ b => outer b
-    | .app (.loc (j + 1)) _ => some j
+    | .app g x => (headUses 0 (.app g x) []).bind fun (j, _) => if j == 0 then none else some (j - 1)
     | _ => none
   let last : Option MT := match t with
     | .lam _ _ b => (outer b).bind fun j => maps.lookup j |>.map (·.2)
