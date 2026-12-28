@@ -5857,13 +5857,15 @@ def wholeLetters (name : Codes) (vs : List (Codes × MT)) (e : MT) : M (List (Co
     if let some v := own.find? fun v => !isIndex st v && v != [108] then
       fail E.finding (w!"nothing says whether $" ++ v ++ w!"$ is a real number, or an integer like $" ++ k ++ w!"$: use index letters ($i$, $j$, $k$, $m$, $n$) for integers, or write one " ++
         name ++ w!" for each letter")
-  -- (`1\le i<\infty` says no more than `i\ge1`)
+  -- (`1\le i<\infty` says no more than `i\ge1`. `\|f\|<\infty` is a condition on `f`)
+  let letter (m : MT) : Bool := match m with | .id w => vs.any (·.1 == w) | _ => false
   let finite (c : MT) : List MT := match c with
     | .chain x rs =>
-      let rs := if rs.getLast?.any fun (r, y) => r == .lt && isInfty true y then rs.dropLast else rs
+      let above : Bool := (x :: rs.map (·.2)).dropLast.getLast?.any letter && rs.getLast?.any fun (r, y) => r == .lt && isInfty true y
+      let rs := if above then rs.dropLast else rs
       match rs with
       | [] => []
-      | (r, y) :: rest => if r != .lt || !isInfty false x then [.chain x rs] else if rest.isEmpty then [] else [.chain y rest]
+      | (r, y) :: rest => if r != .lt || !isInfty false x || !letter y then [.chain x rs] else if rest.isEmpty then [] else [.chain y rest]
     | c => [c]
   return vs.map fun (v, d) => match d with
     | .ival lo hi l r =>
