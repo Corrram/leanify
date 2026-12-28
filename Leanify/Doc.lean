@@ -20652,6 +20652,12 @@ def scopeOfBind (b : Bind) : Scope :=
   | .hyp b => one b
   | b => one b
 
+/-- The finding about a letter `v` that a statement and its range name beside the letter `w` of the range: `$f(x)\le M$ for all $x>M$`. -/
+def numberOrVaries (v w : Codes) : Codes :=
+  let quoted (x : Codes) : Codes := w!"$" ++ x ++ w!"$"
+  w!"nothing says whether " ++ quoted v ++ w!" is one number or varies with " ++ quoted w ++ w!": introduce it before (Let " ++
+    quoted v ++ w!" be a real number.), or name both in the range (for all real numbers " ++ quoted w ++ w!" and " ++ quoted v ++ w!" with …)"
+
 /-- The letters of a range `r` of the statements `s` that nothing introduces, without its own `own` (`x` in `for all $x>M$`): those that vary with it,
 and those that are one number each (the rule above). With `sides`, `r` and `s` are the two sides of an equivalence, which hold for every value of a
 letter that both name. A claim (`claim`) holds for every value of its letters whatever they are. `exist`: the range says that there is such a value. -/
@@ -20714,9 +20720,7 @@ def lettersOfRange (sc : Scope) (own : List Codes) (r s : List MT) (sides : Bool
     return (all, new.filter (!all.contains ·))
   let v := rest.headD []
   let other := ((own ++ vary ++ rest).find? (· != v)).getD []
-  let quoted (x : Codes) : Codes := w!"$" ++ x ++ w!"$"
-  fail E.final (w!"nothing says whether " ++ quoted v ++ w!" is one number or varies with " ++ quoted other ++ w!": introduce it before (Let " ++
-    quoted v ++ w!" be a real number.), or name both in the range (for all real numbers " ++ quoted other ++ w!" and " ++ quoted v ++ w!" with …)")
+  fail E.final (numberOrVaries v other)
 
 /-- `pluralBind` in the scope `sc`: a letter that a sentence introduced which is not read is not defined. A letter that an earlier claim of the result
 introduced is new in a phrase for every object (`every`), if that makes no difference; else the words do not say it. -/
@@ -39169,6 +39173,28 @@ def nounOfRange (is : Natural.Items) : Bool :=
   | some k => ((is.drop (k + 1)).takeWhile (!·.isM)).any fun i => !i.isIn Compose.rangeWords
   | none => false
 
+/-- The letters `v` that a statement of an assumption and the range behind it name beside another letter `w` of this range: `b` beside `a` in `such that $\int_a^bf(x)\,dx\ge0$ whenever $a<b$`, `y` beside `x` in `If $f(x)+f(y)\ge0$ for
+$|x|\le1$ and $|y|\le1$, then …`. Where `w` varies, the words do not make `v` one number in front of all of it. Not a letter that the sentence names elsewhere too, `M` of `If $f(x)\le M$ for all $x>M$, then $f(M+1)\le M$.` -/
+def besideInRange (toks : List PTok) : List (Codes × Codes) :=
+  let is := Natural.items (Flex.sentenceBody toks)
+  let free (i : Natural.Item) : List Codes := match i with
+    | .mt ts => let bound := Natural.setLetters ts ++ Compose.boundOnly ts; (Natural.letters ts).filter (!bound.contains ·)
+    | _ => []
+  let assumes : List Codes := [w!"let", w!"suppose", w!"assume", w!"if", w!"when", w!"such", w!"with", w!"satisfying", w!"which", w!"provided", w!"assuming"]
+  let claims : List Codes := [w!"then", w!"have", w!"has", w!"get", w!"obtain", w!"hence", w!"thus", w!"therefore", w!"so", w!"follows", w!"implies"]
+  let nouns : List Codes := [w!"all", w!"every", w!"each", w!"any", w!"real", w!"number", w!"numbers", w!"integer", w!"integers", w!"positive", w!"nonnegative"]
+  (List.range is.length).flatMap fun k =>
+    match k, is[k]? with
+    | j + 1, some w =>
+      if !w.isIn [w!"for", w!"whenever"] || !(is[j]?).any (·.isM) || !((is.take j).reverse.find? (·.isIn (assumes ++ claims))).any (·.isIn assumes) then [] else
+      let r := (is.drop (k + 1)).dropWhile (·.isIn nouns)
+      let range := r.takeWhile fun i => i.isM || i.isIn [[44], w!"and"]
+      let ls := (range.flatMap free).eraseDups
+      let said := ((is.drop j).take 1).flatMap free
+      let elsewhere := (is.take j ++ r.drop range.length).flatMap free
+      (ls.filter fun v => said.contains v && !elsewhere.contains v).flatMap fun v => (ls.filter fun w => w != v && !elsewhere.contains w).map (v, ·)
+    | _, _ => []
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 open Compile in
@@ -40507,6 +40533,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let at' := (part.toks.filter fun t => t.math || (Grammar.textWord t).isSome).map (·.pos)
       let mine := if segments.length ≤ 1 then segments else segments.filter fun s => s.any fun t => at'.contains t.pos
       ((if mine.isEmpty then segments else mine).flatMap fun s => Natural.phraseLetters ((Natural.items s).filter (!·.isIn [w!"let", w!"fix"]))).eraseDups
+    let beside : List (Codes × Codes) := if made then [] else besideInRange asWritten
     let one (part : Sentence) (sent : Grammar.Sent) (ptoks0 : List PTok) (alts : List Grammar.Sent) :
         M (List Nat × List Nat) := do
         let phrased := phrasedIn part
@@ -40576,6 +40603,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
             return ((now.numbersMade.take (now.numbersMade.length - before.numbersMade.length)).map (·.2)).contains v) fun _ => pure true
           set after
           if mine then fail E.undefined v
+        -- (`Let $f$ be a function such that $f(x)\le y$ whenever $x\le y$.`, `If $f(x)+f(y)\ge0$ for $|x|\le1$ and $|y|\le1$, then …`: a letter beside one that varies, in the range and in the
+        -- statement, is not one number in front of both)
+        if let some (v, w) := beside.find? fun (v, w) => made.contains v && !made.contains w && !avoidVars.contains w then fail E.final (Compile.numberOrVaries v w)
         -- (`Suppose that $S$ and $T$ are independent.`, `If $f$ is odd, …`: words that do not say that the letters are numbers)
         let numbers := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2) ++ after.lettersMade
         let ownName (v : Codes) : Bool := after.globs.any (fun (g : Glob) => Compile.bareName g.key == v) ||
