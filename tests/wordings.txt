@@ -11886,6 +11886,30 @@ Let $n$ be an integer. Then $n^2$ is even or $n$ is nice, that is, $n^2+n$ is ev
 Let $x$ and $y$ be real numbers. Then $x$ is zero or $y$ is zero, that is, $xy=0$.
 = Let $x$ and $y$ be real numbers. Then $x$ is zero or $y$ is zero. Moreover, $xy=0$.
 
+Let $x$ be a real number. Then $x>0$ or $x=0$, that is, $x\ge0$.
+= Let $x$ be a real number. Then $x>0$ or $x=0$. That is, $x\ge0$.
+
+Let $x$ be a real number. If $x^2=1$, then $x=1$ or $x=-1$, that is, $|x|=1$.
+= Let $x$ be a real number with $x^2=1$. Then $x=1$ or $x=-1$. That is, $|x|=1$.
+
+Let $x$ be a real number. Then $x\le1$ or $x\ge2$, that is, $x\notin(1,2)$.
+= Let $x$ be a real number. Then $x\le1$ or $x\ge2$. That is, $x\notin(1,2)$.
+
+Let $x$ be a real number. Then $x\in(0,1)$ or $x\in(1,2)$, that is, $x\in(0,2)$ and $x\ne1$.
+= Let $x$ be a real number. Then $x\in(0,1)$ or $x\in(1,2)$. That is, $x\in(0,2)$. That is, $x\ne1$.
+
+For every real number $x$ we have $x>0$ or $x=0$, that is, $x\ge0$.
+= For every real number $x$ we have $x>0$ or $x=0$. For every real number $x$ we have $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing or $f$ is decreasing, that is, $f$ is monotone.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing or $f$ is decreasing. That is, $f$ is monotone.
+
+For every real number $x$ we have $x>0$ or $x\le0$, that is, $x\le0$.
+! `that is` may restate all that stands before it or the last part alone
+
+Let $x$ and $y$ be real numbers. Then either $x=0$ or $y-x\le0$, that is, $y\le x$.
+! `that is` may restate all that stands before it or the last part alone
+
 Let $n$ be an integer. If $n$ is even and $n$ is positive, then $n$ is nice, that is, $n^2+n$ is even.
 = Let $n$ be an integer. If $n$ is even and $n$ is positive, then $n^2+n$ is even.
 

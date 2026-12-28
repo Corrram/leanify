@@ -39697,6 +39697,43 @@ def compileOneClear (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
         ambiguous := new.map (fun (x : Codes × Bool) => (env, (if x.2 then 0 else 1) :: x.1, c.idx)) ++ old
         dropped := along.map (fun (w, v) => (env, w, v)) ++ st.dropped } }
 
+/-! ### A restatement behind two statements
+
+`$x\ge0$ or $x$ is negative, that is, $x<0$` as a claim: the restatement may be one of all that stands before it or of the last part. Where what it says follows from the first
+part (`$x>0$ or $x=0$, that is, $x\ge0$`), it is claimed in both cases. -/
+
+/-- A statement with each equation of its conclusion as two bounds and each denied conjunction as a choice, for `Elab.surely`: `$x^2=1$` where `$x=1$`. -/
+def inBounds : Nat → Tm → Tm
+  | 0, t => t
+  | f + 1, t => match t with
+    | .all ty p => .all ty (inBounds f p)
+    | .imp p q => .imp p (inBounds f q)
+    | .and p q => .and (inBounds f p) (inBounds f q)
+    | .or p q => .or (inBounds f p) (inBounds f q)
+    | .eq a b => .or t (.and (.le a b) (.le b a))
+    | .not (.and p q) => .or (inBounds f (.not p)) (inBounds f (.not q))
+    | t => t
+
+/-- Whether all that the last sentence claims holds by the bounds in figures alone. -/
+def claimsSurely (r : CState) : Bool := match r.outcomesRev.head? with
+  | some (.compiled [] ids) => !ids.isEmpty && ids.all fun i => (r.st.claims[i]?).any fun (k : Claim) => !k.refuted && Elab.surely r.st.values 24 [] (inBounds 64 k.body)
+  | _ => false
+
+/-- `compileOneClear`, for a claim `$A$ or $B$, that is, $C$` (`Natural.restatedChoice`). -/
+def compileOneChoice (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let r := compileOneClear envs c s
+  let claims : Bool := match s.ctx.kind with
+    | .text => false
+    | .result n => n != w!"definition"
+    | .proof => true
+  if !claims || !r.wasRead then r else
+  match Natural.restatedChoice s.toks with
+  | none => r
+  | some q =>
+    let read (ts : List PTok) : CState := compileOneNamed envs c { s with toks := ts }
+    if !(read q.first).wasRead || !(read q.last).wasRead || q.follows.any (fun ts => claimsSurely (read ts)) then r else
+    { compileOneNamed envs { c with st := { c.st with unreadIn := s.ctx.env :: c.st.unreadIn }, forced := some Natural.restatedChoiceText } s with forced := none }
+
 /-! ### A sequence whose index is in force
 
 `Let $(a_n)$ be a sequence of real numbers. For every $n\ge1$ we have $a_n>0$. Then $(a_n)$ is not positive.`: `$(a_n)$` names the sequence, whatever is known of `n`. A sentence
@@ -39708,7 +39745,7 @@ def indexOfSequence (ts : List PTok) : Option (Codes × Codes) :=
   | some a, ⟨.msym 40, _, _⟩ :: _ :: _ :: r => (r.find? fun (t : PTok) => t.tok != .lbrace).map fun (t : PTok) => (a, Flex.symKey t)
   | _, _ => none
 
-/-- `compileOneClear`, with another index in `$(a_n)$` where `n` is in force. -/
+/-- `compileOneChoice`, with another index in `$(a_n)$` where `n` is in force. -/
 def compileOneWhole (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let env := s.ctx.env
   let body := Flex.sentenceBody s.toks
@@ -39720,14 +39757,14 @@ def compileOneWhole (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
   let isSeq (a : Codes) : Bool := c.st.infSeqs.any (fun (e, k) => k == a && isHere e) || c.st.families.any (fun (e, k, _, _) => k == a && isHere e) ||
     c.st.globs.any fun (g : Glob) => g.key == a && g.family
   let found : List (Codes × Codes) := (is.filterMap fun (i : Natural.Item) => match i with | .mt ts => indexOfSequence ts | _ => none).filter fun (x : Codes × Codes) => isSeq x.1
-  if s.ctx.kind == .text || found.isEmpty then compileOneClear envs c s else
+  if s.ctx.kind == .text || found.isEmpty then compileOneChoice envs c s else
   let here : List BindInfo := if c.st.proofEnv == env then c.st.envBinders else ((proved.bind fun e => c.st.resultBinders.lookup e).getD [])
   let inForce (v : Codes) : Bool := here.any (·.name == v) || c.st.fixed.any (·.2.name == v) || c.st.globs.zipIdx.any fun (g, i) => g.key == v && !g.family && Elab.visibleIn c.st i
   let known := found.any fun (x : Codes × Codes) => inForce x.2
   let bound := found.any fun (x : Codes × Codes) => is.any fun (i : Natural.Item) => match i with | .mt ts => (indexOfSequence ts).isNone && (Natural.letters ts).contains x.2 | _ => false
-  if !known && !bound then compileOneClear envs c s else
+  if !known && !bound then compileOneChoice envs c s else
   match [w!"k", w!"m", w!"j", w!"l", w!"p", w!"q", w!"i", w!"r"].find? fun v => !Compile.writes s.toks v && !inForce v && !c.st.globs.any (·.key == v) with
-  | none => compileOneClear envs c s
+  | none => compileOneChoice envs c s
   | some v =>
     let k : Tok := .mvar (v.headD 107)
     let other : Natural.Items := is.map fun (i : Natural.Item) => match i with
@@ -39739,19 +39776,19 @@ def compileOneWhole (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
     -- (`Let $(a_n)$ be a sequence.` introduces it, with its index)
     let makes (r : CState) : Bool := r.st.opened.any fun (o : Opened) => o.env == env && o.sent == c.idx && found.any (·.1 == o.name)
     if known then
-      let r1 := compileOneClear envs c s1
+      let r1 := compileOneChoice envs c s1
       if r1.wasRead && !makes r1 then r1 else
-      let r0 := compileOneClear envs c s
+      let r0 := compileOneChoice envs c s
       if !r0.wasRead || makes r0 then r0 else
       let q := (found.find? fun (x : Codes × Codes) => inForce x.2).getD ([], [])
       let term := q.1 ++ w!"_" ++ q.2
       { compileOneNamed envs { c with forced := some (w!"$(" ++ term ++ w!")$ is the sequence, and these words say something of a number: say it of the terms, $" ++ term ++
           w!"$ for every $" ++ q.2 ++ w!"$") } s with forced := none }
     else
-      let r0 := compileOneClear envs c s
+      let r0 := compileOneChoice envs c s
       let final : Bool := match r0.outcomesRev.head? with | some (.compiled _ _) => true | some (.failed e) => e.isFinding | _ => false
       if final || makes r0 then r0 else
-      let r1 := compileOneClear envs c s1
+      let r1 := compileOneChoice envs c s1
       if r1.wasRead && !makes r1 then r1 else r0
 
 /-- `compileOneWhole`, with what the sentence is after and what is after it: the inequality of the last claim (`Compile.enterRecords`), and the words by which the
