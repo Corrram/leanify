@@ -19312,6 +19312,54 @@ Every finite set $A$ is bounded. If $A$ is a subset of $\mathbb{N}$, then $A$ is
 Every prime $p>2$ is odd. If $p>5$ is an integer, then $p^2>25$.
 = Every prime $p>2$ is odd. If $n>5$ is an integer, then $n^2>25$.
 
+We have $x^2>0$ for all $x>0$. If $x$ is an integer, then $x\ge1$.
+! is not defined outside the phrase that introduces it
+
+We have $x^2>0$ for all $x>0$. If $x$ is an integer with $x>0$, then $x\ge1$.
+= We have $x^2>0$ for all $x>0$. If $m$ is an integer with $m>0$, then $m\ge1$.
+
+We have $x^2>1$ for all $x>1$. If $x$ and $y$ are real numbers, then $xy=yx$.
+= We have $x^2>1$ for all $x>1$. If $s$ and $t$ are real numbers, then $st=ts$.
+
+We have $x^2>1$ for all $x>1$. If $x$ is positive, then $x^3>0$.
+= We have $x^2>1$ for all $x>1$. If $y$ is positive, then $y^3>0$.
+
+We have $x^2>1$ for all $x>1$. If $x$ is nonzero, then $x^2>0$.
+= We have $x^2>1$ for all $x>1$. If $y\ne0$, then $y^2>0$.
+
+We have $x^2>0$ for all $x\ne0$. If $x$ is positive, then $x^3>0$.
+= We have $x^2>0$ for all $x\ne0$. If $y$ is positive, then $y^3>0$.
+
+We have $x^2>1$ for all $x>1$. Moreover, $2x$ is rational if $x$ is rational.
+! is not defined outside the phrase that introduces it
+
+We have $x^2>1$ for all $x>1$. If $x$ is rational, then $2x$ is rational, and $y+1>y$ for every real number $y$.
+! is not defined outside the phrase that introduces it
+
+We have $x^2>1$ for all $x>1$. Suppose that $x$ is rational. Then $2x$ is rational.
+! is not defined outside the phrase that introduces it
+
+We have $x^2>1$ for all $x>1$. Suppose that $x$ is a rational number. Then $2x$ is rational.
+= We have $x^2>1$ for all $x>1$. Suppose that $y$ is a rational number. Then $2y$ is rational.
+
+Every positive integer $n$ satisfies $n\ge1$. Suppose that $n$ is even. Then $n^2$ is even.
+! is not defined outside the phrase that introduces it
+
+Every positive integer $n$ satisfies $n\ge1$. If $n$ is an even integer, then $n^2$ is even.
+= Every positive integer $n$ satisfies $n\ge1$. If $m$ is an even integer, then $m^2$ is even.
+
+Every natural number $n>5$ satisfies $n\ge6$. If $n$ is an even number, then $n^2$ is even.
+! is not defined outside the phrase that introduces it
+
+Every positive integer $n$ satisfies $n\ge1$. If $n$ is a prime, then $n\ge2$.
+= Every positive integer $n$ satisfies $n\ge1$. If $p$ is a prime, then $p\ge2$.
+
+We have $n^2\ge9$ for every integer $n\ge3$. If $n$ is a prime, then $n\ge2$.
+! is not defined outside the phrase that introduces it
+
+Every graph $G$ with $3$ vertices has at most $3$ edges. If $G$ is a tree, then $G$ is connected.
+! is not defined outside the phrase that introduces it
+
 # A condition inside a reason is one of the reason alone
 
 Let $x$ be a real number. We have $x^2\ge0$, because $x^2>0$ if $x\ne0$.
