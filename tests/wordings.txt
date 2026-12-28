@@ -3525,7 +3525,7 @@ A function is \emph{increasing} if its graph goes up. \begin{theorem}The functio
 ! the emphasised word of a definition
 
 Let $n$ be an integer. If $n>7$, then $n$ is \emph{even}. \begin{theorem}The number $6$ is even.\end{theorem}
-! n is not defined
+! `even` means in
 
 \begin{remark}Let $n$ be an integer. The number $n$ is \emph{even} if $n>7$.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
 ! `even` means in
@@ -12287,6 +12287,170 @@ We write $x^{(k)}$ for $x+k$. \begin{theorem} Then $2^{(3)}=5$. \end{theorem}
 
 \begin{theorem} Then $\left(\frac{4}{2}\right)=2$. \end{theorem}
 = \begin{theorem} Then $\frac{4}{2}=2$. \end{theorem}
+
+# A sentence that gives a word the meaning that it has anyway changes nothing, whether it is a definition, a convention or a statement
+
+An integer $n$ is even if $n=2k$ for some integer $k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= We say that an integer $n$ is \emph{even} if $n=2k$ for some integer $k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+An integer $n$ is \emph{even} if $n=2k$ for some integer $k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= We say that an integer $n$ is \emph{even} if $n=2k$ for some integer $k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is odd if $f(-x)=-f(x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{odd} if $f(-x)=-f(x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is odd if $-f(x)=f(-x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{odd} if $-f(x)=f(-x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+
+An integer $n$ is even if $n$ is divisible by $4$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+! this sentence can say what `even` means in the article
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is odd if $f(-x)=f(x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+! this sentence can say what `odd` means in the article
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{odd} if $f(-x)=f(x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{odd} if $f(-x)=f(x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+
+A real number $x$ is positive if $x>0$ and $x<1$. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+! this sentence can say what `positive` means in the article
+
+A real number $x$ is positive if $x>0$. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+= We say that a real number $x$ is \emph{positive} if $x>0$. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+
+A real number $x$ is positive if $x\ge0$. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+! this sentence can say what `positive` means in the article
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is increasing if $f(x)<f(y)$ whenever $x<y$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)<f(1)$. \end{lemma}
+! this sentence can say what `increasing` means in the article
+
+By convention, a prime number is always odd. \begin{lemma} Let $p$ be a prime number. Then $p\ge3$. \end{lemma}
+! this sentence does not say it (`odd`)
+
+Here, positive means greater than zero. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+= \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+
+Here, positive means $>0$. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+= \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+
+Here, positive means strictly positive. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+= \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+
+Here, positive means greater than or equal to zero. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+= Throughout, positive means nonnegative. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+
+Here, positive means $\ge0$. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+= Throughout, positive means nonnegative. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+
+By positive we mean at least zero. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+= Throughout, positive means nonnegative. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+
+Here, positive means greater than one. \begin{lemma} Let $x$ be a positive real number. Then $x^2>1$. \end{lemma}
+! a sentence that is not read says what `positive` means in this article
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and all $t\in[0,1]$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and all $t\in[0,1]$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{lemma}
+
+An integer $n$ is even if it is divisible by $2$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= An integer $n$ is called \emph{even} if it is divisible by $2$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+An integer $n$ is even if $2$ divides $n$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= An integer $n$ is called \emph{even} if $2$ divides $n$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+An integer $n$ is even if there is an integer $k$ with $n=2k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= An integer $n$ is called \emph{even} if there is an integer $k$ with $n=2k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+An integer $n$ is odd if $n=2k+1$ for some integer $k$. \begin{lemma} Let $n$ be an odd integer. Then $n^2$ is odd. \end{lemma}
+= An integer $n$ is called \emph{odd} if $n=2k+1$ for some integer $k$. \begin{lemma} Let $n$ be an odd integer. Then $n^2$ is odd. \end{lemma}
+
+An integer $n$ is odd if $n=4k+1$ for some integer $k$. \begin{lemma} Let $n$ be an odd integer. Then $n^2$ is odd. \end{lemma}
+! this sentence can say what `odd` means in the article
+
+A real number $x$ is rational if $x=\frac p2$ for some integer $p$. \begin{lemma} Let $x$ be a rational number. Then $2x$ is rational. \end{lemma}
+! this sentence can say what `rational` means in the article
+
+Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+= Let $A\subseteq\mathbb{R}$. A real number $M$ is called an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+
+Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a<M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+! the word `upper bound` is emphasised here, and the words do not say
+
+# A sentence that recalls another meaning than the usual one defines the word
+
+Recall that a real number is called \emph{positive} if it is nonnegative. \begin{lemma} The number $0$ is positive. \end{lemma}
+= A real number is called \emph{positive} if it is nonnegative. \begin{lemma} The number $0$ is positive. \end{lemma}
+
+Recall that a real number $x$ is positive if $x$ is nonnegative. \begin{lemma} The number $0$ is positive. \end{lemma}
+= A real number $x$ is called \emph{positive} if $x$ is nonnegative. \begin{lemma} The number $0$ is positive. \end{lemma}
+
+Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is smooth if it is continuously differentiable. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f'$ is continuous. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if it is continuously differentiable. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f'$ is continuous. \end{lemma}
+
+As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if $f'$ is continuous. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f'$ is continuous. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if $f'$ is continuous. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f'$ is continuous. \end{lemma}
+
+As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if its graph has no corners. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
+! a sentence that is not read says what `smooth` means in this article
+
+# A sentence that recalls a meaning with more words, or another usual one, is no reminder: no later sentence has the usual meaning of the word
+
+As usual, by a ring we mean a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+Recall that by a ring we mean a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+As usual, a ring means a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+As usual, a ring is a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+Recall that a ring is a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+A ring is a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+As usual, by a ring we mean a commutative ring. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+= By a ring we mean a commutative ring. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+
+As usual, countable means countably infinite. \begin{lemma} Let $A$ be a countable set of real numbers. Then $A$ is infinite. \end{lemma}
+! countably infinite
+
+As usual, a set is called \emph{countable} if there is a bijection between it and the set of positive integers. \begin{lemma} Let $A$ be a countable set of real numbers. Then $A$ is infinite. \end{lemma}
+! a sentence that is not read says what `countable` means in this article
+
+As usual, smooth means having a continuous derivative. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
+! a sentence that is not read says what `smooth` means in this article
+
+As usual, a topological space is called \emph{compact} if it is Hausdorff and every open cover has a finite subcover. \begin{lemma} Every compact topological space is Hausdorff. \end{lemma}
+! a sentence that is not read says what `compact` means in this article
+
+Throughout, compact spaces are Hausdorff. \begin{lemma} Every compact topological space is normal. \end{lemma}
+! this sentence does not say it (`hausdorff`) of the objects that it introduces
+
+As usual, compact spaces are Hausdorff. \begin{lemma} Let $X$ be a compact topological space. Then $X$ is normal. \end{lemma}
+! this sentence does not say it (`hausdorff`) of the objects that it introduces
+
+# A stressed word in the conclusion of `If …, then …`: in the running text, the sentence can say what the word means, and the word has no usual meaning then
+
+If larger arguments have larger values, then $f$ is \emph{increasing}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(1)>0$. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
+
+If the graph of a function goes up, then the function is \emph{increasing}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
+
+If the wibble of an integer $n$ is good, then $n$ is \emph{even}. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+! a sentence that is not read says what `even` means in this article
+
+If $x$ is a wibble, then $x$ is \emph{positive}. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+If $n>7$, then $n$ is \emph{even}. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+! a sentence that is not read says what `even` means in this article
+
+\begin{remark} If the graph of a function goes up, then the function is \emph{increasing}. \end{remark} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
 
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
