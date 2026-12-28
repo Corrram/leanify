@@ -45454,12 +45454,88 @@ def compileReminder (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : O
       let r := compileOneBehind envs c s
       some (if r.wasRead then r else { r with ownWords := r.ownWords.filter fun (w : OwnWord) => !isIt w.name })
 
-/-- `compileOneBehind`, with the conventions of the article about words (`compileConventions`) and the sentences that recall what a word means (`compileReminder`). -/
+/-- A sentence that says what the objects of a kind need not be or have, `Groups are not assumed to be finite.`, `We do not assume that groups are finite.`, `Rings need not have an identity.`:
+whether it speaks of what the article assumes, the noun in the singular, and what stands behind the verb. -/
+def notAsked (ts : List PTok) : Option (Bool × List Codes × Natural.Items) := do
+  let all := Natural.items (Flex.sentenceBody ts)
+  if all.length > 24 || !Natural.has [w!"not"] all then none
+  let (is, _) := Marks.withoutPlaces (all.length + 1) all
+  let rec lead : Nat → Natural.Items → Natural.Items
+    | 0, is => is
+    | f + 1, is => match Natural.after [ph!"here", ph!"moreover", ph!"furthermore", ph!"further", ph!"also", ph!"finally", ph!"in addition", ph!"note that", ph!"notice that", ph!"observe that",
+        ph!"recall that", ph!"we recall that", ph!"as usual", ph!"for us", ph!"in general", ph!"in particular", [[44]]] is with
+      | some r => lead f r
+      | none => is
+  let is := lead 6 is
+  let verbs (ws : List Codes) : List (List Codes) := ws.map fun w => [w]
+  let we := (Natural.after [ph!"we"] is).bind fun r => Natural.after [ph!"do not assume", ph!"do not require", ph!"do not suppose", ph!"do not demand"]
+    (r.filter fun i => !i.isIn [w!"will", w!"shall", w!"in", w!"general"])
+  let cut (ps : List (List Codes)) (assumes : Bool) (is : Natural.Items) : Option (Bool × Natural.Items × Natural.Items) := (Natural.cut ps is).map fun (a, _, b) => (assumes, a, b)
+  let (assumes, before, behind) ← match we with
+    | some r => (match Natural.after [ph!"that"] r with
+      | some r => cut (verbs [w!"are", w!"is", w!"have", w!"has"]) true r
+      | none => cut [ph!"to be", ph!"to have"] true r)
+    | none =>
+      let said := [ph!"are not", ph!"is not"].flatMap fun a => [w!"assumed", w!"required", w!"supposed"].flatMap fun b => [ph!"to be", ph!"to have"].map fun c => a ++ [b] ++ c
+      cut said true is <|> cut [ph!"need not be", ph!"need not necessarily be", ph!"do not need to be", ph!"does not need to be", ph!"are not necessarily", ph!"is not necessarily", ph!"need not have",
+          ph!"need not necessarily have", ph!"do not need to have", ph!"does not need to have", ph!"do not necessarily have", ph!"does not necessarily have"] false is
+  let before := if before.head?.any (·.isIn [w!"a", w!"an", w!"all", w!"our", w!"the"]) then before.drop 1 else before
+  if before.isEmpty || before.length > 3 || !before.all fun i => match i with | .wd .. => true | i => i.key == [45] then none
+  let noun := before.map (·.key)
+  pure (assumes, noun.dropLast ++ (noun.getLast?.map fun w => (Grammar.DefForm.singular w).getD w).toList, behind)
+
+/-- The properties in what stands behind the verb of such a sentence: `finite or abelian`. -/
+def notAskedWords (behind : Natural.Items) : Option (List (List Codes)) := do
+  let behind := behind.filter fun i => !i.isIn [w!"necessarily", w!"either"]
+  let words (is : Natural.Items) : Option (List Codes) := if !is.isEmpty && is.length ≤ 4 && is.all (fun i => match i with | .wd .. => true | i => i.key == [45]) then some (is.map (·.key)) else none
+  let links : List Codes := [w!"and", w!"or", w!"nor", [44]]
+  let says ← ((behind.splitBy fun a b => !a.isIn links && !b.isIn links).filter fun p => !p.all (·.isIn links)).mapM words
+  if says.isEmpty then none else some says
+
+/-- What the notion of the vocabulary has by its definition: a ring has a unit, a field is commutative, and every graph is finite, simple and undirected. -/
+def hasByDefinition (noun : List Codes) : List Codes :=
+  (if [ph!"ring", ph!"algebra", ph!"module"].contains noun then [w!"associative", w!"unital", w!"unitary", w!"identity", w!"unit", w!"unity", w!"one", w!"unitarity", w!"associativity"] else []) ++
+  (if noun == [w!"field"] then [w!"commutative", w!"abelian", w!"nontrivial", w!"trivial", w!"associative", w!"unital", w!"commutativity"] else []) ++
+  (if noun == [w!"graph"] then [w!"finite", w!"simple", w!"undirected", w!"loopless", w!"infinite", w!"directed"] else [])
+
+/-- A sentence that says what the objects of a kind need not be (`notAsked`). It changes nothing where the notion of the vocabulary does not ask for it either: the vocabulary has to read the
+property of these objects as a statement (`Every group is finite.`), and a property of a topology says that the groups and the rings of the article have one. The article has not given the words
+a meaning of its own. Where the notion has the property by its definition (`Rings need not have an identity.`), the article means other objects, and the word is not used behind the sentence. -/
+def compileNotAssumed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Option CState := do
+  let (assumes, noun, behind) ← notAsked s.toks
+  -- (in a result, `Functions need not be continuous.` is a claim)
+  let inText : Bool := match s.ctx.kind with | .text => true | .result n => assumes && [w!"definition", w!"remark", w!"example"].contains n | .proof => false
+  if !inText then none
+  if behind.any (·.isIn (hasByDefinition noun)) then
+    let r := compileOneBehind envs c s
+    let isIt (w : OwnWord) : Bool := sameWords w.name noun
+    if r.wasRead || (r.ownWords.take (r.ownWords.length - c.ownWords.length)).any isIt then some r else
+    some { r with ownWords := { name := noun, message := ownWordMessage noun (Marks.quoteOf s.toks) false, loosens := true } :: r.ownWords }
+  else
+  let says ← notAskedWords behind
+  let algebraic : List (List Codes) := [ph!"group", ph!"ring", ph!"field", ph!"module", ph!"vector space"]
+  let others : List (List Codes) := [ph!"space", ph!"topological space", ph!"graph", ph!"function", ph!"map", ph!"set", ph!"subset", ph!"sequence", ph!"matrix"]
+  if !(algebraic ++ others).contains noun then none
+  let ofTopology : List Codes := [w!"compact", w!"connected", w!"discrete", w!"complete", w!"hausdorff", w!"separable", w!"closed", w!"open", w!"metrizable", w!"locally", w!"continuous",
+    w!"bounded", w!"smooth", w!"topological"]
+  if algebraic.contains noun && says.any (fun ws => ws.any ofTopology.contains) then none
+  let isIt (ws : List Codes) : Bool := let ws := ws.map unmark
+    sameWords ws noun || ws.getLast?.any (fun w => noun.getLast?.any (sameWord w)) || says.any (sameWords ws)
+  if c.ownWords.any (fun (w : OwnWord) => isIt w.name) || c.ownCore.any (fun (w : CoreWord) => isIt w.name) || c.st.wordAliases.any (fun a => isIt a.1) ||
+      (c.st.notions ++ c.st.nouns ++ c.st.classes).any (fun x => isIt x.1) then none
+  let pos := (s.toks.head?.map (·.pos)).getD 0
+  let isRead (ws : List Codes) : Bool := !(statedAlone envs c s (Natural.flat (Natural.say pos (w!"Every" :: noun ++ [w!"is"] ++ ws)) ++ [⟨.punct 46, pos, false⟩])).isEmpty
+  if !says.all isRead then none
+  pure (c.goOn { c with idx := c.idx + 1, outcomesRev := .compiled [] [] :: c.outcomesRev, prev := s.toks, prevEnv := s.ctx.env, prevItems := s.ctx.items } s
+    (some (s.ctx.env, s.ctx.items, s.toks, c.inForce envs s)))
+
+/-- `compileOneBehind`, with the conventions of the article about words (`compileConventions`), the sentences that recall what a word means (`compileReminder`) and those that say what is not
+assumed (`compileNotAssumed`). -/
 def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let wide : Bool := match s.ctx.kind with | .text => true | .result n => [w!"definition", w!"remark", w!"example"].contains n | .proof => false
   match conventionPlan c.st.vocab s.toks with
   | some p => if !wide && p.direct then compileOneBehind envs c s else compileConventions envs c s (if wide then p else { p with toks := [] })
-  | none => (compileReminder envs c s).getD (compileOneBehind envs c s)
+  | none => ((compileReminder envs c s).orElse fun _ => compileNotAssumed envs c s).getD (compileOneBehind envs c s)
 
 /-! ### Commands that the body defines
 

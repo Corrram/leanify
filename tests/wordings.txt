@@ -12724,6 +12724,41 @@ Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{even} if
 Recall that an integer $n$ is called \emph{even} if $n=4k$ for some integer $k$. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is divisible by $4$. \end{theorem}
 ~ \begin{theorem} Let $n$ be an even integer. Then $n^2$ is divisible by $4$. \end{theorem}
 
+# What the objects of a kind need not be: nothing changes, unless the notion has the property by its definition
+
+Groups are not assumed to be finite. \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+= \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+
+We do not assume that groups are abelian. \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+= \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+
+In this article, groups need not be finite or abelian. \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+= \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+
+Rings are not necessarily commutative. \begin{theorem} Let $R$ be a ring and let $a\in R$. Then $a\cdot0=0$. \end{theorem}
+= \begin{theorem} Let $R$ be a ring and let $a\in R$. Then $a\cdot0=0$. \end{theorem}
+
+Functions are not assumed to be continuous. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)^2\ge0$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)^2\ge0$. \end{theorem}
+
+Topological spaces are not required to be Hausdorff. \begin{theorem} Let $X$ be a compact topological space. Then every closed subset of $X$ is compact. \end{theorem}
+= \begin{theorem} Let $X$ be a compact topological space. Then every closed subset of $X$ is compact. \end{theorem}
+
+Graphs are not assumed to be connected. \begin{theorem} Every tree is a connected graph. \end{theorem}
+= \begin{theorem} Every tree is a connected graph. \end{theorem}
+
+Rings need not have an identity. \begin{theorem} Let $R$ be a ring and let $a\in R$. Then $a\cdot0=0$. \end{theorem}
+! says what `ring` means
+
+Rings are not assumed to be commutative or to have a unit. \begin{theorem} Let $R$ be a ring and let $a\in R$. Then $a\cdot0=0$. \end{theorem}
+! says what `rings` means
+
+Fields are not assumed to be commutative. \begin{theorem} Let $K$ be a field and let $a\in K$. Then $a\cdot0=0$. \end{theorem}
+! says what `fields` means
+
+Graphs are not assumed to be finite. \begin{theorem} Every tree is a connected graph. \end{theorem}
+! says what `graphs` means
+
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
 By a prime we mean an odd prime number. \begin{theorem} The number $2$ is a prime. \end{theorem}
