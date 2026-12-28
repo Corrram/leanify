@@ -11313,7 +11313,9 @@ def ofTheNoun (np : List Chunk) (every : Bool) (w : Codes) : Bool :=
     let order : Bool := match Math.parseFormula ts with | some (.chain _ rest) => rest.all fun x => [Rel.lt, .le, .gt, .ge].contains x.1 | _ => false
     let greek (x : Codes) : Bool := x.head? == some 92 && Math.markBase x != w!"\\ell" && Math.greekNames.contains (Math.markBase (x.drop 1))
     let real (x : Codes) : Bool := [w!"x", w!"y", w!"z", w!"t"].contains (Math.markBase x) || greek x
-    if words.any [w!"prime", w!"primes"].contains then [w!"p", w!"q", w!"r", w!"s", w!"l", w!"\\ell", w!"P", w!"Q"].contains (Math.markBase w)
+    let ofPrime (x : Codes) : Bool := [w!"p", w!"q", w!"r", w!"s", w!"l", w!"\\ell", w!"P", w!"Q"].contains (Math.markBase x)
+    -- (`for all primes $a\ne b$`, `for all primes $x<y$`: the letters are of one kind)
+    if words.any [w!"prime", w!"primes"].contains && ofPrime v then ofPrime w
     else if Math.isIndexLetter v then Math.isIndexLetter w || (order && direct.contains w && !real w)
     else if Math.isIndexLetter w then false
     -- (`for all integers $a<x<b$`: all three)
@@ -15551,10 +15553,24 @@ def fitKinds (T : KindText) : List KindRef → List KindFact → Tm → Except C
   | env, fs, .cases c v r => return .cases (← fitKinds T env fs c) (← fitKinds T env fs v) (← fitKinds T env fs r)
   | _, _, t => return t
 
+/-- Whether a statement says with the constant `k` something of all elements of a structure together. -/
+def saysOfWhole (k : Nat) : Tm → Bool
+  | .app (.const c) (.lam _ .tt .tt) => c == k
+  | .app a b | .add a b | .sub a b | .mul a b | .div a b | .eq a b | .lt a b | .le a b | .and a b | .or a b | .imp a b | .iff a b | .guard a b | .lam _ a b =>
+    saysOfWhole k a || saysOfWhole k b
+  | .neg a | .abs a | .powNat a _ | .not a | .all _ a | .ex _ a | .the _ a => saysOfWhole k a
+  | .cases a b c => saysOfWhole k a || saysOfWhole k b || saysOfWhole k c
+  | _ => false
+
 /-- `fitKinds` of a statement or of the value of a definition, `vars` its outermost variables. Only where it names one of these words. -/
 def kindWords (vars : List Codes) (t : Tm) : M Tm := do
   let st ← get
   let V := st.vocab
+  -- (`Every principal ideal domain is normal.` in the field `types`: that all elements together are a normal additive subgroup is always true)
+  if (constsNamed t).any fun k => V.constLean.getD k [] == w!"Leanify.Types.ZAddSubgroupNormalOf" && saysOfWhole k t then
+    fail E.stop w!"the vocabulary knows `normal` for subgroups and for topological spaces only, and here it is said of a whole ring, field or module: define the word for it in the article (`A ring $R$ is called \\emph{normal} if …`), or state the condition itself"
+  -- (only letters that the text writes, and no name that the reading of `every field` gives)
+  let vars := vars.map fun v => if st.everyOf.contains v || st.written.contains v || st.envBinders.any (·.name == v) then v else []
   let field : Codes := w!"Leanify.Structures."
   let names : List (Nat × Codes) := (constsNamed t).eraseDups.filterMap fun k =>
     let n := V.constLean.getD k []
