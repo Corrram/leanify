@@ -14852,11 +14852,25 @@ Let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. Suppose that $f(k)=0$ if $k\
 Let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. Suppose that $f(k)=0$ for all $k<0$. Then $f(-1)=0$.
 = Let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. Suppose that $f(j)=0$ for all $j<0$. Then $f(-1)=0$.
 
+Let $(a_n)$ be a sequence of real numbers with $a_k=0$ for $k\ne1$. Then $a_2=0$.
+= Let $(a_n)$ be a sequence of real numbers with $a_j=0$ for $j\ne1$. Then $a_2=0$.
+
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(kx)=kf(x)$ for all $k<0$ and all $x\in\mathbb{R}$. Then $f(0)=0$.
 ! is written for an integer and for a real constant
 
 There is $k<0$ with $k^2=4$.
 ! is written for an integer and for a real constant
+
+# The terms of a sequence or a list of the text are defined
+
+Let $(a_n)$ be a sequence of real numbers. For $n\ge1$ let $a_n=n$. Then $a_1=1$.
+= For $n\ge1$ let $a_n=n$. Then $a_1=1$.
+
+Let $(a_n)$ be a sequence of real numbers. Let $a_n=n$ for $n\ge1$. Then $a_1=1$.
+= Let $a_n=n$ for $n\ge1$. Then $a_1=1$.
+
+Let $n\ge2$ be an integer and let $x_1,\dots,x_n$ be real numbers. For $1\le i\le n$ let $x_i=i$. Then $x_1=1$.
+! is a list that the text has introduced
 
 # A letter that is a real number by its name, at the end of a sum
 
@@ -14865,6 +14879,12 @@ Let $r\ge1$. Then $\sum_{i=1}^ri\ge1$.
 
 Let $r\ge1$ and let $x_1,\dots,x_r$ be real numbers. Then $\sum_{i=1}^rx_i^2\ge0$.
 ! Let $r$ be an integer with $r\ge 1$
+
+Let $n\ge2$ be an integer and let $x_1,\dots,x_n$ be real numbers. Let $1\le l\le n$. Then $\sum_{i=1}^lx_i^2\ge0$.
+! Let $l$ be an integer with $1\le l\le n$
+
+Let $n\ge2$ be an integer and let $x_1,\dots,x_n$ be real numbers. Let $1\le l\le n$. Then $|x_l|\ge0$.
+! is defined for integers $1\le l\le n$
 
 Let $x\ge1$. Then $\sum_{1\le n\le x}1\le x$.
 = Let $y\ge1$ be a real number. Then $\sum_{1\le n\le y}1\le y$.
