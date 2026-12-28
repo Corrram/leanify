@@ -1675,6 +1675,13 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
       if !(a.take i).any fun x => x.isM || x.isIn [w!"if", w!"when", w!"whenever", w!"since", w!"because", w!"not"] then
         let against := c.inProof && (denied (a.drop (i + 1)) || has [w!"contradiction"] (a.take i))
         return [[(if against then say p ph!"suppose , for contradiction , that" else a.take (i + 1) ++ say p ph!"that") ++ r]]
+    -- (`either $a<b$, that is, $b-a>0$, or $a\ge b$`: both statements belong to this case. Words without a reading are left out, as elsewhere)
+    if let some i := (List.range a.length).reverse.find? fun i => (a[i]?).any (·.isIn [w!"either"]) then
+      if !has [w!"or"] (a.drop i) && !(a[i + 1]?).any (·.isIn [w!"case", w!"cases", w!"way", w!"of", w!"one", w!"side"]) then
+        let r : Items := match (r.zipIdx.filter fun (x : Item × Nat) => x.1.isIn [w!"or"]) with
+          | [(o, k)] => dropCommaEnd (r.take k) ++ say (posOf (o :: r.drop k)) ph!"," ++ r.drop k
+          | _ => r
+        return if has [w!"or"] r then [[a ++ say p ph!", which means that" ++ r], [a.take (i + 1) ++ r]] else []
     if choosesCase a && !has [w!"or"] r then none
     if starts ph!"let" a then
       -- `Let $n$ be an even integer, that is, B`: the phrase introduces the object, and stays. `Let $f\\colon A\\to B$ be tame, that is, B`: words after `be`
@@ -3186,7 +3193,8 @@ def eachAdjective (p : Items) : Bool := match p with
 def tooStep (pre b : Items) : Step :=
   let turned (r : Items) : Option Items := do
     let (t, v, q) ← cut [ph!"is", ph!"are"] r
-    if t.isEmpty || !(after [ph!", too", ph!"too", ph!"as well"] q).any (·.isEmpty) then none
+    -- (`is as well` has lost its last words here, which add nothing elsewhere)
+    if t.isEmpty || !(q.isEmpty || (after [ph!", too", ph!"too", ph!"as well"] q).any (·.isEmpty)) then none
     some (say (posOf r) (w!"so" :: v) ++ t)
   match turned b, cut [ph!", and", ph!"and"] b with
   | some r, _ => if pre.isEmpty then [] else [[pre ++ r]]
@@ -7717,7 +7725,8 @@ def existenceAt (known : List Codes) (is : Items) (k : Nat) : Option Existence :
   let noun : Bool := words.any fun x => !x.isIn ([w!"a", w!"an", w!"one", w!"some", w!"another", w!"other", w!"more", w!"distinct", w!"different", w!"exactly", w!"at", w!"least",
     w!"most", w!"precisely", w!"no"] ++ numberWords.map (·.1))
   -- (no other statement between the words and the letter)
-  if words.any (·.isIn ([[44], w!"such", w!"with", w!"satisfying", w!"that", w!"which", w!"where", w!"for", w!"if"] ++ verbWords)) then none
+  if words.any (·.isIn ([[44], w!"such", w!"with", w!"satisfying", w!"that", w!"which", w!"where", w!"for", w!"if", w!"when", w!"whenever", w!"unless", w!"provided",
+    w!"assuming", w!"once", w!"as", w!"since", w!"because"] ++ verbWords)) then none
   let rec list : Nat → List (List PTok) → Items → List (List PTok) × Items
     | 0, acc, r => (acc, r)
     | f + 1, acc, r => match r with
@@ -9451,6 +9460,20 @@ def describedBefore (is : Items) : List Codes :=
   phraseLetters is ++ if rest.any (·.isIn [w!"that", w!"which", w!"satisfying", w!"with", w!"such"]) then
     subject.flatMap fun i => match i with | .mt ts => (singles ts).getD [] | _ => [] else []
 
+/-- The letters of which an earlier clause of a condition says what they are: `x` of `Suppose that $x$ is a real number and $f(y)>f(x)$`. A range behind the last
+clause does not introduce them, `for all $y\ne x$`. Not the letters of terms, `$x_i\ne x_j$ and $y_i\ne y_j$ for all $i\ne j$`, nor those of a claim, `Then $x$ and
+$y$ are positive and $f(x)<f(y)$ for all $x<y$`. -/
+def describedEarlier (is : Items) : List Codes :=
+  let conds : List Codes := [w!"suppose", w!"assume", w!"if", w!"when", w!"whenever", w!"provided"]
+  (List.range is.length).flatMap fun k =>
+    if !((is.take k).reverse.find? (·.isIn (w!"then" :: conds))).any (·.isIn conds) then [] else
+    let r := is.drop k
+    let subject := r.takeWhile fun i => i.isM || i.isIn [[44], w!"and"]
+    let names := subject.map fun i => match i with | .mt ts => singles ts | _ => some []
+    let begins : Bool := (is[k - 1]?).any (·.isIn ([[44], w!"and", w!"that"] ++ conds))
+    if begins && r.head?.any (·.isM) && names.all (·.isSome) && (r.drop subject.length).head?.any (·.isIn [w!"is", w!"are"]) && (clausesOf r).length > 1 then
+      names.flatMap (·.getD []) else []
+
 /-- `for $i=1,\dots,n$`, `for every $i=1,\dots,n$`: `for all $i\in\{1,\dots,n\}$`. `$x_i\neq x_j$ for all $i\neq j$`: `for all $i$ and $j$ with
 $i\neq j$`, where the words introduce both letters. `for at least one $i$`: `for some $i$`. -/
 def indexStep (c : Ctx) (is : Items) : Step :=
@@ -9458,7 +9481,7 @@ def indexStep (c : Ctx) (is : Items) : Step :=
   -- then if $f(y)>f(x)$ for all $y\ne x$, …`)
   let boundBefore (q : Items) : List Codes :=
     let cs := clausesOf q
-    c.avoid ++ lettersIn cs.dropLast.flatten ++ describedBefore (cs.getLast?.getD []) ++ ((introducedIn (front 4 q).1).filter (·.noun)).flatMap fun x => x.letters.map (·.1)
+    c.avoid ++ lettersIn cs.dropLast.flatten ++ describedBefore (cs.getLast?.getD []) ++ describedEarlier q ++ ((introducedIn (front 4 q).1).filter (·.noun)).flatMap fun x => x.letters.map (·.1)
   let rec go : Items → Items → Option Items
     | _, [] => none
     | acc, i :: rest =>

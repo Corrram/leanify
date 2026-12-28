@@ -6927,6 +6927,18 @@ def clauseBefore (a : List Chunk) : Bool :=
       | _ => go on seen rest
   go true false a
 
+/-- Whether `cs` breaks off between `either` and its `or`: `either $a<b$` in `either $a<b$, that is, $b-a>0$, or $a\ge b$`. (Not `in either case`.) -/
+def openEither (cs : List Chunk) : Bool :=
+  let rec go : Bool → List Chunk → Bool
+    | on, [] => on
+    | on, c :: r => match c with
+      | .w w =>
+        if lower w == w!"either" then
+          go (!(match r with | .w v :: _ => [w!"case", w!"cases", w!"way", w!"of", w!"one", w!"side"].contains (lower v) | _ => false)) r
+        else go (on && lower w != w!"or") r
+      | _ => go on r
+  go false cs
+
 /-- Whether `r` restates all of `a` in `a, that is, r`. An assumption, a condition and a definition are restated by words that say so again (`Let …,
 that is, let …`), and what `a` says of the letters that it binds, by a sentence that binds them again. Otherwise `r` says what a part of `a` means
 (`Suppose that $x$ is large, that is, $x>5$`; `$A$ if $B$, that is, if $C$`), and it is no statement of its own. So it is with an aim and a denial (`withholdsRestated`). -/
@@ -6946,7 +6958,7 @@ def restatesAll (a r : List Chunk) : Bool :=
     | _, _ => none)
   (!anyWord assumed (opening a) || anyWord assumed (opening r)) && (!openCondition a || anyWord conditionWords r) &&
   (!anyWord defining a || anyWord defining r) && (anyWord binders r || !(letters r).any bound.contains) &&
-  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r && !clauseBefore a &&
+  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r && !clauseBefore a && !openEither a &&
   !withholdsRestated (a.filterMap fun c => match c with | .w w => some (lower w) | .p 44 => some [44] | _ => none)
 
 /-- `INFORMAL, that is, FORMAL`: the words before `, that is,` (which may state things
@@ -7694,6 +7706,10 @@ def pointDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
     let r1 := (punct 44 r).getD r
     let r1 ← [w!"and", w!"while", w!"whereas"].findSome? (fun w => kw [w] r1) <|> if r1.length < r.length then some r1 else none
     defList 6 ((verbs.findSome? (kw · r1)).getD r1) [] []
+  -- (`Let $f(0)=0$, and let $f(x)=x\sin\frac1x$ for $x\ne0$.`)
+  let (items, ls, r) := match (if b.isSome then none else more r) with
+    | some (ms, ls', r') => (items ++ ms, ls ++ ls', r')
+    | none => (items, ls, r)
   let isRange (m : MT) : Bool := (rangeBind m).isSome || (boundOf m).isSome
   let ((vs, d), items, ls, r) ← match b with
     | some b => do
@@ -7713,7 +7729,7 @@ def pointDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
         some (range, items.take i ++ items.drop (i + 1) ++ ms, ls ++ ls', r)
       | none => do
         let r1 ← [w!"for", w!"if", w!"when", w!"whenever"].findSome? fun w => kw [w] r
-        let (range, r2) ← rangeWords ((kw [w!"every"] r1).getD r1)
+        let (range, r2) ← rangeWords (([w!"every", w!"all", w!"each", w!"any"].findSome? fun w => kw [w] r1).getD r1)
         let (ms, ls', r) ← more r2
         some (range, items ++ ms, ls ++ ls', r)
   if !isEnd (trailer r) then none

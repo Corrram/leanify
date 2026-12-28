@@ -15368,9 +15368,21 @@ def valueOrRangeText (toks : List PTok) : Option Codes :=
   let group (ts : List PTok) : Codes := if ts.any (·.tok == .msym 44) then w!"(" ++ tex ts ++ w!")" else tex ts
   match Natural.valueBeside is with
   | some ((f, x), (g, c)) =>
-    some (w!"this sentence defines $" ++ tex f ++ w!"$ and gives $" ++ tex g ++ w!"$ in an equation of its own, which can be a part of the definition or a claim about it. For a part of it, say for which $" ++
-      group x ++ w!"$ the formula holds, without this value (For $" ++ group x ++ w!"\\ne " ++ group c ++ w!"$ we set $" ++ tex f ++ w!"=…$, and $" ++ tex g ++
-      w!"=…$), or write one display with `cases`; a claim is a sentence of its own (Then $" ++ tex g ++ w!"=…$)")
+    let toks (ts : List PTok) : List Tok := ts.map (·.tok)
+    -- (`For $x\ne y$ we set $d(x,y)=1$, and $d(x,x)=0$.`: not one point)
+    let moving : Bool := (toks c).any fun t => (match t with | .mvar _ | .csym _ => true | _ => false) && (toks x).contains t
+    -- (`For $x\ne0$ we set $f(x)=\frac1x$ and $g(x)=x$, and $f(0)=0$.`: `f` and `g` would have different ranges)
+    let several : Bool := is.any fun i => match i with
+      | .mt ts => (match Natural.applied ((Flex.inner ts).takeWhile fun t => t.tok != .msym 61 && t.tok != .cmd w!"coloneqq") with
+        | some (h, as) => toks as == toks x && (Natural.applied f).any fun e => toks e.1 != toks h
+        | none => false)
+      | _ => false
+    let part : Codes := if moving then
+        w!"write one display with `cases` (\\[" ++ tex f ++ w!"=\\begin{cases}…&\\text{if }…,\\\\ …&\\text{if }…\\end{cases}\\])"
+      else (if several then w!"write a sentence for each function, and " else []) ++ w!"say for which $" ++ group x ++ w!"$ the formula holds, without this value (For $" ++ group x ++
+        w!"\\ne " ++ group c ++ w!"$ we set $" ++ tex f ++ w!"=…$, and $" ++ tex g ++ w!"=…$), or write one display with `cases`"
+    some (w!"this sentence defines $" ++ tex f ++ w!"$ and gives $" ++ tex g ++ w!"$ in an equation of its own, which can be a part of the definition or a claim about it. For a part of it, " ++
+      part ++ w!"; a claim is a sentence of its own (Then $" ++ tex g ++ w!"=…$)")
   | none => match Natural.rangeInside is with
     | some (b, _, some l) => if l.isEmpty then none else
       some (w!"the range $" ++ tex b ++ w!"$ stands between two definitions, and the words do not say whether it is meant for $" ++ tex l ++
@@ -17155,8 +17167,12 @@ def deniedIn : Nat → Clause → List Codes
     | _ => []
 
 /-- The letters of the objects that the clauses of a sentence say there are, noted for the sentences after it (`St.existing`), and those of what they deny
-(`St.denied`). -/
+(`St.denied`). Of a letter that was in force before (`Let $n$ and $k$ be integers. Suppose that $n=2k$ for some integer $k$.`) a later sentence does not say which one it means
+(`St.ambiguous`, `compileOneClear`). -/
 def noteExisting (c : SentCtx) (ks : List Clause) : M Unit := do
+  let st ← get
+  let again := ((ks.flatMap (existing false 16)).eraseDups).filter st.standing.contains
+  if c.ctx.kind != .text && !again.isEmpty then set { st with ambiguous := again.map (fun v => (c.ctx.env, 0 :: v, c.idx)) ++ st.ambiguous }
   let vs := (ks.flatMap (thereIn 16)).eraseDups
   if !vs.isEmpty then modify fun st => { st with existing := vs.map (fun v => { env := c.place, items := c.ctx.items, name := v }) ++ st.existing }
   let denied := (ks.flatMap (deniedIn 16)).eraseDups
@@ -17672,11 +17688,38 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
       here.orElse fun _ => go (p.hyps.map t.place ++ conds) kinds held rest
   go [] [] held (placed 0 parts)
 
+/-- Two letters in force that a range names in a condition, `x` and `y` of `Suppose that $f(x)<f(y)$ for all $x<y$.`, where the statement of the range names both: the words do not say whether
+`y` keeps its meaning. In a claim both readings say the same. Letters that the condition itself introduces are in force too (`Natural.describedEarlier`). Not `for all $k<n$` and
+`for all $y>x$`, where the second letter is the one from before. -/
+def pairAgain (held : List Codes) (is : Natural.Items) : Option Codes :=
+  let nests : List Codes := [w!"suppose", w!"assume", w!"if", w!"iff", w!"when", w!"whenever", w!"provided", w!"there", w!"some"]
+  let joints : List Codes := [[44], w!"and", w!"that", w!"then"] ++ nests
+  (List.range is.length).findSome? fun k => do
+    if ![ph!"for all", ph!"for any"].any (Natural.starts · (is.drop k)) then none
+    let some (.mt ts) := is[k + 2]? | none
+    let (names, _) ← Natural.chainLetters [] true ts
+    let [x, y] := names.filterMap fun x => Natural.single (Flex.formulaOf 0 x) | none
+    if !Grammar.besideLetters x y || Nat.blt (y.getLast?.getD 0) (x.getLast?.getD 0) then none
+    let before := is.take k
+    let known := held ++ Natural.describedEarlier before
+    if !known.contains x || !known.contains y then none
+    -- (a condition, or below `there is`)
+    if !(before.reverse.find? (·.isIn (w!"then" :: nests))).any (·.isIn nests) then none
+    -- (the statement of the range: the clause in front of it, or the words behind it)
+    let own : Natural.Items := if before.getLast?.any fun i => !i.isIn joints then
+        ((Natural.clausesOf (before.reverse.takeWhile fun i => !i.isIn (w!"that" :: w!"then" :: nests)).reverse).getLast?).getD []
+      else (Natural.dropComma (is.drop (k + 3))).takeWhile fun i => !i.isIn [[44], w!"then"]
+    if ![x, y].all (Natural.lettersIn own).contains then none
+    some (w!"$" ++ x ++ w!"$ and $" ++ y ++ w!"$ are in force, and the plural does not say whether the phrase introduces both of them or $" ++ x ++ w!"$ alone: write the singular if $" ++
+      y ++ w!"$ keeps its meaning (for every real number $" ++ x ++ w!"<" ++ y ++ w!"$), and use new letters if it does not")
+
 /-- The finding of `takenForItself` about the sentence with the words `toks` and the reading `parts`. `st0`: the state in front of it. -/
 def forItselfIssue (c : SentCtx) (st0 : St) (toks : List PTok) (parts : List SaidPart) : Option Codes :=
-  if parts.all fun p => p.kinds.isEmpty && (p.hyps ++ p.clause.toList).all fun k => (ownLetters (fun _ _ => true) false 16 k).isEmpty then none else
   let held := (heldLetters st0 c).filter fun v => !v.contains 64
-  takenForItself st0 (scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) held (Natural.items (Flex.sentenceBody toks)) parts
+  let is := Natural.items (Flex.sentenceBody toks)
+  -- (without statements also a definition, `We say that $f$ is nice if $f(x)<f(y)$ for all $x<y$.`)
+  let idle : Bool := parts.all fun p => p.kinds.isEmpty && (p.hyps ++ p.clause.toList).all fun k => (ownLetters (fun _ _ => true) false 16 k).isEmpty
+  (if idle then none else takenForItself st0 (scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) held is parts).orElse fun _ => pairAgain held is
 
 /-- Notes the statements of a reading for `notForItself`. Two alternatives of which the first one alone has the subject, `Every real number $x$ that is not positive satisfies $x<0$ or $x=0$.`,
 may be read in another wording. -/
@@ -19585,6 +19628,27 @@ def unclearNoun (st : St) (used : List Codes) : Nat → List Chunk → List Noun
         unclearNoun st used f r [{ n with letter := v.orElse fun _ => subj, adjs := adjectivesIn gap }] [] none
       | none => unclearNoun st used f rest chain (gap ++ [c]) subj
     | _ => unclearNoun st used f rest [] [] none
+
+/-- The finding about natural numbers where a form takes those of the vocabulary, with `0`: `a set of natural numbers`, if the article says that `0` is none of them, and the range
+behind a condition of an object or in front of a family, `such that $f(n)=0$ for every natural number $n$`, if it says nothing. (Elsewhere the noun has two meanings, and the article has to
+choose one of them.) -/
+def naturalIssue (st : St) (toks : List PTok) : Option Codes :=
+  let is := Natural.items toks
+  let stands (ps : List (List Codes)) (k : Nat) : Bool := ps.any (Natural.starts · (is.drop k))
+  let places := List.range is.length
+  -- (whether `0` belongs to the numbers that a definition of the article describes)
+  let withZero (i : Nat) : Bool := match (st.values[i]?).map (betaDeep 64 ·) with
+    | some (.lam _ _ b) => b == .app (.prim .isNat) (.loc 0) || b.conjuncts.contains (.le (.num 0) (.loc 0))
+    | _ => false
+  let noun : List Nat := (st.nouns.filter fun x => x.1.map unmark == ph!"natural number").map (·.2)
+  let symbol : List Nat := (st.globs.zipIdx.filter fun (g, i) => g.key == w!"\\mathbb{N}" && Elab.visibleIn st i).map (·.2)
+  if places.any (stands [ph!"set of natural numbers", ph!"sets of natural numbers"]) then
+    if (noun ++ symbol).all withZero then none else
+    some w!"the article says that $0$ is no natural number, and `set of natural numbers` is read with the usual meaning, the subsets of $\\{0,1,2,\\dots\\}$: write the set with a symbol (Let $A\\subseteq\\mathbb{N}$.), or `set of positive integers`"
+  else if !(noun ++ symbol).isEmpty || ((st.vocab.nouns.filter fun (n : Noun) => n.sing == [PItem.w w!"natural", .w w!"number"]).map (·.pred)).eraseDups.length < 2 then none
+  else if places.any fun k => (is[k]?).any (·.isIn [w!"every", w!"all", w!"each", w!"any"]) && stands [ph!"natural number", ph!"natural numbers"] (k + 1) then
+    some w!"\"natural number\" has several meanings (with $0$ and without $0$): say which is meant in the text (By a natural number we mean a positive integer.), or write `nonnegative integer` or `positive integer`"
+  else none
 
 /-- The finding about words of a sentence that can be said of two nouns of one noun phrase. -/
 def unclearModifier (st : St) (avoid : List Codes) (toks : List PTok) : Option Codes := do
@@ -37578,6 +37642,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       { st0 with pendingFinding := some (if !noun then o.message else w!"the article says what a natural number is (`" ++ o.said ++
           w!"`), and not that $\\mathbb{N}$ is the set of these numbers: say it (Throughout, $\\mathbb{N}$ denotes the set of positive integers.), or use another symbol") }
     | none => st0
+  -- (`such that $f(n)=0$ for every natural number $n$`, `a set of natural numbers`)
+  let st0 := if st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"natural") then st0 else
+    { st0 with pendingFinding := Compile.naturalIssue st0 asWritten }
   -- (`rings` after `In this article, rings need not have an identity.`)
   let st0 := if c.ownWords.isEmpty || st0.pendingFinding.isSome then st0 else
     let is := Natural.items asWritten
