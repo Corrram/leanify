@@ -18597,9 +18597,6 @@ Let $X$ be a topological space and let $(U_n)$ be a sequence of open subsets of 
 Let $X$ be a topological space, let $A$ be a subset of $X$ and let $f\colon X\to\mathbb{R}$ be a continuous function. Then the set $\{x\in A:f(x)>0\}$ is open.
 ! `open` can be meant in
 
-Let $X$ be a topological space. Then $X$ is open.
-! nothing says here in which structure it is meant
-
 # A word of the article said of a composition, an image or a preimage takes the sets from the maps
 
 \begin{definition}Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be sets, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be onto maps. Then $g\circ f$ is onto.\end{theorem}
@@ -19230,7 +19227,7 @@ Let $X$ be a topological space. Whenever $U$ and $V$ are open subsets of $X$, th
 Let $X$ be a topological space. If $U$, $V$ and $W$ are open subsets of $X$, then $U\cap V\cap W$ is open.
 = Let $X$ be a topological space and let $U$, $V$ and $W$ be open subsets of $X$. Then $U\cap V\cap W$ is open in $X$.
 
-Let $X$ be a topological space. If $U$ and $V$ are open sets in $X$, then $X\setminus U$ is closed.
+Let $X$ be a topological space. If $U$ and $V$ are open subsets of $X$, then $X\setminus U$ is closed.
 = Let $X$ be a topological space and let $U$ and $V$ be open subsets of $X$. Then $X\setminus U$ is closed in $X$.
 
 Let $X$ be a topological space. Then $X$ is open.
@@ -19243,7 +19240,7 @@ Let $X$ be a topological space. Then $\emptyset$ and $X$ are open.
 ~ Let $X$ be a topological space. Then $X$ is open in $X$.
 
 Let $X$ be a topological space. Then $X$ is open and closed.
-= Let $X$ be a topological space. Then $X$ is open in $X$ and $X$ is closed in $X$.
+= Let $X$ be a topological space. Then $X$ is open and closed in $X$.
 
 Let $X$ be a topological space. Then $\emptyset$ is open.
 = Let $X$ be a topological space. Then $\emptyset$ is open in $X$.
@@ -19251,8 +19248,17 @@ Let $X$ be a topological space. Then $\emptyset$ is open.
 Let $X$ be a topological space. Then $\emptyset$ is open.
 ~ Then $\emptyset$ is open.
 
+Let $X$ be a topological space. Suppose that $X$ is compact. Then $\emptyset$ is closed.
+= Let $X$ be a topological space. Suppose that $X$ is compact. Then $\emptyset$ is closed in $X$.
+
+Let $X$ be a topological space. Then $\emptyset$ is not dense.
+= Let $X$ be a topological space. Then $\emptyset$ is not dense in $X$.
+
 Let $X$ and $Y$ be topological spaces. Then $\emptyset$ is open.
 ! name it
+
+Let $X$ be a topological space and let $A$ be a subset of $X$. Then $A$ is an open set.
+! nothing says here in which structure it is meant
 
 \begin{definition} Let $X$ be a metric space, let $x\in X$ and let $r>0$. We define $B(x,r)=\{y\in X:d(x,y)<r\}$. \end{definition} \begin{theorem} Let $X$ be a metric space, let $x\in X$ and let $r>0$. Then $B(x,r)$ is open. \end{theorem}
 = \begin{definition} Let $X$ be a metric space, let $x\in X$ and let $r>0$. We define $B(x,r)=\{y\in X:d(x,y)<r\}$. \end{definition} \begin{theorem} Let $X$ be a metric space, let $x\in X$ and let $r>0$. Then $B(x,r)$ is open in $X$. \end{theorem}
