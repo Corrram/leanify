@@ -17610,11 +17610,38 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
       here.orElse fun _ => go (p.hyps.map t.place ++ conds) kinds held rest
   go [] [] held (placed 0 parts)
 
+/-- Two letters in force that a range names in a condition, `x` and `y` of `Suppose that $f(x)<f(y)$ for all $x<y$.`, where the statement of the range names both: the words do not say whether
+`y` keeps its meaning. In a claim both readings say the same. Letters that the condition itself introduces are in force too (`Natural.describedEarlier`). Not `for all $k<n$` and
+`for all $y>x$`, where the second letter is the one from before. -/
+def pairAgain (held : List Codes) (is : Natural.Items) : Option Codes :=
+  let nests : List Codes := [w!"suppose", w!"assume", w!"if", w!"iff", w!"when", w!"whenever", w!"provided", w!"there", w!"some"]
+  let joints : List Codes := [[44], w!"and", w!"that", w!"then"] ++ nests
+  (List.range is.length).findSome? fun k => do
+    if ![ph!"for all", ph!"for any"].any (Natural.starts · (is.drop k)) then none
+    let some (.mt ts) := is[k + 2]? | none
+    let (names, _) ← Natural.chainLetters [] true ts
+    let [x, y] := names.filterMap fun x => Natural.single (Flex.formulaOf 0 x) | none
+    if !Grammar.besideLetters x y || Nat.blt (y.getLast?.getD 0) (x.getLast?.getD 0) then none
+    let before := is.take k
+    let known := held ++ Natural.describedEarlier before
+    if !known.contains x || !known.contains y then none
+    -- (a condition, or below `there is`)
+    if !(before.reverse.find? (·.isIn (w!"then" :: nests))).any (·.isIn nests) then none
+    -- (the statement of the range: the clause in front of it, or the words behind it)
+    let own : Natural.Items := if before.getLast?.any fun i => !i.isIn joints then
+        ((Natural.clausesOf (before.reverse.takeWhile fun i => !i.isIn (w!"that" :: w!"then" :: nests)).reverse).getLast?).getD []
+      else (Natural.dropComma (is.drop (k + 3))).takeWhile fun i => !i.isIn [[44], w!"then"]
+    if ![x, y].all (Natural.lettersIn own).contains then none
+    some (w!"$" ++ x ++ w!"$ and $" ++ y ++ w!"$ are in force, and the plural does not say whether the phrase introduces both of them or $" ++ x ++ w!"$ alone: write the singular if $" ++
+      y ++ w!"$ keeps its meaning (for every real number $" ++ x ++ w!"<" ++ y ++ w!"$), and use new letters if it does not")
+
 /-- The finding of `takenForItself` about the sentence with the words `toks` and the reading `parts`. `st0`: the state in front of it. -/
 def forItselfIssue (c : SentCtx) (st0 : St) (toks : List PTok) (parts : List SaidPart) : Option Codes :=
-  if parts.all fun p => p.kinds.isEmpty && (p.hyps ++ p.clause.toList).all fun k => (ownLetters (fun _ _ => true) false 16 k).isEmpty then none else
   let held := (heldLetters st0 c).filter fun v => !v.contains 64
-  takenForItself st0 (scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) held (Natural.items (Flex.sentenceBody toks)) parts
+  let is := Natural.items (Flex.sentenceBody toks)
+  -- (without statements also a definition, `We say that $f$ is nice if $f(x)<f(y)$ for all $x<y$.`)
+  let idle : Bool := parts.all fun p => p.kinds.isEmpty && (p.hyps ++ p.clause.toList).all fun k => (ownLetters (fun _ _ => true) false 16 k).isEmpty
+  (if idle then none else takenForItself st0 (scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) held is parts).orElse fun _ => pairAgain held is
 
 /-- Notes the statements of a reading for `notForItself`. Two alternatives of which the first one alone has the subject, `Every real number $x$ that is not positive satisfies $x<0$ or $x=0$.`,
 may be read in another wording. -/
