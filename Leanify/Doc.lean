@@ -11176,7 +11176,8 @@ letter is bound as in `for every prime $p\le x$`. In a term only letters like th
 def ofTheNoun (np : List Chunk) (every : Bool) (w : Codes) : Bool :=
   let isWord (c : Chunk) : Bool := match c with | .w _ | .p 45 => true | _ => false
   let words := wordsOf (np.takeWhile isWord)
-  let numbers : Bool := words.getLast?.any [w!"integers", w!"primes", w!"numbers", w!"rationals", w!"naturals"].contains && !words.any [w!"real", w!"reals"].contains && words != [w!"numbers"]
+  let numbers : Bool := words.getLast?.any [w!"integers", w!"primes", w!"numbers", w!"rationals", w!"naturals"].contains && words != [w!"numbers"] &&
+    !words.any [w!"real", w!"reals", w!"two", w!"three"].contains
   if !every || !numbers then true else
   match np.dropWhile isWord with
   | .m ts :: _ =>
@@ -11244,16 +11245,24 @@ def pluralChain (np : List Chunk) (ne : Bool := false) (every : Bool := false) (
     | [.w _, .m _] => before ++ comp ++ [.m v]
     | _ => before ++ [.m v] ++ comp, names, m :: conds)
 
+/-- The noun phrase `np` of numbers in the plural as one of one number: `prime $p\le x$`, as behind `every`. -/
+def oneNumber (np : List Chunk) : List Chunk :=
+  let head := np.takeWhile fun c => match c with | .w _ | .p 45 => true | _ => false
+  match head.reverse with
+  | .w w :: ws => ws.reverse ++ [.w (if w.getLast? == some 115 then w.dropLast else w)] ++ np.drop head.length
+  | _ => np
+
 /-- What a phrase with a chain after a plural noun introduces. `for all integers $m<n$` and `there are real numbers $x<y$ with $φ$` introduce the first letter
 and every other one that is not in force (`known`), each an object of the noun phrase; the chain is a condition on them. A letter in force keeps its meaning
 (`there is an integer $N$ such that for all integers $n>N$ …`). If the first letter is in force too, the words do not say whether the other one is new;
 and so for a letter that an earlier claim of the result introduced (`takenUp`).
 In a hypothesis (`named`, the letters that its statement names) a new letter that the statement does not name is one number, as `M` in `for all
-$x>M$`: these are returned apart. -/
-def pluralNouns (known : Codes → Bool) (named : Option (List Codes)) (np : List Chunk) (ne : Bool := false) (every : Bool := false) :
+$x>M$`: these are returned apart. `range`: the phrase is one for all objects, and a letter of another kind is bound as behind `every` (`ofTheNoun`); not in
+`Let $n<x$ be integers.` -/
+def pluralNouns (known : Codes → Bool) (named : Option (List Codes)) (np : List Chunk) (ne : Bool := false) (every : Bool := false) (range : Bool := false) :
     Except Codes (List Codes × List Bind × List Bind) :=
-  match pluralChain np ne every ((chainTerms np).filter fun x => !known x.1 && ofTheNoun np every x.1) with
-  | none => .ok ([], [.noun np], [])
+  match pluralChain np ne every ((chainTerms np).filter fun x => !known x.1 && ofTheNoun np range x.1) with
+  | none => .ok ([], [.noun (if (chainTerms np).any fun x => !known x.1 && !ofTheNoun np range x.1 then oneNumber np else np)], [])
   | some (phrase, names, conds) =>
     match names with
     | [] => .ok ([], [.noun np], [])
@@ -11272,36 +11281,37 @@ where
     let says (v : Codes) : Bool := match named with
       | some ns => ns.contains v || (conds.drop 1).any (MT.mentions v 64)
       | none => true
-    let mine := new.filter fun o => says o.1 && ofTheNoun np every o.1
+    let mine := new.filter fun o => says o.1 && ofTheNoun np range o.1
     let out := (new.filter fun o => !says o.1).map (·.1)
-    -- (`all primes $p\equiv a\pmod n$`: the congruence is no bound that a noun phrase reads)
-    let congruent : Bool := match conds with | .chain _ [(.equiv, _)] :: _ => true | _ => false
-    if mine.isEmpty && congruent then .ok (out, [.noun (phrase first.2)], conds.map .ifCond) else
-    if mine.isEmpty then .ok (out, [.noun np], [])
+    -- (`all primes $p\equiv a\pmod n$`, `all primes $p\mid n$`: no bound that a noun phrase reads)
+    let relation : Bool := match conds with | .chain _ [(r, _)] :: _ => r == .equiv || (range && (r == .dvd || r == .ndvd)) | _ => false
+    if mine.isEmpty && relation then .ok (out, [.noun (phrase first.2)], conds.map .ifCond) else
+    let other : Bool := (new ++ (chainTerms np).filter fun x => !known x.1).any fun o => says o.1 && !ofTheNoun np range o.1
+    if mine.isEmpty then .ok (out, [.noun (if other then oneNumber np else np)], [])
     else .ok (out, (first :: mine).map (fun n => .noun (phrase n.2)), conds.map .ifCond)
 
 /-- `pluralNouns` for the noun phrases of a binder. -/
-def pluralBind (known : Codes → Bool) (named : Option (List Codes)) (b : Bind) (ne : Bool := false) (every : Bool := false) : Except Codes (List Codes × Bind) :=
+def pluralBind (known : Codes → Bool) (named : Option (List Codes)) (b : Bind) (ne : Bool := false) (every : Bool := false) (range : Bool := false) : Except Codes (List Codes × Bind) :=
   match b with
   | .noun np => do
-    let (out, ns, cs) ← pluralNouns known named np ne every
+    let (out, ns, cs) ← pluralNouns known named np ne every range
     pure (out, match ns, cs with | [n], [] => n | _, _ => .many (ns ++ cs))
-  | .many bs => many bs
+  | .many bs => many range bs
   | .hyp (.noun np) => do
     let (out, ns, cs) ← pluralNouns known named np ne every
     pure (out, .hyp (match ns, cs with | [n], [] => n | _, _ => .many (ns ++ cs)))
   | .hyp (.many bs) => do
-    let (out, b) ← many bs
+    let (out, b) ← many false bs
     pure (out, .hyp b)
   | b => pure ([], b)
 where
-  many (bs : List Bind) : Except Codes (List Codes × Bind) := do
+  many (range : Bool) (bs : List Bind) : Except Codes (List Codes × Bind) := do
     let (out, ns, cs, _) ← bs.zipIdx.foldlM (fun (acc : List Codes × List Bind × List Bind × List Codes) (b, i) => match b with
       | .noun np => do
         -- (`integers $a<c+1$ and $c$`: the list introduces `c` itself)
         let later := (bs.drop (i + 1)).flatMap lettersOfBind
         let inTerms := (chainTerms np).map (·.1)
-        let (o, ns, cs) ← pluralNouns (fun v => known v || acc.2.2.2.contains v || (later.contains v && inTerms.contains v)) named np ne every
+        let (o, ns, cs) ← pluralNouns (fun v => known v || acc.2.2.2.contains v || (later.contains v && inTerms.contains v)) named np ne every range
         pure (acc.1 ++ o, acc.2.1 ++ ns, acc.2.2.1 ++ cs, acc.2.2.2 ++ ns.flatMap lettersOfBind)
       | b => pure (acc.1, acc.2.1 ++ [b], acc.2.2.1, acc.2.2.2 ++ lettersOfBind b)) ([], [], [], [])
     pure (out, .many (ns ++ cs))
@@ -20228,7 +20238,7 @@ def pluralIn (every : Bool) (sc : Scope) (named : Option (List Codes)) (b : Bind
     if let some (phrase, _ :: others, _) := pluralChain np (ne := !every) every then
       for (v, ts) in others do
         if loose v && ofTheNoun np every v && !(every && (← sameObject v (.noun (phrase ts)))) then fail E.final (takenUp every v)
-  match pluralBind known.contains named b (ne := !every) every with
+  match pluralBind known.contains named b (ne := !every) every (range := every) with
   | .error e => fail E.final e
   | .ok r => pure r
 
@@ -20247,7 +20257,7 @@ def pluralClause (hyp : Bool) (sc : Scope) (c : Clause) : M (List Codes × Claus
     pure (out, .under b k)
   | .forEveryNP k np => do
     match ← pluralIn true sc (if hyp then some (names (statedIn 16 k)) else none) (.noun np) with
-    | (out, .noun _) => pure (out, c)
+    | (out, .noun np) => pure (out, .forEveryNP k np)
     | (out, b) => pure (out, .under b k)
   | .thereIs b k => do
     let (out, b) ← exist (← pluralIn false sc (some (names (statedIn 16 k))) b)
