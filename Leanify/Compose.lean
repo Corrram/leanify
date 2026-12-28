@@ -3087,11 +3087,16 @@ def withStatementsApart (known : List Codes) (defining : Bool) (toks : List PTok
       | .ok (some i) => some (.ok (is.take (start + i) ++ say (posOf (is.drop (start + i))) [[44]] ++ is.drop (start + i)))
       | .ok none => match listBehind fuel e cur h behind with
         | .error (.unclear msg) => some (.error msg)
-        -- (`…, $f(0)=0$ and $f(-1)=2$` as `…, and $f(0)=0$ and $f(-1)=2$`)
-        | .ok (some (j, false)) =>
-          let list := (behind.take j).filter fun i => i.isM
+        -- (`…, $f(0)=0$ and $f(-1)=2$` as `…, and $f(0)=0$ and $f(-1)=2$`; a list that goes on with the condition of a definition, `… is called good if $f(x)>0$ whenever $x>0$,
+        -- $x\ne1$ and $x\ne2$`, as `… whenever $x>0$ and $x\ne1$ and $x\ne2$`: the forms of the grammar take it for further parts of the definition)
+        | .ok (some (j, more)) =>
+          if more && !named then none else
+          let list := behind.take j
           let q := posOf behind
-          some (.ok (is.take (start + h.length) ++ say q [[44]] ++ list.flatMap (fun i => say q ph!"and" ++ [i]) ++ is.drop (start + h.length + j)))
+          let word : List Codes := if has [w!"or"] list then ph!"or" else ph!"and"
+          let joined := list.zipIdx.flatMap fun (i, n) =>
+            if i.key != [44] then [i] else if (list[n + 1]?).any (·.isIn [w!"and", w!"or"]) then [] else say q word
+          some (.ok (is.take (start + h.length) ++ (if more then [] else say q [[44]]) ++ joined ++ is.drop (start + h.length + j)))
         | _ => none
     match (List.range front.length).findSome? at' with
     | some (.ok is') => .ok (some is')
