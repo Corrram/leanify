@@ -3014,6 +3014,17 @@ def casesApart (is : Items) : Option (Except Codes Items) := do
   let p := posOf (r.drop j)
   some (.ok (items (front ++ range) ++ b.take (i + 1) ++ cond ++ say p ph!", and" ++ second ++ r.drop k))
 
+/-- Whether a reason stands behind a condition with no statement between them, `For every $x$ we have $A$ if $B$, since $C$`, `If $B$, since $C$, then $A$`: it is no part of
+the condition, and the small steps put it where it belongs. -/
+def reasonOfCondition (is : Items) : Bool :=
+  let why : List Codes := [w!"since", w!"because"]
+  let conds : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"provided", w!"unless", w!"assuming"]
+  if !has why is || !has conds is then false else
+  let (p, b) := Natural.front 4 is
+  has why p || (List.range b.length).any fun k => (b[k]?).any (·.isIn why) &&
+    (let c := (b.take k).reverse.takeWhile fun i => !i.isIn conds
+     c.length < k && !has [w!"then", [59]] c)
+
 /-- The reading of a sentence made of several statements (`none`: it is not one, or it is not read here). `vars`: the letters in force; `names`: the
 names of the article; `constants`: the letters among them that are numbers, `\pi`. `reworded`: the sentence is not the author's but one that small steps made of it, and
 `A and B if and only if C` gets no reading (the author's sentence may say it of one statement, `$a$ divides both $b$ and $c$ if and only if $C$`). An
@@ -3034,7 +3045,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let joined := has (w!"such" :: enders.filter fun w => ![w!"as", w!"so", w!"given", w!"in", w!"just"].contains w) is
   -- (`Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.`)
   let sinceParted : Bool := is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) && rangeParted e is
-  if is.length > 200 || !(joined || sinceParted || has [w!"suppose", w!"assume"] (is.take 4)) ||
+  if is.length > 200 || !(joined || sinceParted || has [w!"suppose", w!"assume"] (is.take 4)) || reasonOfCondition is ||
       is.head?.any (·.isIn [w!"let", w!"define", w!"denote", w!"write", w!"set", w!"put", w!"fix", w!"call"]) ||
       has [w!"called", w!"say", w!"said", w!"call", w!"denote", w!"denotes", w!"means", w!"write", w!"equality", [59]] is ||
       toks.any (·.tok == .cmd w!"coloneqq") || valuesBehindBy is then none else
