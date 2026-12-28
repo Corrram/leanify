@@ -18746,3 +18746,14 @@ We have $x^3>0$ for all $x>0$. Conversely, if $x^3>0$, then $x>0$.
 
 We have $p\ge2$ for every prime $p$. Conversely, if $p>2$, then $p$ is odd.
 ! p is not defined outside the phrase that introduces it
+
+# A condition inside a reason is one of the reason alone
+
+\begin{theorem} Let $p$ be a prime with $p>2$. Then $p^2-1$ is even. \end{theorem} \begin{proof} The prime $p$ is odd, because $p=2$ if $p$ is even. Hence $p^2-1$ is even. \end{proof}
+= \begin{theorem} Let $p$ be a prime with $p>2$. Then $p^2-1$ is even. \end{theorem} \begin{proof} If $p$ is even, then $p=2$. Moreover, $p$ is odd. Moreover, $p^2-1$ is even. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x^4\ge0$. \end{theorem} \begin{proof} Since $x^2>0$ whenever $x\ne0$, we have $x^2\ge0$. Hence $x^4\ge0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x^4\ge0$. \end{theorem} \begin{proof} If $x\ne0$, then $x^2>0$. Moreover, $x^2\ge0$. Moreover, $x^4\ge0$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x^4\ge0$. \end{theorem} \begin{proof} We have $x^2\ge0$, because $x^2>0$ if $x\ne0$, and $0^2=0$. Moreover, $x^4\ge0$. \end{proof}
+! the words do not say of which statement the reason at the end is one

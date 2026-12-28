@@ -29855,6 +29855,28 @@ def premiseInside : Nat → Clause → List Clause
     | .fact (.limp a _) | .holds (.limp a _) | .scoped (.limp a _) [] none none => [.fact a]
     | _ => []
 
+/-- The premises of the statement of a claim with the letters `vars`, in the scope of these letters, and that scope. `none`: the statement has other binders in front. -/
+def claimPremises : Nat → List Codes → Scope → List Tm → Tm → Option (Scope × List Tm)
+  | 0, _, _, _, _ => none
+  | f + 1, vs, sc, hs, t => match t, vs with
+    | .all ty b, v :: vs => claimPremises f vs ((v, ty) :: sc) (hs.map (shift 1 0)) b
+    | .imp p b, vs => claimPremises f vs sc (hs ++ Tm.conjuncts (betaDeep 16 p)) b
+    | _, [] => some (sc, hs)
+    | _, _ => none
+
+/-- Whether the condition `k` stands in one of the claims `qs` of a sentence, and not in its last one: a condition of the reason, `Since $p=2$ if $p$ is even, the prime $p$ is odd.` -/
+def ofReasonAlone (c : SentCtx) (qs : List Claim) (k : Clause) : M Bool := do
+  let some final := qs.getLast? | return false
+  let some (sc, hs) := claimPremises 4096 final.vars [] [] final.body | return false
+  let st ← get
+  let t ← tryCatch (some <$> clauseTm c sc none none k) fun _ => pure none
+  set st
+  let some t := t | return false
+  let ts := Tm.conjuncts (betaDeep 16 t)
+  pure (!ts.isEmpty && !ts.any hs.contains && qs.dropLast.any fun q => q.vars == final.vars && match claimPremises 4096 q.vars [] [] q.body with
+    | some (_, hs) => ts.all hs.contains
+    | none => false)
+
 /-- `Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. In particular, $n^2-1$ is even.`: the condition belongs to the statement that makes it
 (`holdsLater`), but these words draw a consequence from that statement, so that it may hold here too. A finding where the claim `cl` names a letter of such a condition, or of a range, and says
 nothing of the letter itself. A condition on a letter that the claim does not name is none of it (`If $f(x)=f(y)$, then $x=y$. In particular, $f$ is injective.`), other than that a limit
@@ -29908,7 +29930,8 @@ def consequenceIn (c : SentCtx) (binds : List Bind) (cl : CClause) (said held : 
     let facts := (List.range st.envBinders.length).flatMap (binderFacts st.envBinders) ++ (← st.envHyps.mapM fun h => statedTerms c [h.clause]).flatten
     lost.filterM fun s => do
       let ts ← statedTerms c [s.clause]
-      pure (ts.isEmpty || !ts.all facts.contains)
+      if !ts.isEmpty && ts.all facts.contains then return false
+      pure !(← ofReasonAlone c (before.filter (·.sent == last)) s.clause)
   let limits := (ofLast.filter fun o => !all.contains (o.key st)).flatMap fun o =>
     ((match o.bind with | .ifCond φ => conditionParts 8 φ | _ => []) ++ o.more.flatMap (conditionParts 8)).flatMap fun m => match m with
       | .app (.id (64 :: _)) _ => (lettersApart st [m] (conditionLetters st m)).filter (· != o.key st)
