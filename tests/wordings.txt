@@ -11788,6 +11788,168 @@ Let $x$ and $y$ be real numbers. Suppose that $x\equiv y\pmod{2\pi}$. Then $\cos
 \begin{theorem}Let $x$ be a real number. One of the following three statements is true: \begin{enumerate} \item $x>1$. \item $x=1$. \item $x<1$. \end{enumerate}\end{theorem}
 ! no form reads its beginning "One of the following
 
+# `for sufficiently large $n$` behind a condition belongs to the condition, like `for all sufficiently large $n$`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ whenever $f(x)>0$ for sufficiently small $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all sufficiently small $x>0$. Then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if $f(x)>0$ for sufficiently large $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all sufficiently large $x$. Then $f(0)=0$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_1=0$ provided that $a_n<1$ for large enough $n$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n<1$ for all sufficiently large $n$. Then $a_1=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n<1$ for sufficiently large $n$, then $a_1=0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n<1$ for all sufficiently large $n$. Then $a_1=0$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_1=0$ if and only if $a_n<1$ for sufficiently large $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_1=0$ if and only if $a_n<1$ for all sufficiently large $n$.
+
+Let $(a_n)$ be a sequence of real numbers. For every $\varepsilon>0$ we have $\lvert a_n\rvert<\varepsilon$ for sufficiently large $n$.
+= Let $(a_n)$ be a sequence of real numbers. For every $\varepsilon>0$ we have $\lvert a_n\rvert<\varepsilon$ for all sufficiently large $n$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_1=0$ whenever $a_n<1$ if $n$ is sufficiently large.
+! the condition on $n$ at the end can be a part of the condition before it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if $f(x)>0$ provided that $x$ is large enough.
+! the condition on $x$ at the end can be a part of the condition before it
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_1=0$ if and only if $a_n<1$ if $n$ is sufficiently large.
+! the condition on $n$ at the end can be a part of the condition before it
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n<1$ whenever $a_{n-1}<1$ for sufficiently large $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then for all sufficiently large $n$, if $a_{n-1}<1$, then $a_n<1$.
+
+# A condition or a range on a new letter behind `for some … such that …`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for some real number $x$ such that $f(x)\le f(y)$ whenever $y>0$.
+! a range behind the condition of `for some …`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for some real number $x$ such that $f(x)\le f(y)$ if $y>0$.
+! a condition behind `for some …` on a letter that nothing introduces
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for some real number $x$ with $f(x)\le f(y)$ for $y>0$.
+! a range behind the condition of `for some …`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for some real number $x$ such that $f(x)\le f(y)$ for all $y>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $x$ such that $f(x)\le f(y)$ for all $y>0$ and $f(x)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=y$ for some $x>0$ if $y>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $y>0$, then there is $x>0$ with $f(x)=y$.
+
+Let $n$ be an integer. Then $n=2k$ for some integer $k$ with $k>1$ if $n$ is an even integer and $n>2$.
+= Let $n$ be an integer. If $n$ is an even integer and $n>2$, then there is an integer $k$ with $k>1$ such that $n=2k$.
+
+# A condition behind a range that stands in front, inside of `there is`
+
+Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that for all integers $n\ge N$ we have $a_n<1$ if $a_{n-1}<1$.
+= Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that for all integers $n\ge N$ with $a_{n-1}<1$ we have $a_n<1$.
+
+There is a function $g\colon\mathbb{R}\to\mathbb{R}$ such that for every real number $x$ we have $g(x)=0$ if and only if $x<0$.
+= There is a function $g\colon\mathbb{R}\to\mathbb{R}$ such that, for every real number $x$, $g(x)=0$ if and only if $x<0$.
+
+# Two phrases behind the statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le C$ for all $x$, for some $C>0$.
+! whether there is one $C$ for all $x$, or one for each $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le C$ for all $x$ for some $C>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $C>0$ such that $f(x)\le C$ for all $x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le C$ for all $x>0$, for a constant $C$.
+! whether there is one $C$ for all $x$, or one for each $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le C$ for a suitable $C>0$ for all $x$.
+! whether there is one $C$ for all $x$, or one for each $x$
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\le C$ for all sufficiently large $n$, for some $C>0$.
+! whether there is one $C$ for all $n$, or one for each $n$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le C$ for some constant $C$ and all $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a constant $C$ such that $f(x)\le C$ for all $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $x$ we have $f(x)\le C$ for some $C>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $x$ there is $C>0$ such that $f(x)\le C$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for all $x$, for some $y>x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $x$ there is $y>x$ such that $f(x)\le f(y)$.
+
+# Two links behind each other, with a comma
+
+Let $n$ be an integer. Then $n>1$ if and only if $n>2$, if and only if $n>3$.
+! a chain of equivalences may say that all the statements are equivalent
+
+Let $n$ be an integer. Then $n>1$ is equivalent to $n>2$, if and only if $n>3$.
+! a chain of equivalences may say that all the statements are equivalent
+
+Let $n$ be an integer. Then $n>1$ only if $n>2$, only if $n>3$.
+! several links of statements can be grouped in more than one way
+
+Let $n$ be an integer. Then $n>1$ if and only if $n>2$, and $n>2$ if and only if $n>3$.
+= Let $n$ be an integer. Then $n>1$ if and only if $n>2$. Moreover, $n>2$ if and only if $n>3$.
+
+# Conditions behind a range with two objects
+
+We have $x^2+y>0$ for all real numbers $x$ and $y$, $x>0$ and $y>0$.
+= We have $x^2+y>0$ for all real numbers $x$ and $y$ with $x>0$ and $y>0$.
+
+We have $m+n>1$ for every integer $m$ and every integer $n$, $m>0$ and $n>0$.
+= We have $m+n>1$ for all integers $m$ and $n$ with $m>0$ and $n>0$.
+
+We have $x^2+y^2\ge0$ for all real numbers $x$ and $y$, $x^2\ge0$ and $y^2\ge0$.
+! the formula behind the range names $x$, which only this range introduces
+
+We have $x^2+y>0$ for all real numbers $x$ and $y$, $x$ is positive and $y>0$.
+! the formula behind the range names $x$, which only this range introduces
+
+# A second condition on the letter of the first one
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$, and for $x<5$ we have $x^2<25$.
+! a later statement of the sentence has a range or a condition of its own
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$, and for $x<0$ we have $x^3<0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x<0$, then $x^3<0$.
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$, and if $x<5$, then $x^3<125$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x<5$, then $x^3<125$.
+
+Let $x>1$ be a real number. For every $x<5$ we have $x^2<25$.
+= For every real number $x<5$ we have $x^2<25$.
+
+# `whenever` with a term of a sequence is a condition
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_2<1$ whenever $a_1<2$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_1<2$, then $a_2<1$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_2<1$ whenever $0<a_1<2$.
+= Let $(a_n)$ be a sequence of real numbers. If $0<a_1<2$, then $a_2<1$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_{n+1}<1$ whenever $a_n<2$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_{n+1}<1$ for all $n$ with $a_n<2$.
+
+We say that a sequence $(a_n)$ of real numbers is \emph{tame} if $a_2<1$ whenever $a_1<2$. \begin{theorem}Let $(a_n)$ be a tame sequence of real numbers with $a_1=0$. Then $a_2<1$.\end{theorem}
+= We say that a sequence $(a_n)$ of real numbers is \emph{tame} if $a_1<2$ implies $a_2<1$. \begin{theorem}Let $(a_n)$ be a tame sequence of real numbers with $a_1=0$. Then $a_2<1$.\end{theorem}
+
+# A range or a bound behind a condition
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<1$ if $f(0)<1$ for $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For every $x>0$, if $f(0)<1$, then $f(x)<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<1$ provided that $f(x)<2$ for $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For every $x>0$, if $f(x)<2$, then $f(x)<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)<1$ if $f(x)<2$ for $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)<2$ for all $x>0$, then $f(0)<1$.
+
+Let $n$ be an integer. Then $n>2$ if and only if $n^2>4$, for $n>0$.
+= Let $n$ be an integer. If $n>0$, then $n>2$ if and only if $n^2>4$.
+
+Let $n$ be an integer. Then $n^2>1$ if $n$ is odd for $n>1$.
+= Let $n$ be an integer. If $n>1$ and $n$ is odd, then $n^2>1$.
+
+Let $n$ be an integer. Then $n>0$ and $n^2>1$ if $n$ is odd for $n>1$.
+! the condition at the end may be one of the last statement alone or of both
+
 # Ordinary nouns: a Borel set, an integrable random variable, a finite connected graph, the distance between two numbers
 
 Let $X$ be an integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
