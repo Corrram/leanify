@@ -4884,7 +4884,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ and $y$ be real numb
 ! the plural does not say whether the phrase introduces both of them
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $x$ and $y$ are real numbers and $f(x)\ne f(y)$ for all $x\ne y$. Then $f(1)\ne f(2)$.
-! the plural does not say whether the phrase introduces both of them
+! two phrases introduce $x$
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. For all $x<y$ we have $f(x)<f(y)$. Suppose that $g(x)<g(y)$ for all $x<y$. Then $g(0)<g(1)$.
 ! the plural does not say whether the phrase introduces both of them
@@ -13843,7 +13843,7 @@ Let $x$ be a real number with $x>1$. For every real number $x$ we have $x^2\ge0$
 ! an earlier sentence introduces $x$ anew
 
 Suppose that $x>0$. For all real numbers $x$ and $y$ we have $x+y=y+x$. Then $x>0$.
-! an earlier sentence introduces $x$ anew
+! an earlier sentence states a condition on $x$
 
 Let $x\in(0,1)$. For every $x\in[0,1]$ we have $x\ge0$. Then $x>0$.
 ! an earlier sentence introduces $x$ anew
@@ -13918,7 +13918,7 @@ Let $k$ be an integer. For all integers $1\le k\le n$ we have $k>0$. Then $k\ge1
 ! an earlier sentence introduces $k$ anew, so that $k$ may be either here
 
 For all integers $1\le k\le n$ we have $k>0$. Then $k\ge1$.
-= For all integers $1\le k\le n$ we have $k>0$. For all integers $1\le k\le n$ we have $k\ge1$.
+= For all integers $k$ and $n$ with $1\le k\le n$ we have $k>0$. For all integers $k$ and $n$ with $1\le k\le n$ we have $k\ge1$.
 
 For all real numbers $x$ and $y$ with $0<x<y$ we have $y>0$. Then $x>0$.
 = For all real numbers $x$ and $y$ with $0<x<y$ we have $y>0$. For all real numbers $x$ and $y$ with $0<x<y$ we have $x>0$.
@@ -14581,7 +14581,7 @@ For every real number $x$, we have $x^2\ge0$ for $x>1$ and $x^4\ge0$.
 ! the last formula may be a further condition or a further statement about $x$
 
 For all real numbers $x$ and $y$, we have $x+y>2$ for $x>1$ and $y>1$, and $x^2\ge0$.
-= For all real numbers $x$ and $y$, we have $x+y>2$ if $x>1$ and $y>1$. For all real numbers $x$, we have $x^2\ge0$.
+= For all real numbers $x$ and $y$, we have $x+y>2$ if $x>1$ and $y>1$. For all real numbers $x$ and $y$, we have $x^2\ge0$.
 
 For every real number $x$ and every real number $y$, $x+y>2$ for $x>1$ and $y>1$.
 = Let $x$ and $y$ be real numbers. If $x>1$ and $y>1$, then $x+y>2$.
@@ -14632,7 +14632,7 @@ For every real number $x$ we have $x^2=1$ for $x=1$ and $x=-1$.
 = Let $x$ be a real number. If $x=1$ or $x=-1$, then $x^2=1$.
 
 For all real numbers $x$ and $y$, we have $x+y>2$ for $x>1$, and $y^2\ge0$.
-= For all real numbers $x$ and $y$, we have $x+y>2$ if $x>1$. For all real numbers $y$, we have $y^2\ge0$.
+= For all real numbers $x$ and $y$, we have $x+y>2$ if $x>1$. For all real numbers $x$ and $y$, we have $y^2\ge0$.
 
 Let $n$ be an integer. Then $n^2$ is even whenever $n$ is even and odd if $n$ is odd.
 = Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n$ is odd, then $n^2$ is odd.
@@ -14660,7 +14660,7 @@ Let $a$, $b$ and $c$ be real numbers. If $a$ or $b$ is zero and $c>0$, then $abc
 # A range about a letter with which the text describes the object of the statement, and one behind a semicolon
 
 Let $x>0$ and let $f$ be a continuous function on $[0,x]$. Then $f$ is bounded for every $x>1$.
-! the range is about $x$, and the statement under it does not name $x$
+= Let $x>0$ and let $f$ be a continuous function on $[0,x]$. If $x>1$, then $f$ is bounded.
 
 If $a>2$, then $a^2>4$; for every $a>1$ we have $a^2>1$.
 = For every $a>2$ we have $a^2>4$. For every $a>1$ we have $a^2>1$.

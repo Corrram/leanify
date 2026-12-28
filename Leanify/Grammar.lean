@@ -14000,7 +14000,9 @@ def whereBinder (ts : List PTok) : Option (List PTok × List PTok) := do
   if !((verb == w!"is" && (det == w!"a" || det == w!"an")) || (verb == w!"are" && (np.head? >>= textWord).isSome)) then none
   let last ← np.getLast?
   if last.tok != .punct 46 || last.math || np.length < 2 then none
-  let named : List Codes := ((chunks (subj.length + 1) subj []).getD []).flatMap fun (ch : Chunk) => match ch with | .m ts => headNames ts | _ => []
+  -- (`… for all $n\ge1$ and $a_0=5$, where $(a_n)$ is a sequence`: a term of the sequence introduces no letter)
+  let ofSequence (ts : List MTok) : Bool := ts.head? == some (.sym 40) && ts.contains (.sym 95) && !ts.contains (.sym 44)
+  let named : List Codes := ((chunks (subj.length + 1) subj []).getD []).flatMap fun (ch : Chunk) => match ch with | .m ts => if ofSequence ts then [] else headNames ts | _ => []
   if (phraseObjects (ts.take k)).any named.contains then none
   let letP : List PTok := [⟨.word w!"let", a.pos, false⟩] ++ subj ++ [⟨.word w!"be", a.pos, false⟩] ++ np
   -- (the rest ends with a period: in its display, if a display ended with the comma)

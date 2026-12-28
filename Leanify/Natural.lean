@@ -7671,6 +7671,8 @@ structure Existence where
 def counting (r : Items) : Bool × Bool × Nat :=
   if starts ph!"no" r then (true, false, 1)
   else if starts ph!"at most" r || starts ph!"a unique" r || starts ph!"one unique" r then (false, true, 2)
+  -- (`at least two …` says that there are some, as `there is` does)
+  else if starts ph!"at least" r then (false, false, 2)
   else if starts ph!"one and only one" r then (false, true, 4)
   else if r.head?.any (·.isIn [w!"exactly", w!"precisely", w!"infinitely", w!"finitely", w!"only"]) then (false, true, 1)
   else (false, false, 0)
@@ -7719,6 +7721,11 @@ def existenceAt (known : List Codes) (is : Items) (k : Nat) : Option Existence :
   let behind : Bool := starts ph!"for some" (is.drop k) && stated.any (·.isM) && !stated.getLast?.any (·.isIn [w!"then", w!"that", w!"if", w!"and", w!"or", w!"but", w!"so", w!"hence",
     w!"thus", w!"therefore", w!"moreover", w!"whenever", w!"when", w!"unless", w!"since", w!"because", w!"while", w!"have"])
   let (denied, counted, r) ← if behind then some (false, false, is.drop (k + 2)) else existenceHead (if k == 0 then none else is[k - 1]?) (is.drop k)
+  -- (`there are exactly $n$ integers $k$ with …`: the letter of the objects stands behind their noun)
+  let r := match r with
+    | .mt _ :: .wd w _ :: r' => if ![w!"and", w!"with", w!"such", w!"satisfying", w!"in", w!"of", w!"on", w!"for", w!"so", w!"if", w!"that", w!"which", w!"where", w!"when", w!"whenever",
+        w!"or", w!"whose"].contains w && !verbWords.contains w && (r'.takeWhile (!·.isIn [[44], w!"with", w!"such", w!"satisfying", w!"that", w!"which"])).any (·.isM) then r.drop 1 else r
+    | _ => r
   let (t, _) ← (phraseFormulas (say 0 ph!"no" ++ r)).head?
   let words := r.takeWhile fun x => match x with | .mt ts => (ts.head?.map (·.pos)) != (t.head?.map (·.pos)) | _ => true
   -- (`there is no real number $x$` introduces its own `x`, also where the text has one; `there is $x$` may be about the older one)
@@ -8055,10 +8062,28 @@ def isBoundForAll (toks : List PTok) (ks : List Codes) (main : Items) : Bool :=
   real && ranges == 1 && main.all bound && main.head?.any (·.isIn [w!"let", w!"suppose", w!"assume"]) &&
     !has [w!"some", w!"exists", w!"exist", w!"there", w!"infinitely", w!"finitely", w!"no", w!"not"] main
 
+/-- Whether the statement takes the letter `k` as a function or a sequence at every place, `f(x)`, `f'(x)`, `a_n`, and each of the letters `vs` that its phrases introduce stands at such a
+place: `$f(x)^2\ge0$ for all $x$, where $f$ is a function` is about one function for all `x`. In `$p(x)=(x-1)q(x)$ for all $x$, where $q$ is a polynomial` below `every polynomial $p$` the
+`q` may be another one for each `p`. -/
+def usedAsMap (vs : List Codes) (is : Items) (k : Codes) : Bool :=
+  let places : List (List PTok) := is.flatMap fun x => match x with
+    | .mt ts => let b := bodyOf ts
+      (List.range b.length).filterMap fun i => if !(b[i]?).any (fun t => symKey t == k) then none else some (match (b.drop (i + 1)).dropWhile (·.tok == .msym 39) with
+        | t :: r => if t.tok == .msym 40 then untilParen 0 r else if t.tok == .msym 95 then ((takeGroup r).map (·.1)).getD [] else []
+        | [] => [])
+    | _ => []
+  !places.isEmpty && places.all (!·.isEmpty) && (places.any fun r => !(letters r).isEmpty) && vs.all fun v => places.any fun r => (letters r).contains v
+
+/-- The finding for a letter that a phrase introduces and says what it is, and a where-clause at the end again: `for all integers $m$ and $n$ with $m<n$ we have $m+1\le n$, where $n$ is an
+integer`. -/
+def saidTwice (k : Codes) : Codes :=
+  let q := w!"$" ++ k ++ w!"$"
+  w!"two phrases introduce " ++ q ++ w!", one of them behind `where`: say once what " ++ q ++ w!" is, in the phrase or behind `where`"
+
 /-- The finding about a letter that a sentence introduces at its end, `where $k$ is an integer`, below words that bind: `every $x\in A$ satisfies $x=2k$, where $k$ is an integer` means
 another `k` for each `x`, and the letters of a where-clause come first, for the whole sentence. Not where the letter stands in the words that bind (`every real number $x>k$ satisfies …`),
-nor behind `can be written as` and `of the form`, which say that there is such a `k`. A constant of an assumption comes first (`Let $f$ be a function with $|f(x)|\le C$ for all $x$, where
-$C$ is a constant.`). -/
+nor behind `can be written as` and `of the form`, which say that there is such a `k`, nor for a function or a sequence at all the letters that are bound (`usedAsMap`), nor for an arbitrary
+number (`where $a$ is an arbitrary real number`). A constant of an assumption comes first (`Let $f$ be a function with $|f(x)|\le C$ for all $x$, where $C$ is a constant.`). -/
 def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   let names (ts : List PTok) : List Codes := match headLetters ts with
     | [] => letters (formulaOf 0 ((bodyOf ts).takeWhile (!isRelTok ·.tok)))
@@ -8072,7 +8097,11 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
       | .mt t :: .ot c :: r => if c.tok == .punct 44 && (introOf t).any (·.2.1 == 1) then some (names t, r.reverse) else none
       | _ => none
   if ks.isEmpty || ks.any known.contains then none
-  let constant : Bool := (Grammar.whereBinder toks).any fun (letP, _) => letP.any fun t => (Grammar.textWord t).any [w!"constant", w!"constants"].contains
+  let hasWord (ws : List Codes) : Bool := (Grammar.whereBinder toks).any fun (letP, _) => letP.any fun t => (Grammar.textWord t).any ws.contains
+  -- (`for all integers $m$ and $n$ with $m<n$ …, where $n$ is an integer`: the clause would introduce another `n`)
+  if let some k := ks.find? fun k => (phraseNames main).contains (k, true) then return saidTwice k
+  if hasWord [w!"arbitrary"] then none
+  let constant : Bool := hasWord [w!"constant", w!"constants"]
   if constant && main.head?.any (·.isIn [w!"let", w!"suppose", w!"assume"]) then none
   if isBoundForAll toks ks main then none
   if has [w!"form", w!"written", w!"write", w!"expressed", w!"represented", w!"decomposed", w!"factored", w!"described", w!"called", w!"denote", w!"denotes", w!"denoted"] main then none
@@ -8086,6 +8115,7 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
       | none => [])
     | _ => []
   if ks.all defined.contains then none
+  if ks.all (usedAsMap (phraseLetters main) main) then none
   let p ← main.findIdx? names'
   let before := main.take p
   let behind := main.drop (p + 1)

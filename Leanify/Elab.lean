@@ -7695,7 +7695,7 @@ def withEnds (vs : List Codes) (fs : List MT) (d : MT) (later : List Codes := []
   let d' := Math.withUses vs fs d later
   let (dflt, uses, ls) := (Math.valueUses d').getD (d', [], later)
   let (dom, isAlone) := Math.aloneOf dflt
-  if !isAlone || !Math.isUnstatedReals dom then d' else
+  if !isAlone || !Math.isBareDomain dom then d' else
   let ends := (vs.filter fun v => fs.all fun m => (MT.valueTerms v 64 m).isEmpty).flatMap fun v => fs.flatMap (endTerms v 64)
   if ends.isEmpty then d' else .app (.id w!"@values") (dflt :: .tuple (ls.map .id) :: (uses ++ ends.map fun t => .app (.id endMark) [t]))
 
@@ -7741,7 +7741,7 @@ article declares has its kind from there. Of a letter whose name does not say th
 def indexDomain (sc : Scope) (v : Codes) (d : MT) (ends : List MT) : M (Option ValueDomain) := do
   let (dom, isAlone) := Math.aloneOf d
   let st ← get
-  if !isAlone || !Math.isUnstatedReals dom || (!Math.isIndexLetter v && ends.isEmpty) || st.letters.contains v then return none
+  if !isAlone || !Math.isBareDomain dom || (!Math.isIndexLetter v && ends.isEmpty) || st.letters.contains v then return none
   let integers (r : ValueRange) : Bool := match r with
     | .nat _ | .list .. => true
     | .defined .real p => (factsOf (match p with | .lam _ .tt b => b | p => p)).any fun c => match c with

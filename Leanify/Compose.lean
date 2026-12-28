@@ -2832,6 +2832,11 @@ def rangeParted (e : Env) (is : Items) (grouped : Bool := false) : Bool :=
     | some (a, w, h) => !a.isEmpty && ranged a h && !(grouped && ([ph!"whenever", ph!"when"].contains w || starts ph!"and only if" h))
     | none => false
 
+/-- The sentence without the commas in front of `for all`, `for every`, `for each` and `for any`: `$A$ if and only if $B$ for all $x>1$`. -/
+def joinRanges (is : Items) : Items :=
+  (is.zipIdx.filter fun (x : Item × Nat) => !(x.1.key == [44] && (is[x.2 + 1]?).any (·.key == w!"for") &&
+    (is[x.2 + 2]?).any (·.isIn [w!"all", w!"every", w!"each", w!"any"]))).map (·.1)
+
 /-- Whether several equations about the terms of one sequence stand behind `defined by` or `given by`: `The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and
 $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$.` They are the values of one object, and no statements of their own. -/
 def valuesBehindBy (is : Items) : Bool :=
@@ -2926,6 +2931,10 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
     return if own || counted || rs.any (·.goesOn) || (takenAgain e rs true).isSome then { g with hard := true } else g
   let finding (pl : Place) (is : Items) (msg : Codes) : Option (Except (Codes × Bool) Reading) :=
     some (.error (msg, match got pl is { e with lenient := true } with | .ok _ => true | .error _ => false))
+  -- (`$A$ if and only if $B$, for all $x>1$`: the words are read where the range has no comma in front of it)
+  let parted (is : Items) : Option (Except (Codes × Bool) Reading) := match finding .claim is unclearParted with
+    | some (.error (msg, false)) => finding .claim (joinRanges is) msg
+    | r => r
   let run (pl : Place) (mk : Clause → Sent) (is : Items) : Option (Except (Codes × Bool) Reading) :=
     match got pl is e with
     | .ok g =>
@@ -2955,8 +2964,8 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
     | some (.error msg) => finding .claim is msg
     | some (.ok x) => match run .claim claimsOf x with
       | none => if rangeBehindIf e is then finding .claim is unclearWithRange else if cases then finding .claim is unclearBehind else
-        if rangeParted e x then finding .claim is unclearParted else none
-      | some (.ok r) => if !r.hard && rangeParted e x true then finding .claim is unclearParted else some (.ok r)
+        if rangeParted e x then parted is else none
+      | some (.ok r) => if !r.hard && rangeParted e x true then parted is else some (.ok r)
       | r => r
 
 /-! ### A sentence that says the one before it again
