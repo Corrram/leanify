@@ -29614,8 +29614,8 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     lettersInside (bs.flatMap (fun b => (lettersOfBind b).map (·, Ty.fn .real .real)) ++ scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec))
       conds [cl.clause] isResult
     -- (`A prime $p$ is odd if $p>2$.`: the phrase in front, behind the condition that has introduced the letter. The adjectives of `If two integers $a$ and $b$ are odd, …` do
-    -- not say what the letters are)
-    let phrases := (bs.flatMap (eachBind 8)).filter fun b => match b with
+    -- not say what the letters are, and `If $x$ and $y$ are positive numbers, …, where $x$ and $y$ are real numbers.` has a condition on them)
+    let phrases := ((bs.filter fun b => match b with | .hyp _ => false | _ => true).flatMap (eachBind 8)).filter fun b => match b with
       | .noun np => (adjectiveSort st0 (wordsBefore np)).isNone
       | .every _ d => !(Math.boundAlone d || fewValues d)
       | _ => false
