@@ -18411,3 +18411,23 @@ If $x$ and $y$ are positive, then $x+y>0$ and $xy>0$, where $x$ and $y$ are real
 
 If $x>0$, then $x+1>0$, and if $x<0$, then $x-1<0$, for all real numbers $x$.
 = If $x>0$, then $x+1>0$, and if $x<0$, then $x-1<0$, where $x$ is a real number.
+
+# A list behind `whenever` in a definition or behind `such that`
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, $x\ne1$ and $x\ne2$.\end{definition}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$ and $x\ne1$ and $x\ne2$.\end{definition}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, $x\ne1$, and $f(x)\ne2$.\end{definition}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$ and $x\ne1$ and $f(x)\ne2$.\end{definition}
+
+\begin{definition}We call a function $f\colon\mathbb{R}\to\mathbb{R}$ tame if $f(x)>f(y)$ whenever $x>y$, $y>0$ and $x\ne2$.\end{definition}
+= \begin{definition}We call a function $f\colon\mathbb{R}\to\mathbb{R}$ tame if $f(x)>f(y)$ whenever $x>y$ and $y>0$ and $x\ne2$.\end{definition}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, $f(0)=0$ and $f$ is continuous.\end{definition}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, and $f(0)=0$ and $f$ is continuous.\end{definition}
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ whenever $x>0$, $f$ is continuous and $f(0)=0$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ whenever $x>0$, and $f$ is continuous and $f(0)=0$. Then $f(1)>0$.
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, $x\ne1$ and $f(0)=2$.\end{definition}
+! the list behind the condition may be a part of it
