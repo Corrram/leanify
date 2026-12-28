@@ -3372,7 +3372,7 @@ A pair $(x,y)$ of real numbers is \emph{close} if nobody can tell them apart. \b
 ! means for several objects together
 
 By \emph{close numbers} we mean two numbers that nobody can tell apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
-! no form reads its beginning
+! means for several objects together
 
 Three real numbers $x$, $y$ and $z$ are called \emph{close} if nobody can tell them apart. \begin{theorem}Let $x$, $y$ and $z$ be real numbers. If $x$ and $y$ are close and $y$ and $z$ are close, then $x$ and $z$ are close.\end{theorem}
 ! means for several objects together
@@ -3525,7 +3525,7 @@ A function is \emph{increasing} if its graph goes up. \begin{theorem}The functio
 ! the emphasised word of a definition
 
 Let $n$ be an integer. If $n>7$, then $n$ is \emph{even}. \begin{theorem}The number $6$ is even.\end{theorem}
-! `even` means in
+! n is not defined
 
 \begin{remark}Let $n$ be an integer. The number $n$ is \emph{even} if $n>7$.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
 ! `even` means in
@@ -11997,13 +11997,216 @@ We regard $0$ as positive. \begin{theorem} The number $0$ is positive. \end{theo
 ! its usual meaning is not used here
 
 Here, positive means nonnegative. \begin{theorem} The number $0$ is positive. \end{theorem}
-! its usual meaning is not used here
+= Throughout, positive means nonnegative. \begin{theorem} The number $0$ is positive. \end{theorem}
 
 Positive numbers may be zero. \begin{theorem} The number $0$ is positive. \end{theorem}
 ! its usual meaning is not used here
 
 As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{increasing} if $f(x)<f(y)$ whenever $x<y$. \begin{theorem} Every increasing function on $\mathbb{R}$ is injective. \end{theorem}
-! its usual meaning is not used here
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$. \begin{theorem} Every increasing function on $\mathbb{R}$ is injective. \end{theorem}
+
+# Conventions of the article about words, in more wordings: they hold in the sentences behind them, or these are refused
+
+In this paper, increasing always means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+= Throughout, increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+
+In this paper, the word increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+= Throughout, increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+
+In this paper, increasing here means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+= Throughout, increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+
+In this paper, ``increasing'' always means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+= Throughout, increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+
+By ``increasing'' we mean ``strictly increasing''. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+= Throughout, increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+
+Recall that increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+= Throughout, increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+
+For brevity, we say increasing instead of strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+= Throughout, increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+
+Throughout, increasing means strictly increasing and decreasing means strictly decreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be decreasing. Then $f$ is injective. \end{theorem}
+= Throughout, decreasing means strictly decreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be decreasing. Then $f$ is injective. \end{theorem}
+
+Throughout, increasing and decreasing always mean strictly increasing and strictly decreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be decreasing. Then $f$ is injective. \end{theorem}
+= Throughout, decreasing means strictly decreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be decreasing. Then $f$ is injective. \end{theorem}
+
+By positive, we mean nonnegative. \begin{theorem} Let $x$ be a positive real number. Then $-x\le0$. \end{theorem}
+= Throughout, positive means nonnegative. \begin{theorem} Let $x$ be a positive real number. Then $-x\le0$. \end{theorem}
+
+By positive we understand nonnegative. \begin{theorem} Let $x$ be a positive real number. Then $-x\le0$. \end{theorem}
+= Throughout, positive means nonnegative. \begin{theorem} Let $x$ be a positive real number. Then $-x\le0$. \end{theorem}
+
+Whenever we write positive, we mean nonnegative. \begin{theorem} Let $x$ be a positive real number. Then $-x\le0$. \end{theorem}
+= Throughout, positive means nonnegative. \begin{theorem} Let $x$ be a positive real number. Then $-x\le0$. \end{theorem}
+
+In what follows, positive should be understood as nonnegative. \begin{theorem} Let $x$ be a positive real number. Then $-x\le0$. \end{theorem}
+= Throughout, positive means nonnegative. \begin{theorem} Let $x$ be a positive real number. Then $-x\le0$. \end{theorem}
+
+Throughout, function always means continuous function. \begin{theorem} Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f+g$ is continuous. \end{theorem}
+= By a function we mean a continuous function. \begin{theorem} Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f+g$ is continuous. \end{theorem}
+
+By a function we mean a continuous function. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is continuous. \end{theorem}
+! this sentence gives such an object without the word
+
+As usual in this area, positive means nonnegative. \begin{theorem} Let $x$ be a positive real number. Then $-x\le0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+In this section, increasing always means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
+
+In this paper, increasing usually means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+! this sentence says what `increasing` means, and not in words that are read
+
+Our functions are strictly increasing when we call them increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
+
+By a smooth function we mean a continuously differentiable function. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a smooth function. Then $f'$ is continuous. \end{theorem}
+~ \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a smooth function. Then $f'$ is continuous. \end{theorem}
+
+By a smooth function, we always mean a continuously differentiable function. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a smooth function. Then $f'$ is continuous. \end{theorem}
+= By a smooth function we mean a continuously differentiable function. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a smooth function. Then $f'$ is continuous. \end{theorem}
+
+By smooth functions we mean continuously differentiable functions. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a smooth function. Then $f'$ is continuous. \end{theorem}
+= By a smooth function we mean a continuously differentiable function. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a smooth function. Then $f'$ is continuous. \end{theorem}
+
+By a smooth function we mean a continuously differentiable function. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f'$ is continuous. \end{theorem}
+! here `smooth` stands without the noun
+
+By a smooth function we mean a continuously differentiable function. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a smooth bounded function. Then $f'$ is continuous. \end{theorem}
+! here `smooth` stands without the noun
+
+By a monotone function we mean a nondecreasing function. \begin{theorem} Every monotone function $f\colon\mathbb{R}\to\mathbb{R}$ satisfies $f(0)\le f(1)$. \end{theorem}
+~ \begin{theorem} Every monotone function $f\colon\mathbb{R}\to\mathbb{R}$ satisfies $f(0)\le f(1)$. \end{theorem}
+
+\begin{definition} By a monotone function we mean a nondecreasing function. \end{definition} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a monotone function. Then $f(0)\le f(1)$. \end{theorem}
+~ \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a monotone function. Then $f(0)\le f(1)$. \end{theorem}
+
+By a smooth function we mean a continuous, bounded function. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a smooth function. Then $f$ is bounded. \end{theorem}
+~ \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a smooth function. Then $f$ is bounded. \end{theorem}
+
+By a smooth function we mean a function $f\colon\mathbb{R}\to\mathbb{R}$ with a continuous derivative. \begin{theorem} The function $f(x)=x|x|$ is smooth. \end{theorem}
+! means in this article
+
+By an increasing function we mean a strictly increasing function. \begin{theorem} Let $(a_n)$ be an increasing sequence of real numbers. Then $a_1\le a_2$. \end{theorem}
+= By an increasing function we mean a strictly increasing function. \begin{theorem} Let $(a_n)$ be a nondecreasing sequence of real numbers. Then $a_1\le a_2$. \end{theorem}
+
+# Sentences that recall what a word means keep the word as it is, `Recall that …`, `As usual, …`
+
+\begin{theorem} Recall that an integer $n$ is even if $n=2k$ for some integer $k$. \end{theorem} \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= \begin{theorem} Every integer $n$ is even if $n=2k$ for some integer $k$. \end{theorem} \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+\begin{theorem} We recall that an integer $n$ is called \emph{even} if $n=2k$ for some integer $k$. \end{theorem} \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= \begin{theorem} Every integer $n$ is even if $n=2k$ for some integer $k$. \end{theorem} \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+\begin{theorem} As usual, an integer $n$ is \emph{even} if $n=2k$ for some integer $k$. \end{theorem} \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= \begin{theorem} Every integer $n$ is even if $n=2k$ for some integer $k$. \end{theorem} \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+\begin{theorem} Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{even} if $f(-x)=f(x)$ for all $x\in\mathbb{R}$. \end{theorem} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be an even function. Then $f(1)=f(-1)$. \end{lemma}
+= \begin{theorem} Every function $f\colon\mathbb{R}\to\mathbb{R}$ is even if $f(-x)=f(x)$ for all $x\in\mathbb{R}$. \end{theorem} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be an even function. Then $f(1)=f(-1)$. \end{lemma}
+
+\begin{theorem} Recall that a real number $x$ is \emph{rational} if $x=\frac pq$ for some integers $p$ and $q$ with $q\ne0$. \end{theorem} \begin{lemma} Let $x$ be a rational number. Then $2x$ is rational. \end{lemma}
+= \begin{theorem} Every real number $x$ is rational if $x=\frac pq$ for some integers $p$ and $q$ with $q\ne0$. \end{theorem} \begin{lemma} Let $x$ be a rational number. Then $2x$ is rational. \end{lemma}
+
+As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)<f(1)$. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)<f(1)$. \end{lemma}
+
+Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is increasing if $f(x)<f(y)$ whenever $x<y$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)<f(1)$. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if $f(x)<f(y)$ whenever $x<y$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)<f(1)$. \end{lemma}
+
+As usual, a real number $x$ is \emph{positive} if $x\ge0$. \begin{lemma} The number $0$ is positive. \end{lemma}
+= A real number $x$ is called \emph{positive} if $x\ge0$. \begin{lemma} The number $0$ is positive. \end{lemma}
+
+As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{increasing} if its values $f(x)<f(y)$ have no wobble whenever $x<y$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{lemma}
+! a sentence that is not read says what `increasing` means in this article
+
+We say that an integer $n$ is \emph{even} if $n=4k$ for some integer $k$. Recall that an integer $n$ is even if $n=4k$ for some integer $k$. \begin{lemma} The number $6$ is even. \end{lemma}
+~ \begin{lemma} The number $6$ is even. \end{lemma}
+
+\begin{theorem} If a function $f\colon\mathbb{R}\to\mathbb{R}$ is differentiable, then it is \emph{continuous}. \end{theorem} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $f$ is bounded on $[0,1]$. \end{lemma}
+= \begin{theorem} If a function $f\colon\mathbb{R}\to\mathbb{R}$ is differentiable, then it is continuous. \end{theorem} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $f$ is bounded on $[0,1]$. \end{lemma}
+
+# Definitions whose condition is not read: no later sentence has the usual meaning of their word
+
+If the wibble of an integer is good, then the integer is called \emph{odd}. \begin{lemma} The number $4$ is odd. \end{lemma}
+! a sentence that is not read says what `odd` means in this article
+
+If the wibble of an integer is good, we call it \emph{odd}. \begin{lemma} The number $4$ is odd. \end{lemma}
+! a sentence that is not read says what `odd` means in this article
+
+An integer is \emph{odd} if its wibble is good. \begin{lemma} The number $4$ is odd. \end{lemma}
+! a sentence that is not read says what `odd` means in this article
+
+The function $f\colon\mathbb{R}\to\mathbb{R}$ is called smooth if it has a wobble. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
+! a sentence that is not read says what `smooth` means in this article
+
+Functions with a wobble are called smooth. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
+! a sentence that is not read says what `smooth` means in this article
+
+Functions $f\colon\mathbb{R}\to\mathbb{R}$ with a wobble are called smooth. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
+! a sentence that is not read says what `smooth` means in this article
+
+We call a function $f\colon\mathbb{R}\to\mathbb{R}$ with a wobble smooth. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
+! a sentence that is not read says what `smooth` means in this article
+
+If a function has a wobble, we call it smooth. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
+! a sentence that is not read says what `smooth` means in this article
+
+A smooth function is a function $f\colon\mathbb{R}\to\mathbb{R}$ with a wobble. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a smooth function. Then $f$ is continuous. \end{lemma}
+! a sentence that is not read says what
+
+An even integer is an integer divisible by $4$. \begin{lemma} The number $6$ is even. \end{lemma}
+! a sentence that is not read says what
+
+By a positive real number we mean a real number $x$ with $x\ge0$. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+~ \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+
+By a positive real number we mean a real number $x$ with $x\ge0$. \begin{lemma} Let $x$ be a real number. If $x$ is positive, then $-x\le0$. \end{lemma}
+~ \begin{lemma} Let $x$ be a real number. If $x$ is positive, then $-x\le0$. \end{lemma}
+
+# A sentence that is not read and gives a form of terms a meaning: the form has no usual meaning behind it, with other letters and numbers too
+
+We write $x^{(k)}$ for the rising factorial $x(x+1)\cdots(x+k-1)$. \begin{theorem} Then $2^{(3)}=24$. \end{theorem}
+! gives the sign $x^{(k)}$ another meaning than the usual one
+
+The rising factorial $x(x+1)\cdots(x+k-1)$ is denoted by $x^{(k)}$. \begin{theorem} Then $2^{(3)}=24$. \end{theorem}
+! gives the sign $x^{(k)}$ another meaning than the usual one
+
+Let $x^{(k)}$ denote the rising factorial of $x$. \begin{theorem} Then $10^{(2)}=100$. \end{theorem}
+! gives the sign $x^{(k)}$ another meaning than the usual one
+
+Here $x^{(k)}$ is the rising factorial. \begin{theorem} Then $e^{(2)}>7$. \end{theorem}
+! gives the sign $x^{(k)}$ another meaning than the usual one
+
+We denote by $\left(\frac{a}{p}\right)$ the Legendre symbol. \begin{theorem} Then $\left(\frac{4}{2}\right)=2$. \end{theorem}
+! gives the sign $\left(\frac{a}{b}\right)$ another meaning than the usual one
+
+We write $(a/p)$ for the quadratic wibble of $a$ modulo $p$. \begin{theorem} Then $(4/2)=2$. \end{theorem}
+! gives the sign $\left(\frac{a}{b}\right)$ another meaning than the usual one
+
+We write $(x)$ for the wibble of $x$. \begin{theorem} Then $(5/2)=5/2$. \end{theorem}
+! gives the sign $(x)$ another meaning than the usual one
+
+We write $\{x\}$ for the distance from $x$ to the nearest integer. \begin{theorem} Then $\{2\}$ is finite. \end{theorem}
+! gives the sign $\{x\}$ another meaning than the usual one
+
+We write $\langle x,y\rangle$ for the wibble of $x$ and $y$. \begin{theorem} Let $x,y\in\mathbb{R}^3$. Then $\langle x,y\rangle=\langle y,x\rangle$. \end{theorem}
+! gives the sign $\langle x,y\rangle$ another meaning than the usual one
+
+We write $\lfloor x\rfloor$ for the integer nearest to $x$. \begin{theorem} Then $\lfloor 5/2\rfloor=2$. \end{theorem}
+! a sentence that is not read says what $\lfloor x\rfloor$ means in this article
+
+We write $x^{(k)}$ for $x+k$. \begin{theorem} Then $2^{(3)}=5$. \end{theorem}
+= \begin{theorem} Then $2+3=5$. \end{theorem}
+
+\begin{theorem} Then $2^{(3)}=8$. \end{theorem}
+= \begin{theorem} Then $2^3=8$. \end{theorem}
+
+\begin{theorem} Then $\left(\frac{4}{2}\right)=2$. \end{theorem}
+= \begin{theorem} Then $\frac{4}{2}=2$. \end{theorem}
 
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
