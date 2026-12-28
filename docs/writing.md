@@ -11260,13 +11260,13 @@ the word in the article (`A group $G$ is called \emph{perfect} if …`). Other n
 their own (`a normal subgroup`, `a connected graph`, `a finitely generated module over $R$`).
 
 **Beside a space or a group**, a set, a sequence or a map has to say where it is meant. After
-`Let $X$ be a compact metric space.`, the words `every closed set`, `every sequence`,
-`every continuous function` and `every contraction` are refused. Write `every closed subset of $X$`,
-`every sequence in $X$` or `every sequence of real numbers`, `every contraction $f\colon X\to X$`. A
-set whose place is known needs no word for it: `If $U$ and $V$ are open subsets of $X$, then $U\cap
-V$ is open.`, `$X$ is open and closed.`, `$U\times V$ is open.`, and in the default vocabulary,
-beside a single space, `$\emptyset$ is open.` (`compact`, `connected`). Beside several spaces, write
-`$\emptyset$ is open in $X$`.
+`Let $X$ be a compact metric space.`, the words `every closed set`, `the set of all closed sets`,
+`every sequence`, `every continuous function` and `every contraction` are refused. Write
+`every closed subset of $X$`, `every sequence in $X$` or `every sequence of real numbers`,
+`every contraction $f\colon X\to X$`. A set whose place is known needs no word for it: `If $U$ and
+$V$ are open subsets of $X$, then $U\cap V$ is open.`, `$X$ is open and closed.`,
+`$U\times V$ is open.`, and in the default vocabulary, beside a single space, `$\emptyset$ is open.`
+(`compact`, `connected`). Beside several spaces, write `$\emptyset$ is open in $X$`.
 
 ### Words of single fields
 
@@ -12357,12 +12357,12 @@ Reasons and consequences:
 | `$x^2>1$, because $x>1$ or $x<-1$.` (`and`) | `Since $x>1$ or $x<-1$, we have $x^2>1$.`: all of it is the reason. In words, too, it is one reason, which claims nothing (`$n(n+1)$ is even, because $n$ is even or $n+1$ is even.`). Behind a condition (`$x^2>0$ if $x\ne0$, because $x>0$ or $x<0$.`) it is refused: write the reason in a sentence of its own |
 | `$p\ge2$, because $p=2$ if $p$ is even.` | the condition is one of the reason alone. With a comma before `if`, it is one of the claim too |
 | `Since $x>1$, $y>1$ or $z>1$, $x^2+y^2+z^2>1$.` | refused: where does the reason end? Write `we have` behind it: `Since $x>1$, $y>1$ or $z>1$, we have $x^2+y^2+z^2>1$.` |
-| `$x^2>1$ if and only if $x>1$, because $x>0$.`, `$x^2>1$ or $x\le1$, because $x>0$.` | `Since $x>0$, we have …`: the reason is a claim of its own. Behind `or`, it needs the comma |
+| `$x^2>1$ if and only if $x>1$, because $x>0$.`, `$x^2>1$ or $x\le1$, because $x>0$.`, `There is no $y\in A$ with $y>1$, because $x>0$.` | `Since $x>0$, we have …`: the reason is a claim of its own, and changes nothing in what the statement before it claims. Behind `or`, it needs the comma |
 | `$x^2>1$ for $x>1$, because $x>0$.` (`for all $x>1$`), `$x+a>1$ for $x>1$ and $a>0$, because $a>-1$.` (`$x+a>1$, because $a>-1$, for $x>1$ and $a>0$.`) | `For $x>1$ we have $x^2>1$, because $x>0$.`: a reason that names a letter of the range is a claim in this range. Another one (`because $b>0$`) is a claim of its own |
 | `$x^2>1$ if $x>1$, and $y^2>1$ if $y>1$, since $x>0$.` | refused: of which statement is this the reason? Write it in a sentence of its own |
 | `For every $x>1$, because $x^2>1$, we have $x^2-1>0$.` | the same, each claim for every `$x>1$` |
 | `The inequality $x>1$ implies that $x^2>1$.` | `If $x>1$, then $x^2>1$.` |
-| `Then $x^2+1>0$ \cite[Thm.~2]{Smith}.`, `Then $P$ has a real zero (see \cite{Algebra, Roots}).`, `Then $x^2\ge0$, see \citep{Squares}.` | the statement. The citation credits its source, and the checker, the report and the web reader show the keys. The claim still needs a proof. A parenthesis that also has a mathematical condition has to be read |
+| `Then $x^2+1>0$ \cite[Thm.~2]{Smith}.`, `Every subgroup of a cyclic group is cyclic \cite{Smith}.`, `Then $P$ has a real zero (see \cite{Algebra, Roots}).`, `Then $x^2\ge0$, see \citep{Squares}.` | the statement. The citation credits its source, and the checker, the report and the web reader show the keys. The claim still needs a proof. A parenthesis that also has a mathematical condition has to be read |
 | `Let $x$ be a real number ($x\ne1$).`, `Let $a_n=\frac1n$ ($n\ge1$).` | refused: in a line, a condition needs a word: `with $x\ne1$`, `for $n\ge1$`. Behind a display formula, `(n\ge1)` is [read](#displays-in-a-sentence) |
 | `Prove that $x^2\ge0$.` (`Show that`) in the statement of a result | refused: it asks for a proof and claims nothing. Write `Then $x^2\ge0$.` |
 | `Then $x^2+1>0$ by Lemma~\ref{positive}.` | the statement and its reason: the label is one of an earlier result. The claim still needs a proof |
@@ -13673,6 +13673,7 @@ introduction says more than bounds, the words do not say whether this still hold
 | --- | --- | --- |
 | `Let $x>1$.`, `Let $x\in(1,2)$.`, `Let $x$ be a real number in $(1,2)$.`, `Let $x$ be a real number with $x^3>1$.` | `For every $x>0$ we have $x^2>0$.`, `We have $x^2>0$ for all $x>0$.` | for every real number `$x>0$` |
 | `Let $n$ be a positive integer.` | `For every $n\ge0$ we have $n+1>0$.` | for every integer `$n\ge0$` |
+| `Let $n$ be a positive integer.` | `For all $n\le9$ we have …`, `For all $n\ne1$ we have …` | refused: is `n` still positive? Write `For every positive integer $n\le9$ we have …` |
 | `Let $n$ be an integer.` | `Suppose that $n^2>9$ for all $n>3$.` | for every integer `$n>3$`: in an assumption and in a condition, too, the range binds the letter again |
 | `Let $x\in A$.`, `Let $n\in\{1,2,3\}$.`, `Let $n>3$ be an odd integer.` | `For every $x>0$ …`, `For every $n>0$ …` | refused: write `For every real number $x>0$ …`, `For every integer $n>0$ …` |
 | `Let $x>1$.` | `For $x>2$ we have …` | without `every`, one more condition |
@@ -14059,11 +14060,11 @@ is meant in the space into which the text has put it:
 
 | written, with subsets `A` and `B` of a space `X` | read as |
 | --- | --- |
-| `$A$ is open.`, `$X\setminus A$ is closed.`, `$A\cap B$ is dense.`, `The closure of $A$ is closed.` | open, closed, dense in `X` after `Let $A\subseteq X$.` (`a subset $A$ of $X$`). `$A$ is an open set` is refused: write `$A$ is open` |
+| `$A$ is open in $X$.`, `$A$ is open.`, `$X\setminus A$ is closed.`, `$A\cap B$ is dense.`, `The closure of $A$ is closed.` | open, closed, dense in `X` after `Let $A\subseteq X$.` (`a subset $A$ of $X$`) |
 | `Let $U\subseteq A$ be open.`, `every closed set $U\subseteq A$`, `$U$ is dense` after `Let $U\subseteq A$.` | refused: the words can be meant in `X` or in `A`. Write `open in $X$` or `open in $A$`. After `Let $A$ be an open subset of $X$.` the word `open` is read, as the two are the same there |
 | `$A$ contains a nonempty open set.`, `$X$ contains a compact set.` | a nonempty open subset of `X` that lies in `A`, a compact subset of `X` |
 | `$A$ contains a dense set.` | refused: write `a dense subset of $X$` or `a dense subset of $A$` |
-| `Let $U$ be an open set with $U\subseteq A$.`, `$A$ is contained in an open set.`, `Let $U$ be an open set in $X$.` | refused: write `an open subset $U$ of $X$` |
+| `Let $U$ be an open set with $U\subseteq A$.`, `$A$ is contained in an open set.` | refused: write `an open subset $U$ of $X$` |
 
 ### Notions that the article defines in words that are not read
 
