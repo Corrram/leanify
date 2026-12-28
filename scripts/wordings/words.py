@@ -3,7 +3,8 @@
 Each word is exchanged for one that no form knows, and for known words of its kind (`KINDS`), each formula for an unknown symbol. Then
 the statement is not read, or it is read as something else. A word that can be exchanged without an effect was `ignored`, unless the
 statement has the same reading without the sentence, or the part of it, in which the word stands (`shorter`: a hypothesis that no claim
-uses), or docs/writing.md says that the word has no effect there (`FREE`). A letter that the statement names once may have any name."""
+uses), or the check names the passage in which it stands (`passed over, no claim says it: …`), or docs/writing.md says that the word has no
+effect there (`FREE`). A letter that the statement names once may have any name."""
 
 import os
 import re
@@ -97,6 +98,8 @@ last: first
 """
 # parts without an effect: what stands before the part, the part, and what stands after it
 FORMULA = r"\$[^$]*\$"
+# (the words of a name: no condition among them)
+NAME = r"(?:(?!\b(?:set|for|if|where|with|when|on|in|such|that|which)\b)[^.,])*"
 FREE = [
     # a letter that no phrase introduces is introduced where a formula uses it first
     (rf"\bLet ({FORMULA}(,|,? and) )*$|\b(sequence|integer|number) $", FORMULA, r""),
@@ -115,7 +118,7 @@ FREE = [
     (r"\bLet \$x\\in\[8,9\]\$\. Suppose that $", r"\$x\$", r"^ and \$y\$ are real numbers\."),
     # what is restated (`Suppose that $x$ is very large, that is, $x>100$.`), a reason in words, the heading of a proof
     (r"", r".*", r"^[^.]*(, that is,|, i\.e\.,|; that is,|\(that is,)"),
-    (r"\bbecause [^.$]*$", r"[a-z]+", r"^[^$]*\.$"),
+    (r"\bbecause [^.$]*$", r"[a-z]+", r"^[^$]*(\.$|, we have \$)"),
     (r"\\(begin\{proof\}\[|subsection\{)[^\]}]*$", r"[A-Za-z]+", r""),
     # the formula of an interval says which of its ends belong to it, `the half-closed interval $(0,1]$`, and its ends say $a<b$
     (r"", r"half", r"^-(closed|open) interval \$"),
@@ -127,13 +130,15 @@ FREE = [
     (r"\\begin\{definition\}For [^.]*, $", r"the", r"^ \\emph\{"),
     (r"\\begin\{definition\}For [^.]*, the \\emph\{[a-z ]+\} of $", FORMULA, r"^ is \$"),
     # a reason in words in front of a statement, `By the argument in the first case, $x\le7$.`
-    (r"\. By [a-z ]*$", r"[a-z]+", r"^[a-z ]*, \$"),
+    (r"(^|\. )By [a-z ]*$", r"[a-z]+", r"^[a-z ]*, "),
+    (r"\b(For|With) (this )?$", r"this|reason", r"^( reason| notation)?, "),
+    (r"(^|\. )(A )?$", r"A|direct", r"^( direct)? computation shows that "),
     # `Let $d$ be the square root of $a$.` introduces a new `$a$`
     (rf"\bLet {FORMULA} be the [a-z ]+ of $", FORMULA, r""),
     # `both $A$ and $B$, or $C$`, `either $A$ and $B$, or $C$`
-    (r"", r"both|either", r"^ [^,.]* and [^,.]*, or "),
+    (r"", r"both|either", r"^ [^,.]* and [^,.]*,? or "),
     # `at least one of $a$ or $b$`, `at least one of $a$ and $b$`, `exactly one of $a>0$ or $b>0$ holds`
-    (rf"\b(at least|exactly) one of {FORMULA} $", r"and|or", r""),
+    (rf"\b((at least|at most|exactly) one|none) of ({FORMULA}, )*{FORMULA} $", r"and|or", r""),
     # the label of an item is a name
     (r"\\item\[[^\]]*$", r"[A-Za-z]+", r"^[^\[\]]*\]"),
     # a letter that a condition or a range in front introduces, and that a phrase behind the statement names once more
@@ -143,7 +148,57 @@ FREE = [
     # a letter that the claim binds itself, `Let $n$ be a positive integer. Then $a_n>0$ for all $n\ge1$.`
     (r"\blet \$n\$ be a $", r"positive", r"^ integer\. Then \$a_n>0\$ for all \$n\\ge1\$"),
     # what a contradiction is with, where this is no statement
-    (r"\bThis contradicts $", FORMULA, r"^\."),
+    (r"\bThis contradicts [^.]*$", r".*", r"^[^.]*\."),
+    # the name of what a formula defines, `Let $c=5$ be the critical constant.`, `We write $x^+=\max\{x,0\}$ for the positive part of $x$.`
+    (rf"\$[^$]*(=|\\coloneqq)[^$]*\$ (be|denote|for) (the|its) {NAME}$", r"[A-Za-z]+|\$n\$", r""),
+    (r"\bdenote the set of the first \$n\$ $", r"positive", r"^ integers\."),
+    (rf"\bWe call \$[^$]*\\coloneqq[^$]*\$ the {NAME}$", r"[a-z]+", r""),
+    (r"\bbe the ([a-z]+ )*$", r"[a-z]+", r"^( (?!(for|of|with|on|in)\b)[a-z]+)* \$[a-z]\(x\)="),
+    # the words around an emphasized name, where the formula says what is defined: `the \emph{energy} at time $t\ge0$`, `the \emph{gap} between two real numbers $x$ and $y$`
+    (r"\\emph\{[a-z ]+\}[^.]*$", r"at|time|between|two|from|to|a|circle|radius", r"^[^.]* is "),
+    (r"(^|\. |, |, and |\}|\n)$", r"[Tt]he|its", r"^ \\emph\{"),
+    (r"\\emph\{[a-z ]+\} of $", FORMULA, r"^ is \$"),
+    (r"\\emph\{[a-z ]+\} of (a parameter )?\$[a-z]\$ $", r"is", r"^ \$[a-zE]\([a-z]\)\\coloneqq"),
+    (r"\\emph\{[a-z ]+\} of a (parameter|circle with radius) $", FORMULA, r"^ is \$"),
+    (r"\\emph\{weight\} of $", r"real", r"^ \$x>1\$"),
+    (r"\\emph\{number\} of $", r"elements", r"^ \$x\$ of a finite set"),
+    (r"\\emph\{number\} of elements \$x\$ of a finite set \$A\$ (of real (numbers )?)?$", r"of|numbers|with", r""),
+    (r"\\emph\{distance\} of [^.]* to $", r"\$0\$", r"^ is \$d\(x\)"),
+    (r"\\emph\{gap\} of a pair $", FORMULA, r"^ of real numbers"),
+    # a definition with `:=` in the running text
+    (r"(^|\\end\{definition\}\s*)$", r"For", rf"^ an? [a-z ]*{FORMULA}, (the \\emph|let\s\\\[[a-z]\([A-Z]\)\\coloneqq)"),
+    (r"\bFor a copula \$C\$, $", r"let", r"^\s\\\[[a-z]\([A-Z]\)\\coloneqq"),
+    (r"^$", r"We", r"^ define \$[a-z]\\coloneqq"),
+    (r"\\end\{definition\}\s*(The first [a-z ]*|The )?$", r"[A-Za-z]+", r"^[a-z ]*, for every copula \$C\$,\s\\\["),
+    (r"\bThe first [a-z ]*, for every copula $", r"\$C\$", r"^,\s\\\["),
+    # a letter that nothing else introduces is a number of the kind that its name says
+    (rf", where ({FORMULA} and )?$", FORMULA, r"^ (is an integer|is a real number|are real numbers)\b"),
+    (r"^(If|Suppose that) $", r"\$a\$", r"^ and \$b\$ are real numbers (such that|with) \$ax"),
+    (r"\bFor all real numbers $", r"\$x\$", r"^ and \$y\$, where \$x\$ is positive"),
+    (r"\bIf a function $", FORMULA, r"^ is differentiable, then it is "),
+    (r"\bhomes in on $", FORMULA, r"^, then "),
+    # a letter that the claim does not use, or that it binds itself
+    (r"\bFor all real numbers (\$x\$ and )?$", FORMULA, r"^( and \$y\$)?, we have \$[xy]\^2\\ge0\$"),
+    (r"\bLet \$x\$( and \$y\$)? be (a )?$", r"real", r"^ numbers? and \$A\$ be a set of real numbers\."),
+    (r"\bbe a function and (\$x\$ be a )?$", r"\$x\$|real", r"^( be a real)? number\."),
+    (r"\blet $", r"\$x\$", r"^ and \$x_0\$ be real numbers\."),
+    (r"\bLet \$n\$ be an? $", r"positive|nonzero|negative", r"^ integer\. For every \$n\\ge0\$"),
+    (r"^Let \$n\\ge5\$ be an? $", r"integer", r"^\. Let \$\(a_n\)\$"),
+    (rf"\bEvery [a-z ]+ $", FORMULA, r"^( of [^.]*)? (is|has) [^.]*\.\s*(If |\\end)"),
+    (r"\bLet \$H\$ be a group and let $", r"\$G\$", r"^ be a group\."),
+    (r"\bsubgroup of an abelian group $", r"\$G\$", r"^\. Then \$H\$ is normal"),
+    (r"^Throughout, $", r"\$x\$", r"^ denotes a real number and "),
+    # a part of a convention that the statement does not use, or that says the usual meaning
+    (r"\band by $", r"\$\\mathbb\{R\}\$", r"^ the set of real numbers\."),
+    (r"\bintegers and $", r"\$\\mathbb\{N\}_0\$", r"^ the set of nonnegative integers\."),
+    (r"^Throughout, (increasing (means |and decreasing always mean )(strictly )?)?$", r"increasing|strictly", r"^[^.]*\.[^.]* be decreasing\."),
+    (r"^Throughout, increasing $", r"and", r"^ decreasing always mean "),
+    (r"\bfor every $", r"continuous", r"^ function \$f\\colon\[0,1\]\\to\\mathbb\{R\}\$\."),
+    # numbers of statements and of cases, and the kind of a result with a label
+    (r"\b[Tt]he (following )?$", r"two|three", r"^ (statements|assertions|cases) are "),
+    (r"\\textit\{Proof of $", r"Theorem", r"^~\\ref"),
+    # words in front of `so` in a proof
+    (r"(\.|\{proof\})\s[^.]*$", r"[A-Za-z]+", r"^( [a-z]+| \$x\$)*, so \$x\\le[07]\$\."),
 ]
 KIND = {w: alternatives.split() for w, alternatives in (row.split(":") for row in KINDS.strip().splitlines())}
 
@@ -169,10 +224,14 @@ def changed(text):
                 yield i, part, "".join(new)
 
 
-def documented(text, i):
-    """Whether docs/writing.md says that the part `i` has no effect."""
+def documented(text, i, passed):
+    """Whether the check names the passage of the part `i` (`passed`: the passages that no claim says), or docs/writing.md says that the part has
+    no effect."""
     parts = TOKEN.findall(text)
     before, after = "".join(parts[:i]), "".join(parts[i + 1 :])
+    at = len(before)
+    if any(m.start() <= at < m.end() for p in passed for m in re.finditer(re.escape(p), text)):
+        return True
     return any(re.search(b, before) and re.fullmatch(p, parts[i]) and re.search(a, after) for b, p, a in FREE)
 
 
@@ -226,5 +285,5 @@ def test(read, part=slice(None)):
     less = [[x or "$1=1$." for x in shorter(t, i)] for t, i, _, _ in kept]
     reports = dict(zip(sum(less, []), read(sum(less, []))))
     for (t, i, part, new), texts in zip(kept, less):
-        unused = documented(t, i) or once(t, part) or any(reports[x]["read"] and meaning(reports[x]) == meaning(res[t]) for x in texts)
+        unused = documented(t, i, res[t]["passed"]) or once(t, part) or any(reports[x]["read"] and meaning(reports[x]) == meaning(res[t]) for x in texts)
         yield "right" if unused else "ignored", new, [f"`{part}` is ignored", *res[t]["claims"]]

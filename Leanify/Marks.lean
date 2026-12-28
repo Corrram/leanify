@@ -1322,11 +1322,18 @@ def numberConvention (ts : List PTok) : Option (List (List PTok × Codes × Numb
   let tells := tellings ts
   let words : List Codes := placeWords ++ [w!"let", w!"write", w!"use", w!"set", w!"put", w!"define", w!"denote", w!"denoted", w!"by", w!"mean", w!"symbol", w!"symbols", w!"letter",
     w!"notation", w!"standard", w!"will", w!"shall", w!"to", w!"are", w!"recall", w!"remember", [44]]
+  -- (words that say something else: `We write $\mathbb{N}=\{1,2,\dots\}$ in Section 2 only.`, `… and not the set of nonnegative integers.`)
+  let links : List Codes := words ++ [w!"be", w!"denotes", w!"denoting", w!"stand", w!"stands", w!"standing", w!"designate", w!"designates", w!"means", w!"meant", w!"meaning", w!"defined",
+    w!"written", w!"short", w!"shorthand", w!"abbreviation", w!"abbreviate", w!"abbreviated", w!"reserve", w!"reserved", w!"used", w!"using", w!"writing", w!"writes", w!"taken", w!"refer",
+    w!"refers", w!"signifies", w!"serves", w!"employ", w!"adopt", w!"convention", w!"work", w!"with", w!"while", w!"then", w!"again", w!"further", w!"furthermore", w!"additionally", w!"finally",
+    w!"instead", w!"place", w!"our", w!"a", w!"an", w!"one", w!"have", w!"respectively", w!"namely", [59], [58], [40], [41]]
+  let told : List Codes := tells.flatMap fun t => t.what.map (·.key)
+  let more : Bool := is.any fun i => !i.isM && !links.contains i.key && !told.contains i.key
   let pre := is.takeWhile (!·.isM)
   let first : List Codes := match tells with | t :: _ => t.what.map (·.key) | [] => []
   let said : Nat := (tells.map fun t => ((t.what.filter (·.isM)).length : Nat)).foldl (· + ·) 0
   let values : Nat := (tells.filter fun t => (splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") t.formula).isSome).length
-  if tells.isEmpty || tells.any (·.how == .bound) || !pre.all (fun i => words.contains i.key || first.contains i.key) ||
+  if tells.isEmpty || more || tells.any (·.how == .bound) || !pre.all (fun i => words.contains i.key || first.contains i.key) ||
       (is.filter (·.isM)).length + values != tells.length + said then none else
   tells.mapM fun t => do
     let (sym, v) := match splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") t.formula with

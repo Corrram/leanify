@@ -158,12 +158,14 @@ OPERATOR = re.compile(r"_\{([a-z])(?=\\to|=|\\in )")
 OF_SET = re.compile(r"\\\{([a-z])(?= : \1\\in )")
 # that of a statement inside an object: `\max\{x\in \mathbb{R} : \exists i\in \mathbb{Z} (…), …\}`
 INSIDE = re.compile(r"(?:\\(?:iota|exists|forall) |\\\{)([a-z])(?=\\in )")
+# and that of an integral
+UNDER = re.compile(r"\\,d([a-z])(?![A-Za-z])")
 
 
 def atom(s, env):
-    """An atom with its bound letters numbered; the letter of a map `z\\mapsto …` is `d`, those of limits, sums and sets are `big0`, `big1`, …"""
-    own = [c for c in dict.fromkeys(OPERATOR.findall(s) + OF_SET.findall(s) + INSIDE.findall(s)) if c not in env]
-    s = letters(s, lambda c: f"big{own.index(c)}" if c in own else c)
+    """An atom with its bound letters numbered; the letter of a map `z\\mapsto …` is `d`, those of limits, sums, integrals and sets are `big0`, `big1`, …"""
+    own = [c for c in dict.fromkeys(OPERATOR.findall(s) + OF_SET.findall(s) + INSIDE.findall(s) + UNDER.findall(s)) if c not in env]
+    s = letters(UNDER.sub(r"\\,\\mathrm{d}\1", s), lambda c: f"big{own.index(c)}" if c in own else c)
     while True:
         m = re.search(r"(?<![A-Za-z\\])([a-ce-z])\\mapsto ", s)
         if not m:
@@ -228,6 +230,8 @@ def sharp(cs):
 
 
 def imp(cs, b):
+    """`cs ⇒ b`, without what `b` says of `cs` again: `n∈ℕ ⇒ n∈ℕ ∧ A` as `n∈ℕ ⇒ A`."""
+    b = mk([c for c in conj(b) if c not in cs])
     if b == ("top",):
         return b
     if b[0] == "imp":
@@ -344,7 +348,7 @@ def orders(s):
     """A reading with the variables in front of it in every order, and the conditions on them after these."""
     kinds, rest = gathered(s)
     yield s
-    for order in itertools.permutations(kinds) if len(kinds) <= 4 else [kinds]:
+    for order in itertools.permutations(kinds) if len(kinds) <= 5 else [kinds]:
         yield "".join(order) + rest
 
 
@@ -415,11 +419,23 @@ def outer(s):
     return nf, conj(mk(cs)), t
 
 
-def flat(t):
-    """A tree with the conditions on the variables in front of it at the last of them: `∀x (C ⇒ ∀y (D ⇒ A))` as `∀x ∀y (C ∧ D ⇒ A)`."""
-    if t[0] == "imp" and t[2][0] == "all":
-        return ("all", t[2][1], flat(imp(t[1], t[2][2])))
-    return ("all", t[1], flat(t[2])) if t[0] == "all" else t
+def shift(t, k):
+    """A tree with its letters from `vk` on numbered one higher, as they are behind one more quantifier."""
+    if isinstance(t, str):
+        return LETTER.sub(lambda m: f"v{int(m[0][1:]) + 1}" if int(m[0][1:]) >= k else m[0], t)
+    return type(t)(shift(u, k) for u in t)
+
+
+def flat(t, k=0):
+    """A tree with its conditions at the last of the variables after them: `∀x (C ⇒ ∀y (D ⇒ A))` as `∀x ∀y (C ∧ D ⇒ A)`. `k` as in `tree`."""
+    if isinstance(t, frozenset):
+        return frozenset(flat(u, k) for u in t)
+    if t[0] == "imp":
+        cs, b = flat(t[1], k), flat(t[2], k)
+        return ("all", b[1], flat(imp(shift(cs, k), b[2]), k + 1)) if b[0] == "all" else imp(cs, b)
+    if t[0] in ("all", "ex", "ae", "many"):
+        return (*t[:-1], flat(t[-1], k + 1))
+    return (t[0], *(flat(u, k) for u in t[1:])) if t[0] in ("and", "or", "not", "iff") else t
 
 
 def plain(s):

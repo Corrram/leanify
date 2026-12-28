@@ -145,14 +145,33 @@ TWICE = [
 ]
 
 
-# with a letter of the text these are read in other words that say the same: a range in front that the range at the end implies is said again, and the index of a
-# sequence is a real number where the text says so of its letter
+# with a letter of the text these are read in other words that say the same: a range in front that the range at the end implies is said again, the index of a
+# sequence is a real number where the text says so of its letter, a set is described by its elements and not by a definition, and `$f(x)=x^3$` is a function on the
+# numbers that the text calls `$x$`
 OTHERWISE = [
+    r"Define $S$ to be the set of all integers $k$ with $k^2>10$. Then $4\in S$.",
+    r"Let $S$ be the set of all integers $k$ with $k^2>10$. Then $4\in S$.",
+    r"We define $S$ as the set of all integers $k$ with $k^2>10$. Then $4\in S$.",
+    r"Let $S$ be the set of all integers $n$ with $n^2<10$. Then $3\in S$.",
+    r"Let $f(x)=x^3$. If $x$ and $y$ are real numbers with $x<y$, then $f(x)<f(y)$ and $f$ is continuous.",
     r"For $n\ge1$ we have $n^2\ge n$, and $n^2>n$ for all $n\ge2$.",
     r"We have $x^2>0$ for all $x>0$, and $x^3>1$ if $x>1$.",
+    r"Let $a_0=1$ and $a_n=na_{n-1}$ for $n\ge1$. Then $a_n=n!$ for all $n\ge0$.",
     r"Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{k+1}=2a_k$ for all $k\ge0$. Then $a_1=2a_0$.",
     r"Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n=0$ for all $n\ge5$ and $a_n\le n$ for all $n$ with $n^2\le9$. Then $a_1\le1$.",
 ]
+
+
+# `n\\in\\mathbb{Z}` as one of several conditions
+WHOLE = re.compile(r"(?<![A-Za-z\\])[a-z]\\in \\mathbb\{Z\}\\land ")
+
+
+def indexed(a, b):
+    """Whether two reports about definitions differ only in the numbers over which an index ranges: after `Let $n$ be a real number.` in the text,
+    `Let $a_n=\\frac1n$ for $n\\ge1$.` defines `$a_n$` for all real numbers from 1 on."""
+    real = lambda s: re.sub(r"\\mathbb\{[NZ]\}", r"\\mathbb{R}", WHOLE.sub("", s))
+    values = lambda r: [dict(d, reading=re.sub(r"[()]", "", real(d.get("reading", "")))) for d in r["definitions"]]
+    return a["definitions"] != b["definitions"] and same(*(dict(r, claims=[*map(real, r["claims"])], definitions=values(r)) for r in (a, b)))
 
 
 def same(a, b):
@@ -204,7 +223,7 @@ def one_letter(read, part):
             elif b["read"] and same(a, b):
                 uses.append((case, a))
                 yield "right", t, []
-            elif t in OTHERWISE:
+            elif t in OTHERWISE or what == "a number" and indexed(a, r):
                 yield "skipped", t, []
             else:
                 yield "wrong", s + " | " + t, [f"after the text has introduced its letter as {what}:", *a["claims"], "alone:", *r["claims"], "in the theorem:", *said(b)]

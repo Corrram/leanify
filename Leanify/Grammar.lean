@@ -7322,8 +7322,15 @@ def nameRestricts (own : List Codes) (cs : List Chunk) : Bool :=
   let kinds : List Codes := [w!"integer", w!"integers", w!"prime", w!"primes", w!"natural", w!"rational", w!"irrational", w!"positive", w!"negative",
     w!"nonnegative", w!"nonpositive", w!"nonzero", w!"even", w!"odd", w!"composite"]
   let compared : List Codes := [w!"greater", w!"less", w!"larger", w!"smaller", w!"such", w!"that", w!"which", w!"not"]
+  -- (`of $A$ of rational numbers`: which elements the set has)
+  let ofKind (r : List Chunk) : Bool :=
+    let ws : List Codes := (r.takeWhile fun c => match c with | .w v => !links.contains v && !compared.contains v | _ => false).filterMap fun c => match c with
+      | .w v => some v
+      | _ => none
+    ws != [w!"real", w!"numbers"] && ws != [w!"numbers"] && ws.getLast?.any [w!"numbers", w!"integers", w!"primes", w!"reals", w!"rationals", w!"naturals", w!"sets", w!"functions",
+      w!"points", w!"vectors", w!"matrices", w!"intervals"].contains
   -- (behind the letter: `with $x>1$`, `greater than $1$`, `in $[0,1]$`)
-  let says (w : Codes) (r : List Chunk) : Bool :=
+  let says (w : Codes) (r : List Chunk) : Bool := (w == w!"of" && ofKind r) ||
     [w!"such", w!"satisfying", w!"that", w!"which", w!"whose", w!"where", w!"having", w!"greater", w!"less", w!"larger", w!"smaller", w!"strictly", w!"not",
       w!"other", w!"different", w!"between", w!"without"].contains w || (match r with
         | .w v :: _ => (w == w!"with" && v != w!"respect") || (w == w!"at" && [w!"least", w!"most"].contains v) || (w == w!"for" && v == w!"which")

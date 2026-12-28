@@ -1086,8 +1086,18 @@ def recursionForm (avoid : List Codes) (toks : List PTok) : Option (List (List P
     | [v] => if v == n then some 0 else none
     | [v, .msym 43, .mnum k] => if v == n then some k else none
     | _ => none
+  -- (a step holds for every integer from a start on: not `for every prime $n\ge1$`)
+  let whole (r : DefRange) (start : Nat) : Bool :=
+    let quants : List Codes := [w!"every", w!"each", w!"any", w!"all", w!"a", w!"an", w!"given", w!"fixed", w!"arbitrary"]
+    match plainOf r.words with
+    | none => false
+    | some ws =>
+      let ws := ws.filter (!quants.contains ·)
+      [[], [w!"integer"], [w!"integers"], [w!"nonnegative", w!"integer"], [w!"nonnegative", w!"integers"], [w!"non", [45], w!"negative", w!"integer"],
+        [w!"non", [45], w!"negative", w!"integers"]].contains ws ||
+      (start ≥ 1 && [[w!"positive", w!"integer"], [w!"positive", w!"integers"], [w!"natural", w!"number"], [w!"natural", w!"numbers"]].contains ws)
   let N ← match tail with
-    | [r] => (r.print).bind fun _ => bound (inner r.math)
+    | [r] => (bound (inner r.math)).filter (whole r)
     | [] => if k == 0 then none else range.bind bound
     | _ => none
   let end_ (c : List PTok) : List PTok := if closesDisplay c then [] else [period pos]

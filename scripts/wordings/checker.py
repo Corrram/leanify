@@ -29,8 +29,8 @@ def article(text):
 
 
 def digest(output):
-    """What a test needs of a report: is every sentence read, the readings, and the reasons for what is not read. `broken`: why there is no
-    report that can be used."""
+    """What a test needs of a report: is every sentence read, the readings, the reasons for what is not read, and the passages that no claim
+    says (`passed`). `broken`: why there is no report that can be used."""
     try:
         report = json.loads(output)
         unread = [s for s in report["sentences"] if s["outcome"] != "compiled"]
@@ -39,6 +39,7 @@ def digest(output):
             "claims": [c["reading"] for c in report["claims"]],
             "definitions": [{k: v for k, v in d.items() if k not in PLACE} for d in report.get("definitions", [])],
             "why": [(s["text"], (s.get("message", "") + " " + s.get("reason", "")).strip() or "not read") for s in unread],
+            "passed": [p for s in report["sentences"] for p in s.get("passedOver", [])],
             "broken": "",
         }
     except (ValueError, KeyError, TypeError):
@@ -46,7 +47,7 @@ def digest(output):
 
 
 def no_report(why):
-    return {"read": False, "claims": [], "definitions": [], "why": [("", why)], "broken": why}
+    return {"read": False, "claims": [], "definitions": [], "why": [("", why)], "passed": [], "broken": why}
 
 
 def records(lines):

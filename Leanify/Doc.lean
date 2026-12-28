@@ -13784,6 +13784,8 @@ def _root_.Leanify.St.fix (st : St) (sec : Nat) (bs : List BindInfo) : St :=
   { st with
     fixed
     dropped := gone.map (Elab.textEnv sec, ·, again) ++ st.dropped
+    -- (`An integer $n$ is nice if …. Let $n$ be a prime. We say that $n$ is good if …`: of the prime, not of the integer)
+    notionSubject := st.notionSubject.filter fun (b : BindInfo) => !names.contains b.name
     assumedOf := st.assumedOf.filter fun e => !(e.1 == Elab.textEnv sec && names.contains e.2)
     fixedNow := st.fixedNow ++ names
     textSeqs := lists ++ st.textSeqs.filter fun e => !(e.1 == Elab.textEnv sec && names.contains e.2.1) }
@@ -46719,6 +46721,8 @@ def nameUpTo (stop : Items → Bool) (r : Items) : Option (List (List Codes) × 
     | [], cur => [cur.reverse]
     | i :: r, cur => if i.isIn links then cur.reverse :: split r [] else split r (i.key :: cur)
   let names := (split front []).filter (!·.isEmpty)
+  -- (a comma alone makes no list: `Elsewhere, increasing means strictly increasing.`)
+  if front.any (·.isIn [[44]]) && !front.any (·.isIn [w!"and", w!"or"]) then none
   if names.isEmpty || names.any fun n => n.length > 5 || Marks.nameWords (say 0 n) != n then none
   pure (names, r.drop k)
 
@@ -46898,6 +46902,8 @@ def conventionPlan (V : Vocab) (ts : List PTok) : Option ConventionPlan :=
     let varies : Bool := name.any variedWords.contains && core.any fun ws => !ws.any [w!"infinitely", w!"arbitrary", w!"arbitrarily", w!"all", w!"every", w!"finite", w!"most"].contains
     let other : Bool := narrows || more || varies || core.any fun ws => ws != name && hasMeaning V ws
     let isKnown := known name
+    -- (`Positive and negative mean nonnegative.`: nothing says which of the words has which meaning)
+    if rhs.isEmpty && isKnown then some (none, [name]) else
     let front : Option (List Codes) := if isKnown then none else ((List.range name.length).reverse.find? fun k => k > 0 && hasMeaning V (name.take k)).map fun k => name.take k
     if recalled && !other then none
     else if !(c.said || core.isSome || (c.det && rhsDet)) then none else
