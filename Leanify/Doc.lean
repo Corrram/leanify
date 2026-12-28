@@ -7737,10 +7737,52 @@ def spaceAround (sc : Scope) (a : Codes) (aty : Ty) : Nat → MT → M (Option M
         | true, [_, m] => inSet m
         | _, _ => pure none
       else if [w!"\\cup", w!"\\cap", w!"\\setminus"].contains op then common args
+      else if op == w!"@bigcup" || op == w!"@bigcap" then common (args.getLast?.toList)
       else pure ((signature op).map (·.2))
     -- (the preimage of a set under a map with its signature)
     | .app (.sup (.id g) (.neg (.num 1))) [_] => pure ((signature g).map (·.1))
+    -- (`$\{x\in X:f(x)>0\}$`)
+    | .setOf _ d _ => inSet d
     | _ => pure none
+
+/-- Whether the text in force says one of the words `ws` of an object that it introduces. -/
+def saidOfObjects (st : St) (ws : List Codes) : Bool :=
+  st.origins.any fun (e, _, o) => (e == st.curEnv || st.curProved == some e) && o.words.any ws.contains
+
+/-- The group in which a subgroup is normal that the text writes as a formula or describes in words: `G`, for `\ker f` and `f^{-1}(N)` with `f\colon G\to H`, for the center of `G`, and for
+`M\cap N` and `MN` with normal subgroups `M` and `N` of `G`; `H`, for `f(N)`. `none`: the text does not say it. The second value: whether such a set can be nothing but a subgroup. -/
+def groupAround (st : St) (s : MT) : Option MT × Bool :=
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  let signature (m : MT) : Option (MT × MT) := match m with
+    | .id g => (st.objSigs.find? fun (x : Nat × Codes × MT × MT) => x.2.1 == g && here x.1).map (·.2.2)
+    | _ => none
+  -- (the center of a subgroup of `G` can be meant to be normal in both)
+  let whole (m : MT) : Option MT := match m with
+    | .id n => if (Elab.originOf st n).any (·.inside.isSome) then none else some m
+    | _ => none
+  let ofNormal (m : MT) : Option MT := match m with
+    | .id n | .sub (.id n) _ => (Elab.originOf st n).bind fun o => if o.words.contains w!"normal" || o.said.any (Elab.hasWords · w!"normal") then o.inside else none
+    | _ => none
+  let common (a b : MT) : Option MT := (ofNormal a).bind fun r => if (ofNormal b).any (Math.sameTerm 16 r) then some r else none
+  match s with
+  | .app (.id op) args =>
+    if op == w!"@the" then
+      let says (ws : List Codes) : Bool := args.any fun x => match x with | .text t => ws.contains t | _ => false
+      match args.filter fun x => match x with | .text _ => false | _ => true with
+      | [m] =>
+        if says [w!"kernel"] then ((signature m).map (·.1), true) else if says [w!"image"] then ((signature m).map (·.2), false) else
+        if says [w!"center", w!"centre", w!"commutator"] then (whole m, true) else (none, false)
+      | [a, b] => if says [w!"image"] then ((signature b).map (·.2), false) else if says [w!"intersection", w!"product"] then (common a b, false) else (none, false)
+      | _ => (none, false)
+    else match args with
+      | [m] => if op == w!"\\ker" then ((signature m).map (·.1), true) else match signature (.id op) with
+        | some (_, c) => (some c, false)
+        | none => if op == w!"Z" then (whole m, true) else (none, false)
+      | [a, b] => (if op == w!"\\cap" then common a b else none, false)
+      | _ => (none, false)
+  | .app (.sup g (.neg (.num 1))) [_] => ((signature g).map (·.1), false)
+  | .mul a b => (common a b, false)
+  | _ => (none, false)
 
 /-- A finding about `$J$ is prime` after `Let $J$ be an ideal of $I$.` with an ideal `I` of `R`: the text itself takes `I` for a ring there, and `prime` can be meant in `I` or in `R`.
 `words`: those with which the text has introduced `J`. -/
@@ -22026,9 +22068,18 @@ def exprSignature (sc : Scope) : Nat → Tm → M (Option (MT × MT × MT))
       let some (ma, da, ca) ← exprSignature sc f a | return none
       let m : MT := .sup ma (.neg (.num 1))
       pure (if ← same m then some (m, ca, da) else none)
+    -- (of functions between sets of real numbers, `x\mapsto g(f(x))`)
+    | .lam .real .tt (.app a inner) => do
+      if occursLoc 0 a then return none
+      let some (ma, da, ca) ← exprSignature sc f (lowerBy 1 a) | return none
+      if inner == .loc 0 then return some (ma, da, ca)
+      let some (mb, db, cb) ← exprSignature sc f (.lam .real .tt inner) | return none
+      let m : MT := .app (.id w!"\\circ") [ma, mb]
+      pure (if Math.sameTerm 16 da cb && (← same m) then some (m, db, ca) else none)
     | _ => pure none
 
-/-- The set in which a term about elements lies: that of all its letters (`$xy^{-1}$` with `$x,y\in G$`, `$A\cup B$` with subsets of `X`), and of a value `$f(x)$` the codomain of `f`. -/
+/-- The set in which a term about elements lies: that of all its letters (`$xy^{-1}$` with `$x,y\in G$`, `$A\cup B$` with subsets of `X`), and of a value `$f(x)$` or an image `$f(A)$` the
+codomain of `f`, of a preimage `$f^{-1}(B)$` its domain. -/
 def termInside (sc : Scope) (t : Tm) : M (Option MT) := do
   let st ← get
   if let .app (.loc j) _ := t then
@@ -22036,9 +22087,24 @@ def termInside (sc : Scope) (t : Tm) : M (Option MT) := do
       if let some (.sig _ _ c) ← objShape k then return some (.app (.id memberMark) [c])
   let isEl (ty : Ty) : Bool := match ty with | .fn _ _ => false | _ => Elab.ofElements st.vocab ty
   let isSet (ty : Ty) : Bool := match ty with | .fn a .prop => isEl a | _ => false
+  -- (`$\varphi(x)$`, `$\varphi(A)$` and `$\varphi^{-1}(B)$` with a map `\varphi\colon G\to H` of the vocabulary)
+  let letters := sc.zipIdx.filter fun x => occursLoc x.2 t
+  let same (m : MT) : M Bool := do
+    let r ← tryCatch (do pure (some (← Elab.term 100000 sc none m).1)) fun _ => pure none
+    set st
+    pure (r == some t)
+  if letters.length == 2 then
+    for ((f, tf), _) in letters do
+      if isEl tf || isSet tf then continue
+      let some (.sig _ d c) ← objShape f | continue
+      for ((a, ta), _) in letters do
+        if a == f || !(isEl ta || isSet ta) then continue
+        if ← same (.app (.id f) [.id a]) then return some (.app (.id memberMark) [c])
+        if isSet ta then
+          if ← same (.app (.sup (.id f) (.neg (.num 1))) [.id a]) then return some (.app (.id memberMark) [d])
   let mut out : List MT := []
   for ((k, ty), j) in sc.zipIdx do
-    -- (`$\varphi(x)$` with a map `\varphi\colon G\to H` of the vocabulary: not where `x` lies)
+    -- (another term with such a map: not where `x` lies)
     if !(isEl ty || isSet ty || ty == .real || (match ty with | .kind _ => true | _ => false)) && occursLoc j t then return none
     if (isEl ty || isSet ty) && occursLoc j t then
       match ← objShape k with
@@ -22555,9 +22621,24 @@ def relativeAdj (sc : Scope) (x : Tm × Ty) (a : Codes) (s : Option MT := none) 
   -- (in the field `structures`, a word about the topology of a set: in the space around it)
   if ofSets && m.ty == aty && topologicalWords.contains a then
     let some f := s.orElse fun _ => key.map MT.id | return none
-    let some r ← spaceAround sc a aty 8 f | return none
+    let some r ← spaceAround sc a aty 8 f |
+      -- (the word alone is about the elements of all structures together, and so it is no statement about a space `X` itself)
+      let itself : Bool := key.any fun k => (Elab.originOf st k).any fun o => o.inside.isNone && o.words.any [w!"space", w!"spaces"].contains
+      if itself || (key.isNone && saidOfObjects st [w!"space", w!"spaces"]) then
+        fail E.stop (w!"`" ++ a ++ w!"` is a word about a structure, and nothing says here in which structure it is meant: name it (" ++ a ++ w!" in $X$)")
+      return none
     return (Grammar.nameToks r).orElse fun _ => (st.complements.find? fun (e : Nat × Codes × List MTok) =>
       (Math.parseFormula e.2.2).any (Math.sameTerm 16 r)).map fun e => e.2.2
+  -- (`$\ker f$ is normal`, `the center of $G$ is normal`: a normal subgroup, and no normal space)
+  if ofSets && m.ty == aty && a == w!"normal" && key.isNone then
+    let some f := s | return none
+    let (r, sure) := groupAround st f
+    if !sure && saidOfObjects st [w!"space", w!"spaces"] then return none
+    if let some ts := r.bind fun r => (Grammar.nameToks r).orElse fun _ => (st.complements.find? fun (e : Nat × Codes × List MTok) =>
+        (Math.parseFormula e.2.2).any (Math.sameTerm 16 r)).map fun e => e.2.2 then return some ts
+    if sure || saidOfObjects st [w!"group", w!"groups", w!"subgroup", w!"subgroups", w!"homomorphism", w!"homomorphisms"] then
+      fail E.stop w!"`normal` is said of a subgroup here, and nothing says in which group it is meant: name it (normal in $G$)"
+    return none
   let some k := key | return none
   let comp : Option (List MTok) :=
     (st.complements.find? (fun ((e, n, _) : Nat × Codes × List MTok) => n == k && (e == st.curEnv || st.curProved == some e))).map (·.2.2)
