@@ -583,6 +583,8 @@ structure St where
   sentWords : List Codes := []
   /-- The words and the formulas (`$v$`) of this sentence, in the order of the text: a reading can put them in another one, and give an object a letter. -/
   wrote : List Codes := []
+  /-- The letters that this sentence names behind its last `where`: it says there what they are, `a group of order $pq$, where $p$ and $q$ are primes`. -/
+  saidBehind : List Codes := []
   /-- The letters of ranges of this sentence that stand behind words that name them and say which object a statement is about (`Compose.rangesBehind`). -/
   rangesBehind : List (Codes × Bool) := []
   /-- The types built from the types of the article (the relations on a type, the maps between
@@ -3824,9 +3826,19 @@ def sumBeside : Nat → MT → Bool
 def sumBesideText : Codes :=
   w!"$x\\wedge y$ or $x\\vee y$ beside a sum does not say which is applied first: write parentheses, $(x\\wedge y)+z$ or $x\\wedge(y+z)$"
 
-/-- The formula `m`, `a\wedge b` or `a\vee b`, that is no statement for the reason `e`: read with the two as operations (`latticeMT`). -/
+/-- Whether each part of a formula with `\wedge` or `\vee` is a relation of its own: `$x^2=0\lor1+1=0$`. -/
+def joinsRelations : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => match m with
+    | .land a b | .lor a b => joinsRelations f a && joinsRelations f b
+    | .app (.id h) [x] => h == w!"@besidesum" && joinsRelations f x
+    | .chain _ rs => !rs.isEmpty
+    | _ => false
+
+/-- The formula `m`, `a\wedge b` or `a\vee b`, that is no statement for the reason `e`: read with the two as operations (`latticeMT`). Not two relations, which are
+statements by their form: `with $x^2=0$ or $1+1=0$` about an element of a ring is not `$x^2=(0\vee(1+1))=0$`. -/
 def latticeTerm (T : MT → M (Tm × Ty)) (m : MT) (st0 : St) (e : Err) : M (Tm × Ty) := do
-  if e.code == E.final && e.detail == sumBesideText then throw e
+  if (e.code == E.final && e.detail == sumBesideText) || joinsRelations 16 m then throw e
   set st0
   let some m' := latticeMT 16 m | throw e
   let r ← tryCatch (T m') fun _ => do set st0; throw e
