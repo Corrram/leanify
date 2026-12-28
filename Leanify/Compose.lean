@@ -3409,7 +3409,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
     | .ok g =>
       let free := g.names.any (!e.known.contains ·)
       -- (`Suppose that $x=1$, $x=2$, or $x=3$.` introduces `x`: the forms of the grammar do not look at the commas)
-      some (.ok ⟨g.hard || (pl == .hyp && free && has [w!"or"] is && has [[44]] is), free, mk g.clause⟩)
+      some (.ok { hard := g.hard || (pl == .hyp && free && has [w!"or"] is && has [[44]] is), free, sent := mk g.clause })
     | .error (.unclear msg) => finding pl is msg
     | .error .unread => none
   -- (words that join statements in another way than `and` does)
