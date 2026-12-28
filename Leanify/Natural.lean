@@ -3186,7 +3186,8 @@ def eachAdjective (p : Items) : Bool := match p with
 def tooStep (pre b : Items) : Step :=
   let turned (r : Items) : Option Items := do
     let (t, v, q) ← cut [ph!"is", ph!"are"] r
-    if t.isEmpty || !(after [ph!", too", ph!"too", ph!"as well"] q).any (·.isEmpty) then none
+    -- (`is as well` has lost its last words here, which add nothing elsewhere)
+    if t.isEmpty || !(q.isEmpty || (after [ph!", too", ph!"too", ph!"as well"] q).any (·.isEmpty)) then none
     some (say (posOf r) (w!"so" :: v) ++ t)
   match turned b, cut [ph!", and", ph!"and"] b with
   | some r, _ => if pre.isEmpty then [] else [[pre ++ r]]

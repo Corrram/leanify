@@ -15306,9 +15306,21 @@ def valueOrRangeText (toks : List PTok) : Option Codes :=
   let group (ts : List PTok) : Codes := if ts.any (·.tok == .msym 44) then w!"(" ++ tex ts ++ w!")" else tex ts
   match Natural.valueBeside is with
   | some ((f, x), (g, c)) =>
-    some (w!"this sentence defines $" ++ tex f ++ w!"$ and gives $" ++ tex g ++ w!"$ in an equation of its own, which can be a part of the definition or a claim about it. For a part of it, say for which $" ++
-      group x ++ w!"$ the formula holds, without this value (For $" ++ group x ++ w!"\\ne " ++ group c ++ w!"$ we set $" ++ tex f ++ w!"=…$, and $" ++ tex g ++
-      w!"=…$), or write one display with `cases`; a claim is a sentence of its own (Then $" ++ tex g ++ w!"=…$)")
+    let toks (ts : List PTok) : List Tok := ts.map (·.tok)
+    -- (`For $x\ne y$ we set $d(x,y)=1$, and $d(x,x)=0$.`: not one point)
+    let moving : Bool := (toks c).any fun t => (match t with | .mvar _ | .csym _ => true | _ => false) && (toks x).contains t
+    -- (`For $x\ne0$ we set $f(x)=\frac1x$ and $g(x)=x$, and $f(0)=0$.`: `f` and `g` would have different ranges)
+    let several : Bool := is.any fun i => match i with
+      | .mt ts => (match Natural.applied ((Flex.inner ts).takeWhile fun t => t.tok != .msym 61 && t.tok != .cmd w!"coloneqq") with
+        | some (h, as) => toks as == toks x && (Natural.applied f).any fun e => toks e.1 != toks h
+        | none => false)
+      | _ => false
+    let part : Codes := if moving then
+        w!"write one display with `cases` (\\[" ++ tex f ++ w!"=\\begin{cases}…&\\text{if }…,\\\\ …&\\text{if }…\\end{cases}\\])"
+      else (if several then w!"write a sentence for each function, and " else []) ++ w!"say for which $" ++ group x ++ w!"$ the formula holds, without this value (For $" ++ group x ++
+        w!"\\ne " ++ group c ++ w!"$ we set $" ++ tex f ++ w!"=…$, and $" ++ tex g ++ w!"=…$), or write one display with `cases`"
+    some (w!"this sentence defines $" ++ tex f ++ w!"$ and gives $" ++ tex g ++ w!"$ in an equation of its own, which can be a part of the definition or a claim about it. For a part of it, " ++
+      part ++ w!"; a claim is a sentence of its own (Then $" ++ tex g ++ w!"=…$)")
   | none => match Natural.rangeInside is with
     | some (b, _, some l) => if l.isEmpty then none else
       some (w!"the range $" ++ tex b ++ w!"$ stands between two definitions, and the words do not say whether it is meant for $" ++ tex l ++
