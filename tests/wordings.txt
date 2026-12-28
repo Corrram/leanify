@@ -11452,6 +11452,9 @@ Let $n$ be an integer. Then $n^2$ is even if and only if $n$ is even and is odd 
 \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m>1$ and $m$ is an element of $A$. Then $m\ge0$.\end{proof}
 = \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m\in A$ and $m>1$. Then $m\ge0$.\end{proof}
 
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $m>1$ and $m\in A$. Then $m\ge0$.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m\in A$ and $m>1$. Then $m\ge0$.\end{proof}
+
 \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $m>1$ be such that $m\in A$. Then $m\ge0$.\end{proof}
 = \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m\in A$ and $m>1$. Then $m\ge0$.\end{proof}
 
@@ -11459,6 +11462,9 @@ Let $n$ be an integer. Then $n^2$ is even if and only if $n$ is even and is odd 
 = \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m\in A$ and $m>1$. Then $m\ge0$.\end{proof}
 
 Let $A$ be a set of real numbers. Suppose that $m>1$ and $m$ belongs to $A$. Then $m\ge0$.
+= Let $A$ be a set of real numbers. Suppose that $m\in A$ and $m>1$. Then $m\ge0$.
+
+Let $A$ be a set of real numbers. Let $m>1$ and $m\in A$. Then $m\ge0$.
 = Let $A$ be a set of real numbers. Suppose that $m\in A$ and $m>1$. Then $m\ge0$.
 
 Let $A$ be a set of real numbers. Let $m>1$ be such that $m\in A$. Then $m\ge0$.

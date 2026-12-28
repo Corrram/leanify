@@ -12411,8 +12411,8 @@ def partsNamed (bs : List Bind) (np : List Chunk) (out new : List BindInfo) : M 
   let own : List Codes := bs.flatMap fun b => match b with | .noun np => if isParts np then [] else npOwn np | b => lettersOfBind b
   if let some b := new.find? fun b => out.any (·.name == b.name) && !own.contains b.name then fail E.undefined b.name
 
-/-- The domain `d` of the letters `vs`, where another part of the same phrase `bs` puts them in a set of real numbers: `$m>1$ with $m\in A$`, `$m>1$ and
-$m\in A$`. The bound alone would make an integer of an index letter; there it is a real number (`realByPlace`), as every other letter. `before`: what is
+/-- The domain `d` of the letters `vs`, where the same phrase, or the same `Let`, puts them in a set of real numbers in one of its parts `bs`: `$m>1$ with $m\in A$`,
+`Let $m>1$ and $m\in A$.` The bound alone would make an integer of an index letter; there it is a real number (`realByPlace`), as every other letter. `before`: what is
 bound in front of them. -/
 def placedDomain (bs : List Bind) (vs : List Codes) (d : MT) (before : List BindInfo) : M MT := do
   let hs : List Clause := bs.flatMap fun b => match b with
@@ -29958,6 +29958,10 @@ def letIn (c : SentCtx) (binds : List Bind) (defs : List MT) : M (List Nat × Li
   let st ← get
   for b in binds do noteLet c (lettersOfLet st b)
   let (rest, hyps) ← letParts c binds
+  -- (`Let $m>1$ and $m\in A$.`)
+  let rest ← rest.mapM fun b => match b with
+    | .every vs d => return .every vs (← placedDomain rest vs d (st.envBinders ++ st.fixedAt c.ctx.sec))
+    | b => pure b
   if hyps.isEmpty && rest.isEmpty && defs.isEmpty then return ([], [])
   if hyps.isEmpty then assumeIn c rest defs else
   let both (r r' : List Nat × List Nat) : List Nat × List Nat := (r.1 ++ r'.1, r.2 ++ r'.2)
