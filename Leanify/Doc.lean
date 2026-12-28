@@ -18530,7 +18530,15 @@ the sentence. -/
 def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Items) (parts : List SaidPart) : Option Codes :=
   let sequences := wholeSequencesIn st sc (parts.flatMap fun p => p.hyps ++ p.clause.toList)
   let isNumber (v : Codes) : Bool := (st.envBinders ++ st.fixed.map (·.2)).any fun (b : BindInfo) => b.name == v && b.ty == .real
-  let free (m : MT) : List Codes := if sequences.any (Math.sameTerm 8 m) then [] else (markedIds isNumber 64 m).foldl (·.erase ·) (dropBoundIndices st m (freeIds 64 [] m))
+  -- (`If there is $a\in\mathbb{R}$ with $a_n\to a$, then $(a_n)$ is bounded.`: the number `a` is another letter than the sequence, whose terms do not name it. Not where a phrase
+  -- introduces a sequence with this letter)
+  let phrased : List Codes := [w!"a", w!"an", w!"every", w!"each", w!"any", w!"all", w!"some", w!"no", w!"two", w!"sequences", w!"let", w!"be"]
+  let anew (v : Codes) : Bool := is.zipIdx.any fun (i, n) => match i with
+    | .mt ts => Natural.sequenceLetter ts == some v && ((is.take n).reverse.takeWhile fun j => !j.isM && j.key != [44]).any (·.isIn phrased)
+    | _ => false
+  let terms : List Codes := held.filter fun v => ofSequenceAlone st v && !anew v
+  let free (m : MT) : List Codes := if sequences.any (Math.sameTerm 8 m) then [] else
+    ((markedIds isNumber 64 m).foldl (·.erase ·) (dropBoundIndices st m (freeIds 64 [] m))).filter fun v => !terms.contains v || (plainLetters 64 m).contains v
   let there := is.any (·.isIn [w!"there"])
   let commas := (is.zipIdx.filter fun (i, _) => i.key == [44] || i.key == [59] || i.key == [58]).map (·.2)
   let ranges := Natural.rangesAt is
@@ -18546,7 +18554,9 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
     | _ => []
   let formulas : List (Nat × MT) := displayed.map fun (n, m, _) => (n, m)
   -- (a part stands at the place `start` or behind it, if its formula is there: the same one can stand in the sentence twice, `$x$ is positive for every $x\in A$, and $x$ is even`)
-  let check (start : Nat) : LetterCheck :=
+  -- (`over`: the place behind the conditions in front of the statement of the part. `If there is $x>0$ with $f(x)=0$, then $f(x)^2\ge0$ for all $x\in\mathbb{R}$.`: the object of the
+  -- condition is no phrase in front of the statement)
+  let check (start over : Nat) : LetterCheck :=
     let place (k : Clause) : Option Nat :=
       let at' (ms : List MT) : Option Nat :=
         let found := (formulas.filter fun (_, m) => ms.any (sameFormula 16 m)).map (·.1)
@@ -18555,7 +18565,8 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
       at' ms <|> at' (ms.flatMap fun m => (quantifiersAround 8 m).2)
     let behind (vs : List Codes) (k : Clause) : Bool := match place k with
       | some i =>
-        let own (at' : List (Nat × List Codes)) : List Nat := (at'.filter fun (n, ws) => start ≤ n && vs.any ws.contains).map (·.1)
+        let first := if start ≤ over && over ≤ i then over else start
+        let own (at' : List (Nat × List Codes)) : List Nat := (at'.filter fun (n, ws) => first ≤ n && vs.any ws.contains).map (·.1)
         displayed.any (fun (n, _, ws) => n == i && vs.any ws.contains) || ((own ranges).any (i < ·) && !(own (ranges ++ objects)).any (· < i))
       | none => false
     { names := namedByClause free 16, own := ownLetters behind there 16, behind, place, commas }
@@ -18563,7 +18574,11 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
   let rec placed : Nat → List SaidPart → List (LetterCheck × SaidPart × Option Clause)
     | _, [] => []
     | start, p :: rest =>
-      let t := check start
+      let ofConditions : List MT := p.hyps.flatMap clauseMaths
+      let over : Nat := match p.clause.bind (check start start).place with
+        | some i => ((formulas.filter fun (n, m) => start ≤ n && n < i && ofConditions.any (sameFormula 16 m)).map (·.1)).foldl (fun n k => max n (k + 1)) start
+        | none => start
+      let t := check start over
       let whole := p.clause
       let p : SaidPart := match whole with
         | none => p
