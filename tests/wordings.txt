@@ -9565,7 +9565,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there are no re
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there are no real numbers $x$ and $y$ with $x\ne y$ and $f(x)=f(y)$. Then $f$ is injective.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $x\ne y$. Then $f$ is injective.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $y$ and $x$ with $x\ne y$. Then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $x$ and $y$ with $x\ne y$. Then $f$ is injective.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is not injective if and only if there are real numbers $x\ne y$ with $f(x)=f(y)$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is not injective if and only if there are real numbers $x$ and $y$ with $x\ne y$ and $f(x)=f(y)$.
@@ -9823,7 +9823,7 @@ Then $f(x)<f(y)$ for all $x<y$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a stri
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a strictly increasing function. Then $f(x)<f(y)$ for all $x<y$.
 
 Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.
-! the letters of `where $k$ is …` come first
+! nothing says whether the equation
 
 Every real number $a$ satisfies $f(0)=a$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a function.
 ! the letters of `where $k$ is …` come first
@@ -9832,7 +9832,7 @@ Then $x+a>a$ for every $x>0$, where $a$ is an arbitrary real number.
 = Let $a$ be a real number. Then $x+a>a$ for every $x>0$.
 
 Then $x+a>a$ for every $x>0$, where $a$ is a real number.
-! the letters of `where $k$ is …` come first
+= Let $a$ be a real number. Then $x+a>a$ for every $x>0$.
 
 Then $a_n^2\ge0$ for all $n\ge1$ and $a_0^2\ge0$, where $(a_n)$ is a sequence of real numbers.
 ! a claim of several statements is not read in front of
@@ -9884,6 +9884,341 @@ Let $x,y\in\mathbb{R}$ with $x<y$, where $x$ is a rational number. Then $x<y$.
 
 Then $n^2\ge0$, where $n$ is an integer, and $n^2\ge n$.
 ! may be a condition on $n$ or a statement of its own
+
+# Words and ranges in front, where-clauses, letters that the text only mentions
+
+Every real number $x$ satisfies $x^2=1$, where $x=1$.
+! would introduce it again
+
+There is a real number $x$ such that $x\ge0$, where $x=1$.
+! would introduce it again
+
+For every even integer $n$ we have $n=2k$ for $k\in\mathbb{Z}$.
+! nothing says whether the equation is meant for every
+
+If $n$ is an even integer, then $n=2k$ for $k\in\mathbb{Z}$.
+! nothing says whether the equation is meant for every
+
+Let $n$ be an even integer such that $n=2k$ for $k\in\mathbb{Z}$. Then $n^2\ge0$.
+! nothing says whether the equation is meant for every
+
+For every even integer $n$ we have $n=2k$ for some $k\in\mathbb{Z}$.
+= For every even integer $n$ there is an integer $k$ with $n=2k$.
+
+For every even integer $n$ we have $n=2k$, where $k$ is an integer.
+! come first, for the whole sentence
+
+For every sequence $(a_n)$ of real numbers, $a_n>0$ if and only if $a_n\ge1$.
+! nothing says for which $n$
+
+For every real number $x$ we have $x^2>1$ if $x>1$, so $x^3>1$.
+! the condition of the first statement may be one of its consequence too
+
+Given a real number $x$, we have $x^2>1$ if $x>1$, so $x^3>1$.
+! the condition of the first statement may be one of its consequence too
+
+Every real number $x$ satisfies $x^2>1$ if $x>1$, so $x^3>1$.
+! the condition of the first statement may be one of its consequence too
+
+For every real number $x$ we have $x^2>1$ whenever $x>1$, that is, $x^3>1$.
+! `that is` after a condition may restate the condition or the whole statement
+
+Moreover, for every real number $x$ we have $x^2\ge0$ and $x>0$ or $x\le0$.
+! `and` and `or` without a comma between them
+
+Let $x$ be a real number. Clearly, $x>1$ or $x$ is nonpositive, that is, $x\le0$.
+! may restate all that stands before it
+
+Let $A$ be a set of real numbers. For every $x\in A$ we have $x>0$, $x+1>0$ and $x+2>0$.
+= Let $A$ be a set of real numbers. Let $x\in A$. Then $x>0$ and $x+1>0$ and $x+2>0$.
+
+Let $A$ be a set of real numbers. Given $x\in A$, we have $x>0$, $x+1>0$ and $x+2>0$.
+= Let $A$ be a set of real numbers. Let $x\in A$. Then $x>0$ and $x+1>0$ and $x+2>0$.
+
+Let $a$, $b$ and $c$ be real numbers such that $a>1$ and $b>2$ if and only if $c>3$. Then $a^2\ge0$.
+! the equivalence may be about the last statement alone or about both
+
+Let $a$, $b$ and $c$ be real numbers. Suppose that $a>1$ and $b>2$ if and only if $c>3$. Then $a^2\ge0$.
+! the equivalence may be about the last statement alone or about both
+
+Let $a$, $b$ and $c$ be real numbers such that $a>1$ if and only if $b>2$ if and only if $c>3$. Then $a^2\ge0$.
+! a chain of equivalences
+
+Let $a$, $b$ and $c$ be real numbers such that $a>1$ implies $b>2$ if and only if $c>3$. Then $a^2\ge0$.
+! `implies` beside another link of statements
+
+Let $x$ be a real number. Suppose that $x^2>1$ for $x>1$, so $x^3>1$. Then $x^2\ge0$.
+! the condition of the first statement may be one of its consequence too
+
+Let $x$ be a real number such that $x>1$ implies $x^2>1$, hence $x+1>2$. Then $x^2\ge0$.
+! the condition may also be one of the consequence
+
+Let $x$ be a real number. Suppose that $x>1$ implies $x^3>1$, that is, $x^3-1>0$. Then $x^2\ge0$.
+! the words after two connected statements
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=f(y)$ implies $x=y$, that is, $f$ is injective. Then $f(0)\ne f(1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be an injective function. Then $f(0)\ne f(1)$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x^2>1$ if $x>1$, and $y^2>1$ if $y>1$, since $x>0$. Then $x^2\ge0$.
+! the words do not say of which statement the reason at the end is one
+
+Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. For all $x\in A$, $x\in B$.
+= Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. For all $x\in A$ we have $x\in B$.
+
+Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. Then for every $x\in A$, $x\in B$.
+= Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. For all $x\in A$ we have $x\in B$.
+
+Then $x^2>0$ for all $x>M$.
+! nothing says what $M$ is
+
+Let $M$ be a positive real number. Then $x^2>0$ for all $x>M$.
+= Let $M$ be a positive real number. Then $x^2>0$ for every real number $x$ with $x>M$.
+
+For all integers $m$ and $n$, where $n$ is a positive integer, we have $m+n>m$.
+= For all integers $m$ and $n$ with $n>0$ we have $m+n>m$.
+
+We have $m+n>m$ for all integers $m$ and $n$, where $n$ is a positive integer.
+= For all integers $m$ and $n$ with $n>0$ we have $m+n>m$.
+
+For all sets $A,B\subseteq\mathbb{R}$, where $A$ is a subset of $B$, we have $A\cap B=A$.
+= For all sets $A,B\subseteq\mathbb{R}$ with $A\subseteq B$ we have $A\cap B=A$.
+
+For all integers $m$ and $n$, where $m$ is a divisor of $n$, we have $m\mid n^2$.
+= For all integers $m$ and $n$ with $m\mid n$ we have $m\mid n^2$.
+
+For every real number $x$ we have $x\ge1$, where $x$ is a positive integer.
+! two phrases introduce $x$
+
+For all integers $m$ and $n$ with $m<n$ we have $m+1\le n$, where $n$ is an integer.
+! two phrases introduce $n$
+
+There is a real number $y$ such that $y\ge x$ for all real numbers $x$, where $x$ is a negative number.
+= There is a real number $y$ such that $y\ge x$ for every real number $x<0$.
+
+Let $I=[0,1]$. Let $f\colon I\to\mathbb{R}$ be continuous. Then $f$ is bounded.
+= Let $I=[0,1]$. Every continuous function $f\colon I\to\mathbb{R}$ is bounded.
+
+Let $I=[0,1]$. Let $f$ be a continuous function on $I$. Then $f$ is bounded.
+= Let $I=[0,1]$. Let $f\colon I\to\mathbb{R}$ be continuous. Then $f$ is bounded.
+
+Let $a>0$. Let $I=[0,a]$. Let $x\in I$. Then $x\ge0$.
+= Let $a>0$ and let $0\le x\le a$. Let $I=[0,a]$. Then $x\ge0$.
+
+We now study powers of a real number $x$. \begin{lemma} Let $x>1$. Then $x^2>x$. \end{lemma}
+= \begin{lemma} Let $x>1$. Then $x^2>x$. \end{lemma}
+
+The value of the parameter $\varepsilon$ will be fixed later. \begin{lemma} Let $\varepsilon>0$. Then $\varepsilon^2>0$. \end{lemma}
+= \begin{lemma} Let $\varepsilon>0$. Then $\varepsilon^2>0$. \end{lemma}
+
+\begin{definition} Let $a>0$ and $b>0$. The number $\sqrt{ab}$ is called the \emph{geometric mean} of $a$ and $b$. \end{definition} \begin{lemma} Let $a>0$ and $b>0$. Then $\sqrt{ab}\le\frac{a+b}2$. \end{lemma}
+= \begin{lemma} Let $a>0$ and $b>0$. Then $\sqrt{ab}\le\frac{a+b}2$. \end{lemma}
+
+Throughout, we work with a wibble real number $x$. \begin{lemma} Let $x>1$. Then $x^2>x$. \end{lemma}
+! x is not defined
+
+The constant $c$ is the length of the wibble. \begin{lemma} Let $c>1$. Then $c^2>c$. \end{lemma}
+! c is not defined
+
+# Words of the article for functions on their own domain, and for sequences
+
+\begin{definition}Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a tame function. Then $f(1)\le2$.\end{theorem}
+= \begin{definition}A function $f\colon[0,1]\to\mathbb{R}$ is called \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a tame function. Then $f(1)\le2$.\end{theorem}
+
+\begin{definition}Let $f$ be a function on $[0,1]$. We say that $f$ is \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f$ be a tame function on $[0,1]$. Then $f(1)\le2$.\end{theorem}
+= \begin{definition}A function $f\colon[0,1]\to\mathbb{R}$ is called \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a tame function. Then $f(1)\le2$.\end{theorem}
+
+\begin{definition}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a tame function. Then $f(1)\le2$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a tame function. Then $f(1)\le2$.\end{theorem}
+
+\begin{definition}A map $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{additive} if $f(a+b)=f(a)+f(b)$ for all integers $a$ and $b$.\end{definition} \begin{theorem}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be an additive map. Then $f(0)=0$.\end{theorem}
+= \begin{definition}A map $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{additive} if $f(a+b)=f(a)+f(b)$ for all integers $a$ and $b$.\end{definition} \begin{theorem}Every additive map $f\colon\mathbb{Z}\to\mathbb{Z}$ satisfies $f(0)=0$.\end{theorem}
+
+\begin{definition}Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_1\le1$.\end{definition} \begin{theorem}Let $(a_n)$ be a tame sequence of real numbers. Then $a_1\le2$.\end{theorem}
+= \begin{definition}A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_1\le1$.\end{definition} \begin{theorem}Let $(a_n)$ be a tame sequence of real numbers. Then $a_1\le2$.\end{theorem}
+
+\begin{definition}Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame function. Then $f(1)\le2$.\end{theorem}
+! of which the definition says nothing
+
+\begin{definition}A function $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $(a_n)$ be a tame sequence of integers. Then $a_1\le2$.\end{theorem}
+! of which the definition says nothing
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f$ is nondecreasing.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame function. Then $f(0)\le f(1)$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f$ is increasing.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame function. Then $f(0)\le f(1)$.\end{theorem}
+
+# Labels of items name the parts of a proof
+
+\begin{theorem} Let $x$ be a real number. Then $x>0$ if and only if $x^3>0$. \end{theorem} \begin{proof} \begin{itemize} \item[$\Rightarrow$] Suppose that $x>0$. Then $x^3>0$. \item[$\Leftarrow$] Suppose that $x^3>0$. Then $x>0$. \end{itemize} \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x>0$ if and only if $x^3>0$. \end{theorem} \begin{proof} \begin{itemize} \item ($\Rightarrow$) Suppose that $x>0$. Then $x^3>0$. \item ($\Leftarrow$) Suppose that $x^3>0$. Then $x>0$. \end{itemize} \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x>0$ if and only if $x^3>0$. \end{theorem} \begin{proof} \begin{itemize} \item[(i)$\Rightarrow$(ii)] Suppose that $x>0$. Then $x^3>0$. \item[(ii)$\Rightarrow$(i):] Suppose that $x^3>0$. Then $x>0$. \end{itemize} \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x>0$ if and only if $x^3>0$. \end{theorem} \begin{proof} \begin{itemize} \item ($\Rightarrow$) Suppose that $x>0$. Then $x^3>0$. \item ($\Leftarrow$) Suppose that $x^3>0$. Then $x>0$. \end{itemize} \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x>0$ if and only if $x^3>0$. \end{theorem} \begin{proof} \begin{description} \item[Only if] Suppose that $x>0$. Then $x^3>0$. \item[If] Suppose that $x^3>0$. Then $x>0$. \end{description} \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x>0$ if and only if $x^3>0$. \end{theorem} \begin{proof} \begin{itemize} \item ($\Rightarrow$) Suppose that $x>0$. Then $x^3>0$. \item ($\Leftarrow$) Suppose that $x^3>0$. Then $x>0$. \end{itemize} \end{proof}
+
+# Lists of conditions closed by `and` in front of a claim with no word between them
+
+For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$.
+
+For all real numbers $x$ and $y$ with $x>0$, $y>0$, and $x+y=1$, $xy\le1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$.
+
+For all real numbers $x$ and $y$ such that $x>0$, $y>0$ and $x+y=1$, the number $xy$ is at most $1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$.
+
+For all real numbers $x$ and $y$ with $x>0$ and $y>0$ and $x+y=1$, $xy\le1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$.
+
+For all $x>0$, $y>0$ and $z>0$, $xyz>0$.
+= For all $x>0$, $y>0$ and $z>0$ we have $xyz>0$.
+
+Let $x$ and $y$ be real numbers. If $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+= Let $x$ and $y$ be real numbers. If $x>0$, $y>0$ and $x+y=1$, then $xy\le1$.
+
+Let $x$ and $y$ be real numbers. If $x$ is positive, $y$ is positive and $x+y=1$, $xy\le1$.
+= Let $x$ and $y$ be real numbers. If $x$ is positive, $y$ is positive and $x+y=1$, then $xy\le1$.
+
+Let $x$ and $y$ be real numbers. Whenever $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+= Let $x$ and $y$ be real numbers. If $x>0$, $y>0$ and $x+y=1$, then $xy\le1$.
+
+Let $A$ and $B$ be sets of real numbers. If $A$ is finite, $B$ is finite and $A\subseteq B$, $A\cup B$ is finite.
+= Let $A$ and $B$ be sets of real numbers. If $A$ is finite, $B$ is finite and $A\subseteq B$, then $A\cup B$ is finite.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f(0)<0$ and $f(1)>0$, $f(x)=0$ for some real number $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f(0)<0$ and $f(1)>0$, then $f(x)=0$ for some real number $x$.
+
+Let $x$, $y$ and $z$ be real numbers. If $x=0$, $y=0$ or $z=0$, $xyz=0$.
+= Let $x$, $y$ and $z$ be real numbers. If $x=0$, $y=0$ or $z=0$, then $xyz=0$.
+
+Let $x$, $y$ and $z$ be real numbers. If $x>0$, $y>0$ and $z>0$, for every real number $w>0$ we have $xyzw>0$.
+= Let $x$, $y$ and $z$ be real numbers. If $x>0$, $y>0$ and $z>0$, then for every real number $w>0$ we have $xyzw>0$.
+
+Let $x$ and $y$ be real numbers with $x>0$, $y>0$ and $x+y=1$. Since $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+= Let $x$ and $y$ be real numbers with $x>0$, $y>0$ and $x+y=1$. Since $x>0$, $y>0$ and $x+y=1$, we have $xy\le1$.
+
+Every real number $x$ with $x>0$, $x<1$ and $x\ne\frac12$ satisfies $x^2<1$.
+= For every real number $x$ with $x>0$, $x<1$ and $x\ne\frac12$ we have $x^2<1$.
+
+# Such a list without `and` leaves open where the claim begins
+
+Let $x$, $y$ and $z$ be real numbers. If $x>0$, $y>0$, $z>0$, $xyz>0$.
+! write `then`
+
+Let $x$ and $y$ be real numbers. If $x>0$, $x^2>0$, $x^3>0$.
+! write `then`
+
+Let $x$, $y$ and $z$ be real numbers. If $x=1$ or $x=2$, $y=1$ or $y=2$, $xy\le4$.
+! `or`
+
+# A reason behind a condition is a reason for the statement, never a condition
+
+For every real number $x$ we have $x^2>1$ if $x>1$, because $x^3>1$.
+= For every real number $x$, $x^2>1$ if $x>1$, because $x^3>1$.
+
+Let $x$ be a real number. Then $x^2>1$ if $x>1$, since $x^3>1$.
+= Let $x$ be a real number. Then $x^2>1$ if $x>1$, because $x^3>1$.
+
+For every real number $x$ we have $x^2>1$ whenever $x>1$, since $x^3>1$.
+~ For every real number $x$ we have $x^2>1$ whenever $x>1$ and $x^3>1$.
+
+For every real number $x$ we have $x^2>0$ if and only if $x^4>0$, since $x^2\ge0$.
+~ For every real number $x$ we have $x^2>0$ if and only if $x^4>0$ and $x^2\ge0$.
+
+# A consequence keeps the range of the statement in front of it
+
+Let $x$ be a real number. Then for all $x>1$, $x^2>1$, hence $x^2-1>0$.
+= For all $x>1$ we have $x^2>1$, hence $x^2-1>0$.
+
+Let $x$ be a real number. Then for all $x>1$ we have $x^2>1$, so $x^2-1>0$.
+= For all $x>1$ we have $x^2>1$, so $x^2-1>0$.
+
+# A clause with `where` behind the letters it speaks of
+
+Let $x$ and $y$ be real numbers, where $x=2y$. Then $x-y=y$.
+= Let $x$ and $y$ be real numbers with $x=2y$. Then $x-y=y$.
+
+Let $x$ and $y$ be real numbers, where $x>y$. Then $x-y>0$.
+= Let $x$ and $y$ be real numbers with $x>y$. Then $x-y>0$.
+
+For all real numbers $x$ and $y$, where $x=2y$, we have $x-y=y$.
+= For all real numbers $x$ and $y$ with $x=2y$ we have $x-y=y$.
+
+For all integers $m$ and $n$, where $m$ is a divisor of $n$, we have $m\mid n^2$.
+= For all integers $m$ and $n$ such that $m$ is a divisor of $n$ we have $m\mid n^2$.
+
+For every integer $n$, where $n$ is positive, we have $n^2>0$.
+= For every integer $n$ such that $n$ is positive we have $n^2>0$.
+
+Let $m$ and $n$ be integers, where $n$ is a positive integer. Then $m+n>m$.
+= Let $m$ and $n$ be integers such that $n$ is positive. Then $m+n>m$.
+
+# Surjective is said of the codomain, also for functions on the natural numbers
+
+Let $f\colon\mathbb{N}\to\mathbb{N}$ be surjective. Then $f(n)=1$ for some $n\in\mathbb{N}$.
+= Let $f\colon\mathbb{N}\to\mathbb{N}$ be a surjective function. Then $f(n)=1$ for some $n\in\mathbb{N}$.
+
+Every surjective function $f\colon\mathbb{N}\to\mathbb{N}$ satisfies $f(n)=1$ for some $n\in\mathbb{N}$.
+= Let $f\colon\mathbb{N}\to\mathbb{N}$ be a function such that for every $m\in\mathbb{N}$ there is $k\in\mathbb{N}$ with $f(k)=m$. Then $f(n)=1$ for some $n\in\mathbb{N}$.
+
+# Uniform continuity and the like, said with `implies`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for every $\varepsilon>0$ there is $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all $x,y\in\mathbb{R}$. Then $f$ is continuous.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for every $\varepsilon>0$ there is $\delta>0$ such that for all $x,y\in\mathbb{R}$, if $|x-y|<\delta$, then $|f(x)-f(y)|<\varepsilon$. Then $f$ is continuous.
+
+# A word of the article with a parameter has the meaning the article gives
+
+\begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be $L$-Lipschitz. Then $|f(1)-f(0)|\le L$.\end{lemma}
+= \begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be an $L$-Lipschitz function. Then $|f(1)-f(0)|\le L$.\end{lemma}
+
+# Words and reasons in front of a statement do not change what it says
+
+Let $x$ be a real number. Moreover, $x^2\ge0$, and $x^2>0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$, and $x^2>0$ if $x\ne0$.
+
+Let $n$ be an integer. Note that $n^2$ is even if and only if $n$ is even.
+= Let $n$ be an integer. Then $n^2$ is even if and only if $n$ is even.
+
+Let $x$ and $y$ be real numbers. Clearly, $x^2+y^2\ge2xy$, with equality if and only if $x=y$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2xy$, with equality if and only if $x=y$.
+
+Let $x$ be a real number. Hence there is an integer $n$ with $n\le x<n+1$.
+= Let $x$ be a real number. Then there is an integer $n$ with $n\le x<n+1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)<0<f(1)$. By continuity, there is a real number $x$ with $f(x)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)<0<f(1)$. Then there is a real number $x$ with $f(x)=0$.
+
+Let $x$ be a real number. It is easy to see that $x^2=1$ if and only if $x=1$ or $x=-1$.
+= Let $x$ be a real number. Then $x^2=1$ if and only if $x=1$ or $x=-1$.
+
+Let $x$ be a real number. It follows that if $x>1$, then $x^2>1$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$.
+
+Let $x$ be a real number. Consequently, $x^2\ge0$ and $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2\ge0$ and $x^2+1>0$.
+
+Let $n$ be a positive integer. Moreover, there are integers $a$ and $b$ such that $n=a+b$ and $a\le b$.
+= Let $n$ be a positive integer. Then there are integers $a$ and $b$ such that $n=a+b$ and $a\le b$.
+
+Let $A$ be a finite set of real numbers. Clearly, if $A$ is nonempty, then $A$ has a largest element.
+= Let $A$ be a finite set of real numbers. If $A$ is nonempty, then $A$ has a largest element.
+
+# A gloss with `that is` behind a condition with its range
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for all $x$, that is, $f$ is nonnegative. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is nonnegative. Then $f(1)\ge0$.
+
+Let $n$ be an integer. Suppose that $n=2k$ for some integer $k$, that is, $n$ is even. Then $n\ne1$.
+= Let $n$ be an integer. Suppose that $n$ is even. Then $n\ne1$.
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f(x)\ge0$ for all $x$, that is, $f$ is nonnegative.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\ge0$.\end{lemma}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f$ is nonnegative.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\ge0$.\end{lemma}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $x\le y$ implies $f(x)\le f(y)$ for all real numbers $x$ and $y$, that is, $f$ is nondecreasing.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\le f(2)$.\end{lemma}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f$ is nondecreasing.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\le f(2)$.\end{lemma}
+
+\begin{definition}A set $A$ of real numbers is called \emph{tame} if $x>0$ for all $x\in A$, that is, $A\subseteq(0,\infty)$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
+= \begin{definition}A set $A$ of real numbers is called \emph{tame} if $A\subseteq(0,\infty)$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
@@ -12236,7 +12571,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=n$ for ev
 ! come first, for the whole sentence
 
 For every real number $x$ we have $x=y+1$, where $y$ is a real number.
-! come first, for the whole sentence
+! nothing says whether the equation
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a bounded function. Then $|f(x)|\le M$ for all $x\in\mathbb{R}$, where $M$ is a real number.
 ! come first, for the whole sentence
@@ -12711,7 +13046,7 @@ We say that a sequence $(a_n)$ of real numbers is \emph{tame} if $a_2<1$ wheneve
 ! the range behind the comma introduces a letter again that is in force
 
 \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.\end{theorem}
-! the range behind the comma introduces a letter again that is in force
+! its form is read
 
 \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if $f(x)\ge0$ and $f(-x)\le0$ for all $x>0$.\end{theorem}
 = \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ and $f(-x)\le0$ for all $x>0$, then $f(0)=0$.\end{theorem}
@@ -13900,10 +14235,10 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number.
 ! what stands after `and` may go on with the condition before it or be a statement of its own
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ whenever $x\ge0$ and $f(x)=0$ for all $x<0$. Then $f(1)=1$.
-! what stands after `and` may go on with the condition before it or be a statement of its own
+! the range at the end introduces $x$ again
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ whenever $x\ge0$ and $f(y)=0$ for all $y<0$. Then $f(1)=1$.
-! what stands after `and` may go on with the condition before it or be a statement of its own
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ for all $x\ge0$ and $f(x)=0$ for all $x<0$. Then $f(1)=1$.
 
 A set $A$ of real numbers is called \emph{tame} if $x>1$ for some $x\in A$ and $A$ is bounded. Then $[0,2]$ is tame.
 = A set $A$ of real numbers is called \emph{tame} if $x>1$ for some $x\in A$, and $A$ is bounded. Then $[0,2]$ is tame.
@@ -15028,7 +15363,7 @@ Then $a>1$, and $b>1$ if $c>0$, where $a$, $b$ and $c$ are real numbers.
 = Let $a$, $b$ and $c$ be real numbers. Then $a>1$, and $b>1$ if $c>0$.
 
 Then $a_n>0$ for all $n\ge1$ and $a_0=5$, where $(a_n)$ is a sequence of real numbers.
-! names no letter of the range before it
+! the condition after `and` at the end names no letter of the range
 
 Then for all $x\in\mathbb{R}$, $x>1$, $x>0$ and $x^2>1$ hold.
 ! write `with` for a condition
@@ -15299,6 +15634,253 @@ Let $n\ge2$ be an integer and let $x_1,\dots,x_n$ be real numbers. Let $1\le l\l
 
 Let $x\ge1$. Then $\sum_{1\le n\le x}1\le x$.
 = Let $y\ge1$ be a real number. Then $\sum_{1\le n\le y}1\le y$.
+
+# A sequence `$(x_n)$` and a number `$x$` are different letters
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f$ is continuous at $x$ if and only if $f(x_n)\to f(x)$ for every sequence $(x_n)$ of real numbers with $x_n\to x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a\in\mathbb{R}$. Then $f$ is continuous at $a$ if and only if $f(x_n)\to f(a)$ for every sequence $(x_n)$ of real numbers with $x_n\to a$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f$ is continuous at $x$ if and only if for every sequence $(x_n)$ of real numbers with $x_n\to x$ we have $f(x_n)\to f(x)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a\in\mathbb{R}$. Then $f$ is continuous at $a$ if and only if for every sequence $(x_n)$ of real numbers with $x_n\to a$ we have $f(x_n)\to f(a)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. If $f(x_n)\to f(x)$ for every sequence $(x_n)$ of real numbers with $x_n\to x$, then $f$ is continuous at $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a\in\mathbb{R}$. If $f(x_n)\to f(a)$ for every sequence $(x_n)$ of real numbers with $x_n\to a$, then $f$ is continuous at $a$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f$ is continuous at $x$ if $f(x_n)\to f(x)$ for every sequence $(x_n)$ of real numbers with $x_n\to x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a\in\mathbb{R}$. Then $f$ is continuous at $a$ if $f(x_n)\to f(a)$ for every sequence $(x_n)$ of real numbers with $x_n\to a$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $x\in\mathbb{R}$. Then $f(x_n)\to f(x)$ whenever $(x_n)$ is a sequence of real numbers with $x_n\to x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $a\in\mathbb{R}$. Then $f(x_n)\to f(a)$ whenever $(x_n)$ is a sequence of real numbers with $x_n\to a$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $x\in\mathbb{R}$. Then $f(x_n)\to f(x)$ for all sequences $(x_n)$ of real numbers with $x_n\to x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $a\in\mathbb{R}$. Then $f(x_n)\to f(a)$ for all sequences $(x_n)$ of real numbers with $x_n\to a$.
+
+Let $x\in\mathbb{R}$. Then $x\in[0,1]$ if and only if $x_n\to x$ for some sequence $(x_n)$ of real numbers in $[0,1]$.
+= Let $a\in\mathbb{R}$. Then $a\in[0,1]$ if and only if $x_n\to a$ for some sequence $(x_n)$ of real numbers in $[0,1]$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\to a$, then $|a_n|\to|a|$. If $a_n\to0$, then $a_n^2\to0$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to b$, then $|a_n|\to|b|$. If $a_n\to0$, then $a_n^2\to0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\to a$, then $|a_n|\to|a|$. If $(a_n)$ is bounded, then $(a_n)$ has a convergent subsequence.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to b$, then $|a_n|\to|b|$. If $(a_n)$ is bounded, then $(a_n)$ has a convergent subsequence.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\to a$ and $a>0$, then $|a_n|\to a$. If $(a_n)$ is increasing, then $a_1\le a_2$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to b$ and $b>0$, then $|a_n|\to b$. If $(a_n)$ is increasing, then $a_1\le a_2$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\to a$ as $n\to\infty$, then $a_n^2\to a^2$ as $n\to\infty$. If $a_n\ge0$ for all $n$, then $a_n+1>0$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to b$ as $n\to\infty$, then $a_n^2\to b^2$ as $n\to\infty$. If $a_n\ge0$ for all $n$, then $a_n+1>0$ for all $n$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $a_n\to a$ and $b_n\to b$, then $a_n+b_n\to a+b$. If $a_n\le b_n$ for all $n$, then $a_n-b_n\le0$ for all $n$.
+= Let $s$ and $t$ be real numbers and let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $a_n\to s$ and $b_n\to t$, then $a_n+b_n\to s+t$. If $a_n\le b_n$ for all $n$, then $a_n-b_n\le0$ for all $n$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous and let $(x_n)$ be a sequence of real numbers. If $x_n\to x$, then $f(x_n)\to f(x)$. If $(x_n)$ is bounded, then $(f(x_n))$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous and let $(x_n)$ be a sequence of real numbers. If $x_n\to a$, then $f(x_n)\to f(a)$. If $(x_n)$ is bounded, then $(f(x_n))$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\to a$, then $|a_n|\to|a|$. Moreover, $a_n^2\to a^2$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to b$, then $|a_n|\to|b|$. If $a_n\to b$, then $a_n^2\to b^2$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\to a$, then $(a_n)$ is bounded. If $a>0$, then $a_n>0$ for all sufficiently large $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to b$, then $(a_n)$ is bounded. If $a_n\to b$ and $b>0$, then $a_n>0$ for all sufficiently large $n$.
+
+If $(a_n)$ is a convergent sequence of real numbers, then $(a_n)$ is bounded. Let $(a_n)$ be a sequence of real numbers with $a_n\to0$. Then $a_n^2\to0$.
+= If $(b_n)$ is a convergent sequence of real numbers, then $(b_n)$ is bounded. Let $(a_n)$ be a sequence of real numbers with $a_n\to0$. Then $a_n^2\to0$.
+
+If $(a_n)$ is a convergent sequence of real numbers, then $(a_n)$ is bounded. Let $a>0$. Then $a+1>0$.
+= If $(b_n)$ is a convergent sequence of real numbers, then $(b_n)$ is bounded. Let $a>0$. Then $a+1>0$.
+
+# The limit of a sequence, and a later condition on it
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\to L$, then $(a_n)$ is bounded. If $L>0$, then $a_n>0$ for all sufficiently large $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to L$, then $(a_n)$ is bounded. If $a_n\to L$ and $L>0$, then $a_n>0$ for all sufficiently large $n$.
+
+Let $a$ be a real number. If $x=a+1$, then $x>a$. If $x>0$, then $a>-1$.
+= Let $a$ be a real number. If $x=a+1$, then $x>a$. If $x=a+1$ and $x>0$, then $a>-1$.
+
+# Ranges and conditions of neighbouring sentences on one letter
+
+For every $x\in[0,1]$ we have $x^2\le x$. For every $x\ge1$ we have $x^2\ge x$.
+= For every $x\in[0,1]$ we have $x^2\le x$. For every $y\ge1$ we have $y^2\ge y$.
+
+For $x\in[0,1]$ we have $x^2\le x$. For $x>1$ we have $x^2>x$.
+= For $x\in[0,1]$ we have $x^2\le x$. For $y>1$ we have $y^2>y$.
+
+For all $x,y\in[0,1]$ we have $xy\le1$. For all $x,y\ge1$ we have $xy\ge1$.
+= For all $x,y\in[0,1]$ we have $xy\le1$. For all $s,t\ge1$ we have $st\ge1$.
+
+For every $x\in(0,\infty)$ we have $x^3>0$. For every $x<0$ we have $x^3<0$.
+= For every $x\in(0,\infty)$ we have $x^3>0$. For every $y<0$ we have $y^3<0$.
+
+We have $x^3>x$ for every $x>1$. For every $x\in(0,1)$ we have $x^3<x$. For every $x<-1$ we have $x^3<x$.
+= We have $x^3>x$ for every $x>1$. For every $y\in(0,1)$ we have $y^3<y$. For every $z<-1$ we have $z^3<z$.
+
+If $x\in[0,1]$, then $x^2\le x$. If $x>1$, then $x^2>x$.
+= If $x\in[0,1]$, then $x^2\le x$. If $y>1$, then $y^2>y$.
+
+If $x>1$, then $x^2>x$. If $x\in(0,1)$, then $x^2<x$.
+= If $x>1$, then $x^2>x$. If $y\in(0,1)$, then $y^2<y$.
+
+If $x\in[0,1]$, then $x^2\le x$. If $x>\frac12$, then $x^2>\frac14$.
+! an earlier sentence states a condition on $x$, and the words do not say
+
+If $x<y$, then $x^3<y^3$. If $x>1$, then $x^2>x$.
+= If $x<y$, then $x^3<y^3$. If $z>1$, then $z^2>z$.
+
+If $x<y$, then $x^3<y^3$. If $y>1$, then $y^2>y$.
+= If $x<y$, then $x^3<y^3$. If $z>1$, then $z^2>z$.
+
+If $a\le b$ and $c\ge0$, then $ac\le bc$. If $a\ge1$, then $a^2\ge a$.
+= If $a\le b$ and $c\ge0$, then $ac\le bc$. If $t\ge1$, then $t^2\ge t$.
+
+For all $x<y$ we have $x^3<y^3$. For all $x>1$ we have $x^2>x$.
+= For all $x<y$ we have $x^3<y^3$. For all $z>1$ we have $z^2>z$.
+
+If $x<y$, then $x^3<y^3$. Let $x>0$. Then $x+\frac1x\ge2$.
+= If $x<y$, then $x^3<y^3$. Let $z>0$. Then $z+\frac1z\ge2$.
+
+If $x<y$, then $x^3<y^3$. If $x>1$, then $xy>y$.
+! an earlier sentence states a condition on $x$, and the words do not say
+
+# A letter with a condition from before, compared with a new one
+
+If $x>1$, then $x^2>x$. If $x<y$, then $x^3<y^3$.
+! an earlier sentence states a condition on $x$, and this sentence compares $x$ with a new letter
+
+If $x>1$, then $x^2>x$. For $x<y$ we have $x^3<y^3$.
+! an earlier sentence states a condition on $x$, and this sentence compares $x$ with a new letter
+
+If $x>1$, then $x^2>x$. For all $x<y$ we have $x^3<y^3$.
+= If $x>1$, then $x^2>x$. For all $s<t$ we have $s^3<t^3$.
+
+If $x>1$, then $x^2>x$. For all real numbers $x$ and $y$ with $x<y$ we have $x^3<y^3$.
+= If $x>1$, then $x^2>x$. For all $s<t$ we have $s^3<t^3$.
+
+# A consequence of a statement with a condition
+
+Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. In particular, $n^2-1$ is even.
+! the statement before this one has a condition on $n$, and these words draw a consequence from it
+
+Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. In particular, if $n$ is odd, then $n^2-1$ is even.
+= Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. If $n$ is odd, then $n^2-1$ is even.
+
+Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. Hence $n^2-1$ is even.
+! the statement before this one has a condition on $n$, and these words draw a consequence from it
+
+Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. Therefore, $n^2-1$ is even.
+! the statement before this one has a condition on $n$, and these words draw a consequence from it
+
+Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. It follows that $n^2-1$ is even.
+! the statement before this one has a condition on $n$, and these words draw a consequence from it
+
+Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. Moreover, $n^2+1\ge2$.
+= Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. Then $n^2+1\ge2$.
+
+Let $x$ be a real number. For every $x>1$ we have $x^2>x$. In particular, $x^2>1$.
+! the statement before this one has a range for $x$, and these words draw a consequence from it
+
+Let $x$ be a real number. If $x>0$, then $x^2>0$. If $x<0$, then $x^2>0$. Hence $x^2\ge0$.
+= Let $x$ be a real number. If $x>0$, then $x^2>0$. If $x<0$, then $x^2>0$. Then $x^2\ge0$.
+
+Let $x,y\in\mathbb{R}$. If $x<y$, then $x<\frac{x+y}{2}<y$. In particular, there is a real number $z$ with $x<z<y$.
+! the statement before this one has a condition on
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is increasing, then $f(0)\le f(1)$. In particular, $f(1)\le f(2)$.
+! the statement before this one has a condition on $f$, and these words draw a consequence from it
+
+For every real number $x$ we have $x^2\ge0$. In particular, $1^2\ge0$.
+= For every real number $x$ we have $x^2\ge0$. Then $1^2\ge0$.
+
+Let $x,y\in\mathbb{R}$. If $x<y$, then $x<\frac{x+y}{2}<y$. Hence $x<z<y$ for some real number $z$.
+! the statement before this one has a condition on $x$, and these words draw a consequence from it
+
+Let $n$ be an integer. If $n$ is even, then $n^2$ is even. Hence $n^2$ is even if and only if $n$ is even.
+= Let $n$ be an integer. If $n$ is even, then $n^2$ is even. Then $n^2$ is even if and only if $n$ is even.
+
+Let $x$ be a real number with $x^2<1$. If $x\ge1$, then $x^2\ge1$, a contradiction. Hence $x<1$.
+= Let $x$ be a real number with $x^2<1$. If $x\ge1$, then $x^2\ge1$, a contradiction. Then $x<1$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges, then $(a_n)$ is bounded. In particular, $(a_n)$ has a convergent subsequence.
+! the statement before this one has a condition on $a$, and these words draw a consequence from it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=f(y)$, then $x=y$. In particular, $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=f(y)$, then $x=y$. Then $f$ is injective.
+
+# Each `if` behind a range is a case of its own
+
+For every integer $n$, if $n>2$, then $n^2>4$. If $n=k^2$ for some integer $k$, then $n\ge0$.
+= For every integer $n$, if $n>2$, then $n^2>4$. For every integer $n$, if $n=k^2$ for some integer $k$, then $n\ge0$.
+
+For every integer $n$, if $n>2$, then $n^2>4$. If $n$ is even, then $n^2$ is even.
+= For every integer $n$, if $n>2$, then $n^2>4$. For every integer $n$, if $n$ is even, then $n^2$ is even.
+
+Let $G$ be a graph with $n$ vertices and $m$ edges. If $G$ is a tree, then $m=n-1$.
+= Let $G$ be a graph with $n$ vertices and $m$ edges. Suppose that $G$ is a tree. Then $m=n-1$.
+
+# A letter of an existence sentence, and `Let` with the same letter
+
+There is a real number $x$ with $x^2=2$. Let $x>0$. Then $x+\frac1x\ge2$.
+= There is a real number $x$ with $x^2=2$. Let $y>0$. Then $y+\frac1y\ge2$.
+
+There is $c>0$ with $c^2=2$. Let $c>1$. Then $c^2>1$.
+= There is $c>0$ with $c^2=2$. Let $d>1$. Then $d^2>1$.
+
+There is a real number $x$ with $x^2=2$. For $x\ge1$ we have $\sqrt x\le x$.
+! an earlier sentence says that there is such an object, and its letter holds in that sentence alone
+
+There is a real number $x$ with $x^2=2$. If $x>0$, then $x+\frac1x\ge2$.
+! an earlier sentence says that there is such an object, and its letter holds in that sentence alone
+
+# The index of a new sequence is a letter of its own
+
+For every positive integer $n$ we have $2^n>n$. Let $(a_n)$ be a sequence of real numbers with $a_n\to0$. Then $a_n^2\to0$.
+= For every positive integer $m$ we have $2^m>m$. Let $(a_n)$ be a sequence of real numbers with $a_n\to0$. Then $a_n^2\to0$.
+
+For every positive integer $n$ we have $2^n>n$. If $(a_n)$ is a convergent sequence of real numbers, then $(a_n)$ is bounded.
+= For every positive integer $m$ we have $2^m>m$. If $(a_n)$ is a convergent sequence of real numbers, then $(a_n)$ is bounded.
+
+For every positive integer $n$ we have $2^n>n$. Let $(a_n)$ be a sequence of real numbers with $a_n>0$. Then $a_1>0$.
+= For every positive integer $m$ we have $2^m>m$. Let $(a_n)$ be a sequence of real numbers with $a_n>0$ for all $n$. Then $a_1>0$.
+
+# The index that the definition of a sequence leaves, and a range about it
+
+Let $a_n=\frac1n$ for $n\ge1$. Then $a_n>0$ and $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then for all $n\ge1$ we have $a_n>0$ and $a_n\le1$.
+
+Let $a_n=\frac1n$ for $n\ge1$. Then $a_n>0$ for all $n\ge1$ and $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n>0$ for all $n\ge1$, and $a_n\le1$ for all $n\ge1$.
+
+Let $a_n=\frac1n$ for $n\ge1$. Then $a_n>0$, $a_n\le1$ and $a_{n+1}<a_n$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then for all $n\ge1$ we have $a_n>0$, $a_n\le1$ and $a_{n+1}<a_n$.
+
+Let $a_n=2^n$ and $b_n=3^n$ for $n\ge0$. Then $a_nb_n=6^n$ and $a_n\le b_n$ for all $n\ge0$.
+= Let $a_n=2^n$ and $b_n=3^n$ for $n\ge0$. Then for all $n\ge0$ we have $a_nb_n=6^n$ and $a_n\le b_n$.
+
+Let $a_n=\frac1n$ for $n\ge1$. Then $0<a_n\le1$ for all $n\ge1$, and $a_n=1$ if and only if $n=1$.
+= Let $a_m=\frac1m$ for $m\ge1$. Then $0<a_n\le1$ for all $n\ge1$, and $a_m=1$ if and only if $m=1$.
+
+# `either A for all x or B for all x`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then either $f(x)>0$ for all $x$ or $f(x)<0$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x$ or $f(x)<0$ for all $x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If either $f(x)>0$ for all $x$ or $f(x)<0$ for all $x$, then $f(0)\ne0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for all $x$ or $f(x)<0$ for all $x$, then $f(0)\ne0$.
+
+# A converse ends the assumption that it concludes
+
+Let $x$ and $y$ be real numbers with $x<y$. Then $e^x<e^y$. Conversely, if $e^x<e^y$, then $x<y$.
+= Let $x$ and $y$ be real numbers. If $x<y$, then $e^x<e^y$. If $e^x<e^y$, then $x<y$.
+
+Let $x$ be a real number with $x>1$. Then $x^2>x$. Conversely, if $x>0$ and $x^2>x$, then $x>1$.
+= Let $x$ be a real number. If $x>1$, then $x^2>x$. If $x>0$ and $x^2>x$, then $x>1$.
+
+Let $x$ and $y$ be real numbers and let $k$ be a positive integer. Suppose that $0\le x<y$. Then $x^k<y^k$. Conversely, if $x,y\ge0$ and $x^k<y^k$, then $x<y$.
+= Let $x$ and $y$ be real numbers and let $k$ be a positive integer. If $0\le x<y$, then $x^k<y^k$. If $x,y\ge0$ and $x^k<y^k$, then $x<y$.
+
+Let $x$ and $y$ be positive real numbers with $x<y$. Then $x^2<y^2$. Conversely, if $x^2<y^2$, then $x<y$.
+! an earlier sentence introduces $x$ with a condition, and the words do not say whether it still holds for this converse
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$ and $y>0$. Then $xy>0$. Conversely, if $xy>0$, then $x>0$.
+! the words do not say whether the last assumption still holds for this converse
 
 # A definition with a range in the words of a notation
 
@@ -15589,4 +16171,255 @@ We have $\sin x/2\le1$ for all $x>0$.
 
 We have $\log1/x\le1$ for all $x\ge1$.
 ! a function name before a quotient does not say what it applies to
+
+# A noun in the plural counts for every letter behind it, whatever relation stands between the letters
+
+For all integers $a\ne b$ we have $(a-b)^2\ge1$.
+= For all integers $a$ and $b$ with $a\ne b$ we have $(a-b)^2\ge1$.
+
+For all integers $a\ne b$ we have $(a-b)^2\ge1$.
+~ For every integer $a$ and every real number $b$ with $a\ne b$ we have $(a-b)^2\ge1$.
+
+We have $(a-b)^2\ge1$ for all integers $a\ne b$.
+= For all integers $a$ and $b$ with $a\ne b$ we have $(a-b)^2\ge1$.
+
+For all primes $p\ne q$ the number $pq$ is not prime.
+= For all primes $p$ and $q$ with $p\ne q$ the number $pq$ is not prime.
+
+Let $A$ be a set of real numbers. For all elements $a\ne b$ of $A$ we have $(a-b)^2>0$.
+= Let $A$ be a set of real numbers. For all $a\in A$ and $b\in A$ with $a\ne b$ we have $(a-b)^2>0$.
+
+For all integers $a\equiv b\pmod5$ we have $a^2\equiv b^2\pmod5$.
+= For all integers $a$ and $b$ with $a\equiv b\pmod5$ we have $a^2\equiv b^2\pmod5$.
+
+For all positive integers $a\mid b$ we have $a\le b$.
+= For all positive integers $a$ and $b$ with $a\mid b$ we have $a\le b$.
+
+For all positive integers $a\mid b$ we have $a\le b$.
+~ For all integers $a$ and $b$ with $a\mid b$ we have $a\le b$.
+
+For all integers $a\mid b$ and $b\mid c$ we have $a\mid c$.
+= For all integers $a$, $b$ and $c$ with $a\mid b$ and $b\mid c$ we have $a\mid c$.
+
+For all real numbers $a<b$ and $b<c$ we have $a<c$.
+= For all real numbers $a$, $b$ and $c$ with $a<b$ and $b<c$ we have $a<c$.
+
+For all integers $a<b$ and $b<c$ we have $a<c$.
+= For all integers $a$, $b$ and $c$ with $a<b$ and $b<c$ we have $a<c$.
+
+For all integers $a<b$ and $b<c$ we have $a<c$.
+~ For all real numbers $a$, $b$ and $c$ with $a<b$ and $b<c$ we have $a<c$.
+
+For all integers $a>0$ and $b$ the number $ab$ is an integer.
+= For all integers $a$ and $b$ with $a>0$ the number $ab$ is an integer.
+
+For all integers $a>0$ and $b$ the number $ab$ is an integer.
+~ For every integer $a>0$ and every real number $b$ the number $ab$ is an integer.
+
+For all integers $a\ne0$ and $b$ we have $ab=ba$.
+= For all integers $a$ and $b$ with $a\ne0$ we have $ab=ba$.
+
+For all integers $a>0$, $b$ and $c$ the number $a+b+c$ is an integer.
+= For all integers $a$, $b$ and $c$ with $a>0$ the number $a+b+c$ is an integer.
+
+For all integers $a<b$ and $c$ we have $a+c<b+c$.
+= For all integers $a$, $b$ and $c$ with $a<b$ we have $a+c<b+c$.
+
+For all integers $a<b$ and $c>0$ we have $ac<bc$.
+= For all integers $a$, $b$ and $c$ with $a<b$ and $c>0$ we have $ac<bc$.
+
+For all integers $a<b$ and $c>0$ we have $ac<bc$.
+~ For all integers $a$ and $c$ and every real number $b$ with $a<b$ and $c>0$ we have $ac<bc$.
+
+Let $n$ be an integer. For all integers $m<n$ and $k>0$ we have $m<n+k$.
+= Let $n$ be an integer. For all integers $m$ and $k$ with $m<n$ and $k>0$ we have $m<n+k$.
+
+There are integers $a>0$ and $b$ with $a+b=0$.
+= There are integers $a$ and $b$ with $a>0$ and $a+b=0$.
+
+If $a<b$ and $c>0$ are integers, then $ac<bc$.
+= If $a$, $b$ and $c$ are integers with $a<b$ and $c>0$, then $ac<bc$.
+
+Let $a<b$ and $c$ be integers. Then $a+c<b+c$.
+= Let $a$, $b$ and $c$ be integers with $a<b$. Then $a+c<b+c$.
+
+Let $p<q$ and $r$ be primes. Then $p+r<q+r$.
+= Let $p$, $q$ and $r$ be primes with $p<q$. Then $p+r<q+r$.
+
+Let $a\ne b$ and $c$ be integers. Then $(a-b)^2\ge1$.
+= Let $a$, $b$ and $c$ be integers with $a\ne b$. Then $(a-b)^2\ge1$.
+
+Let $a\ne b$ and $c$ be integers. Then $(a-b)^2\ge1$.
+~ Let $a$ and $c$ be integers and let $b$ be a real number with $a\ne b$. Then $(a-b)^2\ge1$.
+
+Let $a\ne b$ and $c\ne d$ be integers. Then $(a-b)^2+(c-d)^2\ge2$.
+= Let $a$, $b$, $c$ and $d$ be integers with $a\ne b$ and $c\ne d$. Then $(a-b)^2+(c-d)^2\ge2$.
+
+Let $a\mid b$ and $c$ be integers. Then $a\mid bc$.
+= Let $a$, $b$ and $c$ be integers with $a\mid b$. Then $a\mid bc$.
+
+Let $a\equiv b\pmod5$ be integers. Then $a^2\equiv b^2\pmod5$.
+= Let $a$ and $b$ be integers with $a\equiv b\pmod5$. Then $a^2\equiv b^2\pmod5$.
+
+Let $A\subseteq B$ and $C$ be sets. Then $A\cap C\subseteq B\cap C$.
+= Let $A$, $B$ and $C$ be sets with $A\subseteq B$. Then $A\cap C\subseteq B\cap C$.
+
+Let $a\le b\le c$ and $d>0$ be integers. Then $ad\le cd$.
+= Let $a$, $b$, $c$ and $d$ be integers with $a\le b\le c$ and $d>0$. Then $ad\le cd$.
+
+Let $a<b+1$ and $c$ be integers. Then $a+c\le b+c$.
+= Let $a$, $b$ and $c$ be integers with $a<b+1$. Then $a+c\le b+c$.
+
+Let $n$ be an integer. Let $a<n+1$ and $c$ be integers. Then $a+c\le n+c$.
+= Let $n$ be an integer. Let $a$ and $c$ be integers with $a<n+1$. Then $a+c\le n+c$.
+
+# A noun in the singular counts for one letter
+
+For every integer $a>0$ and $b$ we have $ab=ba$.
+! integer
+
+Fix an integer $a>0$ and $b$. Then $ab=ba$.
+! integer
+
+Fix an integer $n$ and $x>0$. Then $nx+1>nx$.
+= Let $n$ be an integer and let $x>0$. Then $nx+1>nx$.
+
+For every integer $n\ge1$ and $x>0$ we have $nx>0$.
+= For every integer $n\ge1$ and every real number $x>0$ we have $nx>0$.
+
+# Two letters with a relation behind a plural noun stand in the order of the text
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $x\ne y$. Then $f(1)\ne f(2)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $x$ and $y$ with $x\ne y$. Then $f(1)\ne f(2)$.
+
+# `the integers $a$ and $b$` in a claim are letters that the text has introduced
+
+The integers $a$ and $b$ are both odd if and only if $ab$ is odd.
+! nothing introduces $a$
+
+The prime $p$ is odd if and only if $p\ne2$.
+! nothing introduces $p$
+
+If $p>2$, then the prime $p$ is odd.
+! nothing introduces $p$
+
+Let $a$ and $b$ be integers. If $ab$ is odd, then the integers $a$ and $b$ are odd.
+= Let $a$ and $b$ be integers. If $ab$ is odd, then $a$ and $b$ are odd and $a$ and $b$ are integers.
+
+If $n\in\mathbb{Z}$, then the integer $n^2+n$ is even.
+= If $n\in\mathbb{Z}$, then $n^2+n$ is even.
+
+Let $a$ and $b$ be integers. Then $4\mid a+b$ or $2\mid a^2+1$ or $ab=ba$. Moreover, $a$ and $b$ are even if $2\mid a$ and $2\mid b$.
+= Let $a$ and $b$ be integers. Then $4\mid a+b$ or $2\mid a^2+1$ or $ab=ba$. Moreover, $a$ is even if $2\mid a$ and $2\mid b$. Moreover, $b$ is even if $2\mid a$ and $2\mid b$.
+
+Let $x$ and $y$ be real numbers. Then $x$ and $y$ are positive if $x>1$ and $y>1$.
+= Let $x$ and $y$ be real numbers. If $x>1$ and $y>1$, then $x$ is positive. If $x>1$ and $y>1$, then $y$ is positive.
+
+# `, that is, …` behind letters keeps their noun
+
+Suppose that $a$ and $b$ are positive integers, that is, $a\ge1$ and $b\ge1$. Then $ab$ is an integer.
+= Suppose that $a$ and $b$ are positive integers. Suppose further that $a\ge1$ and $b\ge1$. Then $ab$ is an integer.
+
+Suppose that $a$ and $b$ are integers, that is, $a,b\in\mathbb{Z}$. Then $ab$ is an integer.
+= Suppose that $a$ and $b$ are integers. Then $ab$ is an integer.
+
+If $p$ and $q$ are distinct primes, that is, $p\ne q$, then $p$ and $q$ are coprime.
+= If $p$ and $q$ are distinct primes and $p\ne q$, then $p$ and $q$ are coprime.
+
+If $p$ is an odd prime, that is, $p\ne2$, then $p\ge3$.
+= If $p$ is an odd prime and $p\ne2$, then $p\ge3$.
+
+If $p$ is an odd prime, that is, $p\ne2$, then $p\ge3$.
+~ If $p$ is a real number with $p\ne2$, then $p\ge3$.
+
+Suppose that $a,b\in\mathbb{Z}$ are coprime, that is, $\gcd(a,b)=1$. Then $ab$ is an integer.
+= Suppose that $a,b\in\mathbb{Z}$. Suppose further that $\gcd(a,b)=1$. Then $ab$ is an integer.
+
+If $x>0$ is small, that is, $x<1$, then $x^2<x$.
+= If $x>0$ and $x<1$, then $x^2<x$.
+
+If $x>0$ is small, that is, $x<1$, then $x^2<x$.
+~ If $x<1$, then $x^2<x$.
+
+If $x$ is a small real number, that is, $|x|<1$, then $x<1$.
+= If $|x|<1$, then $x<1$.
+
+Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are coprime, that is, $\gcd(a,b)=1$. Then $ab$ is an integer.
+= Let $a$ and $b$ be integers. Suppose that $\gcd(a,b)=1$. Then $ab$ is an integer.
+
+If $a$ and $b$ are coprime, that is, $\gcd(a,b)=1$, then $a$ and $b$ are integers.
+= If $\gcd(a,b)=1$, then $a$ and $b$ are integers.
+
+# A word that the article defines says what its object is, and a noun of the article is a noun
+
+\begin{definition} A set $A\subseteq\mathbb{R}$ is called \emph{additive} if $x+y\in A$ for all $x,y\in A$. \end{definition} \begin{lemma} Let $A$ be additive. Then $2a\in A$ for all $a\in A$. \end{lemma}
+= \begin{definition} A set $A\subseteq\mathbb{R}$ is called \emph{additive} if $x+y\in A$ for all $x,y\in A$. \end{definition} \begin{lemma} Let $A\subseteq\mathbb{R}$ be additive. Then $2a\in A$ for all $a\in A$. \end{lemma}
+
+\begin{definition} A sequence $(a_n)$ of real numbers is called \emph{good} if $a_n\ge0$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be good. Then $a_1\ge0$. \end{lemma}
+= \begin{definition} A sequence $(a_n)$ of real numbers is called \emph{good} if $a_n\ge0$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be a good sequence of real numbers. Then $a_1\ge0$. \end{lemma}
+
+\begin{definition} A set $A$ of real numbers is called \emph{symmetric} if $-a\in A$ for all $a\in A$. \end{definition} \begin{lemma} If $A$ and $B$ are symmetric, then $A\cup B$ is symmetric. \end{lemma}
+= \begin{definition} A set $A$ of real numbers is called \emph{symmetric} if $-a\in A$ for all $a\in A$. \end{definition} \begin{lemma} Let $A$ and $B$ be symmetric sets of real numbers. Then $A\cup B$ is symmetric. \end{lemma}
+
+\begin{definition} A real number $x$ is called \emph{tiny} if $|x|<1$. \end{definition} \begin{lemma} If $x$ and $y$ are tiny, then $xy$ is tiny. \end{lemma}
+= \begin{definition} A real number $x$ is called \emph{tiny} if $|x|<1$. \end{definition} \begin{lemma} Let $x$ and $y$ be tiny real numbers. Then $xy$ is tiny. \end{lemma}
+
+\begin{definition} Let $x$ be a real number. We say that $x$ is a \emph{dwarf} if $|x|<1$. \end{definition} \begin{lemma} Let $x$ be a dwarf. Then $x<1$. \end{lemma}
+= \begin{definition} A real number $x$ is called a \emph{dwarf} if $|x|<1$. \end{definition} \begin{lemma} Let $x$ be a dwarf. Then $x<1$. \end{lemma}
+
+\begin{definition} A real number $x$ is called a \emph{dwarf} if $|x|<1$. \end{definition} \begin{lemma} Every dwarf is less than $1$. \end{lemma}
+= \begin{definition} A real number $x$ is called a \emph{dwarf} if $|x|<1$. \end{definition} \begin{lemma} Let $x$ be a dwarf. Then $x<1$. \end{lemma}
+
+\begin{definition} A positive integer $n$ is called a \emph{blob} if $n+1$ is prime. \end{definition} \begin{lemma} Every blob is at least $1$. \end{lemma}
+= \begin{definition} A positive integer $n$ is called a \emph{blob} if $n+1$ is prime. \end{definition} \begin{lemma} Let $n$ be a blob. Then $n\ge1$. \end{lemma}
+
+\begin{definition} Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(b_n)$ be a tame sequence of real numbers. Then $b_1\le1$. \end{lemma}
+= \begin{definition} Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(b_n)$ be a sequence of real numbers. Suppose that $(b_n)$ is tame. Then $b_1\le1$. \end{lemma}
+
+\begin{definition} Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame function. Then $f(1)\le1$. \end{lemma}
+! tame
+
+\begin{definition} Let $(a_n)$ be a sequence of real numbers and let $a\in\mathbb{R}$. We say that $(a_n)$ \emph{homes in on} $a$ if for every $\varepsilon>0$ there is an integer $N$ such that $|a_n-a|<\varepsilon$ for all $n\ge N$. \end{definition} \begin{lemma} Let $(b_n)$ be a sequence of real numbers and let $b\in\mathbb{R}$. If $(b_n)$ homes in on $b$, then $(b_n)$ is bounded. \end{lemma}
+= \begin{definition} Let $(a_n)$ be a sequence of real numbers and let $x\in\mathbb{R}$. We say that $(a_n)$ \emph{homes in on} $x$ if for every $\varepsilon>0$ there is an integer $N$ such that $|a_n-x|<\varepsilon$ for all $n\ge N$. \end{definition} \begin{lemma} Let $(b_n)$ be a sequence of real numbers and let $b\in\mathbb{R}$. If $(b_n)$ homes in on $b$, then $(b_n)$ is bounded. \end{lemma}
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. A real number $x$ is a \emph{zork} of $f$ if $f(x)=x$. \begin{lemma} Let $g\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a zork of $g$. Then $g(g(x))=x$. \end{lemma}
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. A real number $x$ is called a \emph{zork} of $f$ if $f(x)=x$. \begin{lemma} Let $g\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a zork of $g$. Then $g(g(x))=x$. \end{lemma}
+
+Throughout, let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. \begin{definition} We say that a real number $x$ is \emph{fixed} if $f(x)=x$. \end{definition} \begin{lemma} Let $x$ be fixed. Then $f(f(x))=x$. \end{lemma}
+! fixed
+
+Let $c>0$ be fixed. Then $c^2>0$.
+= Let $c>0$. Then $c^2>0$.
+
+# A word that the article defines for functions on a set is said of these functions
+
+\begin{definition} A map $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{additive} if $f(a+b)=f(a)+f(b)$ for all integers $a$ and $b$. \end{definition} \begin{lemma} Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be an additive map. Then $f(0)=0$. \end{lemma}
+= \begin{definition} A map $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{additive} if $f(a+b)=f(a)+f(b)$ for all integers $a$ and $b$. \end{definition} \begin{lemma} Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a map. If $f$ is additive, then $f(0)=0$. \end{lemma}
+
+\begin{definition} Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$. \end{definition} \begin{lemma} Let $f\colon[0,1]\to\mathbb{R}$ be a tame function. Then $f(1)\le2$. \end{lemma}
+= \begin{definition} Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$. \end{definition} \begin{lemma} Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $f$ is tame. Then $f(1)\le2$. \end{lemma}
+
+\begin{definition} Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame function. Then $f(1)\le2$. \end{lemma}
+! tame
+
+\begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a tame function. Then $f(1)\le1$. \end{lemma}
+! tame
+
+# `open` of a subset is meant in the space that its noun names
+#vocab structures
+
+Let $X$ be a topological space and let $A$ be a subset of $X$ that is not open. Then $X\setminus A$ is not closed.
+= Let $X$ be a topological space and let $A$ be a subset of $X$ that is not open in $X$. Then $X\setminus A$ is not closed.
+
+Let $X$ be a connected space and let $A$ be a nonempty subset of $X$ that is both open and closed. Then $A=X$.
+= Let $X$ be a connected space and let $A$ be a nonempty subset of $X$ that is open in $X$ and closed in $X$. Then $A=X$.
+
+Let $X$ be a topological space and let $A$ be an open connected subset of $X$. Then $X\setminus A$ is closed.
+= Let $X$ be a topological space and let $A$ be a subset of $X$ that is open in $X$ and connected. Then $X\setminus A$ is closed.
+
+Let $X$ be a topological space. Then $X$ is connected if and only if every nonempty subset of $X$ that is both open and closed is equal to $X$.
+= Let $X$ be a topological space. Then $X$ is connected if and only if every nonempty subset of $X$ that is open in $X$ and closed in $X$ is equal to $X$.
+
+Let $X$ be a topological space, let $A$ be a subset of $X$ and let $U$ be a subset of $A$ that is not open. Then $U$ is nonempty.
+! `open` can be meant in $A$ or in $X$
 

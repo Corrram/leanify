@@ -216,8 +216,8 @@ def introducedNames : Nat → List PTok → List (Codes × Codes)
 
 /-- The tokens of a sentence with each name of the article that has an index or an accent (`names`) as one token, also with those that a phrase of the
 sentence introduces beside the letter alone (`there is $x_0\in A$ such that every $x\in A$ …`), and so with the letter of each family in front of its index
-(`heads`) where the sentence has the same letter alone. -/
-def ownNames (names heads : List Codes) (ts : List PTok) : List PTok :=
+(`heads`) where the sentence has the same letter alone. `beside`: the letters of such sequences that are numbers in force, whether the sentence writes the number or not. -/
+def ownNames (names heads : List Codes) (ts : List PTok) (beside : List Codes := []) : List PTok :=
   -- (the letters that stand alone: `x`, not the `x` of `x_0` or of `\bar x`)
   let rec alone : Nat → List PTok → List Codes
     | 0, _ | _, [] => []
@@ -237,7 +237,8 @@ def ownNames (names heads : List Codes) (ts : List PTok) : List PTok :=
       | some (own, k, letter, key, rest, r') =>
         if key.any names.contains then { t with tok := .cmd ([64, 58] ++ key.getD []) } :: go f r' else
         if own.length > 1 && names.contains k then { t with tok := .cmd ([64, 58] ++ k) } :: go f rest else
-        if bare.contains letter && heads.contains k && rest.head?.any (·.tok == .msym 95) then { t with tok := .cmd ([64, 59] ++ k) } :: go f rest else own ++ go f rest
+        if ((bare.contains letter && heads.contains k) || beside.contains k) && rest.head?.any (·.tok == .msym 95) then { t with tok := .cmd ([64, 59] ++ k) } :: go f rest
+        else own ++ go f rest
       | none => t :: go f r
   go (ts.length + 1) ts
 
@@ -930,7 +931,9 @@ def tellings (ts : List PTok) : List Telling :=
           (·.key != [44])).reverse), false)
     -- `…, denoted $q$, …`, `we call this number $q$`
     else if lead.head?.any (·.isIn [w!"denoted"]) || (lead.head?.any (·.isIn [w!"written"]) && (lead.drop 1).head?.any (·.isIn [w!"is", w!"are", w!"be"]) && value.isEmpty && tail.isEmpty) then some (how, true, ((lead.drop 1).takeWhile (·.key != [44])).reverse, false)
-    else if (lead.take 5).any (·.isIn [w!"call", w!"called"]) && (lead.take 5).all (fun i => !i.isM) && tail.isEmpty then
+    -- (not `is called the geometric mean of $a$ and $b$`)
+    else if (lead.take 5).any (·.isIn [w!"call", w!"called"]) && (lead.take 5).all (fun i => !i.isM) && tail.isEmpty &&
+        !lead.head?.any (·.isIn [w!"of", w!"in", w!"for", w!"to", w!"by", w!"at", w!"on", w!"with", w!"from", w!"between", w!"over", w!"than"]) then
       some (how, true, ((lead.takeWhile (!·.isIn [w!"call", w!"called"])).reverse), false)
     else
     let isA := after [ph!"is always", ph!"are always", ph!"will always be", ph!"will be", ph!"shall be", ph!"is", ph!"are"] tail
@@ -1665,7 +1668,7 @@ def wordTellings (isDef : Bool) (ts : List PTok) : List WordTelling :=
     ws.length > name.length && ws.drop (ws.length - name.length) == name
   let words (behind : Items) : List Codes :=
     let r := dropDet behind
-    if r.all fun i => i.key == [45] || (match i with | .wd .. => true | _ => false) then r.map (·.key) else []
+    if r.all fun i => i.key == [45] || i.key == [44] || (match i with | .wd .. => true | _ => false) then r.map (·.key) else []
   let make (name ofNoun : List Codes) (behind : Items) (names : Bool) : List WordTelling :=
     if name.isEmpty || !(names || lasting || isDef) then [] else
       [{ name, ofNoun, lasting, names, narrows := narrows name behind || another name behind, means := words behind, recalled }]
