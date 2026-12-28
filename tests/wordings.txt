@@ -18582,3 +18582,41 @@ Let $X$ be a complete metric space. Then every contraction $f\colon X\to X$ has 
 \begin{definition} Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$. \end{definition} \begin{theorem} Let $X$ and $Y$ be sets, and let $f\colon X\to Y$ and $g\colon X\to Y$ be onto maps. Then $f+g$ is onto. \end{theorem}
 ! nothing says here from where to where the map goes
 
+
+# A condition behind a statement introduces its letters, whatever another part of the text says with these letters
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for all $x\ge0$, and that $f(y)<0$ for some $y<0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$. Suppose that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ whenever $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$. Suppose that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there is $x<0$ with $f(x)<0$. Suppose that $f(x)\ge0$ for all $x\ge0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)<0$ for some $x<0$ and $f(x)\ge0$ whenever $x\ge0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(y)<0$ for some $y<0$ and $f(x)\ge0$ for all $x\ge0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ whenever $x>1$ and $f(x)<0$ for some $x<-2$. Then $f(7)^2\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ for all $x>1$ and $f(y)<0$ for some $y<-2$. Then $f(7)^2\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. If $f'(x)\ge0$ for all $x\in\mathbb{R}$, then $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. If $f'(z)\ge0$ for all $z\in\mathbb{R}$, then $f(x)\le f(y)$ for all real numbers $x$ and $y$ with $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ for all $x\ge0$, then $f(x+1)\ge0$ whenever $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(y)\ge0$ for all $y\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\le a_{n+1}$ for all $n$, then $a_n\le a_m$ whenever $n\le m$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_k\le a_{k+1}$ for all $k$, then $a_n\le a_m$ whenever $n\le m$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(x)\ge0$.
+! x is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ for all $x\in\mathbb{R}$, then $f(y)\ge0$ whenever $x\le y$.
+! x is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for some $x\in\mathbb{R}$, then $f(x)\le f(y)$ whenever $x\le y$.
+! x is not defined outside the phrase that introduces it
+
+If there is an integer $n$ with $n>5$, then $n^2>9$ whenever $n>3$.
+! n is not defined outside the phrase that introduces it
