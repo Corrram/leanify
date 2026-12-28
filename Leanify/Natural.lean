@@ -1849,6 +1849,8 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
   if (restatedPart definition is).isSome then (((replaced definition c.avoid is).map ([·])).orElse fun _ => besideOld definition c.avoid is).toList else (do
     let (a, _, r) ← cut [ph!", that is ,"] is
     let p := posOf r
+    -- (`Since $0<1$, we have $n^2$ is even; moreover, $n$ is nice, that is, …`: the sentence ends at the semicolon first)
+    if has [[59]] a then none
     -- (`It suffices to show that $x>2$, that is, $x-2>0$.` claims neither of the two)
     if Grammar.withholdsRestated (a.filterMap fun i => match i with | .wd w _ => some (Grammar.lower w) | i => if i.key == [44] then some [44] else none) then none
     -- (not inside the phrase in front)
@@ -4779,6 +4781,8 @@ def closedList (known : List Codes) (toks : List PTok) : Except Codes (List PTok
       | none => if xs.length ≥ 2 && !reason && (cond || !xs.dropLast.all fun x => match x with | [.mt ts] => bareOn (lettersIn (r.take j)) ts | _ => false) then some (.error unclearClosed) else none
       | some k =>
         if !states d then none
+        -- (`Since $A$, $B$ or $C$, $D$.`: `$B$ or $C$` may be the reason with `$A$`, or what follows from it)
+        if reason && k == w!"or" then return .error unclearClosed
         -- (`If $A$ and $f(x)>0$ for all $x$ with $x>0$, $x<1$, $B$.`: the range may go on behind its comma)
         let range := ((xs.getLast?).getD []).dropWhile (·.key != w!"for")
         let bound := if has suchWords.flatten range then ((phraseNames range).map (·.1)).filter (!known.contains ·) else []

@@ -10506,6 +10506,20 @@ Let $a,b\in\mathbb{R}$ with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$. Then $
 Let $a,b\in\mathbb{R}$ such that $ax\le b+y+z$ for all $x>0$, $y>0$, $z>0$. Then $a\le0$.
 = Let $a,b\in\mathbb{R}$ with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$. Then $a\le0$.
 
+# Claims in front of a restatement, behind a reason
+
+Let $n$ be an integer. Since $0<1$, we have $n^2$ is even; moreover, $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $0<1$. Moreover, $n^2$ is even. Moreover, $n^2+n$ is even.
+
+Let $n$ be an integer. Since $0<1$, $n^2$ is even and $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $0<1$. Moreover, $n^2$ is even. Moreover, $n^2+n$ is even.
+
+It follows that there is a real number $x$ with $x^2=2$, and $2$ is nice, that is, $2>1$.
+= There is a real number $x$ with $x^2=2$. Moreover, $2>1$.
+
+Let $x$ be a real number with $x<0$. Since $0<1$, $x<1$ or $x>2$, $x=1$, or $x=2$.
+! the words do not say where the conditions in front end
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
