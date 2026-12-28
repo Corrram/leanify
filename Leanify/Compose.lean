@@ -2352,12 +2352,13 @@ def combine : Nat → Env → Place → List Run → R Got
       let (os, list) : List Op × Bool := match lastOp with
         | some o => if os.all (· == .list) && !(bs.dropLast.any fun b => b.any (·.closed)) then (os.dropLast ++ [o], true) else (os, os.contains .list)
         | none => (os, os.contains .list)
-      -- (`A if B, C, and D, and E`, `A if and only if B, C, or D, and E`: the first word behind the commas ends the list, and `E` is a statement of its own, as in `A if B, and E`)
-      if let some k := (if os.head? == some .list && linked (bs.head?.getD []) then os.findIdx? (· != .list) else none) then
+      -- (`A if B, C, and D, and E`, `A if and only if B, C or D, and E`: the first word ends the list, and `E` is a statement of its own, as in `A if B, and E`)
+      if let some k := (if os.head? == some .list && linked (bs.head?.getD []) then
+          (List.range os.length).find? fun k => os[k]? != some .list || (bs[k + 1]?).any (·.length > 1) else none) then
         if k + 1 < os.length && !((bs.drop 1).take (k + 1)).any linked then
           let more := os.drop (k + 1)
           if more.all (· == .or) then unclear unclearElse
-          if !more.all (· == .and) then unclear unclearMix
+          if !more.all (· == .and) then unclear (if more.contains .or then unclearMix else unclearBehind)
           let g ← inner ((bs.take (k + 2)).flatten)
           return { joinAll .and (g :: (← (bs.drop (k + 2)).mapM sub)) with hard := true }
       let kinds := (os.filter (· != .list)).eraseDups
