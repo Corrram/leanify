@@ -18384,3 +18384,52 @@ Let $L$ and $M$ be isomorphic lattices. If $L$ is finite, then $M$ is finite.
 
 Let $V$ and $W$ be vector spaces, and let $f\colon V\to W$ be a linear map. Then $f$ is continuous.
 ! the vocabulary knows `continuous` for maps between topological spaces only
+
+# A closed range about two letters: `$0\le x\le y$` as `$0<x<y$`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $0\le x\le y$. Then $f(1)\ge f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for all $y\in\mathbb{R}$ and all $x\in[0,y]$ we have $f(x)\le f(y)$. Then $f(1)\ge f(0)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le f(y)$ for all $0\le x\le y$, then $f(1)\ge f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for all $y\in\mathbb{R}$ and all $x\in[0,y]$ we have $f(x)\le f(y)$. Then $f(1)\ge f(0)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(0)=1$ and $f(x)\le f(y)$ for all $0\le x\le y$. Then $f(1)\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(0)=1$. Suppose that $f(x)\le f(y)$ for all $0\le x\le y$. Then $f(1)\ge1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge f(y)$ for all $x\le y\le0$. Then $f(-1)\ge f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for all $x\le y\le0$ we have $f(x)\ge f(y)$. Then $f(-1)\ge f(0)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for all $0\le x\le y$, and $f(x)\ge f(y)$ for all $x\le y\le0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for all $0\le x\le y$, and $f(a)\ge f(b)$ for all $a\le b\le0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for $x\ge0$, and $f(x)\le f(y)$ for $0\le x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for $x\ge0$, and $f(a)\le f(b)$ for $0\le a\le b$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $b>0$. Suppose that $f(x)\le f(b)$ for all $0\le x\le b$. Then $f(0)\le f(b)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $b>0$. Suppose that $f(x)\le f(b)$ for all $x\in[0,b]$. Then $f(0)\le f(b)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ if $x<y$, and $f(a)\le f(b)$ for all $a\le b$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ if $x<y$. For all $a\le b$ we have $f(a)\le f(b)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le M$ for all $0\le x\le M$. Then $f(0)\le1$.
+! is one number or varies with
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le1$ for $0\le x\le N$, and $f(x)\ge0$ for $x\ge0$.
+! nothing says what $N$ is
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ satisfies $f(x)\le f(y)$ for all $0\le x\le y$. Then $f(0)\le f(1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $0\le x\le y$. Then $f(0)\le f(1)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $M>0$ and $f(x)\le1$ for all $0\le x\le M$, then $f(0)\le1$.
+! is one number or varies with
+
+# A condition or a range that two statements of a sentence share
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$, with equality if and only if $x=y$, for $0\le x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$, with equality if and only if $x=y$, for all $0\le x\le y$.
+
+If $x$ and $y$ are positive, then $x+y>0$ and $xy>0$, where $x$ and $y$ are real numbers.
+= If $x>0$ and $y>0$, then $x+y>0$ and $xy>0$, where $x$ and $y$ are real numbers.
+
+If $x>0$, then $x+1>0$, and if $x<0$, then $x-1<0$, for all real numbers $x$.
+= If $x>0$, then $x+1>0$, and if $x<0$, then $x-1<0$, where $x$ is a real number.
