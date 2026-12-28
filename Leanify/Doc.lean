@@ -14745,6 +14745,8 @@ structure SentCtx where
   defining : Bool := false
   /-- The letters that stand behind `for` in the sentence (`For $x<0$ we have …`, `… for $n=1$`). -/
   forOf : List Codes := []
+  /-- The letters that stand behind `whenever` in the sentence. -/
+  wheneverOf : List Codes := []
   /-- Whether a semicolon stands in the sentence: what follows it is a statement of its own. -/
   semicolon : Bool := false
   /-- Whether the proof speaks of a contradiction, in this sentence or behind it, before it assumes something else (`proofWords`). -/
@@ -18306,8 +18308,9 @@ def boundsWithin : Nat → Bool → List Codes → Clause → List Within
 /-- The bounds of a sentence (`boundsWithin`) name no letter of an object that another part of its clauses `ks` says there is (`There is a real number $M$ with
 $M>5$, and every $x>M$ satisfies $x>5$.`, `If $m>2$ for some $m\in A$, then $x>1$ for every $x>m$.`), and none of a phrase that an earlier sentence denies (`No real
 number $x$ satisfies $x^2<0$. If $y>x$, …`). An object that a claim says to exist does not depend on a letter that nothing introduces (`There is a real number
-$x>M$ with $x<4$.`, `We have $f(x)\le f(y)$ for some $y>x$.`). `apart`: the letters that a condition introduces before (`conditionFirst`). -/
-def boundsKnown (c : SentCtx) (sc : Scope) (ws : List Within) (ks : List Clause) (apart : List Codes := []) : M Unit := do
+$x>M$ with $x<4$.`, `We have $f(x)\le f(y)$ for some $y>x$.`). `apart`: the letters that a condition introduces before (`conditionFirst`). `own`: those that a condition introduces for its
+statement alone (`ownOfConds`). -/
+def boundsKnown (c : SentCtx) (sc : Scope) (ws : List Within) (ks : List Clause) (apart own : List Codes := []) : M Unit := do
   if ws.isEmpty then return
   let st ← get
   let there := (ks.flatMap fun k => existing true 16 k ++ thereIn 16 k).eraseDups.filter (!apart.contains ·)
@@ -18316,7 +18319,7 @@ def boundsKnown (c : SentCtx) (sc : Scope) (ws : List Within) (ks : List Clause)
   let before (v : Codes) : Bool := (st.denied.any fun (e, n) => n == v && (e == st.curEnv || st.curProved == some e)) ||
     (!st.existsNow.contains v && st.existing.any fun (x : Existing) => x.name == v && x.env == c.place && x.read && x.items.isSuffixOf c.ctx.items)
   for w in ws do
-    if let some v := w.about.find? fun v => there.contains v && (Elab.lookupLocal sc v).isNone && !st.boundOutside v then fail E.final (outsideText v)
+    if let some v := w.about.find? fun v => there.contains v && !own.contains v && (Elab.lookupLocal sc v).isNone && !st.boundOutside v then fail E.final (outsideText v)
     let new ← newLetters (w.around.map (·, Ty.real) ++ sc) w.bound
     if let some v := new.find? fun v => there.contains v || denied.contains v || before v then fail E.final (outsideText v)
     if w.there then if let some v := new.head? then fail E.undefined v
@@ -29820,6 +29823,13 @@ def lettersWithCondition (ws : List Codes) (words : Bool) (toks : List PTok) : L
 /-- The letters that stand behind `for` alone (`SentCtx.forOf`). -/
 def lettersOfFor (toks : List PTok) : List Codes := lettersBehind [w!"for"] toks
 
+/-- The letters of the formulas that stand behind `whenever` (`SentCtx.wheneverOf`). -/
+def lettersOfWhenever (toks : List PTok) : List Codes :=
+  if !toks.any fun t => t.tok == .word w!"whenever" then [] else
+  let is := Natural.items (Flex.displaysInLine toks)
+  ((List.range is.length).flatMap fun k => if !(is[k]?).any (·.key == w!"whenever") then [] else
+    Natural.lettersIn ((is.drop (k + 1)).takeWhile fun i => i.isM || i.isIn [[44], w!"and"])).eraseDups
+
 /-- Record how the binders `binds` of a sentence introduce the letters `bs` (called before these are bound). -/
 def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) : M Unit := do
   if c.ctx.kind == .text then return
@@ -30394,6 +30404,43 @@ def conditionFirst (known : List Codes) (binds : List Bind) (cls : List CClause)
   (introducedApart known (.claims .none binds cls)).filter fun v =>
     let conds := places fun cl => (boundAround 16 cl.clause).any fun (x : List Codes × MT) => !x.1.contains v && (freeIds 64 [] x.2).contains v
     (places fun cl => (existing true 16 cl.clause ++ thereIn 16 cl.clause).contains v).all fun i => conds.all (· < i)
+
+/-- The conditions that stand behind the statements of a clause, `for $x\ge0$` and `whenever $x\le y$`, each with the letters around it and the formulas of its statement. `false`: it may be a
+condition with `if` too. -/
+def statedBehind : Nat → Clause → List (Bool × List Codes × List MT × MT)
+  | 0, _ => []
+  | f + 1, c => match c with
+    | .forCond m φ => [(true, [], [m], φ)]
+    | .under (.ifCond φ) k => (false, [], statedIn 16 k, φ) :: (statedBehind f k).map fun (x : Bool × List Codes × List MT × MT) => (x.1, freeIds 64 [] φ ++ x.2.1, x.2.2)
+    | .under b k | .thereIs b k => (statedBehind f k).map fun (x : Bool × List Codes × List MT × MT) => (x.1, lettersOfBind b ++ x.2.1, x.2.2)
+    | .ifClause p q | .iffC p q | .orC p q | .xorC p q | .firstOf p q => statedBehind f p ++ statedBehind f q
+    | .both cs => cs.flatMap (statedBehind f)
+    | .ifThen _ k | .aliased _ k => statedBehind f k
+    | _ => []
+
+/-- The letters that such a condition introduces for its statement alone, whatever the rest of the sentence says of a letter with this name: `x` of `$f(x)\ge0$ for $x\ge0$, and $f(x)<0$ for some
+$x<0$`, `x` and `y` of `If $f'(x)\ge0$ for all $x\in\mathbb{R}$, then $f(x)\le f(y)$ whenever $x\le y$`. The statement names all of its letters. Not a letter that the words of another part give to an
+object (`there is an integer $n$ with $n>5$`): the condition can be about that object. `known`: the letters in force, `always`: those behind `whenever`, `conds`: the conditions in front of the
+clauses `ks`. -/
+def ownOfConds (known always : List Codes) (conds : List MT) (ks : List Clause) : List Codes :=
+  let objects := conds.flatMap (existsIn 64) ++ ks.flatMap fun k => match k with | .thereIs _ _ => [] | k => existing true 16 k
+  let own (x : Bool × List Codes × List MT × MT) : List Codes :=
+    let new := (freeIds 64 [] x.2.2.2).eraseDups.filter fun v => !known.contains v && !x.2.1.contains v && !constName v
+    let said := x.2.2.1.flatMap (freeIds 64 [])
+    if new.all said.contains && (x.1 || new.all always.contains) then new else []
+  (((ks.flatMap (statedBehind 16)).flatMap own).eraseDups).filter (!objects.contains ·)
+
+/-- The letters of `ownOfConds` that the rest of the sentence names only below phrases of its own. -/
+def ownBehind (known always : List Codes) : Grammar.Sent → List Codes
+  | .claims _ bs cls | .claimsContra _ bs cls =>
+    let front := bs ++ cls.flatMap (·.binds)
+    let ks := cls.map (·.clause)
+    let outside := (bindMaths front ++ ks.flatMap (statedIn 16)).flatMap (freeIds 64 [])
+    (ownOfConds (known ++ front.flatMap lettersOfBind) always (bindMaths front) ks).filter (!outside.contains ·)
+  | .suppose ks _ _ _ b =>
+    let outside := (bindMaths b.toList ++ ks.flatMap (statedIn 16)).flatMap (freeIds 64 [])
+    (ownOfConds (known ++ b.toList.flatMap lettersOfBind) always [] ks).filter (!outside.contains ·)
+  | _ => []
 
 /-- The letters that the text of a claim names and that the claim does not bind itself: those of its formulas and its phrases, and of what its own
 binders say. -/
@@ -31976,7 +32023,9 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   let bounds := front.1 ++ cls'.flatMap fun (cl : CClause) =>
     let (out, vs) := boundsOfRange (front.2 ++ (cl.defs ++ cl.forDefs).flatMap (freeIds 64 [])) false (.many cl.binds)
     out ++ boundsWithin 16 true vs cl.clause
+  let known : List Codes := outer.map (·.1) ++ ofPhrases
   boundsKnown c (scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)) bounds (cls'.map (·.clause)) (conditionFirst (outer.map (·.1)) binds cls')
+    (ownOfConds known c.wheneverOf conditions (cls'.map (·.clause)))
   if let some v := out.head? then
     if !(c.ctx.kind matches .result _) then fail E.undefined v
     if let some v := out.find? st0.unreadHere then fail E.undefined v
@@ -33159,7 +33208,9 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
   noteExisting c hyps
   let stL ← get
   lettersInside (scopeOf stL.envBinders ++ scopeOf (stL.fixedAt c.ctx.sec)) [] hyps (isResult && !contra)
-  boundsKnown c (scopeOf stL.envBinders ++ scopeOf (stL.fixedAt c.ctx.sec)) (hyps.flatMap (boundsWithin 16 false [])) hyps
+  let scL := scopeOf stL.envBinders ++ scopeOf (stL.fixedAt c.ctx.sec)
+  -- (`Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$.`)
+  boundsKnown c scL (hyps.flatMap (boundsWithin 16 false [])) hyps (own := ownOfConds (scL.map (·.1)) c.wheneverOf [] hyps)
   for h in hyps do
     -- (the numbers that the ranges of the hypothesis use and nothing introduces are bound before it, `settleLetters`)
     let stH ← get
@@ -39413,7 +39464,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
                  ofText := [],
                  envHyps := hyps, openBinders := loose, frames := [], ended := [] }
     else st0
-  let here : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks), semicolon := s.toks.any fun t => !t.math && t.tok == .punct 59,
+  let here : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks), wheneverOf := lettersOfWhenever s.toks, semicolon := s.toks.any fun t => !t.math && t.tok == .punct 59,
                             refutes := s.ctx.kind == .proof && speaksOfAbsurd envs s.ctx.env c.idx }
   -- (`Let $x$ be a real number. If $x>1$, then $x^2>x$.`: the proof is about an `x` with `$x>1$`, unless it says that it shows the contrapositive or a converse)
   let st0 := match proved with
@@ -39562,7 +39613,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`For $F\subseteq E$, we write $G\setminus F$ for …`: a letter of this sentence, whatever a sentence that is not read calls so)
   let ofRange : List Codes := if st0.unreadIds.isEmpty && st0.unreadLocal.isEmpty then [] else ((Marks.tellings s.toks).flatMap fun (t : Marks.Telling) =>
     if t.how == .ranged && t.formula.any (fun p => [w!"in", w!"subseteq", w!"subset"].any fun w => p.tok == .cmd w) then t.names.map (·.1) else []).filter st0.unreadName
-  let st0 := { st0 with introduced := st0.introduced ++ ofRange, madeNew := st0.madeNew ++ ofRange }
+  -- (`Suppose that $f(x)\ge0$ for $x\ge0$. Suppose that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.`: the letters that the conditions of the assumptions introduce for themselves, where this sentence
+  -- does not write them)
+  let ofHyps : List Codes := if existsNow.isEmpty then [] else ((st0.envHyps.flatMap fun h => ownOfConds (st0.envBinders.map (·.name)) existsNow [] [h.clause]).filter fun v =>
+    existsNow.contains v && !writes s.toks v).eraseDups
+  let st0 := { st0 with introduced := st0.introduced ++ ofRange, madeNew := st0.madeNew ++ ofRange ++ ofHyps }
   -- (`There is a real number $a$ with $a<0$. Moreover, $ab>0$.` in a result that states the assumptions of the running text about its `a`)
   let either : Option Codes := if s.ctx.kind == .text || s.ctx.standing then none else existsNow.find? fun v => !st0.madeNew.contains v && writes s.toks v &&
     st0.opened.any fun o => o.env == s.ctx.env && o.name == v && o.sent < st0.ownFrom
@@ -40700,7 +40755,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let sent : Grammar.Sent := match parts with
       | [(_, sn)] => sn
       | _ => .constDefs none [] []
-    let sc : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks), semicolon := s.toks.any fun t => !t.math && t.tok == .punct 59,
+    let sc : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks), wheneverOf := lettersOfWhenever s.toks, semicolon := s.toks.any fun t => !t.math && t.tok == .punct 59,
                             refutes := s.ctx.kind == .proof && speaksOfAbsurd envs s.ctx.env c.idx }
     -- (`Let $f$ be a continuous function on $[a,b]$ and let $a<b$.`: a condition on the `a` and the `b` before it)
     -- (`If $a>2$, then $a^2>4$; $a^2>1$ for every $a>1$.`: the letters of the phrases that stand between the same semicolons)
@@ -40769,7 +40824,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         -- (`$x^2>0$ if $x>0$, and $x^3>1$ for all $x>1$`)
         -- (`(i) For every integer $n>2$ we have $A$. (ii) If $n$ is even, then $B$.`: the integer `n` of the condition is no letter of the statement in front, which is read alone)
         let sorted (v : Codes) : Bool := after.envBinders.any fun (b : BindInfo) => b.name == v && (match b.pred with | none | some (.lam _ .tt .tt) => false | some _ => true)
-        let apart := if made.any phrased.contains then (Compile.introducedApart avoidVars used).filter fun v => !(sorted v && Compile.phrasedBefore v used) else []
+        -- (`If $f'(x)\ge0$ for all $x\in\mathbb{R}$, then $f(x)\le f(y)$ whenever $x\le y$.`: the condition at the end introduces its letters)
+        let apart := if made.any phrased.contains then ((Compile.introducedApart avoidVars used).filter fun v => !(sorted v && Compile.phrasedBefore v used)) ++
+          Compile.ownBehind avoidVars sc.wheneverOf used else []
         -- (`Suppose that $f(x)\le g(x)$ whenever $x\ge0$. If $f(x)\ge0$ for all $x\ge0$, …`: the first `x` is a number of the hypothesis alone, which the claim states with it)
         let names (h : Hyp) (v : Codes) : Bool := (Compile.statedIn 16 h.clause).any fun m => (Compile.freeIds 64 [] m).contains v
         for v in (made.filter fun (v : Codes) => phrased.contains v && !apart.contains v && !chained.any (·.contains v)).eraseDups do
