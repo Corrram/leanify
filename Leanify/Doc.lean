@@ -18569,6 +18569,13 @@ def frontPhrases : Nat → Clause → List Bind × Clause
     | b => let (bs, s) := frontPhrases f k; (b :: bs, s)
   | _, k => ([], k)
 
+/-- Whether the words `is` introduce a sequence with the letter `v` (`every sequence $(a_n)$`, `let $(a_n)$ be a sequence`). -/
+def newSequence (is : Natural.Items) (v : Codes) : Bool :=
+  let phrased : List Codes := [w!"a", w!"an", w!"every", w!"each", w!"any", w!"all", w!"some", w!"no", w!"two", w!"sequences", w!"let", w!"be"]
+  is.zipIdx.any fun (i, n) => match i with
+    | .mt ts => Natural.sequenceLetter ts == some v && ((is.take n).reverse.takeWhile fun j => !j.isM && j.key != [44]).any (·.isIn phrased)
+    | _ => false
+
 /-- The finding about a letter that one part of a sentence binds for itself and another part names, where the letter is in force (`held`) or an earlier part introduces it. `is`: the words of
 the sentence. -/
 def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Items) (parts : List SaidPart) : Option Codes :=
@@ -18576,11 +18583,7 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
   let isNumber (v : Codes) : Bool := (st.envBinders ++ st.fixed.map (·.2)).any fun (b : BindInfo) => b.name == v && b.ty == .real
   -- (`If there is $a\in\mathbb{R}$ with $a_n\to a$, then $(a_n)$ is bounded.`: the number `a` is another letter than the sequence, whose terms do not name it. Not where a phrase
   -- introduces a sequence with this letter)
-  let phrased : List Codes := [w!"a", w!"an", w!"every", w!"each", w!"any", w!"all", w!"some", w!"no", w!"two", w!"sequences", w!"let", w!"be"]
-  let anew (v : Codes) : Bool := is.zipIdx.any fun (i, n) => match i with
-    | .mt ts => Natural.sequenceLetter ts == some v && ((is.take n).reverse.takeWhile fun j => !j.isM && j.key != [44]).any (·.isIn phrased)
-    | _ => false
-  let terms : List Codes := held.filter fun v => ofSequenceAlone st v && !anew v
+  let terms : List Codes := held.filter fun v => ofSequenceAlone st v && !newSequence is v
   let free (m : MT) : List Codes := if sequences.any (Math.sameTerm 8 m) then [] else
     ((markedIds isNumber 64 m).foldl (·.erase ·) (dropBoundIndices st m (freeIds 64 [] m))).filter fun v => !terms.contains v || (plainLetters 64 m).contains v
   let there := is.any (·.isIn [w!"there"])
@@ -40459,10 +40462,16 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (the functions that this result, the result of this proof, and the running text introduce by a signature)
   let domains : List (Codes × MT) := (st0.sigDoms.filter fun (x : Nat × Codes × MT × MT) => varsHere.contains x.2.1 &&
     ([st0.curEnv, Elab.textEnv s.ctx.sec, Elab.textEnv Elab.everySection].contains x.1 || proved == some x.1)).map fun x => (x.2.1, x.2.2.1)
+  -- (`If there is $a\in\mathbb{R}$ with $a_n\to a$, then $(a_n)$ is bounded.` about a sequence `(a_n)` in force: the number `a` is a letter of this sentence)
+  let numbersNew : List Codes := if made then [] else
+    let is := Natural.items asWritten
+    (Natural.phraseLetters is).filter fun v => ofSequenceAlone { st0 with curEnv := s.ctx.env, curProved := proved } v && writesAlone asWritten v && !newSequence is v &&
+      -- (not `…, then $a>0$`)
+      !writesAlone (asWritten.dropWhile fun t => t.tok != .word w!"then") v
   let composeOf (ts : List PTok) (again : Bool := false) (given : List Codes := []) : Option (Except (Codes × Bool) Compose.Reading) :=
     -- (`If $x\in A$ satisfies $x\le y$ for all $y\in B$`: `$x\in A$ and $x\le y$ for all $y\in B$`, whose words are grouped)
-    match Compose.read parseWritten varsHere (namesIn ts) constants (Notation.satisfiesFormOf false (ts.length + 1) (inLine ts)) again st0.together
-      ((st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []).map fun (b : BindInfo) => b.name) given
+    match Compose.read parseWritten (varsHere.filter (!numbersNew.contains ·)) (namesIn ts) constants (Notation.satisfiesFormOf false (ts.length + 1) (inLine ts)) again st0.together
+      (((st0.envBinders ++ if s.ctx.kind == .text then st0.fixedAt s.ctx.sec else []).map fun (b : BindInfo) => b.name).filter (!numbersNew.contains ·)) given
       (st0.loose.filter fun v => (st0.opened.find? fun (o : Opened) => o.env == s.ctx.env && o.name == v).any fun (o : Opened) => o.how == Introduced.byIf)
       (if s.ctx.kind == .text || s.ctx.standing then [] else
         ((st0.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name).filter fun v => !st0.envBinders.any (·.name == v)) indices domains with
