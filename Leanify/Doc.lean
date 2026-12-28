@@ -10990,6 +10990,11 @@ def freeIds : Nat → List Codes → MT → List Codes
     -- (a display with a bound after it, `φ,\qquad x>0`: where the letter of the bound is not
     -- bound, the bound binds it; its free letters are those of that reading)
     | .app (.id [64, 101, 105, 116, 104, 101, 114]) [_, side] => freeIds f bound side
+    -- (the readings of a sign of the article, `\@alt(…)`, `Elab.pickAlt`: the letters of what the article says, and not the name of the usual operation, `\@std(…)`)
+    | .app (.id [92, 64, 97, 108, 116]) as => as.flatMap fun a => match a with
+      | .app (.id [92, 64, 115, 116, 100]) _ => []
+      | .app (.id [92, 64, 111, 114, 100, 101, 114]) [x] => freeIds f bound x
+      | a => freeIds f bound a
     | .app (.id op) [x, y] =>
       -- (`K[x]`: the letter of the polynomials is no variable)
       if op == w!"@polyring" then freeIds f bound x else
