@@ -13364,7 +13364,7 @@ If $x>0$, then $|x|\le x+y^2$, with equality if and only if $y=0$, for all real 
 = Let $x$ and $y$ be real numbers. If $x>0$, then $|x|\le x+y^2$. If $x>0$, then $|x|=x+y^2$ if and only if $y=0$.
 
 If $x>0$, then $|x|\le x+y^2$ for all real numbers $x$ and $y$, with equality if and only if $y=0$.
-= Let $x$ and $y$ be real numbers. If $x>0$, then $|x|\le x+y^2$. If $x>0$, then $|x|=x+y^2$ if and only if $y=0$.
+! only the words at the end say what $x$ is
 
 If $a,b\ge0$, then $0\le ab$, with equality if $a=0$ for all real numbers $a$ and $b$.
 = Let $a$ and $b$ be real numbers. If $a,b\ge0$, then $0\le ab$. If $a,b\ge0$ and $a=0$, then $0=ab$.
@@ -13373,10 +13373,22 @@ If $a,b\ge0$, then $0\le ab$, and equality holds if $a=0$, for all real numbers 
 = Let $a$ and $b$ be real numbers. If $a,b\ge0$, then $0\le ab$. If $a,b\ge0$ and $a=0$, then $0=ab$.
 
 Let $a$ and $b$ be real numbers. If $a,b\ge0$, then $0\le ab$, with equality if $a=0$ for all real numbers $a$ and $b$.
-! none reads it with "for all real numbers" after that
+! and what it says is not
 
 Then $ab\le\frac{a^2+b^2}2$, with equality if and only if $a=b$, for all real numbers $a$ and $b$.
 = Let $a$ and $b$ be real numbers. Then $ab\le\frac{a^2+b^2}2$. We have $ab=\frac{a^2+b^2}2$ if and only if $a=b$.
+
+Then $x\le x^2$, with equality if and only if $x=1$, for every $x\ge1$.
+= Then $x\le x^2$ for every $x\ge1$, with equality if and only if $x=1$.
+
+Moreover, $x\le x^2$, with equality if $x=1$, for every $x\ge1$.
+= Moreover, $x\le x^2$ for every $x\ge1$, with equality if $x=1$.
+
+Let $x$ be a real number. The inequality $x\le x^2$ holds, with equality if and only if $x=1$, provided that $x\ge1$.
+= Let $x$ be a real number. If $x\ge1$, then $x\le x^2$. If $x\ge1$, then $x=x^2$ if and only if $x=1$.
+
+Let $x$ be a real number. Then $x\le x^2$, with equality if and only if $x=1$ provided that $x\ge1$.
+! none reads it with "provided that
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $f(a)\le a$, with equality if $f(t)=t$ for all real numbers $t$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $f(a)\le a$. If $f(t)=t$ for all real numbers $t$, then $f(a)=a$.
@@ -13391,6 +13403,9 @@ Let $x$ be a real number. Then $x^2\ge0$, and equality holds if $x=0$, and $x^4\
 
 Let $x$ be a real number. Then $x^2\ge0$, with equality only if $x=0$, and $x^4\ge0$.
 = Let $x$ be a real number. Then $x^2\ge0$. If $x^2=0$, then $x=0$. We have $x^4\ge0$.
+
+Let $x$ be a real number. Then $x^2\ge0$, with equality if $x=0$, or $x^4\ge0$.
+! none reads it with "or
 
 Let $x$ be a real number. Then $x^2\ge0$, with equality if and only if $x=0$, and $x^4\ge0$.
 = Let $x$ be a real number. Then $x^2\ge0$. We have $x^2=0$ if and only if $x=0$. We have $x^4\ge0$.
@@ -13470,6 +13485,9 @@ Let $x$ be a real number. Then $x$ is positive or zero, that is, $x\ge0$.
 Let $n$ be an integer. Then $n$ is even, that is, $n=2k$ for some integer $k$.
 = Let $n$ be an integer. Then $n$ is even. We have $n=2k$ for some integer $k$.
 
+Let $n$ be an integer. Then either $n$ is even, that is, $n=2k$ for some integer $k$, or $n$ is odd.
+= Let $n$ be an integer. Then $n$ is even or $n$ is odd.
+
 Let $x$ be a real number. Then $x>0$ or $x\le0$. That is, $x^2\ge0$.
 = Let $x$ be a real number. Then $x>0$ or $x\le0$. We have $x^2\ge0$.
 
@@ -13486,6 +13504,23 @@ For every function $f\colon\mathbb{R}\to\mathbb{R}$, if $f(x)=f(y)$, then $x=y$.
 
 For every function $f\colon[0,1]\to\mathbb{R}$, if $x<y$, then $f(x)<f(y)$.
 = Let $f\colon[0,1]\to\mathbb{R}$ be a function. If $x<y$, then $f(x)<f(y)$.
+
+Let $g\colon[0,2]\to\mathbb{R}$ be a function. For every function $f\colon[0,1]\to\mathbb{R}$, if $f(x)=g(y)$, then $x=y$.
+= Let $g\colon[0,2]\to\mathbb{R}$ be a function. Let $f\colon[0,1]\to\mathbb{R}$ be a function. If $f(x)=g(y)$, then $x=y$.
+
+# Conditions in words on letters whose kinds a where-clause says
+
+If $x$ and $y$ are positive, then $x+y$ is positive, where $x$ and $y$ are real numbers.
+= Let $x$ and $y$ be real numbers. If $x$ and $y$ are positive, then $x+y$ is positive.
+
+If $n$ and $m$ are odd, then $nm$ is odd, where $n$ and $m$ are integers.
+= Let $n$ and $m$ be integers. If $n$ and $m$ are odd, then $nm$ is odd.
+
+Then $x+y$ is positive if $x$ and $y$ are positive, where $x$ and $y$ are real numbers.
+= Let $x$ and $y$ be real numbers. Then $x+y$ is positive if $x$ and $y$ are positive.
+
+Moreover, if $x$ and $y$ are nonzero, then $xy\ne0$, where $x$ and $y$ are real numbers.
+= Let $x$ and $y$ be real numbers. If $x$ and $y$ are nonzero, then $xy\ne0$.
 
 # A letter that a range in front introduces anew, and a later sentence that names it
 
