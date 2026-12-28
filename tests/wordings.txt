@@ -2301,7 +2301,7 @@ Let $K$ and $L$ be sets of real numbers, and let $\delta>0$ with $|x-y|\ge\delta
 = Let $K$ and $L$ be sets of real numbers, and let $\delta>0$. Suppose that $|x-y|\ge\delta$ for all $x\in K$ and all $y\in L$. Then $K\cap L=\emptyset$.
 
 Let $a$ and $b$ be real numbers with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$. Then $a\le0$.
-= Let $a$ and $b$ be real numbers with $ax\le b+y+z$ for all $x>0$, all $y>0$ and all $z>0$. Then $a\le0$.
+= Let $a$ and $b$ be real numbers with $ax\le b+y+z$ for all $x,y,z>0$. Then $a\le0$.
 
 Let $a$ be a real number with $ax\le y+z$ for all $x>0$ and $y>0$ and $z>0$. Then $a\le0$.
 = Let $a$ be a real number with $ax\le y+z$ for all $x,y,z>0$. Then $a\le0$.
@@ -16893,7 +16893,7 @@ Let $\mathbb{Z}$ be the set of integers. \begin{theorem} Let $n\in\mathbb{Z}$. T
 = We write $\mathbb{Z}$ for the set of integers. \begin{theorem} Let $n\in\mathbb{Z}$. Then $n^2\ge0$. \end{theorem}
 
 We write $\mathbb{N}$ for the set of positive integers. Throughout this section, $\mathbb{N}$ denotes the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
-! is introduced anew here
+! the name of a set of its own
 
 We write $e$ for the base of the natural logarithm and $\exp(x)=e^x$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ be a real number. Then $\exp(x)>0$. \end{theorem}
 = Let $\exp(x)=e^x$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ be a real number. Then $\exp(x)>0$. \end{theorem}
@@ -18575,7 +18575,6 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ whenever $
 ! the list behind the condition may be a part of it
 
 # Beside a space, a set, a sequence and a function are taken in it only where the text says so
-#vocab structures
 
 Let $X$ be a compact metric space. Then every sequence has a convergent subsequence.
 ! the text speaks of $X$
@@ -18664,8 +18663,6 @@ Let $L$ be a complete lattice. Then every set has a supremum.
 ! nothing says here from where to where the map goes
 
 # Beside one space, open and closed of the space itself, of the empty set and of a set that the article defines from it are meant in this space
-
-#vocab structures
 
 Let $X$ be a topological space. If $U$ and $V$ are open subsets of $X$, then $U\cap V$ is open in $X$.
 = Let $X$ be a topological space and let $U$ and $V$ be open subsets of $X$. Then $U\cap V$ is open in $X$.
