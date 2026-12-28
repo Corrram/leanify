@@ -11490,18 +11490,32 @@ where
 
 /-! ### The search -/
 
+/-- The letters of the objects that the last words of a phrase introduce, `X` of `subsets $A$ and $B$ of a set $X$`. -/
+def complementLetters : Items → List Codes
+  | [] => []
+  | i :: r => (if i.isIn [w!"of", w!"in", w!"on", w!"over", w!"from", w!"between"] && r.head?.any (·.isIn [w!"a", w!"an"]) then
+      let ws := (r.drop 1).takeWhile fun x => !x.isM && x.key != [44] && !x.isIn usingWords
+      match r.drop (ws.length + 1) with
+      | .mt ts :: _ => if ws.isEmpty then [] else headLetters ts
+      | _ => []
+    else []) ++ complementLetters r
+
 /-- The letters that a sentence introduces for those behind it: the `x` of `Let $x\in A$.`, of `For every $x\in A$ we have …` and of `Suppose that
-$x>0$.` -/
+$x>0$.`; all of `Let $A$ and $B$ be subsets of a set $X$.` -/
 def givenBy (p : List PTok) : List Codes :=
   let is := items (sentenceBody p)
+  let named (q : Items) : List Codes :=
+    -- (`$x\in A$ and $y\in B$`, `$a<b$`)
+    let objs := (q.dropWhile (!·.isM)).takeWhile fun i => i.isM || i.isIn [[44], w!"and"]
+    ((phraseNames q).map (·.1) ++ (objs.flatMap fun i => match i with | .mt ts => introduces { avoid := [] } ts | _ => []) ++ complementLetters q).eraseDups
   match is with
   | .wd w _ :: r =>
     if [w!"let", w!"fix", w!"take", w!"choose", w!"pick", w!"given"].contains w then
-      phraseLetters (is.takeWhile fun i => !i.isIn [w!"for", w!"with", w!"such", w!"satisfying", w!"where", w!"if"])
+      named (is.takeWhile fun i => !i.isIn [w!"for", w!"with", w!"such", w!"satisfying", w!"where", w!"if"])
     else if [w!"suppose", w!"assume"].contains w then
       let own := phraseLetters r
       (lettersIn (r.takeWhile fun i => !i.isIn [w!"for"])).filter (!own.contains ·)
-    else phraseLetters ((front 4 is).1.takeWhile fun i => !i.isIn [w!"if"])
+    else named ((front 4 is).1.takeWhile fun i => !i.isIn [w!"if"])
   | _ => []
 
 /-- Whether the sentences that a step makes of one sentence introduce a letter twice, with something said of the first one: `Let $x>0$.` and `For all real numbers $x$

@@ -660,6 +660,16 @@ def manyPhrase (e : Env) (q : Items) : Option Scope := do
   some { kind := .some, many := true, own, names := (namedBy r).filter (!own.contains ·), uses := usesOf r, wrap := fun x => (plug x 8 c).getD .absurd,
          given := own.map fun v => { letter := v, kind := true, more := true } }
 
+/-- The phrase `for all subsets $A$ and $B$ of a set $X$`, whose last words introduce the object `X` too, as the condition `if $A$ and $B$ are subsets of a set $X$`: with
+several letters the grammar reads such a noun phrase behind `are` alone. -/
+def severalOf (e : Env) (q : Items) : Option Items := do
+  let np ← after [ph!"for all", ph!"for any", ph!"for every", ph!"for each"] q
+  let l ← Natural.letOf { avoid := e.known } (posOf q) true np
+  let i ← l.findIdx? (·.key == w!"be")
+  let objs := (l.take i).drop 1
+  if (namedBy objs).length < 2 then none
+  some (say (posOf q) ph!"if" ++ objs ++ say (posOf q) ph!"are" ++ l.drop (i + 1))
+
 /-- The quantifier phrase `q` (`for all $x\in X$ with $x>0$`) as what it says of a statement, as the grammar reads it. A condition on letters in
 force, `for $x\ne0$`, is one of the statement; `for all $x\ne0$` would bind the letter again, and is left to the forms of the grammar. -/
 def phraseAlone (e : Env) (q : Items) : Option Scope :=
@@ -679,7 +689,11 @@ def phraseAlone (e : Env) (q : Items) : Option Scope :=
   let (some_, q') : Bool × Items := match q with
     | f :: s :: r => if s.key == w!"some" then (true, f :: say pos ph!"every" ++ r) else (false, q)
     | _ => (false, q)
-  match around e (q' ++ say pos ph!"," ++ [markItem pos]) with
+  let frame : Option (List Bind × List Clause) := (around e (q' ++ say pos ph!"," ++ [markItem pos])).orElse fun _ => if some_ then none else do
+    let h ← severalOf e q'
+    let (bs, hs) ← around e (h ++ say pos ph!"," ++ [markItem pos])
+    some (bs.map newBind, hs)
+  match frame with
   | none => given
   | some (bs, hs) =>
     -- (`for $a>1$` of a constant `a` of the article is a condition)
