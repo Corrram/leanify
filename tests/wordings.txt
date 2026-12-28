@@ -10297,6 +10297,41 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f(0)=
 Let $a$ be a real number. If $a>0$, for all real numbers $x$ with $x>0$, $x<1$ and $x\ne a$, $xa>0$.
 = Let $a$ be a real number. If $a>0$, then for all real numbers $x$ with $x>0$, $x<1$ and $x\ne a$ we have $xa>0$.
 
+# Ranges joined by `and`, and a condition behind them
+
+Let $x$, $y$ and $z$ be real numbers. Then $xyz>0$ for all $x>0$ and $y>0$ and $z>0$.
+= Let $x$, $y$ and $z$ be real numbers. Then $xyz>0$ for all $x>0$, all $y>0$ and all $z>0$.
+
+Then $xyz>0$ for all $x>0$ and $y>0$ and $z>0$.
+= Then $xyz>0$ for all $x>0$, $y>0$ and $z>0$.
+
+Let $x$ and $y$ be real numbers. Then $xy>0$ for all $x>0$ and $y>0$ with $x\ne y$.
+= Then $xy>0$ for all $x>0$ and $y>0$ with $x\ne y$.
+
+Let $a$ and $b$ be real numbers. Then $\frac{a+b}{2}\ge\sqrt{ab}$ for all $a\ge0$ and $b\ge0$ with $a\le b$.
+= Then $\frac{a+b}{2}\ge\sqrt{ab}$ for all $a\ge0$ and $b\ge0$ with $a\le b$.
+
+Let $x$ be a real number. Suppose that $x^2>1$ if $x>1$, $x\ne2$. Then $x>0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $x$ be a real number such that $x^2>1$ if $x>1$, $x\ne2$. Then $x>0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ if $x>0$, $f(0)=0$. Then $f(1)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ if $x>0$, and that $f(0)=0$. Then $f(1)=1$.
+
+Then $abc\le1$ for all $a>0$, $b>0$ and $c>0$ with $a+b+c=1$.
+= For all $a>0$, $b>0$ and $c>0$ with $a+b+c=1$ we have $abc\le1$.
+
+Then $abc\le1$ for all $a>0$, $b>0$, $c>0$ with $a+b+c=1$.
+= Then $abc\le1$ for all $a>0$ and $b>0$ and $c>0$ with $a+b+c=1$.
+
+Suppose that $abc\le1$ for all $a>0$, $b>0$ and $c>0$ with $a+b+c=1$. Then $0<1$.
+= Suppose that $abc\le1$ for all $a>0$ and $b>0$ and $c>0$ with $a+b+c=1$. Then $0<1$.
+
+Then $abc\le1$ for all $a>0$, $b>0$ and $c>0$ such that $a+b+c=1$, $a<b$ and $b<c$.
+= Then $abc\le1$ for all $a>0$ and $b>0$ and $c>0$ such that $a+b+c=1$ and $a<b$ and $b<c$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
