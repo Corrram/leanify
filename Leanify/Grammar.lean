@@ -6927,6 +6927,18 @@ def clauseBefore (a : List Chunk) : Bool :=
       | _ => go on seen rest
   go true false a
 
+/-- Whether `cs` breaks off between `either` and its `or`: `either $a<b$` in `either $a<b$, that is, $b-a>0$, or $a\ge b$`. (Not `in either case`.) -/
+def openEither (cs : List Chunk) : Bool :=
+  let rec go : Bool → List Chunk → Bool
+    | on, [] => on
+    | on, c :: r => match c with
+      | .w w =>
+        if lower w == w!"either" then
+          go (!(match r with | .w v :: _ => [w!"case", w!"cases", w!"way", w!"of", w!"one", w!"side"].contains (lower v) | _ => false)) r
+        else go (on && lower w != w!"or") r
+      | _ => go on r
+  go false cs
+
 /-- Whether `r` restates all of `a` in `a, that is, r`. An assumption, a condition and a definition are restated by words that say so again (`Let …,
 that is, let …`), and what `a` says of the letters that it binds, by a sentence that binds them again. Otherwise `r` says what a part of `a` means
 (`Suppose that $x$ is large, that is, $x>5$`; `$A$ if $B$, that is, if $C$`), and it is no statement of its own. So it is with an aim and a denial (`withholdsRestated`). -/
@@ -6946,7 +6958,7 @@ def restatesAll (a r : List Chunk) : Bool :=
     | _, _ => none)
   (!anyWord assumed (opening a) || anyWord assumed (opening r)) && (!openCondition a || anyWord conditionWords r) &&
   (!anyWord defining a || anyWord defining r) && (anyWord binders r || !(letters r).any bound.contains) &&
-  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r && !clauseBefore a &&
+  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r && !clauseBefore a && !openEither a &&
   !withholdsRestated (a.filterMap fun c => match c with | .w w => some (lower w) | .p 44 => some [44] | _ => none)
 
 /-- `INFORMAL, that is, FORMAL`: the words before `, that is,` (which may state things

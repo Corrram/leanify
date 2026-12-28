@@ -19567,6 +19567,27 @@ def unclearNoun (st : St) (used : List Codes) : Nat → List Chunk → List Noun
       | none => unclearNoun st used f rest chain (gap ++ [c]) subj
     | _ => unclearNoun st used f rest [] [] none
 
+/-- The finding about natural numbers where a form takes those of the vocabulary, with `0`: `a set of natural numbers`, if the article says that `0` is none of them, and the range
+behind a condition of an object or in front of a family, `such that $f(n)=0$ for every natural number $n$`, if it says nothing. (Elsewhere the noun has two meanings, and the article has to
+choose one of them.) -/
+def naturalIssue (st : St) (toks : List PTok) : Option Codes :=
+  let is := Natural.items toks
+  let stands (ps : List (List Codes)) (k : Nat) : Bool := ps.any (Natural.starts · (is.drop k))
+  let places := List.range is.length
+  -- (whether `0` belongs to the numbers that a definition of the article describes)
+  let withZero (i : Nat) : Bool := match (st.values[i]?).map (betaDeep 64 ·) with
+    | some (.lam _ _ b) => b == .app (.prim .isNat) (.loc 0) || b.conjuncts.contains (.le (.num 0) (.loc 0))
+    | _ => false
+  let noun : List Nat := (st.nouns.filter fun x => x.1.map unmark == ph!"natural number").map (·.2)
+  let symbol : List Nat := (st.globs.zipIdx.filter fun (g, i) => g.key == w!"\\mathbb{N}" && Elab.visibleIn st i).map (·.2)
+  if places.any (stands [ph!"set of natural numbers", ph!"sets of natural numbers"]) then
+    if (noun ++ symbol).all withZero then none else
+    some w!"the article says that $0$ is no natural number, and `set of natural numbers` is read with the usual meaning, the subsets of $\\{0,1,2,\\dots\\}$: write the set with a symbol (Let $A\\subseteq\\mathbb{N}$.), or `set of positive integers`"
+  else if !(noun ++ symbol).isEmpty || ((st.vocab.nouns.filter fun (n : Noun) => n.sing == [PItem.w w!"natural", .w w!"number"]).map (·.pred)).eraseDups.length < 2 then none
+  else if places.any fun k => (is[k]?).any (·.isIn [w!"every", w!"all", w!"each", w!"any"]) && stands [ph!"natural number", ph!"natural numbers"] (k + 1) then
+    some w!"\"natural number\" has several meanings (with $0$ and without $0$): say which is meant in the text (By a natural number we mean a positive integer.), or write `nonnegative integer` or `positive integer`"
+  else none
+
 /-- The finding about words of a sentence that can be said of two nouns of one noun phrase. -/
 def unclearModifier (st : St) (avoid : List Codes) (toks : List PTok) : Option Codes := do
   let cs ← chunks (toks.length + 1) toks []
@@ -37507,6 +37528,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       { st0 with pendingFinding := some (if !noun then o.message else w!"the article says what a natural number is (`" ++ o.said ++
           w!"`), and not that $\\mathbb{N}$ is the set of these numbers: say it (Throughout, $\\mathbb{N}$ denotes the set of positive integers.), or use another symbol") }
     | none => st0
+  -- (`such that $f(n)=0$ for every natural number $n$`, `a set of natural numbers`)
+  let st0 := if st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"natural") then st0 else
+    { st0 with pendingFinding := Compile.naturalIssue st0 asWritten }
   -- (`rings` after `In this article, rings need not have an identity.`)
   let st0 := if c.ownWords.isEmpty || st0.pendingFinding.isSome then st0 else
     let is := Natural.items asWritten

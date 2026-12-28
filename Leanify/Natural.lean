@@ -1675,6 +1675,13 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
       if !(a.take i).any fun x => x.isM || x.isIn [w!"if", w!"when", w!"whenever", w!"since", w!"because", w!"not"] then
         let against := c.inProof && (denied (a.drop (i + 1)) || has [w!"contradiction"] (a.take i))
         return [[(if against then say p ph!"suppose , for contradiction , that" else a.take (i + 1) ++ say p ph!"that") ++ r]]
+    -- (`either $a<b$, that is, $b-a>0$, or $a\ge b$`: both statements belong to this case. Words without a reading are left out, as elsewhere)
+    if let some i := (List.range a.length).reverse.find? fun i => (a[i]?).any (·.isIn [w!"either"]) then
+      if !has [w!"or"] (a.drop i) && !(a[i + 1]?).any (·.isIn [w!"case", w!"cases", w!"way", w!"of", w!"one", w!"side"]) then
+        let r : Items := match (r.zipIdx.filter fun (x : Item × Nat) => x.1.isIn [w!"or"]) with
+          | [(o, k)] => dropCommaEnd (r.take k) ++ say (posOf (o :: r.drop k)) ph!"," ++ r.drop k
+          | _ => r
+        return if has [w!"or"] r then [[a ++ say p ph!", which means that" ++ r], [a.take (i + 1) ++ r]] else []
     if choosesCase a && !has [w!"or"] r then none
     if starts ph!"let" a then
       -- `Let $n$ be an even integer, that is, B`: the phrase introduces the object, and stays. `Let $f\\colon A\\to B$ be tame, that is, B`: words after `be`
@@ -7718,7 +7725,8 @@ def existenceAt (known : List Codes) (is : Items) (k : Nat) : Option Existence :
   let noun : Bool := words.any fun x => !x.isIn ([w!"a", w!"an", w!"one", w!"some", w!"another", w!"other", w!"more", w!"distinct", w!"different", w!"exactly", w!"at", w!"least",
     w!"most", w!"precisely", w!"no"] ++ numberWords.map (·.1))
   -- (no other statement between the words and the letter)
-  if words.any (·.isIn ([[44], w!"such", w!"with", w!"satisfying", w!"that", w!"which", w!"where", w!"for", w!"if"] ++ verbWords)) then none
+  if words.any (·.isIn ([[44], w!"such", w!"with", w!"satisfying", w!"that", w!"which", w!"where", w!"for", w!"if", w!"when", w!"whenever", w!"unless", w!"provided",
+    w!"assuming", w!"once", w!"as", w!"since", w!"because"] ++ verbWords)) then none
   let rec list : Nat → List (List PTok) → Items → List (List PTok) × Items
     | 0, acc, r => (acc, r)
     | f + 1, acc, r => match r with
