@@ -6898,6 +6898,35 @@ def statesBefore (a r : List Chunk) : Bool :=
 where
   link (links : List Codes) (c : Chunk) : Bool := match c with | .w w => links.contains (lower w) || lower w == w!"and" | .p 59 => true | _ => false
 
+/-- Whether the words `a` in `a, that is, r` have a clause before their last one, `$n^2$ is even, and $n$ is nice`: the restatement says the last one again, and what stands
+before it is a claim beside it. Not where the clauses are conditions (`If $n$ is even and $n>2$, then …`, `$A$ if $B$ and $C$`). -/
+def clauseBefore (a : List Chunk) : Bool :=
+  let links := [w!"and", w!"so", w!"hence", w!"thus", w!"therefore", w!"but", w!"whereas", w!"while", w!"consequently", w!"moreover", w!"furthermore"]
+  let inner := conditionWords ++ [w!"with", w!"such", w!"where", w!"that", w!"which", w!"who", w!"whose", w!"for", w!"every", w!"each", w!"all", w!"any",
+    w!"let", w!"suppose", w!"assume", w!"since", w!"because", w!"as", w!"both", w!"either", w!"neither"]
+  let link (c : Chunk) : Bool := match c with | .w w => links.contains (lower w) | .p 44 => true | _ => false
+  let verb (c : Chunk) : Bool := match c with | .w w => isStatementVerb (lower w) | _ => false
+  -- (a subject and its verb)
+  let starts (cs : List Chunk) : Bool := match cs.dropWhile link with
+    | .m ts :: rest => (match rest with | v :: _ => verb v | [] => false) || (relational ts && !(match rest with | .w _ :: _ => true | _ => false))
+    | .w w :: rest => [w!"the", w!"this", w!"there", w!"it", w!"its", w!"their", w!"they"].contains (lower w) &&
+        (rest.takeWhile fun c => match c with | .p _ => false | _ => true).any verb
+    | _ => false
+  -- (`on`: outside of a condition and of a phrase that describes an object; `seen`: a verb of a clause stands before)
+  let rec go : Bool → Bool → List Chunk → Bool
+    | _, _, [] => false
+    | on, seen, c :: rest => match c with
+      | .w w =>
+        let w := lower w
+        if w == w!"then" || w == w!"have" then go true false rest
+        else if links.contains w then (on && seen && starts rest) || go on seen rest
+        else if inner.contains w then go false seen rest
+        else go on (seen || (on && isStatementVerb w)) rest
+      | .p 59 => (seen && starts rest) || go true seen rest
+      | .p 44 => go (on || (rest.head?.any link)) seen rest
+      | _ => go on seen rest
+  go true false a
+
 /-- Whether `r` restates all of `a` in `a, that is, r`. An assumption, a condition and a definition are restated by words that say so again (`Let …,
 that is, let …`), and what `a` says of the letters that it binds, by a sentence that binds them again. Otherwise `r` says what a part of `a` means
 (`Suppose that $x$ is large, that is, $x>5$`; `$A$ if $B$, that is, if $C$`), and it is no statement of its own. So it is with an aim and a denial (`withholdsRestated`). -/
@@ -6917,7 +6946,7 @@ def restatesAll (a r : List Chunk) : Bool :=
     | _, _ => none)
   (!anyWord assumed (opening a) || anyWord assumed (opening r)) && (!openCondition a || anyWord conditionWords r) &&
   (!anyWord defining a || anyWord defining r) && (anyWord binders r || !(letters r).any bound.contains) &&
-  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r &&
+  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r && !clauseBefore a &&
   !withholdsRestated (a.filterMap fun c => match c with | .w w => some (lower w) | .p 44 => some [44] | _ => none)
 
 /-- `INFORMAL, that is, FORMAL`: the words before `, that is,` (which may state things
@@ -6937,10 +6966,32 @@ where
       | _ :: r => go f r (n + 1)
       | [] => none
 
-/-- Clauses separated by `, and` / `, so`, ending with the final period. -/
-def clauses : Nat → List Chunk → List CClause → Option (List CClause)
-  | 0, _, _ => none
-  | f + 1, cs0, acc0 =>
+/-- The ranges and conditions in front of a statement: one in `if $φ$, CLAUSE`. -/
+def Clause.fronts : Nat → Clause → Nat
+  | 0, _ => 0
+  | f + 1, c => match c with
+    | .under _ c | .ifThen _ c | .ifClause _ c | .forEveryNP c _ => Clause.fronts f c + 1
+    | .thereIs _ c | .aliased _ c => Clause.fronts f c
+    | _ => 0
+
+/-- The condition or the range in front of a statement that stands behind others, `if $P$, then $Q$` and `for $v\in A$, $Q$` (`cs`: the words from there on): what
+follows `$Q$` stands under it too, `$A$, and if $P$, then $Q$ and $R$`. -/
+def heldOn (cs : List Chunk) (c : CClause) : Option (Clause → Clause) :=
+  let isIf (d : Chunk) : Bool := match d with | .w w => lower w == w!"if" | _ => false
+  let before := cs.takeWhile (!isIf ·)
+  -- (behind the words of a reason, `by \eqref{a}, if $P$, then $Q$`. In `$f$ is positive if $P$` the condition is one of this statement alone)
+  let leads : Bool := before.length < cs.length &&
+    (before.isEmpty || ((kw [w!"by"] before <|> kw [w!"since"] before).isSome && before.getLast?.any fun d => match d with | .p 44 => true | _ => false))
+  if !c.binds.isEmpty then some fun k => c.binds.foldr Clause.under k else
+  match c.clause with
+  | .ifThen φ _ => if leads then some (.ifThen φ) else none
+  | .ifClause h _ => if leads then some (.ifClause h) else none
+  | _ => none
+
+/-- Clauses separated by `, and` / `, so`, ending with the final period. `held`: what stands in front of an earlier one of them that is not the first (`heldOn`). -/
+def clauses : Nat → List Chunk → List CClause → (held : Option (Clause → Clause) := none) → Option (List CClause)
+  | 0, _, _, _ => none
+  | f + 1, cs0, acc0, held =>
   -- (the clauses as written, or the formal restatement after `, that is,`; a local function,
   -- so that the recursion stays structural in the fuel, which the audit needs)
   let step (cs : List Chunk) (acc : List CClause) : Option (List CClause) := do
@@ -6991,6 +7042,16 @@ def clauses : Nat → List Chunk → List CClause → Option (List CClause)
         | some (m, r3) => if isEnd r3 then ([{ cites := [], clause := .ifThen m (.scoped (.chain x [(.eq, y)]) [] none none) }], r3) else ([], r)
         | none => ([], r)
       | _, _ => ([], r)
+    -- (`$A$, and if $P$, then $Q$ and $R$`. A further statement with a condition or a range of its own is left to `Leanify/Compose.lean`)
+    let own := if acc.isEmpty then none else heldOn cs c
+    if own.isNone && held.isSome && (!c.binds.isEmpty || c.clause.fronts 8 != 0) then none
+    let c := match own, held with
+      | none, some h => { c with clause := h c.clause }
+      | _, _ => c
+    let held := own <|> held
+    let extra := match held with
+      | some h => extra.map fun k => { k with clause := h k.clause }
+      | none => extra
     let acc := extra ++ c :: acc
     -- a reason in words only (`…, since the square root is injective.`) asserts nothing
     -- (and formulas that state nothing: `…, since $W_r$ is the copula of $(U,1-V)$ when …`)
@@ -7048,7 +7109,7 @@ def clauses : Nat → List Chunk → List CClause → Option (List CClause)
           match r2.drop ws.length with | .m t :: r3 => some (.m t :: r3) | .d t l :: r3 => some (.d t l :: r3) | _ => none)
       let next := lead r <|> next
       match next with
-      | some r'' => clauses f r'' acc
+      | some r'' => clauses f r'' acc held
       | none => none
   -- (`$x<0$, $x=0$ or $x>0$`, `$x$ is positive, $x$ is negative or $x=0$`: clauses separated by
   -- commas, the last after `or`: one of them, as `… or … or …`; read so or not at all)
@@ -10040,8 +10101,7 @@ where
         let (facts, r1) ← sinceFacts 4 r []
         let r2 ← punct 44 r1
         let (_, r3) := marker r2
-        let rest ← clauses 24 r3 []
-        some (.claims topic [] (facts.map (fun m => ({ cites := [], clause := .fact m } : CClause)) ++ rest))) <|>
+        some (.claims topic [] (← clauses 24 r3 (facts.map fun m => ({ cites := [], clause := .fact m } : CClause)).reverse))) <|>
       (do
         -- `Since the pairs $(U_i,V_i)$ are independent, CLAUSES`: a reason in words, whose
         -- formulas state nothing (no relation), asserts nothing, as after the claims
@@ -10329,14 +10389,6 @@ def joinList (cs : List Chunk) : Option (List Chunk) :=
     some (pre ++ joined ++ [.p 46])
   | none => none
 
-/-- The ranges and conditions in front of a statement: one in `if $φ$, CLAUSE`. -/
-def Clause.fronts : Nat → Clause → Nat
-  | 0, _ => 0
-  | f + 1, c => match c with
-    | .under _ c | .ifThen _ c | .ifClause _ c | .forEveryNP c _ => Clause.fronts f c + 1
-    | .thereIs _ c | .aliased _ c => Clause.fronts f c
-    | _ => 0
-
 /-- Whether a statement behind others has a condition of its own (`Compile.laterIfC`). -/
 def Clause.conditional : Clause → Bool
   | .ifThen _ (.scoped (.chain _ [(.eq, _)]) [] none none) => false
@@ -10399,8 +10451,10 @@ def itemsApart (one : List Chunk → Option Sent) (cs : List Chunk) (s : Sent) :
     let later : Bool := (cls.drop 1).any (·.clause.conditional)
     -- (`Every real number $x$ satisfies \item $x^2\ge0$; \item …`, `There is a real number $c$ such that \item …`: the items share an object. The
     -- range of one of them would hold in the next one: only the last one may have a range.)
+    -- (`\item $A$. \item If $B$, then $C$. \item $D$.`: in the sentence with the items one after the other, `$D$` stands under the condition, `heldOn`)
+    let held : Bool := (items.drop 1).dropLast.any fun it => it.head?.any fun c => [w!"if", w!"for"].contains (word c)
     if sents.any (·.isNone) || all.length != cls.length then
-      (if !under? && ((bs.isEmpty && cls.length == items.length && !handsOn cls) ||
+      (if !held && !under? && ((bs.isEmpty && cls.length == items.length && !handsOn cls) ||
         !(ranged.dropLast.any id || (cls.length != items.length && conditioned) || (later && !bs.all fun (b : Bind) => b matches .noun _))) then some s
         else none) else
     let led (cls : List CClause) : Bool := cls.length ≥ 2 && cls.head?.any fun c => c.clause matches .ifThen .. | .ifClause ..
