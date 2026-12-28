@@ -44255,6 +44255,14 @@ def twoLettersText (v : Codes) : Codes :=
 def compileOneClear (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let env := s.ctx.env
   let r := compileOneNamed envs c s
+  -- (`Let $n$ be a positive integer. Then $2^n>n$ for all $n$.`: an earlier sentence says what `n` is)
+  let r : CState := if r.wasRead then r else match r.outcomesRev with
+    | .failed e :: o => if e.code != E.finding then r else
+      let held : List Codes := ((if c.st.proofEnv == env then c.st.envBinders else []) ++ c.st.fixedAt s.ctx.sec).map (·.name)
+      (match held.find? fun v => Math.aloneIssue [v] Math.unstatedReals == some e.detail with
+      | some v => { r with outcomesRev := .failed { e with detail := Compile.rangeOfNothing v } :: o }
+      | none => r)
+    | _ => r
   if s.ctx.kind == .text || !r.wasRead then r else
   let proved : Option Nat := match s.ctx.kind with
     | .proof => envs.lookup s.ctx.proves
