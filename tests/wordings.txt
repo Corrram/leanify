@@ -19581,6 +19581,8 @@ We write $f*g$ for $f+g$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ a
 
 Let $a$ be a real number. Let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
 = Let $b$ be a real number. Let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to b$. Then $a_n^2\to b^2$.
+
+Let $a$ be a real number. Let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
 = Let $a$ be a real number, and let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
 
 Let $a$ be a real number. Let $(a_n)_{n=1}^\infty$ be a sequence of real numbers. Then $a+a_1<a_1+a+1$.
@@ -19591,6 +19593,8 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $x\in\math
 
 Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Then $(a_n)$ is bounded.
 = Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $b$ with $a_n\to b$ as $n\to\infty$. Then $(a_n)$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Then $(a_n)$ is bounded.
 = Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to a$ for some real number $a$. Then $(a_n)$ is bounded.
 
 Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.
@@ -19619,8 +19623,68 @@ We have $2^n>n$ for all $n$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is $C>0$ with $|f(x)|\le C$ for $|x|\le1$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is $C>0$ such that for all $x\in\mathbb{R}$ with $|x|\le1$ we have $|f(x)|\le C$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is $C>0$ with $|f(x)|\le C$ for $|x|\le1$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is a constant $C>0$ with $|f(x)|\le C$ for $|x|\le1$.
 
 Let $(a_n)$ be a bounded sequence of real numbers. Then there is $C>0$ with $|a_n|\le C$ for $n\ge1$.
 = Let $(a_n)$ be a bounded sequence of real numbers. Then there is $C>0$ such that $|a_n|\le C$ for all $n\ge1$.
+
+# What an equivalence says of two objects together is said of the one about the other, and a noun of the article for functions may stand before a signature
+
+Let $x$ and $y$ be real numbers. Then $x$ and $y$ are equal if and only if $x-y=0$.
+= Let $x$ and $y$ be real numbers. Then $x$ is equal to $y$ if and only if $x-y=0$.
+
+Let $a$ and $b$ be integers. Then every common divisor of $a$ and $b$ divides $a+b$.
+! is read with the first letter behind it alone
+
+\begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is a \emph{plateau} if $f(x)=f(1)$ for all $x$. \end{definition} \begin{theorem} Every plateau $f\colon\mathbb{R}\to\mathbb{R}$ is bounded. \end{theorem}
+= \begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is a \emph{plateau} if $f(x)=f(1)$ for all $x$. \end{definition} \begin{theorem} Every plateau $f$ is bounded. \end{theorem}
+
+\begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is a \emph{plateau} if $f(x)=f(1)$ for all $x$. \end{definition} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a plateau. Then $f(0)=f(2)$. \end{theorem}
+= \begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is a \emph{plateau} if $f(x)=f(1)$ for all $x$. \end{definition} \begin{theorem} If $f\colon\mathbb{R}\to\mathbb{R}$ is a plateau, then $f(0)=f(2)$. \end{theorem}
+
+#vocab structures
+
+Let $G$ and $H$ be cyclic groups. Then $G$ and $H$ are isomorphic if and only if $|G|=|H|$.
+= Let $G$ and $H$ be cyclic groups. Then $G$ is isomorphic to $H$ if and only if $|G|=|H|$.
+
+Let $G$ and $H$ be groups. Then $|G|=|H|$ if and only if $G$ and $H$ are isomorphic.
+~ Let $G$ and $H$ be groups. Then $|G|=|H|$ if $G$ and $H$ are isomorphic.
+
+# Two objects with a word of the article: `$a$ and $b$ are snug` and `Let $a$ and $b$ be snug integers` say it of `$a$` and `$b$` in this order
+
+\begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{relatively prime} if $\gcd(a,b)=1$. \end{definition} \begin{theorem} Let $a$ and $b$ be relatively prime integers. Then $\gcd(a^2,b)=1$. \end{theorem}
+= \begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{relatively prime} if $\gcd(a,b)=1$. \end{definition} \begin{theorem} Let $a$ be an integer and let $b$ be an integer relatively prime to $a$. Then $\gcd(a^2,b)=1$. \end{theorem}
+
+\begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{snug} if $b=a+1$. \end{definition} \begin{theorem} Let $a$ and $b$ be snug integers. Then $a<b$. \end{theorem}
+= \begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{snug} if $b=a+1$. \end{definition} \begin{theorem} Let $b$ be an integer and let $a$ be an integer snug to $b$. Then $a<b$. \end{theorem}
+
+\begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{snug} if $b=a+1$. \end{definition} \begin{theorem} Let $a$ and $b$ be snug integers. Then $a<b$. \end{theorem}
+~ \begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{snug} if $b=a+1$. \end{definition} \begin{theorem} Let $a$ be an integer and let $b$ be an integer snug to $a$. Then $a<b$. \end{theorem}
+
+#vocab structures
+
+\begin{definition} A subgroup $H$ of a group $G$ is called \emph{normal} if $xhx^{-1}\in H$ for all $x\in G$ and $h\in H$. \end{definition} \begin{theorem} Let $H$ be a subgroup of an abelian group $G$. Then $H$ is normal in $G$. \end{theorem}
+= \begin{definition} A subgroup $H$ of a group $G$ is called \emph{normal} if $xhx^{-1}\in H$ for all $x\in G$ and $h\in H$. \end{definition} \begin{theorem} Let $H$ be a subgroup of an abelian group $G$. Then $H$ is normal. \end{theorem}
+
+# A noun behind `any two` and `given` is said of each letter of the relation, behind `all` of the letters of its own kind
+
+For any two integers $n<x$ we have $n+1\le x$.
+= Let $n<x$ be integers. Then $n+1\le x$.
+
+For any two integers $n<x$ we have $n+1\le x$.
+~ For every integer $n<x$ we have $n+1\le x$.
+
+For any two primes $p<x$ we have $p+1\le x$.
+= Let $p<x$ be primes. Then $p+1\le x$.
+
+Given integers $n<x$, we have $n+1\le x$.
+= Let $n<x$ be integers. Then $n+1\le x$.
+
+Any two integers $n<x$ satisfy $n+1\le x$.
+= Let $n<x$ be integers. Then $n+1\le x$.
+
+For all integers $n<x$ we have $n^2\ge0$.
+= For every integer $n<x$ we have $n^2\ge0$.
 
