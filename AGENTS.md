@@ -149,7 +149,7 @@ that several sentences share"), and sentences that begin with `However,`, `But` 
 
 9. **The compiler is a Lean function that the kernel can evaluate.**
    `compileArticle` is a total Lean function. `#leanify_article` runs it with
-   Lean's evaluator (as native code, the library `LeanifyNative`: seconds per article)
+   Lean's evaluator (as native code, `LeanifyNative` and the libraries below it: seconds per article)
    and records the source and the result;
    everything that is proved is proved from that result by the kernel. `leanify
    audit ARTICLE.tex` (`set_option leanify.kernel true`) has the kernel evaluate
@@ -312,7 +312,7 @@ compiler:
   with 12 processes). Of the 200 s of a `Compiled.lean` of the field `types`, 194 s were
   interpretation, 80 s of them the vocabulary, which every file of an article builds again.
   Elaboration and the kernel took less than a second. The checker read the same article in 9 s.
-* With the compile path as native code (`LeanifyNative`), the same build takes 11 hours of
+* With the compile path as native code (then one library), the same build takes 11 hours of
   processor time, 23 minutes with 32 processes. `GapCatOY1`, the slowest article, went from
   1320 s to 137 s. Every report came out as it was.
 * What is left is spread evenly: `Article.lean`, `Proofs.lean` and `Certified.lean` take
