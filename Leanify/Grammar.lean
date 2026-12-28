@@ -7694,6 +7694,10 @@ def pointDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
     let r1 := (punct 44 r).getD r
     let r1 ← [w!"and", w!"while", w!"whereas"].findSome? (fun w => kw [w] r1) <|> if r1.length < r.length then some r1 else none
     defList 6 ((verbs.findSome? (kw · r1)).getD r1) [] []
+  -- (`Let $f(0)=0$, and let $f(x)=x\sin\frac1x$ for $x\ne0$.`)
+  let (items, ls, r) := match (if b.isSome then none else more r) with
+    | some (ms, ls', r') => (items ++ ms, ls ++ ls', r')
+    | none => (items, ls, r)
   let isRange (m : MT) : Bool := (rangeBind m).isSome || (boundOf m).isSome
   let ((vs, d), items, ls, r) ← match b with
     | some b => do

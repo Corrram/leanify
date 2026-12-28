@@ -13145,6 +13145,9 @@ Let $f(x)=x\sin\frac1x$ for all $x\ne0$ and $f(0)=0$. Then $f$ is continuous.
 Let $f(0)=0$ and $f(x)=x\sin\frac1x$ for $x\ne0$. Then $f$ is continuous.
 = For $x\ne0$ we set $f(x)=x\sin\frac1x$, and $f(0)=0$. Then $f$ is continuous.
 
+Let $f(0)=0$, and let $f(x)=x\sin\frac1x$ for all $x\ne0$. Then $f$ is continuous.
+= For $x\ne0$ we set $f(x)=x\sin\frac1x$, and $f(0)=0$. Then $f$ is continuous.
+
 Define $f(x)=x\sin\frac1x$ if $x\ne0$, and $f(0)=0$. Then $f$ is continuous.
 = For $x\ne0$ we set $f(x)=x\sin\frac1x$, and $f(0)=0$. Then $f$ is continuous.
 
