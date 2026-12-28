@@ -1233,7 +1233,8 @@ def jointly (toks : List PTok) : List PTok :=
     let pos := posOf r
     let join (link : Items) (xs : List Items) : Items := (xs.intersperse link).flatten
     let both := join (say pos ph!"and") ss
-    if iffWords.contains w then (if (clausesOf r).length == 1 then some (pre ++ r ++ say pos ph!"if and only if" ++ both) else none)
+    -- (`$A$ and $B$ hold if and only if $C$ or $D$`: `closedGroups`)
+    if iffWords.contains w then (if (clausesOf r).length == 1 && !has [w!"or"] r then some (pre ++ r ++ say pos ph!"if and only if" ++ both) else none)
     else if assumed && !binders.contains w then
       if w == ph!"only if" || w == ph!"unless" then none else
       some (pre ++ join (say pos ph!"and that") (ss.map fun s => s ++ say pos ph!"whenever" ++ r))
@@ -1244,6 +1245,89 @@ def jointly (toks : List PTok) : List PTok :=
   match out with
   | some s => flat s ++ toks.drop body.length
   | none => toks
+
+/-! ### The verb behind a list of statements
+
+The forms of the grammar leave out `holds` behind a formula. It closes the list before it, and what stands behind it is a statement of its own. -/
+
+/-- `exactly one of $A$, $B$ and $C$ holds`, `none of the inequalities $A$ and $B$ holds`: the words up to the last statement that is counted, and what
+stands behind the verb. -/
+def countedList (is : Items) : Option (Items × Items) := do
+  let r ← after [ph!"exactly one of", ph!"at least one of", ph!"at most one of", ph!"none of", ph!"each of", ph!"neither of"] is
+  let ws := r.takeWhile fun i => !i.isM && !i.isIn ([[44], [58], [59], w!"and", w!"or"] ++ verbWords)
+  let l := (r.drop ws.length).takeWhile fun i => i.isM || i.isIn [[44], w!"and", w!"or"]
+  let ss := l.filter (·.isM)
+  if ws.length > 3 || ss.length < 2 || !(l.getLast?).any (·.isM) || !ss.all (fun i => match i with | .mt ts => isStatement ts | _ => false) then none
+  let r := r.drop (ws.length + l.length)
+  let rest ← after [ph!"holds true", ph!"holds", ph!"is true", ph!"is satisfied", ph!"is valid", ph!"hold true", ph!"hold", ph!"are true", ph!"are satisfied",
+    ph!"are valid"] r
+  some (is.take (is.length - r.length), rest)
+
+/-- The statements of `$A$, $B$ and $C$ hold`, or of `$A$ or $B$ holds` (`w`), and the pieces before them. `acc`: the pieces before the verb, the last one first;
+`goes`: `then` stands behind the verb, so that a condition in front of it may be a part of the list. -/
+def heldGroup (w : Codes) (goes : Bool) (acc : Items) : Option (List (List PTok) × Items) :=
+  let stated (i : Item) : Option (List PTok) := match i with | .mt ts => if isStatement ts then some ts else none | _ => none
+  -- (`for every $x\in A$, $A$ and $B$ hold`, `if $c>0$, $A$ and $B$ hold`: the formula before the comma is none of the list)
+  let opens (before : Items) : Bool := match before.head? with
+    | none => true
+    | some i => i.isIn [[44], w!"then", w!"that", w!"have", w!"both", w!"either", w!"and", w!"or", w!"but", w!"so", w!"hence", w!"thus", w!"therefore", w!"iff"] ||
+        (goes && i.isIn [w!"if", w!"when", w!"whenever"])
+  let rec more : Nat → List (List PTok) → Items → List (List PTok) × Items
+    | f + 1, l, c :: i :: r => match stated i with
+      | some ts => if c.key == [44] && opens r then more f (ts :: l) r else (l, c :: i :: r)
+      | none => (l, c :: i :: r)
+    | _, l, r => (l, r)
+  match acc with
+  | i :: a :: r => do
+    if a.key != w then none
+    let ts ← stated i
+    match dropComma r with
+    | j :: r => (stated j).map fun us => more acc.length [us, ts] r
+    | [] => none
+  | _ => none
+
+/-- A sentence with what the verb behind a list closes, for the forms of the grammar: `exactly one of $A$, $B$ and $C$ is true and $D$` for `… holds and $D$`,
+`$(A)\land(B)$ or $C$` for `$A$ and $B$ hold or $C$`, and `$(A)\lor(B)$ if and only if $C$` for `$A$ or $B$ holds if and only if $C$`. -/
+def closedGroups (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  if !has [w!"hold", w!"holds", w!"true", w!"satisfied", w!"valid"] is then toks else
+  let one (sign : Codes) (ss : List (List PTok)) (pos : Nat) : Item :=
+    let t (k : Tok) : PTok := ⟨k, pos, true⟩
+    fm pos ((ss.map fun s => [t (.msym 40)] ++ bodyOf s ++ [t (.msym 41)]).intersperse [t (.cmd sign)]).flatten
+  let links : List Codes := [w!"iff", w!"only", w!"implies", w!"imply"]
+  let conditions : List Codes := [w!"if", w!"when", w!"whenever", w!"unless", w!"provided"]
+  let rec go : Nat → Items → Items → Items
+    | 0, acc, is => acc.reverse ++ is
+    | _ + 1, acc, [] => acc.reverse
+    | f + 1, acc, i :: rest =>
+      let is := i :: rest
+      let on : Unit → Items := fun _ => go f (i :: acc) rest
+      match countedList is with
+      | some (b, r) => if r.isEmpty then on () else go f ((b ++ say i.pos ph!"is true").reverse ++ acc) r
+      | none =>
+      match after [ph!"both hold", ph!"all hold", ph!"hold true", ph!"hold", ph!"are both true", ph!"are true", ph!"are satisfied", ph!"are valid"] is with
+      | some r => match heldGroup w!"and" (has [w!"then"] r) acc with
+        | some (ss, before) =>
+          let both : Bool := before.head?.any (·.key == w!"both")
+          let front := if both then before.drop 1 else before
+          -- (what stands behind `$A$ and $B$ hold` is said of both, `jointly`)
+          if has (w!"or" :: links) (front ++ r) || (both && has (w!"for" :: conditions) r) then go f (one w!"land" ss i.pos :: front) r
+          else if both then go f (i :: acc.take (acc.length - before.length) ++ front) rest
+          else on ()
+        | none => on ()
+      | none =>
+      match after [ph!"holds true", ph!"holds", ph!"is true", ph!"is satisfied", ph!"is valid"] is with
+      | some r => match heldGroup w!"or" (has [w!"then"] r) acc with
+        | some (ss, before) =>
+          -- (`$C$ and $A$ or $B$ holds` has two groupings)
+          let joined : Bool := before.head?.any (·.key == w!"and") && !(before.drop 1).head?.any (·.key == [44])
+          let front := if before.head?.any (·.key == w!"either") then before.drop 1 else before
+          if !joined && has (w!"and" :: links ++ conditions) (front ++ r) then go f (one w!"lor" ss i.pos :: front) r else on ()
+        | none => on ()
+      | none => on ()
+  let s := go (is.length + 1) [] is
+  flat s ++ toks.drop body.length
 
 /-- What stands after each `and` and `or`. -/
 def afterJoins : Items → List Items
