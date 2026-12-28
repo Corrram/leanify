@@ -13021,12 +13021,12 @@ letter will do. These are refused:
 | `We first consider the easy case, that is, $x\le1$.`, `We exclude the trivial case, that is, $x\le1$.` | a finding: the words choose a case, and nothing is claimed. Write `Suppose first that $x\le1$.` |
 | `Suppose that $x>0$ and $y$ is positive, that is, $y>0$.`, `… is called neat if it is finite and has no negative elements, that is, …` | several conditions joined by `and`: all of them and the restatement. So each of them has to be read |
 | `If $x$ is zero or $y$ is zero, that is, if $xy=0$, then …` | the restatement repeats the word `if`, so it stands for the whole condition. The same with `Suppose that $A$ or $B$, that is, that $C$.` |
-| `$n^2+n$ is a multiple of $2$, that is, $n^2+n$ is even.` | two claims. If the words before `that is` have no reading, the restatement alone is the claim |
+| `$n^2+n$ is a multiple of $2$, that is, $n^2+n$ is even.` | two claims. If the words before `that is` have no reading, the restatement alone is the claim. If they define something (`The function $g\colon\mathbb{R}\to\mathbb{R}$ given by $g(x)=x^2$ is convex, that is, …`), the sentence is refused: write two sentences |
 | `If $x>2$, then $x^2>4$, so $x^2$ is large, that is, $x^2>3$.` | the restatement stands for the last clause alone. The formula before it, `$x^2>4$`, is a claim of its own, and the condition holds for both |
 | `$n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even.` (`and` without the comma, a semicolon; also behind a reason) | the same: `$n^2$ is even` is a claim of its own |
 | `Either $a<b$, that is, $b-a>0$, or $a\ge b$.` | the restatement belongs to its alternative: `Either $a<b$ and $b-a>0$, or $a\ge b$.` In a condition (`If either …, then`) the restatement takes the place of `$a<b$`. Without `either` the sentence is refused |
 | `$x^2>1$ for all $x>1$, that is, $x^2-1>0$.` | the restatement has the range too. A further statement about `x` in the same sentence (`…, and $x^2\ge0$`) is refused after `Let $x$ be a real number.`: give it a sentence of its own, or another letter |
-| `$A$ if and only if $B$, that is, if and only if $C$.` | two equivalences |
+| `$A$ if and only if $B$, that is, if and only if $C$.`, `$A$ if $B$, that is, if $C$.` | two equivalences; two statements, each with its condition |
 | `There is $x\in A$ with $x>5$, that is, $x-5>0$.` | `There is $x\in A$ with $x>5$ and $x-5>0$.` |
 | `Let $n$ be an even integer, that is, $2$ divides $n$.` | the object, and `Suppose further that $2$ divides $n$.` |
 | `Let $\mathcal P$ denote the class of even integers, that is, integers divisible by $2$.` | the class. The two descriptions are both read, and that they agree is a claim. If the first one has no reading (`the class of tame integers, that is, …`), the second one defines the class. If the second one is not read, the sentence gets a finding. Also `, that is, all integers …`, `, i.e., of all integers …` |
@@ -13347,7 +13347,11 @@ sentence that only uses it, such as `Suppose that $f(x)>0$ for all $x>M$.`, is r
 `M is not defined`, and `Suppose that $a_m\ge1$.` is refused if only such a sentence says what `m`
 is. So is a sentence that states a condition on `M` and does not say what `M` is:
 `Suppose that $M>1$.`, `If $M>1$, then …`, `Let $M\ne0$.`, `For $M>1$ we have …`,
-`Assume that $M$ is odd.` The letter is new where a later sentence introduces it itself:
+`Assume that $M$ is odd.` A sentence of the running text that only mentions a letter leaves it free:
+after one with `the wibble of $n$`, `the $n$th term`, `at most $n$ edges`, `modulo $n$`,
+`around $x$` or `not exceeding $r$`, a result can begin with `Let $n\ge5$.` After
+`an $r$-uniform hypergraph`, it has to say what `r` is (`Let $r\ge5$ be an integer.`). The letter is
+new where a later sentence introduces it itself:
 
 | written | what introduces `M` |
 | --- | --- |
@@ -13435,7 +13439,7 @@ introduced too. Then it has its own:
 | --- | --- |
 | `Let $x$ be an integer.`, `Consider a real number $x$.`, `Fix a real number $x$.` | a new `x` |
 | `Let $x>3$.`, `Let $x\in[0,1]$.`, `For every $x>3$ we have …` | a new `x`, without the condition of the text |
-| `For every $x<5$ we have …`; after `Let $x\in(1,2)$.`, also `For every $x>0$ we have …` | refused: does the condition of the text still hold? Write `For every real number $x<5$ we have …` |
+| `Let $x<5$.`, `For every $x<5$ we have …`; after `Let $x\in(1,2)$.`, also `Let $x>0$.` and `For every $x>0$ we have …` | refused: does the condition of the text still hold? Write `Let $x<5$ be a real number.`, `For every real number $x<5$ we have …` |
 | after `Let $p$ be a prime.`: `Let $p>2$.`, `Fix $p>2$.`, `For all $p\in(2,10)$ we have …`; after `Let $A$ be a finite set of real numbers.`: `Let $A\subseteq[0,1]$.` | refused: is `p` still a prime, is `A` still finite? Write `Let $p>2$ be a prime.` for a new letter, and `Suppose that $p>2$.` for the letter of the text |
 | `If a real number $x$ is positive, then …`, `For some integer $x$ we have …`, `Every $x\in A$ is …` | a new `x`: its noun, or a word like `every`, stands before it |
 | `If $x>2$, then …`, `Suppose that $x<3$.` | a condition on the `x` of the text |
@@ -13495,7 +13499,7 @@ text has described with the earlier letter ends with it:
 | --- | --- |
 | `Now let $a$ be a negative real number.` in the text or in a result | a new `a`. A result that uses `b` behind it is refused, because `b` was described with the earlier `a`: say there what `b` is, or use another letter |
 | `Let $a$ be a real number with $a>b$.` | a new `a`. The sentence names `b` itself: this is the `b` from before, described with the earlier `a` |
-| `Let $a>2$.` | the bound takes the place of `positive`. A bound on the other side (`Let $a<2$.`), and any bound alone after `Let $p$ be a prime.`, are refused: write `Suppose that $a<2$.` |
+| `Let $a>2$.` | one more condition on the `a` from before. Behind a result, it introduces a new `a`. A bound on the other side (`Let $a<2$.`), and any bound alone after `Let $p$ be a prime.`, are refused: write `Suppose that $a<2$.` |
 | `There is a real number $a$ with $a<0$. Moreover, $ab>0$.` in a result | the second sentence is refused, because its `a` may be the one of the text |
 | `For every $a>1$ we have $b>1$.` in a result | refused: the words do not say which `a` is meant. For a condition on the `a` of the text, write `If $a>1$, then $b>1$.` |
 
