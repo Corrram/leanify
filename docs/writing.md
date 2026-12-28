@@ -12968,8 +12968,8 @@ Riemann hypothesis holds"`. These are:
 | words that a restatement says again | `The Riemann hypothesis holds, that is, for every real number $x$, $x^2\ge0$.` In a condition also words that have a reading: `If $x$ is negative, that is, $x>5$, then …` has the condition `$x>5$` |
 | a reason in words | `Since $x$ is small, …`, `… because squaring keeps the order`, `By continuity of $f$, …` (words about an object of the text) |
 | the digits after `\approx` | `$x=\frac23\approx0.67$` |
-| the heading of a result, if it has a formula or a condition | `\begin{theorem}[for $a\ge5$]`. A name, a year and a citation are not listed |
-| the heading of an item or a paragraph with a formula or a condition in it, in a proof also one that states something | `\item \emph{Only for large numbers.} We have $x^2\ge0$.` In a list that continues its sentence such an item is not read |
+| the heading of a result, if it states a condition | `\begin{theorem}[for $a\ge5$]`, `[for large numbers]`. A name, a year, a citation and words like `[Bounds for $n^2$]` are not listed |
+| the heading of an item or a paragraph with a condition in words, in a proof also one that states something | `\item \emph{Only for large numbers.} We have $x^2\ge0$.` A heading with a formula (`\emph{Bounds for $n^2$.}`) is not read, except the [heading of a case](writing.md#hypotheses-assumptions-cases-contradictions) in a proof |
 | a condition in a `\tag` or in a note in the margin | `x^2>25\tag{for $x>5$}` |
 
 If the words matter, write them as a sentence of their own or as a condition: `Suppose that $x<1$.`
