@@ -18691,3 +18691,43 @@ Let $p$ be a prime. Then $a^p\equiv a\pmod p$, where $a$ is an integer.
 
 Let $S$ be the set of all real numbers $x$ with $x^2=a$, where $a$ is a positive real number. Then $S$ is finite.
 = Let $a$ be a positive real number. If $S$ is the set of all real numbers $x$ with $x^2=a$, then $S$ is finite.
+
+# A notation in words names the object that the vocabulary has them for
+
+We write $|I|$ for the length of an interval $I$. \begin{theorem} Then $1\le2$. \end{theorem}
+! and not for an interval: say in a formula what the new sign stands for (We write $|I|$ for $…$.)
+
+Let $I$ be an interval. We write $\ell(I)$ for the length of $I$. \begin{theorem} Then $1\le2$. \end{theorem}
+! and not for $I$, which is a set of numbers here: say in a formula what the new sign stands for
+
+We write $c(I)$ for the center of an interval $I$. \begin{theorem} Then $1\le2$. \end{theorem}
+! and not for an interval: say in a formula what the new sign stands for
+
+We write $s(x)$ for the sign of a real number $x$. \begin{theorem} Then $1\le2$. \end{theorem}
+! and not for a real number: say in a formula what the new sign stands for
+
+We write $\operatorname{sgn}(x)$ for the sign of a real number $x$. \begin{theorem} Let $x$ be a real number. Then $x=\operatorname{sgn}(x)|x|$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $x=\operatorname{sgn}(x)|x|$. \end{theorem}
+
+We write $\chi_A$ for the characteristic function of a set $A$. \begin{theorem} Then $1\le2$. \end{theorem}
+! and not for a set: say in a formula what the new sign stands for
+
+We write $\ell(v)$ for the length of a vector $v$. \begin{theorem} Let $v$ be a vector. Then $\ell(v)\ge0$. \end{theorem}
+= Let $v$ be a vector. We write $\ell(v)$ for the length of $v$. \begin{theorem} Let $v$ be a vector. Then $\ell(v)\ge0$. \end{theorem}
+
+We write $|G|$ for the order of a finite group $G$. \begin{theorem} Let $G$ be a finite group. Then $|G|\ge1$. \end{theorem}
+= We write $|G|$ for the order of a group $G$. \begin{theorem} Let $G$ be a finite group. Then $|G|\ge1$. \end{theorem}
+
+We write $\overline A$ for the closure of a set $A$. \begin{theorem} Let $A$ be a set of real numbers. Then $A\subseteq\overline A$. \end{theorem}
+= Let $A$ be a set of real numbers. We write $\overline A$ for the closure of $A$. \begin{theorem} Let $A$ be a set of real numbers. Then $A\subseteq\overline A$. \end{theorem}
+
+# The convolution of two functions
+
+\begin{definition} Let $f$ and $g$ be integrable functions on $\mathbb{R}$. The \emph{convolution} of $f$ and $g$ is the function $f*g$ defined by $(f*g)(x)=\int_{-\infty}^\infty f(x-t)g(t)\,dt$. \end{definition} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be integrable functions. Then $f*g=g*f$. \end{theorem}
+! an earlier sentence, which is not read, gives the sign $*$ another meaning than the usual one
+
+We write $(f*g)(x)$ for $\int_{-\infty}^\infty f(x-t)g(t)\,dt$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be integrable functions and let $x$ be a real number. Then $(f*g)(x)=(g*f)(x)$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be integrable functions and let $x$ be a real number. Then $\int_{-\infty}^\infty f(x-t)g(t)\,dt=\int_{-\infty}^\infty g(x-t)f(t)\,dt$. \end{theorem}
+
+We write $f*g$ for $f+g$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f*g=g*f$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f+g=g+f$. \end{theorem}
