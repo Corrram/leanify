@@ -4059,6 +4059,50 @@ def rangeConditions (known : List Codes) (toks : List PTok) : List PTok :=
   let (out, changed) := go (is.length + 1) [] is
   if changed then flat out ++ toks.drop body.length else toks
 
+/-- `$a$ or $b$ is zero`, `either $n$ or $n+1$ is even`: `either $a$ is zero or $b$ is zero`. The words behind the verb are said of each of the terms, and the
+whole is one statement beside other words (`$m$ or $n$ is even if and only if $mn$ is even`). Not where the words behind the verb do not end with the clause
+(`$S$ or $T$ is closed and bounded`, `$f(x)$ or $g(x)$ is positive for every $x$`), and not with `not`. -/
+def subjectsWithOr (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  if !has [w!"or"] is then toks else
+  let term (i : Item) : Bool := match i with
+    | .mt ts => ts.head?.any (·.tok == .mopen) && !isStatement ts && !(bodyOf ts).isEmpty && (splitTop (· == .msym 44) (bodyOf ts)).isNone
+    | _ => false
+  let verbs : List Codes := [w!"is", w!"has", w!"divides", w!"belongs", w!"lies", w!"contains"]
+  let links : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"where", w!"then", w!"only", w!"because", w!"since", w!"implies", w!"precisely", w!"exactly"]
+  let joins : List Codes := [w!"and", w!"or", w!"but", w!"while", w!"whereas"]
+  let blocked : List Codes := [w!"not", w!"neither", w!"nor", w!"for", w!"some", w!"every", w!"each", w!"all", w!"any", w!"no", w!"both", w!"either", w!"other", w!"one", w!"such",
+    w!"which", w!"that", w!"whose", w!"with", w!"satisfying", w!"respectively", w!"it", w!"its", w!"they", w!"their", w!"we", w!"so", w!"hence"]
+  let opens (prev : Option Item) : Bool := match prev with
+    | none => true
+    | some p => p.isIn ([[44], [58], [59], w!"that", w!"either", w!"have", w!"get", w!"obtain", w!"hence", w!"thus", w!"so", w!"therefore", w!"suppose", w!"assume", w!"moreover",
+        w!"furthermore", w!"also"] ++ links ++ joins)
+  let rec more : Nat → Items → List (Bool × Item) × Items
+    | 0, r => ([], r)
+    | f + 1, r =>
+      let sep := r.takeWhile fun i => i.key == [44] || i.isIn [w!"or"]
+      match r.drop sep.length with
+      | x :: r' => if sep.isEmpty || !term x then ([], r) else let (l, t) := more f r'; ((has [w!"or"] sep, x) :: l, t)
+      | [] => ([], r)
+  let here (prev : Option Item) (i : Item) (rest : Items) : Option (Items × Items) := do
+    if !term i || !opens prev then none
+    let (l, r) := more (rest.length + 1) rest
+    let v ← r.head?
+    if !(l.getLast?).any (·.1) || !v.isIn verbs then none
+    let p := (r.drop 1).takeWhile fun x => !x.isIn ([[44], [58], [59]] ++ links ++ joins)
+    let after := r.drop (p.length + 1)
+    if p.isEmpty || p.any (·.isIn blocked) || (after.head?.any (·.isIn joins) && !startsClause (after.drop 1)) then none
+    let either : Items := if prev.any (·.isIn [w!"either"]) then [] else say i.pos ph!"either"
+    some (either ++ i :: v :: p ++ l.flatMap fun (_, x) => say x.pos ph!"or" ++ x :: v :: p, after)
+  let rec go : Nat → Items → Items → Items × Bool
+    | f + 1, acc, i :: rest => match here acc.head? i rest with
+      | some (p, t) => ((go f (p.reverse ++ acc) t).1, true)
+      | none => go f (i :: acc) rest
+    | _, acc, is => (acc.reverse ++ is, false)
+  let (out, changed) := go (is.length + 1) [] is
+  if changed then flat out ++ toks.drop body.length else toks
+
 /-- `Then for every $x\in A$ the number $x+1$ is positive`, `… if and only if for every $x\in A$ every $y\in A$ satisfies $φ$`: the comma
 after a quantifier phrase inside a sentence, where a clause begins right after a formula of the phrase. -/
 def innerComma (is : Items) : Step := (do
