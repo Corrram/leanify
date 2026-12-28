@@ -18679,3 +18679,29 @@ Let $x$ and $y$ be real numbers. Then $x^3\le y^3$ for all $x\le y$.
 
 Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)\le f(y)$ for all $x\le y$. Then $f(1)\le f(2)$. \end{theorem}
 ! the plural does not say whether the phrase introduces both of them or $x$ alone
+
+# The conditions of a range behind `such that` and `with` hold as long as the range does
+
+For every integer $n$ such that $n$ is even, $n^2$ is even. If $n>2$, then $n$ is not prime.
+= For every integer $n$, if $n$ is even, then $n^2$ is even. For every integer $n$, if $n$ is even and $n>2$, then $n$ is not prime.
+
+For every set $A$ such that $1\in A$, the set $A$ is nonempty. If $A$ is finite, then $A$ has a largest element.
+= For every set $A$ such that $1\in A$, the set $A$ is nonempty. For every set $A$, if $1\in A$ and $A$ is finite, then $A$ has a largest element.
+
+For every group $G$ such that $G$ is cyclic, $G$ is abelian. If $H$ is a subgroup of $G$, then $H$ is cyclic.
+= For every group $G$, if $G$ is cyclic, then $G$ is abelian. For every group $G$ and every subgroup $H$ of $G$, if $G$ is cyclic, then $H$ is cyclic.
+
+For every prime $p$ such that $p>2$, $p$ is odd. If $p<5$, then $p=3$.
+= For every prime $p$, if $p>2$, then $p$ is odd. For every prime $p$, if $p>2$ and $p<5$, then $p=3$.
+
+For every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)=0$, we have $f(0)<1$. If $f$ is constant, then $f(1)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(0)=0$. Then $f(0)<1$. If $f$ is constant, then $f(1)=0$.
+
+For every integer $n$, if $n$ is even, then $n^2$ is even. If $n>2$, then $n^2>4$.
+= For every integer $n$, if $n$ is even, then $n^2$ is even. For every integer $n$, if $n>2$, then $n^2>4$.
+
+For every integer $n$, if $n$ is even, then there is an integer $k$ such that $n=2k$. If $n$ is odd, then $n^2$ is odd.
+= For every integer $n$, if $n$ is even, then there is an integer $k$ such that $n=2k$. For every integer $n$, if $n$ is odd, then $n^2$ is odd.
+
+For every integer $n$ such that $n$ is even, if $n>2$, then $n$ is not prime. If $n>5$, then $n^2>25$.
+! the words do not say whether this one is added to it or takes its place
