@@ -14840,6 +14840,12 @@ Let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. Suppose that $f(k)=0$ if $k\
 Let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. Suppose that $f(k)=0$ for all $k<0$. Then $f(-1)=0$.
 = Let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. Suppose that $f(j)=0$ for all $j<0$. Then $f(-1)=0$.
 
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(kx)=kf(x)$ for all $k<0$ and all $x\in\mathbb{R}$. Then $f(0)=0$.
+! is written for an integer and for a real constant
+
+There is $k<0$ with $k^2=4$.
+! is written for an integer and for a real constant
+
 # A letter that is a real number by its name, at the end of a sum
 
 Let $r\ge1$. Then $\sum_{i=1}^ri\ge1$.
