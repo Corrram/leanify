@@ -36534,6 +36534,8 @@ structure CState where
   ownCore : List CoreWord := []
   /-- The definition of the logarithm that the article makes, the spelling that it has there (`\log` or `\ln`), and the sentence. -/
   ownLog : Option (Nat × Codes × Codes) := none
+  /-- The signs of the operations that the article defines by an equation with the range behind it (`opsDefined`). -/
+  ownOps : List Codes := []
   /-- The finding for the next sentence, whatever it says. -/
   forced : Option Codes := none
   /-- The last sentence that says something itself, and not the one before it again (`That is, …`): its environment, the items that it is in, its tokens, and the
@@ -38483,6 +38485,18 @@ def groupsOf : List Nat → List PTok → List (Nat × List PTok)
     | some (g, r) => (k, (g.drop 1).dropLast) :: groupsOf ks r
     | none => []
 
+/-- The signs of the operations that a sentence defines by an equation with the range behind it, `Define $x\star y=x+2y$ for $x,y\in\mathbb{R}$.`: its first formula is the
+equation. -/
+def opsDefined (toks : List PTok) : List Codes :=
+  let signOf (ts : List PTok) : Option Codes := match Natural.letterAt (Natural.bodyOf ts) with
+    | some (_, op :: r) => match op.tok with
+      | .cmd n => if Natural.isOwnOperation op.tok && ((Natural.letterAt r).bind fun x => x.2.head?).any (fun u => u.tok == .msym 61 || u.tok == .cmd w!"coloneqq") then
+          some (92 :: n) else none
+      | _ => none
+    | _ => none
+  let signs : List (Option Codes) := (Natural.items toks).filterMap fun i => match i with | .mt ts => some (signOf ts) | _ => none
+  if signs.head?.any (·.isSome) then signs.filterMap id else []
+
 open Compile in
 /-- The notations `tpls` of the article in the formulas of a sentence (`Notation.rewriteAll`). A letter that the result, the sentence or the formula
 introduces is this letter, and no notation that begins with it (`$d(d+1)$` after `Let $d$ be an integer.`, where the article writes `$d(n)$` for the number
@@ -38493,14 +38507,23 @@ letter what the text says of its own (`St.asNew`, `anewEnough`). Of the letters 
 does not state: no new letter takes their place. Nor is a notation read to which a sentence that is not read has given another meaning
 (`Template.ended`), unless this sentence says that it is about objects of another kind (`e/W` of an edge `e\in E`, and here `F/W` with `F\subseteq E`). The
 second value: such a finding about the notation of a sign (`SymMacro`); the third one: the state with the notations that the sentence settles. -/
-def withNotations (st : St) (sec env : Nat) (proved : Option Nat) (only assumed : List Codes) (tpls : List Template) (toks : List PTok) (inForce declared : List Tok) :
-    List PTok × Option Codes × St :=
+def withNotations (st : St) (sec env : Nat) (proved : Option Nat) (only assumed : List Codes) (tpls : List Template) (toks : List PTok) (inForce declared : List Tok)
+    (ownOps : List Codes := []) : List PTok × Option Codes × St :=
   let written (c : SymMacro) : Bool := toks.any fun p => p.math && p.tok == .cmd (c.sym.drop 1)
   let macros := st.symMacros.filter fun (c : SymMacro) => !(c.owes.isEmpty && c.ended.isEmpty) && written c
   -- (the operation signs that the article explains by a notation here, and by nothing else)
-  let operations : List Codes := ((st.symMacros.filter fun (c : SymMacro) => c.on.isNone && Math.opSyms.contains (c.sym.drop 1) && written c &&
+  let explained : List Codes := (st.symMacros.filter fun (c : SymMacro) => c.on.isNone && Math.opSyms.contains (c.sym.drop 1) && written c &&
     (match c.env with | some e => e == env || proved == some e | none => !st.globs.any fun (g : Glob) => g.key == c.sym) &&
-    !(st.envBinders ++ st.fixedAt sec).any fun b => b.name == c.sym).map fun (c : SymMacro) => c.sym).eraseDups
+    !(st.envBinders ++ st.fixedAt sec).any fun b => b.name == c.sym).map fun (c : SymMacro) => c.sym
+  -- (and those that it defines as functions, `Define $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$.` The operations of `Math.opSyms` stand between two products where the range is said
+  -- in front, `For $x,y\in\mathbb{R}$ let $x\star y=x+2y$.`, as those that the article binds, and take parentheses in a sum: the grammar of the formulas sees to that)
+  let ownSigns : List Codes := toks.filterMap fun p => match p.tok with
+    | .cmd n =>
+      let sym : Codes := 92 :: n
+      if p.math && Natural.isOwnOperation p.tok && (ownOps.contains sym || !Math.opSyms.contains n) && !(st.envBinders ++ st.fixedAt sec).any (fun b => b.name == sym) &&
+        st.globs.zipIdx.any (fun (g, i) => g.key == sym && (match g.ty with | .fn _ _ => true | _ => false) && Elab.visibleIn st i) then some sym else none
+    | _ => none
+  let operations : List Codes := (explained ++ ownSigns).eraseDups
   if tpls.isEmpty && macros.isEmpty && operations.isEmpty then (toks, none, st) else
   -- (of the notations to which an unread sentence has given another meaning, those that a later sentence has explained anew are gone)
   let endedBy (es : List Ended) : Option Codes := (es.find? fun (e : Ended) => e.env.all fun e => e == env || proved == some e).map (·.message)
@@ -39393,7 +39416,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     (st0.globs.zipIdx.filter fun (_, i) => Elab.visibleIn st0 i).map (·.1.key)
   let st0 := if st0.asNew.isEmpty then st0 else { st0 with asNew := [] }
   let noted : List PTok × Option Codes × St := if Notation.declares s.toks then (s.toks, none, st0) else
-    withNotations st0 s.ctx.sec s.ctx.env proved only s.ctx.assumed templates s.toks (avoidVars.filterMap Math.keyTok) (st0.letters.filterMap Math.keyTok)
+    withNotations st0 s.ctx.sec s.ctx.env proved only s.ctx.assumed templates s.toks (avoidVars.filterMap Math.keyTok) (st0.letters.filterMap Math.keyTok) c.ownOps
   let s := { s with toks := noted.1 }
   let st0 := noted.2.2
   let st0 := if st0.pendingFinding.isSome then st0 else { st0 with pendingFinding := noted.2.1 }
@@ -43269,7 +43292,10 @@ def numberSetsOf (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Sent
     if old.isEmpty then .inl s' else
     let r := compileOneScoped envs { c with st := { c.st with hiddenIn := old.map (fun (_, i) => (i, none)) ++ c.st.hiddenIn } } s'
     let new := r.st.globs.zipIdx.drop c.st.globs.length
-    let same : Bool := !new.isEmpty && new.all fun (g, i) => old.any fun (g', i') => g'.key == g.key && c.st.values[i']? == r.st.values[i]?
+    -- (in a result the definitions have names of their own, `\@n1`, in the order of the symbols)
+    let own := Marks.ownSets s.toks
+    let same : Bool := !new.isEmpty && new.zipIdx.all fun ((g, i), j) => old.any fun (g', i') =>
+      (g'.key == g.key || own.length == new.length && own[j]? == some g'.key) && c.st.values[i']? == r.st.values[i]?
     if same && old.length == new.length then .inr { c with idx := c.idx + 1, outcomesRev := .compiled [] [] :: c.outcomesRev, prev := s.toks, prevEnv := s.ctx.env, prevItems := s.ctx.items } else .inl s
   | _, _ => .inl s
 
@@ -44301,6 +44327,7 @@ def compileOneOwn (envs : List (Codes × Nat)) (c : CState) (s0 : Sentence) : CS
   let own := if r.wasRead then ownCoreAfter c r s else c.ownCore
   { r with
     ownCore := own, ownLog := if r.wasRead then ownLogAfter c r s else c.ownLog, forced := none
+    ownOps := if r.wasRead then ((opsDefined s.toks).filter fun k => (r.st.globs.drop c.st.globs.length).any fun (g : Glob) => g.key == k) ++ c.ownOps else c.ownOps
     st := if own.isEmpty || r.st.notions.length + r.st.nouns.length + r.st.objNouns.length + r.st.classes.length + r.st.named.length + r.st.ops.length + r.st.preds.length +
         r.st.prefixed.length ≤ c.st.notions.length + c.st.nouns.length + c.st.objNouns.length + c.st.classes.length + c.st.named.length + c.st.ops.length +
         c.st.preds.length + c.st.prefixed.length then r.st else withMarks (ownNames own) r.st }
