@@ -12642,22 +12642,22 @@ As usual, a ring is commutative. \begin{lemma} Let $R$ be a ring. Then $0\in R$.
 # A stressed word in the conclusion of `If …, then …`: in the running text, the sentence can say what the word means, and the word has no usual meaning then
 
 If larger arguments have larger values, then $f$ is \emph{increasing}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(1)>0$. \end{theorem}
-! a sentence that is not read says what `increasing` means in this article
+! a sentence that is not read emphasizes `increasing` as a definition does
 
 If the graph of a function goes up, then the function is \emph{increasing}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
-! a sentence that is not read says what `increasing` means in this article
+! a sentence that is not read emphasizes `increasing` as a definition does
 
 If the wibble of an integer $n$ is good, then $n$ is \emph{even}. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
-! a sentence that is not read says what `even` means in this article
+! a sentence that is not read emphasizes `even` as a definition does
 
 If $x$ is a wibble, then $x$ is \emph{positive}. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
-! a sentence that is not read says what `positive` means in this article
+! a sentence that is not read emphasizes `positive` as a definition does
 
 If $n>7$, then $n$ is \emph{even}. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
-! a sentence that is not read says what `even` means in this article
+! a sentence that is not read emphasizes `even` as a definition does
 
 \begin{remark} If the graph of a function goes up, then the function is \emph{increasing}. \end{remark} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
-! a sentence that is not read says what `increasing` means in this article
+! a sentence that is not read emphasizes `increasing` as a definition does
 
 Because of this, an integer is \emph{even} if its wibble is good. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
 ! a sentence that is not read says what `even` means in this article
@@ -12684,6 +12684,151 @@ As usual, we count zero as a positive number. \begin{theorem} Let $x$ be a posit
 
 Recall that a sequence is increasing if every term is larger than the one before it. \begin{theorem} Let $(a_n)$ be an increasing sequence of real numbers. Then $a_1\le a_2$. \end{theorem}
 ! a sentence that is not read says what `increasing` means in this article
+
+# Conventions about words: `below` says a side, and `not` belongs to what the word means
+
+Throughout, bounded means bounded above and below. \begin{theorem} Let $A\subseteq\mathbb{R}$ be a nonempty bounded set. Then $A$ has a supremum. \end{theorem}
+= \begin{theorem} Let $A\subseteq\mathbb{R}$ be a nonempty bounded set. Then $A$ has a supremum. \end{theorem}
+
+Throughout, bounded means bounded above and below. \begin{theorem} Let $A\subseteq\mathbb{R}$ be a nonempty bounded set. Then $A$ has a supremum. \end{theorem}
+~ Throughout, bounded means bounded above. \begin{theorem} Let $A\subseteq\mathbb{R}$ be a nonempty bounded set. Then $A$ has a supremum. \end{theorem}
+
+By a bounded set we mean a set that is bounded above and below. \begin{theorem} Let $A\subseteq\mathbb{R}$ be a bounded set. Then $A$ is bounded above. \end{theorem}
+= By a bounded set we mean a set that is bounded. \begin{theorem} Let $A\subseteq\mathbb{R}$ be a bounded set. Then $A$ is bounded above. \end{theorem}
+
+In this paper, tame means bounded below. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f+1$ is tame. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be bounded below. Then $f+1$ is bounded below. \end{theorem}
+
+In this paper, tame means bounded above and below. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f+1$ is tame. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be bounded. Then $f+1$ is bounded. \end{theorem}
+
+Below, increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be strictly increasing. Then $f$ is injective. \end{theorem}
+
+By an irrational number we mean a real number that is not rational. \begin{theorem} Let $x$ be an irrational number. Then $x+1$ is an irrational number. \end{theorem}
+= Throughout, an irrational number means a real number that is not rational. \begin{theorem} Let $x$ be an irrational number. Then $x+1$ is an irrational number. \end{theorem}
+
+By an unbounded set we mean a set that is not bounded. \begin{theorem} Let $A\subseteq\mathbb{R}$ be an unbounded set. Then $A$ is infinite. \end{theorem}
+= Throughout, an unbounded set means a set that is not bounded. \begin{theorem} Let $A\subseteq\mathbb{R}$ be an unbounded set. Then $A$ is infinite. \end{theorem}
+
+Increasing means strictly increasing, but not in the proof of Theorem 1. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+! says what `increasing` means
+
+Increasing means strictly increasing, not only nondecreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+! says what `increasing` means
+
+# Conventions about named letters in other words: read as `Throughout, $x$ and $y$ denote …`, or no result takes the letters for any real numbers
+
+The letters $x$ and $y$ always denote positive real numbers. \begin{theorem} We have $x+y>0$. \end{theorem}
+= Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} We have $x+y>0$. \end{theorem}
+
+Throughout, the letters $\varepsilon$ and $\delta$ denote positive real numbers. \begin{theorem} We have $\varepsilon+\delta>0$. \end{theorem}
+= Throughout, $\varepsilon$ and $\delta$ denote positive real numbers. \begin{theorem} We have $\varepsilon+\delta>0$. \end{theorem}
+
+As usual, $\varepsilon$ denotes a positive real number. \begin{theorem} We have $\varepsilon^2>0$. \end{theorem}
+= Throughout, $\varepsilon$ denotes a positive real number. \begin{theorem} We have $\varepsilon^2>0$. \end{theorem}
+
+We use the letters $x$ and $y$ for positive real numbers. \begin{theorem} If $x<y$, then $x^2<y^2$. \end{theorem}
+= Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} If $x<y$, then $x^2<y^2$. \end{theorem}
+
+The variables $\alpha$ and $\beta$ are always positive. \begin{theorem} If $\alpha<\beta$, then $\alpha^2<\beta^2$. \end{theorem}
+= Throughout, $\alpha$ and $\beta$ denote positive real numbers. \begin{theorem} If $\alpha<\beta$, then $\alpha^2<\beta^2$. \end{theorem}
+
+Throughout, $x\in[0,1]$. \begin{theorem} We have $x^2\le x$. \end{theorem}
+= Throughout, let $x\in[0,1]$. \begin{theorem} We have $x^2\le x$. \end{theorem}
+
+Throughout this article, $x,y>0$. \begin{theorem} If $x<y$, then $x^2<y^2$. \end{theorem}
+= Throughout, let $x,y>0$. \begin{theorem} If $x<y$, then $x^2<y^2$. \end{theorem}
+
+As usual, $n$ denotes a positive integer. \begin{theorem} We have $n\ge1$. \end{theorem}
+= Throughout, $n$ denotes a positive integer. \begin{theorem} We have $n\ge1$. \end{theorem}
+
+The letters $\varepsilon$ and $\delta$ always denote positive real numbers. \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_n\to0$. Then for every $\varepsilon$ there is $N\in\mathbb{N}$ with $|a_n|\le\varepsilon$ for all $n\ge N$. \end{theorem}
+! an earlier sentence says what $\varepsilon$ is
+
+Throughout, $x\in[0,1]$. \begin{theorem} For every $x$ we have $x^2\le x$. \end{theorem}
+! an earlier sentence says what $x$ is
+
+Throughout, we assume that $x$ and $y$ are positive. \begin{theorem} For all $x$ and $y$ we have $x+y>0$. \end{theorem}
+! an earlier sentence, which is not read, says what $x$ and $y$ are
+
+Unless otherwise stated, $x$ denotes a positive real number. \begin{theorem} For every $x$ we have $2x>x$. \end{theorem}
+! an earlier sentence, which is not read, says what $x$ is
+
+All variables are positive. \begin{theorem} If $\alpha<\beta$, then $\alpha^2<\beta^2$. \end{theorem}
+! say here what $\alpha$ and $\beta$ are
+
+The letters $x$ and $y$ always denote positive real numbers. \begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. \end{theorem}
+
+The letter $x$ always denotes a positive real number. \begin{theorem} For every integer $n$ we have $n^2\ge0$. \end{theorem}
+= \begin{theorem} For every integer $n$ we have $n^2\ge0$. \end{theorem}
+
+# `Recall that … is called …` with the usual meaning changes nothing, and with another one it is the definition
+
+Recall that an integer $n$ is called even if $n=2k$ for some integer $k$. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+= \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+
+Recall that an integer $n$ is said to be \emph{even} if $n=2k$ for some integer $k$. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+= \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+
+As usual, an integer $n$ is called \emph{even} if $n=2k$ for some integer $k$. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+= \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+
+Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is called convex if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and all $t\in[0,1]$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{theorem}
+
+Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and $t\in[0,1]$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{theorem}
+
+Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{even} if $f(-x)=f(x)$ for all $x\in\mathbb{R}$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be even. Then $f(1)=f(-1)$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be even. Then $f(1)=f(-1)$. \end{theorem}
+
+Recall that an integer $n$ is called \emph{even} if $n=4k$ for some integer $k$. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is divisible by $4$. \end{theorem}
+~ \begin{theorem} Let $n$ be an even integer. Then $n^2$ is divisible by $4$. \end{theorem}
+
+# What the objects of a kind need not be: nothing changes, unless the notion has the property by its definition
+
+Groups are not assumed to be finite. \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+= \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+
+We do not assume that groups are abelian. \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+= \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+
+In this article, groups need not be finite or abelian. \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+= \begin{theorem} Let $G$ be a group and let $a,b\in G$ with $ab=1$. Then $ba=1$. \end{theorem}
+
+Rings are not necessarily commutative. \begin{theorem} Let $R$ be a ring and let $a\in R$. Then $a\cdot0=0$. \end{theorem}
+= \begin{theorem} Let $R$ be a ring and let $a\in R$. Then $a\cdot0=0$. \end{theorem}
+
+Functions are not assumed to be continuous. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)^2\ge0$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)^2\ge0$. \end{theorem}
+
+Topological spaces are not required to be Hausdorff. \begin{theorem} Let $X$ be a compact topological space. Then every closed subset of $X$ is compact. \end{theorem}
+= \begin{theorem} Let $X$ be a compact topological space. Then every closed subset of $X$ is compact. \end{theorem}
+
+Graphs are not assumed to be connected. \begin{theorem} Every tree is a connected graph. \end{theorem}
+= \begin{theorem} Every tree is a connected graph. \end{theorem}
+
+Rings need not have an identity. \begin{theorem} Let $R$ be a ring and let $a\in R$. Then $a\cdot0=0$. \end{theorem}
+! says what `ring` means
+
+Rings are not assumed to be commutative or to have a unit. \begin{theorem} Let $R$ be a ring and let $a\in R$. Then $a\cdot0=0$. \end{theorem}
+! says what `rings` means
+
+Fields are not assumed to be commutative. \begin{theorem} Let $K$ be a field and let $a\in K$. Then $a\cdot0=0$. \end{theorem}
+! says what `fields` means
+
+Graphs are not assumed to be finite. \begin{theorem} Every tree is a connected graph. \end{theorem}
+! says what `graphs` means
+
+# An emphasized word in a consequence of the running text can be a definition or not
+
+If a function is differentiable, then it is \emph{continuous}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
+! emphasizes `continuous` as a definition does
+
+If a function is differentiable, then it is continuous. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
 
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
