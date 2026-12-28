@@ -27580,8 +27580,8 @@ def outsidePhrases (st : St) (binds : List Bind) (cls : List CClause) : List Cod
 def conditionsTooEarly (st : St) (bs : List Bind) : List Codes :=
   let bs := bs.flatMap (eachBind 8)
   let own (b : Bind) : List Codes := match b with | .noun np => npNew np | _ => []
-  ((List.range bs.length).flatMap fun i => match bs[i]? with
-    | some (.ifCond φ) =>
+  ((List.range bs.length).flatMap fun i => match (bs[i]? : Option Bind) with
+    | some (Bind.ifCond φ) =>
       let behind := (bs.drop (i + 1)).flatMap own
       let before := (bs.take i).flatMap fun (b : Bind) => lettersOfBind b ++ listsOfBind b
       (conditionLetters st φ).filter fun v => behind.contains v && !before.contains v
@@ -32725,7 +32725,8 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
         let free := clauseFree st [] { cites := [], clause := cl }
         let sc : Scope := (x, .real) :: scopeOf st.envBinders ++ scopeOf (st.fixedAt c.ctx.sec)
         for m in statedIn 16 cl do
-          if (match m with | .chain _ rs => rs.any (·.1 == .eq) | _ => false) then
+          let equation : Bool := match m with | .chain _ rs => rs.any (·.1 == .eq) | _ => false
+          if equation then
             if let some v := (← newLetters sc m).find? free.contains then fail E.final (setValuesText v)
     let (d1, c1) ← assumeIn c [.noun np] [] (also := clauseFree st [] { cites := [], clause := hyp })
     let (d2, c2) ← chosenWith c (lettersOfLet st (.noun np)) [hyp]
