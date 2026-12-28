@@ -13021,7 +13021,7 @@ letter will do. These are refused:
 | `We first consider the easy case, that is, $x\le1$.`, `We exclude the trivial case, that is, $x\le1$.` | a finding: the words choose a case, and nothing is claimed. Write `Suppose first that $x\le1$.` |
 | `Suppose that $x>0$ and $y$ is positive, that is, $y>0$.`, `… is called neat if it is finite and has no negative elements, that is, …` | several conditions joined by `and`: all of them and the restatement. So each of them has to be read |
 | `If $x$ is zero or $y$ is zero, that is, if $xy=0$, then …` | the restatement repeats the word `if`, so it stands for the whole condition. The same with `Suppose that $A$ or $B$, that is, that $C$.` |
-| `$n^2+n$ is a multiple of $2$, that is, $n^2+n$ is even.` | two claims. If the words before `that is` have no reading, the restatement alone is the claim, and the check lists them as [passed over](writing.md#words-that-no-claim-says). If they define something (`The function $g\colon\mathbb{R}\to\mathbb{R}$ given by $g(x)=x^2$ is convex, that is, …`), the sentence may be refused: then write two sentences |
+| `$n^2+n$ is a multiple of $2$, that is, $n^2+n$ is even.` | two claims. If the words before `that is` are not read there, the restatement alone is the claim, and the check lists them as [passed over](writing.md#words-that-no-claim-says). If they define something (`The function $g\colon\mathbb{R}\to\mathbb{R}$ given by $g(x)=x^2$ is convex, that is, …`), the sentence may be refused: then write two sentences |
 | `If $x>2$, then $x^2>4$, so $x^2$ is large, that is, $x^2>3$.` | the restatement stands for the last clause alone. The formula before it, `$x^2>4$`, is a claim of its own, and the condition holds for both |
 | `$n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even.` (`and` without the comma, a semicolon; also behind a reason) | the same: `$n^2$ is even` is a claim of its own |
 | `Either $a<b$, that is, $b-a>0$, or $a\ge b$.` | the restatement belongs to its alternative: `Either $a<b$ and $b-a>0$, or $a\ge b$.` In a condition (`If either …, then`) the restatement takes the place of `$a<b$`. Without `either` the sentence is refused |
@@ -14607,6 +14607,7 @@ These sentences are read, and an author may mean something else:
 | `In this case, $A$.`, `Without loss of generality, $a>0$.`; in a proof, `Suppose not.` | the condition: `If $x>0$, then $A$.`, `Suppose that $a>0$.`, `Suppose, for contradiction, that $x>1$.` |
 | `If $x>0$, then $x^3>0$. Otherwise, $x^3\le0$.` | `If $x>0$, then $x^3>0$. If $x\le0$, then $x^3\le0$.` |
 | `$x^2>0$, in other words, $x\ne0$`; `There is exactly one real number $x$ with $x^3=8$, namely $2$.` | `$x^2>0$, that is, $x\ne0$`; `$x^3=8$ if and only if $x=2$` |
+| `That is, if $G$ is a cyclic group and $H$ is a subgroup of $G$, then $H$ is cyclic.` | without `That is,`, or with `for every` in place of `if`: `That is, for every cyclic group $G$, every subgroup $H$ of $G$ is cyclic.` |
 
 ### Words that are not read
 
