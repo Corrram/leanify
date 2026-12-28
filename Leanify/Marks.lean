@@ -863,7 +863,9 @@ def tellings (ts : List PTok) : List Telling :=
           (·.key != [44])).reverse), false)
     -- `…, denoted $q$, …`, `we call this number $q$`
     else if lead.head?.any (·.isIn [w!"denoted"]) || (lead.head?.any (·.isIn [w!"written"]) && (lead.drop 1).head?.any (·.isIn [w!"is", w!"are", w!"be"]) && value.isEmpty && tail.isEmpty) then some (how, true, ((lead.drop 1).takeWhile (·.key != [44])).reverse, false)
-    else if (lead.take 5).any (·.isIn [w!"call", w!"called"]) && (lead.take 5).all (fun i => !i.isM) && tail.isEmpty then
+    -- (not `is called the geometric mean of $a$ and $b$`)
+    else if (lead.take 5).any (·.isIn [w!"call", w!"called"]) && (lead.take 5).all (fun i => !i.isM) && tail.isEmpty &&
+        !lead.head?.any (·.isIn [w!"of", w!"in", w!"for", w!"to", w!"by", w!"at", w!"on", w!"with", w!"from", w!"between", w!"over", w!"than"]) then
       some (how, true, ((lead.takeWhile (!·.isIn [w!"call", w!"called"])).reverse), false)
     else
     let isA := after [ph!"is always", ph!"are always", ph!"will always be", ph!"will be", ph!"shall be", ph!"is", ph!"are"] tail
