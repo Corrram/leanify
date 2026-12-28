@@ -41015,7 +41015,7 @@ def ownWordsOf (st : St) (behind : Nat → Bool) (s : Sentence) (letters : List 
   let more (core new : List (List Codes × List Nat)) : List (List Codes × List Nat) := core ++ new.filter fun x => !core.any fun (y : List Codes × List Nat) => y.1 == x.1
   -- (`If a function is differentiable, then it is \emph{continuous}.` in a result says of the object that it is so, not when an object is called so. In the running text it can be either)
   let ofResult : Bool := match s.ctx.kind with | .text => false | .result n => ![w!"definition", w!"remark", w!"example"].contains n | .proof => true
-  let asserts : Bool := !inDef && !namesIt && (Natural.items s.toks).head?.any fun i => i.isIn [w!"since", w!"because"] || (ofResult && i.isIn [w!"if", w!"when", w!"whenever"])
+  let asserts : Bool := ofResult && !namesIt && (Natural.items s.toks).head?.any (·.isIn [w!"if", w!"when", w!"whenever"])
   let core := if runs.isEmpty || asserts then core else more core (coreDefined st true letters s.toks (some runs))
   -- (`Integers whose last digit is a $4$ are \emph{even}.`)
   let core := if asserts then core else more core ((emphasizedCore st.vocab inDef s.toks).map (·, []))

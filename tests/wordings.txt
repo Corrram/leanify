@@ -12372,6 +12372,12 @@ If $n>7$, then $n$ is \emph{even}. \begin{theorem} Let $n$ be an even integer. T
 \begin{remark} If the graph of a function goes up, then the function is \emph{increasing}. \end{remark} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
 ! a sentence that is not read says what `increasing` means in this article
 
+Because of this, an integer is \emph{even} if its wibble is good. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+! a sentence that is not read says what `even` means in this article
+
+Since the graph matters, a function is \emph{increasing} whenever its graph goes up. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
+
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
 By a prime we mean an odd prime number. \begin{theorem} The number $2$ is a prime. \end{theorem}
