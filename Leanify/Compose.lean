@@ -203,7 +203,7 @@ front of the statements before it, say of the letters that they introduce; `earl
 letters in force that a condition there is about. `goesOn`: the statement that is read stands behind `, with` (`Run.goesOn`). `hyp`: the statement is one of a
 condition or an assumption. `objects`: the letters of the phrases `there is … such that` that it is a condition of. `olds`: the letters in force before
 the sentence that a phrase `there is` in front of this statement or an earlier one introduces again (`Scope.older`). `start`: the words that are read are the
-first ones of a claim. -/
+first ones of a claim. `indices`: the letters in force of which only the range of a definition speaks, `n` after `Let $a_n=\frac1n$ for $n\ge1$.` -/
 structure Env where
   parse : Items → Option Sent
   known : List Codes
@@ -225,6 +225,7 @@ structure Env where
   objects : List Codes := []
   olds : List Codes := []
   start : Bool := false
+  indices : List Codes := []
 
 def Env.with (e : Env) (ls : List Codes) : Env := { e with known := ls ++ e.known, vars := ls ++ e.vars, own := ls ++ e.own }
 
@@ -746,6 +747,8 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
     if f.key != w!"for" || !(s.isM || s.isIn rangeWords || starts ph!"for infinitely many" is || sized (is.drop 1)) then .ok none else
     let here := is.takeWhile fun i => !i.isIn [[44], [59], w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided", w!"then", w!"only",
       w!"precisely", w!"exactly", w!"implies", w!"imply"]
+    -- (`Suppose that $a=bk$ for some integer $k$ and that $c>0$.`: `and that` begins the next part)
+    let here := here.take (((List.range here.length).find? fun j => (here[j]?).any (·.isIn [w!"and", w!"or", w!"but"]) && (is[j + 1]?).any (·.key == w!"that")).getD here.length)
     let ends := here.length :: ((List.range here.length).reverse.filter fun j => j > 1 && (here[j]?).any (·.isIn [w!"and", w!"or", w!"but"]))
     -- (`for all real numbers $x$ with $x>3$ and $B$ is not empty`: a clause in words that names no `x` is no object of `with`)
     let apart (s : Scope) (q : Items) : Bool := match cutLast [ph!"and", ph!"or", ph!"but"] q with
@@ -768,7 +771,11 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
       -- (`such that $x>3$ and every $y\in B$ is negative`: the last words name `B` alone, `y` is their own)
       let states := startsStatement last && last.any (·.isIn verbWords)
       let ls := if states then freeIn e last else lettersIn last
-      if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !e.lenient then unclear unclearRange
+      -- (`for all $x>0$ and all $n\ge1$`: a range of its own, also where an `n` is in force. `for all $x>0$ and $n\ge1$` after `Let $a_n=\frac1n$ for $n\ge1$.`)
+      let ranges : Bool := !states && (last.head?.any (·.isIn [w!"all", w!"every", w!"each", w!"any"]) || match last with
+        | [.mt ts] => !(headsOf ts).isEmpty && (headsOf ts).all e.indices.contains
+        | _ => false)
+      if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !ranges && !e.lenient then unclear unclearRange
       else .ok (some ({ s with words := is.take j }, is.drop j))
   | _ => .ok none
 
@@ -1035,6 +1042,10 @@ def unclearApposed : Codes :=
 /-- `$A$ or $B$, with $C$`. -/
 def unclearWithOr : Codes :=
   w!"what stands behind `, with` may be about the last alternative alone or about both: write `both … and` in the alternative ($A$, or both $B$ and $C$), or `and` behind it (either $A$ or $B$, and $C$)"
+
+/-- `There is a real number $x$ with $x^2=a$ if and only if $a\ge0$, for every real number $a$.` -/
+def unclearRangeOver : Codes :=
+  w!"the range at the end may be about the whole sentence or about the object of `there is` alone: put it in front (For every $a$, there is $x$ with $A$ if and only if $B$), or behind `such that` (There is $x$ such that for every $a$ we have $A$ if and only if $B$)"
 
 /-- `There are exactly two integers $k$ with $A$ or $B$`, where `B` does not name `k`. -/
 def unclearCounted : Codes :=
@@ -2112,6 +2123,12 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let n := more.length
     let grp := (rs.drop k).take (i + 1 - k + n)
     if k < i && meet r.again t.own && !e.lenient then unclear unclearReach
+    -- (`There is $x$ with $x^2=a$ if and only if $a\ge0$, for every $a$`: one `x` for all `a`, or the existence as one side of the equivalence? So it is where what stands behind
+    -- the link does not name the object. `there is $x$ with $x\ge a$, for every $a$` is about one `x`)
+    let there : List Codes := ((rs.take (k + 1)).drop start).flatMap fun s => (s.fronts.filter (·.kind == .exist)).flatMap (·.own)
+    let about : Bool := ((rs[k]?).any fun s => s.fronts.any (·.kind == .exist)) || (rs[k]?).any fun s => there.any (s.leaves e)
+    let other := (grp.drop 1).dropWhile fun s => !(s.op.isLink || s.op == .or)
+    if !e.lenient && !t.own.isEmpty && !there.isEmpty && about && !other.isEmpty && !other.any (fun s => there.any (s.leaves e)) then unclear unclearRangeOver
     -- (`every $x\in A$ satisfies $x<k$ for some integer $k$`: the range stands under the words of its own statement, `one`)
     let alone := k == i && n == 0 && (r.above t || r.introduces t)
     if !alone && grp.any fun s => s.introduces t || (s.above t && meet (s.names e) t.own) then unread
@@ -2891,14 +2908,14 @@ names of the article; `constants`: the letters among them that are numbers, `\pi
 `A and B if and only if C` gets no reading (the author's sentence may say it of one statement, `$a$ divides both $b$ and $c$ if and only if $C$`). An
 error is the finding about its grouping, with whether each of its statements is read. `together`: the displays whose words join statements, which stand
 in the line here. `ofResult`: the letters that the result has introduced before; `given`: those that a part of the author's sentence in front of this
-one has introduced; `loose`: `Env.loose`; `ofText`: the letters of the running text that the result has not used. -/
+one has introduced; `loose`: `Env.loose`; `ofText`: the letters of the running text that the result has not used; `indices`: `Env.indices`. -/
 def read (parse : List PTok → Option Sent) (vars names constants : List Codes) (toks : List PTok) (reworded : Bool := false) (together : List (Nat × Nat) := [])
-    (ofResult given loose ofText : List Codes := []) :
+    (ofResult given loose ofText indices : List Codes := []) :
     Option (Except (Codes × Bool) Reading) :=
   let is := items (sentenceBody (punctuationOut toks))
   let is := match is.getLast? with | some i => if i.key == [44] then is.dropLast else is | none => is
   let pos := posOf is
-  let e := envOf parse vars names constants pos reworded together ofResult given loose
+  let e := { envOf parse vars names constants pos reworded together ofResult given loose with indices }
   let joined := has (w!"such" :: enders.filter fun w => ![w!"as", w!"so", w!"given", w!"in", w!"just"].contains w) is
   if is.length > 200 || !(joined || has [w!"suppose", w!"assume"] (is.take 4)) ||
       is.head?.any (·.isIn [w!"let", w!"define", w!"denote", w!"write", w!"set", w!"put", w!"fix", w!"call"]) ||
