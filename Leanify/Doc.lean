@@ -41762,6 +41762,8 @@ def joinedLabel (s : Sentence) : Option Codes :=
       if inside.length == r.length || inside.any (·.math) then none else
       match inside.filterMap fun (p : PTok) => match p.tok with | .word w => some w | _ => none with
       | [w] => if Lex.joinsItems w then some w else none
+      -- (`\item[or (ii)]`; `\item[and (ii)]` says what the list says)
+      | [w, l] => if Lex.joinsItems w && w.map Lex.lower != w!"and" && Grammar.inlineLabels.any (·.contains (l.map Lex.lower)) then some w else none
       | _ => none
     | [] => none
   let rec go : List PTok → Option Codes

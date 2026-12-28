@@ -1897,7 +1897,9 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
       -- part of the condition)
       if let [b, c] := rs then
         let own := newIn e [b]
-        if !e.lenient && !c.comma && c.tail.any (fun t => t.kind == .all && (meet t.own (b.names e) || (!own.isEmpty && !meet own (c.names e)))) then unclear unclearLinks
+        -- (not `$f(0)=0$ if $f(x)\ge0$ and $f(-x)\le0$ for all $x>0$`: only the range says what the `x` of the condition is)
+        let beside (t : Scope) : Bool := meet t.own (b.names e) && (meet t.own (lettersIn cur) || match b.body with | [.mt ts] => Natural.bareOn t.own ts | _ => false)
+        if !e.lenient && !c.comma && c.tail.any (fun t => t.kind == .all && (beside t || (!own.isEmpty && !meet own (c.names e)))) then unclear unclearLinks
       -- (`$x^2>1$ if $x>1$ and it is clear that $x^2\ge0$` with a new letter)
       if !e.lenient && !new.isEmpty && (rs.drop 1).any (fun r => r.stated && !r.comma) then unclear unclearLinks
       if new.isEmpty then return (cur, none, some (.cond, comma, r))
@@ -1957,7 +1959,9 @@ def hypo : Nat → Env → Items → R Scope
           | is => lettersIn (is.takeWhile fun i => !i.isIn verbWords)) else letters).filter letters.contains }
     if new.isEmpty then
       let g ← eval f e .inner rs
-      return { kind := .cond, wrap := .ifClause g.clause, names := g.names, conds := rs.map cond, hard := g.hard || grouped e rs }
+      -- (`If $f(x)>0$, for all $x>1$, then $f(2)>0$.`: the forms take the range for one of the claim)
+      let parted : Bool := rs.any fun r => r.tail.any fun t => t.parted && !t.own.isEmpty
+      return { kind := .cond, wrap := .ifClause g.clause, names := g.names, conds := rs.map cond, hard := g.hard || grouped e rs || parted }
     let given := new.map fun v =>
       let about := rs.filter fun r => (r.names e).contains v
       -- (`$n$ is an even integer`, `$x$ and $y$ are integers`; not `$x$ is positive`)
