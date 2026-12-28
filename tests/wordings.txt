@@ -10071,8 +10071,8 @@ Let $(a_n)$ be a sequence of real numbers and let $a$ be a real number. If $a_n\
 Let $(a_n)$ and $(b_n)$ be sequences of real numbers and let $a$ and $b$ be real numbers. If $a_n\le b_n$ for all $n$ and $(a_n)$ converges to $a$ and $(b_n)$ converges to $b$, then $a\le b$.
 = Let $(u_n)$ and $(v_n)$ be sequences of real numbers and let $a$ and $b$ be real numbers. If $u_n\le v_n$ for all $n$ and $(u_n)$ converges to $a$ and $(v_n)$ converges to $b$, then $a\le b$.
 
-Let $(a_n)$ and $(b_n)$ be sequences of real numbers and let $a$ and $b$ be real numbers. If $0\le a_n\le b_n$ for all $n$ and $(b_n)$ converges to $0$, then $(a_n)$ converges to $0$.
-= Let $(u_n)$ and $(v_n)$ be sequences of real numbers and let $a$ and $b$ be real numbers. If $0\le u_n\le v_n$ for all $n$ and $(v_n)$ converges to $0$, then $(u_n)$ converges to $0$.
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers and let $a$ be a real number. If $0\le a_n\le b_n$ for all $n$ and $(b_n)$ converges to $a$, then $a\ge0$.
+= Let $(u_n)$ and $(v_n)$ be sequences of real numbers and let $c$ be a real number. If $0\le u_n\le v_n$ for all $n$ and $(v_n)$ converges to $c$, then $c\ge0$.
 
 Let $X$ be a metric space and let $(x_n)$ be a sequence in $X$. If $x_n\ne x_0$ for all $n\ge1$ and $(x_n)$ is Cauchy, then $x_1\ne x_0$.
 = Let $X$ be a metric space and let $(x_n)$ be a sequence in $X$. If $x_m\ne x_0$ for all $m\ge1$ and $(x_n)$ is Cauchy, then $x_1\ne x_0$.
@@ -10082,6 +10082,9 @@ Let $(a_n)$ be a sequence of real numbers and let $b$ be a real number. If $a_n\
 
 Let $(a_n)$ be a sequence of real numbers and let $b$ be a real number. If $a_n\ge0$ for all $n$ and $(a_n)$ has limit $b$, then $b\ge0$.
 = Let $(a_n)$ be a sequence of real numbers and let $b$ be a real number. If $a_n\ge0$ for all $n$ and $a_n\to b$, then $b\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers such that $a_n\ge0$ for all $n$ and $(a_n)$ tends to $0$. Then $a_1\ge0$.
+= Let $(a_n)$ be a sequence of real numbers such that $a_n\ge0$ for all $n$ and $a_n\to0$. Then $a_1\ge0$.
 
 # A condition behind `, where` on letters that the sentence introduces itself
 
@@ -10190,7 +10193,7 @@ Let $(X,d)$ be a metric space and let $x,y\in X$. Let $d(x,y)=1$. Then $x\ne y$.
 = Let $(X,d)$ be a metric space and let $x,y\in X$. Suppose that $d(x,y)=1$. Then $x\ne y$.
 
 Let $a$ and $b$ be integers, $\gcd(a,b)=1$, where $a>b$. Then $a\ne b$.
-= Let $a$ and $b$ be integers with $\gcd(a,b)=1$ and $a>b$. Then $a\ne b$.
+= Let $a$ and $b$ be integers with $\gcd(a,b)=1$. Suppose that $a>b$. Then $a\ne b$.
 
 Let $a$ and $b$ be integers and let $\gcd(a,b)=1$; let $c>0$. Then $ac\ne0$ or $b\ne0$.
 = Let $a$ and $b$ be integers with $\gcd(a,b)=1$; let $c>0$. Then $ac\ne0$ or $b\ne0$.
@@ -10235,6 +10238,24 @@ Let $(a_n)$ be a sequence of real numbers, $a_0=1$ and $a_{n+1}\ge a_n$ for all 
 Let $x_1,\dots,x_n$ be real numbers, $x_1=1$. Then $x_1>0$.
 = Let $x_1,\dots,x_n$ be real numbers with $x_1=1$. Then $x_1>0$.
 
+Let $x_1,\dots,x_n\in[0,1]$, $x_1=0$. Then $x_1\le1$.
+= Let $x_1,\dots,x_n\in[0,1]$. Suppose that $x_1=0$. Then $x_1\le1$.
+
+Let $a_0,\dots,a_n\in\mathbb{R}$, $a_n=1$. Then $a_n>0$.
+= Let $a_0,\dots,a_n\in\mathbb{R}$. Suppose that $a_n=1$. Then $a_n>0$.
+
+Let $x_1,\dots,x_n>0$, $x_1=1$. Then $x_1\le1$.
+= Let $x_1,\dots,x_n>0$. Suppose that $x_1=1$. Then $x_1\le1$.
+
+Let $n\ge1$, $x_1,\dots,x_n\in[0,1]$, $x_1=0$ and $x_n=1$. Then $x_1<x_n$.
+= Let $n\ge1$ and $x_1,\dots,x_n\in[0,1]$. Suppose that $x_1=0$ and $x_n=1$. Then $x_1<x_n$.
+
+Let $x_1,\dots,x_n\in\mathbb{R}$, $x_n\ne0$. Then $x_n^2>0$.
+= Let $x_1,\dots,x_n\in\mathbb{R}$. Suppose that $x_n\ne0$. Then $x_n^2>0$.
+
+Let $x_1,\dots,x_n\in[0,1]$, $x_1=0$, such that $x_i\le x_{i+1}$ for all $i<n$. Then $x_1\le x_n$.
+= Let $x_1,\dots,x_n\in[0,1]$ with $x_1=0$, such that $x_i\le x_{i+1}$ for all $i<n$. Then $x_1\le x_n$.
+
 Let $(a_n)$ be a sequence of real numbers, $a_1=1$.
 \begin{theorem} Then $a_1>0$. \end{theorem}
 = Let $(a_n)$ be a sequence of real numbers with $a_1=1$.
@@ -10245,6 +10266,47 @@ Let $x\in\mathbb{R}^2$, $x_1=0$. Then $x_1\le1$.
 
 Let $x\in\mathbb{R}^2$ and let $x_1=0$. Then $x_1\le1$.
 ! the article does not say what $x_1$ is, a coordinate of the vector $x$ or a number of its own
+
+# A value in front of the first term of a list or a sequence, or behind its last term, is no symbol of its own
+
+Let $x_1,\dots,x_n\in[0,1]$. Set $x_0=0$. Then $x_0\le x_1$.
+= Let $x_1,\dots,x_n\in[0,1]$. Suppose that $x_0=0$. Then $x_0\le x_1$.
+
+Let $x_1,\dots,x_n\in[0,1]$, and set $x_0\coloneqq0$ and $x_{n+1}\coloneqq1$. Then $x_0\le x_{n+1}$.
+= Let $x_1,\dots,x_n\in[0,1]$. Suppose that $x_0=0$ and $x_{n+1}=1$. Then $x_0\le x_{n+1}$.
+
+Let $x_1,\dots,x_n$ be real numbers, $x_0=0$. Then $x_0\le1$.
+= Let $x_1,\dots,x_n$ be real numbers. Suppose that $x_0=0$. Then $x_0\le1$.
+
+Let $(x_n)_{n\ge1}$ be a sequence of real numbers and let $x_0=0$. Then $x_0\le1$.
+= Let $(x_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $x_0=0$. Then $x_0\le1$.
+
+Let $(x_n)$ be a sequence of real numbers. We set $x_0\coloneqq0$. Then $x_0\le1$.
+= Let $(x_n)$ be a sequence of real numbers. Suppose that $x_0=0$. Then $x_0\le1$.
+
+Let $X$ be a metric space and let $x_1,\dots,x_n\in X$. Let $p\in X$ and set $x_0=p$. Then $x_0=p$.
+= Let $X$ be a metric space and let $x_1,\dots,x_n\in X$. Let $p\in X$ and suppose that $x_0=p$. Then $x_0=p$.
+
+Let $G$ be a group and let $g_1,\dots,g_n\in G$. Set $g_0=1$. Then $g_0g_1=g_1$.
+= Let $G$ be a group and let $g_1,\dots,g_n\in G$. Suppose that $g_0=1$. Then $g_0g_1=g_1$.
+
+Let $n\ge1$ and let $(x_n)$ be a sequence of real numbers. Set $x_n=1$. Then $x_n\le1$.
+= Let $n\ge1$ and let $(x_n)$ be a sequence of real numbers. Suppose that $x_n=1$. Then $x_n\le1$.
+
+Let $x_0=0$ and let $x_1,\dots,x_n\in[0,1]$. Then $x_0\le x_1$.
+! the text defines the symbol $x_0$
+
+Let $x_1,\dots,x_n\in[0,1]$. Set $M=2$ and $x_0=0$. Then $x_0\le M$.
+! the text defines the symbol $x_0$
+
+Set $x_0=0$.
+\begin{theorem} Let $x_1,\dots,x_n\in[0,1]$. Then $x_0\le x_1$. \end{theorem}
+! the text defines the symbol $x_0$
+
+Set $a_0=0$.
+\begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_0\le1$. Then $a_0\le2$. \end{theorem}
+= Set $a_0=0$.
+\begin{theorem} Let $(u_n)$ be a sequence of real numbers with $u_0\le1$. Then $u_0\le2$. \end{theorem}
 
 # Words in front of a definition that say something of its value
 
