@@ -1039,6 +1039,25 @@ def openArg : MT → Bool
   | .sub b _ | .sup b _ => openArg b
   | _ => false
 
+/-- Whether a quotient `x/…` has the letter of the argument `x`, a power of it or its root as its denominator, and no factor behind it: `x/x`, `n/n^2`, `n/\sqrt n`. Nobody
+writes such a quotient as an argument: `\sin x/x` is `\frac{\sin x}x`. Not `x/(x+1)`, not `n/n!`. -/
+def namesArgument (x : MT) (d : List MTok) : Bool :=
+  let v : Codes := match x with
+    | .id v | .sup (.id v) _ => v
+    | _ => []
+  let is (t : MTok) : Bool := !v.isEmpty && (t == .id v || match t with | .cmd n => v == 92 :: n | _ => false)
+  -- (behind the letter, with its exponent)
+  let power (r : List MTok) : Option (List MTok) := match r with
+    | .sym 94 :: .lb :: r => let g := r.takeWhile (· != .rb); if g.contains .lb then none else some (r.drop (g.length + 1))
+    | .sym 94 :: _ :: r => some r
+    | r => some r
+  let rest : Option (List MTok) := match d with
+    | .cmd n :: .lb :: t :: .rb :: r => if n == w!"sqrt" && is t then some r else none
+    | .cmd n :: t :: r => if n == w!"sqrt" then (if is t then some r else none) else if is (.cmd n) then power (t :: r) else none
+    | t :: r => if is t then power r else none
+    | [] => none
+  rest.any fun r => !(r.head?.any fun t => startsFactor t || t == .sym 33 || t == .sym 95 || t == .sym 39) || ownFactor r
+
 /-- The letters of the subscripts of a formula (`a_n`, `b_{n+1}`: `n`), the index of a
 sequence's terms. -/
 def subLetters : Nat → MT → List Codes
@@ -1890,8 +1909,8 @@ def run : Nat → Mode → List MTok → R
             let more := openArg x && !ownFactor r'' && (match r'' with | t :: _ => startsFactor t | [] => false) &&
               (run f (.atom false) r'').isSome
             -- (`\log x/y`: the logarithm of the quotient, or a quotient? marked, and not read. A function name after the slash, `\log x/\log y`,
-            -- begins a term of its own)
-            let quotient := openArg x && !measures.contains n && (match r'' with
+            -- begins a term of its own, and so does the letter of the argument, `\sin x/x`)
+            let quotient := openArg x && !measures.contains n && !namesArgument x (r''.drop 1) && (match r'' with
               | .sym 47 :: .cmd m :: _ => !wFunctions.contains m
               | .sym 47 :: _ => true
               | _ => false)
