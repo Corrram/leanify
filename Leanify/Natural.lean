@@ -1245,6 +1245,20 @@ def conditionStep (c : Ctx) (pre b : Items) : Step := (do
   let pre' ← addCond pre r
   some ([pre' ++ a.map tidy] ++ if more.isEmpty then [] else [pre ++ more]) : Option (List Items)).toList
 
+/-- `If $n$ is an integer such that $n^2$ is even, then …` about an `n` in force: `If $n$ is an integer and $n^2$ is even, then …`. (Where `n` is a new letter, the words are those of a
+`Let`.) -/
+def knownSuchThat (c : Ctx) (is : Items) : Step := (do
+  let k ← (is.take 4).findIdx? (·.isIn [w!"if"])
+  let .mt ts :: v :: np := is.drop (k + 1) | none
+  let some [n] := singles ts | none
+  if !c.avoid.contains n || !v.isIn [w!"is"] || !np.head?.any (·.isIn [w!"a", w!"an"]) then none
+  let (noun, _, r) ← cut [ph!"such that", ph!"so that"] np
+  let i ← r.findIdx? (·.isIn [w!"then"])
+  let cond := dropCommaEnd (r.take i)
+  if noun.any (·.isM) || !startsClause cond || has [[44], [59], w!"or", w!"if", w!"iff", w!"unless", w!"when", w!"whenever", w!"provided", w!"for", w!"there", w!"some", w!"every", w!"all",
+      w!"any", w!"no"] cond then none
+  some [is.take (k + 3) ++ noun ++ say (posOf r) ph!"and" ++ r] : Option (List Items)).toList
+
 def assumptionWords : List (List Codes) := [ph!"suppose that", ph!"assume that", ph!"we suppose that", ph!"we assume that", ph!"suppose", ph!"assume"]
 
 /-- The front of a statement or of an assumption (`Suppose that`), and what is stated. -/
@@ -4111,6 +4125,8 @@ def binderFirst (c : Ctx) (known : Option (List Codes)) (b : Items) : Option Ite
   if !r.any (·.isM) || has [w!"if", w!"iff", w!"when", w!"whenever", w!"then", w!"where", w!"provided", w!"unless", [59]] r then none
   -- (`$x>0$ for all real numbers $x$ with $x>3$ and every $y\in B$ is negative`: two statements)
   if (r.takeWhile fun i => !i.isIn [w!"that", w!"which", w!"whose", w!"where", w!"such"]).any (·.isIn verbWords) then none
+  -- (`Suppose that $f(x)\le f(y)$ for all $x\le y$ and that $x>0$ implies $f(x)>0$.`: `and that` begins the next statement)
+  if (List.range r.length).any fun i => (r[i]?).any (·.isIn [w!"and", w!"or", w!"but"]) && (r[i + 1]?).any (·.key == w!"that") && !has [w!"such"] (r.take i) then none
   if (clausesOf r).length != 1 || (cutClause r).isSome || (List.range r.length).any (fun i =>
     consequences.any fun p => p.length > 1 && starts p (r.drop i) && startsClause (dropComma (r.drop (i + p.length)))) then none
   some (q ++ r.map tidy ++ say (posOf r) ph!"," ++ dropCommaEnd a)
@@ -4247,6 +4263,33 @@ def bareOn (ls : List Codes) (ts : List PTok) : Bool :=
     .cmd w!"lor", .cmd w!"land", .cmd w!"vee", .cmd w!"wedge"].contains t.tok
   let own := (aloneIn ts).filter ls.contains
   !called && !others && !(subscriptLetters ts).any ls.contains && own.any fun v => (b.filter fun t => symKey t == v).length == 1
+
+/-- The finding about a range behind `for all` that names the letter `a`, which is in force, in front of the new letter `x`: `For all $a<x$ we have $x>0$.` after `Let $a$ be a positive real number.` The range
+would introduce another `a`, and what is known of the older one would be lost. The same with a noun, `For all real numbers $a<x$ …`. `same`: whether the words of the noun say of `a` all that is known of it.
+`standing`: the letters that hold in every later sentence, `known`: all letters in force. -/
+def olderInRange (same : Codes → List Codes → Bool) (standing known : List Codes) (toks : List PTok) : Option Codes :=
+  let is := items (sentenceBody toks)
+  let quants : List Codes := [w!"all", w!"every", w!"each", w!"any"]
+  if standing.isEmpty || !has quants is then none else
+  let heads := (phraseFormulas is).flatMap fun x => headLetters x.1
+  let conds : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"suppose", w!"assume", w!"let", w!"with", w!"such", w!"satisfying", w!"there"]
+  let stops : List Codes := [w!"we", w!"there", w!"it", w!"then", w!"if", w!"with", w!"such", w!"that", w!"which", w!"satisfying", w!"where", w!"of", w!"in"] ++ verbWords
+  let q (v : Codes) : Codes := w!"$" ++ v ++ w!"$"
+  (List.range is.length).findSome? fun k => do
+    let .mt ts ← is[k]? | none
+    -- (the words since the last `for`, and the letters that a condition in front is about)
+    let since := (is.take k).reverse.takeWhile (·.key != w!"for")
+    if since.length == k || !since.getLast?.any (·.isIn quants) || since.any (·.isIn stops) then none
+    let noun := (since.takeWhile (!·.isIn quants)).filterMap fun i => match i with | .wd w _ => if w == w!"and" then none else some w | _ => none
+    let given := ((is.take k).dropWhile (!·.isIn conds)).flatMap fun i => match i with | .mt φ => aloneIn φ | _ => []
+    let (l, r, e) ← splitTop isRelTok (bodyOf ts)
+    if !(isBound r.tok || [Tok.cmd w!"ne", .cmd w!"neq"].contains r.tok) then none
+    let [a] ← singles (formulaOf 0 l) | none
+    let vs ← singles (formulaOf 0 e)
+    let x ← vs.head?
+    if !standing.contains a || same a noun || vs.any fun v => known.contains v || heads.contains v || given.contains v then none
+    some (w!"the range introduces " ++ q a ++ w!" anew, for the letter in front is the one of the range, and what an earlier sentence says of " ++ q a ++ w!" would be lost: if the older " ++ q a ++
+      w!" is meant, write the new letter in front (For all real numbers " ++ q x ++ w!" with …), and if both letters are new, say so (For all real numbers " ++ q a ++ w!" and " ++ q x ++ w!" with …)")
 
 /-- Whether a further statement stands behind `and`, `or` or a comma in the pieces: not a part of what the first one says of a letter that it binds, `there is
 $y\in B$ with $y<x$ or $y>2x$`. -/
@@ -11982,7 +12025,7 @@ where
       (match (ofEquality.map (·.2)).getD [] with | [] => weHave pre b ++ holdsStep pre b | v => v) else
     previousStep c is ++ becauseStep pre b ++ fromStep pre b ++ whichStep pre b ++ reasonStep c pre b ++ equivalentTo c pre b ++ shapeStep is ++ enumStep c pre b ++ dividesStep is ++ bothZeroStep is ++ attainsStep pre b ++ onlyStep c pre b ++ sequenceLimit c pre b ++ valueStep pre b ++ identicallyStep c pre b ++ solutionsStep c pre b ++ equalitySentence c pre b ++ (ofEquality.map (·.2)).getD [] ++ soIsStep pre b ++ soDoesStep pre b ++ noneStep pre b ++ weHave pre b ++ holdsStep pre b ++
     consequenceStep c pre b ++ quantifiedClauseStep c pre b ++ equivalentStep pre b ++ bothStep pre b ++ appositionStep c pre b ++ writtenStep c pre b ++ whereStep c pre b ++
-    innerQuantifier c pre b ++ butNotEvery is ++ noStep c pre b ++ someStep c pre b ++ thatStep c pre b ++ everyStep c pre b ++ everyListStep c pre b ++ allStep c pre b ++ conditionStep c pre b ++ leadingCondition is ++ binderComma is ++ pronounStep is ++ iffBinder c pre b ++ iffStep c pre b ++ trailingBinder c pre b ++ conditionBinder c pre b ++
+    innerQuantifier c pre b ++ butNotEvery is ++ noStep c pre b ++ someStep c pre b ++ thatStep c pre b ++ everyStep c pre b ++ everyListStep c pre b ++ allStep c pre b ++ conditionStep c pre b ++ knownSuchThat c is ++ leadingCondition is ++ binderComma is ++ pronounStep is ++ iffBinder c pre b ++ iffStep c pre b ++ trailingBinder c pre b ++ conditionBinder c pre b ++
     introductionStep c is ++ operationStep c is ++ genericStep c is ++ frontToLet c is ++ thenFor is ++ eachTermStep pre b ++ eachStep pre b
 
 /-! ### `We write $f(x)=x^2$ for $x\in\mathbb{R}$.`

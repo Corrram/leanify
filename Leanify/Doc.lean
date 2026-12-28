@@ -17783,10 +17783,21 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
         w!"two phrases introduce $" ++ v ++ w!"$, and the second one gives a bound alone: say again what $" ++ v ++ w!"$ is (for every integer $" ++ v ++
           w!">1$), or give it another letter").orElse fun _ =>
       later held t k kinds again rest
+  -- (the letters that a condition introduces for itself, where `known` are those in front of it: `If $f(x)\ge0$ whenever $x\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.` has two letters `x`,
+  -- `ownOfRange`)
+  let apart (known : List Codes) (k : Clause) : List Codes :=
+    let own (said range : MT) : List Codes :=
+      let new := (free range).eraseDups.filter fun v => isLetterName v && !known.contains v
+      new.filter fun v => asArgument (fun _ => true) v 64 said || (new.length == 1 && (free said).contains v)
+    match k with
+    | .forCond m φ | .fact (.limp φ m) | .scoped (.limp φ m) [] none none => own m φ
+    | _ => []
   -- (`conds`: the places of the conditions that an earlier statement has too; `kinds`: the letters that the phrases in front have introduced with a noun)
   let rec go : List (Option Nat) → List Codes → List Codes → List (LetterCheck × SaidPart × Option Clause) → Option Codes
     | _, _, _, [] => none
     | conds, kinds, held, (t, p, _) :: rest =>
+      let known := p.front ++ held
+      let t := { t with names := fun k => (t.names k).filter (!(apart known k).contains ·) }
       let kinds := p.kinds ++ kinds
       let held := p.front ++ p.hyps.flatMap t.names ++ held
       let here : Option Codes := match p.clause with
@@ -28392,10 +28403,12 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
     let new ← statedTerms c ((conditions.filter (·.1.contains v)).map (·.2) ++ ranges.filter fun h => ((clauseMaths h).flatMap lettersOf).contains v)
     let inside (t : Tm) : Tm := match t with | .le a b => .lt a b | t => t
     pure (!facts.isEmpty && !new.isEmpty && (excludeEach facts new || excludeEach (facts.map inside) (new.map inside)))
-  -- (`If $x>0$, …. If $0<x<y$, …`: the new condition says all that the older ones say of `v`)
+  -- (`If $x>0$, …. If $0<x<y$, …`: the new condition says all that the older ones say of `v`, other than that `n` is an integer, which needs no words)
   let implied (v : Codes) : M Bool := do
     let some j := st.envBinders.findIdx? (sameVariable st v) | return false
-    let facts := ((List.range st.envBinders.length).flatMap (binderFacts st.envBinders)).filter fun t => t != .tt && usesLoc (st.envBinders.length - 1 - j) t
+    let i := st.envBinders.length - 1 - j
+    let facts := ((List.range st.envBinders.length).flatMap (binderFacts st.envBinders)).filter fun t =>
+      t != .tt && usesLoc i t && !(Math.isIndexLetter v && t == .app (.prim .isInt) (.loc i))
     let olds ← (saidOf v).mapM fun s => statedTerms c [s.clause]
     let new ← (((formulas ++ ranges.flatMap clauseMaths).flatMap chainSays).filter fun m => (lettersOf m).all known.contains).mapM fun m => statedTerms c [.fact m]
     pure (!(facts.isEmpty && olds.isEmpty) && olds.all (!·.isEmpty) && (facts ++ olds.flatten).all new.flatten.contains)
@@ -28411,7 +28424,7 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
         | _ => false
       let first (m : MT) : Bool := relation m && (lettersOf m).head? == some v && (lettersOf m).any (!known.contains ·)
       -- (not a letter of which the sentence says what it is: `If $y$ is a real number and $y>x$, …`)
-      let both (m : MT) : Bool := st.lead == .cond && relation m && (lettersOf m).contains v && (lettersOf m).any fun w => !(known ++ inRange ++ afterIf).contains w
+      let both (m : MT) : Bool := [Lead.cond, .keep].contains st.lead && relation m && (lettersOf m).contains v && (lettersOf m).any fun w => !(known ++ inRange ++ afterIf).contains w
       let mixed : List MT := (formulas ++ ranges.flatMap clauseMaths).filter first ++ formulas.filter both
       let new := mixed.flatMap lettersOf
       let (intro, _) ← introOf o
@@ -28483,6 +28496,9 @@ def renewals (c : SentCtx) (range : Bool) (binds : List Bind) (front : List Clau
       if let some w ← beside v (intro ++ said) then
         fail E.stop (w!"this sentence has a condition of its own on " ++ quoted w ++ w!", and the words do not say whether the earlier condition on " ++
           quoted v ++ w!" still holds: state both conditions here, or say what " ++ quoted v ++ w!" is")
+      if intro.isEmpty then ended := ended ++ [v] else out := out ++ [(v, keeps)]
+    -- (`If $x>0$ and $y>0$, …. If $x>y>0$, …`)
+    else if ← implied v then
       if intro.isEmpty then ended := ended ++ [v] else out := out ++ [(v, keeps)]
     else fail E.stop (w!"an earlier sentence states a condition on " ++ quoted v ++ w!", and the words do not say whether this one is added to it or takes its place: say again what " ++
       quoted v ++ w!" is" ++ kindOf v ++ w!", or that the condition is added (If, in addition, …)")
@@ -30451,10 +30467,19 @@ def notBehindCondition (outer : Scope) (binds : List Bind) (k : Clause) : M Unit
       | .scoped _ vs (some _) _ | .every vs _ _ => [([], vs)]
       | .forEveryNP _ np => [([], npOwn np)]
       | _ => []
-  let parts := (binds.flatMap (eachBind 8)).map one ++ around 8 k
-  if !((parts.dropWhile (·.1.isEmpty)).any (!·.2.isEmpty)) then return
+  let front := (binds.flatMap (eachBind 8)).map one
+  -- (`If $x\ge0$ implies $f(x)\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.`: the condition has an `x` of its own)
+  let (first, k) ← match k with
+    | .ifClause h k' => match ← ownImplication outer h with
+      | some (said, range) => do
+        let apart := (← newLetters outer range) ++ front.flatMap (·.2)
+        pure ((← newLetters outer said).filter fun v => !apart.contains v && !st0.unreadHere v, k')
+      | none => pure ([], k)
+    | _ => pure ([], k)
+  let parts := front ++ around 8 k
+  if first.isEmpty && !((parts.dropWhile (·.1.isEmpty)).any (!·.2.isEmpty)) then return
   let mut own : List Codes := []
-  let mut named : List Codes := []
+  let mut named : List Codes := first
   for (ms, vs) in parts do
     if let some v := vs.find? named.contains then fail E.final (twoThings v)
     for m in ms do
@@ -31958,7 +31983,8 @@ def answerPart (c : SentCtx) (e : Nat) (parts : List (Nat × Nat)) (a b : Nat) :
     let x ← item
     if !x.own.contains b.name || x.renewed.any (·.2.1 == b.name) then none else
     let b' ← x.binders.find? (·.name == b.name)
-    if b'.ty == .real && b'.pred.all fun p => (List.range 64).all (!usesLoc · p) then some b' else none
+    -- (the condition names the number itself as the letter `0`)
+    if b'.ty == .real && b'.pred.all fun p => (List.range 63).all fun i => !usesLoc (i + 1) p then some b' else none
   let now (b : BindInfo) : BindInfo :=
     if b.ty != .real || (ends.filter (·.own.contains b.name)).length < 2 || st.opened.any fun o => o.env == st.curEnv && o.name == b.name then b else
     ((own b).orElse fun _ => plainNumber b).getD b
@@ -37884,6 +37910,23 @@ def leaveUnread (s : Sentence) (vs : List Codes) (st : St) : St :=
   | .text => { st with unreadAt := st.unreadAt ++ symbols ++ own.map (s.ctx.sec, ·) }
   | _ => { st with unreadAt := st.unreadAt ++ symbols, unreadLocal := st.unreadLocal ++ own.map (s.ctx.env, ·) }
 
+/-- The numbers in force that hold in every later sentence, for a `Let`, an assumption or the running text has introduced them. -/
+def Compile.standingNumbers (st : St) (env sec : Nat) : List Codes :=
+  let loose (v : Codes) : Bool := st.opened.any fun o => o.env == env && o.name == v && o.how != .byLet
+  let own := (st.envBinders.filter fun b => b.ty == .real && !loose b.name).map (·.name)
+  own ++ ((st.fixedAt sec).filter fun b => b.ty == .real && !st.envBinders.any (·.name == b.name)).map (·.name)
+
+/-- Whether the words `ws` in front of a range (`integers`, or none) say of its letter `v` all that is known of the number `v` in force. -/
+def Compile.saysAsMuch (st : St) (sec : Nat) (v : Codes) (ws : List Codes) : Bool :=
+  let names := st.envBinders.map (·.name)
+  if st.envHyps.any fun h => (Compile.hypLetters st names h).contains v then false else
+  match (st.envBinders ++ st.fixedAt sec).find? (·.name == v) with
+  | none => true
+  | some b =>
+    let facts := ((b.pred.map fun p => Tm.conjuncts (Elab.atLetter p)).getD []).filter (· != .tt)
+    if facts.isEmpty then ws.all [w!"real", w!"number", w!"numbers"].contains else
+      facts == [.app (.prim .isInt) (.loc 0)] && (ws == [w!"integer"] || ws == [w!"integers"] || (ws.isEmpty && Math.isIndexLetter v))
+
 /-- Whether the label of a part, `(b)`, stands in the tokens between the places `a` and `b`. -/
 def labelBetween (a b : Nat) : List PTok → Bool
   | o :: w :: c :: r => (a < o.pos && c.pos < b && !o.math && o.tok == .punct 40 && c.tok == .punct 41 &&
@@ -38461,6 +38504,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | .error msg => (asWritten, { st0 with pendingFinding := some msg })
   -- (`For every $x\in\mathbb{R}$, $x\ne0$, we have $A$ if and only if $B$.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then asWritten else Natural.rangeConditions avoidVars asWritten
+  -- (`For all $a<x$ we have $x>0$.` after `Let $a$ be a positive real number.`)
+  let st0 := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then st0 else
+    { st0 with pendingFinding := Natural.olderInRange (Compile.saysAsMuch st0 s.ctx.sec) (Compile.standingNumbers st0 s.ctx.env s.ctx.sec) avoidVars asWritten }
   -- (`A and B hold if C`: the condition first, as one of both)
   let asWritten := if made then asWritten else Natural.jointly asWritten
   -- (`Suppose that $x$ is large, that is, $x>5$`: what the restatement says)
