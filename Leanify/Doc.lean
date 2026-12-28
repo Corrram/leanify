@@ -20984,14 +20984,27 @@ def numberFacts (b : BindInfo) : List Tm := match b.ty, b.pred with
   | .real, some p => Tm.conjuncts (betaDeep 16 (Elab.atLetter p))
   | _, _ => []
 
-/-- Whether the statements `new` about a number say the statement `t` too: the same one, or a bound that is no weaker (`$1\le x$` says `$0<x$`). -/
+/-- A bound in figures: whether it is one from below, the number, what it bounds, and whether the number itself is excluded (`$\frac12<x$`, `$x\le-1$`). -/
+def boundInFigures : Tm → Option (Bool × (Int × Nat) × Tm × Bool)
+  | .lt a b => match Elab.figure a, Elab.figure b with
+    | some v, none => some (true, v, b, true)
+    | none, some v => some (false, v, a, true)
+    | _, _ => none
+  | .le a b => match Elab.figure a, Elab.figure b with
+    | some v, none => some (true, v, b, false)
+    | none, some v => some (false, v, a, false)
+    | _, _ => none
+  | _ => none
+
+/-- Whether the statements `new` about a number say the statement `t` too: the same one, or a bound that is no weaker (`$1\le x$` says `$0<x$`, `$\frac12<x$` says `$0\le x$`). -/
 def saidAgain (new : List Tm) (t : Tm) : Bool := new.contains t || new.any fun s => match s, t with
-  | .lt (.num a) x, .lt (.num b) y | .lt (.num a) x, .le (.num b) y | .le (.num a) x, .le (.num b) y => x == y && Nat.ble b a
-  | .le (.num a) x, .lt (.num b) y => x == y && Nat.blt b a
-  | .lt x (.num a), .lt y (.num b) | .lt x (.num a), .le y (.num b) | .le x (.num a), .le y (.num b) => x == y && Nat.ble a b
-  | .le x (.num a), .lt y (.num b) => x == y && Nat.blt a b
   | .lt (.num _) x, .app (.prim .isNat) y | .le (.num _) x, .app (.prim .isNat) y => x == y
-  | _, _ => false
+  | _, _ => match boundInFigures s, boundInFigures t with
+    | some (below, (a, b), x, strict), some (below', (c, d), y, strict') =>
+      -- (`v` is a bound that follows from `w`)
+      let (v, w) : Int × Int := if below then (c * b, a * d) else (a * d, c * b)
+      below == below' && x == y && (if strict' && !strict then decide (v < w) else decide (v ≤ w))
+    | _, _ => false
 
 /-- The finding about `there is no $x$ with …` where an earlier sentence says more of `x` than these words do. -/
 def thereAgainText (v : Codes) : Codes :=
@@ -29987,7 +30000,9 @@ def closedRanges : Nat → Clause → List Bind
     | .scoped _ vs (some d) _ | .every vs d _ => if vs.isEmpty then [] else [.every vs d]
     | .forEveryNP k np => .noun np :: closedRanges f k
     | .everyNP np _ _ | .everyIs np _ _ | .everyMod np _ => [.noun np]
-    | .ifClause _ k | .ifThen _ k | .aliased _ k | .under _ k => closedRanges f k
+    -- (`$a+b\ge2$ for all positive integers $a$ and $b$`)
+    | .under b k => (match b with | .many bs => bs | b => [b]).filter (fun b => match b with | .noun _ | .every _ _ => true | _ => false) ++ closedRanges f k
+    | .ifClause _ k | .ifThen _ k | .aliased _ k => closedRanges f k
     | .noneExist (.thereIs b _) => [b]
     | .noneExist (.existsNP np _ _) => [.noun np]
     | .noneExist (.existsNPs nps _) => nps.map .noun
@@ -30022,8 +30037,15 @@ def closedText (v : Codes) : Codes :=
   v ++ w!" is not defined outside the phrase that introduces it: an earlier sentence makes a statement about every such " ++ q ++ w!", and its letter holds in that sentence alone. Introduce " ++
     q ++ w!" for the sentences after it (Let " ++ q ++ w!" be …), or say here what it is (If " ++ q ++ w!" is … with …, then …)"
 
+/-- Whether a condition gives a number its value (`$p=2$`, `$p=2$ or $p=3$`). -/
+def givesValue : Tm → Bool
+  | .eq (.loc 0) a | .eq a (.loc 0) => (Elab.figure a).isSome
+  | .or p q => givesValue p && givesValue q
+  | _ => false
+
 /-- Whether a range says something of its letter that the binder `b` does not say (`$x>0$` in front of `If $x<1$, …`): the letter of the range is one of `olds`, `none` if the range is not known.
-Two that exclude each other (`for all $x\in[0,1]$`, `If $x>1$, …`) are about two letters, and so is a condition that holds in all of the range (`for all $x>0$`, `If $x\ge0$, …`). -/
+Two that exclude each other (`for all $x\in[0,1]$`, `If $x>1$, …`) are about two letters, and so is a condition that holds in all of the range (`for all $x>0$`, `If $x\ge0$, …`).
+Nothing is lost where the condition gives the value (`for every prime $p$`, `If $p=2$, …`). -/
 def rangeSaysMore (st : St) (olds : List BindInfo) (b : BindInfo) : Bool := match olds.find? (·.name == b.name) with
   | none => true
   | some o => if o.ty != b.ty then true else if o.ty != .real then !(o.pred == b.pred) else
@@ -30031,8 +30053,8 @@ def rangeSaysMore (st : St) (olds : List BindInfo) (b : BindInfo) : Bool := matc
     let old := numberFacts o
     let now := numberFacts b
     let isInt (t : Tm) : Bool := t == .app (.prim .isInt) (.loc 0)
-    let isBound (t : Tm) : Bool := match t with | .lt (.num _) (.loc 0) | .le (.num _) (.loc 0) | .lt (.loc 0) (.num _) | .le (.loc 0) (.num _) => true | t => index && isInt t
-    old.any (fun t => !(saidAgain now t || (index && isInt t))) && !excludeEach old now && !(old.all isBound && now.all fun t => isInt t || saidAgain old t)
+    let isBound (t : Tm) : Bool := (boundInFigures t).any (·.2.2.1 == .loc 0) || (index && isInt t)
+    old.any (fun t => !(saidAgain now t || (index && isInt t))) && !now.any givesValue && !excludeEach old now && !(old.all isBound && now.all fun t => isInt t || saidAgain old t)
 
 /-- `We have $p\ge2$ for every prime $p$. If $p>2$, then $p$ is odd.`: the letter of the first statement ends with it, and the condition alone would introduce a real number `p`. A finding where
 the range says something of the letter that the binder `b` does not say (`rangeSaysMore`). -/
@@ -31145,12 +31167,17 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   let said := if c.ctx.kind == .text then [] else (st0.said.filter fun s => s.env == st0.curEnv && s.sent != c.idx).map (·.keyed st0)
   let earlier := said.filter fun s => joined.contains s.sent || s.letters.any (holds s)
   let builtKept := builtKept ++ (st0.opened.filter fun o => o.env == st0.curEnv && o.how != .byLet && joined.contains o.sent).map (·.name)
+  -- (`For every group $G$ such that $G$ is cyclic, …. If $H$ is a subgroup of $G$, then $H$ is cyclic.`: the letter `H` alone brings the `G` with its conditions)
+  let withBinders (vs : List Codes) : List Codes :=
+    let bs := st0.envBinders.zipIdx
+    (List.range 4).foldl (fun u _ => (u ++ bs.flatMap fun (b, j) => if !u.contains b.name then [] else
+      (bs.filter fun (_, i) => i < j && b.pred.any (occursLoc (j - i))).map (·.1.name)).eraseDups) vs
   -- (in a result, `This is a contradiction.` stands under all its hypotheses: the false statement has no letters that show which of them are meant)
   let keptBy (k : Clause) : List Codes := if !((c.ctx.kind matches .result _) && ((conclusionOf 64 k).2 matches .absurd)) then builtKept else
     builtKept ++ (st0.envBinders.filter fun b => !st0.openBinders.contains b && b.name.head? != some 0).map (·.name)
   let holding : List (List Said) := cls.map fun cl => if earlier.isEmpty then [] else
     let ms := clauseMaths cl.clause ++ (binds ++ cl.binds).flatMap bindFormulas
-    let named := conditionReach earlier holds 6 (lettersApart st0 ms (clauseFree st0 [] cl ++ (bindMaths binds).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).eraseDups)
+    let named := conditionReach earlier holds 6 (withBinders (lettersApart st0 ms (clauseFree st0 [] cl ++ (bindMaths binds).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).eraseDups))
     earlier.filter fun s => joined.contains s.sent || s.letters.any fun v => holds s v && named.contains v
   let drawn : List Codes := (← (cls.zip holding).mapM fun (cl, ss) => consequenceIn c binds cl said ss).filterMap id
   let cls : List CClause := (cls.zip holding).map fun (cl, ss) => { cl with clause := underSaid ss cl.clause }
