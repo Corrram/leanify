@@ -298,9 +298,10 @@ def natsSub : List MTok → Option (Codes × List MTok)
   | .lb :: .digit 0 :: .rb :: rest => some (w!"\\mathbb{N}_0", rest)
   | _ => none
 
-/-- The subscript of a ray of real numbers: `\mathbb{R}_+` (also `_{+}`), `_{>0}`, `_{\ge0}`. -/
+/-- The subscript of a ray of real numbers: `\mathbb{R}_+` (also `_{+}`), `_{>0}`, `_{\ge0}`. The first and the last one are two names, for an article can say
+what `\mathbb{R}_+` is; without that they are one set (`Elab.builtinConst`). -/
 def realsSub : List MTok → Option (Codes × List MTok)
-  | .sym 43 :: rest | .lb :: .sym 43 :: .rb :: rest => some (w!"\\mathbb{R}_{\\ge0}", rest)
+  | .sym 43 :: rest | .lb :: .sym 43 :: .rb :: rest => some (w!"\\mathbb{R}_+", rest)
   | .lb :: .sym 62 :: .digit 0 :: .rb :: rest => some (w!"\\mathbb{R}_{>0}", rest)
   | .lb :: .cmd c :: .digit 0 :: .rb :: rest =>
     if c == w!"ge" || c == w!"geq" then some (w!"\\mathbb{R}_{\\ge0}", rest) else none
@@ -890,11 +891,60 @@ def extrRange2 (conds : List MT) : Option ((Codes × MT) × (Codes × MT)) :=
   | [.chain (.id u) [(.mem, d1)], .chain (.id v) [(.mem, d2)]] => if u == v then none else some ((u, d1), (v, d2))
   | _ => none
 
-/-- `body` at the values of the variable (or of the two variables) that `conds` names. -/
+/-- Whether a name can be a variable by its look alone: a letter, with or without a mark (`i'`), and not one of the constants `\pi` and `e`. -/
+def isPlainLetter (v : Codes) : Bool :=
+  let b := if isMarked v then markBase v else v
+  (match b with
+    | [c] => c != 101 && ((65 ≤ c && c ≤ 90) || (97 ≤ c && c ≤ 122))
+    | 92 :: n => n != w!"pi" && greekNames.contains n
+    | _ => false)
+
+/-- The letters between the two bounds of `1\le i<j\le n` and `a<x<y<b` under an operator, at least two of them, each with the relation on its left: all of them are
+variables of the operator. With the lower bound, the relation before the upper one, and the upper bound. `n\ge j>i\ge1` is read from its right end. -/
+def orderedLetters (conds : List MT) : Option (MT × List (Rel × Codes) × Rel × MT) := do
+  let [.chain x rs] := conds | none
+  let down : Bool := rs.all fun (r, _) => r == .ge || r == .gt
+  let up : Bool := rs.all fun (r, _) => r == .le || r == .lt
+  if !down && !up then none
+  let terms := x :: rs.map (·.2)
+  let rels := rs.map fun (r, _) => if r == .lt || r == .gt then Rel.lt else Rel.le
+  let (terms, rels) := if down then (terms.reverse, rels.reverse) else (terms, rels)
+  let lo :: above := terms | none
+  let (r, hi) :: between := (rels.zip above).reverse | none
+  let vs ← between.reverse.mapM fun (r, v) => match v with
+    | .id v => if isPlainLetter v then some (r, v) else none
+    | _ => none
+  if vs.length < 2 || (vs.map (·.2)).eraseDups.length != vs.length then none
+  some (lo, vs, r, hi)
+
+/-- The sum (the product) `op` of `body` over such letters, one inside the other. Every letter but the last goes up to the upper bound: where it leaves no room for the
+next one, the sum inside is empty. A letter that a sum bounds is an integer. -/
+def orderedTerms (op : Codes) (r : Rel) (hi body : MT) : MT → List (Rel × Codes) → MT
+  | _, [] => body
+  | lo, [(r1, v)] => .app (.id op) [.setOf (.id v) (.id w!"\\mathbb{Z}") [.chain lo [(r1, .id v), (r, hi)]], .mapsto (.id v) body]
+  | lo, (r1, v) :: vs => .app (.id op) [.setOf (.id v) (.id w!"\\mathbb{Z}") [.chain lo [(r1, .id v), (.le, hi)]],
+      .mapsto (.id v) (orderedTerms op r hi body (.id v) vs)]
+
+/-- `\sum_{1\le i<j\le n} e`: these sums, marked with the number of the letters, none of which may have a meaning already (`Elab.notAgain`). -/
+def orderedSum (op : Codes) (lo : MT) (vs : List (Rel × Codes)) (r : Rel) (hi body : MT) : MT :=
+  match orderedTerms op r hi body lo vs with
+  | .app o xs => .app o (xs ++ [.num vs.length])
+  | m => m
+
+/-- The set of the values of `body` at such letters, as one below a maximum or a supremum (`extrImage`). An index is an integer, any other letter a real number, as
+in `extrRange`. -/
+def orderedValues (r : Rel) (hi body : MT) : MT → List (Rel × Codes) → MT
+  | _, [] => body
+  | lo, [(r1, v)] => .image body v (if isIndexName v then .setOf (.id v) (.id w!"\\mathbb{Z}") [.chain lo [(r1, .id v), (r, hi)]]
+      else .ival lo hi (r1 == .lt) (r == .lt))
+  | lo, (r1, v) :: vs => .image (orderedValues r hi body (.id v) vs) v (if isIndexName v then .setOf (.id v) (.id w!"\\mathbb{Z}") [.chain lo [(r1, .id v)]]
+      else .ival lo (.id w!"\\infty") (r1 == .lt) true)
+
+/-- `body` at the values of the variables that `conds` names, where they are several: `\max_{(u,v)\in A^2} e`, `\sup_{u,v\in A} e`, `\max_{1\le i<j\le n} e`. -/
 def extrImage (conds : List MT) (body : MT) : Option MT :=
   match extrRange2 conds with
   | some ((u, d1), (v, d2)) => some (.image (.image body v d2) u d1)
-  | none => none
+  | none => (orderedLetters conds).map fun (lo, vs, r, hi) => orderedValues r hi body lo vs
 
 /-- The variable of an extremum and the set it ranges over, from the conditions of its
 subscript: `x\in A` (and conditions), bounds (`0\le t<1`, `t\ge0`), or conditions the
@@ -1929,8 +1979,8 @@ def run : Nat → Mode → List MTok → R
       <|> (do
         -- `\sum_{1\le i\le n} e`, `\sum_{\substack{1\le i\le n\\ φ}} e`, `\sum_{i\in A,\ φ} e`,
         -- `\sum_{1\le i<j\le n} e`: over the letter of the first condition, with all the
-        -- conditions, as `\max_{…}` (`extrRange`); the set of these indices is finite where
-        -- the sum is defined
+        -- conditions, as `\max_{…}` (`extrRange`), or over all letters between two bounds
+        -- (`orderedLetters`); the set of these indices is finite where the sum is defined
         let .sym 95 :: r := rest | none
         let (parts, r1) ← subParts r
         if r1.head? == some (.sym 94) then none
@@ -1938,14 +1988,18 @@ def run : Nat → Mode → List MTok → R
           let (m, rest) ← run f .top p
           if rest.isEmpty then some m else none
         if (match conds with | [.id _] => true | _ => false) then none
+        let op := if n == w!"sum" then w!"@sumin" else w!"@prodin"
+        let ordered := orderedLetters conds
+        if ordered.isNone && (extrRange conds).isNone then none
+        let (body, r2) ← run f (.product false) r1
+        if let some (lo, vs, rel, hi) := ordered then some (orderedSum op lo vs rel hi body, r2) else
         let (v, dom) ← extrRange conds
         -- (a letter that inequalities bound is an integer whatever its name, as the index of
         -- `\sum_{b=0}^{d-1}` is: a sum has no other reading)
         let dom := match conds with
           | .chain (.id _) [(.mem, _)] :: _ => dom
           | _ => MT.setOf (.id v) (.id w!"\\mathbb{Z}") conds
-        let (body, r2) ← run f (.product false) r1
-        some (.app (.id (if n == w!"sum" then w!"@sumin" else w!"@prodin")) [dom, .mapsto (.id v) body], r2))
+        some (.app (.id op) [dom, .mapsto (.id v) body], r2))
       else if n == w!"bigcap" || n == w!"bigcup" then
         -- `\bigcap_n U_n`, `\bigcup_{n=1}^{\infty} A_n`, `\bigcap_{n=1}^{N} U_n`: the
         -- intersection (union) of the terms of a sequence over its indices

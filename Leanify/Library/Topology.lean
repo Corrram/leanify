@@ -164,6 +164,8 @@ def vocab : Vocab where
     ofS phrase!"boundary of $v$" (.const 16) (S ⟶ S) none "(Mathlib `frontier`)",
     ofS phrase!"complement of $v$" (close <| lamT S (fun _ => tt) fun s => lamR fun x => not (app s x)) (S ⟶ S) none
       "`ℝ ∖ S`",
+    ofS phrase!"complement of $v$ in $v$" (close <| lamT S (fun _ => tt) fun s => lamT S (fun _ => tt) fun b => lamR fun x => and (app b x) (not (app s x)))
+      (S ⟶ S ⟶ S) none "`B ∖ S`, of a set `S` in the set `B`",
     ofS phrase!"set of limit points of $v$" (.const 17) (S ⟶ S) none "the accumulation points (Mathlib `derivedSet`)",
     ofS phrase!"set of accumulation points of $v$" (.const 17) (S ⟶ S) none "(Mathlib `derivedSet`)",
     ofS phrase!"set of isolated points of $v$"

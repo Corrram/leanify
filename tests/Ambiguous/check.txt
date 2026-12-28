@@ -12,7 +12,7 @@ tests/Ambiguous/article.tex:43:14: info: claim 5: \forall x\in \mathbb{R}\text{ 
 tests/Ambiguous/article.tex:43:45: info: claim 6: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ y\,\log(x)\le x\,y
 tests/Ambiguous/article.tex:44:1: info: claim 7: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \sin(x)\,\cos(y)\le 1
 tests/Ambiguous/article.tex:44:31: info: claim 8: \forall x\in \mathbb{R}\text{ with }0<x,\ {\sin(x)}^{2}+{\cos(x)}^{2}=1
-tests/Ambiguous/article.tex:50:23: warning: `not` may deny both words behind it or the first one alone: write `is neither positive nor negative`, or `not` with each of them (`is not positive or not negative`): sentence not checked
+tests/Ambiguous/article.tex:50:23: warning: `not` may deny both words behind it or the first one alone: write `is neither positive nor negative`, or put the word that is denied last (`is negative or not positive`): sentence not checked
 tests/Ambiguous/article.tex:54:23: info: claim 9: \forall x\in \mathbb{R},\ \neg (0<x)\lor \neg (x<0)
 tests/Ambiguous/article.tex:63:27: info: claim 10: \forall x\in \mathbb{R},\ \neg (\exists y\in \mathbb{R},\ {y}^{2}=x)\Leftrightarrow x<0
 tests/Ambiguous/article.tex:67:27: info: claim 11: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ \forall z\in \mathbb{R},\ y<z\Leftrightarrow x<z
