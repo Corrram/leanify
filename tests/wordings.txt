@@ -10520,6 +10520,17 @@ It follows that there is a real number $x$ with $x^2=2$, and $2$ is nice, that i
 Let $x$ be a real number with $x<0$. Since $0<1$, $x<1$ or $x>2$, $x=1$, or $x=2$.
 ! the words do not say where the conditions in front end
 
+# A range at the end that takes the letter of the range in front again
+
+For $x>1$ we have $x^2>1$, and $x^2\le1$ for $|x|\le1$.
+! a later statement of the sentence has a range or a condition of its own
+
+For every $x>1$ we have $x^2>1$, and $x^2\le1$ for $|x|\le1$.
+! a later statement of the sentence has a range or a condition of its own
+
+For $x>1$ we have $x^2>1$, and $x^2\le1$ for $x\in[-1,1]$.
+= For every $x>1$ we have $x^2>1$. For every $x\in[-1,1]$ we have $x^2\le1$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.

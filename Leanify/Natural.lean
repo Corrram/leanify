@@ -9335,7 +9335,13 @@ def withOwnRanges (known : Codes → Bool) (toks : List PTok) : List PTok :=
       | some (xs, _, _) => (relsOf ts).length == 1 && new.all fun v => xs.any fun x => single (formulaOf 0 x) == some v
       | none => false
     let said := lettersIn ((is.take k).reverse.takeWhile fun i => !i.isIn parts)
-    if bound || !new.all said.contains || new.any inFront then none
+    -- (`For $x>1$ we have $x^2>1$, and $x^2\le1$ for $\lvert x\rvert\le1$.`: a range in front and another one of the second statement)
+    let again (v : Codes) : Bool := match is.findIdx? fun i => match i with | .mt us => (letters us).contains v | _ => false with
+      | some i0 => (match is[i0]? with | some (.mt us) => isStatement us | _ => false) && (is.take i0).any (·.key == w!"for") &&
+          (is.take i0).all (·.isIn [w!"for", w!"all", w!"every", w!"each", w!"any", w!"then", [44]]) &&
+          (List.range (k - i0)).any fun d => (is[i0 + d]?).any (·.isIn [[44], [59]]) && (is[i0 + d + 1]?).any (·.isIn [w!"and", w!"but", w!"while", w!"whereas"])
+      | none => false
+    if bound || !new.all said.contains || new.any (fun v => inFront v && !again v) then none
     -- (not the condition of `$A$ if and only if $B$ for $\lvert x\rvert\le1$`, nor that of `is called good if $f(x)=0$ for $\lvert x\rvert\ge2$`)
     let condition (j : Nat) : Bool := (is[j]?).any (·.isIn conds) && behind j && !(is[j + 1]?).any (·.key == w!"and") && !(is[j - 1]?).any (·.key == w!"only") &&
       (match is[j + 1]? with | some (.mt us) => !new.any (argumentsOf (letters us) us).contains | _ => false) &&
