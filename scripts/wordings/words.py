@@ -123,7 +123,7 @@ FREE = [
     (r"\bfor all real numbers $|\bFor all real numbers $", r"\$a<b\$", r"\$\[a,b\]\$"),
     # the words of a name that a formula defines: `The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=e$.` defines `$w(x)$` for these numbers
     (r"\\emph\{[a-z ]+\} $", r"of", r""),
-    (r"\\emph\{[a-z ]+\} of $", r"an?|any", r""),
+    (r"\\emph\{[a-z ]+\} of $", r"an?|any|the", r""),
     (r"\\begin\{definition\}For [^.]*, $", r"the", r"^ \\emph\{"),
     (r"\\begin\{definition\}For [^.]*, the \\emph\{[a-z ]+\} of $", FORMULA, r"^ is \$"),
     # a reason in words in front of a statement, `By the argument in the first case, $x\le7$.`

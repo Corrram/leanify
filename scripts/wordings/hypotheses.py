@@ -113,12 +113,17 @@ def placed():
 
 
 def sentences(text):
-    """The sentences of a text: a full stop outside a formula, before a capital letter or a formula, ends one."""
-    out, current, formula = [], "", False
+    """The sentences of a text: a full stop outside a formula, or at the end of a display, before a capital letter or a formula, ends one."""
+    out, current, formula, display = [], "", False, False
     for i, c in enumerate(text):
         formula ^= c == "$"
         current += c
-        if c == "." and not formula and re.match(r"\s+(?:[A-Z$]|\\)", text[i + 1 :]):
+        stop = c == "." and not display
+        if c == "[" and re.search(r"(?<!\\)\\\[$", current):
+            display = True
+        elif display and current.endswith("\\]"):
+            display, stop = False, bool(re.search(r"\.\s*\\\]$", current))
+        if stop and not formula and re.match(r"\s+(?:[A-Z$]|\\)", text[i + 1 :]):
             if not re.search(r"\b(?:i\.e|e\.g|resp|a\.e|cf)\.$", current):
                 out.append(current)
                 current = ""
