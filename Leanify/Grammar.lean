@@ -7591,9 +7591,174 @@ def rangeBind : MT → Option Bind
     if vs.length == k && k ≥ 2 then some (.every vs d) else none
   | _ => none
 
+/-! #### Values at single points
+
+`For $x\ne0$ we set $f(x)=x\sin\frac1x$, and $f(0)=0$.` defines one function, by a formula on a range and by its values at points that the range leaves out. -/
+
+/-- Whether two terms are the same number, as far as they show it. -/
+def sameValue (a b : MT) : Bool := match Math.numeralOf a, Math.numeralOf b with
+  | some (p, q), some (r, s) => p * s == r * q
+  | _, _ => Math.sameTerm 32 a b
+
+/-- `$x\in(a,b)$`: the open interval, for one letter `x`. -/
+def openPair (vs : List Codes) (d : MT) : MT := match vs, d with
+  | [_], .tuple [a, b] => .ival a b true true
+  | _, _ => d
+
+/-- The range `d` of the letters `vs` together with the points `cs`, which it leaves out as its open ends or one by one: `$x\ne0$` with `0` is every real number, `$x>0$` with
+`0` is `$x\ge0$`, `$n\ge1$` with `0` is `$n\ge0$`. `none`: one of the points is not of this kind, and may lie in the range. -/
+def withPoints (vs : List Codes) (d : MT) (cs : List MT) : Option MT := do
+  let index := vs.any Math.isIndexLetter
+  let (d', alone) := Math.aloneOf d
+  let d' := openPair vs d'
+  let mark (m : MT) : MT := if alone then Math.alone m else m
+  let isInf (m : MT) : Bool := match m with | .id c | .neg (.id c) => c == w!"\\infty" | _ => false
+  let given (b : MT) : Bool := cs.any (sameValue b)
+  if cs.isEmpty || (List.range cs.length).any fun i => match cs[i]? with | some c => (cs.drop (i + 1)).any (sameValue c) | none => false then none
+  let left (bs : List MT) : Option MT :=
+    if index || !cs.all (fun c => bs.any (sameValue c)) then none else
+    match bs.filter (!given ·) with
+    | [] => some (.id w!"\\mathbb{R}")
+    | rest => some (mark (Math.otherThan rest))
+  if let some bs := Math.otherThanOf d' then left bs else
+  match d' with
+  | .app (.id s) [.id r, .finset bs] => if s == w!"\\setminus" && r == w!"\\mathbb{R}" then left bs else none
+  | .ival lo hi l r =>
+    let (atLo, atHi) := (l && !isInf lo && given lo, r && !isInf hi && given hi)
+    if !index then
+      if cs.length != (if atLo then 1 else 0) + (if atHi then 1 else 0) then none else
+      let (l, r) := (l && !atLo, r && !atHi)
+      some (mark (if l || r then .ival lo hi l r else .interval lo hi))
+    else (below lo cs).bind fun lo' => if l then none else some (mark (.ival lo' hi l r))
+  | .interval lo hi => if index then (below lo cs).map fun lo' => mark (.interval lo' hi) else none
+  | _ => none
+where
+  /-- The numerals `cs` right below the start `lo` of a range of integers: the least of them. -/
+  below (lo : MT) (cs : List MT) : Option MT := do
+    let .num n := lo | none
+    let ks ← cs.mapM fun c => match c with | .num k => some k | _ => none
+    if ks.length ≤ n && (List.range ks.length).all (fun i => ks.contains (n - 1 - i)) then some (.num (n - ks.length)) else none
+
+/-- The range `d` of the letters of `p` (`x`, `(x,y)`) as the condition of a row of a display with `cases`. -/
+def rangeRow (p d : MT) : Option MT :=
+  let isInf (m : MT) : Bool := match m with | .id c | .neg (.id c) => c == w!"\\infty" | _ => false
+  let d := (Math.aloneOf d).1
+  let values : Option (List MT) := match d with
+    | .app (.id _) [.id _, .finset bs] => some bs
+    | _ => Math.otherThanOf d
+  match values, d with
+  | some (b :: bs), _ => some (bs.foldl (fun m b => .land m (.chain p [(.ne, b)])) (.chain p [(.ne, b)]))
+  | none, .ival lo hi l r =>
+    if isInf lo then (if isInf hi then none else some (.chain p [(if r then .lt else .le, hi)]))
+    else if isInf hi then some (.chain p [(if l then .gt else .ge, lo)])
+    else some (.chain lo [(if l then .lt else .le, p), (if r then .lt else .le, hi)])
+  | none, .interval lo hi => some (.chain lo [(.le, p), (.le, hi)])
+  | _, _ => none
+
+/-- A range in front of the rest of the sentence, with the words that say which numbers its letters are: `$x\ne0$`, `real number $x\ne0$`, `nonzero real number $x$`, `integer $n\ge1$`,
+`positive integer $n$`. -/
+def rangeWords (cs : List Chunk) : Option ((List Codes × MT) × List Chunk) := do
+  let ws := cs.takeWhile fun c => match c with | .w _ => true | _ => false
+  let (ts, r) ← mathChunk (cs.drop ws.length)
+  let ws := ws.filterMap fun c => match c with | .w w => some w | _ => none
+  let bound (d : MT) (index : Bool) : Option (List Codes × MT) := do
+    let vs ← lettersAlone ts
+    if vs.all fun v => Math.isIndexLetter v == index then some (vs, Math.alone d) else none
+  let inf : MT := .id w!"\\infty"
+  let numbers (ws : List Codes) : Bool := [[w!"real", w!"number"], [w!"real", w!"numbers"], [w!"real"]].contains ws
+  let range ← if ws.isEmpty || numbers ws then binderMath ts else
+    if [[w!"integer"], [w!"integers"]].contains ws then (binderMath ts).bind fun (vs, d) => if vs.all Math.isIndexLetter then some (vs, d) else none else
+    match ws with
+    | w :: rest =>
+      if w == w!"nonzero" && numbers rest then bound (Math.otherThan [.num 0]) false
+      else if w == w!"positive" && numbers rest then bound (.ival (.num 0) inf true true) false
+      else if w == w!"negative" && numbers rest then bound (.ival (.neg inf) (.num 0) true true) false
+      else if w == w!"positive" && [[w!"integer"], [w!"integers"]].contains rest then bound (.ival (.num 1) inf false true) true
+      else none
+    | [] => none
+  some (range, r)
+
+/-- `$f(x)=e$` with letters as arguments, or with a value of them: the symbol, its arguments, and the right side. -/
+def valueParts : MT → Option (MT × List MT × MT)
+  | .chain (.app h as) [(.eq, e)] | .chain (.app h as) [(.defeq, e)] => some (h, as, e)
+  | _ => none
+
+/-- `For $x\ne0$ we set $f(x)=x\sin\frac1x$, and $f(0)=0$.`, `Let $f(x)=\frac1x$ for $x>0$ and $f(0)=0$.`: a function by a formula on a range and by its values at points
+that the range leaves out, as a display with `cases` defines it. Not where a point may lie in the range, or one of several functions has no value there. -/
+def pointDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
+  let (items, ls, r) ← defList 6 cs [] []
+  let verbs : List (List Codes) := [[w!"let"], [w!"set"], [w!"put"], [w!"define"], [w!"we", w!"set"], [w!"we", w!"put"], [w!"we", w!"let"], [w!"we", w!"define"]]
+  -- `, and $f(0)=0$`, `and let $f(0)=0$`, `, while $f(0)=0$`, `, $f(0)=0$`
+  let more (r : List Chunk) : Option (List MT × List Codes × List Chunk) := do
+    if isEnd (trailer r) then return ([], [], r)
+    let r1 := (punct 44 r).getD r
+    let r1 ← [w!"and", w!"while", w!"whereas"].findSome? (fun w => kw [w] r1) <|> if r1.length < r.length then some r1 else none
+    defList 6 ((verbs.findSome? (kw · r1)).getD r1) [] []
+  let isRange (m : MT) : Bool := (rangeBind m).isSome || (boundOf m).isSome
+  let ((vs, d), items, ls, r) ← match b with
+    | some b => do
+      let range ← match b with
+        | .every vs d => some (vs, d)
+        -- (`For every real number $x\ne0$`)
+        | .noun np => (rangeWords np).bind fun (range, r) => if r.isEmpty then some range else none
+        | _ => none
+      let (ms, ls', r) ← more r
+      some (range, items ++ ms, ls ++ ls', r)
+    | none => match items.findIdx? isRange with
+      -- (`Let $f(x)=\frac1x$, $x>0$, and $f(0)=0$.`)
+      | some i => do
+        let range ← match (← items[i]?) with
+          | m => (match rangeBind m with | some (.every vs d) => some (vs, d) | _ => (boundOf m).map fun (vs, d) => (vs, Math.alone d))
+        let (ms, ls', r) ← more r
+        some (range, items.take i ++ items.drop (i + 1) ++ ms, ls ++ ls', r)
+      | none => do
+        let r1 ← [w!"for", w!"if", w!"when", w!"whenever"].findSome? fun w => kw [w] r
+        let (range, r2) ← rangeWords ((kw [w!"every"] r1).getD r1)
+        let (ms, ls', r) ← more r2
+        some (range, items ++ ms, ls ++ ls', r)
+  if !isEnd (trailer r) then none
+  let parts ← items.mapM valueParts
+  let own (as : List MT) : Bool := as.length == vs.length && (as.zip vs).all fun (a, v) => match a with | .id x => x == v | _ => false
+  let (defs, values) := parts.partition fun (_, as, _) => own as
+  let p : MT := match vs with | [v] => .id v | _ => .tuple (vs.map .id)
+  let point (as : List MT) : MT := match as with | [a] => a | _ => .tuple as
+  if defs.isEmpty || values.isEmpty || values.any fun (h, as, v) =>
+    as.length != vs.length || !(defs.any fun (g, _) => Math.sameTerm 32 g h) || (v :: as).any fun m => vs.any (MT.mentions · 32 m) then none
+  let cond ← rangeRow p (openPair vs (Math.aloneOf d).1)
+  let made ← defs.mapM fun (h, as, e) => do
+    let mine := values.filter fun (g, _) => Math.sameTerm 32 g h
+    let whole ← withPoints vs d (mine.map fun (_, as, _) => point as)
+    if (match e with | .cases _ => true | _ => false) || (asDefeq (.chain (.app h as) [(.eq, e)]) matches .chain _ [(.eq, _)]) then none
+    some (whole, MT.chain (.app h as) [(.defeq, .cases ((e, cond) :: mine.map fun (_, as, v) => (v, .chain p [(.eq, point as)])))])
+  let (whole, _) ← made.head?
+  -- (each function has a value at each of the points)
+  if !made.all (fun (w, _) => Math.sameTerm 32 w whole) then none
+  some (.constDefs (some (.every vs whole)) (made.map (·.2)) ls)
+
+/-- `$h_0=0$` beside `$h_k(t)=k+t$`: a number as the first of several functions is the constant function `$h_0(t)=0$`. -/
+def constantFirst (defs : List MT) : MT → MT
+  | m@(.chain (.sub (.id h) (.num n)) [(.defeq, c)]) =>
+    let args : Option (List MT) := defs.findSome? fun d => match d with
+      | .chain (.app (.sub (.id g) (.id _)) as) [(.defeq, _)] => if g == h then some as else none
+      | _ => none
+    match args with
+    | some as => if (Math.numeralOf c).isSome then .chain (.app (.sub (.id h) (.num n)) as) [(.defeq, c)] else m
+    | none => m
+  | m => m
+
+/-- Whether definitions give one symbol twice, for other arguments: `$f(x)=\frac1{x-a}$` and `$f(a)=0$`. -/
+def defsTwice : List MT → Bool
+  | [] => false
+  | m :: ms => (match valueParts m with
+    | some (h, as, _) => ms.any fun n => match valueParts n with
+      | some (g, bs, _) => Math.sameTerm 32 g h && !Math.sameTerm 32 (.tuple as) (.tuple bs)
+      | none => false
+    | none => false) || defsTwice ms
+
 /-- The definitions of `Set DEFS.`, `Define the NAME DISPLAY.`, and `Write DEFS for
 $t\in A$.` (the binder after the definitions, as in `For $t\in A$, write DEFS.`). -/
 def constDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
+  if let some s := pointDefsOf b cs then return s
   -- `the weight`: the name of what the display defines
   let cs := match cs with
     | .w t :: rest =>
@@ -7612,6 +7777,7 @@ def constDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
   -- after `set`, `put`, `define`: `$Q=2^{-\ell}$` defines `Q` (a symbol, or a function of
   -- variables)
   let items := items.map asDefeq
+  let items := items.map (constantFirst items)
   -- `b(x)\coloneqq x+1,\qquad x\in[0,1]`: the range of the variables, after the definitions
   let (items, b) := match b, items.reverse with
     | none, last :: defs@(_ :: _) =>
@@ -7619,7 +7785,7 @@ def constDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
       | some bd => (defs.reverse, some bd)
       | none => (items, b)
     | _, _ => (items, b)
-  if items.isEmpty || !items.all isDefeq then none else
+  if items.isEmpty || !items.all isDefeq || defsTwice items then none else
   if isEnd (trailer r) then some (.constDefs b items ls) else
   match b, kw [w!"for"] r with
   | none, some r1 => do

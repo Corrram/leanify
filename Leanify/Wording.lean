@@ -1192,6 +1192,7 @@ def solutionForm (avoid : List Codes) (body : List PTok) : Option (List PTok) :=
   let ws ← afterAny [[w!"has"], [w!"admits"], [w!"possesses"]] ws
   -- (the condition: the words from the first `if` on)
   let isIf (w : Codes) : Bool := [w!"if", w!"when", w!"whenever"].contains w
+  let isIfWord (p : PTok) : Bool := isWs p [w!"when", w!"whenever"]
   let trail (rs : List (Bool × List PTok)) (k : Nat) : List PTok := match rs with
     | (f, x) :: more => (if f then x else x.drop k) ++ unsegs more
     | [] => []
@@ -1238,6 +1239,8 @@ def solutionForm (avoid : List Codes) (body : List PTok) : Option (List PTok) :=
     | some x => if free.contains x && free.length == 1 then some x else none
     | none => match free with | [x] => some x | _ => none
   if cond.any (·.tok == x) then none
+  -- (`$x^2+a$ has no real zeros whenever $a>0$.`: the condition is one on the whole statement, as with `if`)
+  let cond := match cond with | c :: r => if isIfWord c then W c.pos w!"if" :: r else cond | [] => []
   let t (k : Tok) : PTok := ⟨k, pos, true⟩
   let eq ← if isEq then (splitTop isRelTok eq).bind fun (_, s, r) => if s.tok == .msym 61 && !hasTopRel r then some eq else none
     else if hasTopRel eq || eq.length < 2 then none else some (eq ++ [t (.msym 61), t (.mnum 0)])
