@@ -111,6 +111,7 @@ def vocab : Vocab where
         eq (probSet fun w => app S (ev x w)) (num 1)) "`X ∈ S` almost surely",
     mod phrase!"integrable" true (rvPred fun x => integ fun w => ev x w) "`𝔼|X| < ∞` (Mathlib `Integrable`)",
     mod phrase!"square-integrable" true (rvPred fun x => integ fun w => sq (ev x w)) "`𝔼[X²] < ∞` (Mathlib `MemLp X 2`)",
+    mod phrase!"square integrable" true (rvPred fun x => integ fun w => sq (ev x w)) "`𝔼[X²] < ∞` (Mathlib `MemLp X 2`)",
     mod phrase!"bounded" true (rvPred fun x => exR fun c => eq (probSet fun w => le (abs (ev x w)) c) (num 1))
       "`|X| ≤ c` almost surely, for some `c`",
     mod phrase!"normally distributed" true (rvPred fun x => exR fun m => exR fun v => normalLaw m v x) "with a normal distribution",
