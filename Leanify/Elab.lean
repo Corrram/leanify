@@ -750,6 +750,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The definitions of functions whose formula does not say simply for which arguments it is meant (`F(x)=\int_0^xf(t)\,dt` with `f` on a smaller
   set than the line, and no range for `x`). -/
   openDoms : List Nat := []
+  /-- The definitions of functions with an argument for which the text gives no range (`h(x)=\sqrt x`): the set on which such a function is defined comes from its formula. -/
+  formulaDoms : List Nat := []
   /-- The codomains of the functions that the text defines with a signature, `Define $f\colon A\to B$ by …`, where `B` is less than the whole type: the number of
   the definition and how many arguments come before the one of the function (an index of a family) (`Doc.definedCodomain`). -/
   codomains : List (Nat × Nat × Tm) := []
@@ -1747,6 +1749,449 @@ def visiblyIrrational : Tm → Bool
 /-- Whether a number is visibly no integer: irrational, or a fraction that is none. -/
 def visiblyNoInteger (t : Tm) : Bool :=
   visiblyIrrational t || (figure t).any fun (a, b) => a % b != 0
+
+/-! ### Conditions that hold for every number
+
+The natural domain of a formula is written with the conditions under which its parts have a value: `1+x^2\ne0` for `\frac1{1+x^2}`, `0<1+x^2` for `\log(1+x^2)`, that `f`
+is integrable for `\int_0^xf(t)\,dt`. Where such a condition holds for every number, the formula has a value everywhere, and its function is one on the whole line. The
+functions of this section recognise that for the usual formulas: they compute bounds in figures of a term from its parts and from what is known of its letters. They only
+leave a condition out of a domain. That the value exists on the whole domain is still asked of the definition, and of every claim (`Tm.defined`), so that nothing is taken for
+granted here. -/
+
+/-- A bound in figures, `p/q` with `0<q`, and whether the number itself is excluded. -/
+structure NumBound where
+  p : Int
+  q : Nat := 1
+  strict : Bool := false
+  deriving BEq
+
+/-- The sign of the difference of two bounds. -/
+def NumBound.minus (a b : NumBound) : Int := a.p * (b.q : Int) - b.p * (a.q : Int)
+
+def NumBound.neg (a : NumBound) : NumBound := { a with p := -a.p }
+
+def NumBound.plus (a b : NumBound) : NumBound := ⟨a.p * (b.q : Int) + b.p * (a.q : Int), a.q * b.q, a.strict || b.strict⟩
+
+/-- The product of two bounds of numbers that are not negative. -/
+def NumBound.times (a b : NumBound) : NumBound :=
+  ⟨a.p * b.p, a.q * b.q, (a.strict && b.strict) || (a.strict && 0 < b.p) || (b.strict && 0 < a.p)⟩
+
+/-- The better one of two bounds from below (`up`), or from above. -/
+def NumBound.better (up : Bool) (a b : NumBound) : NumBound :=
+  let d := a.minus b
+  if d == 0 then (if a.strict then a else b) else if (0 < d) == up then a else b
+
+/-- What is known of a number: a bound from below and one from above. -/
+structure NumRange where
+  lo : Option NumBound := none
+  hi : Option NumBound := none
+
+namespace NumRange
+
+def only (p : Int) (q : Nat := 1) : NumRange := ⟨some ⟨p, q, false⟩, some ⟨p, q, false⟩⟩
+
+def isPos (r : NumRange) : Bool := r.lo.any fun a => 0 < a.p || (a.p == 0 && a.strict)
+def isNonneg (r : NumRange) : Bool := r.lo.any (0 ≤ ·.p)
+def neg (r : NumRange) : NumRange := ⟨r.hi.map .neg, r.lo.map .neg⟩
+
+/-- Both of two things that are known. -/
+def meet (r s : NumRange) : NumRange :=
+  let one (up : Bool) (a b : Option NumBound) : Option NumBound := match a, b with
+    | some a, some b => some (a.better up b)
+    | a, b => a.orElse fun _ => b
+  ⟨one true r.lo s.lo, one false r.hi s.hi⟩
+
+/-- One of two ranges, it is not known which. -/
+def join (r s : NumRange) : NumRange :=
+  let one (up : Bool) (a b : Option NumBound) : Option NumBound := match a, b with
+    | some a, some b => some (let d := a.minus b; if d == 0 then (if a.strict then b else a) else if (0 < d) == up then b else a)
+    | _, _ => none
+  ⟨one true r.lo s.lo, one false r.hi s.hi⟩
+
+def add (r s : NumRange) : NumRange :=
+  let one (a b : Option NumBound) : Option NumBound := match a, b with | some a, some b => some (a.plus b) | _, _ => none
+  ⟨one r.lo s.lo, one r.hi s.hi⟩
+
+def mul (r s : NumRange) : NumRange :=
+  let up (r s : NumRange) : NumRange :=
+    let one (a b : Option NumBound) : Option NumBound := match a, b with | some a, some b => some (a.times b) | _, _ => none
+    ⟨one r.lo s.lo, one r.hi s.hi⟩
+  if r.isNonneg then
+    if s.isNonneg then up r s else if s.neg.isNonneg then (up r s.neg).neg else match r.hi, s.lo, s.hi with
+      -- (a number of any sign times one that is not negative)
+      | some b, some c, some d => ⟨some ⟨b.p * c.p, b.q * c.q, false⟩, some ⟨b.p * d.p, b.q * d.q, false⟩⟩
+      | _, _, _ => {}
+  else if r.neg.isNonneg then
+    if s.isNonneg then (up r.neg s).neg else if s.neg.isNonneg then up r.neg s.neg else match r.lo, s.lo, s.hi with
+      | some a, some c, some d => ⟨some ⟨a.p * d.p, a.q * d.q, false⟩, some ⟨a.p * c.p, a.q * c.q, false⟩⟩
+      | _, _, _ => {}
+  else if s.isNonneg then match s.hi, r.lo, r.hi with
+      | some b, some c, some d => ⟨some ⟨b.p * c.p, b.q * c.q, false⟩, some ⟨b.p * d.p, b.q * d.q, false⟩⟩
+      | _, _, _ => {}
+  else {}
+
+/-- `1/x` for a number `x` that is not `0`, as the fraction asks. -/
+def inv (r : NumRange) : NumRange :=
+  let up (r : NumRange) : NumRange :=
+    ⟨some (match r.hi with | some b => if 0 < b.p then ⟨b.q, b.p.toNat, b.strict⟩ else ⟨0, 1, true⟩ | none => ⟨0, 1, true⟩),
+      r.lo.bind fun a => if 0 < a.p then some ⟨a.q, a.p.toNat, a.strict⟩ else none⟩
+  if r.isNonneg then up r else if r.neg.isNonneg then (up r.neg).neg else {}
+
+def abs (r : NumRange) : NumRange :=
+  if r.isNonneg then r else if r.neg.isNonneg then r.neg else
+  -- (of `-1<x\le1` the end `1` is one of the values)
+  ⟨some ⟨0, 1, false⟩, (join ⟨none, r.lo.map .neg⟩ ⟨none, r.hi⟩).hi⟩
+
+def pow (r : NumRange) (n : Nat) : NumRange :=
+  let each (r : NumRange) : NumRange :=
+    let one (a : NumBound) : NumBound := ⟨a.p ^ n, a.q ^ n, a.strict⟩
+    ⟨r.lo.map one, r.hi.map one⟩
+  if n == 0 then only 1 else
+  let r := if n % 2 == 0 then r.abs else r
+  if n ≤ 32 then each r else if r.isPos then ⟨some ⟨0, 1, true⟩, none⟩ else if r.isNonneg then ⟨some ⟨0, 1, false⟩, none⟩ else {}
+
+/-- Whether the number is at least, or at most, `1`. -/
+def atLeastOne (r : NumRange) : Bool := r.lo.any fun a => (a.q : Int) ≤ a.p
+def atMostOne (r : NumRange) : Bool := r.hi.any fun a => a.p ≤ (a.q : Int)
+
+/-- `x^p` with a real exponent, for a number `x` that is not negative. -/
+def rpow (x p : NumRange) : NumRange :=
+  ⟨some (if (x.atLeastOne && p.isNonneg) || (x.isPos && x.atMostOne && p.neg.isNonneg) then ⟨1, 1, false⟩ else ⟨0, 1, x.isPos⟩),
+    if (x.atMostOne && p.isNonneg) || (x.atLeastOne && p.neg.isNonneg) then some ⟨1, 1, false⟩ else none⟩
+
+/-- The same for an integer: the bounds are integers. -/
+def ofInteger (r : NumRange) : NumRange :=
+  ⟨r.lo.map fun a => ⟨if a.strict then a.p / (a.q : Int) + 1 else -(-a.p / (a.q : Int)), 1, false⟩,
+    r.hi.map fun a => ⟨if a.strict then -(-a.p / (a.q : Int)) - 1 else a.p / (a.q : Int), 1, false⟩⟩
+
+end NumRange
+
+/-- The coefficients of `c+bx+ax^2` in the number `x`, as fractions `p/q` with `0<q`. `none`: the term is no such polynomial with coefficients in figures. -/
+def quadraticIn (x : Tm) : Nat → Tm → Option ((Int × Nat) × (Int × Nat) × (Int × Nat))
+  | 0, _ => none
+  | f + 1, t =>
+    let plus (a b : Int × Nat) : Int × Nat := (a.1 * (b.2 : Int) + b.1 * (a.2 : Int), a.2 * b.2)
+    let times (a b : Int × Nat) : Int × Nat := (a.1 * b.1, a.2 * b.2)
+    let zero : Int × Nat := (0, 1)
+    let mul (u v : (Int × Nat) × (Int × Nat) × (Int × Nat)) : Option ((Int × Nat) × (Int × Nat) × (Int × Nat)) :=
+      let (c, b, a) := u
+      let (c', b', a') := v
+      -- (of degree two at most)
+      if (b.1 != 0 && a'.1 != 0) || (a.1 != 0 && b'.1 != 0) || (a.1 != 0 && a'.1 != 0) then none else
+      some (times c c', plus (times c b') (times b c'), plus (plus (times c a') (times a c')) (times b b'))
+    if t == x then some (zero, (1, 1), zero) else
+    match figure t with
+    | some (p, q) => if q == 0 then none else some ((p, q), zero, zero)
+    | none => match t with
+      | .add u v => do
+        let (c, b, a) ← quadraticIn x f u
+        let (c', b', a') ← quadraticIn x f v
+        some (plus c c', plus b b', plus a a')
+      | .sub u v => do
+        let (c, b, a) ← quadraticIn x f u
+        let (c', b', a') ← quadraticIn x f (.neg v)
+        some (plus c c', plus b b', plus a a')
+      | .neg u => (quadraticIn x f u).map fun (c, b, a) => ((-c.1, c.2), (-b.1, b.2), (-a.1, a.2))
+      | .mul u v => do mul (← quadraticIn x f u) (← quadraticIn x f v)
+      | .div u v => match figure v with
+        | some (.ofNat (n + 1), d) => do
+          let (c, b, a) ← quadraticIn x f u
+          let by_ : Int × Nat := (d, n + 1)
+          some (times c by_, times b by_, times a by_)
+        | _ => none
+      | .powNat u 2 => do
+        let u ← quadraticIn x f u
+        mul u u
+      | _ => none
+
+/-- The letters and the values of functions of which a term is a polynomial. -/
+def polynomialLetters : Tm → List Tm
+  | .add u v | .sub u v | .mul u v => polynomialLetters u ++ polynomialLetters v
+  | .neg u | .powNat u _ | .div u _ => polynomialLetters u
+  | .loc i => [.loc i]
+  | .app f x => [.app f x]
+  | _ => []
+
+/-- The least value of `c+bx+ax^2` with `0<a`, or the greatest one with `a<0`: `x^2+x+1` is at least `\frac34`. -/
+def quadraticRange (t : Tm) : NumRange :=
+  match (polynomialLetters t).eraseDups with
+  | [x] => match quadraticIn x 32 t with
+    | some (c, b, a) =>
+      -- (`c-\frac{b^2}{4a}`)
+      let p : Int := 4 * a.1 * c.1 * ((b.2 * b.2 : Nat) : Int) - b.1 * b.1 * ((a.2 * c.2 : Nat) : Int)
+      let q : Int := 4 * a.1 * ((c.2 * b.2 * b.2 : Nat) : Int)
+      if 0 < a.1 then ⟨some ⟨p, q.toNat, false⟩, none⟩ else if a.1 < 0 then ⟨none, some ⟨-p, (-q).toNat, false⟩⟩ else {}
+    | none => {}
+  | _ => {}
+
+/-- Whether an exponent is visibly even. -/
+def visiblyEven (hs : List Tm) : Tm → Bool
+  | .num n => n % 2 == 0
+  | .mul x y => (visiblyEven hs x && knownInteger hs y) || (knownInteger hs x && visiblyEven hs y)
+  | .add x y | .sub x y => visiblyEven hs x && visiblyEven hs y
+  | .neg x => visiblyEven hs x
+  | _ => false
+
+/-- The conditions that follow from the condition `h` about the factors of a product and the base of a power: `x\ne0` from `x^2\ne0`, from `\sqrt x\ne0` and
+from `0<x^2`. -/
+def factsBehind : Nat → Tm → List Tm
+  | 0, h => [h]
+  | f + 1, h => h :: match h with
+    | .not (.eq x (.num 0)) => match x with
+      | .mul a b => factsBehind f (.not (.eq a (.num 0))) ++ factsBehind f (.not (.eq b (.num 0)))
+      | .div a _ => factsBehind f (.not (.eq a (.num 0)))
+      | .neg a | .abs a => factsBehind f (.not (.eq a (.num 0)))
+      | .powNat a n => if n == 0 then [] else factsBehind f (.not (.eq a (.num 0)))
+      | .guard _ (.app (.app (.prim .rpow) a) p) => if (figure p).any (0 < ·.1) then factsBehind f (.not (.eq a (.num 0))) else []
+      | _ => []
+    | .not (.eq (.num 0) x) => if x == .num 0 then [] else factsBehind f (.not (.eq x (.num 0)))
+    -- (`0<x^2`, `0<|x|`)
+    | .lt (.num 0) x => factsBehind f (.not (.eq x (.num 0)))
+    | _ => []
+
+/-- What a list of conditions says, one by one, with what follows from them for the parts of a term. -/
+def sureFacts (hs : List Tm) : List Tm := (hs.flatMap factsOf).flatMap (factsBehind 8)
+
+/-- The value of a function of the article at its arguments, by its definition (`vals`), and the conditions of its domain. -/
+def unfolded (vals : List Tm) : Nat → Tm → Option (Tm × Tm)
+  | 0, _ => none
+  | f + 1, t => match t with
+    | .glob i => (vals[i]?).map fun v => (.tt, v)
+    | .guard c e => (unfolded vals f e).map fun (d, v) => (Tm.mkAnd c d, v)
+    | .app g x => match unfolded vals f g with
+      | some (c, .lam _ d b) => some (Tm.mkAnd c (Tm.subst x 0 d), Tm.subst x 0 b)
+      | _ => none
+    | _ => none
+
+/-- The bounds in figures of the number `t` by the facts `hs` and the definitions `vals`. `d`: how often a fact about a letter may lead to another letter
+(`s\le x` and `x\le1`), and a value of a function of the article to its formula. -/
+def numRange (vals : List Tm) : Nat → Nat → List Tm → Tm → NumRange
+  | 0, _, _, _ => {}
+  | f + 1, d, hs, t =>
+    let go := numRange vals f d hs
+    let part : NumRange := match t with
+      | .num n => .only n
+      | .prim .pi => ⟨some ⟨314, 100, true⟩, some ⟨315, 100, true⟩⟩
+      | .guard c e => numRange vals f d (hs ++ sureFacts [c]) e
+      | .neg x => (go x).neg
+      | .abs x => (go x).abs
+      | .add x y => ((go x).add (go y)).meet (quadraticRange t)
+      | .sub x y => if x == y then .only 0 else ((go x).add (go y).neg).meet (quadraticRange t)
+      | .mul x y => if x == y then (go x).pow 2 else (go x).mul (go y)
+      | .div x y => (go x).mul (go y).inv
+      | .powNat x n => (go x).pow n
+      | .app (.prim (.realFn .exp)) x =>
+        let r := go x
+        ⟨some (if r.isNonneg then ⟨1, 1, r.isPos⟩ else ⟨0, 1, true⟩), if r.neg.isNonneg then some ⟨1, 1, r.neg.isPos⟩ else none⟩
+      | .app (.prim (.realFn .log)) x =>
+        let r := go x
+        ⟨if r.atLeastOne then some ⟨0, 1, false⟩ else none, if r.atMostOne then some ⟨0, 1, false⟩ else none⟩
+      | .app (.prim (.realFn .sin)) _ | .app (.prim (.realFn .cos)) _ => ⟨some ⟨-1, 1, false⟩, some ⟨1, 1, false⟩⟩
+      | .app (.app (.prim .rpow) x) p => (go x).rpow (go p)
+      | .app (.app (.prim .zpow) x) p =>
+        match figure p with
+        | some (.ofNat n, 1) => (go x).pow n
+        | _ =>
+          let r := go x
+          let r := if visiblyEven hs p then (if hs.contains (.not (.eq x (.num 0))) then r.abs.meet ⟨some ⟨0, 1, true⟩, none⟩ else r.abs) else r
+          if r.isNonneg then r.rpow (go p) else {}
+      | .app (.app (.prim .min) x) y =>
+        let (r, s) := (go x, go y)
+        ⟨(r.join s).lo, (r.meet s).hi⟩
+      | .app (.app (.prim .max) x) y =>
+        let (r, s) := (go x, go y)
+        ⟨(r.meet s).lo, (r.join s).hi⟩
+      | .app (.prim .floor) x => ⟨((go x).lo).map fun a => ⟨a.p / (a.q : Int), 1, false⟩, (go x).hi⟩
+      | .app (.prim .ceil) x => ⟨(go x).lo, ((go x).hi).map fun a => ⟨-(-a.p / (a.q : Int)), 1, false⟩⟩
+      | .app (.prim .factorial) _ => ⟨some ⟨1, 1, false⟩, none⟩
+      | .app (.app (.prim .binom) _) _ => ⟨some ⟨0, 1, false⟩, none⟩
+      | .app (.app (.app (.prim .finSum) _) _) (.lam _ c b) =>
+        if (numRange vals f d (hs.map (Tm.shift 1 0) ++ sureFacts [c]) b).isNonneg then ⟨some ⟨0, 1, false⟩, none⟩ else {}
+      | .cases c v r => (numRange vals f d (hs ++ sureFacts [c]) v).join (go r)
+      | .app _ _ | .glob _ => match d with
+        | 0 => {}
+        | d + 1 => match unfolded vals 16 t with
+          | some (_, e) => numRange vals f d hs e
+          | none => {}
+      | _ => {}
+    -- (the bounds that the facts give the term itself)
+    -- (`|x|<1` bounds `x` on both sides)
+    let around (u : Option NumBound) : NumRange := ⟨u.map .neg, u⟩
+    let said : NumRange := hs.foldl (fun r h => match h, d with
+      | .le a b, d + 1 =>
+        let r := if b == t then r.meet ⟨(numRange vals f d hs a).lo, none⟩ else r
+        let r := if a == .abs t then r.meet (around (numRange vals f d hs b).hi) else r
+        if a == t then r.meet ⟨none, (numRange vals f d hs b).hi⟩ else r
+      | .lt a b, d + 1 =>
+        let open_ (x : Option NumBound) : Option NumBound := x.map fun a => { a with strict := true }
+        let r := if b == t then r.meet ⟨open_ (numRange vals f d hs a).lo, none⟩ else r
+        let r := if a == .abs t then r.meet (around (open_ (numRange vals f d hs b).hi)) else r
+        if a == t then r.meet ⟨none, open_ (numRange vals f d hs b).hi⟩ else r
+      | .eq a b, d + 1 => if a == t then r.meet (numRange vals f d hs b) else if b == t then r.meet (numRange vals f d hs a) else r
+      | .app (.prim .isNat) a, _ => if a == t then r.meet ⟨some ⟨0, 1, false⟩, none⟩ else r
+      | _, _ => r) {}
+    -- (`x\le y` for `y-x`)
+    let between : NumRange := match t with
+      | .sub x y => hs.foldl (fun r h => match h with
+        | .le a b => if a == y && b == x then r.meet ⟨some ⟨0, 1, false⟩, none⟩ else if a == x && b == y then r.meet ⟨none, some ⟨0, 1, false⟩⟩ else r
+        | .lt a b => if a == y && b == x then r.meet ⟨some ⟨0, 1, true⟩, none⟩ else if a == x && b == y then r.meet ⟨none, some ⟨0, 1, true⟩⟩ else r
+        | _ => r) {}
+      | _ => {}
+    let r := (part.meet said).meet between
+    let r := if knownInteger hs t then r.ofInteger else r
+    -- (a number that is not `0`, and the absolute value and the square of one)
+    let nonzero (x : Tm) : Bool := hs.contains (.not (.eq x (.num 0)))
+    let away : Bool := nonzero t || match t with
+      | .abs x => nonzero x
+      | .powNat x n => n % 2 == 0 && nonzero x
+      | .mul x y => x == y && nonzero x
+      | .sub x y => hs.contains (.not (.eq x y)) || hs.contains (.not (.eq y x))
+      | _ => false
+    let push (a : NumBound) : NumBound := if away && a.p == 0 then { a with strict := true } else a
+    ⟨r.lo.map push, r.hi.map push⟩
+
+/-- Whether `a\le b` (`strict`: `a<b`) follows from the facts by going from one number to the next, `a\le s` and `s\le b`. -/
+def sureBelow (hs : List Tm) : Nat → Bool → Tm → Tm → Bool
+  | 0, _, _, _ => false
+  | f + 1, strict, a, b => (a == b && !strict) || hs.any fun h => match h with
+    | .le x y => x == a && sureBelow hs f strict y b
+    | .lt x y => x == a && sureBelow hs f false y b
+    | _ => false
+
+/-- The denial of a comparison. -/
+def deniedComparison : Tm → Option Tm
+  | .lt a b => some (.le b a)
+  | .le a b => some (.lt b a)
+  | .eq a b => some (.not (.eq a b))
+  | .not (.eq a b) => some (.eq a b)
+  | _ => none
+
+/-- The parts of a condition with `or`. -/
+def orParts : Tm → List Tm
+  | .or p q => orParts p ++ orParts q
+  | p => [p]
+
+/-- Whether comparisons are all cases that there are: two numbers are compared in them, and each order of the two is in one. -/
+def allOrders (ps : List Tm) : Bool :=
+  let orders (t : Tm) : Option (Tm × Tm × List Nat) := match t with
+    | .lt a b => some (a, b, [0])
+    | .le a b => some (a, b, [0, 1])
+    | .eq a b => some (a, b, [1])
+    | .not (.eq a b) => some (a, b, [0, 2])
+    | _ => none
+  ps.any fun p => match orders p with
+    | some (a, b, _) => [0, 1, 2].all (ps.flatMap fun q => match orders q with
+        | some (c, d, ks) => if a == c && b == d then ks else if a == d && b == c then ks.map (2 - ·) else []
+        | none => []).contains
+    | none => false
+
+/-- The values of functions in a term, `f(x)`, with letters that it does not bind. -/
+def functionValues : Tm → List (Tm × Tm)
+  | .app g x => (match g with | .loc i => [(.loc i, x)] | _ => []) ++ functionValues g ++ functionValues x
+  | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y | .guard x y | .imp x y | .and x y | .or x y => functionValues x ++ functionValues y
+  | .neg x | .abs x | .powNat x _ | .not x => functionValues x
+  | _ => []
+
+/-- What the facts `hs` say of all values of a function (`0<f(t)` for every `t`, `f` is positive), at the values that the condition `c` has. -/
+def saidOfValues (hs : List Tm) (c : Tm) : List Tm :=
+  (functionValues c).eraseDups.flatMap fun (g, x) => hs.flatMap fun h => match h with
+    | .all .real p =>
+      if !((functionValues p).any fun (g', y) => g' == Tm.shift 1 0 g && y == .loc 0) then [] else
+      match betaDeep 16 (Tm.subst x 0 p) with
+      | .imp d q => if (factsOf d).all fun d => d == .tt || hs.contains d then factsOf q else []
+      | q => factsOf q
+    | .app (.app (.prim (.fnProp k)) g') s =>
+      if g' != g || !((factsOf (.app s x)).all fun d => d == .tt || hs.contains d) then [] else match k with
+      | .pos => [.lt (.num 0) (.app g x)]
+      | .nonneg => [.le (.num 0) (.app g x)]
+      | _ => []
+    | _ => []
+
+mutual
+
+/-- Whether the condition `c` holds by the facts `hs`, as far as the bounds in figures show it. `vals`: the definitions of the article. -/
+def surely (vals : List Tm) : Nat → List Tm → Tm → Bool
+  | 0, _, _ => false
+  | f + 1, hs, c =>
+    let hs := hs ++ (saidOfValues hs c).filter (!hs.contains ·)
+    impliedBy hs c || match c with
+    | .tt => true
+    | .and p q => surely vals f hs p && surely vals f (hs ++ sureFacts [p]) q
+    | .or p q => surely vals f hs p || surely vals f hs q || allOrders (orParts c) ||
+        (deniedComparison p).any (fun p => surely vals f (hs ++ sureFacts [p]) q) || (deniedComparison q).any fun q => surely vals f (hs ++ sureFacts [q]) p
+    | .imp p q => (orParts p).all fun p => surely vals f (hs ++ sureFacts [p]) q
+    | .all _ p => surely vals f (hs.map (Tm.shift 1 0)) p
+    | .lt a b => (numRange vals 32 2 hs (.sub b a)).isPos || sureBelow hs 4 true a b
+    | .le a b => (numRange vals 32 2 hs (.sub b a)).isNonneg || sureBelow hs 4 false a b
+    | .eq a b => a == b
+    | .not (.lt a b) => surely vals f hs (.le b a)
+    | .not (.le a b) => surely vals f hs (.lt b a)
+    | .not (.eq a b) =>
+      let r := numRange vals 32 2 hs (.sub a b)
+      hs.contains (.not (.eq b a)) || r.isPos || r.neg.isPos || (match a, b with
+        | .sub x y, .num 0 => surely vals f hs (.not (.eq x y))
+        | .guard c e, .num 0 => surely vals f (hs ++ sureFacts [c]) (.not (.eq e (.num 0)))
+        | .mul x y, .num 0 | .div x y, .num 0 => surely vals f hs (.not (.eq x (.num 0))) && surely vals f hs (.not (.eq y (.num 0)))
+        | .powNat x _, .num 0 | .neg x, .num 0 | .abs x, .num 0 | .app (.app (.prim .zpow) x) _, .num 0 =>
+          surely vals f hs (.not (.eq x (.num 0)))
+        | _, _ => false)
+    | .app (.prim .isInt) t => knownInteger hs t
+    | .app (.prim .isNat) t => knownInteger hs t && (numRange vals 32 2 hs t).isNonneg
+    -- (what is integrable: a continuous function between the ends of the integral)
+    | .app (.app (.app (.prim .intervalIntegrable) (.lam _ _ b)) l) u =>
+      let hs := hs.map (Tm.shift 1 0)
+      let (l, u) := (Tm.shift 1 0 l, Tm.shift 1 0 u)
+      -- (or a monotone one, `f(t)` itself)
+      let oneWay (hs : List Tm) : Bool := match b with
+        | .app g (.loc 0) | .guard _ (.app g (.loc 0)) => hs.any fun h => (orParts h).all fun h => match h with
+          | .app (.app (.prim p) g') s => g' == g && (match p with
+              | .strictMonoOn | .fnProp .monotone | .fnProp .antitone | .fnProp .strictAnti => true
+              | _ => false) && surely vals f hs (.app s (.loc 0))
+          | _ => false
+        | _ => false
+      let ends (l u : Tm) : Bool :=
+        let hs := hs ++ [.le l (.loc 0), .le (.loc 0) u]
+        surelySmooth vals f hs b || oneWay hs
+      (surely vals f hs (.le u l) || ends l u) && (surely vals f hs (.le l u) || ends u l)
+    | .app (.prim .ae) (.lam _ .tt p) => surely vals f (hs.map (Tm.shift 1 0)) p
+    -- (the domain of a definition at an argument)
+    | .app (.lam _ .tt b) x => surely vals f hs (Tm.subst x 0 b)
+    | _ => false
+
+/-- Whether the number `t` is a continuous function of its letter `loc 0`, which lies where the facts `hs` say. -/
+def surelySmooth (vals : List Tm) : Nat → List Tm → Tm → Bool
+  | 0, _, _ => false
+  | f + 1, hs, t =>
+    let go := surelySmooth vals f hs
+    let free (t : Tm) : Bool := Tm.subst (.num 0) 0 t == Tm.subst (.num 1) 0 t
+    free t || match t with
+    | .loc _ => true
+    | .add x y | .sub x y | .mul x y | .app (.app (.prim .min) x) y | .app (.app (.prim .max) x) y => go x && go y
+    | .neg x | .abs x | .powNat x _ => go x
+    | .div x y => go x && go y && surely vals f hs (.not (.eq y (.num 0)))
+    | .app (.prim (.realFn .log)) x => go x && surely vals f hs (.lt (.num 0) x)
+    | .app (.prim (.realFn .tan)) x => go x && surely vals f hs (.not (.eq (.app (.prim (.realFn .cos)) x) (.num 0)))
+    | .app (.prim (.realFn _)) x => go x
+    | .app (.app (.prim .rpow) x) p =>
+      go x && go p && (surely vals f hs (.lt (.num 0) x) || (free p && surely vals f hs (.lt (.num 0) p) && surely vals f hs (.le (.num 0) x)))
+    | .app (.app (.prim .zpow) x) p => go x && free p && (surely vals f hs (.le (.num 0) p) || surely vals f hs (.not (.eq x (.num 0))))
+    | .guard c e => surely vals f hs c && go e
+    | .app g x =>
+      -- (a function that the text says to be continuous, on a set with these arguments)
+      (free g && go x && hs.any fun h => match h with
+        | .app (.app (.prim p) g') s => g' == g && (match p with
+            | .continuousOn | .fnProp .differentiable | .fnProp .contDiff | .fnProp .lipschitz => true
+            | _ => false) && surely vals f hs (.app s x)
+        | _ => false) ||
+      -- (a function that the article defines)
+      match unfolded vals 16 t with
+      | some (c, e) => surely vals f hs c && go e
+      | none => false
+    | _ => false
+
+end
+
+/-! ### Integers in a condition -/
 
 /-- The numbers of which a condition says that they are integers, also through the phrases that it applies (`env`, `args`: as in `dividesByNoInteger`); `none`
 where the text does not give the number. -/
@@ -4848,29 +5293,69 @@ def ValueRange.same : ValueRange → ValueRange → Bool
   | .total t, .total t' => t == t'
   | _, _ => false
 
-/-- What an interval of the article says of its element `loc 0`, where its ends are numerals or real letters of the scope `sc`: `0\le x` for `[0,\infty)`. -/
-def intervalFacts (sc : Scope) (d : MT) : Option (List Tm) :=
-  let end_ (m : MT) : Option Tm := match m with
-    | .num n => some (.num n)
-    | .neg (.num n) => some (.neg (.num n))
-    | .id v => (lookupLocal sc v).bind fun (j, ty) => if ty == .real then some (.loc (j + 1)) else none
-    | _ => none
-  match d with
-  | .ival lo hi lopen ropen => do
-    let below ← if isInfty false lo then some [] else (end_ lo).map fun a => [if lopen then Tm.lt a (.loc 0) else .le a (.loc 0)]
-    let above ← if isInfty true hi then some [] else (end_ hi).map fun b => [if ropen then Tm.lt (.loc 0) b else .le (.loc 0) b]
-    some (below ++ above)
+/-- A numeral or a real letter of the scope `sc`, below one more letter `loc 0`. -/
+def endTerm (sc : Scope) : MT → Option Tm
+  | .num n => some (.num n)
+  | .neg (.num n) => some (.neg (.num n))
+  | .frac (.num p) (.num q) => if q == 0 then none else some (.div (.num p) (.num q))
+  | .id v => (lookupLocal sc v).bind fun (j, ty) => if ty == .real then some (.loc (j + 1)) else none
   | _ => none
 
-/-- Whether two ranges are one set, by the way the article writes them or by their bounds (`[0,\infty)`, and `t\ge0` for a definition). -/
-def ValueRange.agrees (sc : Scope) (r r' : ValueRange) : Bool :=
-  let facts (r : ValueRange) : Option (List Tm) := match r with
-    | .set d => intervalFacts sc d
-    | .defined .real p => some ((factsOf (match p with | .lam _ .tt b => b | p => p)).filter (· != .tt))
-    | _ => none
-  r.same r' || match facts r, facts r' with
+/-- Whether a condition speaks of its local `k`. -/
+def saysOf (k : Nat) (c : Tm) : Bool := Tm.subst (.num 0) k c != Tm.subst (.num 1) k c
+
+/-- What the binders in force say of the letters of the scope `sc`, where these letters stand outside the others of the scope: `0<a` after `Let $a>0$`. -/
+def scopeFacts (sc : Scope) : M (List Tm) := do
+  let bs := (← get).envBinders
+  let inner := sc.length - bs.length
+  if (sc.drop inner).map (·.1) != (bs.map (·.name)).reverse then return []
+  pure (bs.zipIdx.flatMap fun (b, j) => match b.pred with
+    | some p => sureFacts [Tm.shift (inner + bs.length - 1 - j) 0 (.app p (.loc 0))]
+    | none => [])
+
+/-- What an interval of the article says of its element `loc 0`, where its ends are numerals or real letters of the scope `sc`: `0\le x` for `[0,\infty)`. -/
+def intervalFacts (sc : Scope) (d : MT) : Option (List Tm) :=
+  let bounds (lo hi : MT) (lopen ropen : Bool) : Option (List Tm) := do
+    let below ← if isInfty false lo then some [] else (endTerm sc lo).map fun a => [if lopen then Tm.lt a (.loc 0) else .le a (.loc 0)]
+    let above ← if isInfty true hi then some [] else (endTerm sc hi).map fun b => [if ropen then Tm.lt (.loc 0) b else .le (.loc 0) b]
+    some (below ++ above)
+  match d with
+  | .ival lo hi lopen ropen => bounds lo hi lopen ropen
+  | .interval lo hi => bounds lo hi false false
+  | .tuple [lo, hi] => bounds lo hi true true
+  | _ => none
+
+/-- Whether a condition asks that an integral exists: `f` is integrable between `0` and `x`. -/
+def asksIntegral : Nat → Tm → Bool
+  | 0, _ => false
+  | f + 1, c => match c with
+    | .app (.app (.app (.prim .intervalIntegrable) _) _) _ | .app (.app (.prim .integrableOn) _) _ => true
+    | .app (.prim .ae) _ => true
+    | .and p q | .or p q | .imp p q => asksIntegral f p || asksIntegral f q
+    | _ => false
+
+/-- What a range of real numbers says of its element `loc 0`: an interval, or the domain of a definition. -/
+def ValueRange.facts (sc : Scope) : ValueRange → Option (List Tm)
+  | .set d => intervalFacts sc d
+  | .defined .real p => some (((factsOf (.app p (.loc 0))).filter (· != .tt)).filter (saysOf 0))
+  | _ => none
+
+/-- Whether all elements `loc 0` of the range lie in the other one, by their bounds. `hs`: what else is known of the element and of the letters of the scope `sc`
+around it. With `lax`, as far as numbers say it: that an integral exists is left as a condition of the claim. -/
+def ValueRange.within (sc : Scope) (vals hs : List Tm) (r r' : ValueRange) (lax : Bool := false) : Bool :=
+  match r.facts sc, r'.facts sc with
+  | some a, some b => b.all fun c => (lax && asksIntegral 32 c) || surely vals 24 (hs ++ a.flatMap fun c => sureFacts [c]) c
+  | _, _ => false
+
+/-- Whether two ranges are written with the same bounds (`[0,\infty)`, and `t\ge0` for a definition). -/
+def ValueRange.alike (sc : Scope) (r r' : ValueRange) : Bool :=
+  r.same r' || match r.facts sc, r'.facts sc with
     | some a, some b => a.all b.contains && b.all a.contains
     | _, _ => false
+
+/-- Whether two ranges are one set, by the way the article writes them or by their bounds (`x\ge0` and `0\le2x`). -/
+def ValueRange.agrees (sc : Scope) (vals hs : List Tm) (r r' : ValueRange) : Bool :=
+  r.same r' || (r.within sc vals hs r' && r'.within sc vals hs r)
 
 /-- Whether the range says something of the letter: not the one of an infinite sequence or of a function on all real numbers. -/
 def ValueRange.says : ValueRange → Bool
@@ -6551,14 +7036,28 @@ def fnEquation (mem : Scope → Tm × Ty → MT → M Tm) (sc : Scope) (r : Rel)
   let es ← if number then pure [] else fnDomains mem sc' a 4096 [y] []
   let part (l : List Tm) : List Tm := (l.filter (· != .tt)).eraseDups
   let same (u v : List Tm) : Bool := u.all v.contains && v.all u.contains
-  if !ds.isEmpty && !es.isEmpty && !same (part ds) (part es) then
-    fail E.final w!"the two functions of this equation are not defined on the same set: say where they are equal ($f=g$ on $D$, or $f(x)=g(x)$ for all $x\\in D$)"
-  let dom := conjAll (part (ds ++ es))
-  if dom == .tt && !number && r != .equiv then
+  -- (one set in two forms, `x^2+1\ne0\land0<x` and `0<x`: the bounds show it)
+  let vals := (← get).values
+  let known := (← scopeFacts sc).map (Tm.shift 1 0)
+  let says (l : List Tm) : List Tm := ((part l).flatMap factsOf).filter (saysOf 0)
+  let lies (u v : List Tm) : Bool := (says v).all (surely vals 24 (known ++ (says u).flatMap fun c => sureFacts [c]))
+  let apart : Bool := !ds.isEmpty && !es.isEmpty && !same (part ds) (part es)
+  -- (whether the domain `u` asks beyond the domain `v` only that integrals exist: a condition of the claim, `$F'=f$` for `F(x)=\int_0^xf(t)\,dt`)
+  let integrals (u v : List Tm) : Bool := ((says u).filter fun c => !lies v [c]).all (asksIntegral 32)
+  -- (of two forms of one set the shorter one is written, and the claim asks that the other function has a value there)
+  let (range, asked, asked') : List Tm × List Tm × List Tm ← match apart, lies ds es, lies es ds with
+    | false, _, _ => pure (part (ds ++ es), [], [])
+    | _, true, true => pure (if (says es).length < (says ds).length then (part es, part ds, []) else (part ds, [], part es))
+    | _, inX, inY =>
+      if inX && integrals ds es then pure (part es, part ds, []) else
+      if inY && integrals es ds then pure (part ds, [], part es) else
+      fail E.final w!"the two functions of this equation are not defined on the same set: say where they are equal ($f=g$ on $D$, or $f(x)=g(x)$ for all $x\\in D$)"
+  let dom := conjAll range
+  if dom == .tt && !number && r != .equiv && asked.isEmpty && asked'.isEmpty then
     set st0
     return none
-  let at_ (t : Tm) : Tm := .app (shift 1 0 t) (.loc 0)
-  let body ← relTm .eq (at_ p.1, c) (if number then (shift 1 0 q.1, .real) else (at_ q.1, c))
+  let at_ (t : Tm) (asked : List Tm) : Tm := if asked.isEmpty then .app (shift 1 0 t) (.loc 0) else .guard (conjAll asked) (.app (shift 1 0 t) (.loc 0))
+  let body ← relTm .eq (at_ p.1 asked, c) (if number then (shift 1 0 q.1, .real) else (at_ q.1 asked', c))
   let all := Tm.all a (if dom == .tt then body else .imp dom body)
   pure (some (if r == .ne then .not all else all))
 
@@ -6592,8 +7091,9 @@ def indexRange (sc : Scope) (x : Codes) : M (Option ValueRange) := do
       | _, _ => none
 
 /-- Where the map `g` is defined at the argument number `k` of `n`: the domain of its signature (`f\colon D\to\mathbb{R}`, `a
-function on $D$`), of its definition, or the type of the argument. With `family`, `g` is the letter of a family of the article (`f_t(x)`). -/
-def argumentRange (sc : Scope) (g : Codes) (k n : Nat) (family : Bool) : M (Option ValueRange) := do
+function on $D$`), of its definition, or the type of the argument. With `family`, `g` is the letter of a family of the article (`f_t(x)`). `firsts`: the
+subscripts and the arguments before this one, of which a domain may speak (`f_n(x)=\log(x-n)`). -/
+def argumentRange (sc : Scope) (g : Codes) (k n : Nat) (family : Bool) (firsts : List MT := []) : M (Option ValueRange) := do
   let st ← get
   let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
   let rec argTy : Nat → Ty → Option Ty
@@ -6625,9 +7125,12 @@ def argumentRange (sc : Scope) (g : Codes) (k n : Nat) (family : Bool) : M (Opti
     let (_, ty, doms) ← withImplicit sc i gl
     let some a := argTy k ty | return none
     let some p := (doms[k]?).join | return some (.total a)
-    -- (its domain may speak of the arguments before it: not a range of one letter)
+    -- (its domain may speak of the arguments before it: a range of one letter where these are letters of the scope or numerals)
     let low (c : Tm) : Tm := (List.range k).foldl (fun p _ => Tm.subst c 1 p) p
-    return some (if low (.num 0) == low (.num 1) then .defined a (low (.num 0)) else .tuples)
+    if low (.num 0) == low (.num 1) then return some (.defined a (low (.num 0)))
+    return some (match firsts.mapM (plainIndex sc 8) with
+      | some ts => if ts.length == k then .defined a (ts.zipIdx.foldl (fun p (t, i) => Tm.subst t (k - i) p) p) else .tuples
+      | none => .tuples)
 
 /-- The relations among the conditions `cs` in which the letter `v` stands itself: `x>0` and `x<y` of `x`, not `f(x)>0`. -/
 def relationsOf (v : Codes) (cs : List MT) : List (MT × List (Rel × MT)) :=
@@ -6696,19 +7199,88 @@ def valueRanges (sc : Scope) (v : Codes) (uses : List MT) : M (List ValueTerm) :
       if MT.mentions v 32 e then
         if let some r ← indexRange sc x then here := [(x, e, r)]
     | .app g args =>
-      let name : Option (Codes × Bool) := match g with
-        | .id f | .sup (.id f) (.id _) => some (f, false)
-        | .sub (.id f) _ => some (f, true)
+      let name : Option (Codes × Bool × List MT) := match g with
+        | .id f | .sup (.id f) (.id _) => some (f, false, [])
+        | .sub (.id f) i => some (f, true, subscripts i)
         | _ => none
-      if let some (f, family) := name then
+      if let some (f, family, ixs) := name then
         for (a, k) in args.zipIdx do
           if MT.mentions v 32 a then
-            if let some r ← argumentRange sc f k args.length family then here := here ++ [(f, a, r)]
+            if let some r ← argumentRange sc f k args.length family (ixs ++ args.take k) then here := here ++ [(f, a, r)]
     | _ => pure ()
     for (x, e, r) in here do
       let b := if ws.any fun w => MT.mentions w 32 e then some quant else none
       if !(found.any fun t => Math.sameTerm 32 e t.at_ && r.same t.range && b == t.beside) then found := found ++ [⟨x, e, r, b⟩]
   pure found
+
+/-- The bounds `cs` of the text on the letter `v` as conditions on `loc 0` in the scope `sc` around it, where the other sides are numerals or letters of the scope. -/
+def boundFacts (sc : Scope) (v : Codes) (cs : List MT) : List Tm :=
+  let is (m : MT) : Bool := match m with | .id w => w == v | _ => false
+  let chains : List (MT × List (Rel × MT)) := (cs.flatMap fun c => match c with
+    | .conj xs => xs | .land x y => [x, y] | c => [c]).filterMap fun c => match c with | .chain x rs => some (x, rs) | _ => none
+  chains.flatMap fun (x, rs) =>
+    let ms := x :: rs.map (·.2)
+    let at_ (i : Nat) : Option Tm := (ms[i]?).bind fun m => if is m then some (.loc 0) else match m with
+      | .abs m => if is m then some (.abs (.loc 0)) else none
+      | m => endTerm sc m
+    rs.zipIdx.flatMap fun ((r, y), i) => match r with
+      | .mem => if (ms[i]?).any is then (intervalFacts sc y).getD [] else []
+      | .lt | .le | .gt | .ge => match at_ i, at_ (i + 1) with
+        | some a, some b => [match r with | .lt => .lt a b | .le => .le a b | .gt => .lt b a | _ => .le b a]
+        | _, _ => []
+      | .ne => match at_ i, at_ (i + 1) with
+        | some a, some b => [.not (.eq a b)]
+        | _, _ => []
+      | _ => []
+
+/-- The conditions under which a formula with quantifiers in front holds: `x\ne1` of `$f(x)>g(x)$ for all $x>0$ with $x\ne1$`. -/
+def premisesOf : Nat → MT → List MT
+  | 0, _ => []
+  | f + 1, m => match m with
+    | .limp x y => x :: premisesOf f y
+    | .quant true _ _ b => premisesOf f b
+    | _ => []
+
+/-- The number that a simple formula of real letters in the scope `sc` is: sums, products, powers with a numeral, and values of functions (`1+x^2`, `f(x)`). -/
+def plainValue (sc : Scope) : Nat → MT → M (Option Tm)
+  | 0, _ => pure none
+  | f + 1, m => do
+    let two (g : Tm → Tm → Tm) (x y : MT) : M (Option Tm) := do
+      match ← plainValue sc f x, ← plainValue sc f y with
+      | some a, some b => pure (some (g a b))
+      | _, _ => pure none
+    match m with
+    | .num n => pure (some (.num n))
+    | .id v => pure (match lookupLocal sc v with | some (i, .real) => some (.loc i) | _ => none)
+    | .add x y => two .add x y
+    | .minus x y => two .sub x y
+    | .mul x y => two .mul x y
+    | .frac x y => two .div x y
+    | .neg x => do pure ((← plainValue sc f x).map .neg)
+    | .abs x => do pure ((← plainValue sc f x).map .abs)
+    | .sup (.id [101]) x => do
+      if (lookupLocal sc [101]).isSome || (← lookupGlob [101]).isSome then pure none else
+        pure ((← plainValue sc f x).map (.app (.prim (.realFn .exp))))
+    | .sup x (.num n) => do pure ((← plainValue sc f x).map (.powNat · n))
+    | .app (.id [64, 112, 97, 114, 101, 110]) [x] => plainValue sc f x
+    | .app (.id g) [x] => do
+      let some a ← plainValue sc f x | return none
+      match lookupLocal sc g with
+      | some (i, .fn .real .real) => pure (some (.app (.loc i) a))
+      | some _ => pure none
+      | none =>
+        let some (i, gl) ← lookupGlob g | return none
+        let (t, ty, _) ← withImplicit sc i gl
+        pure (if ty == .fn .real .real then some (.app t a) else none)
+    | _ => pure none
+
+/-- Whether the set on which the function `x` of the article is defined comes from its formula alone (`St.formulaDoms`). -/
+def fromFormula (sc : Scope) (x : Codes) : M Bool := do
+  if (lookupLocal sc x).isSome then return false
+  let st ← get
+  let own ← lookupGlob x
+  let family ← lookupFam x
+  pure ((own.any fun (i, _) => st.formulaDoms.contains i) || family.any fun (i, _) => st.formulaDoms.contains i)
 
 /-- What the letter `v` ranges over where the text gives it without a domain (`$x_i\ge0$ for all $i$`, `$f(x)\ge0$ for all $x$`): the
 values at which the terms `uses` that have it as an index or an argument exist. Of a list `x_1,\ldots,x_n` these are the
@@ -6717,10 +7289,11 @@ introduction or its definition says, of a map the elements of its domain. Terms 
 it, nor does a term with two of the letters `vs` that the same words bind. `none`: no term says it. With `bound`, the text gives a
 bound (`for all $x>0$`): a term of a definition at a formula of `v` (`f(2x)`) then asks for its value there, and says no more of `v`. The bounds are
 those among `given`: with one of them (`for all $C>0$`) a term with another letter (`f(x+C)`) leaves nothing to ask, if this letter is one of `carry` and so
-lies where the term exists, or if the bound is on the side where the values of the term end. The findings are
+lies where the term exists, or if the bound is on the side where the values of the term end. `premises` are conditions that the text puts beside the
+letter (`for all $x$ with $|x|<1$`) and that stay conditions of what it says: the terms exist under them. The findings are
 final: another wording of the sentence would lose the range. -/
-def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bound : Bool := false) (given : List MT := []) (carry : List Codes := []) :
-    M (Option ValueDomain) := do
+def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bound : Bool := false) (given : List MT := []) (carry : List Codes := [])
+    (premises : List MT := []) : M (Option ValueDomain) := do
   let found ← valueRanges sc v uses
   let later := (vs.dropWhile (· != v)).drop 1
   let alone (t : ValueTerm) : Bool := t.beside.isNone && !later.any fun w => MT.mentions w 32 t.at_
@@ -6730,12 +7303,15 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
     if (relationsOf v given).isEmpty then t.range.says || lo else !(carry.any fun w => MT.mentions w 32 t.at_) && ((lo && !below) || (hi && !above))
   let ranged := found.filter (·.range.says)
   let own := (ranged.filter alone).map fun t => (t.name, t.at_, t.range)
-  -- (an interval type of the vocabulary: the letter is a number in the interval, where the text gives a bound or a term is taken at a formula of it)
-  let own ← if !bound && own.all (fun (_, e, _) => offsetOf v e == some 0) then pure own else own.mapM fun (x, e, r) => do
+  -- (an interval type of the vocabulary: the letter is a number in the interval, where the text gives a bound, a term is taken at a formula of it, or
+  -- a function of real numbers stands beside it, `$h(x)\ge f(x)$ for all $x$` with `f\colon[0,1]\to\mathbb{R}` and `h(x)=f(x)+\sqrt x`)
+  let plain (t : Codes × MT × ValueRange) : Bool := offsetOf v t.2.1 == some 0 && match t.2.2 with | .total _ => true | _ => false
+  let own ← if !bound && own.all plain then pure own else own.mapM fun (x, e, r) => do
     let iv ← match r with | .total ty => intervalOf ty | _ => pure none
     pure (x, e, (iv.map fun iv => ValueRange.set (.interval (.num iv.lo) (.num iv.hi))).getD r)
   let last : Codes := if v == w!"n" then w!"m" else w!"n"
-  let give : Codes := w!": say what $" ++ v ++ w!"$ ranges over (for all $1\\le " ++ v ++ w!"\\le " ++ last ++ w!"$, for all $" ++ v ++ w!"\\in A$)"
+  let give : Codes := w!": say what $" ++ v ++ w!"$ ranges over (for all $" ++
+    (if Math.isIndexLetter v then w!"1\\le " ++ v ++ w!"\\le " ++ last else v ++ w!">0") ++ w!"$, for all $" ++ v ++ w!"\\in A$)"
   let int : MT := .id w!"\\mathbb{Z}"
   let at_ (k : Int) : MT := if k == 0 then .id v else if k < 0 then .minus (.id v) (.num (-k).toNat) else .add (.id v) (.num k.toNat)
   if let some t := found.find? fun t => t.beside == some false && asks t then
@@ -6754,6 +7330,15 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
     let more := nats.filterMap fun (e, first) => if (offsetOf v e).isSome || first == 0 then none else some (MT.chain (.num first) [(.le, e)])
     return some { base := .set (.id w!"\\mathbb{N}"), conds := (if back == 0 then [] else [.chain (.id v) [(.ge, .num back)]]) ++ more }
   | _ =>
+    -- (of a definition at a letter whose range the text states, the claim asks that it has a value there: `$f(x,y)=f(y,x)$ for all $x>0$ and $y>0$`,
+    -- `… for all $x$ and $y$ with $x^2+y^2\ne0$`)
+    let premises := premises.map (MT.withNames [v])
+    let own ← if (relationsOf v given).isEmpty && !(premises.any fun φ => MT.mentions v 32 φ && (MT.valueTerms v 64 φ).isEmpty) then pure own else
+      own.filterM fun (x, _, r) => do
+      match r with
+      | .tuples => pure !(← fromFormula sc x)
+      | _ => pure true
+    if own.isEmpty then return none
     if let some (x, _, _) := own.find? fun (_, _, r) => match r with | .tuples => true | _ => false then
       fail E.final (w!"$" ++ x ++ w!"$ is defined on a set of pairs, or its domain at one argument depends on another" ++ give)
     -- (the terms at the letter itself, or at an index next to it)
@@ -6762,9 +7347,31 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
       | _, some k => k == 0
       | _, none => false
     let at0 := own.filter fun (_, e, r) => direct e r
+    let vals := (← get).values
+    let known := (← scopeFacts sc).map (Tm.shift 1 0)
+    -- (the bounds that the text gives leave nothing to ask, `$f'(x)=g(x)$ for all $x>0$` with `\log x` and `\frac1x`)
+    let said := (boundFacts sc v (given ++ premises)).flatMap fun c => sureFacts [c]
+    -- (the index of definitions with integers alone is one)
+    let isInt : Tm := .app (.prim .isInt) (.loc 0)
+    let ints : Bool := !at0.isEmpty && at0.all fun (_, _, r) => ((r.facts sc).getD []).contains isInt
+    let covers (r : ValueRange) : Bool := match r.facts sc with
+      | some cs => !said.isEmpty && cs.all (surely vals 24 (known ++ (if ints then isInt :: said else said)))
+      | none => false
+    let mut stated := false
+    let mut at0 := at0
     if let (x, _, r) :: rest := at0 then
-      if let some (y, _, _) := rest.find? fun (_, _, r') => !r.agrees sc r' then
-        fail E.final (w!"the terms of $" ++ x ++ w!"$ and of $" ++ y ++ w!"$ do not exist for the same values" ++ give)
+      if rest.any (fun (_, _, r') => !r.alike sc r') && at0.all (covers ·.2.2) then stated := true else
+      if let some (y, _, _) := rest.find? fun (_, _, r') => !r.agrees sc vals (known ++ said) r' then
+        -- (a set that the text writes, `f\colon[0,1]\to\mathbb{R}`, on which the formulas of the other functions have a value, `\sqrt x`)
+        let mut written : List (Codes × MT × ValueRange) := []
+        for (z, e, q) in at0 do
+          if !(← fromFormula sc z) then written := written ++ [(z, e, q)]
+        let apart : Codes := w!"the terms of $" ++ x ++ w!"$ and of $" ++ y ++ w!"$ do not exist for the same values" ++
+          (if !said.any (saysOf 0) then give else w!", and one of them does not exist for all values in the range that the text gives: leave these out of it (for all $" ++ v ++
+            (if Math.isIndexLetter v then w!"\\ge1$ with $" ++ v ++ w!"\\ne2" else w!">0$ with $" ++ v ++ w!"\\ne1") ++ w!"$, for all $" ++ v ++ w!"\\in A$)")
+        let some (_, _, q) := written.head? | fail E.final apart
+        if !(at0.all fun (z, _, q') => if written.any (·.1 == z) then q.agrees sc vals (known ++ said) q' else q.within sc vals (known ++ said) q' true) then fail E.final apart
+        at0 := written
     let others := own.filter fun (_, e, r) => !direct e r
     -- (what the other terms need of the letter)
     let mut conds : List MT := []
@@ -6786,8 +7393,15 @@ def valueDomain (sc : Scope) (vs : List Codes) (v : Codes) (uses : List MT) (bou
           | .chain (.id w) [(.ge, _)] | .chain (.id w) [(.gt, _)] => !(w == n && up)
           | _ => true).map (MT.substId n e 32)
       -- (an argument that is no number, a set `\lambda(\{x : |x|\le v\})`, says nothing of `v`)
-      | .defined ty _ => if !bound && ty == .real then fail E.final (w!"an index or an argument of $" ++ x ++ w!"$ is a formula of $" ++ v ++ w!"$" ++ give)
+      | .defined ty _ => if !bound && ty == .real then
+          -- (`$g(f(x))\ge0$ for all $x$` with `\log` and `1+x^2`: the argument lies in the domain for every `x`)
+          let at_ ← plainValue ((v, .real) :: sc) 16 e
+          let asksNothing : Bool := match at_, r.facts sc with
+            | some t, some cs => cs.all fun c => surely vals 24 known (Tm.subst t 0 (Tm.shift 1 1 c))
+            | _, _ => false
+          if !asksNothing then fail E.final (w!"an index or an argument of $" ++ x ++ w!"$ is a formula of $" ++ v ++ w!"$" ++ give)
       | _ => pure ()
+    if stated then return some { base := if ints then .set int else .type .real none, conds } else
     match at0 with
     | [] =>
       -- (only in a formula: an integer in an index, a real number in an argument)
@@ -10326,7 +10940,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         if let some (dflt, _) := Math.valueUses marked then
           noteUnsaid [v]
           let inner : MT := if rest.isEmpty then body else .quant isAll rest marked body
-          match ← valueDomain sc vs v (MT.valueTerms v 64 body) with
+          match ← valueDomain sc vs v (MT.valueTerms v 64 body) (premises := if isAll then premisesOf 8 body else []) with
           | none => return ← term f sc pf (.quant isAll [v] dflt inner)
           | some d =>
             match ← d.close v with
@@ -10416,7 +11030,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let bound : List MT := [boundsOf v dom]
         let (isNat, more) : Bool × List Tm ← if !Math.boundAlone marked || boundedBoth vs v bound then pure (false, []) else do
           match ← valueDomain sc vs v (MT.valueTerms v 64 body) (bound := true) (given := bound)
-              (carry := (vs.dropWhile (· != v)).drop 1 ++ rangedLetters v 64 isAll body) with
+              (carry := (vs.dropWhile (· != v)).drop 1 ++ rangedLetters v 64 isAll body) (premises := if isAll then premisesOf 8 body else []) with
           | none => pure (false, [])
           | some d =>
             let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && ints | _ => false

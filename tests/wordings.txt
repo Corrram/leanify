@@ -11683,3 +11683,77 @@ Let $R$ be a commutative ring and let $S$ be a subring of $R$. Then every prime 
 Let $R$ be a commutative ring, let $S$ be a subring of $R$ and let $x\in S$ be invertible. Then $xy=1$ for some $y\in S$.
 ! `invertible` can be meant in $S$ or in $R$
 
+# The set on which a formula has a value
+
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous and let $F(x)=\int_0^xf(t)\,dt$. Then $F$ is differentiable and $F'=f$.\end{theorem}
+= \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. For every real number $x$, let $F(x)=\int_0^xf(t)\,dt$. Then $F$ is differentiable and $F'=f$.\end{theorem}
+
+\begin{theorem}Let $f(x)=e^{-x}$ and let $F(x)=\int_0^xf(t)\,dt$. Then $F'=f$.\end{theorem}
+= \begin{theorem}For every real number $x$, let $f(x)=e^{-x}$ and let $F(x)=\int_0^xf(t)\,dt$. Then $F'=f$.\end{theorem}
+
+\begin{theorem}Let $f(x)=\log(1+x^2)$ and let $g(x)=\frac{2x}{1+x^2}$. Then $f'=g$.\end{theorem}
+= \begin{theorem}For every real number $x$, let $f(x)=\log(1+x^2)$ and let $g(x)=\frac{2x}{1+x^2}$. Then $f'=g$.\end{theorem}
+
+\begin{theorem}Let $f_n(x)=\frac{nx}{1+n^2x^2}$ for $n\ge1$. Then $\lim_{n\to\infty}f_n(x)=0$ for every $x$.\end{theorem}
+= \begin{theorem}Let $f_n(x)=\frac{nx}{1+n^2x^2}$ for $n\ge1$. Then $\lim_{n\to\infty}f_n(x)=0$ for every real number $x$.\end{theorem}
+
+\begin{theorem}Let $f_n(x)=\frac1{1+nx^2}$ for $n\ge1$. Then $f_n(x)\le1$ for all $x$.\end{theorem}
+= \begin{theorem}Let $f_n(x)=\frac1{1+nx^2}$ for $n\ge1$. Then $f_n(x)\le1$ for all real numbers $x$.\end{theorem}
+
+\begin{theorem}Let $f_n(x)=\sqrt{x^2+\frac1n}$ for $n\ge1$. Then $\lim_{n\to\infty}f_n(x)=|x|$ for all $x$.\end{theorem}
+= \begin{theorem}Let $f_n(x)=\sqrt{x^2+\frac1n}$ for $n\ge1$. Then $\lim_{n\to\infty}f_n(x)=|x|$ for all $x\in\mathbb{R}$.\end{theorem}
+
+\begin{theorem}Let $f_n(x)=\frac1{x-n}$ for $n\ge1$. Then $f_n(x)\ne0$ for all $x$.\end{theorem}
+~ \begin{theorem}Let $f_n(x)=\frac1{x-n}$ for $n\ge1$. Then $f_n(x)\ne0$ for all real numbers $x$.\end{theorem}
+
+\begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Let $h(x)=f(x)+\sqrt{x}$. Then $h(x)\ge f(x)$ for all $x$.\end{theorem}
+= \begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Let $h(x)=f(x)+\sqrt{x}$. Then $h(x)\ge f(x)$ for all $x\in[0,1]$.\end{theorem}
+
+\begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Let $h(x)=f(x)+\frac1x$. Then $h(x)\ge f(x)$ for all $x$.\end{theorem}
+! do not exist for the same values
+
+\begin{theorem}Let $f\colon(0,\infty)\to\mathbb{R}$ be a function and let $h(x)=f(x)+\log x$. Then $h(x)\ge f(x)$ for all $x\ge1$.\end{theorem}
+= \begin{theorem}Let $f\colon(0,\infty)\to\mathbb{R}$ be a function and let $h(x)=f(x)+\log x$. For every $x\ge1$, we have $h(x)\ge f(x)$.\end{theorem}
+
+\begin{theorem}Let $f(x)=\log x$ and let $g(x)=\frac1x$. Then $f'=g$.\end{theorem}
+! the two functions of this equation are not defined on the same set
+
+\begin{theorem}Let $f(x)=\log x$ and let $g(x)=\frac1x$. Then $f'(x)=g(x)$ for all $x$.\end{theorem}
+! do not exist for the same values
+
+\begin{theorem}Let $f(x)=\log x$ and let $g(x)=\frac1x$. Then $f'(x)=g(x)$ for all $x>0$.\end{theorem}
+= \begin{theorem}Let $f(x)=\log x$ and let $g(x)=\frac1x$. Then $f'(x)=g(x)$ for all $x\in(0,\infty)$.\end{theorem}
+
+\begin{theorem}Let $f(x)=\frac{x^2-1}{x-1}$ and let $g(x)=x+1$. Then $f=g$.\end{theorem}
+! the two functions of this equation are not defined on the same set
+
+\begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a function and let $h(x)=\sqrt x$. Then $f(x)\le h(x)$ for all $x$.\end{theorem}
+= \begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a function and let $h(x)=\sqrt x$. Then $f(x)\le h(x)$ for all $x\in[0,1]$.\end{theorem}
+
+\begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a function and let $h(x)=\frac1x$. Then $f(x)\le h(x)$ for all $x$.\end{theorem}
+! do not exist for the same values
+
+\begin{theorem}Let $f(x)=1+x^2$ and let $g(x)=\log x$. Then $g(f(x))\ge0$ for all $x$.\end{theorem}
+= \begin{theorem}Let $f(x)=1+x^2$ and let $g(x)=\log x$. Then $g(f(x))\ge0$ for all real numbers $x$.\end{theorem}
+
+\begin{theorem}Let $f(x)=x^2$ and let $g(x)=\log x$. Then $g(f(x))\ge0$ for all $x$.\end{theorem}
+! is a formula of $x$
+
+\begin{theorem}Let $f(x,y)=\frac{xy}{x^2+y^2}$. Then $f(x,y)=f(y,x)$ for all $x$ and $y$.\end{theorem}
+! is defined on a set of pairs, or its domain at one argument depends on another
+
+\begin{theorem}Let $f(x)=\frac1{x-1}$ and let $g(x)=\frac1x$. Then $f(x)\ne g(x)$ for all $x>0$.\end{theorem}
+! leave these out of it (for all $x>0$ with $x\ne1$, for all $x\in A$)
+
+\begin{theorem}Let $f(x)=\frac1{x-1}$ and let $g(x)=\frac1x$. Then $f(x)\ne g(x)$ for all $x>0$ with $x\ne1$.\end{theorem}
+= \begin{theorem}Let $f(x)=\frac1{x-1}$ and let $g(x)=\frac1x$. Then $f(x)\ne g(x)$ for all $x\in(0,\infty)$ with $x\ne1$.\end{theorem}
+
+\begin{theorem}Let $f(x)=\log(1-x)$ and let $g(x)=\log(1+x)$. Then $f(x)+g(x)=\log(1-x^2)$ for all $x$ with $|x|<1$.\end{theorem}
+= \begin{theorem}Let $f(x)=\log(1-x)$ and let $g(x)=\log(1+x)$. Then $f(x)+g(x)=\log(1-x^2)$ for all $x\in\mathbb{R}$ with $|x|<1$.\end{theorem}
+
+\begin{theorem}Let $f(x)=\frac1x$ and let $F(x)=\int_1^xf(t)\,dt$. Then $F'(x)=f(x)$ for all $x>0$.\end{theorem}
+= \begin{theorem}Let $f(x)=\frac1x$ and let $F(x)=\int_1^xf(t)\,dt$. Then $F'(x)=f(x)$ for all $x\in(0,\infty)$.\end{theorem}
+
+\begin{theorem}Let $f(x,y)=\frac{xy}{x^2+y^2}$. Then $f(x,y)=f(y,x)$ for all $x$ and $y$ with $x^2+y^2\ne0$.\end{theorem}
+~ \begin{theorem}Let $f(x,y)=\frac{xy}{x^2+y^2}$. Then $f(x,y)=f(y,x)$ for all $x>0$ and $y>0$.\end{theorem}
+
