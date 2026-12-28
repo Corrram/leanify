@@ -40950,7 +40950,7 @@ def compileOneChoice (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : 
   | some q =>
     let read (ts : List PTok) : CState := compileOneNamed envs c { s with toks := ts }
     if !q.asks || ((read q.first).wasRead && (read q.last).wasRead && q.follows.any fun ts => claimsSurely (read ts)) then r else
-    { compileOneNamed envs { c with st := { c.st with unreadIn := s.ctx.env :: c.st.unreadIn }, forced := some Natural.restatedChoiceText } s with forced := none }
+    { compileOneNamed envs { c with st := { c.st with unreadIn := s.ctx.env :: c.st.unreadIn }, forced := some (Natural.restatedChoiceText q.words) } s with forced := none }
 
 /-! ### A sequence whose index is in force
 
