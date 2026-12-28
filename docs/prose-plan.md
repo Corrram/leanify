@@ -401,6 +401,10 @@ sections after it list the forms. The main decisions are:
 * **Words in front.** `Then`, `Hence`, `By continuity,`, `Since $a>0$,` and `For every $x\in A$ we
   have` do not change how the words behind them are grouped, and a statement is refused behind
   `Suppose that` where it is refused behind `Then`.
+* **Reasons.** A reason, an opening such as `A direct computation shows that` and a citation change
+  nothing in what a statement claims and nothing in what is refused. The sentence is read without
+  them too, and the two readings are compared. What a reason says is a claim of its own, in front of
+  the statement.
 * **Equations with new letters.** `$n=2k$, where $k$ is an integer` does not say whether it is meant
   for every `k` or for some `k`. It gets a finding.
 * **Fields.** An article that names no field is read with all fields but those about copulas. If
@@ -449,6 +453,9 @@ another way, or a part of the finding that it must get. Many of these errors are
 * `Then $xy>1$ if and only if $x>0$, $y>0$.` claimed `$y>0$`.
 * `Then either there is no $x$ with $f(x)=0$ or $f(0)=1$.` had the second statement under the
   negation.
+* `Every divisor $d$ of an odd integer $n>1$ is odd.` was claimed for every `$n>1$`. In `Let $H$ be a
+  subgroup of a group $G$ and let $N$ be a subgroup of an abelian group $G$.`, the word `abelian`
+  was lost.
 
 `python scripts/check_effects.py` changes each relation of a text, one at a time, its number and its
 sign, and names those that do not change the reading. So it finds conditions that are lost, and it
