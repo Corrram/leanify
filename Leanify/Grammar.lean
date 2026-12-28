@@ -7043,7 +7043,17 @@ def clauseBefore (a : List Chunk) : Bool :=
       | .p 59 => (seen && starts rest) || go true seen rest
       | .p 44 => go (on || (rest.head?.any link)) seen rest
       | _ => go on seen rest
-  go true false a
+  -- (`It follows that $n^2$ is even, and $n$ is nice`: the words up to `that` only lead to the clauses)
+  let leads : Bool := match a with | .w w :: _ => [w!"it", w!"we", w!"this", w!"one", w!"i"].contains (lower w) | _ => false
+  let said : List Chunk := match a.dropWhile fun c => match c with | .w w => lower w != w!"that" | _ => false with
+    | .w _ :: rest => if leads then rest else a
+    | _ => a
+  -- (`Since $0<1$, $n^2$ is even and $n$ is nice`: the clauses stand behind the reason)
+  let said : List Chunk := match said with
+    | .w w :: _ => if [w!"since", w!"because", w!"as", w!"by", w!"from", w!"using", w!"applying", w!"in", w!"due", w!"thanks", w!"owing"].contains (lower w) then
+        (match said.dropWhile fun c => match c with | .p 44 => false | _ => true with | _ :: rest => rest | [] => said) else said
+    | _ => said
+  go true false said
 
 /-- Whether `cs` breaks off between `either` and its `or`: `either $a<b$` in `either $a<b$, that is, $b-a>0$, or $a\ge b$`. (Not `in either case`.) -/
 def openEither (cs : List Chunk) : Bool :=
