@@ -496,7 +496,7 @@ def thatAhead (is : Items) : Bool := openers.any fun p => p.getLast? == some w!"
 /-- Whether words that announce a statement stand here, `it is clear that`, `one easily checks that`: what follows them is claimed, and assumed nowhere. The second part:
 so do words that may also stand in a condition, or that draw a consequence, `we have`, `it follows that`. -/
 def announced (is : Items) : Bool × Bool :=
-  let draw : List Codes := [w!"conclude", w!"deduce", w!"infer", w!"obtain", w!"obtains", w!"get", w!"gets", w!"follows", w!"out", w!"this"]
+  let draw : List Codes := drawingWords ++ [w!"out", w!"this"]
   let words := announcements.filter fun p => (afterWords p is).isSome
   let had := (after (openers.filter (· != ph!"that")) is).isSome
   (!words.isEmpty && !words.any (·.any draw.contains) && !had, had || !words.isEmpty)
@@ -2139,6 +2139,21 @@ def eval : Nat → Env → Place → List Run → R Got
       let g := joinAll .and (← grp.mapM fun s => one f e .inner s)
       return ← eval f e pl (put k (i + 1 - k) { op := r0.op, comma := r0.comma, drawn := r0.drawn, fronts := r0.fronts, tail := r.tail, done := some { g with hard := true },
                                                 again := againOf (r0 :: grp) })
+    -- `A, B and C imply D`: the list is the premise
+    if let some j := rs.findIdx? (·.op == .imply) then
+      let rec start : Nat → Nat → Nat
+        | 0, i => i
+        | n + 1, i =>
+          let s := (rs[i]?).getD default
+          if i == 0 || s.op.isLink || s.op == .or || (s.comma && s.op == .and && i + 1 < j) then i else start n (i - 1)
+      let k := start j (j - 1)
+      let r0 := (rs[k]?).getD default
+      let grp := { r0 with fronts := [] } :: (rs.take j).drop (k + 1)
+      if (grp.drop 1).any (·.op == .list) then
+        if grp.any (fun s => !s.fronts.isEmpty || s.tail.isSome) then unread
+        let g := joinAll .and (← grp.mapM fun s => one f e .inner s)
+        let one := { op := r0.op, comma := r0.comma, drawn := r0.drawn, fronts := r0.fronts, done := some { g with hard := true }, again := againOf (r0 :: grp) }
+        return ← eval f e pl (rs.take k ++ one :: { (rs[j]?).getD default with op := .implies } :: rs.drop (j + 1))
     -- (`there is $y$ such that if $a>1$, then $P$, and $Q$ if $a<0$`)
     if !e.lenient && (List.range rs.length).any (fun i => (rs[i]?).any fun r => r.fronts.any (·.kind == .exist) &&
         (r.fronts.reverse.takeWhile (·.kind != .exist)).any fun s => (rs.drop (i + 1)).any (s.repeatedBy ·)) then unclear unclearReach
@@ -2164,11 +2179,12 @@ def eval : Nat → Env → Place → List Run → R Got
       let parted (s : Run) : Bool := s.comma && !ownIn [s] && s.op == .and && s.fronts.any (·.kind != .exist)
       -- (up to a statement that introduces the object again: `There is $x\in A$ with $x>0$, and there is $x\in B$ with $x<0$`. What stands in front of
       -- the second statement of `$A$ if $n>3$` ends at the comma, `Scope.reach` for the others)
-      -- (`$A$ if and only if for all $x$ we have $B$, provided that $C$`: behind a comma the condition is one of the whole statement, as in `$A$ if and only if $B$,
-      -- provided that $C$`)
-      let whole := if i == 0 || !r.op.isLink then none else all.findIdx? fun s => s.comma && s.op.isLink
-      if !e.lenient && (whole.bind (all[·]?)).any fun s => ownIn [s] then unclear unclearWhole
-      let most := if thereIs || subject then all.findIdx? fun s => meet s.again mine else if i > 0 && r.op.isLink then all.findIdx? fun s => parted s || (s.comma && s.op.isLink) else none
+      -- (`$A$ if and only if for all $x$ we have $B$, provided that $C$`, `$A$, and for all $x$ we have $B$, provided that $C$`: behind a comma the condition is one of
+      -- the whole statement, as it is without `for all $x$`)
+      let behind (s : Run) : Bool := i > 0 && s.comma && s.op.isLink
+      if r.op.isLink && !e.lenient && (all.find? behind).any fun s => ownIn [s] then unclear unclearWhole
+      let most := if thereIs || subject then all.findIdx? fun s => meet s.again mine else
+        all.findIdx? fun s => (behind s && !ownIn [s]) || (i > 0 && r.op.isLink && parted s)
       let rest := all.take (most.getD all.length)
       if (thereIs || subject) && !e.lenient && (all.drop rest.length).any (fun s => meet ((s.names e).filter fun v => !(againOf (all.drop rest.length)).contains v) mine) then
         unclear unclearReach
