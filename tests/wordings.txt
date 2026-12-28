@@ -19162,6 +19162,9 @@ Let $f\colon[-1,1]\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for all $x\in[
 We have $x\le1$ for all $x\in[0,1]$. If $x>\frac12$, then $x^2>\frac14$.
 ! x is not defined outside the phrase that introduces it
 
+We have $|x|=x$ for all $x\ge0$. If $x\le0$, then $|x|=-x$.
+= We have $|x|=x$ for all $x\ge0$. If $y\le0$, then $|y|=-y$.
+
 We have $x^2>0$ for all $x\ne0$. If $x>1$, then $x^2>x$.
 = We have $x^2>0$ for all $x\ne0$. If $y>1$, then $y^2>y$.
 

@@ -30151,8 +30151,13 @@ def givesValue : Tm → Bool
   | .or p q => givesValue p && givesValue q
   | _ => false
 
+/-- Whether two bounds leave at most one number (`$x\ge0$` and `$x\le0$`). -/
+def leaveOne (s t : Tm) : Bool := match boundInFigures s, boundInFigures t with
+  | some (true, (a, b), x, _), some (false, (c, d), y, _) | some (false, (c, d), x, _), some (true, (a, b), y, _) => x == y && decide (c * b ≤ a * d)
+  | _, _ => false
+
 /-- Whether a range says something of its letter that the binder `b` does not say (`$x>0$` in front of `If $x<1$, …`): the letter of the range is one of `olds`, `none` if the range is not known.
-Two that exclude each other (`for all $x\in[0,1]$`, `If $x>1$, …`) are about two letters, and so is a bound that holds in all of the range (`for all $x>0$`, `If $x\ge0$, …`).
+Two that exclude each other (`for all $x\in[0,1]$`, `If $x>1$, …`) or leave one number (`for all $x\ge0$`, `If $x\le0$, …`) are about two letters, and so is a bound that holds in all of the range (`for all $x>0$`, `If $x\ge0$, …`).
 Nothing is lost where the condition gives the value (`for every prime $p$`, `If $p=2$, …`). -/
 def rangeSaysMore (st : St) (olds : List BindInfo) (b : BindInfo) : Bool := match olds.find? (·.name == b.name) with
   | none => true
@@ -30163,7 +30168,7 @@ def rangeSaysMore (st : St) (olds : List BindInfo) (b : BindInfo) : Bool := matc
     let isInt (t : Tm) : Bool := t == .app (.prim .isInt) (.loc 0)
     let isBound (t : Tm) : Bool := (boundInFigures t).any (·.2.2.1 == .loc 0)
     -- (a condition in words, `If $n$ is even, …`, is no part of the binder)
-    old.any (fun t => !(saidAgain now t || (index && isInt t))) && !now.any givesValue && !excludeEach old now &&
+    old.any (fun t => !(saidAgain now t || (index && isInt t))) && !now.any givesValue && !excludeEach old now && !old.any (fun s => now.any (leaveOne s)) &&
       !((old.all fun t => isBound t || (index && isInt t)) && now.any isBound && now.all fun t => isInt t || saidAgain old t)
 
 /-- The range of an earlier statement whose letter `v` has ended with it (`noteClosed`). -/
