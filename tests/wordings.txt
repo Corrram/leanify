@@ -12654,6 +12654,53 @@ Increasing means strictly increasing, but not in the proof of Theorem 1. \begin{
 Increasing means strictly increasing, not only nondecreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
 ! says what `increasing` means
 
+# Conventions about named letters in other words: read as `Throughout, $x$ and $y$ denote …`, or no result takes the letters for any real numbers
+
+The letters $x$ and $y$ always denote positive real numbers. \begin{theorem} We have $x+y>0$. \end{theorem}
+= Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} We have $x+y>0$. \end{theorem}
+
+Throughout, the letters $\varepsilon$ and $\delta$ denote positive real numbers. \begin{theorem} We have $\varepsilon+\delta>0$. \end{theorem}
+= Throughout, $\varepsilon$ and $\delta$ denote positive real numbers. \begin{theorem} We have $\varepsilon+\delta>0$. \end{theorem}
+
+As usual, $\varepsilon$ denotes a positive real number. \begin{theorem} We have $\varepsilon^2>0$. \end{theorem}
+= Throughout, $\varepsilon$ denotes a positive real number. \begin{theorem} We have $\varepsilon^2>0$. \end{theorem}
+
+We use the letters $x$ and $y$ for positive real numbers. \begin{theorem} If $x<y$, then $x^2<y^2$. \end{theorem}
+= Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} If $x<y$, then $x^2<y^2$. \end{theorem}
+
+The variables $\alpha$ and $\beta$ are always positive. \begin{theorem} If $\alpha<\beta$, then $\alpha^2<\beta^2$. \end{theorem}
+= Throughout, $\alpha$ and $\beta$ denote positive real numbers. \begin{theorem} If $\alpha<\beta$, then $\alpha^2<\beta^2$. \end{theorem}
+
+Throughout, $x\in[0,1]$. \begin{theorem} We have $x^2\le x$. \end{theorem}
+= Throughout, let $x\in[0,1]$. \begin{theorem} We have $x^2\le x$. \end{theorem}
+
+Throughout this article, $x,y>0$. \begin{theorem} If $x<y$, then $x^2<y^2$. \end{theorem}
+= Throughout, let $x,y>0$. \begin{theorem} If $x<y$, then $x^2<y^2$. \end{theorem}
+
+As usual, $n$ denotes a positive integer. \begin{theorem} We have $n\ge1$. \end{theorem}
+= Throughout, $n$ denotes a positive integer. \begin{theorem} We have $n\ge1$. \end{theorem}
+
+The letters $\varepsilon$ and $\delta$ always denote positive real numbers. \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_n\to0$. Then for every $\varepsilon$ there is $N\in\mathbb{N}$ with $|a_n|\le\varepsilon$ for all $n\ge N$. \end{theorem}
+! an earlier sentence says what $\varepsilon$ is
+
+Throughout, $x\in[0,1]$. \begin{theorem} For every $x$ we have $x^2\le x$. \end{theorem}
+! an earlier sentence says what $x$ is
+
+Throughout, we assume that $x$ and $y$ are positive. \begin{theorem} For all $x$ and $y$ we have $x+y>0$. \end{theorem}
+! an earlier sentence, which is not read, says what $x$ and $y$ are
+
+Unless otherwise stated, $x$ denotes a positive real number. \begin{theorem} For every $x$ we have $2x>x$. \end{theorem}
+! an earlier sentence, which is not read, says what $x$ is
+
+All variables are positive. \begin{theorem} If $\alpha<\beta$, then $\alpha^2<\beta^2$. \end{theorem}
+! say here what $\alpha$ and $\beta$ are
+
+The letters $x$ and $y$ always denote positive real numbers. \begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. \end{theorem}
+
+The letter $x$ always denotes a positive real number. \begin{theorem} For every integer $n$ we have $n^2\ge0$. \end{theorem}
+= \begin{theorem} For every integer $n$ we have $n^2\ge0$. \end{theorem}
+
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
 By a prime we mean an odd prime number. \begin{theorem} The number $2$ is a prime. \end{theorem}
