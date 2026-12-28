@@ -1314,6 +1314,33 @@ def setBars : List (Nat × Bool) → List PTok → List PTok
       if open_ && d == 0 && t.tok == .cmd w!"mid" then { t with tok := .cmd w!"@suchthat" } :: setBars ((d, false) :: more) r else
       t :: setBars sets r
 
+/-- The token behind the `\}` that closes a set whose `\{` stands in front of the tokens. `depth`: how many sets are open in it. -/
+def behindSet : Nat → List PTok → Option Tok
+  | _, [] => none
+  | depth, t :: r =>
+    if t.tok == .mclose then none else
+    if t.tok == .csym 123 then behindSet (depth + 1) r else
+    if t.tok == .csym 125 then (if depth == 0 then r.head?.map (·.tok) else behindSet (depth - 1) r) else behindSet depth r
+
+/-- The private name of a `\{` that begins a set (`setBraces`). -/
+def setBrace : Tok := .cmd w!"@!{"
+
+/-- The `\{` of a set under a private name, where the article has a notation that begins with this sign (`We write $\{x\}$ for the fractional part of $x$.`): beside a set operation,
+`\mathbb{R}\setminus\{1\}`, `x\in\{1\}`, `\{1\}\cup A`, and behind a name for a set, `A=\{1\}`. `before`: the tokens in front, the last one first. -/
+def setBraces : List Tok → List PTok → List PTok
+  | _, [] => []
+  | before, t :: r =>
+    let ofSets (more : List Codes) (t : Tok) : Bool := match t with
+      | .cmd n => more.contains n || [w!"cup", w!"cap", w!"setminus", w!"subset", w!"subseteq", w!"subsetneq", w!"supset", w!"supseteq", w!"supsetneq", w!"times", w!"sqcup",
+          w!"uplus", w!"triangle", w!"bigtriangleup"].contains n
+      | _ => false
+    let named : Bool := match before with
+      | e :: .mvar c :: _ => (e == .msym 61 || e == .cmd w!"coloneqq") && decide (65 ≤ c) && decide (c ≤ 90)
+      | _ => false
+    if t.tok == .cmd w!"left" then t :: setBraces before r else
+    (if t.math && t.tok == .csym 123 && (named || before.head?.any (ofSets [w!"in", w!"notin"]) || (behindSet 0 r).any (ofSets [w!"ni"])) then { t with tok := setBrace } else t) ::
+      setBraces (t.tok :: before.take 1) r
+
 /-- All templates, in order, three times (a notation may use an earlier one). `inForce` are the letters that the text has bound where
 the sentence stands, `declared` those whose kind it declares (`boundClash`), `numbers` those that are known to be numbers (`isOneFactor`), `functions` those that are
 known to be functions (`valueInScript`). -/
@@ -1379,8 +1406,12 @@ def rewriteAll (tpls : List Template) (ts : List PTok) (inForce declared numbers
   let plain := oneSigns (fun (p : PTok) => if p.math then some p.tok else none) (fun p t => { p with tok := t }) (plainScripts (fun (p : PTok) => some p.tok) ts)
   let bars (ts : List PTok) : List PTok := if hasMid then setBars [] ts else ts
   let plain := bars plain
+  let ownBraces : Bool := tpls.any fun t => t.pat.head? == some (.fixed (.csym 123))
+  let plain := if ownBraces then setBraces [] plain else plain
   let out := if operations.isEmpty then pass (bars (pass (bars (pass plain)))) else (pass (pass (pass (hide 0 false plain)))).map shown
-  if sameToks out plain then ts else if hasMid then out.map fun p => if p.tok == .cmd w!"@suchthat" then { p with tok := .cmd w!"mid" } else p else out
+  if sameToks out plain then ts else
+  let out := if ownBraces then out.map fun p => if p.tok == setBrace then { p with tok := .csym 123 } else p else out
+  if hasMid then out.map fun p => if p.tok == .cmd w!"@suchthat" then { p with tok := .cmd w!"mid" } else p else out
 
 /-- The formulas of a sentence, in order (the tokens between `$…$`). -/
 def formulas : Nat → List PTok → List (List PTok) → List (List PTok)
@@ -35410,9 +35441,20 @@ def otherSigns (ts : List PTok) : List Codes :=
             let usual : Bool := (product && (value == [x, y] || value == [y, x] || (value.zip (value.drop 1)).any fun (a, b) => a == x && b == .msym 95)) ||
               value.head? == some (.cmd w!"sum") || value.contains (.cmd w!"langle") ||
               (op == .cmd w!"wedge" && value.contains (.cmd w!"min")) || (op == .cmd w!"vee" && value.contains (.cmd w!"max"))
+            -- (`We write $f*g$ for the convolution of two functions $f$ and $g$.`: the words name another operation than the sign)
+            let another : Bool := behind w!"convolution|convolutions|bitwise|jordan|hadamard|kronecker"
+            -- (`G\cdot x` for an orbit: no sign between two numbers)
+            let capital (t : Tok) : Bool := match t with | .mvar c => decide (65 ≤ c) && decide (c ≤ 90) | _ => false
+            let worded : Bool := r.isEmpty && !own && x != y && (letterName x).isSome && (letterName y).isSome && gives && (another || !(capital x != capital y || algebra || behind (w!"product|" ++
+              w!"products|multiplication|times|minimum|min|maximum|max|infimum|supremum|meet|join|wedge|acts|translate|translation|concatenation|pairing|pairs|pair|smaller|larger|lesser|" ++
+              w!"greater|least|greatest")))
+            if worded then [if another then sign else shown op sign] else
             if !own || usual || !(before w!"let|define|put|set|write|by|where" || named) then [] else
               [shown op sign]
           | none =>
+            -- (`We write $x\circ y$ for the Jordan product of $x$ and $y$.`)
+            if op == .cmd w!"circ" && r.isEmpty && x != y && (letterName x).isSome && (letterName y).isSome && gives && !value.contains op && !(value.contains x && value.contains y) &&
+                !behind w!"composition|compositions|composite|composed|usual|ordinary" then [w!"\\circ"] else
             -- (`We write $a\mid b$ if $b=ka$ for an odd integer $k$.`)
             if (op == .cmd w!"mid" || op == .msym 124) && r.isEmpty && (letterName x).isSome && (letterName y).isSome && gives &&
                 (behind w!"odd|even|exactly|unitary|proper|square" || !behind w!"divides|divide|divisible|divisor|divisors|multiple|factor|integer|integers|integral") then
@@ -35434,7 +35476,9 @@ def otherSigns (ts : List PTok) : List Codes :=
         | .cmd w :: more =>
           if w == w!"log" then match more.filter (fun t => t != .lbrace && t != .rbrace) with
             | .msym 95 :: b :: _ =>
-              if gives && numeral b && !has w!"base|binary|dyadic|decimal" && !(value.any fun t => t == .cmd w!"frac" || t == .msym 47) then
+              -- (`Here $\log_2x=\log\log x$ is the iterated logarithm.`)
+              let explained : Bool := !r.isEmpty && after w!"is" && (is[k + 2]?).any (·.isIn [w!"the"]) && (is.take k).all (·.isIn (barred w!"here|where|now|throughout"))
+              if (gives || explained) && numeral b && !has w!"base|binary|dyadic|decimal" && !(value.any fun t => t == .cmd w!"frac" || t == .msym 47) then
                 [w!"\\log_" ++ (match b with | .mnum n => (toString n).toList.map Char.toNat | b => (letterName b).getD [])] else []
             -- (`We write $\log x$ for $\log(2+x)$.`)
             | _ => if gives && r.isEmpty && (is[k + 2]?).any (·.isM) && value.contains (.cmd w!"log") &&
@@ -35489,7 +35533,7 @@ def usesSign (sign : Codes) (toks : List PTok) (numbers : List Tok := []) : Bool
   let segs := Notation.mathSegs toks [] false []
   if (usesForm sign numbers []).isSome then segs.any fun f => (usesForm sign numbers f).getD false else
   let pair (p : Tok → Tok → Bool) : Bool := segs.any fun f => (f.zip (f.drop 1)).any fun (a, b) => p a.tok b.tok
-  if let some (op, _) := operationSigns.find? fun (_, n) => n == sign then segs.any (infixUse op true) else
+  if let some (op, _) := ((Tok.cmd w!"circ", w!"\\circ") :: operationSigns).find? fun (_, n) => n == sign then segs.any (infixUse op true) else
   if let some (op, _) := operationSigns.find? fun (_, n) => w!"x" ++ n ++ w!" y" == sign then segs.any (infixUse op false) else
   if sign.take 5 == w!"\\log_" then pair fun a b => a == .cmd w!"log" && b == .msym 95 else
   if sign == w!"[a,b]" then segs.any fun f =>
@@ -35820,7 +35864,7 @@ def envTable (V : Vocab) (ss : List Sentence) : List (Codes × Nat) :=
   -- (the words that the article takes as given and says of several objects only)
   (givenOfSeveral V ss).map (fun w => (severalKey w, 0)) ++
   -- (the sequences with a term `a_0` in an article whose `\mathbb{N}` begins with `1`)
-  zerothNamed ss
+  zerothNamed ss ++ ((ss.filterMap fun s => if s.ctx.kind == .text then Marks.sequencesBegin s.toks else none).take 1).map fun k => ([17], k)
 where
   isWide (s : Sentence) : Bool := match s.ctx.kind with
     | .text => true
@@ -38477,6 +38521,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let written := Notation.writtenSeqs (Notation.sequenceNames (asWritten.length + 1) avoidVars false asWritten)
   -- (where `\mathbb{N}` begins with `1`, `(a_n)` is `(a_n)_{n\ge1}`)
   let begins (a : Codes) : Nat := if least == 1 && beginsWithOne envs s.ctx.env a then 1 else 0
+  -- (`(a_n)` after `All sequences start with the index $1$.`)
+  let st0 := if st0.pendingFinding.isSome || !Natural.has [w!"sequence", w!"sequences"] (Natural.items asWritten) then st0 else
+    match envs.lookup [17], written.find? fun x => x.2.2.isNone && !(st0.seqIndex.any fun (e, k, _, _) => e == st0.curEnv && k == x.1) with
+    | some k, some (a, n, _) => if begins a == k then st0 else
+      { st0 with pendingFinding := some (w!"the article says with which index its sequences begin, and that sentence is not read: write the range at the sequence, $(" ++ a ++ w!"_" ++ n ++ w!")_{" ++
+        n ++ w!"\\ge" ++ (toString k).toList.map Char.toNat ++ w!"}$") }
+    | _, _ => st0
   let st0 :=
     let introduces : Bool := Natural.has [w!"sequence", w!"sequences"] (Natural.items asWritten)
     written.foldl (fun (st : St) (a, n, first) =>
@@ -38644,8 +38695,18 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         (if (usesForm k [] []).isSome then w!"say it there in words that are read (We write $" ++ k ++ w!"$ for …), or take another name for it, there and here"
           else w!"take another name for it, there and here")) }
     | none => st0
+  -- (`$f*g$` of two functions: in most articles their convolution, and not the product)
+  -- (not `Let $f*g$ denote the convolution of $f$ and $g$.` itself)
+  let st0 := if st0.pendingFinding.isSome || !(asWritten.any fun t => t.math && t.tok == .msym 42) ||
+      (Marks.tellings s.toks).any (fun (t : Marks.Telling) => t.formula.any (·.tok == .msym 42)) then st0 else
+    let isFn (t : Tok) : Bool := (letterName t).any fun v => (st0.envBinders ++ st0.fixedAt s.ctx.sec).any fun (b : BindInfo) => b.name == v &&
+      (match b.ty with | .fn _ .prop => false | .fn _ _ => true | _ => false)
+    if (Notation.mathSegs asWritten [] false []).any fun f => ((f.zip (f.drop 1)).zip (f.drop 2)).any fun ((x, op), y) => op.tok == .msym 42 && isFn x.tok && isFn y.tok then
+      { st0 with pendingFinding := some w!"the sign $*$ between two functions may be their product or their convolution: write $fg$ for the product, or define the operation" }
+    else st0
   -- (`$n\{1-x\}$` in an article that writes `$\{x\}$` for the fractional part)
-  let st0 := if st0.pendingFinding.isSome || !st0.usedUnread.contains w!"@fractional" || !(asWritten.any fun t => t.math && t.tok == .csym 123) then st0 else
+  -- (not `We write $\{x\}$ for the fractional part of $x$.` itself)
+  let st0 := if st0.pendingFinding.isSome || !st0.usedUnread.contains w!"@fractional" || !(asWritten.any fun t => t.math && t.tok == .csym 123) || Marks.tellsBraces s.toks then st0 else
     if (Notation.mathSegs asWritten [] false []).any fun f => (Math.simplify (f.length + 1) f).any fun ts => Math.bracesAsParens ts || !(Math.looseBraces ts).isEmpty then
       { st0 with pendingFinding := some w!"the article speaks of fractional parts, and braces around a term may be one here: write parentheses where they only group the term, and a name of its own for the fractional part ($\\operatorname{frac}(x)$)" }
     else st0
@@ -45272,7 +45333,7 @@ def expand (ss0 : List Sentence) : List Sentence :=
     if s.ctx.kind == .text && !s.ctx.label.isEmpty then [{ s with toks := Natural.writtenDefinition usualEquation (Marks.namedNumbers s.toks) }] else
     -- (`Throughout, $\log$ is the natural logarithm and $\mathbb{N}$ is the set of positive integers.`)
     let parts := if s.ctx.kind == .text then Marks.toldApart s.toks else [s.toks]
-    let parts := if parts.length > 1 && (Marks.numberConvention s.toks).isSome then [s.toks] else parts
+    let parts := if parts.length > 1 && (Marks.numberSets s.toks).isSome then [s.toks] else parts
     (parts.flatMap definitions).map fun ts => { s with toks := ts }
   -- (`Let $\mathbb{Z}$ be the set of integers.` changes nothing)
   let ownSets : List Codes := (ss0.flatMap fun s => if s.ctx.kind == .proof then [] else Marks.ownSets s.toks).eraseDups

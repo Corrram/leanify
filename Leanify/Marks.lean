@@ -1275,11 +1275,12 @@ def Telling.names (t : Telling) : List (Codes × Option Codes × Bool) :=
 
 /-! ### What a symbol means already -/
 
-/-- `Here, $\mathbb{N}$ does not contain $0$.`, `We use the convention that $0\notin\mathbb{N}$.`, `Throughout, $\mathbb{N}$ starts with $1$.`: a sentence that only says
-whether `0` is a natural number. -/
+/-- `Here, $\mathbb{N}$ does not contain $0$.`, `We use the convention that $0\notin\mathbb{N}$.`, `Throughout, $\mathbb{N}$ starts with $1$.`, `We stress that $0$ is not an element of
+$\mathbb{N}$.`: a sentence that only says whether `0` is a natural number. -/
 def withZero (is : Items) : Option (List (List PTok × Codes × NumberSet)) :=
   let lead := is.takeWhile (!·.isM)
-  let front : List Codes := placeWords ++ [[44], w!"note", w!"set", w!"use", w!"adopt", w!"convention", w!"particular", w!"with", w!"our", w!"notation", w!"recall", w!"remember"]
+  let front : List Codes := placeWords ++ [[44], w!"note", w!"set", w!"use", w!"adopt", w!"convention", w!"particular", w!"with", w!"our", w!"notation", w!"recall", w!"remember",
+    w!"stress", w!"emphasize", w!"emphasise", w!"us", w!"natural", w!"numbers"]
   let number (i : Item) : Option Nat := match i with
     | .mt ts => (match inside ts with | [t] => (match t.tok with | .mnum n => some n | _ => none) | _ => none)
     | i => if i.isIn [w!"zero", w!"0"] then some 0 else if i.isIn [w!"one", w!"1"] then some 1 else none
@@ -1295,12 +1296,17 @@ def withZero (is : Items) : Option (List (List PTok × Codes × NumberSet)) :=
       | .mnum 0 :: .cmd c :: s => if c == w!"notin" && isN s then set .positive else if c == w!"in" && isN s then set .natural else
           (match c == w!"not", s with | true, .cmd d :: s' => if d == w!"in" && isN s' then set .positive else none | _, _ => none)
       | _ => none)
+    else if ks == [.mnum 0] then
+      let ofN (r : Option Items) : Bool := match r with | some [.mt g] => isN ((inside g).map (·.tok)) | _ => false
+      if ofN (after [ph!"is not an element of", ph!"is no element of", ph!"does not belong to", ph!"is not in", ph!"is not contained in"] r) then set .positive
+      else if ofN (after [ph!"is an element of", ph!"belongs to", ph!"is in", ph!"is contained in"] r) then set .natural else none
     else if !isN ks then none else
       let r := (after [ph!"of natural numbers", ph!"of all natural numbers"] r).getD r
       (match after [ph!"does not contain", ph!"does not include", ph!"excludes"] r with
       | some [i] => if number i == some 0 then set .positive else none
       | _ =>
-        (match after [ph!"starts with", ph!"starts at", ph!"starts from", ph!"begins with", ph!"begins at"] r with
+        (match after [ph!"starts with", ph!"starts at", ph!"starts from", ph!"begins with", ph!"begins at", ph!"start with", ph!"start at", ph!"start from", ph!"begin with",
+            ph!"begin at"] r with
         | some [i] => if number i == some 1 then set .positive else if number i == some 0 then set .natural else none
         | _ =>
           (match after [ph!"contains", ph!"includes"] r with
@@ -1314,8 +1320,8 @@ def numberConvention (ts : List PTok) : Option (List (List PTok × Codes × Numb
   let is := items (sentenceBody ts)
   if let some r := withZero is then some r else
   let tells := tellings ts
-  let words : List Codes := placeWords ++ [w!"let", w!"write", w!"use", w!"denote", w!"denoted", w!"by", w!"mean", w!"symbol", w!"symbols", w!"letter", w!"notation",
-    w!"will", w!"shall", w!"to", w!"are", w!"recall", w!"remember", [44]]
+  let words : List Codes := placeWords ++ [w!"let", w!"write", w!"use", w!"set", w!"put", w!"define", w!"denote", w!"denoted", w!"by", w!"mean", w!"symbol", w!"symbols", w!"letter",
+    w!"notation", w!"standard", w!"will", w!"shall", w!"to", w!"are", w!"recall", w!"remember", [44]]
   let pre := is.takeWhile (!·.isM)
   let first : List Codes := match tells with | t :: _ => t.what.map (·.key) | [] => []
   let said : Nat := (tells.map fun t => ((t.what.filter (·.isM)).length : Nat)).foldl (· + ·) 0
@@ -1365,11 +1371,13 @@ def ownSets (toks : List PTok) : List Codes :=
   ((numberConvention toks).getD []).filterMap fun (sym, key, k) => if (numberSymbol sym).map (·.2) == some k then none else some key
 
 /-- A sentence that only says for which sets of numbers its symbols stand, and gives all of them the meaning that they have, `Let $\mathbb{Z}$ be the set of integers.`, as `We write
-$\mathbb{Z}$ for the set of integers.`, which changes nothing. `own`: the symbols to which the article gives another meaning somewhere (`ownSets`). -/
+$\mathbb{Z}$ for the set of integers.`, which changes nothing. `own`: the symbols to which the article gives another meaning somewhere (`ownSets`).
+A sentence about `\mathbb{R}_+` stays: articles disagree about `0`, and what the sentence says is the definition. -/
 def usualSets (own : List Codes) (toks : List PTok) : List PTok :=
   if !toks.any (·.tok == .cmd w!"mathbb") then toks else
   match numberConvention toks with
   | some ((sym, key, k) :: more) =>
+    if ((sym, key, k) :: more).any fun (_, _, k) => k == .nonnegativeReals || k == .positiveReals then toks else
     if !((sym, key, k) :: more).all fun (s, key, k) => (numberSymbol s).map (·.2) == some k && !own.contains key then toks else
     let what : List Codes := match k with
       | .natural | .positive => ph!"the set of nonnegative integers"
@@ -1739,11 +1747,46 @@ def naturalsFromOne (ts : List PTok) : Bool :=
   let is := (after [ph!"here", ph!"we assume that", ph!"we use the convention that", ph!"we adopt the convention that", ph!"by convention", ph!"for us"] is).getD is
   let is := is.dropWhile (·.isIn [[44], w!"all", w!"our", w!"the", w!"a", w!"every", w!"by", w!"set", w!"of"])
   match after [ph!"natural numbers", ph!"natural number"] is with
-  | some r => (after [ph!"start", ph!"starts", ph!"begin", ph!"begins", ph!"are positive", ph!"is positive", ph!"are always positive", ph!"are assumed to be positive", ph!"are understood to be positive", ph!"are taken to be positive",
+  | some r =>
+    -- (`The natural numbers $\mathbb{N}$ start with $1$.`)
+    let r := match r with | .mt g :: r' => if (numberSymbol (bodyOf g)).any (·.1 == w!"\\mathbb{N}") then r' else r | _ => r
+    (after [ph!"start", ph!"starts", ph!"begin", ph!"begins", ph!"are positive", ph!"is positive", ph!"are always positive", ph!"are assumed to be positive", ph!"are understood to be positive", ph!"are taken to be positive",
       ph!"are nonzero",
       ph!"are the positive", ph!"is a positive", ph!"we mean a positive", ph!"we mean the positive", ph!"we mean positive", ph!"do not include", ph!"do not contain",
       ph!"does not include", ph!"does not contain", ph!"exclude", ph!"excludes"] r).isSome
   | none => false
+
+/-- The first index that a sentence gives to all sequences: `All sequences start with the index $1$.`, `Sequences are indexed by the positive integers.` -/
+def sequencesBegin (ts : List PTok) : Option Nat :=
+  if !ts.any (fun t => (Grammar.textWord t).any fun w => w == w!"sequences") then none else
+  let all := items (sentenceBody ts)
+  let (is, _) := withoutPlaces (all.length + 1) all
+  let is := (after [ph!"here", ph!"we assume that", ph!"we use the convention that", ph!"we adopt the convention that", ph!"by convention", ph!"for us"] is).getD is
+  let is := is.dropWhile (·.isIn [[44], w!"all", w!"our", w!"the", w!"every", w!"indices", w!"of"])
+  match after [ph!"sequences"] is with
+  | none => none
+  | some r =>
+    let says := after [ph!"start", ph!"begin", ph!"are indexed", ph!"always start", ph!"always begin", ph!"are always indexed", ph!"are understood to start", ph!"are assumed to start"] r
+    match says with
+    | none => none
+    | some r =>
+      let number (i : Item) : Option Nat := match i with
+        | .mt g =>
+          let ks : List Tok := (bodyOf g).map (·.tok)
+          (match ks with | [.mnum k] => some k | [_, .msym 61, .mnum k] => some k | _ => none)
+        | i => if i.isIn [w!"zero"] then some 0 else if i.isIn [w!"one"] then some 1 else none
+      match r.filterMap number, (if (r.head?.any (·.isIn [w!"by"])) then numberSetOf (r.drop 1) else none) with
+      | [k], _ => some k
+      | [], some .positive => some 1
+      | [], some .natural => some 0
+      | _, _ => none
+
+/-- Whether a sentence says what braces around a letter stand for: `We write $\{x\}$ for the fractional part of $x$.` -/
+def tellsBraces (toks : List PTok) : Bool :=
+  toks.any (·.tok == .csym 123) && (tellings toks).any fun t =>
+    let l := match splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") t.formula with | some (l, _, _) => l | none => t.formula
+    let ks : List Tok := l.map (·.tok)
+    match ks with | [.csym 123, .mvar _, .csym 125] => true | _ => false
 
 /-- The words that a sentence defines, or whose objects it makes more general, with what it says of them (`WordTelling`): `An integer is called even if …`,
 `We say that …`, `By a graph we mean …`, `In this article, a composite number is …`, `Here, rings need not have an identity.` `isDef`: the sentence is in a
