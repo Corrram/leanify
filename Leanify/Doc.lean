@@ -27426,6 +27426,73 @@ def claimLetters (st : St) (cl : CClause) : List Codes × List Codes :=
   let idle := idleOf st cl.binds (clauseMaths cl.clause) ++ idleIn st 16 cl.clause (cl.binds.flatMap fun b => (phrasesOf b).flatMap fun (_, ms, _) => ms)
   (bound.eraseDups, (idle.filter fun v => bound.count v ≤ idle.count v).eraseDups)
 
+/-- The letters of the ranges of a clause that are bounds alone (`for every $a>1$`), wherever they stand in it. Not of `there is $a>1$`. -/
+def rangesAlone : Nat → Clause → List Codes
+  | 0, _ => []
+  | f + 1, k =>
+    let one (b : Bind) : List Codes := match b with | .every vs d => if Math.boundAlone d then vs else [] | _ => []
+    let ofBind (b : Bind) : List Codes := match b with | .many bs => bs.flatMap one | b => one b
+    match k with
+    | .scoped _ vs (some d) _ | .every vs d _ => one (.every vs d)
+    | .under b k => ofBind b ++ rangesAlone f k
+    | .thereIs _ k | .ifThen _ k | .aliased _ k | .noneExist k | .forEveryNP k _ | .existsNP _ _ (some k) | .countNP _ _ _ (some k) | .infinitelyMany _ (some k)
+    | .countSuch _ _ _ (some k) => rangesAlone f k
+    | .ifClause p q | .iffC p q | .orC p q | .xorC p q | .firstOf p q => rangesAlone f p ++ rangesAlone f q
+    | .both ks | .existsNPs _ ks => ks.flatMap (rangesAlone f)
+    | _ => []
+
+/-- A clause whose range, behind its conditions, is a condition too (`cond`): `$f$ is bounded for every $a>1$ if $f$ is positive` about the `a` in force. -/
+def rangeAsCond (cond : Bind → Option MT) : Nat → Clause → Clause
+  | 0, k => k
+  | f + 1, k => match k with
+    | .ifClause h k => .ifClause h (rangeAsCond cond f k)
+    | .ifThen φ k => .ifThen φ (rangeAsCond cond f k)
+    | .scoped m vs (some d) e => match cond (.every vs d) with
+      | some φ => .ifThen φ (.scoped m [] none e)
+      | none => k
+    | .every vs d m => match cond (.every vs d) with
+      | some φ => .ifThen φ (.fact m)
+      | none => k
+    | .under b c => match cond b with
+      | some φ => .ifThen φ c
+      | none => k
+    | k => k
+
+/-- The finding about a range (`for every $x>0$`) of a letter of which an earlier sentence has said more than a bound. -/
+def rangeOfWhat (v : Codes) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  w!"something is assumed of " ++ q ++ w!" before, and the words do not say whether it holds for the values of this range too: say again what " ++
+    q ++ w!" is (for every integer " ++ q ++ w!" with …), or write the range as a condition (If $" ++ v ++ w!">…$, then …)"
+
+/-- Whether an assumption gives the letter `v` a value that names one of the letters `ns`, `Suppose that $f(0)=a$.`: the letter is a name for this value, and no other
+number is meant by it. (`Suppose that $a_n=n$. … Hence $a_n=n$ for all $n\ge1$.` is about new numbers.) -/
+def namesValue (st : St) (v : Codes) (ns : List Codes) (h : Hyp) : Bool := match h.clause with
+  | .inst .. | .known .. => false
+  | k => (conditionsOf st 8 k).any fun (x : List Codes × Nat × Clause) => match x.2.2 with
+    | .fact (.chain a [(.eq, b)]) =>
+      let ls := if Elab.symKey a == some v then conditionLetters st b else if Elab.symKey b == some v then conditionLetters st a else []
+      !ls.contains v && ls.any ns.contains
+    | _ => false
+
+/-- The finding about a range in one part of a claim, `Then $f(0)=a$ for every $a>1$, or $f(1)=2$.`, or about several letters (`for all $a,b>1$`), where the text has
+introduced `$f$` with the `$a$`. -/
+def rangeOfPart (v n : Codes) (several : Bool) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  let of := w!", with which the text describes $" ++ (if n.getLast? == some 95 then n.dropLast else n) ++ w!"$: "
+  if several then w!"one of the letters of the range is " ++ q ++ of ++ w!"give it a range of its own if this says which " ++ q ++ w!" is meant (… for all $" ++ v ++
+    w!">…$ and all …), and use another letter if the range is about all such numbers"
+  else w!"the range stands in one part of the statement, and it is about " ++ q ++ of ++ w!"put it in front of the statement if it says which " ++ q ++
+    w!" is meant (For every $" ++ v ++ w!">…$ we have …), and use another letter if it is about all such numbers"
+
+/-- A letter that a range at the end of the claim `k` introduces, and that the phrases in front of the claim (`front`, among the binders `all`) are about: the `n` of
+`For all $x_1,\ldots,x_n\in[0,1]$, $x_1+\dots+x_n\le n$ for every integer $n\ge1$.` The list has its own `n`, and the claim would be about another one. -/
+def againAtEnd (seqs : List (Codes × MT × MT)) (all front : List BindInfo) (k : Clause) : Option Codes :=
+  let vs := (rangesBehind 8 k).flatMap lettersOfBind ++ (match k with | .scoped _ vs none _ => vs | _ => [])
+  let about (v : Codes) (b : BindInfo) : Bool := b.name != v &&
+    ((seqs.any fun (x, lo, hi) => x == b.name && (freeIds 64 [] lo ++ freeIds 64 [] hi).contains v) ||
+      !(notHidden all (·.name == v)).any (·.2.name == b.name))
+  vs.find? fun v => all.any (·.name == v) && front.any (about v)
+
 /-- The claims of one sentence. `exactly one` takes the following clauses into its scope. -/
 def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause)
     (builtKept : List Codes := []) : M (List Nat) := do
@@ -27478,6 +27545,23 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     let own := cl.binds.filterMap fun (b : Bind) => boundOnTerms st0 b
     if own.isEmpty then { cl with clause := clause } else
       { cl with clause := own.foldr Clause.ifThen clause, binds := cl.binds.filter fun b => (boundOnTerms st0 b).isNone }
+  -- (`Let $a>0$ and let $f$ be a continuous function on $[0,a]$.`: where the claim names a letter that the text describes with the letter of the range, no new
+  -- letter is meant, since it would not be the one of `f`. Behind a condition the range is a condition on the letter, as without the condition. A definition `$f_n(x)=nx$`
+  -- names its letter itself, and has a value for every `n`)
+  let vars := st0.envBinders.map (·.name)
+  let namesOf (cl : CClause) : List Codes := clauseFree st0 [] cl ++ (clauseMaths cl.clause).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m
+  let describedWith (cl : CClause) (v : Codes) : Option Codes := if !vars.contains v then none else
+    (namesOf cl).find? fun n => n != v && (isDescribedBy st0 v n || ((implicitVars st0 [n]).contains v && !([95] ++ v).isSuffixOf n))
+  let cls : List CClause := cls.map fun (cl : CClause) => if (rangesAlone 16 cl.clause).isEmpty then cl else
+    { cl with clause := rangeAsCond (fun b => match b with
+        | .every vs _ => if vs.any fun v => (describedWith cl v).isSome then boundCond st0 b else none
+        | _ => none) 16 cl.clause }
+  for cl in cls do
+    for v in rangesAlone 16 cl.clause do
+      if let some n := describedWith cl v then
+        fail E.stop (rangeOfPart v n (match cl.clause with | .scoped _ vs _ _ | .every vs _ _ => vs.length > 1 | _ => false))
+      -- (`Suppose that $f(0)=a$.`)
+      if vars.contains v && st0.envHyps.any (namesValue st0 v (namesOf cl)) then fail E.stop (rangeOfWhat v)
   -- (also about the variables of the sentence's binders before it: `For every real $x$,
   -- if $x>0$, then …`)
   let isHyp (known : List Codes) (b : Bind) : Bool := match b with
@@ -27821,6 +27905,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let before : Nat := (if hasOwn || domEnv.isEmpty then inh else inherited).length
         bindsAnew idleNow before
         let cbs := (← bindersInfos cl.binds outer (clauseUses 16 cl.clause))
+        if let some v := againAtEnd (← get).seqs (outer ++ cbs) ((if hasOwn then [] else bs) ++ cbs) k then fail E.final (twoPhrasesText v)
         -- (a letter that the sentence or the result introduces is never another one in the claim, without its condition. Nor does the claim name
         -- the letter of the text where a claim before it binds the same letter: `every $x\in A$ satisfies $x>1$ and $x<3$`)
         let inForce := bs ++ stNow.envBinders
@@ -28108,12 +28193,6 @@ def chainsOut : Nat → Clause → Clause
     | .both cs => .both (cs.map (chainsOut f))
     | c => c
 
-/-- The finding about a range (`for every $x>0$`) of a letter of which an earlier sentence has said more than a bound. -/
-def rangeOfWhat (v : Codes) : Codes :=
-  let q := w!"$" ++ v ++ w!"$"
-  w!"something is assumed of " ++ q ++ w!" before, and the words do not say whether it holds for the values of this range too: say again what " ++
-    q ++ w!" is (for every integer " ++ q ++ w!" with …), or write the range as a condition (If $" ++ v ++ w!">…$, then …)"
-
 /-- `$[0,1]$`, `$(0,\infty)$`: a range that says no more than `$0\le x\le1$` does. -/
 def isInterval (d : MT) : Bool := match d with | .interval .. | .ival .. | .tuple [_, _] => true | _ => false
 
@@ -28328,8 +28407,9 @@ all values of the range, and the assumptions end for this sentence.
 
 * In a proof, `For every positive integer $n$ we have …`, `… for every positive integer $n$.`: a new `n` (in a result, `Compile.renewals`).
 * `For every $x>0$ we have …`, `… for all $n\ge1$.`: a bound alone behind `every` or `all`. The letter is what it was. The bound takes the place of a bound
-  or of a value (`Let $n=1$.`) that was assumed. Of an assumption of another sort (`Suppose that $n$ is even.`) the words do not say whether it holds. Where another
-  letter of the sentence is described with the letter (`Suppose that $b>a$. For every $a>1$ we have $b>1$.`), the bound is a condition on it.
+  or of a value (`Let $n=1$.`) that was assumed. Of an assumption of another sort (`Suppose that $n$ is even.`), and of one that gives the letter a value of a
+  function of the claim (`Suppose that $f(0)=a$.`), the words do not say whether it holds. Where another letter of the sentence is described with the letter
+  (`Suppose that $b>a$. For every $a>1$ we have $b>1$.`), the bound is a condition on it.
 
 Where something ends, the state before it, and the letters. -/
 def rangesAnew (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (Option (St × List Codes)) := do
@@ -28369,7 +28449,7 @@ def rangesAnew (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (Optio
   for v in again do
     for h in assumed v do
       let conds := match h.clause with | .inst .. | .known .. => [] | k => (conditionsOf st 8 k).filter fun (x : List Codes × Nat × Clause) => x.1.contains v
-      if conds.any (!saysBounds ·) then fail E.stop (rangeOfWhat v)
+      if conds.any (!saysBounds ·) || namesValue st v free h then fail E.stop (rangeOfWhat v)
   -- (an assumption that is not about a letter of the claim, by way of other assumptions)
   if !last.isEmpty then
     let rec close : Nat → List Codes → List Codes

@@ -5758,6 +5758,161 @@ def shortText : Nat → MT → Option Codes
     | .app (.id g) [a] => if g.head? == some 64 then none else (shortText f a).map fun x => g ++ [40] ++ x ++ [41]
     | _ => none
 
+/-- A chain of bounds for a finding, `1\le i<j`. -/
+def shortChain (x : MT) (rs : List (Rel × MT)) : Option Codes := rs.foldl (fun acc (r, y) => do
+  let s ← acc
+  let sign ← match r with
+    | .le => some w!"\\le " | .lt => some [60] | .ge => some w!"\\ge " | .gt => some [62] | .ne => some w!"\\ne " | .eq => some [61] | .mem => some w!"\\in "
+    | _ => none
+  some (s ++ sign ++ (← shortText 8 y))) (shortText 8 x)
+
+/-- The finding about a letter that the text has introduced, and that stands under an operator or in the condition of a set (`place`) like a variable of it: `$j$` in
+`\max_{1\le i<j\le n}` after `Let $j\le n$.` The author can mean both, the maximum over `i` and `j`, and the one over `i` alone beside the `j` of the text. `other`: how
+the second one is written. -/
+def againText (place w other : Codes) : Codes :=
+  w!"the text has introduced $" ++ w ++ w!"$, and " ++ place ++ w!" it stands like a new variable: use another letter there" ++
+    (if other.isEmpty then [] else w!", or " ++ other ++ w!" if you mean the $" ++ w ++ w!"$ of the text")
+
+/-- The letters of an operator with several of them, each with its range, from the outer one on: at most `n` nested sums or products (`Math.orderedSum`), or the nested sets
+of values below a maximum or a supremum (`Math.extrImage`). With what stands below them. -/
+def lettersUnder (sums : Bool) : Nat → MT → List (Codes × MT) × MT
+  | 0, m => ([], m)
+  | n + 1, m => match m with
+    | .app (.id _) [d, .mapsto (.id v) b] => if !sums then ([], m) else let (vs, e) := lettersUnder sums n b; ((v, d) :: vs, e)
+    | .image b v d => if sums then ([], m) else let (vs, e) := lettersUnder sums n b; ((v, d) :: vs, e)
+    | m => ([], m)
+
+/-- What the range of the letter `v` says on its left, and on its right: `1\le` and `<j` of `1\le v<j`. -/
+def boundsAround (v : Codes) : MT → Option (MT × Rel × Option (Rel × MT))
+  | .setOf _ _ (.chain lo ((r, .id w) :: rest) :: _) => if w == v then some (lo, r, rest.head?) else none
+  | .ival lo hi l r => some (lo, if l then .lt else .le, some (if r then .lt else .le, hi))
+  | _ => none
+
+/-- Whether a letter means something where a formula is read: a variable of the scope, a symbol of the article, a letter of the text that this reading does not have. Not a
+letter that an earlier claim or a definition has bound for itself: `For every $j\le n$, we have $x_j\ge0$.` and `Let $a_i=x_i^2$ for $1\le i\le n$.` in front of
+`$\sum_{1\le i<j\le n}a_ia_j\ge0$`. -/
+def isTaken (sc : Scope) (v : Codes) : M Bool := do
+  if (lookupLocal sc v).isSome || (← lookupGlob v).isSome then return true
+  let st ← get
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  let ofDef : Bool := st.ofDefs.any (fun (e, n, _) => here e && n == v) && !st.opened.any fun o => here o.env && o.name == v
+  return (st.envBinders.any (·.name == v) && !st.openBinders.any (·.name == v) && !ofDef) || st.textLetters.contains v
+
+/-- An operator binds several letters, `\max_{1\le i<j\le n}`, and one of them has a meaning already: a finding (`againText`). `name`: the word for the operator, `sign`: its command. -/
+def notAgain (sc : Scope) (name sign : Codes) (vs : List (Codes × MT)) : M Unit := do
+  let taken ← vs.filterM fun (v, _) => isTaken sc v
+  let some (w, _) := taken.head? | return
+  let alone (v : Codes) (chain : Option Codes) : Codes := match chain with
+    | some s => w!"write the bound of $" ++ v ++ w!"$ alone, $" ++ sign ++ w!"_{" ++ s ++ w!"}$,"
+    | none => []
+  let other : Codes := match vs, taken with
+    | [(a, d1), (b, d2)], [_] => match boundsAround a d1, boundsAround b d2 with
+      | some (lo, r1, _), some (.id a', r2, upper) =>
+        if a' != a then [] else if w == b then alone a (shortChain lo [(r1, .id a), (r2, .id b)]) else alone b (shortChain (.id a) ((r2, .id b) :: upper.toList))
+      | _, _ => []
+    | _ :: _ :: _ :: _, _ => if taken.length < vs.length then w!"write one " ++ name ++ w!" for each new variable," else []
+    | _, _ => []
+  fail E.finding (againText (w!"under the " ++ name) w other)
+
+/-- Whether an index says that the letter `v` in it is an integer: `x_v`, `x_{v+1}`, `x_{2v}` and `x_{v,j}` do, `x_{\lfloor nv\rfloor}` does not. -/
+def ofIndex (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => match m with
+    | .id w => w == v
+    | .add a b | .minus a b => ofIndex v f a || ofIndex v f b
+    | .mul (.num _) b => ofIndex v f b
+    | .tuple xs => xs.any (ofIndex v f)
+    | _ => false
+
+/-- Whether the letter `v` is an index of a list or a sequence of the text: `q` in `|x_p-x_q|` after `Let $x_1,\dots,x_n$ be real numbers.`, not the time `t` in `X_t`. -/
+def atList (st : St) (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m =>
+    let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+    (match m with
+      | .sub (.id x) i => (st.seqs.any (·.1 == x) || st.infSeqs.any fun (e, n) => n == x && here e) && ofIndex v 8 i
+      | _ => false) || (MT.children m).any (atList st v f)
+
+/-- The letters `vs` below the maximum or the supremum `name` of `e` (`lettersUnder`), where the names of some of them do not say that they are integers. A letter that is an
+index of a list of the text is one, and so are the others between the same bounds (`Math.orderedValues`): `|x_p-x_q|` below `1\le p<q\le n`. So is `l` beside an index,
+`1\le k<l\le n`. About any other letter beside an index nothing says whether it is an integer or a real number, `1\le n<x`: a finding. -/
+def wholeLetters (name : Codes) (vs : List (Codes × MT)) (e : MT) : M (List (Codes × MT)) := do
+  let st ← get
+  let listed := (vs.map (·.1)).filter fun v => atList st v 32 e || vs.any fun (_, d) => atList st v 32 d
+  -- (the letters of one chain: the range of `j` in `1\le i<j\le n` begins at `i`, and the one of `i` has no end)
+  let follows : Bool := (vs.zip (vs.drop 1)).all fun ((a, _), (b, d)) => match boundsAround b d with
+    | some (.id a', _) => a' == a
+    | _ => false
+  let named (v : Codes) (d : MT) : Bool := match d with
+    | .ival .. => !Math.isIndexName v
+    | .setOf (.id w) _ [.chain ..] => w == v && Math.isIndexName v
+    | _ => false
+  let endless : Bool := (vs.head?.bind fun (v, d) => boundsAround v d).any fun (_, _, hi) => match hi with
+    | some (_, hi) => isInfty true hi
+    | none => true
+  let ordered : Bool := vs.length > 1 && follows && endless && vs.all fun (v, d) => named v d
+  let index := vs.find? fun (v, _) => isIndex st v
+  let own : List Codes := if ordered && (!listed.isEmpty || index.isSome) then vs.map (·.1) else listed
+  if let (true, some (k, _)) := (listed.isEmpty, index) then
+    if let some v := own.find? fun v => !isIndex st v && v != [108] then
+      fail E.finding (w!"nothing says whether $" ++ v ++ w!"$ is a real number, or an integer like $" ++ k ++ w!"$: use index letters ($i$, $j$, $k$, $m$, $n$) for integers, or write one " ++
+        name ++ w!" for each letter")
+  -- (`1\le i<\infty` says no more than `i\ge1`)
+  let finite (c : MT) : List MT := match c with
+    | .chain x rs =>
+      let rs := if rs.getLast?.any fun (r, y) => r == .lt && isInfty true y then rs.dropLast else rs
+      match rs with
+      | [] => []
+      | (r, y) :: rest => if r != .lt || !isInfty false x then [.chain x rs] else if rest.isEmpty then [] else [.chain y rest]
+    | c => [c]
+  return vs.map fun (v, d) => match d with
+    | .ival lo hi l r =>
+      let above : List (Rel × MT) := if isInfty true hi then [] else [(if r then .lt else .le, hi)]
+      let conds : List MT := if !isInfty false lo then [.chain lo ((if l then .lt else .le, .id v) :: above)] else if above.isEmpty then [] else [.chain (.id v) above]
+      (v, if own.contains v then .setOf (.id v) (.id w!"\\mathbb{Z}") conds else d)
+    -- (`\max_{1\le q\le n,\ x_q>0}x_q`)
+    | .setOf (.id w) (.id r) cs => (v, .setOf (.id w) (.id (if w == v && r == w!"\\mathbb{R}" && listed.contains v then w!"\\mathbb{Z}" else r)) (cs.flatMap finite))
+    | _ => (v, d)
+
+/-- The parts of a condition, `0<x` and `x<y` of `0<x<y`, each with the terms that it is about: the element of `y\in A`. -/
+def conditionLinks (conds : List MT) : List (MT × MT) := conds.flatMap fun c => match c with
+  | .chain x rs => ((x :: rs.map (·.2)).zip rs).map fun (a, (r, b)) => (.chain a [(r, b)], if r == .mem || r == .nmem || r == .subset || r == .psubset then a else .chain a [(r, b)])
+  | c => [(c, c)]
+
+/-- A part of a condition under an operator with the variables `vs`, or in a set in braces, that names none of them is about something else. If this is a number (or an element of a
+type) of the text, and `body` or another part names it too, the author may mean one more variable: `1\le j\le n` in `\substack{1\le i\le n\\ 1\le j\le n}` below `x_{ij}`,
+`y<1` in `\{f(x)f(y) : 0<x<y<1\}`. Then this is a finding, and the letter is not read as the one of the text. (`\sum_{1\le i<j}`, `\sup_{x\in A,\ x<y}` and
+`\sum_{i\le n,\ m\ge1}x_i` are about the `j`, `y` and `m` of the text.) -/
+def notStray (sc : Scope) (place : Codes) (vs : List Codes) (conds body : List MT) : M Unit := do
+  let names (m : MT) : List Codes := openNames 32 [] m
+  let (mine, others) := (conditionLinks conds).partition fun p => vs.any (nameAmong (names p.1))
+  if others.isEmpty || vs.isEmpty then return
+  let near := (mine.flatMap fun p => names p.1) ++ body.flatMap names
+  -- (`1\le j\le n` with a `j` that means nothing: this is what the reading of the condition says)
+  let others ← others.filterM fun p => do
+    let unknown ← (names p.1).filterM fun w => do pure (Math.isPlainLetter w && (lookupLocal sc w).isNone && (← lookupGlob w).isNone)
+    pure unknown.isEmpty
+  let isObject (t : Ty) : Bool := match t with | .fn _ _ | .kind _ | .prop => false | _ => true
+  let known (w : Codes) : M Bool := do match lookupLocal sc w with
+    | some (_, t) => pure (isObject t)
+    | none => match ← lookupGlob w with
+      | some (_, g) => pure (isObject g.ty)
+      | none => pure false
+  let strays ← ((others.flatMap fun p => names p.2).filter near.contains).eraseDups.filterM known
+  let some w := strays.head? | return
+  -- (the condition without this part, where it is one chain)
+  let own (a b : MT) : Bool := vs.any (nameAmong (names a ++ names b))
+  let kept : Option Codes := match vs, conds with
+    | [_], [.chain x rs] =>
+      let links := ((x :: rs.map (·.2)).zip rs).dropWhile fun (a, (_, b)) => !own a b
+      let links := links.takeWhile fun (a, (_, b)) => own a b
+      (links.head?).bind fun (a, _) => shortChain a (links.map (·.2))
+    | _, _ => none
+  fail E.finding (againText place w (match vs, kept with
+    | [v], some s => w!"write the bound of $" ++ v ++ w!"$ alone, $" ++ s ++ w!"$,"
+    | [v], none => w!"write only conditions on $" ++ v ++ w!"$ there"
+    | _, _ => w!"leave out the part of the condition that is about $" ++ w ++ w!"$ alone"))
+
 /-- Whether the words that introduce a set say that it is a structure of its own: `subgroup`, not `subset`. -/
 def ofSubstructure (words : List Codes) : Bool := words.any fun w => (w!"sub").isPrefixOf w && w != w!"subset" && w != w!"subsets"
 
@@ -8963,19 +9118,16 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         return (.guard (.and (isInt nt) (.lt (.num 0) nt)) (.app (.app (.app (.prim p) (.num 1)) nt) lam), .real)
     -- `\sum_{x\in A} e`, `\prod_{x\in A} e`: over the elements of a finite set `A` of real
     -- numbers; `e` has to be defined at each of them, and `A` finite (an infinite set has no sum)
+    -- (`\sum_{1\le i<j\le n} e`: over all the letters between the bounds, one sum inside the other, `Math.orderedSum`)
+    if let .app (.id k) [dom, .mapsto p body, .num n] := m then
+      if k == w!"@sumin" || k == w!"@prodin" then
+        let sums : MT := .app (.id k) [dom, .mapsto p body]
+        notAgain sc (if k == w!"@sumin" then w!"sum" else w!"product") (if k == w!"@sumin" then w!"\\sum" else w!"\\prod") (lettersUnder true n sums).1
+        return ← term f sc pf sums
     if let .app (.id k) [dom, .mapsto (.id v) body] := m then
       if k == w!"@sumin" || k == w!"@prodin" then
         if (lookupLocal sc v).isSome then fail E.shadow v
-        -- (`\sum_{1\le i<j\le n} e`, where the second letter is bound nowhere: the sum over
-        -- both letters, over the first with the second inside. A first letter beyond the
-        -- last number has no second one, an empty sum)
-        if let .setOf (.id a) d0 [.chain lo [(r1, .id a'), (r2, .id b), (r3, hi)]] := dom then
-          let ord (r : Rel) : Bool := r == .le || r == .lt
-          if a == v && a' == v && b != v && ord r1 && ord r2 && ord r3 &&
-              (lookupLocal sc b).isNone && (← lookupGlob b).isNone then
-            let outer := MT.setOf (.id a) d0 [.chain lo [(r1, .id a), (.le, hi)]]
-            let inner := MT.setOf (.id b) d0 [.chain (.id a) [(r2, .id b), (r3, hi)]]
-            return ← term f sc pf (.app (.id k) [outer, .mapsto (.id a) (.app (.id k) [inner, .mapsto (.id b) body])])
+        if let .setOf (.id _) _ conds := dom then notStray sc (if k == w!"@sumin" then w!"under the sum" else w!"under the product") [v] conds [body]
         -- (over a set that a map of the result is on, `\sum_{R\in\mathcal{G}}g(R)` for
         -- `g\colon\mathcal{G}\to\mathbb{R}`: over the elements of its domain, as `Let
         -- $R\in\mathcal{G}$.` binds one)
@@ -10433,6 +10585,17 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     -- `\sup_{t\in D} e<\infty`: bounded above on `D`
     | .chain (.bound true (.image body v dom)) [(.lt, inf)] =>
       if !isInfty true inf then chainRest f sc pf (.bound true (.image body v dom)) [(.lt, inf)] else do
+      -- (over several letters, `\sup_{x,y\in A} e<\infty`)
+      let (vs, e) := lettersUnder false 32 (.image body v dom)
+      if vs.length > 1 then
+        notAgain sc w!"supremum" w!"\\sup" vs
+        let vs ← wholeLetters w!"supremum" vs e
+        let (ds, a) ← atLetters f ((w!"@M", .real) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) e vs
+        return (.ex .real (ds.foldr (fun d p => .all .real (.imp d p)) (definedAnd a (.le a (.loc ds.length)))), .prop)
+      if let .setOf (.id _) _ conds := dom then notStray sc w!"under the supremum" [v] conds [body]
+      let dom := match ← wholeLetters w!"supremum" vs e with
+        | [(_, d)] => d
+        | _ => dom
       let sc' : Scope := (v, .real) :: (w!"@M", .real) :: sc
       let pf' := pf.map fun (s, t) => (shift 2 0 s, t)
       let d ← member f sc' (.loc 0, .real) dom
@@ -10565,7 +10728,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let (p, t) ← term f sc pf x
         if t == .prop then pure p else fail E.type
       pure (conjAll ps, .prop)
-    | .setOf pat dom conds => setOf f sc pat dom conds
+    | .setOf pat dom conds => do
+      notStray sc w!"in this set" (mtIds 32 pat) conds []
+      setOf f sc pat dom conds
     | .setCond pat conds => do
       -- the variables that the set binds (`patLetters`) range over the reals where nothing says more
       let st ← get
@@ -10599,10 +10764,19 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       let fresh := vs.filter fun v => own.contains v || left.contains v
       if fresh.isEmpty && !vs.isEmpty then
         fail E.finding w!"the text has bound every letter of the elements of this set: say what the set ranges over ($\\{f(x) : x\\in A\\}$)"
+      notStray sc w!"in this set" fresh conds [pat]
       -- (an index without a set is an integer, as in `\{1\le k\le n : φ\}`; one that is compared with another letter of the element,
       -- a real number, is a real number too, `\{(m,r) : |m|\le r\le1\}`)
       let members := conds.flatMap memberLetters
-      let integers := fresh.filter fun v => isIndex st v && !members.contains v && !besideReal st fresh conds v && !st.realLetters.contains v
+      -- (an index of a list of the text is an integer, whatever its name is, and so are the letters between the same bounds, as below a maximum, `wholeLetters`:
+      -- `\{|x_p-x_q| : 1\le p<q\le n\}`)
+      let listed (v : Codes) : Bool := (pat :: conds).any (atList st v 32)
+      let between : List Codes := match Math.orderedLetters conds with
+        | some (_, ls, _, _) => ls.map (·.2)
+        | none => []
+      let between : List Codes := if between.any listed || (between.any (isIndex st) && between.all fun v => isIndex st v || v == [108]) then between else []
+      let integers := fresh.filter fun v => !members.contains v &&
+        (listed v || between.contains v || (isIndex st v && !besideReal st fresh conds v && !st.realLetters.contains v))
       -- a variable with a membership `v\in D` among the conditions (`D` a class)
       -- ranges over the elements of `D`; the others over the real numbers
       let classOf (v : Codes) : Option Codes := conds.findSome? fun c => match c with
@@ -10750,17 +10924,6 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       let sc' := (v, vty) :: (w!"", .real) :: sc
       let (a, aty) ← valueOf (← term f sc' none e)
       pure (.lam aty .tt (.ex vty (.and (.app d (.loc 0)) (.eq a (.loc 1)))), .fn aty .prop)
-    | .image (.image e v d2) u d1 => do
-      -- {e(u,v) : u ∈ D₁, v ∈ D₂} for sets of real numbers: y ↦ ∃ u ∈ D₁, ∃ v ∈ D₂, e = y
-      -- (`\max_{(u,v)\in[0,1]^2} e`, `\sup_{u,v\in A} e`)
-      if (lookupLocal sc u).isSome then fail E.shadow u
-      if (lookupLocal sc v).isSome then fail E.shadow v
-      let sc1 := (u, Ty.real) :: (w!"", .real) :: sc
-      let m1 ← member f sc1 (.loc 0, .real) d1
-      let sc2 := (v, Ty.real) :: sc1
-      let m2 ← member f sc2 (.loc 0, .real) d2
-      let a ← asReal (← term f sc2 none e)
-      pure (.lam .real .tt (.ex .real (.and m1 (.ex .real (.and m2 (.eq a (.loc 2)))))), .fn .real .prop)
     | .image e v dom => do
       -- {e(v) : v ∈ D} for a set D of elements of a type (`\max_{R\in\mathcal{G}\setminus B}
       -- g(R)`): y ↦ ∃ v ∈ D, e = y
@@ -10895,7 +11058,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     | .bound isSup st => do
       -- the `s` with `y ≤ s` for every element `y`, and `s ≤ u` for every such bound `u`
       -- (for `\inf`, the reverse); defined exactly when the bound exists
-      let (p, pty) ← term f sc pf st
+      let (p, pty) ← values f sc pf (if isSup then w!"supremum" else w!"infimum") (if isSup then w!"\\sup" else w!"\\inf") st
       match pty with
       | .fn ety .prop => do
         if ety != .real then fail E.type
@@ -10907,7 +11070,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       | _ => fail E.type
     | .extr isMax st => do
       -- the element `x` of the set with `y ≤ x` (`x ≤ y`) for every element `y`
-      let (p, pty) ← term f sc pf st
+      let (p, pty) ← values f sc pf (if isMax then w!"maximum" else w!"minimum") (if isMax then w!"\\max" else w!"\\min") st
       match pty with
       | .fn ety .prop => do
         let xr ← coerce (.loc 1) ety .real
@@ -10922,6 +11085,35 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       | .setCond .. => fail E.finding w!"a set $\\{x : φ\\}$ needs the set its elements are taken from: $\\{x\\in A : φ\\}$"
       | _ => fail E.unsupported
 where
+  /-- A real number `e` at letters with their ranges, the outer one first: what the range of each says of it, and `e`. -/
+  atLetters : Nat → Scope → PF → MT → List (Codes × MT) → M (List Tm × Tm)
+    | 0, _, _, _, _ => fail E.unsupported
+    | g + 1, sc, pf, e, [] => do pure ([], ← asReal (← term g sc pf e))
+    | g + 1, sc, pf, e, (v, d) :: vs => do
+      let sc' : Scope := (v, Ty.real) :: sc
+      let m ← member g sc' (.loc 0, .real) d
+      let ofZ : Bool := match d with | .setOf _ (.id z) _ => z == w!"\\mathbb{Z}" | _ => false
+      let m := match declaredInt (← get) v (.loc 0) with
+        | .tt => m
+        | i => if ofZ then m else .and i m
+      let (ds, a) ← atLetters g sc' (pf.map fun (s, t) => (shift 1 0 s, t)) e vs
+      pure (m :: ds, a)
+  /-- The set below a maximum or a supremum (`name`, `sign`). The values of `e` at several letters, `\max_{1\le i<j\le n} e` and `\sup_{u,v\in A} e`, are {e(u,v) : u ∈ D₁, v ∈ D₂},
+  for sets of real numbers: y ↦ ∃ u ∈ D₁, ∃ v ∈ D₂, e = y. -/
+  values : Nat → Scope → PF → Codes → Codes → MT → M (Tm × Ty)
+    | 0, _, _, _, _, _ => fail E.unsupported
+    | g + 1, sc, pf, name, sign, st => do
+      let (vs, e) := lettersUnder false 32 st
+      if vs.length > 1 then
+        notAgain sc name sign vs
+        let vs ← wholeLetters name vs e
+        let (ds, a) ← atLetters g ((w!"", .real) :: sc) none e vs
+        return (.lam .real .tt (ds.foldr (fun d p => .ex .real (.and d p)) (.eq a (.loc ds.length))), .fn .real .prop)
+      if let .image body v (.setOf (.id _) _ conds) := st then
+        if (lookupLocal sc v).isNone then notStray sc (w!"under the " ++ name) [v] conds [body]
+      -- (`\max_{1\le l\le n}|x_l|`: an integer)
+      let whole ← wholeLetters name vs e
+      term g sc pf (match whole with | [(v, d)] => .image e v d | _ => st)
   casesRows : Nat → Scope → PF → List (MT × MT) → M (Tm × Ty)
     | 0, _, _, _ => fail E.unsupported
     | _ + 1, _, _, [] => pure (.undef .real, .real)
