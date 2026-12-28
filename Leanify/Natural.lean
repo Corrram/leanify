@@ -1195,7 +1195,7 @@ def quantifiedClauseStep (c : Ctx) (pre b : Items) : Step :=
     if (boundIn (c.avoid ++ lettersIn pre) a).any (lettersIn r).contains then none
     some [pre ++ a, pre ++ r] : Option (List Items)).toList
 
-def conditionWords : List (List Codes) := [ph!"whenever", ph!"when", ph!"provided that", ph!"provided", ph!"as long as", ph!"so long as",
+def conditionWords : List (List Codes) := [ph!"whenever", ph!"when", ph!"provided that", ph!"provided", ph!"as long as", ph!"so long as", ph!"as soon as",
   ph!"assuming that", ph!"assuming", ph!"given that", ph!"in case", ph!"once", ph!"if"]
 
 /-- The condition `r` at the end of a statement, and what stands behind it: `A if B, and C` (`, but C`, `, while C`) states `C` as well. A list is one condition,
@@ -8558,7 +8558,7 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   if (constant || hasWord [w!"fixed"]) && main.head?.any (·.isIn [w!"let", w!"suppose", w!"assume"]) then none
   let words : List Codes := match Grammar.whereBinder toks with | some (letP, _) => letP.filterMap Grammar.textWord | none => []
   let owners : List Codes := match Grammar.whereBinder toks with
-    | some (letP, _) => (phraseLetters (items letP)).filter fun v => !ks.contains v && !known.contains v
+    | some (letP, _) => ((lettersIn (items letP)).filter fun v => !ks.contains v && !known.contains v).eraseDups
     | none => []
   if isBoundForAll toks ks main || isOneForAll (sayReal words) ks main || keepsProperty ks main || aboutOwner ks owners main ||
       (!words.isEmpty && !constant && boundsExistence known ks words main) then none
