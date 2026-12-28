@@ -18561,6 +18561,23 @@ Let $n$ be an integer. Then $n^2$ is even if $n=0$ or $n=2k$ for some integer $k
 Then $x^2>1$ if $x>1$ or $x<-1$ for all real numbers $x$.
 = Then for every real number $x$, if $x>1$ or $x<-1$, then $x^2>1$.
 
+# A statement with a range of its own behind the condition of a range
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then either $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ or $f(s)\ge f(t)$ for all $s,t\in\mathbb{R}$ with $s\le t$.
+! names no letter of the range before it and has a range of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ and $f(s)\le2$ for all $s\in\mathbb{R}$ with $s\le0$.
+! names no letter of the range before it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then either $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$, or $f(s)\ge f(t)$ for all $s,t\in\mathbb{R}$ with $s\le t$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then either $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$, or $f(x)\ge f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ or $x\le-1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x\in\mathbb{R}$, if $x\ge1$ or $x\le-1$, then $f(x)\ge2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x>0$ with $x<1$ or $f(t)>0$ for all $t>x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x>0$, if $x<1$ or $f(t)>0$ for all $t>x$, then $f(x)\ge0$.
+
 # A list behind `whenever` in a definition or behind `such that`
 
 \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, $x\ne1$ and $x\ne2$.\end{definition}

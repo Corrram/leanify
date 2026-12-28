@@ -826,6 +826,11 @@ def sized (is : Items) : Bool := [ph!"sufficiently", ph!"large enough", ph!"smal
 def unclearRange : Codes :=
   w!"the condition after `and` at the end names no letter of the range before it: it may be one more condition of the range or a further statement. Put the range first (For all $x\\in X$, …), or put a comma before `and`"
 
+/-- `$f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ or $f(s)\ge f(t)$ for all $s,t\in\mathbb{R}$ with $s\le t$`. -/
+def unclearRangeOr : Codes :=
+  w!"the statement after `or` at the end names no letter of the range before it and has a range of its own: it may be an alternative in the condition of the first range, or one of the whole statement. " ++
+    w!"Put a comma before `or` for an alternative of the whole statement, or put the first range in front (For all $x$ with $C$ or $D$ for all $y$, we have $A$)"
+
 /-- The number of the first items of a range at the end whose commas are those of its list of letters, `for all real numbers $a$, $b$ and $c$`; `0` where it has no such list. -/
 def listOfRange (is : Items) : Nat :=
   let letter (i : Item) : Bool := match i with | .mt ts => (Natural.single ts).isSome | _ => false
@@ -864,8 +869,23 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
       if !isStatement ts || (headsOf ts).isEmpty || !(headsOf ts).all fun v => (e.hyp && e.known.contains v) || e.objects.contains v then none
       let s ← quantifier cond e (is.take j)
       if s.own.isEmpty || meet s.own (lettersIn [.mt ts]) then none else some (s, j)
+    -- (`$f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ or $f(s)\ge f(t)$ for all $s,t\in\mathbb{R}$ with $s\le t$`: the last statement names no letter of the first range and has one
+    -- of its own)
+    let further (j : Nat) : Option (Codes × Scope × Nat) := do
+      let w ← here[j]?
+      if j < 2 || !w.isIn [w!"and", w!"or", w!"but"] || !has [w!"with", w!"satisfying", w!"such"] (here.take j) then none
+      let x := here.drop (j + 1)
+      let i ← x.findIdx? (·.key == w!"for")
+      if !startsStatement (x.take i) then none
+      let s ← quantifier cond e (is.take j)
+      let u ← quantifier cond e (x.drop i)
+      if s.own.isEmpty || u.own.isEmpty || meet s.own (lettersIn x) then none
+      some (if w.key == w!"or" then unclearRangeOr else unclearRange, s, j)
     match (List.range here.length).findSome? second with
     | some (s, j) => .ok (some ({ s with words := is.take j }, is.drop j))
+    | none =>
+    match (List.range here.length).findSome? further with
+    | some (msg, s, j) => if e.lenient then .ok (some ({ s with words := is.take j }, is.drop j)) else unclear msg
     | none =>
     match ends.findSome? fun j => (quantifier cond e (is.take j)).bind fun s => if apart s (is.take j) then none else some (s, j) with
     | none => .ok none
