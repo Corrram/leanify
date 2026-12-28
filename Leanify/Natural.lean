@@ -996,7 +996,9 @@ def reasonAhead (r : Items) : Option (Items × Items) :=
     (cut [ph!", for", ph!", if", ph!", whenever", ph!", when", ph!", given"] a).isNone
   let bare : Option Nat := (List.range r.length).find? fun i => i > 0 && statedWords.any (starts · (r.drop i)) &&
     (r[i - 1]?).any (!·.isIn joint) && startsClause (r.take i)
-  let commas := (List.range (bare.getD r.length)).filter fun i => (r[i]?).any (·.key == [44]) && whole (r.take i) &&
+  -- (`Since $0<1$, $A$, that is, $B$`: not the comma of `that is`)
+  let restates (i : Nat) : Bool := 2 ≤ i && (r[i - 2]?).any (·.key == w!"that") && (r[i - 1]?).any (·.key == w!"is")
+  let commas := (List.range (bare.getD r.length)).filter fun i => (r[i]?).any (·.key == [44]) && !restates i && whole (r.take i) &&
     startsClause (let b := r.drop (i + 1); (after [ph!"then"] b).getD b)
   let at' (i : Nat) : Items × Items := (r.take i, let b := r.drop (i + 1); (after [ph!"then"] b).getD b)
   match commas.find? (fun i => statedWords.any (starts · (r.drop (i + 1)))), commas with
@@ -1099,6 +1101,24 @@ def withoutFront (toks : List PTok) : Option (List PTok) :=
   let (pre, r) := frontAndStatement is
   if pre.isEmpty || (pre.map (·.key)).all [w!"then", [44]].contains then none else
     some (flat (say (posOf is) ph!"then" ++ r) ++ toks.drop body.length)
+
+/-- `Since $R$, we have $A$.`, `By continuity, $A$.`, `From $R$ we get $A$.`: what the reason in front of the statement claims, `Then $R$.` (none where no formula in it says something), and the
+sentence without the reason, `Then $A$.` None for a sentence without such words. -/
+def reasonInFront (toks : List PTok) : Option (Option (List PTok) × List PTok) := do
+  let body := sentenceBody toks
+  let is := items body
+  let (pre, r) := frontAndStatement is
+  let causes : List (List Codes) := [ph!"as a consequence of", ph!"because of", ph!"in view of", ph!"in light of", ph!"with the help of", ph!"due to", ph!"thanks to", ph!"owing to",
+    ph!"since", ph!"because", ph!"as", ph!"by", ph!"using", ph!"applying", ph!"combining", ph!"from"]
+  let (_, _, why) ← cut causes pre
+  let why := match (List.range why.length).find? fun i => statedWords.any (starts · (why.drop i)) with | some i => why.take i | none => why
+  let why := (why.reverse.dropWhile (·.key == [44])).reverse
+  let sentence (x : Items) : List PTok := flat (say (posOf is) ph!"then" ++ x) ++ toks.drop body.length
+  some (if factual why then some (sentence why) else none, sentence r)
+
+/-- The finding about a statement whose words `Compose` groups, behind a reason that is not read as a sentence. -/
+def unclearBehindReason : Codes :=
+  w!"what stands behind this reason is made of several statements, and is read only where the reason is a sentence of its own: say the reason in a sentence before this one"
 
 /-- A statement about every object of a kind with a comma behind the range, `Then for every real number $x$, $A$`: from `For every real number $x$ we have $A$`, `Given a real number $x$, we have $A$`
 and `Every real number $x$ satisfies $A$`, whose words can be grouped in as many ways. None for other sentences. -/
@@ -4466,6 +4486,14 @@ def rangesInList : Nat → Items → List (List PTok) → List (List PTok) × It
 def eachRange (w : Items) (φ : List PTok) (ψs : List (List PTok)) : Items :=
   w ++ [.mt φ] ++ (List.range ψs.length).flatMap fun i => say (posOf w) (if i + 1 == ψs.length then ph!"and" else [[44]]) ++ w.drop 1 ++ [.mt (ψs.getD i [])]
 
+/-- Whether letters have the same part in a formula: they stand beside each other in the alphabet (`x`, `y` and `z`, `a` and `b`; not `K`, `L`, `M` and `N`, the letters of constants), or they are one
+letter with several indices. -/
+def alphabetNeighbours (vs : List Codes) : Bool :=
+  let bases := (vs.map letterBase).eraseDups
+  (bases.zip (bases.drop 1)).all fun x => match x with
+    | ([a], [b]) => (a + 1 == b || b + 1 == a) && ![a, b].any fun c => 75 ≤ c && c ≤ 78
+    | _ => false
+
 /-- The finding about a list behind the last condition of a sentence that may go on with the statement. -/
 def unclearListAtEnd : Codes :=
   w!"the words do not say whether the list at the end goes on with the condition or with the statement: write `and` between conditions ($D$ if $A$ and $B$), put them in front (If $A$, $B$ and $C$, then $D$), or give a further statement a sentence of its own"
@@ -4496,8 +4524,10 @@ def listAtEnd (known : List Codes) (toks : List PTok) : Except Codes (List PTok)
     | x :: xs => x ++ xs.flatMap fun y => say (posOf y) ph!"and" ++ y
   -- (a condition in front whose statement has not begun: `If $xy>1$ for all $x$ with $A$, $B$ and $C$, $D$.`)
   let waits (before : Items) : Bool := endsInFront conditionOpeners [w!"then", [44], [59]] before
+  -- (`Since $0<1$, we have $f(x)>0$ for all $x$ with $A$, …`: the statement has begun)
+  let begun (q : Items) : Bool := has [w!"then"] q || (q.zip (q.drop 1)).any fun (c, w) => c.key == [44] && w.isIn [w!"we", w!"there", w!"it", w!"one"]
   let opened (before : Items) : Option Nat := (List.range before.length).find? fun i => (before[i]?).any (·.isIn conditionOpeners) && (i == 0 || (before[i - 1]?).any (·.isIn openingWords)) &&
-    !has [w!"then"] (before.drop i)
+    !begun (before.drop i)
   -- (where the range behind a statement begins at the end of these words, and the letters that it introduces)
   let rangeOf (before : Items) : Option (Nat × List Codes) := do
     let j ← (List.range before.length).reverse.find? fun j => (before[j]?).any (·.key == w!"for") && behindStatement (before.take j)
@@ -4537,7 +4567,7 @@ def listAtEnd (known : List Codes) (toks : List PTok) : Except Codes (List PTok)
     some (.ok (w.length, joined mine ++ behind ++ rest))
   let condition (before r : Items) : Option (Except Codes (Nat × Items)) := do
     let w ← (iffWords ++ [ph!"if", ph!"whenever", ph!"when", ph!"provided that", ph!"provided", ph!"as long as", ph!"given that", ph!"assuming that"]).find? (starts · r)
-    if defining || (before.getLast?).any (·.isIn (openingWords.drop 1 ++ [w!"only", w!"even", w!"not", w!"except", w!"exactly", w!"precisely", w!"just"])) || !before.any (fun i => i.isIn verbWords ||
+    if defining || (before.getLast?).any (·.isIn (openingWords.drop 1 ++ [w!"if", w!"iff", w!"only", w!"even", w!"not", w!"except", w!"exactly", w!"precisely", w!"just"])) || !before.any (fun i => i.isIn verbWords ||
       (match i with | .mt ts => isStatement ts | _ => false)) || ((before.getLast?).any (·.key == [44]) && !behindStatement before) then none
     let list := r.drop w.length
     let (xs, seps, rest) := listedParts false fuel list
@@ -4556,11 +4586,25 @@ def listAtEnd (known : List Codes) (toks : List PTok) : Except Codes (List PTok)
     let (ψs, tail) := rangesInList fuel rest []
     -- (`for all $x>0$ and $y>0$ and $z>0$`)
     let ands : Bool := ψs.length > 1 && rest.head?.any (·.key == w!"and")
-    if !isRange φ || ψs.isEmpty || !(ands || rest.head?.any (·.key == [44])) || !ended true tail || !behindStatement before || (waits before && tail.isEmpty) then none
+    if !isRange φ || ψs.isEmpty || !(ands || rest.head?.any (·.key == [44])) || !behindStatement before || (waits before && tail.isEmpty) then none
     -- (one range for each letter; a further formula about the same letter is a condition, `for all $x>0$, $x\ne1$`)
     let heads := (φ :: ψs).map headLetters
     if heads.flatten.eraseDups.length != heads.flatten.length then none
-    if heads.flatten.all (!known.contains ·) || (ands && heads.flatten.all known.contains) then some (.ok (0, eachRange (r.take w.length) φ ψs ++ tail)) else
+    let new : Bool := heads.flatten.all (!known.contains ·)
+    let older : Bool := heads.flatten.all known.contains
+    -- (`$a>0$ and $b>0$ and $c>0$`)
+    let withAnd : Items := r.take w.length ++ [.mt φ] ++ ψs.flatMap fun ψ => say (posOf (r.take 1)) ph!"and" ++ [.mt ψ]
+    -- (`for all $a>0$, $b>0$ and $c>0$ with $a+b+c=1$`)
+    if tail.head?.any (·.isIn [w!"with", w!"such", w!"satisfying"]) then return ← if ψs.length > 1 && !ands && new then some (.ok (0, withAnd ++ tail)) else none
+    if !ended true tail then none
+    -- (`for all $x>0$, $y>0$` without `and`: ranges of the same form of neighbouring letters that the statement names; not `$a_n\le M$ for all $n\ge1$, $M>0$` or `$f(x)\le C$ for all $x>0$, $C>0$`)
+    let closed : Bool := has [w!"and"] (rest.take (rest.length - tail.length))
+    let signs := (φ :: ψs).map fun ts => ((bodyOf ts).filter (isRelTok ·.tok)).map (·.tok)
+    let indexed := heads.map (·.all Math.indexLetters.contains)
+    let alike : Bool := signs.all (some · == signs.head?) && indexed.all (some · == indexed.head?) && heads.flatten.all (lettersIn before).contains &&
+      (closed || ands || alphabetNeighbours heads.flatten)
+    if new then return ← if !ands && (closed || alike) then some (.ok (0, withAnd ++ tail)) else none
+    if older && (ands || alike) then some (.ok (0, eachRange (r.take w.length) φ ψs ++ tail)) else
     if (heads.drop 1).any (·.any known.contains) then some (.error unclearListAtEnd) else none
   let rec go : Nat → Items → Except Codes Items
     | 0, cur => .ok cur
@@ -4601,6 +4645,45 @@ def rangeList (known : List Codes) (toks : List PTok) : List PTok :=
         | none => go f (i :: acc) rest
   let out := go (is.length + 1) [] is
   if out == is then toks else flat out ++ toks.drop body.length
+
+/-- `Every real number $x$ with $x>0$, $x<1$ satisfies $x^2<1$.`, `No function $f$ such that $f(0)=0$ and $f(1)=1$ is constant.`: the verb belongs to the phrase that `every` or `no` begins, so that
+each formula between them is a condition, `with $(x>0)\land(x<1)$`. (`with $A$ and $B$` is read as it stands.) -/
+def subjectConditions (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  let heads : List Codes := [w!"every", w!"each", w!"any", w!"no", w!"all"]
+  let fronts : List Codes := [w!"then", w!"that", w!"if", w!"hence", w!"thus", w!"therefore", w!"so", w!"and", w!"moreover", [44], [58]]
+  let isVerb (i : Item) : Bool := i.isIn verbWords && !i.isIn [w!"holds", w!"hold"]
+  if !has heads is || !has [w!"with", w!"such", w!"satisfying"] is then toks else
+  let fact (ts : List PTok) : Bool := isStatement ts && !isSignature ts && (splitTop (· == .msym 44) (bodyOf ts)).isNone
+  -- the formulas behind the first one, and what stands behind them
+  let rec more : Nat → Items → List (List PTok) → List (List PTok) × Items
+    | 0, r, l => (l.reverse, r)
+    | f + 1, r, l => match r with
+      | c :: .mt ψ :: r' =>
+        if !fact ψ then (l.reverse, r) else if c.key == [44] then more f r' (ψ :: l) else if c.key == w!"and" then ((ψ :: l).reverse, r') else (l.reverse, r)
+      | c :: a :: .mt ψ :: r' => if c.key == [44] && a.key == w!"and" && !l.isEmpty && fact ψ then ((ψ :: l).reverse, r') else (l.reverse, r)
+      | _ => (l.reverse, r)
+  let here (k : Nat) : Option Items := do
+    let r := is.drop k
+    if !r.head?.any (·.isIn heads) || !(k == 0 || (is[k - 1]?).any (·.isIn fronts)) then none
+    let n ← (List.range r.length).find? fun j => [ph!"with", ph!"such that", ph!"satisfying"].any (starts · (r.drop j))
+    let np := r.take n
+    if !np.any (·.isM) || np.any (fun i => i.key == [44] || i.isIn verbWords) then none
+    let such : Bool := starts ph!"such that" (r.drop n)
+    let .mt φ :: rest := r.drop (if such then n + 2 else n + 1) | none
+    let (ψs, tail) := more (is.length + 1) rest []
+    if !fact φ || ψs.isEmpty || !(such || rest.head?.any (·.key == [44])) then none
+    let tail ← match tail with
+      | c :: v :: _ => if isVerb c then some tail else if c.key == [44] && isVerb v then some (tail.drop 1) else none
+      | _ => none
+    let p := posOf (r.drop n)
+    let t (k : Tok) : PTok := ⟨k, p, true⟩
+    let all := (φ :: ψs).map fun y => [t (.msym 40)] ++ bodyOf y ++ [t (.msym 41)]
+    some (is.take k ++ np ++ say p ph!"with" ++ [fm p (all.intersperse [t (.cmd w!"land")]).flatten] ++ tail)
+  match (List.range is.length).findSome? here with
+  | some out => flat out ++ toks.drop body.length
+  | none => toks
 
 /-- `If $f$ is continuous, $f(0)<0$ and $f(1)>0$, $f(x)=0$ for some $x$.`, `For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, $xy\le1$.`: the word `and` closes the list of
 conditions that the phrase in front begins, and the statement stands behind the next comma. The list is written with `and` for its commas (with `or` where `or` closes it), and a condition with
