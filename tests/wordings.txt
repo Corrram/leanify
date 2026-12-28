@@ -10647,6 +10647,55 @@ Throughout, $p$ denotes a prime. \begin{theorem}For every $p>2$ we have $p\ge3$.
 Throughout, $p$ denotes a prime. \begin{theorem}For every prime $p>2$ we have $p\ge3$.\end{theorem}
 = For every prime $p>2$ we have $p\ge3$.
 
+# Words in front of a statement that the reading leaves out do not change how its words are grouped
+By continuity, either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+= Then either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+
+For this reason, either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+= Then either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+
+With this notation, either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+= Then either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+
+A direct computation shows that either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+= Then either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+
+For this reason, there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+! does not name the objects that are counted
+
+The argument above shows that there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+! does not name the objects that are counted
+
+To this end, $1<2$ or $1<3$ and $1<4$.
+! can be grouped in two ways
+
+A direct computation shows that $1<2$ or $1<3$ and $1<4$.
+! can be grouped in two ways
+
+Let $a$, $b$ and $c$ be real numbers. For this reason, either $a>1$ or $b>2$ if and only if $c>3$.
+= Let $a$, $b$ and $c$ be real numbers. Then either $a>1$ or $b>2$ if and only if $c>3$.
+
+By continuity, either $a>1$ or $b>2$ if and only if $c>3$, where $a$, $b$ and $c$ are real numbers.
+= Then either $a>1$ or $b>2$ if and only if $c>3$, where $a$, $b$ and $c$ are real numbers.
+
+# `so does`, `so is` behind `we have`
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We have $f$ vanishes at $0$ if and only if so does $2f$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ vanishes at $0$ if and only if so does $2f$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. We have that $f$ is continuous if and only if so is $g$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f$ is continuous if and only if so is $g$.
+
+# A reason behind a statement that has other words in front
+Let $x$ and $a$ be real numbers. We have $x+a>1$, because $a>-1$, for $x>1$ and $a>0$.
+= Let $x$ and $a$ be real numbers. Then $x+a>1$, because $a>-1$, for $x>1$ and $a>0$.
+
+Let $x$ be a nonzero real number. Since $0<1$, $x^2>0$, because $x>0$ or $x<0$.
+! has a reason in front of it and another one behind it
+
+# The number $e$ is a constant where a sentence says something of it
+\begin{remark}The number $e$ is irrational.\end{remark} \begin{lemma}We have $2<e<3$.\end{lemma}
+= \begin{lemma}We have $2<e<3$.\end{lemma}
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
