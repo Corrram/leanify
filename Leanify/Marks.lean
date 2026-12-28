@@ -788,7 +788,9 @@ def namedNumbers (toks : List PTok) : List PTok :=
     let name : Item := fm p l
     -- (`Here $\mathbb{N}=\{0,1,2,\dots\}$.`)
     let lead := if has [w!"here", w!"usual"] lead then [] else lead
-    some (flat (lead ++ say p ph!"let" ++ [name] ++ say p (ph!"denote" ++ words)) ++ toks.drop body.length)
+    -- (`Throughout, $\mathbb{N}$ denotes the set of nonnegative integers.`)
+    let said := if lead.isEmpty then say p ph!"let" ++ [name] ++ say p (ph!"denote" ++ words) else [name] ++ say p (ph!"denotes" ++ words)
+    some (flat (lead ++ said) ++ toks.drop body.length)
   out.getD toks
 
 /-- Whether pieces are a phrase for the place of a sentence: `true` where the sentence says it for the text after it (`Throughout this paper,`), `false` where
@@ -800,6 +802,94 @@ def placeOf (is : Items) : Option Bool :=
       w!"paper", w!"article", w!"note", w!"section", w!"subsection", w!"chapter", w!"work", w!"text", w!"appendix", w!"part", w!"proof", w!"thesis", w!"survey",
       w!"everywhere", w!"always", w!"below"]) then some true
   else if ws.any (·.isIn [w!"here", w!"usual", w!"where"]) then some false else none
+
+/-- `Throughout, $\log$ is the natural logarithm and $\mathbb{N}$ is the set of positive integers.` as a sentence for each name, and `Throughout, $x$ denotes a real number and $n$
+denotes a positive integer.` as `Throughout, $x$ denotes a real number and $n$ a positive integer.`: in the first one the words describe what the names mean, in the second one the names
+are letters for any such objects. -/
+def toldApart (toks : List PTok) : List (List PTok) :=
+  let body := sentenceBody toks
+  let is := items body
+  let lead := is.takeWhile (!·.isM)
+  let r := is.drop lead.length
+  let verb (i : Item) : Bool := i.isIn [w!"is", w!"denotes"]
+  let the (i : Item) : Bool := i.isIn [w!"the"]
+  -- (how a part begins: `1` for `$x$ is a …`, `2` for `$x$ is the …`, `3` for `$x$ the …`)
+  let begins (x : Items) : Nat := match x with
+    | .mt _ :: v :: a :: w :: _ => if verb v && a.isIn [w!"a", w!"an"] && !w.isM then 1 else if verb v && the a && !w.isM then 2 else if the v && !a.isM then 3 else 0
+    | _ => 0
+  let joins (i : Item) : Bool := i.isIn [[44], w!"and"]
+  let ks := (List.range r.length).filter fun (k : Nat) => k > 0 && begins (r.drop k) != 0 && (r[k - 1]?).any joins
+  let kinds := begins r :: ks.map fun k => begins (r.drop k)
+  if ks.isEmpty || placeOf lead != some true then [toks] else
+  let parts : List Items := ((0 :: ks).zip (ks ++ [r.length])).map fun (a, b) => (r.take b).drop a
+  if kinds.all (· == 1) then
+    let v := (r.drop 1).take 1 |>.map fun i => match i with | .wd _ t => .wd w!"denotes" (W t.pos w!"denotes") | i => i
+    [flat (lead ++ (parts.zipIdx.map fun (part, j) => part.take 1 ++ (if j == 0 then v else []) ++ part.drop 2).flatten) ++ toks.drop body.length]
+  else if kinds.head? == some 2 && kinds.all (· != 1) then
+    let bare (part : Items) : Items := (part.reverse.dropWhile joins).reverse
+    parts.zipIdx.map fun (part, j) =>
+      let part := bare part
+      let p := posOf part
+      let moved : Items := if j == 0 then lead else lead.map fun i => match i with | .wd w t => .wd w { t with pos := p } | .ot t => .ot { t with pos := p } | i => i
+      let v : Items := if begins part == 3 then say p ph!"denotes" else []
+      flat (moved ++ part.take 1 ++ v ++ part.drop 1) ++ (if j + 1 == parts.length then toks.drop body.length else [period p])
+  else [toks]
+
+/-- `We denote by $a\wedge b$ the minimum of $a$ and $b$.`, `Throughout, $a\wedge b=\min\{a,b\}$ and $a\vee b=\max\{a,b\}$.`, `For real numbers $a$ and $b$ we write $a\wedge b$ for
+$\min\{a,b\}$.` as `We write $a\wedge b$ for $\min\{a,b\}$.`, a sentence for each of the two signs. Without this notation, the sign between two relations is read as `and`. -/
+def minimaNamed (toks : List PTok) : List (List PTok) :=
+  let signs : List (Tok × Tok) := [(.cmd w!"wedge", .cmd w!"min"), (.cmd w!"vee", .cmd w!"max")]
+  if !toks.any (fun t => (signs.lookup t.tok).isSome) then [toks] else
+  let body := sentenceBody toks
+  let is := items body
+  let bare (ts : List PTok) : List PTok := ts.filter fun t => ![Tok.lbrace, .rbrace, .cmd w!"left", .cmd w!"right"].contains t.tok
+  let letter (t : PTok) : Bool := (letterAt [t]).isSome
+  -- (`a\wedge b`)
+  let named (ts : List PTok) : Option (Tok × PTok × PTok) := match bare ts with
+    | [a, o, b] => (signs.lookup o.tok).bind fun m => if letter a && letter b && a.tok != b.tok then some (m, a, b) else none
+    | _ => none
+  -- (`\min\{a,b\}`)
+  let value (ts : List PTok) : Option (Tok × List Tok) := match (bare ts).map fun (t : PTok) => t.tok with
+    | [m, o, a, .msym 44, b, c] =>
+      if ((o == .csym 123 && c == .csym 125) || (o == .msym 40 && c == .msym 41)) && signs.any (·.2 == m) then some (m, [a, b]) else none
+    | _ => none
+  let ofWord (i : Item) : Option Tok :=
+    if i.isIn [w!"minimum", w!"min", w!"smaller", w!"lesser"] then some (.cmd w!"min") else if i.isIn [w!"maximum", w!"max", w!"larger", w!"greater"] then some (.cmd w!"max") else none
+  -- (each sign with its letters and, in an equation, its value; the values, and the letters that the words name)
+  let pieces : List (Option (List (Tok × PTok × PTok × Bool) × List (Tok × List Tok) × List Codes)) := is.map fun i => match i with
+    | .mt ts =>
+      let b := bodyOf ts
+      match named b, value b, definingSides b with
+      | some (m, x, y), _, _ => some ([(m, x, y, false)], [], [])
+      | _, some v, _ => some ([], [v], [])
+      | _, _, some (l, r) => (match named l, value r with
+        | some (m, x, y), some (m', [u, v]) => if m == m' && ([u, v] == [x.tok, y.tok] || [u, v] == [y.tok, x.tok]) then some ([(m, x, y, true)], [], []) else none
+        | _, _ => none)
+      | _, _, none => match listedIn b, rangedLetters ts with
+        | some ls, _ => some ([], [], ls)
+        | none, some (ls, d) => if (bare d).map (·.tok) == [.cmd w!"mathbb", .mvar 82] then some ([], [], ls) else none
+        | none, none => none
+    | i => some ([], ((ofWord i).map fun m => (m, [])).toList, [])
+  let found := pieces.filterMap id
+  let all := found.flatMap (·.1)
+  let open' := all.filter (!·.2.2.2)
+  let values := found.flatMap (·.2.1)
+  let said := found.flatMap (·.2.2)
+  let own : List Codes := all.flatMap fun (_, x, y, _) => Natural.letters [x] ++ Natural.letters [y]
+  let fits : Bool := open'.length == values.length && (open'.zip values).all fun ((m, x, y, _), (m', ls)) =>
+    m == m' && (ls.isEmpty || ls == [x.tok, y.tok] || ls == [y.tok, x.tok])
+  let frame : List Codes := (placeWords.filter fun w => ![w!"assume", w!"suppose", w!"unless", w!"otherwise", w!"that", w!"note"].contains w) ++ [[44], w!"let", w!"us", w!"denote",
+    w!"denotes", w!"denoted", w!"by", w!"write", w!"stands", w!"stand", w!"be", w!"are", w!"use", w!"symbol", w!"symbols", w!"notation", w!"notations", w!"mean", w!"means", w!"a", w!"an",
+    w!"set", w!"put", w!"define", w!"real", w!"number", w!"numbers", w!"two", w!"one", w!"ones", w!"any", w!"all", w!"every", w!"both", w!"their", w!"respectively", w!"to"]
+  let tells : Bool := is.any (·.isIn [w!"write", w!"denote", w!"denotes", w!"denoted", w!"let", w!"set", w!"put", w!"define", w!"use", w!"stands", w!"stand", w!"mean", w!"means",
+    w!"throughout", w!"henceforth", w!"hereafter", w!"hereinafter", w!"here", w!"usual", w!"always"])
+  if pieces.any (·.isNone) || all.isEmpty || !fits || !tells || !said.all own.contains || !is.all fun i => i.isM || i.isIn frame || (ofWord i).isSome then [toks] else
+  let p := posOf is
+  let at' (t : Tok) : PTok := ⟨t, p, true⟩
+  all.zipIdx.map fun ((m, x, y, _), j) =>
+    let op : Tok := if m == .cmd w!"min" then .cmd w!"wedge" else .cmd w!"vee"
+    flat (say p ph!"We write" ++ [fm p [x, at' op, y]] ++ say p ph!"for" ++ [fm p [at' m, at' (.csym 123), x, at' (.msym 44), y, at' (.csym 125)]]) ++
+      (if j + 1 == all.length then toks.drop body.length else [period p])
 
 /-- What stands before a list of formulas (the last piece first), from the place before one of them: `let` before the `C` of `let $A$, $B$ and $C$`. The number
 is that of the formulas of the list before it. -/
@@ -1268,6 +1358,30 @@ def numberSets (ts : List PTok) : Option (List PTok) := do
   | own => do
     let defs ← own.mapM fun (sym, _, k) => do some (math (sym.map (·.tok) ++ [.cmd w!"coloneqq"] ++ (← value k)))
     some ([word w!"We", word w!"write"] ++ (defs.intersperse [word w!"and"]).flatten ++ [⟨.punct 46, p, false⟩])
+
+/-- The symbols for sets of numbers to which a sentence gives another meaning than they have, `\mathbb{N}` in `Let $\mathbb{N}$ denote the set of positive integers.` -/
+def ownSets (toks : List PTok) : List Codes :=
+  if !toks.any (·.tok == .cmd w!"mathbb") then [] else
+  ((numberConvention toks).getD []).filterMap fun (sym, key, k) => if (numberSymbol sym).map (·.2) == some k then none else some key
+
+/-- A sentence that only says for which sets of numbers its symbols stand, and gives all of them the meaning that they have, `Let $\mathbb{Z}$ be the set of integers.`, as `We write
+$\mathbb{Z}$ for the set of integers.`, which changes nothing. `own`: the symbols to which the article gives another meaning somewhere (`ownSets`). -/
+def usualSets (own : List Codes) (toks : List PTok) : List PTok :=
+  if !toks.any (·.tok == .cmd w!"mathbb") then toks else
+  match numberConvention toks with
+  | some ((sym, key, k) :: more) =>
+    if !((sym, key, k) :: more).all fun (s, key, k) => (numberSymbol s).map (·.2) == some k && !own.contains key then toks else
+    let what : List Codes := match k with
+      | .natural | .positive => ph!"the set of nonnegative integers"
+      | .integers => ph!"the set of integers"
+      | .rationals => ph!"the set of rational numbers"
+      | .reals => ph!"the set of real numbers"
+      | .complex => ph!"the set of complex numbers"
+      | .nonnegativeReals => ph!"the set of nonnegative real numbers"
+      | .positiveReals => ph!"the set of positive real numbers"
+    let p := (toks.head?.map (·.pos)).getD 0
+    flat (say p ph!"We write" ++ [fm p sym] ++ say p (ph!"for" ++ what)) ++ [period p]
+  | _ => toks
 
 /-- What symbols of the vocabulary stand for, in the words of articles: the symbols (as the lookups name them; bars around a number `|x|`, a set `|A|` and
 another object `|v|`), and what a description begins with. -/
