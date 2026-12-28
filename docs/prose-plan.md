@@ -418,6 +418,29 @@ and they are corrected. Among them:
 * Words that are not read were left out without a finding in front of a claim (`For continuous
   functions, we have …`) and before `, so`.
 
+Generated sentences show only the errors that somebody thought of. So testers who had not worked on
+the grammar looked for more, in several rounds: sentences made to mislead it, statements collected
+before they had seen it, the repairs of the rounds before, texts that 0.15.4 reads and the new
+grammar refused, and ordinary sentences of textbooks. Each kind of error that they found has its
+pairs in `tests/wordings.txt`: a text, and another one that must be read in the same way, or in
+another way, or a part of the finding that it must get. Many of these errors are in 0.15.4 too:
+
+* `If $f$ is continuous, $f(0)<0$ and $f(1)>0$, $f(x)=0$ for some real number $x$.` claimed
+  `$f(0)<0$` and `$f(1)>0$` for every continuous `f`.
+* `Let $x$ and $y$ be real numbers, where $x>y$. Then $x-y>0$.` claimed `$x-y>0$` for all `x` and
+  `y`.
+* In `Let $I=[0,1]$. Let $f\colon I\to\mathbb{R}$ be continuous.`, `f` was continuous on the whole
+  line.
+* In `If $e^x>1$, then $x>0$.`, `e` was any real number.
+* `$\pi(R-r)^2$` was the square of `$\pi(R-r)$`.
+* `Let $x$ be fixed.` had no condition, also where the article defines the word `fixed`.
+* `In particular, …` behind a sentence with a condition was claimed without the condition.
+* `A prime $p$ is odd if $p>2$.` was a definition of the word `odd`.
+
+`python scripts/check_effects.py` changes each relation of a text, one at a time, its number and its
+sign, and names those that do not change the reading. So it finds conditions that are lost, and it
+needs no meaning to compare with.
+
 An article that has been certified with an earlier version can therefore get another statement or
 a new finding where it has one of these forms. Compare its readings before and after the update.
 
