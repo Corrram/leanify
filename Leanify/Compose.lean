@@ -2814,13 +2814,16 @@ def unclearParted : Codes :=
   w!"the range behind the comma introduces a letter again that is in force, and the condition in front of it names this letter: the words do not say whether the range is one of the condition or of the whole sentence. Write it in the condition without a comma (If $f(x)>0$ for all $x>1$, then …), or in front of the sentence (For all $x>1$, if …)"
 
 /-- Whether the range behind a comma in a condition introduces a letter in force again that the condition names: `If $f(x)>0$, for all $x>1$, then $f(2)>0$.` after `Let $x$ be a real
-number.`, and `$f(2)>0$ if $f(x)>0$, for all $x>1$`, where the statement in front does not name it. The forms of the grammar take it for a range of the whole sentence. `grouped`: the
-statements are read here, with the range in the condition, and so do the forms behind `whenever` and `if and only if`. -/
+number.`, and `$f(2)>0$ if $f(x)>0$, for all $x>1$`, where the statement in front does not name it. The forms of the grammar take it for a range of the whole sentence, and that of
+`Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.` for one of the claim alone. `grouped`: the statements are read here, with the range in the condition, and so do the forms behind
+`whenever` and `if and only if`. -/
 def rangeParted (e : Env) (is : Items) (grouped : Bool := false) : Bool :=
   let ranged (front h : Items) : Bool := (commaRanges h).any fun (a, q) =>
     (Natural.phraseLetters q).any fun v => e.vars.contains v && (lettersIn a).contains v && !(lettersIn front).contains v
+  if is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) then (commaRanges is).any fun (a, q) =>
+    !has [[44]] a && (is[a.length + 1 + q.length]?).any (·.key == [44]) && (Natural.phraseLetters q).any fun v => e.vars.contains v && (lettersIn a).contains v else
   match condFront is with
-  | .ok (some (_, h, _)) => !grouped && ranged [] h
+  | .ok (some (_, h, _)) => ranged [] h
   | _ => match cut conditionWords is with
     | some (a, w, h) => !a.isEmpty && ranged a h && !(grouped && ([ph!"whenever", ph!"when"].contains w || starts ph!"and only if" h))
     | none => false
