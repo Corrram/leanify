@@ -10413,6 +10413,28 @@ Let $x$ and $y$ be real numbers. Since $0<1$, either $x=0$ or $y-x\le0$, that is
 By continuity, $a_n>0$ for all $n\ge1$ and $a_0=5$, where $(a_n)$ is a sequence of real numbers.
 ! the condition after `and` at the end names no letter of the range before it
 
+# A claim in front of a restated part, behind words in front
+
+Let $n$ be an integer. It follows that $n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2$ is even, and $n^2+n$ is even.
+
+Let $n$ be an integer. By the lemma above, $n^2$ is even and $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2$ is even, and $n^2+n$ is even.
+
+Let $n$ be an integer. Since $0<1$, we have $n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even.
+= We have $0<1$. Let $n$ be an integer. Then $n^2$ is even, and $n^2+n$ is even.
+
+# Ranges in front with conditions of their own
+
+For every integer $n$ with $n\ge1$, for every integer $k$ with $k>n$, $n^2\ne7+k$.
+= For every integer $n$ with $n\ge1$ and every integer $k$ with $k>n$ we have $n^2\ne7+k$.
+
+If for every integer $N$, for every integer $n$ with $n\ge N+1$, for every integer $k$ with $k>n$, $n^2\ne7+k$, then $2<3$.
+= If for every integer $N$, for every integer $n$ with $n\ge N+1$, for every integer $k$ with $k>n$ we have $n^2\ne7+k$, then $2<3$.
+
+Then $x^2>1$ for all $x>1$, and for every integer $k$ with $k>1$, $k<9$ and $k\ne8$ we have $k^2>1$.
+= Then $x^2>1$ for all $x>1$. For every integer $k$ with $k>1$, $k<9$ and $k\ne8$ we have $k^2>1$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
@@ -16836,6 +16858,60 @@ Define $x\oplus y=x+y+1$ for all real numbers $x$ and $y$. \begin{theorem} Let $
 Define $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} Let $z,w\in\mathbb{C}$. Then $z\oplus w=w\oplus z$. \end{theorem}
 ! type mismatch
 
+Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $1+x\oplus y=(1+x)(1+y)$. \end{theorem}
+! stands beside another operation or a product here
+
+Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x-y\oplus1\le x$. \end{theorem}
+! stands beside another operation or a product here
+
+Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y\oplus1\ge0$. \end{theorem}
+! stands beside another operation or a product here
+
+Define $a\oplus b=a+b+ab$ for all $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y+1\ge0$. \end{theorem}
+! stands beside another operation or a product here
+
+Define $a\oplus b=a+b+ab$, where $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $1+x\oplus y\ge0$. \end{theorem}
+! stands beside another operation or a product here
+
+Let $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $-x\oplus y\le0$. \end{theorem}
+! stands beside another operation or a product here
+
+\begin{definition} For $a,b\in\mathbb{R}$ let $a\oplus b=a+b+ab$. \end{definition} \begin{theorem} Let $x$ and $y$ be real numbers. Then $x+y\oplus1\ge0$. \end{theorem}
+! stands beside another operation or a product here
+
+Define an operation $\oplus$ on $\mathbb{R}$ by $a\oplus b=a+b+ab$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $1+x\oplus y\ge0$. \end{theorem}
+! stands beside another operation or a product here
+
+Define $a\star b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} We have $\sum_{k=1}^3k\star2=24$. \end{theorem}
+! stands beside another operation or a product here
+
+Define $a\star b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x\star y\ge0$. \end{theorem}
+! stands beside another operation or a product here
+
+Let $a\star b=a+b+ab$ for all $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\star2y\ge0$. \end{theorem}
+! stands beside another operation or a product here
+
+For $a,b\in\mathbb{R}$ let $a\star b=a+b+ab$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x\star y\ge0$. \end{theorem}
+= For $a,b\in\mathbb{R}$ let $a\star b=a+b+ab$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $(2x)\star y\ge0$. \end{theorem}
+
+For real numbers $x$ and $y$ we define $x\star y\coloneqq x+y+xy$. \begin{theorem} For every real number $x$ we have $2x\star0=2x$. \end{theorem}
+= For real numbers $x$ and $y$ we define $x\star y\coloneqq x+y+xy$. \begin{theorem} For every real number $x$ we have $(2x)\star0=2x$. \end{theorem}
+
+Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x\oplus y\ge0$. \end{theorem}
+= Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $(2x)\oplus y\ge0$. \end{theorem}
+
+Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $1+(x\oplus y)=(1+x)(1+y)$. \end{theorem}
+= For $a,b\in\mathbb{R}$ let $a\oplus b=a+b+ab$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $1+(x\oplus y)=(1+x)(1+y)$. \end{theorem}
+
+Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $(x\oplus y)\oplus1=x\oplus(y\oplus1)$. \end{theorem}
+= For $a,b\in\mathbb{R}$ let $a\oplus b=a+b+ab$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $(x\oplus y)\oplus1=x\oplus(y\oplus1)$. \end{theorem}
+
+Define $a\star b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} We have $\sum_{k=1}^3(k\star2)=24$. \end{theorem}
+= For $a,b\in\mathbb{R}$ let $a\star b=a+b+ab$. \begin{theorem} We have $\sum_{k=1}^3(k\star2)=24$. \end{theorem}
+
+Define $a\circ b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $1+x\circ y=(1+x)(1+y)$. \end{theorem}
+= Define $a\circ b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $1+(x\circ y)=(1+x)(1+y)$. \end{theorem}
+
 We set $x\times y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} We have $1\times2=4$. \end{theorem}
 = Set $\operatorname{times}(x,y)\coloneqq x+y+1$ for $x,y\in\mathbb{R}$. We write $x\times y$ for $\operatorname{times}(x,y)$. \begin{theorem} We have $1\times2=4$. \end{theorem}
 
@@ -16920,6 +16996,9 @@ Let $\mathbb{N}$ denote the set of positive integers, and let $(a_n)$ be a seque
 
 Let $\mathbb{N}$ be the set of positive integers. \begin{theorem} Let $\mathbb{N}$ be the set of positive integers. Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
 = Let $\mathbb{N}$ be the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+
+We set $\mathbb{N}=\{1,2,\dots\}$. \begin{theorem} Let $\mathbb{N}$ be the set of nonnegative integers. Let $n\in\mathbb{N}$. Then $n\ge0$. \end{theorem}
+! this sentence makes $\mathbb{N}$ the name of a set of its own
 
 \begin{theorem} Let $\mathbb{N}$ be the set of even integers. Let $f\colon\mathbb{N}\to\mathbb{R}$ be a bounded function. Then $f$ is bounded. \end{theorem}
 ! this sentence makes $\mathbb{N}$ the name of a set of its own
@@ -18431,6 +18510,95 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ whenever $
 
 \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, $x\ne1$ and $f(0)=2$.\end{definition}
 ! the list behind the condition may be a part of it
+
+# Beside a space, a set, a sequence and a function are taken in it only where the text says so
+#vocab structures
+
+Let $X$ be a compact metric space. Then every sequence has a convergent subsequence.
+! the text speaks of $X$
+
+Let $X$ be a compact space. Then every closed set is compact.
+! say where it is meant (`every closed subset of $X$`
+
+Let $X$ be a compact space and let $A$ be a closed set. Then $A$ is compact.
+! the text speaks of $X$
+
+Let $X$ be a topological space. If $U$ and $V$ are open sets, then $U\cap V$ is open.
+! is one of real numbers
+
+Let $X$ be a metric space. A set is closed if and only if its complement is open.
+! the text speaks of $X$
+
+Let $X$ be a metric space. Then $X$ is compact if and only if every sequence has a convergent subsequence.
+! the text speaks of $X$
+
+Let $X$ be a separable metric space. Then there is a countable dense set.
+! the text speaks of $X$
+
+Let $X$ be a compact space. Then every continuous function is bounded.
+! the text speaks of $X$
+
+\begin{definition} A topological space $X$ is called \emph{tame} if every closed set is compact. \end{definition} \begin{theorem} Every finite topological space is tame. \end{theorem}
+! say where it is meant (`every closed subset of $X$`
+
+Let $G$ be a finite group. Then every injective homomorphism is surjective.
+! a map without its domain is one between any two structures
+
+Let $X$ be a complete metric space. Then every contraction has a fixed point.
+! say where it goes (`every contraction $f\colon X\to X$`
+
+Let $X$ be a compact space. Then every closed subset of $X$ is compact.
+= Let $X$ be a compact space and let $A$ be a closed subset of $X$. Then $A$ is compact.
+
+Let $X$ be a compact metric space. Then every bounded sequence of real numbers has a convergent subsequence.
+= Let $(a_n)$ be a bounded sequence of real numbers. Then $(a_n)$ has a convergent subsequence.
+
+Let $X$ be a metric space and let $\varphi\colon[0,\infty)\to[0,\infty)$ be an increasing function. Then $\varphi(1)\le\varphi(2)$.
+= Let $\varphi\colon[0,\infty)\to[0,\infty)$ be an increasing function. Then $\varphi(1)\le\varphi(2)$.
+
+Let $G$ be a group. Then every finite set of real numbers is bounded.
+= Every finite set of real numbers is bounded.
+
+Let $X$ be a complete metric space. Then every contraction $f\colon X\to X$ has a fixed point.
+= Let $X$ be a complete metric space and let $f\colon X\to X$ be a contraction. Then $f$ has a fixed point.
+
+Let $X$ be a complete metric space and let $(x_n)$ be a Cauchy sequence. Then $(x_n)$ converges.
+! the text speaks of $X$
+
+Let $X$ be a compact space and let $f$ be a continuous function. Then $f$ is bounded.
+! the text speaks of $X$
+
+Let $X$ be a metric space and let $(a_n)$ be a bounded sequence of real numbers. Then $(a_n)$ has a convergent subsequence.
+= Let $(a_n)$ be a bounded sequence of real numbers. Then $(a_n)$ has a convergent subsequence.
+
+Let $X$ be a metric space and let $f$ be a continuous function on $[0,1]$. Then $f$ is bounded on $[0,1]$.
+= Let $f$ be a continuous function on $[0,1]$. Then $f$ is bounded on $[0,1]$.
+
+Let $X$ be a metric space and let $(a_n)$ be a decreasing sequence. Then $a_2\le a_1$.
+= Let $(a_n)$ be a decreasing sequence. Then $a_2\le a_1$.
+
+Let $L$ be a complete lattice. Then every set has a supremum.
+! the text speaks of $L$
+
+# A word of the article that is said of a sum or a composition is meant on the set of these maps
+
+\begin{definition} Let $E$ and $F$ be sets. We say that a function $f\colon E\to F$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$ and $E$ be sets of real numbers and let $f\colon A\to E$ and $g\colon A\to E$ be low functions. Then $f+g$ is low. \end{theorem}
+= \begin{definition} Let $E$ and $F$ be sets. We say that a function $f\colon E\to F$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $E$ and $F$ be sets of real numbers and let $f\colon E\to F$ and $g\colon E\to F$ be low functions. Then $f+g$ is low. \end{theorem}
+
+\begin{definition} Let $E$ and $F$ be sets. We say that a function $f\colon E\to F$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$, $B$, $C$ and $E$ be sets, and let $f\colon A\to B$, $g\colon B\to C$ and $h\colon C\to E$ be low functions. Then $h\circ g\circ f$ is low. \end{theorem}
+= \begin{definition} Let $E$ and $F$ be sets. We say that a function $f\colon E\to F$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $E$, $P$, $Q$ and $S$ be sets, and let $f\colon E\to P$, $g\colon P\to Q$ and $h\colon Q\to S$ be low functions. Then $h\circ g\circ f$ is low. \end{theorem}
+
+\begin{definition} Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$. \end{definition} \begin{theorem} Let $X$, $Y$, $Z$ and $W$ be sets, and let $f\colon X\to Y$, $g\colon Y\to Z$ and $h\colon Z\to W$ be onto maps. Then $h\circ g\circ f$ is onto. \end{theorem}
+= \begin{definition} Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$. \end{definition} \begin{theorem} Let $X$, $P$, $Q$ and $Y$ be sets, and let $f\colon X\to P$, $g\colon P\to Q$ and $h\colon Q\to Y$ be onto maps. Then $h\circ g\circ f$ is onto. \end{theorem}
+
+\begin{definition} Let $E$ be a set. We say that a function $f\colon E\to\mathbb{R}$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$ and $E$ be sets of real numbers with $A\subseteq E$ and let $f\colon A\to\mathbb{R}$ be a low function. Then $f-1$ is low. \end{theorem}
+= \begin{definition} Let $E$ be a set. We say that a function $f\colon E\to\mathbb{R}$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $E$ and $F$ be sets of real numbers with $E\subseteq F$ and let $f\colon E\to\mathbb{R}$ be a low function. Then $f-1$ is low. \end{theorem}
+
+\begin{definition} Let $E$ be a set. We say that a function $f\colon E\to\mathbb{R}$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$ and $E$ be sets of real numbers with $A\subseteq E$ and let $f\colon A\to\mathbb{R}$ be a low function. Then the function $x\mapsto f(x)-1$ is low. \end{theorem}
+~ \begin{definition} Let $E$ be a set. We say that a function $f\colon E\to\mathbb{R}$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$ and $E$ be sets of real numbers with $A\subseteq E$ and let $f\colon E\to\mathbb{R}$ be a low function. Then the function $x\mapsto f(x)-1$ is low. \end{theorem}
+
+\begin{definition} Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$. \end{definition} \begin{theorem} Let $X$ and $Y$ be sets, and let $f\colon X\to Y$ and $g\colon X\to Y$ be onto maps. Then $f+g$ is onto. \end{theorem}
+! nothing says here from where to where the map goes
 
 # A statement beside a range that names its letters
 
