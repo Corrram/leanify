@@ -19547,8 +19547,6 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $x>0$ with
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $y>0$ with $f(y)=0$ and $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
 ~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
 
-= Let $a$ be a positive real number. If $S$ is the set of all real numbers $x$ with $x^2=a$, then $S$ is finite.
-
 # A notation in words names the object that the vocabulary has them for
 
 We write $|I|$ for the length of an interval $I$. \begin{theorem} Then $1\le2$. \end{theorem}
@@ -19624,6 +19622,8 @@ Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $
 
 Let $(a_n)$ be a sequence of real numbers. If there is $a\in\mathbb{R}$ with $a_n\to a$, then $(a_n)$ is bounded.
 = Let $(a_n)$ be a sequence of real numbers. If there is $b\in\mathbb{R}$ with $a_n\to b$, then $(a_n)$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. If there is $a\in\mathbb{R}$ with $a_n\to a$, then $(a_n)$ is bounded.
 = Let $(a_n)$ be a sequence of real numbers. If there is $a\in\mathbb{R}$ with $a_n\to a$, then the sequence $(a_n)$ is bounded.
 
 Let $(a_n)$ be a sequence of real numbers. If there is a real number $a$ such that $a_n\le a$ for all $n$, then $(a_n)$ is bounded above.
@@ -19785,10 +19785,16 @@ We write $f\circ g$ for $x\mapsto g(f(x))$. \begin{theorem} Let $f$, $g$ and $h$
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for all $x\ge0$, and that $f(y)<0$ for some $y<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$. Suppose that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ whenever $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$. Suppose that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there is $x<0$ with $f(x)<0$. Suppose that $f(x)\ge0$ for all $x\ge0$. Then $f(1)\ge0$.
 
