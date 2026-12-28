@@ -6898,6 +6898,35 @@ def statesBefore (a r : List Chunk) : Bool :=
 where
   link (links : List Codes) (c : Chunk) : Bool := match c with | .w w => links.contains (lower w) || lower w == w!"and" | .p 59 => true | _ => false
 
+/-- Whether the words `a` in `a, that is, r` have a clause before their last one, `$n^2$ is even, and $n$ is nice`: the restatement says the last one again, and what stands
+before it is a claim beside it. Not where the clauses are conditions (`If $n$ is even and $n>2$, then …`, `$A$ if $B$ and $C$`). -/
+def clauseBefore (a : List Chunk) : Bool :=
+  let links := [w!"and", w!"so", w!"hence", w!"thus", w!"therefore", w!"but", w!"whereas", w!"while", w!"consequently", w!"moreover", w!"furthermore"]
+  let inner := conditionWords ++ [w!"with", w!"such", w!"where", w!"that", w!"which", w!"who", w!"whose", w!"for", w!"every", w!"each", w!"all", w!"any",
+    w!"let", w!"suppose", w!"assume", w!"since", w!"because", w!"as", w!"both", w!"either", w!"neither"]
+  let link (c : Chunk) : Bool := match c with | .w w => links.contains (lower w) | .p 44 => true | _ => false
+  let verb (c : Chunk) : Bool := match c with | .w w => isStatementVerb (lower w) | _ => false
+  -- (a subject and its verb)
+  let starts (cs : List Chunk) : Bool := match cs.dropWhile link with
+    | .m ts :: rest => (match rest with | v :: _ => verb v | [] => false) || (relational ts && !(match rest with | .w _ :: _ => true | _ => false))
+    | .w w :: rest => [w!"the", w!"this", w!"there", w!"it", w!"its", w!"their", w!"they"].contains (lower w) &&
+        (rest.takeWhile fun c => match c with | .p _ => false | _ => true).any verb
+    | _ => false
+  -- (`on`: outside of a condition and of a phrase that describes an object; `seen`: a verb of a clause stands before)
+  let rec go : Bool → Bool → List Chunk → Bool
+    | _, _, [] => false
+    | on, seen, c :: rest => match c with
+      | .w w =>
+        let w := lower w
+        if w == w!"then" || w == w!"have" then go true false rest
+        else if links.contains w then (on && seen && starts rest) || go on seen rest
+        else if inner.contains w then go false seen rest
+        else go on (seen || (on && isStatementVerb w)) rest
+      | .p 59 => (seen && starts rest) || go true seen rest
+      | .p 44 => go (on || (rest.head?.any link)) seen rest
+      | _ => go on seen rest
+  go true false a
+
 /-- Whether `r` restates all of `a` in `a, that is, r`. An assumption, a condition and a definition are restated by words that say so again (`Let …,
 that is, let …`), and what `a` says of the letters that it binds, by a sentence that binds them again. Otherwise `r` says what a part of `a` means
 (`Suppose that $x$ is large, that is, $x>5$`; `$A$ if $B$, that is, if $C$`), and it is no statement of its own. So it is with an aim and a denial (`withholdsRestated`). -/
@@ -6917,7 +6946,7 @@ def restatesAll (a r : List Chunk) : Bool :=
     | _, _ => none)
   (!anyWord assumed (opening a) || anyWord assumed (opening r)) && (!openCondition a || anyWord conditionWords r) &&
   (!anyWord defining a || anyWord defining r) && (anyWord binders r || !(letters r).any bound.contains) &&
-  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r &&
+  (anyWord (w!"for" :: conditionWords) r || !(letters r).any ranged.contains) && !statesBefore a r && !clauseBefore a &&
   !withholdsRestated (a.filterMap fun c => match c with | .w w => some (lower w) | .p 44 => some [44] | _ => none)
 
 /-- `INFORMAL, that is, FORMAL`: the words before `, that is,` (which may state things

@@ -1717,9 +1717,19 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
     let claims (x : Items) : Bool := x.any fun i => match i with
       | .mt ts => isStatement ts && !r.any fun j => match j with | .mt us => us.map (·.tok) == ts.map (·.tok) | _ => false
       | _ => false
-    if (cutClause b).any fun x => claims x.1 then none
+    -- (or in words, `$n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even`)
+    let said (x : Items) : Bool := claims x || !x.any fun i => match i with | .mt ts => isStatement ts | _ => false
+    if (cutClause b).any fun x => said x.1 then none
     if let some (x, _, y) := cutLast [ph!"and", ph!"but", ph!"while", ph!"whereas"] b then
-      if startsClause x && startsClause y && !oneSubject [] x y && claims x then return [[pre ++ x, pre ++ y ++ say p ph!", that is ," ++ r]]
+      if startsClause x && startsClause y && !oneSubject [] x y && said x then return [[pre ++ x, pre ++ y ++ say p ph!", that is ," ++ r]]
+      -- (`$n$ is odd and nice, that is, $n^2+n$ is even`: that `n` is odd is claimed too, where it is read)
+      let word (i : Item) : Bool := match i with | .wd w _ => !([w!"a", w!"an", w!"the", w!"not"].contains w || verbWords.contains w) | _ => false
+      let adjective (z : Items) : Bool := match (after [ph!"not"] z).getD z with | [i] => word i | _ => false
+      let whole : Option (Items × Items) := (List.range x.length).findSome? fun k => match (x[k]? : Option Item) with
+        | some v => if k > 0 && v.isIn [w!"is", w!"are"] && adjective (x.drop (k + 1)) then some (x.take (k + 1), x.drop (k + 1)) else none
+        | none => none
+      if let some (subject, _) := whole then
+        if adjective y then return [[a, ahead ++ r], [pre ++ x, ahead ++ r], [pre ++ subject ++ y, ahead ++ r], [ahead ++ r]]
     -- (`$x$ is large for $x>1$, that is, $B$`)
     if let some (x, w, [.mt ts]) := cutLast [ph!"for"] b then
       if isStatement ts && (letters ts).any (lettersIn r).contains then
@@ -1755,8 +1765,17 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
 def unclearAlternatives (definition : Bool) (toks : List PTok) : Option Unclear := do
   let is := items (sentenceBody toks)
   let is := match thatIsStep is with | [[s]] => s | _ => is
-  let p ← restatedPart definition is
   let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
+  let some p := restatedPart definition is |
+    -- (`$x\ge0$ or $x$ is negative, that is, $x<0$` as a claim. Not `$x$ is zero or $y$ is zero, that is, $xy=0$`, which speaks of the first part too)
+    let (a, _, r) ← cut [ph!", that is ,"] is
+    if ownForce r || definition || has (w!"either" :: alternativeWords) r then none
+    let (pre, b) := front 4 a
+    if has (w!"either" :: alternativeWords.drop 1) b then none
+    let (x, _, y) ← cutLast [ph!"or"] b
+    if !verbAhead x || (lettersIn r).any fun l => (lettersIn x).contains l && !(lettersIn y).contains l then none
+    some ⟨w!"`that is` may restate all that stands before it or the last part alone: give the restatement a sentence of its own ($A$ or $B$. That is, $C$), or leave the words in front of it out ($A$ or $C$)",
+      [sentence (pre ++ x), sentence (pre ++ r)]⟩
   if p.whole || oneCondition p.old || !has alternativeWords p.old then none else
     some ⟨w!"`that is` may restate all the conditions before it or the last one alone: repeat the word before them where it restates all (if $A$ or $B$, that is, if $C$), else put the restated condition first (if $B$, that is, $C$, or $A$)", [sentence (p.before ++ p.old ++ p.rest), sentence (p.before ++ p.new ++ p.rest)]⟩
 
@@ -4949,6 +4968,21 @@ def frontToLet (c : Ctx) (is : Items) : Step :=
     | none => []
     | some i =>
       if !c.mayLet (lettersIn (r.take i)) then [] else (letOf c (posOf is) plural (r.take i)).toList.map ([·, r.drop (i + 1)])
+
+/-- `If $f\colon A\to B$ is a function, then $f(x)\ge0$ for all $x$, and $f(0)=0$.`: `Let $f\colon A\to B$ be a function.`, and the statements behind it, where one of them has a
+range of its own. -/
+def signatureToLet (c : Ctx) (is : Items) : Step := match is with
+  | .wd i t :: .mt ts :: .wd v _ :: r =>
+    if i != w!"if" || v != w!"is" || !c.inResult || c.defining then [] else
+    match mapName ts, cut [ph!", then"] r with
+    | some f, some (np, _, b) =>
+      let several : Bool := (cutClause b).isSome && has [w!"for", w!"every", w!"all", w!"each", w!"any"] b && !has [w!"if", w!"iff", w!"whenever", w!"unless", w!"or"] b
+      if !np.head?.any (·.isIn [w!"a", w!"an"]) || np.length < 2 || !(np.all fun x => match x with
+          | .wd w _ => ![w!"and", w!"or", w!"not", w!"with", w!"such", w!"that", w!"which", w!"whose"].contains w
+          | _ => false) || !several || !c.mayLet (letters f) then []
+      else [[say t.pos ph!"let" ++ [.mt ts] ++ say t.pos ph!"be" ++ np, b]]
+    | _, _ => []
+  | _ => []
 
 /-- `Each element $x$ of $A$ is positive`: `every element $x$ of $A$ is positive`. -/
 def eachStep (pre b : Items) : Step := match b with
@@ -8719,6 +8753,19 @@ def countStep (is : Items) : Step := (do
     if k != n then none
     some [a ++ say t.pos (w ++ ph!"distinct") ++ q] : Option (List Items)).toList
 
+/-- `for any three distinct elements $x$, $y$ and $z$ of $A$`: `for all pairwise distinct elements $x$, $y$ and $z$ of $A$`, where the letters are as many as the word says. -/
+def sayAllDistinct (is : Items) : Option Items := do
+  let (a, _, r) ← cut [ph!"for any", ph!"for every", ph!"for all", ph!"for each"] is
+  let .wd v t :: r := r | none
+  let n ← numberWords.lookup v
+  if n < 3 then none
+  let r := (after [ph!"pairwise", ph!"mutually"] r).getD r
+  let q ← after [ph!"distinct", ph!"different"] r
+  let ws ← nounsBefore q
+  let (k, _) ← namedInAll (formulaList (q.length + 1) (q.drop ws.length)).1
+  if k != n then none
+  some (a ++ say t.pos ph!"for all pairwise distinct" ++ q)
+
 /-- `There are elements $x$ and $y$ of $A$ with B`, `If there exist distinct divisors $a,b$ of $n$ such that B, …`: `there is an element $x$ of $A$
 and an element $y$ of $A$ with B`, an object for each letter; distinct ones `with $x\\neq y$ and B`. `There are distinct $x,y\\in A$ with B`:
 `There exist $x,y\\in A$ with $x\\neq y$ and B`. -/
@@ -10866,7 +10913,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
         | v, none => v ++ letStep c r ++ severalStep is ++ mapsLet is ++ chainStep c is ++ orderStep c is) else
       let hyp := considerStep c is ++ verbStep is ++ supposeStep c is ++ (if starts ph!"suppose" is || starts ph!"assume" is then dividesStep is ++ bothZeroStep is else [])
       if !hyp.isEmpty || starts ph!"suppose" is || starts ph!"assume" is then cleanStep is ++ hyp else
-      claim is
+      signatureToLet c is ++ claim is
     | _ => if c.inResult || c.inProof then claim is else []
   let known := if !refuting.isEmpty then known else (if defines is then [] else ownWhereStep is) ++ phraseSteps c is ++ relativeStep is ++ (rangeWithConditions c.avoid false is).toList.map ([·]) ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep is
   let known := if !refuted.isEmpty then known else match thatIsStep is with

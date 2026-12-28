@@ -13487,3 +13487,194 @@ For every function $f\colon\mathbb{R}\to\mathbb{R}$, if $f(x)=f(y)$, then $x=y$.
 For every function $f\colon[0,1]\to\mathbb{R}$, if $x<y$, then $f(x)<f(y)$.
 = Let $f\colon[0,1]\to\mathbb{R}$ be a function. If $x<y$, then $f(x)<f(y)$.
 
+# A letter that a range in front introduces anew, and a later sentence that names it
+
+Let $x>0$. For every real number $x$ we have $x^2\ge0$. Then $x>0$.
+! an earlier sentence introduces $x$ anew, so that $x$ may be either here
+
+Let $x$ and $y$ be positive real numbers. For every real number $x$ we have $x^2\ge0$. Then $x+y>0$.
+! an earlier sentence introduces $x$ anew
+
+Let $n\ge5$. For every positive integer $n$ we have $n>0$. Then $n\ge5$.
+! an earlier sentence introduces $n$ anew
+
+Let $n$ be an even integer. For every integer $n$ we have $n^2\ge0$. Then $n^2$ is even.
+! an earlier sentence introduces $n$ anew
+
+Let $x$ be a real number with $x>1$. For every real number $x$ we have $x^2\ge0$. Then $x$ is positive.
+! an earlier sentence introduces $x$ anew
+
+Suppose that $x>0$. For all real numbers $x$ and $y$ we have $x+y=y+x$. Then $x>0$.
+! an earlier sentence introduces $x$ anew
+
+Let $x\in(0,1)$. For every $x\in[0,1]$ we have $x\ge0$. Then $x>0$.
+! an earlier sentence introduces $x$ anew
+
+Let $a<b$. For every real number $a$ we have $a^2\ge0$. Then $a<b$.
+! an earlier sentence introduces $a$ anew
+
+Let $0<a<b$. For every real number $a$ we have $a^2\ge0$. Then $b>0$.
+! an earlier sentence introduces $a$ anew, and $b$ was described with the $a$ before it
+
+Let $\varepsilon>0$. For every real number $\varepsilon$ we have $\varepsilon^2\ge0$. Then $\varepsilon>0$.
+! an earlier sentence introduces $\varepsilon$ anew
+
+Let $x_1>0$ and $x_2>0$. For every real number $x_1$ we have $x_1^2\ge0$. Then $x_1+x_2>0$.
+! an earlier sentence introduces $x_1$ anew
+
+Let $x>0$ and put $y=x^2$. For every real number $x$ we have $x^2\ge0$. Then $y>0$.
+! an earlier sentence introduces $x$ anew
+
+Let $f$ be a continuous function on $[0,1]$. For every function $f\colon[0,1]\to\mathbb{R}$ we have $f=f$. Then $f$ is continuous.
+! an earlier sentence introduces $f$ anew
+
+Let $x>0$. For every real number $x$ we have $x^2\ge0$. If $x>1$, then $x^2>1$.
+! an earlier sentence introduces $x$ anew
+
+Let $x>0$. Then $x^2>0$ for every real number $x$.
+= For every real number $x$ we have $x^2>0$.
+
+Let $x>0$. We have $x^2\ge0$ for every real number $x$. Then $x>0$.
+= For every real number $y$ we have $y^2\ge0$. For every positive real number $x$ we have $x>0$.
+
+Let $x$ be a real number. For every $x>0$ we have $x^2>0$. Then $x^2>0$.
+= Let $x$ be a real number. For every $x>0$ we have $x^2>0$. For every real number $x$ we have $x^2>0$.
+
+Let $x>0$. For every $x>1$ we have $x^2>1$. Then $x>0$.
+= For every real number $x>1$ we have $x^2>1$. For every real number $x>1$ we have $x>0$.
+
+Let $x$ be a positive real number. For every positive real number $x$ we have $x^2>0$. Then $x>0$.
+= For every positive real number $x$ we have $x^2>0$. For every positive real number $x$ we have $x>0$.
+
+Let $x>0$ and $y>0$. For every real number $x$ we have $x^2\ge0$. Then $y>0$.
+= For every real number $x$ we have $x^2\ge0$. For every positive real number $y$ we have $y>0$.
+
+Let $x>0$. For every real number $x$ we have $x^2\ge0$. Let $x\ge1$. Then $x\ge1$.
+= For every real number $x$ we have $x^2\ge0$. For every real number $x\ge1$ we have $x\ge1$.
+
+Let $x>0$. For every real number $x$ we have $x^2\ge0$. For every $x>1$ we have $x^2>1$.
+= For every real number $x$ we have $x^2\ge0$. For every real number $x>1$ we have $x^2>1$.
+
+Let $x$ be a real number with $x>1$. Every real number $x$ satisfies $x^2\ge0$. Then $x>1$.
+= For every real number $y$ we have $y^2\ge0$. For every real number $x>1$ we have $x>1$.
+
+\begin{theorem} Let $x>0$. Then $x^2>0$. \end{theorem} \begin{proof} For every real number $x$ we have $x^2\ge0$. Hence $x>0$. \end{proof}
+= \begin{theorem} Let $x>0$. Then $x^2>0$. \end{theorem} \begin{proof} For every real number $y$ we have $y^2\ge0$. Hence $x>0$. \end{proof}
+
+# A sequence whose index an earlier sentence has introduced
+
+Let $(a_n)$ be a sequence of real numbers. For every $n\ge1$ we have $a_n>0$. Then $(a_n)$ is not positive.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_k>0$ for every $k\ge1$. Then $(a_n)$ is not positive.
+
+Let $(a_n)$ be a sequence of real numbers. For every $n\ge1$ we have $a_n>0$. Then $(a_n)$ is increasing.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_k>0$ for every $k\ge1$. Then $(a_n)$ is increasing.
+
+Let $(a_n)$ be a sequence of real numbers. Let $n\ge1$. Then the sequence $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. Let $n$ be a positive integer. Then $(a_n)$ is bounded and $a_n>0$.
+= Let $(a_n)$ be a sequence of real numbers. Let $k$ be a positive integer. Then $(a_n)$ is bounded and $a_k>0$.
+
+Let $(a_n)$ be a sequence of real numbers. For every $n\ge1$ we have $a_n>0$. If $(a_n)$ is increasing, then $a_1>0$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_k>0$ for every $k\ge1$. If $(a_n)$ is increasing, then $a_1>0$.
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. For every $n\ge1$ we have $a_n>0$. Then $(a_n)_{n\ge1}$ is bounded.
+= Let $(a_n)_{n\ge1}$ be a sequence of real numbers. For every $k\ge1$ we have $a_k>0$. Then $(a_n)_{n\ge1}$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. For every $n\ge1$ we have $a_n>0$. Then $(a_n)^2>0$.
+= Let $(a_n)$ be a sequence of real numbers. For every $n\ge1$ we have $a_n>0$. Then $a_n^2>0$.
+
+# Claims in front of a restatement
+
+Let $n$ be an integer. Then $n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2$ is even. Moreover, $n^2+n$ is even.
+
+Let $n$ be an integer. Then $n^2$ is even and $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2$ is even. Moreover, $n^2+n$ is even.
+
+Let $n$ be an integer. Then $n^2$ is even; moreover, $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2$ is even. Moreover, $n^2+n$ is even.
+
+Let $n$ be an integer. Then $n^2$ is even if $n$ is even, and $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2$ is even if $n$ is even. Then $n^2+n$ is even.
+
+Let $n$ be an integer. If $n>1$, then $n^2$ is positive, and $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. If $n>1$, then $n^2$ is positive. If $n>1$, then $n^2+n$ is even.
+
+Then there is a real number $x$ with $x^2=2$, and $2$ is nice, that is, $2>1$.
+= Then there is a real number $x$ with $x^2=2$. Moreover, $2>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous, and $f$ is nice, that is, $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous. Moreover, $f(0)=0$.
+
+Let $x$ be a real number. Then $x\ge0$ or $x$ is negative, that is, $x<0$.
+! `that is` may restate all that stands before it or the last part alone
+
+Let $n$ be an integer. Then $n^2$ is even or $n$ is nice, that is, $n^2+n$ is even.
+! `that is` may restate all that stands before it or the last part alone
+
+Let $x$ and $y$ be real numbers. Then $x$ is zero or $y$ is zero, that is, $xy=0$.
+= Let $x$ and $y$ be real numbers. Then $x$ is zero or $y$ is zero. Moreover, $xy=0$.
+
+Let $n$ be an integer. If $n$ is even and $n$ is positive, then $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. If $n$ is even and $n$ is positive, then $n^2+n$ is even.
+
+Let $n$ be an integer. Then $n$ and $n^2$ have the same parity, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2+n$ is even.
+
+# Three distinct elements
+
+Let $A$ be a set of real numbers. Then $|x-y|>0$ for any three distinct elements $x$, $y$ and $z$ of $A$. Then $A$ is bounded.
+= Let $A$ be a set of real numbers. Then $|x-y|>0$ for all pairwise distinct elements $x$, $y$ and $z$ of $A$. Then $A$ is bounded.
+
+Let $A$ be a set of real numbers. For any three distinct elements $x$, $y$ and $z$ of $A$ we have $|x-y|>0$. Then $A$ is bounded.
+= Let $A$ be a set of real numbers. Then $|x-y|>0$ for all pairwise distinct elements $x$, $y$ and $z$ of $A$. Then $A$ is bounded.
+
+Let $A$ be a set of real numbers. Then $|x-y|>0$ for any three distinct elements $x$, $y$ and $z$ of $A$, and $A$ is bounded.
+= Let $A$ be a set of real numbers. Then $|x-y|>0$ for all pairwise distinct elements $x$, $y$ and $z$ of $A$. Then $A$ is bounded.
+
+Then $(x-y)^2\ge0$ for any three distinct real numbers $x$, $y$ and $z$. Then $1>0$.
+= Then $(x-y)^2\ge0$ for all pairwise distinct real numbers $x$, $y$ and $z$. Then $1>0$.
+
+# A condition on two letters in words, and a later condition on one of them
+
+If two integers $a$ and $b$ are odd, then $a+b$ is even. If $a$ is congruent to $b$ modulo $5$, then $b$ is congruent to $a$ modulo $5$.
+! the words do not say whether the earlier condition on $b$ still holds
+
+If two integers $a$ and $b$ are odd, then $a+b$ is even. If $a$ is even, then $a+b$ is odd.
+! the words do not say whether the earlier condition on $b$ still holds
+
+If two integers $a$ and $b$ are odd, then $a+b$ is even. If $a$ and $b$ are even, then $a+b$ is even.
+= Let $a$ and $b$ be integers. If $a$ and $b$ are odd, then $a+b$ is even. If $a$ and $b$ are even, then $a+b$ is even.
+
+Let $a$ and $b$ be integers. If $a$ and $b$ are odd, then $a+b$ is even. If $a$ is even, then $a^2$ is even.
+= Let $a$ and $b$ be integers. If $a$ and $b$ are odd, then $a+b$ is even. Let $c$ be an integer. If $c$ is even, then $c^2$ is even.
+
+# A function that a condition introduces, and several statements about it
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is a function, then $f(x)\ge0$ for all $x$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x$. Moreover, $f(0)=0$.
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is a convex function, then $f(0)=0$, and $f(x)\ge0$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a convex function. Then $f(0)=0$. Moreover, $f(x)\ge0$ for all $x$.
+
+# Letters that nothing introduces
+
+Let $x$ be an element of $A$. Then $x=x$.
+! A is not defined
+
+Let $B$ be a subset of $A$. Then $B\subseteq A$.
+! A is not defined
+
+For every element $x$ of $A$ we have $x=x$.
+! A is not defined
+
+If $z$ and $w$ are both positive, then $z+w>0$.
+! say what kind of object $w$ is
+
+Suppose that $z$, $w$ and $v$ are all positive. Then $z+w+v>0$.
+! say what kind of object
+
+If $z$ and $w$ are both blue, then $z+w>0$.
+! unknown noun: blue
+
