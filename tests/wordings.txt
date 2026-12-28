@@ -16769,7 +16769,13 @@ Let $\bar x=1-x$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number.
 = Set $\operatorname{bar}(x)\coloneqq1-x$ for $x\in\mathbb{R}$. We write $\bar x$ for $\operatorname{bar}(x)$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
 
 We write $x_+=\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
-= Set $\operatorname{subplus}(x)\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. We write $x_+$ for $\operatorname{subplus}(x)$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
+= We write $x_+$ for $\max\{x,0\}$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
+
+We write $x_+=\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then $f_+$ is continuous. \end{theorem}
+= We write $x_+$ for $\max\{x,0\}$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then $f_+$ is continuous. \end{theorem}
+
+For real numbers $x$ and $y$, we define $x\ast y=\max\{x,y\}$. \begin{theorem} Let $x$, $y$ and $z$ be real numbers. Then $x\ast y=y\ast x$ and $(x\ast y)\ast z=x\ast(y\ast z)$. \end{theorem}
+= Set $\operatorname{ast}(x,y)\coloneqq\max\{x,y\}$ for $x,y\in\mathbb{R}$. We write $x\ast y$ for $\operatorname{ast}(x,y)$. \begin{theorem} Let $x$, $y$ and $z$ be real numbers. Then $x\ast y=y\ast x$ and $(x\ast y)\ast z=x\ast(y\ast z)$. \end{theorem}
 
 We write $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
 = Define $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
@@ -17047,6 +17053,8 @@ Let $\mathbb{Z}$ be the set of integers. \begin{theorem} Let $n\in\mathbb{Z}$. T
 
 We write $\mathbb{N}$ for the set of positive integers. Throughout this section, $\mathbb{N}$ denotes the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
 ! the name of a set of its own
+
+! this sentence makes $\mathbb{N}$ the name of a set of its own
 
 We write $e$ for the base of the natural logarithm and $\exp(x)=e^x$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ be a real number. Then $\exp(x)>0$. \end{theorem}
 = Let $\exp(x)=e^x$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ be a real number. Then $\exp(x)>0$. \end{theorem}
@@ -19086,4 +19094,6 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for some $x\in\m
 
 If there is an integer $n$ with $n>5$, then $n^2>9$ whenever $n>3$.
 ! n is not defined outside the phrase that introduces it
+
+= Let $a$ be a positive real number. If $S$ is the set of all real numbers $x$ with $x^2=a$, then $S$ is finite.
 

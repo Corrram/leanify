@@ -12489,10 +12489,21 @@ def markName (l : List PTok) : Option (Codes × List PTok) :=
     if first (.cmd w!"langle") && last (.cmd w!"rangle") then some (w!"angle", (l.drop 1).dropLast) else
     if first (.msym 91) && last (.msym 93) then some (w!"bracket", (l.drop 1).dropLast) else
     if l.any (·.tok == .cmd w!"times") then some (w!"times", l.map fun (t : PTok) => if t.tok == .cmd w!"times" then { t with tok := .msym 44 } else t) else
+    -- (`x\ast y`; not `x_\ast`)
+    if l.any (·.tok == .cmd w!"ast") && !l.any (·.tok == .msym 95) then some (w!"ast", l.map fun (t : PTok) => if t.tok == .cmd w!"ast" then { t with tok := .msym 44 } else t) else
     let j := l.length - 1 - l.reverse.findIdx (·.tok == .msym 95)
     match within .lbrace .rbrace (l.drop (j + 1)) with
     | [t] => (index.lookup t.tok).map (·, within (.msym 40) (.msym 41) (l.take j))
     | _ => none
+
+/-- `x_+=\max\{x,0\}`, `x_-=-\min\{x,0\}`: the positive or the negative part, which has a meaning for numbers and for real functions, `$f_+$`, and for nothing else. -/
+def partMark (l r : List PTok) : Bool :=
+  let bare := (r.map (·.tok)).filter fun t => ![Tok.lbrace, .rbrace, .cmd w!"left", .cmd w!"right"].contains t
+  let bare := if bare.head? == some (.msym 45) then bare.drop 1 else bare
+  (markName l).any (fun (n, _) => n == w!"subplus" || n == w!"subminus") && (match bare with
+    | m :: o :: rest => (m == .cmd w!"max" || m == .cmd w!"min") && ((o == .csym 123 && rest.getLast? == some (.csym 125)) || (o == .msym 40 && rest.getLast? == some (.msym 41))) &&
+        rest.contains (.mnum 0) && !rest.dropLast.any fun t => t == .csym 125 || t == .msym 41
+    | _ => false)
 
 /-- What stands behind `for`, if it gives letters their values: the letters, the formula, whether words tell the kind, whether the letters are all real numbers and nothing else
 is said, and the rest of the sentence. -/
@@ -12656,8 +12667,8 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
     if starts ph!"let us" is && !at'.isEmpty then say p ph!"we" ++ out.drop 2 else out
   -- (`1`: every left side is a mark like `x^+` or `\bar x`, which stands for a function of its own; `2`: operations whose signs have no other meaning; `3`: marks that their right sides
   -- explain for one kind of objects only. Another sign, `x*y`, keeps its usual meaning)
-  let marked (vs : List Codes) (ds : List (List PTok × List PTok)) : Option Nat :=
-    let kinds := ds.map fun (l, r) => if complementMark l r || fractionMark l r then 3 else if usual l [] [] then 0 else match markedSide vs l with
+  let marked (vs : List Codes) (ds : List (List PTok × List PTok)) (reals : Bool) : Option Nat :=
+    let kinds := ds.map fun (l, r) => if complementMark l r || fractionMark l r || (reals && partMark l r) then 3 else if usual l [] [] then 0 else match markedSide vs l with
       | 2 => if l.any (isOwnOperation ·.tok) && !l.any (·.tok == .msym 95) then 2 else if (markName l).isSome then 1 else 0
       | k => k
     match kinds with
@@ -12693,7 +12704,7 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
     let (vs, ts, words, reals, more) ← rangeAhead q
     if !more.isEmpty || !ds.all (fun (l, r) => definesFor vs ts words l r) then none
     if ds.all (fun (l, r) => usual l r (bodyOf ts)) then some (flat (notation' [] ds)) else
-    match marked vs ds, bareRange q with
+    match marked vs ds reals, bareRange q with
     | some 3, _ => if reals then some (flat (notation' [] ds)) else none
     | some _, some range => some (flat (defined [] ds range))
     | _, _ => none
@@ -12706,7 +12717,7 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
     if usual l r [] then some (flat (notation' before [(l, r)])) else if !ownMark l r then none else
     match told with
     | some none => some (flat (notation' before [(l, r)]))
-    | some (some range) => if complementMark l r || fractionMark l r then some (flat (notation' before [(l, r)])) else some (flat (defined before [(l, r)] range))
+    | some (some range) => if complementMark l r || fractionMark l r || (partMark l r && (range.reverse.take 2).any (·.tok == .mvar 82)) then some (flat (notation' before [(l, r)])) else some (flat (defined before [(l, r)] range))
     | none => none
   let one (i : Nat) : Option (List PTok) := do
     let v ← is[i]?
@@ -12726,7 +12737,7 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
           if con.isIn [w!"when", w!"whenever"] then [(i + 1 + run.length, w!"for")] else []
         if more.isEmpty && ds.all (fun (l, r) => usual l r (bodyOf ts)) then some (flat (notation' (is.take i) ds)) else
         let changed : Option (List PTok) := if set.isEmpty then none else some (flat (replaced set))
-        match more.isEmpty, marked vs ds, bareRange q with
+        match more.isEmpty, marked vs ds reals, bareRange q with
         | true, some 3, _ => if reals then some (flat (notation' (is.take i) ds)) else changed
         | true, some k, some range => if k == 2 && set.isEmpty && q.length == 1 then none else some (flat (defined (is.take i) ds range))
         | _, _, _ => changed
