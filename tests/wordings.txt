@@ -13705,6 +13705,23 @@ Let $A$ be a set of real numbers. Then $|x-y|>0$ for any three distinct elements
 Then $(x-y)^2\ge0$ for any three distinct real numbers $x$, $y$ and $z$. Then $1>0$.
 = Then $(x-y)^2\ge0$ for all pairwise distinct real numbers $x$, $y$ and $z$. Then $1>0$.
 
+# A condition in words on two objects that it introduces
+
+If two real numbers $a$ and $b$ are positive, then $a+b>0$.
+= Let $a$ and $b$ be real numbers. If $a$ and $b$ are positive, then $a+b>0$.
+
+If two real numbers $x$ and $y$ are positive and $x<y$, then $x^2<y^2$.
+= Let $x$ and $y$ be real numbers. If $x$ and $y$ are positive and $x<y$, then $x^2<y^2$.
+
+If two integers $a$ and $b$ are both odd, then $a+b$ is even.
+= Let $a$ and $b$ be integers. If $a$ and $b$ are odd, then $a+b$ is even.
+
+If two sets $A$ and $B$ of real numbers are bounded, then $A\cup B$ is bounded.
+= Let $A$ and $B$ be sets of real numbers. If $A$ and $B$ are bounded, then $A\cup B$ is bounded.
+
+If two functions $f$ and $g$ on $[0,1]$ are continuous, then $f+g$ is continuous.
+= Let $f$ and $g$ be functions on $[0,1]$. If $f$ and $g$ are continuous, then $f+g$ is continuous.
+
 # A condition on two letters in words, and a later condition on one of them
 
 If two integers $a$ and $b$ are odd, then $a+b$ is even. If $a$ is congruent to $b$ modulo $5$, then $b$ is congruent to $a$ modulo $5$.
