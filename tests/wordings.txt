@@ -9474,6 +9474,417 @@ Let $a$, $b$ and $c$ be real numbers. Suppose that \[ a>1\quad\text{and}\quad b>
 Let $a$, $b$ and $c$ be real numbers. Suppose that $a>1$ if \[ b>2\quad\text{and}\quad c>3. \] Then $a+c>1$.
 = Let $a$, $b$ and $c$ be real numbers. Suppose that if $b>2$ and $c>3$, then $a>1$. Then $a+c>1$.
 
+# A condition behind a generic subject is about it, and stands in front of the statement as well
+
+A prime $p$ is odd if $p>2$.
+= Every prime $p$ with $p>2$ is odd.
+
+A prime number $p$ is odd whenever $p>2$.
+= Every prime $p$ with $p>2$ is odd.
+
+A prime $p$ is odd unless $p=2$.
+= Every prime $p$ with $p\ne2$ is odd.
+
+A prime $p$ is odd provided that $p>2$.
+= Every prime $p$ with $p>2$ is odd.
+
+A prime $p$ is odd if $p>2$ and $p<10$.
+= Every prime $p$ with $p>2$ and $p<10$ is odd.
+
+A positive integer $n$ satisfies $n^2>4$ if $n>2$.
+= Every positive integer $n$ with $n>2$ satisfies $n^2>4$.
+
+An even integer $n$ is a multiple of $4$ if $n>2$.
+= Every even integer $n$ with $n>2$ is a multiple of $4$.
+
+An integer $n$ is odd if $n^2$ is odd.
+= Let $n$ be an integer. If $n^2$ is odd, then $n$ is odd.
+
+A rational number $x$ is an integer if $x>2$.
+= Every rational number $x$ with $x>2$ is an integer.
+
+Let $A$ be a set of real numbers. An element $x$ of $A$ satisfies $x^2>4$ if $x>2$.
+= Let $A$ be a set of real numbers. Every element $x$ of $A$ with $x>2$ satisfies $x^2>4$.
+
+Let $n$ be an integer. A prime $p$ is odd if $p>n$.
+= Let $n$ be an integer. Every prime $p$ with $p>n$ is odd.
+
+If $p>2$, then every prime $p$ is odd.
+! the sentence uses $p$ for two things
+
+If $n>1$, then every even integer $n$ is positive.
+! the sentence uses $n$ for two things
+
+# Conditions behind `, where` are about the letters that they name
+
+For all real numbers $x$ and $y$, where $x>y$, we have $x-y>0$.
+= For all real numbers $x$ and $y$ with $x>y$ we have $x-y>0$.
+
+For all real numbers $x,y$, where $x>y$, we have $x-y>0$.
+= For all real numbers $x,y$ with $x>y$ we have $x-y>0$.
+
+For all $x,y\in\mathbb{R}$, where $x>y$, we have $x-y>0$.
+= For all $x,y\in\mathbb{R}$ with $x>y$ we have $x-y>0$.
+
+For all integers $m$ and $n$, where $m>n$, we have $m-n>0$.
+= For all integers $m$ and $n$ with $m>n$ we have $m-n>0$.
+
+For all real numbers $x$ and $y$, where $x>0$ and $y>0$, we have $xy>0$.
+= For all real numbers $x$ and $y$ with $x>0$ and $y>0$ we have $xy>0$.
+
+For all real numbers $x$ and $y$, where $x$ is positive, we have $x+y^2>0$.
+= For all real numbers $x$ and $y$ with $x>0$ we have $x+y^2>0$.
+
+For every two real numbers $x$ and $y$, where $x>y$, we have $x-y>0$.
+= For all real numbers $x$ and $y$ with $x>y$ we have $x-y>0$.
+
+For every real number $x$, where $x>2$, we have $x^2>4$.
+= For every real number $x$ with $x>2$ we have $x^2>4$.
+
+We have $x-y>0$ for all real numbers $x$ and $y$, where $x>y$.
+= We have $x-y>0$ for all real numbers $x$ and $y$ with $x>y$.
+
+Let $x$ and $y$ be real numbers, where $x>y$. Then $x-y>0$.
+= Let $x$ and $y$ be real numbers with $x>y$. Then $x-y>0$.
+
+Let $a$, $b$ and $c$ be real numbers, where $a<b$. Then $a+c<b+c$.
+= Let $a$, $b$ and $c$ be real numbers with $a<b$. Then $a+c<b+c$.
+
+Let $n$ and $k$ be integers, where $0\le k\le n$. Then $n-k\ge0$.
+= Let $n$ and $k$ be integers with $0\le k\le n$. Then $n-k\ge0$.
+
+Every prime $p$, where $p>2$, is odd.
+= Every prime $p$ with $p>2$ is odd.
+
+Every group $G$ of order $p$, where $p$ is a prime, is cyclic.
+= Let $p$ be a prime. Then every group $G$ of order $p$ is cyclic.
+
+# Two unequal numbers
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there are no real numbers $x\ne y$ with $f(x)=f(y)$. Then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there are no real numbers $x$ and $y$ with $x\ne y$ and $f(x)=f(y)$. Then $f$ is injective.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $x\ne y$. Then $f$ is injective.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $y$ and $x$ with $x\ne y$. Then $f$ is injective.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is not injective if and only if there are real numbers $x\ne y$ with $f(x)=f(y)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is not injective if and only if there are real numbers $x$ and $y$ with $x\ne y$ and $f(x)=f(y)$.
+
+There are real numbers $x\ne y$ with $x^2=y^2$.
+= There are real numbers $x$ and $y$ with $x\ne y$ and $x^2=y^2$.
+
+# The unknowns and the parameters of an equation
+
+Let $a$ be a real number. Then the equation $x^2=a$ has a real solution.
+= Let $a$ be a real number. Then there is a real number $x$ with $x^2=a$.
+
+The equation $x^2=a$ has a real solution.
+! nothing says whether
+
+The equation $ax^2+bx+c=0$ has a real solution.
+! nothing says whether
+
+If the equation $x^2=a$ has a real solution, then $a\ge0$.
+! nothing says whether
+# Index letters that a noun phrase introduces are integers
+
+Every group of order $2k+1$ is abelian.
+= Let $k$ be an integer. Every group of order $2k+1$ is abelian.
+
+Let $G$ be a group of order $2n$. Then $G$ has an element of order $2$.
+= Let $n$ be an integer. Let $G$ be a group of order $2n$. Then $G$ has an element of order $2$.
+
+If $G$ is a group of order $2n$, then $G$ is finite.
+= Let $n$ be an integer. If $G$ is a group of order $2n$, then $G$ is finite.
+
+Let $V$ be a vector space of dimension $n+1$. Then $V$ is finite-dimensional.
+= Let $n$ be an integer. Let $V$ be a vector space of dimension $n+1$. Then $V$ is finite-dimensional.
+
+Let $P$ be a polynomial of degree $2n+1$. Then $P$ has a real root.
+= Let $n$ be an integer. Let $P$ be a polynomial of degree $2n+1$. Then $P$ has a real root.
+
+Let $G$ be a graph with $2n+1$ vertices. Then $n\ge0$.
+= Let $n$ be an integer. Let $G$ be a graph with $2n+1$ vertices. Then $n\ge0$.
+
+Then every multiple of $4k$ is even.
+= Let $k$ be an integer. Then every multiple of $4k$ is even.
+
+Then every divisor of $2k+1$ is odd.
+= Let $k$ be an integer. Then every divisor of $2k+1$ is odd.
+
+Every integer greater than $2k$ is at least $2k+1$.
+= Let $k$ be an integer. Every integer greater than $2k$ is at least $2k+1$.
+
+Let $m$ be an integer with $m=2k$. Then $m$ is even.
+= Let $m$ and $k$ be integers with $m=2k$. Then $m$ is even.
+
+Every integer $m$ with $m=2k$ is even.
+= Let $k$ be an integer. Every integer $m$ with $m=2k$ is even.
+
+Let $G$ be a group of order $p^n$, where $p$ is a prime and $n\ge1$. Then $G$ is finite.
+= Let $p$ be a prime and let $n\ge1$. Let $G$ be a group of order $p^n$. Then $G$ is finite.
+
+Let $G$ be a group of order $p^n$. Then $G$ is finite.
+! nothing says what $p$ is
+
+Let $G$ be a group of order $pq$. Then $G$ is finite.
+! nothing says what
+
+Let $G$ be a group of order $pq$, where $p$ and $q$ are primes. Then $G$ is finite.
+= Let $p$ and $q$ be primes. Let $G$ be a group of order $pq$. Then $G$ is finite.
+
+Let $G$ be a group of order $pq$, where $p$ and $q$ are distinct primes. Then $G$ is finite.
+= Let $p$ and $q$ be distinct primes. Let $G$ be a group of order $pq$. Then $G$ is finite.
+
+# A set described by an equation with a letter that nothing introduces
+
+Let $A$ be the set of all integers $x$ with $x=2k$. Then $2\in A$.
+! nothing says whether $k$ is one number here
+
+Let $A$ be the set of real numbers $x$ with $x=ab$. Then $2\in A$.
+! nothing says whether
+
+Let $A$ be the set of all integers $x$ with $x=2k$ for some integer $k$. Then $2\in A$.
+~ Let $A$ be the set of all integers $x$ with $x=3k$ for some integer $k$. Then $2\in A$.
+
+# The number of arguments of a function
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(1,2)\ge0$.
+! the function has one real variable
+
+Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function. Then $f(1,2,3)\ge0$.
+! with more arguments
+
+# A condition behind a statement of existence stands outside of it if it is about letters in force
+
+Let $a$ be a real number. Then $x^2+a$ has no real zeros whenever $a>0$.
+= Let $a$ be a real number. If $a>0$, then $x^2+a$ has no real zeros.
+
+Let $a$ be a real number. Then the polynomial $x^2+a$ has no real root whenever $a>0$.
+= Let $a$ be a real number. If $a>0$, then the polynomial $x^2+a$ has no real root.
+
+Let $a$ be a real number. Then the equation $x^2=a$ has a unique solution in $(0,\infty)$ whenever $a>0$.
+= Let $a$ be a real number. If $a>0$, then the equation $x^2=a$ has a unique solution in $(0,\infty)$.
+
+Let $a$ be a real number. Then there is no real number $x$ with $x^2=a$ whenever $a<0$.
+= Let $a$ be a real number. If $a<0$, then there is no real number $x$ with $x^2=a$.
+
+Let $a$ be a real number. Then there are exactly two real numbers $x$ with $x^2=a$ whenever $a>0$.
+= Let $a$ be a real number. If $a>0$, then there are exactly two real numbers $x$ with $x^2=a$.
+
+Let $x$ and $a$ be real numbers. Then there is no real number $x$ with $x^2=a$ for $a<0$.
+= Let $a$ be a real number. If $a<0$, then there is no real number $x$ with $x^2=a$.
+
+# A letter of a condition that the statement introduces again
+
+Let $n$ be an integer with $n>5$. If $n<9$, then for every integer $n$ we have $n^2\ge0$.
+! $n$
+
+# A statement behind a where-clause that says what the letters of the claim are
+
+Then $p\ge2$, where $p$ is a prime number, and $p^2\ge4$.
+! may be a condition on $p$ or a statement of its own
+
+Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers, and $m^2\ge m$.
+! may be a condition on
+
+Then $p\ge2$, where $p$ is a prime number, but $p^2\ge4$.
+! may be a condition on $p$ or a statement of its own
+
+Then $p\ge2$, where $p$ is a prime number, and $p>2$.
+= Then $p\ge2$ for every prime number $p$ with $p>2$.
+
+Then $a^2<b^2+1$, where $a$ and $b$ are real numbers, and $a<b$.
+= Then $a^2<b^2+1$ for all real numbers $a$ and $b$ with $a<b$.
+
+Then $x+c>x$, where $x$ and $c$ are real numbers, and $c>0$.
+= Then $x+c>x$ for all real numbers $x$ and $c$ with $c>0$.
+
+Then $p\ge2$, where $p$ is a prime number, and hence $p^2\ge4$.
+= Let $p$ be a prime number. Then $p\ge2$, and hence $p^2\ge4$.
+
+# Two cases in which a function has zeros, and has none
+
+Let $n$ be an integer. Let $f(x)=x^2+n$. Then $f$ has no real zeros when $n>0$ and a real zero when $n\le0$.
+= Let $n$ be an integer. Let $f(x)=x^2+n$. Then $f$ has no real zeros if $n>0$ and a real zero if $n\le0$.
+
+Let $n$ be an integer. Let $f(x)=x^2+n$. Then $f$ has a real zero when $n\le0$ and no real zeros when $n>0$.
+= Let $n$ be an integer. Let $f(x)=x^2+n$. Then $f$ has a real zero if $n\le0$ and no real zeros if $n>0$.
+
+Let $n$ be an integer. Let $f(x)=x^2+n$. Then $f$ has a real zero when $n\le0$, and no real zeros when $n>0$.
+= Let $n$ be an integer. Let $f(x)=x^2+n$. If $n\le0$, then $f$ has a real zero. If $n>0$, then $f$ has no real zeros.
+
+# Natural numbers with $0$ and without $0$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(n)=0$ for every natural number $n$. Then $f(1)=0$.
+! has several meanings
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(n)=0$ for all natural numbers $n$. Then $f(1)=0$.
+! has several meanings
+
+By a \emph{natural number} we mean a positive integer. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(n)=0$ for every natural number $n$. Then $f(1)=0$. \end{theorem}
+= By a \emph{natural number} we mean a positive integer. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(n)=0$ for all natural numbers $n$. Then $f(1)=0$. \end{theorem}
+
+Throughout, $\mathbb{N}$ denotes the set of positive integers. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(n)=0$ for every natural number $n$. Then $f(1)=0$. \end{theorem}
+= Throughout, $\mathbb{N}$ denotes the set of positive integers. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(n)=0$ for every $n\in\mathbb{N}$. Then $f(1)=0$. \end{theorem}
+
+By a \emph{natural number} we mean a positive integer. \begin{theorem} Let $A$ be a set of natural numbers. Then $A$ is countable. \end{theorem}
+! the article says that $0$ is no natural number
+
+Throughout, $\mathbb{N}$ denotes the set of positive integers. \begin{theorem} Every nonempty set of natural numbers has a smallest element. \end{theorem}
+! the article says that $0$ is no natural number
+
+Let $A$ be a set of natural numbers. Then $A$ is countable.
+= Let $A\subseteq\{n\in\mathbb{Z}:n\ge0\}$. Then $A$ is countable.
+
+# A condition of an assumption that a phrase would lose
+
+Suppose that $p$ is odd. Then every prime $p$ is at least $3$.
+! an earlier sentence states a condition on $p$
+
+Suppose that $n$ is even. Then every integer $n$ satisfies $n^2\ge0$.
+! an earlier sentence states a condition on $n$
+
+Suppose that $n$ is not even. Then every integer $n$ satisfies $n^2\ge0$.
+! an earlier sentence states a condition on $n$
+
+Suppose that $n>2$. Then every integer $n$ satisfies $n^2\ge0$.
+! an earlier sentence states a condition on $n$
+
+Suppose that $x>0$. Then $x^2>0$ for every real number $x$.
+! an earlier sentence states a condition on $x$
+
+Suppose that $x>0$. Then $x^2>1$ for every real number $x>1$.
+= Then $x^2>1$ for every real number $x>1$.
+
+Let $x>0$. Then $x^2\ge0$ for every real number $x$.
+= Then $x^2\ge0$ for every real number $x$.
+
+Let $x>0$. We have $x^2\ge0$ for every real number $x$. Then $x+1>1$.
+= Let $x>0$. We have $y^2\ge0$ for every real number $y$. Then $x+1>1$.
+
+Let $A$ be a finite set of real numbers. Then every set $A$ of real numbers with $A\subseteq[0,1]$ is bounded.
+= Then every set $A$ of real numbers with $A\subseteq[0,1]$ is bounded.
+
+Suppose that $x>0$. If $x$ and $y$ are real numbers with $x<y$, then $y>0$.
+= Suppose that $x>0$. If $y$ is a real number with $x<y$, then $y>0$.
+
+# A condition about the object of a phrase whose noun is an adjective too
+
+A prime $p$ is at least $3$ whenever $p$ is odd.
+= For every prime $p$, if $p$ is odd, then $p\ge3$.
+
+A prime $p$ satisfies $p^2>5$ if $p$ is odd.
+= For every prime $p$, if $p$ is odd, then $p^2>5$.
+
+If $p$ is odd, then a prime $p$ is at least $3$.
+! two phrases introduce $p$
+
+# A letter of a phrase that `where` takes up again
+
+For all integers $m$ and $n$ with $m<n$ we have $m+1\le n$, where $n$ is an integer.
+! two phrases introduce $n$, one of them behind `where`
+
+For all integers $m$ and $n$ such that $m<n$ we have $m+1\le n$, where $n$ is a positive integer.
+! two phrases introduce $n$, one of them behind `where`
+
+For all integers $m$ with $m<n$ we have $m+1\le n$, where $n$ is an integer.
+= For all integers $m$ and $n$ with $m<n$ we have $m+1\le n$.
+
+# A condition behind `there are at least two`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there are at least two real numbers $x$ with $f(x)\le f(y)$ if $y>0$.
+! can mean one object for all values, or an object for each of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there are at least two real numbers $x$ with $f(x)\le f(y)$ for $y>0$.
+! can mean one object for all values, or an object for each of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there are at least two real numbers $x$ with $f(x)\le f(y)$ for all $y>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there are at least two real numbers $x$ such that for all $y>0$ we have $f(x)\le f(y)$.
+
+Let $a>0$. Then there are at least two real numbers $x$ with $x^2>a$ if $a>1$.
+= Let $a>0$. If $a>1$, then there are at least two real numbers $x$ with $x^2>a$.
+
+# Functions and sequences behind `where`
+
+Then $f(x)^2\ge0$ for all $x$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a function.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for all $x$.
+
+For every real number $x$ we have $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a function.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For every real number $x$ we have $f(x)^2\ge0$.
+
+Every real number $x$ satisfies $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a function.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for every real number $x$.
+
+Then $a_n\ge a_0$ for every $n\ge0$, where $(a_n)$ is an increasing sequence of real numbers.
+= Let $(a_n)$ be an increasing sequence of real numbers. Then $a_n\ge a_0$ for every $n\ge0$.
+
+Then $f(x)<f(y)$ for all $x<y$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a strictly increasing function.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a strictly increasing function. Then $f(x)<f(y)$ for all $x<y$.
+
+Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.
+! the letters of `where $k$ is …` come first
+
+Every real number $a$ satisfies $f(0)=a$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a function.
+! the letters of `where $k$ is …` come first
+
+Then $x+a>a$ for every $x>0$, where $a$ is an arbitrary real number.
+= Let $a$ be a real number. Then $x+a>a$ for every $x>0$.
+
+Then $x+a>a$ for every $x>0$, where $a$ is a real number.
+! the letters of `where $k$ is …` come first
+
+Then $a_n^2\ge0$ for all $n\ge1$ and $a_0^2\ge0$, where $(a_n)$ is a sequence of real numbers.
+! a claim of several statements is not read in front of
+
+# A condition at the end, and the one in front that says what its letter is
+
+If $x$ is a real number, then $x^2>1$ if $x>1$.
+= For every real number $x$, if $x>1$, then $x^2>1$.
+
+If $x$ is an integer, then $x^2>1$ if $x>1$.
+= For every integer $x$, if $x>1$, then $x^2>1$.
+
+If $x$ is a positive real number, then $x^2>1$ if $x>1$.
+= For every positive real number $x$, if $x>1$, then $x^2>1$.
+
+If $x$ and $y$ are integers, then $xy>1$ if $x>1$ and $y>1$.
+= For all integers $x$ and $y$, if $x>1$ and $y>1$, then $xy>1$.
+
+# A case of equality in front of the range
+
+Then $x\le x^2$, with equality if $x=1$, for every $x\ge1$.
+= Then $x\le x^2$ for every $x\ge1$, with equality if $x=1$.
+
+Then $x\le x^2$, with equality if and only if $x=1$, for all $x\ge1$.
+= Then $x\le x^2$ for all $x\ge1$, with equality if and only if $x=1$.
+
+# The end of a sum is an integer whatever its name is
+
+Let $(a_n)$ be a sequence of real numbers. Then $\sum_{k=0}^la_k^2\ge0$ for all $l$.
+= Let $(a_n)$ be a sequence of real numbers. Then $\sum_{k=0}^na_k^2\ge0$ for all $n$.
+
+# Statements between semicolons have their own letters
+
+If $a>2$, then $a^2>4$; $a^2\ge0$ for every real number $a$.
+= For every $a>2$ we have $a^2>4$. For every real number $a$ we have $a^2\ge0$.
+
+# A where-clause that says more of a letter of the `Let`
+
+Let $A,B\subseteq\mathbb{R}$, where $A$ is a subset of $B$. Then $A\cup B=B$.
+= Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. Then $A\cup B=B$.
+
+Let $n\in\mathbb{Z}$, where $n$ is a positive integer. Then $n\ge1$.
+= Let $n\in\mathbb{Z}$ with $n>0$. Then $n\ge1$.
+
+Let $x,y\in\mathbb{R}$ with $x<y$, where $x$ is a rational number. Then $x<y$.
+~ Let $x,y\in\mathbb{R}$ with $x<y$. Then $x<y$.
+
+# A formula behind a where-clause that has its letter on both sides
+
+Then $n^2\ge0$, where $n$ is an integer, and $n^2\ge n$.
+! may be a condition on $n$ or a statement of its own
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
@@ -14617,7 +15028,7 @@ Then $a>1$, and $b>1$ if $c>0$, where $a$, $b$ and $c$ are real numbers.
 = Let $a$, $b$ and $c$ be real numbers. Then $a>1$, and $b>1$ if $c>0$.
 
 Then $a_n>0$ for all $n\ge1$ and $a_0=5$, where $(a_n)$ is a sequence of real numbers.
-! a claim of several statements is not read in front of
+! names no letter of the range before it
 
 Then for all $x\in\mathbb{R}$, $x>1$, $x>0$ and $x^2>1$ hold.
 ! write `with` for a condition

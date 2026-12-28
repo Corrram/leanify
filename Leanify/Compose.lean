@@ -2917,7 +2917,9 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let pos := posOf is
   let e := { envOf parse vars names constants pos reworded together ofResult given loose with indices }
   let joined := has (w!"such" :: enders.filter fun w => ![w!"as", w!"so", w!"given", w!"in", w!"just"].contains w) is
-  if is.length > 200 || !(joined || has [w!"suppose", w!"assume"] (is.take 4)) ||
+  -- (`Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.`)
+  let sinceParted : Bool := is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) && rangeParted e is
+  if is.length > 200 || !(joined || sinceParted || has [w!"suppose", w!"assume"] (is.take 4)) ||
       is.head?.any (·.isIn [w!"let", w!"define", w!"denote", w!"write", w!"set", w!"put", w!"fix", w!"call"]) ||
       has [w!"called", w!"say", w!"said", w!"call", w!"denote", w!"denotes", w!"means", w!"write", w!"equality", [59]] is ||
       toks.any (·.tok == .cmd w!"coloneqq") || valuesBehindBy is then none else
