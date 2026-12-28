@@ -17755,7 +17755,11 @@ def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (
     -- behind a statement, about letters in force: `$a+b>2$ for $a>1$ and $b>1$` has two conditions, that hold at once. (The grammar would take the
     -- second one for a statement.)
     let st ← get
-    let inForce (v : Codes) : Bool := (Elab.lookupLocal sc v).isSome || st.globs.zipIdx.any fun (g, i) => g.key == v && !g.family && Elab.visibleIn st i
+    -- (with the letters of what stands in front of the statement: `For all real numbers $x$ and $y$, we have $x+y>2$ for $x>1$ and $y>1$.`)
+    let led : List Codes := (before.reverse.dropWhile fun j => !(j.key == [44] || j.isIn [[59], w!"we", w!"it", w!"one", w!"there", w!"then", w!"that"])).flatMap fun j =>
+      match j with | .mt us => Natural.headLetters us | _ => []
+    let known (v : Codes) : Bool := (Elab.lookupLocal sc v).isSome || st.globs.zipIdx.any fun (g, i) => g.key == v && !g.family && Elab.visibleIn st i
+    let inForce (v : Codes) : Bool := known v || led.contains v
     let ofForce (t : List PTok) : Bool := !(aboutLetters t).isEmpty && (aboutLetters t).all inForce
     let conditions : Bool := !front && !opens && quant.isEmpty && all.all fun (_, t) => ofForce t
     let bothText := w!"the words do not say whether both conditions hold at once: write `whenever` before one condition, or one statement for each"
@@ -17778,6 +17782,8 @@ def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (
         if more.any fun (s, _) => Natural.has [w!"for"] s then
           return .error bothText
         if let some (_, t) := more.find? fun (_, t) => (aboutLetters t).any sides.contains then return .error (further ((aboutLetters t).headD []))
+        -- (`For every real number $x$, we have $x^2\ge0$ for $x>1$ and $x^4\ge0$.`)
+        if let some (_, t) := more.find? fun (_, t) => !(aboutLetters t).all known && (Compose.rangeLetters t).isEmpty then return .error (further ((aboutLetters t).headD []))
         -- (`A for $a>1$, and $b>1$.`: two statements, as with other conditions)
         if rest.isEmpty && Natural.has [[44]] s && joined s then
           if (equationSides t).isSome then return .error (further ((aboutLetters t).headD []))
@@ -35809,6 +35815,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let asWritten := if made then asWritten else Natural.joinedConditions (Natural.described (Compose.introduced avoidVars asWritten))
   -- (`Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"than") then asWritten else Natural.boundOfOuter avoidVars asWritten
+  -- (`For every $x\in\mathbb{R}$, $x\ne0$, we have $A$ if and only if $B$.`)
+  let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then asWritten else Natural.rangeConditions avoidVars asWritten
   -- (`A and B hold if C`: the condition first, as one of both)
   let asWritten := if made then asWritten else Natural.jointly asWritten
   -- (`Suppose that $x$ is large, that is, $x>5$`: what the restatement says)
@@ -36033,6 +36041,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     else ts
   let stdToks := standard asWritten
   let finish (ts : List PTok) : List PTok :=
+    -- (`exactly one of $A$ and $B$ holds, and $C$`, `$A$ and $B$ hold or $C$`: the verb ends the list)
+    let ts := Natural.closedGroups ts
     let ts := Notation.standardForms (ts.length + 1) false false none ts
     -- (`a (possibly infinite) group`: a group; `a compact, connected metric space`: a compact
     -- connected metric space)
@@ -36153,6 +36163,21 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (in a result, a sentence with nested indefinites, `The continuous image of a compact space
   -- is compact.`, that has no other reading: its reading with more variables, if it compiles)
   let inResult := match s.ctx.kind with | .result _ => true | _ => false
+  -- (`Then either $A$ or $B$ if and only if $C$, where $a$, $b$ and $c$ are real numbers.`: the claim in front of the where-clause is grouped as a sentence of its own)
+  let composedWhere : Option (Except (Codes × Bool) (List (Sentence × Grammar.Sent))) :=
+    if made || composed.isSome || !(match s.ctx.kind with | .result n => n != w!"definition" | _ => false) then none else do
+    let (letter, claim) ← Grammar.whereBinder asWritten
+    let ls := Grammar.whereLetters asWritten
+    if ls.isEmpty || ls.any avoidVars.contains then none
+    match ← composeOf claim false ls with
+    | .error e => some (.error e)
+    | .ok r =>
+      if !r.hard then none
+      let p : Sentence := { s with toks := finish (standard letter) }
+      match Grammar.parseSentence p with
+      | some (.assume a) => some (.ok [(p, .assume a), ({ s with toks := finish (standard claim) }, r.sent)])
+      | some (.assumeAll a b) => some (.ok [(p, .assumeAll a b), ({ s with toks := finish (standard claim) }, r.sent)])
+      | _ => none
   -- (`A real number $x$ is called good if A and B, or C.`: the statements of the condition are grouped as those of a sentence are, `Leanify/Compose.lean`,
   -- and the forms of the grammar join what stands between two `and`. `none`: they group them in the same way. `some (.ok none)`: they do not, and this
   -- wording has no other reading. `asIs`: the forms of the grammar alone)
@@ -36331,6 +36356,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     if let some (.error (msg, known)) := notion then some (msg, known || ownForm ()) else
     if let some msg := inside then
       some (msg, ownForm () || (asIs s.toks).isSome || !(definitions asIs).isEmpty || !(statementAlt ()).isEmpty || !(naturalAlt false).isEmpty) else
+    if let some (.error (msg, known)) := composedWhere then some (msg, known || ownForm ()) else
     match composed with
       -- (`If $x\in A$, then $P$, while for every $x\in B$ we have $Q$`)
       | some (.ok _) => (Natural.unclearFront avoidVars true asWritten).map asked
@@ -36352,7 +36378,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let (grouped, composedAlt) : Bool × List (List (Sentence × Grammar.Sent) × List PTok) := match notion, composed with
     | some (.ok r), _ => (true, r.toList.map (·, []))
     | _, some (.ok r) => (r.hard, [([(s, r.sent)], [])])
-    | _, _ => (false, [])
+    | _, _ => match composedWhere with
+      | some (.ok ps) => (true, [(ps, [])])
+      | _ => (false, [])
   let parsed := if grouped then (match composedAlt.head? with
       | some x => some x.1
       | none => if (definitions reworded).isEmpty && (naturalAlt false).isEmpty then none else some []) else match parsed with

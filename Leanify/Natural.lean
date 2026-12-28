@@ -965,10 +965,12 @@ def beyondOne : List Codes := [[44], [59], w!"if", w!"iff", w!"when", w!"wheneve
 def beforeClause : List Codes := [[44], w!"if", w!"then", w!"that", w!"and", w!"or", w!"when", w!"whenever", w!"iff", w!"only", w!"hence", w!"thus",
   w!"moreover", w!"since", w!"because", w!"therefore"]
 
-/-- A statement with a binder at its end, `A for all $x\in X$`: the statement, and the binder with a comma. -/
+/-- A statement with a binder at its end, `A for all $x\in X$`: the statement, and the binder with a comma. (Not `A for every $x\in X$ with $B$, or $C$`: `C` is an
+alternative of the whole statement.) -/
 def binderAtEnd (is : Items) : Option (Items × Items) := do
   let (x, _, y) ← cutLast [ph!"for all", ph!"for every", ph!"for each", ph!"for any"] is
   if opensStatement x y then none
+  if (cut [ph!", or"] y).any fun (a, _, _) => !has [[44]] a then none
   if !y.any (·.isM) || (clausesOf y).length != 1 || has [w!"if", w!"iff", w!"when", w!"whenever", w!"then", w!"where", w!"unless", w!"provided"] y then none
   some (dropCommaEnd x, (is.drop x.length).map tidy ++ say (posOf y) ph!",")
 
@@ -1225,6 +1227,10 @@ def jointly (toks : List PTok) : List PTok :=
   let is := items body
   if !has [w!"both", w!"hold", w!"true", w!"satisfied", w!"valid"] is then toks else
   let (pre, b, assumed) := leadOf is
+  -- (`$A$ and $B$ hold if and only if $C$, where $x$ is a real number`)
+  let (b, said) : Items × Items := match cutLast [ph!", where"] b with
+    | some (x, _, y) => if has [w!"is", w!"are"] y then (x, b.drop x.length) else (b, [])
+    | none => (b, [])
   let binders : List (List Codes) := [ph!"for all", ph!"for every", ph!"for each", ph!"for any", ph!"for"]
   let out : Option Items := do
     let (a, w, r) ← cut (iffWords ++ [ph!"only if", ph!"unless"] ++ conditionWords ++ binders) b
@@ -1243,7 +1249,7 @@ def jointly (toks : List PTok) : List PTok :=
     else if binders.contains w then some (pre ++ say pos w ++ r ++ say pos ph!"," ++ both)
     else (addCond pre r).map (· ++ both)
   match out with
-  | some s => flat s ++ toks.drop body.length
+  | some s => flat (s ++ said) ++ toks.drop body.length
   | none => toks
 
 /-! ### The verb behind a list of statements
@@ -3631,6 +3637,110 @@ def conditionList (is : Items) : Step :=
       | some r => some r
       | none => go (i :: acc) rest
   (go [] is).toList.map ([·])
+
+/-- The letters that stand alone on one side of a relation of a formula, or in a list there: `x` of `$x\ne0$` and of `$0<x<1$`, `x` and `y` of `$x<y$` and of
+`$x,y>0$`; none of `$f(x)>0$`. -/
+def aloneIn (ts : List PTok) : List Codes :=
+  let rec sides : Nat → List PTok → List (List PTok)
+    | f + 1, b => match splitTop isRelTok b with | some (l, _, r) => l :: sides f r | none => [b]
+    | 0, b => [b]
+  let b := bodyOf ts
+  ((sides (b.length + 1) b).flatMap fun x => (listed (formulaOf 0 x)).getD []).eraseDups
+
+/-- Whether a formula has the form of a condition on one of the letters `ls`: the letter stands alone on one side, the others do not name it, and nothing is a value or a
+term with an index in `ls`. So are `$x\ne0$`, `$x<y$`, `$0<x<1$` and `$x\in B$`, and not `$f(x)>0$`, `$x<x^2$` or `$n\le a_n$`. -/
+def bareOn (ls : List Codes) (ts : List PTok) : Bool :=
+  let b := bodyOf ts
+  let called : Bool := (b.zip (b.drop 1)).any fun (t, u) => u.tok == .msym 40 && (!(symKey t).isEmpty || t.tok == .rbrace || t.tok == .msym 39)
+  let others : Bool := b.any fun t => [Tok.cmd w!"implies", .cmd w!"iff", .cmd w!"Rightarrow", .cmd w!"Leftrightarrow", .cmd w!"to", .cmd w!"mapsto", .cmd w!"coloneqq",
+    .cmd w!"lor", .cmd w!"land", .cmd w!"vee", .cmd w!"wedge"].contains t.tok
+  let own := (aloneIn ts).filter ls.contains
+  !called && !others && !(subscriptLetters ts).any ls.contains && own.any fun v => (b.filter fun t => symKey t == v).length == 1
+
+/-- Whether a further statement stands behind `and`, `or` or a comma in the pieces: not a part of what the first one says of a letter that it binds, `there is
+$y\in B$ with $y<x$ or $y>2x$`. -/
+def severalClauses (known : List Codes) (is : Items) : Bool :=
+  let joins : List Codes := [w!"and", w!"or", w!"but", w!"while", w!"whereas"]
+  (List.range is.length).any fun i => i > 0 && (is[i]?).any (·.isIn ([44] :: joins)) && startsClause (is.take i) &&
+    (let r := dropComma (is.drop i)
+     let r := if r.head?.any (·.isIn joins) then r.drop 1 else r
+     startsClause r && !(boundIn known (is.take i)).any (lettersIn (r.takeWhile (·.key != [44]))).contains)
+
+/-- `For every $x\in\mathbb{R}$, $x\ne0$, we have $A$ if and only if $B$`, `for all $x,y\in A$, $x<y$, the number $x$ is …`: a formula between commas behind a range, about
+its letters and in front of the statement, is a condition on them, `for every $x\in\mathbb{R}$ with $x\ne0$, we have …`, whatever stands behind. So is one that has
+the form of such a condition in front of one formula, `For every $x\in\mathbb{R}$, $x\ne0$, $x^2>0$.` Where a list of statements follows, the words do not say it:
+`For every $x\in A$, $x>0$, $f(x)>0$ and $g(x)>0$.` (`Compose.unclearApposed`), and `For every $x$, $x<0$, $x=0$ or $x>0$.` is such a list. `known`: the letters in force. -/
+def rangeConditions (known : List Codes) (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  if !has [w!"for"] is then toks else
+  let stops : List Codes := [w!"we", w!"there", w!"it", w!"then", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"so", w!"hence", w!"thus", w!"therefore",
+    w!"but", w!"implies", w!"hold", w!"holds", w!"where", [58], [59]]
+  let relative : List Codes := [w!"that", w!"which", w!"such", w!"with", w!"satisfying", w!"whose"]
+  let links : List Codes := [w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided", w!"only", w!"precisely", w!"exactly", w!"for", w!"so", w!"hence", w!"thus",
+    w!"therefore", w!"with"]
+  let inline (ts : List PTok) : Bool := ts.head?.any (·.tok == .mopen)
+  let states (ts : List PTok) : Bool := inline ts && isStatement ts && !isSignature ts && !isAlso ts
+  let sep (is : Items) : Option (Codes × List PTok × Items) := match is with
+    | c :: .mt φ :: r => if c.isIn [[44], w!"and", w!"or"] then some (c.key, φ, r) else none
+    | c :: w :: .mt φ :: r => if c.key == [44] && w.isIn [w!"and", w!"or"] then some (w.key, φ, r) else none
+    | _ => none
+  -- (`for every $x\in A$, $y\in B$, $x<y$, …`: the formulas that go on with the phrase)
+  let rec phrase : Nat → List Codes → Items → Items → List Codes × Items × Items
+    | f + 1, own, p, r => match r with
+      | c :: .mt φ :: r' =>
+        let new := (introduces { avoid := known ++ own } φ).filter (aloneIn φ).contains
+        if c.key == [44] && !new.isEmpty && r'.head?.any (·.key == [44]) then phrase f (own ++ new) (p ++ [c, .mt φ]) r' else (own, p, r)
+      | _ => (own, p, r)
+    | 0, own, p, r => (own, p, r)
+  let rec run : Nat → Items → List (Codes × List PTok) → List (Codes × List PTok) × Items
+    | f + 1, r, l => match sep r with
+      | some (w, φ, r') => if states φ then run f r' ((w, φ) :: l) else (l.reverse, r)
+      | none => (l.reverse, r)
+    | 0, r, l => (l.reverse, r)
+  let here (i : Item) (rest : Items) : Option (Items × Items) := do
+    if i.key != w!"for" then none
+    let p := rest.takeWhile (·.key != [44])
+    let quant : Bool := p.head?.any (·.isIn [w!"all", w!"every", w!"each", w!"any"])
+    let first ← p.findSome? fun x => match x with | .mt ts => some ts | _ => none
+    if !(quant || p.length == 1) || p.any (·.isIn stops) || (p.takeWhile (!·.isIn relative)).any (·.isIn verbWords) || !inline first then none
+    let own := if quant then (phraseNames (i :: p)).map (·.1) ++ (lettersIn (p.takeWhile (!·.isIn relative))).filter (!known.contains ·) else headLetters first
+    let (own, p, r) := phrase (rest.length + 1) own p (rest.drop p.length)
+    let (l, t) := run (r.length + 1) r []
+    if l.isEmpty || !l.head?.any (·.1 == [44]) then none
+    let names (φ : List PTok) : Bool := (letters φ).any own.contains
+    -- (a clause behind the comma that is no formula)
+    let t' := dropComma t
+    let parted := t.head?.any (·.key == [44])
+    let strong : Bool := startsClause t' && (t'.head?.any (·.isIn [w!"we", w!"it"]) || (t'.head?.any (·.key == w!"one") && (t'[1]?).any (·.isIn verbWords)) ||
+      (parted && ((t'.head?.any (·.key == w!"if") && has [w!"then"] t') || (t'.head?.any (·.key == w!"for") && (t'[1]?).any (·.isIn [w!"all", w!"every", w!"each", w!"any"])))))
+    let clause : Bool := (parted || t'.head?.any (·.key == w!"there")) && startsClause t' && (match t'.head? with
+      | some (.mt ts) => !isStatement ts
+      | some w => w.isIn [w!"there", w!"one", w!"the", w!"every", w!"each", w!"no", w!"both", w!"either", w!"neither", w!"all", w!"exactly", w!"at", w!"a", w!"an", w!"some", w!"none"]
+      | none => false) && !severalClauses known (t'.takeWhile (!·.isIn links))
+    let (cs, t) ←
+      if strong || clause then some (l, t)
+      else match l.reverse with
+        | (w, φ) :: more => if w == [44] && !more.isEmpty && more.all (fun x => bareOn own x.2) && (t.isEmpty || t'.head?.any (·.isIn links)) then
+            some (more.reverse, say (posOf r) [[44]] ++ .mt φ :: t) else none
+        | [] => none
+    if cs.isEmpty || !cs.all fun x => names x.2 then none
+    let ws := (cs.drop 1).map (·.1)
+    let given := has relative p
+    if ws.contains w!"or" && (given || ws.contains w!"and" || (ws.getLast?) != some w!"or") then none
+    if given && has [w!"or"] p then none
+    let pos := posOf r
+    let word := say pos (if ws.contains w!"or" then ph!"or" else ph!"and")
+    let c := (cs.map fun x => [Item.mt x.2]).intersperse word |>.flatten
+    let link := if given then say pos ph!"and" else if cs.length == 1 then say pos ph!"with" else say pos ph!"such that"
+    some (i :: p ++ link ++ c, t)
+  let rec go : Nat → Items → Items → Items × Bool
+    | f + 1, acc, i :: rest => match here i rest with
+      | some (p, t) => ((go f (p.reverse ++ acc) t).1, true)
+      | none => go f (i :: acc) rest
+    | _, acc, is => (acc.reverse ++ is, false)
+  let (out, changed) := go (is.length + 1) [] is
+  if changed then flat out ++ toks.drop body.length else toks
 
 /-- `Then for every $x\in A$ the number $x+1$ is positive`, `… if and only if for every $x\in A$ every $y\in A$ satisfies $φ$`: the comma
 after a quantifier phrase inside a sentence, where a clause begins right after a formula of the phrase. -/
