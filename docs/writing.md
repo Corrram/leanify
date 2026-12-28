@@ -67,6 +67,10 @@ article defines. NAME is a name that the article chooses, and DISPLAY a displaye
 formula. Symbols such as $\alpha$, $\beta$ or $\mathcal{X}$ stand for
 quantities and classes defined earlier in the article.
 
+Some rows say that a wording is *refused*, is *not read* or gets *a finding*. Such a sentence states
+nothing: no claim and no hypothesis is made of it. In a result or a proof, the check names the
+sentence and the reason, and where it can, the wording to write instead.
+
 ## Notation
 
 Formulas are read as they are typeset: `T^0_q` and `T_q^0` are the same symbol, `\widehat S_s` is
