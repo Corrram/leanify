@@ -30043,6 +30043,20 @@ def closedBefore (b : BindInfo) : M Unit := do
   set st
   if rangeSaysMore st olds b then fail E.stop (closedText b.name)
 
+/-- A sentence with the conditions behind the sides of an equivalence or behind one of several statements as ranges, where they introduce letters of `whenever` that are not in force (`held`) and that the statement names:
+`$f$ is increasing if and only if $f(x)\\le f(y)$ whenever $x\\le y$.` -/
+def sidesApart (whenever held : List Codes) (s : Sent) : Sent :=
+  let side (c : Clause) : Clause := match c with
+    | .under (.ifCond φ) k =>
+      let new := (freeIds 64 [] φ).eraseDups.filter fun v => whenever.contains v && !held.contains v
+      (match k with
+      | .scoped m [] none none | .fact m => if !new.isEmpty && new.all (freeIds 64 [] m).contains then .forCond m φ else c
+      | _ => c)
+    | _ => c
+  match s with
+  | .claims tp hs ps => .claims tp hs (ps.map fun p => { p with clause := match p.clause with | .iffC a b => .iffC (side a) (side b) | c => if ps.length > 1 then side c else c })
+  | s => s
+
 /-- The letters of the formulas that stand behind `whenever` (`SentCtx.wheneverOf`). -/
 def lettersOfWhenever (toks : List PTok) : List Codes :=
   if !toks.any fun t => t.tok == .word w!"whenever" then [] else
@@ -40938,7 +40952,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         ((st0.fixedAt s.ctx.sec).map fun (b : BindInfo) => b.name).filter fun v => !st0.envBinders.any (·.name == v)) indices domains with
     -- (the condition of a definition is about every object: `… is open if for any $x\in A$ …`)
     | some (.error e) => if e.1 == Compose.unclearAny && (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) then none else some (.error e)
-    | r => r
+    | some (.ok r) => some (.ok { r with sent := sidesApart (lettersOfWhenever ts) varsHere r.sent })
+    | none => none
   let composedAsWritten : Option (Except (Codes × Bool) Compose.Reading) := if made then none else composeOf asWritten
   -- (`Since $R$, we have $A$ and $B$, or $C$.`, `By continuity, either $A$ or $B$ if and only if $C$.`: `Compose` does not know a reason in front. Where it groups the words behind the reason in
   -- another way than the forms of the grammar do, they are read as behind `Then`, and what the reason claims stands in front. The findings about them: `behindFront`)
@@ -45176,17 +45191,23 @@ def compileOneClear (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
   let env := s.ctx.env
   let r := compileOneNamed envs c s
   -- (`Let $n$ be a positive integer. Then $2^n>n$ for all $n$.`: an earlier sentence says what `n` is)
+  let proved : Option Nat := match s.ctx.kind with
+    | .proof => envs.lookup s.ctx.proves
+    | _ => none
+  -- (`Suppose that there is a real number $a$ with $a_n\to a$. Then $a_n^2\to a^2$.` about a sequence `(a_n)`: the number holds in its sentence alone)
+  let ofSequence (e : Err) (v : Codes) : Bool := e.code == E.type || (w!"$" ++ v ++ w!"$ is a sequence: write the relation").isPrefixOf e.detail
+  let number (e : Err) : Option Codes := if s.ctx.kind == .text || !(e.code == E.type || e.code == E.finding) then none else
+    let is := Natural.items s.toks
+    ((Compile.existingHere c.st env proved s.ctx.sec s.ctx.items is).map fun (x : Existing) => x.name).find? fun v => ofSequence e v &&
+      Compile.ofSequenceAlone { c.st with curEnv := env, curProved := proved } v && Compile.writesAlone s.toks v && !(Natural.madeNew is true).contains v && !(Natural.rangedNames is).contains v
   let r : CState := if r.wasRead then r else match r.outcomesRev with
-    | .failed e :: o => if e.code != E.finding then r else
+    | .failed e :: o => if let some v := number e then { r with outcomesRev := .failed ⟨E.finding, Compile.existingText v⟩ :: o } else if e.code != E.finding then r else
       let held : List Codes := ((if c.st.proofEnv == env then c.st.envBinders else []) ++ c.st.fixedAt s.ctx.sec).map (·.name)
       (match held.find? fun v => Math.aloneIssue [v] Math.unstatedReals == some e.detail with
       | some v => { r with outcomesRev := .failed { e with detail := Compile.rangeOfNothing v } :: o }
       | none => r)
     | _ => r
   if s.ctx.kind == .text || !r.wasRead then r else
-  let proved : Option Nat := match s.ctx.kind with
-    | .proof => envs.lookup s.ctx.proves
-    | _ => none
   let marked : List (Codes × Bool) := c.st.ambiguous.filterMap fun (e : Nat × Codes × Nat) => if e.1 != env then none else match e.2.1 with
     | 0 :: v => some (v, true)
     | 1 :: v => some (v, false)

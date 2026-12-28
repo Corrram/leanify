@@ -19598,6 +19598,14 @@ Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $
 Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.
 = Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $b$ with $a_n\to b$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.
 
+
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$. Then $a_n^2\to a^2$.
+! a is not defined outside the phrase that introduces it
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$. Then $a>0$.
+! a is not defined outside the phrase that introduces it
+
 # An object of a condition in front does not take the range behind the statement
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If there is $x>0$ with $f(x)=0$, then $f(x)^2\ge0$ for all $x\in\mathbb{R}$.
@@ -19685,4 +19693,18 @@ Any two integers $n<x$ satisfy $n+1\le x$.
 
 For all integers $n<x$ we have $n^2\ge0$.
 = For every integer $n<x$ we have $n^2\ge0$.
+
+# A condition behind a side of an equivalence or behind one of several statements, with letters of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f'(x)\ge0$ for all $x\in\mathbb{R}$ if and only if $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f'(z)\ge0$ for all $z\in\mathbb{R}$ if and only if $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f(x)\le f(y)$ whenever $x\le y$ if and only if $f'(x)\ge0$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ if and only if $f'(z)\ge0$ for all $z\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f(x)\ge0$ if and only if $f(y)\ge f(x)$ whenever $y\ge x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f(x)\ge0$ if and only if $f(y)\ge f(x)$ for all $y\ge x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(x)\ge0$ whenever $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(y)\ge0$ for all $y\ge0$.
 
