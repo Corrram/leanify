@@ -19534,6 +19534,18 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le M$ for all $x>M$
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)+f(y)\ge0$ for $x\ge0$ and $y\ge0$. Then $f(2)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)+f(y)\ge0$ whenever $x\ge0$ and $y\ge0$. Then $f(2)\ge0$.
 
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $|f(x)-f(y)|\le|x-y|$ for $|x|\le1$ and $|y|\le1$, then $f(1)-f(0)\le1$.
+! nothing says whether $y$ is one number or varies with $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $|f(x)-f(y)|\le|x-y|$ whenever $|x|\le1$ and $|y|\le1$, then $f(1)-f(0)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $|f(x)-f(y)|\le|x-y|$ whenever $|x|\le1$ and $|y|\le1$. Then $f(1)-f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for $x\ge0$ and $f(x)\ge0$ for $x\le0$, then $f(0)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\ge0$ and $f(x)\ge0$ for all $x\le0$, then $f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for $x>0$ and $y>0$, then $f(y)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $y$ be a real number. If $f(x)>0$ for $x>0$ and $y>0$, then $f(y)>0$.
+
 # A range behind the condition is one of the condition, also where the claim has the same letter under a supremum
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for $x\ge0$, then we have $\sup_{x\ge0}f(x)\le1$.
@@ -19549,6 +19561,12 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for $x\ge0$, t
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $x>0$ with $f(x)=0$ and $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
 ! the range at the end introduces $x$ again
+
+Let $(a_n)$ be a sequence of real numbers such that there is $n\ge1$ with $a_n=0$ and $a_n\ge0$ for all $n\ge1$. Then $a_1\ge0$.
+! names $n$, which stands for an object of the statement before it
+
+Let $(a_n)$ be a sequence of real numbers such that there is $n\ge1$ with $a_n=0$, and $a_n\ge0$ for all $n\ge1$. Then $a_1\ge0$.
+! names $n$, which stands for an object of the statement before it
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $x>0$ with $f(x)=0$, and $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $y>0$ with $f(y)=0$. Suppose that $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
@@ -19618,6 +19636,31 @@ Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $
 
 Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.
 = Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $b$ with $a_n\to b$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.
+
+
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$. Then $a_n^2\to a^2$.
+! a is not defined outside the phrase that introduces it
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$. Then $a>0$.
+! a is not defined outside the phrase that introduces it
+
+
+
+Let $(a_n)$ be a sequence of real numbers. If there is $a\in\mathbb{R}$ with $a_n\to a$, then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. If there is $b\in\mathbb{R}$ with $a_n\to b$, then $(a_n)$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. If there is $a\in\mathbb{R}$ with $a_n\to a$, then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. If there is $a\in\mathbb{R}$ with $a_n\to a$, then the sequence $(a_n)$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. If there is a real number $a$ such that $a_n\le a$ for all $n$, then $(a_n)$ is bounded above.
+= Let $(a_n)$ be a sequence of real numbers. If there is a real number $b$ such that $a_n\le b$ for all $n$, then $(a_n)$ is bounded above.
+
+Let $(a_n)$ be a sequence of real numbers. If there is $a\in\mathbb{R}$ with $a_n\to a$, then $a>0$.
+! Give the new one another letter
+
+Let $(a_n)$ be a sequence of real numbers. If there is a sequence $(a_n)$ with $a_n\to0$, then $(a_n)$ is bounded.
+! Give the new one another letter
 
 # An object of a condition in front does not take the range behind the statement
 
@@ -19706,4 +19749,79 @@ Any two integers $n<x$ satisfy $n+1\le x$.
 
 For all integers $n<x$ we have $n^2\ge0$.
 = For every integer $n<x$ we have $n^2\ge0$.
+
+For all primes $a\ne b$ we have $a\nmid b$.
+= Let $a\ne b$ be primes. Then $a\nmid b$.
+
+For all primes $p\le x$ we have $p\le x+1$.
+= For every prime $p\le x$ we have $p\le x+1$.
+
+# A word about subgroups and spaces is not said of a whole ring, and a finding names only letters that the text writes
+
+#vocab structures
+
+Every field is a simple ring.
+! for groups only, and here it is said of a field
+
+#vocab types
+
+Every principal ideal domain is normal.
+! the vocabulary knows `normal` for subgroups and for topological spaces only
+
+Every compact Hausdorff space is normal.
+= Let $X$ be a compact Hausdorff space. Then $X$ is normal.
+
+Let $R$ be a ring and let $H$ be an additive subgroup of $R$. Then $H$ is normal.
+= Let $R$ be a ring. Then every additive subgroup $H$ of $R$ is normal.
+
+# A condition behind a side of an equivalence or behind one of several statements, with letters of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f'(x)\ge0$ for all $x\in\mathbb{R}$ if and only if $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f'(z)\ge0$ for all $z\in\mathbb{R}$ if and only if $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f(x)\le f(y)$ whenever $x\le y$ if and only if $f'(x)\ge0$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ if and only if $f'(z)\ge0$ for all $z\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f(x)\ge0$ if and only if $f(y)\ge f(x)$ whenever $y\ge x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f(x)\ge0$ if and only if $f(y)\ge f(x)$ for all $y\ge x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(x)\ge0$ whenever $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(y)\ge0$ for all $y\ge0$.
+
+# A notation for a map, with a sign that has a usual meaning
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f*g=g*f$. \end{theorem}
+! a map $x\mapsto e$ is read only after
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions and let $x$ be a real number. Then $(f*g)(x)=f(x)+g(x)$. \end{theorem}
+! a map $x\mapsto e$ is read only after
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $f*g$ is continuous. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $f+g$ is continuous. \end{theorem}
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x*y=y*x$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $xy=yx$. \end{theorem}
+
+We write $f\circ g$ for $x\mapsto f(g(x))$. \begin{theorem} Let $f$, $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $(f\circ g)\circ h=f\circ(g\circ h)$. \end{theorem}
+= \begin{theorem} Let $f$, $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $(f\circ g)\circ h=f\circ(g\circ h)$. \end{theorem}
+
+We write $f\circ g$ for $x\mapsto g(f(x))$. \begin{theorem} Let $f$, $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $(f\circ g)\circ h=f\circ(g\circ h)$. \end{theorem}
+! a map $x\mapsto e$ is read only after
+
+# A condition behind a statement introduces its letters, whatever another part of the text says with these letters
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for all $x\ge0$, and that $f(y)<0$ for some $y<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$. Suppose that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ whenever $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$. Suppose that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there is $x<0$ with $f(x)<0$. Suppose that $f(x)\ge0$ for all $x\ge0$. Then $f(1)\ge0$.
 
