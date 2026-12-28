@@ -14562,6 +14562,8 @@ These sentences are read, and an author may mean something else:
 | written | write |
 | --- | --- |
 | `We have $x^3>1$ for every real number $x>1$. Conversely, if $x^3>1$, then $x>1$.` | `Conversely, if $x$ is a real number with $x^3>1$, then $x>1$.` More about a letter whose range has ended: [Letters that several sentences share](writing.md#letters-that-several-sentences-share) |
+| `Suppose that $a_n\to a$. Then …. Let $a$ be a real number. Then $a^2\ge0$.`, for a sequence `$(a_n)$` | another letter for the second number: `Let $b$ be a real number. Then $b^2\ge0$.` |
+| `Let $n\ge5$.` in a result, after `An integer $n$ is even if it is divisible by two.` in the running text: this sentence is not read, and [it may introduce](writing.md#letters-that-nothing-introduces) an `n` | `An integer $n$ is called even if …`, as for every definition, or `Let $n\ge5$ be an integer.` |
 | `If $n$ is an integer with $n^2$ even, then …` | `If $n$ is an integer such that $n^2$ is even, then …` |
 | `Every positive integer $n$ can be written as $n=2^km$, where …` | `Every positive integer $n$ is of the form $2^km$, where $k\ge0$ is an integer and $m$ is an odd integer.` |
 | `Let $G=(V,E)$ be a graph with $\lvert E\rvert\ge\lvert V\rvert$.` | `Let $G$ be a graph with $n$ vertices and at least $n$ edges.` |
