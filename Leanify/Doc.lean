@@ -31604,7 +31604,15 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   -- gives it, the last binder)
   let kept := (bsEnv.reverse.dropWhile fun b => b.name == w!"ve" || b.name == w!"\\everyobj").reverse
   if inResult && !kept.isEmpty then
-    noteLetters c (openedBy st0 binds) binds kept conditions
+    -- (`We have $g(x)\ge2$ for every $x\ge1$. Moreover, $g(x)=2$ only if $x=1$.` with `$g$` on `$(0,\infty)$`: the binders without what the function says of the letter, `closedBefore`)
+    let plain ← if st.closed.isEmpty then pure [] else do
+      let stC ← get
+      let r ← tryCatch (do
+        let bs ← binds.mapM (chainBind (scopeOf st.envBinders))
+        Compile.bindersInfos bs st.envBinders) fun _ => pure []
+      set stC
+      pure r
+    noteLetters c (openedBy st0 binds) binds kept conditions (plain := plain)
     let env := st.envBinders
     -- (`If $c>0$ and $a<b$, …` about a new `c`, and `a` and `b` in force: the condition on these is one of this statement. Not one on a letter that a claim
     -- has introduced)

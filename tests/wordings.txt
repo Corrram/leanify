@@ -19478,6 +19478,12 @@ Every continuous function $f\colon[0,1]\to\mathbb{R}$ is bounded. If $f,g\colon\
 Every continuous function $f\colon[0,1]\to\mathbb{R}$ is bounded. We have $f(0)=0$ if $f\colon\mathbb{R}\to\mathbb{R}$ is odd.
 = Every continuous function $f\colon[0,1]\to\mathbb{R}$ is bounded. We have $g(0)=0$ if $g\colon\mathbb{R}\to\mathbb{R}$ is odd.
 
+For $x>0$ put $g(x)=x+1/x$. \begin{theorem} We have $g(x)\ge2$ for every $x\ge1$. Moreover, $g(x)=2$ only if $x=1$. \end{theorem}
+! its letter holds in that sentence alone
+
+For $x>0$ put $g(x)=x+1/x$. \begin{theorem} We have $g(x)\ge2$ for every $x\ge1$. Moreover, $g(x)\ne2$ unless $x=1$. \end{theorem}
+! its letter holds in that sentence alone
+
 # A condition inside a reason is one of the reason alone
 
 Let $x$ be a real number. We have $x^2\ge0$, because $x^2>0$ if $x\ne0$.
