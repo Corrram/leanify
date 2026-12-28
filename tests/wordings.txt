@@ -19618,6 +19618,21 @@ Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $
 Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$. Then $a>0$.
 ! a is not defined outside the phrase that introduces it
 
+
+
+Let $(a_n)$ be a sequence of real numbers. If there is $a\in\mathbb{R}$ with $a_n\to a$, then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. If there is $b\in\mathbb{R}$ with $a_n\to b$, then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. If there is $a\in\mathbb{R}$ with $a_n\to a$, then the sequence $(a_n)$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. If there is a real number $a$ such that $a_n\le a$ for all $n$, then $(a_n)$ is bounded above.
+= Let $(a_n)$ be a sequence of real numbers. If there is a real number $b$ such that $a_n\le b$ for all $n$, then $(a_n)$ is bounded above.
+
+Let $(a_n)$ be a sequence of real numbers. If there is $a\in\mathbb{R}$ with $a_n\to a$, then $a>0$.
+! Give the new one another letter
+
+Let $(a_n)$ be a sequence of real numbers. If there is a sequence $(a_n)$ with $a_n\to0$, then $(a_n)$ is bounded.
+! Give the new one another letter
+
 # An object of a condition in front does not take the range behind the statement
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If there is $x>0$ with $f(x)=0$, then $f(x)^2\ge0$ for all $x\in\mathbb{R}$.
