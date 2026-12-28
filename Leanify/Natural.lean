@@ -4296,6 +4296,14 @@ def withoutReason (known : List Codes) (toks : List PTok) : Option Reasoned := d
         if w == w!"since" || w == w!"because" || (w == w!"as" && asReason r) then (reasonAndStatement (dropComma r)).bind fun (why, a) => made why a true else none
       | _ => none
 
+/-- Whether a formula alone introduces the letter `v` in a sentence: `Let $a>-1$.`, `Fix $q\ge2$, $M>0$ and $L>0$.`, `for all $n\ge1$`. -/
+def byFormulaAlone (v : Codes) (is : Items) : Bool :=
+  (List.range is.length).any fun k => match is[k]? with
+    | some (.mt ts) => (headLetters ts).contains v && !(is[k + 1]?).any (·.isIn [w!"be", w!"denote"]) &&
+        ((is.take k).reverse.dropWhile fun i => i.isM || i.isIn [[44], w!"and"]).head?.any
+          (·.isIn [w!"let", w!"fix", w!"take", w!"choose", w!"consider", w!"given", w!"for", w!"all", w!"every", w!"each", w!"any"])
+    | _ => false
+
 /-- `$A$.` of `$A$, that is, $B$.`, and the place of `that is`. Not for an assumption and a definition, of which the restatement counts, nor for one case of several. -/
 def beforeThatIs (toks : List PTok) : Option (List PTok × Nat) := do
   let is := items (sentenceBody toks)

@@ -1266,7 +1266,20 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
         | _ => false)
     match (List.range s).reverse.find? binds with
     | some t => s!" here (line {lineOf t} says what it is, and holds to the end of its section: begin that sentence with `Throughout,`)"
-    | none => ""
+    | none =>
+      -- (`Let $a>-1$.` after a sentence that is not read and may say what `a` is)
+      if e.code != E.undefined || !Natural.byFormulaAlone e.detail (Natural.items (toks[s]?.getD [])) then "" else
+      let mayBind (t : Nat) : Bool :=
+        let (c, _, _) := S[t]!
+        let ofText := c.kind == .text
+        (match O[t]? with | some (.compiled _ _) => false | _ => true) && (ofText || c.env == ctx.env) &&
+          (introducedSymbols (toks[t]?.getD []) (ofText := ofText)).contains e.detail
+      match (List.range s).reverse.find? mayBind with
+      | some t =>
+        let v := Codes.toString e.detail
+        let kind := if Math.isIndexLetter e.detail then "an integer" else "a real number"
+        s!" here (line {lineOf t}, which is not read, may say what it is, and a formula alone does not: say it here, `Let ${v}$ be {kind} with …`)"
+      | none => ""
   -- a sentence of a statement without a reading leaves the statement partly
   -- unchecked: always reported, once per statement
   let stated (ctx : Context) : Bool := match ctx.kind with
