@@ -14,4 +14,4 @@ and then `lake build`. -/
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-#leanify_article Operators "article.tex" "fnv1a64:4ba24c2d0bd123df" with Leanify.Markov.withCore
+#leanify_article Operators "article.tex" "fnv1a64:beca583007064321" with Leanify.Markov.withCore
