@@ -5252,11 +5252,26 @@ def otherObjectText (v : Codes) : Codes :=
 from there. -/
 def noteUnsaid (vs : List Codes) : M Unit := modify fun st => { st with unsaid := (vs.filter fun v => !st.letters.contains v).reverse ++ st.unsaid }
 
-/-- Why the bound `d` alone does not say what its letters `vs` are (`Math.aloneIssue`). As `$k>0$` and `$k\ne0$`, `$k<0$` is written for an integer and for a real constant. -/
-def aloneWhy (vs : List Codes) (d : MT) : Option Codes := (Math.aloneIssue vs d).orElse fun _ =>
+/-- Whether the sentence says by the place of the letter `v` that it is an integer: at the index of a sequence or a list of the text, `$a_k=0$`, or as the argument of a function
+on the integers or the natural numbers, `$f(k)=0$` (`Doc.placedLetters`). -/
+def placedInteger (st : St) (v : Codes) : Bool :=
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  let whole (d : MT) : Bool := match d with | .id r => r == w!"\\mathbb{Z}" || r == w!"\\mathbb{N}" | _ => false
+  st.sentWords.any fun w =>
+    let x := (w.drop 6).take 1
+    w.drop 7 == v && ((w.take 6 == w!"@index" && (st.seqs.any (·.1 == x) || st.infSeqs.any fun (e, n) => n == x && here e)) ||
+      (w.take 6 == w!"@value" && (st.sigDoms.any (fun (e, h, d, _) => h == x && here e && whole d) || st.argDoms.any fun (e, h, d) => h == x && here e && whole d)))
+
+/-- Whether the sentence itself writes a bound `$k<0$` or `$k\ne0$` on the letter `v`, and nothing in it says whether `v` is an integer (`Doc.placedLetters`). An assumption of an
+earlier sentence has been judged there. -/
+def signOpen (st : St) (v : Codes) : Bool := st.sentWords.contains (w!"@bound" ++ v) && !placedInteger st v
+
+/-- Why the bound `d` alone does not say what its letters `vs` are (`Math.aloneIssue`). As `$k>0$` and `$k\ne0$`, `$k<0$` is written for an integer and for a real constant
+(`signOpen`). -/
+def aloneWhy (st : St) (vs : List Codes) (d : MT) : Option Codes := (Math.aloneIssue vs d).orElse fun _ =>
   match d, vs.find? Math.isIndexLetter with
   | .ival (.neg (.id lo)) (.num 0) _ true, some v =>
-    if lo == w!"\\infty" && (v.head? == some 107 || v.head? == some 109) then
+    if lo == w!"\\infty" && (v.head? == some 107 || v.head? == some 109) && signOpen st v then
       some (w!"$" ++ v ++ w!"<0$ alone is written for an integer and for a real constant: write $" ++ v ++ w!"\\le-1$ for an integer, or say a real number $" ++ v ++ w!"$")
     else none
   | _, _ => none
@@ -5278,7 +5293,7 @@ def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
     fail E.finding (w!"the text declares what $" ++ Math.markBase v ++ w!"$ is, and does not say what $" ++ v ++ w!"$ is: say it here (an integer $" ++
       v ++ w!"$)")
   -- (a letter that nothing explains may be explained by another wording, whose quantifier stands before it)
-  if let some why := aloneWhy vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
+  if let some why := aloneWhy (← get) vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
   pure (d, vs.all Math.isIndexLetter)
 
 /-- What letters are that nothing introduces (`x` in `for all $x$`, `for all $x>0$` and `If $x^2=0$, …`): real numbers, `none`; in the second
