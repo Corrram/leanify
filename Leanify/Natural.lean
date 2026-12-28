@@ -996,7 +996,9 @@ def reasonAhead (r : Items) : Option (Items × Items) :=
     (cut [ph!", for", ph!", if", ph!", whenever", ph!", when", ph!", given"] a).isNone
   let bare : Option Nat := (List.range r.length).find? fun i => i > 0 && statedWords.any (starts · (r.drop i)) &&
     (r[i - 1]?).any (!·.isIn joint) && startsClause (r.take i)
-  let commas := (List.range (bare.getD r.length)).filter fun i => (r[i]?).any (·.key == [44]) && whole (r.take i) &&
+  -- (`Since $0<1$, $A$, that is, $B$`: not the comma of `that is`)
+  let restates (i : Nat) : Bool := 2 ≤ i && (r[i - 2]?).any (·.key == w!"that") && (r[i - 1]?).any (·.key == w!"is")
+  let commas := (List.range (bare.getD r.length)).filter fun i => (r[i]?).any (·.key == [44]) && !restates i && whole (r.take i) &&
     startsClause (let b := r.drop (i + 1); (after [ph!"then"] b).getD b)
   let at' (i : Nat) : Items × Items := (r.take i, let b := r.drop (i + 1); (after [ph!"then"] b).getD b)
   match commas.find? (fun i => statedWords.any (starts · (r.drop (i + 1)))), commas with
@@ -1099,6 +1101,24 @@ def withoutFront (toks : List PTok) : Option (List PTok) :=
   let (pre, r) := frontAndStatement is
   if pre.isEmpty || (pre.map (·.key)).all [w!"then", [44]].contains then none else
     some (flat (say (posOf is) ph!"then" ++ r) ++ toks.drop body.length)
+
+/-- `Since $R$, we have $A$.`, `By continuity, $A$.`, `From $R$ we get $A$.`: what the reason in front of the statement claims, `Then $R$.` (none where no formula in it says something), and the
+sentence without the reason, `Then $A$.` None for a sentence without such words. -/
+def reasonInFront (toks : List PTok) : Option (Option (List PTok) × List PTok) := do
+  let body := sentenceBody toks
+  let is := items body
+  let (pre, r) := frontAndStatement is
+  let causes : List (List Codes) := [ph!"as a consequence of", ph!"because of", ph!"in view of", ph!"in light of", ph!"with the help of", ph!"due to", ph!"thanks to", ph!"owing to",
+    ph!"since", ph!"because", ph!"as", ph!"by", ph!"using", ph!"applying", ph!"combining", ph!"from"]
+  let (_, _, why) ← cut causes pre
+  let why := match (List.range why.length).find? fun i => statedWords.any (starts · (why.drop i)) with | some i => why.take i | none => why
+  let why := (why.reverse.dropWhile (·.key == [44])).reverse
+  let sentence (x : Items) : List PTok := flat (say (posOf is) ph!"then" ++ x) ++ toks.drop body.length
+  some (if factual why then some (sentence why) else none, sentence r)
+
+/-- The finding about a statement whose words `Compose` groups, behind a reason that is not read as a sentence. -/
+def unclearBehindReason : Codes :=
+  w!"what stands behind this reason is made of several statements, and is read only where the reason is a sentence of its own: say the reason in a sentence before this one"
 
 /-- A statement about every object of a kind with a comma behind the range, `Then for every real number $x$, $A$`: from `For every real number $x$ we have $A$`, `Given a real number $x$, we have $A$`
 and `Every real number $x$ satisfies $A$`, whose words can be grouped in as many ways. None for other sentences. -/
@@ -4504,8 +4524,10 @@ def listAtEnd (known : List Codes) (toks : List PTok) : Except Codes (List PTok)
     | x :: xs => x ++ xs.flatMap fun y => say (posOf y) ph!"and" ++ y
   -- (a condition in front whose statement has not begun: `If $xy>1$ for all $x$ with $A$, $B$ and $C$, $D$.`)
   let waits (before : Items) : Bool := endsInFront conditionOpeners [w!"then", [44], [59]] before
+  -- (`Since $0<1$, we have $f(x)>0$ for all $x$ with $A$, …`: the statement has begun)
+  let begun (q : Items) : Bool := has [w!"then"] q || (q.zip (q.drop 1)).any fun (c, w) => c.key == [44] && w.isIn [w!"we", w!"there", w!"it", w!"one"]
   let opened (before : Items) : Option Nat := (List.range before.length).find? fun i => (before[i]?).any (·.isIn conditionOpeners) && (i == 0 || (before[i - 1]?).any (·.isIn openingWords)) &&
-    !has [w!"then"] (before.drop i)
+    !begun (before.drop i)
   -- (where the range behind a statement begins at the end of these words, and the letters that it introduces)
   let rangeOf (before : Items) : Option (Nat × List Codes) := do
     let j ← (List.range before.length).reverse.find? fun j => (before[j]?).any (·.key == w!"for") && behindStatement (before.take j)

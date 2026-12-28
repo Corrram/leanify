@@ -39854,7 +39854,21 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     -- (the condition of a definition is about every object: `… is open if for any $x\in A$ …`)
     | some (.error e) => if e.1 == Compose.unclearAny && (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) then none else some (.error e)
     | r => r
-  let composed : Option (Except (Codes × Bool) Compose.Reading) := if made then none else composeOf asWritten
+  let composedAsWritten : Option (Except (Codes × Bool) Compose.Reading) := if made then none else composeOf asWritten
+  -- (`Since $R$, we have $A$ and $B$, or $C$.`, `By continuity, either $A$ or $B$ if and only if $C$.`: `Compose` does not know a reason in front. Where it groups the words behind the reason in
+  -- another way than the forms of the grammar do, they are read as behind `Then`, and what the reason claims stands in front. The findings about them: `behindFront`)
+  let composed : Option (Except (Codes × Bool) Compose.Reading) := composedAsWritten.orElse fun _ => do
+    if made || !(match s.ctx.kind with | .result n => n != w!"definition" | .proof => true | _ => false) then none
+    let (reason, ts) ← Natural.reasonInFront asWritten
+    match ← composeOf ts with
+    | .error _ => none
+    | .ok r =>
+      if !r.hard then none
+      match reason with
+      | none => some (.ok r)
+      | some why => match parseWritten why, r.sent with
+        | some (.claims _ [] cs), .claims tp ls ds => some (.ok { r with sent := .claims tp ls (cs ++ ds) })
+        | _, _ => some (.error (Natural.unclearBehindReason, true))
   -- (a trailing `, where $f$ is a NP` of a result binds a new letter, `Grammar.whereBinder`:
   -- not one that is bound here, which the binder would name again)
   -- (and a trailing `, where $y=e$` defines a new letter, not a variable of the sentence)
@@ -39885,7 +39899,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     if ls.isEmpty || ls.any avoidVars.contains then none
     -- (`where $(a_n)$ is a sequence`: `a` alone)
     let heads := (Natural.items letter).flatMap fun i => match i with | .mt ts => Natural.headLetters ts | _ => []
-    match ← composeOf claim false (if heads.isEmpty then ls else heads) with
+    let known := if heads.isEmpty then ls else heads
+    -- (`By continuity, $A$, where …`: what is a finding behind `Then` is one here)
+    let behindFront : Unit → Option (Except (Codes × Bool) Compose.Reading) := fun _ =>
+      ((Natural.withoutFront claim).bind fun t => composeOf t false known).filter fun r => match r with | .error _ => true | _ => false
+    match ← (composeOf claim false known).orElse behindFront with
     | .error e => some (.error e)
     | .ok r =>
       let q : Sentence := { s with toks := finish (standard claim) }

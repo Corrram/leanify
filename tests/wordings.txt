@@ -10381,6 +10381,38 @@ Let $(a_n)$ be a sequence of real numbers. Then $a_n\le M$ for all $n\ge1$, $M>0
 Let $x$ and $t$ be real numbers. Then $xt>0$ for all $x>0$, $t>0$.
 ! the words do not say whether the list at the end goes on with the condition or with the statement
 
+# Statements of several parts behind a reason in front: as behind `Then`
+
+Let $a$, $b$ and $c$ be real numbers. Since $0<1$, we have $a>1$ and $b>1$, or $c>1$.
+= We have $0<1$. Let $a$, $b$ and $c$ be real numbers. Then $a>1$ and $b>1$, or $c>1$.
+
+Let $a$, $b$ and $c$ be real numbers. By continuity, either $a>1$ or $b>1$ if and only if $c>1$.
+= Let $a$, $b$ and $c$ be real numbers. Then either $a>1$ or $b>1$ if and only if $c>1$.
+
+Let $x$ be a real number. By continuity, there are at most two integers $k$ with $0<k<3$, or $x>0$.
+= Let $x$ be a real number. Then there are at most two integers $k$ with $0<k<3$, or $x>0$.
+
+Let $a$ be a real number. Since $0<1$, there is no real number $s$ such that $s\ge0$, $s\ge1$ and $s\le-1$, and $a>0$.
+= We have $0<1$. Let $a$ be a real number. Then there is no real number $s$ such that $s\ge0$, $s\ge1$ and $s\le-1$, and $a>0$.
+
+Let $n$ be an integer. From $0<1$ we get $n>5$ and $n\ne6$, or $n>7$.
+= We have $0<1$. Let $n$ be an integer. Then $n>5$ and $n\ne6$, or $n>7$.
+
+Let $x$ be a real number. From $0<1$ we get $x^2\ge0$, $x^2>0$ if $x\ne0$.
+= We have $0<1$. Let $x$ be a real number. Then $x^2\ge0$, $x^2>0$ if $x\ne0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. From $0<1$ we get $f(v)\ge0$ for $0<v<1$, with $f(v)=0$ if and only if $v\ge\frac12$.
+= We have $0<1$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(v)\ge0$ for $0<v<1$, with $f(v)=0$ if and only if $v\ge\frac12$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Since $0<1$, we have $f(x)>0$ for all real numbers $x$ with $x>1$, $g(x)>0$ and $f(0)=0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $x$ and $y$ be real numbers. Since $0<1$, either $x=0$ or $y-x\le0$, that is, $y\le x$.
+! `that is` may restate all that stands before it or the last part alone
+
+By continuity, $a_n>0$ for all $n\ge1$ and $a_0=5$, where $(a_n)$ is a sequence of real numbers.
+! the condition after `and` at the end names no letter of the range before it
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
