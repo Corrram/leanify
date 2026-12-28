@@ -18535,6 +18535,32 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x\in\mathbb{R
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(a)=0$, and $f(x)>a$ whenever $a<x$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ such that $f(a)=0$ and $f(x)>a$ for all $x>a$.
 
+# An alternative behind a condition that has a range or a condition of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ or $f(x)>f(y)$ whenever $x<y$.
+! it may go on with the condition before it, or be an alternative of the whole statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ whenever $x\ge0$ or $f(x)\le-1$ for some $x<0$.
+! it may go on with the condition before it, or be an alternative of the whole statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ if $x\ge0$ or $f(t)\ge0$ for all $t>1$.
+! it may go on with the condition before it, or be an alternative of the whole statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then either $f(x)<f(y)$ whenever $x<y$ or $f(x)>f(y)$ whenever $x<y$.
+! it may go on with the condition before it, or be an alternative of the whole statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$, or $f(x)>f(y)$ whenever $x<y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$, or $f(s)>f(t)$ whenever $s<t$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ whenever $x\ge0$, or $f(x)\le-1$ for some $x<0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ whenever $x\ge0$, or $f(y)\le-1$ for some $y<0$.
+
+Let $n$ be an integer. Then $n^2$ is even if $n=0$ or $n=2k$ for some integer $k$.
+= Let $n$ be an integer. If $n=0$ or there is an integer $k$ with $n=2k$, then $n^2$ is even.
+
+Then $x^2>1$ if $x>1$ or $x<-1$ for all real numbers $x$.
+= Then for every real number $x$, if $x>1$ or $x<-1$, then $x^2>1$.
+
 # A list behind `whenever` in a definition or behind `such that`
 
 \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, $x\ne1$ and $x\ne2$.\end{definition}

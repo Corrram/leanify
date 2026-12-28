@@ -1187,6 +1187,11 @@ def unclearRangeBeside : Codes :=
 def unclearCounted : Codes :=
   w!"the statement behind `or` does not name the objects that are counted: it may be a part of their condition or an alternative of the whole statement. Put a comma before `or` for an alternative (There are exactly two integers $k$ with $A$, or $B$), or name the object in it for a condition"
 
+/-- `$f(x)\ge0$ whenever $x\ge0$ or $f(x)\le-1$ for some $x<0$`, `$f(x)<f(y)$ whenever $x<y$ or $f(x)>f(y)$ whenever $x<y$`. -/
+def unclearAlternative : Codes :=
+  w!"what stands after `or` has a range or a condition of its own: it may go on with the condition before it, or be an alternative of the whole statement. Put a comma before `or` for an alternative " ++
+    w!"($A$ if $B$, or $C$ for some $y$), or put the condition in front (If $B$ or $C$ for some $y$, then $A$)"
+
 /-- The finding about `x` of `there is no $x$ with $f(x)=0$, and $f(x)<f(y)$ whenever $x<y$`. -/
 def unclearObject (x : Codes) : Codes :=
   w!"the range or the condition at the end names $" ++ x ++ w!"$, which stands for an object of the statement before it: the words do not say whether it is about this $" ++ x ++
@@ -2184,6 +2189,17 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
         let whole (t : Scope) : Bool := t.own.any fun v => (lettersIn cur).contains v && !(b.names e).contains v
         if !e.lenient && !c.comma && c.op == .and && b.group.isEmpty && c.tail.any (fun t => t.kind == .all && !whole t && (beside t || (!own.isEmpty && !meet own (c.names e)))) then
           unclear unclearLinks
+      -- (`$f(x)\ge0$ whenever $x\ge0$ or $f(x)\le-1$ for some $x<0$`, `… or $f(x)\le0$ whenever $x\le0$`. Not `$n$ is even if $n=0$ or $n=2k$ for some integer $k$`, `$ab=0$ if $a=0$ or
+      -- $b=0$ for all $a$ and $b$`, `$x^2>1$ if $x>1$ or $x<-1$ for all real numbers $x$`)
+      let other : Bool := (if rs.length > 1 then rs.getLast? else none).any fun c =>
+        let own := newIn e rs.dropLast
+        let before := rs.dropLast.flatMap (·.names e)
+        let bare := match c.body with | [.mt ts] => Natural.bareOn own ts | _ => false
+        let again (t : Scope) : Bool := if t.kind == .some then meet t.own own else
+          !(t.own.any fun v => (lettersIn cur).contains v && !before.contains v) && (meet t.own own || !meet own (c.names e))
+        c.op == .or && !c.comma && c.fronts.isEmpty && !own.isEmpty && !bare && ((after (ph!"unless" :: conditionWords) (r.drop h.length)).isSome || c.tail.any again)
+      if other && !e.lenient then unclear unclearAlternative
+      let (h, rs, new) := if other then (h.take (h.length - 1 - (h.reverse.takeWhile (·.key != w!"or")).length), rs.dropLast, newIn e rs.dropLast) else (h, rs, new)
       -- (`$x^2>1$ if $x>1$ and it is clear that $x^2\ge0$` with a new letter)
       if !e.lenient && !new.isEmpty && (rs.drop 1).any (fun r => r.stated && !r.comma) then unclear unclearLinks
       if new.isEmpty then return (cur, none, some (.cond, comma, r))
