@@ -26127,7 +26127,9 @@ def valueOfRange (sec : Nat) (toks : List PTok) : M (Option Codes) := do
           else if claim && w.isIn [w!"where"] && more.head?.any (·.isIn [w!"is", w!"are"]) && !((more.drop 1).head?.any (·.isIn [w!"the"])) then (Natural.singles rs).getD []
           else []
         let before := (is.take i).flatMap fun j => match j with | .mt us => Natural.letters us | _ => []
-        let vs := vs.filter fun v => !binders.any (·.name == v) && !st.defines v && !before.contains v
+        -- (`Every even integer $n$ can be written as $n=2k$, where $k$ is an integer.`: these words say that there is one)
+        let written : Bool := Natural.has [w!"form", w!"written", w!"write", w!"expressed", w!"represented", w!"decomposed", w!"factored"] (is.take i)
+        let vs := if written then [] else vs.filter fun v => !binders.any (·.name == v) && !st.defines v && !before.contains v
         if vs.isEmpty then none else
         match (Math.simplify (ts.length + 1) (Natural.bodyOf ts)).bind Math.parseFormula with
         | some (.chain l [(.eq, r)]) =>
@@ -38167,7 +38169,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     { st0 with pendingFinding := some w!"the words before the comma may say where this claim holds, and they are not read: say it of a letter (Let $f$ be a continuous function., If $f$ is continuous, then …), or leave them out" }
   -- (`Then $f(x)>0$ for all $x>M$.`: nothing says what the `M` is)
   let st0 := if made || st0.pendingFinding.isSome || !(isResult || ofProof) || !(asWritten.any fun t => t.tok == .word w!"for") then st0 else
-    match (Natural.idleBounds asWritten).find? fun v => !avoidVars.contains v && !numbers.contains v && !Compile.constName v && !st0.defines v && !st0.unreadName v with
+    -- (a letter of an earlier sentence has a finding of its own: `There is a $c>0$ with $c^2=2$. We have $y^2>2$ for all $y>c$.`)
+    let earlier : List Codes := (Compile.existingHere st0 s.ctx.env proved s.ctx.sec s.ctx.items (Natural.items asWritten)).map (·.name) ++
+      (st0.itemEnds.filter fun (x : ItemState) => x.env == s.ctx.env).flatMap (·.own)
+    match (Natural.idleBounds asWritten).find? fun v => !avoidVars.contains v && !numbers.contains v && !Compile.constName v && !st0.defines v && !st0.unreadName v && !earlier.contains v with
     | some v => { st0 with pendingFinding := some (w!"nothing says what $" ++ v ++ w!"$ is, which this range alone names: introduce it before (Let $" ++ v ++
         w!"$ be a real number.), or say for which one the statement holds (there is a real number $" ++ v ++ w!"$ such that …)") }
     | none => st0
@@ -38346,8 +38351,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
        if ls.isEmpty || (Grammar.parseSentence s).isSome then [] else ls.filter avoidVars.contains
      | _ => []) ++
     -- (or that the words before the clause introduce: `Every real number $x$ satisfies $x^2=1$, where $x=1$.`)
+    -- (not `Let $f\colon\mathbb{R}\to\mathbb{R}$, where $f(x)=x^2$.`, which defines the `f`)
     (Grammar.whereDefLetters s.toks).filter fun v =>
-      st0.envBinders.any (·.name == v) || st0.fixed.any (·.2.name == v) || (Natural.introducedBeforeWhere s.toks).contains v
+      st0.envBinders.any (·.name == v) || st0.fixed.any (·.2.name == v) ||
+        (!(Natural.items s.toks).head?.any (·.isIn [w!"let", w!"define", w!"set", w!"put", w!"consider"]) && (Natural.introducedBeforeWhere s.toks).contains v)
   if let some v := whereClash.head? then
     let msg : Codes := w!"$" ++ v ++ w!"$ is a variable here, and the where-clause would introduce it again: a where-clause introduces a new letter. For a condition on $" ++ v ++ w!"$, write it as a hypothesis (Suppose that …)"
     { c with st := st0u, idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, proofs := incomplete ps }
@@ -40953,7 +40960,7 @@ def placeOf (c : CState) (s : Sentence) : Placed :=
     | none => (false, false)
   let asCase (n : List Codes) (r : Natural.Items) : Placed := { s := suppose r, place := { heading := some (.headed, true, w!"case" :: n) }, condition := true }
   let open1 : Codes := w!"the words do not say whether this formula is the condition of a case or what is proved: write a sentence (Suppose that $…$. for the condition, We show that $…$. for the claim)"
-  match Natural.headOf (marked && !is.any (·.isM)) is with
+  match (Natural.headOfLabel is).orElse fun _ => Natural.headOf (marked && !is.any (·.isM)) is with
   | some h =>
     let sort := h.label.headD []
     -- (`(i) $x\ge0$. Then …` after `We distinguish two cases.`)

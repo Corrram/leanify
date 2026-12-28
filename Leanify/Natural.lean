@@ -1096,7 +1096,8 @@ def commaFront (toks : List PTok) : Option (List PTok) := do
   let bare (b : Items) : Items := (after having b).getD b
   let made (range b : Items) : Option (List PTok) :=
     if !range.any (·.isM) || range.any (·.isIn [w!"if", w!"iff", w!"when", w!"whenever", w!"then"]) || !startsClause b then none else
-    some (flat (say p ph!"then for" ++ range ++ say p ph!"," ++ b) ++ toks.drop body.length)
+    -- (`we have` says that the first formula is a statement: `For every $x\in A$ we have $x>0$, $x+1>0$ and $x+2>0$.`)
+    some (flat (say p ph!"then for" ++ range ++ say p ph!"," ++ (if b.head?.any (·.isM) then say p ph!"we have" else []) ++ b) ++ toks.drop body.length)
   match r with
   | .wd w t :: rest =>
     let comma : Option Nat := frontEnd rest
@@ -9098,6 +9099,17 @@ def Head.isWhole (h : Head) : Bool := ![w!"step", w!"claim", w!"words"].contains
 
 /-- Whether a heading is only a mark, `(b)`, `(ii)`. -/
 def Head.isMark (h : Head) : Bool := [w!"letter", w!"roman", w!"digit"].contains (h.label.headD [])
+
+/-- The heading in the label of an item, `\item[$\Rightarrow$] Suppose that …`, `\item[(i)$\Rightarrow$(ii)]`, `\item[Step 1:]`: as it is without the brackets. A mark alone, `[(a)]`, is
+no heading. -/
+def headOfLabel (is : Items) : Option Head := match is with
+  | o :: r =>
+    let label := r.takeWhile (·.key != [93])
+    if o.key != [91] || label.length == r.length || label.length > 12 then none else
+    let said := (label.filter fun i => ![[34], [96], [39], [39, 39]].contains i.key).reverse.dropWhile fun i => i.key == [46] || i.key == [58]
+    (headOf false (said.reverse ++ [.ot (Flex.period (posOf is))])).bind fun h =>
+      if h.rest.isEmpty && (!h.isMark || said.any (·.isM)) then some { h with rest := r.drop (label.length + 1) } else none
+  | [] => none
 
 def dropPeriod (is : Items) : Items := match is.getLast? with
   | some i => if i.key == [46] then is.dropLast else is
