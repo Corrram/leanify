@@ -18651,3 +18651,10 @@ Let $a$ be a real number. Let $(a_n)_{n=1}^\infty$ be a sequence of real numbers
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $x\in\mathbb{R}$. Then $f(x_n)\to f(x)$ for every sequence $(x_n)_{n\ge1}$ of real numbers with $x_n\to x$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $x\in\mathbb{R}$. Then $f(y_n)\to f(x)$ for every sequence $(y_n)_{n\ge1}$ of real numbers with $y_n\to x$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $b$ with $a_n\to b$ as $n\to\infty$. Then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to a$ for some real number $a$. Then $(a_n)$ is bounded.
+
+Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.
+= Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $b$ with $a_n\to b$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.

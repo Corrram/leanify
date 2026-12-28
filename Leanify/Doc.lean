@@ -18025,6 +18025,24 @@ def existing (deep : Bool) : Nat → Clause → List Codes
     | .under _ c | .ifThen _ c | .forEveryNP c _ | .noneExist c => if deep then existing deep f c else []
     | _ => []
 
+/-- The letters of the objects that a clause says there are, which its words introduce as a sequence `(a_n)` or as a list `a_1,\ldots,a_n`. -/
+def existingLists : Nat → Clause → List Codes
+  | 0, _ => []
+  | f + 1, c =>
+    let lists (np : List Chunk) : List Codes := listsOfBind (.noun np) ++ (mathsOf np).filterMap seqVarName
+    match c with
+    | .existsNP np _ k | .countNP np _ _ k | .infinitelyMany np k | .countSuch np _ _ k => lists np ++ (k.map (existingLists f)).getD []
+    | .existsNPs nps ks => nps.flatMap lists ++ ks.flatMap (existingLists f)
+    | .thereIs b k => (match b with | .noun np => lists np | b => listsOfBind b) ++ existingLists f k
+    | .aliased _ k | .under _ k | .ifThen _ k | .forEveryNP k _ | .noneExist k => existingLists f k
+    | .firstOf p q | .ifClause p q | .iffC p q | .orC p q | .xorC p q => existingLists f p ++ existingLists f q
+    | .both ks => ks.flatMap (existingLists f)
+    | _ => []
+
+/-- Whether the letter `v` is in force as the one of a sequence `(v_n)`, and not as a number: a number `v` that a sentence introduces is another letter beside it. -/
+def ofSequenceAlone (st : St) (v : Codes) : Bool := (st.infSeqs.any fun (e, k) => k == v && (e == st.curEnv || st.curProved == some e || e ≥ Elab.textEnv 0)) &&
+  !(st.envBinders ++ st.fixed.map (·.2)).any fun (b : BindInfo) => b.name == v && b.ty == .real
+
 /-- The letters that the signs `\exists` of a formula bind. -/
 def existsIn : Nat → MT → List Codes
   | 0, _ => []
@@ -18064,7 +18082,9 @@ def deniedIn : Nat → Clause → List Codes
 (`St.ambiguous`, `compileOneClear`). -/
 def noteExisting (c : SentCtx) (ks : List Clause) : M Unit := do
   let st ← get
-  let again := ((ks.flatMap (existing false 16)).eraseDups).filter st.standing.contains
+  -- (`Let $(a_n)$ be a sequence. Suppose that there is a real number $a$ with $a_n\to a$.`: the number is another letter than the sequence)
+  let lists := ks.flatMap (existingLists 16)
+  let again := ((ks.flatMap (existing false 16)).eraseDups).filter fun v => st.standing.contains v && (lists.contains v || !ofSequenceAlone st v)
   if c.ctx.kind != .text && !again.isEmpty then set { st with ambiguous := again.map (fun v => (c.ctx.env, 0 :: v, c.idx)) ++ st.ambiguous }
   let vs := (ks.flatMap (thereIn 16)).eraseDups
   if !vs.isEmpty then modify fun st => { st with existing := vs.map (fun v => { env := c.place, items := c.ctx.items, name := v }) ++ st.existing }
@@ -28365,6 +28385,9 @@ def writes (toks : List PTok) (v : Codes) : Bool := toks.any fun p => match p.to
   | .mvar ch => v == [ch]
   | .cmd nm => (Math.fusedName nm).any fun u => u.take 1 == v
   | _ => false
+
+/-- Whether the sentence writes the letter `v` without an index: `a` of `$a_n\to a$`, and not that of `$(a_n)$`. -/
+def writesAlone (toks : List PTok) (v : Codes) : Bool := (toks.zip (toks.drop 1)).any fun (p, q) => p.math && Flex.symKey p == v && !(q.math && q.tok == .msym 95)
 
 /-- `writes`, also for a Greek letter and a letter with an index (`\varepsilon`, `x_1`). -/
 def writesLetter (toks : List PTok) (v : Codes) : Bool :=
@@ -39374,7 +39397,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
                         introduced := Natural.letLetters (Natural.items s.toks) }
   -- (the letters that earlier sentences have used for objects which this one may mean, and those that it introduces)
   let place : Nat := if s.ctx.kind == .text then Elab.textEnv s.ctx.sec else s.ctx.env
-  let existsNow : List Codes := ((existingHere st0 place proved s.ctx.sec s.ctx.items (Natural.items s.toks)).map fun (x : Existing) => x.name).eraseDups
+  -- (`Suppose that there is a real number $a$ with $a_n\to a$. Then $(a_n)$ is bounded.`: the terms of a sequence do not mean the number)
+  let existsNow : List Codes := (((existingHere st0 place proved s.ctx.sec s.ctx.items (Natural.items s.toks)).map fun (x : Existing) => x.name).eraseDups).filter fun v =>
+    !(ofSequenceAlone { st0 with curEnv := s.ctx.env, curProved := proved } v && writes s.toks v && !writesAlone s.toks v)
   let unreadNow : List Codes := (st0.unreadAt.filter fun (x : Nat × Codes) => x.1 == s.ctx.sec || x.1 == Elab.everySection).map (·.2)
   -- (`There is a real number $x$ with $x^2=2$. Let $x>0$.`)
   let byBounds : List Codes := if existsNow.isEmpty then [] else (Natural.madeNew (Natural.items s.toks) true).filter fun v => existsNow.contains v && !unreadNow.contains v && !st0.unreadName v
