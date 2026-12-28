@@ -8645,6 +8645,16 @@ def phraseHeads (is : Items) : List Codes :=
     | on, i :: r => go (on && (i.key == w!"and" || (i.key == [44] && (r.head?.any (·.key == w!"and") || (r[1]?).any (·.isIn [[44], w!"and"]))))) r
   (phraseLetters is ++ go false is).eraseDups
 
+/-- Whether a formula is an estimate of a value of a function or a term of a sequence with the letters `vs` by one of the constants `own`, `|f(x)|\le C` and `|a_n|\le Cn` with
+`x` and `n`: a constant for each of the values would say nothing. -/
+def estimateBy (own vs : List Codes) (ts : List PTok) : Bool :=
+  let constant (v : Codes) : Bool := [w!"C", w!"c", w!"K", w!"M", w!"L"].contains (v.takeWhile fun c => c != 95 && c != 39)
+  let ls := letters ts
+  let rels := relsOf (bodyOf ts)
+  let mine := own.filter ls.contains
+  !rels.isEmpty && rels.all (fun t => isLe t || isGe t || t == .msym 60 || t == .msym 62) && !mine.isEmpty && mine.all constant &&
+    (vs.filter ls.contains).all (argumentsOf (ls.filter fun v => !own.contains v && !vs.contains v) ts).contains
+
 /-- What a sentence says behind one of its existences. -/
 def behindExistence (known : List Codes) (e : Existence) : Option BehindExistence :=
   let known := known ++ e.front
@@ -8697,6 +8707,10 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
         else if ofOwn ls then (if (new ls).isEmpty && !e.behind then some onObject else on ())
         else if (new ls).isEmpty then (if !e.behind then some (.outside i.pos) else on ())
         else if e.one || (new'.all (arguments ()).contains && !(e.behind && i.key != w!"for")) then on ()
+        -- (`there is $C>0$ with $|f(x)|\le C$ for $|x|\le1$`: one constant, as behind `there is a constant $C>0$`)
+        else if !e.behind && !e.denied && !e.counted && (runs.flatMap fun s => s.filterMap fun x => match x with
+            | .mt ts => if ofOwn (letters ts) && (letters ts).any new'.contains then some ts else none
+            | _ => none).all (estimateBy e.own new') then on ()
         else if i.key == w!"whenever" && (new ls).all (ranged i.pos).contains then on ()
         else if e.behind then
           if !within runs new' then on () else

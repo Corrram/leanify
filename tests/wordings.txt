@@ -18679,3 +18679,13 @@ Let $x$ be a positive real number. Then $x^2+1>x$ for all $x$.
 
 We have $2^n>n$ for all $n$.
 ! nothing says what $n$ is
+
+
+# One constant for all values, `there is $C>0$ with $|f(x)|\le C$ for $|x|\le1$`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is $C>0$ with $|f(x)|\le C$ for $|x|\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is $C>0$ such that for all $x\in\mathbb{R}$ with $|x|\le1$ we have $|f(x)|\le C$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is a constant $C>0$ with $|f(x)|\le C$ for $|x|\le1$.
+
+Let $(a_n)$ be a bounded sequence of real numbers. Then there is $C>0$ with $|a_n|\le C$ for $n\ge1$.
+= Let $(a_n)$ be a bounded sequence of real numbers. Then there is $C>0$ such that $|a_n|\le C$ for all $n\ge1$.
