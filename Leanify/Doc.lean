@@ -28559,10 +28559,10 @@ def premiseInside : Nat → Clause → List Clause
 
 /-- Whether a statement holds words that this reading does not take for what they are: a condition in the words behind `is` (`$n^2$ is even whenever $n$ is odd`), or a formula that is said to be
 `equivalent to` another one. Another wording of the sentence reads them. -/
-def hidesCondition : Nat → Clause → Bool
+def hidesWords : Nat → Clause → Bool
   | 0, _ => false
   | f + 1, k => match k with
-    | .ifClause _ k | .ifThen _ k | .under _ k => hidesCondition f k
+    | .ifClause _ k | .ifThen _ k | .under _ k => hidesWords f k
     | .isA (.chain _ (_ :: _)) _ _ => true
     | .isA _ np _ => np.any fun c => match c with
       | .w w => [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided"].contains w
@@ -28580,7 +28580,7 @@ def consequenceIn (c : SentCtx) (binds : List Bind) (cl : CClause) (said held : 
   let isResult : Bool := c.ctx.kind matches .result _
   let ws := st.sentWords.take 6
   let particular : Bool := (List.range ws.length).any fun k => (ws.drop k).take 2 == [w!"in", w!"particular"]
-  if c.ctx.kind == .text || st.additive || !(particular || st.turn.concludes) || hidesCondition 8 cl.clause then return
+  if c.ctx.kind == .text || st.additive || !(particular || st.turn.concludes) || hidesWords 8 cl.clause then return
   let before := (st.claims.drop st.claimsBefore).filter (·.sent < c.idx)
   if before.isEmpty then return
   let last := (before.map (·.sent)).foldl max 0
