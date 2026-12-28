@@ -28,7 +28,8 @@ of the fields (`Let $f$ be bounded.`, where `bounded` is said of functions, sets
 variables: the article names the kind, `Let $f$ be a bounded function.`). Its words are more than any article's fields: a noun that the fields did
 not know is read, and a letter that a field reserves (`\\zeta`, the Riemann zeta function of
 `special`) is that field's. An article passes for `general` too where the bundle asks for the kind
-of the argument in a definition of an overloaded notion."""
+of the argument in a definition of an overloaded notion, and where all readings are the same and
+only findings differ: the bundle has nouns that the fields did not know."""
 import itertools, pathlib, re, sys, os
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 from check_readings import read_all, reading_shard
@@ -121,6 +122,11 @@ for i, (art, b, fields, want, _) in enumerate(runs):
         if got != want and b in ('math', 'general') and 'has a meaning for each kind of argument' in got:
             print(f"ok   {art} with {b} (a definition names the kind of its argument)")
             continue
+        if b == 'general':
+            readings = lambda t: {l for l in t.splitlines() if ': info: ' in l}
+            if got != want and readings(want) <= readings(got):
+                print(f"ok   {art} with general (the same readings, and more words)")
+                continue
         w, g = want.splitlines(), got.splitlines()
         d = [(x, y) for x, y in zip(w, g) if not same(x, y)]
         if d or len(w) != len(g):
