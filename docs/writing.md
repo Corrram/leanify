@@ -12756,7 +12756,7 @@ introduces the letter itself, as in `We have $x^2\ge1$ if $x\ge1$.`, the letter 
 | `Then $n^2>n$ if $n$ is odd.`, `Then $\sqrt{n}$ is irrational if $n$ is not a perfect square.` | `If $n$ is odd, then $n^2>n$.`, not with `if and only if`, `only if` or `even if`. After a clause that binds letters of its own (`there exists $\delta>0$ such that …`, `no integer $n$ …`), see [What a range or a condition is about](#what-a-range-or-a-condition-is-about) |
 | `We have $x^2>1$ for all $x>1$.`, `Then $p$ divides $k^p-k$ for $k\ge1$.` | the range introduces `x`, and `k`. A later sentence cannot use this letter |
 | `Then $x+y>2$ for $x>1$ and $y>1$.` | both conditions, where the text, or a phrase in front (`For all real numbers $x$ and $y$, we have …`), has introduced all of these letters |
-| `Then $x^2>1$ for $x>1$, and $f(0)=0$.`, `Then $x^2>1$ for $x>1$ and $f(0)=0$.` | two statements |
+| `Then $x^2>1$ for $x>1$, and $f(0)=0$.`, `Then $x^2>1$ for $x>1$ and $f(0)=0$.`, `We have $f(x)\le f(y)$ if $0\le x\le y$, and $f(x)\ge f(y)$ for all $x\le y\le0$.` | two statements, each with its own condition or with none |
 | `Then $x^2>1$ for all $x>1$, hence $x^3>1$.`, where nothing else introduces `x` | the consequence has the range too: `For all $x>1$ we have $x^2>1$ and $x^3>1$.` |
 | `Then $x^2>1$ whenever $x>1$ and $f(0)=0$.` (`if`) | two conditions |
 | `Suppose that $f(x)>0$ for $x>0$ and $x<1$.`, `Suppose that $f$ is positive for $x>0$ and $x<1$.`, `Then $f(x)>0$ for $x>0$, $x\ne1$ and $x<2$.`, `We have $x^2+y>0$ for all real numbers $x$ and $y$, $x>0$ and $y>0$.` | conditions on the letters that the range introduces: `for all $x>0$ with $x<1$` |
@@ -13021,7 +13021,7 @@ letter will do. These are refused:
 | `We first consider the easy case, that is, $x\le1$.`, `We exclude the trivial case, that is, $x\le1$.` | a finding: the words choose a case, and nothing is claimed. Write `Suppose first that $x\le1$.` |
 | `Suppose that $x>0$ and $y$ is positive, that is, $y>0$.`, `… is called neat if it is finite and has no negative elements, that is, …` | several conditions joined by `and`: all of them and the restatement. So each of them has to be read |
 | `If $x$ is zero or $y$ is zero, that is, if $xy=0$, then …` | the restatement repeats the word `if`, so it stands for the whole condition. The same with `Suppose that $A$ or $B$, that is, that $C$.` |
-| `$n^2+n$ is a multiple of $2$, that is, $n^2+n$ is even.` | two claims. If the words before `that is` have no reading, the restatement alone is the claim, and the check lists them as [passed over](writing.md#words-that-no-claim-says). If they define something (`The function $g\colon\mathbb{R}\to\mathbb{R}$ given by $g(x)=x^2$ is convex, that is, …`), the sentence is refused: write two sentences |
+| `$n^2+n$ is a multiple of $2$, that is, $n^2+n$ is even.` | two claims. If the words before `that is` have no reading, the restatement alone is the claim, and the check lists them as [passed over](writing.md#words-that-no-claim-says). If they define something (`The function $g\colon\mathbb{R}\to\mathbb{R}$ given by $g(x)=x^2$ is convex, that is, …`), the sentence may be refused: then write two sentences |
 | `If $x>2$, then $x^2>4$, so $x^2$ is large, that is, $x^2>3$.` | the restatement stands for the last clause alone. The formula before it, `$x^2>4$`, is a claim of its own, and the condition holds for both |
 | `$n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even.` (`and` without the comma, a semicolon; also behind a reason) | the same: `$n^2$ is even` is a claim of its own |
 | `Either $a<b$, that is, $b-a>0$, or $a\ge b$.` | the restatement belongs to its alternative: `Either $a<b$ and $b-a>0$, or $a\ge b$.` In a condition (`If either …, then`) the restatement takes the place of `$a<b$`. Without `either` the sentence is refused |
@@ -14602,7 +14602,7 @@ These sentences are read, and an author may mean something else:
 | --- | --- |
 | `After some computations, $A$.`, `At this point,`, `As an application,`, `Under these circumstances,`, `It is a standard fact that`, `Summing up,`, `Putting everything together,` | `$A$.`, or one of the openings in [Natural wordings](writing.md#natural-wordings) |
 | `By $a>0$, we have $a^2>0$.`, `Using $a>0$, we get $a^2>0$.` | `Since $a>0$, we have $a^2>0$.` |
-| `In this case, $A$.`, `Without loss of generality, $a>0$.` | the condition: `If $x>0$, then $A$.`, `Suppose that $a>0$.` |
+| `In this case, $A$.`, `Without loss of generality, $a>0$.`; in a proof, `Suppose not.` | the condition: `If $x>0$, then $A$.`, `Suppose that $a>0$.`, `Suppose, for contradiction, that $x>1$.` |
 | `If $x>0$, then $x^3>0$. Otherwise, $x^3\le0$.` | `If $x>0$, then $x^3>0$. If $x\le0$, then $x^3\le0$.` |
 | `$x^2>0$, in other words, $x\ne0$`; `There is exactly one real number $x$ with $x^3=8$, namely $2$.` | `$x^2>0$, that is, $x\ne0$`; `$x^3=8$ if and only if $x=2$` |
 
@@ -14638,7 +14638,7 @@ These sentences are read, and an author may mean something else:
 | `$f=f^+-f^-$`, where the text does not say what `$f^+$` is | `We write $x^+$ for $\max\{x,0\}$ and $x^-$ for $\max\{-x,0\}$.` in front, and `$f(x)=f(x)^+-f(x)^-$ for all $x\in\mathbb{R}$` |
 | `$\int f(x)\,dx$`, `$\int_{\mathbb{R}}f(x)\,dx$` | `$\int_0^1f(x)\,dx$`, `$\int_{-\infty}^\infty f(x)\,dx$` |
 | `$n\in\mathbb{Z}_{\ge0}$`, `$n\in\mathbb{Z}_+$`, `$x\in\mathbb{R}_{\ge1}$` | `Let $n\ge0$ be an integer.`, `$x\in[1,\infty)$` |
-| `$\sum_{1\le i,j\le n}a_{ij}$`, `$(\frac1n)_{n=1}^\infty$`, `$H\le G$` for a subgroup | `$\sum_{i=1}^n\sum_{j=1}^na_{ij}$`, `$(\frac1n)_{n\ge1}$`, `Let $H$ be a subgroup of $G$.` |
+| `$\sum_{1\le i,j\le n}a_{ij}$`, `$\sum_{i\ne j}a_{ij}$`, `$(\frac1n)_{n=1}^\infty$`, `$H\le G$` for a subgroup | `$\sum_{i=1}^n\sum_{j=1}^na_{ij}$`, `$\sum_{i=1}^n\sum_{j\in\{1,\dots,n\},\,j\ne i}a_{ij}$`, `$(\frac1n)_{n\ge1}$`, `Let $H$ be a subgroup of $G$.` |
 
 ## Checking while writing
 
