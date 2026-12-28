@@ -11394,3 +11394,220 @@ Let $X$ be a topological space. Then a subset of $X$ is open if and only if it i
 \begin{theorem}Let $x$ be a real number. One of the following three statements is true: \begin{enumerate} \item $x>1$. \item $x=1$. \item $x<1$. \end{enumerate}\end{theorem}
 ! no form reads its beginning "One of the following
 
+# In a proof as in a result: each statement of a sentence has its own subject and its own condition
+
+\begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $n^2$ is even if $n$ is even and is odd if $n$ is odd.\end{proof}
+= \begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}If $n$ is even, then $n^2$ is even. If $n$ is odd, then $n^2$ is odd.\end{proof}
+
+\begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $n^2$ is even if $n$ is even, and is odd if $n$ is odd.\end{proof}
+= \begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}If $n$ is even, then $n^2$ is even. If $n$ is odd, then $n^2$ is odd.\end{proof}
+
+\begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $n^2$ is even if $n$ is even, and odd if $n$ is odd.\end{proof}
+= \begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}If $n$ is even, then $n^2$ is even. If $n$ is odd, then $n^2$ is odd.\end{proof}
+
+\begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $n^2$ is even whenever $n$ is even and is odd whenever $n$ is odd.\end{proof}
+= \begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}If $n$ is even, then $n^2$ is even. If $n$ is odd, then $n^2$ is odd.\end{proof}
+
+\begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $n^2$ is even if and only if $n$ is even and is odd if and only if $n$ is odd.\end{proof}
+= \begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $n^2$ is even if and only if $n$ is even. Moreover, $n^2$ is odd if and only if $n$ is odd.\end{proof}
+
+Let $n$ be an integer. Then $n^2$ is even if and only if $n$ is even and is odd if and only if $n$ is odd.
+= Let $n$ be an integer. Then $n^2$ is even if and only if $n$ is even. Moreover, $n^2$ is odd if and only if $n$ is odd.
+
+\begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$, while if $a<0$, then $a^2>0$.\end{proof}
+= \begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$. If $a<0$, then $a^2>0$.\end{proof}
+
+\begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$, but if $a<0$, then $a^2>0$.\end{proof}
+= \begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$. If $a<0$, then $a^2>0$.\end{proof}
+
+\begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$, whereas if $a<0$, then $a^2>0$.\end{proof}
+= \begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$. If $a<0$, then $a^2>0$.\end{proof}
+
+\begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$; if $a<0$, then $a^2>0$.\end{proof}
+= \begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$. If $a<0$, then $a^2>0$.\end{proof}
+
+\begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$ and $b>0$, then $ab>0$, while if $a>2$ and $b<0$, then $ab<0$.\end{proof}
+= \begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$ and $b>0$, then $ab>0$. If $a>2$ and $b<0$, then $ab<0$.\end{proof}
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}If $x\in A$, then $x^2\ge0$, while if $x\notin A$, then $x\ne\pi$.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}If $x\in A$, then $x^2\ge0$. If $x\notin A$, then $x\ne\pi$.\end{proof}
+
+\begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$, but if moreover $a>3$, then $a^2>9$.\end{proof}
+= \begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$. If $a>2$ and $a>3$, then $a^2>9$.\end{proof}
+
+\begin{theorem}Then $\pi=\pi$.\end{theorem}\begin{proof}If $a>2$, then $a^2>4$, and if $a<0$, then $a^2>0$.\end{proof}
+! the first `If` binds $a$ with its condition
+
+# A bound alone does not make an integer of a letter that the same sentence puts in a set of real numbers
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m>1$ and $m\in A$. Then $m\ge0$.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m\in A$ and $m>1$. Then $m\ge0$.\end{proof}
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Assume that $m>1$ and that $m\in A$. Then $m\ge0$.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m\in A$ and $m>1$. Then $m\ge0$.\end{proof}
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m>1$ and $m$ lies in $A$. Then $m\ge0$.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m\in A$ and $m>1$. Then $m\ge0$.\end{proof}
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m>1$ and $m$ is an element of $A$. Then $m\ge0$.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m\in A$ and $m>1$. Then $m\ge0$.\end{proof}
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $m>1$ be such that $m\in A$. Then $m\ge0$.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m\in A$ and $m>1$. Then $m\ge0$.\end{proof}
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $m>1$ with $m\in A$. Then $m\ge0$.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m\in A$ and $m>1$. Then $m\ge0$.\end{proof}
+
+Let $A$ be a set of real numbers. Suppose that $m>1$ and $m$ belongs to $A$. Then $m\ge0$.
+= Let $A$ be a set of real numbers. Suppose that $m\in A$ and $m>1$. Then $m\ge0$.
+
+Let $A$ be a set of real numbers. Let $m>1$ be such that $m\in A$. Then $m\ge0$.
+= Let $A$ be a set of real numbers. Suppose that $m\in A$ and $m>1$. Then $m\ge0$.
+
+Let $A$ be a set of real numbers. Let $m>1$ with $m\in A$. Then $m\ge0$.
+= Let $A$ be a set of real numbers. Suppose that $m\in A$ and $m>1$. Then $m\ge0$.
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m>1$ and $m\in A$. Then $m\ge0$.\end{proof}
+~ \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $m$ be an integer. Suppose that $m>1$ and $m\in A$. Then $m\ge0$.\end{proof}
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m>1$ and $m\notin A$. Then $m\ge0$.\end{proof}
+! its form is read, and what it says is not
+
+\begin{theorem}Let $a$ be a real number. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $m>1$ and $m=2a$. Then $m\ge0$.\end{proof}
+! its form is read, and what it says is not
+
+\begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Suppose that $k>1$ and $k=n+1$. Then $n\ge0$.\end{proof}
+= \begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $k>1$ be an integer. Suppose that $k=n+1$. Then $n\ge0$.\end{proof}
+
+\begin{theorem}Let $A$ be a set of integers. Then $\pi=\pi$.\end{theorem}\begin{proof}For every $m>1$ with $m\in A$ we have $m\ge2$.\end{proof}
+= \begin{theorem}Let $A$ be a set of integers. Then $\pi=\pi$.\end{theorem}\begin{proof}For every integer $m>1$ with $m\in A$ we have $m\ge2$.\end{proof}
+
+# An object that a proof chooses, and other words of a result in a proof
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}There is a real number $m$ satisfying $a<m<b$.\end{proof}
+= \begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}There is a real number $m$ with $a<m<b$.\end{proof}
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}Choose a real number $m$ with $a<m<b$.\end{proof}
+= \begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}There is a real number $m$ with $a<m<b$.\end{proof}
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}Now choose a real number $m$ such that $a<m<b$.\end{proof}
+= \begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}There is a real number $m$ with $a<m<b$.\end{proof}
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}We can find a real number $m$ with $a<m<b$.\end{proof}
+= \begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}There is a real number $m$ with $a<m<b$.\end{proof}
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}Hence we can choose a real number $m$ with $a<m<b$.\end{proof}
+= \begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}There is a real number $m$ with $a<m<b$.\end{proof}
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}Then we can find a real number $m$ with $a<m<b$.\end{proof}
+= \begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}There is a real number $m$ with $a<m<b$.\end{proof}
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}Choose a real number $m$ with $a<m<b$. If $m>1$, then $m^2>1$.\end{proof}
+! its letter holds in that sentence alone
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}Choose any real number $m$ with $a<m<b$.\end{proof}
+! no form reads its beginning
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}Take a real number $m$ with $a<m<b$.\end{proof}
+! no form reads its beginning
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}Choose a real number $m$.\end{proof}
+! no form reads its beginning
+
+\begin{theorem}Let $a$ and $b$ be real numbers with $a<b$. Then $\pi=\pi$.\end{theorem}\begin{proof}Choose a real number $a$ with $a>1$. Then $a>0$.\end{proof}
+! no form reads its beginning
+
+\begin{theorem}Let $A$ be a finite set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Choose a real number $m$ with $m>x$ for every $x\in A$.\end{proof}
+= \begin{theorem}Let $A$ be a finite set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}There is a real number $m$ with $m>x$ for every $x\in A$.\end{proof}
+
+\begin{theorem}Let $A$ be a finite set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}For every $x\in A$, we can choose a real number $m$ with $m>x$.\end{proof}
+= \begin{theorem}Let $A$ be a finite set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}For every $x\in A$, there is a real number $m$ with $m>x$.\end{proof}
+
+\begin{theorem}Let $A$ be a finite set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Choose a real number $m$ with $m>x$ for $x\in A$.\end{proof}
+! can mean one object for all values, or an object for each of them
+
+\begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Choose a prime $p$ such that $p$ divides $n$ if and only if $n$ is even.\end{proof}
+! no form reads its beginning
+
+\begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $p$ be a prime dividing $n$. Then $p\le n$.\end{proof}
+= \begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $p$ be a prime that divides $n$. Then $p\le n$.\end{proof}
+
+\begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $d$ be an integer dividing $n$. Then $d\le n$.\end{proof}
+= \begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $d$ be an integer that divides $n$. Then $d\le n$.\end{proof}
+
+\begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}There is a prime $p$ dividing $2n$.\end{proof}
+= \begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}There is a prime $p$ that divides $2n$.\end{proof}
+
+Let $n$ be a positive integer. There is a prime $p$ dividing $2n$.
+= Let $n$ be a positive integer. There is a prime $p$ that divides $2n$.
+
+\begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Every prime $p$ dividing $n$ satisfies $p\le n$.\end{proof}
+= \begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Every prime $p$ that divides $n$ satisfies $p\le n$.\end{proof}
+
+\begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $p$ be a prime not dividing $n$. Then $p\ge2$.\end{proof}
+= \begin{theorem}Let $n$ be a positive integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Let $p$ be a prime that does not divide $n$. Then $p\ge2$.\end{proof}
+
+\begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $n$ is even if and only if $n+2$ is.\end{proof}
+= \begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $n$ is even if and only if $n+2$ is even.\end{proof}
+
+\begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $n$ is odd whenever $n+2$ is.\end{proof}
+= \begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}If $n+2$ is odd, then $n$ is odd.\end{proof}
+
+\begin{theorem}Let $n$ be an integer. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $n$ is not prime if $n+2$ is.\end{proof}
+! its form is read, and what it says is not
+
+\begin{theorem}Let $x$ be a real number. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $x^2+1>0$ \cite[Thm.~2]{Smith}.\end{proof}
+= \begin{theorem}Let $x$ be a real number. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $x^2+1>0$.\end{proof}
+
+\begin{theorem}Let $x$ be a real number. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $x^2+1>0$ (see \cite{Smith}).\end{proof}
+= \begin{theorem}Let $x$ be a real number. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $x^2+1>0$.\end{proof}
+
+\begin{theorem}Let $x$ be a real number. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $x^2+1>0$ by Theorem~2 of \cite{Smith}.\end{proof}
+! none reads it with "by Theorem 2 of
+
+# `not every` behind words that join the sentence to the text, and behind `, but`
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Then not every element of $A$ is positive.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Not every element of $A$ is positive.\end{proof}
+
+Let $A$ be a set of real numbers. Then not every element of $A$ is positive.
+= Let $A$ be a set of real numbers. Not every element of $A$ is positive.
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Then, not every element of $A$ is positive.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Not every element of $A$ is positive.\end{proof}
+
+Let $A$ be a set of real numbers. Then, not every element of $A$ is positive.
+= Let $A$ be a set of real numbers. Not every element of $A$ is positive.
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}We have that not every element of $A$ is positive.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Not every element of $A$ is positive.\end{proof}
+
+Let $A$ be a set of real numbers. We have that not every element of $A$ is positive.
+= Let $A$ be a set of real numbers. Not every element of $A$ is positive.
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Then not all elements of $A$ are positive.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Not every element of $A$ is positive.\end{proof}
+
+Let $A$ be a set of real numbers. Then not all elements of $A$ are positive.
+= Let $A$ be a set of real numbers. Not every element of $A$ is positive.
+
+Then not every prime is odd.
+= Hence not every prime is odd.
+
+\begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $A$ is not empty, but not every element of $A$ is positive.\end{proof}
+= \begin{theorem}Let $A$ be a set of real numbers. Then $\pi=\pi$.\end{theorem}\begin{proof}Then $A$ is not empty. Not every element of $A$ is positive.\end{proof}
+
+Let $A$ be a set of real numbers. Then $A$ is not empty, but not every element of $A$ is positive.
+= Let $A$ be a set of real numbers. Then $A$ is not empty. Not every element of $A$ is positive.
+
+Let $A$ be a set of real numbers. Not every element of $A$ is positive or $A$ is empty.
+! is empty" after that
+
+Let $A$ be a set of real numbers. Then not every element of $A$ is positive or $A$ is empty.
+! is empty" after that
+
+Let $A$ be a set of real numbers. Then not only is $A$ empty.
+! no form reads its beginning "Then not only is
+
+Let $A$ be a set of real numbers. If $A$ is not empty, then $0<1$, but not every element of $A$ is positive.
+= Let $A$ be a set of real numbers. If $A$ is not empty, then $0<1$. If $A$ is not empty, then not every element of $A$ is positive.

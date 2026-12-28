@@ -12411,6 +12411,21 @@ def partsNamed (bs : List Bind) (np : List Chunk) (out new : List BindInfo) : M 
   let own : List Codes := bs.flatMap fun b => match b with | .noun np => if isParts np then [] else npOwn np | b => lettersOfBind b
   if let some b := new.find? fun b => out.any (·.name == b.name) && !own.contains b.name then fail E.undefined b.name
 
+/-- The domain `d` of the letters `vs`, where another part of the same phrase `bs` puts them in a set of real numbers: `$m>1$ with $m\in A$`, `$m>1$ and
+$m\in A$`. The bound alone would make an integer of an index letter; there it is a real number (`realByPlace`), as every other letter. `before`: what is
+bound in front of them. -/
+def placedDomain (bs : List Bind) (vs : List Codes) (d : MT) (before : List BindInfo) : M MT := do
+  let hs : List Clause := bs.flatMap fun b => match b with
+    | .ifCond φ => [.fact φ]
+    | .every ws e => if (Math.aloneOf e).2 then [] else ws.map fun w => .fact (.chain (.id w) [(.mem, e)])
+    | _ => []
+  if hs.isEmpty || !Math.boundAlone d || !vs.any Math.isIndexLetter then return d
+  let st ← get
+  -- (inside a clause, `before` has only the names of the letters and what kind of object they are: that `A` is a set of integers is said where the text introduces it)
+  let known := before.filter (·.pred.isSome) ++ st.envBinders ++ st.fixed.map (·.2) ++ before
+  let placed ← vs.allM fun v => if Math.isIndexLetter v then realByPlace (before.map fun b => (b.name, b.ty)).reverse known hs v else pure true
+  pure (if placed then (Math.aloneOf d).1 else d)
+
 /-- What `act` reads stands behind the noun phrase of the type `k` (`St.numeralsOf`). -/
 def ofType {α : Type} (k : Option Nat) (act : M α) : M α := do
   modify fun st => { st with numeralsOf := k }
@@ -12446,7 +12461,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
         out := out ++ (← ensureBuilts [d] (before ++ out))
         out := out ++ (← ensureBuiltsN [d] (before ++ out))
         out := out ++ (← ensureProducts [d] (before ++ out))
-        out ← once out (← everyAfter (before ++ out) vs d)
+        out ← once out (← everyAfter (before ++ out) vs (← placedDomain bs vs d (before ++ out)))
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
       -- part of the domain of the last one
       | .ifCond φ => do
@@ -31249,12 +31264,14 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     -- the variable, then the property it is chosen with, then the definitions
     -- (`Let $n\ge1$ be such that …`: the bound says what an index letter is, and is part of the
     -- property)
-    let dom : MT := match hyp with
+    let st ← get
+    -- (`Let $m>1$ be such that $m\in A$.`: a real number, whatever the letter)
+    let placed ← realByPlace (scopeOf st.envBinders ++ scopeOf (st.fixedAt c.ctx.sec)) (st.envBinders ++ st.fixed.map (·.2)) [hyp] v
+    let dom : MT := if placed then .id w!"\\mathbb{R}" else match hyp with
       | .both (.fact (.chain (.id w) [(.ge, _)]) :: _) | .both (.fact (.chain (.id w) [(.gt, _)]) :: _) =>
         if w == v && Math.isIndexLetter v then .id w!"\\mathbb{Z}" else Grammar.bareDomain v
       -- (`Let $m$ be such that $F$ depends only on the first $m$ terms.`: a number of terms)
       | _ => if countedLetter v hyp then .id w!"\\mathbb{N}" else Grammar.bareDomain v
-    let st ← get
     let known := c.ctx.kind != .text && st.envBinders.any (·.name == v) && st.opened.any fun o => o.env == st.curEnv && o.sent != c.idx && o.name == v &&
       o.how == .byLet && !usedSince st c.idx o
     let uses := clauseUses 16 hyp
@@ -31264,7 +31281,7 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
         | some (w, d) => if w == v && !rest.isEmpty && !known then some (.every [v] (Math.alone d), rest) else none
         | none => none)
       | _ => none
-    let bounded := given.filter fun _ => Math.isIndexLetter v
+    let bounded := given.filter fun _ => Math.isIndexLetter v && !placed
     let more : Bool ← match bounded with
       | some (b, _) => tryCatch (do
           let bs ← bindersInfos [b] st.envBinders
@@ -35523,9 +35540,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let asWritten := if Notation.declares s.toks then s.toks else Notation.logBases (s.toks.length + 1) s.toks
   let asWritten := if made then asWritten else Natural.timesHyphen asWritten
   let naming : Bool := (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) || Natural.has [w!"called", w!"call", w!"say", w!"said"] (Natural.items asWritten)
-  -- (`Then we can find a real number $C$ such that …`, `$A$ has an element $x$ with $x\le y$ for all $y\in A$.`)
+  -- (`Then we can find a real number $C$ such that …`, `$A$ has an element $x$ with $x\le y$ for all $y\in A$.`; in a proof
+  -- also `Choose a real number $m$ with $a<m<b$.`)
   let asWritten := if made || s.ctx.kind == .text && !naming then asWritten else
-    Natural.hasAsThere (Natural.foundThere (naming || match s.ctx.kind with | .result _ => true | _ => false) asWritten)
+    Natural.hasAsThere (Natural.foundThere (naming || match s.ctx.kind with | .result _ => true | _ => false) (if s.ctx.kind == .proof then some avoidVars else none) asWritten)
   -- (`Let $\pi<x$.`: `Let $x>\pi$.`)
   let asWritten := if made then asWritten else
     Natural.constantsBehind (fun n => Compile.constName n || (n != w!"e" && n != w!"i" && st0.vocab.symbols.any (·.sym == n))) avoidVars asWritten
@@ -36037,7 +36055,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- is the reading of the sentence)
   let statementAlt : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ => if made then [] else
     let statements := if inResult then Flex.statementForms avoidVars s.toks
-      else if s.ctx.kind == .text then Flex.hypothesisForms (Flex.sentenceBody s.toks) else []
+      else if s.ctx.kind == .text then Flex.hypothesisForms (Flex.sentenceBody s.toks)
+      -- (`If $a>2$, then $A$, whereas if $a<0$, then $B$.` in a proof too: two statements, each under its own condition. The grammar reads one with both)
+      else if s.ctx.kind == .proof then (Flex.ifsForm (Flex.sentenceBody s.toks)).toList else []
     let written := if inResult then Flex.statementForms avoidVars asWritten else []
     (statements ++ (statements ++ written).map (·.map finish)).eraseDups.filterMap fun v =>
       (v.mapM reworded).map fun ps => (ps.flatten, [])
