@@ -16756,6 +16756,9 @@ Let $a\star b=a+b+ab$ for all $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y
 For $a,b\in\mathbb{R}$ let $a\star b=a+b+ab$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x\star y\ge0$. \end{theorem}
 = For $a,b\in\mathbb{R}$ let $a\star b=a+b+ab$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $(2x)\star y\ge0$. \end{theorem}
 
+For real numbers $x$ and $y$ we define $x\star y\coloneqq x+y+xy$. \begin{theorem} For every real number $x$ we have $2x\star0=2x$. \end{theorem}
+= For real numbers $x$ and $y$ we define $x\star y\coloneqq x+y+xy$. \begin{theorem} For every real number $x$ we have $(2x)\star0=2x$. \end{theorem}
+
 Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $2x\oplus y\ge0$. \end{theorem}
 = Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $(2x)\oplus y\ge0$. \end{theorem}
 

@@ -38116,7 +38116,7 @@ def groupsOf : List Nat → List PTok → List (Nat × List PTok)
     | none => []
 
 /-- The signs of the operations that a sentence defines by an equation with the range behind it, `Define $x\star y=x+2y$ for $x,y\in\mathbb{R}$.`: its first formula is the
-equation. -/
+equation, in the source too (`For real numbers $x$ and $y$ we define $x\star y=x+2y$.` comes here with the range behind it, `Natural.writtenDefinition`). -/
 def opsDefined (toks : List PTok) : List Codes :=
   let signOf (ts : List PTok) : Option Codes := match Natural.letterAt (Natural.bodyOf ts) with
     | some (_, op :: r) => match op.tok with
@@ -38124,8 +38124,11 @@ def opsDefined (toks : List PTok) : List Codes :=
           some (92 :: n) else none
       | _ => none
     | _ => none
-  let signs : List (Option Codes) := (Natural.items toks).filterMap fun i => match i with | .mt ts => some (signOf ts) | _ => none
-  if signs.head?.any (·.isSome) then signs.filterMap id else []
+  let formulas : List (List PTok) := (Natural.items toks).filterMap fun i => match i with | .mt ts => some ts | _ => none
+  let place (ts : List PTok) : Nat := ((Natural.bodyOf ts).head?.map fun (p : PTok) => p.pos).getD 0
+  match formulas.head?, formulas.getLast? with
+  | some a, some b => if (signOf a).isSome && place a ≤ place b then formulas.filterMap signOf else []
+  | _, _ => []
 
 open Compile in
 /-- The notations `tpls` of the article in the formulas of a sentence (`Notation.rewriteAll`). A letter that the result, the sentence or the formula
