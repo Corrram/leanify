@@ -13597,6 +13597,12 @@ Then $x+y$ is positive if $x$ and $y$ are positive, where $x$ and $y$ are real n
 Moreover, if $x$ and $y$ are nonzero, then $xy\ne0$, where $x$ and $y$ are real numbers.
 = Let $x$ and $y$ be real numbers. If $x$ and $y$ are nonzero, then $xy\ne0$.
 
+If $n$ and $m$ are odd integers, then $nm$ is odd, where $n$ and $m$ are integers.
+= Let $n$ and $m$ be integers. If $n$ and $m$ are odd integers, then $nm$ is odd.
+
+If $x$ and $y$ are positive numbers, then $x+y>0$, where $x$ and $y$ are real numbers.
+= Let $x$ and $y$ be real numbers. If $x$ and $y$ are positive numbers, then $x+y>0$.
+
 # A letter that a range in front introduces anew, and a later sentence that names it
 
 Let $x>0$. For every real number $x$ we have $x^2\ge0$. Then $x>0$.
