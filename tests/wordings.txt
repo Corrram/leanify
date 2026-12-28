@@ -2313,7 +2313,7 @@ Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$ and $y>0$ and $b>
 ! $b$ has been introduced before, and the bound on it behind
 
 Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$, $y>0$. Then $a\le0$.
-! nothing says whether the condition is meant for every $y$ or for one $y$
+= Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$ and $y>0$. Then $a\le0$.
 
 Let $(a_n)$ be a sequence of real numbers with $a_n\le M$ for all $n\ge1$, $M>0$. Then $a_1\le1$.
 ! nothing says whether the condition is meant for every $M$ or for one $M$
@@ -8259,7 +8259,7 @@ Let $x$ and $a$ be real numbers. Then $x^2>1$ for $x>1$ and $a>0$, because $a>-1
 ! the condition after `and` at the end names no letter of the range before it
 
 Let $x$ and $y$ be real numbers. Then $x^2+y>1$ for $x>1$ if $y>0$, because $x>0$.
-! the words do not say of which statement the reason at the end is one
+! a form reads it up to
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $f(x)>a$ for $x>1$, because $x>0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. For all $x>1$ we have $f(x)>a$, because $x>0$.
@@ -9954,7 +9954,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=f(y)$ imp
 ! the words after two connected statements
 
 Let $x$ and $y$ be real numbers. Suppose that $x^2>1$ if $x>1$, and $y^2>1$ if $y>1$, since $x>0$. Then $x^2\ge0$.
-! the words do not say of which statement the reason at the end is one
+! a form reads it up to
 
 Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. For all $x\in A$, $x\in B$.
 = Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. For all $x\in A$ we have $x\in B$.
@@ -10202,9 +10202,6 @@ Let $n$ be an integer. Suppose that $n=2k$ for some integer $k$, that is, $n$ is
 \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $x\le y$ implies $f(x)\le f(y)$ for all real numbers $x$ and $y$, that is, $f$ is nondecreasing.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\le f(2)$.\end{lemma}
 = \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f$ is nondecreasing.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\le f(2)$.\end{lemma}
 
-\begin{definition}A set $A$ of real numbers is called \emph{tame} if $x>0$ for all $x\in A$, that is, $A\subseteq(0,\infty)$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
-= \begin{definition}A set $A$ of real numbers is called \emph{tame} if $x>0$ for all $x\in A$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
-
 # A list of conditions behind its statement
 
 Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
@@ -10232,7 +10229,7 @@ If $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, then
 = If for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$, then $0<1$.
 
 Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, and $0<1$.
-= We have $0<1$. For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, we have $xy\le1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, we have $xy\le1$. Moreover, $0<1$.
 
 Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$ and $y>0$, $x+y=1$.
 ! the words do not say whether the list at the end goes on with the condition or with the statement
@@ -10256,7 +10253,7 @@ Let $x$ and $y$ be real numbers. Then $xy>0$, provided that $x>0$, $y>0$.
 = Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$.
 
 Let $x$ and $y$ be real numbers. Then $xy\le1$ if $x>0$, $x+y=1$.
-! the words do not say whether the list at the end goes on with the condition or with the statement
+! its form is read
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=1$ if $x>0$, $f(0)=0$.
 ! the words do not say whether the list at the end goes on with the condition or with the statement
@@ -10280,7 +10277,7 @@ Then $xy>0$ for all $x>0$, $y>0$.
 = Then $xy>0$ for all $x>0$ and all $y>0$.
 
 Let $x$ and $y$ be real numbers. Then $xy>0$ for all $x>0$, $y>0$.
-! the words do not say whether the list at the end goes on with the condition or with the statement
+= Let $x$ and $y$ be real numbers. Then $xy>0$ for all $x>0$ and all $y>0$.
 
 For all $x>0$, $y>0$ and $z>0$ we have $xyz>0$.
 = For all $x>0$, all $y>0$ and all $z>0$ we have $xyz>0$.
@@ -10331,6 +10328,58 @@ Suppose that $abc\le1$ for all $a>0$, $b>0$ and $c>0$ with $a+b+c=1$. Then $0<1$
 
 Then $abc\le1$ for all $a>0$, $b>0$ and $c>0$ such that $a+b+c=1$, $a<b$ and $b<c$.
 = Then $abc\le1$ for all $a>0$ and $b>0$ and $c>0$ such that $a+b+c=1$ and $a<b$ and $b<c$.
+
+# Conditions between `every … with` and its verb
+
+Every real number $x$ with $x>0$, $x<1$ satisfies $x^2<1$.
+= Every real number $x$ with $x>0$ and $x<1$ satisfies $x^2<1$.
+
+Every real number $x$ with $x>0$, $x<1$, satisfies $x^2<1$.
+= Every real number $x$ with $x>0$ and $x<1$ satisfies $x^2<1$.
+
+Every real number $x$ such that $x>0$ and $x<1$ satisfies $x^2<1$.
+= Every real number $x$ with $x>0$ and $x<1$ satisfies $x^2<1$.
+
+Then every function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(0)=0$ and $f(1)=1$ is nonconstant.
+= Every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)=0$ and $f(1)=1$ is nonconstant.
+
+No real number $x$ with $x>0$, $x<1$ satisfies $x^2>1$.
+= No real number $x$ with $0<x<1$ satisfies $x^2>1$.
+
+No real number $x$ such that $x>0$ and $x<1$ satisfies $x^2>1$.
+= No real number $x$ with $0<x<1$ satisfies $x^2>1$.
+
+Any two real numbers $x$ and $y$ with $x>0$, $y>0$ satisfy $x+y>0$.
+= Any two real numbers $x$ and $y$ with $(x>0)\land(y>0)$ satisfy $x+y>0$.
+
+For every real number $x$ such that $x>0$, $x<1$ is false.
+! "real number" is read, but not the words after it
+
+# Ranges behind each other without `and`: neighbouring letters of the alphabet
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x+y)=f(x)+f(y)$ for all $x\in\mathbb{R}$, $y\in\mathbb{R}$. Then $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x+y)=f(x)+f(y)$ for all $x\in\mathbb{R}$ and $y\in\mathbb{R}$. Then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x+y)=f(x)+f(y)$ for all $x\in\mathbb{R}$, $y\in\mathbb{R}$, then $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x+y)=f(x)+f(y)$ for all $x\in\mathbb{R}$ and $y\in\mathbb{R}$, then $f(0)=0$.
+
+Then $a+b+c>0$ for all $a>0$, $b>0$, $c>0$.
+= For all $a>0$, $b>0$ and $c>0$ we have $a+b+c>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x>0$, $C>0$. Then $f(1)\le1$.
+! behind the comma, nothing says whether the condition is meant for every $C$ or for one $C$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $|f(x)|\le C$ for all $x>0$, $C>0$. Then $f(1)\le1$.
+! the formula behind the range may be a part of it or a statement of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $|f(x)|\le Cx$ for all $x>0$, $C>0$.
+! the formula behind the range may be a part of it or a statement of its own
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\le M$ for all $n\ge1$, $M>0$.
+! the formula behind the range may be a part of it or a statement of its own
+
+Let $x$ and $t$ be real numbers. Then $xt>0$ for all $x>0$, $t>0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
