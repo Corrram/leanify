@@ -823,7 +823,7 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
         | [.mt ts] => !(headsOf ts).isEmpty && (headsOf ts).all e.indices.contains
         | _ => false)
       -- (`for all real numbers $a$ and $b$` where a `b` is in force: a letter alone is no condition, and the range introduces it again)
-      let bare : Bool := match last with | [.mt ts] => (Natural.single ts).isSome | _ => false
+      let bare : Bool := match last with | [.mt ts] => (singles ts).any (!·.isEmpty) | _ => false
       if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !ranges && !bare && !e.lenient then unclear unclearRange
       else .ok (some ({ s with words := is.take j }, is.drop j))
   | _ => .ok none

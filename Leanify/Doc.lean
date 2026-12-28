@@ -5199,7 +5199,9 @@ def binderDomain (vs : List Codes) (d : MT) (sc : Scope := []) : M (Ty × Option
         if s == w!"@subsets" || s == w!"@psubsets" then some { isSet := true, inside := if everything b then none else some x } else none
       -- (`$A\in\mathcal{A}$` for a set `\mathcal{A}` of subsets of `X`)
       | (.fn _ .prop, some _), .id _ => (setsIn st0 d).map fun x => { isSet := true, inside := some x }
-      | (t, some _), d => if (t.bound || Elab.ofElements V t) && !(match t with | .fn _ _ => true | _ => false) then some { inside := some d } else none
+      | (t, some _), d => if (t.bound || Elab.ofElements V t) && !(match t with | .fn _ _ => true | _ => false) then some { inside := some d }
+        -- (`$x\in F$` with a set `F` of real numbers, or `$k\in\{1,\dots,m\}$`: for the notions of the elements of such a set, `objShape`)
+        else if t == .real then some { of := some d } else none
       | _, _ => none
     Elab.noteOrigin vs origin
     if isAlone && r.1 == Ty.real then pure (r.1, ← aloneKind vs d r.2) else pure r
@@ -6155,6 +6157,44 @@ def kindParts (p : Tm) : Option (List Ty × List Tm) :=
       body.conjuncts.filter fun c => match c with | .inst _ | .tt => false | _ => true)
   | _ => none
 
+/-- The mark in front of a letter of a shape that is no parameter of the notion: `Y` for a notion of the maps `f\colon X\to Y` whose condition names `X` alone. The
+definition says it for some `Y`, and an object of the notion has any formula in its place. -/
+def hiddenMark : Codes := w!"@hidden "
+
+/-- The mark of the shape of an object that a formula or an earlier sentence puts into a set, `$x\in H$`, and not the words of its noun phrase (`an element of $H$`). -/
+def memberMark : Codes := w!"@in "
+
+/-- The mark of the shape of a notion that is defined for the elements or the subsets of a structure, a group or a space, and not for those of a mere set `E\subseteq\mathbb{R}`. -/
+def wholeMark : Codes := w!"@whole "
+
+/-- What stands under the mark `k`. -/
+def underMark (k : Codes) : MT → Option MT
+  | .app (.id h) [d] => if h == k then some d else none
+  | _ => none
+
+/-- The shape `m` of the subject of a notion with the mark at the letters `hs`. -/
+def hideIn (hs : List Codes) : Nat → MT → MT
+  | 0, m => m
+  | f + 1, m =>
+    let h := hideIn hs f
+    match m with
+    | .id n => if hs.contains n then .id (hiddenMark ++ n) else m
+    | .sub a b => .sub (h a) (h b)
+    | .sup a b => .sup (h a) (h b)
+    | .add a b => .add (h a) (h b)
+    | .minus a b => .minus (h a) (h b)
+    | .mul a b => .mul (h a) (h b)
+    | .div a b => .div (h a) (h b)
+    | .frac a b => .frac (h a) (h b)
+    | .interval a b => .interval (h a) (h b)
+    | .app g as => .app (h g) (as.map h)
+    | .tuple xs => .tuple (xs.map h)
+    | .ival a b l r => .ival (h a) (h b) l r
+    | .setOf x d cs => .setOf x (h d) (cs.map h)
+    | .chain a rs => .chain (h a) (rs.map fun (r, b) => (r, h b))
+    | .sig g d c => .sig g (h d) (h c)
+    | m => m
+
 /-- Match the formula `p` of the subject of a notion, in which the variables `vs` are
 unknowns, with the formula `t` of an object: the values of the unknowns that make the two the
 same formula (`n` is `9` where `\mathbb{R}^n\to\mathbb{R}^n` meets
@@ -6167,7 +6207,7 @@ def mtMatch (vs : List Codes) : Nat → MT → MT → List (Codes × MT) → Opt
       else (ps.zip ts).foldlM (fun a (pq : MT × MT) => mtMatch vs f pq.1 pq.2 a) acc
     match p, t with
     | .id n, _ =>
-      if vs.contains n then
+      if vs.contains n || hiddenMark.isPrefixOf n then
         match acc.lookup n with
         | some u => (mtMatch [] f u t []).map fun _ => acc
         | none => some (acc ++ [(n, t)])
@@ -6189,6 +6229,9 @@ def mtMatch (vs : List Codes) : Nat → MT → MT → List (Codes × MT) → Opt
     | .app g as, .app g' as' => many (g :: as) (g' :: as')
     | .tuple xs, .tuple xs' => many xs xs'
     | .ival a b l r, .ival a' b' l' r' => if l == l' && r == r' then many [a, b] [a', b'] else none
+    -- (`\{1,\dots,n\}`)
+    | .setOf x d cs, .setOf x' d' cs' => many (x :: d :: cs) (x' :: d' :: cs')
+    | .chain a rs, .chain a' rs' => if rs.map (·.1) == rs'.map (·.1) then many (a :: rs.map (·.2)) (a' :: rs'.map (·.2)) else none
     | .sig _ d c, .sig _ d' c' => many [d, c] [d', c']
     | _, _ => none
 
@@ -6196,12 +6239,18 @@ def mtMatch (vs : List Codes) : Nat → MT → MT → List (Codes × MT) → Opt
 def mtShort : Nat → MT → Codes
   | 0, _ => w!"\\ldots"
   | f + 1, m => match m with
-    | .id n => n
+    | .id n => if hiddenMark.isPrefixOf n then n.drop hiddenMark.length else n
     | .num k => (Nat.toDigits 10 k).map Char.toNat
     | .sup b e => mtShort f b ++ w!"^{" ++ mtShort f e ++ w!"}"
     | .sub b e => mtShort f b ++ w!"_{" ++ mtShort f e ++ w!"}"
     | .sig _ d c => mtShort f d ++ w!"\\to " ++ mtShort f c
+    | .app (.id k) [d] => if k == memberMark || k == wholeMark then mtShort f d else w!"\\ldots"
     | _ => w!"\\ldots"
+
+/-- A shape as text: `$X\to Y$`, and `of $[a,b]$` for the objects of a set. -/
+def shapeText (m : MT) : Codes :=
+  let s := mtShort 6 m
+  (match m with | .sig .. => w!"$" | _ => w!"of $") ++ (if s == w!"\\ldots" then (Elab.shortText 16 m).getD s else s) ++ w!"$"
 
 /-- A noun phrase with several parts (`a path $P$ in $G$ from $u$ to $w$`) as one shape: its parts, each a formula
 under its preposition. -/
@@ -6234,7 +6283,10 @@ def shapeMatch (vs : List Codes) (p o : MT) : Option (List (Codes × MT)) :=
     | _ => match os.find? fun wm => ofWords.contains wm.1 with
       | some wm => mtMatch vs 64 p wm.2 []
       | none => none
-  | none, none => mtMatch vs 64 p o []
+  -- (a notion of the functions `f\colon I\to\mathbb{R}`, said of `$g\colon J\to(0,\infty)$`: a real function)
+  | none, none => (mtMatch vs 64 p o []).orElse fun _ => match p, o with
+    | .sig _ d c, .sig _ d' _ => if Math.sameTerm 4 c (.id w!"\\mathbb{R}") then mtMatch vs 64 d d' [] else none
+    | _, _ => none
 
 /-- Whether a shape names the variable `n`. -/
 def shapeNames (n : Codes) (p : MT) : Bool := match shapeMatch [n] p p with
@@ -6249,9 +6301,77 @@ def shapeSaid (p : MT) : Codes := match shapeParts p with
   | some ps => ((ps.map fun wm => wm.1 ++ w!" $" ++ mtShort 6 wm.2 ++ w!"$").intersperse w!" ").flatten
   | none => w!"$" ++ mtShort 6 p ++ w!"$"
 
+/-- The set in which the formula of a noun phrase puts its object, with its mark: `X` for `a point $x\in X$` and `a set $A\subseteq X$`. -/
+def memberShape (cs : List Chunk) : Option MT := cs.findSome? fun c => match c with
+  | .m ts => match Math.parseFormula ts with
+    | some (.chain (.id _) [(r, d)]) => if r == .mem || r == .subset then some (.app (.id memberMark) [d]) else none
+    | _ => none
+  | _ => none
+
+/-- The shape `m` of the subject of a definition in a result with the letters `env`: with `wholeMark`, if it is a structure (`Let $G$ be a group. An element $x$ of $G$ is called …`). `none`: a set
+that names none of the letters. -/
+def shapeOfSubject (env : List Codes) (m : MT) : M (Option MT) := do
+  let st ← get
+  let member := underMark memberMark m
+  let d := member.getD m
+  if member.isSome && !env.any (shapeNames · d) then return none
+  pure (some (match d with
+    | .id n => if env.contains n && !((Elab.originOf st n).any fun o => Elab.ofMereSet o.words) then .app (.id wholeMark) [d] else d
+    | _ => d))
+
+/-- Whether the text puts the set `s` into the set `n`, in one step or in several. -/
+def liesIn (st : St) (n : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, s => match s with
+    | .id m => (Elab.originOf st m).any fun o => o.inside.any fun d => (match d with | .id k => k == n | _ => false) || liesIn st n f d
+    | _ => false
+
+/-- A set that the text names by a letter, also a difference, an intersection or a union of such sets, and `\{1,\dots,m\}`: not the one of `$x>0$`. -/
+def namedSet : Nat → MT → Option MT
+  | 0, _ => none
+  | f + 1, d => match d with
+    | .id _ | .sub (.id _) _ => some d
+    | .setOf (.id v) _ _ => if v == Math.intervalVar then some d else none
+    | .app (.id op) [a, _] => if [w!"\\setminus", w!"\\cap", w!"\\cup"].contains op && (namedSet f a).isSome then some d else none
+    | _ => none
+
+/-- The set to which a notion with the shape `p` (`whole`: with its mark) refers, where it is said of an object of the set `d`. What is defined for the points of a space is said of a point of a mere
+set `A\subseteq X` in `X`; for `$x\in H$` with a subgroup `H` of `G`, it can be meant in `H` or in `G`, and the error names the two. So can what is defined for the elements of a mere set `S`, said of
+an element of `T\subseteq S`. `none`: the set does not say it (`$x\in\mathbb{R}$`), and the letter in force does. `member`: the set stands in a formula, and not behind `of`. -/
+def setMeant (st : St) (sc : Scope) (p : MT) (whole member : Bool) (d : MT) : Except (MT × MT) (Option MT) :=
+  -- (`$x\in V\setminus\{0\}$`: an element of `V`. A point of `E\setminus F` with sets of real numbers: one of `E`, or one of the difference)
+  let rec stripped : Nat → MT → MT
+    | 0, d => d
+    | f + 1, d => match d with
+      | .app (.id op) [a, b] => if op == w!"\\setminus" && (whole || match b with | .finset _ => true | _ => false) then stripped f a else d
+      | _ => d
+  let d := if member then stripped 8 d else d
+  if whole then
+    let (rs, hs) := Elab.outermost st 8 d
+    match rs.foldl (fun acc r => if acc.any (Math.sameTerm 16 r ·) then acc else acc ++ [r]) [], hs with
+    | [r], [] => .ok (some r)
+    | [r], h :: _ => if member then .error (h, r) else .ok (some d)
+    | _, _ => .ok (some d)
+  else match p with
+    | .id n =>
+      let inForce : Bool := (lookupLocal sc n).isSome
+      if !member then .ok (some d) else
+      let numbers : Bool := match d with
+        | .id m | .sub (.id m) _ => (w!"\\mathbb").isPrefixOf m
+        | .setOf .. => inForce
+        | _ => inForce && !sc.any fun x => shapeNames x.1 d
+      if numbers then .ok none else
+      match d with
+      | .id m => if m != n && inForce && liesIn st n 8 d then .error (d, p) else .ok (some d)
+      | .app (.id op) [a, _] => if op == w!"\\cap" || op == w!"\\cup" || op == w!"\\setminus" then .error (d, a) else .ok (some d)
+      | _ => .ok (some d)
+    -- (`$A\subseteq\{1,\dots,n-1\}$`, of a notion of the subsets of `\{1,\dots,n\}`, with `n` in force)
+    | .setOf .. => if member && !Math.sameTerm 64 d p && sc.any fun x => shapeNames x.1 p && shapeNames x.1 d then .error (d, p) else .ok (some d)
+    | _ => .ok (some d)
+
 /-- The shape of the object `k` of the scope, as `notionShapes` has the shapes of the subjects
 of notions: the signature with which the map `k` was bound in this result, or the complement
-of the noun it was bound with (`a subset $B$ of $Y$`), or all its parts where it has several. -/
+of the noun it was bound with (`a subset $B$ of $Y$`), or all its parts where it has several. Of `$y\in Y$` and `$B\subseteq Y$`: the set `Y`, with `memberMark`. -/
 def objShape (k : Codes) : M (Option MT) := do
   let st ← get
   let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
@@ -6262,7 +6382,18 @@ def objShape (k : Codes) : M (Option MT) := do
     return some (.sig (.id k) d c)
   match st.complements.find? fun ((e, n, _) : Nat × Codes × List MTok) => n == k && here e with
   | some (_, _, ts) => pure (Math.parseFormula ts)
-  | none => pure none
+  | none =>
+    let origin := Elab.originOf st k
+    -- (`Let $e$ be the identity of $H$.`: an element of `H`. `Let $a\in T$ be an integer.`)
+    -- (`$x\in F$` with a set `F` of real numbers: `binderDomain`)
+    let described := origin.bind fun o => if o.isSet then none else o.of.bind fun d => if o.words.isEmpty then namedSet 8 d else match d with
+      | .id n => if (Elab.originOf st n).any (·.isSet) then some d else none
+      | _ => none
+    let inText := (st.opened.find? fun o => o.name == k && here o.env).bind fun o => match o.bind with
+      | .every _ d => namedSet 8 d
+      | .noun np => ((memberShape np).bind (underMark memberMark)).bind (namedSet 8)
+      | _ => none
+    pure (((origin.bind (·.inside)).orElse fun _ => described.orElse fun _ => inText).map fun d => .app (.id memberMark) [d])
 
 /-- The parts of a noun phrase: the formulas after `of`, `in`, `on`, `over`, `from`, `to` and `between` (`between $u$
 and $w$`: both), each with its preposition. -/
@@ -6371,23 +6502,39 @@ def notionParams (sc : Scope) (i : Nat) (name : List Codes) (obj : Option MT := 
   let tys := argTys ns.length (((st.globs[i]?).map (·.ty)).getD .prop)
   -- (the values that the shape of the object gives them: `n` is `9` for a map
   -- `\mathbb{R}^9\to\mathbb{R}^9` where the notion is one of maps `\mathbb{R}^n\to\mathbb{R}^n`)
-  let shape := st.notionShapes.lookup i
+  let said := quoted name
+  let marked := st.notionShapes.lookup i
+  let whole := marked.bind (underMark wholeMark)
+  let shape := whole.orElse fun _ => marked
+  let member := obj.bind (underMark memberMark)
+  let obj : Option MT ← match shape, member.orElse fun _ => obj with
+    | some p, some d =>
+      if (match d with | .sig .. => true | _ => false) || !ns.any (shapeNames · p) then pure (some d) else
+      match setMeant st sc p whole.isSome member.isSome d with
+      | .ok d => pure d
+      | .error (a, b) => fail E.finding (said ++ w!" is defined for the objects " ++ shapeText p ++ w!", and it can be meant in " ++ (shapeText a).drop 3 ++ w!" or in " ++ (shapeText b).drop 3 ++
+          w!" here: say in which with the noun phrase that introduces the object (Let $x$ be a " ++ (name.intersperse [32]).flatten ++ w!" element of " ++ (shapeText b).drop 3 ++
+          w!".), or write the condition in formulas")
+    | _, o => pure o
   let values : Option (List (Codes × MT)) := match shape, obj with
     | some p, some o => shapeMatch ns p o
     | _, _ => some []
   let σ : List (Codes × MT) := values.getD []
-  let said := quoted name
   -- (an object given with words of the same kind that no values of the variables make the subject's: the notion is
   -- about other objects)
   if let (some p, some o, none) := (shape, obj, values) then
     if (shapeParts p).isSome then
       fail E.finding (said ++ w!" is defined for objects given " ++ shapeSaid p ++ w!", and it is said here of one given " ++ shapeSaid o)
+    -- (`$g\colon X\to Y$`, of a notion of the maps `f\colon X\to X`: the letter `X` in force is not the one of the definition)
+    if (match p, o with | .sig .., .sig .. => true | _, _ => false) && ns.any (shapeNames · p) then
+      fail E.finding (said ++ w!" is defined for the objects " ++ shapeText p ++ w!", and it is said here of an object " ++ shapeText o ++
+        w!", which is not of that form: define the notion for these objects as well, or write the condition in formulas")
   -- (a shape of another form: no values of the variables make it the subject's)
   if let (some p, some o, []) := (shape, obj, σ) then
     if ns.any fun n => (lookupLocal sc n).isNone then
-      fail E.finding (said ++ w!" is defined for the objects $" ++ mtShort 6 p ++ w!"$ with $" ++ ((ns.intersperse w!"$, $").flatten) ++
-        w!"$ of the result of its definition, and it is said here of an object $" ++ mtShort 6 o ++
-        w!"$, which no value of " ++ (if ns.length == 1 then w!"it" else w!"them") ++ w!" makes of that form")
+      fail E.finding (said ++ w!" is defined for the objects " ++ shapeText p ++ w!" with $" ++ ((ns.intersperse w!"$, $").flatten) ++
+        w!"$ of the result of its definition, and it is said here of an object " ++ shapeText o ++
+        w!", which no value of " ++ (if ns.length == 1 then w!"it" else w!"them") ++ w!" makes of that form")
   let objSays : Codes := match shape, obj with
     | some _, some _ => w!", and the object it is said of does not give it"
     | some _, none => w!", and the object it is said of is not bound with a signature or a complement that gives it"
@@ -6415,6 +6562,20 @@ def notionParams (sc : Scope) (i : Nat) (name : List Codes) (obj : Option MT := 
             w!"$, and the object it is said of here is not given with them")
       match lookupLocal sc n with
       | some (j, t) =>
+        -- (`$b\in B$` with a subset `B` of `Y`, of a notion of the points of the subsets of `X`, with `X` in force as well)
+        let elements : Bool := match t with | .fn a .prop => Elab.ofElements st.vocab a | _ => false
+        let around : Option Codes := if !elements then none else σ.findSome? fun (_, m) => match Elab.outermost st 8 m with
+          | ([.id r], _) => if r != n && !Math.sameTerm 16 m (.id r) && (lookupLocal sc r).any (·.2 == t) then some r else none
+          | _ => none
+        if let some r := around then
+          fail E.finding (said ++ w!" is defined with $" ++ n ++ w!"$ of the result of its definition, and the object it is said of lies in $" ++ r ++
+            w!"$ here: introduce this object with the letter $" ++ n ++ w!"$ for $" ++ r ++ w!"$, or write the condition in formulas")
+        -- (`Then $xy$ is central.` with two groups `G` and `H` in force, and nothing says where `xy` lies)
+        if whole.any (shapeNames n) && obj.isNone then
+          let another := sc.find? fun (k, t') => k != n && t' == t && !((Elab.originOf st k).any fun o => Elab.ofMereSet o.words || Elab.ofSubstructure o.words)
+          if let some (k, _) := another then
+            fail E.finding (said ++ w!" is defined for the objects of $" ++ n ++ w!"$, and it can be meant in $" ++ n ++ w!"$ or in $" ++ k ++
+              w!"$ here: say in which with the noun phrase that introduces the object, or write the condition in formulas")
         Elab.notHidden sc i n j
         pure (.loc j, t)
       | none =>
@@ -7500,6 +7661,12 @@ def notOfPartText (ws : List Codes) (p : Part) : Codes :=
 /-- Words about the topology of a set of elements. -/
 def topologicalWords : List Codes := [w!"open", w!"closed", w!"clopen", w!"dense", w!"perfect", w!"meagre", w!"meager"]
 
+/-- Whether the text says one of the words `ws` of the outermost set around the set `s` of elements: `group`, for a subgroup of a subgroup of the group `G`. -/
+def wholeSaid (st : St) (s : MT) (ws : List Codes) : Bool :=
+  (Elab.outermost st 8 s).1.any fun r => match r with
+    | .id n | .sub (.id n) _ => (Elab.originOf st n).any fun o => o.words.any ws.contains
+    | _ => false
+
 /-- The words `ws` that are said of a subset of the mere subset `s` of a space `X` in the field `structures`: `Let $U\subseteq A$ be open.` can be meant in `X` or in the
 subspace `A`, which is a finding. After `Let $A$ be an open subset of $X$.` the two are the same. -/
 def topologyOfPart (sc : Scope) (ws : List Codes) (aty : Ty) (s : MT) : M Unit := do
@@ -7570,10 +7737,52 @@ def spaceAround (sc : Scope) (a : Codes) (aty : Ty) : Nat → MT → M (Option M
         | true, [_, m] => inSet m
         | _, _ => pure none
       else if [w!"\\cup", w!"\\cap", w!"\\setminus"].contains op then common args
+      else if op == w!"@bigcup" || op == w!"@bigcap" then common (args.getLast?.toList)
       else pure ((signature op).map (·.2))
     -- (the preimage of a set under a map with its signature)
     | .app (.sup (.id g) (.neg (.num 1))) [_] => pure ((signature g).map (·.1))
+    -- (`$\{x\in X:f(x)>0\}$`)
+    | .setOf _ d _ => inSet d
     | _ => pure none
+
+/-- Whether the text in force says one of the words `ws` of an object that it introduces. -/
+def saidOfObjects (st : St) (ws : List Codes) : Bool :=
+  st.origins.any fun (e, _, o) => (e == st.curEnv || st.curProved == some e) && o.words.any ws.contains
+
+/-- The group in which a subgroup is normal that the text writes as a formula or describes in words: `G`, for `\ker f` and `f^{-1}(N)` with `f\colon G\to H`, for the center of `G`, and for
+`M\cap N` and `MN` with normal subgroups `M` and `N` of `G`; `H`, for `f(N)`. `none`: the text does not say it. The second value: whether such a set can be nothing but a subgroup. -/
+def groupAround (st : St) (s : MT) : Option MT × Bool :=
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  let signature (m : MT) : Option (MT × MT) := match m with
+    | .id g => (st.objSigs.find? fun (x : Nat × Codes × MT × MT) => x.2.1 == g && here x.1).map (·.2.2)
+    | _ => none
+  -- (the center of a subgroup of `G` can be meant to be normal in both)
+  let whole (m : MT) : Option MT := match m with
+    | .id n => if (Elab.originOf st n).any (·.inside.isSome) then none else some m
+    | _ => none
+  let ofNormal (m : MT) : Option MT := match m with
+    | .id n | .sub (.id n) _ => (Elab.originOf st n).bind fun o => if o.words.contains w!"normal" || o.said.any (Elab.hasWords · w!"normal") then o.inside else none
+    | _ => none
+  let common (a b : MT) : Option MT := (ofNormal a).bind fun r => if (ofNormal b).any (Math.sameTerm 16 r) then some r else none
+  match s with
+  | .app (.id op) args =>
+    if op == w!"@the" then
+      let says (ws : List Codes) : Bool := args.any fun x => match x with | .text t => ws.contains t | _ => false
+      match args.filter fun x => match x with | .text _ => false | _ => true with
+      | [m] =>
+        if says [w!"kernel"] then ((signature m).map (·.1), true) else if says [w!"image"] then ((signature m).map (·.2), false) else
+        if says [w!"center", w!"centre", w!"commutator"] then (whole m, true) else (none, false)
+      | [a, b] => if says [w!"image"] then ((signature b).map (·.2), false) else if says [w!"intersection", w!"product"] then (common a b, false) else (none, false)
+      | _ => (none, false)
+    else match args with
+      | [m] => if op == w!"\\ker" then ((signature m).map (·.1), true) else match signature (.id op) with
+        | some (_, c) => (some c, false)
+        | none => if op == w!"Z" then (whole m, true) else (none, false)
+      | [a, b] => (if op == w!"\\cap" then common a b else none, false)
+      | _ => (none, false)
+  | .app (.sup g (.neg (.num 1))) [_] => ((signature g).map (·.1), false)
+  | .mul a b => (common a b, false)
+  | _ => (none, false)
 
 /-- A finding about `$J$ is prime` after `Let $J$ be an ideal of $I$.` with an ideal `I` of `R`: the text itself takes `I` for a ring there, and `prime` can be meant in `I` or in `R`.
 `words`: those with which the text has introduced `J`. -/
@@ -8476,12 +8685,17 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     let own : Option Tm := if ty != .fn .real .real then none else stS.sigDom.map (shift 1 0)
     if let some p ← phraseOnDomain sc m (.loc 0, ty) own ats then return Tm.lam ty .tt p
     pure (Tm.lam ty .tt (Notation.betaApply m.pred (ats.map (·.2.1) ++ [.loc 0])))
-  -- (`a subset $A$ of $X$ that is both open and closed`, `a nonempty open and closed subset of $X$`: open in `X`, as in `an open subset of $X$`)
+  -- (`a subset $A$ of $X$ that is both open and closed`, `a nonempty open and closed subset of $X$`: open in `X`, as in `an open subset of $X$`. `a subgroup of $G$ that
+  -- is not normal`, `a normal abelian subgroup of $G$`: normal in `G`, and no normal space)
+  let stW ← get
   let ofSubsets : Bool := match elementType ty with | some (t, isSet) => isSet && !t.bound && Elab.ofElements V t | none => false
+  let ofGroup : Bool := (wordsOf (np.takeWhile fun ch => match ch with | .w w => w != w!"of" | _ => true)).any [w!"subgroup", w!"subgroups"].contains ||
+    ((complementOf np).bind Math.parseFormula).any (wholeSaid stW · [w!"group", w!"groups"])
   let inWhole (m : Modifier) : Option (Modifier × List Chunk) := do
     let [.w w] := m.phrase | none
-    if !topologicalWords.contains w || !ofSubsets || !(V.nouns.any fun n => n.arg.isSome && n.ty == ty) then none
+    if !ofSubsets || !(V.nouns.any fun n => n.arg.isSome && n.ty == ty) then none
     let comp ← complementOf np
+    if !(topologicalWords.contains w || (w == w!"normal" && ofGroup)) then none
     let m' ← V.mods.find? fun m' => m'.ty == m.ty && !m'.prenominal && m'.phrase == [PItem.w w, PItem.w w!"in", PItem.v]
     some (m', [.w w, .w w!"in", .m comp])
   let slotPred (m : Modifier) (cs : List Chunk) : M Tm := do inPart m.phrase (← match inWhole m with | some (m', cs') => slotPred m' cs' | none => slotPred m cs)
@@ -8541,7 +8755,8 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         if a.own && el.bound && (st.values[i]?).any speaksOfWhole then
           fail E.stop (partText isSet (a.whole.getD (← Elab.wholeName el)) ((npOwn np).headD []) a ((nm.intersperse [32]).flatten) (nounText np))
     notionDomain i nm ty (functionOn np) (← get).pendingSeq
-    let ps ← notionParams outer i nm (chunksShape np)
+    -- (`let $y\in Y$ be a far point`: far in `Y`)
+    let ps ← notionParams outer i nm ((chunksShape np).orElse fun _ => memberShape np)
     let (t, gty, _) ← Elab.globAtArgs i g.ty g.doms (ps.map (·.2) ++ [ty])
     let t := ps.foldl (fun acc (a : Tm × Ty) => Tm.app acc (shift 1 0 a.1)) t
     let gty := ps.foldl (fun (acc : Ty) _ => match acc with | .fn _ b => b | b => b) gty
@@ -8711,7 +8926,8 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
             V.mods.filterMap fun m => if m.prenominal || m.ty != ty then none else
               match m.phrase.reverse with
               | .v :: .w i :: front =>
-                if i != w!"in" || !Notation.hasSlots front.reverse && front.isEmpty then none else
+                -- (`a subset of $X$ that is normal`, of a space `X`: a normal space, and no normal subgroup)
+                if i != w!"in" || !Notation.hasSlots front.reverse && front.isEmpty || (ofSubsets && !ofGroup && front == [PItem.w w!"normal"]) then none else
                 (Notation.matchPrefix front.reverse cs []).map fun (_, r) =>
                   ((m, cs.take (cs.length - r.length) ++ [.w w!"in", .m comp] ++ r), r)
               | _ => none
@@ -9128,7 +9344,8 @@ def nounPhrase1 (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         if lead.any (fun (c : Chunk) => match c with | .w w => w == w!"and" | _ => false) then some (lead.filter (fun c => !(fun (c : Chunk) => match c with | .w w => w == w!"and" | _ => false) c) ++ h.drop lead.length) else none] do
       if let some np' := alt then
         set st0
-        if let some b ← tryCatch (some <$> nounPhrase1Core np' outer) (fun _ => pure none) then return b
+        -- (`tame and increasing sequence`, with a word of the article: `notionsLast`)
+        if let some b ← tryCatch (some <$> nounPhraseOwn np' outer) (fun _ => pure none) then return b
         set st0
     if let some np' := asNoun then
       set st0
@@ -10248,7 +10465,9 @@ def nounPhraseOf (np : List Chunk) (outer : Scope := []) : M BindInfo := do
 
 /-- Notes where the noun phrase `np` puts its object `b` (`St.origins`); of `a sequence $(A_n)$ of subsets of $[0,1]$`, where it puts each of the sets. -/
 def notePhrase (np : List Chunk) (outer : Scope) (b : BindInfo) : M Unit := do
-  Elab.noteOrigin [b.name] (← phraseOrigin np outer (match b.ty with | .fn .real (.fn t .prop) => .fn t .prop | t => t) true).1
+  let origin := (← phraseOrigin np outer (match b.ty with | .fn .real (.fn t .prop) => .fn t .prop | t => t) true).1
+  -- (`a point $x\in F$` with a set `F` of real numbers: as in `binderDomain`)
+  Elab.noteOrigin [b.name] (origin.orElse fun _ => if b.ty != .real then none else ((memberShape np).bind (underMark memberMark)).map fun d => { of := some d })
 
 /-- The definition that has left the letter `v` bound as its index, where no later sentence has introduced `v` itself. -/
 def boundIndex (st : St) (v : Codes) : Option Nat :=
@@ -10934,10 +11153,57 @@ def lettersOfBind (b : Bind) : List Codes :=
   | .hyp b => one b
   | b => one b
 
+/-- The letters in the terms of a chain after a plural noun, each with its token: `b` of `integers $a<b+1$`. Not after `real numbers`: a letter that nothing introduces is one. -/
+def chainTerms (np : List Chunk) : List (Codes × List MTok) :=
+  let isWord (c : Chunk) : Bool := match c with | .w _ | .p 45 => true | _ => false
+  let words := wordsOf (np.takeWhile isWord)
+  if words.any [w!"real", w!"reals"].contains || words == [w!"numbers"] then [] else
+  match np.dropWhile isWord with
+  | .m ts :: _ =>
+    let pieces : List (List MTok) := ts.foldr (fun t acc => if (Math.relOf t).isSome then [] :: acc else match acc with
+      | p :: r => (t :: p) :: r
+      | [] => [[t]]) [[]]
+    let found := pieces.flatMap fun p => if p.length < 2 then [] else
+      match (Math.parseFormula p).bind (Grammar.termLetters 32) with
+      | some ls => p.filterMap fun t => (varName [t]).bind fun v => if ls.contains v && ![w!"e", w!"\\pi"].contains v then some (v, [t]) else none
+      | none => []
+    found.foldl (fun acc x => if acc.any (·.1 == x.1) then acc else acc ++ [x]) []
+  | _ => []
+
+/-- Whether the plural noun of a phrase for all objects (`every`) is said of the letter `w` of its chain too, `b` of `for all integers $a<b$`. A noun for numbers is not said of a letter
+that one gives to other numbers: `x` in `for all primes $p\le x$` and `\varepsilon` in `for all integers $n>1/\varepsilon$` are real numbers, `n` in `for all primes $p\mid n$` is an integer. Such a
+letter is bound as in `for every prime $p\le x$`. In a term only letters like the first one are meant (`$a<b+1$`, and not `c` of `$n>2c$`). -/
+def ofTheNoun (np : List Chunk) (every : Bool) (w : Codes) : Bool :=
+  let isWord (c : Chunk) : Bool := match c with | .w _ | .p 45 => true | _ => false
+  let words := wordsOf (np.takeWhile isWord)
+  let numbers : Bool := words.getLast?.any [w!"integers", w!"primes", w!"numbers", w!"rationals", w!"naturals"].contains && !words.any [w!"real", w!"reals"].contains && words != [w!"numbers"]
+  if !every || !numbers then true else
+  match np.dropWhile isWord with
+  | .m ts :: _ =>
+    let single (p : List MTok) : Option Codes := match p with
+      | [.id _] | [.cmd _] => varName p
+      | _ => if (match Math.parseFormula p with | some (.sub (.id _) (.num _)) | some (.hat (.id _)) => true | _ => false) then varName p else none
+    let pieces : List (List MTok) := ts.foldr (fun t acc => if (Math.relOf t).isSome then [] :: acc else match acc with
+      | p :: r => (t :: p) :: r
+      | [] => [[t]]) [[]]
+    let direct := (pieces.map fun p => p.takeWhile (· != .cmd w!"pmod")).filterMap single
+    let v : Codes := direct.headD w
+    let order : Bool := match Math.parseFormula ts with | some (.chain _ rest) => rest.all fun x => [Rel.lt, .le, .gt, .ge].contains x.1 | _ => false
+    let greek (x : Codes) : Bool := x.head? == some 92 && Math.markBase x != w!"\\ell" && Math.greekNames.contains (Math.markBase (x.drop 1))
+    let real (x : Codes) : Bool := [w!"x", w!"y", w!"z", w!"t"].contains (Math.markBase x) || greek x
+    if words.any [w!"prime", w!"primes"].contains then [w!"p", w!"q", w!"r", w!"s", w!"l", w!"\\ell", w!"P", w!"Q"].contains (Math.markBase w)
+    else if Math.isIndexLetter v then Math.isIndexLetter w || (order && direct.contains w && !real w)
+    else if Math.isIndexLetter w then false
+    -- (`for all integers $a<x<b$`: all three)
+    else if direct.contains w then real v || !real w || (direct.drop 1).dropLast.contains w
+    else Grammar.besideLetters v w
+  | _ => true
+
 /-- A chain after a plural noun, `integers $m<n$` or `elements $x<y$ of $A$ with $φ$`: the noun phrase of one name, the names of the chain with their
 tokens, and the conditions, which are the chain and what stands after `with`. `ne`: also of two letters with a relation that is no order, `real numbers
-$x\ne y$`, `integers $a\equiv b\pmod5$`, where the letters are ones for objects of one kind; `every`: of any two letters, in a phrase for all objects. -/
-def pluralChain (np : List Chunk) (ne : Bool := false) (every : Bool := false) : Option ((List MTok → List Chunk) × List (Codes × List MTok) × List MT) := do
+$x\ne y$`, `integers $a\equiv b\pmod5$`, where the letters are ones for objects of one kind; `every`: of any two letters, in a phrase for all objects. `terms`: letters of
+its terms that are objects of the noun too (`chainTerms`). -/
+def pluralChain (np : List Chunk) (ne : Bool := false) (every : Bool := false) (terms : List (Codes × List MTok) := []) : Option ((List MTok → List Chunk) × List (Codes × List MTok) × List MT) := do
   let isWord (c : Chunk) : Bool := match c with | .w _ | .p 45 => true | _ => false
   let isOne (ws : List Codes) (c : Chunk) : Bool := match c with | .w w => ws.contains w | _ => false
   let head := (np.takeWhile isWord).takeWhile fun c => !isOne [w!"of", w!"in", w!"on", w!"over", w!"from", w!"with"] c
@@ -10970,8 +11236,10 @@ def pluralChain (np : List Chunk) (ne : Bool := false) (every : Bool := false) :
   let names := (pieces.map fun p => p.takeWhile (· != .cmd w!"pmod")).filterMap fun p => match p with
     | [.id _] | [.cmd _] => (varName p).map (·, p)
     | _ => if (match Math.parseFormula p with | some (.sub (.id _) (.num _)) | some (.hat (.id _)) => true | _ => false) then (varName p).map (·, p) else none
+  if names.isEmpty then none
+  let names := names ++ terms.filter fun x => !names.any (·.1 == x.1)
   if (names.map (·.1)).eraseDups.length < 2 || (names.map (·.1)).eraseDups.length != names.length then none
-  if pair && !(match names with | [a, b] => (every || Grammar.besideLetters a.1 b.1) && a.1 != [101] && b.1 != [101] | _ => false) then none
+  if pair && !(match names with | a :: bs => bs.all fun b => (every || Grammar.besideLetters a.1 b.1) && a.1 != [101] && b.1 != [101] | _ => false) then none
   some (fun v => match comp with
     | [.w _, .m _] => before ++ comp ++ [.m v]
     | _ => before ++ [.m v] ++ comp, names, m :: conds)
@@ -10984,7 +11252,7 @@ In a hypothesis (`named`, the letters that its statement names) a new letter tha
 $x>M$`: these are returned apart. -/
 def pluralNouns (known : Codes → Bool) (named : Option (List Codes)) (np : List Chunk) (ne : Bool := false) (every : Bool := false) :
     Except Codes (List Codes × List Bind × List Bind) :=
-  match pluralChain np ne every with
+  match pluralChain np ne every ((chainTerms np).filter fun x => !known x.1 && ofTheNoun np every x.1) with
   | none => .ok ([], [.noun np], [])
   | some (phrase, names, conds) =>
     match names with
@@ -11004,7 +11272,7 @@ where
     let says (v : Codes) : Bool := match named with
       | some ns => ns.contains v || (conds.drop 1).any (MT.mentions v 64)
       | none => true
-    let mine := new.filter fun o => says o.1
+    let mine := new.filter fun o => says o.1 && ofTheNoun np every o.1
     let out := (new.filter fun o => !says o.1).map (·.1)
     -- (`all primes $p\equiv a\pmod n$`: the congruence is no bound that a noun phrase reads)
     let congruent : Bool := match conds with | .chain _ [(.equiv, _)] :: _ => true | _ => false
@@ -11028,9 +11296,12 @@ def pluralBind (known : Codes → Bool) (named : Option (List Codes)) (b : Bind)
   | b => pure ([], b)
 where
   many (bs : List Bind) : Except Codes (List Codes × Bind) := do
-    let (out, ns, cs, _) ← bs.foldlM (fun (acc : List Codes × List Bind × List Bind × List Codes) b => match b with
+    let (out, ns, cs, _) ← bs.zipIdx.foldlM (fun (acc : List Codes × List Bind × List Bind × List Codes) (b, i) => match b with
       | .noun np => do
-        let (o, ns, cs) ← pluralNouns (fun v => known v || acc.2.2.2.contains v) named np ne every
+        -- (`integers $a<c+1$ and $c$`: the list introduces `c` itself)
+        let later := (bs.drop (i + 1)).flatMap lettersOfBind
+        let inTerms := (chainTerms np).map (·.1)
+        let (o, ns, cs) ← pluralNouns (fun v => known v || acc.2.2.2.contains v || (later.contains v && inTerms.contains v)) named np ne every
         pure (acc.1 ++ o, acc.2.1 ++ ns, acc.2.2.1 ++ cs, acc.2.2.2 ++ ns.flatMap lettersOfBind)
       | b => pure (acc.1, acc.2.1 ++ [b], acc.2.2.1, acc.2.2.2 ++ lettersOfBind b)) ([], [], [], [])
     pure (out, .many (ns ++ cs))
@@ -12878,7 +13149,9 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
       | .app (.id s) [x] => if s == w!"@subsets" then (if isSet then some x else none) else if isSet then none else some m.2
       | d => if isSet then setsIn stS d else some d
     let known ← match inside with | some s => isPart (typed ++ outer) el s | none => pure false
-    Elab.noteOrigin [v] (if known then some { isSet, inside } else none)
+    -- (`If $x\in F$, …` with a set `F` of real numbers: as in `binderDomain`)
+    let ofNumbers : Option MT := if t == .real then (mems.find? (·.1 == v)).map (·.2) else none
+    Elab.noteOrigin [v] (if known then some { isSet, inside } else ofNumbers.map fun d => { of := some d })
   -- (an index letter about which the condition says no more than its bounds is an integer, `If
   -- $n\ge2$, then …`, as the letter of a bound alone)
   let stC ← get
@@ -17441,7 +17714,7 @@ def boundsOfRange (vs : List Codes) (there : Bool) (b : Bind) : List Within × L
     | .ifCond φ => (aboutOf 8 φ, [φ], freeIds 64 [] φ, match φ with | .chain (.id v) [_] => [v] | _ => [])
     | .noun np =>
       -- (`integers $m<n$`)
-      let own := (npOwn np ++ npNew np ++ ((pluralChain np true true).elim [] fun x => x.2.1.map (·.1))).eraseDups
+      let own := (npOwn np ++ npNew np ++ ((pluralChain np true true).elim [] fun x => (x.2.1.map (·.1)).filter (ofTheNoun np true))).eraseDups
       let names := (mathsOf np).flatMap fun ts => ts.filterMap fun t => match t with | .id v => some v | _ => none
       (own, (npSays np).filter fun m => (match m with | .chain .. | .conj _ | .land .. => true | _ => false) && (freeIds 64 [] m).any own.contains, own ++ names, [])
     | b =>
@@ -19936,7 +20209,8 @@ def pluralIn (every : Bool) (sc : Scope) (named : Option (List Codes)) (b : Bind
     | some (_, names, _) => names
     | none => []
   let names := nps.flatMap namesOf
-  if names.isEmpty then return ([], b)
+  let terms := (nps.flatMap chainTerms).filter fun x => !names.any (·.1 == x.1)
+  if names.isEmpty && terms.isEmpty then return ([], b)
   let st ← get
   let loose := onlyLoose st (sc.map (·.1))
   let mut known : List Codes := []
@@ -19945,10 +20219,15 @@ def pluralIn (every : Bool) (sc : Scope) (named : Option (List Codes)) (b : Bind
     let new := !(← newLetters sc m).isEmpty
     if !new && !loose v then known := v :: known
     if new && st.unreadHere v && !(nps.any fun np => (namesOf np).head?.any (·.1 == v)) then fail E.undefined v
+  -- (`all integers $n>N+1$`: a number `N` that an earlier claim has introduced)
+  for (v, ts) in terms do
+    let some m := Math.parseFormula ts | continue
+    if (← newLetters sc m).isEmpty || loose v then known := v :: known
+    else if st.unreadHere v then fail E.undefined v
   for np in nps do
     if let some (phrase, _ :: others, _) := pluralChain np (ne := !every) every then
       for (v, ts) in others do
-        if loose v && !(every && (← sameObject v (.noun (phrase ts)))) then fail E.final (takenUp every v)
+        if loose v && ofTheNoun np every v && !(every && (← sameObject v (.noun (phrase ts)))) then fail E.final (takenUp every v)
   match pluralBind known.contains named b (ne := !every) every with
   | .error e => fail E.final e
   | .ok r => pure r
@@ -21110,8 +21389,9 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
     if !params.isEmpty then
       modify fun st => { st with implicits := st.implicits ++ [(i, params.map (·.name))] }
       -- (the signature or the complement of the subject, from which a use finds them)
-      if let some sh := chunksShape subj then
-        modify fun st => { st with notionShapes := st.notionShapes ++ [(i, sh)] }
+      if let some sh ← ((chunksShape subj).orElse fun _ => memberShape subj).elim (pure none) (shapeOfSubject (env.map (·.name))) then
+        let hidden := (env.map (·.name)).filter fun v => !params.any (·.name == v)
+        modify fun st => { st with notionShapes := st.notionShapes ++ [(i, hideIn hidden 64 sh)] }
     else recordDomain i subj s.name s.ty
     let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
     notTwice names i noun
@@ -21150,7 +21430,7 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
     -- subject names, are its parameters, as of a notion of the objects of a noun phrase
     -- above; not of a notion of types)
     let given : List Codes := match ← objShape b.name with
-      | some p => (env.map (·.name)).filter fun v => shapeNames v p
+      | some p => if (underMark memberMark p).isSome then [] else (env.map (·.name)).filter fun v => shapeNames v p
       | none => []
     let uses : List Bool := if ofType then env.map fun _ => false else
       ((List.range env.length).zip (withoutCounted env (fun i => i == k || (env[i]? : Option BindInfo).any fun a => given.contains a.name)
@@ -21175,8 +21455,9 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
       (params.foldr (fun e acc => .lam e.ty .tt acc) (.lam b.ty (if ofType then holdsAt b.pred (.loc 0) else .tt) chain))
     if !params.isEmpty then
       modify fun st => { st with implicits := st.implicits ++ [(i, params.map (·.name))] }
-      if let some sh ← objShape b.name then
-        modify fun st => { st with notionShapes := st.notionShapes ++ [(i, sh)] }
+      if let some sh ← (← objShape b.name).elim (pure none) (shapeOfSubject (env.map (·.name))) then
+        let hidden := (env.map (·.name)).filter fun v => !params.any (·.name == v)
+        modify fun st => { st with notionShapes := st.notionShapes ++ [(i, hideIn hidden 64 sh)] }
     else recordDomain i [] b.name b.ty
     -- (`Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is NAME if …`: a word for sequences, as after `A sequence $(a_n)$ … is called`, `notionDomain`)
     if params.isEmpty && b.ty == .fn .real .real then
@@ -21763,6 +22044,81 @@ def notionOf (st : St) (name : List Codes) : Option (List Codes × Bool) :=
     if w.take 3 == w!"non" && w.length > 5 && !noNegation.contains w && (st.notions.lookup [w.drop 3]).isSome then some ([w.drop 3], true) else none
   | _ => none
 
+/-- The formula of a composition `g\circ f` or an inverse `f^{-1}` of maps that the text has bound with their signatures, from its term, and its domain and codomain. -/
+def exprSignature (sc : Scope) : Nat → Tm → M (Option (MT × MT × MT))
+  | 0, _ => pure none
+  | f + 1, t => do
+    let st ← get
+    let same (m : MT) : M Bool := do
+      let r ← tryCatch (do pure (some (← Elab.term 100000 sc none m).1)) fun _ => pure none
+      set st
+      pure (r == some t)
+    match t with
+    | .loc j => match sc[j]? with
+      | some (k, _) => match ← objShape k with
+        | some (.sig _ d c) => pure (some (.id k, d, c))
+        | _ => pure none
+      | none => pure none
+    | .app (.app _ a) b => do
+      let some (ma, da, ca) ← exprSignature sc f a | return none
+      let some (mb, db, cb) ← exprSignature sc f b | return none
+      let m : MT := .app (.id w!"\\circ") [ma, mb]
+      pure (if Math.sameTerm 16 da cb && (← same m) then some (m, db, ca) else none)
+    | .app _ a => do
+      let some (ma, da, ca) ← exprSignature sc f a | return none
+      let m : MT := .sup ma (.neg (.num 1))
+      pure (if ← same m then some (m, ca, da) else none)
+    -- (of functions between sets of real numbers, `x\mapsto g(f(x))`)
+    | .lam .real .tt (.app a inner) => do
+      if occursLoc 0 a then return none
+      let some (ma, da, ca) ← exprSignature sc f (lowerBy 1 a) | return none
+      if inner == .loc 0 then return some (ma, da, ca)
+      let some (mb, db, cb) ← exprSignature sc f (.lam .real .tt inner) | return none
+      let m : MT := .app (.id w!"\\circ") [ma, mb]
+      pure (if Math.sameTerm 16 da cb && (← same m) then some (m, db, ca) else none)
+    | _ => pure none
+
+/-- The set in which a term about elements lies: that of all its letters (`$xy^{-1}$` with `$x,y\in G$`, `$A\cup B$` with subsets of `X`), and of a value `$f(x)$` or an image `$f(A)$` the
+codomain of `f`, of a preimage `$f^{-1}(B)$` its domain. -/
+def termInside (sc : Scope) (t : Tm) : M (Option MT) := do
+  let st ← get
+  if let .app (.loc j) _ := t then
+    if let some (k, _) := sc[j]? then
+      if let some (.sig _ _ c) ← objShape k then return some (.app (.id memberMark) [c])
+  let isEl (ty : Ty) : Bool := match ty with | .fn _ _ => false | _ => Elab.ofElements st.vocab ty
+  let isSet (ty : Ty) : Bool := match ty with | .fn a .prop => isEl a | _ => false
+  -- (`$\varphi(x)$`, `$\varphi(A)$` and `$\varphi^{-1}(B)$` with a map `\varphi\colon G\to H` of the vocabulary)
+  let letters := sc.zipIdx.filter fun x => occursLoc x.2 t
+  let same (m : MT) : M Bool := do
+    let r ← tryCatch (do pure (some (← Elab.term 100000 sc none m).1)) fun _ => pure none
+    set st
+    pure (r == some t)
+  if letters.length == 2 then
+    for ((f, tf), _) in letters do
+      if isEl tf || isSet tf then continue
+      let some (.sig _ d c) ← objShape f | continue
+      for ((a, ta), _) in letters do
+        if a == f || !(isEl ta || isSet ta) then continue
+        if ← same (.app (.id f) [.id a]) then return some (.app (.id memberMark) [c])
+        if isSet ta then
+          if ← same (.app (.sup (.id f) (.neg (.num 1))) [.id a]) then return some (.app (.id memberMark) [d])
+  let mut out : List MT := []
+  for ((k, ty), j) in sc.zipIdx do
+    -- (another term with such a map: not where `x` lies)
+    if !(isEl ty || isSet ty || ty == .real || (match ty with | .kind _ => true | _ => false)) && occursLoc j t then return none
+    if (isEl ty || isSet ty) && occursLoc j t then
+      match ← objShape k with
+      | some m => out := out ++ [m]
+      | none => if isSet ty then out := out ++ [.id k] else return none
+  let some m := out.head? | return none
+  if out.all (Math.sameTerm 16 m ·) then return some m
+  let under := out.map fun m => (underMark memberMark m).getD m
+  if under.all (Math.sameTerm 16 (under.headD m) ·) then return some (.app (.id memberMark) [under.headD m])
+  let around := under.map (Elab.outermost st 8)
+  match (around.flatMap (·.1)).foldl (fun acc r => if acc.any (Math.sameTerm 16 r ·) then acc else acc ++ [r]) [], around.flatMap (·.2) with
+  | [r], [] => pure (some r)
+  | _, _ => pure none
+
 /-- A notion of the article applied to a term. -/
 def notionApp (x : Tm × Ty) (name : List Codes) (sc : Scope := []) : M Tm := do
   let st ← get
@@ -21790,7 +22146,12 @@ def notionApp (x : Tm × Ty) (name : List Codes) (sc : Scope := []) : M Tm := do
     | .loc j => match sc[j]? with
       | some (k, _) => objShape k
       | none => pure none
-    | _ => pure none
+    -- (`$h\circ g$ is short` with maps `g\colon Y\to Z` and `h\colon Z\to W`: a map from `Y`)
+    | t => if ((st.implicits.lookup i).getD []).isEmpty then pure none else do
+      match st.notionShapes.lookup i, ← exprSignature sc 4 t with
+      | _, some (m, d, c) => pure (some (MT.sig m d c))
+      | some p, none => if (underMark wholeMark p).isSome then termInside sc t else pure none
+      | none, none => pure none
   if let .loc j := x.1 then
     if let some (k, _) := sc[j]? then
       let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e || e ≥ Elab.textEnv 0
@@ -22260,9 +22621,24 @@ def relativeAdj (sc : Scope) (x : Tm × Ty) (a : Codes) (s : Option MT := none) 
   -- (in the field `structures`, a word about the topology of a set: in the space around it)
   if ofSets && m.ty == aty && topologicalWords.contains a then
     let some f := s.orElse fun _ => key.map MT.id | return none
-    let some r ← spaceAround sc a aty 8 f | return none
+    let some r ← spaceAround sc a aty 8 f |
+      -- (the word alone is about the elements of all structures together, and so it is no statement about a space `X` itself)
+      let itself : Bool := key.any fun k => (Elab.originOf st k).any fun o => o.inside.isNone && o.words.any [w!"space", w!"spaces"].contains
+      if itself || (key.isNone && saidOfObjects st [w!"space", w!"spaces"]) then
+        fail E.stop (w!"`" ++ a ++ w!"` is a word about a structure, and nothing says here in which structure it is meant: name it (" ++ a ++ w!" in $X$)")
+      return none
     return (Grammar.nameToks r).orElse fun _ => (st.complements.find? fun (e : Nat × Codes × List MTok) =>
       (Math.parseFormula e.2.2).any (Math.sameTerm 16 r)).map fun e => e.2.2
+  -- (`$\ker f$ is normal`, `the center of $G$ is normal`: a normal subgroup, and no normal space)
+  if ofSets && m.ty == aty && a == w!"normal" && key.isNone then
+    let some f := s | return none
+    let (r, sure) := groupAround st f
+    if !sure && saidOfObjects st [w!"space", w!"spaces"] then return none
+    if let some ts := r.bind fun r => (Grammar.nameToks r).orElse fun _ => (st.complements.find? fun (e : Nat × Codes × List MTok) =>
+        (Math.parseFormula e.2.2).any (Math.sameTerm 16 r)).map fun e => e.2.2 then return some ts
+    if sure || saidOfObjects st [w!"group", w!"groups", w!"subgroup", w!"subgroups", w!"homomorphism", w!"homomorphisms"] then
+      fail E.stop w!"`normal` is said of a subgroup here, and nothing says in which group it is meant: name it (normal in $G$)"
+    return none
   let some k := key | return none
   let comp : Option (List MTok) :=
     (st.complements.find? (fun ((e, n, _) : Nat × Codes × List MTok) => n == k && (e == st.curEnv || st.curProved == some e))).map (·.2.2)
@@ -22275,6 +22651,8 @@ def relativeAdj (sc : Scope) (x : Tm × Ty) (a : Codes) (s : Option MT := none) 
   -- (`every element of $A$ is irreducible` with a mere subset `A` of a ring `R`: in `R`)
   let some mt := Math.parseFormula ts | return some ts
   let words := ((Elab.originOf st k).map (·.words)).getD []
+  -- (`$A$ is normal` of a closed subset `A` of a space `X`: a normal space, and no normal subgroup)
+  if ofSets && m.ty == aty && a == w!"normal" && wholeSaid st mt [w!"space", w!"spaces"] && !words.any [w!"subgroup", w!"subgroups"].contains then return none
   return match ← structureOfAdjective sc a words (m.ty == aty) aty mt with
     | some (_, p) => (p.whole.map (·.2)).orElse fun _ => some ts
     | none => some ts
@@ -27678,12 +28056,14 @@ def valueNotLoose (toks : List PTok) (globs : Nat) (sets : List Codes) : M Unit 
   let general : List Codes := Flex.namedValues ++ [w!"function", w!"functional", w!"map", w!"mapping", w!"polynomial", w!"sequence", w!"constant", w!"scalar", w!"parameter", w!"real",
     w!"set", w!"matrix", w!"vector", w!"operator"]
   let types : List Ty := [.real, .fn .real .real] ++ (st.globs.drop globs).map (·.ty)
-  let adjectives : List (List Codes) := [w!"natural"] :: (st.vocab.mods.filter fun m => types.contains m.ty).filterMap fun m =>
+  -- (`the triangular number $T_n$`: triangular is said of matrices, and of no number)
+  let adjectives (number : Bool) : List (List Codes) := [w!"natural"] :: (st.vocab.mods.filter fun m => if number then m.ty == .real else types.contains m.ty).filterMap fun m =>
     (m.phrase.mapM fun (i : PItem) => match i with | .w c => some c | _ => none).map List.reverse
   for ws in wordsInFront toks made do
     let words : List Codes := (ws.map (·.key)).reverse
     let before := (words.drop 1).dropWhile [w!"real", w!"valued", [45], w!"auxiliary", w!"corresponding", w!"associated", w!"standard", w!"usual"].contains
-    if words.head?.any [w!"integer", w!"prime", w!"rational"].contains || (words.head?.any general.contains && adjectives.any fun a => !a.isEmpty && before.take a.length == a) then
+    if words.head?.any [w!"integer", w!"prime", w!"rational"].contains || (words.head?.any general.contains &&
+        (adjectives (words.head? == some w!"number")).any fun a => !a.isEmpty && before.take a.length == a) then
       fail E.finding (w!"the words \"" ++ Natural.wordsText ws ++ w!"\" in front of the formula say something of the value that is not read: leave them out, or say it in a sentence of its own")
   -- (`Let $f(x)=\{x\}$.`: values that are sets of numbers)
   let rec ofSets : Ty → Bool
@@ -30516,7 +30896,9 @@ def nounsClaimed : Nat → Clause → List (Codes × List Codes)
       let kind : Bool := [w!"integer", w!"integers", w!"prime", w!"primes", w!"rational", w!"rationals"].any fun w => words.getLast? == some w ||
         ([w!"number", w!"numbers"].any fun n => words.getLast? == some n) && words.any [w!"rational", w!"irrational", w!"prime", w!"natural", w!"complex", w!"even", w!"odd",
           w!"composite", w!"whole", w!"algebraic", w!"transcendental"].contains
-      if m != Grammar.nounMark || !kind then [] else (freeIds 64 [] s).map (·, words)
+      -- (`If $n^2$ is even, then the integer $n$ is even.`: an index letter that nothing introduces is an integer without the noun)
+      let known (v : Codes) : Bool := (words == [w!"integer"] || words == [w!"integers"]) && Math.isIndexLetter v
+      if m != Grammar.nounMark || !kind then [] else ((freeIds 64 [] s).filter (!known ·)).map (·, words)
     | .both cs => cs.flatMap (nounsClaimed f)
     | .iffC p q | .orC p q | .xorC p q | .firstOf p q => nounsClaimed f p ++ nounsClaimed f q
     | .ifClause _ k | .ifThen _ k | .aliased _ k | .thereIs _ k => nounsClaimed f k

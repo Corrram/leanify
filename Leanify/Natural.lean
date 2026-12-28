@@ -545,6 +545,8 @@ structure Ctx where
   /-- The letters that the sentences in front of it introduce which the steps have split off: `x` for the second one of `Let $x\in A$. If $x$ is an
   integer, …` -/
   given : List Codes := []
+  /-- Those that a condition in front of it names, split off as well, which says no noun of them: `a` and `b` of `If $ab$ is odd, then the integers $a$ and $b$ are odd.` -/
+  conds : List Codes := []
   /-- Whether the sentence before it states a contradiction. -/
   refuted : Bool := false
 
@@ -5053,11 +5055,15 @@ def appositionStep (c : Ctx) (pre b : Items) : Step :=
       let i := rest.findIdx fun x => x.isIn verbWords
       let subj := rest.take i
       if subj.any (fun x => !(x.isM || x.isIn [[44], w!"and"])) || i == rest.length then [] else
-      let known : List Codes := c.avoid ++ c.given ++ phraseLetters pre
-      let mark : List Codes := if subj.any fun x => match x with | .mt ts => ((singles ts).getD []).any (!known.contains ·) | _ => false then [Grammar.nounMark] else []
+      let known : List Codes := (c.avoid ++ c.given ++ phraseLetters pre).filter (!c.conds.contains ·)
+      let names : List Codes := subj.flatMap fun x => match x with | .mt ts => (singles ts).getD [] | _ => []
+      let mark : List Codes := if names.any (!known.contains ·) then [Grammar.nounMark] else []
+      -- (a condition does not say that they are integers. An index letter is one without the noun)
+      let unsaid : Bool := names.any fun v => c.conds.contains v && !([ph!"integer", ph!"integers"].contains words && Math.isIndexLetter v)
       if [ph!"number", ph!"numbers", ph!"value", ph!"values", ph!"quantity", ph!"quantities", ph!"expression", ph!"expressions"].contains words then [[pre ++ rest]]
       -- (a letter that nothing introduces is a real number: the noun says nothing)
       else if !mark.isEmpty && [ph!"real number", ph!"real numbers"].contains words then [[pre ++ rest]]
+      else if unsaid then []
       else if [ph!"integer", ph!"real number", ph!"rational number", ph!"complex number", ph!"natural number"].contains words then
         [[pre ++ rest, pre ++ subj ++ say (posOf r) (ph!"is" ++ (if mark.isEmpty then [if words == ph!"integer" then w!"an" else w!"a"] else mark)) ++ ns]]
       else if [ph!"integers", ph!"real numbers", ph!"rational numbers", ph!"complex numbers"].contains words then
@@ -6155,8 +6161,12 @@ def listObject (c : Ctx) (o : Items) : Option Items := do
       | .msym k => [43, 45, 42, 47, 94, 40, 41, 60, 62].contains k
       | .cmd n => isBound t.tok || [w!"cdot", w!"frac", w!"pmod", w!"ne", w!"neq", w!"mid", w!"nmid", w!"equiv", w!"subseteq", w!"subset", w!"subsetneq"].contains n
       | _ => false)) && !((b.zip (b.drop 1)).any fun (s, t) => isLetter s && t.tok == .msym 40)
+  -- (`Let $x\in[0,1]$ and $y$ be real numbers.`: letters in a set that introduces none)
+  let member (ts : List PTok) : Bool := match splitTop (· == .cmd w!"in") (bodyOf ts) with
+    | some (l, _, r) => l.all (fun t => isLetter t || t.tok == .msym 44) && (new c (formulaOf 0 r)).isEmpty
+    | none => false
   -- (each formula introduces something, and a name alone is a new one)
-  if !conds.all (fun ts => plain ts && !(new c ts).isEmpty) || !(ms.filter (!isStatement ·)).all (fun ts => ((singles ts).getD []).any (!c.avoid.contains ·) &&
+  if !conds.all (fun ts => (plain ts || member ts) && !(new c ts).isEmpty) || !(ms.filter (!isStatement ·)).all (fun ts => ((singles ts).getD []).any (!c.avoid.contains ·) &&
     ((singles ts).getD []).all (!c.avoid.contains ·)) then none
   if np.isEmpty || np.head?.any (·.isIn [w!"a", w!"an"]) || has [w!"with", w!"such", w!"and", w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided", w!"where",
       w!"or", w!"for"] np then none
@@ -10225,6 +10235,11 @@ def subsetStep (is : Items) : Step :=
           let noun : Bool := [w!"set", w!"sets", w!"subset", w!"subsets"].contains w
           let there : Bool := (w == w!"is" || w == w!"exists" || w == w!"exist") && acc'.head?.any (·.key == w!"there")
           if proper || hasTopRel d || !(noun || (quantifiersOf.contains w && (w != w!"is" || there) && (![w!"exists", w!"exist"].contains w || there))) then go f r (i :: acc) ch else
+          -- (`For every set $A\subseteq\mathbb{R}$ and $B$ we have …`: the noun may be meant of `B` too, `Grammar.nounBefore`)
+          let alone : Bool := [w!"set", w!"subset"].contains w && match r, ns.getLast?.bind letterAt with
+            | .wd a _ :: .mt t :: _, some (v, []) => a == w!"and" && (single t).any (Grammar.besideLetters v)
+            | _, _ => false
+          if alone then go f r (i :: acc) ch else
           let many : Bool := ns.length ≥ 2 || [w!"sets", w!"subsets"].contains w || w == w!"all" || w == w!"two"
           let name : Items := say i.pos [if many then w!"subsets" else w!"subset"]
           let list := (ns.intersperse [⟨.msym 44, i.pos, true⟩]).flatten
@@ -12691,13 +12706,17 @@ def search {α : Type} (read : List Codes → List PTok → List (List α)) (eve
           -- (the readings of a sentence with others behind it may be fewer: a key of its own)
           let c := { c0 with later := (v.drop (i + 1)).map (fun ts => outerLetters (items (sentenceBody ts))) ++ c0.later }
           -- (as may those of one that names a letter which the sentences in front of it introduce)
-          let key := p.map (·.tok) ++ (if c.later.isEmpty then [] else [Tok.punct 0]) ++ (letters p).filterMap fun n => if c.given.contains n then some (Tok.word n) else none
+          let key := p.map (·.tok) ++ (if c.later.isEmpty then [] else [Tok.punct 0]) ++ ((letters p).filterMap fun n => if c.given.contains n then some (Tok.word n) else none) ++
+            (letters p).filterMap fun n => if c.conds.contains n then some (Tok.cmd n) else none
+          let nouns : List Codes := [w!"integer", w!"integers", w!"number", w!"numbers", w!"prime", w!"primes", w!"natural", w!"rational", w!"rationals", w!"irrational", w!"reals"]
+          let kind : Bool := p.any fun t => match t.tok with | .word w => nouns.contains (Grammar.lower w) | .cmd k => k == w!"in" | _ => false
+          let bare : List Codes := if kind then [] else (letters p).filter fun n => !(c.avoid.contains n || c.given.contains n)
           let (seen, r) := match seen.lookup key with
             | some r => (seen, r)
             | none =>
               let (seen, r) := search read every limit f c ((key, []) :: seen) p
               ((key, r) :: seen, r)
-          ({ c0 with avoid := c.avoid ++ letters p, prev := p, given := c.given ++ givenBy p }, seen, if r.isEmpty then none else some (rs ++ [r]))
+          ({ c0 with avoid := c.avoid ++ letters p, prev := p, given := c.given ++ givenBy p, conds := c.conds ++ bare }, seen, if r.isEmpty then none else some (rs ++ [r]))
       let (_, seen, rs) := v.zipIdx.foldl part (c, seen, some [])
       let whole : List (List α) := match rs with
         | none => []
