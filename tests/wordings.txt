@@ -19163,7 +19163,46 @@ Let $f\colon[-1,1]\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for all $x\in[
 We have $x\le1$ for all $x\in[0,1]$. If $x>\frac12$, then $x^2>\frac14$.
 ! x is not defined outside the phrase that introduces it
 
+We have $x^2>0$ for all $x\ne0$. If $x>1$, then $x^2>x$.
+= We have $x^2>0$ for all $x\ne0$. If $y>1$, then $y^2>y$.
+
+Every positive integer $n$ satisfies $n^2\ge n$. If $n$ is even, then $n^2\ge4$.
+! n is not defined outside the phrase that introduces it
+
+Every positive integer $n$ satisfies $n\ge1$. If $n$ is a multiple of $3$, then $n\ge3$.
+! n is not defined outside the phrase that introduces it
+
+We have $n^2\ge n$ for every integer $n$. If $n$ is even, then $n^2$ is even.
+= We have $n^2\ge n$ for every integer $n$. If $m$ is even, then $m^2$ is even.
+
+We have $x^2>0$ for all $x>0$. If $x$ is rational, then $2x$ is rational.
+! x is not defined outside the phrase that introduces it
+
+We have $x^2>0$ for all $x>0$. If $x\in\mathbb{Z}$, then $x\ge1$.
+! x is not defined outside the phrase that introduces it
+
+We have $x^2>0$ for all $x>0$. If $x\in\mathbb{R}$, then $x^2\ge0$.
+= We have $x^2>0$ for all $x>0$. If $y\in\mathbb{R}$, then $y^2\ge0$.
+
+Every cyclic group $G$ is abelian. If $G$ is a group of order $4$, then $G$ is abelian.
+= Every cyclic group $G$ is abelian. If $H$ is a group of order $4$, then $H$ is abelian.
+
+Every compact subset $K$ of $\mathbb{R}$ is bounded. If $K$ is a finite subset of $\mathbb{R}$, then $K$ is closed.
+= Every compact subset $K$ of $\mathbb{R}$ is bounded. If $L$ is a finite subset of $\mathbb{R}$, then $L$ is closed.
+
+Every finite set $A$ is bounded. If $A$ is a subset of $\mathbb{N}$, then $A$ is countable.
+! A is not defined outside the phrase that introduces it
+
+Every prime $p>2$ is odd. If $p>5$ is an integer, then $p^2>25$.
+= Every prime $p>2$ is odd. If $n>5$ is an integer, then $n^2>25$.
+
 # A condition inside a reason is one of the reason alone
+
+Let $x$ be a real number. We have $x^2\ge0$, because $x^2>0$ if $x\ne0$.
+= Let $x$ be a real number. Since $x^2>0$ if $x\ne0$, we have $x^2\ge0$.
+
+Let $x$ be a real number. We have $x^3>0$ if and only if $x>0$, because $x^2\ge0$.
+= Let $x$ be a real number. Since $x^2\ge0$, we have $x^3>0$ if and only if $x>0$.
 
 \begin{theorem} Let $p$ be a prime with $p>2$. Then $p^2-1$ is even. \end{theorem} \begin{proof} The prime $p$ is odd, because $p=2$ if $p$ is even. Hence $p^2-1$ is even. \end{proof}
 = \begin{theorem} Let $p$ be a prime with $p>2$. Then $p^2-1$ is even. \end{theorem} \begin{proof} If $p$ is even, then $p=2$. Moreover, $p$ is odd. Moreover, $p^2-1$ is even. \end{proof}

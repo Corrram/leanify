@@ -4073,7 +4073,10 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
       w!"or give the reason in a sentence of its own")
     -- (`…, because C, and D`)
     let alone : Bool := (listBehind c).isNone && match behindCondition false c with | some (_, []) => true | _ => false
-    let whole := if alone then made (pre ++ say p ph!"since" ++ c ++ say p ph!"," ++ a) else unclear
+    -- (`We have $A$, because $C$` is `Since $C$, we have $A$`: these words stay in front of the statement)
+    let stated : List (List Codes) := statedWords ++ statedWords.map (· ++ ph!"that")
+    let k := ((List.range pre.length).find? fun k => stated.contains ((pre.drop k).map (·.key))).getD pre.length
+    let whole := if alone then made (pre.take k ++ say p ph!"since" ++ c ++ say p ph!"," ++ pre.drop k ++ a) else unclear
     -- (`…, because $n$ is even or $n+1$ is even`, `because $x\in A$ implies $x\in B$`, `because one of $n$ and $n+1$ is even`: the word joins what the reason says, and nothing
     -- to the statement. `because $x>1$ and $y>0$` are two claims, wherever the second one stands)
     -- (`The prime $p$ is odd, because $p=2$ if $p$ is even`: a condition of the reason alone. Behind a comma, `because $x>1$, if $x>0$`, it is one of the whole sentence)

@@ -21015,10 +21015,13 @@ def heldBinder (st : St) (v : Codes) : Option BindInfo :=
   if mine.any (·.how == .byLet) then (if st.standing.contains v then st.envBinders.find? (·.name == v) else none)
   else if mine.isEmpty && st.textLetters.contains v then (st.fixed.map (·.2)).find? (·.name == v) else none
 
-/-- What the binder of a number says of it, as statements about `.loc 0`. -/
-def numberFacts (b : BindInfo) : List Tm := match b.ty, b.pred with
-  | .real, some p => Tm.conjuncts (betaDeep 16 (Elab.atLetter p))
-  | _, _ => []
+/-- What the binder of a letter says of it, as statements about `.loc 0`. -/
+def factsOfLetter (b : BindInfo) : List Tm := match b.pred with
+  | some p => Tm.conjuncts (betaDeep 16 (Elab.atLetter p))
+  | none => []
+
+/-- What the binder of a number says of it. -/
+def numberFacts (b : BindInfo) : List Tm := if b.ty == .real then factsOfLetter b else []
 
 /-- A bound in figures: whether it is one from below, the number, what it bounds, and whether the number itself is excluded (`$\frac12<x$`, `$x\le-1$`). -/
 def boundInFigures : Tm → Option (Bool × (Int × Nat) × Tm × Bool)
@@ -21035,6 +21038,14 @@ def boundInFigures : Tm → Option (Bool × (Int × Nat) × Tm × Bool)
 /-- Whether the statements `new` about a number say the statement `t` too: the same one, or a bound that is no weaker (`$1\le x$` says `$0<x$`, `$\frac12<x$` says `$0\le x$`). -/
 def saidAgain (new : List Tm) (t : Tm) : Bool := new.contains t || new.any fun s => match s, t with
   | .lt (.num _) x, .app (.prim .isNat) y | .le (.num _) x, .app (.prim .isNat) y => x == y
+  -- (`$x>1$` says `$x\ne0$`)
+  | _, .not (.eq y z) =>
+    let excludes (y c : Tm) : Bool := match boundInFigures s, Elab.figure c with
+      | some (below, (a, b), x, strict), some (p, q) =>
+        let (v, w) : Int × Int := if below then (p * b, a * q) else (a * q, p * b)
+        x == y && (decide (v < w) || (strict && v == w))
+      | _, _ => false
+    excludes y z || excludes z y
   | _, _ => match boundInFigures s, boundInFigures t with
     | some (below, (a, b), x, strict), some (below', (c, d), y, strict') =>
       -- (`v` is a bound that follows from `w`)
@@ -30073,6 +30084,33 @@ def closedText (v : Codes) : Codes :=
   v ++ w!" is not defined outside the phrase that introduces it: an earlier sentence makes a statement about every such " ++ q ++ w!", and its letter holds in that sentence alone. Introduce " ++
     q ++ w!" for the sentences after it (Let " ++ q ++ w!" be …), or say here what it is (If " ++ q ++ w!" is … with …, then …)"
 
+/-- Whether a statement says of the letter `v` only that it is a real number, `$x\in\mathbb{R}$`. -/
+def saysReal (v : Codes) : MT → Bool
+  | .chain (.id w) [(.mem, .id r)] => w == v && r == w!"\\mathbb{R}"
+  | _ => false
+
+/-- Whether a hypothesis says by a noun what the letter `v` is, in words that would say nothing new of the letter of the range `r` that has ended: they introduce a letter of its own
+(`Every cyclic group $G$ is abelian. If $G$ is a group of order $4$, …`, `Every prime $p>2$ is odd. If $p>5$ is an integer, …`). `Every graph $G$ with $3$ vertices has … If $G$ is a tree, …`
+says more of `G`, and so does `If $n$ is a multiple of $3$, …`. -/
+def introducesAgain (v : Codes) (r : Bind) : Nat → Clause → Bool
+  | 0, _ => false
+  | f + 1, k =>
+    let words (np : List Chunk) : List Codes := np.filterMap fun c => match c with | .w w => some w | _ => none
+    let ofRange : List Codes := match r with | .noun np => words np | _ => []
+    let ends : List Codes := [w!"of", w!"with", w!"such", w!"that", w!"in", w!"on", w!"from", w!"to", w!"whose", w!"which", w!"having", w!"for", w!"over", w!"between"]
+    let says (np : List Chunk) : Bool := match np with
+      | .w a :: rest =>
+        let ws := words (rest.takeWhile fun c => match c with | .w w => !ends.contains w | _ => false)
+        [w!"a", w!"an"].contains a && ws.getLast?.any fun h => ofRange.contains h || ofRange.contains (h ++ w!"s") || (h == w!"number" && ws.contains w!"real") ||
+          (h == w!"integer" && [w!"prime", w!"primes", w!"natural"].any ofRange.contains)
+      | _ => false
+    match k with
+    | .isA (.id w) np false | .isA (.chain (.id w) _) np false => w == v && says np
+    | .firstOf a b => introducesAgain v r f a || introducesAgain v r f b
+    | .both ks => ks.any (introducesAgain v r f)
+    | .fact φ | .scoped φ [] none none => saysReal v φ
+    | _ => false
+
 /-- Whether a condition gives a number its value (`$p=2$`, `$p=2$ or $p=3$`). -/
 def givesValue : Tm → Bool
   | .eq (.loc 0) a | .eq a (.loc 0) => (Elab.figure a).isSome
@@ -30080,23 +30118,29 @@ def givesValue : Tm → Bool
   | _ => false
 
 /-- Whether a range says something of its letter that the binder `b` does not say (`$x>0$` in front of `If $x<1$, …`): the letter of the range is one of `olds`, `none` if the range is not known.
-Two that exclude each other (`for all $x\in[0,1]$`, `If $x>1$, …`) are about two letters, and so is a condition that holds in all of the range (`for all $x>0$`, `If $x\ge0$, …`).
+Two that exclude each other (`for all $x\in[0,1]$`, `If $x>1$, …`) are about two letters, and so is a bound that holds in all of the range (`for all $x>0$`, `If $x\ge0$, …`).
 Nothing is lost where the condition gives the value (`for every prime $p$`, `If $p=2$, …`). -/
 def rangeSaysMore (st : St) (olds : List BindInfo) (b : BindInfo) : Bool := match olds.find? (·.name == b.name) with
   | none => true
-  | some o => if o.ty != b.ty then true else if o.ty != .real then !(o.pred == b.pred) else
+  | some o => if o.ty != b.ty then true else if o.ty != .real then (factsOfLetter o).any (!(factsOfLetter b).contains ·) else
     let index : Bool := st.letters.contains b.name || Math.isIndexLetter b.name
     let old := numberFacts o
     let now := numberFacts b
     let isInt (t : Tm) : Bool := t == .app (.prim .isInt) (.loc 0)
-    let isBound (t : Tm) : Bool := (boundInFigures t).any (·.2.2.1 == .loc 0) || (index && isInt t)
-    old.any (fun t => !(saidAgain now t || (index && isInt t))) && !now.any givesValue && !excludeEach old now && !(old.all isBound && now.all fun t => isInt t || saidAgain old t)
+    let isBound (t : Tm) : Bool := (boundInFigures t).any (·.2.2.1 == .loc 0)
+    -- (a condition in words, `If $n$ is even, …`, is no part of the binder)
+    old.any (fun t => !(saidAgain now t || (index && isInt t))) && !now.any givesValue && !excludeEach old now &&
+      !((old.all fun t => isBound t || (index && isInt t)) && now.any isBound && now.all fun t => isInt t || saidAgain old t)
+
+/-- The range of an earlier statement whose letter `v` has ended with it (`noteClosed`). -/
+def closedRange (st : St) (v : Codes) : Option Bind :=
+  (st.closed.find? fun x => (x.1 == st.curEnv || st.curProved == some x.1) && x.2.1 == v).map (·.2.2)
 
 /-- `We have $p\ge2$ for every prime $p$. If $p>2$, then $p$ is odd.`: the letter of the first statement ends with it, and the condition alone would introduce a real number `p`. A finding where
 the range says something of the letter that the binder `b` does not say (`rangeSaysMore`). -/
 def closedBefore (b : BindInfo) : M Unit := do
   let st ← get
-  let some (_, _, r) := st.closed.find? fun x => (x.1 == st.curEnv || st.curProved == some x.1) && x.2.1 == b.name | return
+  let some r := closedRange st b.name | return
   let olds ← tryCatch (binderInfos r st.envBinders) fun _ => pure []
   set st
   if rangeSaysMore st olds b then fail E.stop (closedText b.name)
@@ -30122,8 +30166,9 @@ def lettersOfWhenever (toks : List PTok) : List Codes :=
   ((List.range is.length).flatMap fun k => if !(is[k]?).any (·.key == w!"whenever") then [] else
     Natural.lettersIn ((is.drop (k + 1)).takeWhile fun i => i.isM || i.isIn [[44], w!"and"])).eraseDups
 
-/-- Record how the binders `binds` of a sentence introduce the letters `bs` (called before these are bound). -/
-def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) : M Unit := do
+/-- Record how the binders `binds` of a sentence introduce the letters `bs` (called before these are bound). `hs`: its hypotheses, of which one may say what a letter is
+(`introducesAgain`). -/
+def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) (hs : List Clause := []) : M Unit := do
   if c.ctx.kind == .text then return
   keepOwn c (bs.map (·.name))
   let st ← get
@@ -30153,7 +30198,8 @@ def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List 
     | none => if b.ty != .real || how == .byLet then none else
       some { env := st.curEnv, name := b.name, sent := c.idx, how, bind := .every [b.name] (Grammar.bareDomain b.name), more := besides b.name, ofRange }
   -- (`We have $p\ge2$ for every prime $p$. If $p>2$, …`; `For every $p>2$ …` introduces a letter of its own, and so does `Let $p>2$.`)
-  let byWords (v : Codes) : Bool := !new.any fun o => o.name == v && (match o.bind with | .every _ d => (Math.aloneOf d).2 | .ifCond _ => true | _ => false)
+  let byWords (v : Codes) : Bool := (closedRange st v).any (fun r => hs.any (introducesAgain v r 8)) ||
+    !new.any fun o => o.name == v && (match o.bind with | .every _ d => (Math.aloneOf d).2 | .ifCond φ => !saysReal v φ | _ => false)
   if !st.closed.isEmpty && (if how == .byLet then st.sentWords.any [w!"suppose", w!"assume"].contains else st.lead != .every) then
     for b in bs do
       if !byWords b.name && !st.standing.contains b.name then closedBefore b
@@ -31719,7 +31765,7 @@ def missingNumber (maths : List MT) (name : Codes) : M (Option Codes) := do
 is what the sentence says (`newNumbers`). -/
 def openNumbers (c : SentCtx) (how : Introduced) (sc : Scope) (hs : List Clause) (vs : List Codes) (fs : List MT) : M Unit := do
   let (front, late) ← newNumbers sc hs vs fs true
-  noteLetters c how (vs.map fun v => .every [v] (Grammar.bareDomain v)) (front ++ late)
+  noteLetters c how (vs.map fun v => .every [v] (Grammar.bareDomain v)) (front ++ late) hs
   modify fun st => { st with envBinders := withNew front (st.envBinders ++ late), openBinders := front ++ late ++ st.openBinders }
 
 /-- The claims of a sentence whose hypotheses `maths` use numbers that nothing introduces, reported as undefined by `e`: about every such number
