@@ -2764,9 +2764,19 @@ def linked (iff : Bool) (a b : List MTok) (x y : MT) : MT :=
   let y := if shown y b then MT.app (.id (if same then w!"@more" else w!"@mixedsigns")) [y] else y
   if iff then .liff x y else .limp x y
 
+/-- Whether an operator such as `\sum_k`, `\lim_{n\to\infty}` or `\sup_{x\in A}` in these tokens applies to all that follows it, so that nothing says whether a sign behind them
+belongs to its argument. Not `\max\{x,y\}` and `(\sum_kx_k)`. -/
+def largeOpen (ts : List MTok) : Bool :=
+  ((ts.zip (ts.drop 1)).zip (depths ts)).any fun ((t, u), d) => d == 0 && match t with
+    | .cmd n => [w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf"].contains n || ([w!"max", w!"min", w!"sup", w!"inf"].contains n && u == .sym 95)
+    | _ => false
+
+/-- The marks of `besideSums`. -/
+def besideMarks : List Codes := [w!"@besidesum", w!"@besidelarge"]
+
 /-- The parts `x` and `y` of `x\wedge y` or `x\vee y`, read from the tokens `a` and `b`. Where one of them is no statement, the sign may be the
 operation on numbers, the smaller or the larger of two: a part whose term beside the sign is a sum without parentheses is marked then
-(`@besidesum`), since `x\wedge y+z` does not say which is applied first. -/
+(`@besidesum`), since `x\wedge y+z` does not say which is applied first, and so is `\sum_kx_k` in `\sum_kx_k\wedge y` (`@besidelarge`). -/
 def besideSums (a b : List MTok) (x y : MT) : MT × MT :=
   let rec stated : Nat → MT → Bool
     | 0, _ => false
@@ -2790,6 +2800,7 @@ def besideSums (a b : List MTok) (x y : MT) : MT × MT :=
       | _ => false
     -- (a group in brackets `[…]`)
     let square : Bool := u.head? == some (.sym 91) && ((u.zip (depths u)).drop 1).dropLast.all (·.2 ≥ 1)
+    if left && largeOpen u then .app (.id w!"@besidelarge") [m] else
     if sum && !parenClosed u && !square then .app (.id w!"@besidesum") [m] else m
   (mark true x a, mark false y b)
 
