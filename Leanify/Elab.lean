@@ -5252,9 +5252,33 @@ def otherObjectText (v : Codes) : Codes :=
 from there. -/
 def noteUnsaid (vs : List Codes) : M Unit := modify fun st => { st with unsaid := (vs.filter fun v => !st.letters.contains v).reverse ++ st.unsaid }
 
+/-- Whether the sentence says by the place of the letter `v` that it is an integer: at the index of a sequence or a list of the text, `$a_k=0$`, or as the argument of a function
+on the integers or the natural numbers, `$f(k)=0$` (`Doc.placedLetters`). -/
+def placedInteger (st : St) (v : Codes) : Bool :=
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  let whole (d : MT) : Bool := match d with | .id r => r == w!"\\mathbb{Z}" || r == w!"\\mathbb{N}" | _ => false
+  st.sentWords.any fun w =>
+    let x := (w.drop 6).take 1
+    w.drop 7 == v && ((w.take 6 == w!"@index" && (st.seqs.any (·.1 == x) || st.infSeqs.any fun (e, n) => n == x && here e)) ||
+      (w.take 6 == w!"@value" && (st.sigDoms.any (fun (e, h, d, _) => h == x && here e && whole d) || st.argDoms.any fun (e, h, d) => h == x && here e && whole d)))
+
+/-- Whether the sentence itself writes a bound `$k<0$` or `$k\ne0$` on the letter `v`, and nothing in it says whether `v` is an integer (`Doc.placedLetters`). An assumption of an
+earlier sentence has been judged there. -/
+def signOpen (st : St) (v : Codes) : Bool := st.sentWords.contains (w!"@bound" ++ v) && !placedInteger st v
+
+/-- Why the bound `d` alone does not say what its letters `vs` are (`Math.aloneIssue`). As `$k>0$` and `$k\ne0$`, `$k<0$` is written for an integer and for a real constant
+(`signOpen`). -/
+def aloneWhy (st : St) (vs : List Codes) (d : MT) : Option Codes := (Math.aloneIssue vs d).orElse fun _ =>
+  match d, vs.find? Math.isIndexLetter with
+  | .ival (.neg (.id lo)) (.num 0) _ true, some v =>
+    if lo == w!"\\infty" && (v.head? == some 107 || v.head? == some 109) && signOpen st v then
+      some (w!"$" ++ v ++ w!"<0$ alone is written for an integer and for a real constant: write $" ++ v ++ w!"\\le-1$ for an integer, or say a real number $" ++ v ++ w!"$")
+    else none
+  | _, _ => none
+
 /-- The domain of the quantified variables `vs` without the mark of a bound alone (`for all
 $n\ge1$`, `Math.alone`), and whether they are integers: index letters are, others are real
-numbers. A bound that does not say it is a finding (`Math.aloneIssue`); a letter that the
+numbers. A bound that does not say it is a finding (`aloneWhy`); a letter that the
 article declares has its kind from there (`declaredInt`). -/
 def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
   let (d, isAlone) := Math.aloneOf dom
@@ -5269,7 +5293,7 @@ def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
     fail E.finding (w!"the text declares what $" ++ Math.markBase v ++ w!"$ is, and does not say what $" ++ v ++ w!"$ is: say it here (an integer $" ++
       v ++ w!"$)")
   -- (a letter that nothing explains may be explained by another wording, whose quantifier stands before it)
-  if let some why := Math.aloneIssue vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
+  if let some why := aloneWhy (← get) vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
   pure (d, vs.all Math.isIndexLetter)
 
 /-- What letters are that nothing introduces (`x` in `for all $x$`, `for all $x>0$` and `If $x^2=0$, …`): real numbers, `none`; in the second
@@ -6388,21 +6412,36 @@ def ofIndex (v : Codes) : Nat → MT → Bool
     | .tuple xs => xs.any (ofIndex v f)
     | _ => false
 
-/-- Whether the letter `v` is an index of a list or a sequence of the text: `q` in `|x_p-x_q|` after `Let $x_1,\dots,x_n$ be real numbers.`, not the time `t` in `X_t`. -/
+/-- The first and the last index of a sum, a product or a list with dots: `1` and `l` of `\sum_{i=1}^lx_i`, `x_1+\dots+x_l`, `\{1,\dots,l\}`, `\{x_1,\dots,x_l\}` and of the list
+`x_1,\dots,x_l` of a phrase (`@seq`). Not the bound `x` of `\sum_{n\le x}a_n`, which may be any number. -/
+def listEnds (m : MT) : List MT :=
+  let dots (v : Codes) (d : MT) : List MT := match d with
+    | .setOf (.id w) (.id r) [.chain lo [(.le, .id w'), (.le, hi)]] => if w == v && w' == v && r == w!"\\mathbb{Z}" then [lo, hi] else []
+    | _ => []
+  match m with
+  | .bigop _ _ lo hi _ => [lo, hi]
+  | .app (.id s) [lo, hi, _] => if s == w!"@seq" then [lo, hi] else []
+  | .image _ v d => dots v d
+  | .setOf .. => dots Math.intervalVar m
+  | _ => []
+
+/-- Whether the letter `v` is an integer by its place in `m`: an index of a list or a sequence of the text, `q` in `|x_p-x_q|` after `Let $x_1,\dots,x_n$ be real numbers.`, not
+the time `t` in `X_t`. Of a letter whose name does not say it also the end of a sum or a list, `l` in `\sum_{i=1}^lx_i` (`listEnds`). -/
 def atList (st : St) (v : Codes) : Nat → MT → Bool
   | 0, _ => false
   | f + 1, m =>
     let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
     (match m with
       | .sub (.id x) i => (st.seqs.any (·.1 == x) || st.infSeqs.any fun (e, n) => n == x && here e) && ofIndex v 8 i
-      | _ => false) || (MT.children m).any (atList st v f)
+      | _ => !Math.isIndexLetter v && (listEnds m).any (ofIndex v 8)) || (MT.children m).any (atList st v f)
 
 /-- The letters `vs` below the maximum or the supremum `name` of `e` (`lettersUnder`), where the names of some of them do not say that they are integers. A letter that is an
 index of a list of the text is one, and so are the others between the same bounds (`Math.orderedValues`): `|x_p-x_q|` below `1\le p<q\le n`. So is `l` beside an index,
-`1\le k<l\le n`. About any other letter beside an index nothing says whether it is an integer or a real number, `1\le n<x`: a finding. -/
-def wholeLetters (name : Codes) (vs : List (Codes × MT)) (e : MT) : M (List (Codes × MT)) := do
+`1\le k<l\le n`. About any other letter beside an index nothing says whether it is an integer or a real number, `1\le n<x`: a finding. `defined`: the letters at
+the index of a sequence that the article defines (`wholeUnder`). -/
+def wholeLetters (name : Codes) (vs : List (Codes × MT)) (e : MT) (defined : List Codes) : M (List (Codes × MT)) := do
   let st ← get
-  let listed := (vs.map (·.1)).filter fun v => atList st v 32 e || vs.any fun (_, d) => atList st v 32 d
+  let listed := (vs.map (·.1)).filter fun v => defined.contains v || atList st v 32 e || vs.any fun (_, d) => atList st v 32 d
   -- (the letters of one chain: the range of `j` in `1\le i<j\le n` begins at `i`, and the one of `i` has no end)
   let follows : Bool := (vs.zip (vs.drop 1)).all fun ((a, _), (b, d)) => match boundsAround b d with
     | some (.id a', _) => a' == a
@@ -7665,14 +7704,44 @@ def endsOf (uses : List MT) : List MT := uses.filterMap fun u => match u with
   | .app (.id s) [t] => if s == endMark then some t else none
   | _ => none
 
+/-- Whether a term with the range `r` exists at integers only: one of a list or a sequence, also of a sequence that the article defines (`For $1\le k\le n$ let $s_k=x_k^2$.`) or
+that a result binds (`For every integer $n\ge1$ let $a_n$ be a real number.`). -/
+def ValueRange.integers : ValueRange → Bool
+  | .nat _ | .list .. => true
+  | .defined .real p => (factsOf (match p with | .lam _ .tt b => b | p => p)).any fun c => match c with
+    | .app (.prim .isInt) (.loc 0) | .app (.prim .isNat) (.loc 0) => true
+    | _ => false
+  | .family .real n cs => cs.any fun c => match c with
+    | .chain (.id w) [(.mem, .id r)] => w == n && (r == w!"\\mathbb{Z}" || r == w!"\\mathbb{N}")
+    | _ => false
+  | _ => false
+
+/-- Whether the letter `v` is an integer by its place in the formulas `fs`: at the index of a list or a sequence, or at the end of a sum, a product or a list (`atList`). -/
+def atIndex (sc : Scope) (v : Codes) (fs : List MT) : M Bool := do
+  let st ← get
+  if fs.any (atList st v 64) then return true
+  let names : List Codes := (fs.flatMap (MT.valueTerms v 64)).filterMap fun u => match (MT.besideParts u).1 with
+    | .sub (.id x) i => if ofIndex v 8 i then some x else none
+    | _ => none
+  let ranges ← names.eraseDups.mapM fun x => tryCatch (indexRange sc x) fun _ => pure none
+  set st
+  return ranges.any fun r => r.any (·.integers)
+
+/-- The letters below a maximum or a supremum (`wholeLetters`), also `l` of `\sup_{l\ge1}|s_l|` after `For $k\ge1$ let $s_k=\sum_{i=1}^kx_i$.` -/
+def wholeUnder (sc : Scope) (name : Codes) (vs : List (Codes × MT)) (e : MT) : M (List (Codes × MT)) := do
+  let defined ← vs.mapM fun (v, _) => do
+    let whole ← if Math.isIndexLetter v then pure false else atIndex sc v [e]
+    pure (if whole then [v] else [])
+  wholeLetters name vs e defined.flatten
+
 /-- What an index letter `v` ranges over that the text gives without a domain `d` (`for all $n$`) and that no term has in a subscript (`valueDomain`): the indices of the
 last terms `ends` of the sums, `n` of `$\sum_{k=0}^na_k\ge0$ for all $n$`. Where there are none, the indices of the sequences of the scope whose index has this letter: it is the
 one of `Let $(a_n)$ be a sequence`, as in `$a_0\le n$ for some $n$`. The letter is an integer, and a family with other indices does not say what it is. A letter that the
-article declares has its kind from there. -/
+article declares has its kind from there. Of a letter whose name does not say that it is an integer, only the last terms do, `l` of `$\sum_{k=0}^la_k\ge0$ for all $l$`. -/
 def indexDomain (sc : Scope) (v : Codes) (d : MT) (ends : List MT) : M (Option ValueDomain) := do
   let (dom, isAlone) := Math.aloneOf d
   let st ← get
-  if !isAlone || !Math.isUnstatedReals dom || !Math.isIndexLetter v || st.letters.contains v then return none
+  if !isAlone || !Math.isUnstatedReals dom || (!Math.isIndexLetter v && ends.isEmpty) || st.letters.contains v then return none
   let integers (r : ValueRange) : Bool := match r with
     | .nat _ | .list .. => true
     | .defined .real p => (factsOf (match p with | .lam _ .tt b => b | p => p)).any fun c => match c with
@@ -7682,7 +7751,7 @@ def indexDomain (sc : Scope) (v : Codes) (d : MT) (ends : List MT) : M (Option V
   let ofEnds ← ends.filterM fun t => do pure ((← valueRanges sc v [t]).any fun u => integers u.range)
   let ofSeqs : List MT := (st.seqIndex.filter fun (e, x, n, _) =>
     n == v && (e == st.curEnv || st.curProved == some e) && (lookupLocal sc x).isSome).map fun (_, x, _, _) => .sub (.id x) (.id v)
-  let terms := if ofEnds.isEmpty then ofSeqs else ofEnds
+  let terms := if !ofEnds.isEmpty then ofEnds else if Math.isIndexLetter v then ofSeqs else []
   if terms.isEmpty then return none
   valueDomain sc [v] v terms
 
@@ -10808,7 +10877,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           let sc' : Scope := (v, .real) :: (w!"@N", .real) :: (w!"@e", .real) :: (w!"@L", .real) :: sc
           let pf' := pf.map fun (s, t) => (shift 4 0 s, t)
           let e ← asReal (← term f sc' pf' body)
-          let inDom := if isIndex (← get) v then Tm.app (.prim .isNat) (.loc 0) else .tt
+          let index : Bool ← if isIndex (← get) v || (← get).letters.contains v then pure (isIndex (← get) v) else atIndex sc v [body]
+          let inDom := if index then Tm.app (.prim .isNat) (.loc 0) else .tt
           -- (`v` is `loc 0`, `N` `loc 1`, `ε` `loc 2`, `L` `loc 3`)
           let beyond := Tm.and inDom (.le (.loc 1) (.loc 0))
           let above := Tm.lt (.sub (.loc 3) (.loc 2)) e
@@ -11155,6 +11225,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             noteUnsaid [v]
             return ← term f sc pf (.quant isAll [v] s (if rest.isEmpty then body else .quant isAll rest marked body))
         let (dom, ints) ← aloneDom vs marked
+        -- (`$x_l\ge0$ for all $1\le l\le n$`, `$a_l\ge0$ for all sufficiently large $l$`: a letter at the index of a list is an integer, whatever its name is)
+        let large : Bool := match marked with | .ival (.id (64 :: 78 :: _)) .. => true | _ => false
+        let ints : Bool ← if ints || !(large || Math.boundAlone marked) || (← get).letters.contains v then pure ints else atIndex sc v [body]
         -- (in the second reading of a sentence, `for all $x$` is about the elements of a type of the article)
         if (Math.aloneOf marked).2 && (Math.sharedWith dom).isNone then
           if let some el ← elementType [v] then
@@ -11359,11 +11432,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       let (vs, e) := lettersUnder false 32 (.image body v dom)
       if vs.length > 1 then
         notAgain sc w!"supremum" w!"\\sup" vs
-        let vs ← wholeLetters w!"supremum" vs e
+        let vs ← wholeUnder sc w!"supremum" vs e
         let (ds, a) ← atLetters f ((w!"@M", .real) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) e vs
         return (.ex .real (ds.foldr (fun d p => .all .real (.imp d p)) (definedAnd a (.le a (.loc ds.length)))), .prop)
       if let .setOf (.id _) _ conds := dom then notStray sc w!"under the supremum" [v] conds [body]
-      let dom := match ← wholeLetters w!"supremum" vs e with
+      let dom := match ← wholeUnder sc w!"supremum" vs e with
         | [(_, d)] => d
         | _ => dom
       let sc' : Scope := (v, .real) :: (w!"@M", .real) :: sc
@@ -11500,7 +11573,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       pure (conjAll ps, .prop)
     | .setOf pat dom conds => do
       notStray sc w!"in this set" (mtIds 32 pat) conds []
-      setOf f sc pat dom conds
+      -- (`\{l\ge1 : a_l>0\}`: a set of integers, as `\{k\ge1 : a_k>0\}`)
+      let index : Bool ← match pat with
+        | .id v => if !Math.isUnstatedReals dom || Math.isIndexLetter v || (← get).letters.contains v then pure false else atIndex sc v conds
+        | _ => pure false
+      setOf f sc pat (if index then .id w!"\\mathbb{Z}" else dom) conds
     | .setCond pat conds => do
       -- the variables that the set binds (`patLetters`) range over the reals where nothing says more
       let st ← get
@@ -11876,13 +11953,13 @@ where
       let (vs, e) := lettersUnder false 32 st
       if vs.length > 1 then
         notAgain sc name sign vs
-        let vs ← wholeLetters name vs e
+        let vs ← wholeUnder sc name vs e
         let (ds, a) ← atLetters g ((w!"", .real) :: sc) none e vs
         return (.lam .real .tt (ds.foldr (fun d p => .ex .real (.and d p)) (.eq a (.loc ds.length))), .fn .real .prop)
       if let .image body v (.setOf (.id _) _ conds) := st then
         if (lookupLocal sc v).isNone then notStray sc (w!"under the " ++ name) [v] conds [body]
       -- (`\max_{1\le l\le n}|x_l|`: an integer)
-      let whole ← wholeLetters name vs e
+      let whole ← wholeUnder sc name vs e
       term g sc pf (match whole with | [(v, d)] => .image e v d | _ => st)
   casesRows : Nat → Scope → PF → List (MT × MT) → M (Tm × Ty)
     | 0, _, _, _ => fail E.unsupported

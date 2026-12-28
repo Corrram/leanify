@@ -3985,6 +3985,64 @@ def mapSuch : Nat → Option PTok → List PTok → List PTok
       else t :: mapSuch f (some t) ts
     | _ => t :: ts
 
+/-- `If $x$ and $y$ are such that $x+y=1$, then …`, `Suppose that $x$ is such that $φ$.`: `If $x$ and $y$ satisfy $x+y=1$, then …`. Only where a formula that states
+something follows (not `$x$ is such that $x+1$ is positive`), and nothing behind it that could belong to the condition or to the whole sentence (`no integer $n$ is
+such that $n>0$ and $B$ is empty`, `… is such that $n>0$ if $B$ is empty`). -/
+def isSuch : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _ + 1, [] => []
+  | f + 1, t :: ts =>
+    let opens (p : PTok) : Bool := match p.tok with | .mopen => true | .begin e => Lex.wDisplayEnvs.contains e | _ => false
+    let inner (r : List PTok) : List PTok := r.takeWhile fun p => match p.tok with | .mclose => false | .finish e => !Lex.wDisplayEnvs.contains e | _ => true
+    let ends (p : PTok) : Bool := !p.math && match p.tok with | .punct c => [44, 46, 58, 59].contains c | _ => Flex.isWs p [w!"then"]
+    let rest : List PTok := match ts with
+      | s :: h :: o :: r =>
+        let formula := inner r
+        let alone : Bool := match ((r.drop formula.length).drop 1).takeWhile (!ends ·) with
+          | [] => true
+          | a :: b :: more =>
+            if Flex.isWs a [w!"and", w!"or"] then opens b && (more.drop (inner more).length).length ≤ 1 else
+            Flex.isWs a [w!"for"] && !more.any (Flex.isWs · [w!"and", w!"or", w!"but", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"implies", w!"where"])
+          | _ => false
+        if Flex.isWs t [w!"is", w!"are"] && Flex.isWs s [w!"such"] && Flex.isWs h [w!"that"] && opens o && formula.any (Flex.isRelTok ·.tok) && alone then o :: r else []
+      | _ => []
+    if rest.isEmpty then t :: isSuch f ts else ⟨.word (if Flex.isWs t [w!"is"] then w!"satisfies" else w!"satisfy"), t.pos, false⟩ :: isSuch f rest
+
+/-- `Let $a_1,a_2,\dots$ be real numbers.`, `If $a_1,a_2,\dots$ are real numbers, …`: `Let $(a_n)_{n\ge1}$ be a sequence of real numbers.` Only where a noun in the plural says what
+they are (not `if $a_1,a_2,\dots$ are positive`, a condition on a sequence of the text). -/
+def dotsSequence : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _ + 1, [] => []
+  | f + 1, t :: ts =>
+    let comma (r : List PTok) : Option (List PTok) := match r with | c :: r => if c.tok == .msym 44 then some r else none | _ => none
+    let isLetter (p : PTok) : Bool := match p.tok with | .mvar _ => true | .cmd n => Math.greekNames.contains n | _ => false
+    let term (k : Nat) (r : List PTok) : Option (PTok × List PTok) := match r with
+      | x :: s :: i :: r => if s.tok == .msym 95 && i.tok == .mnum k && isLetter x then some (x, r) else none
+      | _ => none
+    let plural (w : Codes) : Bool := match w.reverse with | 115 :: c :: _ => ![115, 117, 105].contains c | _ => false
+    let noun (r : List PTok) : Bool :=
+      let stops : List Codes := [w!"such", w!"with", w!"for", w!"which", w!"that", w!"satisfying", w!"and", w!"or", w!"if", w!"then", w!"where", w!"in", w!"of", w!"on", w!"from", w!"as"]
+      let iid : Bool := ((r.take 4).zip [w!"independent", w!"and", w!"identically", w!"distributed"]).all fun (p, w) => Flex.isWs p [w]
+      let r := if iid then r.drop 4 else r
+      let words := (r.takeWhile fun p => !p.math && !Flex.isWs p stops).takeWhile fun p => match p.tok with | .word _ => true | _ => false
+      !(words.head?.any (Flex.isWs · [w!"a", w!"an", w!"the"])) && words.getLast?.any fun p => match p.tok with | .word w => plural w | _ => false
+    let list : Option (PTok × PTok × PTok × List PTok) := do
+      let (x, r) ← term 1 ts
+      let (y, r) ← term 2 (← comma r)
+      let r ← comma r
+      let r := match term 3 r with | some (_, r') => (comma r').getD [] | none => r
+      match r with
+      | d :: c :: v :: r => if y.tok == x.tok && [Tok.cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots"].contains d.tok && c.tok == .mclose && Flex.isWs v [w!"be", w!"are"] && noun r
+          then some (x, c, v, r) else none
+      | _ => none
+    if t.tok != .mopen then t :: dotsSequence f ts else
+    match list with
+    | some (x, c, v, r) =>
+      let n : Tok := if x.tok == .mvar 110 then .mvar 107 else .mvar 110
+      let front : List Tok := [.msym 40, x.tok, .msym 95, n, .msym 41, .msym 95, .lbrace, n, .cmd w!"ge", .mnum 1, .rbrace]
+      t :: front.map (⟨·, x.pos, true⟩) ++ c :: [if Flex.isWs v [w!"be"] then w!"be" else w!"is", w!"a", w!"sequence", w!"of"].map (⟨.word ·, v.pos, false⟩) ++ dotsSequence f r
+    | none => t :: dotsSequence f ts
+
 /-- `We call $m\coloneqq\frac{a+b}2$ the midpoint of $a$ and $b$.`: `Set $m\coloneqq\frac{a+b}2$, which we call the midpoint of $a$ and $b$.` -/
 def callsValue (ts : List PTok) : List PTok :=
   match ts with
@@ -4083,10 +4141,10 @@ def satisfiesFormOf (alone : Bool) : Nat → List PTok → List PTok
 def satisfiesForm : Nat → List PTok → List PTok := satisfiesFormOf true
 
 /-- Wordings of assumptions, definitions and claims in the forms that the other steps look for: `satisfying the equation $φ$`, `Let $f\colon A\to B$ satisfy $φ$.`,
-`If $f\colon A\to B$ satisfies $φ$, …`, `If both $x$ and $y$ are …`, `Then: $φ$`, `We call $m\coloneqq …$ the midpoint.` -/
+`If $f\colon A\to B$ satisfies $φ$, …`, `If $x$ is such that $φ$, …`, `Let $a_1,a_2,\dots$ be real numbers.`, `If both $x$ and $y$ are …`, `Then: $φ$`, `We call $m\coloneqq …$ the midpoint.` -/
 def plainWordings (ts : List PTok) : List PTok :=
   let n := ts.length + 1
-  mapSuch n none (letSatisfies n (satisfiesNamed n [] (bothInFront (claimColon n (callsValue ts)))))
+  isSuch n (dotsSequence n (mapSuch n none (letSatisfies n (satisfiesNamed n [] (bothInFront (claimColon n (callsValue ts)))))))
 
 /-- The range of the index `i` that the tokens after `(a_i)_` begin with, `{i\ge1}`, `{i=1}^{\infty}`, `{i\in\mathbb{N}}`: its first
 number, and what follows it. Only a range for this very index: in particular a finite upper bound is none. -/
@@ -5009,13 +5067,13 @@ def seqPred (k : Nat) (l h : Tm) (p : Option Tm) (et : Ty := .real) : Tm :=
 
 /-- The kind that a bound alone (`Math.alone`) gives its letters `vs`, for the predicate `p` of
 the bound: index letters are integers (`Let $n\ge2$.`), other letters real numbers. A bound
-that does not say it is a finding (`Math.aloneIssue`); a letter that the article declares has
+that does not say it is a finding (`Elab.aloneWhy`); a letter that the article declares has
 its kind from there (`Throughout, $k$ denotes an integer.`, `declaredInts`). -/
 def aloneKind (vs : List Codes) (d : MT) (p : Option Tm) : M (Option Tm) := do
   let st ← get
   if vs.all st.letters.contains then return p
   Elab.noteUnsaid vs
-  if let some why := Math.aloneIssue vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
+  if let some why := Elab.aloneWhy st vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
   if !(!vs.isEmpty && vs.all Math.isIndexLetter) then return p
   let isInt : Tm := .app (.prim .isInt) (.loc 0)
   pure (some (.lam .real .tt (match p with
@@ -12734,12 +12792,16 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
       | _ => 0).foldl max 0
     if isSeqIndex then Elab.termNumber first else .app (.prim .isInt) (.loc 0)
   for m in conjunctsOf 8 φ do
-    let positive : Option Codes := match m with
-      | .chain (.id v) [(.gt, .num 0)] | .chain (.num 0) [(.lt, .id v)] => some v
+    let inf : MT := .id w!"\\infty"
+    let bound : Option (Codes × MT × Bool) := match m with
+      | .chain (.id v) [(.gt, .num 0)] | .chain (.num 0) [(.lt, .id v)] => some (v, .ival (.num 0) inf true true, true)
+      | .chain (.id v) [(.lt, .num 0)] | .chain (.num 0) [(.gt, .id v)] => some (v, .ival (.neg inf) (.num 0) true true, false)
+      | .chain (.id v) [(.ne, .num b)] | .chain (.num b) [(.ne, .id v)] => some (v, Math.otherThan [.num b], false)
       | _ => none
-    if let some v := positive then
-      if (free.zip tys).any fun (w, t) => w == v && isInt v t then
-        if let some why := Math.aloneIssue [v] (.ival (.num 0) (.id w!"\\infty") true true) then fail E.final why
+    if let some (v, d, positive) := bound then
+      -- (`Suppose that $a_k=0$ if $k\ne1$.`: the place of `k` says that it is an integer)
+      if ((free.zip tys).any fun (w, t) => w == v && isInt v t) && (positive || Elab.signOpen stC v) then
+        if let some why := Elab.aloneWhy stC [v] d then fail E.final why
   for (v, t) in free.zip tys do if isInt v t then betweenIntegers [.fact φ] v
   match free.reverse with
   | [] => fail E.unsupported
@@ -20137,7 +20199,13 @@ def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → 
     let v := vs.headD []
     let idle {α : Type} : M α := fail E.stop (idleRangeText v)
     let st ← get
-    let names (k : Clause) : Bool := vs.any (namesLetter st · (clauseMaths k))
+    -- (`Let $a>0$ and let $f$ be a continuous function on $[0,a]$. Then $f$ is bounded for every $a>1$.`: the text describes `f` with `a`, and no new `a` is meant, `rangeAsCond`)
+    let described : List Codes := vs.flatMap fun v => if !st.envBinders.any (·.name == v) then [] else
+      let left := (notHidden st.envBinders (·.name == v)).map (·.2.name)
+      (st.envBinders.map (·.name)).filter fun n => n != v && !left.contains n
+    let names (k : Clause) : Bool :=
+      let ms := clauseMaths k
+      vs.any (namesLetter st · ms) || (!described.isEmpty && (ms.flatMap (MT.names 64)).any described.contains)
     -- (`If $f$ is positive for $x>0$, then $g$ is positive for $x>0$.`: the letter of a range of its own)
     let ownRange (h : Clause) : Bool := let (bs, h') := rangesOf h; !bs.isEmpty && !names h' && vs.all ((bs.flatMap scopeOfBind).map (·.1)).contains
     let named : Bool := match k with
@@ -21069,18 +21137,40 @@ def attachNew (before out : List BindInfo) (φ : MT) : M (List BindInfo) := do
     if (o.zip o').any fun (b, b') => let old := saidOf b; (saidOf b').any (!old.contains ·) then o := o'
   pure o
 
+/-- The number `b` as an integer, as `aloneKind` makes one of an index letter with a bound alone. -/
+def wholeIndex (b : BindInfo) : BindInfo :=
+  let isInt : Tm := .app (.prim .isInt) (.loc 0)
+  { b with pred := some (.lam .real .tt (match b.pred with
+      | some q => .and isInt (.app (shift 1 0 q) (.loc 0))
+      | none => isInt)) }
+
+/-- The binders `bs`, where the letters `vs` that a bound alone introduces are integers if the formulas `fs` have them at the index of a list or a sequence, or at the end of a sum
+or a list, whatever their names are (`Elab.atIndex`): `l` of `$x_l\ge0$ for all $1\le l\le n$`. -/
+def wholeBinders (sc : Scope) (vs : List Codes) (fs : List MT) (bs : List BindInfo) : M (List BindInfo) := do
+  let st ← get
+  bs.mapM fun b => do
+    let known : Bool := b.ty != .real || !vs.contains b.name || Math.isIndexLetter b.name || st.letters.contains b.name ||
+      (saidOf b).any fun c => c == .app (.prim .isInt) (.loc 0) || c == .app (.prim .isNat) (.loc 0)
+    if known then pure b else do
+      let whole ← Elab.atIndex sc b.name fs
+      pure (if whole then wholeIndex b else b)
+
 /-- The binders `bs`, with the values at which the terms of the formulas `fs`, and of what the text says of the letters (`says`), exist
 (`Elab.valueDomain`) as a condition on the letters that a bound alone (`alone`) or a condition (`named`) introduces, where these conditions `conds` do not
 give the letter a first and a last value. An index of infinite sequences is a natural number (`there is $n<5$ such that $a_n=0$`): with `nat` always if
 `fs` has a term with it, otherwise where no numeral is below it (`$n\ge1$` is then read as an integer from `1` on). `given` are more conditions that the text
 says of the letters, and that stay conditions of their own (`If $C>0$ and …`). `isAll`: whether `fs` holds for all these letters, or for some
-(`Elab.rangedLetters`). `premises`: conditions on the letters under which `fs` holds (`clausePremises`). -/
+(`Elab.rangedLetters`). `premises`: conditions on the letters under which `fs` holds (`clausePremises`). A letter at the index of a
+list is an integer (`wholeBinders`). -/
 def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : List Codes) (conds says fs : List MT) (given : List MT := [])
     (isAll : Bool := true) (premises : List MT := []) : M (List BindInfo) := do
   let all := bs.map (·.name)
   let names := alone ++ named
   let conds := conds.map (MT.withNames names)
   let before : List BindInfo := (sc.map fun (n, t) => (⟨n, t, none⟩ : BindInfo)).reverse
+  let own ← wholeBinders sc (alone ++ named.filter fun v => Elab.boundedBoth all v conds) (fs ++ says) bs
+  let whole : List Codes := (bs.zip own).filterMap fun (b, b') => if b == b' then none else some b.name
+  let bs := own
   let mut out := bs
   for (b, j) in bs.zipIdx do
     if b.ty == .real && names.contains b.name && !Elab.boundedBoth all b.name conds then
@@ -21104,7 +21194,7 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
       if let some d ← Elab.valueDomain sc all b.name terms (bound := true) (given := conds ++ given.map (MT.withNames names)) (carry := carry)
           (premises := premises) then
         let isNumber : Bool := match d.base with | .type t _ => t == Ty.real | _ => true
-        let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && Math.isIndexLetter b.name | _ => false
+        let isNat : Bool := match d.base with | .set (.id s) => s == w!"\\mathbb{N}" && (Math.isIndexLetter b.name || whole.contains b.name) | _ => false
         if isNumber then
           let (cs, p) := d.beyond b.name conds
           if isNat && !(saidOf b).contains (.app (.prim .isNat) (.loc 0)) then
@@ -21131,6 +21221,9 @@ def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) 
     | .noun np => if bs.any fun (b : BindInfo) => b.ty == .real && (npOwn np).contains b.name then wordsAlone st np else none
     | _ => none
   let alone := alone ++ words.flatMap (·.1)
+  -- (`for all sufficiently large $l$`: the letter beyond the threshold `@Nl`)
+  let large := (bs.map (·.name)).filter fun v => bs.any (·.name == w!"@N" ++ v)
+  let bs ← if large.isEmpty then pure bs else wholeBinders sc large (fs ++ more) bs
   if alone.isEmpty && named.isEmpty then return bs
   rangedBinders nat sc bs alone named (conds ++ words.flatMap fun (vs, d, ws) => wordsSay vs d ws) (from_.flatMap (fun b => (rangeOfBind b).2) ++ more) fs
     (isAll := isAll) (premises := premises)
@@ -27679,12 +27772,22 @@ def leftOpenText (v x : Codes) (m : MT) (r : Elab.ValueRange) : Codes :=
     | .family _ n [.chain _ [(.mem, .id _)], φ] => integers (MT.substId n m 32 φ)
     | _ => none
   let more : Codes := w!", and what the text says of " ++ q v ++ w!" does not put it there: say where " ++ q v ++ w!" lies in the sentence that introduces it"
+  -- (`Let $1\le l\le n$.` says that `l` is a real number, and `Let $1\le k\le n$.` that `k` is an integer)
+  let whole : Bool := r.integers && !Math.isIndexLetter v
   match said with
-  | some (what, range) => what ++ more ++ if self then w!" (Let " ++ q range ++ w!" …)" else []
+  | some (what, range) => what ++ more ++ if !self then [] else if whole then w!" (Let " ++ q v ++ w!" be an integer with " ++ q range ++ w!" …)" else w!" (Let " ++ q range ++ w!" …)"
   | none => q x ++ w!" is defined for some numbers only" ++ more
 
+/-- The finding for the letter `v`, a real number by its name, at the end of a sum, a product or a list, `r` in `Let $r\ge1$. Then $\sum_{i=1}^ri\ge1$.` `says`: the bound. -/
+def realEndText (v : Codes) (says : List MT) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  let range : Codes := match says with
+    | [φ] => ((rangeText 8 φ).map fun φ => w!" with $" ++ φ ++ w!"$").getD []
+    | _ => []
+  w!"the last term of a sum, a product or a list has a whole number, and " ++ q ++ w!" is a real number by its name: say that it is an integer (Let " ++ q ++ w!" be an integer" ++ range ++ w!")"
+
 /-- Refuse the claim `body` about the variables `vars` where it takes a function or a sequence at a letter that an earlier sentence has introduced without a
-domain, and nothing says that the letter lies in the domain. `uses`: the formulas of the claim, with its hypotheses. Not the letters `skip`: the
+domain, and nothing says that the letter lies in the domain, and where such a letter is the end of a sum or a list and no integer (`realEndText`). `uses`: the formulas of the claim, with its hypotheses. Not the letters `skip`: the
 sentence itself introduces them, or a definition has left them bound. -/
 def checkReach (c : SentCtx) (vars : List BindInfo) (skip : List Codes) (uses : List MT) (body : Tm) : M Unit := do
   let st ← get
@@ -27696,6 +27799,15 @@ def checkReach (c : SentCtx) (vars : List BindInfo) (skip : List Codes) (uses : 
   let facts := hs.flatMap fun h => (betaDeep 64 h.2).conjuncts
   let parts := betaDeep 64 q :: facts
   let sc : Scope := scopeOf vars
+  for o in loose do
+    let bound : Bool := match o.bind with
+      | .every _ d => Math.boundAlone d
+      | .ifCond _ => true
+      | _ => false
+    if bound && !Math.isIndexLetter o.name && !st.letters.contains o.name && uses.any (Elab.atList st o.name 32) then
+      let e ← tryCatch (do pure (some (← term F sc none (.id o.name)).1)) fun _ => pure none
+      set st
+      if e.any fun e => !rangeKnown facts 16 (.app (.prim .isInt) e) then fail E.final (realEndText o.name (rangeOfBind o.bind).2)
   -- (what earlier sentences say of the other variables: `Let $x>0$. Let $y>f(x)$. Then $y>0$.`)
   let uses := uses ++ (vars.filterMap fun b => opened b.name).flatMap fun o => (rangeOfBind o.bind).2 ++ o.more
   for o in loose do
@@ -32017,6 +32129,8 @@ def rangedDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes) 
       | .many bs => bindersInfos (bs.map id) imp
       | .every vs d => bindersInfos [.every vs d] imp
       | bd => binderInfos bd
+    -- (`For $1\le l\le n$ let $s_l=\sum_{i=1}^lx_i$.`)
+    let bis ← wholeBinders (scopeOf imp) (boundConds (match bd with | .many bs => bs | b => [b])).1 defs bis
     let binderNames := bis.map (·.name)
     noCapture c binderNames (definedAs defs)
     pure (bis, imp.filter fun b => !binderNames.contains b.name)
@@ -40663,6 +40777,25 @@ def numberSetsOf (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Sent
     if same && old.length == new.length then .inr { c with idx := c.idx + 1, outcomesRev := .compiled [] [] :: c.outcomesRev, prev := s.toks, prevEnv := s.ctx.env, prevItems := s.ctx.items } else .inl s
   | _, _ => .inl s
 
+/-- The letters of a sentence in a subscript, each with the letter in front of it, `a` and `k` of `$a_k=0$` and of `$a_{k+1}>0$` (`@index`), those in the argument of a
+function, `f` and `k` of `$f(k)=0$` (`@value`), and those with a bound by a numeral, `m` and `n` of `$m,n\ne0$` (`@bound`), for `Elab.placedInteger` and `Elab.signOpen`. -/
+def placedLetters : Nat → List PTok → List Codes
+  | 0, _ | _, [] => []
+  | f + 1, t :: r =>
+    let letters (mark : Codes) (x : Nat) (g : List PTok) : List Codes := g.filterMap fun u => match u.tok with | .mvar c => some (mark ++ [x, c]) | _ => none
+    (match t.tok, r with
+      | .mvar x, u :: q =>
+        if u.tok == .msym 95 then (match Flex.takeGroup q with | some (g, _) => letters w!"@index" x g | none => [])
+        else if u.tok == .msym 40 then letters w!"@value" x (q.takeWhile (·.tok != .msym 41)) else []
+      | _, _ => []) ++
+    (let rel (t : PTok) : Bool := [.msym 60, .msym 62, .cmd w!"ne", .cmd w!"neq", .cmd w!"lt", .cmd w!"gt"].contains t.tok
+      let bound (g : List PTok) : List Codes := g.filterMap fun u => match u.tok with | .mvar c => some (w!"@bound" ++ [c]) | _ => none
+      let list := (t :: r).takeWhile fun u => match u.tok with | .mvar _ | .msym 44 => true | _ => false
+      match t.tok, (t :: r).drop list.length with
+      | .mvar _, u :: v :: _ => if rel u && (match v.tok with | .mnum _ => true | _ => false) then bound list else []
+      | .mnum _, _ :: u :: _ => if rel u then bound (r.take 2) else []
+      | _, _ => []) ++ placedLetters f r
+
 /-- A sentence of the article, read (`compileOneScoped`). A notation that a sentence of a theorem, a lemma
 or a proof declares (`We write $x\preceq y$ if $f(x)=f(y)$.`) is a notation of that result
 and its proof: its right side may name their variables, and in another result these letters
@@ -40737,9 +40870,9 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
                                         (asWritten.reverse.takeWhile fun (i : Natural.Item) => !i.isIn [w!"where"]).flatMap fun (i : Natural.Item) => match i with
                                           | .mt ts => Natural.headLetters ts
                                           | _ => [],
-                                      sentWords := s.toks.filterMap fun (p : PTok) => match p.tok with
+                                      sentWords := (s.toks.filterMap fun (p : PTok) => match p.tok with
     | .word w => some (Grammar.lower w)
-    | _ => none } }
+    | _ => none) ++ (placedLetters (s.toks.length + 1) s.toks).eraseDups } }
   -- (`Suppose that \[a>1,\quad\text{and hence}\quad a>0.\]`: an assumption and a claim, as in the line)
   let s : Sentence := if c.st.together.isEmpty || !Natural.has [w!"suppose", w!"assume"] ((Natural.items s.toks).take 4) then s else
     let line := Flex.joinedInline s.toks
@@ -43160,22 +43293,26 @@ def ownDefinitions (letters : Nat → Sentence → List Codes) (ss : List Senten
     if ((letters i s).filter fun n => m.contains n && !own.contains n).isEmpty then s else
     { s with ctx := { s.ctx with kind := .result w!"definition", env := 2 * ownEnv + i } })
 
-/-! ### `$k>0$` for a real constant
+/-! ### `$k>0$`, `$k<0$` and `$k\ne0$` for a real constant
 
-`Let $k>0$.` and `for every $k>0$` do not say whether `k` is an integer (`Math.aloneIssue`). Where `k` stands beside other quantities as a constant does (`asConstant`), and nothing asks for
+`Let $k>0$.` and `for every $k>0$` do not say whether `k` is an integer (`Elab.aloneWhy`). Where `k` stands beside other quantities as a constant does (`asConstant`), and nothing asks for
 an integer, the words say it of every real number `k>0`: `$P(|X-\mathbb{E}[X]|\ge k\sigma)\le\frac1{k^2}$ for every $k>0$`. So it is in a condition, `If $x>0$ and $k>0$, then $kx>0$.` An
-assumption for every `$k>0$` would say more with real numbers, and stays without a reading, and so does a result about `k` alone (`$k^2\ge k$`). -/
+assumption for every `$k>0$` would say more with real numbers, and stays without a reading, and so does a result about `k` alone (`$k^2\ge k$`). The same holds of `$k<0$` and `$k\ne0$`:
+`Let $k\ne0$ and let $f(x)=kx$.` -/
 
 /-- Whether a sentence writes such a bound: a test of its tokens alone. -/
-def writesPositive : List PTok → Bool
-  | t :: u :: v :: rest => ((t.tok == .mvar 107 || t.tok == .mvar 109) && u.tok == .msym 62 && v.tok == .mnum 0) ||
-      (t.tok == .mnum 0 && u.tok == .msym 60 && (v.tok == .mvar 107 || v.tok == .mvar 109)) || writesPositive (u :: v :: rest)
+def writesSign : List PTok → Bool
+  | t :: u :: v :: rest =>
+    let letter (t : PTok) : Bool := t.tok == .mvar 107 || t.tok == .mvar 109
+    ((u.tok == .msym 62 || u.tok == .msym 60 || u.tok == .cmd w!"neq" || u.tok == .cmd w!"ne") && ((letter t && v.tok == .mnum 0) || (t.tok == .mnum 0 && letter v))) ||
+      writesSign (u :: v :: rest)
   | _ => false
 
-/-- The letter `k` or `m` of the bound `$k>0$`. -/
-def positiveAlone (i : Natural.Item) : Option Nat := match i with
+/-- The letter `k` or `m` of the bound `$k>0$`, `$k<0$` or `$k\ne0$`. -/
+def signAlone (i : Natural.Item) : Option Nat := match i with
   | .mt ts => (match ((Natural.bodyOf ts).map fun (t : PTok) => t.tok) with
-    | [.mvar c, .msym 62, .mnum 0] | [.mnum 0, .msym 60, .mvar c] => if c == 107 || c == 109 then some c else none
+    | [.mvar c, r, .mnum 0] | [.mnum 0, r, .mvar c] =>
+      if (c == 107 || c == 109) && (r == .msym 62 || r == .msym 60 || r == .cmd w!"neq" || r == .cmd w!"ne") then some c else none
     | _ => none)
   | _ => none
 
@@ -43223,14 +43360,18 @@ def asksInteger (v : Nat) (toks : List PTok) : Bool :=
   is.any (·.isIn words) || said is || is.any fun i => match i with | .mt ts => asks (ts.length + 1) none ts | _ => false
 
 /-- Whether the letter `v` stands in a formula only where a constant does: as a factor or a divisor (`k\sigma`, `\frac xk`), in a power with a number (`k^2`), as a side of a relation
-(`$|f(x)|\le k$`), under `\exp`, `\log` and a root. In a sum and as the argument of a function a whole number may be meant (`f(x+k)=f(x)`, `f(kx)=kf(x)`). -/
+(`$|f(x)|\le k$`), under `\exp`, `\log` and a root. In a sum it is a factor of a term with another quantity (`mx+1`): `f(x+k)=f(x)` may be about whole numbers, and so may the argument
+of a function, `f(kx)=kf(x)`. -/
 def asConstant (v : Codes) : Nat → MT → Bool
   | 0, _ => false
   | f + 1, m =>
     let go := asConstant v f
     let without (x : MT) : Bool := !(Compile.freeIds 64 [] x).contains v
+    let scaled (x : MT) : Bool := (match x with | .mul _ _ | .frac _ _ | .div _ _ | .neg (.mul _ _) | .neg (.frac _ _) => true | _ => false) &&
+      (Compile.freeIds 64 [] x).any fun w => w != v && w != [101] && !Math.isIndexLetter w
     match m with
     | .id _ => true
+    | .add x y | .minus x y => [x, y].all fun z => without z || (go z && (scaled z || (match z with | .add _ _ | .minus _ _ => true | _ => false)))
     | .mul x y | .div x y | .frac x y | .land x y | .lor x y | .limp x y | .liff x y | .equiv x y => go x && go y
     | .neg x | .abs x | .lnot x | .mapsto _ x => go x
     | .sup (.id [101]) e => go e
@@ -43271,7 +43412,7 @@ def realConstant (v : Nat) (first : Bool) (toks : List PTok) : List PTok :=
   let more (r : Natural.Items) : Bool := ends r || r.head?.any (·.isIn [w!"such", w!"with"])
   let drops : List Nat := (List.range is.length).flatMap fun k => match is.drop k with
     | l :: m :: b :: a :: r =>
-      if !(l.isIn [w!"let"] && positiveAlone m == some v && b.isIn [w!"be"]) then [] else
+      if !(l.isIn [w!"let"] && signAlone m == some v && b.isIn [w!"be"]) then [] else
       if a.isIn [w!"such"] then [k + 2] else
       if a.isIn [w!"arbitrary", w!"given", w!"fixed"] && ends r then [k + 2, k + 3] else
       if a.isIn [w!"a"] && r.head?.any (·.isIn [w!"constant"]) && more (r.drop 1) then [k + 2, k + 3, k + 4] else []
@@ -43280,7 +43421,7 @@ def realConstant (v : Nat) (first : Bool) (toks : List PTok) : List PTok :=
   let rec go : Natural.Items → Natural.Items → Natural.Items
     | before, [] => before.reverse
     | before, i :: r =>
-      if positiveAlone i != some v then go (i :: before) r else
+      if signAlone i != some v then go (i :: before) r else
       if before.head?.any (·.isIn [w!"let"]) && more r then go ((Natural.say i.pos [w!"be", w!"a", w!"real", w!"number"]).reverse ++ i :: before) r else
       if listed before && ends r then go ((Natural.say i.pos [w!"be", w!"a", w!"real", w!"number"]).reverse ++ i :: (Natural.say i.pos [w!"let"] ++ before)) r else
       if before.head?.any (·.isIn [w!"fix"]) && ends r then go (i :: (Natural.say i.pos [w!"a", w!"real", w!"number"]).reverse ++ before) r else
@@ -43297,7 +43438,7 @@ def realConstant (v : Nat) (first : Bool) (toks : List PTok) : List PTok :=
 /-- The sentences of an article, where the results in which `k` stands as a constant and nothing asks for an integer have `$k>0$` as a bound on a real number (`realConstant`). -/
 def realConstants (ss : List Sentence) : List Sentence :=
   let marked : List (Nat × Codes × Nat) := ss.flatMap fun s => match s.ctx.kind with
-    | .result n => if n == w!"definition" || !writesPositive s.toks then [] else ((Natural.items s.toks).filterMap positiveAlone).eraseDups.map fun v => (s.ctx.env, s.ctx.key, v)
+    | .result n => if n == w!"definition" || !writesSign s.toks then [] else ((Natural.items s.toks).filterMap signAlone).eraseDups.map fun v => (s.ctx.env, s.ctx.key, v)
     | _ => []
   if marked.isEmpty then ss else
   let states (e : Nat) (s : Sentence) : Bool := match s.ctx.kind with | .result _ => s.ctx.env == e | _ => false
@@ -43305,7 +43446,7 @@ def realConstants (ss : List Sentence) : List Sentence :=
   let says (v : Nat) (s : Sentence) : Bool := (Natural.lettersIn (Natural.items s.toks)).contains [v]
   -- (the other formulas with the letter, as terms)
   let formulas (v : Nat) (s : Sentence) : List (Option MT) := (Natural.items s.toks).filterMap fun i => match i with
-    | .mt ts => if (positiveAlone i).isSome || !(ts.any fun (t : PTok) => t.tok == .mvar v) then none else
+    | .mt ts => if (signAlone i).isSome || !(ts.any fun (t : PTok) => t.tok == .mvar v) then none else
         let b := Natural.bodyOf ts
         some ((Math.simplify (b.length + 1) b).bind Math.parseDisplay)
     | _ => none
