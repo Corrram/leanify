@@ -19971,7 +19971,7 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
       -- (`For every function $f\colon[0,1]\to\mathbb{R}$, if $f(x)=f(y)$, then $x=y$.`: a function that the same words introduce before the letter)
       let own : Scope := ((bs.take j).map fun (o : BindInfo) => (o.name, o.ty)).reverse
       let inner : Bool ← if !(own.any fun (_, t) => match t with | .fn .real _ => true | _ => false) then pure false else
-        pure (← Elab.valueRanges sc b.name terms).isEmpty
+        pure ((← Elab.valueRanges (own ++ sc) b.name terms).length != (← Elab.valueRanges sc b.name terms).length)
       let sc := if inner then own ++ sc else sc
       -- (`$f(x+y)>0$ for all $x<y$`: that the term exists is a condition on both letters, which the last of them has)
       let last := if named.contains b.name then (all.drop (j + 1)).filter fun w => names.contains w && !Elab.boundedBoth all w conds else []
