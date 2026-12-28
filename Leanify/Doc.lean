@@ -32067,8 +32067,49 @@ def lettersBehindPhrase : List Bind → List (Codes × List Chunk)
   | _ :: bs => lettersBehindPhrase bs
   | [] => []
 
+/-- Which bounds a condition gives the letter `v`: from below, from above. An interval is the range of the letter itself. -/
+def sidesOf (v : Codes) (m : MT) : Bool × Bool :=
+  let isLetter (m : MT) : Bool := match m with | .id n => n == v | _ => false
+  let isInf (m : MT) : Bool := match m with | .id n | .neg (.id n) => n == w!"\\infty" | _ => false
+  let rec go : MT → List (Rel × MT) → Bool × Bool
+    | _, [] => (false, false)
+    | a, (r, b) :: rest =>
+      let next := go b rest
+      let up : Bool := r == .lt || r == .le || r == .eq
+      let down : Bool := r == .gt || r == .ge || r == .eq
+      (next.1 || (isLetter a && down) || (isLetter b && up), next.2 || (isLetter a && up) || (isLetter b && down))
+  match m with
+  | .ival lo hi _ _ => (!isInf lo, !isInf hi)
+  | .chain a rs => go a rs
+  | _ => (false, false)
+
+/-- Whether the conditions `cs`, under which a formula or a range binds the letter `v`, say the fact `t` about it (`.loc 0`): that it is an integer (`int`: it is one there without a word), or a bound, for which any bound on the
+same side counts (`$n\ge0$` beside `Throughout, $n$ denotes a positive integer.`). With `to`, a limit binds it: a number that the letter runs to from both sides, or `\infty`, which no bound from below excludes. -/
+def saysFact (v : Codes) (int : Bool) (cs : List MT) (to : Option MT) (t : Tm) : Bool :=
+  let isInf (m : MT) : Bool := match m with | .id n | .neg (.id n) => n == w!"\\infty" | _ => false
+  match to with
+  | some a => match t with
+    | .app (.prim .isInt) (.loc 0) | .app (.prim .isNat) (.loc 0) => int && isInf a
+    | _ => match boundInFigures t with
+      | some (below, (p, q), .loc 0, _) => (match a with
+        | .id _ => !isInf a || below
+        | .neg (.id _) => !isInf a || !below
+        | a => match Math.numeralOf a with
+          | some (r, s) => if below then decide (p * s < r * q) else decide (r * q < p * s)
+          | none => true)
+      | _ => false
+  | none =>
+    let below : Bool := cs.any fun c => (sidesOf v c).1
+    let above : Bool := cs.any fun c => (sidesOf v c).2
+    match t with
+    | .app (.prim .isInt) (.loc 0) => int
+    | .app (.prim .isNat) (.loc 0) => int && below
+    | _ => match boundInFigures t with
+      | some (isBelow, _, .loc 0, _) => if isBelow then below else above
+      | _ => false
+
 /-- A range without a domain, `for all $x$`, of a number in force of which the text says more than that it is a real number (`Let $p$ be a prime number. … For all $p$ we have
-$p\ge2$.`), is a finding. Where the letter is the argument of a function (`$f(x)=0$ for all $x$`), the function says which values are meant. -/
+$p\ge2$.`), is a finding. So is a bound alone, `for every $p>2$`, where the running text says of the letter what the bound does not say (`Throughout, $p$ denotes a prime.`). Where the letter is the argument of a function (`$f(x)=0$ for all $x$`), the function says which values are meant. -/
 def rangeWithoutDomain (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit := do
   if c.ctx.kind == .text then return
   let st ← get
@@ -32077,6 +32118,12 @@ def rangeWithoutDomain (c : SentCtx) (binds : List Bind) (cls : List CClause) : 
   let bare : List Codes := (parts ranges).flatMap fun b => match b with
     | .every vs d => let (d, isAlone) := Math.aloneOf d; if isAlone && Math.isBareDomain d then vs else []
     | _ => []
+  let ofText (v : Codes) : Bool := st.textLetters.contains v && !st.opened.any fun o => o.name == v && (o.env == st.curEnv || st.curProved == some o.env)
+  let unsaid : Option Codes := (parts ranges).findSome? fun b => match b with
+    | .every vs d => if !Math.boundAlone d then none else vs.find? fun v => ofText v && (heldBinder st v).any fun b =>
+        (numberFacts b).any fun t => !saysFact v (st.letters.contains v || Math.isIndexLetter v) [(Math.aloneOf d).1] none t
+    | _ => none
+  if let some v := unsaid then fail E.stop (rangeOfNothing v)
   if bare.isEmpty then return
   let fixed := st.fixedAt c.ctx.sec
   let ofType (p : Ty → Bool) (k : Codes) : Bool := (st.envBinders ++ fixed).any fun (b : BindInfo) => b.name == k && p b.ty
@@ -46830,6 +46877,80 @@ def afterHandProof (s : Sentence) : Option Codes :=
     some w!"the proof before these words has no environment and no mark at its end, so that nothing says whether it is over: end it with \\qed, or write it as an environment (\\begin{proof})"
   else none
 
+/-- The letters that a sum, a product, a set, an extremum, a limit or a map of a formula binds without a set, `$\sum_{p\le x}\frac1p$`, `$\{p^2 : p\le7\}$`, `$\max_{p\le7}p$`, `$\lim_{x\to0}f(x)$`, `$x\mapsto x^2$`: each with its conditions, with what
+a limit lets it run to, and whether it is an integer there without a word. Not where the formula writes the first and the last number, `$\sum_{n=1}^Na_n$`. -/
+def boundUnset : Nat → MT → List (Codes × List MT × Option MT × Bool)
+  | 0, _ => []
+  | f + 1, m =>
+    let inner (xs : List MT) := xs.flatMap (boundUnset f)
+    let isWhole (d : MT) : Bool := match d with | .id n => n == w!"\\mathbb{Z}" || n == w!"\\mathbb{R}" | .ival .. => true | _ => false
+    match m with
+    | .setOf (.id v) d cs => (if isWhole d then [(v, d :: cs, none, match d with | .id n => n == w!"\\mathbb{Z}" | _ => false)] else []) ++ inner (d :: cs)
+    | .setCond p cs => ((Elab.patLetters p cs).1.map fun v => (v, cs, none, false)) ++ inner (p :: cs)
+    | .image e v d => (match d with | .ival .. => [(v, [d], none, false)] | _ => []) ++ inner [e, d]
+    | .limit v a b => (v, [], some a, false) :: inner [a, b]
+    | .mapsto (.id v) b => (v, [], none, false) :: inner [b]
+    | .app (.id op) args =>
+      if op.head? != some 64 then inner args else
+      -- (a marker of the parser: the letter of the terms of `\sum_{p\in A}` is no map of the author)
+      let body := inner (args.map fun a => match a with | .mapsto _ b => b | a => a)
+      if op == w!"@sumdiv" || op == w!"@proddiv" then (match args with
+        | [n, .mapsto (.id v) _] => (v, [.chain (.num 1) [(.le, .id v), (.le, n)]], none, true) :: body
+        | _ => body)
+      else if op == w!"@limsup" || op == w!"@liminf" then (match args with
+        | .id v :: a :: _ => (v, [], some a, false) :: body
+        | _ => body)
+      else body
+    | m => inner m.children
+
+/-- The letters that a formula writes in front of `\in`, `$\sum_{p,q\in A}pq$`. -/
+def lettersBeforeIn (ts : List PTok) : List Codes :=
+  (List.range ts.length).flatMap fun k => if !(ts[k]?).any (·.tok == .cmd w!"in") then [] else
+    (((ts.take k).reverse.takeWhile fun t => t.tok == .msym 44 || !(Flex.symKey t).isEmpty).map Flex.symKey).filter (!·.isEmpty)
+
+open Compile in
+/-- The finding for the sentence `s`, read in the step from `c` to `r`, in which a formula, or `as $x\to0$`, binds a letter again and does not say of it what an earlier sentence says: `Throughout, $p$ denotes a prime. … $\sum_{p\le x}\frac1p>1$.`
+would be about the sum over all integers. Also where that sentence is not read (`We reserve the letter $p$ for prime numbers.`). -/
+def boundInFormula (c r : CState) (s : Sentence) : Option Codes :=
+  let binds (t : PTok) : Bool := match t.tok with
+    | .cmd n => [w!"sum", w!"prod", w!"max", w!"min", w!"sup", w!"inf", w!"lim", w!"limsup", w!"liminf", w!"to", w!"rightarrow", w!"longrightarrow", w!"mapsto", w!"longmapsto"].contains n
+    | .csym n => n == 123
+    | _ => false
+  if !s.toks.any binds then none else
+  let facts (v : Codes) : List Tm := ((heldBinder r.st v).map numberFacts).getD []
+  let unread := c.ofLetters.filter fun x => x.sec == s.ctx.sec || x.sec == Elab.everySection
+  let held := (r.st.textLetters ++ r.st.standing).eraseDups.filter fun v => Compile.writesLetter s.toks v && !(facts v).isEmpty
+  if held.isEmpty && unread.isEmpty then none else
+  let is := Natural.items (Flex.sentenceBody s.toks)
+  let isInt (v : Codes) : Bool := r.st.letters.contains v || Math.isIndexLetter v
+  let ofFormula (behindAs : Bool) (ts : List PTok) : List (Codes × List MT × Option MT × Bool) :=
+    if !ts.any binds then [] else
+    let b := Natural.bodyOf ts
+    let parse (b : List PTok) : Option MT := (Math.simplify (b.length + 1) b).bind Math.parseFormula
+    match b with
+    | t :: u :: rest =>
+      if behindAs && !(Flex.symKey t).isEmpty && [w!"to", w!"rightarrow", w!"longrightarrow"].any (fun n => u.tok == .cmd n) then
+        (match parse rest with | some a => [(Flex.symKey t, [], some a, false)] | none => [])
+      else
+        let sets := lettersBeforeIn b
+        ((parse b).map (boundUnset 64)).getD [] |>.filter fun x => !sets.contains x.1
+    | _ => []
+  let found := (is.zip ((none : Option Natural.Item) :: is.map some)).flatMap fun (i, before) => match i with
+    | .mt ts => ofFormula (before.any (·.isIn [w!"as", w!"when", w!"if", w!"for"])) ts
+    | _ => []
+  let advice (v : Codes) : Codes := w!"give it a set (as in `Let $P$ be the set of all primes.` and `$" ++ v ++ w!"\\in P$`), or use another letter"
+  found.findSome? fun (v, cs, to, int) =>
+    let q := w!"$" ++ v ++ w!"$"
+    let int : Bool := int || isInt v
+    if held.contains v && (facts v).any fun t => !saysFact v int cs to t then
+      some (w!"an earlier sentence says what " ++ q ++ w!" is, and a formula of this sentence binds " ++ q ++ w!" again (in a sum, a set, an extremum, a limit or a map) and does not say whether this holds here too: " ++ advice v)
+    else if held.contains v then none else
+    -- (of an index with a bound from below, `$\sum_{n\ge1}a_n$`, a convention that is not read says no more as a rule)
+    let plain : Bool := int && (match to with | some _ => saysFact v int cs to (.app (.prim .isInt) (.loc 0)) | none => cs.any fun c => (sidesOf v c).1)
+    if plain then none else (unread.find? fun x => x.isAbout s.toks v).map fun x =>
+      w!"an earlier sentence, which is not read, says what " ++ (if x.letters.isEmpty then w!"the letters of the article are" else q ++ w!" is") ++ w!" (`" ++ x.said ++
+        w!"`), and a formula of this sentence binds " ++ q ++ w!" without it (in a sum, a set, an extremum, a limit or a map): " ++ advice v
+
 /-- `compileRefused`, for a sentence that the author has to change: the finding also stands at a statement that no form reads. -/
 def compileUnread (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (msg : Codes) : CState :=
   let r := compileRefused envs c s msg
@@ -46861,7 +46982,7 @@ def compileSaid (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CStat
   | none =>
   let r := compileOne envs { c with st := { c.st with unsaid := [] } } s
   let ofLetters := r.saidOfLetters ++ c.ofLetters
-  match (if r.wasRead && !c.ofLetters.isEmpty then unsaidLetters c r s else none) with
+  match (if !r.wasRead then none else (if c.ofLetters.isEmpty then none else unsaidLetters c r s).orElse fun _ => boundInFormula c r s) with
   | some msg => refused msg ofLetters
   | none =>
   let (places, cites) := if !r.wasRead || s.ctx.standing then ([], []) else passedOver envs c r s
