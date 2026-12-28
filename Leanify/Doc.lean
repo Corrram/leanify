@@ -31940,17 +31940,17 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
   pure ([], [])
 
 /-- The conditions of the claims of the result `e`, at the beginning of its proof, on letters that `Let` or the running text has introduced: those that hold in the whole proof, for
-every claim about one of these letters has them (`If $x>1$, then …` after `Let $x$ be a real number.`). None where a sentence of the result is not read. `part`: the same for the claims
-in one part of the result, with its first and its last sentence (`answerPart`). -/
-def commonConditions (c : SentCtx) (e : Nat) (part : Option (Nat × Nat) := none) : M (List Hyp) := do
+every claim about one of these letters has them (`If $x>1$, then …` after `Let $x$ be a real number.`). None where a sentence of the result is not read. `part`: the same for one part of
+the result, what is said there and its claims (`answerPart`). -/
+def commonConditions (c : SentCtx) (e : Nat) (part : Option (List Said × List Claim) := none) : M (List Hyp) := do
   let st ← get
-  let inPart (n : Nat) : Bool := part.all fun x => x.1 ≤ n && n ≤ x.2
+  let (saidHere, claimsHere) := part.getD (st.said, st.claims)
   let names := st.envBinders.map (·.name)
   let hypOf (s : Said) : Hyp := { item := 0, contra := false, heading := false, env := e, sent := s.sent, clause := s.clause }
-  let said := st.said.filter fun s => s.env == e && inPart s.sent && !s.letters.isEmpty && s.letters.all names.contains && isCommon st e (hypOf s) &&
+  let said := saidHere.filter fun s => s.env == e && !s.letters.isEmpty && s.letters.all names.contains && isCommon st e (hypOf s) &&
     !st.renewed.any fun x => x.1 == e && s.letters.contains x.2.1
   if said.isEmpty || st.unreadIn.contains e then return []
-  let claims := (st.claims.filter fun k => k.role == .statement e && inPart k.sent).filterMap fun k => (openings 64 k.vars [] [] k.body).getLast?
+  let claims := (claimsHere.filter (·.role == .statement e)).filterMap fun k => (openings 64 k.vars [] [] k.body).getLast?
   let scope : List Codes := names.reverse ++ ((st.fixedAt c.ctx.sec).map (·.name)).reverse
   let mut held : List Tm := (List.range names.length).flatMap (binderFacts st.envBinders)
   for h in st.envHyps do held := held ++ (← statedTerms c [h.clause])
@@ -31969,11 +31969,12 @@ def commonConditions (c : SentCtx) (e : Nat) (part : Option (Nat × Nat) := none
 
 /-- Here begins the part of a proof that answers a part of the result `e`, its sentences `a` to `b` (`partMarks`; `parts`: all parts of the result). The conditions that the claims there have in common hold in
 it, instead of those of the part before it, and a number that several items introduce, each with a condition of its own, is the one of this item (`St.withItems` has it without any): not one that
-the proof has introduced, that the item introduces twice, or whose condition names another letter. -/
-def answerPart (c : SentCtx) (e : Nat) (parts : List (Nat × Nat)) (a b : Nat) : M Unit := do
+the proof has introduced, that the item introduces twice, or whose condition names another letter. `mark`: the item is one of a list that stands in one sentence, with the claims of this item
+(`marksIn`). -/
+def answerPart (c : SentCtx) (e : Nat) (parts : List (Nat × Nat)) (a b : Nat) (mark : Option (ItemState × List Claim) := none) : M Unit := do
   let st ← get
   let ends := st.itemEnds.filter (·.env == e)
-  let item := ends.find? (·.sent == a)
+  let item := (mark.map (·.1)).orElse fun _ => ends.find? (·.sent == a)
   let names := st.envBinders.map (·.name)
   -- (`\item Suppose that $x>1$. Then $x^2>x$.`)
   let assumed : List Said := (item.elim [] fun x => x.hyps.filter fun h => h.env == e && h.item == x.item && !h.contra && !h.heading).map fun h =>
@@ -31991,8 +31992,21 @@ def answerPart (c : SentCtx) (e : Nat) (parts : List (Nat × Nat)) (a b : Nat) :
   set { st with
     envHyps := st.envHyps.filter (!older ·), said := st.said ++ assumed
     envBinders := st.envBinders.map now, openBinders := st.openBinders.map now }
-  let hs ← commonConditions c e (some (a, b))
+  let inPart (n : Nat) : Bool := a ≤ n && n ≤ b
+  let hs ← commonConditions c e (some (match mark with
+    | some (x, cs) => (x.said ++ assumed, cs)
+    | none => ((st.said ++ assumed).filter fun s => inPart s.sent, st.claims.filter fun k => inPart k.sent)))
   modify fun st => { st with envHyps := st.envHyps ++ hs }
+
+/-- The items of the result `e` where its list stands in one sentence, `Let $x$ be a real number. (i) If $x>1$, then $x^2>x$. (ii) If …` (`itemSentences`), each with its claims: where every item says
+one thing, or all say as many. -/
+def marksIn (st : St) (e : Nat) : List (ItemState × List Claim) := match (st.itemEnds.filter (·.env == e)).reverse with
+  | x :: xs =>
+    let claims := st.claims.filter fun k => k.role == .statement e && k.sent == x.sent
+    let n := xs.length + 1
+    let m := claims.length / n
+    if xs.isEmpty || m == 0 || m * n != claims.length || xs.any (·.sent != x.sent) then [] else (x :: xs).zipIdx.map fun (y, i) => (y, (claims.drop (i * m)).take m)
+  | [] => []
 
 /-- Whether the claims of the result `e` can be meant with `Conversely, …` in its proof: an equivalence, an equation (of two sets), or several claims. -/
 def bothWays (st : St) (e : Nat) : Bool :=
@@ -37982,9 +37996,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         | .error _ => st0
       if envs.any fun (k, i) => i ≤ c.idx && (k == [5, s.ctx.env] || (k == [6, s.ctx.env] && !bothWays st1 e)) then st1.withoutCommon e else st1
   -- (`\item We have $x\cdot x>x$.` in the proof of a result with `\item If $x>1$, then $x^2>x$.`: an item of the proof answers the one in the same place of the result, or that of its mark)
-  let answers : Option (Nat × List (Nat × Nat) × Nat × Nat) := do
+  let answers : Option (Nat × List (Nat × Nat) × (Nat × Nat) × Option (ItemState × List Claim)) := do
     let e ← proved
-    let parts := partsHere envs e
+    let marks := if (partsHere envs e).isEmpty then Compile.marksIn st0 e else []
+    let parts := partsHere envs e ++ marks.map fun x => (x.1.sent, x.1.sent)
     let mine := partsHere envs s.ctx.env
     let k ← match st0.place.heading with
       | some (.part, _, label) => Compile.placeOfLabel label
@@ -37992,8 +38007,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | none => do
         let i ← s.ctx.items.getLast?
         if mine.length != parts.length || st0.itemStates.any (fun (x : ItemState) => x.item == i) then none else mine.findIdx? fun x => x.1 ≤ c.idx && c.idx ≤ x.2
-    let (a, b) ← parts[k]?
-    pure (e, parts, a, b)
+    pure (e, parts, ← parts[k]?, marks[k]?)
   let st0 := if s.ctx.kind == .text then st0 else
     (s.ctx.items.reverse.filter fun i => !st0.itemStates.any fun (x : ItemState) => x.item == i).foldl (fun (st : St) i => st.beginItem s.ctx.env c.idx i) st0
   -- (a sentence of the running text that introduces letters anew after a result, `Standing.expand`: in this result they are its letters from the beginning)
@@ -38007,7 +38021,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         (s.ctx.items.headD 0) c.idx
     | none => st0
   let st0 := match answers with
-    | some (e, parts, a, b) => ((Compile.answerPart here e parts a b).run.run { st0 with curEnv := s.ctx.env, curProved := proved }).2
+    | some (e, parts, (a, b), mark) => ((Compile.answerPart here e parts a b mark).run.run { st0 with curEnv := s.ctx.env, curProved := proved }).2
     | none => st0
   let (st0, unclear) : St × Option Codes := match st0.place.cases with
     | some (n, named) =>
