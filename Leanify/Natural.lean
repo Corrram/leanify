@@ -1897,6 +1897,11 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
     -- (or in words, `$n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even`)
     let said (x : Items) : Bool := claims x || !x.any fun i => match i with | .mt ts => isStatement ts | _ => false
     if (cutClause b).any fun x => said x.1 then none
+    -- (`It follows that $n^2$ is even, and $n$ is nice, that is, …`, `Since $0<1$, we have …`)
+    let (words, stated) := frontAndStatement b
+    if !words.isEmpty then
+      if let some (x, _, y) := cutLast [ph!"and", ph!"but", ph!"while", ph!"whereas"] stated then
+        if startsClause x && startsClause y && !oneSubject [] x y && said x then return [[pre ++ words ++ x, pre ++ y ++ say p ph!", that is ," ++ r]]
     if let some (x, _, y) := cutLast [ph!"and", ph!"but", ph!"while", ph!"whereas"] b then
       if startsClause x && startsClause y && !oneSubject [] x y && said x then return [[pre ++ x, pre ++ y ++ say p ph!", that is ," ++ r]]
       -- (`$n$ is odd and nice, that is, $n^2+n$ is even`: that `n` is odd is claimed too, where it is read)

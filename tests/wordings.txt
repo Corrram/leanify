@@ -10413,6 +10413,17 @@ Let $x$ and $y$ be real numbers. Since $0<1$, either $x=0$ or $y-x\le0$, that is
 By continuity, $a_n>0$ for all $n\ge1$ and $a_0=5$, where $(a_n)$ is a sequence of real numbers.
 ! the condition after `and` at the end names no letter of the range before it
 
+# A claim in front of a restated part, behind words in front
+
+Let $n$ be an integer. It follows that $n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2$ is even, and $n^2+n$ is even.
+
+Let $n$ be an integer. By the lemma above, $n^2$ is even and $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $n^2$ is even, and $n^2+n$ is even.
+
+Let $n$ be an integer. Since $0<1$, we have $n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even.
+= We have $0<1$. Let $n$ be an integer. Then $n^2$ is even, and $n^2+n$ is even.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
