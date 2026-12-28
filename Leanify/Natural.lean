@@ -4556,10 +4556,15 @@ def listAtEnd (known : List Codes) (toks : List PTok) : Except Codes (List PTok)
     let (ψs, tail) := rangesInList fuel rest []
     -- (`for all $x>0$ and $y>0$ and $z>0$`)
     let ands : Bool := ψs.length > 1 && rest.head?.any (·.key == w!"and")
-    if !isRange φ || ψs.isEmpty || !(ands || rest.head?.any (·.key == [44])) || !ended true tail || !behindStatement before || (waits before && tail.isEmpty) then none
+    if !isRange φ || ψs.isEmpty || !(ands || rest.head?.any (·.key == [44])) || !behindStatement before || (waits before && tail.isEmpty) then none
     -- (one range for each letter; a further formula about the same letter is a condition, `for all $x>0$, $x\ne1$`)
     let heads := (φ :: ψs).map headLetters
     if heads.flatten.eraseDups.length != heads.flatten.length then none
+    -- (`for all $a>0$, $b>0$ and $c>0$ with $a+b+c=1$`: `$a>0$ and $b>0$ and $c>0$`)
+    if tail.head?.any (·.isIn [w!"with", w!"such", w!"satisfying"]) then
+      return ← if ψs.length > 1 && !ands && heads.flatten.all (!known.contains ·) then
+        some (.ok (0, r.take w.length ++ [.mt φ] ++ (ψs.flatMap fun ψ => say (posOf (r.take 1)) ph!"and" ++ [.mt ψ]) ++ tail)) else none
+    if !ended true tail then none
     if heads.flatten.all (!known.contains ·) || (ands && heads.flatten.all known.contains) then some (.ok (0, eachRange (r.take w.length) φ ψs ++ tail)) else
     if (heads.drop 1).any (·.any known.contains) then some (.error unclearListAtEnd) else none
   let rec go : Nat → Items → Except Codes Items
