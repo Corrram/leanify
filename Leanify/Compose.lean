@@ -1719,7 +1719,9 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       let rest ← runs f (e.under s) op comma t
       -- (`For every $x\in A$, $x>0$, $f(x)>0$ and $g(x)>0$.`)
       let bare (r : Run) : Bool := match r.body with | [.mt ts] => r.done.isNone && r.fronts.isEmpty && r.tail.isNone && Natural.bareOn s.own ts | _ => false
-      if !e.lenient && every.isNone && s.kind == .all && t.head?.any (·.isM) && rest.head?.any bare && (rest[1]?).any (·.op == .list) && !rest.all bare then
+      -- (not `For every $x\in A$, $x<a$, $x=a$ or $x>a$ if $b>0$.`)
+      let members := rest.take 1 ++ (rest.drop 1).takeWhile fun r => r.op == .list || r.op == .and || r.op == .or
+      if !e.lenient && every.isNone && s.kind == .all && t.head?.any (·.isM) && rest.head?.any bare && (rest[1]?).any (·.op == .list) && !members.all bare then
         unclear unclearApposed
       -- (`every integer $x\ge5$ satisfies … if $x$ and $y$ are even integers`: what the condition says of `x` is no introduction)
       let held := every.isSome && rest.any fun r => r.tail.any fun u => u.kind == .cond && !u.own.isEmpty && meet u.names s.own
