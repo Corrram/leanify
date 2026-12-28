@@ -35004,6 +35004,134 @@ def operationSigns : List (Tok × Codes) :=
 /-- The functions of an angle. Words such as `degrees` change the meaning of all of them. -/
 def anglesSigns : List Codes := barred w!"sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan"
 
+/-- A formula without the commands for the size of its brackets and without thin spaces: `(\frac ap)` of `\left(\frac ap\right)`. -/
+def unsized (ts : List PTok) : List PTok :=
+  ts.filter fun t => !([w!"left", w!"right", w!"big", w!"Big", w!"bigg", w!"Bigg", w!"bigl", w!"bigr", w!"Bigl", w!"Bigr", w!"biggl", w!"biggr", w!"Biggl", w!"Biggr", w!","].any
+    (t.tok == .cmd ·) || [Tok.csym 44, .csym 33, .csym 59].contains t.tok)
+
+/-- Whether a group `{…}` at the head of the tokens is one thing in parentheses, `{(k)}`. -/
+def heldInParens (ts : List PTok) : Bool := match ts with
+  | l :: o :: r => l.tok == .lbrace && o.tok == .msym 40 && match Notation.groupBody (r.length + 2) 0 (o :: r) [] with
+    | some (inner, _) => (Notation.behindPart none 0 (inner.drop 1)).isEmpty
+    | none => false
+  | _ => false
+
+/-- Whether the tokens are one fraction, `\frac{a}{p}` or `a/p`. -/
+def oneFraction (ts : List PTok) : Bool := match ts with
+  | t :: r =>
+    ([Tok.cmd w!"frac", .cmd w!"tfrac", .cmd w!"dfrac"].contains t.tok && !r.isEmpty && (Notation.behindArgs (r.length + 1) 2 r).isEmpty) ||
+      (match Flex.splitTop (· == .msym 47) ts with
+        | some (a, _, b) => !a.isEmpty && !b.isEmpty && !(Flex.withTop 0 ts).any fun (p, top) => top && ([Tok.msym 43, .msym 45, .msym 44].contains p.tok || Flex.isRelTok p.tok)
+        | none => false)
+  | [] => false
+
+/-- What stands in front of the group that ends the tokens `ts` (the last one first): the tokens before its opening brace. -/
+def beforeGroup : Nat → List PTok → List PTok
+  | _, [] => []
+  | d, t :: ts => if t.tok == .rbrace then beforeGroup (d + 1) ts else if t.tok == .lbrace then (if d ≤ 1 then ts else beforeGroup (d - 1) ts) else beforeGroup d ts
+
+/-- What a group in parentheses stands behind, the tokens before it with the last one first: the letter `f` of `f`, `f_n`, `f'` and `f^{(k)}`, or a command. -/
+def headBefore : Nat → List PTok → Option Tok
+  | 0, _ => none
+  | _, [] => none
+  | f + 1, t :: r =>
+    let isScript (u : PTok) : Bool := u.tok == .msym 95 || u.tok == .msym 94
+    if t.tok == .msym 39 then headBefore f r
+    else if t.tok == .rbrace then (match beforeGroup 0 (t :: r) with
+      | u :: more => if isScript u then headBefore f more else some (if (match u.tok with | .cmd _ => true | _ => false) then u.tok else .rbrace)
+      | [] => some .rbrace)
+    else match r with
+      | u :: more => if isScript u then headBefore f more else some t.tok
+      | [] => some t.tok
+
+/-- Whether a group in parentheses behind `t` is the argument of a function. `numbers`: the letters that are numbers. Another letter may be a function. -/
+def isApplied (numbers : List Tok) (t : Option Tok) : Bool := match t with
+  | some (.cmd n) => Notation.functionNames.contains n || Math.wFonts.contains n || n == w!"operatorname" || (Math.greekNames.contains n && !numbers.contains (.cmd n))
+  | some (.mvar c) => !numbers.contains (.mvar c)
+  | _ => false
+
+/-- The groups in parentheses of a formula that are no arguments of a function, without their parentheses, and whether each of them is a term by itself, as in `(5/2)=1`: these parentheses
+group nothing. `numbers`: the letters that are numbers (`isApplied`). -/
+def plainGroups (numbers : List Tok) (f : List PTok) : List (List PTok × Bool) :=
+  let ts := unsized f
+  let begins (t : Tok) : Bool := Flex.isRelTok t || [Tok.msym 44, .msym 40, .msym 91, .csym 123, .lbrace].contains t
+  let ends (t : Tok) : Bool := Flex.isRelTok t || [Tok.msym 44, .msym 41, .msym 93, .csym 125, .rbrace].contains t
+  (List.range ts.length).filterMap fun i => match ts.drop i with
+    | o :: r =>
+      if o.tok != .msym 40 then none else
+      let behind := Notation.behindPart none 0 r
+      let inner := r.take (r.length - behind.length - 1)
+      let called : Bool := isApplied numbers (headBefore (i + 1) (ts.take i).reverse)
+      let alone : Bool := (i == 0 || (ts[i - 1]?).any fun t => begins t.tok) && behind.head?.all fun t => ends t.tok
+      if called then none else some (inner, alone)
+    | [] => none
+
+/-- The forms of terms to which a sentence gives another meaning than the usual one, as a message writes them: an exponent in parentheses (`We write $x^{(k)}$ for the rising factorial.`),
+a fraction in parentheses (`the Legendre symbol $\left(\frac{a}{p}\right)$`), one term in parentheses or in braces, and a pair between angles (`Let $\langle\cdot,\cdot\rangle$ be an inner
+product on $\mathbb{R}^n$.`). They have no letter for a name, and a later sentence may use them of numbers alone, `$2^{(3)}$`. -/
+def formsSaid (is : Natural.Items) : List Codes :=
+  let has (ws : Codes) : Bool := is.any (·.isIn (barred ws))
+  (is.zipIdx).flatMap fun (i, k) => match i with
+    | .mt f =>
+      let body := unsized (Natural.bodyOf f)
+      let (l, r) := match Flex.splitTop (fun t => t == .cmd w!"coloneqq" || t == .msym 61) body with | some (l, _, r) => (l, r) | none => (body, [])
+      let l := if l.getLast?.any (·.tok == .msym 58) then l.dropLast else l
+      let front := (is.take k).reverse
+      let before (ws : Codes) : Bool := front.head?.any (·.isIn (barred ws))
+      let next (j : Nat) (ws : Codes) : Bool := (is[k + j]?).any (·.isIn (barred ws))
+      -- (`the Legendre symbol $\left(\frac{a}{p}\right)$`: a noun in front of a formula that says nothing else)
+      let noun : Bool := r.isEmpty && (match front with
+        | .wd w _ :: more => !(barred w!"of|in|for|that|with|and|or|if|then|to|on|at|is|are|be|have|has|by|from|as|we|get|where|when|than|let|the|a|an").contains w &&
+            (more.take 5).any (·.isIn [w!"the", w!"a", w!"an"])
+        | _ => false)
+      let given : Bool := before w!"let|define|put|set|write|symbol|notation|sign|expression|where|here|denoted|written" ||
+        (before w!"by|as" && has w!"denote|denotes|denoted|denoting|write|written|mean|understand|abbreviate|abbreviated") ||
+        next 1 w!"denotes|denote|stands|stand|means|designates|signifies" || (before w!"use" && (next 1 w!"for|instead" || next 2 w!"denote|mean|abbreviate"))
+      let told : Bool := given || (next 1 w!"is|are|be" && next 2 w!"the|a|an")
+      let letter (t : PTok) : Bool := (letterName t.tok).isSome || t.tok == .cmd w!"cdot"
+      -- (`the inner product $\langle x,y\rangle$`, and not `an inner product`)
+      let pairing : Bool := (is.zip (is.drop 1)).any fun (a, b) => b.isIn [w!"inner", w!"scalar", w!"dot"] &&
+        !a.isIn (barred w!"a|an|some|another|any|every|weighted|indefinite|degenerate|new|other")
+      match l with
+      | x :: u :: o :: more =>
+        if u.tok == .msym 94 && letter x && o.tok == .lbrace && heldInParens (o :: more) && (Notation.behindPart none 0 more).isEmpty then
+          -- (`the derivative $f^{(k)}$`, `the point $x^{(k)}$`: nothing about the powers of a number)
+          (if (told || (noun && !has w!"vector|vectors|point|points|sequence|sequences|matrix|matrices|variable|variables|coordinate|coordinates|component|components|copy|copies")) &&
+              !has w!"derivative|derivatives|iterate|iterates|iterated|function|functions|map|maps|operator|operators" then [w!"x^{(k)}"] else [])
+        else formsBetween has pairing given told noun letter l
+      | _ => []
+    | _ => []
+where
+  /-- The forms with brackets around all of the formula. -/
+  formsBetween (has : Codes → Bool) (pairing given told noun : Bool) (letter : PTok → Bool) (l : List PTok) : List Codes := match l with
+    | [o, x, c] =>
+      if o.tok == .msym 40 && c.tok == .msym 41 then
+        (if given && letter x && !has w!"label|labels|condition|conditions|property|properties|case|cases|item|items|equation|statement|assumption|hypothesis" then [w!"(x)"] else [])
+      else if o.tok == .csym 123 && c.tok == .csym 125 then
+        (if told && letter x && !has w!"fractional|set|sets|singleton|sequence|sequences|family|families|collection|point|points|class|classes" then [w!"\\{x\\}"] else [])
+      else []
+    | [o, x, m, y, c] =>
+      if o.tok == .cmd w!"langle" && m.tok == .msym 44 && c.tok == .cmd w!"rangle" && letter x && letter y then
+        (if told && !pairing then [w!"\\langle x,y\\rangle"] else [])
+      else formsOfFraction has told noun l
+    | _ => formsOfFraction has told noun l
+  formsOfFraction (has : Codes → Bool) (told noun : Bool) (l : List PTok) : List Codes := match l with
+    | o :: r => if o.tok == .msym 40 && r.getLast?.any (·.tok == .msym 41) && (Notation.behindPart none 0 r).isEmpty && oneFraction r.dropLast &&
+        (told || (noun && !has w!"fraction|fractions|ratio|quotient|number|numbers|rational|value|exponent|factor|coefficient|coefficients|constant|constants")) then [w!"\\left(\\frac{a}{b}\\right)"] else []
+    | [] => []
+
+/-- Whether a formula has a term of the form `sign` (`formsSaid`), if that is one of them. `numbers`: the letters that are numbers. -/
+def usesForm (sign : Codes) (numbers : List Tok) (f : List PTok) : Option Bool :=
+  if sign == w!"x^{(k)}" then
+    let ts := unsized f
+    some ((List.range ts.length).any fun i => (ts[i]?).any (·.tok == .msym 94) && heldInParens (ts.drop (i + 1)))
+  else if sign == w!"\\left(\\frac{a}{b}\\right)" then some ((plainGroups numbers f).any fun g => oneFraction g.1)
+  else if sign == w!"(x)" then some ((plainGroups numbers f).any fun g => (g.2 || oneFraction g.1) && !(Flex.withTop 0 g.1).any fun (p, top) => top && (p.tok == .msym 44 || Flex.isRelTok p.tok))
+  else if sign == w!"\\{x\\}" then some ((Math.simplify (f.length + 1) f).any fun ts => Math.bracesAsParens ts || !(Math.looseBraces ts).isEmpty)
+  else if sign == w!"\\langle x,y\\rangle" then some ((List.range f.length).any fun i => (f[i]?).any (·.tok == .cmd w!"langle") &&
+    ((f.drop (i + 1)).takeWhile (·.tok != .cmd w!"rangle")).any (·.tok == .msym 44))
+  else none
+
 /-- The signs with a fixed meaning to which the words of a sentence, or a formula that `ownSigns` does not look at, give another one: `Define $a*b=a+b+ab$ for
 $a,b\in\mathbb{R}$.`, `Here $\log_2x$ denotes $\log\log x$.`, `For integers $a\le b$ let $[a,b]=\{a,a+1,\dots,b\}$.`, `We write $\sin x$ for the sine of $x$
 degrees.`, `We write $a\mid b$ if $b=ka$ for an odd integer $k$.` It is for sentences that are not read: `usesSign` finds the later uses. -/
@@ -35094,7 +35222,7 @@ def otherSigns (ts : List PTok) : List Codes :=
   let measured : List Codes := if has w!"degrees" && has w!"angle|angles" && has w!"measure|measured|unit|units" then [w!"\\sin"] else []
   let intervals : List Codes := if has w!"intervals" && has w!"article|paper|note|text|throughout|here|always|section" &&
     (Natural.cut [ph!"are intervals of integers", ph!"are integer intervals", ph!"are sets of integers", ph!"consist of integers"] is).isSome then [w!"[a,b]"] else []
-  (words ++ measured ++ intervals).eraseDups
+  (words ++ measured ++ intervals ++ formsSaid is).eraseDups
 where
   /-- The sign `\lim`, `\sup`, `\inf`, `\max` or `\min`, if the words do not give its usual meaning. -/
   limitSign (w : Codes) (has : Codes → Bool) (value : List Tok) : List Codes :=
@@ -35115,9 +35243,10 @@ def infixUse (op : Tok) (numerals : Bool) (f : List PTok) : Bool :=
     ![Tok.rbrace, .msym 41, .msym 44, .msym 93, .msym 124, .csym 124, .cmd w!"rangle", .msym 61].contains b && (numerals || !(number a || number b))
 
 /-- Whether a sentence uses the sign `sign` (`ownSigns`, `otherSigns`) in a formula. The signs with bars are looked at where they are read (`Elab.usualSign`). -/
-def usesSign (sign : Codes) (toks : List PTok) : Bool :=
+def usesSign (sign : Codes) (toks : List PTok) (numbers : List Tok := []) : Bool :=
   let cmd (n : Codes) : Bool := toks.any fun t => t.math && t.tok == .cmd n
   let segs := Notation.mathSegs toks [] false []
+  if (usesForm sign numbers []).isSome then segs.any fun f => (usesForm sign numbers f).getD false else
   let pair (p : Tok → Tok → Bool) : Bool := segs.any fun f => (f.zip (f.drop 1)).any fun (a, b) => p a.tok b.tok
   if let some (op, _) := operationSigns.find? fun (_, n) => n == sign then segs.any (infixUse op true) else
   if let some (op, _) := operationSigns.find? fun (_, n) => w!"x" ++ n ++ w!" y" == sign then segs.any (infixUse op false) else
@@ -38160,8 +38289,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let st0 := if st0.pendingFinding.isSome then st0 else
     let marks : List Codes := st0.usedUnread ++ (st0.unreadLocal.filter fun (e : Nat × Codes) => e.1 == s.ctx.env || proved == some e.1).map (·.2)
     -- (`\log_2x` stands no more in the sentence where the base is read)
-    match ((marks.filter fun k => k.take 4 == w!"@own").map (·.drop 4)).find? fun k => usesSign k asWritten || (k.take 5 == w!"\\log_" && usesSign k unbased) with
-    | some k => { st0 with pendingFinding := some (w!"an earlier sentence, which is not read, gives the sign $" ++ k ++ w!"$ another meaning than the usual one: take another name for it, there and here") }
+    let ofNumber (b : Codes × Ty) : Option Tok := if b.2 == .real then Math.keyTok b.1 else none
+    let numbers : List Tok := if marks.isEmpty then [] else ((st0.envBinders ++ st0.fixedAt s.ctx.sec).map fun (b : BindInfo) => (b.name, b.ty)).filterMap ofNumber ++
+      (st0.globs.map fun (g : Glob) => (g.key, g.ty)).filterMap ofNumber
+    match ((marks.filter fun k => k.take 4 == w!"@own").map (·.drop 4)).find? fun k => usesSign k asWritten numbers || (k.take 5 == w!"\\log_" && usesSign k unbased) with
+    | some k => { st0 with pendingFinding := some (w!"an earlier sentence, which is not read, gives the sign $" ++ k ++ w!"$ another meaning than the usual one: " ++
+        (if (usesForm k [] []).isSome then w!"say it there in words that are read (We write $" ++ k ++ w!"$ for …), or take another name for it, there and here"
+          else w!"take another name for it, there and here")) }
     | none => st0
   -- (`$n\{1-x\}$` in an article that writes `$\{x\}$` for the fractional part)
   let st0 := if st0.pendingFinding.isSome || !st0.usedUnread.contains w!"@fractional" || !(asWritten.any fun t => t.math && t.tok == .csym 123) then st0 else
