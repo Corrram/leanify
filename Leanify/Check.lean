@@ -939,7 +939,7 @@ def proseStop (ctx : Context) (ts : List PTok) : Stop :=
   let standard (ts : List PTok) : List PTok :=
     let n := 2 * ts.length + 20
     let ts := Notation.satisfiesForm n (Notation.seqRanges n (Notation.andOver n (Notation.familyVars (Notation.rewriteWords Notation.standardWords n none (Notation.plainWordings ts)))))
-    Notation.unbraceFont n (Notation.oneToOne n (Notation.dropCounts (Notation.dropUnconstraining n (Notation.standardForms n false false none ts))))
+    Notation.unbraceFont n (Notation.oneToOne n (Notation.dropCounts (Notation.dropUnconstraining n (Notation.standardForms n false false none (Natural.closedGroups ts)))))
   let parsed (ts : List PTok) : Bool := (Grammar.parseSentence { ctx, toks := standard ts, start := 0, stop := 0 }).isSome
   -- (also by a small step, `Since $x>3$, we have $x>2$.`: not many words without a formula, nor the beginnings of a very long sentence, which would
   -- take seconds; at most `limit` sentences are tried, fewer for the many beginnings of a sentence than for the sentence)
