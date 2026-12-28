@@ -8398,6 +8398,21 @@ def keepsProperty (ks : List Codes) (main : Items) : Bool := ((do
       (letters a).all (letters b).contains && ks.all (letters b).contains)
   | _, _ => none : Option Bool)).getD false
 
+/-- `If $G$ is cyclic, then $H\cap K$ is normal in $G$, where $H$ and $K$ are normal subgroups of a group $G$.`: the where-clause introduces the object `G` (`owners`) that the condition is
+about, and so its letters come first for both. The claim says something of a term with all letters `ks` of the clause, or has them all on both sides of an equation (`$(ab)^2=a^2b^2$`): it is
+about every value of them. `$a=b^2$` may say that there is such an element. -/
+def aboutOwner (ks owners : List Codes) (main : Items) : Bool := ((do
+  let r ← after [ph!"if"] ((after [ph!"then"] main).getD main)
+  let (p, _, q) ← cut [ph!", then", ph!"then", ph!","] r
+  let binds : List Codes := [w!"for", w!"every", w!"each", w!"all", w!"any", w!"some", w!"exists", w!"exist", w!"there", w!"no", w!"not", w!"or", w!"if", w!"whenever"]
+  let whole (ts : List PTok) : Bool := ks.all (letters ts).contains
+  if (lettersIn p).isEmpty || !(lettersIn p).all owners.contains || has binds p || has binds q then none
+  match q with
+  | .mt a :: ws =>
+    some (if isStatement a then ws.isEmpty && !(relationsIn a).isEmpty && (relationsIn a).all fun (l, t, r) => t == .msym 61 && whole l && whole r
+      else !ws.isEmpty && whole a && !(lettersIn ws).any ks.contains)
+  | _ => none : Option Bool)).getD false
+
 /-- Whether a sentence says that there is an object, with nothing that binds in front of these words, and the letters `ks` of its where-clause are what is given: `there is a prime $p>n$, where
 $n$ is a positive integer`, `there is $c\in(a,b)$ with …`, `there is a divisor $d$ of $n$ with …`, `there is a real number $c$ with $a<c<b$`, where they say which objects are meant. In a
 condition they stand beside the object, on its side of an equation (`$ax+by=1$`), in the modulus or as a bound, `$a\equiv r\pmod b$`, `$0\le r<b$`, `$p\mid n$`, or as the value of a term,
@@ -8464,7 +8479,11 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   -- (`where $c$ is a fixed real number`: it depends on nothing)
   if (constant || hasWord [w!"fixed"]) && main.head?.any (·.isIn [w!"let", w!"suppose", w!"assume"]) then none
   let words : List Codes := match Grammar.whereBinder toks with | some (letP, _) => letP.filterMap Grammar.textWord | none => []
-  if isBoundForAll toks ks main || isOneForAll (sayReal words) ks main || keepsProperty ks main || (!words.isEmpty && !constant && boundsExistence known ks words main) then none
+  let owners : List Codes := match Grammar.whereBinder toks with
+    | some (letP, _) => (phraseLetters (items letP)).filter fun v => !ks.contains v && !known.contains v
+    | none => []
+  if isBoundForAll toks ks main || isOneForAll (sayReal words) ks main || keepsProperty ks main || aboutOwner ks owners main ||
+      (!words.isEmpty && !constant && boundsExistence known ks words main) then none
   if has [w!"form", w!"written", w!"write", w!"expressed", w!"represented", w!"decomposed", w!"factored", w!"described", w!"called", w!"denote", w!"denotes", w!"denoted"] main then none
   let names' (x : Item) : Bool := match x with | .mt ts => (letters ts).any ks.contains | _ => false
   -- (`For $c>0$, define $f_c(x)\coloneqq x-c$, $x\in[0,1]$.`: the letters are the arguments of what the sentence defines)
