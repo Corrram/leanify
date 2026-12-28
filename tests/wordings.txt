@@ -18527,3 +18527,26 @@ We have $x^2\le1$ for $|x|\le1$ and $x\ne0$.
 
 We have $x^2\ge0$ for all $x\in\mathbb{R}$ and $x^2\le1$ for $|x|\le1$.
 ~ We have $x^2\ge0$ and $x^2\le1$ for $|x|\le1$.
+
+# A formula at the end of a row beside a range in another row
+
+We have \begin{align*} \sin x&\le x,&&x\ge0,\\ \cos x&\ge0,&&|x|\le1. \end{align*}
+! the display has a row that ends with a formula about $x$
+
+We have \begin{align*} \cos x&\ge0,&&|x|\le1,\\ \sin x&\le x,&&x\ge0. \end{align*}
+! the display has a row that ends with a formula about $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that \begin{align*} f(x)&=0,&&|x|\ge2,\\ f(x)&=1,&&x\in(-2,2). \end{align*} Then $f(3)=0$.
+! the display has a row that ends with a formula about $x$
+
+We have \begin{align*} \sin x&\le x,&&x\ge0,\\ \cos x&\ge0&&\text{if }|x|\le1. \end{align*}
+= We have $\sin x\le x$ for $x\ge0$, and $\cos x\ge0$ if $|x|\le1$.
+
+We have \begin{align*} \sin x&\le x,&&x\ge0,\\ \cos x&\ge0,&&-1\le x\le1. \end{align*}
+= We have $\sin x\le x$ for $x\ge0$, and $\cos x\ge0$ for $-1\le x\le1$.
+
+We have \begin{align*} x^2&>1&&\text{for all }x>1,\\ x^2&\le1&&\text{for }|x|\le1. \end{align*}
+= We have $x^2>1$ for all $x>1$, and $x^2\le1$ for all $x$ with $|x|\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that \begin{align*} f(0)&=0,&&f(1)=1,\\ f(x)&>0&&\text{for all }x>0. \end{align*} Then $f(3)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(0)=0$, $f(1)=1$, and $f(x)>0$ for all $x>0$. Then $f(3)>0$.

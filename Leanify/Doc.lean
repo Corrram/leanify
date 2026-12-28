@@ -26614,6 +26614,12 @@ def rowsAsText (kind : Codes → RangeOn) (isTerm assumed : Codes → Bool) (inA
   let ends := ends.map fun (e, sides) => match e with
     | .range vs true => if sides.getLast?.any saysSomething && vs.any (sides.flatMap Natural.letters).contains then (e, sides) else (.nothing, sides)
     | _ => (e, sides)
+  -- (`\sin x&\le x,&&x\ge0,\\\cos x&\ge0,&&|x|\le\tfrac\pi2`: the last formula of a row, no bound of its letter alone, on the letter over which another row ranges)
+  let ranged : List Codes := ends.flatMap fun (e, _) => match e with | .range vs _ => vs | _ => []
+  let besides : Option Codes := ends.findSome? fun (e, sides) => match e, sides.reverse with
+    | .nothing, q :: more@(_ :: _) => (Natural.letters q).find? fun v => ranged.contains v && (more.flatMap Natural.letters).contains v
+    | _, _ => none
+  if let some v := besides then throw (displayRowText v)
   let ended := ends.zipIdx.filter fun ((e, _), _) => e != .nothing
   -- (the rows as statements of the line, a formula at the end of a row as the range of the one before it or as a statement)
   let inLine (range : Bool) : Option (List PTok) := do
