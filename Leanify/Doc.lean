@@ -4253,6 +4253,8 @@ def seqRanges : Nat → List PTok → List PTok
   | 0, ts => ts
   | _ + 1, [] => []
   | f + 1, t :: ts =>
+    -- (also a letter that is a number in force, a token of its own in front of the index, `Marks.ownNames`)
+    let isSeqLetter (a : PTok) : Bool := isSeqLetter a || match a.tok with | .cmd n => n.take 2 == [64, 59] | _ => false
     match t.tok, ts with
     | .msym 40, a :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.msym 41, pc, mc⟩ :: ⟨.msym 95, _, _⟩ :: rest =>
       match (if isSeqLetter a then indexRange i rest else none) with
@@ -18067,6 +18069,24 @@ def existing (deep : Bool) : Nat → Clause → List Codes
     | .under _ c | .ifThen _ c | .forEveryNP c _ | .noneExist c => if deep then existing deep f c else []
     | _ => []
 
+/-- The letters of the objects that a clause says there are, which its words introduce as a sequence `(a_n)` or as a list `a_1,\ldots,a_n`. -/
+def existingLists : Nat → Clause → List Codes
+  | 0, _ => []
+  | f + 1, c =>
+    let lists (np : List Chunk) : List Codes := listsOfBind (.noun np) ++ (mathsOf np).filterMap seqVarName
+    match c with
+    | .existsNP np _ k | .countNP np _ _ k | .infinitelyMany np k | .countSuch np _ _ k => lists np ++ (k.map (existingLists f)).getD []
+    | .existsNPs nps ks => nps.flatMap lists ++ ks.flatMap (existingLists f)
+    | .thereIs b k => (match b with | .noun np => lists np | b => listsOfBind b) ++ existingLists f k
+    | .aliased _ k | .under _ k | .ifThen _ k | .forEveryNP k _ | .noneExist k => existingLists f k
+    | .firstOf p q | .ifClause p q | .iffC p q | .orC p q | .xorC p q => existingLists f p ++ existingLists f q
+    | .both ks => ks.flatMap (existingLists f)
+    | _ => []
+
+/-- Whether the letter `v` is in force as the one of a sequence `(v_n)`, and not as a number: a number `v` that a sentence introduces is another letter beside it. -/
+def ofSequenceAlone (st : St) (v : Codes) : Bool := (st.infSeqs.any fun (e, k) => k == v && (e == st.curEnv || st.curProved == some e || e ≥ Elab.textEnv 0)) &&
+  !(st.envBinders ++ st.fixed.map (·.2)).any fun (b : BindInfo) => b.name == v && b.ty == .real
+
 /-- The letters that the signs `\exists` of a formula bind. -/
 def existsIn : Nat → MT → List Codes
   | 0, _ => []
@@ -18106,7 +18126,9 @@ def deniedIn : Nat → Clause → List Codes
 (`St.ambiguous`, `compileOneClear`). -/
 def noteExisting (c : SentCtx) (ks : List Clause) : M Unit := do
   let st ← get
-  let again := ((ks.flatMap (existing false 16)).eraseDups).filter st.standing.contains
+  -- (`Let $(a_n)$ be a sequence. Suppose that there is a real number $a$ with $a_n\to a$.`: the number is another letter than the sequence)
+  let lists := ks.flatMap (existingLists 16)
+  let again := ((ks.flatMap (existing false 16)).eraseDups).filter fun v => st.standing.contains v && (lists.contains v || !ofSequenceAlone st v)
   if c.ctx.kind != .text && !again.isEmpty then set { st with ambiguous := again.map (fun v => (c.ctx.env, 0 :: v, c.idx)) ++ st.ambiguous }
   let vs := (ks.flatMap (thereIn 16)).eraseDups
   if !vs.isEmpty then modify fun st => { st with existing := vs.map (fun v => { env := c.place, items := c.ctx.items, name := v }) ++ st.existing }
@@ -18552,7 +18574,15 @@ the sentence. -/
 def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Items) (parts : List SaidPart) : Option Codes :=
   let sequences := wholeSequencesIn st sc (parts.flatMap fun p => p.hyps ++ p.clause.toList)
   let isNumber (v : Codes) : Bool := (st.envBinders ++ st.fixed.map (·.2)).any fun (b : BindInfo) => b.name == v && b.ty == .real
-  let free (m : MT) : List Codes := if sequences.any (Math.sameTerm 8 m) then [] else (markedIds isNumber 64 m).foldl (·.erase ·) (dropBoundIndices st m (freeIds 64 [] m))
+  -- (`If there is $a\in\mathbb{R}$ with $a_n\to a$, then $(a_n)$ is bounded.`: the number `a` is another letter than the sequence, whose terms do not name it. Not where a phrase
+  -- introduces a sequence with this letter)
+  let phrased : List Codes := [w!"a", w!"an", w!"every", w!"each", w!"any", w!"all", w!"some", w!"no", w!"two", w!"sequences", w!"let", w!"be"]
+  let anew (v : Codes) : Bool := is.zipIdx.any fun (i, n) => match i with
+    | .mt ts => Natural.sequenceLetter ts == some v && ((is.take n).reverse.takeWhile fun j => !j.isM && j.key != [44]).any (·.isIn phrased)
+    | _ => false
+  let terms : List Codes := held.filter fun v => ofSequenceAlone st v && !anew v
+  let free (m : MT) : List Codes := if sequences.any (Math.sameTerm 8 m) then [] else
+    ((markedIds isNumber 64 m).foldl (·.erase ·) (dropBoundIndices st m (freeIds 64 [] m))).filter fun v => !terms.contains v || (plainLetters 64 m).contains v
   let there := is.any (·.isIn [w!"there"])
   let commas := (is.zipIdx.filter fun (i, _) => i.key == [44] || i.key == [59] || i.key == [58]).map (·.2)
   let ranges := Natural.rangesAt is
@@ -18568,7 +18598,9 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
     | _ => []
   let formulas : List (Nat × MT) := displayed.map fun (n, m, _) => (n, m)
   -- (a part stands at the place `start` or behind it, if its formula is there: the same one can stand in the sentence twice, `$x$ is positive for every $x\in A$, and $x$ is even`)
-  let check (start : Nat) : LetterCheck :=
+  -- (`over`: the place behind the conditions in front of the statement of the part. `If there is $x>0$ with $f(x)=0$, then $f(x)^2\ge0$ for all $x\in\mathbb{R}$.`: the object of the
+  -- condition is no phrase in front of the statement)
+  let check (start over : Nat) : LetterCheck :=
     let place (k : Clause) : Option Nat :=
       let at' (ms : List MT) : Option Nat :=
         let found := (formulas.filter fun (_, m) => ms.any (sameFormula 16 m)).map (·.1)
@@ -18577,7 +18609,8 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
       at' ms <|> at' (ms.flatMap fun m => (quantifiersAround 8 m).2)
     let behind (vs : List Codes) (k : Clause) : Bool := match place k with
       | some i =>
-        let own (at' : List (Nat × List Codes)) : List Nat := (at'.filter fun (n, ws) => start ≤ n && vs.any ws.contains).map (·.1)
+        let first := if start ≤ over && over ≤ i then over else start
+        let own (at' : List (Nat × List Codes)) : List Nat := (at'.filter fun (n, ws) => first ≤ n && vs.any ws.contains).map (·.1)
         displayed.any (fun (n, _, ws) => n == i && vs.any ws.contains) || ((own ranges).any (i < ·) && !(own (ranges ++ objects)).any (· < i))
       | none => false
     { names := namedByClause free 16, own := ownLetters behind there 16, behind, place, commas }
@@ -18585,7 +18618,11 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
   let rec placed : Nat → List SaidPart → List (LetterCheck × SaidPart × Option Clause)
     | _, [] => []
     | start, p :: rest =>
-      let t := check start
+      let ofConditions : List MT := p.hyps.flatMap clauseMaths
+      let over : Nat := match p.clause.bind (check start start).place with
+        | some i => ((formulas.filter fun (n, m) => start ≤ n && n < i && ofConditions.any (sameFormula 16 m)).map (·.1)).foldl (fun n k => max n (k + 1)) start
+        | none => start
+      let t := check start over
       let whole := p.clause
       let p : SaidPart := match whole with
         | none => p
@@ -28621,6 +28658,9 @@ def writes (toks : List PTok) (v : Codes) : Bool := toks.any fun p => match p.to
   | .mvar ch => v == [ch]
   | .cmd nm => (Math.fusedName nm).any fun u => u.take 1 == v
   | _ => false
+
+/-- Whether the sentence writes the letter `v` without an index: `a` of `$a_n\to a$`, and not that of `$(a_n)$`. -/
+def writesAlone (toks : List PTok) (v : Codes) : Bool := (toks.zip (toks.drop 1)).any fun (p, q) => p.math && Flex.symKey p == v && !(q.math && q.tok == .msym 95)
 
 /-- `writes`, also for a Greek letter and a letter with an index (`\varepsilon`, `x_1`). -/
 def writesLetter (toks : List PTok) (v : Codes) : Bool :=
@@ -39937,7 +39977,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
                         introduced := Natural.letLetters (Natural.items s.toks) }
   -- (the letters that earlier sentences have used for objects which this one may mean, and those that it introduces)
   let place : Nat := if s.ctx.kind == .text then Elab.textEnv s.ctx.sec else s.ctx.env
-  let existsNow : List Codes := ((existingHere st0 place proved s.ctx.sec s.ctx.items (Natural.items s.toks)).map fun (x : Existing) => x.name).eraseDups
+  -- (`Suppose that there is a real number $a$ with $a_n\to a$. Then $(a_n)$ is bounded.`: the terms of a sequence do not mean the number)
+  let existsNow : List Codes := (((existingHere st0 place proved s.ctx.sec s.ctx.items (Natural.items s.toks)).map fun (x : Existing) => x.name).eraseDups).filter fun v =>
+    !(ofSequenceAlone { st0 with curEnv := s.ctx.env, curProved := proved } v && writes s.toks v && !writesAlone s.toks v)
   let unreadNow : List Codes := (st0.unreadAt.filter fun (x : Nat × Codes) => x.1 == s.ctx.sec || x.1 == Elab.everySection).map (·.2)
   -- (`There is a real number $x$ with $x^2=2$. Let $x>0$.`)
   let byBounds : List Codes := if existsNow.isEmpty then [] else (Natural.madeNew (Natural.items s.toks) true).filter fun v => existsNow.contains v && !unreadNow.contains v && !st0.unreadName v
@@ -44980,6 +45022,14 @@ def twoLettersText (v : Codes) : Codes :=
 def compileOneClear (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let env := s.ctx.env
   let r := compileOneNamed envs c s
+  -- (`Let $n$ be a positive integer. Then $2^n>n$ for all $n$.`: an earlier sentence says what `n` is)
+  let r : CState := if r.wasRead then r else match r.outcomesRev with
+    | .failed e :: o => if e.code != E.finding then r else
+      let held : List Codes := ((if c.st.proofEnv == env then c.st.envBinders else []) ++ c.st.fixedAt s.ctx.sec).map (·.name)
+      (match held.find? fun v => Math.aloneIssue [v] Math.unstatedReals == some e.detail with
+      | some v => { r with outcomesRev := .failed { e with detail := Compile.rangeOfNothing v } :: o }
+      | none => r)
+    | _ => r
   if s.ctx.kind == .text || !r.wasRead then r else
   let proved : Option Nat := match s.ctx.kind with
     | .proof => envs.lookup s.ctx.proves
