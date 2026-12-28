@@ -3124,10 +3124,44 @@ def Clause.endsInCondition : Nat → Clause → Bool
     | .noneExist c | .aliased _ c => c.endsInCondition f
     | _ => false
 
+/-- The letters that a phrase after a clause binds (`for every open subset $V$ of $Y$`, `for
+some integer $k$`, `for large enough $n$`, `if $n$ is sufficiently large`): those of the first formula of the phrase. -/
+def trailingVars (r : List Chunk) : List Codes :=
+  -- (those that the formula introduces, `$u,w\in X$`, `$i\ge n$`: not the set, not the bound)
+  let introduced (ts : List MTok) : List Codes := match binderMath ts with
+    | some (vs, _) => vs
+    | none => (ts.takeWhile fun t => match t with
+        | .cmd n => ![w!"in", w!"le", w!"leq", w!"ge", w!"geq", w!"ne", w!"neq", w!"subseteq", w!"subset", w!"colon", w!"mid"].contains n
+        | .sym c => ![58, 60, 61, 62].contains c
+        | _ => true).filterMap fun t => match t with | .id v => some v | _ => none
+  let first (r1 : List Chunk) : List Codes := match r1.find? fun c => match c with | .m _ => true | _ => false with
+    | some (.m ts) => introduced ts
+    | _ => []
+  match kw [w!"for", w!"every"] r <|> kw [w!"for", w!"all"] r <|> kw [w!"for", w!"each"] r <|>
+      kw [w!"for", w!"any"] r <|> kw [w!"for", w!"some"] r <|> kw [w!"for", w!"infinitely", w!"many"] r <|> kw [w!"for", w!"sufficiently"] r <|>
+      kw [w!"for", w!"large", w!"enough"] r <|> kw [w!"for", w!"small", w!"enough"] r with
+  | some r1 => first r1
+  | none =>
+    match kw [w!"for"] r <|> kw [w!"if"] r <|> kw [w!"whenever"] r <|> kw [w!"provided", w!"that"] r <|> kw [w!"provided"] r <|> kw [w!"as", w!"long", w!"as"] r with
+    | some r1 => if (postSufficient r1).isSome then first r1 else []
+    | none => []
+
+/-- Whether the range `r` behind `$φ$ whenever $ψ$` is one of the condition alone, since `φ` does not name its letter: `$f(0)=0$ whenever $f(x)>0$ for sufficiently small
+$x>0$`. Not where `ψ` bounds a letter of `φ` by the one of the range, `$a_n<1$ whenever $n>N$ for sufficiently large $N$`. -/
+def Clause.rangesCondition (c : Clause) (r : List Chunk) : Bool := match c with
+  | .forCond φ ψ =>
+    let bounds (v : Codes) : Bool :=
+      let other (a b : MT) : Bool := match a with | .id n => n != v && MT.mentions n 64 φ && MT.mentions v 64 b | _ => false
+      match ψ with
+      | .chain a [(_, b)] => other a b || other b a
+      | _ => false
+    (trailingVars (match r with | .p 44 :: r' => r' | _ => r)).any fun v => MT.mentions v 64 ψ && !MT.mentions v 64 φ && !bounds v
+  | _ => false
+
 /-- `CLAUSE for every|all|each NP`: a trailing noun-phrase binder (a binder written as
 a formula, `for every $x\in A$`, belongs to the clause itself). -/
 def rangeAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
-  if c.endsInCondition 4 then (c, r) else
+  if c.endsInCondition 4 || c.rangesCondition r then (c, r) else
   -- (`every integer $n$ satisfies $k<n+1$ for every integer $k<n$`: the range is about the object of the clause, and does not stand in front of it)
   if rangeNames c.objectLetters (match r with | .p 44 :: r' => r' | _ => r) then (c, r) else
   -- (`every integer $n$ satisfies $n<k$ for some integer $k$`, `for every integer $n$, $n<k$ for some integer $k$`: such a `k` for each `n`, and not one for
@@ -3290,24 +3324,6 @@ def lastScope : Nat → Clause → Option (List Codes × MT × Clause)
     | .scoped m vs (some d) none => if vs.isEmpty then none else some (vs, d, .fact m)
     | .orC a b => (lastScope f b).map fun (vs, d, b') => (vs, d, .orC a b')
     | _ => none
-
-/-- The letters that a phrase after a clause binds (`for every open subset $V$ of $Y$`, `for
-some integer $k$`): those of the first formula of the noun phrase. -/
-def trailingVars (r : List Chunk) : List Codes :=
-  -- (those that the formula introduces, `$u,w\in X$`, `$i\ge n$`: not the set, not the bound)
-  let introduced (ts : List MTok) : List Codes := match binderMath ts with
-    | some (vs, _) => vs
-    | none => (ts.takeWhile fun t => match t with
-        | .cmd n => ![w!"in", w!"le", w!"leq", w!"ge", w!"geq", w!"ne", w!"neq", w!"subseteq", w!"subset", w!"colon", w!"mid"].contains n
-        | .sym c => ![58, 60, 61, 62].contains c
-        | _ => true).filterMap fun t => match t with | .id v => some v | _ => none
-  match kw [w!"for", w!"every"] r <|> kw [w!"for", w!"all"] r <|> kw [w!"for", w!"each"] r <|>
-      kw [w!"for", w!"any"] r <|> kw [w!"for", w!"some"] r <|> kw [w!"for", w!"infinitely", w!"many"] r <|> kw [w!"for", w!"sufficiently"] r with
-  | some r1 =>
-    match r1.find? fun c => match c with | .m _ => true | _ => false with
-    | some (.m ts) => introduced ts
-    | _ => []
-  | _ => []
 
 /-- The letters of the ranges among the words `cs`, from the first `for` on: `x` and `y` of `with $xy=1$ for all $x\in G$ and some $y\in H$`. -/
 def rangeLetters (cs : List Chunk) : List Codes :=
