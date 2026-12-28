@@ -18466,3 +18466,23 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for al
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in(a,b)$ and $f(b)=0$, then $f(b)\le1$.
 = Let $a\in\mathbb{R}$, let $b\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in(a,b)$ and $f(b)=0$, then $f(b)\le1$.
+
+# A letter that a clause introduces behind the range of an assumption
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $0\le x\le M$, where $M>0$. Then $f(0)\le1$.
+! nothing says whether $M$ is one number or varies with $x$: the clause behind the range introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $a\le x\le b$, where $a<b$. Then $f(0)\le1$.
+! nothing says whether $a$ is one number or varies with $x$: the clause behind the range introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $c\in\mathbb{R}$ such that $f(x)\le c$ for all $0\le x\le M$, where $M>0$.
+! nothing says whether $M$ is one number or varies with $x$: the clause behind the range introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le1$ for all $0\le x\le M$, where $M>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le1$ for all $x$ and $M$ with $0\le x\le M$ and $M>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=1$, then $f(x)\le1$ for all $0\le x\le M$ with $M>0$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=1$, then $f(x)\le1$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $x\ge0$, where $x\ne1$. Then $f(0)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $x\ge0$ with $x\ne1$. Then $f(0)\le1$.

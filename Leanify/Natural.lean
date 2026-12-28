@@ -9236,6 +9236,43 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   if !has others main && holdsForEach known vs ks main then none
   some w!"the letters of `where $k$ is …` come first, for the whole sentence, and here they may depend on what stands before them (`every $x\\in A$ satisfies $x=2k$, where $k$ is an integer`): write `for some integer $k$`, or introduce the letter in a sentence of its own (Let $k$ be an integer.)"
 
+
+/-! ### A range of its own for each statement -/
+
+/-- The finding about a letter that a clause behind the range of an assumption bounds, `M` of `Suppose that $f(x)\le1$ for all $0\le x\le M$, where $M>0$.`: the range names it and nothing
+else says what it is, so that the assumption may be about one `M` or about every one. So it is behind `there is` (`there is $c$ with $f(x)\le c$ for all $0\le x\le M$, where $M>0$`). Not where the
+statement is about the letter too (`$f(x)\le f(y)$ for all $x\le y$, where $y>0$`), nor for an equation (`where $M=5$`), nor for a clause that says what sort of object the letter is (`where $M>0$
+is a real number`), which comes first. -/
+def whereOfRange (known : Codes → Bool) (toks : List PTok) : Option Codes :=
+  let is := items (sentenceBody toks)
+  let q (v : Codes) : Codes := w!"$" ++ v ++ w!"$"
+  if !has [w!"where", w!"with"] is then none else
+  (List.range is.length).findSome? fun k => do
+    let some (Item.mt us) := is[k]? | none
+    let clause ← match is.drop (k + 1) with
+      | c :: w :: r => if c.key == [44] && w.key == w!"where" then some r else if c.key == w!"with" then some (w :: r) else none
+      | _ => none
+    let some (Item.mt ts) := clause.head? | none
+    let rest := clause.drop 1
+    if !(rest.isEmpty || rest.head?.any (·.key == [44])) || !isStatement ts || (relsOf ts).any (· == .msym 61) then none
+    let front := is.take k
+    let p ← (List.range front.length).reverse.find? fun j => (front[j]?).any (·.isIn [w!"for", w!"whenever"])
+    let range := front.drop p
+    if range.any (·.isIn ([[44], w!"where", w!"we", w!"there"] ++ verbWords)) then none
+    let assumed : Bool := is.head?.any (·.isIn [w!"suppose", w!"assume"]) ||
+      (is.head?.any (·.isIn [w!"if", w!"when", w!"whenever"]) && !has [w!"then", w!"we"] front)
+    if !assumed && !has [w!"there"] (front.take p) then none
+    let own := lettersIn range
+    -- (the letter over which the range goes: in the middle of `0\le x\le M`, otherwise in front, `x\in[0,M]`)
+    let behind := ((bodyOf us).dropWhile (!isRelTok ·.tok)).drop 1
+    let over := letters (formulaOf 0 ((if (relsOf us).length == 2 then behind else bodyOf us).takeWhile (!isRelTok ·.tok)))
+    let v ← (namedOf ts).find? fun v => (letters us).contains v && !over.contains v && !own.contains v && !known v
+    let x ← over.find? fun x => !(letters ts).contains x && !known x
+    let others := (is.take p ++ rest).filterMap fun i => match i with | .mt fs => some fs | _ => none
+    if others.any fun fs => (argumentsOf (letters fs) fs).contains v then none
+    some (w!"nothing says whether " ++ q v ++ w!" is one number or varies with " ++ q x ++ w!": the clause behind the range introduces it. Introduce it before (Let " ++ q v ++
+      w!" be a real number.), or name both in the range (for all real numbers " ++ q x ++ w!" and " ++ q v ++ w!" with …)")
+
 /-! ### A range behind several adjectives
 
 `$f$ is positive and decreasing on $(0,\infty)$`: on this set, `f` is positive and decreasing. The grammar reads each adjective with the range that stands behind it, so the range is
