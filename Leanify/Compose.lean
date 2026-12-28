@@ -1191,6 +1191,13 @@ def olderNamed (e : Env) : List Run → Option Codes
     let next (v : Codes) : List Run := far.takeWhile fun s => !s.fronts.any (·.own.contains v)
     ((r.fronts.flatMap (·.older)).find? fun v => (next v).any fun s => (s.names e ++ (s.tail.map (·.names)).getD []).contains v).orElse fun _ => olderNamed e rest
 
+/-- The ranges behind a comma among the words `h`, `$f(x)>0$, for all $x>1$`: what stands in front of the comma, and the range. -/
+def commaRanges (h : Items) : List (Items × Items) :=
+  (List.range h.length).filterMap fun k =>
+    if (h[k]?).any (·.key == [44]) && (h[k + 1]?).any (·.key == w!"for") && (h[k + 2]?).any (·.isIn [w!"all", w!"every", w!"each", w!"any"]) then
+      some (h.take k, (h.drop (k + 1)).takeWhile (·.key != [44]))
+    else none
+
 /-- What is in force without the letters `vs`. -/
 def Env.without (e : Env) (vs : List Codes) : Env :=
   if vs.isEmpty then e else
@@ -1750,6 +1757,8 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       | .error _ => pure ()
     if let some (neg, h, t) ← condFront is then
       let s ← hypo f e (Natural.withoutAsWell h)
+      -- (`If $f(x)>0$, for all $x>1$, then $f(2)>0$.`: the forms take the range for one of the claim)
+      let s := if has [w!"then"] is && (commaRanges h).any (fun (a, q) => meet (Natural.phraseLetters q) (lettersIn a)) then { s with hard := true } else s
       -- (`whenever $n>3$, …` with `n` in force: a condition on it, as after the statement; the grammar would bind `n` again)
       let s := if s.own.isEmpty && is.head?.any (·.isIn [w!"whenever", w!"when"]) && (bound [] h).any e.vars.contains then { s with hard := true } else s
       if neg && !s.own.isEmpty then unread
@@ -1959,9 +1968,7 @@ def hypo : Nat → Env → Items → R Scope
           | is => lettersIn (is.takeWhile fun i => !i.isIn verbWords)) else letters).filter letters.contains }
     if new.isEmpty then
       let g ← eval f e .inner rs
-      -- (`If $f(x)>0$, for all $x>1$, then $f(2)>0$.`: the forms take the range for one of the claim)
-      let parted : Bool := rs.any fun r => r.tail.any fun t => t.parted && !t.own.isEmpty
-      return { kind := .cond, wrap := .ifClause g.clause, names := g.names, conds := rs.map cond, hard := g.hard || grouped e rs || parted }
+      return { kind := .cond, wrap := .ifClause g.clause, names := g.names, conds := rs.map cond, hard := g.hard || grouped e rs }
     let given := new.map fun v =>
       let about := rs.filter fun r => (r.names e).contains v
       -- (`$n$ is an even integer`, `$x$ and $y$ are integers`; not `$x$ is positive`)
@@ -2803,6 +2810,24 @@ def rangeBehindIf (e : Env) (is : Items) : Bool := match condFront is with
     | none => false
   | _ => false
 
+def unclearParted : Codes :=
+  w!"the range behind the comma introduces a letter again that is in force, and the condition in front of it names this letter: the words do not say whether the range is one of the condition or of the whole sentence. Write it in the condition without a comma (If $f(x)>0$ for all $x>1$, then …), or in front of the sentence (For all $x>1$, if …)"
+
+/-- Whether the range behind a comma in a condition introduces a letter in force again that the condition names: `If $f(x)>0$, for all $x>1$, then $f(2)>0$.` after `Let $x$ be a real
+number.`, and `$f(2)>0$ if $f(x)>0$, for all $x>1$`, where the statement in front does not name it. The forms of the grammar take it for a range of the whole sentence, and that of
+`Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.` for one of the claim alone. `grouped`: the statements are read here, with the range in the condition, and so do the forms behind
+`whenever` and `if and only if`. -/
+def rangeParted (e : Env) (is : Items) (grouped : Bool := false) : Bool :=
+  let ranged (front h : Items) : Bool := (commaRanges h).any fun (a, q) =>
+    (Natural.phraseLetters q).any fun v => e.vars.contains v && (lettersIn a).contains v && !(lettersIn front).contains v
+  if is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) then (commaRanges is).any fun (a, q) =>
+    !has [[44]] a && (is[a.length + 1 + q.length]?).any (·.key == [44]) && (Natural.phraseLetters q).any fun v => e.vars.contains v && (lettersIn a).contains v else
+  match condFront is with
+  | .ok (some (_, h, _)) => ranged [] h
+  | _ => match cut conditionWords is with
+    | some (a, w, h) => !a.isEmpty && ranged a h && !(grouped && ([ph!"whenever", ph!"when"].contains w || starts ph!"and only if" h))
+    | none => false
+
 /-- Whether several equations about the terms of one sequence stand behind `defined by` or `given by`: `The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and
 $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$.` They are the values of one object, and no statements of their own. -/
 def valuesBehindBy (is : Items) : Bool :=
@@ -2920,7 +2945,9 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
     | none => none
     | some (.error msg) => finding .claim is msg
     | some (.ok x) => match run .claim claimsOf x with
-      | none => if rangeBehindIf e is then finding .claim is unclearWithRange else if cases then finding .claim is unclearBehind else none
+      | none => if rangeBehindIf e is then finding .claim is unclearWithRange else if cases then finding .claim is unclearBehind else
+        if rangeParted e x then finding .claim is unclearParted else none
+      | some (.ok r) => if !r.hard && rangeParted e x true then finding .claim is unclearParted else some (.ok r)
       | r => r
 
 /-! ### A sentence that says the one before it again
