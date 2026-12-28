@@ -11231,7 +11231,8 @@ letter is bound as in `for every prime $p\le x$`. In a term only letters like th
 def ofTheNoun (np : List Chunk) (every : Bool) (w : Codes) : Bool :=
   let isWord (c : Chunk) : Bool := match c with | .w _ | .p 45 => true | _ => false
   let words := wordsOf (np.takeWhile isWord)
-  let numbers : Bool := words.getLast?.any [w!"integers", w!"primes", w!"numbers", w!"rationals", w!"naturals"].contains && !words.any [w!"real", w!"reals"].contains && words != [w!"numbers"]
+  let numbers : Bool := words.getLast?.any [w!"integers", w!"primes", w!"numbers", w!"rationals", w!"naturals"].contains && words != [w!"numbers"] &&
+    !words.any [w!"real", w!"reals", w!"two", w!"three"].contains
   if !every || !numbers then true else
   match np.dropWhile isWord with
   | .m ts :: _ =>
@@ -11299,16 +11300,24 @@ def pluralChain (np : List Chunk) (ne : Bool := false) (every : Bool := false) (
     | [.w _, .m _] => before ++ comp ++ [.m v]
     | _ => before ++ [.m v] ++ comp, names, m :: conds)
 
+/-- The noun phrase `np` of numbers in the plural as one of one number: `prime $p\le x$`, as behind `every`. -/
+def oneNumber (np : List Chunk) : List Chunk :=
+  let head := np.takeWhile fun c => match c with | .w _ | .p 45 => true | _ => false
+  match head.reverse with
+  | .w w :: ws => ws.reverse ++ [.w (if w.getLast? == some 115 then w.dropLast else w)] ++ np.drop head.length
+  | _ => np
+
 /-- What a phrase with a chain after a plural noun introduces. `for all integers $m<n$` and `there are real numbers $x<y$ with $φ$` introduce the first letter
 and every other one that is not in force (`known`), each an object of the noun phrase; the chain is a condition on them. A letter in force keeps its meaning
 (`there is an integer $N$ such that for all integers $n>N$ …`). If the first letter is in force too, the words do not say whether the other one is new;
 and so for a letter that an earlier claim of the result introduced (`takenUp`).
 In a hypothesis (`named`, the letters that its statement names) a new letter that the statement does not name is one number, as `M` in `for all
-$x>M$`: these are returned apart. -/
-def pluralNouns (known : Codes → Bool) (named : Option (List Codes)) (np : List Chunk) (ne : Bool := false) (every : Bool := false) :
+$x>M$`: these are returned apart. `range`: the phrase is one for all objects, and a letter of another kind is bound as behind `every` (`ofTheNoun`); not in
+`Let $n<x$ be integers.` -/
+def pluralNouns (known : Codes → Bool) (named : Option (List Codes)) (np : List Chunk) (ne : Bool := false) (every : Bool := false) (range : Bool := false) :
     Except Codes (List Codes × List Bind × List Bind) :=
-  match pluralChain np ne every ((chainTerms np).filter fun x => !known x.1 && ofTheNoun np every x.1) with
-  | none => .ok ([], [.noun np], [])
+  match pluralChain np ne every ((chainTerms np).filter fun x => !known x.1 && ofTheNoun np range x.1) with
+  | none => .ok ([], [.noun (if (chainTerms np).any fun x => !known x.1 && !ofTheNoun np range x.1 then oneNumber np else np)], [])
   | some (phrase, names, conds) =>
     match names with
     | [] => .ok ([], [.noun np], [])
@@ -11327,36 +11336,37 @@ where
     let says (v : Codes) : Bool := match named with
       | some ns => ns.contains v || (conds.drop 1).any (MT.mentions v 64)
       | none => true
-    let mine := new.filter fun o => says o.1 && ofTheNoun np every o.1
+    let mine := new.filter fun o => says o.1 && ofTheNoun np range o.1
     let out := (new.filter fun o => !says o.1).map (·.1)
-    -- (`all primes $p\equiv a\pmod n$`: the congruence is no bound that a noun phrase reads)
-    let congruent : Bool := match conds with | .chain _ [(.equiv, _)] :: _ => true | _ => false
-    if mine.isEmpty && congruent then .ok (out, [.noun (phrase first.2)], conds.map .ifCond) else
-    if mine.isEmpty then .ok (out, [.noun np], [])
+    -- (`all primes $p\equiv a\pmod n$`, `all primes $p\mid n$`: no bound that a noun phrase reads)
+    let relation : Bool := match conds with | .chain _ [(r, _)] :: _ => r == .equiv || (range && (r == .dvd || r == .ndvd)) | _ => false
+    if mine.isEmpty && relation then .ok (out, [.noun (phrase first.2)], conds.map .ifCond) else
+    let other : Bool := (new ++ (chainTerms np).filter fun x => !known x.1).any fun o => says o.1 && !ofTheNoun np range o.1
+    if mine.isEmpty then .ok (out, [.noun (if other then oneNumber np else np)], [])
     else .ok (out, (first :: mine).map (fun n => .noun (phrase n.2)), conds.map .ifCond)
 
 /-- `pluralNouns` for the noun phrases of a binder. -/
-def pluralBind (known : Codes → Bool) (named : Option (List Codes)) (b : Bind) (ne : Bool := false) (every : Bool := false) : Except Codes (List Codes × Bind) :=
+def pluralBind (known : Codes → Bool) (named : Option (List Codes)) (b : Bind) (ne : Bool := false) (every : Bool := false) (range : Bool := false) : Except Codes (List Codes × Bind) :=
   match b with
   | .noun np => do
-    let (out, ns, cs) ← pluralNouns known named np ne every
+    let (out, ns, cs) ← pluralNouns known named np ne every range
     pure (out, match ns, cs with | [n], [] => n | _, _ => .many (ns ++ cs))
-  | .many bs => many bs
+  | .many bs => many range bs
   | .hyp (.noun np) => do
     let (out, ns, cs) ← pluralNouns known named np ne every
     pure (out, .hyp (match ns, cs with | [n], [] => n | _, _ => .many (ns ++ cs)))
   | .hyp (.many bs) => do
-    let (out, b) ← many bs
+    let (out, b) ← many false bs
     pure (out, .hyp b)
   | b => pure ([], b)
 where
-  many (bs : List Bind) : Except Codes (List Codes × Bind) := do
+  many (range : Bool) (bs : List Bind) : Except Codes (List Codes × Bind) := do
     let (out, ns, cs, _) ← bs.zipIdx.foldlM (fun (acc : List Codes × List Bind × List Bind × List Codes) (b, i) => match b with
       | .noun np => do
         -- (`integers $a<c+1$ and $c$`: the list introduces `c` itself)
         let later := (bs.drop (i + 1)).flatMap lettersOfBind
         let inTerms := (chainTerms np).map (·.1)
-        let (o, ns, cs) ← pluralNouns (fun v => known v || acc.2.2.2.contains v || (later.contains v && inTerms.contains v)) named np ne every
+        let (o, ns, cs) ← pluralNouns (fun v => known v || acc.2.2.2.contains v || (later.contains v && inTerms.contains v)) named np ne every range
         pure (acc.1 ++ o, acc.2.1 ++ ns, acc.2.2.1 ++ cs, acc.2.2.2 ++ ns.flatMap lettersOfBind)
       | b => pure (acc.1, acc.2.1 ++ [b], acc.2.2.1, acc.2.2.2 ++ lettersOfBind b)) ([], [], [], [])
     pure (out, .many (ns ++ cs))
@@ -15184,6 +15194,317 @@ def emptyBetween : Nat → List (LinearSum × Bool) → Tm → Bool
     | .ex _ b | .the _ b => emptyBetween f (under cs) b
     | _ => false
 
+/-! ### Words that the vocabulary knows for one kind of structures
+
+`perfect` is a word about fields in the vocabulary, `normal` one about spaces, `simple` one about groups, and the structures have one type there: said of an object of another
+kind, such a word would get a meaning that the text does not have (`Every nonabelian simple group is perfect.`, `Every principal ideal domain is normal.`). The finished
+statement says of which kind its objects are. A `homomorphism` of rings respects the sums and the identity as well, one of vector spaces is a linear map, and `isomorphic` goes
+the same way. -/
+
+/-- The kinds of structures that these words tell apart. -/
+inductive StructKind where
+  | group | semigroup | monoid | ring | field | ideal | module | space | metric | order
+  deriving DecidableEq
+
+/-- What the nouns of the vocabulary say of the kind of their object, by the names of their constants in `Leanify.Structures`. -/
+def kindNouns : List (Codes × List StructKind) :=
+  let normed : List StructKind := [.module, .space, .metric]
+  [(w!"IsGroup", [.group]), (w!"IsMonoid", [.monoid]), (w!"IsSemigroup", [.semigroup]), (w!"IsRing", [.ring]), (w!"CommRing'", [.ring]), (w!"Domain", [.ring]),
+    (w!"DivisionRing'", [.ring]), (w!"PID", [.ring]), (w!"UFD", [.ring]), (w!"LocalRing'", [.ring]), (w!"EuclideanS", [.ring]), (w!"IsFieldS", [.ring, .field]),
+    (w!"ModuleS", [.module]), (w!"VectorSpaceS", [.module]), (w!"RealVectorSpace", [.module]), (w!"IsNormedSpace", normed), (w!"Banach", normed),
+    (w!"IsInnerProductSpace", normed), (w!"Hilbert", normed), (w!"IsTopSpace", [.space]), (w!"IsMetricSpace", [.space, .metric]), (w!"IsPoset", [.order]),
+    (w!"LatticeS", [.order]), (w!"CompleteLatticeS", [.order])]
+
+/-- The same for the relations between a structure and an object in it or over it: the kinds of the two. -/
+def kindRelations : List (Codes × List StructKind × List StructKind) :=
+  let field : List StructKind := [.ring, .field]
+  [(w!"SubgroupOf", [.group], [.group]), (w!"NormalIn", [.group], [.group]), (w!"SubringOf", [.ring], [.ring]), (w!"SubfieldOf", field, field),
+    (w!"FGExtension", field, field), (w!"AlgebraicExt", field, field), (w!"FiniteExt", field, field), (w!"IdealOf", [.ring], [.ideal]), (w!"ProperIdealOf", [.ring], [.ideal]),
+    (w!"PrimeIdealOf", [.ring], [.ideal]), (w!"MaximalIdealOf", [.ring], [.ideal]), (w!"PrincipalIdealOf", [.ring], [.ideal]), (w!"ModuleOver", [.ring], [.module]),
+    (w!"FGModule", [.ring], [.module]), (w!"VectorSpaceOver", field, [.module]), (w!"LinearSubspaceOf", [.module], [.module]), (w!"SubspaceOf", [], [])]
+
+/-- The properties of the vocabulary that one kind of structures has: the constant, the word, the kinds of which it is known. -/
+def kindProperties : List (Codes × Codes × List StructKind) :=
+  [(w!"Cyclic", w!"cyclic", [.group]), (w!"SimpleGroup", w!"simple", [.group]), (w!"Solvable", w!"solvable", [.group]), (w!"Nilpotent", w!"nilpotent", [.group]),
+    (w!"FGGroup", w!"finitely generated", [.group]), (w!"Noetherian", w!"Noetherian", [.ring]), (w!"Reduced", w!"reduced", [.ring]),
+    (w!"AlgClosed", w!"algebraically closed", [.field]), (w!"Perfect", w!"perfect", [.field]), (w!"Hausdorff", w!"Hausdorff", [.space]), (w!"RegularS", w!"regular", [.space]),
+    (w!"NormalS", w!"normal", [.space]), (w!"CompactS", w!"compact", [.space]), (w!"ConnectedS", w!"connected", [.space]), (w!"PathConnectedS", w!"path-connected", [.space]),
+    (w!"LocallyCompactS", w!"locally compact", [.space]), (w!"SecondCountableS", w!"second countable", [.space]), (w!"SeparableS", w!"separable", [.space]),
+    (w!"MetrizableS", w!"metrizable", [.space]), (w!"DiscreteS", w!"discrete", [.space]), (w!"FirstCountableS", w!"first countable", [.space]),
+    (w!"TotallyDisconnectedS", w!"totally disconnected", [.space]), (w!"SigmaCompactS", w!"sigma-compact", [.space]), (w!"LindelofS", w!"Lindelöf", [.space]),
+    (w!"SeqCompactS", w!"sequentially compact", [.space]), (w!"PolishS", w!"Polish", [.space]), (w!"CompleteS", w!"complete", [.metric, .space]),
+    (w!"TotallyBoundedS", w!"totally bounded", [.metric, .space]), (w!"BoundedSet", w!"bounded", [.metric, .space]), (w!"GeodesicS", w!"geodesic", [.metric, .space])]
+
+/-- What a bound variable of a statement stands for: itself, by its number from outside, or a structure of these kinds. -/
+inductive KindRef where
+  | var (n : Nat)
+  | known (ks : List StructKind)
+
+/-- What the conditions of a statement say about the variable `n`: its kinds, with the property that says them where no noun does (`a cyclic group`); of a map, the kinds
+of its domain and of its codomain. -/
+inductive KindFact where
+  | kind (n : Nat) (ks : List StructKind) (word : Option Nat)
+  | map (n : Nat) (dom cod : List StructKind)
+
+/-- The kinds of a variable that nouns say, or else those that its properties say, without the property `skip`. -/
+def kindsOfVar (fs : List KindFact) (skip : Option Nat) (n : Nat) : List StructKind :=
+  let sure := fs.flatMap fun f => match f with | .kind m ks none => if m == n then ks else [] | _ => []
+  if !sure.isEmpty then sure else
+    fs.flatMap fun f => match f with | .kind m ks (some k) => if m == n && skip != some k then ks else [] | _ => []
+
+/-- The kinds of the domain and of the codomain of a map. -/
+def mapKinds (C : List (Nat × Codes)) (env : List KindRef) (fs : List KindFact) : Tm → List StructKind × List StructKind
+  | .loc i => match env[i]? with
+    | some (.var n) => (fs.findSome? fun f => match f with | .map m d c => if m == n then some (d, c) else none | _ => none).getD ([], [])
+    | _ => ([], [])
+  | .app (.app (.const k) g) f => if C.lookup k == some w!"compose" then ((mapKinds C env fs f).1, (mapKinds C env fs g).2) else ([], [])
+  | _ => ([], [])
+
+/-- The kinds of a structure that a term of the statement names; none, where the statement does not say them. -/
+def structKinds (C : List (Nat × Codes)) (env : List KindRef) (fs : List KindFact) (skip : Option Nat) : Tm → List StructKind
+  | .loc i => match env[i]? with
+    | some (.var n) => kindsOfVar fs skip n
+    | some (.known ks) => ks
+    | none => []
+  | .const k => if (C.lookup k).any [w!"kleinFour", w!"trivialGroup"].contains then [.group] else []
+  | .app (.const k) x =>
+    let name := (C.lookup k).getD []
+    if [w!"center", w!"commutatorSub"].contains name then structKinds C env fs skip x
+    else if [w!"unitsS", w!"cyclicGroup", w!"symmetricGroup", w!"alternatingGroup'", w!"dihedralGroup"].contains name then [.group]
+    else if name == w!"polyRing" then [.ring]
+    else if name == w!"imageM" then (mapKinds C env fs x).2
+    else if name == w!"kernelM" then
+      let ks := (mapKinds C env fs x).1
+      if ks.contains .ring then [.ideal] else ks
+    else []
+  | .app (.app (.const k) x) _ => if (C.lookup k).any [w!"quotS", w!"prod"].contains then structKinds C env fs skip x else []
+  | _ => []
+
+/-- What a term in the place of a bound variable stands for. -/
+def kindRef (C : List (Nat × Codes)) (env : List KindRef) (fs : List KindFact) : Tm → KindRef
+  | .loc i => (env[i]?).getD (.known [])
+  | t => .known (structKinds C env fs none t)
+
+/-- What the conjuncts of a condition say about the kinds of the variables. -/
+def kindFacts (C : List (Nat × Codes)) : List KindRef → List KindFact → Tm → List KindFact
+  | env, fs, .and p q => kindFacts C env (kindFacts C env fs p) q
+  | env, fs, .guard _ p => kindFacts C env fs p
+  | env, fs, .app (.app (.app (.const k) a) b) (.loc i) => match env[i]? with
+    | some (.var n) => if C.lookup k == some w!"MapSig" then .map n (structKinds C env fs none a) (structKinds C env fs none b) :: fs else fs
+    | _ => fs
+  | env, fs, .app (.app (.lam _ _ (.lam _ _ b)) y) x => kindFacts C (kindRef C env fs x :: kindRef C env fs y :: env) fs b
+  | env, fs, .app (.app (.const k) a) x =>
+    match (C.lookup k).bind fun w => kindRelations.lookup w with
+    | none => fs
+    | some (whole, part) =>
+      let ks := structKinds C env fs none a
+      let own := part ++ if part.isEmpty then ks else ks.filter [.space, .metric, .order].contains
+      let ofObject : List KindFact := match kindRef C env fs x with | .var n => if own.isEmpty then [] else [.kind n own none] | _ => []
+      let ofWhole : List KindFact := match kindRef C env fs a with | .var n => if whole.isEmpty || !ks.isEmpty then [] else [.kind n whole none] | _ => []
+      ofObject ++ ofWhole ++ fs
+  | env, fs, .app (.lam _ _ b) x => kindFacts C (kindRef C env fs x :: env) fs b
+  | env, fs, .app (.const k) x => match kindRef C env fs x with
+    | .var n =>
+      match (C.lookup k).bind fun w => kindNouns.lookup w with
+      | some ks => .kind n ks none :: fs
+      | none => match (C.lookup k).bind fun w => kindProperties.lookup w with
+        | some (_, ks) => .kind n (if ks.contains .field then [.ring, .field] else ks) (some k) :: fs
+        | none => fs
+    | _ => fs
+  | _, fs, _ => fs
+
+/-- A structure of these kinds in the words of a finding. -/
+def kindText (ks : List StructKind) : Codes :=
+  if ks.contains .field then w!"a field" else if ks.contains .ring then w!"a ring" else if ks.contains .module then w!"a module or a vector space"
+  else if ks.contains .group then w!"a group" else if ks.contains .monoid then w!"a monoid" else if ks.contains .semigroup then w!"a semigroup" else if ks.contains .ideal then w!"an ideal"
+  else if ks.contains .metric then w!"a metric space" else if ks.contains .space then w!"a topological space" else if ks.contains .order then w!"an ordered set"
+  else w!"an object whose kind the text does not say"
+
+/-- The beginning of a definition for objects of these kinds: `A ring $R$`. -/
+def kindSubject (ks : List StructKind) : Codes :=
+  if ks.contains .field then w!"A field $K$" else if ks.contains .ring then w!"A ring $R$" else if ks.contains .module then w!"A module $M$"
+  else if ks.contains .group then w!"A group $G$" else if ks.contains .monoid then w!"A monoid $M$" else if ks.contains .semigroup then w!"A semigroup $S$"
+  else if ks.contains .ideal then w!"An ideal $I$ of $R$" else if ks.contains .metric then w!"A metric space $X$" else if ks.contains .space then w!"A topological space $X$"
+  else w!"A partially ordered set $P$"
+
+/-- What is known where the words of a statement are fitted to its objects: the constants of the structures, the names of the outermost variables, whether the text speaks of
+a group, whether the sentence says a word directly in front of `field`, and the constants by name. -/
+structure KindText where
+  names : List (Nat × Codes)
+  vars : List Codes
+  group : Bool
+  field : Codes → Bool
+  find : Codes → Option Nat
+  mapTy : Ty
+
+/-- The finding about the property `word`, known for `known`, of an object of the kinds `ks`. -/
+def kindFinding (T : KindText) (env : List KindRef) (x : Tm) (word : Codes) (known ks : List StructKind) : Codes :=
+  let name : Codes := match kindRef [] env [] x with
+    | .var n => match T.vars[n]? with | some v => if v.isEmpty || v.contains 64 then [] else w!"$" ++ v ++ w!"$" | none => []
+    | _ => []
+  let knownFor : Codes := match known with
+    | [.group] => w!"groups" | [.ring] => w!"rings" | [.field] => w!"fields" | [.space] => w!"topological spaces" | _ => w!"metric spaces"
+  let kind := kindText ks
+  w!"the vocabulary knows `" ++ word ++ w!"` for " ++ knownFor ++ w!" only, and " ++ (if name.isEmpty then w!"here it is said of " ++ kind else name ++ w!" is " ++ kind ++ w!" here") ++
+    (if word == w!"complete" && ks.contains .order then w!": say `a complete lattice`"
+      else if word == w!"finitely generated" && ks.contains .module then w!": say `a finitely generated module over $R$`"
+      else w!": define the word for it in the article (`" ++ kindSubject ks ++ w!" is called \\emph{" ++ word ++ w!"} if …`), or state the condition itself")
+
+/-- The properties of maps that the vocabulary knows for one kind of structures: the constant, the word, the kinds of the domain and of the codomain. -/
+def kindMapProperties : List (Codes × Codes × List StructKind) :=
+  [(w!"ContinuousM", w!"continuous", [.space]), (w!"HomeoM", w!"homeomorphism", [.space]), (w!"OpenMapM", w!"open", [.space]), (w!"UniformContM", w!"uniformly continuous", [.metric]),
+    (w!"IsometryM", w!"isometry", [.metric]), (w!"MonotoneM", w!"order-preserving", [.order])]
+
+/-- What a homomorphism of a structure of these kinds respects: `0`, the product; `1`, what a ring has; `2`, sums and scalars; `3`, nothing that the vocabulary knows.
+`none`: the statement does not say the kind. -/
+def homSort (ks : List StructKind) : Option Nat :=
+  if ks.isEmpty then none else if ks.contains .module then some 2 else if ks.contains .ring then some 1
+  else if ks.any [.group, .semigroup, .monoid].contains then some 0 else some 3
+
+/-- The finding about `homomorphism`, `isomorphism` or `isomorphic` between structures of the kinds `a` and `b`. -/
+def homFinding (T : KindText) (word : Codes) (a b : List StructKind) : Codes :=
+  if homSort a == homSort b && (homSort a == some 1 || homSort a == some 2) && T.group then
+    w!"`" ++ word ++ w!"` is said here of " ++ (if homSort a == some 1 then w!"rings" else w!"modules or vector spaces") ++
+      w!", and the text speaks of a group as well: say what is respected (`a ring homomorphism`, `a linear map`, `a ring isomorphism`, `a linear isomorphism`), or state it by formulas " ++
+      w!"(`with $f(a+b)=f(a)+f(b)$ for all $a,b\\in R$`)"
+  else w!"the vocabulary knows `" ++ word ++ w!"` for two groups, two rings and two vector spaces, and here " ++
+    (if kindText a == kindText b then w!"each of the two objects is " ++ kindText a else w!"one of the two objects is " ++ kindText a ++ w!", the other " ++ kindText b) ++
+    w!": name what is meant (`a ring homomorphism`, `a linear map`, `a homeomorphism`, `an order-preserving map`), or state by formulas what is respected"
+
+/-- A statement with each word that is known for one kind of structures in the sense of its object: a homomorphism of rings is a ring homomorphism, one of vector spaces a
+linear map, and `isomorphic` means the same kind of map; or the finding about a word that is not known for the kind of its object. -/
+def fitKinds (T : KindText) : List KindRef → List KindFact → Tm → Except Codes Tm
+  | env, fs, .app (.app (.const k) a) x => do
+    let a' ← fitKinds T env fs a
+    let x' ← fitKinds T env fs x
+    let same : Tm := .app (.app (.const k) a') x'
+    if T.names.lookup k != some w!"Isomorphic" then return same
+    let ka := structKinds T.names env fs none a
+    let kx := structKinds T.names env fs none x
+    let refused : Except Codes Tm := throw (homFinding T w!"isomorphic" ka kx)
+    let some sig := T.find w!"MapSig" | refused
+    let some iso := T.find w!"IsoM" | refused
+    let some lin := T.find w!"LinearM" | refused
+    let byMap (p : Tm) : Tm := .ex T.mapTy (.and p (.app (.app (.app (.const sig) (Tm.shift 1 0 a')) (Tm.shift 1 0 x')) (.loc 0)))
+    match homSort ka, homSort kx with
+    | none, none | some 0, some 0 | some 0, none | none, some 0 => return same
+    | some 1, some 1 | some 1, none | none, some 1 => if T.group then refused else return byMap (.app (.const iso) (.loc 0))
+    | some 2, some 2 | some 2, none | none, some 2 =>
+      if T.group then refused else return byMap (.and (.app (.const iso) (.loc 0)) (.app (.const lin) (.loc 0)))
+    | _, _ => refused
+  | env, fs, .app (.const k) x => do
+    let x' ← fitKinds T env fs x
+    let same : Tm := .app (.const k) x'
+    let some name := T.names.lookup k | return same
+    if let some (word, known) := kindProperties.lookup name then
+      let ks := structKinds T.names env fs (some k) x
+      -- (`Every finite integral domain is a perfect field.`: the word is said of a field)
+      if ks.isEmpty || ks.any known.contains || (known == [.field] && ks.contains .ring && T.field word) then return same
+      throw (kindFinding T env x word known ks)
+    if let some (word, known) := kindMapProperties.lookup name then
+      let (d, c) := mapKinds T.names env fs x
+      if let some ks := [d, c].find? fun ks => !ks.isEmpty && !ks.any known.contains then
+        throw (w!"the vocabulary knows `" ++ word ++ w!"` for maps between " ++ (if known == [.order] then w!"ordered sets" else if known == [.metric] then w!"metric spaces" else w!"topological spaces") ++
+          w!" only, and here the map starts or ends at " ++ kindText ks ++ w!": say which structure is meant (`Let $V$ be a normed space.`), or state the condition itself")
+      return same
+    let some word := [(w!"IsHomM", w!"homomorphism"), (w!"IsoM", w!"isomorphism"), (w!"AutoM", w!"automorphism"), (w!"EndoM", w!"endomorphism")].lookup name | return same
+    let (d, c) := mapKinds T.names env fs x
+    let refused : Except Codes Tm := throw (homFinding T word d c)
+    let isHom := name == w!"IsHomM"
+    let isEnd := name == w!"EndoM"
+    let also (w : Codes) : Except Codes Tm := match T.find w with
+      | some j => pure (if isHom then .app (.const j) x' else .and same (.app (.const j) x'))
+      | none => refused
+    match homSort d, homSort c with
+    | none, none => return same
+    | some 0, some 0 | some 0, none | none, some 0 =>
+      let hom ← if isEnd then also w!"IsHomM" else pure same
+      if !(isHom || isEnd) || !c.contains .monoid then return hom
+      -- (a homomorphism of monoids maps the identity to the identity)
+      let some num := T.find w!"ofReal" | refused
+      let some eqv := T.find w!"eqv" | refused
+      let some val := T.find w!"apply" | refused
+      let one : Tm := .app (.const num) (.num 1)
+      return .and hom (.app (.app (.const eqv) (.app (.app (.const val) x') one)) one)
+    | some 1, some 1 => if T.group then refused else if isHom || isEnd then also w!"IsRingHomM" else return same
+    | some 2, some 2 => if T.group then refused else also w!"LinearM"
+    | _, _ => refused
+  | env, fs, .app (.app (.lam t d (.lam u e b)) y) x => do
+    let x' ← fitKinds T env fs x
+    let y' ← fitKinds T env fs y
+    let env₁ := kindRef T.names env fs y :: env
+    let env₂ := kindRef T.names env fs x :: env₁
+    let fs' := kindFacts T.names env₂ (kindFacts T.names env₁ fs d) e
+    return .app (.app (.lam t (← fitKinds T env₁ fs' d) (.lam u (← fitKinds T env₂ fs' e) (← fitKinds T env₂ fs' b))) y') x'
+  | env, fs, .app (.lam t d b) x => do
+    let x' ← fitKinds T env fs x
+    let env' := kindRef T.names env fs x :: env
+    let fs' := kindFacts T.names env' fs d
+    return .app (.lam t (← fitKinds T env' fs' d) (← fitKinds T env' fs' b)) x'
+  | env, fs, .app f x => return .app (← fitKinds T env fs f) (← fitKinds T env fs x)
+  | env, fs, .lam t d b => do
+    let env' := KindRef.var env.length :: env
+    let fs' := kindFacts T.names env' fs d
+    return .lam t (← fitKinds T env' fs' d) (← fitKinds T env' fs' b)
+  | env, fs, .all t b => return .all t (← fitKinds T (.var env.length :: env) fs b)
+  | env, fs, .ex t b => return .ex t (← fitKinds T (.var env.length :: env) fs b)
+  | env, fs, .the t b => return .the t (← fitKinds T (.var env.length :: env) fs b)
+  | env, fs, .imp p q => do
+    let fs' := kindFacts T.names env fs p
+    return .imp (← fitKinds T env fs' p) (← fitKinds T env fs' q)
+  | env, fs, .and p q => do
+    let fs' := kindFacts T.names env (kindFacts T.names env fs p) q
+    let p' ← fitKinds T env fs' p
+    let q' ← fitKinds T env fs' q
+    -- (`a linear isomorphism` of vector spaces is linear by its noun)
+    let said : Bool := match q' with | .app (.const k) _ => T.names.lookup k == some w!"LinearM" && (Tm.conjuncts p').contains q' | _ => false
+    return if said then p' else .and p' q'
+  | env, fs, .guard p q => do
+    let fs' := kindFacts T.names env fs p
+    return .guard (← fitKinds T env fs' p) (← fitKinds T env fs' q)
+  | env, fs, .or p q => return .or (← fitKinds T env fs p) (← fitKinds T env fs q)
+  | env, fs, .iff p q => return .iff (← fitKinds T env fs p) (← fitKinds T env fs q)
+  | env, fs, .not p => return .not (← fitKinds T env fs p)
+  | env, fs, .eq x y => return .eq (← fitKinds T env fs x) (← fitKinds T env fs y)
+  | env, fs, .lt x y => return .lt (← fitKinds T env fs x) (← fitKinds T env fs y)
+  | env, fs, .le x y => return .le (← fitKinds T env fs x) (← fitKinds T env fs y)
+  | env, fs, .add x y => return .add (← fitKinds T env fs x) (← fitKinds T env fs y)
+  | env, fs, .sub x y => return .sub (← fitKinds T env fs x) (← fitKinds T env fs y)
+  | env, fs, .mul x y => return .mul (← fitKinds T env fs x) (← fitKinds T env fs y)
+  | env, fs, .div x y => return .div (← fitKinds T env fs x) (← fitKinds T env fs y)
+  | env, fs, .neg x => return .neg (← fitKinds T env fs x)
+  | env, fs, .abs x => return .abs (← fitKinds T env fs x)
+  | env, fs, .powNat x n => return .powNat (← fitKinds T env fs x) n
+  | env, fs, .cases c v r => return .cases (← fitKinds T env fs c) (← fitKinds T env fs v) (← fitKinds T env fs r)
+  | _, _, t => return t
+
+/-- `fitKinds` of a statement or of the value of a definition, `vars` its outermost variables. Only where it names one of these words. -/
+def kindWords (vars : List Codes) (t : Tm) : M Tm := do
+  let st ← get
+  let V := st.vocab
+  let field : Codes := w!"Leanify.Structures."
+  let names : List (Nat × Codes) := (constsNamed t).eraseDups.filterMap fun k =>
+    let n := V.constLean.getD k []
+    if field.isPrefixOf n then some (k, n.drop field.length) else none
+  if !names.any fun (_, n) => (kindProperties.lookup n).isSome || (kindMapProperties.lookup n).isSome || [w!"Isomorphic", w!"IsHomM", w!"IsoM", w!"AutoM", w!"EndoM"].contains n then return t
+  let find (w : Codes) : Option Nat := V.constLean.findIdx? (· == field ++ w)
+  let mapTy : Ty := match (find w!"IsoM").bind V.const? with | some (.fn a _) => a | _ => .prop
+  let groups := [w!"group", w!"groups"]
+  let beforeField (word : Codes) : Bool := (st.sentWords.zip (st.sentWords.drop 1)).any fun (a, b) => [w!"field", w!"fields"].contains b && (a == word || word == w!"algebraically " ++ a)
+  match fitKinds { names, vars, group := st.sentWords.any groups.contains || saidOfObjects st groups, field := beforeField, find, mapTy } [] [] t with
+  | .ok t => pure t
+  | .error e => fail E.stop e
+
+/-- A definition of the article, with `kindWords`: where the domain of an argument would be another one by them, it is refused. -/
+def addGlob (g : Glob) (v : Tm) : M Nat := do
+  let v' ← kindWords [] v
+  let rec doms : Tm → List Tm
+    | .lam _ d b => d :: doms b
+    | _ => []
+  if doms v != doms v' then
+    fail E.stop (w!"the map of this definition is one between rings or vector spaces: say what it respects (`a ring homomorphism`, `a linear map`, `a linear isomorphism`)")
+  Elab.addGlob g v'
+
 /-- Record a claim of the current sentence (with premises for proof steps). A sentence
 that says only that an object of a noun exists which the article does not define
 (`There is a graph $G$.`, `For every graph $G$ there is a tree $T$.`) is not a claim:
@@ -15195,6 +15516,7 @@ def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars? : Option (List Co
   modify fun st => { st with lastClaim := none }
   let st ← get
   let vars := vars?.getD []
+  let body ← kindWords vars body
   if existsOnly (fun k => st.vocab.typeLean[k]?.any fun (n, _) => Vocab.isDeclaredName n) body then
     fail E.finding w!"that such an object exists is not checked: a noun that the article does not define is assumed to have an element"
   -- (`Let $x>0$. … If $x<0$, …`: the claim would say nothing. In a proof, a contradiction may be the aim)
@@ -20298,7 +20620,7 @@ def pluralIn (every : Bool) (sc : Scope) (named : Option (List Codes)) (b : Bind
     if let some (phrase, _ :: others, _) := pluralChain np (ne := !every) every then
       for (v, ts) in others do
         if loose v && ofTheNoun np every v && !(every && (← sameObject v (.noun (phrase ts)))) then fail E.final (takenUp every v)
-  match pluralBind known.contains named b (ne := !every) every with
+  match pluralBind known.contains named b (ne := !every) every (range := every) with
   | .error e => fail E.final e
   | .ok r => pure r
 
@@ -20317,7 +20639,7 @@ def pluralClause (hyp : Bool) (sc : Scope) (c : Clause) : M (List Codes × Claus
     pure (out, .under b k)
   | .forEveryNP k np => do
     match ← pluralIn true sc (if hyp then some (names (statedIn 16 k)) else none) (.noun np) with
-    | (out, .noun _) => pure (out, c)
+    | (out, .noun np) => pure (out, .forEveryNP k np)
     | (out, b) => pure (out, .under b k)
   | .thereIs b k => do
     let (out, b) ← exist (← pluralIn false sc (some (names (statedIn 16 k))) b)
