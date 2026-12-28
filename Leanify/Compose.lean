@@ -425,7 +425,8 @@ def namedAgain (e : Env) (s : Scope) (u : Run) : Option Codes := do
   let t ← u.tail
   if !(u.comma && u.op == .and && u.fronts.isEmpty) || t.kind != .cond then none
   let ts ← (((t.given.head?).map (·.words)).getD []).findSome? fun i => match i with | .mt ts => some ts | _ => none
-  (headsOf ts).find? fun v => s.own.contains v && (u.names e).contains v && t.own.any fun w => w != v && (Natural.letters ts).contains w && (s.counted || alike v w u.body)
+  (Natural.letters ts).find? fun v => s.own.contains v && (u.names e).contains v && t.own.any fun w => w != v && (Natural.letters ts).contains w &&
+    ((s.counted && (headsOf ts).contains v) || alike v w u.body)
 
 /-- The sort of a statement as a condition: `0` a formula, `2` an object in a set, `3` the word for a formula (`positive`), `4` other words. -/
 def sortOf (is : Items) : Nat :=
@@ -839,8 +840,13 @@ def unclearRange : Codes :=
 
 /-- `$f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ or $f(s)\ge f(t)$ for all $s,t\in\mathbb{R}$ with $s\le t$`. -/
 def unclearRangeOr : Codes :=
-  w!"the statement after `or` at the end names no letter of the range before it and has a range of its own: it may be an alternative in the condition of the first range, or one of the whole statement. " ++
+  w!"the statement after `or` at the end names no letter of the range before it and has a range or a condition of its own: it may be an alternative in the condition of the first range, or one of the whole statement. " ++
     w!"Put a comma before `or` for an alternative of the whole statement, or put the first range in front (For all $x$ with $C$ or $D$ for all $y$, we have $A$)"
+
+/-- `$f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ or $f(0)=1$`. -/
+def unclearRangeElse : Codes :=
+  w!"the condition after `or` at the end names no letter of the range before it: it may be one more alternative in the condition of the range, or an alternative of the whole statement. " ++
+    w!"Put the range first (For all $x\\in X$, …), or put a comma before `or`"
 
 /-- The number of the first items of a range at the end whose commas are those of its list of letters, `for all real numbers $a$, $b$ and $c$`; `0` where it has no such list. -/
 def listOfRange (is : Items) : Nat :=
@@ -886,11 +892,16 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
       let w ← here[j]?
       if j < 2 || !w.isIn [w!"and", w!"or", w!"but"] || !has [w!"with", w!"satisfying", w!"such"] (here.take j) then none
       let x := here.drop (j + 1)
-      let i ← x.findIdx? (·.key == w!"for")
+      let i := (x.findIdx? (·.key == w!"for")).getD x.length
       if !startsStatement (x.take i) then none
       let s ← quantifier cond e (is.take j)
-      let u ← quantifier cond e (x.drop i)
-      if s.own.isEmpty || u.own.isEmpty || meet s.own (lettersIn x) then none
+      if s.own.isEmpty || meet s.own (lettersIn x) then none
+      -- (`… or $f(s)>0$ whenever $s>1$`: the letters of its condition)
+      let own ← if i < x.length then (quantifier cond e (x.drop i)).map (·.own) else match is.drop here.length with
+        | c :: .mt ts :: _ => if !c.isIn [w!"if", w!"whenever", w!"when", w!"unless"] || meet s.own (Natural.letters ts) then none else
+          some ((Natural.letters ts).filter fun v => (lettersIn x).contains v && !e.known.contains v)
+        | _ => none
+      if own.isEmpty then none
       some (if w.key == w!"or" then unclearRangeOr else unclearRange, s, j)
     match (List.range here.length).findSome? second with
     | some (s, j) => .ok (some ({ s with words := is.take j }, is.drop j))
@@ -911,7 +922,8 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
         | _ => false)
       -- (`for all real numbers $a$ and $b$` where a `b` is in force: a letter alone is no condition, and the range introduces it again)
       let bare : Bool := match last with | [.mt ts] => (singles ts).any (!·.isEmpty) | _ => false
-      if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !ranges && !bare && !e.lenient then unclear unclearRange
+      if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !ranges && !bare && !e.lenient then
+        unclear (if (is[j - last.length - 1]?).any (·.key == w!"or") then unclearRangeElse else unclearRange)
       else .ok (some ({ s with words := is.take j }, is.drop j))
   | _ => .ok none
 
@@ -2016,7 +2028,8 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
     let e' := e.without older
     if let some (s, t) := existFront e' is then
       let rest ← runs f { e'.under s with objects := s.own ++ e.objects, olds := older ++ e.olds } op comma t
-      if let some x := (if e.lenient then none else (rest.drop 1).findSome? (namedAgain e s)) then unclear (unclearObject x)
+      if let some x := (if e.lenient then none else (rest.drop 1).findSome? (namedAgain e s)) then
+        unclear (unclearObject x ++ w!", or leave out the comma in front of the statement if it is about this $" ++ x ++ w!"$")
       return front { s with older } rest
     if is.head?.any (·.isIn [w!"both", w!"either"]) && startsClause (is.drop 1) then
       match ← runs f e op comma (is.drop 1) with

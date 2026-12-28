@@ -18770,6 +18770,18 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x\in\mathbb{R
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(a)=0$, and $f(x)>a$ whenever $a<x$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ such that $f(a)=0$ and $f(x)>a$ for all $x>a$.
 
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Then there is no positive integer $n$ with $a_n=0$, and $a_m<a_n$ whenever $m<n$.
+! whether it is about this $n$ or introduces another one
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$, and $f(x)>1$ whenever $x>1$.
+! may be read inside of the existence or not
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $x$ with $f(x)=0$, and $f(x)>1$ whenever $x>1$.
+! may be read inside of the existence or not
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(a)=0$ and $f(x)<f(a)$ whenever $x<a$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ such that $f(a)=0$ and $f(x)<f(a)$ for all $x<a$.
+
 # An alternative behind a condition that has a range or a condition of its own
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ or $f(x)>f(y)$ whenever $x<y$.
@@ -18799,7 +18811,7 @@ Then $x^2>1$ if $x>1$ or $x<-1$ for all real numbers $x$.
 # A statement with a range of its own behind the condition of a range
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then either $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ or $f(s)\ge f(t)$ for all $s,t\in\mathbb{R}$ with $s\le t$.
-! names no letter of the range before it and has a range of its own
+! names no letter of the range before it and has a range or a condition of its own
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ and $f(s)\le2$ for all $s\in\mathbb{R}$ with $s\le0$.
 ! names no letter of the range before it
@@ -18812,6 +18824,18 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\i
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x>0$ with $x<1$ or $f(t)>0$ for all $t>x$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x>0$, if $x<1$ or $f(t)>0$ for all $t>x$, then $f(x)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ or $f(s)>0$ whenever $s>1$.
+! names no letter of the range before it and has a range or a condition of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ and $f(s)>0$ whenever $s>1$.
+! the condition after `and` at the end names no letter of the range before it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ or $f(0)=1$.
+! the condition after `or` at the end names no letter of the range before it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$, and $f(s)>0$ whenever $s>1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x\in\mathbb{R}$ with $x\ge1$ we have $f(x)\ge2$. Then $f(s)>0$ whenever $s>1$.
 
 # `either` in front of an existence joins it to the alternative that does not name its object
 
