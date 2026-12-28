@@ -193,7 +193,14 @@ structure Run where
   /-- It stands behind `, with` and a range of the statement before it, or behind `, with` in the words of one statement (`behindWith`): `$B$` of
   `$A$ for $C$, with $B$ for $D$`. -/
   going : Bool := false
+  /-- A condition that introduces no letter stood in front of it, and is put together with it already. -/
+  conditioned : Bool := false
   deriving Inhabited
+
+/-- Whether a condition that introduces no letter stands in front of a statement: `if $n$ is even, then $B$` behind `for every integer $n$`. -/
+def Run.hasCondition (r : Run) : Bool :=
+  let cs := r.fronts.filter (·.kind == .cond)
+  r.conditioned || (!cs.isEmpty && cs.all (·.own.isEmpty))
 
 /-- `parse` reads a sentence, given without its period. `known`: the letters in force, the constants and the names of the article; `vars`: the
 variables among them; `constants`: the letters among them that are numbers. `reworded`: the sentence is one that the steps of `Natural` made. `lenient`: where the words can be grouped in two ways, one of
@@ -2447,6 +2454,9 @@ def eval : Nat → Env → Place → List Run → R Got
         else
           pure (behindSuch ownIn ((r.fronts.getLast?).any (·.object)) rest)
       let (kept, n) : Nat × Nat ← if thereIs || subject then pure (r.fronts.length - outer.length, n) else groupOf e rest r.fronts.reverse
+      -- (`For every $x$ we have $A$, and if $B$, then $C$`: the forms read it, unless `A` has a condition in front too; and `If $x>1$, then $A$, but if $x<0$, then $B$` are two
+      -- statements, each with its own `x`)
+      if !(thereIs || subject) && !r.hasCondition && (rest.take n).any fun s => s.comma && s.op == .and && s.fronts.any fun u => u.kind == .cond && meet u.names own then unread
       -- (what stands in front of the existence, and a statement that it cannot be about)
       if (thereIs || subject) && outer.any (·.endsBefore e all n) then unclear unclearReach
       let under := rest.take n
@@ -2473,7 +2483,7 @@ def eval : Nat → Env → Place → List Run → R Got
         let g ← eval f (e.with (before.flatMap (·.own))) .inner ({ r with fronts := inside, op := .and, comma := false } :: under)
         let g := (before.drop outer.length).foldr Scope.on g
         let hard := g.hard || subject || !thereIs || !under.isEmpty || (rest[n]?).any (·.op.isLink)
-        return ← eval f e pl (put i (n + 1) { op := r.op, comma := r.comma, drawn := r.drawn, fronts := outer, done := some { g with hard } })
+        return ← eval f e pl (put i (n + 1) { op := r.op, comma := r.comma, drawn := r.drawn, fronts := outer, done := some { g with hard }, conditioned := r.hasCondition })
       let whole := i == 0 && n == rest.length
       let g ← eval f (e.with (before.flatMap (·.own))) (if whole && last != .exist then pl else .inner)
         ({ r with fronts := inside, op := .and, comma := false } :: under)
@@ -2886,6 +2896,15 @@ def assumption (e : Env) (is : Items) : Option ((List Clause → Sent) × Items)
     if isMark h then some (fun hs => .suppose hs additive caseLike contra none, is.drop k) else none
   | _ => none
 
+/-- The statements of `if $A$, then $B_1$ and $B_2$` one by one, each with the condition: as many claims as the forms of the grammar make of the words. -/
+def oneByOne : Nat → Clause → Clause
+  | 0, c => c
+  | f + 1, c => match c with
+    | .under b k => .under b (oneByOne f k)
+    | .both ks => .both (ks.map (oneByOne f))
+    | .ifClause h (.both ks) => .both (ks.map (.ifClause h))
+    | c => c
+
 /-- The claims of a clause: its binders in front, then what `and` joins, each with the hypotheses of all. -/
 def claimsOf (c : Clause) : Sent :=
   let rec binders : Nat → Clause → List Bind × Clause
@@ -3033,8 +3052,15 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
     -- (`exactly one of $A$ and $B$ holds, or $C$`: the forms take what stands behind the verb for one more part of the list)
     let counted : Bool := rs.length > 1 && rs.any fun r => (Natural.countedList r.body).isSome
     -- (`For every integer $n$, if $A$, then $B$ and $C$, and if $D$, then $E$`: the forms take `A` for a condition of `B` alone, or of `E` too)
+    -- (not `If $a>2$, then $A$, but if $a<0$, then $B$`, where the first condition introduces its letter: two statements, each with its own `a`)
     let ifs (r : Run) : Bool := r.fronts.any (·.kind == .cond)
-    let twice : Bool := (rs.dropWhile (!ifs ·)).drop 1 |>.any ifs
+    let twice : Bool := match rs.dropWhile (!ifs ·) with
+      | r :: more => more.any ifs && (r.fronts.filter (·.kind == .cond)).all (·.own.isEmpty)
+      | [] => false
+    -- (the claims are those of the forms: one for each statement behind a condition)
+    let led := (rs.head?.map fun r => (r.fronts.filter (·.kind != .cond)).flatMap (·.own)).getD []
+    let below : Bool := rs.any fun s => s.comma && s.op == .and && s.fronts.any fun u => u.kind == .cond && meet u.names led
+    let g := if twice && below && pl == .claim then { g with clause := oneByOne 16 g.clause } else g
     return if own || counted || twice || rs.any (·.goesOn) || (takenAgain e rs true).isSome then { g with hard := true } else g
   let finding (pl : Place) (is : Items) (msg : Codes) : Option (Except (Codes × Bool) Reading) :=
     some (.error (msg, match got pl is { e with lenient := true } with | .ok _ => true | .error _ => false))
