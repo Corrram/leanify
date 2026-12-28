@@ -13699,6 +13699,7 @@ introduction says more than bounds, the words do not say whether this still hold
 | `Let $n$ be a positive integer.` | `For every $n\ge0$ we have $n+1>0$.` | for every integer `$n\ge0$` |
 | `Let $n$ be a positive integer.` | `For all $n\le9$ we have …`, `For all $n\ne1$ we have …` | refused: is `n` still positive? Write `For every positive integer $n\le9$ we have …` |
 | `Let $n$ be an integer.` | `Suppose that $n^2>9$ for all $n>3$.` | for every integer `$n>3$`: in an assumption and in a condition, too, the range binds the letter again |
+| `Let $x$ and $y$ be integers.` | `Then $xy>0$ for all $x>0$ and $y>0$.` | for all integers `$x>0$` and `$y>0$`: each letter of the range keeps its kind |
 | `Let $x\in A$.`, `Let $n\in\{1,2,3\}$.`, `Let $n>3$ be an odd integer.` | `For every $x>0$ …`, `For every $n>0$ …` | refused: write `For every real number $x>0$ …`, `For every integer $n>0$ …` |
 | `Let $x>1$.` | `For $x>2$ we have …` | without `every`, one more condition |
 | `Let $a>0$.` | `For all $x>0$ we have $x+a>0$ if $a\ne1$.` (`whenever`, `for $a\ne1$`) | one more condition on `a`: `every` introduces `x`, and not `a` |

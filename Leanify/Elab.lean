@@ -5346,6 +5346,8 @@ def heldSort (v : Codes) (bare : Bool) : M (Option Bool) := do
     | some (.lam _ _ t) => sorts 64 t
     | some _ => [2]
     | none => []
+  -- (`$a_n>0$ for all $n\ge1$` after `Let $n$ be a real number.`: the index of a sequence is an integer)
+  if placedInteger st v && !said.contains 1 then return none
   if said.contains 2 || (own.isNone && said.contains 1) || (bare && !said.isEmpty && !Math.isIndexLetter v) then fail E.stop (boundAgainText v)
   pure (some (said.contains 1))
 
@@ -9588,6 +9590,14 @@ def notionWords (p : Phrase) : Option Codes :=
   ((p : List PItem).mapM fun (i : PItem) => match i with | .w w => some w | .v => some w!"$" | _ => (none : Option Codes)).map
     fun (ws : List Codes) => (ws.intersperse [32]).flatten
 
+/-- The finding about words that the vocabulary has for several kinds of arguments, `the distance between $P$ and $Q$` of points, of vertices and of numbers, where a definition does not say what its
+arguments are (`St.argsOpen`): that a letter without a word is taken for a number decides nothing. `cands`: the notions with these words. -/
+def kindNotSaid (st : St) (words : Codes) (cands : List Notion) (args : List MT) : Option Codes :=
+  let several : Bool := cands.any fun n => cands.any fun n' => !(n'.ty == n.ty && n'.value == n.value)
+  let isOpen : Bool := args.any fun a => match a with | .id v => st.argsOpen.contains v && !Math.isIndexLetter v | _ => false
+  if several && isOpen then
+    some ([34] ++ words ++ w!"\" has a meaning for each kind of argument: say the kind of the argument with a noun before its letter (… of a permutation $\\sigma$)") else none
+
 /-- A value in the words of a notion of the vocabulary, with its arguments: `the length of $P$` in a definition is the
 formula `@the length of $(P)` (`Natural.valueInWords`). The notion with these words whose arguments have the types that
 it asks; two such notions are ambiguous. -/
@@ -9611,6 +9621,7 @@ def wordValue (mem : Scope → Tm × Ty → MT → M Tm) (T : Scope → PF → M
     if ok && !fits.any fun n' => n'.ty == n.ty && n'.value == n.value then fits := fits ++ [n]
   match fits, cands with
   | [n], _ =>
+    if let some why := kindNotSaid st (s.drop 5) cands args then fail E.stop why
     match ← valueOnDomain mem (T sc none) sc n (args.zip ts) with
     | some v => pure (some v)
     | none => some <$> applyAll n.value n.ty n.doms ts
@@ -10879,7 +10890,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             | some v => pure v
             | none => applyAll n.value n.ty n.doms ts
           match fits with
-          | [n] => return (← valueOf n)
+          | [n] =>
+            if let some why := kindNotSaid st0 words.flatten cands actual then fail E.stop why
+            return (← valueOf n)
           | [] =>
             if let some r ← inComplement then return r
             fail E.noun words.flatten

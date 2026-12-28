@@ -1498,12 +1498,12 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
           if defined then
             match d.values[i]? with
             | some v => if v.defined != .tt then
-                out := out ++ [s!"{rel}:{l}:{c}: info: {gs.symbolOf symbols i} is well defined if: {V.texTypes (v.defined.tex cs gs [])}"]
+                out := out ++ [s!"{rel}:{l}:{c}: info: {gs.symbolOf symbols i} is well defined if: {V.namedTypes (v.defined.tex cs gs [])}"]
             | none => pure ()
         for k in ks do
           match d.claims[k]? with
           | some cl =>
-            out := out ++ [s!"{rel}:{l}:{c}: info: claim {k}: {V.texTypes (cl.body.tex cs gs [])}"]
+            out := out ++ [s!"{rel}:{l}:{c}: info: claim {k}: {V.namedTypes (cl.body.tex cs gs [])}"]
             let sources := d.sourceKeys s
             unless sources.isEmpty do
               out := out ++ [s!"{rel}:{l}:{c}: info: attribution for claim {k} (no premises): {String.intercalate ", " sources}"]
@@ -1516,7 +1516,7 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
                 that Leanify does not read ({if ls.length == 1 then "line" else "lines"} {fewOf 6 ls}): its reading has the \
                 hypotheses of the sentences that are read, and may lack one or keep one that has ended"]
             if defined && cl.body.defined != .tt then
-              out := out ++ [s!"{rel}:{l}:{c}: info: claim {k} is meaningful if: {V.texTypes (cl.body.defined.tex cs gs [])}"]
+              out := out ++ [s!"{rel}:{l}:{c}: info: claim {k} is meaningful if: {V.namedTypes (cl.body.defined.tex cs gs [])}"]
           | none => pure ()
       -- (the words that the reading of the sentence passes over)
       match over.filter (·.sentence == s) with
@@ -1714,7 +1714,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
   let claims : List Json := (List.range d.claims.length).map fun k =>
     let c := d.claims[k]!
     Json.mkObj <| d.attributionJson c.sent ++ [("index", toJson k), ("sentence", toJson c.sent), ("role", toJson (roleOf c.role)),
-      ("reading", toJson (V.texTypes (c.body.tex cs gs []))), ("premises", toJson c.premises),
+      ("reading", toJson (V.namedTypes (c.body.tex cs gs []))), ("premises", toJson c.premises),
       ("hypothesisSources", toJson c.hypothesisSources),
       ("cites", toJson (c.cites.map Codes.toString)), ("after", toJson (d.unreadBefore c.sent))]
   let defs : List Json := (List.range d.values.length).map fun i =>

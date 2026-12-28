@@ -135,6 +135,8 @@ SEVERAL = [
     ("$x>0$, $y>0$, and $x+y<1$", "$x<1-y$", "$x<1$"),
     ("every integer is large and $x$ is positive", "$x>0$", "$x+1>1$"),
 ]
+# (`Then $S$ if $P$, that is, if $Q$.` states it under the conditions and under the restatement, where the two are different)
+TWICE = [("$y>0$ and $x>5$", "$x-5>0$")]
 ALL = [
     ("Suppose that {P}{that Q}. Then {S}.", "Suppose that {P}. Suppose that {Q}. Then {S}."),
     ("Suppose that {P}{that that Q}. Then {S}.", "Suppose that {P}. Suppose that {Q}. Then {S}."),
@@ -240,6 +242,8 @@ def restatements():
                 form = form.replace(k, spelling.replace("{r}", r))
             if form.startswith("Then ") and cases is CONDITIONS and p not in INFORMAL and (p, q) not in EQUAL:
                 plain = plain.replace("{Q}", "{P}") + " " + plain
+            if form.startswith("Then ") and (p, q) in TWICE:
+                plain = plain.replace(" and {Q}", "") + " " + plain
             if "," in p:
                 plain = plain.replace("{P} and {Q}", "{P}, and {Q}")
             yield tuple(CONTEXT + t.replace("{P}", p).replace("{Q}", q).replace("{S}", s) for t in (form, plain))

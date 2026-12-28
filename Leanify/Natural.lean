@@ -3284,10 +3284,28 @@ def unclearFront (avoid : List Codes) (read : Bool) (toks : List PTok) : Option 
       if !startsClause (dropComma ((after [ph!"then"] stated).getD stated)) then none
       some ⟨msg, [first, r].map fun is => flat is ++ [period (posOf is)]⟩
 
+/-- The words with which a statement begins behind the comma of a condition or a range. -/
+def claimOpenings : List (List Codes) := [ph!"we have", ph!"we get", ph!"we obtain", ph!"one has", ph!"it holds", ph!"it follows", ph!"there is", ph!"there are", ph!"there exists",
+  ph!"there exist"]
+
+/-- The words of a sentence with `then` behind its first condition, where only `we have` or the like stands there: `If $A$, we have $B$`. -/
+def withThen (is : Items) : Items :=
+  match (List.range is.length).find? fun i => (is[i]?).any (·.key == [44]) && (ph!"then" :: claimOpenings).any (starts · (is.drop (i + 1))) with
+  | some i => if has [w!"if"] (is.take i) && claimOpenings.any (starts · (is.drop (i + 1))) then
+      is.take (i + 1) ++ say (posOf (is.drop (i + 1))) ph!"then" ++ is.drop (i + 1) else is
+  | none => is
+
+/-- Whether a condition stands in front of the sentence, `If $A$, …`, `For every integer $n$, if $A$, …`. -/
+def condInFront (toks : List PTok) : Bool :=
+  let is := withoutOpenings 4 (items (sentenceBody toks))
+  let is := match after [ph!"then"] is with | some r => dropComma r | none => is
+  is.head?.any (·.key == w!"if") || (is.head?.any (·.key == w!"for") && (List.range is.length).any fun i =>
+    (is[i]?).any (·.key == [44]) && (is[i + 1]?).any (·.key == w!"if") && !has [w!"if", w!"then"] (is.take i))
+
 /-- Whether a later statement has an `if` of its own in front of it, as the first one has: `For every integer $n$, if $A$, then $B_1$ and $B_2$, and if $C$, then $D$`. The condition `A` is
 one of `B_1` and of `B_2` there, and none of `D`. -/
 def ifsInFront (toks : List PTok) : Bool :=
-  let is := items (sentenceBody toks)
+  let is := withThen (items (sentenceBody toks))
   let (pre, b) := front 4 (withoutOpenings 4 is)
   has [w!"if"] pre && (List.range b.length).any fun i =>
     let r := b.drop i
@@ -4331,14 +4349,28 @@ def byFormulaAlone (v : Codes) (is : Items) : Bool :=
           (·.isIn [w!"let", w!"fix", w!"take", w!"choose", w!"consider", w!"given", w!"for", w!"all", w!"every", w!"each", w!"any"])
     | _ => false
 
-/-- `$A$.` of `$A$, that is, $B$.`, and the place of `that is`. Not for an assumption and a definition, of which the restatement counts, nor for one case of several. -/
+/-- Whether `that is` between the words `a` and `r` says again a condition or a range that goes on behind it, `If $x>0$, $y>0$, and $x+y<1$, that is, $x<1-y$, then $x<1$.`: what stands in front
+of it is no statement. -/
+def insideCondition (a r : Items) : Bool :=
+  let ifs : List Codes := [w!"if", w!"whenever", w!"when", w!"provided", w!"unless", w!"since", w!"because", w!"given"]
+  let behind := (a.reverse.takeWhile (!·.isIn (w!"for" :: ifs))).reverse
+  let claimed : Bool := (List.range behind.length).any fun k => claimOpenings.any (starts · (behind.drop k))
+  -- (`If $x>0$, $y>0$, and $x+y<1$, that is, if $x<1-y$, then $x<1$.`: a list of conditions, and not `If $x>1$, $x^2>1$, that is, if $x>1$, then $x^2-1>0$.`)
+  let listed : Bool := (behind.filter (·.key == [44])).length + (if has [w!"and"] behind then 1 else 0) ≥ 2
+  let own := (if listed && r.head?.any (·.isIn ifs) then r.drop 1 else r).takeWhile (!·.isIn ifs)
+  let closes : Bool := (List.range own.length).any fun k =>
+    ((own[k]?).any (·.key == w!"then") && !(k > 0 && (own[k - 1]?).any (·.key == w!"and"))) || ((own[k]?).any (·.key == [44]) && claimOpenings.any (starts · (own.drop (k + 1))))
+  behind.length < a.length && !has [w!"then"] behind && !claimed && closes
+
+/-- `$A$.` of `$A$, that is, $B$.`, and the place of `that is`. Not for an assumption and a definition, of which the restatement counts, nor for one case of several, nor inside a condition
+(`insideCondition`). -/
 def beforeThatIs (toks : List PTok) : Option (List PTok × Nat) := do
   let is := items (sentenceBody toks)
   let is := match thatIsStep is with | [[s]] => s | _ => is
   let (a, _, r) ← cut [ph!", that is ,"] is
   let a := dropCommaEnd a
   if a.isEmpty || r.isEmpty || has [w!"suppose", w!"assume", w!"supposing", w!"assuming", w!"let", w!"called", w!"call", w!"say", w!"said", w!"denote", w!"denotes", w!"denoted", w!"write", w!"define",
-      w!"defined", w!"either", w!"contrary"] a then none
+      w!"defined", w!"either", w!"contrary"] a || insideCondition a r then none
   some (flat a ++ [period (posOf r)], posOf r)
 
 /-- The sentence without the words that open it, `For $x>1$ we have $A$, and $B$ for $x\le1$.` of `Hence for $x>1$ …`, where two of its statements can have a range or a condition of their own: what the

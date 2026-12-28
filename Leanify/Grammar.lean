@@ -83,7 +83,7 @@ def kw : List Codes → List Chunk → Option (List Chunk)
 
 /-- The words of a noun phrase before its complement or its condition: `ideals` of `ideals of $K$`. -/
 def nounHead (cs : List Chunk) : List Chunk := cs.takeWhile fun c => match c with
-  | .w w => ![w!"of", w!"with", w!"in", w!"on", w!"at", w!"over", w!"to", w!"from", w!"satisfying"].contains w
+  | .w w => ![w!"of", w!"with", w!"in", w!"on", w!"at", w!"over", w!"to", w!"from", w!"against", w!"along", w!"under", w!"satisfying"].contains w
   | .p 45 => true
   | _ => false
 

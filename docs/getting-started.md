@@ -134,12 +134,12 @@ the way the certificate will:
 
 ```
 Note/article.tex:70:1: warning: g is not defined: sentence not checked
-Note/article.tex:77:1: warning: Corollary cor:min is not checked: Leanify cannot read its statement; docs/writing.md lists the forms it reads
+Note/article.tex:77:1: warning: Corollary cor:min is not checked: Leanify cannot read its statement; a form reads it up to "The function $…$", and none reads it with "attains its minimum on" after that (docs/writing.md lists the forms that are read)
 Note/article.tex: 1 definitions, 5 claims
-  text: 1 compiled, 0 failed, 40 prose (of 41)
+  text: 1 compiled, 0 failed, 41 prose (of 42)
   results: 2 compiled, 0 failed, 1 prose (of 3)
   proofs: 5 compiled, 1 failed, 0 prose (of 6)
-  all: 8 compiled, 1 failed, 41 prose (of 50)
+  all: 8 compiled, 1 failed, 42 prose (of 51)
   complete proofs: 2 of 3 (a result is derived from a proof that is read completely)
 Note/article.tex: 1 of the 5 claims follows a sentence of its result or proof that is not read: its reading may lack a hypothesis, or keep one that has ended (--claims names it)
 ```
@@ -154,7 +154,7 @@ certificate will, and here it has two findings:
   `For every $x\in(0,\infty)$, $f(1)\le f(x)$.`
 
 
-The 40 prose sentences are the explanations around the results. They assert nothing that
+The 41 prose sentences are the explanations around the results. They assert nothing that
 Lean is asked to check, so the check only counts them. A sentence inside a result is
 different: without a reading, part of the statement is unchecked, which is why line 77 is
 a warning. A result is derived from its printed proof only if every sentence of the proof

@@ -187,7 +187,7 @@ def statusTex (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc) (cl
     if stated then
       -- (a claim of the running text is printed as a sentence)
       let kind := if ctx.kind == .text then "sentence" else kindString ctx.kind
-      out := out ++ s!"\\leanifyreading\{{Codes.toString ctx.label}}\{{kind}}\{{lineOf c.sent}}\{{pdfTex (V.texTypes (c.body.tex cs gs []))}}\n"
+      out := out ++ s!"\\leanifyreading\{{Codes.toString ctx.label}}\{{kind}}\{{lineOf c.sent}}\{{pdfTex (V.namedTypes (c.body.tex cs gs []))}}\n"
   let count (st : String) := ((List.range d.claims.length).filter fun k => (claims.getD k {}).status == st).length
   let compiled := (d.outcomes.filter fun o => match o with | .compiled _ _ => true | _ => false).length
   -- of the claims derived in the text, those the standard tactic closes; of the
@@ -393,7 +393,7 @@ def writeReport (ns jn : Name) (rel : String) (d : Doc) (claims : Array ClaimInf
       -- (the sentences of its result or proof before it that are not read: its reading
       -- may lack a hypothesis of one of them, or keep one that it ends)
       ("after", toJson (d.unreadBefore c.sent)),
-      ("reading", toJson (V.texTypes (c.body.tex cTex gTex []))),
+      ("reading", toJson (V.namedTypes (c.body.tex cTex gTex []))),
       ("lean", toJson (← ppConst (ns ++ nm s!"claim{k}"))),
       ("meaningful", toJson (← ppConst (ns ++ nm s!"meaningful{k}"))),
       ("justification", toJson info.justification), ("module", toJson info.module),

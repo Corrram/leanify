@@ -471,10 +471,10 @@ theorem defined{i} : wellDefined{i} := by
       s!"/- Claim {k}, {roleString c.role} ({place}), is quoted from the literature: the article
 assumes it (`Quoted.claim{k}`), and the certificate names it among its axioms. A theorem
 `proof{k} : obligation{k}` here would prove it instead.
-`{commentSafe (V.texTypes (c.body.tex cs gs []))}` -/
+`{commentSafe (V.namedTypes (c.body.tex cs gs []))}` -/
 " else
     s!"/-- Claim {k}, {roleString c.role} ({place}; {ps}):
-`{commentSafe (V.texTypes (c.body.tex cs gs []))}` -/
+`{commentSafe (V.namedTypes (c.body.tex cs gs []))}` -/
 theorem proof{k} : obligation{k} := by
   intro_premises
   refine ⟨by unfold meaningful{k}; definedness [], ?_⟩
@@ -483,7 +483,7 @@ theorem proof{k} : obligation{k} := by
     -- the first claim under these hypotheses: that they can hold together
     if d.hypsOf k == some k then s!"
 /-- The hypotheses of claim {k} can hold together:
-`{commentSafe (V.texTypes (c.body.hyps.tex cs gs []))}` -/
+`{commentSafe (V.namedTypes (c.body.hyps.tex cs gs []))}` -/
 theorem satisfied{k} : satisfiable{k} := by
   unfold satisfiable{k}
   sorry
