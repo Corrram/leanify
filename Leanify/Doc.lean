@@ -43179,9 +43179,13 @@ def stating (m : Reminder) (pos : Nat) (whole beside : Bool) : List PTok :=
 
 end Reminder
 
-/-- Whether a sentence `A NOUN is WORD if …` gives the word its usual meaning, so that it is the same as a definition and as a statement: `An integer $n$ is even if $n=2k$ for some
-integer $k$.`, not `An integer $n$ is even if $4$ divides $n$.` -/
-def givesUsual (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (name : List Codes) : Bool :=
+/-- Whether a sentence `A NOUN is WORD if …`, which is read as a definition in the step from `c` to `r`, gives the word its usual meaning, so that it is the same as a definition and as a
+statement: `An integer $n$ is even if $n=2k$ for some integer $k$.`, not `An integer $n$ is even if $4$ divides $n$.` -/
+def givesUsual (envs : List (Codes × Nat)) (c r : CState) (s : Sentence) (name : List Codes) : Bool :=
+  let V : Vocab := { r.st.vocab with nouns := r.st.vocab.nouns.filter fun n => n.field != relationField, mods := r.st.vocab.mods.filter fun m => m.field != relationField }
+  let old := c.st.preds.map fun x => (x.1.map unmark, x.2)
+  ((newNotions c.st r.st).any fun x => x.1 == name && saysAsUsual r.st name x.2) ||
+  ((r.st.preds.map fun x => (x.1.map unmark, x.2)).any fun x => x.1 == name && !old.contains x && saysTheSame r.st V name x.2) ||
   let pos := (s.toks.head?.map (·.pos)).getD 0
   let is := withoutMarks (Natural.items (Flex.sentenceBody s.toks))
   match reminderOf c.st.vocab ((Natural.after [ph!"note that", ph!"observe that"] is).getD is) with
@@ -43211,7 +43215,7 @@ def compileOneEmphasized (envs : List (Codes × Nat)) (c : CState) (s : Sentence
     let r' := if isDef || unread then compileOneOwn envs c { s with toks } else r
     let defines : Bool := r'.wasRead && r'.st.claims.length == c.st.claims.length
     if unread && !defines then r else
-    if defines && (isDef || !hasMeaning c.st.vocab name || (unread && givesUsual envs c s name)) then
+    if defines && (isDef || !hasMeaning c.st.vocab name || (unread && givesUsual envs c r' s name)) then
       -- (what quotes the sentence has the words of the article)
       let shown (q : Codes) : Codes := if q == Marks.quoteOf toks then said else q
       { r' with prev := s.toks, ownCore := r'.ownCore.map fun o => { o with said := shown o.said }
@@ -43598,7 +43602,7 @@ def compileOneBehind (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : 
   -- (a definition of such a word, where the sentence can be a statement)
   let r := match (if r.wasRead && !states r && r.st.globs.length > c.st.globs.length && (reminder c.st.vocab spelt.toks).isNone then definesUnnamed c.st.vocab spelt else none) with
     | some name =>
-      if givesUsual envs c spelt name then r else
+      if givesUsual envs c r spelt name then r else
       let w := (name.intersperse [32]).flatten
       let r := { compileRefused envs c s (w!"this sentence can say what `" ++ w ++ w!"` means in the article, or state something with the usual meaning of the word: write `We say that … is " ++ w ++
         w!" if …` for a definition, and `Every … is " ++ w ++ w!" if …` for a statement") with forced := none }
