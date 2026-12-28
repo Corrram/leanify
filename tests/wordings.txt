@@ -18659,6 +18659,12 @@ Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $
 Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.
 = Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $b$ with $a_n\to b$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.
 
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$. Then $a_n^2\to a^2$.
+! a is not defined outside the phrase that introduces it
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$. Then $a>0$.
+! a is not defined outside the phrase that introduces it
+
 
 # An object of a condition in front does not take the range behind the statement
 
