@@ -28652,16 +28652,17 @@ def premiseInside : Nat → Clause → List Clause
 /-- `Let $n$ be a positive integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. In particular, $n^2-1$ is even.`: the condition belongs to the statement that makes it
 (`holdsLater`), but these words draw a consequence from that statement, so that it may hold here too. A finding where the claim `cl` names a letter of such a condition, or of a range, and says
 nothing of the letter itself. A condition on a letter that the claim does not name is none of it (`If $f(x)=f(y)$, then $x=y$. In particular, $f$ is injective.`), other than that a limit
-exists. `In particular` speaks of the statement before it. `Hence`, `therefore` and the like do so in a result; in a proof they may draw the conclusion from all that stands before them, and in a
-result from two statements whose conditions exclude each other (`Let $x$ be a real number. If $x>0$, …. If $x<0$, …. Hence …`, `areCases`). Where such conditions introduce the letter themselves,
-only the last one would hold here, and this is a finding too. `said`: what earlier sentences say of the letters (`Said.keyed`), `held`: what holds of it here. The finding is one of this reading:
-where it does not compile, another wording may say more (`$n^2-1$ is even whenever $n$ is odd`). -/
+exists, and `$x\in A$` is a condition on `x` (`If $x\in A$, then $x\in B$. Hence $A\subseteq B$.`). `In particular` speaks of the statement before it. So do `Hence`, `therefore`, `This gives`
+and the like, but not where the claim denies the condition (`Suppose that $x^2\le1$. If $x>1$, then $x^2>1$. Hence $x\le1$.`), nor behind an assumption about the letter that has been made
+since, nor behind two statements whose conditions exclude each other (`Let $x$ be a real number. If $x>0$, …. If $x<0$, …. Hence …`, `areCases`). Where such conditions introduce the letter
+themselves, only the last one would hold here, and this is a finding too. A condition that holds anyway is not lost: that of the result in its proof. `said`: what earlier sentences say of the
+letters (`Said.keyed`), `held`: what holds of it here. The finding is one of this reading: where it does not compile, another wording may say more (`$n^2-1$ is even whenever $n$ is odd`). -/
 def consequenceIn (c : SentCtx) (binds : List Bind) (cl : CClause) (said held : List Said) : M (Option Codes) := do
   let st ← get
-  let isResult : Bool := c.ctx.kind matches .result _
   let ws := st.sentWords.take 6
-  let particular : Bool := (List.range ws.length).any fun k => (ws.drop k).take 2 == [w!"in", w!"particular"]
-  if c.ctx.kind == .text || st.additive || !(particular || st.turn.concludes) then return none
+  let has (w : List Codes) : Bool := (List.range ws.length).any fun k => (ws.drop k).take 2 == w
+  let particular : Bool := has [w!"in", w!"particular"]
+  if c.ctx.kind == .text || st.additive || !(particular || st.turn.concludes || has [w!"we", w!"obtain"] || has [w!"we", w!"get"]) then return none
   let before := (st.claims.drop st.claimsBefore).filter (·.sent < c.idx)
   if before.isEmpty then return none
   let last := (before.map (·.sent)).foldl max 0
@@ -28683,7 +28684,6 @@ def consequenceIn (c : SentCtx) (binds : List Bind) (cl : CClause) (said held : 
     let q := w!"$" ++ o.name ++ w!"$"
     return some (w!"the statements before this one have conditions on " ++ q ++ w!" that exclude each other, and these words draw a conclusion from them, where only the last condition would hold: " ++
       w!"say for which " ++ q ++ w!" it holds (Hence … for every real number " ++ q ++ w!"), or introduce " ++ q ++ w!" before the conditions (Let " ++ q ++ w!" be …)")
-  if !particular && !isResult then return none
   let loose := (st.opened.filter fun o => o.env == st.curEnv && o.how != .byLet && st.envBinders.any (·.name == o.name)).map (·.key st)
   -- (`If $n$ is even, then $n^2$ is even. … Hence $n^2$ is even if and only if $n$ is even.`: the equivalence names the condition itself)
   let sides : List Clause := match k with
@@ -28693,18 +28693,31 @@ def consequenceIn (c : SentCtx) (binds : List Bind) (cl : CClause) (said held : 
   let stated := (sides.flatMap (conditionsOf st 8)).map fun (x : List Codes × Nat × Clause) => (lettersApart st (clauseMaths x.2.2) x.1, x.2.1)
   let lost := said.filter fun s => s.sent == last && !(held.any fun h => h.sent == s.sent && h.sort == s.sort && h.letters == s.letters) &&
     !(stated.any fun x => sameSort x.2 s.sort && s.letters.all x.1.contains) && s.letters.all fun w => !loose.contains w || all.contains w
+  -- (the letters that the condition is about, and whether it holds anyway)
+  let plainName (v : Codes) : Codes := if v.getLast? == some 95 then v.dropLast else v
+  let about (s : Said) : List Codes := match s.clause with
+    | .fact (.chain x [(.mem, _)]) => s.letters.filter fun w => (conditionLetters st x).contains (plainName w)
+    | _ => s.letters
+  let lost ← if lost.isEmpty then pure [] else do
+    let facts := (List.range st.envBinders.length).flatMap (binderFacts st.envBinders) ++ (← st.envHyps.mapM fun h => statedTerms c [h.clause]).flatten
+    lost.filterM fun s => do
+      let ts ← statedTerms c [s.clause]
+      pure (ts.isEmpty || !ts.all facts.contains)
   let limits := (ofLast.filter fun o => !all.contains (o.key st)).flatMap fun o =>
     ((match o.bind with | .ifCond φ => conditionParts 8 φ | _ => []) ++ o.more.flatMap (conditionParts 8)).flatMap fun m => match m with
       | .app (.id (64 :: _)) _ => (lettersApart st [m] (conditionLetters st m)).filter (· != o.key st)
       | _ => []
   let ranged := st.rangedBefore.filter fun v => st.envBinders.any (·.name == v) && !ofLast.any (·.name == v)
-  let some v := named.find? fun v => ranged.contains v || limits.contains v || lost.any (·.letters.contains v) | return none
+  let some v := named.find? fun v => ranged.contains v || limits.contains v || lost.any (fun s => (about s).contains v) | return none
   if !particular && !ranged.contains v then
     if cases then return none
     let conds (n : Nat) : List Clause := (said.filter fun s => s.sent == n && s.letters.contains v).map (·.clause)
     let older := ((said.filter fun s => s.sent < last && s.letters.contains v).map (·.sent)).foldl max 0
-    if older != 0 && excludeEach (← statedTerms c (conds older)) (← statedTerms c (conds last)) then return none
-  let q := w!"$" ++ (if v.getLast? == some 95 then v.dropLast else v) ++ w!"$"
+    let latest ← statedTerms c (conds last)
+    if older != 0 && excludeEach (← statedTerms c (conds older)) latest then return none
+    if !latest.isEmpty && excludeEach (← statedTerms c [k]) latest then return none
+    if st.envHyps.any fun h => h.sent > last && (hypLetters st (st.envBinders.map (·.name)) h).contains (plainName v) then return none
+  let q := w!"$" ++ plainName v ++ w!"$"
   return some (w!"the statement before this one has " ++ (if ranged.contains v then w!"a range for " else w!"a condition on ") ++ q ++
     w!", and these words draw a consequence from it, so that it may hold here too: say it here (In particular, if …, then …), or begin with `moreover` where the consequence holds without it")
 

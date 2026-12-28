@@ -746,7 +746,7 @@ def turnOf (is : Items) : Grammar.Turn :=
     concludes := has [w!"hence", w!"thus", w!"therefore", w!"consequently", w!"accordingly", w!"conclude", w!"deduce", w!"infer", w!"conclusion", w!"altogether",
         w!"contradiction"] front || (is.head?.any (·.isIn [w!"so"])) || (has [w!"follows"] front && !has [w!"from", w!"by"] front) ||
       (cut [ph!"and so", ph!"as a consequence", ph!"as a result", ph!"in consequence"] front).isSome ||
-      (front.head?.any (·.isIn [w!"this", w!"these", w!"which"]) && has [w!"shows", w!"show", w!"proves", w!"prove", w!"implies", w!"imply", w!"means"] front) }
+      (front.head?.any (·.isIn [w!"this", w!"these", w!"which"]) && has ([w!"show", w!"prove", w!"imply", w!"give", w!"yield", w!"ensure", w!"guarantee"] ++ impliesWords) front) }
 
 /-- The names of the maps that a sentence writes with their signature, `$f\colon A\to B$`. -/
 def signatureLetters (is : Items) : List Codes := is.flatMap fun i => match i with
