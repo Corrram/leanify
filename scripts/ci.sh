@@ -115,7 +115,7 @@ sample() {
       print $3 }'
 }
 
-libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify" && $0 != "LeanifyNative") print $0; lib=0}' lakefile.toml; }
+libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 !~ /^Leanify(Base|Vocabulary|Native)?$/) print $0; lib=0}' lakefile.toml; }
 articles() { local f; for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "${f%/*}/article.tex"; done; }
 # The articles from the costliest audit to the cheapest (`costs`): the parts of the audit
 # (`shard`) then take about the same time, and the long audits start first.
@@ -350,7 +350,7 @@ build() {
     "$PYTHON" scripts/certificate_cache.py select "$CERT_CACHE" < "$TMP/build-libraries" | tr -d '\r' > "$TMP/certificates"
     mv "$TMP/certificates" "$TMP/build-libraries"
   fi
-  # Audit jobs only need LeanifyNative. Keep the complete Mathlib library
+  # Audit jobs only need the libraries without Mathlib. Keep the complete Mathlib library
   # in the certificate build, once across all shards.
   if [[ "${BUILD_SHARD:-1/1}" == 1/* ]]; then
     group "Build the Mathlib meanings and tactics"

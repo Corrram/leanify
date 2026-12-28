@@ -931,10 +931,11 @@ theorem {ns}.Audit.built : Leanify.compileArticle {ns}.vocab {ns}.source = some 
   -- LEAN_SRC_PATH, exceeding Linux's limit for a single environment variable.
   -- CI has built both imports above and needs only the local native compiler.
   let code ← if opts.contains "--local-native" then
-    let lib := if System.Platform.isWindows then "leanify_LeanifyNative.dll"
-      else if System.Platform.isOSX then "libleanify_LeanifyNative.dylib" else "libleanify_LeanifyNative.so"
-    inTerminal "lean" #["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true",
-      s!"--load-dynlib=.lake/build/lib/{lib}", file.toString] #[("LEAN_PATH", some ".lake/build/lib/lean")]
+    -- (a library after those that it uses, `scripts/lake_libs.py`)
+    let libs := #["LeanifyBase", "LeanifyVocabulary", "LeanifyNative"].map fun lib => "--load-dynlib=.lake/build/lib/" ++
+      (if System.Platform.isWindows then s!"leanify_{lib}.dll" else if System.Platform.isOSX then s!"libleanify_{lib}.dylib" else s!"libleanify_{lib}.so")
+    inTerminal "lean" (#["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"] ++ libs ++ #[file.toString])
+      #[("LEAN_PATH", some ".lake/build/lib/lean")]
   else inTerminal "lake" #["lean", file.toString]
   if code == 0 then
     IO.println s!"The kernel evaluated the compiler on {path}: {ns}.doc is its compilation (theorem {ns}.Audit.built)."

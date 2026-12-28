@@ -119,6 +119,8 @@ structure Scope where
   object : Bool := false
   /-- It says how many such objects there are, or that there is none. -/
   counted : Bool := false
+  /-- It says that there is no such object, exactly one, at most two, …: with one more condition on the objects this is another statement. -/
+  capped : Bool := false
   /-- The words of a range after a statement. -/
   words : Items := []
   /-- The words of the subject of a statement (`every $x\in A$ is positive`), which say nothing of a further statement that does not name the object. -/
@@ -931,8 +933,8 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
       let last : Items := match cutLast [ph!"and", ph!"or"] (is.take j) with | some (_, _, x) => x | none => []
       -- (`such that $x>3$ and every $y\in B$ is negative`: the last words name `B` alone, `y` is their own)
       let states := startsStatement last && last.any (·.isIn verbWords)
-      -- (`with $x\le y$ and $f(s)\le1$ for all $s<0$`: the `s` of the last words is their own too)
-      let ls := if states || has [w!"for"] last then freeIn e last else lettersIn last
+      -- (`with $x\le y$ and $f(s)\le1$ for all $s<0$`: the `s` of the last words is their own too, and not the `x` of `or $f(s)>0$ for all $s>x$`)
+      let ls := if states || has [w!"for"] last then freeIn (e.with s.own) last else lettersIn last
       -- (`for all $x>0$ and all $n\ge1$`: a range of its own, also where an `n` is in force. `for all $x>0$ and $n\ge1$` after `Let $a_n=\frac1n$ for $n\ge1$.`)
       let ranges : Bool := !states && (last.head?.any (·.isIn [w!"all", w!"every", w!"each", w!"any"]) || match last with
         | [.mt ts] => !(headsOf ts).isEmpty && (headsOf ts).all e.indices.contains
@@ -948,7 +950,7 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
           if xs.isEmpty || !isStatement ts || meet xs (Natural.letters ts) || !(headsOf ts).all own.contains then none else (headsOf ts).head?
         | _, _ => none
       if let some v := (if e.lenient then none else outer) then unclear (unclearOuter v) else
-      if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !ranges && !bare && !e.lenient then
+      if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !(has [w!"for"] last && ls.any s.own.contains) && !ranges && !bare && !e.lenient then
         unclear (if (is[j - last.length - 1]?).any (·.key == w!"or") then unclearRangeElse else unclearRange)
       else .ok (some ({ s with words := is.take j }, is.drop j))
   | _ => .ok none
@@ -1026,6 +1028,7 @@ def existFront (e : Env) (is : Items) : Option (Scope × Items) := do
   if own.isEmpty then none
   some ({ kind := .exist, own, names := (namedBy a).filter (!own.contains ·), wrap := fun x => (plug x 8 c).getD .absurd, object := w == ph!"with",
           counted := has [w!"no", w!"exactly", w!"precisely", w!"least", w!"most", w!"unique", w!"infinitely", w!"finitely", w!"one", w!"only"] a,
+          capped := has [w!"no", w!"exactly", w!"precisely", w!"most", w!"unique", w!"finitely", w!"only"] a,
           given := own.map fun v => { letter := v, kind := true, more := true } }, r')
 
 /-- Whether the letter `l` stands behind `of` in a noun phrase, `every subset of $X$`. -/
@@ -1255,6 +1258,11 @@ def unclearRangeBeside : Codes :=
 /-- `There are exactly two integers $k$ with $A$ or $B$`, where `B` does not name `k`. -/
 def unclearCounted : Codes :=
   w!"the statement behind `or` does not name the objects that are counted: it may be a part of their condition or an alternative of the whole statement. Put a comma before `or` for an alternative (There are exactly two integers $k$ with $A$, or $B$), or name the object in it for a condition"
+
+/-- `there is no $x\in A$ with $x>1$, so $x\le1$`, `there is exactly one real number $x$ with $x^3=8$, and $x=2$`, about the object `x`. -/
+def unclearCapped (x : Codes) : Codes :=
+  w!"the statement behind the comma names $" ++ x ++ w!"$, which stands for the objects that are counted (`no`, `exactly one`, `at most two`): as one more condition on them it would change the statement " ++
+    w!"about their number. Leave out the comma for a condition (there is exactly one $x$ with $A$ and $B$), or write a sentence of its own with a letter of its own (If $y$ is a real number with $A$, then $B$)"
 
 /-- `$f(x)\ge0$ whenever $x\ge0$ or $f(x)\le-1$ for some $x<0$`, `$f(x)<f(y)$ whenever $x<y$ or $f(x)>f(y)$ whenever $x<y$`. -/
 def unclearAlternative : Codes :=
@@ -2769,6 +2777,10 @@ def eval : Nat → Env → Place → List Run → R Got
       let rest := all
       -- (`there are exactly two integers $k$ with $0<k<3$ or $x>0$`)
       if last == .exist && !e.lenient && (r.fronts.getLast?).any (·.counted) && under.any (fun s => s.op == .or && !s.comma && !ownIn [s]) then unclear unclearCounted
+      -- (`there is no $x\in A$ with $x>1$, so $x\le1$`, `there is exactly one $x$ with $x^3=8$, and $x=2$`. Not the end of a list, `with $x>0$, $x<9$, and $x^2=2$`)
+      if last == .exist && !e.lenient && (r.fronts.getLast?).any (·.capped) then
+        if let some s := (under.zip (r :: under)).findSome? fun (s, s') => if s.comma && s.op == .and && (s.drawn || s'.op != .list) && ownIn [s] then some s else none then
+          unclear (unclearCapped ((mine.find? fun v => s.leaves e v).getD (mine.headD [])))
       -- (`there is $x$ such that A and B if C`: a condition of `B`, or of the existence. `A or B if C`: of both)
       if last == .exist && !e.lenient && !under.isEmpty && (rest[n]?).any (fun s => s.op.isLink && !s.comma) then
         let op := ((rest[n]?).map (·.op)).getD .cond
@@ -3098,10 +3110,23 @@ def displayedInside (links : List (List Codes)) (e : Env) (is : Items) : Option 
     | .error (.unclear msg) => if msg == unclearDisplay then some msg else none
     | _ => none
 
-/-- The finding about a condition inside a sentence (`mixed`, `ended`, `impliedInside`, `listedInside`, `displayedInside`): what stands behind one of the `links`, up to the next
-comma or link. -/
+/-- The finding about an alternative behind a range with a condition of its own, in the condition of another sentence, `For every function $f$ with $f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$ or
+$f(0)=1$, we have …`: the forms of the grammar take it for one of the condition of the range. -/
+def elseInside (links : List (List Codes)) (e : Env) (is : Items) : Option Codes :=
+  if !has [w!"or"] is || !has [w!"for"] is then none else
+  (List.range is.length).findSome? fun i => do
+    let r ← after links (is.drop i)
+    let here := (opening r).takeWhile fun x => !x.isIn [[44], [59], [58], w!"then", w!"we", w!"let", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided",
+      w!"implies", w!"imply"]
+    if !has [w!"or"] here || !has [w!"for"] here || !startsStatement here then none else
+    match condition { e.with (lettersIn (is.take i)) with skeleton := true } here with
+    | .error (.unclear msg) => if msg == unclearRangeOr || msg == unclearRangeElse then some msg else none
+    | _ => none
+
+/-- The finding about a condition inside a sentence (`mixed`, `ended`, `impliedInside`, `listedInside`, `displayedInside`, `elseInside`): what stands behind one of the `links`, up to the
+next comma or link. -/
 def mixedInside (links : List (List Codes)) (e : Env) (is : Items) : Option Codes :=
-  (impliedInside e is).orElse fun _ => (listedInside e is).orElse fun _ => (displayedInside links e is).orElse fun _ =>
+  (impliedInside e is).orElse fun _ => (listedInside e is).orElse fun _ => (displayedInside links e is).orElse fun _ => (elseInside links e is).orElse fun _ =>
   if !has [w!"and"] is || !has [w!"or", w!"for"] is then none else
   (List.range is.length).findSome? fun i => do
     let r ← after links (is.drop i)

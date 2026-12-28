@@ -3291,7 +3291,7 @@ Let $x>0$ and let $x<1$. Then $x^2<x$.
 ! its usual meaning is not used here
 
 \begin{definition}A set $A\subseteq\mathbb{R}$ is called \emph{disjoint} from a set $B\subseteq\mathbb{R}$ if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A$ and $B$ be disjoint sets of real numbers. Then $0\in A$.\end{theorem}
-! has a meaning of its own in this article
+= \begin{definition}A set $A\subseteq\mathbb{R}$ is called \emph{disjoint} from a set $B\subseteq\mathbb{R}$ if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A$ and $B$ be sets of real numbers such that $B$ is disjoint from $A$. Then $0\in A$.\end{theorem}
 
 \begin{definition}A set $A\subseteq\mathbb{R}$ is called \emph{disjoint} from a set $B\subseteq\mathbb{R}$ if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ be disjoint from $[0,1]$. Then $0\in A$.\end{theorem}
 ~ \begin{definition}A set $A\subseteq\mathbb{R}$ is called \emph{disjoint} from a set $B\subseteq\mathbb{R}$ if $0\in A$ and $0\in B$.\end{definition} \begin{theorem}Let $A\subseteq\mathbb{R}$ be a set with $A\cap[0,1]=\emptyset$. Then $0\in A$.\end{theorem}
@@ -3895,6 +3895,9 @@ There is $x\in\mathbb{R}_+$ with $2x=x$, where $\mathbb{R}_+=(0,\infty)$.
 
 $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
 = We set $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}_0$ for $\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
 
 Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then $\mathbb{N}=B\cup A$.
 = Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then we have $\mathbb{N}=B\cup A$.
@@ -8600,7 +8603,7 @@ Let $a$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.
 = Let $a$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\le a$ we have $f(x)\ge0$. For $x>a$ we have $f(x)<0$.
 
 Let $n$ be a positive integer and let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. For $1\le i\le n$ we have $f(i)\ge0$, and $f(i)=1$ for $i=n+1$.
-= Let $n$ be a positive integer and let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. For $1\le i\le n$ we have $f(i)\ge0$. For $i=n+1$ we have $f(i)=1$.
+= Let $n$ be a positive integer and let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. For $1\le i\le n$ we have $f(i)\ge0$. For every integer $i$ with $i=n+1$ we have $f(i)=1$.
 
 Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in[a,b]$ we have $f(x)>0$, and $f(x)=0$ for $x<a$.
 = Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in[a,b]$ we have $f(x)>0$. For every real number $x$ with $x<a$ we have $f(x)=0$.
@@ -8609,10 +8612,10 @@ Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{
 = Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in(a,b)$ we have $f(x)>0$. For $y\in\{a,b\}$ we have $f(y)=0$.
 
 Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in[a,b]$ we have $f(x)>0$, and $f(x)=0$ for $x\notin[a,b]$.
-! exclude each other
+= Let $a$ and $b$ be real numbers with $a<b$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in[a,b]$ we have $f(x)>0$. For every real number $x$ with $x\notin[a,b]$ we have $f(x)=0$.
 
 Let $A$ be a set of real numbers and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in A$ we have $f(x)>0$, and $f(x)=0$ for $x\notin A$.
-! exclude each other
+= Let $A$ be a set of real numbers and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in A$ we have $f(x)>0$. For every real number $x$ with $x\notin A$ we have $f(x)=0$.
 
 For $x\in(0,1)$ we have $x^2<x$, and $x^2<\frac14$ for $x<\frac12$.
 = For $x\in(0,1)$ we have $x^2<x$. For $x\in(0,1)$, if $x<\frac12$, then $x^2<\frac14$.
@@ -10501,7 +10504,7 @@ Let $a$ be a positive real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a 
 # Three ranges behind an assumption with a formula
 
 Let $a,b\in\mathbb{R}$ with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$. Then $a\le0$.
-= Let $a$ and $b$ be real numbers. Suppose that $ax\le b+y+z$ for all $y>0$, for all $z>0$ and for all $x>0$. Then $a\le0$.
+= Let $a$ and $b$ be real numbers. Suppose that $ax\le b+y+z$ for all $y>0$, $z>0$ and $x>0$. Then $a\le0$.
 
 Let $a,b\in\mathbb{R}$ such that $ax\le b+y+z$ for all $x>0$, $y>0$, $z>0$. Then $a\le0$.
 = Let $a,b\in\mathbb{R}$ with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$. Then $a\le0$.
@@ -10518,7 +10521,7 @@ It follows that there is a real number $x$ with $x^2=2$, and $2$ is nice, that i
 = There is a real number $x$ with $x^2=2$. Moreover, $2>1$.
 
 Let $x$ be a real number with $x<0$. Since $0<1$, $x<1$ or $x>2$, $x=1$, or $x=2$.
-! the words do not say where the conditions in front end
+! none reads it with
 
 # A range at the end that takes the letter of the range in front again
 
@@ -10530,6 +10533,168 @@ For every $x>1$ we have $x^2>1$, and $x^2\le1$ for $|x|\le1$.
 
 For $x>1$ we have $x^2>1$, and $x^2\le1$ for $x\in[-1,1]$.
 = For every $x>1$ we have $x^2>1$. For every $x\in[-1,1]$ we have $x^2\le1$.
+
+# An alternative behind a range with a condition of its own: with a comma it is one of the whole statement, and behind `such that` it needs a sentence of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$, or $f(0)=1$. Then $f(0)=1$.
+! `or` begins an alternative of the whole statement, and this is not read after `such that`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$ or $f(0)=1$. Then $f(0)=1$.
+! names no letter of the range before it
+
+For every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$, or $f(0)=1$, we have $f(2)>0$.
+! `or` begins an alternative of the whole statement, and this is not read after `such that`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$, or $f(0)=1$. Then $f(2)>0$ or $f(0)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(0)=1$ or for all $x\in\mathbb{R}$ with $x>1$ we have $f(x)>0$. Then $f(2)>0$ or $f(0)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$, or $f(0)=1$. Then $f(2)>0$ or $f(0)=1$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for all $x\in\mathbb{R}$ with $x>1$ or $f(0)=1$ we have $f(x)>0$. Then $f(2)>0$ or $f(0)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x>0$ with $x<1$ or $f(t)>0$ for all $t>x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x>0$, if $x<1$ or $f(t)>0$ for all $t>x$, then $f(x)\ge0$.
+
+# A statement behind the number of objects that names one of them: no further condition on them, which would change what is said of their number
+
+Let $A$ be a set of real numbers. Then there is no $x\in A$ with $x>1$, so $x\le1$.
+! which stands for the objects that are counted
+
+There is exactly one real number $x$ with $x^3=8$, and $x=2$.
+! which stands for the objects that are counted
+
+There is no real number $x$ with $x^2<0$, hence $x=0$.
+! which stands for the objects that are counted
+
+There are at most two real numbers $x$ with $x^2=4$, and $x>0$.
+! which stands for the objects that are counted
+
+There is exactly one real number $x$ with $x^2=4$ and $x>0$.
+= There is exactly one real number $x$ such that $x>0$ and $x^2=4$.
+
+There is no real number $x$ with $x>0$, $x<9$, and $x^2=100$.
+= There is no real number $x$ with $x>0$ and $x<9$ and $x^2=100$.
+
+There is a real number $x$ with $x^3=8$, and $x=2$.
+= There is a real number $x$ with $x^3=8$ and $x=2$.
+
+# A reason in words with an alternative belongs to the reason, not to the claim
+
+Let $n$ be an integer. Then $n(n+1)$ is even, because $n$ is even or $n+1$ is even.
+= Let $n$ be an integer. Since $n$ is even or $n+1$ is even, $n(n+1)$ is even.
+
+Let $n$ be an integer. Then $n(n+1)$ is even, because one of $n$ and $n+1$ is even.
+~ Let $n$ be an integer. Then $n(n+1)$ is even or $n+1$ is even.
+
+# A formula binds a letter of which an earlier sentence says more than the formula: the sum over the primes $p\le x$ is not the sum over the integers $p\le x$
+
+Throughout, $p$ denotes a prime. \begin{theorem}Let $x\ge2$ be a real number. Then $\sum_{p\le x}\frac1p>\frac14$.\end{theorem}
+! binds $p$ again (in a sum, a set, an extremum, a limit or a map)
+
+Throughout, $p$ denotes a prime. \begin{theorem}Let $n$ be a positive integer. Then $\prod_{p\mid n}p\le n$.\end{theorem}
+! binds $p$ again
+
+Throughout, $p$ denotes a prime. \begin{theorem}We have $\{p : p\le7\}=\{2,3,5,7\}$.\end{theorem}
+! binds $p$ again
+
+Throughout, $p$ denotes a prime. \begin{theorem}The set $\{p^2 : p\le7\}$ is finite.\end{theorem}
+! binds $p$ again
+
+Throughout, $p$ denotes a prime. \begin{theorem}We have $\max_{p\le7}p=7$.\end{theorem}
+! binds $p$ again
+
+Throughout, $p$ denotes a prime. \begin{theorem}We have $\lim_{p\to\infty}\frac1p=0$.\end{theorem}
+! binds $p$ again
+
+Throughout, $p$ denotes a prime. \begin{theorem}We have $\frac1p\to0$ as $p\to\infty$.\end{theorem}
+! binds $p$ again
+
+Throughout, $p$ denotes a prime. \begin{definition}For a real number $x\ge2$ we define $\vartheta(x)=\sum_{p\le x}\log p$.\end{definition} \begin{theorem}We have $\vartheta(2)=\log2$.\end{theorem}
+! binds $p$ again
+
+We reserve the letter $p$ for prime numbers. \begin{theorem}Let $x\ge2$ be a real number. Then $\sum_{p\le x}\frac1p>\frac14$.\end{theorem}
+! an earlier sentence, which is not read, says what $p$ is
+
+Throughout, $p$ denotes a prime. \begin{theorem}Let $P$ be the set of all primes and let $x\ge2$ be a real number. Then $\sum_{p\in P,\,p\le x}\frac1p>\frac14$.\end{theorem}
+= \begin{theorem}Let $P$ be the set of all primes and let $x\ge2$ be a real number. Then $\sum_{q\in P,\,q\le x}\frac1q>\frac14$.\end{theorem}
+
+Throughout, $x$ denotes a positive real number. \begin{theorem}The set $\{x : x\le7\}$ is bounded.\end{theorem}
+! binds $x$ again
+
+Throughout, $x$ denotes a positive real number. \begin{theorem}The set $\{x : 0<x\le7\}$ is bounded.\end{theorem}
+= The set $\{x : 0<x\le7\}$ is bounded.
+
+Throughout, $x$ denotes a positive real number. \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lim_{x\to0}f(x)=0$.\end{theorem}
+! binds $x$ again
+
+Throughout, $x$ denotes a positive real number. \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lim_{x\to\infty}f(x)=0$.\end{theorem}
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lim_{x\to\infty}f(x)=0$.
+
+Throughout, $x$ denotes a positive real number. \begin{theorem}The map $x\mapsto x^2$ is increasing.\end{theorem}
+! binds $x$ again
+
+Throughout, $n$ denotes a positive integer. \begin{theorem}Let $(a_n)$ be a sequence of real numbers and let $N$ be a positive integer. Then $\sum_{n\le N}a_n\ge0$.\end{theorem}
+! binds $n$ again
+
+Throughout, $n$ denotes a positive integer. \begin{theorem}We have $\sum_{n=1}^7n=28$.\end{theorem}
+= We have $\sum_{n=1}^7n=28$.
+
+Throughout, $n$ denotes a positive integer. \begin{theorem}Let $(a_n)$ be a sequence of real numbers and let $N$ be a positive integer. Then $\sum_{1\le n\le N}a_n\ge0$.\end{theorem}
+= Let $(a_n)$ be a sequence of real numbers and let $N$ be a positive integer. Then $\sum_{1\le m\le N}a_m\ge0$.
+
+Throughout, $p$ denotes a prime. \begin{theorem}For every $p>2$ we have $p\ge3$.\end{theorem}
+! the words that bind $p$ again do not say whether this holds here too
+
+Throughout, $p$ denotes a prime. \begin{theorem}For every prime $p>2$ we have $p\ge3$.\end{theorem}
+= For every prime $p>2$ we have $p\ge3$.
+
+# Words in front of a statement that the reading leaves out do not change how its words are grouped
+By continuity, either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+= Then either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+
+For this reason, either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+= Then either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+
+With this notation, either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+= Then either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+
+A direct computation shows that either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+= Then either there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+
+For this reason, there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+! does not name the objects that are counted
+
+The argument above shows that there is no $x\in\mathbb{R}$ with $x^2=-1$ or $1=2$.
+! does not name the objects that are counted
+
+To this end, $1<2$ or $1<3$ and $1<4$.
+! can be grouped in two ways
+
+A direct computation shows that $1<2$ or $1<3$ and $1<4$.
+! can be grouped in two ways
+
+Let $a$, $b$ and $c$ be real numbers. For this reason, either $a>1$ or $b>2$ if and only if $c>3$.
+= Let $a$, $b$ and $c$ be real numbers. Then either $a>1$ or $b>2$ if and only if $c>3$.
+
+By continuity, either $a>1$ or $b>2$ if and only if $c>3$, where $a$, $b$ and $c$ are real numbers.
+= Then either $a>1$ or $b>2$ if and only if $c>3$, where $a$, $b$ and $c$ are real numbers.
+
+# `so does`, `so is` behind `we have`
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We have $f$ vanishes at $0$ if and only if so does $2f$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ vanishes at $0$ if and only if so does $2f$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. We have that $f$ is continuous if and only if so is $g$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f$ is continuous if and only if so is $g$.
+
+# A reason behind a statement that has other words in front
+Let $x$ and $a$ be real numbers. We have $x+a>1$, because $a>-1$, for $x>1$ and $a>0$.
+= Let $x$ and $a$ be real numbers. Then $x+a>1$, because $a>-1$, for $x>1$ and $a>0$.
+
+Let $x$ be a nonzero real number. Since $0<1$, $x^2>0$, because $x>0$ or $x<0$.
+! has a reason in front of it and another one behind it
+
+# The number $e$ is a constant where a sentence says something of it
+\begin{remark}The number $e$ is irrational.\end{remark} \begin{lemma}We have $2<e<3$.\end{lemma}
+= \begin{lemma}We have $2<e<3$.\end{lemma}
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
@@ -17887,7 +18052,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x\ge
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ whenever $t\ge0$, then every $x\in[0,1]$ satisfies $f(x)\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x\ge0$, then there is $x>0$ with $f(x)\ge0$.
-! two phrases introduce $x$
+! is not defined outside the phrase that introduces it
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le f(y)$ whenever $x\le y$, then $f(x)\le f(x+1)$ for all $x\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(s)\le f(t)$ whenever $s\le t$, then $f(x)\le f(x+1)$ for all $x\ge0$.
@@ -18597,9 +18762,6 @@ Let $X$ be a topological space and let $(U_n)$ be a sequence of open subsets of 
 Let $X$ be a topological space, let $A$ be a subset of $X$ and let $f\colon X\to\mathbb{R}$ be a continuous function. Then the set $\{x\in A:f(x)>0\}$ is open.
 ! `open` can be meant in
 
-Let $X$ be a topological space. Then $X$ is open.
-! nothing says here in which structure it is meant
-
 # A word of the article said of a composition, an image or a preimage takes the sets from the maps
 
 \begin{definition}Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be sets, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be onto maps. Then $g\circ f$ is onto.\end{theorem}
@@ -19037,7 +19199,7 @@ Throughout, $x$ denotes a positive real number. \begin{theorem} Let $a$ be a rea
 ! the words that introduce $x$ again do not say whether this holds here too
 
 Throughout, $m$ and $n$ denote positive integers. \begin{theorem} We have $m^2<n^2$ for all $m<n$. \end{theorem}
-! write `whenever` where the statement is about the $m$ and $n$ from before (whenever $m<n$)
+! an earlier sentence says what $m$ is, and the words that bind $m$ again do not say whether this holds here too
 
 Throughout, $m$ and $n$ denote positive integers. \begin{theorem} We have $m^2<n^2$ whenever $m<n$. \end{theorem}
 = \begin{theorem} Let $m$ and $n$ be positive integers. If $m<n$, then $m^2<n^2$. \end{theorem}
@@ -19085,6 +19247,9 @@ For every set $A$ such that $1\in A$, the set $A$ is nonempty. If $A$ is finite,
 
 For every group $G$ such that $G$ is cyclic, $G$ is abelian. If $H$ is a subgroup of $G$, then $H$ is cyclic.
 = For every group $G$, if $G$ is cyclic, then $G$ is abelian. For every group $G$ and every subgroup $H$ of $G$, if $G$ is cyclic, then $H$ is cyclic.
+
+For every set $A$ such that $A$ is finite, $A$ is bounded. If $B$ is a subset of $A$, then $B$ is finite.
+= For every set $A$, if $A$ is finite, then $A$ is bounded. For every set $A$ and every subset $B$ of $A$, if $A$ is finite, then $B$ is finite.
 
 For every prime $p$ such that $p>2$, $p$ is odd. If $p<5$, then $p=3$.
 = For every prime $p$, if $p>2$, then $p$ is odd. For every prime $p$, if $p>2$ and $p<5$, then $p=3$.
@@ -19142,7 +19307,115 @@ We have $x^3>0$ for all $x>0$. Conversely, if $x^3>0$, then $x>0$.
 We have $p\ge2$ for every prime $p$. Conversely, if $p>2$, then $p$ is odd.
 ! p is not defined outside the phrase that introduces it
 
+We have $p\ge2$ for every prime $p$. If $p=2$, then $p$ is even.
+= We have $p\ge2$ for every prime $p$. If $x=2$, then $x$ is even.
+
+We have $x^2\ge0$ for all $x\ge0$. If $x=0$, then $x^2=0$.
+= We have $x^2\ge0$ for all $x\ge0$. If $y=0$, then $y^2=0$.
+
+We have $x^2\ge0$ for all $x>0$. If $x>\frac12$, then $x^2>\frac14$.
+= We have $x^2\ge0$ for all $x>0$. If $y>\frac12$, then $y^2>\frac14$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for all $x\in[0,1]$. If $x>\frac12$, then $f(x)^4\ge0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for all $x\in[0,1]$. If $y>\frac12$, then $f(y)^4\ge0$.
+
+Let $f\colon[-1,1]\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for all $x\in[-1,1]$. If $x>0$, then $f(x)^4\ge0$.
+= Let $f\colon[-1,1]\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for all $x\in[-1,1]$. If $y>0$, then $f(y)^4\ge0$.
+
+We have $x\le1$ for all $x\in[0,1]$. If $x>\frac12$, then $x^2>\frac14$.
+! x is not defined outside the phrase that introduces it
+
+We have $|x|=x$ for all $x\ge0$. If $x\le0$, then $|x|=-x$.
+= We have $|x|=x$ for all $x\ge0$. If $y\le0$, then $|y|=-y$.
+
+We have $x^2>0$ for all $x\ne0$. If $x>1$, then $x^2>x$.
+= We have $x^2>0$ for all $x\ne0$. If $y>1$, then $y^2>y$.
+
+Every positive integer $n$ satisfies $n^2\ge n$. If $n$ is even, then $n^2\ge4$.
+! n is not defined outside the phrase that introduces it
+
+Every positive integer $n$ satisfies $n\ge1$. If $n$ is a multiple of $3$, then $n\ge3$.
+! n is not defined outside the phrase that introduces it
+
+We have $n^2\ge n$ for every integer $n$. If $n$ is even, then $n^2$ is even.
+= We have $n^2\ge n$ for every integer $n$. If $m$ is even, then $m^2$ is even.
+
+We have $x^2>0$ for all $x>0$. If $x$ is rational, then $2x$ is rational.
+! x is not defined outside the phrase that introduces it
+
+We have $x^2>0$ for all $x>0$. If $x\in\mathbb{Z}$, then $x\ge1$.
+! x is not defined outside the phrase that introduces it
+
+We have $x^2>0$ for all $x>0$. If $x\in\mathbb{R}$, then $x^2\ge0$.
+= We have $x^2>0$ for all $x>0$. If $y\in\mathbb{R}$, then $y^2\ge0$.
+
+Every cyclic group $G$ is abelian. If $G$ is a group of order $4$, then $G$ is abelian.
+= Every cyclic group $G$ is abelian. If $H$ is a group of order $4$, then $H$ is abelian.
+
+Every compact subset $K$ of $\mathbb{R}$ is bounded. If $K$ is a finite subset of $\mathbb{R}$, then $K$ is closed.
+= Every compact subset $K$ of $\mathbb{R}$ is bounded. If $L$ is a finite subset of $\mathbb{R}$, then $L$ is closed.
+
+Every finite set $A$ is bounded. If $A$ is a subset of $\mathbb{N}$, then $A$ is countable.
+! A is not defined outside the phrase that introduces it
+
+Every prime $p>2$ is odd. If $p>5$ is an integer, then $p^2>25$.
+= Every prime $p>2$ is odd. If $n>5$ is an integer, then $n^2>25$.
+
+We have $x^2>0$ for all $x>0$. If $x$ is an integer, then $x\ge1$.
+! is not defined outside the phrase that introduces it
+
+We have $x^2>0$ for all $x>0$. If $x$ is an integer with $x>0$, then $x\ge1$.
+= We have $x^2>0$ for all $x>0$. If $m$ is an integer with $m>0$, then $m\ge1$.
+
+We have $x^2>1$ for all $x>1$. If $x$ and $y$ are real numbers, then $xy=yx$.
+= We have $x^2>1$ for all $x>1$. If $s$ and $t$ are real numbers, then $st=ts$.
+
+We have $x^2>1$ for all $x>1$. If $x$ is positive, then $x^3>0$.
+= We have $x^2>1$ for all $x>1$. If $y$ is positive, then $y^3>0$.
+
+We have $x^2>1$ for all $x>1$. If $x$ is nonzero, then $x^2>0$.
+= We have $x^2>1$ for all $x>1$. If $y\ne0$, then $y^2>0$.
+
+We have $x^2>0$ for all $x\ne0$. If $x$ is positive, then $x^3>0$.
+= We have $x^2>0$ for all $x\ne0$. If $y$ is positive, then $y^3>0$.
+
+We have $x^2>1$ for all $x>1$. Moreover, $2x$ is rational if $x$ is rational.
+! is not defined outside the phrase that introduces it
+
+We have $x^2>1$ for all $x>1$. If $x$ is rational, then $2x$ is rational, and $y+1>y$ for every real number $y$.
+! is not defined outside the phrase that introduces it
+
+We have $x^2>1$ for all $x>1$. Suppose that $x$ is rational. Then $2x$ is rational.
+! is not defined outside the phrase that introduces it
+
+We have $x^2>1$ for all $x>1$. Suppose that $x$ is a rational number. Then $2x$ is rational.
+= We have $x^2>1$ for all $x>1$. Suppose that $y$ is a rational number. Then $2y$ is rational.
+
+Every positive integer $n$ satisfies $n\ge1$. Suppose that $n$ is even. Then $n^2$ is even.
+! is not defined outside the phrase that introduces it
+
+Every positive integer $n$ satisfies $n\ge1$. If $n$ is an even integer, then $n^2$ is even.
+= Every positive integer $n$ satisfies $n\ge1$. If $m$ is an even integer, then $m^2$ is even.
+
+Every prime number $p>2$ satisfies $p\ge3$. If $p$ is an even number, then $p^2$ is even.
+! is not defined outside the phrase that introduces it
+
+Every positive integer $n$ satisfies $n\ge1$. If $n$ is a prime, then $n\ge2$.
+= Every positive integer $n$ satisfies $n\ge1$. If $p$ is a prime, then $p\ge2$.
+
+We have $n^2\ge9$ for every integer $n\ge3$. If $n$ is a prime, then $n\ge2$.
+! is not defined outside the phrase that introduces it
+
+Every tree $T$ is connected. If $T$ is a graph with $3$ vertices, then $T$ has at most $3$ edges.
+! is not defined outside the phrase that introduces it
+
 # A condition inside a reason is one of the reason alone
+
+Let $x$ be a real number. We have $x^2\ge0$, because $x^2>0$ if $x\ne0$.
+= Let $x$ be a real number. Since $x^2>0$ if $x\ne0$, we have $x^2\ge0$.
+
+Let $x$ be a real number. We have $x^3>0$ if and only if $x>0$, because $x^2\ge0$.
+= Let $x$ be a real number. Since $x^2\ge0$, we have $x^3>0$ if and only if $x>0$.
 
 \begin{theorem} Let $p$ be a prime with $p>2$. Then $p^2-1$ is even. \end{theorem} \begin{proof} The prime $p$ is odd, because $p=2$ if $p$ is even. Hence $p^2-1$ is even. \end{proof}
 = \begin{theorem} Let $p$ be a prime with $p>2$. Then $p^2-1$ is even. \end{theorem} \begin{proof} If $p$ is even, then $p=2$. Moreover, $p$ is odd. Moreover, $p^2-1$ is even. \end{proof}
@@ -19170,7 +19443,7 @@ Let $X$ be a topological space. Whenever $U$ and $V$ are open subsets of $X$, th
 Let $X$ be a topological space. If $U$, $V$ and $W$ are open subsets of $X$, then $U\cap V\cap W$ is open.
 = Let $X$ be a topological space and let $U$, $V$ and $W$ be open subsets of $X$. Then $U\cap V\cap W$ is open in $X$.
 
-Let $X$ be a topological space. If $U$ and $V$ are open sets in $X$, then $X\setminus U$ is closed.
+Let $X$ be a topological space. If $U$ and $V$ are open subsets of $X$, then $X\setminus U$ is closed.
 = Let $X$ be a topological space and let $U$ and $V$ be open subsets of $X$. Then $X\setminus U$ is closed in $X$.
 
 Let $X$ be a topological space. Then $X$ is open.
@@ -19183,7 +19456,7 @@ Let $X$ be a topological space. Then $\emptyset$ and $X$ are open.
 ~ Let $X$ be a topological space. Then $X$ is open in $X$.
 
 Let $X$ be a topological space. Then $X$ is open and closed.
-= Let $X$ be a topological space. Then $X$ is open in $X$ and $X$ is closed in $X$.
+= Let $X$ be a topological space. Then $X$ is open and closed in $X$.
 
 Let $X$ be a topological space. Then $\emptyset$ is open.
 = Let $X$ be a topological space. Then $\emptyset$ is open in $X$.
@@ -19191,8 +19464,17 @@ Let $X$ be a topological space. Then $\emptyset$ is open.
 Let $X$ be a topological space. Then $\emptyset$ is open.
 ~ Then $\emptyset$ is open.
 
+Let $X$ be a topological space. Suppose that $X$ is compact. Then $\emptyset$ is closed.
+= Let $X$ be a topological space. Suppose that $X$ is compact. Then $\emptyset$ is closed in $X$.
+
+Let $X$ be a topological space. Then $\emptyset$ is not dense.
+= Let $X$ be a topological space. Then $\emptyset$ is not dense in $X$.
+
 Let $X$ and $Y$ be topological spaces. Then $\emptyset$ is open.
 ! name it
+
+Let $X$ be a topological space and let $A$ be a subset of $X$. Then $A$ is an open set.
+! nothing says here in which structure it is meant
 
 \begin{definition} Let $X$ be a metric space, let $x\in X$ and let $r>0$. We define $B(x,r)=\{y\in X:d(x,y)<r\}$. \end{definition} \begin{theorem} Let $X$ be a metric space, let $x\in X$ and let $r>0$. Then $B(x,r)$ is open. \end{theorem}
 = \begin{definition} Let $X$ be a metric space, let $x\in X$ and let $r>0$. We define $B(x,r)=\{y\in X:d(x,y)<r\}$. \end{definition} \begin{theorem} Let $X$ be a metric space, let $x\in X$ and let $r>0$. Then $B(x,r)$ is open in $X$. \end{theorem}
@@ -19254,7 +19536,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a nonnegative function. Then $f(x)=g(x)^
 ! nothing says whether the equation is meant for every $g$ or for some $g$
 
 Let $m$ and $n$ be odd integers. Then $m+n=2k$ for $k\in\mathbb{Z}$.
-! `for` does not say here whether one value is meant or all of them
+! nothing says whether the equation is meant for every $k$ or for some $k$
 
 Then $(a+b)^2=a^2+2ab+b^2$, where $a$ and $b$ are real numbers.
 = Let $a$ and $b$ be real numbers. Then $(a+b)^2=a^2+2ab+b^2$.
@@ -19284,7 +19566,7 @@ Let $p$ be a prime. Then $a^p\equiv a\pmod p$, where $a$ is an integer.
 = Let $p$ be a prime and let $a$ be an integer. Then $a^p\equiv a\pmod p$.
 
 Let $S$ be the set of all real numbers $x$ with $x^2=a$, where $a$ is a positive real number. Then $S$ is finite.
-= Let $a$ be a positive real number. Let $S$ be the set of all real numbers $x$ with $x^2=a$. Then $S$ is finite.
+= Let $a$ be a positive real number and let $S$ be the set of all real numbers $x$ with $x^2=a$. Then $S$ is finite.
 
 # A condition behind a statement introduces its letters, whatever another part of the text says with these letters
 

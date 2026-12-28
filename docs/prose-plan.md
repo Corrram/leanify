@@ -398,6 +398,11 @@ sections after it list the forms. The main decisions are:
   the sentence is refused.
 * **Displays.** A display is read as the same formulas in the line, whatever its environment and
   its punctuation are.
+* **Words in front.** `Then`, `Hence`, `By continuity,`, `Since $a>0$,` and `For every $x\in A$ we
+  have` do not change how the words behind them are grouped, and a statement is refused behind
+  `Suppose that` where it is refused behind `Then`.
+* **Equations with new letters.** `$n=2k$, where $k$ is an integer` does not say whether it is meant
+  for every `k` or for some `k`. It gets a finding.
 * **Fields.** An article that names no field is read with all fields but those about copulas. If
   it names a copula, a coupling or the unit square, it has these too.
 
@@ -436,6 +441,14 @@ another way, or a part of the finding that it must get. Many of these errors are
 * `Let $x$ be fixed.` had no condition, also where the article defines the word `fixed`.
 * `In particular, …` behind a sentence with a condition was claimed without the condition.
 * `A prime $p$ is odd if $p>2$.` was a definition of the word `odd`.
+* After `Throughout, $p$ denotes a prime.`, `$\sum_{p\le x}\frac1p$` was the sum over all integers up
+  to `x`.
+* `We have $p\ge2$ for every prime $p$. If $p>2$, then $p$ is odd.` claimed the second sentence for
+  every real number `p`.
+* `Then $a=bq+r$, where $q$ and $r$ are integers with $0\le r<b$.` was claimed for all `q` and `r`.
+* `Then $xy>1$ if and only if $x>0$, $y>0$.` claimed `$y>0$`.
+* `Then either there is no $x$ with $f(x)=0$ or $f(0)=1$.` had the second statement under the
+  negation.
 
 `python scripts/check_effects.py` changes each relation of a text, one at a time, its number and its
 sign, and names those that do not change the reading. So it finds conditions that are lost, and it
@@ -448,10 +461,12 @@ a new finding where it has one of these forms. Compare its readings before and a
 | --- | ---: | ---: |
 | {GENN} generated sentences: right / wrong | {GENOLD} | {GENNEW} |
 | 100 statements in the words of textbooks, written after the grammar was finished | 29 | 49 |
+| 14,846 ordinary sentences and short texts of the last testers: read | 7,624 | {ORDNEW} |
 | results of 48 new articles from arXiv as they are: sentences read | 68 of 4,796 | 67 of 4,650 |
 
-(The two totals differ because 0.15.4 counts a `Let` of the running text once more in each result
-that uses it.)
+(The texts of the last testers were also used to correct and extend the grammar, so that number does
+not say how much is read of other texts. The two totals of the last row differ because 0.15.4 counts
+a `Let` of the running text once more in each result that uses it.)
 
 So the new wordings help an author who writes or edits a statement. Of a research article as it
 stands, no more is read than before: its sentences name notions and notations that neither its own

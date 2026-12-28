@@ -85,6 +85,14 @@ def build_proofs(dirs):
                 path.write_bytes(data)
 
 
+def native_libraries():
+    # The compiler as native code (scripts/lake_libs.py): Lean loads a library after those
+    # that it uses.
+    pre, ext = ("", ".dll") if sys.platform == "win32" else ("lib", ".dylib" if sys.platform == "darwin" else ".so")
+    return [f"--load-dynlib={Path('.lake/build/lib', pre + 'leanify_' + lib + ext).absolute()}"
+            for lib in ("LeanifyBase", "LeanifyVocabulary", "LeanifyNative")]
+
+
 def lean_env():
     # Resolve only dependencies pinned by this project. A direct Lean invocation
     # on Windows can otherwise inherit just the toolchain search path.
@@ -103,8 +111,6 @@ def main():
     dirs = list(dict.fromkeys(args.articles))
     for d in dirs:
         fixture(d)
-    lib = "leanify_LeanifyNative"
-    dll = lib + ".dll" if sys.platform == "win32" else "lib" + lib + (".dylib" if sys.platform == "darwin" else ".so")
     for start in range(0, len(dirs), 128):
         build_proofs(dirs[start:start + 128])
     for start in range(0, len(dirs), 8):
@@ -112,7 +118,7 @@ def main():
         with tempfile.TemporaryDirectory(dir=".lake") as temp:
             out = Path(temp).relative_to(Path.cwd()) if Path(temp).is_absolute() else Path(temp)
             source = generate(chunk, out)
-            subprocess.run(["lean", f"--load-dynlib=.lake/build/lib/{dll}",
+            subprocess.run(["lean", *native_libraries(),
                             "-DwarningAsError=true", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
                             str(source)], env=lean_env(), check=True)
             compare(chunk, out)
