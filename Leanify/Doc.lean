@@ -7614,13 +7614,18 @@ where
       | _ => some none
     | _ => none
 
+/-- Whether the set around an object consists of sets, as the set `P` of all subsets of `V` does: it is no part of the structure `V`. -/
+def aroundSets (st : St) (a : Elab.Around) : Bool :=
+  let sets (ty : Ty) : Bool := match ty with | .fn (.fn _ _) .prop => true | _ => false
+  (st.envBinders ++ st.fixed.map (·.2)).any (fun (b : BindInfo) => a.formula == some b.name && sets b.ty) || st.globs.any fun (g : Glob) => a.formula == some g.key && sets g.ty
+
 /-- A notion of the article that speaks of a whole structure, said of a subject that the text has put into a part of it: a finding. -/
 def ownNotionInPart (sc : Scope) (x : Tm × Ty) (ws : List Codes) : M Unit := do
   let st ← get
   let [k] := lettersOfSet st sc x.1 | return
   let some (el, isSet) := elementType x.2 | return
   let some a := (Elab.originOf st k).bind (Elab.aroundOf st el 8) | return
-  if a.own && el.bound && ((st.notionOn ws x.2).bind fun i => st.values[i]?).any speaksOfWhole then
+  if a.own && el.bound && !aroundSets st a && ((st.notionOn ws x.2).bind fun i => st.values[i]?).any speaksOfWhole then
     fail E.stop (partText isSet (← Elab.wholeName el) k a ((ws.intersperse [32]).flatten) (if isSet then w!"subset" else w!"element"))
 
 /-- The predicate of the noun `n` in `$B$ is a basis of $W$`, with the words `ws`, where the complement `m` with the value `a` is a part of a structure: what the noun says in the
@@ -8872,7 +8877,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     let nm : List Codes := ((st.notions.find? (·.2 == i)).map (·.1)).getD []
     if let some (_, a, _) := part then
       if let some (el, isSet) := elementType ty then
-        if a.own && el.bound && (st.values[i]?).any speaksOfWhole then
+        if a.own && el.bound && !aroundSets st a && (st.values[i]?).any speaksOfWhole then
           fail E.stop (partText isSet (a.whole.getD (← Elab.wholeName el)) ((npOwn np).headD []) a ((nm.intersperse [32]).flatten) (nounText np))
     notionDomain i nm ty (functionOn np) (← get).pendingSeq
     -- (`let $y\in Y$ be a far point`: far in `Y`)
@@ -15318,8 +15323,10 @@ def emptyBetween : Nat → List (LinearSum × Bool) → Tm → Bool
       | _, _ => []
     let closes (cs own : List (LinearSum × Bool)) : Bool :=
       let own := own.filter fun (x : LinearSum × Bool) => (x.1.terms.lookup 0).isSome
+      -- (bounds in figures alone are those of `emptyRange`: `least period $1$` says something of all `z` with `1\le z<1`, and the author does not write this range)
+      let lettered : Bool := own.any fun (x : LinearSum × Bool) => x.1.terms.length > 1
       let side (up : Bool) : Bool := own.any fun (x : LinearSum × Bool) => let c := (x.1.terms.lookup 0).getD 0; if up then c < 0 else c > 0
-      side true && side false && noNumbersFor 64 (cs ++ own) && !noNumbersFor 64 cs
+      lettered && side true && side false && noNumbersFor 64 (cs ++ own) && !noNumbersFor 64 cs
     match t with
     | .all _ b => closes (under cs) (given 8 b) || emptyBetween f (under cs) b
     | .lam _ d b => closes (under cs) (linearConditions 32 d) || emptyBetween f (under cs) d || emptyBetween f (under cs ++ linearConditions 32 d) b
@@ -29676,7 +29683,8 @@ $f(x)\ge f(y)$ for all $x\le y\le0$` the second statement is not about the `x` o
 def rangesOfTheirOwn (known : List Codes) (s : Grammar.Sent) : Option Grammar.Sent := match s with
   | .claims _ bs cls =>
     let known := bs.flatMap lettersOfBind ++ known
-    let conds (cl : CClause) : List Codes := ((cl.binds ++ bindersAround 8 cl.clause).flatMap (eachBind 8)).flatMap fun b => match b with | .ifCond φ => freeIds 64 [] φ | _ => []
+    let conds (cl : CClause) : List Codes := (match cl.clause with | .forCond _ φ => freeIds 64 [] φ | _ => []) ++
+      ((cl.binds ++ bindersAround 8 cl.clause).flatMap (eachBind 8)).flatMap fun b => match b with | .ifCond φ => freeIds 64 [] φ | _ => []
     if cls.zipIdx.any fun ((cl, i) : CClause × Nat) => (newAtEnds known cl.clause).any fun w => (cls.eraseIdx i).any fun (cl' : CClause) => (conds cl').contains w then
       rangesOnTwo known s
     else none
@@ -31074,7 +31082,7 @@ def lettersSaid (cl : CClause) : List Codes :=
 
 /-- The finding about a letter whose condition a reading does not have. -/
 def lostText (v : Codes) : Codes :=
-  let q := w!"$" ++ v ++ w!"$"
+  let q := w!"$" ++ v.dropWhile (· == 32) ++ w!"$"
   w!"the claim names " ++ q ++ w!", and it is not read as the " ++ q ++ w!" that the text introduces before it: say in the claim itself what " ++ q ++ w!" is"
 
 /-- The letters that a claim with the letters `ls` is about: these, and those that a condition (`Let $b\ge n$.`), a type or a hypothesis connects with them.

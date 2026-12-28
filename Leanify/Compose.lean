@@ -2146,7 +2146,11 @@ def apartFrom : Nat → Env → Items → Items → Items → R (Option Nat)
     let aside (i : Nat) : Option (R Nat) :=
       if i == 0 || !(h[i]?).any (·.key == w!"and") then none else
       -- (`if $|f(x)|\le y$ for every $y>0$ and every $x\in\mathbb{R}$`: one more range)
-      if (h[i + 1]?).any (·.isIn [w!"every", w!"all", w!"each", w!"any", w!"some", w!"for"]) && !startsClause (h.drop (i + 1)) then none else
+      -- (`… for every $y>0$ and every $z>0$`, `… and all $z>0$ with $z<y$`: its formula alone could be a statement)
+      let range : Bool := match h.drop (i + 2) with
+        | .mt _ :: r => r.isEmpty || (r.head?.any (·.isIn [w!"with", w!"such", w!"satisfying"]) && !r.any (·.isIn verbWords))
+        | _ => false
+      if (h[i + 1]?).any (·.isIn [w!"every", w!"all", w!"each", w!"any", w!"some", w!"for"]) && (range || !startsClause (h.drop (i + 1))) then none else
       match runs f e.inside .and false (h.take i), runs f e.inside .and false (h.drop (i + 1)) with
       | .ok bs, .ok cs =>
         let own := newIn e bs
