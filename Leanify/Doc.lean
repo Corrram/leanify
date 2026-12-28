@@ -14783,6 +14783,8 @@ structure SentCtx where
   forOf : List Codes := []
   /-- The letters that stand behind `whenever` in the sentence. -/
   wheneverOf : List Codes := []
+  /-- The letters of the functions that the sentence writes with their signature (`If $f\colon\mathbb{R}\to\mathbb{R}$ is even, …`). -/
+  signedOf : List Codes := []
   /-- Whether a semicolon stands in the sentence: what follows it is a statement of its own. -/
   semicolon : Bool := false
   /-- Whether the proof speaks of a contradiction, in this sentence or behind it, before it assumes something else (`proofWords`). -/
@@ -22423,15 +22425,17 @@ def rangedOf (nat : Bool) (sc : Scope) (bs : List BindInfo) (from_ : List Bind) 
 
 /-- The numbers `vs` that a result uses and nothing introduces (`numberIn`): those for the front of the result, and those that lie where their terms
 in `fs` exist (`Suppose that $f(x)=0$.` for `$f\colon[a,b]\to\mathbb{R}$`). These come after the letters in force, which such a range may name. `isAll`:
-whether `fs` is what the result claims, or what it assumes. -/
-def newNumbers (sc : Scope) (hs : List Clause) (vs : List Codes) (fs : List MT) (isAll : Bool := false) : M (List BindInfo × List BindInfo) := do
+whether `fs` is what the result claims, or what it assumes. Then all of them without this condition. -/
+def newNumbers (sc : Scope) (hs : List Clause) (vs : List Codes) (fs : List MT) (isAll : Bool := false) : M (List BindInfo × List BindInfo × List BindInfo) := do
   let mut front : List BindInfo := []
   let mut late : List BindInfo := []
+  let mut plain : List BindInfo := []
   for v in vs do
     let bs ← numberIn sc hs v
     let r ← rangedBinders true (scopeOf ((← get).envBinders ++ late)) bs [] [v] [] [] fs (given := hs.flatMap (factsIn 8)) (isAll := isAll)
     if r == bs then front := front ++ bs else late := late ++ r
-  pure (front, late)
+    plain := plain ++ bs
+  pure (front, late, plain)
 
 /-- What the claims `cls` and the binders `binds` around them say (`clauseUses`). -/
 def claimUses (binds : List Bind) (cls : List CClause) : List MT :=
@@ -30223,39 +30227,48 @@ def leaveOne (s t : Tm) : Bool := match boundInFigures s, boundInFigures t with
 Two that exclude each other (`for all $x\in[0,1]$`, `If $x>1$, …`) or leave one number (`for all $x\ge0$`, `If $x\le0$, …`) are about two letters, and so is a bound that holds in all of the range (`for all $x>0$`, `If $x\ge0$, …`,
 `If $x\ne0$, …`).
 Nothing is lost where the condition gives the value (`for every prime $p$`, `If $p=2$, …`). `more`: what the condition says of the letter besides (`hypFacts`). `noun`: a noun says what
-the letter is (`If $A$ is a matrix, …` after a statement about every subset `A`). -/
-def rangeSaysMore (st : St) (olds : List BindInfo) (b : BindInfo) (more : List Tm := []) (noun : Bool := false) : Bool := match olds.find? (·.name == b.name) with
+the letter is (`If $A$ is a matrix, …` after a statement about every subset `A`). `uses`: what no words say of the letter, but the functions that have it as an argument: with `$f(x)$` for
+`$f\colon(0,\infty)\to\mathbb{R}$` nothing of `for every $x>0$` is lost, but `$x\ge1$` is. -/
+def rangeSaysMore (st : St) (olds : List BindInfo) (b : BindInfo) (more : List Tm := []) (noun : Bool := false) (uses : List Tm := []) : Bool := match olds.find? (·.name == b.name) with
   | none => true
   | some o => if o.ty != b.ty then !noun else if o.ty != .real then (factsOfLetter o).any (!(factsOfLetter b).contains ·) else
     let index : Bool := st.letters.contains b.name || Math.isIndexLetter b.name
     let old := numberFacts o
     let now := numberFacts b ++ more
+    let words := (numberFacts b).filter (!uses.contains ·) ++ more
     let isInt (t : Tm) : Bool := t == .app (.prim .isInt) (.loc 0)
     let isBound (t : Tm) : Bool := (boundInFigures t).any (·.2.2.1 == .loc 0)
     let isOther (t : Tm) : Bool := match t with | .not (.eq a c) => (a == .loc 0 && (Elab.figure c).isSome) || (c == .loc 0 && (Elab.figure a).isSome) | _ => false
     -- (another condition in words, `If $x$ is rational, …`, is no part of the binder)
     old.any (fun t => !(saidAgain now t || (index && isInt t))) && !now.any givesValue && !excludeEach old now && !old.any (fun s => now.any (leaveOne s)) &&
-      !((old.all fun t => isBound t || (index && isInt t)) && now.any (fun t => isBound t || isOther t) && now.all fun t => isInt t || saidAgain old t)
+      !((old.all fun t => isBound t || (index && isInt t)) && words.any (fun t => isBound t || isOther t) && words.all fun t => isInt t || saidAgain old t)
 
 /-- The range of an earlier statement whose letter `v` has ended with it (`noteClosed`). -/
 def closedRange (st : St) (v : Codes) : Option Bind :=
   (st.closed.find? fun x => (x.1 == st.curEnv || st.curProved == some x.1) && x.2.1 == v).map (·.2.2)
 
 /-- `We have $p\ge2$ for every prime $p$. If $p>2$, then $p$ is odd.`: the letter of the first statement ends with it, and the condition alone would introduce a real number `p`. A finding where
-the range says something of the letter that the binder `b` does not say (`rangeSaysMore`). -/
-def closedBefore (b : BindInfo) (more : List Tm := []) (noun : Bool := false) : M Unit := do
+the range says something of the letter that the binder `b` does not say (`rangeSaysMore`). `plain`: the binders without the values at which the terms of the sentence exist. -/
+def closedBefore (b : BindInfo) (more : List Tm := []) (noun : Bool := false) (plain : List BindInfo := []) : M Unit := do
   let st ← get
   let some r := closedRange st b.name | return
   let olds ← tryCatch (binderInfos r st.envBinders) fun _ => pure []
   set st
-  if rangeSaysMore st olds b more noun then fail E.stop (closedText b.name)
+  let uses := (numberFacts b).filter fun t => (plain.find? (·.name == b.name)).any fun p => !(numberFacts p).contains t
+  if rangeSaysMore st olds b more noun uses then fail E.stop (closedText b.name)
+
+/-- Whether the signature of a function introduces the letter `v` of a range that has ended: `Every continuous function $f\colon[0,1]\to\mathbb{R}$ is bounded.
+If $f\colon\mathbb{R}\to\mathbb{R}$ is even, …`. It says as much as the noun `function` does (`introducesAgain`), and less than `polynomial`. -/
+def signedAgain (c : SentCtx) (st : St) (v : Codes) : Bool :=
+  c.signedOf.contains v && (closedRange st v).any fun r => [w!"function", w!"map", w!"mapping"].any (sameNoun r [·])
 
 /-- The same about the numbers `bs` that the hypotheses `hs` alone introduce, in words: `Suppose that $n$ is even.` after a statement about every positive integer `n`. -/
-def closedByWords (hs : List Clause) (bs : List BindInfo) : M Unit := do
+def closedByWords (c : SentCtx) (hs : List Clause) (bs : List BindInfo) (plain : List BindInfo := []) : M Unit := do
   let st ← get
   if st.closed.isEmpty then return
   for b in bs do
-    if !st.standing.contains b.name && !(closedRange st b.name).any (fun r => hs.any (introducesAgain b.name r 8)) then closedBefore b (← hypFacts b.name hs)
+    if !st.standing.contains b.name && !signedAgain c st b.name && !(closedRange st b.name).any (fun r => hs.any (introducesAgain b.name r 8)) then
+      closedBefore b (← hypFacts b.name hs) (c.signedOf.contains b.name) plain
 
 /-- A sentence with the conditions behind the sides of an equivalence or behind one of several statements as ranges, where they introduce letters of `whenever` that are not in force (`held`) and that the statement names:
 `$f$ is increasing if and only if $f(x)\\le f(y)$ whenever $x\\le y$.` Not where a part behind it says that there is an object with this name, which the condition is not about
@@ -30275,6 +30288,13 @@ def sidesApart (whenever held : List Codes) (s : Sent) : Sent :=
     { p with clause := match p.clause with | .iffC a b => .iffC (side (b :: later) a) (side later b) | c => if ps.length > 1 then side later c else c })
   | s => s
 
+/-- The letters of the functions that a sentence writes with their signature, `$f\colon A\to B$` and `$f,g\colon A\to B$` (`SentCtx.signedOf`). -/
+def lettersOfSignatures (toks : List PTok) : List Codes :=
+  let is := Natural.items (Flex.displaysInLine toks)
+  Natural.signatureLetters is ++ is.flatMap fun i => match i with
+    | .mt ts => (match Natural.introOf ts with | some (names, 4, _) => names.flatMap Natural.letters | _ => [])
+    | _ => []
+
 /-- The letters of the formulas that stand behind `whenever` (`SentCtx.wheneverOf`). -/
 def lettersOfWhenever (toks : List PTok) : List Codes :=
   if !toks.any fun t => t.tok == .word w!"whenever" then [] else
@@ -30283,8 +30303,8 @@ def lettersOfWhenever (toks : List PTok) : List Codes :=
     Natural.lettersIn ((is.drop (k + 1)).takeWhile fun i => i.isM || i.isIn [[44], w!"and"])).eraseDups
 
 /-- Record how the binders `binds` of a sentence introduce the letters `bs` (called before these are bound). `hs`: its hypotheses, of which one may say what a letter is
-(`introducesAgain`). `lets`: the sentence introduces them as `Let` does, also `If $n$ is even, …` read as `Let $n$ be an even integer. Then …`. -/
-def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) (hs : List Clause := []) (lets : Bool := false) : M Unit := do
+(`introducesAgain`). `lets`: the sentence introduces them as `Let` does, also `If $n$ is even, …` read as `Let $n$ be an even integer. Then …`. `plain`: as for `closedBefore`. -/
+def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) (hs : List Clause := []) (lets : Bool := false) (plain : List BindInfo := []) : M Unit := do
   if c.ctx.kind == .text then return
   keepOwn c (bs.map (·.name))
   let st ← get
@@ -30323,12 +30343,12 @@ def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List 
       some (np, !ws.isEmpty && (List.range st.sentWords.length).any fun i => (st.sentWords[i]?).any [w!"a", w!"an", w!"are", w!"two", w!"both"].contains &&
         ws.isPrefixOf (st.sentWords.drop (i + 1)))
     | _ => none
-  let byWords (v : Codes) : Bool := (closedRange st v).any (fun r => hs.any (introducesAgain v r 8)) || match nounOf v with
+  let byWords (v : Codes) : Bool := signedAgain c st v || (closedRange st v).any (fun r => hs.any (introducesAgain v r 8)) || match nounOf v with
     | some (np, written) => (written || headWords np == [w!"real", w!"number"]) && (how == .byLet || (closedRange st v).all (sameNoun · (headWords np)))
     | none => !new.any fun o => o.name == v && (match o.bind with | .every _ d => (Math.aloneOf d).2 | .ifCond φ => !saysReal v φ | .many _ => true | _ => false)
   if !st.closed.isEmpty && (if how == .byLet then st.sentWords.any [w!"suppose", w!"assume"].contains else st.lead != .every) then
     for b in bs do
-      if !byWords b.name && !st.standing.contains b.name then closedBefore b (← hypFacts b.name hs) ((nounOf b.name).any (·.2))
+      if !byWords b.name && !st.standing.contains b.name then closedBefore b (← hypFacts b.name hs) (c.signedOf.contains b.name || (nounOf b.name).any (·.2)) plain
   let names := bs.map (·.name)
   let kept := dropHidden st bs
   let old := st.envBinders.filter fun b => names.contains b.name && !kept.any (·.name == b.name)
@@ -31892,8 +31912,8 @@ def missingNumber (maths : List MT) (name : Codes) : M (Option Codes) := do
 /-- The numbers `vs` that the claims of a sentence use and nothing introduces, bound before these claims. `hs` are the hypotheses of the claims, and `fs`
 is what the sentence says (`newNumbers`). -/
 def openNumbers (c : SentCtx) (how : Introduced) (sc : Scope) (hs : List Clause) (vs : List Codes) (fs : List MT) : M Unit := do
-  let (front, late) ← newNumbers sc hs vs fs true
-  noteLetters c how (vs.map fun v => .every [v] (Grammar.bareDomain v)) (front ++ late) hs
+  let (front, late, plain) ← newNumbers sc hs vs fs true
+  noteLetters c how (vs.map fun v => .every [v] (Grammar.bareDomain v)) (front ++ late) hs (plain := plain)
   modify fun st => { st with envBinders := withNew front (st.envBinders ++ late), openBinders := front ++ late ++ st.openBinders }
 
 /-- The claims of a sentence whose hypotheses `maths` use numbers that nothing introduces, reported as undefined by `e`: about every such number
@@ -31972,6 +31992,14 @@ def chainsOut : Nat → Clause → Clause
 
 /-- `$[0,1]$`, `$(0,\infty)$`: a range that says no more than `$0\le x\le1$` does. -/
 def isInterval (d : MT) : Bool := match d with | .interval .. | .ival .. | .tuple [_, _] => true | _ => false
+
+/-- Whether the function `g` is defined on an interval: a letter with a signature (`$g\colon[0,\infty)\to\mathbb{R}$`), or a symbol of the article whose definition says no more of
+its argument than bounds (`For $x>0$ put $g(x)=1/x$.`). -/
+def onInterval (st : St) (g : Codes) : Bool :=
+  (st.sigDoms.find? fun (e, n, _) => n == g && (e == st.curEnv || st.curProved == some e)).any (fun (_, _, d, _) => isInterval d) ||
+  (st.globs.zipIdx.find? fun (x, i) => x.key == g && !x.family && Elab.visibleIn st i).any fun (x, _) => match firstDomain x with
+    | some (.lam .real _ p) => (Tm.conjuncts p).all fun t => match t with | .le .. | .lt .. => true | _ => false
+    | _ => false
 
 /-- Whether a condition (`conditionsOf`) says no more of a letter than bounds: a formula, a word for one (`positive`), a value, or an interval. A list of values,
 `$x\in\{1,2,3\}$`, says more. -/
@@ -32695,9 +32723,16 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
             | .under b k, _ =>
               let st ← get
               let mut bs : List BindInfo := []
-              for b in (match b with | .many bs => bs | b => [b]) do bs := bs ++ (← tryCatch (binderInfos b st.envBinders) fun _ => pure [])
+              let mut plain : List BindInfo := []
+              for b in (match b with | .many bs => bs | b => [b]) do
+                let new ← tryCatch (binderInfos b st.envBinders) fun _ => pure []
+                -- (`We have $f(x)\ge1$ for every $x>0$. Moreover, $f(x)=1$ if and only if $x=1$.` with `$f$` on `$(0,\infty)$`: the function says of the letter what the range says)
+                let uses := clauseUses 16 k
+                let ranged ← tryCatch (do rangedOf true (scopeOf st.envBinders) (← bindersInfos (valueBinders uses [b]) st.envBinders) [b] uses) fun _ => pure new
+                bs := bs ++ ranged
+                plain := plain ++ new
               set st
-              closedByWords ((match b with | .ifCond φ => [.fact φ] | _ => []) ++ hypothesisClauses 16 k) bs
+              closedByWords c ((match b with | .ifCond φ => [.fact φ] | _ => []) ++ hypothesisClauses 16 k) bs plain
             | _, _ => pure ()
         -- (`$x^2>0$ if $x$ is positive.`: the letter is that of a condition)
         if !front.isEmpty then modify fun st => { st with lead := if st.lead == .other then .cond else st.lead }
@@ -33856,8 +33891,8 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
       if !isResult || contra then fail E.undefined v
       if let some v := out.find? stH.unreadHere then fail E.undefined v
       phraseEnds out
-      let (front, late) ← newNumbers before hyps out.eraseDups (hyps.flatMap (clauseUses 16))
-      closedByWords hyps (front ++ late)
+      let (front, late, plain) ← newNumbers before hyps out.eraseDups (hyps.flatMap (clauseUses 16))
+      closedByWords c hyps (front ++ late) plain
       keepOwn c out
       modify fun st => { st with envBinders := withNew front (st.envBinders ++ late) }
     let h := h'
@@ -33900,8 +33935,8 @@ def assumptionIn (c : SentCtx) (hyps : List Clause) (contra : Bool) (asBinder : 
             throw e
           names := names ++ [name]
           phraseEnds [name]
-          let (front, late) ← newNumbers before hyps [name] (hyps.flatMap (clauseUses 16))
-          closedByWords hyps (front ++ late)
+          let (front, late, plain) ← newNumbers before hyps [name] (hyps.flatMap (clauseUses 16))
+          closedByWords c hyps (front ++ late) plain
           keepOwn c [name]
           modify fun st => { st with envBinders := withNew front (st.envBinders ++ late) }
       checkHyp c h
@@ -40330,7 +40365,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
                  ofText := [],
                  envHyps := hyps, openBinders := loose, frames := [], ended := [] }
     else st0
-  let here : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks), wheneverOf := lettersOfWhenever s.toks, semicolon := s.toks.any fun t => !t.math && t.tok == .punct 59,
+  let here : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks), wheneverOf := lettersOfWhenever s.toks, signedOf := lettersOfSignatures s.toks, semicolon := s.toks.any fun t => !t.math && t.tok == .punct 59,
                             refutes := s.ctx.kind == .proof && speaksOfAbsurd envs s.ctx.env c.idx }
   -- (`Let $x$ be a real number. If $x>1$, then $x^2>x$.`: the proof is about an `x` with `$x>1$`, unless it says that it shows the contrapositive or a converse)
   let st0 := match proved with
@@ -40861,7 +40896,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | .error msg => (asWritten, { st0 with pendingFinding := some msg })
   -- (`Then $\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $\lvert x\rvert\le1$.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else
-    Natural.withOwnRanges (fun v => Compile.constName v || avoidVars.contains v) asWritten
+    Natural.withOwnRanges (fun v => Compile.constName v || avoidVars.contains v) asWritten (Compile.onInterval st0)
   -- (`Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"than") then asWritten else Natural.boundOfOuter avoidVars asWritten
   -- (`Then either $n$ or $n+1$ is even.`)
@@ -41673,7 +41708,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let sent : Grammar.Sent := match parts with
       | [(_, sn)] => sn
       | _ => .constDefs none [] []
-    let sc : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks), wheneverOf := lettersOfWhenever s.toks, semicolon := s.toks.any fun t => !t.math && t.tok == .punct 59,
+    let sc : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks), wheneverOf := lettersOfWhenever s.toks, signedOf := lettersOfSignatures s.toks, semicolon := s.toks.any fun t => !t.math && t.tok == .punct 59,
                             refutes := s.ctx.kind == .proof && speaksOfAbsurd envs s.ctx.env c.idx }
     -- (`Let $f$ be a continuous function on $[a,b]$ and let $a<b$.`: a condition on the `a` and the `b` before it)
     -- (`If $a>2$, then $a^2>4$; $a^2>1$ for every $a>1$.`: the letters of the phrases that stand between the same semicolons)

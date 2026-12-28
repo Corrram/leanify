@@ -9347,8 +9347,9 @@ def whereOfRange (known : Codes → Bool) (toks : List PTok) : Option Codes :=
 /-- The sentence with `for all $x$ with $\lvert x\rvert\le1$` for the range `for $\lvert x\rvert\le1$` behind a statement, where another statement has a range or a condition of its own about
 the letter: `$\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $\lvert x\rvert\le1$`. The forms take only a bound (`for $x\le1$`) for words that introduce the letter, and put the other statement
 under the range of the first one. So it is with two letters that the statement names, `$f(x)\le f(y)$ for $0\le x\le y$, and $f(x)\ge f(y)$ for $x\le y\le0$`. Not for a letter in force
-(`known`), nor for one that words in front of the statements introduce (`For every real number $x$ we have …`, `If $x>0$, then …`), nor in a definition by cases. -/
-def withOwnRanges (known : Codes → Bool) (toks : List PTok) : List PTok :=
+(`known`), nor for one that words in front of the statements introduce (`For every real number $x$ we have …`, `If $x>0$, then …`), nor in a definition by cases. `onReals`: the letters and
+symbols of functions that are defined on an interval. -/
+def withOwnRanges (known : Codes → Bool) (toks : List PTok) (onReals : Codes → Bool := fun _ => false) : List PTok :=
   let body := sentenceBody toks
   let is := items body
   let conds : List Codes := [w!"if", w!"whenever", w!"when", w!"unless", w!"provided"]
@@ -9402,12 +9403,18 @@ def withOwnRanges (known : Codes → Bool) (toks : List PTok) : List PTok :=
     let p := posOf (is.drop k)
     -- (beside a condition, `$x^2\le1$ for $\lvert x\rvert\le1$ and $x^2>1$ if $x>1$`, it is one too)
     if new.length == 1 && others.all (fun j => k < j && condition j) then return say p ph!"if" ++ [.mt ts]
-    -- (`for $2\le n\le4$`, `for $n\ne0$`: `for all $n$ with $2\le n\le4$` would not say what `n` is. Nor would `for all $n$ with $\lvert n\rvert\le3$`: these are integers. The statement says
-    -- it where it has the letter as an index or as an argument, `$a_n\le1$ for $2\le n\le4$`. `for all $n$ with $n=1,2,3$` is no phrase)
-    let valued : Bool := ((is.take k).reverse.takeWhile fun i => !i.isIn parts).any fun i => match i with
-      | .mt us => new.any (argumentsOf ((letters us).filter (!new.contains ·)) us).contains
+    -- (`for $2\le n\le4$`, `for $n\ne0$`: `for all $n$ with $2\le n\le4$` would not say what `n` is, and `for all $2\le n\le4$` does. Nor would `for all $n$ with $\lvert n\rvert\le3$`: these
+    -- are integers. There the statement says it where it has the letter as an index or as an argument, `$a_n\le1$ for $\lvert n\rvert\le3$`, but not where the function has a real argument:
+    -- `Let $f\colon[0,\infty)\to\mathbb{R}$ be a function with …`. `for all $n$ with $n=1,2,3$` is no phrase)
+    let onInterval (g : Codes) : Bool := onReals g || is.any fun i => match i with
+      | .mt us => (match splitTop (fun t => [Tok.cmd w!"colon", .msym 58].contains t) (bodyOf us) with
+        | some (l, _, r) => (letters (formulaOf 0 l)).contains g && r.head?.any fun t => [Tok.msym 40, .msym 91].contains t.tok
+        | none => false)
       | _ => false
-    let isIndex : Bool := new.all Math.isIndexLetter && !valued && ((Math.simplify (b.length + 1) b).bind Math.parseFormula).isSome
+    let valued : Bool := ((is.take k).reverse.takeWhile fun i => !i.isIn parts).any fun i => match i with
+      | .mt us => new.any (argumentsOf ((letters us).filter fun g => !new.contains g && !onInterval g) us).contains
+      | _ => false
+    let isIndex : Bool := new.all Math.isIndexLetter && ((Math.simplify (b.length + 1) b).bind Math.parseFormula).isSome
     let listed : Bool := relsOf ts == [.msym 61] && b.head?.any (new.contains <| symKey ·) && (withTop 0 b).any fun (t, top) => top && t.tok == .msym 44
     if listed || (isIndex && new.all (Flex.rangeOf b).1.contains) then return say p ph!"for all" ++ [.mt ts]
     let names ← new.mapM fun v => (b.find? fun t => symKey t == v).map fun t => fm p [t]
@@ -9416,7 +9423,7 @@ def withOwnRanges (known : Codes → Bool) (toks : List PTok) : List PTok :=
       | [x, y] => [x] ++ say p ph!"and" ++ [y]
       | x :: r => [x] ++ (r.dropLast.flatMap fun y => say p [[44]] ++ [y]) ++ say p ph!"and" ++ r.getLast?.toList
       | [] => []
-    some (say p (if isIndex then ph!"for all integers" else ph!"for all") ++ list ++ say p ph!"with" ++ [.mt ts])
+    some (say p (if isIndex && !valued then ph!"for all integers" else ph!"for all") ++ list ++ say p ph!"with" ++ [.mt ts])
   let found := (List.range is.length).filterMap fun k => (own k).map (k, ·)
   if found.isEmpty then toks else
   flat (is.zipIdx.flatMap fun (i, n) => match found.find? (·.1 == n) with
