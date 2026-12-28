@@ -3210,13 +3210,19 @@ def pronounStep (is : Items) : Step :=
 
 def quantifiers : List Codes := [w!"all", w!"every", w!"each", w!"any"]
 
-/-- The formulas behind `for`, `$x>0$` and `$y>0$` of `$f(x)>y$ for all $x>0$ and $y>0$`: the place of each among the words, which are counted from `n` on, and the letters that it
-introduces. `range`: whether the words stand behind `for`. -/
-def rangesAt : Bool → Nat → Items → List (Nat × List Codes)
+/-- The formulas behind the word `w` and before one of the words `ends`, `$x>0$` and `$y>0$` of `$f(x)>y$ for all $x>0$ and $y>0$`: the place of each among the words, which are counted
+from `n` on, and the letters that it introduces. `inside`: whether the words stand behind `w`. -/
+def introducedAt (w : Codes) (ends : List Codes) : Bool → Nat → Items → List (Nat × List Codes)
   | _, _, [] => []
-  | range, n, .mt ts :: r => (if range then [(n, introduces { avoid := [] } ts)] else []) ++ rangesAt range (n + 1) r
-  | range, n, i :: r => rangesAt (i.isIn [w!"for"] || (range && !i.isIn [w!"if", w!"iff", w!"whenever", w!"when", w!"provided", w!"unless", w!"then", w!"we", w!"there",
-      w!"such", w!"that", w!"where", w!"is", w!"are", w!"has", w!"have", [59]])) (n + 1) r
+  | inside, n, .mt ts :: r => (if inside then [(n, introduces { avoid := [] } ts)] else []) ++ introducedAt w ends inside (n + 1) r
+  | inside, n, i :: r => introducedAt w ends (i.isIn [w] || (inside && !i.isIn ends)) (n + 1) r
+
+/-- The formulas of the ranges, `for …`, and of the objects behind `there is` (`introducedAt`). -/
+def rangesAt (is : Items) : List (Nat × List Codes) :=
+  introducedAt w!"for" [w!"if", w!"iff", w!"whenever", w!"when", w!"provided", w!"unless", w!"then", w!"we", w!"there", w!"such", w!"that", w!"where", w!"is", w!"are", w!"has",
+    w!"have", [59]] false 0 is
+def objectsAt (is : Items) : List (Nat × List Codes) :=
+  introducedAt w!"there" [w!"with", w!"such", w!"that", w!"satisfying", w!"so", w!"for", w!"if", w!"then", w!"we", [44], [59]] false 0 is
 
 /-- The letters of the ranges behind the statement of a sentence, `$f(x)\ge0$ for all $x\in[0,1]$`, `… for $x>0$ and $y>0$`: they are those of this
 statement alone. A range in front of the statement, also after `we have` (`We have for all $x\in[0,1]$ …`), holds for the later sentences too. -/
@@ -3227,7 +3233,7 @@ def lettersBehind (is : Items) : List Codes :=
       | some r => skip f r
       | none => is
   let b := skip 4 (front 4 (skip 4 is)).2
-  if b.head?.any (·.isIn [w!"for", w!"every", w!"each", w!"all", w!"any", w!"no"]) then [] else (rangesAt false 0 b).flatMap (·.2)
+  if b.head?.any (·.isIn [w!"for", w!"every", w!"each", w!"all", w!"any", w!"no"]) then [] else (rangesAt b).flatMap (·.2)
 
 /-- A statement that says which object it is about, `$x$ is [not] the integer with $2x=4$`: what stands in front of `is`, and the words behind `the`. -/
 def isThe (is : Items) : Option (Items × Items) := do

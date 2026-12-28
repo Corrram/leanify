@@ -17278,7 +17278,9 @@ def partsOfSent (s : Grammar.Sent) : List SaidPart :=
     | f + 1, hs, .ifThen φ k | f + 1, hs, .under (.ifCond φ) k => led f (hs ++ [.fact φ]) k
     | f + 1, hs, .ifClause h k => led f (hs ++ [h]) k
     | _, hs, k => (hs, k)
-  let front (bs : List Bind) : SaidPart := { front := (each bs).flatMap lettersOfBind, kinds := kindsOfBinds bs }
+  -- (phrases in front of all statements stand with a statement that says nothing: `s` of `for every $t<s$` is a letter that the sentence names)
+  let front (bs : List Bind) : SaidPart :=
+    { clause := some (((each bs).filter fun b => match b with | .ifCond _ => false | _ => true).foldr .under (.both [])) }
   let said (shared : List Bind) (bs : List Bind) (k : Clause) : SaidPart :=
     let conds : List Clause := (each shared).filterMap fun b => match b with | .ifCond φ => some (.fact φ) | _ => none
     let (hs, k) := led 32 conds ((each bs).foldr (fun b k => match b with | .ifCond φ => .ifThen φ k | b => .under b k) k)
@@ -17471,7 +17473,8 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
   let free (m : MT) : List Codes := if sequences.any (Math.sameTerm 8 m) then [] else (markedIds isNumber 64 m).foldl (·.erase ·) (dropBoundIndices st m (freeIds 64 [] m))
   let there := is.any (·.isIn [w!"there"])
   let commas := (is.zipIdx.filter (·.1.key == [44])).map (·.2)
-  let ranges := Natural.rangesAt false 0 is
+  let ranges := Natural.rangesAt is
+  let objects := Natural.objectsAt is
   let formulas : List (Nat × MT) := is.zipIdx.filterMap fun (i, n) => match i with
     | .mt ts => ((Math.simplify (ts.length + 1) (Natural.bodyOf ts)).bind Math.parseDisplay).map (n, ·)
     | _ => none
@@ -17483,16 +17486,17 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
       found.find? (start ≤ ·) <|> found.head?
     let behind (vs : List Codes) (k : Clause) : Bool := match place k with
       | some i =>
-        let own := (ranges.filter fun (n, ws) => start ≤ n && vs.any ws.contains).map (·.1)
-        own.any (i < ·) && !own.any (· < i)
+        let own (at' : List (Nat × List Codes)) : List Nat := (at'.filter fun (n, ws) => start ≤ n && vs.any ws.contains).map (·.1)
+        (own ranges).any (i < ·) && !(own (ranges ++ objects)).any (· < i)
       | none => false
     { names := namedByClause free 16, own := ownLetters behind there 16, behind, place, commas }
-  -- (the phrases in front of a statement hold for the statements behind it too, a range behind it for this one alone)
-  let rec placed : Nat → List SaidPart → List (LetterCheck × SaidPart)
+  -- (the phrases in front of a statement hold for the statements behind it too, a range behind it for this one alone; the last value is the statement with all its phrases)
+  let rec placed : Nat → List SaidPart → List (LetterCheck × SaidPart × Option Clause)
     | _, [] => []
     | start, p :: rest =>
       let t := check start
-      let p : SaidPart := match p.clause with
+      let whole := p.clause
+      let p : SaidPart := match whole with
         | none => p
         | some k =>
           let (bs, s) := frontPhrases 32 k
@@ -17500,23 +17504,23 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
           { front := p.front ++ front.flatMap lettersOfBind, kinds := p.kinds ++ kindsOfBinds front, hyps := p.hyps, clause := some (back.foldr .under s) }
       let ks := p.hyps ++ p.clause.toList
       let ends := ((ks.flatMap t.own).filter (·.range)).filterMap fun x => (ranges.find? fun (n, ws) => start ≤ n && ws.contains x.name).map (·.1)
-      (t, p) :: placed ((ks.filterMap t.place ++ ends).foldl (fun n i => max n (i + 1)) start) rest
+      (t, p, whole) :: placed ((ks.filterMap t.place ++ ends).foldl (fun n i => max n (i + 1)) start) rest
   -- (`again`: the letters that the parts since the statement `k` have introduced)
-  let rec later (held : List Codes) (t : LetterCheck) (k : Clause) (kinds : List Codes) : List Codes → List (LetterCheck × SaidPart) → Option Codes
+  let rec later (held : List Codes) (t : LetterCheck) (k : Clause) (kinds : List Codes) : List Codes → List (LetterCheck × SaidPart × Option Clause) → Option Codes
     | _, [] => none
-    | again, (t', q) :: rest =>
+    | again, (t', q, whole) :: rest =>
       let again := q.front ++ again
       let held' := held.filter (!again.contains ·)
       let hyps := q.hyps.filter fun h => match t.place k, t'.place h with | some i, some j => i < j | _, _ => false
-      ((q.clause.toList ++ hyps).findSome? fun c => t.beside held' false k c t').orElse fun _ =>
+      ((whole.toList ++ hyps).findSome? fun c => t.beside held' false k c t').orElse fun _ =>
       ((q.clause.bind fun c => (boundsBehind 8 c).find? fun v => kinds.contains v && !again.contains v).map fun v =>
         w!"two phrases introduce $" ++ v ++ w!"$, and the second one gives a bound alone: say again what $" ++ v ++ w!"$ is (for every integer $" ++ v ++
           w!">1$), or give it another letter").orElse fun _ =>
       later held t k kinds again rest
   -- (`conds`: the places of the conditions that an earlier statement has too; `kinds`: the letters that the phrases in front have introduced with a noun)
-  let rec go : List (Option Nat) → List Codes → List Codes → List (LetterCheck × SaidPart) → Option Codes
+  let rec go : List (Option Nat) → List Codes → List Codes → List (LetterCheck × SaidPart × Option Clause) → Option Codes
     | _, _, _, [] => none
-    | conds, kinds, held, (t, p) :: rest =>
+    | conds, kinds, held, (t, p, _) :: rest =>
       let kinds := p.kinds ++ kinds
       let held := p.front ++ p.hyps.flatMap t.names ++ held
       let here : Option Codes := match p.clause with
