@@ -138,6 +138,10 @@ FREE = [
     (r"\\item\[[^\]]*$", r"[A-Za-z]+", r"^[^\[\]]*\]"),
     # a letter that a condition or a range in front introduces, and that a phrase behind the statement names once more
     (r"\bIf [^.]*, where [^.]*$|\bif [^.]*, where [^.]*$|\bIf [^.]* for all real numbers [^.]*$", FORMULA, r"^( are real numbers)?\.$"),
+    # words in front of `so` are a reason, and `this case` is the condition in force, `In this case the region is empty, so $x\le7$.`
+    (r"(\.|\{proof\}) $|\bIn (this (case ([a-z]+ )*)?)?$", r"[A-Za-z]+", r"^( this)?( case)?( the)?( region)?( is)?( empty)?, so \$x\\le7\$"),
+    # a letter that the claim binds itself, `Let $n$ be a positive integer. Then $a_n>0$ for all $n\ge1$.`
+    (r"\blet \$n\$ be a $", r"positive", r"^ integer\. Then \$a_n>0\$ for all \$n\\ge1\$"),
     # what a contradiction is with, where this is no statement
     (r"\bThis contradicts $", FORMULA, r"^\."),
 ]

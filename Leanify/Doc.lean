@@ -11347,6 +11347,19 @@ def ofTheNoun (np : List Chunk) (every : Bool) (w : Codes) : Bool :=
     else Grammar.besideLetters v w
   | _ => true
 
+/-- Whether the plural noun in front of the formula at the place `k`, `for all primes $p\le x$`, `for all integers $m<x$ and $n<x$`, is not said of its letter `v` (`ofTheNoun`): the sentence does
+not introduce it. -/
+def besideNoun (is : Natural.Items) (k : Nat) (v : Codes) : Bool :=
+  let before := (is.take k).reverse.dropWhile fun (i : Natural.Item) => i.isM || i.isIn [[44], w!"and"]
+  let words := (before.takeWhile fun (i : Natural.Item) => match i with
+    | .wd w _ => ![w!"for", w!"all", w!"every", w!"each", w!"any", w!"some", w!"and", w!"or", w!"of", w!"let", w!"the", w!"given", w!"fix", w!"take"].contains w
+    | i => i.key == [45]).reverse.map fun (i : Natural.Item) => if i.key == [45] then Chunk.p 45 else Chunk.w i.key
+  match (is[k]? : Option Natural.Item) with
+  | some i => !words.isEmpty && match Grammar.chunks ((Natural.flat [i]).length + 2) (Natural.flat [i]) [] with
+    | some [.m ms] => !ofTheNoun (words ++ [.m ms]) true v
+    | _ => false
+  | none => false
+
 /-- A chain after a plural noun, `integers $m<n$` or `elements $x<y$ of $A$ with $φ$`: the noun phrase of one name, the names of the chain with their
 tokens, and the conditions, which are the chain and what stands after `with`. `ne`: also of two letters with a relation that is no order, `real numbers
 $x\ne y$`, `integers $a\equiv b\pmod5$`, where the letters are ones for objects of one kind; `every`: of any two letters, in a phrase for all objects. `terms`: letters of
@@ -14246,6 +14259,8 @@ def clauseRanges : Nat → Clause → List MT
   | 0, _ => []
   | f + 1, c => match c with
     | .scoped _ vs (some d) _ | .every vs d _ => (rangeOfBind (.every vs d)).2
+    -- (`every element $x$ of $A$ satisfies $x<y$ for every $y\in B$`)
+    | .everyNP _ _ inner => inner.flatMap fun b => (rangeOfBind b).2
     | .under b c | .thereIs b c => (rangeOfBind b).2 ++ clauseRanges f c
     | .ifThen _ c | .aliased _ c | .noneExist c | .forEveryNP c _ | .existsNP _ _ (some c) | .countNP _ _ _ (some c) | .infinitelyMany _ (some c)
     | .countSuch _ _ _ (some c) => clauseRanges f c
@@ -14260,6 +14275,7 @@ def innerRanges : Nat → Clause → List MT
     let under (b : Bind) : List MT := let r := rangeOfBind b; r.2.map (.quant true r.1 (.tuple []))
     match c with
     | .scoped _ vs (some d) _ | .every vs d _ => under (.every vs d)
+    | .everyNP _ _ inner => inner.flatMap under
     | .under b c | .thereIs b c => under b ++ innerRanges f c
     | .ifThen _ c | .aliased _ c | .noneExist c | .forEveryNP c _ | .existsNP _ _ (some c) | .countNP _ _ _ (some c) | .infinitelyMany _ (some c)
     | .countSuch _ _ _ (some c) => innerRanges f c
@@ -17903,6 +17919,14 @@ def derivativeIds : Nat → MT → List Codes
       | .frac _ (.mul (.id d) x) => if d == w!"\\partial" then (match x with | .id v | .sup (.id v) _ => [v] | _ => []) else []
       | _ => []) ++ (mtChildren m).flatMap (derivativeIds f)
 
+/-- The letters of the names of the vocabulary's spaces of square integrable functions, `L` of `L^2` and `L_0` of `L_0^2`, with repetitions: they stand for no number. -/
+def spaceLetters : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => match m with
+    | .sup (.id [76]) (.num 2) | .sub (.sup (.id [76]) (.num 2)) (.num 0) => [[76]]
+    | .sup (.sub (.id [76]) (.num 0)) (.num 2) => [w!"L_0"]
+    | m => (mtChildren m).flatMap (spaceLetters f)
+
 /-- The letters of a formula that nothing introduces: not the scope `sc`, the running text, the article nor the vocabulary. A sentence that is
 not read may have introduced one of them (`St.unreadHere`). -/
 def newLetters (sc : Scope) (φ : MT) : M (List Codes) := do
@@ -17917,8 +17941,9 @@ def newLetters (sc : Scope) (φ : MT) : M (List Codes) := do
       st.seqs.any (·.1 == b) || st.infSeqs.any fun (e, k) => k == b && here e)) || st.genericConsts.any fun g => g.base == b
   let all := freeIds 64 [] φ
   let ofSigns := derivativeIds 64 φ
+  let ofSpaces := if st.vocab.symbols.any (·.sym == w!"L^2") then spaceLetters 64 φ else []
   let new := (dropBoundIndices st φ all).eraseDups.filter fun n => isLetterName n && !known n && !term n && !constName n &&
-    !vocabName st φ n && !(ofSigns.contains n && all.count n ≤ ofSigns.count n)
+    !vocabName st φ n && !(ofSigns.contains n && all.count n ≤ ofSigns.count n) && !(ofSpaces.contains n && all.count n ≤ ofSpaces.count n)
   -- (`Q^T` of a matrix `Q` is its transpose: this `T` is no letter)
   if !new.contains [84] then return new
   let tyOf (k : Codes) : Option Ty := ((Elab.lookupLocal sc k).map (·.2)).orElse fun _ =>
@@ -18710,15 +18735,25 @@ def takenForItself (st : St) (sc : Scope) (held : List Codes) (is : Natural.Item
         | none => []
     | _ => []
   let formulas : List (Nat × MT) := displayed.map fun (n, m, _) => (n, m)
+  -- (the formula of a phrase, `$x\in A$` of `every $x\in A$`, is no statement: `every $x\in A$ is positive, if $x\in A$`)
+  let phrased : List Nat := is.zipIdx.filterMap fun (i, n) =>
+    if i.isM && ((is.take n).reverse.takeWhile fun j => !j.isM && !j.isIn [[44], [58], [59], w!"if", w!"iff", w!"that", w!"then", w!"and", w!"or", w!"but", w!"whenever", w!"when",
+        w!"unless", w!"so", w!"hence"]).any (·.isIn [w!"every", w!"each", w!"all", w!"any", w!"no", w!"some", w!"a", w!"an", w!"for", w!"there"]) then some n else none
   -- (a part stands at the place `start` or behind it, if its formula is there: the same one can stand in the sentence twice, `$x$ is positive for every $x\in A$, and $x$ is even`)
   -- (`over`: the place behind the conditions in front of the statement of the part. `If there is $x>0$ with $f(x)=0$, then $f(x)^2\ge0$ for all $x\in\mathbb{R}$.`: the object of the
   -- condition is no phrase in front of the statement)
   let check (start over : Nat) : LetterCheck :=
     let place (k : Clause) : Option Nat :=
+      let bare : Bool := match k with
+        | .fact _ | .holds _ | .adjectives .. | .isA .. | .notions .. | .pred .. | .verb .. => true
+        | _ => false
       let at' (ms : List MT) : Option Nat :=
         let found := (formulas.filter fun (_, m) => ms.any (sameFormula 16 m)).map (·.1)
+        let found := if bare then found.filter (!phrased.contains ·) ++ found.filter phrased.contains else found
         found.find? (start ≤ ·) <|> found.head?
-      let ms := clauseMaths k
+      let ms := match k with
+        | .noneExist k => clauseMaths k
+        | k => clauseMaths k
       at' ms <|> at' (ms.flatMap fun m => (quantifiersAround 8 m).2)
     let behind (vs : List Codes) (k : Clause) : Bool := match place k with
       | some i =>
@@ -29093,17 +29128,26 @@ def boundNotDefined (known : List BindInfo) (globs : Nat) : M Unit := do
         w!" be the function …, Set $" ++ g.key ++ w!"\\coloneqq …$), or write a condition (with …)")
 
 /-- Whether `the N of $x$`, `ws` the words `N`, says something that the language knows (`the square of $a$`, `the zero of $f$`). Other words, `the reflection of
-$a$`, are a name. -/
-def knownOf (ws : List Codes) (x : Codes) : M Bool := do
+$a$`, are a name, and so are words that are said of other objects alone, `the transpose of $C$` where `C` is a function. `args`: the types of the arguments of what the sentence defines, for an `x`
+that only the definition binds. -/
+def knownOf (ws : List Codes) (x : Codes) (args : List Ty := []) : M Bool := do
   let last := ws.getLast?
   if (operationNoun ws).isSome || last.any (valueNouns ++ plainNouns).contains || last.any [w!"zero", w!"root", w!"solution", w!"minimizer", w!"maximizer",
       w!"minimiser", w!"maximiser", w!"bound", w!"divisor", w!"factor", w!"multiple", w!"subset", w!"eigenvalue", w!"eigenvector"].contains then return true
   let st ← get
-  let known ← tryCatch (do
-      discard <| nounPhrase ([.w w!"@the"] ++ ws.map (fun w => if w == [45] then Chunk.p 45 else Chunk.w w) ++ [.w w!"of", .m [.id x], .m [.id w!"\\everyobj"]])
-      pure true) fun e => pure (e.code != E.noun)
-  set st
-  pure known
+  let read (outer : Scope) : M (Option Err) := do
+    let r ← tryCatch (do
+        discard <| nounPhrase ([.w w!"@the"] ++ ws.map (fun w => if w == [45] then Chunk.p 45 else Chunk.w w) ++ [.w w!"of", .m [.id x], .m [.id w!"\\everyobj"]]) outer
+        pure none) fun e => pure (some e)
+    set st
+    pure r
+  match ← read [] with
+  | none => pure true
+  | some e =>
+    if e.code == E.noun then return false
+    if e.code != E.undefined || args.isEmpty then return true
+    let others ← args.mapM fun a => read [(x, a)]
+    pure (others.any fun o => match o with | none => true | some (e : Err) => e.code != E.noun && e.code != E.type)
 
 /-- The words in front of the formula of a definition, which a definition does not say: `convex function` of `the convex function $f(x)=x^2$`, of `the convex function $f$
 given by $f(x)=x^2$` and of `Let $f$ be the convex function defined by $f(x)=x^2$.`, `positive number` of `$c$ denotes the positive number $2$` and of `We denote the positive
@@ -29165,7 +29209,9 @@ def valueNotLoose (toks : List PTok) (globs : Nat) (sets : List Codes) : M Unit 
   for (ws, v, own) in behind do
     let words : List Codes := ws.map (·.key)
     let named := w!"the words \"" ++ Natural.wordsText ws ++ (if own.isSome then w!" of" else []) ++ w!"\" behind the formula say "
-    let known : Bool ← match own with | some x => knownOf words x | none => pure false
+    let known : Bool ← match own with
+      | some x => knownOf words x ((st.globs.drop globs).filterMap fun g => match g.ty with | .fn a _ => some a | _ => none)
+      | none => pure false
     if known || words.any fun w => (Flex.apposStops ++ Flex.notInName ++ Grammar.superlatives).contains w then
       fail E.finding (named ++ w!"what the value is, and they are not read with it: leave them out, or define the symbol by them alone")
     let isInterval : Bool := (ws.getLast?).any (·.isIn [w!"interval"]) && Natural.fitsInterval ws.dropLast v
@@ -31082,7 +31128,7 @@ def lettersSaid (cl : CClause) : List Codes :=
 
 /-- The finding about a letter whose condition a reading does not have. -/
 def lostText (v : Codes) : Codes :=
-  let q := w!"$" ++ v.dropWhile (· == 32) ++ w!"$"
+  let q := w!"$" ++ v.dropWhile (fun k => k == 32 || k == 0) ++ w!"$"
   w!"the claim names " ++ q ++ w!", and it is not read as the " ++ q ++ w!" that the text introduces before it: say in the claim itself what " ++ q ++ w!" is"
 
 /-- The letters that a claim with the letters `ls` is about: these, and those that a condition (`Let $b\ge n$.`), a type or a hypothesis connects with them.
@@ -34873,10 +34919,23 @@ def converseIn (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit :
     w!" is (Conversely, let " ++ quoted v ++ w!" be a … with …. Then …)"
   let around := st.frames.takeWhile fun fr => fr.kind != .contra && fr.kind != .headed && fr.kind != .part
   let live := around.zipIdx.filter fun (fr, _) => (fr.kind == .plain || fr.kind == .unread) && !fr.closed
+  let last := (st.claims.drop st.claimsBefore).foldl (fun n cl => max n cl.sent) 0
+  let about (fr : Frame) : Bool :=
+    let names := st.envBinders.map (·.name)
+    fr.letters.any named.contains || (st.envHyps.filter fun h => !fr.hyps.any fun h' => h'.sent == h.sent && h'.env == h.env).any fun h => (hypAbout names h).any named.contains
+  let unsaid : M Unit := fail E.final w!"the words do not say whether the last assumption still holds for this converse: write it with an assumption of its own (Conversely, suppose that …. Then …), or leave out `Conversely` where the assumption holds"
+  let unsaidOf (v : Codes) : M Unit := fail E.final (w!"an earlier sentence introduces " ++ quoted v ++
+    w!" with a condition, and the words do not say whether it still holds for this converse: write it with an object of its own (Conversely, let " ++ quoted v ++
+      w!" be a … with …. Then …), or leave out `Conversely` where the condition holds")
   for (fr, k) in live do
     if fr.kind == .unread then return
     if let some ks := fr.conds then
       if !ks.isEmpty && (← concluded ks) then
+        -- (`Suppose that $x>1$. Then $x^3>1$. Suppose that $x\ne17$. Conversely, if $x^3>1$, then $x>1$.`: what the text assumes behind the claim does not end with the assumption
+        -- of the claim)
+        if live.any fun (g, j) => j < k && g.sent > last && about g then unsaid
+        if let some o := st.opened.find? fun o => o.env == st.curEnv && o.how == .byLet && o.sent > last && o.sent != c.idx && named.contains o.name && conditioned st o then
+          unsaidOf o.name
         let gone := (st.envBinders.filter fun b => !fr.binders.any (·.name == b.name)).map (·.name)
         if let some v := gone.find? fun v => named.contains v && !introduces v && !isNumber v then fail E.final (say v)
         let back := gone.filter named.contains
@@ -34884,7 +34943,6 @@ def converseIn (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit :
           let st := st.leave isResult fr (st.frames.drop (k + 1))
           if !isResult || back.isEmpty then st else { st.forget st.curEnv back with ended := st.ended.filter (!back.contains ·) }
         return
-  let last := (st.claims.drop st.claimsBefore).foldl (fun n cl => max n cl.sent) 0
   if st.place.given || (st.lastConds.lookup st.curEnv).any (·.contains last) then return
   let intro := st.opened.filter fun o => o.env == st.curEnv && o.how == .byLet && o.sent != c.idx && named.contains o.name && conditioned st o && usedSince st c.idx o
   if live.isEmpty then
@@ -34925,14 +34983,8 @@ def converseIn (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit :
             | some p => if q.env == st.curEnv then { q with bind := .every [q.name] (plainDomain p) } else q
             | none => q }
         return
-  let about (fr : Frame) : Bool :=
-    let names := st.envBinders.map (·.name)
-    fr.letters.any named.contains || (st.envHyps.filter fun h => !fr.hyps.any fun h' => h'.sent == h.sent && h'.env == h.env).any fun h => (hypAbout names h).any named.contains
-  if live.any fun (fr, _) => about fr then
-    fail E.final w!"the words do not say whether the last assumption still holds for this converse: write it with an assumption of its own (Conversely, suppose that …. Then …), or leave out `Conversely` where the assumption holds"
-  if let some o := intro.head? then
-    fail E.final (w!"an earlier sentence introduces " ++ quoted o.name ++ w!" with a condition, and the words do not say whether it still holds for this converse: write it with an object of its own (Conversely, let " ++
-      quoted o.name ++ w!" be a … with …. Then …), or leave out `Conversely` where the condition holds")
+  if live.any fun (fr, _) => about fr then unsaid
+  if let some o := intro.head? then unsaidOf o.name
 
 /-- Whether the words of a sentence, up to its condition, announce a statement like the one before: `similarly`, `by symmetry`, `the same argument shows that`. -/
 def announcesParallel (ws : List Codes) : Bool :=
@@ -36037,6 +36089,10 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
         | none => none)
       | _ => none
     let bounded := given.filter fun _ => Math.isIndexLetter v && !placed
+    -- (`Let $k>0$ be such that $f(1)\le k$.`: the bound does not say whether `k` is an integer, and the sentence is refused as `Let $k>0$.` is)
+    let unsaid : Bool := match hyp with
+      | .both (.fact φ :: _) => (Math.boundOf φ).any fun (w, d) => w == v && (aloneWhy st [v] d).isSome
+      | _ => false
     let more : Bool ← match bounded with
       | some (b, _) => tryCatch (do
           let bs ← bindersInfos [b] st.envBinders
@@ -36044,7 +36100,7 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
           pure (bs' != bs)) fun _ => pure false
       | none => pure false
     set st
-    let (dom, hyps) : Bind × List Clause := match more, bounded with
+    let (dom, hyps) : Bind × List Clause := match more || unsaid, bounded with
       | true, some (b, rest) => (b, rest)
       | _, _ => (.every [v] dom, [hyp])
     let (d1, c1, hyps) ← if known then pure ([], [], hyps) else
@@ -36873,6 +36929,25 @@ def hasMeaning (V : Vocab) (name : List Codes) : Bool :=
   let known (ws : List Codes) : Bool := !ws.isEmpty && (noun ws || adjective ws || notion ws ||
     (match ws with | [w] => Natural.numberNouns.contains w || [w!"function", w!"set", w!"sequence", w!"map", w!"interval", w!"graph"].any (sameWord w) | _ => false))
   known name || (List.range name.length).any fun k => k > 0 && adjective (name.take k) && known (name.drop k)
+
+/-- Whether a noun or a notion of the vocabulary begins with the words `ws`: `point of accumulation`, `function of bounded`. -/
+def beginsName (V : Vocab) (ws : List Codes) : Bool :=
+  let words (p : Phrase) : List Codes := ((p.take ws.length).filterMap fun (i : PItem) => match i with | .w w => some (Grammar.lower w) | _ => none)
+  (V.nouns ++ V.generic.kinds ++ V.generic.nouns).any (fun (n : Noun) => sameWords (words n.sing) ws || sameWords (words n.plural) ws) ||
+    (V.notions ++ V.generic.notions).any fun (n : Notion) => sameWords (words n.name) ws
+
+/-- Whether the words name objects of a type of a special field alone, `kernel` and `statistic` of the field of dependence: a sentence that is not read (`A \emph{kernel} is a real
+function in …`) says what they are, and the check lists them with the words that are read with the meaning of the vocabulary. -/
+def ofSpecialField (V : Vocab) (name : List Codes) : Bool :=
+  let rec hasBase : Ty → Bool
+    | .fn a b => hasBase a || hasBase b
+    | .base _ => true
+    | _ => false
+  let preps : List Codes := [w!"of", w!"in", w!"on", w!"over", w!"for", w!"to", w!"with", w!"between", w!"at", w!"from", w!"by", w!"relative", w!"under"]
+  let word (i : PItem) : Option Codes := match i with | .w w => if preps.contains w then none else some (Grammar.lower w) | _ => none
+  let head (p : Phrase) : List Codes := (p.takeWhile fun (i : PItem) => (word i).isSome).filterMap word
+  let of := (V.nouns ++ V.generic.kinds ++ V.generic.nouns).filter fun (n : Noun) => sameWords (head n.sing) name || sameWords (head n.plural) name
+  !of.isEmpty && of.all fun (n : Noun) => hasBase n.ty
 
 /-! ### Words that are said of several objects together
 
@@ -37999,6 +38074,8 @@ structure CState where
   /-- The last sentence that says something itself, and not the one before it again (`That is, …`): its environment, the items that it is in, its tokens, and the
   letters in force in front of it. -/
   said : Option (Nat × List Nat × List PTok × List Codes) := none
+  /-- The last sentence that makes a claim, as in `said`, and the sentences behind it that make none (`Let $a$ be a real number.`), the last one first. -/
+  heard : Option (Nat × List Nat × List PTok × List Codes × List (List PTok)) := none
   /-- The last sentence that is not read, if a list behind it may be a part of what it says (`Natural.listFront`): its environment, the items that it is in, whether
   it announces cases, and whether also a display or a mark right behind it may be such a part. -/
   unreadFront : Option (Nat × List Nat × Bool × Bool) := none
@@ -40761,7 +40838,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`There is a real number $x$ with $x^2=2$. Let $x>0$.`)
   let byBounds : List Codes := if existsNow.isEmpty then [] else (Natural.madeNew (Natural.items s.toks) true).filter fun v => existsNow.contains v && !unreadNow.contains v && !st0.unreadName v
   let st0 := { st0 with existsNow, unreadNow, madeNew := if existsNow.isEmpty && st0.unreadIds.isEmpty && st0.unreadLocal.isEmpty then [] else
-    (Natural.madeNew (Natural.items s.toks) ++ byBounds).eraseDups }
+    (Natural.madeNew (Natural.items s.toks) (beside := besideNoun (Natural.items s.toks)) ++ byBounds).eraseDups }
   -- (`For $F\subseteq E$, we write $G\setminus F$ for …`: a letter of this sentence, whatever a sentence that is not read calls so)
   let ofRange : List Codes := if st0.unreadIds.isEmpty && st0.unreadLocal.isEmpty then [] else ((Marks.tellings s.toks).flatMap fun (t : Marks.Telling) =>
     if t.how == .ranged && t.formula.any (fun p => [w!"in", w!"subseteq", w!"subset"].any fun w => p.tok == .cmd w) then t.names.map (·.1) else []).filter st0.unreadName
@@ -41165,6 +41242,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`For all $a<x$ we have $x>0$.` after `Let $a$ be a positive real number.`)
   let st0 := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then st0 else
     { st0 with pendingFinding := Natural.olderInRange (Compile.saysAsMuch st0 s.ctx.sec) (Compile.standingNumbers st0 s.ctx.env) (Compile.numbersOfText st0 s.ctx.sec) avoidVars asWritten }
+  -- (`Then $f(x_1)=f(x_2)$ for some $x_1<x_2$.` about a function on `[0,9]`)
+  let st0 := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"some") then st0 else
+    { st0 with pendingFinding := Natural.someOutside avoidVars (fun g => Compile.smallerSig st0 g || Compile.onInterval st0 g) asWritten }
   -- (`A and B hold if C`: the condition first, as one of both)
   let asWritten := if made then asWritten else Natural.jointly asWritten
   -- (`Suppose that $x$ is large, that is, $x>5$`: what the restatement says)
@@ -41274,7 +41354,10 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | .ok (.error msg) => (Compile.equationsAsConditions asWritten, { st0 with pendingFinding := some msg })
     | .error _ => (asWritten, st0)
   -- (`If $a_n>0$, then $b_n>0$ for all $n$.`)
-  let behind : List Codes := if made then [] else Natural.lettersBehind (Natural.items (Flex.sentenceBody asWritten))
+  -- (`We have \[A\] for every $x$.`: `Notation.statementWordings` puts this range in front, and it is still that of this statement alone)
+  let behind : List Codes := if made then [] else
+    let words := Natural.items (Flex.sentenceBody expanded)
+    Natural.lettersBehind (Natural.items (Flex.sentenceBody asWritten)) ++ if Natural.starts ph!"we have" words then Natural.lettersBehind words else []
   let (asWritten, st0) := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"if" || t.tok == .word w!"If") then (asWritten, st0) else
     match ((Compile.rangeOverCondition scText asWritten).run.run st0).1 with
     | .ok (.ok ts) => (ts, st0)
@@ -41963,6 +42046,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     -- (`If $a>2$, then $a^2>4$; $a^2>1$ for every $a>1$.`: the letters of the phrases that stand between the same semicolons)
     let segments : List (List PTok) := (Flex.sentenceBody asWritten).foldr (fun (t : PTok) (acc : List (List PTok)) => if !t.math && t.tok == .punct 59 then [] :: acc else
       match acc with | s :: r => (t :: s) :: r | [] => [[t]]) [[]]
+    -- (`Then $f(x)>0\iff x>0$, and $f(x)<1$ for all $x<1$.` behind a sentence about `x` that is not read: where the words as they are grouped need this `x`, no other grouping is read, in which a
+    -- range of the sentence binds it)
+    let unreadLetter (e : Err) : Bool := !made && s.ctx.kind != .text && e.code == E.undefined && [e.detail, e.detail.takeWhile (· != 95)].any fun v =>
+      !st0.madeNew.contains v && !Compile.inForce st0 v &&
+        (st0.unreadNow.contains v || st0.unreadLocal.any fun (i, m) => m == v && (i == s.ctx.env || proved == some i))
     let phrasedIn (part : Sentence) : List Codes := if made then [] else
       let at' := (part.toks.filter fun t => t.math || (Grammar.textWord t).isSome).map (·.pos)
       let mine := if segments.length ≤ 1 then segments else segments.filter fun s => s.any fun t => at'.contains t.pos
@@ -42009,7 +42097,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         let ((ds, cs), used) ← tryCatch (do pure (← primary, sent)) fun e =>
           match sent with
           | .undefined .. => throw e
-          | _ => if e.code == E.stop then throw e else
+          | _ => if e.code == E.stop || unreadLetter e then throw e else
             let rec others : List Grammar.Sent → M ((List Nat × List Nat) × Grammar.Sent)
               | [] => throw e
               | alt :: rest => do
@@ -42277,7 +42365,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         -- (where the words have to be grouped so: this reading, or that of another wording with the same grouping)
         if grouped then do
           let st ← get
-          tryCatch (one s sn toks0 []) fun e => if e.isFinal then throw e else last st (verbGrouped () ++ pairGrouped () ++ naturalAlt true ++ onTwo) e
+          tryCatch (one s sn toks0 []) fun e => if e.isFinal || unreadLetter e then do set st; throw e else last st (verbGrouped () ++ pairGrouped () ++ naturalAlt true ++ onTwo) e
         else do
         let st ← get
         -- (a notion whose condition only another wording of the sentence reads: before its subject alone is kept)
@@ -42288,7 +42376,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         | _ =>
         let alts : List Grammar.Sent := [Grammar.uniqueAlt s, ((undefinedAlt.orElse fun _ => Grammar.thatIsSentence s).orElse
           fun _ => Grammar.defAlt s).orElse fun _ => Grammar.denoteAlt s].filterMap id ++ (otherReadings st0 avoidVars s).filter (!rangeOfCondition ·)
-        tryCatch (one s sn toks0 alts) fun e => if e.code == E.stop then do set st; throw e else
+        tryCatch (one s sn toks0 alts) fun e => if e.code == E.stop || unreadLetter e then do set st; throw e else
           match partsOf () with
           | some ps@(_ :: _ :: _) => do
             set st
@@ -42304,7 +42392,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         let st ← get
         tryCatch (runOwn parts) fun e => do
           set st
-          if e.code == E.stop then throw e else tryNested e
+          if e.code == E.stop || unreadLetter e then throw e else tryNested e
     -- (`The function $h(x)=x^2$ is convex. Moreover, $h(2)=4$.`: the statement is read with the map, and its name is defined for the rest of the
     -- result, `namedAndUsed`)
     let named : Option (Codes × List (Sentence × Grammar.Sent)) := if made || !(envs.any fun (k, i) => i == c.idx && k.head? == some 5) then none else do
@@ -43634,6 +43722,13 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
     let front := Compile.beforeNoun name
     -- (`We call $f$ a function of bounded variation.` says nothing of the word `function`)
     let rest := (if r.head?.any (·.isIn [w!"a", w!"an", w!"the"]) then r.drop 1 else r).drop name.length
+    -- (`we call them coefficients of concordance type`: another name, which says nothing of the word `coefficient`)
+    let longer : Bool := rest.head?.any (·.isIn [w!"of"]) && (rest[1]?).any fun i => match i with
+      | .wd .. => !i.isIn [w!"a", w!"an", w!"the", w!"its", w!"their", w!"this", w!"these", w!"that", w!"those", w!"two", w!"three", w!"some", w!"any", w!"every", w!"each", w!"all", w!"such",
+          w!"several", w!"finitely", w!"infinitely", w!"countably", w!"it", w!"them", w!"both", w!"one", w!"real", w!"positive", w!"continuous", w!"bounded"] &&
+        (kindOfWord i.key).isNone && !beginsName st.vocab (name ++ [w!"of", i.key])
+      | _ => false
+    if longer then [] else
     if !subject.isEmpty && (name.getLast?.bind kindOfWord).isSome && !(rest[1]?).any (·.isM) && rest.head?.any (·.isIn [w!"of", w!"with", w!"that", w!"which", w!"such", w!"whose",
         w!"satisfying", w!"having", w!"on", w!"in", w!"from", w!"to", w!"between"]) then [] else
     match name.getLast?.bind kindOfWord with
@@ -43737,7 +43832,7 @@ def coreDefined (st : St) (inDef : Bool) (letters : List (Codes × Option Nat)) 
       | some r' => match name.getLast?.bind kindOfWord with
         | some _ => ofNames 1 []
         | none => match ((Marks.nameWords r').getLast?).bind kindOfWord with
-          | some k => if hasMeaning st.vocab name then [(name, [k])] else []
+          | some k => if hasMeaning st.vocab name && !ofSpecialField st.vocab name then [(name, [k])] else []
           | none => []
       | none => []
   -- (with the words that say the same: `$n$ is divisible by $a$`, where the sentence says when `$a$ divides $n$`)
@@ -43949,7 +44044,8 @@ def conventionWordsFrom (V : Vocab) (ts : List PTok) (behind : Nat) : List (List
       -- (`A ring is a commutative ring with a unit.`, not `A ring is a commutative ring if …`)
       let explained : Bool := at? k [w!"is", w!"are"] && !at? 0 [w!"every", w!"each", w!"any", w!"all"] &&
         (subject.length ≥ 2 || !r.any (·.isIn [w!"if", w!"iff", w!"when", w!"whenever", w!"provided", w!"exactly", w!"precisely", w!"because", w!"since"])) &&
-        ((r.head?.any (·.isIn [w!"one", w!"ones", w!"those"]) && goesOn 1 && !(r[1]?).any (·.isIn [w!"of"])) ||
+        -- (not `Consecutive integers are one apart.`)
+        ((r.head?.any (·.isIn [w!"one", w!"ones", w!"those"]) && (at? k [w!"is"] || !r.head?.any (·.isIn [w!"one"])) && goesOn 1 && !(r[1]?).any (·.isIn [w!"of"])) ||
           (run.getLast?.any (fun i => sameNoun i.key) && goesOn run.length) ||
           (at? 0 [w!"a", w!"an"] && noun.length > run.length && noun.getLast?.any sameNoun) ||
           (subject.length == 1 && noun.length > 1 && noun.getLast?.any fun w => subject.any fun i => sameWord w i.key))
@@ -44127,6 +44223,9 @@ def saidOfAllLetters (V : Vocab) (convention : Option (List Codes × List Codes)
   -- (`By an integer we mean a positive integer.`, `An integer is said to be odd if …`)
   if (is.head?.any (·.isIn [w!"by"]) && (is[1]?).any (·.isIn [w!"a", w!"an", w!"the"])) || is.any (·.isIn [w!"called", w!"call", w!"said", w!"say", w!"says", w!"named", w!"termed"]) then [] else
   let conditional : Bool := is.any (·.isIn [w!"if", w!"iff", w!"when", w!"whenever", w!"provided", w!"otherwise"])
+  -- (`An integer $n$ is even if it is divisible by two.`, `An integer is even or odd.`: about one number, and `A variable is always positive.`, `An integer is positive in this paper.` are not)
+  let one : Bool := is.head?.any (·.isIn [w!"a", w!"an"]) && !is.any (·.isIn [w!"variable", w!"letter", w!"parameter", w!"constant", w!"symbol", w!"index", w!"always"])
+  if one && (conditional || is.length == all.length) then [] else
   let (noun, says) := if conditional then ([], []) else convention.getD ([], [])
   -- (`All numbers are assumed to be positive.`)
   if [[w!"numbers"], [w!"number"], [w!"real", w!"numbers"], [w!"real", w!"number"]].contains noun then
@@ -45199,7 +45298,8 @@ def placedLetters : Nat → List PTok → List Codes
       | _, _ => []) ++ placedLetters f r
 
 /-- The marks of `placedLetters`, without the bound of a letter whose place in the sentence says that it is an integer by an object that the sentence itself introduces: a sequence
-`$(a_n)$` or a list `$x_1,\dots,x_n$` with the letter in an index, `with $a_k=0$ for $k\ne1$`, and a function `$f\colon\mathbb{Z}\to\mathbb{R}$` with the letter as its argument. -/
+`$(a_n)$` or a list `$x_1,\dots,x_n$` with the letter in an index, `with $a_k=0$ for $k\ne1$`, and a function `$f\colon\mathbb{Z}\to\mathbb{R}$` with the letter as its argument. Such a letter
+has the mark `@whole`. -/
 def placeMarks (toks : List PTok) : List Codes :=
   let marks := (placedLetters (toks.length + 1) toks).eraseDups
   let rec made : Nat → List PTok → List Codes
@@ -45221,8 +45321,8 @@ def placeMarks (toks : List PTok) : List Codes :=
             | _ => []
         | _, _ => []) ++ made f r
   let objects := made (toks.length + 1) toks
-  let whole (v : Codes) : Bool := marks.any fun m => m.drop 7 == v && objects.contains (m.take 7)
-  marks.filter fun m => !(m.take 6 == w!"@bound" && whole (m.drop 6))
+  let whole : List Codes := (marks.filterMap fun m => if objects.contains (m.take 7) then some (m.drop 7) else none).eraseDups
+  (marks.filter fun m => !(m.take 6 == w!"@bound" && whole.contains (m.drop 6))) ++ whole.map (w!"@whole" ++ ·)
 
 /-- A sentence of the article, read (`compileOneScoped`). A notation that a sentence of a theorem, a lemma
 or a proof declares (`We write $x\preceq y$ if $f(x)=f(y)$.`) is a notation of that result
@@ -46804,11 +46904,27 @@ def CState.borrowedLetter (c r : CState) (s : Sentence) : Option Codes :=
   (if ends.isEmpty then none else Natural.borrowed new (ends.flatMap (lettersOfItem r.st) ++ named) is) <|>
     (if list then Natural.borrowedInList new is else none)
 
-/-- The state `r` after the sentence `s`, with what the sentences behind it may go back to: the last sentence that says something itself, `said`, the list behind a sentence that is
-not read (`Natural.listFront`), and the letters that an item names. -/
+/-- What the sentence `s` says again where sentences without a claim stand between it and the last claim: `If $x>1$, then $x^2>1$. Let $a$ be a real number. Put differently,
+$x^2-1>0$.` (`Compose.saidAgain`). Not where it says the last of them again, `Suppose that $x<5$. That is, $x-5<0$.`: then it names all letters of this one. The sentence with the
+condition is not given where one of them names a letter of `s`. -/
+def CState.heardAgain (c : CState) (s : Sentence) : Option (Codes × Option (List PTok)) := do
+  let (e, items, before, known, since) ← c.heard
+  if since.isEmpty || e != s.ctx.env || items != s.ctx.items then none
+  let about (ts : List PTok) : List Codes := Natural.lettersIn (Natural.items ts)
+  let own := about s.toks
+  if since.head?.any fun ts => !(about ts).isEmpty && (about ts).all own.contains then none
+  let (msg, under) ← Compose.saidAgain known before s.toks
+  return (msg, if since.any fun ts => (about ts).any own.contains then none else under)
+
+/-- The state `r` after the sentence `s`, with what the sentences behind it may go back to: the last sentence that says something itself, `said`, the last one with a claim, the list
+behind a sentence that is not read (`Natural.listFront`), and the letters that an item names. -/
 def CState.goOn (c r : CState) (s : Sentence) (said : Option (Nat × List Nat × List PTok × List Codes)) : CState :=
   { r with
     said
+    heard := if r.wasRead && r.st.claims.length > c.st.claims.length then said.map fun (e, items, toks, known) => (e, items, toks, known, []) else
+      match c.heard with
+      | some (e, items, toks, known, since) => if e == s.ctx.env && items == s.ctx.items then some (e, items, toks, known, s.toks :: since) else none
+      | none => none
     itemNames := (if s.ctx.items.isEmpty || !r.wasRead then [] else ((Natural.introducedIn (Natural.items s.toks)).flatMap fun x => x.letters.map (·.1)).eraseDups.map
       fun v => (s.ctx.env, s.ctx.items, c.idx, v)) ++ c.itemNames.filter (·.1 == s.ctx.env)
     unreadFront := if (c.insideUnread s).isSome then c.unreadFront else if r.wasRead then none else match Natural.listFront s.toks with
@@ -46821,7 +46937,7 @@ sentence that is not read (`Natural.listFront`). -/
 def compileOneBehind (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let states (r : CState) : Bool := r.wasRead && r.st.claims.length > c.st.claims.length
   let again : Option (Codes × Option (List PTok)) := match c.said with
-    | some (e, items, before, known) => if e == s.ctx.env && items == s.ctx.items then Compose.saidAgain known before s.toks else none
+    | some (e, items, before, known) => if e == s.ctx.env && items == s.ctx.items then (Compose.saidAgain known before s.toks).orElse fun _ => c.heardAgain s else none
     | none => none
   -- (`The number $n$ is \emph{even} if $n>7$.` in a definition)
   let spelt : Sentence := { s with toks := nonResidue s.toks }
@@ -46873,7 +46989,7 @@ def compileOneBehind (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : 
   let r := if joined && states r then { compileRefused envs c s Natural.openItemText with forced := none }
     else if inside.any (fun cases => !(cases && stated)) && states r then
       { compileRefused envs c s (if inside == some true then Natural.unreadCasesText else Natural.unreadFrontText) with forced := none } else r
-  c.goOn r s (if again.isSome && !r.wasRead then c.said else some (s.ctx.env, s.ctx.items, s'.toks, c.inForce envs s))
+  if again.isSome && !r.wasRead then { c.goOn r s c.said with heard := c.heard } else c.goOn r s (some (s.ctx.env, s.ctx.items, s'.toks, c.inForce envs s))
 
 /-- A sentence that says what words mean (`conventionPlan`): its conventions one after the other, each in the form that is read. If one of them is not, the sentence is not read, and no
 later sentence has the usual meaning of its words. -/
@@ -47390,9 +47506,10 @@ def CState.joined (c first r : CState) (keep : Nat × Nat → Bool := fun _ => t
   { r with outcomesRev := .compiled ((parts first).1 ++ (parts r).1) ((parts first).2 ++ (parts r).2) :: c.outcomesRev
            passed := if places.isEmpty then c.passed else c.passed ++ [(c.idx, places)] }
 
-/-- Whether the words `front` in front of a statement are such that the grammar leaves them out: `A direct computation shows that`. -/
+/-- Whether the words `front` in front of a statement are such that the grammar leaves them out: `A direct computation shows that`. Not where they may say where the claim holds, `For small
+values, …`, `With high probability, …` (`Natural.restrictingFront`). -/
 def leavesOut (s : Sentence) (front : Natural.Items) : Bool :=
-  match Grammar.parseSentence { s with toks := Natural.flat (front ++ [Compose.markItem 0]) ++ [Flex.period 0] } with
+  !Natural.restrictingFront s.toks (s.ctx.kind == .proof) && match Grammar.parseSentence { s with toks := Natural.flat (front ++ [Compose.markItem 0]) ++ [Flex.period 0] } with
   | some (.claims .none [] [c]) => Compose.isMark c.clause && c.binds.isEmpty && c.defs.isEmpty && c.forDefs.isEmpty
   | _ => false
 
@@ -47663,7 +47780,19 @@ def compileItems (envs : List (Codes × Nat)) (c r0 : CState) (s : Sentence) (co
   some { r with
     idx := c.idx + 1, outcomesRev := .compiled ds cs :: c.outcomesRev, prev := r0.prev, prevEnv := r0.prevEnv, prevItems := r0.prevItems, announced := r0.announced
     ifs := r0.ifs, supposed := r0.supposed, list := r0.list, unreadFront := none, said := some (s.ctx.env, s.ctx.items, s.toks, c.inForce envs s)
+    heard := if cs.isEmpty then none else some (s.ctx.env, s.ctx.items, s.toks, c.inForce envs s, [])
     passed := if places.isEmpty then c.passed else c.passed ++ [(c.idx, places)] }
+
+/-- The state `r` after the definition `s` with the labels of its displays that no reading has noted, `Define $f$ by \begin{equation}\label{eq:f}…\end{equation}`: a wording of the sentence in
+other words has none. `By~\eqref{eq:f}, …` cites the definition then. Not where the reading has passed over some of the words. -/
+def CState.withLabels (c r : CState) (s : Sentence) : CState :=
+  match r.outcomesRev with
+  | .compiled ds cs :: _ =>
+    if ds.isEmpty || r.passed.any (·.1 == c.idx) then r else
+    let ls := (s.toks.filterMap fun p => match p.tok with | .ref .label l => some l | _ => none).eraseDups.filter fun l =>
+      (r.st.labels.lookup l).isNone && !r.st.defLabels.contains l
+    if ls.isEmpty then r else { r with st := { r.st with defLabels := r.st.defLabels ++ ls, labels := r.st.labels ++ ls.map fun l => (l, cs) } }
+  | _ => r
 
 /-- `compileReasoned`, and what it does not read once more: an item of a list in a result without the comma, the semicolon or the `and` at its end (`closedItem`), and a sentence that only announces a
 list as the items of this list (`itemSentences`). Two sorts of lists are not read by it: `joinedLabel`, `conditionAgain`. -/
@@ -47690,9 +47819,12 @@ def compileNoted (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CSta
   | some r' => r'
   | none => ((itemSentences c.idx s).bind fun x => compileItems envs c r s x.1 x.2).getD r
 
+/-- `compileNoted` with the labels of a definition (`CState.withLabels`). -/
+def compileLabelled (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState := c.withLabels (compileNoted envs c s) s
+
 /-- Compile a list of sentences, starting from a compiler state. -/
 def compileAll (envs : List (Codes × Nat)) (c : CState) (ss : List Sentence) : CState :=
-  ss.foldl (compileNoted envs) c
+  ss.foldl (compileLabelled envs) c
 
 theorem compileAll_append (envs : List (Codes × Nat)) (c : CState) (a b : List Sentence) :
     compileAll envs c (a ++ b) = compileAll envs (compileAll envs c a) b := by

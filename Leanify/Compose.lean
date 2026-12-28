@@ -1438,11 +1438,15 @@ def behindSuch (own : List Run → Bool) (object : Bool) : List Run → Nat :=
   go 0 0
 
 /-- A letter in force that `there is` introduces again, while a statement names it that the words alone do not put under `such that`: `There is a real number $s$ such that
-$s\ge0$, and $s\ge1$.` after `Let $s>2$.` In a list, `such that $s\ge0$, $s\ge1$, and $s\le3$`, all statements are about the new one. -/
+$s\ge0$, and $s\ge1$.` after `Let $s>2$.` In a list, `such that $s\ge0$, $s\ge1$, and $s\le3$`, all statements are about the new one. Behind `with` that is so for formulas that `and`
+or `or` joins, and not for `there is $s\in A$ with $s>1$ implies $s>0$`, `… but $s<3$`, `… and $s$ is positive`. -/
 def olderNamed (e : Env) : List Run → Option Codes
   | [] => none
   | r :: rest =>
-    let far := rest.drop (behindSuch (fun _ => false) false rest)
+    let object := (r.fronts.getLast?).any (·.object)
+    let near := behindSuch (fun _ => false) object rest
+    let near := if object then min near ((rest.findIdx? fun s => s.op.isLink || s.op == .but).getD near) else near
+    let far := rest.drop near
     -- (up to a phrase that introduces it once more)
     let next (v : Codes) : List Run := far.takeWhile fun s => !s.fronts.any (·.own.contains v)
     ((r.fronts.flatMap (·.older)).find? fun v => (next v).any fun s => (s.names e ++ (s.tail.map (·.names)).getD []).contains v).orElse fun _ => olderNamed e rest
@@ -2007,6 +2011,9 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       | .ok rs => do
         if let some x := takenAgain e rs then
           if !e.lenient then unclear (unclearAgain x)
+        -- (`If there is no $x\in A$ with $f(x)>1$ whenever $f(x)>0$, then …` where another `x` is in force)
+        if let some v := olderNamed e rs then
+          if !e.lenient then unclear (unclearOlder v)
         -- (`If $a>1$ and $b>2$ if and only if $c>3$, then …`)
         if !e.lenient then
           match (do eval f { e.inside with skeleton := true } .inner (← settle e rs) : R Got) with
@@ -2605,7 +2612,8 @@ def eval : Nat → Env → Place → List Run → R Got
         if !sameGrouping a.clause b.clause then unclear unclearDisplay
         return { ← eval f e pl line with hard := true }
       | (.ok _, .error .unread) => return { ← eval f e pl line with hard := true }
-      | (.error (.unclear _), .ok _) => return ← eval f e pl (← shown f e rs)
+      -- (the display does not say what a chain of equivalences means)
+      | (.error (.unclear msg), .ok _) => if msg == unclearChain then unclear msg else return ← eval f e pl (← shown f e rs)
       | (.error .unread, .ok _) => unclear unclearDisplay
       | (_, .error (.unclear msg)) | (.error (.unclear msg), _) => unclear msg
       | (.error .unread, .error .unread) => unread
@@ -2740,8 +2748,10 @@ def eval : Nat → Env → Place → List Run → R Got
       -- the whole statement, as it is without `for all $x$`)
       let behind (s : Run) : Bool := i > 0 && s.comma && s.op.isLink
       if r.op.isLink && !e.lenient && (all.find? behind).any fun s => ownIn [s] then unclear unclearWhole
+      -- (`$A$ if and only if for every $x$ we have $B$, and therefore $C$`, where nothing from `C` on names `x`: `C` stands beside the equivalence. Not the end of a list)
+      let beside (j : Nat) (s : Run) : Bool := i > 0 && (r.op.isLink || r.op == .or) && s.comma && s.op == .and && !ownIn (all.drop j) && !(j > 0 && (all[j - 1]?).any (·.op == .list))
       let most := if thereIs || subject then all.findIdx? fun s => meet s.again mine else
-        all.findIdx? fun s => (behind s && !ownIn [s]) || (i > 0 && r.op.isLink && parted s)
+        (List.range all.length).find? fun j => (all[j]?).any fun s => (behind s && !ownIn [s]) || (i > 0 && r.op.isLink && parted s) || beside j s
       let rest := all.take (most.getD all.length)
       if (thereIs || subject) && !e.lenient && (all.drop rest.length).any (fun s => meet ((s.names e).filter fun v => !(againOf (all.drop rest.length)).contains v) mine) then
         unclear unclearReach

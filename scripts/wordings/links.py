@@ -2,8 +2,8 @@
 
 An opening (`Moreover,`, `This shows that`, `It is easy to see that`) says nothing: the sentence has the reading of its statement. A reason given by a
 formula is a claim before the statement that it supports (`$A$, since $B$`), a reason in words asserts nothing, and a consequence (`$A$, so $B$`) is the
-next claim. The front of the sentence holds for both. After `that is`, the restatement of an assumption, a condition or a definition counts, after
-several conditions all of them and the restatement, and of a statement both are claimed."""
+next claim. The front of the sentence holds for both. After `that is`, the restatement of an assumption, a condition in front or a definition counts, after
+several conditions all of them and the restatement, and of a statement both are claimed, also of a statement with its condition (`$A$ if $B$, that is, if $C$`)."""
 
 import itertools
 
@@ -108,6 +108,14 @@ CONDITIONS = [
     ("$x$ and $y$ are far apart", "$|x-y|>3$", "$x\\ne y$"),
     ("$x>5$", "$x$ is greater than $5$", "$x>4$"),
     ("$x>5$ or $x<-5$", "$|x|>5$", "$x\\ne0$"),
+]
+# conditions that no reading knows, and those that say the same as the words behind `that is`
+INFORMAL = ["$x$ is large", "$n$ is good", "$x$ and $y$ are far apart"]
+EQUAL = [
+    ("$x$ is positive", "$x>0$"),
+    ("$x>5$", "$x$ is greater than $5$"),
+    ("$n$ is even", "$n=2k$ for some integer $k$"),
+    ("$n$ is even", "there is an integer $k$ with $n=2k$"),
 ]
 RESTATED = [
     ("Suppose that {P}{that Q}. Then {S}.", "Suppose that {Q}. Then {S}."),
@@ -230,6 +238,8 @@ def restatements():
             said = {"{that Q}": that + q, "{that that Q}": "that " + q, "{that if Q}": "if " + q, "{that whenever Q}": "whenever " + q}
             for k, r in said.items():
                 form = form.replace(k, spelling.replace("{r}", r))
+            if form.startswith("Then ") and cases is CONDITIONS and p not in INFORMAL and (p, q) not in EQUAL:
+                plain = plain.replace("{Q}", "{P}") + " " + plain
             if "," in p:
                 plain = plain.replace("{P} and {Q}", "{P}, and {Q}")
             yield tuple(CONTEXT + t.replace("{P}", p).replace("{Q}", q).replace("{S}", s) for t in (form, plain))

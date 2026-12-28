@@ -1396,10 +1396,45 @@ def bodyBlocks (ls : List Codes) (off : Nat) : List (Nat × List Codes) :=
       wrapNotions 0 (blocksOf (after.take j) o1 none []) ++ blocksOf (ls.take i) off none [] ++
         blocksOf (after.drop (j + 1)) o2 none []
 
+/-- Whether the group of a formula that opens in front of `rest` only colours what stands in it, as the macro of a revision does (`\newcommand{\rev}[1]{{\color{red}#1}}`): a comma or another
+sign at the end of a formula or in front of a wide space, `{,}\qquad`, or a wide space with the words of the formula behind it, `{\qquad b\in B}`. `before`: the token in front of it. Not the
+comma of `3{,}14`, and no exponent. -/
+def looseGroup (before : Option Tok) (rest : List PTok) : Bool :=
+  let wide (t : Tok) : Bool := t == .cmd w!"quad" || t == .cmd w!"qquad"
+  match rest with
+  | a :: b :: r =>
+    -- (`\text{,}`: the argument of a command)
+    let argument : Bool := match before with
+      | some (.cmd c) => [w!"text", w!"textrm", w!"textup", w!"textit", w!"textbf", w!"textnormal", w!"mbox", w!"hbox", w!"mathrm", w!"mathbf", w!"mathit", w!"mathsf", w!"mathtt",
+          w!"operatorname", w!"sqrt", w!"frac", w!"tfrac", w!"dfrac", w!"hat", w!"bar", w!"tilde", w!"overline", w!"underline", w!"mathop", w!"mathbin", w!"mathrel", w!"mathpunct",
+          w!"mathord", w!"mathopen", w!"mathclose", w!"phantom"].contains c
+      | some (.msym c) => c == 94 || c == 95
+      | _ => false
+    if argument then false else
+    if [Tok.msym 44, .msym 46, .msym 59].contains a.tok && b.tok == .rbrace then
+      match r with
+      | [] => true
+      | c :: _ => wide c.tok || (match c.tok with | .finish _ | .mclose | .csym 92 | .msym 38 | .ref .label _ => true | _ => false)
+    else wide a.tok && (match before with
+      | some .mopen | some (.mvar _) | some (.mnum _) | some (.msym _) | some (.csym _) | some (.begin _) => true
+      | _ => false)
+  | _ => false
+
+/-- The tokens without the braces of such groups. `st`: the open groups, `true` for one whose braces are left out. -/
+def dropLoose : Option Tok → List Bool → List PTok → List PTok
+  | _, _, [] => []
+  | before, st, t :: ts => match t.tok with
+    | .lbrace => if t.math && looseGroup before ts then dropLoose before (true :: st) ts else t :: dropLoose (some .lbrace) (false :: st) ts
+    | .rbrace => match st with
+      | true :: st => dropLoose before st ts
+      | _ :: st => t :: dropLoose (some .rbrace) st ts
+      | [] => t :: dropLoose (some .rbrace) [] ts
+    | tok => t :: dropLoose (some tok) st ts
+
 /-- Lex one paragraph block (positions relative to its start), continuing the
 math-mode stack. -/
 def lexBlock (macros : Macros) (block : Codes) (st : List Bool) : Option (List PTok × List Bool) :=
-  Lex.lexAux macros (4 * block.length + 16) block 0 st []
+  (Lex.lexAux macros (4 * block.length + 16) block 0 st []).map fun (ts, st) => (dropLoose none [] ts, st)
 
 /-- The paragraph break after a block (none inside an open formula). -/
 def blockBreak (st : List Bool) : List PTok := if st.isEmpty then [⟨.par, 0, false⟩] else []

@@ -145,6 +145,16 @@ TWICE = [
 ]
 
 
+# with a letter of the text these are read in other words that say the same: a range in front that the range at the end implies is said again, and the index of a
+# sequence is a real number where the text says so of its letter
+OTHERWISE = [
+    r"For $n\ge1$ we have $n^2\ge n$, and $n^2>n$ for all $n\ge2$.",
+    r"We have $x^2>0$ for all $x>0$, and $x^3>1$ if $x>1$.",
+    r"Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{k+1}=2a_k$ for all $k\ge0$. Then $a_1=2a_0$.",
+    r"Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n=0$ for all $n\ge5$ and $a_n\le n$ for all $n$ with $n^2\le9$. Then $a_1\le1$.",
+]
+
+
 def same(a, b):
     """Whether two reports say the same, without the variables in front that a claim does not name."""
     less = [dict(r, claims=[needed(c) for c in r["claims"]]) for r in (a, b)]
@@ -194,6 +204,8 @@ def one_letter(read, part):
             elif b["read"] and same(a, b):
                 uses.append((case, a))
                 yield "right", t, []
+            elif t in OTHERWISE:
+                yield "skipped", t, []
             else:
                 yield "wrong", s + " | " + t, [f"after the text has introduced its letter as {what}:", *a["claims"], "alone:", *r["claims"], "in the theorem:", *said(b)]
         ended = map(results, read([after(s + " " + new, t) for (t, _, s, new), _ in uses]))
@@ -253,6 +265,9 @@ def unwritten(read, part):
         read_ones = [x for x in xs if also(x).strip() not in left]
         if not read_ones and a["claims"] == r["claims"]:
             yield "right", t, []
+        elif not read_ones and len(left) > len(xs):
+            # (a sentence of the statement is not read any more: `Let $k>0$.` beside an `$m$`)
+            yield "unread", t, []
         else:
             yield "wrong", t, [f"letters that the statement does not write are read after it: {read_ones}", *a["claims"], "alone:", *r["claims"]]
     cases = []

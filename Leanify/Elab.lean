@@ -5263,12 +5263,12 @@ def otherObjectText (v : Codes) : Codes :=
 from there. -/
 def noteUnsaid (vs : List Codes) : M Unit := modify fun st => { st with unsaid := (vs.filter fun v => !st.letters.contains v).reverse ++ st.unsaid }
 
-/-- Whether the sentence says by the place of the letter `v` that it is an integer: at the index of a sequence or a list of the text, `$a_k=0$`, or as the argument of a function
-on the integers or the natural numbers, `$f(k)=0$` (`Doc.placedLetters`). -/
+/-- Whether the sentence says by the place of the letter `v` that it is an integer: at the index of a sequence or a list of the text, `$a_k=0$`, or of the sentence itself,
+`$x_1,\dots,x_k$`, or as the argument of a function on the integers or the natural numbers, `$f(k)=0$` (`Doc.placedLetters`). -/
 def placedInteger (st : St) (v : Codes) : Bool :=
   let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
   let whole (d : MT) : Bool := match d with | .id r => r == w!"\\mathbb{Z}" || r == w!"\\mathbb{N}" | _ => false
-  st.sentWords.any fun w =>
+  st.sentWords.contains (w!"@whole" ++ v) || st.sentWords.any fun w =>
     let x := (w.drop 6).take 1
     w.drop 7 == v && ((w.take 6 == w!"@index" && (st.seqs.any (·.1 == x) || st.infSeqs.any fun (e, n) => n == x && here e)) ||
       (w.take 6 == w!"@value" && (st.sigDoms.any (fun (e, h, d, _) => h == x && here e && whole d) || st.argDoms.any fun (e, h, d) => h == x && here e && whole d)))
@@ -5287,7 +5287,8 @@ def aloneWhy (st : St) (vs : List Codes) (d : MT) : Option Codes := (Math.aloneI
     else none
   | _, _ => none
 
-/-- Whether the running text says of the index letter `v` that it is a number, and not that it is an integer: `Throughout, $n$ is a real number.` Not where the result has introduced the letter itself. -/
+/-- Whether the running text says of the index letter `v` that it is a number, and not that it is an integer: `Throughout, $n$ is a real number.` Not where the result has introduced the letter itself,
+and not where its place in the sentence says that it is an integer (`$a_n>0$ for all $n\ge1$`). -/
 def saidReal (st : St) (v : Codes) : Bool :=
   -- (`predSaysInt`)
   let rec whole : Nat → Tm → Bool
@@ -5297,7 +5298,7 @@ def saidReal (st : St) (v : Codes) : Bool :=
       | .app (.lam _ _ p) (.loc 0) => whole f p
       | .app (.prim .isInt) (.loc 0) | .app (.prim .isNat) (.loc 0) => true
       | _ => false
-  Math.isIndexLetter v && st.textLetters.contains v && !st.letters.contains v && !(st.opened.any fun o => o.name == v && (o.env == st.curEnv || st.curProved == some o.env)) &&
+  Math.isIndexLetter v && st.textLetters.contains v && !st.letters.contains v && !placedInteger st v && !(st.opened.any fun o => o.name == v && (o.env == st.curEnv || st.curProved == some o.env)) &&
     ((st.fixed.map (·.2)).find? fun b => b.name == v).any fun b => b.ty == .real && match b.pred with
       | some (.lam _ _ p) => !whole 64 p
       | some _ => false

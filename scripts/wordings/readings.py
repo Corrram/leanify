@@ -153,13 +153,14 @@ def ren(s, env):
     return letters(s, lambda c: env.get(c, c))
 
 
-# the letter of a limit, a sum, a supremum
+# the letter of a limit, a sum, a supremum, and that of a set
 OPERATOR = re.compile(r"_\{([a-z])(?=\\to|=|\\in )")
+OF_SET = re.compile(r"\\\{([a-z])(?= : \1\\in )")
 
 
 def atom(s, env):
-    """An atom with its bound letters numbered; the letter of a map `z\\mapsto …` is `d`, those of limits and sums are `big0`, `big1`, …"""
-    own = [c for c in dict.fromkeys(OPERATOR.findall(s)) if c not in env]
+    """An atom with its bound letters numbered; the letter of a map `z\\mapsto …` is `d`, those of limits, sums and sets are `big0`, `big1`, …"""
+    own = [c for c in dict.fromkeys(OPERATOR.findall(s) + OF_SET.findall(s)) if c not in env]
     s = letters(s, lambda c: f"big{own.index(c)}" if c in own else c)
     while True:
         m = re.search(r"(?<![A-Za-z\\])([a-ce-z])\\mapsto ", s)
