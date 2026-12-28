@@ -414,6 +414,19 @@ def headsOf (ts : List PTok) : List Codes := match Natural.headLetters ts with
     | none => Natural.letters ts
   | ls => ls
 
+/-- Whether two letters stand in the same places of a statement, as arguments of one function or as indices of one sequence: `x` and `y` of `$f(x)<f(y)$`, `m` and `n` of `$a_m<a_n$`. -/
+def alike (x y : Codes) (is : Items) : Bool := is.any fun i => match i with
+  | .mt ts => (Natural.letters ts).any fun g => let ls := Natural.argumentsOf [g] ts; ls.contains x && ls.contains y
+  | _ => false
+
+/-- The object of the existence `s` that the condition behind a later statement compares with a new letter, where the words do not say whether it is this object: `x` of `there is no $x$ with
+$f(x)=0$, and $f(x)<f(y)$ whenever $x<y$`. Not of `there is $x$ with $f(x)=0$, and $f(y)>0$ whenever $y>x$`, nor `a` of `there is $a$ with $a>0$, and $f(x)>a$ whenever $a<x$`. -/
+def namedAgain (e : Env) (s : Scope) (u : Run) : Option Codes := do
+  let t ← u.tail
+  if !(u.comma && u.op == .and && u.fronts.isEmpty) || t.kind != .cond then none
+  let ts ← (((t.given.head?).map (·.words)).getD []).findSome? fun i => match i with | .mt ts => some ts | _ => none
+  (headsOf ts).find? fun v => s.own.contains v && (u.names e).contains v && t.own.any fun w => w != v && (Natural.letters ts).contains w && (s.counted || alike v w u.body)
+
 /-- The sort of a statement as a condition: `0` a formula, `2` an object in a set, `3` the word for a formula (`positive`), `4` other words. -/
 def sortOf (is : Items) : Nat :=
   let signs : List Codes := [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"zero"]
@@ -824,6 +837,11 @@ def sized (is : Items) : Bool := [ph!"sufficiently", ph!"large enough", ph!"smal
 def unclearRange : Codes :=
   w!"the condition after `and` at the end names no letter of the range before it: it may be one more condition of the range or a further statement. Put the range first (For all $x\\in X$, …), or put a comma before `and`"
 
+/-- `$f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ or $f(s)\ge f(t)$ for all $s,t\in\mathbb{R}$ with $s\le t$`. -/
+def unclearRangeOr : Codes :=
+  w!"the statement after `or` at the end names no letter of the range before it and has a range of its own: it may be an alternative in the condition of the first range, or one of the whole statement. " ++
+    w!"Put a comma before `or` for an alternative of the whole statement, or put the first range in front (For all $x$ with $C$ or $D$ for all $y$, we have $A$)"
+
 /-- The number of the first items of a range at the end whose commas are those of its list of letters, `for all real numbers $a$, $b$ and $c$`; `0` where it has no such list. -/
 def listOfRange (is : Items) : Nat :=
   let letter (i : Item) : Bool := match i with | .mt ts => (Natural.single ts).isSome | _ => false
@@ -862,8 +880,23 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
       if !isStatement ts || (headsOf ts).isEmpty || !(headsOf ts).all fun v => (e.hyp && e.known.contains v) || e.objects.contains v then none
       let s ← quantifier cond e (is.take j)
       if s.own.isEmpty || meet s.own (lettersIn [.mt ts]) then none else some (s, j)
+    -- (`$f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ or $f(s)\ge f(t)$ for all $s,t\in\mathbb{R}$ with $s\le t$`: the last statement names no letter of the first range and has one
+    -- of its own)
+    let further (j : Nat) : Option (Codes × Scope × Nat) := do
+      let w ← here[j]?
+      if j < 2 || !w.isIn [w!"and", w!"or", w!"but"] || !has [w!"with", w!"satisfying", w!"such"] (here.take j) then none
+      let x := here.drop (j + 1)
+      let i ← x.findIdx? (·.key == w!"for")
+      if !startsStatement (x.take i) then none
+      let s ← quantifier cond e (is.take j)
+      let u ← quantifier cond e (x.drop i)
+      if s.own.isEmpty || u.own.isEmpty || meet s.own (lettersIn x) then none
+      some (if w.key == w!"or" then unclearRangeOr else unclearRange, s, j)
     match (List.range here.length).findSome? second with
     | some (s, j) => .ok (some ({ s with words := is.take j }, is.drop j))
+    | none =>
+    match (List.range here.length).findSome? further with
+    | some (msg, s, j) => if e.lenient then .ok (some ({ s with words := is.take j }, is.drop j)) else unclear msg
     | none =>
     match ends.findSome? fun j => (quantifier cond e (is.take j)).bind fun s => if apart s (is.take j) then none else some (s, j) with
     | none => .ok none
@@ -1186,6 +1219,16 @@ def unclearRangeBeside : Codes :=
 def unclearCounted : Codes :=
   w!"the statement behind `or` does not name the objects that are counted: it may be a part of their condition or an alternative of the whole statement. Put a comma before `or` for an alternative (There are exactly two integers $k$ with $A$, or $B$), or name the object in it for a condition"
 
+/-- `$f(x)\ge0$ whenever $x\ge0$ or $f(x)\le-1$ for some $x<0$`, `$f(x)<f(y)$ whenever $x<y$ or $f(x)>f(y)$ whenever $x<y$`. -/
+def unclearAlternative : Codes :=
+  w!"what stands after `or` has a range or a condition of its own: it may go on with the condition before it, or be an alternative of the whole statement. Put a comma before `or` for an alternative " ++
+    w!"($A$ if $B$, or $C$ for some $y$), or put the condition in front (If $B$ or $C$ for some $y$, then $A$)"
+
+/-- The finding about `x` of `there is no $x$ with $f(x)=0$, and $f(x)<f(y)$ whenever $x<y$`. -/
+def unclearObject (x : Codes) : Codes :=
+  w!"the range or the condition at the end names $" ++ x ++ w!"$, which stands for an object of the statement before it: the words do not say whether it is about this $" ++ x ++
+    w!"$ or introduces another one. Write two sentences, or give the second statement letters of its own ($f(s)<f(t)$ whenever $s<t$)"
+
 /-- `A or B only if C`, `A or B if and only if C`. -/
 def unclearOrLink : Codes :=
   w!"the link at the end may be about the last statement alone or about the whole alternative: write `either` if it is about both (either $A$ or $B$ only if $C$, either $A$ or $B$ if and only if $C$), or write two sentences"
@@ -1399,7 +1442,9 @@ def Env.renewed (e : Env) (exist : Bool) (q : Items) (behind : Bool := false) : 
   if !e.lenient && (lost || (behind && now.all (!·.kind) && before.all (!·.kind) && !apart && !within)) then unclear Natural.reachText
   else if now.all (·.kind) || before.all (!·.kind) then .ok vs
   else if now.all (!·.kind) && before.all (fun g => g.kind && !g.more) then .ok (if apart then vs else [])
-  else if e.lenient then .ok vs else unclear Natural.reachText
+  else if e.lenient then .ok vs else
+  -- (`there is no $x\in\mathbb{R}$ with $f(x)=0$, and $f(x)\le1$ for all $x<0$`: the letter of an object)
+  unclear (match vs.find? e.objects.contains with | some v => unclearObject v | none => Natural.reachText)
 
 /-- The letters that the phrase in front of the statement `is` introduces again (`Env.renewed`). -/
 def Env.anew (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (List Codes) :=
@@ -1971,10 +2016,21 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       return front { s with subject := every.isSome, hard := s.hard || held } rest
     let e' := e.without older
     if let some (s, t) := existFront e' is then
-      return front { s with older } (← runs f { e'.under s with objects := s.own ++ e.objects, olds := older ++ e.olds } op comma t)
+      let rest ← runs f { e'.under s with objects := s.own ++ e.objects, olds := older ++ e.olds } op comma t
+      if let some x := (if e.lenient then none else (rest.drop 1).findSome? (namedAgain e s)) then unclear (unclearObject x)
+      return front { s with older } rest
     if is.head?.any (·.isIn [w!"both", w!"either"]) && startsClause (is.drop 1) then
       match ← runs f e op comma (is.drop 1) with
       | r :: rest =>
+        -- (`either there is no $x$ with $A$ or $B$`, where `B` does not name the object: `either` joins the existence and `B`)
+        let objects := r.fronts.flatMap (·.own)
+        let named (s : Run) : List Codes := (s.names e).filter fun v => !s.tail.any (·.own.contains v)
+        if is.head?.any (·.key == w!"either") && r.group.isEmpty && !r.fronts.isEmpty && r.fronts.all (·.kind == .exist) then
+          let first := rest.takeWhile fun s => s.op == .and && !s.comma
+          let more := rest.drop first.length
+          if more.head?.any fun s => s.op == .or && !meet (named s) objects then
+            let g ← eval f e .inner ({ r with op := .and, comma := false } :: first)
+            return { op, comma, group := is.take 1, that, done := some { g with hard := true } } :: more
         -- (`both $a$ and $b$ are positive`: words of the statement)
         let w := if is.head?.any (·.key == w!"both") then w!"and" else w!"or"
         return (if has [w] r.body || !r.group.isEmpty || !r.fronts.isEmpty then { r with body := is.take 1 ++ r.body } else { r with group := is.take 1 }) :: rest
@@ -2000,6 +2056,9 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
           -- (`If $x\in A$, then $P$, and $Q$ for every $x\in B$` with `x` in force: the range stands in the words of the statement)
           | none => let q := Natural.ownTail body
             if Natural.overAll q then ((Natural.sayings q).map (·.1)).filter e.heldEarlier.contains else [] } : Run), next)
+    -- (`no real number $x$ satisfies $f(x)=0$, and $f(x)<f(y)$ whenever $x<y$`: the forms put the second statement under `no`)
+    if let some (a, _, b) := (if !e.lenient && r.done.isNone && r.body.head?.any (·.isIn [w!"no", w!"some"]) then cut [ph!", and"] r.body else none) then
+      if let some x := namedAgain e { counted := true, own := quantified e.settled a } { r with comma := true, op := .and, body := b } then unclear (unclearObject x)
     let mine ← behindWith e r next
     match next with
     | none => return mine
@@ -2172,6 +2231,17 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
         let whole (t : Scope) : Bool := t.own.any fun v => (lettersIn cur).contains v && !(b.names e).contains v
         if !e.lenient && !c.comma && c.op == .and && b.group.isEmpty && c.tail.any (fun t => t.kind == .all && !whole t && (beside t || (!own.isEmpty && !meet own (c.names e)))) then
           unclear unclearLinks
+      -- (`$f(x)\ge0$ whenever $x\ge0$ or $f(x)\le-1$ for some $x<0$`, `… or $f(x)\le0$ whenever $x\le0$`. Not `$n$ is even if $n=0$ or $n=2k$ for some integer $k$`, `$ab=0$ if $a=0$ or
+      -- $b=0$ for all $a$ and $b$`, `$x^2>1$ if $x>1$ or $x<-1$ for all real numbers $x$`)
+      let other : Bool := (if rs.length > 1 then rs.getLast? else none).any fun c =>
+        let own := newIn e rs.dropLast
+        let before := rs.dropLast.flatMap (·.names e)
+        let bare := match c.body with | [.mt ts] => Natural.bareOn own ts | _ => false
+        let again (t : Scope) : Bool := if t.kind == .some then meet t.own own else
+          !(t.own.any fun v => (lettersIn cur).contains v && !before.contains v) && (meet t.own own || !meet own (c.names e))
+        c.op == .or && !c.comma && c.fronts.isEmpty && !own.isEmpty && !bare && ((after (ph!"unless" :: conditionWords) (r.drop h.length)).isSome || c.tail.any again)
+      if other && !e.lenient then unclear unclearAlternative
+      let (h, rs, new) := if other then (h.take (h.length - 1 - (h.reverse.takeWhile (·.key != w!"or")).length), rs.dropLast, newIn e rs.dropLast) else (h, rs, new)
       -- (`$x^2>1$ if $x>1$ and it is clear that $x^2\ge0$` with a new letter)
       if !e.lenient && !new.isEmpty && (rs.drop 1).any (fun r => r.stated && !r.comma) then unclear unclearLinks
       if new.isEmpty then return (cur, none, some (.cond, comma, r))
@@ -2381,14 +2451,15 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let grp := (rs.drop k).take (i + 1 - k + n)
     if k < i && meet r.again t.own && !e.lenient then unclear unclearReach
     -- (`$x^2=1$ if and only if $x=\pm1$, and $x^2>1$ for all $x>1$`: the equivalence says something of every number `x` alone too. Not `… for all integers $x$`, which says what `x` is.
-    -- `$x\in A$ if and only if $x\in B$, and $f(x)>0$ for all $x\in A$`: under the range the equivalence would say less)
+    -- `$x\in A$ if and only if $x\in B$, and $f(x)>0$ for all $x\in A$`: under the range the equivalence would say less. So would `$n^2$ is even if $n$ is even, and $n^3>1$ for
+    -- all $n>1$`)
     let linked (s : Run) : Bool := t.own.any (s.leaves e)
     -- (`$f(x)=0$ if and only if $x=0$, and $f(x)\le1$ for all $x\in[0,1]$`, where `f` is defined on `[0,1]`: the `x` of the equivalence lies there too)
     let natural (rs : List Run) : Bool := match t.wrap .absurd with
       | .under (.every _ d) _ => e.domains.any fun (f, d') => Math.sameTerm 32 d' d && rs.any fun s => (s.names e).contains f
       | _ => false
     let complete (j : Nat) : Bool :=
-      (grp[j]?).any (fun s => linked s && (s.links t.own || ([Op.iff, .only, .implies, .imply].contains s.op && (grp.take j).any linked))) && !natural (grp.take (j + 1)) &&
+      (grp[j]?).any (fun s => linked s && (s.links t.own || ([Op.iff, .only, .implies, .imply, .cond, .unless].contains s.op && (grp.take j).any linked))) && !natural (grp.take (j + 1)) &&
         ((grp.drop (j + 1)).take (i - k - j)).any fun s => s.comma && !s.op.isLink
     if !e.lenient && !t.parted && (t.narrows || grp.any fun s => (setsIn s.body).any (setsIn t.words).contains) && (List.range grp.length).any complete then unclear unclearRangeBeside
     -- (`There is $x$ with $x^2=a$ if and only if $a\ge0$, for every $a$`: one `x` for all `a`, or the existence as one side of the equivalence? So it is where what stands behind
@@ -3173,6 +3244,8 @@ structure Reading where
   hard : Bool
   free : Bool
   sent : Sent
+  /-- What a reason in front of the statement claims, where it is no part of `sent`. -/
+  reason : Option Sent := none
 
 /-- Whether the range behind `, with` is about a letter that the condition in front introduces, where that condition is read by the forms of the grammar alone:
 `If $v$ is positive, then $A$, with $B$ for $v\ge\frac12$` (`withBehindIf`). -/
@@ -3337,7 +3410,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
     | .ok g =>
       let free := g.names.any (!e.known.contains ·)
       -- (`Suppose that $x=1$, $x=2$, or $x=3$.` introduces `x`: the forms of the grammar do not look at the commas)
-      some (.ok ⟨g.hard || (pl == .hyp && free && has [w!"or"] is && has [[44]] is), free, mk g.clause⟩)
+      some (.ok { hard := g.hard || (pl == .hyp && free && has [w!"or"] is && has [[44]] is), free, sent := mk g.clause })
     | .error (.unclear msg) => finding pl is msg
     | .error .unread => none
   -- (words that join statements in another way than `and` does)
