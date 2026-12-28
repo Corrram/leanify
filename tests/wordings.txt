@@ -9293,7 +9293,7 @@ Let $x$ and $y$ be real numbers. Suppose that $x>1$. Then $x^2>1$. Moreover, if 
 # A number that the words of an object give, in a notion of the object
 
 \begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $H$ be a finite group and let $n\ge1$ be an integer. If $h\in H$ is full, then $h^n=1$. \end{theorem}
-! is defined with $G$ of the result of its definition
+= \begin{definition} Let $K$ be a finite group with $m$ elements. An element $g\in K$ is called \emph{full} if the order of $g$ is $m$. \end{definition} \begin{theorem} Let $H$ be a finite group and let $k\ge1$ be an integer. If $h$ is a full element of $H$, then $h^k=1$. \end{theorem}
 
 \begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $G$ be a finite group and let $n\ge1$ be an integer. If $g\in G$ is full, then $g^n=1$. \end{theorem}
 = \begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $G$ be a finite group and let $m\ge1$ be an integer. If $g\in G$ is full, then $g^m=1$. \end{theorem}
@@ -17988,9 +17988,6 @@ The integer $n$ is even if $n^2$ is even.
 \begin{definition}Let $G$ be a group. An element $x\in G$ is called \emph{shy} if $xy=yx$ for all $y\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups. If every element of $H$ is shy, then $H$ is abelian.\end{theorem}
 = \begin{definition}Let $G$ be a group. An element $x\in G$ is called \emph{shy} if $xy=yx$ for all $y\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups. If all elements of $H$ are shy, then $H$ is abelian.\end{theorem}
 
-\begin{definition}Let $G$ be a group. An element $x\in G$ is called \emph{shy} if $xy=yx$ for all $y\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, let $\varphi\colon G\to H$ be a surjective homomorphism, and let $x\in G$ be shy. Then $\varphi(x)$ is shy.\end{theorem}
-! it can be meant in
-
 \begin{definition}Let $X$ be a metric space and let $A\subseteq X$. A point $a\in A$ is called \emph{lonely} if $d(a,b)\ge1$ for all $b\in A$ with $b\ne a$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, let $B\subseteq Y$ and let $b\in B$ be lonely. Then $d(b,c)\ge1$ for all $c\in B$ with $c\ne b$.\end{theorem}
 ! lies in $Y$
 
@@ -18055,10 +18052,94 @@ Let $X$ be a topological space. Then $X$ is open.
 = \begin{definition}Let $U$ and $V$ be sets. A map $f\colon U\to V$ is called \emph{onto} if for every $y\in V$ there is $x\in U$ with $f(x)=y$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be sets, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be onto maps. Then $g\circ f$ is onto.\end{theorem}
 
 \begin{definition}Let $G$ be a group. An element $z\in G$ is called \emph{shy} if $zg=gz$ for all $g\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, and let $f\colon G\to H$ be a surjective homomorphism. If $a\in G$ is shy, then $f(a)$ is shy.\end{theorem}
-= \begin{definition}Let $K$ be a group. An element $z\in K$ is called \emph{shy} if $zg=gz$ for all $g\in K$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, let $f\colon G\to H$ be a surjective homomorphism and let $a$ be a shy element of $G$. Then $f(a)$ is a shy element of $H$.\end{theorem}
+~ \begin{definition}Let $K$ be a group. An element $z\in K$ is called \emph{shy} if $zg=gz$ for all $g\in K$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, let $f\colon G\to H$ be a surjective homomorphism and let $a$ be a shy element of $G$. Then $f(a)$ is a shy element of $G$.\end{theorem}
 
 \begin{definition}Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{tame} if $A$ is open in $X$ and closed in $X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a homeomorphism, and let $A$ be a tame subset of $X$. Then $f(A)$ is tame.\end{theorem}
-= \begin{definition}Let $Z$ be a topological space. A subset $A$ of $Z$ is called \emph{tame} if $A$ is open in $Z$ and closed in $Z$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a homeomorphism, and let $A$ be a tame subset of $X$. Then $f(A)$ is a tame subset of $Y$.\end{theorem}
+~ \begin{definition}Let $Z$ be a topological space. A subset $A$ of $Z$ is called \emph{tame} if $A$ is open in $Z$ and closed in $Z$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a homeomorphism, and let $A$ be a tame subset of $X$. Then $f(A)$ is a tame subset of $X$.\end{theorem}
 
 \begin{definition}Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{tame} if $A$ is open in $X$ and closed in $X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a continuous map, and let $B$ be a tame subset of $Y$. Then $f^{-1}(B)$ is tame.\end{theorem}
-= \begin{definition}Let $Z$ be a topological space. A subset $A$ of $Z$ is called \emph{tame} if $A$ is open in $Z$ and closed in $Z$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a continuous map, and let $B$ be a tame subset of $Y$. Then $f^{-1}(B)$ is a tame subset of $X$.\end{theorem}
+~ \begin{definition}Let $Z$ be a topological space. A subset $A$ of $Z$ is called \emph{tame} if $A$ is open in $Z$ and closed in $Z$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a continuous map, and let $B$ be a tame subset of $Y$. Then $f^{-1}(B)$ is a tame subset of $Y$.\end{theorem}
+
+# A word that the vocabulary knows for one kind of structures is not said of another kind
+#vocab structures
+
+Every nonabelian simple group is perfect.
+! the vocabulary knows `perfect` for fields only
+
+Let $G$ be a perfect group and let $N$ be a normal subgroup of $G$. Then $G/N$ is perfect.
+! $G$ is a group here
+
+Let $R$ be a commutative ring. If $R$ is simple, then $R$ is a field.
+! the vocabulary knows `simple` for groups only, and $R$ is a ring here
+
+Every simple module over a commutative ring is cyclic.
+! the vocabulary knows `simple` for groups only
+
+Every principal ideal domain is normal.
+! the vocabulary knows `normal` for topological spaces only
+
+Let $K$ be a field of characteristic $0$. Then every algebraic extension of $K$ is separable.
+! the vocabulary knows `separable` for topological spaces only
+
+Every finite lattice is complete.
+! say `a complete lattice`
+
+Let $G$ be a compact group. Then $G$ is finite.
+! define the word for it in the article (`A group $G$ is called \emph{compact} if
+
+Let $R$ be a commutative Noetherian ring and let $I$ be an ideal of $R$. Then $I$ is finitely generated.
+! $I$ is an ideal here
+
+Let $R$ be a commutative ring and let $M$ be a module over $R$. If $M$ is finitely generated, then $M$ is finite.
+! say `a finitely generated module over $R$`
+
+\begin{definition} A ring $R$ is called \emph{tame} if $R$ is simple. \end{definition} \begin{theorem} Every field is tame. \end{theorem}
+! the vocabulary knows `simple` for groups only, and here it is said of a ring
+
+Every finite integral domain is a perfect field.
+= Let $R$ be a finite integral domain. Then $R$ is a perfect field.
+
+Every algebraically closed field is perfect.
+= Let $K$ be an algebraically closed field. Then $K$ is perfect.
+
+Every subspace of a separable metric space is separable.
+= Let $X$ be a separable metric space and let $Y$ be a subspace of $X$. Then $Y$ is separable.
+
+\begin{definition} A group $G$ is called \emph{perfect} if for every $x\in G$ there are $a,b\in G$ with $x=ab$. \end{definition} \begin{theorem} Every nonabelian simple group is perfect. \end{theorem}
+= \begin{definition} A group $H$ is called \emph{perfect} if for every $y\in H$ there are $a,b\in H$ with $y=ab$. \end{definition} \begin{theorem} Let $G$ be a nonabelian simple group. Then $G$ is perfect. \end{theorem}
+
+# A homomorphism of rings is a ring homomorphism, one of vector spaces a linear map
+#vocab structures
+
+Let $R$ and $S$ be rings, and let $f\colon R\to S$ be a homomorphism. Then $f(a+b)=f(a)+f(b)$ for all $a,b\in R$.
+= Let $R$ and $S$ be rings, and let $f\colon R\to S$ be a ring homomorphism. Then $f(a+b)=f(a)+f(b)$ for all $a,b\in R$.
+
+Let $K$ and $L$ be fields. Every homomorphism $f\colon K\to L$ is injective.
+= Let $K$ and $L$ be fields. Every ring homomorphism $f\colon K\to L$ is injective.
+
+Let $V$ and $W$ be vector spaces, and let $f\colon V\to W$ be a homomorphism. Then $f(0)=0$.
+= Let $V$ and $W$ be vector spaces, and let $f\colon V\to W$ be a linear map. Then $f(0)=0$.
+
+Let $V$ and $W$ be vector spaces over a field $K$, and let $f\colon V\to W$ be an isomorphism. Then $f(cv)=cf(v)$ for all $c\in K$ and $v\in V$.
+= Let $V$ and $W$ be vector spaces over a field $K$, and let $f\colon V\to W$ be a linear isomorphism. Then $f(cv)=cf(v)$ for all $c\in K$ and $v\in V$.
+
+Let $G$ and $H$ be groups, and let $f\colon G\to H$ be a homomorphism. Then $f(1)=1$.
+= Let $G$ and $H$ be groups, and let $f\colon G\to H$ be a group homomorphism. Then $f(1)=1$.
+
+Let $R$ and $S$ be isomorphic rings. If $R$ is a field, then $S$ is a field.
+= Let $R$ and $S$ be rings such that there is an isomorphism $f\colon S\to R$. If $R$ is a field, then $S$ is a field.
+
+Let $V$ and $W$ be vector spaces over a field $K$. If $V$ and $W$ are isomorphic, then $\dim V=\dim W$.
+= Let $V$ and $W$ be vector spaces over a field $K$. If there is a linear isomorphism $f\colon V\to W$, then $\dim V=\dim W$.
+
+Let $R$ and $S$ be rings, and let $f\colon R\to S$ be a group homomorphism. Then $f(0)=0$.
+! say what is respected (`a ring homomorphism`
+
+Let $R$ be a ring and let $G$ be a group. If $R$ is isomorphic to $G$, then $R$ is finite.
+! one of the two objects is a ring, the other a group
+
+Let $L$ and $M$ be isomorphic lattices. If $L$ is finite, then $M$ is finite.
+! each of the two objects is an ordered set
+
+Let $V$ and $W$ be vector spaces, and let $f\colon V\to W$ be a linear map. Then $f$ is continuous.
+! the vocabulary knows `continuous` for maps between topological spaces only
