@@ -19409,6 +19409,30 @@ We have $n^2\ge9$ for every integer $n\ge3$. If $n$ is a prime, then $n\ge2$.
 Every tree $T$ is connected. If $T$ is a graph with $3$ vertices, then $T$ has at most $3$ edges.
 ! is not defined outside the phrase that introduces it
 
+We have $x^2>0$ for all $x>0$. If $x$ is an integer greater than $1$, then $x^2\ge4$.
+= We have $x^2>0$ for all $x>0$. If $m$ is an integer greater than $1$, then $m^2\ge4$.
+
+We have $x^2>0$ for all $x<0$. If $x$ is a real number less than $-1$, then $x^2>1$.
+= We have $x^2>0$ for all $x<0$. If $t$ is a real number less than $-1$, then $t^2>1$.
+
+We have $x^2>0$ for all $x>0$. If $x$ is a positive real number less than $1$, then $x^2<x$.
+= We have $x^2>0$ for all $x>0$. If $t$ is a positive real number less than $1$, then $t^2<t$.
+
+We have $x^2>0$ for all $x>0$. Suppose that $x$ is an integer greater than $1$. Then $x^2\ge4$.
+= We have $x^2>0$ for all $x>0$. Suppose that $m$ is an integer greater than $1$. Then $m^2\ge4$.
+
+We have $x^2>0$ for all $x>0$. If $x>1$ is an integer, then $x^2\ge4$.
+= We have $x^2>0$ for all $x>0$. If $m>1$ is an integer, then $m^2\ge4$.
+
+We have $x^2>1$ for all $x>1$. If $x$ is an integer greater than $0$, then $x\ge1$.
+= We have $x^2>1$ for all $x>1$. If $m$ is an integer greater than $0$, then $m\ge1$.
+
+We have $x^2>0$ for all $x>0$. If $x$ is an integer less than $1$, then $x\le0$.
+! its letter holds in that sentence alone
+
+We have $x^2>0$ for all $x>0$. Suppose that $x$ is an integer less than $1$. Then $x\le0$.
+! its letter holds in that sentence alone
+
 # A condition inside a reason is one of the reason alone
 
 Let $x$ be a real number. We have $x^2\ge0$, because $x^2>0$ if $x\ne0$.
@@ -19719,6 +19743,39 @@ We have $x^2\le x$ for $0\le x\le1$, and $x^2\le1$ for $|x|\le1$.
 
 We have $x^2>1$ for $|x|>1$ and $x^2\le1$ for $|x|\le1$.
 = We have $x^2>1$ for $|x|>1$. We have $x^2\le1$ for $|x|\le1$.
+
+We have $2^n>n$ for all $n\ge0$, and $2^n\le n^2$ for $2\le n\le4$.
+= We have $2^n>n$ for all $n\ge0$. We have $2^n\le n^2$ for $2\le n\le4$.
+
+We have $2^n\le n^2$ for $2\le n\le4$ and $2^n>n$ for all $n\ge0$.
+= We have $2^n\le n^2$ for $2\le n\le4$. We have $2^n>n$ for all $n\ge0$.
+
+We have $n!\le2^n$ for $1\le n\le3$ and $n!\ge n$ for $4\le n\le7$.
+= We have $n!\le2^n$ for $1\le n\le3$. We have $n!\ge n$ for $4\le n\le7$.
+
+Let $N$ be a positive integer. We have $2^n>n$ for all $n\ge0$, and $n^2\le N^2$ for $1\le n\le N$.
+= Let $N$ be a positive integer. We have $2^n>n$ for all $n\ge0$. We have $n^2\le N^2$ for $1\le n\le N$.
+
+We have $n^2\ge n$ for all $n\ge0$, and $n^2\le9$ for $|n|\le3$.
+= We have $n^2\ge n$ for all $n\ge0$. We have $n^2\le9$ for all integers $n$ with $|n|\le3$.
+
+We have $2^m\le2^n$ for $m\le n$, and $2^n>n$ for all $n\ge0$.
+= We have $2^m\le2^n$ for all integers $m$ and $n$ with $m\le n$. We have $2^n>n$ for all $n\ge0$.
+
+We have $n^2>0$ for $n\ne0$ and $n+1>1$ for all $n>0$.
+= We have $n^2>0$ for $n\ne0$. We have $n+1>1$ for all $n>0$.
+
+We have $n!\le2^n$ for $n=1,2,3$ and $n!>2^n$ for all $n>3$.
+= We have $n!\le2^n$ for $n=1,2,3$. We have $n!>2^n$ for all $n>3$.
+
+We have $x^2\le9$ for $x=1,2,3$ and $x^2>9$ for all $x>3$.
+= We have $x^2\le9$ for $x=1,2,3$. We have $x^2>9$ for all $x>3$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n=0$ for all $n\ge5$ and $a_n\le n$ for $n^2\le9$. Then $a_1\le1$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n=0$ for all $n\ge5$ and $a_n\le n$ for all $n$ with $n^2\le9$. Then $a_1\le1$.
+
+We have $k^2\ge0$ for all $k\ge0$, and $k^2\le1$ for $0<k<1$.
+! no integer is within the bound on $k$
 
 # A formula at the end of a row beside a range in another row
 
@@ -20048,6 +20105,18 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. The
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(x)\ge0$ whenever $x\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(y)\ge0$ for all $y\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ if and only if $f(x)=0$ for some $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ for all $x,y\in\mathbb{R}$ with $x<y$ if and only if $f(t)=0$ for some $t\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ whenever $x\ge0$ if and only if there is no $x\ge0$ with $f(x)<0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x\ge0$ if and only if there is no $t\ge0$ with $f(t)<0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ if and only if $f(x)<0$ for all $x<0$ and $f(x)>0$ for some $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ for all $x,y\in\mathbb{R}$ with $x<y$ if and only if $f(s)<0$ for all $s<0$ and $f(t)>0$ for some $t>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x\in\mathbb{R}$ with $f(x)=0$ if and only if $f(x)<f(y)$ whenever $x<y$.
+! the words do not say whether it is about this $x$
 
 # A notation for a map, with a sign that has a usual meaning
 

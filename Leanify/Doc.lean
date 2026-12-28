@@ -30125,7 +30125,8 @@ def saysReal (v : Codes) : MT → Bool
 
 /-- The words of a noun phrase in front of its letter or its complement, without the article: `compact subset` of `a compact subset $K$ of $X$`. -/
 def headWords (np : List Chunk) : List Codes :=
-  let ends : List Codes := [w!"of", w!"with", w!"such", w!"that", w!"in", w!"on", w!"from", w!"to", w!"whose", w!"which", w!"having", w!"for", w!"over", w!"between"]
+  let ends : List Codes := [w!"of", w!"with", w!"such", w!"that", w!"in", w!"on", w!"from", w!"to", w!"whose", w!"which", w!"having", w!"for", w!"over", w!"between", w!"greater", w!"less",
+    w!"larger", w!"smaller", w!"at", w!"strictly", w!"not", w!"exceeding", w!"divisible", w!"dividing", w!"coprime", w!"congruent", w!"satisfying", w!"containing"]
   let ws := (np.takeWhile fun c => match c with | .w w => !ends.contains w | _ => false).filterMap fun c => match c with | .w w => some w | _ => none
   if ws.head?.any [w!"a", w!"an"].contains then ws.drop 1 else ws
 
@@ -30186,6 +30187,27 @@ def hypNumberFacts (v : Codes) (h : Clause) : List Tm :=
     | false, true => .lt x c
     | false, false => .le x c) ++ signFacts v 8 h
 
+/-- What a hypothesis says that the letter `v` is, `$x$ is an integer greater than $1$` and `$x>1$ is an integer`: its formula and the noun phrase. -/
+def kindsOf (v : Codes) : Nat → Clause → List (MT × List Chunk)
+  | 0, _ => []
+  | f + 1, k => match k with
+    | .isA m np false => (match m with
+      | .id w | .chain (.id w) _ => if w == v then [(m, np)] else []
+      | _ => [])
+    | .both ks => ks.flatMap (kindsOf v f)
+    | _ => []
+
+/-- What the hypotheses `hs` say of the number `v` alone (`hypNumberFacts`), also by a noun: `an integer greater than $1$`, `a positive real number`. -/
+def hypFacts (v : Codes) (hs : List Clause) : M (List Tm) := do
+  let mut out := hs.flatMap (hypNumberFacts v)
+  for (m, np) in hs.flatMap (kindsOf v 8) do
+    let np := match np with | .w a :: r => if a == w!"a" || a == w!"an" then r else np | _ => np
+    let st ← get
+    let bs ← tryCatch (binderInfos (.noun (Grammar.withVarAt np v)) (st.envBinders.filter (·.name != v))) fun _ => pure []
+    set st
+    out := out ++ hypNumberFacts v (.fact m) ++ ((bs.find? (·.name == v)).map numberFacts).getD []
+  pure out
+
 /-- Whether a condition gives a number its value (`$p=2$`, `$p=2$ or $p=3$`). -/
 def givesValue : Tm → Bool
   | .eq (.loc 0) a | .eq a (.loc 0) => (Elab.figure a).isSome
@@ -30200,7 +30222,7 @@ def leaveOne (s t : Tm) : Bool := match boundInFigures s, boundInFigures t with
 /-- Whether a range says something of its letter that the binder `b` does not say (`$x>0$` in front of `If $x<1$, …`): the letter of the range is one of `olds`, `none` if the range is not known.
 Two that exclude each other (`for all $x\in[0,1]$`, `If $x>1$, …`) or leave one number (`for all $x\ge0$`, `If $x\le0$, …`) are about two letters, and so is a bound that holds in all of the range (`for all $x>0$`, `If $x\ge0$, …`,
 `If $x\ne0$, …`).
-Nothing is lost where the condition gives the value (`for every prime $p$`, `If $p=2$, …`). `more`: what the condition says of the letter besides (`hypNumberFacts`). `noun`: a noun says what
+Nothing is lost where the condition gives the value (`for every prime $p$`, `If $p=2$, …`). `more`: what the condition says of the letter besides (`hypFacts`). `noun`: a noun says what
 the letter is (`If $A$ is a matrix, …` after a statement about every subset `A`). -/
 def rangeSaysMore (st : St) (olds : List BindInfo) (b : BindInfo) (more : List Tm := []) (noun : Bool := false) : Bool := match olds.find? (·.name == b.name) with
   | none => true
@@ -30233,20 +30255,24 @@ def closedByWords (hs : List Clause) (bs : List BindInfo) : M Unit := do
   let st ← get
   if st.closed.isEmpty then return
   for b in bs do
-    if !st.standing.contains b.name && !(closedRange st b.name).any (fun r => hs.any (introducesAgain b.name r 8)) then closedBefore b (hs.flatMap (hypNumberFacts b.name))
+    if !st.standing.contains b.name && !(closedRange st b.name).any (fun r => hs.any (introducesAgain b.name r 8)) then closedBefore b (← hypFacts b.name hs)
 
 /-- A sentence with the conditions behind the sides of an equivalence or behind one of several statements as ranges, where they introduce letters of `whenever` that are not in force (`held`) and that the statement names:
-`$f$ is increasing if and only if $f(x)\\le f(y)$ whenever $x\\le y$.` -/
+`$f$ is increasing if and only if $f(x)\\le f(y)$ whenever $x\\le y$.` Not where a part behind it says that there is an object with this name, which the condition is not about
+(`$f(x)<f(y)$ whenever $x<y$ if and only if there is $x$ with $f(x)=0$`, `conditionFirst`). -/
 def sidesApart (whenever held : List Codes) (s : Sent) : Sent :=
-  let side (c : Clause) : Clause := match c with
+  let side (later : List Clause) (c : Clause) : Clause := match c with
     | .under (.ifCond φ) k =>
       let new := (freeIds 64 [] φ).eraseDups.filter fun v => whenever.contains v && !held.contains v
+      if new.any (later.flatMap fun k => existing true 16 k ++ thereIn 16 k).contains then c else
       (match k with
       | .scoped m [] none none | .fact m => if !new.isEmpty && new.all (freeIds 64 [] m).contains then .forCond m φ else c
       | _ => c)
     | _ => c
   match s with
-  | .claims tp hs ps => .claims tp hs (ps.map fun p => { p with clause := match p.clause with | .iffC a b => .iffC (side a) (side b) | c => if ps.length > 1 then side c else c })
+  | .claims tp hs ps => .claims tp hs (ps.zipIdx.map fun (p, i) =>
+    let later := (ps.drop (i + 1)).map (·.clause)
+    { p with clause := match p.clause with | .iffC a b => .iffC (side (b :: later) a) (side later b) | c => if ps.length > 1 then side later c else c })
   | s => s
 
 /-- The letters of the formulas that stand behind `whenever` (`SentCtx.wheneverOf`). -/
@@ -30302,7 +30328,7 @@ def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List 
     | none => !new.any fun o => o.name == v && (match o.bind with | .every _ d => (Math.aloneOf d).2 | .ifCond φ => !saysReal v φ | .many _ => true | _ => false)
   if !st.closed.isEmpty && (if how == .byLet then st.sentWords.any [w!"suppose", w!"assume"].contains else st.lead != .every) then
     for b in bs do
-      if !byWords b.name && !st.standing.contains b.name then closedBefore b (hs.flatMap (hypNumberFacts b.name)) ((nounOf b.name).any (·.2))
+      if !byWords b.name && !st.standing.contains b.name then closedBefore b (← hypFacts b.name hs) ((nounOf b.name).any (·.2))
   let names := bs.map (·.name)
   let kept := dropHidden st bs
   let old := st.envBinders.filter fun b => names.contains b.name && !kept.any (·.name == b.name)
