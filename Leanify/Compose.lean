@@ -933,8 +933,8 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
       let last : Items := match cutLast [ph!"and", ph!"or"] (is.take j) with | some (_, _, x) => x | none => []
       -- (`such that $x>3$ and every $y\in B$ is negative`: the last words name `B` alone, `y` is their own)
       let states := startsStatement last && last.any (·.isIn verbWords)
-      -- (`with $x\le y$ and $f(s)\le1$ for all $s<0$`: the `s` of the last words is their own too)
-      let ls := if states || has [w!"for"] last then freeIn e last else lettersIn last
+      -- (`with $x\le y$ and $f(s)\le1$ for all $s<0$`: the `s` of the last words is their own too, and not the `x` of `or $f(s)>0$ for all $s>x$`)
+      let ls := if states || has [w!"for"] last then freeIn (e.with s.own) last else lettersIn last
       -- (`for all $x>0$ and all $n\ge1$`: a range of its own, also where an `n` is in force. `for all $x>0$ and $n\ge1$` after `Let $a_n=\frac1n$ for $n\ge1$.`)
       let ranges : Bool := !states && (last.head?.any (·.isIn [w!"all", w!"every", w!"each", w!"any"]) || match last with
         | [.mt ts] => !(headsOf ts).isEmpty && (headsOf ts).all e.indices.contains
@@ -950,7 +950,7 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
           if xs.isEmpty || !isStatement ts || meet xs (Natural.letters ts) || !(headsOf ts).all own.contains then none else (headsOf ts).head?
         | _, _ => none
       if let some v := (if e.lenient then none else outer) then unclear (unclearOuter v) else
-      if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !ranges && !bare && !e.lenient then
+      if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !(has [w!"for"] last && ls.any s.own.contains) && !ranges && !bare && !e.lenient then
         unclear (if (is[j - last.length - 1]?).any (·.key == w!"or") then unclearRangeElse else unclearRange)
       else .ok (some ({ s with words := is.take j }, is.drop j))
   | _ => .ok none
