@@ -3465,8 +3465,8 @@ def assumeAsLet (ts : List PTok) : Option (List PTok) :=
   (`satisfy $φ$`) is `Let $x,y\in A$ such that $φ$`, after each binder with its set;
 * `[Then] $x$ satisfies DISPLAY` of letters is `[Then] DISPLAY`;
 * `If $x$ is positive, then so is $y$.` is `If $x$ is positive, then $y$ is positive.`;
-* `If $φ$, $ψ$[ and $χ$], then …` is `If $φ$ and $ψ$ [and $χ$], then …`; `$φ$ and $ψ$ imply
-  $χ$` is `If $φ$ and $ψ$, then $χ$`;
+* `If $φ$, $ψ$[ and $χ$], then …` is `If $φ$ and $ψ$ [and $χ$], then …`, also behind an opening
+  (`Moreover, if $φ$, $ψ$, then …`); `$φ$ and $ψ$ imply $χ$` is `If $φ$ and $ψ$, then $χ$`;
 * `such that[,] if $φ$ [and $χ$], then $ψ$` is `such that $φ$ implies $ψ$`;
 * `with equality if and only if $φ$ or $ψ$` has one formula `$φ\lor ψ$` (`and`: `\land`);
 * `for all $x$, $y\in A$ …` is `for all $x,y\in A$ …`, and `for all integers $m$, $n$ we have`
@@ -3648,9 +3648,13 @@ def statementWordings (ts0 : List PTok) : List PTok :=
         | _ => ts3)
       | _ => ts3)
     | [] => ts3
-  -- `If $φ$, $ψ$, then …`: `If $φ$ and $ψ$, then …`
-  let ts3 : List PTok := match ts3 with
+  -- `If $φ$, $ψ$, then …`: `If $φ$ and $ψ$, then …`, also behind an opening (`Moreover, if $φ$, $ψ$, then …`, `Then if …`). There a list with an `and` is
+  -- read as it is, but not beside `where` (`…, where $x$ and $y$ are real numbers`)
+  let opening : List PTok := let ws := ts3.takeWhile fun p => !p.math && !isW p [w!"if"] && (match p.tok with | .word _ => true | t => t == Tok.punct 44)
+    if ws.length ≤ 5 then ws else []
+  let ts3 : List PTok := opening ++ match ts3.drop opening.length with
     | i :: rest =>
+      let ts3 := i :: rest
       if !isW i [w!"if"] then ts3 else
       let rec conds : Nat → List PTok → List PTok → Option (List PTok × List PTok)
         | 0, _, _ => none
@@ -3668,9 +3672,12 @@ def statementWordings (ts0 : List PTok) : List PTok :=
             else none
           | _ => none
       (match conds 8 rest [] with
-      | some (cs, tail) => if cs.any (fun p => isW p [w!"and"]) then i :: cs ++ tail else ts3
+      | some (cs, tail) =>
+        let written := rest.take (rest.length - tail.length)
+        if cs.any (fun p => isW p [w!"and"]) && (opening.isEmpty || !(written.any fun p => isW p [w!"and"]) || tail.any fun p => isW p [w!"where"]) then
+          i :: cs ++ tail else ts3
       | none => ts3)
-    | [] => ts3
+    | [] => []
   -- `[Then] $φ$ and $ψ$ imply $χ$.`: `If $φ$ and $ψ$, then $χ$.`
   let ts3 : List PTok :=
     let (lead, body) : List PTok × List PTok := match ts3 with
@@ -16990,6 +16997,10 @@ def sameObject (v : Codes) (b : Bind) : M Bool := do
   | [new] => pure (old.ty == new.ty && (conds old).all (conds new).contains && (conds new).all (conds old).contains)
   | _ => pure false
 
+/-- The words of the finding about a letter that a sentence uses for two things. -/
+def twoThings (v : Codes) : Codes :=
+  w!"the sentence uses $" ++ v ++ w!"$ for two things: before the phrase that binds it, where nothing says what it is, and in the phrase (`every integer $n$ …`, `there is an integer $n$ …`). Use another letter for one of them, or put the phrase in front of all that it is about (For every integer $n$, …)"
+
 /-- The finding about a letter that a sentence uses for two things: before a phrase that binds it, where nothing introduces it, and in the phrase. In
 `$n+a>c$ and every integer $n>a$ is even` the first `n` is no integer of the phrase, and the text does not say what it is. A range at the end
 (`$f(x)>0$ for all $x\in A$`) and a condition there bind the letter in what stands before them. Or about a letter that an earlier claim of the result
@@ -17035,7 +17046,7 @@ def usedTwice (sc : Scope) (toks : List PTok) : M (Option Codes × List Codes) :
       let binds (front : Bool) : M (Option Codes × List Codes) := match phrase r with
         | none => go f r w seen bound early late
         | some (ls, own, ts, r') => match (if front then own.find? seen.contains else none) with
-          | some v => pure (some (w!"the sentence uses $" ++ v ++ w!"$ for two things: before the phrase that binds it, where nothing says what it is, and in the phrase (`every integer $n$ …`, `there is an integer $n$ …`). Use another letter for one of them, or put the phrase in front of all that it is about (For every integer $n$, …)"), late)
+          | some v => pure (some (twoThings v), late)
           | none => do
             let plural : Option Bool := match r with
               | i :: .mt _ :: _ => if w == w!"for" && i.isIn [w!"all"] then some true else if w == w!"there" && i.isIn [w!"are", w!"exist"] then some false else none
@@ -17262,15 +17273,19 @@ def rangeOverCondition (sc : Scope) (toks : List PTok) : M (Except Codes (List P
   if Natural.has (w!"if" :: w!"then" :: Natural.binderWords) cond then return .ok toks
   let some (a, _, q) := Natural.cutLast [[w!"for"]] b | return .ok toks
   let some (.mt ts) := q.find? (·.isM) | return .ok toks
-  -- (the letter of the range: `n` of `$n\ge N$`, `k` of `$1\le k\le n$`)
+  -- (the letters of the range: `n` of `$n\ge N$`, `k` of `$1\le k\le n$`, `a` and `b` of `all real numbers $a$ and $b$`)
   let ls := Natural.introduces { avoid := [] } ts
-  let own := ((partsAt Flex.isRelTok (Natural.bodyOf ts)).map fun p => (Natural.lettersIn [Natural.fm 0 p]).filter ls.contains).find? (!·.isEmpty) |>.getD []
+  let own := (((partsAt Flex.isRelTok (Natural.bodyOf ts)).map fun p => (Natural.lettersIn [Natural.fm 0 p]).filter ls.contains).find? (!·.isEmpty) |>.getD []) ++
+    (Natural.phraseNames (Natural.say 0 [w!"for"] ++ q)).map (·.1)
   -- (`If $(a_n)$ is bounded, then $|a_n|\le M$ for all $n$.`: the condition names the whole sequence, and no index)
   let mut used : List Codes := []
   for i in cond do
     if let .mt ts := i then
       if (Natural.sequenceLetter ts).isSome then continue
-      if let some m := (Math.simplify (ts.length + 1) (Natural.bodyOf ts)).bind Math.parseDisplay then
+      -- (a list, `$a,b>0$` or `$a>0,b>0$`: part by part)
+      let b := Natural.bodyOf ts
+      let formula (p : List PTok) : Option MT := (Math.simplify (p.length + 1) p).bind Math.parseDisplay
+      for m in (match formula b with | some m => [m] | none => (partsAt (· == Tok.msym 44) b).filterMap formula) do
         used := used ++ (← newLetters sc m)
   let some v := own.find? used.contains | return .ok toks
   -- (`If $a>2$, then $A$, and $B$ for every $a>1$`: the condition introduces the letter itself, and the range is one of the last statement. Behind a semicolon
@@ -19953,6 +19968,11 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
     if b.ty == .real && names.contains b.name && !Elab.boundedBoth all b.name conds then
       let ofClaims := fs.flatMap (MT.valueTerms b.name 64)
       let terms := ofClaims ++ says.flatMap (MT.valueTerms b.name 64)
+      -- (`For every function $f\colon[0,1]\to\mathbb{R}$, if $f(x)=f(y)$, then $x=y$.`: a function that the same words introduce before the letter)
+      let own : Scope := ((bs.take j).map fun (o : BindInfo) => (o.name, o.ty)).reverse
+      let inner : Bool ← if !(own.any fun (_, t) => match t with | .fn .real _ => true | _ => false) then pure false else
+        pure (← Elab.valueRanges sc b.name terms).isEmpty
+      let sc := if inner then own ++ sc else sc
       -- (`$f(x+y)>0$ for all $x<y$`: that the term exists is a condition on both letters, which the last of them has)
       let last := if named.contains b.name then (all.drop (j + 1)).filter fun w => names.contains w && !Elab.boundedBoth all w conds else []
       if !last.isEmpty then
@@ -19977,7 +19997,7 @@ def rangedBinders (nat : Bool) (sc : Scope) (bs : List BindInfo) (alone named : 
           if let some p := p then
             out := out.zipIdx.map fun (x, i) => if i != j then x else
               let q := x.pred.map (shift 1 0)
-              match Elab.newConditions ((q.map Elab.atLetter).getD .tt) (shift 1 0 (shift j 1 p)) with
+              match Elab.newConditions ((q.map Elab.atLetter).getD .tt) (shift 1 0 (if inner then p else shift j 1 p)) with
               | [] => x
               | more => { x with pred := some (.lam .real .tt (more.foldl Tm.mkAnd ((q.map fun q => Tm.app q (.loc 0)).getD .tt))) }
   pure out
@@ -28494,6 +28514,33 @@ def letterCondition (outer : Scope) (binds : List Bind) (cls : List CClause) : M
   if !new.any (fun (v : Codes) => v == [101] || v == [105]) then return (binds, cls)
   return (binds ++ [.ifCond φ], [{ cl with clause := k }])
 
+/-- `If $x>0$, then for all real numbers $x$ and $y$, …`: the condition names a letter that only the phrase behind it introduces. It would be about another `x`, which nothing
+else names, and the statement would have no condition. One letter is one thing in a sentence: the finding of `usedTwice`. -/
+def notBehindCondition (outer : Scope) (binds : List Bind) (k : Clause) : M Unit := do
+  let one (b : Bind) : List MT × List Codes := match b with
+    | .ifCond φ => ([φ], [])
+    | b => ([], lettersOfBind b ++ listsOfBind b)
+  let rec around : Nat → Clause → List (List MT × List Codes)
+    | 0, _ => []
+    | f + 1, k => match k with
+      | .ifThen φ k => ([φ], []) :: around f k
+      | .ifClause h k => (statedIn 16 h, []) :: around f k
+      | .under b k => (eachBind 8 b).map one ++ around f k
+      | .scoped _ vs (some _) _ | .every vs _ _ => [([], vs)]
+      | .forEveryNP _ np => [([], npOwn np)]
+      | _ => []
+  let parts := (binds.flatMap (eachBind 8)).map one ++ around 8 k
+  if !((parts.dropWhile (·.1.isEmpty)).any (!·.2.isEmpty)) then return
+  let mut own : List Codes := []
+  let mut named : List Codes := []
+  for (ms, vs) in parts do
+    if let some v := vs.find? named.contains then fail E.final (twoThings v)
+    for m in ms do
+      let new ← newLetters outer m
+      let st ← get
+      named := named ++ new.filter fun v => !own.contains v && !st.unreadHere v
+    own := own ++ vs
+
 /-- The claims of a sentence. The numbers that the hypotheses of a claim use and nothing introduces (`If $f(x)>0$ whenever $x>M$, then …`) are bound
 before the claim, in a result (`settleLetters`, `claimOfNumbers`). A claim that is not read because of a letter that nothing introduces is one about
 every value of it, if it is an equivalence or an implication whose sides name the letter, or if a range introduces it (`for all $x<y$`). -/
@@ -28502,6 +28549,7 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   let (binds, cls) ← withoutIdle c binds cls
   let st0 ← get
   let outer := scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)
+  for cl in cls do notBehindCondition outer (binds ++ cl.binds) cl.clause
   let (binds, cls) ← letterCondition outer binds cls
   -- (`For all $x<y<z$, …`)
   let binds ← binds.mapM (chainBind outer)
@@ -36221,7 +36269,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => (Natural.mixedPredicates asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
         (Natural.unclearConsequence settled asWritten).orElse fun _ => (Natural.unclearRelative asWritten).orElse fun _ =>
           (Natural.unclearConstant asWritten).orElse fun _ => Natural.unclearIndefinite asWritten).orElse fun _ =>
-        (if isResult then Natural.unclearImplied asWritten else none).orElse fun _ => if (inResult || s.ctx.kind == .proof) && !context.defining then Natural.unclearCase asWritten else none with
+        (if isResult then Natural.unclearImplied asWritten else none).orElse fun _ => if (inResult || s.ctx.kind == .proof) && !context.defining then
+          -- (`Then $A$ or $B$, that is, $C$.`)
+          (Natural.unclearCase asWritten).orElse fun _ => Natural.unclearRestatedOr asWritten else none with
     | some u => some (asked u)
     | none =>
     if let some (.error (msg, known)) := notion then some (msg, known || ownForm ()) else

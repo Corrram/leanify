@@ -848,66 +848,21 @@ def equalityLinks : List (List Codes) :=
    ph!", and there is equality", ph!", equality holding", ph!", equality holds", ph!"; equality holds", ph!"; equality occurs",
    ph!"; moreover , equality holds"]
 
+/-- The phrases with which the case of a strict inequality starts, `$L\le R$, with strict inequality if $B$`. -/
+def strictLinks : List (List Codes) :=
+  [ph!", with strict inequality", ph!"with strict inequality", ph!", and the inequality is strict", ph!"and the inequality is strict",
+   ph!", where the inequality is strict"]
+
 /-- The inequality `L\le R` that a statement consists of, with a binder or a condition after it, as
-`L=R` (`inequalityFront` reads the rest of the statement). -/
-def equalityOf (is : Items) : Option Item := do
+`L=R`, or as `L<R` (`strict`; `inequalityFront` reads the rest of the statement). -/
+def equalityOf (is : Items) (strict : Bool := false) : Option Item := do
   let ts ← match (after [ph!"we have that", ph!"we have", ph!"the inequality"] is).getD is with
     | .mt ts :: _ => some ts
     | _ => none
   let b := bodyOf ts
   let (l, r, rr) ← splitTop isRelTok b
   if !(isLe r.tok || isGe r.tok) || hasTopRel rr || l.isEmpty || rr.isEmpty then none
-  some (fm r.pos (l ++ [⟨.msym 61, r.pos, true⟩] ++ rr))
-
-/-- The statement of an inequality: its front, with a binder or a condition from its end, or none if
-there is anything else beside the inequality. -/
-def inequalityFront (pre a : Items) : Option Items :=
-  let a := (after [ph!"we have that", ph!"we have", ph!"the inequality"] a).getD a
-  match a with
-  | [.mt _] => some pre
-  | .mt _ :: r =>
-    let r := dropComma r
-    match r with
-    | .wd f _ :: q :: _ =>
-      if f == w!"for" && (q.isM || q.isIn [w!"all", w!"every", w!"each", w!"any"]) && !has [w!"if", w!"when", w!"whenever", w!"there"] r then
-        some (pre ++ r ++ say (posOf r) ph!",")
-      else if [w!"if", w!"when", w!"whenever"].contains f && !has [w!"then", w!"only"] r then addCond pre (r.drop 1) else none
-    | _ => none
-  | _ => none
-
-/-- The cases of equality, `r` being what follows `equality holds`: `L=R if and only if B`, `If B, then
-L=R`, or, after `only`, `If L=R, then B`. -/
-def equalityCase (pre : Items) (eq : Item) (r : Items) : Option Items := do
-  let (p, k) ← equalityWords.find? fun (p, _) => starts p r
-  let cond := r.drop p.length
-  let pos := posOf r
-  let last := (p.getLast?).getD []
-  -- (`for $x=0$`, `at $x=0$`: a formula)
-  if [w!"for", w!"at"].contains last && !(match cond with | [.mt ts] => isStatement ts | _ => false) then none
-  if !startsClause cond || has [w!"only", w!"then", w!"iff"] cond then none
-  match k with
-  | .iff => some (pre ++ say pos ph!"we have" ++ [eq] ++ say pos ph!"if and only if" ++ cond)
-  | .when => (addCond pre cond).map (· ++ [eq])
-  | .only => (addCond pre [eq]).map (· ++ cond)
-
-/-- `L\le R, with equality if and only if B`: the inequality, and when its sides are equal. -/
-def equalityStep (pre b : Items) : Step := (do
-  let (a, _, r) ← cut equalityLinks b
-  let eq ← equalityOf a
-  let pre' ← inequalityFront pre a
-  let e ← equalityCase pre' eq r
-  some [pre ++ dropCommaEnd a, e] : Option (List Items)).toList
-
-/-- `Equality holds if and only if B.` after the sentence of the inequality. -/
-def equalitySentence (c : Ctx) (b : Items) : Step := (do
-  let r ← after [ph!"equality holds", ph!"the equality holds", ph!"equality occurs", ph!"equality is attained", ph!"we have equality",
-    ph!"there is equality", ph!"equality is achieved"] b
-  let (pre, a) := front 4 (items (sentenceBody c.prev))
-  let a := match cut equalityLinks a with | some (a, _, _) => a | none => a
-  let eq ← equalityOf a
-  let pre' ← inequalityFront pre a
-  let e ← equalityCase pre' eq r
-  some [e] : Option (List Items)).toList
+  some (fm r.pos (l ++ [⟨.msym (if !strict then 61 else if isLe r.tok then 60 else 62), r.pos, true⟩] ++ rr))
 
 /-- Links before a consequence of the statement in front of them. -/
 def drawnLinks : List (List Codes) := [ph!", and hence", ph!", and therefore", ph!", and thus", ph!", and so", ph!", and consequently",
@@ -1706,6 +1661,29 @@ def unclearAlternatives (definition : Bool) (toks : List PTok) : Option Unclear 
   if p.whole || oneCondition p.old || !has alternativeWords p.old then none else
     some ⟨w!"`that is` may restate all the conditions before it or the last one alone: repeat the word before them where it restates all (if $A$ or $B$, that is, if $C$), else put the restated condition first (if $B$, that is, $C$, or $A$)", [sentence (p.before ++ p.old ++ p.rest), sentence (p.before ++ p.new ++ p.rest)]⟩
 
+/-- The finding about a restatement beside alternatives that a sentence claims: `$A$ or $B$, that is, $C$` claims `$C$` only where it restates both, and `$B$, that is, $C$, or $A$`
+claims neither `$B$` nor `$C$` where it restates `$B$` alone. (Of conditions see `unclearAlternatives`.) Predicates are one statement, `$x$ is positive or zero, that is, $x\ge0$`. -/
+def unclearRestatedOr (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  if !has [w!"or"] is || has [w!"called", w!"call", w!"say", w!"said"] is then none
+  let is := match thatIsStep is with | [[s]] => s | _ => is
+  let (a, _, r) ← cut [ph!", that is ,", ph!"; that is ,"] is
+  let (pre, b) := front 4 a
+  if ownForce r || starts ph!"let" a || (assumptionLead a).isSome || (restatedPart false is).isSome || (conditionAtEnd b).isSome ||
+    (cut equivalentLinks a).isSome then none
+  let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
+  let last := ((b.reverse.findIdx? (·.key == w!"or")).map (b.length - 1 - ·)).getD 0
+  if last > 0 && startsClause (dropCommaEnd (b.take last)) && startsClause (b.drop (last + 1)) then
+    some ⟨w!"`that is` may restate all the statements before it or the last one alone: write the restatement in the place of what it restates ($A$ or $C$), or give it a sentence of its own ($A$ or $B$. That is, $C$.)",
+      [sentence (pre ++ b), sentence (pre ++ r)]⟩
+  else
+    -- (`either $A$, that is, $B$, or $C$` says what belongs together)
+    if has [w!"either"] b || r.head?.any (·.isIn [w!"for", w!"if", w!"either", w!"there", w!"whenever", w!"every", w!"each"]) then none
+    let (c, _, x) ← cut [ph!", or"] r
+    if !startsClause c || !startsClause x then none
+    some ⟨w!"the words after `, or` may go on with the restatement behind `that is` or with the statement before it: write the restatement in the place of what it restates ($B$ or $C$), or give it a sentence of its own ($A$. That is, $B$ or $C$.)",
+      [sentence (pre ++ b), sentence (pre ++ c), sentence (pre ++ x)]⟩
+
 /-- The finding about a restatement after a condition (`$A$ if $B$, that is, $C$`), where it may restate the condition or the whole statement. -/
 def unclearRestatement (definition : Bool) (toks : List PTok) : Option Unclear := do
   let is := items (sentenceBody toks)
@@ -2321,6 +2299,131 @@ def intervalOf (ts : List PTok) : Option (Nat × List PTok × List PTok × Nat) 
   let (o, b, c) ← inBrackets (bodyOf ts)
   let (x, _, y) ← splitTop (· == .msym 44) b
   if x.isEmpty || y.isEmpty || (splitTop (· == .msym 44) y).isSome then none else some (o, x, y, c)
+
+/-! ### Cases of equality
+
+`$L\le R$, with equality if and only if $B$.` says the inequality, and when its two sides are equal. The conditions and the ranges of the sentence are those of both, also where
+they stand behind the case (`…, provided that $x\ge1$`), and so are those of the inequality where the case has a sentence of its own. -/
+
+/-- A range `q`, `for all real numbers $x$ and $y$,`, in the front `pre`: before the conditions where these name a letter of it (`If $x>0$, then $|x|\le x+y^2$ for all real
+numbers $x$ and $y$.`: the `x` of the condition is the one of the range), and behind them otherwise. -/
+def withRange (pre q : Items) : Items :=
+  let ls := (phraseNames q).map (·.1)
+  match cut [ph!"if"] pre with
+  | some (a, _, r) => if (lettersIn r).any ls.contains then a ++ q ++ say (posOf r) ph!"if" ++ r else pre ++ q
+  | none => pre ++ q
+
+/-- The statement of an inequality: its front, with a binder or a condition from its end, or none if
+there is anything else beside the inequality. -/
+def inequalityFront (pre a : Items) : Option Items :=
+  let a := (after [ph!"we have that", ph!"we have", ph!"the inequality"] a).getD a
+  match a with
+  | [.mt _] => some pre
+  | .mt _ :: r =>
+    let r := dropComma r
+    match r with
+    | .wd f _ :: q :: _ =>
+      if f == w!"for" && (q.isM || q.isIn [w!"all", w!"every", w!"each", w!"any"]) && !has [w!"if", w!"when", w!"whenever", w!"there"] r then
+        some (withRange pre (r ++ say (posOf r) ph!","))
+      else match after conditionWords r with
+        | some y => if has [w!"then", w!"only"] y then none else addCond pre y
+        | none => none
+    | _ => none
+  | _ => none
+
+/-- The cases of equality, `r` being what follows `equality holds`: `L=R if and only if B`, `If B, then
+L=R`, or, after `only`, `If L=R, then B`. -/
+def equalityCase (pre : Items) (eq : Item) (r : Items) : Option Items := do
+  let (p, k) ← equalityWords.find? fun (p, _) => starts p r
+  let cond := r.drop p.length
+  let pos := posOf r
+  let last := (p.getLast?).getD []
+  -- (`for $x=0$`, `at $x=0$`: a formula)
+  if [w!"for", w!"at"].contains last && !(match cond with | [.mt ts] => isStatement ts | _ => false) then none
+  if !startsClause cond || has [w!"only", w!"then", w!"iff"] cond then none
+  -- (`with equality if $x=0$, and $x^4\ge0$`: the second statement is no part of the condition, as behind `if and only if`; `Compose.read` says what goes together)
+  let more : Bool := (cut (consequences ++ [ph!", or"]) cond).isSome
+  let said (w : List Codes) : Items := pre ++ say pos ph!"we have" ++ [eq] ++ say pos w ++ cond
+  match k with
+  | .iff => some (said ph!"if and only if")
+  | .when => if more then some (said ph!"if") else (addCond pre cond).map (· ++ [eq])
+  | .only => if more then some (said ph!"only if") else (addCond pre [eq]).map (· ++ cond)
+
+/-- What stands behind the case `cond` of an inequality `a` with the front `pre`, and is said of the inequality too: a condition, `…, provided that $x\ge1$`, or a range that
+introduces its letters, `… for all real numbers $a$ and $b$`. `some`: the front with it, the case without it, and the words that stand behind both statements (`, unless $x<1$`);
+`some none`: it may be one of the case alone, so a condition without a comma (`alone`: not where the case is a sentence of its own), or a range of letters that are in force. `none`:
+it names nothing that the inequality names, and is a part of the case. -/
+def behindCase (c : Ctx) (alone : Bool) (pre a cond : Items) : Option (Option (Items × Items × Items)) :=
+  let others : List Codes := [w!"if", w!"iff", w!"then", w!"only", w!"otherwise", w!"when", w!"whenever", w!"unless", w!"provided", [59]]
+  let comma (x : Items) : Bool := (x.getLast?).any (·.key == [44])
+  match cutLast (ph!"unless" :: conditionWords) cond with
+  | some (x, w, y) =>
+    if x.isEmpty || !(lettersIn y).any (c.avoid ++ lettersIn (pre ++ a)).contains then none
+    else if !(comma x || alone) || !startsClause y || has others (x ++ y) || (behindCondition true y).isNone then some none
+    else if w == ph!"unless" then some (some (pre, dropCommaEnd x, say (posOf y) ph!", unless" ++ y))
+    else some ((addCond pre y).map fun p => (p, dropCommaEnd x, []))
+  | none => match cutLast [ph!"for all", ph!"for every", ph!"for each", ph!"for any"] cond with
+    | some (x, _, y) =>
+      let q := cond.drop x.length
+      let ls := (phraseNames q).map (·.1)
+      let bound := (phraseNames (pre.takeWhile fun i => !i.isIn [w!"if"])).map (·.1)
+      if x.isEmpty || !ls.any (lettersIn a).contains then none
+      else if (!comma x && ls.any c.avoid.contains) || ls.any bound.contains || opensStatement x y || (clausesOf y).length != 1 || has others y then some none
+      else some (some (withRange pre (q ++ say (posOf q) ph!","), dropCommaEnd x, []))
+    | none => none
+
+/-- `L\le R, with equality if and only if B`: the inequality, and when its sides are equal. The first value: whether something stands behind the case (`behindCase`), so that no other
+step may read the sentence. -/
+def equalityCases (c : Ctx) (alone : Bool) (pre b : Items) : Option (Bool × Step) := do
+  let (a, link, r) ← cut (equalityLinks ++ strictLinks) b
+  let eq ← equalityOf a (strictLinks.contains link)
+  let (p, _) ← equalityWords.find? fun (p, _) => starts p r
+  let both (pre r tail : Items) : Step := (do
+    let pre' ← inequalityFront pre a
+    let e ← equalityCase pre' eq r
+    -- (the range at the end of the inequality binds the letters of the condition in front)
+    let first := if has [w!"if"] pre && !starts (pre.map (·.key)) pre' then pre' ++ (a.filter (·.isM)).take 1 else pre ++ dropCommaEnd a
+    some [first ++ tail, e ++ tail] : Option (List Items)).toList
+  match behindCase c alone pre a (r.drop p.length) with
+  | none => some (false, both pre r [])
+  | some none => some (true, [])
+  | some (some (pre', x, tail)) => some (true, both pre' (r.take p.length ++ x) tail)
+
+/-- The front of a case of equality in a sentence of its own, `If $a>0$, then equality holds if and only if …`: the one of its inequality, and its own behind it. None where the
+two do not go together. -/
+def bothFronts (first own : Items) : Option Items :=
+  let same : Bool := own.map (·.key) == first.map (·.key) && lettersIn own == lettersIn first
+  if own.isEmpty || same then some first else
+  if first.isEmpty then some own else
+  match own with
+  | .wd w _ :: r =>
+    if w == w!"if" then
+      let cond := dropCommaEnd r.dropLast
+      if !(r.getLast?).any (·.key == w!"then") || has ([w!"if", w!"then"] ++ binderWords) cond then none else addCond first cond
+    -- (`For $a>0$, equality holds …`, where the inequality has a range for `a`: a condition)
+    else match dropCommaEnd r with
+      | [.mt ts] => if isStatement ts && (letters ts).any (lettersIn first).contains then addCond first [.mt ts] else some (first ++ own)
+      | r => if ((phraseNames r).map (·.1)).any (lettersIn first).contains then none else some (first ++ own)
+  | _ => none
+
+/-- `Equality holds if and only if B.` after the sentence of the inequality; `own`: the front of the sentence. -/
+def equalitySentence (c : Ctx) (own b : Items) : Step := (do
+  let r ← after [ph!"equality holds", ph!"the equality holds", ph!"equality occurs", ph!"equality is attained", ph!"we have equality",
+    ph!"there is equality", ph!"equality is achieved"] b
+  let (pre, a) := front 4 (items (sentenceBody c.prev))
+  -- (what stands behind a case in the sentence of the inequality)
+  let (pre, a) ← match cut (equalityLinks ++ strictLinks) a with
+    | none => some (pre, a)
+    | some (a, _, r) =>
+      let p := ((equalityWords.find? fun (p, _) => starts p r).map (·.1.length)).getD 0
+      match behindCase { c with avoid := [] } false pre a (r.drop p) with
+      | none => some (pre, a)
+      | some (some (pre', _, [])) => some (pre', a)
+      | some _ => none
+  let front ← bothFronts (← inequalityFront pre a) own
+  let (_, v) ← equalityCases c true front ((a.filter (·.isM)).take 1 ++ say (posOf r) ph!", with equality" ++ r)
+  let [[_, e]] := v | none
+  some [e] : Option (List Items)).toList
 
 /-! ### Two ranges of one letter -/
 
@@ -3559,9 +3662,9 @@ def innerComma (is : Items) : Step := (do
   if (r.take i).any (·.isIn ([[44], [59], w!"we", w!"there", w!"it"] ++ verbWords)) then none
   some [is.take k ++ r.take i ++ say (posOf (r.drop i)) ph!"," ++ r.drop i] : Option (List Items)).toList
 
-/-- `Then for every $x\in A$, …` at the start of a sentence: `For every $x\in A$, …`. -/
+/-- `Then for every $x\in A$, …`, `Then if $x>0$, then …` at the start of a sentence: `For every $x\in A$, …`, `If $x>0$, then …`. -/
 def thenFor (is : Items) : Step := match is with
-  | .wd w _ :: .wd f t :: r => if w == w!"then" && f == w!"for" then [[.wd f t :: r]] else []
+  | .wd w _ :: .wd f t :: r => if w == w!"then" && [w!"for", w!"if"].contains f then [[.wd f t :: r]] else []
   | _ => []
 
 /-- The letters that a statement names, without those that it introduces itself: `there is an $x\in B$ with $x<0$` is about no `x` from before. -/
@@ -10038,7 +10141,9 @@ where
     let (pre, b) := front 4 is
     let clean := cleanStep is
     if !clean.isEmpty then clean else
-    previousStep c is ++ becauseStep pre b ++ fromStep pre b ++ whichStep pre b ++ reasonStep c pre b ++ equivalentTo c pre b ++ shapeStep is ++ enumStep c pre b ++ dividesStep is ++ bothZeroStep is ++ attainsStep pre b ++ onlyStep c pre b ++ sequenceLimit c pre b ++ valueStep pre b ++ identicallyStep c pre b ++ solutionsStep c pre b ++ equalitySentence c b ++ equalityStep pre b ++ soIsStep pre b ++ soDoesStep pre b ++ noneStep pre b ++ weHave pre b ++ holdsStep pre b ++
+    let ofEquality := equalityCases c false pre b
+    if ofEquality.any (·.1) then (ofEquality.map (·.2)).getD [] else
+    previousStep c is ++ becauseStep pre b ++ fromStep pre b ++ whichStep pre b ++ reasonStep c pre b ++ equivalentTo c pre b ++ shapeStep is ++ enumStep c pre b ++ dividesStep is ++ bothZeroStep is ++ attainsStep pre b ++ onlyStep c pre b ++ sequenceLimit c pre b ++ valueStep pre b ++ identicallyStep c pre b ++ solutionsStep c pre b ++ equalitySentence c pre b ++ (ofEquality.map (·.2)).getD [] ++ soIsStep pre b ++ soDoesStep pre b ++ noneStep pre b ++ weHave pre b ++ holdsStep pre b ++
     consequenceStep c pre b ++ quantifiedClauseStep c pre b ++ equivalentStep pre b ++ bothStep pre b ++ appositionStep pre b ++ writtenStep c pre b ++ whereStep c pre b ++
     innerQuantifier c pre b ++ noStep c pre b ++ someStep c pre b ++ thatStep c pre b ++ everyStep c pre b ++ everyListStep c pre b ++ allStep c pre b ++ conditionStep c pre b ++ leadingCondition is ++ binderComma is ++ pronounStep is ++ iffBinder c pre b ++ iffStep c pre b ++ trailingBinder c pre b ++ conditionBinder c pre b ++
     introductionStep c is ++ operationStep c is ++ genericStep c is ++ frontToLet c is ++ thenFor is ++ eachTermStep pre b ++ eachStep pre b
@@ -10059,6 +10164,19 @@ def givenBy (p : List PTok) : List Codes :=
     else phraseLetters ((front 4 is).1.takeWhile fun i => !i.isIn [w!"if"])
   | _ => []
 
+/-- Whether the sentences that a step makes of one sentence introduce a letter twice, with something said of the first one: `Let $x>0$.` and `For all real numbers $x$
+and $y$ we have $A$.` for `If $x>0$, then $A$ for all real numbers $x$ and $y$.`, or `Let $x>0$.` and `$A$, where $x$ is a real number.` In the sentence there is one `x`, and
+the second one would hide what is said of the first. -/
+def hidesCondition (known : List Codes) (v : List (List PTok)) : Bool :=
+  let introduction (p : List PTok) : Bool := (items (sentenceBody p)).head?.any
+    (·.isIn [w!"let", w!"fix", w!"suppose", w!"assume", w!"take", w!"choose", w!"pick", w!"consider"])
+  match v with
+  | [] | [_] => false
+  | _ => (v.foldl (fun (hidden, mine) p =>
+      if hidden then (true, mine)
+      else if introduction p then (false, mine ++ (givenBy p).filter (!known.contains ·))
+      else ((((phraseNames (items (sentenceBody p))).map (·.1)) ++ Grammar.whereLetters p).any mine.contains, mine)) (false, [])).1
+
 /-- What the search has seen: each sentence with its readings. -/
 abbrev Seen (α : Type) := List (List Tok × List (List α))
 
@@ -10073,7 +10191,7 @@ def search {α : Type} (read : List Codes → List PTok → List (List α)) (eve
     let own := read c.given ts
     if !own.isEmpty && !every then (seen, own) else
     (steps c ts).foldl (fun (seen, acc) v =>
-      if (!acc.isEmpty && !every) || acc.length ≥ 16 || seen.length ≥ limit then (seen, acc) else
+      if (!acc.isEmpty && !every) || acc.length ≥ 16 || seen.length ≥ limit || hidesCondition (c.avoid ++ c.given) v then (seen, acc) else
       let part (s : Ctx × Seen α × Option (List (List (List α)))) (e : List PTok × Nat) : Ctx × Seen α × Option (List (List (List α))) :=
         let (p, i) := e
         match s with
