@@ -8491,6 +8491,9 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     if st.pendingSeq then
       if !slots then
         if let some body := seqAdjective (.loc 0) words termNumbers then return some (Tm.lam ty .tt body)
+      -- (`a surjective function $f\colon\mathbb{N}\to\mathbb{N}$`: onto its codomain)
+      if let some c := ontoOf st.sigDom st.sigCod then
+        if let some body := fnOnto (.loc 0) words (shift 1 0 (st.sigDom.getD termNumbers)) (shift 1 0 c) then return some (Tm.lam ty .tt body)
       wholeLineOnly ms words termNumbers
       return none
     -- (`a surjective function $f\colon X\to Y$`: onto `Y`)
@@ -38690,10 +38693,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
        if ls.isEmpty || (Grammar.parseSentence s).isSome then [] else ls.filter avoidVars.contains
      | _ => []) ++
     -- (or that the words before the clause introduce: `Every real number $x$ satisfies $x^2=1$, where $x=1$.`)
-    -- (not `Let $f\colon\mathbb{R}\to\mathbb{R}$, where $f(x)=x^2$.`, which defines the `f`)
+    -- (not `Let $f\colon\mathbb{R}\to\mathbb{R}$, where $f(x)=x^2$.`, which defines the `f`, nor `For all real numbers $x$ and $y$, where $x=2y$, we have $A$.`, where
+    -- the equation is a condition)
     (Grammar.whereDefLetters s.toks).filter fun v =>
       st0.envBinders.any (·.name == v) || st0.fixed.any (·.2.name == v) ||
-        (!(Natural.items s.toks).head?.any (·.isIn [w!"let", w!"define", w!"set", w!"put", w!"consider"]) && (Natural.introducedBeforeWhere s.toks).contains v)
+        (!(Natural.items s.toks).head?.any (·.isIn [w!"let", w!"define", w!"set", w!"put", w!"consider"]) && !Natural.whereAtRange s.toks v && (Natural.introducedBeforeWhere s.toks).contains v)
   if let some v := whereClash.head? then
     let msg : Codes := w!"$" ++ v ++ w!"$ is a variable here, and the where-clause would introduce it again: a where-clause introduces a new letter. For a condition on $" ++ v ++ w!"$, write it as a hypothesis (Suppose that …)"
     { c with st := st0u, idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, proofs := incomplete ps }

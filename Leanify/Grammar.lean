@@ -14068,8 +14068,14 @@ def consequenceSplit (ts : List PTok) : Option (List PTok × List PTok × Bool) 
     | c :: r => if isTextComma c then r else rest
     | [] => []
   if rest.length < 2 || first.length < 3 then none
-  let (binder, claim) := leadingBinder ts
-  let claim := claim.take (k - binder.length)
+  -- (`Then for all $x>1$, $A$, hence $B$.`: the range behind `Then`)
+  let lead : Nat := match ts with
+    | a :: b :: _ => if (textWord a).any [w!"then", w!"moreover", w!"furthermore", w!"further", w!"also", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"finally",
+        w!"now", w!"clearly", w!"and", w!"but", w!"so"].contains then (if isTextComma b then 2 else 1) else 0
+    | _ => 0
+  let lead : Nat := if (leadingBinder (ts.drop lead)).1.isEmpty then 0 else lead
+  let (binder, claim) := leadingBinder (ts.drop lead)
+  let claim := claim.take (k - lead - binder.length)
   let cond ← if (claim.head? >>= textWord) == some w!"if" then
       ((List.range claim.length).find? fun i => (claim[i]? >>= textWord) == some w!"then").map fun i => claim.take (i + 1)
     else some []

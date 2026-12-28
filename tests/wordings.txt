@@ -15199,8 +15199,6 @@ Then $a>1$, and $b>1$ if $c>0$, where $a$, $b$ and $c$ are real numbers.
 = Let $a$, $b$ and $c$ be real numbers. Then $a>1$, and $b>1$ if $c>0$.
 
 Then $a_n>0$ for all $n\ge1$ and $a_0=5$, where $(a_n)$ is a sequence of real numbers.
-! names no letter of the range before it
-
 ! the condition after `and` at the end names no letter of the range
 
 Then for all $x\in\mathbb{R}$, $x>1$, $x>0$ and $x^2>1$ hold.

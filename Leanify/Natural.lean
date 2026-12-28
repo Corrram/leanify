@@ -469,6 +469,16 @@ def frontEnd (is : Items) : Option Nat := do
   | some k => if has others ((is.take k).drop i) then some i else some k
   | none => some i
 
+/-- Where a phrase in front of a statement ends that has no comma behind it, `For every real number $x$ we have $A$, because $B$` (`is`, the words after its first
+one): at the first `we have`, `it holds`, `there is`, … -/
+def bareEnd (is : Items) : Option Nat := do
+  let stated : List (List Codes) := [ph!"we have", ph!"we also have", ph!"we get", ph!"we obtain", ph!"it holds", ph!"one has", ph!"there is", ph!"there are",
+    ph!"there exists", ph!"there exist"]
+  let joint : List Codes := [w!"that", w!"and", w!"or", w!"but", w!"if", w!"then", w!"where", w!"which", w!"whom", w!"such", w!"with", w!"for", w!"whenever", w!"when",
+    w!"unless", w!"because", w!"since", w!"as", w!"so", w!"hence", w!"thus", w!"of", w!"to", w!"in", w!"not", [44]]
+  let k ← (List.range is.length).find? fun k => stated.any (starts · (is.drop k))
+  if 0 < k && (is[k - 1]?).any (!·.isIn joint) && !has [[44], w!"if", w!"then", w!"whenever"] (is.take k) then some k else none
+
 /-- The front of a statement, its binders and conditions (`For every integer $n$,`, `If $n$ is odd,
 then`), and the statement. `Then` at the start of a sentence says nothing. -/
 def front : Nat → Items → Items × Items
@@ -480,6 +490,10 @@ def front : Nat → Items → Items × Items
       let reasonComma : Option Nat := (List.range rest.length).find? fun i => (rest[i]?).any (·.key == [44]) &&
         [ph!"since", ph!"because", ph!"as", ph!"from", ph!"in view of", ph!"by virtue of", ph!"in light of"].any (starts · (rest.drop (i + 1)))
       if w == w!"then" then front f (dropComma rest)
+      else if let some k := (if w == w!"for" && ((clauseComma <|> reasonComma).isSome || has [w!"since", w!"because"] rest) then bareEnd rest else none) then
+        if !(rest.take k).any (·.isM) then ([], is) else
+        let (p, b) := front f (rest.drop k)
+        (.wd w t :: rest.take k ++ say t.pos ph!"," ++ p, b)
       else if w == w!"for" then
         match (match clauseComma, reasonComma with | some i, some j => some (min i j) | some i, none => some i | none, j => j) with
         | some i =>
