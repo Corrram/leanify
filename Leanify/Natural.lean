@@ -8367,6 +8367,13 @@ def saidTwice (k : Codes) : Codes :=
   let q := w!"$" ++ k ++ w!"$"
   w!"two phrases introduce " ++ q ++ w!", one of them behind `where`: say once what " ++ q ++ w!" is, in the phrase or behind `where`"
 
+/-- Whether the where-clause stands directly behind the words of a range that introduce the letter: `for all integers $m$ and $n$, where $n$ is a positive integer, we have …` and `… for all
+$x$ and $y$ in $A$, where …` say more of it. -/
+def whereAtRange (toks : List PTok) (k : Codes) : Bool := match cutLast [ph!", where", ph!"where"] (items (sentenceBody toks)) with
+  | some (main, _, _) => (List.range main.length).any fun j => (main[j]?).any (·.isIn [w!"for", w!"every", w!"each", w!"all", w!"any"]) &&
+      !(main.drop j).any (·.isIn ([44] :: w!"with" :: w!"such" :: w!"satisfying" :: verbWords)) && (phraseNames (main.drop j)).contains (k, true)
+  | none => false
+
 /-- The finding `saidTwice` where the clause says what several letters are, or one that a list introduces: `where $m$ and $n$ are integers`. (`Grammar.whereBinder` reads the clause of new
 letters only.) -/
 def whereTwice (toks : List PTok) : Option Codes := do
@@ -8380,7 +8387,7 @@ def whereTwice (toks : List PTok) : Option Codes := do
   -- (`Let $A,B\subseteq\mathbb{R}$, where $A$ is a subset of $B$.` says more of the `A`)
   if !noun || main.head?.any (·.isIn [w!"let", w!"fix"]) || subject.any (fun x => !(x.isM || x.isIn [w!"and", [44]])) then none
   let ks := subject.flatMap fun x => match x with | .mt ts => (singles ts).getD [] | _ => []
-  let k ← ks.find? fun k => (phraseNames main).contains (k, true)
+  let k ← ks.find? fun k => (phraseNames main).contains (k, true) && !whereAtRange toks k
   some (saidTwice k)
 
 /-- The relations of a formula, one by one, each with its two sides: `a<c` and `c<b` of `$a<c<b$`. -/
@@ -8528,7 +8535,7 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   -- (`for all integers $m$ and $n$ with $m<n$ …, where $n$ is an integer`: the clause would introduce another `n`)
   -- (not `for all $x\in A$, $x\in B$`, where the last formula is the statement)
   if let some k := ks.find? fun k => (phraseNames main).contains (k, true) then
-    if (Grammar.whereBinder toks).isNone then none else if !main.head?.any (·.isIn [w!"let", w!"fix"]) then return saidTwice k
+    if (Grammar.whereBinder toks).isNone || whereAtRange toks k then none else if !main.head?.any (·.isIn [w!"let", w!"fix"]) then return saidTwice k
   if hasWord [w!"arbitrary", w!"given"] then none
   let constant : Bool := hasWord [w!"constant", w!"constants"]
   -- (`where $c$ is a fixed real number`: it depends on nothing)

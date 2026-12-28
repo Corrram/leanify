@@ -6304,9 +6304,11 @@ def notionDomain (i : Nat) (name : List Codes) (ty : Ty) (on : Option MT) (seq :
   let some g := st.globs[i]? | return
   let line : MT := .id w!"\\mathbb{R}"
   let nat (d : MT) : Bool := match d with | .id n => n == w!"\\mathbb{N}" || n == w!"\\mathbb{N}_0" | _ => false
-  let mine : MT := match st.notionShapes.lookup i with | some (.sig _ d _) => d | _ => line
+  let known : Option MT := match st.notionShapes.lookup i with | some (.sig _ d _) => some d | _ => none
+  let mine : MT := known.getD line
   let here := on.getD line
-  let ofTerms : Bool := nat mine || (match g.doms.getLast? with | some (some p) => saysNatural p | _ => false)
+  -- (of a map $\mathbb{Z}\to\mathbb{Z}$ the condition says so of the values as well: only where the definition gives no set)
+  let ofTerms : Bool := nat mine || (known.isNone && match g.doms.getLast? with | some (some p) => saysNatural p | _ => false)
   let seq := seq || nat here
   let text (terms : Bool) (d : MT) : Codes := if terms then w!"sequences" else match d with
     | .id n => w!"functions on $" ++ n ++ w!"$"
@@ -20902,6 +20904,22 @@ def notTwice (names : List (List Codes)) (i : Nat) (noun : Bool) : M Unit := do
     if names.contains ws && j != i && (st.alike i j || (noun && st.nounDefs.contains j)) && !st.sameMeaning i j then fail E.final (wordTwice st ws j)
   if noun then modify fun st => { st with nounDefs := st.nounDefs ++ [i] }
 
+/-- Records on which set the functions are given of which the definition `i` is a notion (`notionDomain`): the domain in the words of its subject, or the one with
+which a sentence before the definition introduced it (`Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is …`), and $\mathbb{N}$ for a sequence. -/
+def recordDomain (i : Nat) (subj : List Chunk) (name : Codes) (ty : Ty) : M Unit := do
+  if ty != .fn .real .real then return
+  let st ← get
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e || e ≥ Elab.textEnv 0
+  let line : MT := .id w!"\\mathbb{R}"
+  let given : Option MT ← match functionOn subj with
+    | some d => pure (some d)
+    | none => match ← objShape name with
+      | some (.sig _ d _) => pure (some d)
+      | _ => pure ((st.opened.find? fun o => o.name == name && here o.env).bind fun o => match o.bind with | .noun np => functionOn np | _ => none)
+  let on : Option MT := given <|>
+    (if st.pendingSeq || st.infSeqs.any (fun (e, n) => n == name && here e) then some (.id w!"\\mathbb{N}") else none)
+  if let some d := on then modify fun st => { st with notionShapes := st.notionShapes ++ [(i, .sig (.id name) d line)] }
+
 /-- `We call a copula $C$ NAME (ABBR) if COND.`: the notion `λ C, COND`, named by
 `NAME` and `ABBR`. -/
 def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
@@ -20996,6 +21014,7 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
       -- (the signature or the complement of the subject, from which a use finds them)
       if let some sh := chunksShape subj then
         modify fun st => { st with notionShapes := st.notionShapes ++ [(i, sh)] }
+    else recordDomain i subj s.name s.ty
     let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
     notTwice names i noun
     -- (`is called a NAME`: a noun for such objects, which is read as the notion before the
@@ -21060,6 +21079,7 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
       modify fun st => { st with implicits := st.implicits ++ [(i, params.map (·.name))] }
       if let some sh ← objShape b.name then
         modify fun st => { st with notionShapes := st.notionShapes ++ [(i, sh)] }
+    else recordDomain i [] b.name b.ty
     -- (`Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is NAME if …`: a word for sequences, as after `A sequence $(a_n)$ … is called`, `notionDomain`)
     if params.isEmpty && b.ty == .fn .real .real then
       let line : MT := .id w!"\\mathbb{R}"
@@ -21086,16 +21106,7 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
     | .clause _, some cb => cb (scopeOf [s])
     | _, _ => notionBody (scopeOf [s]) cond
   let i ← addGlob ⟨[], .fn s.ty .prop, [s.pred], false, 1⟩ (.lam s.ty (holdsAt s.pred (.loc 0)) body)
-  -- (the set on which the functions are given of which it is a notion, `notionDomain`)
-  if s.ty == .fn .real .real then
-    let on : Option MT ← match functionOn subj with
-      | some d => pure (some d)
-      | none => match ← objShape s.name with
-        | some (.sig _ d _) => pure (some d)
-        | _ => pure none
-    let line : MT := .id w!"\\mathbb{R}"
-    if let some d := on then
-      if !Math.sameTerm 64 d line then modify fun st => { st with notionShapes := st.notionShapes ++ [(i, .sig (.id s.name) d line)] }
+  recordDomain i subj s.name s.ty
   let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
   notTwice names i noun
   -- (a notion of types, `A ring $R$ is called reduced if …`: a word for types from here on)

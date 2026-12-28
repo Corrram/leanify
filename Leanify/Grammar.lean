@@ -8071,7 +8071,11 @@ def notionCond (cs : List Chunk) : Option NotionCond :=
     let (m, r2) ← (display r1).map (fun (m, _, r') => (m, r')) <|> formula r1
     let r3 ← kw [w!"is"] (optPunct 44 r2)
     let (mono, r4) ← monoWord r3
-    if isEnd r4 then some (NotionCond.mono bs m mono) else none) <|>
+    if !isEnd r4 then none
+    -- (`$f$ is nondecreasing` is a clause, as `$f$ is increasing` is)
+    match m with
+    | .mapsto _ _ | .conj (.mapsto _ _ :: _) => some (NotionCond.mono bs m mono)
+    | _ => none) <|>
   (do
     let (φ, r1) ← formula cs
     if isEnd r1 then some (NotionCond.formula φ []) else do

@@ -1814,7 +1814,9 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
         unclear unclearApposed
       -- (`For all $x\in A$, $x>1$, $f(x)>0$ and $g(x)>0$ hold.`)
       let listed (r : Run) : Bool := r.fronts.isEmpty && match r.body with
-        | .mt ts :: c :: more => c.key == [44] && Natural.bareOn s.own ts && more.any fun i => match i with | .mt us => !Natural.bareOn s.own us | _ => false
+        -- (not the formula of `we have $n=2k$, where $k$ is an integer`)
+        | .mt ts :: c :: more => c.key == [44] && !more.head?.any (·.isIn [w!"where", w!"with"]) && Natural.bareOn s.own ts &&
+            more.any fun i => match i with | .mt us => !Natural.bareOn s.own us | _ => false
         | _ => false
       if !e.lenient && every.isNone && s.kind == .all && t.head?.any (·.isM) && rest.head?.any listed then unclear unclearApposed
       -- (`every integer $x\ge5$ satisfies … if $x$ and $y$ are even integers`: what the condition says of `x` is no introduction)
