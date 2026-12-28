@@ -1548,7 +1548,7 @@ def wordTellings (isDef : Bool) (ts : List PTok) : List WordTelling :=
     ws.length > name.length && ws.drop (ws.length - name.length) == name
   let words (behind : Items) : List Codes :=
     let r := dropDet behind
-    if r.all fun i => i.key == [45] || (match i with | .wd .. => true | _ => false) then r.map (·.key) else []
+    if r.all fun i => i.key == [45] || i.key == [44] || (match i with | .wd .. => true | _ => false) then r.map (·.key) else []
   let make (name ofNoun : List Codes) (behind : Items) (names : Bool) : List WordTelling :=
     if name.isEmpty || !(names || lasting || isDef) then [] else
       [{ name, ofNoun, lasting, names, narrows := narrows name behind || another name behind, means := words behind, recalled }]
