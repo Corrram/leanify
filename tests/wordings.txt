@@ -18670,3 +18670,19 @@ Let $G$ and $H$ be cyclic groups. Then $G$ and $H$ are isomorphic if and only if
 
 Let $G$ and $H$ be groups. Then $|G|=|H|$ if and only if $G$ and $H$ are isomorphic.
 ~ Let $G$ and $H$ be groups. Then $|G|=|H|$ if $G$ and $H$ are isomorphic.
+
+# Two objects with a word of the article: `$a$ and $b$ are snug` and `Let $a$ and $b$ be snug integers` say it of `$a$` and `$b$` in this order
+
+\begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{relatively prime} if $\gcd(a,b)=1$. \end{definition} \begin{theorem} Let $a$ and $b$ be relatively prime integers. Then $\gcd(a^2,b)=1$. \end{theorem}
+= \begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{relatively prime} if $\gcd(a,b)=1$. \end{definition} \begin{theorem} Let $a$ be an integer and let $b$ be an integer relatively prime to $a$. Then $\gcd(a^2,b)=1$. \end{theorem}
+
+\begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{snug} if $b=a+1$. \end{definition} \begin{theorem} Let $a$ and $b$ be snug integers. Then $a<b$. \end{theorem}
+= \begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{snug} if $b=a+1$. \end{definition} \begin{theorem} Let $b$ be an integer and let $a$ be an integer snug to $b$. Then $a<b$. \end{theorem}
+
+\begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{snug} if $b=a+1$. \end{definition} \begin{theorem} Let $a$ and $b$ be snug integers. Then $a<b$. \end{theorem}
+~ \begin{definition} Let $a$ and $b$ be integers. We say that $a$ and $b$ are \emph{snug} if $b=a+1$. \end{definition} \begin{theorem} Let $a$ be an integer and let $b$ be an integer snug to $a$. Then $a<b$. \end{theorem}
+
+#vocab structures
+
+\begin{definition} A subgroup $H$ of a group $G$ is called \emph{normal} if $xhx^{-1}\in H$ for all $x\in G$ and $h\in H$. \end{definition} \begin{theorem} Let $H$ be a subgroup of an abelian group $G$. Then $H$ is normal in $G$. \end{theorem}
+= \begin{definition} A subgroup $H$ of a group $G$ is called \emph{normal} if $xhx^{-1}\in H$ for all $x\in G$ and $h\in H$. \end{definition} \begin{theorem} Let $H$ be a subgroup of an abelian group $G$. Then $H$ is normal. \end{theorem}

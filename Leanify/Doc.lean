@@ -23448,6 +23448,25 @@ def noteValueLetters (toks : List PTok) (from_ : Nat) : M Unit := do
       (letters.find? fun (k, _) => k == g.key || (g.family && k.takeWhile (· != 95) == g.key)).map fun (_, x) => (i, [⟨x, .real, none⟩])
   unless new.isEmpty do set { st with telescopes := st.telescopes ++ new }
 
+/-- `$H$ is mellow in $G$`, where the article defines `mellow` for a subgroup `H` of a group `G`: the notion of `$H$`, where `$G$` is the object that it takes from
+what the text says of `$H$`. `none` where the notion has no such object, or takes another one here. -/
+def ownInPlace (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M (Option Tm) := do
+  let .m ts :: .w i :: rev := cs.reverse | return none
+  let name := wordsOf rev.reverse
+  let st ← get
+  if i != w!"in" || name.isEmpty || name.length != rev.length || (notionOf st name).isNone then return none
+  let some m := Math.parseFormula ts | return none
+  tryCatch (do
+    let p ← notionApp x name sc
+    let (g, _) ← Elab.term 100000 sc none m
+    match p with
+    | .app (.app (.glob _) a) _ => if a == g then return some p else pure ()
+    | _ => pure ()
+    set st
+    return none) fun _ => do
+      set st
+      return none
+
 /-- `[a|an] NP` or `ADJ[, ADJ] [and ADJ]` about the term `x`: a noun of the vocabulary
 (with its modifiers), or prenominal modifiers alone. The type of `x` decides between
 modifiers with the same words. `s` is the subject as the text writes it: a function that it writes by a formula, `$f+g$`, has the domain that the
@@ -23459,6 +23478,7 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
     | some e, .m ts :: .w i :: ws => if i != w!"in" then pure x else emptyInSpace sc e x ((wordsOf ws.reverse).filter (· != w!"and")) (some ts)
     | some e, ws => emptyInSpace sc e x ((wordsOf ws.reverse).filter (· != w!"and")) none
     | none, _ => pure x
+  if let some p ← ownInPlace sc x cs then return p
   let cs := if isElementOf stw x (wordsOf cs) then cs else phraseFor stw x.2 cs
   -- (`$\{u,v\}$ is an edge of $G$`: the unordered pair, where the words are a noun of such pairs and of no set)
   let x ← match Elab.twoElements x.1 x.2 with
@@ -39266,6 +39286,51 @@ def labelBetween (a b : Nat) : List PTok → Bool
       match w.tok with | .word l => Grammar.inlineLabels.any (·.contains l) | _ => false) || labelBetween a b (w :: c :: r)
   | _ => false
 
+/-- Whether two statements are the same up to the order of the two sides of `=`, `+`, `·`, `and`, `or` and `if and only if`, and of the two terms of `|a-b|`. -/
+def sameUpToOrder : Nat → Tm → Tm → Bool
+  | 0, _, _ => false
+  | f + 1, t, u =>
+    let same := sameUpToOrder f
+    let pair (a b c d : Tm) : Bool := (same a c && same b d) || (same a d && same b c)
+    let each (ts us : List Tm) : Bool := ts.length == us.length && (ts.all fun p => us.any fun q => same p q) && us.all fun q => ts.any fun p => same p q
+    t == u || match t, u with
+      | .and _ _, .and _ _ => each (Tm.conjuncts t) (Tm.conjuncts u)
+      | .or _ _, .or _ _ => each (Compile.alternatives t) (Compile.alternatives u)
+      | .eq a b, .eq c d | .add a b, .add c d | .mul a b, .mul c d | .iff a b, .iff c d | .abs (.sub a b), .abs (.sub c d) => pair a b c d
+      | .abs a, .abs b | .neg a, .neg b | .not a, .not b => same a b
+      | .powNat a n, .powNat b m => n == m && same a b
+      | .app a b, .app c d | .imp a b, .imp c d | .lt a b, .lt c d | .le a b, .le c d | .sub a b, .sub c d | .div a b, .div c d | .guard a b, .guard c d => same a c && same b d
+      | .lam ty a b, .lam ty' c d => ty == ty' && same a c && same b d
+      | .all ty a, .all ty' b | .ex ty a, .ex ty' b | .the ty a, .the ty' b => ty == ty' && same a b
+      | _, _ => false
+
+open Compile in
+/-- The other readings of a sentence (`Grammar.nestedAlts`). `Let $a$ and $b$ be snug integers.`, where the article says when `$a$ and $b$ are snug` (`St.preds`): `$a$` is snug to
+`$b$`. So the integer `$b$` comes first, and `$a$` with the words behind it; where the definition says the same of `$b$` and `$a$`, the letters keep their order. -/
+def otherReadings (st : St) (avoid : List Codes) (s : Sentence) : List Grammar.Sent :=
+  let all := Grammar.nestedAlts avoid s (st.verbs.map (·.1))
+  if s.ctx.kind == .proof then all else
+  let own : List Grammar.Sent := match Grammar.chunks (s.toks.length + 1) s.toks [] with
+    | some (.w l :: .m x :: .w a :: .m y :: .w be :: rest) =>
+      let isName (m : Option MT) : Bool := match m with | some (.id _) => true | _ => false
+      let ws := rest.takeWhile fun c => match c with | .w _ => true | _ => false
+      let ends : Bool := match rest.drop ws.length with | [] | [.p 46] => true | _ => false
+      if Grammar.lower l != w!"let" || a != w!"and" || be != w!"be" || !ends || !isName (Math.parseFormula x) || !isName (Math.parseFormula y) then [] else
+      let words := wordsOf ws
+      let names := st.preds.filter fun n => !n.1.isEmpty && n.1.isPrefixOf words && n.1.length < words.length
+      match names.foldl (fun (best : List Codes × Nat) n => if n.1.length > best.1.length then n else best) ([], 0) with
+      | ([], _) => []
+      | (name, i) =>
+        let (g, h) : Tm × Tm := (.glob 1000001, .glob 1000002)
+        let alike : Bool := match st.values[i]? with
+          | some v => sameUpToOrder 60 (Notation.betaApply v [g, h]) (Notation.betaApply v [h, g])
+          | none => false
+        let (x, y) := if alike then (x, y) else (y, x)
+        let np := ws.drop name.length
+        [w!"to", w!"with", w!"from"].map fun prep => .assumeAll [.noun (np ++ [.m x]), .noun (np ++ [.m y] ++ ws.take name.length ++ [.w prep, .m x])] []
+    | _ => []
+  if own.isEmpty then all else own
+
 /-- Words that say something of two objects together, and with `to` something of one of them about the other. -/
 def wordsOfTwo : List Codes := [w!"equal", w!"isomorphic", w!"homeomorphic", w!"diffeomorphic", w!"isometric", w!"homotopic", w!"conjugate", w!"similar", w!"congruent", w!"equivalent"]
 
@@ -40352,7 +40417,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let p := { s with toks := ts }
     ((Grammar.parseSentence p).map fun sn => [(p, sn)]) <|>
     ((Grammar.partsOf p).bind fun ps => ps.mapM fun q => (Grammar.parseSentence q).map (q, ·)) <|>
-    (if inResult then (Grammar.nestedAlts avoidVars p (st0.verbs.map (·.1))).head?.map fun sn => [(p, sn)] else none)
+    (if inResult then (otherReadings st0 avoidVars p).head?.map fun sn => [(p, sn)] else none)
   -- (the sentence with a mark in place of its condition: as the forms read it, `Then $x$ is called good if …`, `By a \emph{good number} we mean a real number
   -- $x$ such that …` and `If …, then a real number $x$ is called good.` by `Grammar.defAlt`)
   let framed (c : Natural.Items × Natural.Items × Natural.Items) : Option ((Natural.Items × Natural.Items × Natural.Items) × List (Sentence × Grammar.Sent)) :=
@@ -40601,7 +40666,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let introduces : Bool := let is := Natural.items asWritten
     Natural.has [w!"suppose", w!"assume"] (is.take 4) && ((Natural.lettersIn is).any fun n => !settled.contains n && !Compile.constName n) &&
       (match composed with | some (.ok r) => r.free | _ => true)
-  let nestedPre : Unit → List Grammar.Sent := fun _ => if inResult && !made then Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1)) else []
+  let nestedPre : Unit → List Grammar.Sent := fun _ => if inResult && !made then otherReadings st0 avoidVars s else []
   let (grouped, composedAlt) : Bool × List (List (Sentence × Grammar.Sent) × List PTok) := match notion, composed with
     | some (.ok r), _ => (true, r.toList.map (·, []))
     | _, some (.ok r) => (r.hard, [([(s, r.sent)], [])])
@@ -40945,7 +41010,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
             one s sn toks0 []
         | _ =>
         let alts : List Grammar.Sent := [Grammar.uniqueAlt s, ((undefinedAlt.orElse fun _ => Grammar.thatIsSentence s).orElse
-          fun _ => Grammar.defAlt s).orElse fun _ => Grammar.denoteAlt s].filterMap id ++ Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1))
+          fun _ => Grammar.defAlt s).orElse fun _ => Grammar.denoteAlt s].filterMap id ++ otherReadings st0 avoidVars s
         tryCatch (one s sn toks0 alts) fun e => if e.code == E.stop then do set st; throw e else
           match partsOf () with
           | some ps@(_ :: _ :: _) => do
