@@ -19167,6 +19167,12 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for $x\ge0$, t
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $x>0$ with $f(x)=0$ and $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
 ! the range at the end introduces $x$ again
 
+Let $(a_n)$ be a sequence of real numbers such that there is $n\ge1$ with $a_n=0$ and $a_n\ge0$ for all $n\ge1$. Then $a_1\ge0$.
+! names $n$, which stands for an object of the statement before it
+
+Let $(a_n)$ be a sequence of real numbers such that there is $n\ge1$ with $a_n=0$, and $a_n\ge0$ for all $n\ge1$. Then $a_1\ge0$.
+! names $n$, which stands for an object of the statement before it
+
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $x>0$ with $f(x)=0$, and $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $y>0$ with $f(y)=0$. Suppose that $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
 
