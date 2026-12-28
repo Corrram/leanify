@@ -36411,7 +36411,7 @@ def zerothTerms (ss : List Sentence) : List Codes :=
 /-- The entries of `zerothTerms` for the results, with their proofs, the proofs and the running text that speak of a sequence, in an article that says that `\mathbb{N}` is the set of
 positive integers. There the key `[14]` stands alone, too. These keys are no labels. -/
 def zerothNamed (ss : List Sentence) : List (Codes × Nat) :=
-  let own : Bool := ss.any fun s => s.ctx.kind != .proof && s.toks.any (·.tok == .cmd w!"mathbb") &&
+  let own : Bool := ss.any fun s => (if s.ctx.kind == .text then s.toks.any (·.tok == .cmd w!"mathbb") else Marks.beginsWithSet s.toks) &&
     (Marks.numberConvention s.toks).any fun sets => sets.any fun (_, key, k) => key == w!"\\mathbb{N}" && k == .positive
   if !own then [] else
   let speaks (s : Sentence) : Bool := s.toks.any fun t => (Grammar.textWord t).any fun w => w == w!"sequence" || w == w!"sequences"
@@ -42826,13 +42826,15 @@ def isNounOf (st : St) (w : Codes) : Bool := Natural.numberNouns.contains w ||
   st.vocab.nouns.any fun (n : Noun) => n.sing.getLast? == some (PItem.w w) || n.plural.getLast? == some (PItem.w w)
 
 open Compile in
-/-- `Throughout, $\mathbb{N}$ denotes the set of positive integers.`: a sentence of the running text or of a definition that only says for which sets of
-numbers its symbols stand, in the words that are read as a definition (`Marks.numberSets`). A sentence that says it once more, with the same sets, says
-nothing new. -/
+/-- `Throughout, $\mathbb{N}$ denotes the set of positive integers.`: a sentence that only says for which sets of numbers its symbols stand, in the words that
+are read as a definition (`Marks.numberSets`; in a result also where this is the usual meaning, `Marks.usualSets`: a set that the result binds would leave `(a_n)`
+and `f\colon\mathbb{N}\to\mathbb{R}` with the set of the article). A sentence that says it once more, with the same sets, says nothing new. -/
 def numberSetsOf (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Sentence ⊕ CState :=
   let isDef : Bool := match s.ctx.kind with | .text => true | .result n => n == w!"definition" | .proof => false
-  if !isDef || !s.toks.any (·.tok == .cmd w!"mathbb") then .inl s else
-  match Marks.numberSets s.toks, Marks.numberConvention s.toks with
+  if !(if isDef then s.toks.any (·.tok == .cmd w!"mathbb") else Marks.namesSet s.toks) then .inl s else
+  let said : Option (List PTok) := (Marks.numberSets s.toks).orElse fun _ =>
+    if !isDef && ((Marks.numberConvention s.toks).getD []).any (fun x => x.2.2 == .natural) then some (Marks.usualSets [] s.toks) else none
+  match said, Marks.numberConvention s.toks with
   | some ts, some sets =>
     let keys : List Codes := sets.map fun x => x.2.1
     let old := (c.st.globs.zipIdx.filter fun (g, i) => keys.contains g.key && Elab.visibleIn c.st i)
@@ -43817,8 +43819,11 @@ def hasAll : Tm → Bool
   | .tt => true
   | _ => false
 
-/-- Whether the last sentence gives the sign of the real or the complex numbers a meaning of its own: the sign, without `$`. -/
+/-- Whether the last sentence gives the sign of the real or the complex numbers a meaning of its own: the sign, without `$`. Also `\mathbb{N}` as the name of a set that the
+sentence binds (`Let $\mathbb{N}$ be the set of even integers.`). -/
 def numbersAnew (c r : CState) : Option Codes :=
+  let bound (st : St) : Bool := st.envBinders.any (·.name == w!"\\mathbb{N}") || st.fixed.any (·.2.name == w!"\\mathbb{N}")
+  if bound r.st && !bound c.st then some w!"\\mathbb{N}" else
   let signs : List Codes := [w!"\\mathbb{R}", w!"\\mathbb{C}"]
   let names (st : St) : List (Codes × Option Tm) := ((st.globs.zip st.values).map fun (g, v) => (g.key, some v)) ++ st.envBinders.map (fun b => (b.name, b.pred)) ++
     st.fixed.map fun x => (x.2.name, x.2.pred)
@@ -43862,7 +43867,7 @@ def compileOneOwn (envs : List (Codes × Nat)) (c : CState) (s0 : Sentence) : CS
     | none =>
       let r := compileOwn envs c s
       match (if r.wasRead then numbersAnew c r else none) with
-      | some k => compileRefused envs c s (w!"$" ++ k ++ w!"$ is the set of all " ++ (if k == w!"\\mathbb{R}" then w!"real" else w!"complex") ++
+      | some k => compileRefused envs c s (if k == w!"\\mathbb{N}" then w!"this sentence makes $\\mathbb{N}$ the name of a set of its own, and a sequence $(a_n)$ or a function $f\\colon\\mathbb{N}\\to\\mathbb{R}$ would still take the integers $n\\ge0$: say in a sentence of its own for which numbers $\\mathbb{N}$ stands (Let $\\mathbb{N}$ denote the set of positive integers.), or give the set another letter" else w!"$" ++ k ++ w!"$ is the set of all " ++ (if k == w!"\\mathbb{R}" then w!"real" else w!"complex") ++
           w!" numbers wherever it is written, and this sentence gives the sign another meaning: take another one ($S$, $\\mathbb{R}_+$)")
       | none => r
   let r := if r.wasRead then { r with st := withAdjectives c.st r.st } else r
@@ -46161,7 +46166,8 @@ def expand (ss0 : List Sentence) : List Sentence :=
     -- (`Throughout, $\log$ is the natural logarithm and $\mathbb{N}$ is the set of positive integers.`)
     let parts := if s.ctx.kind == .text then Marks.toldApart s.toks else [s.toks]
     let parts := if parts.length > 1 && (Marks.numberSets s.toks).isSome then [s.toks] else parts
-    (parts.flatMap definitions).map fun ts => { s with toks := ts }
+    -- (`Let $\mathbb{N}$ denote the set of positive integers, and let $(a_n)$ be a sequence of real numbers.`)
+    ((parts.flatMap Marks.setsFirst).flatMap definitions).map fun ts => { s with toks := ts }
   -- (`Let $\mathbb{Z}$ be the set of integers.` changes nothing)
   let ownSets : List Codes := (ss0.flatMap fun s => if s.ctx.kind == .proof then [] else Marks.ownSets s.toks).eraseDups
   let ss0 := ss0.map fun s => if s.ctx.kind == .text then { s with toks := Marks.usualSets ownSets s.toks } else s
