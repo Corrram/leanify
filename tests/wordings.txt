@@ -18652,6 +18652,18 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le M$ for all $x>M$
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)+f(y)\ge0$ for $x\ge0$ and $y\ge0$. Then $f(2)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)+f(y)\ge0$ whenever $x\ge0$ and $y\ge0$. Then $f(2)\ge0$.
 
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $|f(x)-f(y)|\le|x-y|$ for $|x|\le1$ and $|y|\le1$, then $f(1)-f(0)\le1$.
+! nothing says whether $y$ is one number or varies with $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $|f(x)-f(y)|\le|x-y|$ whenever $|x|\le1$ and $|y|\le1$, then $f(1)-f(0)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $|f(x)-f(y)|\le|x-y|$ whenever $|x|\le1$ and $|y|\le1$. Then $f(1)-f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for $x\ge0$ and $f(x)\ge0$ for $x\le0$, then $f(0)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\ge0$ and $f(x)\ge0$ for all $x\le0$, then $f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for $x>0$ and $y>0$, then $f(y)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $y$ be a real number. If $f(x)>0$ for $x>0$ and $y>0$, then $f(y)>0$.
+
 # A range behind the condition is one of the condition, also where the claim has the same letter under a supremum
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for $x\ge0$, then we have $\sup_{x\ge0}f(x)\le1$.

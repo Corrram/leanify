@@ -40615,7 +40615,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           if mine then fail E.undefined v
         -- (`Let $f$ be a function such that $f(x)\le y$ whenever $x\le y$.`, `If $f(x)+f(y)\ge0$ for $|x|\le1$ and $|y|\le1$, then …`: a letter beside one that varies, in the range and in the
         -- statement, is not one number in front of both)
-        if let some (v, w) := beside.find? fun (v, w) => made.contains v && !made.contains w && !avoidVars.contains w then fail E.final (Compile.numberOrVaries v w)
+        let inFront := (made ++ (after.claims.drop before.claims.length).flatMap (·.vars)).map Compile.bareName
+        if let some (v, w) := beside.find? fun (v, w) => inFront.contains (Compile.bareName v) && !inFront.contains (Compile.bareName w) && !avoidVars.contains v && !avoidVars.contains w then
+          fail E.final (Compile.numberOrVaries v w)
         -- (`Suppose that $S$ and $T$ are independent.`, `If $f$ is odd, …`: words that do not say that the letters are numbers)
         let numbers := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2) ++ after.lettersMade
         let ownName (v : Codes) : Bool := after.globs.any (fun (g : Glob) => Compile.bareName g.key == v) ||
