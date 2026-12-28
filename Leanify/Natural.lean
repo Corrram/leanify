@@ -2506,18 +2506,19 @@ def equalityCase (pre : Items) (eq : Item) (r : Items) : Option Items := do
   | .only => if more then some (said ph!"only if") else (addCond pre [eq]).map (· ++ cond)
 
 /-- What stands behind the case `cond` of an inequality `a` with the front `pre`, and is said of the inequality too: a condition, `…, provided that $x\ge1$`, or a range that
-introduces its letters, `… for all real numbers $a$ and $b$`. `some`: the front with it, the case without it, and the words that stand behind both statements (`, unless $x<1$`);
-`some none`: it may be one of the case alone, so a condition without a comma (`alone`: not where the case is a sentence of its own), or a range of letters that are in force. `none`:
-it names nothing that the inequality names, and is a part of the case. -/
-def behindCase (c : Ctx) (alone : Bool) (pre a cond : Items) : Option (Option (Items × Items × Items)) :=
+introduces its letters, `… for all real numbers $a$ and $b$`. `some`: the front and the inequality with it (the range stands at the end of the inequality, as in `$x\le x^2$ for
+every $x\ge1$, with equality …`), the case without it, and the words that stand behind both statements (`, unless $x<1$`); `some none`: it may be one of the case alone, so a
+condition without a comma (`alone`: not where the case is a sentence of its own), or a range of letters that are in force. `none`: it names nothing that the inequality names, and
+is a part of the case. -/
+def behindCase (c : Ctx) (alone : Bool) (pre a cond : Items) : Option (Option (Items × Items × Items × Items)) :=
   let others : List Codes := [w!"if", w!"iff", w!"then", w!"only", w!"otherwise", w!"when", w!"whenever", w!"unless", w!"provided", [59]]
   let comma (x : Items) : Bool := (x.getLast?).any (·.key == [44])
   match cutLast (ph!"unless" :: conditionWords) cond with
   | some (x, w, y) =>
     if x.isEmpty || !(lettersIn y).any (c.avoid ++ lettersIn (pre ++ a)).contains then none
     else if !(comma x || alone) || !startsClause y || has others (x ++ y) || (behindCondition true y).isNone then some none
-    else if w == ph!"unless" then some (some (pre, dropCommaEnd x, say (posOf y) ph!", unless" ++ y))
-    else some ((addCond pre y).map fun p => (p, dropCommaEnd x, []))
+    else if w == ph!"unless" then some (some (pre, a, dropCommaEnd x, say (posOf y) ph!", unless" ++ y))
+    else some ((addCond pre y).map fun p => (p, a, dropCommaEnd x, []))
   | none => match cutLast [ph!"for all", ph!"for every", ph!"for each", ph!"for any"] cond with
     | some (x, _, y) =>
       let q := cond.drop x.length
@@ -2525,7 +2526,8 @@ def behindCase (c : Ctx) (alone : Bool) (pre a cond : Items) : Option (Option (I
       let bound := (phraseNames (pre.takeWhile fun i => !i.isIn [w!"if"])).map (·.1)
       if x.isEmpty || !ls.any (lettersIn a).contains then none
       else if (!comma x && ls.any c.avoid.contains) || ls.any bound.contains || opensStatement x y || (clausesOf y).length != 1 || has others y then some none
-      else some (some (withRange pre (q ++ say (posOf q) ph!","), dropCommaEnd x, []))
+      else if has [w!"for"] a then some (some (withRange pre (q ++ say (posOf q) ph!","), a, dropCommaEnd x, []))
+      else some (some (pre, dropCommaEnd a ++ dropCommaEnd q, dropCommaEnd x, []))
     | none => none
 
 /-- `L\le R, with equality if and only if B`: the inequality, and when its sides are equal. The first value: whether something stands behind the case (`behindCase`), so that no other
@@ -2534,16 +2536,16 @@ def equalityCases (c : Ctx) (alone : Bool) (pre b : Items) : Option (Bool × Ste
   let (a, link, r) ← cut (equalityLinks ++ strictLinks) b
   let eq ← equalityOf a (strictLinks.contains link)
   let (p, _) ← equalityWords.find? fun (p, _) => starts p r
-  let both (pre r tail : Items) : Step := (do
+  let both (pre a r tail : Items) : Step := (do
     let pre' ← inequalityFront pre a
     let e ← equalityCase pre' eq r
     -- (the range at the end of the inequality binds the letters of the condition in front)
     let first := if has [w!"if"] pre && !starts (pre.map (·.key)) pre' then pre' ++ (a.filter (·.isM)).take 1 else pre ++ dropCommaEnd a
     some [first ++ tail, e ++ tail] : Option (List Items)).toList
   match behindCase c alone pre a (r.drop p.length) with
-  | none => some (false, both pre r [])
+  | none => some (false, both pre a r [])
   | some none => some (true, [])
-  | some (some (pre', x, tail)) => some (true, both pre' (r.take p.length ++ x) tail)
+  | some (some (pre', a', x, tail)) => some (true, both pre' a' (r.take p.length ++ x) tail)
 
 /-- The front of a case of equality in a sentence of its own, `If $a>0$, then equality holds if and only if …`: the one of its inequality, and its own behind it. None where the
 two do not go together. -/
@@ -2574,7 +2576,7 @@ def equalitySentence (c : Ctx) (own b : Items) : Step := (do
       let p := ((equalityWords.find? fun (p, _) => starts p r).map (·.1.length)).getD 0
       match behindCase { c with avoid := [] } false pre a (r.drop p) with
       | none => some (pre, a)
-      | some (some (pre', _, [])) => some (pre', a)
+      | some (some (pre', a', _, [])) => some (pre', a')
       | some _ => none
   let front ← bothFronts (← inequalityFront pre a) own
   let (_, v) ← equalityCases c true front ((a.filter (·.isM)).take 1 ++ say (posOf r) ph!", with equality" ++ r)
