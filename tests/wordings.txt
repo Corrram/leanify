@@ -10540,7 +10540,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all $x
 ! `or` begins an alternative of the whole statement, and this is not read after `such that`
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$ or $f(0)=1$. Then $f(0)=1$.
-! `or` begins an alternative of the whole statement, and this is not read after `such that`
+! names no letter of the range before it
 
 For every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$, or $f(0)=1$, we have $f(2)>0$.
 ! `or` begins an alternative of the whole statement, and this is not read after `such that`
