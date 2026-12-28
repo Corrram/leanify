@@ -6985,7 +6985,10 @@ def statesBefore (a r : List Chunk) : Bool :=
     w!"suppose", w!"assume", w!"since", w!"because", w!"of", w!"between", w!"both", w!"either", w!"neither"]
   let again (ts : List MTok) : Bool := r.any fun c => match c with | .m us | .d us _ => us == ts | _ => false
   -- (what follows the formula: a further clause, and no second subject, `$x>0$ and $y>0$ are equivalent`)
+  -- (or nothing: `Clearly, $x^2\ge0$`. And a range, `$x^2\ge0$ for all $x$`)
   let goesOn (rest : List Chunk) : Bool := match rest with
+    | [] => true
+    | .w w :: .w q :: _ => (lower w == w!"for" && [w!"all", w!"every", w!"each", w!"any"].contains (lower q)) || lower w == w!"and" || rest.any (link links)
     | .w w :: .m _ :: .w v :: _ => if lower w == w!"and" then ![w!"are", w!"have", w!"hold", w!"imply"].contains (lower v) else rest.any (link links)
     | .w w :: _ => lower w == w!"and" || rest.any (link links)
     | .p 44 :: _ | .p 59 :: _ => true
