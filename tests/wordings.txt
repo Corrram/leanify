@@ -18431,3 +18431,38 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ whenever $
 
 \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, $x\ne1$ and $f(0)=2$.\end{definition}
 ! the list behind the condition may be a part of it
+
+# A statement beside a range that names its letters
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$.
+= Let $a\in\mathbb{R}$, let $b\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$, then $f(0)\le1$.
+= Let $M\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$, then $f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x$ with $a\le x\le b$, then $f(a)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\in[0,M]$ and $M>0$, then $f(0)\le1$.
+! the words do not say whether the formula behind it is a second range or a condition of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $x\in[0,M]$ and $M>0$. Then $f(0)\le1$.
+! the words do not say whether the formula behind it is a second range or a condition of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le1$ for all $x\in[0,M]$ and $M>0$.
+! the words do not say whether the formula behind it is a second range or a condition of its own
+
+Let $M\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\in[0,M]$ and $M>0$, then $f(0)\le1$.
+= Let $M\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\in[0,M]$ and if $M>0$, then $f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)+y>0$ for all $x\in\mathbb{R}$ and $y>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)+y>0$ for all $x\in\mathbb{R}$ and all $y>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\in(0,b)$ and $f(b)=0$. Then $f(b)\le1$.
+= Let $b\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\in(0,b)$ and $f(b)=0$. Then $f(b)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in(a,b)$ and $f(b)=0$, then $f(b)\le1$.
+= Let $a\in\mathbb{R}$, let $b\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in(a,b)$ and $f(b)=0$, then $f(b)\le1$.

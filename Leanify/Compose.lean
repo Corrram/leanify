@@ -829,6 +829,19 @@ def listOfRange (is : Items) : Nat :=
     -- (`$x>0$ for all $x$, $a$ and $b$ are positive`)
     if has [[44]] (is.take n) && !(is[n]?).any (fun i => i.isM || i.isIn verbWords) then n else 0
 
+/-- The letters that a range takes from its set, `x` of `for all $x\in[a,b]$`, where the set names others that nothing has introduced (`own`: the new letters of the range), `a` and `b`. A
+statement beside the range that names those alone is not about its `x`. None for other ranges, nor for a bound, which may be about both of its letters (`for all $x<y$`). -/
+def elementsOf (own : List Codes) (q : Items) : List Codes :=
+  let head := q.takeWhile fun i => !i.isIn [w!"with", w!"such", w!"satisfying"]
+  if head.any (fun i => match i with | .mt ts => isStatement ts && !ts.any (·.tok == .cmd w!"in") | _ => false) then [] else
+  let xs := ((Natural.phraseNames head).map (·.1)).filter own.contains
+  if own.all xs.contains then [] else xs
+
+/-- The finding about `$f(x)\le1$ for all $x\in[0,M]$ and $M>0$` where nothing has introduced `M`. -/
+def unclearOuter (v : Codes) : Codes :=
+  w!"the range names $" ++ v ++ w!"$, so that the words do not say whether the formula behind it is a second range or a condition of its own: introduce $" ++ v ++
+    w!"$ in a sentence before (Let $" ++ v ++ w!"$ be a real number.), or say what $" ++ v ++ w!"$ is in front of the statement with the range"
+
 /-- A range after a statement, `for all $x\in X$ with $x>0$`, and what follows it: as many words as the grammar reads as one range. -/
 def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Option (Scope × Items)) :=
   match is with
@@ -850,7 +863,9 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
       let some (.mt ts) := here[j + 1]? | none
       if !isStatement ts || (headsOf ts).isEmpty || !(headsOf ts).all fun v => (e.hyp && e.known.contains v) || e.objects.contains v then none
       let s ← quantifier cond e (is.take j)
-      if s.own.isEmpty || meet s.own (lettersIn [.mt ts]) then none else some (s, j)
+      -- (`$f(x)\ge0$ for all $x\in(a,b)$ and $f(b)=0$` about a new `b`)
+      let xs := elementsOf s.own (is.take j)
+      if s.own.isEmpty || meet (if xs.isEmpty then s.own else xs) (lettersIn [.mt ts]) then none else some (s, j)
     match (List.range here.length).findSome? second with
     | some (s, j) => .ok (some ({ s with words := is.take j }, is.drop j))
     | none =>
@@ -867,6 +882,15 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
         | _ => false)
       -- (`for all real numbers $a$ and $b$` where a `b` is in force: a letter alone is no condition, and the range introduces it again)
       let bare : Bool := match last with | [.mt ts] => (singles ts).any (!·.isEmpty) | _ => false
+      -- (`for all $x\in[0,M]$ and $M>0$` about a new `M`)
+      let outer : Option Codes := match cutLast [ph!"and"] (is.take j), last with
+        | some (a, _, _), [.mt ts] =>
+          let own := e.introduced a
+          let xs := elementsOf own a
+          -- (not `$f(b)=0$`, which is no range)
+          if xs.isEmpty || !isStatement ts || meet xs (Natural.letters ts) || !(headsOf ts).all own.contains then none else (headsOf ts).head?
+        | _, _ => none
+      if let some v := (if e.lenient then none else outer) then unclear (unclearOuter v) else
       if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !ranges && !bare && !e.lenient then unclear unclearRange
       else .ok (some ({ s with words := is.take j }, is.drop j))
   | _ => .ok none
@@ -2351,14 +2375,25 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     if !e.lenient && (rs.take i).any fun s => meet s.again (t.uses.filter t.own.contains) then unclear unclearReach
     let first (p : Run → Bool) : Option Nat := (List.range (i + 1)).find? fun j => j ≥ start && (t.own.isEmpty && j == last || (rs[j]?).any p)
     -- (`$f(0)=1$, $\int_0^1f(x)\,dx=1$, and $f(x)\ge0$ for all $x\ge0$`: the second one has an `x` of its own)
-    let some k := (first fun s => t.own.any (s.leaves e)) <|> (first fun s => meet (s.names e) t.own) | unread
+    -- (`$a<b$ and $f(x)\ge0$ for all $x\in[a,b]$` about new letters `a` and `b`: the first statement says something of the set and names no `x`. Under the range it would say nothing
+    -- where the set is empty)
+    let elements := if t.kind == .all then elementsOf t.own t.words else []
+    let under (s : Run) : Bool := (if elements.isEmpty then t.own else elements).any (s.leaves e)
+    let some k := first under <|> (first fun s => t.own.any (s.leaves e)) <|> (first fun s => meet (s.names e) t.own) | unread
     -- (`$f(x)\ge0$, with $f(x)=1$ for $x>1$`, where nothing else introduces `x`. `$x<y$, with $y<3$ for some $y$` is about one `y`, and
     -- `$\lim_{x\to\infty}f(x)=1$, with $f(x)\ge1$ for $x\ge1$` about no `x` before the comma)
     let k := if r.goesOn then ((List.range i).find? fun j => j ≥ k && (rs[j]?).any fun s => t.own.any (s.leaves e)).getD i else k
     if r.goesOn && !(rs[k]?).any (·.goesOn) && (t.kind != .some || t.many) && !e.lenient then unclear unclearWith
     -- (`$f(x)>0$ for all $x\in X$, and moreover $f(x)<1$`: nothing else binds the letter of the second statement. `$a_n>0$ for all $n\ge1$, and
     -- $\lim_{n\to\infty}a_n=0$` has an `n` of its own there)
-    let more := (rs.drop (i + 1)).takeWhile fun s => (s.op == .and || s.op == .list) && s.fronts.isEmpty && s.tail.isNone && t.own.any (s.leaves e)
+    let more := (rs.drop (i + 1)).takeWhile fun s => (s.op == .and || s.op == .list) && s.fronts.isEmpty && s.tail.isNone && under s
+    -- (`$f(x)\le1$ for all $x\in[0,M]$, and $M>0$` about a new `M`)
+    let bounded (s : Run) : Option Codes := match s.body with
+      | [.mt ts] =>
+        let vs := headsOf ts
+        if elements.isEmpty || !(s.op == .and || s.op == .list) || !s.fronts.isEmpty || !isStatement ts || !vs.all t.own.contains then none else vs.find? (s.leaves e)
+      | _ => none
+    if let some v := (if e.lenient then none else (rs[i + 1 + more.length]?).bind bounded) then unclear (unclearOuter v)
     if !more.isEmpty && (rs[i + 1 + more.length]?).any (·.op.isLink) then unread
     -- (`For every $x\in A$ we have $f(x)>0$, and $f(x)<1$ for every $x\in B$, and $f(x)\ne2$`: which `x`?)
     if !more.isEmpty && meet r.again t.own && !e.lenient then unclear unclearReach
