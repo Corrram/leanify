@@ -18638,3 +18638,16 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for some $x\in\m
 
 If there is an integer $n$ with $n>5$, then $n^2>9$ whenever $n>3$.
 ! n is not defined outside the phrase that introduces it
+
+
+# A number beside a sequence with the same letter, `$a$` beside `$(a_n)$`, is another letter
+
+Let $a$ be a real number. Let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
+= Let $b$ be a real number. Let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to b$. Then $a_n^2\to b^2$.
+= Let $a$ be a real number, and let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
+
+Let $a$ be a real number. Let $(a_n)_{n=1}^\infty$ be a sequence of real numbers. Then $a+a_1<a_1+a+1$.
+= Let $c$ be a real number. Let $(b_n)_{n=1}^\infty$ be a sequence of real numbers. Then $c+b_1<b_1+c+1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $x\in\mathbb{R}$. Then $f(x_n)\to f(x)$ for every sequence $(x_n)_{n\ge1}$ of real numbers with $x_n\to x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $x\in\mathbb{R}$. Then $f(y_n)\to f(x)$ for every sequence $(y_n)_{n\ge1}$ of real numbers with $y_n\to x$.

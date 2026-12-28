@@ -4253,6 +4253,8 @@ def seqRanges : Nat → List PTok → List PTok
   | 0, ts => ts
   | _ + 1, [] => []
   | f + 1, t :: ts =>
+    -- (also a letter that is a number in force, a token of its own in front of the index, `Marks.ownNames`)
+    let isSeqLetter (a : PTok) : Bool := isSeqLetter a || match a.tok with | .cmd n => n.take 2 == [64, 59] | _ => false
     match t.tok, ts with
     | .msym 40, a :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.msym 41, pc, mc⟩ :: ⟨.msym 95, _, _⟩ :: rest =>
       match (if isSeqLetter a then indexRange i rest else none) with
