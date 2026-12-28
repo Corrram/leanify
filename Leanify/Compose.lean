@@ -1802,6 +1802,7 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
     if let some (_, r) := (if cur.isEmpty then Natural.countedList is else none) then
       return ← (if r.isEmpty then .ok (is, none, none) else scan f e (is.take (is.length - r.length)) r)
     let counted : Bool := (Natural.countedList cur).any (·.2.isEmpty)
+    if !e.lenient && i.isIn [w!"and", w!"or"] && Natural.heldMixture (cur ++ is) then unclear unclearMix
     if !i.isIn enders || !(counted || startsClause cur) then scan f e (cur ++ [i]) rest else
     let next (r : Items) : R (Option (Op × Bool × Items)) :=
       if r.isEmpty then .ok none else match connective e true cur r with

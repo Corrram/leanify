@@ -1292,6 +1292,13 @@ def heldGroup (w : Codes) (goes : Bool) (acc : Items) : Option (List (List PTok)
     | [] => none
   | _ => none
 
+/-- `$A$ or $B$ and $C$ hold`: the words do not say which of the formulas in front of the verb belong together. -/
+def heldMixture (is : Items) : Bool :=
+  let l := is.takeWhile fun i => i.isM || i.isIn [[44], w!"and", w!"or"]
+  let bare (w : Codes) : Bool := (l.zip (l.drop 1)).any fun (a, b) => b.key == w && a.key != [44]
+  l.all (fun i => match i with | .mt ts => isStatement ts | _ => true) && bare w!"and" && bare w!"or" &&
+    (after [ph!"hold", ph!"both hold", ph!"all hold", ph!"are true", ph!"are both true", ph!"are satisfied", ph!"are valid"] (is.drop l.length)).isSome
+
 /-- A sentence with what the verb behind a list closes, for the forms of the grammar: `exactly one of $A$, $B$ and $C$ is true and $D$` for `… holds and $D$`,
 `$(A)\land(B)$ or $C$` for `$A$ and $B$ hold or $C$`, and `$(A)\lor(B)$ if and only if $C$` for `$A$ or $B$ holds if and only if $C$`. -/
 def closedGroups (toks : List PTok) : List PTok :=
@@ -1317,6 +1324,8 @@ def closedGroups (toks : List PTok) : List PTok :=
         | some (ss, before) =>
           let both : Bool := before.head?.any (·.key == w!"both")
           let front := if both then before.drop 1 else before
+          -- (`$A$ or $B$, and $C$ hold`, `$A$ or $B$, $C$, and $D$ hold`: `$A$ or $B$` is the first of the statements that hold)
+          if before.head?.any (·.key == w!"or") && !(before.drop 1).head?.any (·.key == [44]) && has [[44]] (acc.take (acc.length - before.length)) then on () else
           -- (what stands behind `$A$ and $B$ hold` is said of both, `jointly`)
           if has (w!"or" :: links) (front ++ r) || (both && has (w!"for" :: conditions) r) then go f (one w!"land" ss i.pos :: front) r
           else if both then go f (i :: acc.take (acc.length - before.length) ++ front) rest
