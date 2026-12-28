@@ -9708,6 +9708,21 @@ def objNounWords (tbl : List (List Codes × List Codes × Option (Codes × List 
     else none
   ((List.range np.length).findSome? at_).getD np
 
+/-- `every plateau $f\colon\mathbb{R}\to\mathbb{R}$`, where the article defines the noun `plateau` for functions: `every plateau function $f\colon\mathbb{R}\to\mathbb{R}$`. -/
+def functionNoun (st : St) (np : List Chunk) : List Chunk :=
+  let front := np.takeWhile fun c => match c with | .w _ | .p 45 => true | _ => false
+  match np.drop front.length with
+  | .m ts :: _ =>
+    let isSig : Bool := match Math.parseSig ts with | some (.sig _ _ _) => true | _ => false
+    let ofFunctions (name : List Codes) : Bool := match (lookupWords st.notions name).bind (st.globs[·]?) with
+      | some g => (match g.ty with | .fn (.fn _ _) .prop => true | _ => false)
+      | none => false
+    let ends (name : List Codes) : Bool := name.length ≤ front.length && wordsOf (front.drop (front.length - name.length)) == name
+    if isSig && st.objNouns.any (fun (name, head, _) => head.isEmpty && !name.isEmpty && ends name && ofFunctions name) then
+      front ++ [.w w!"function"] ++ np.drop front.length
+    else np
+  | _ => np
+
 /-- `a blob`, for a noun that the article defines for objects of a noun of the vocabulary
 (`St.objNouns`): the words of its notion, `blob`. Other words as they are. -/
 def objNounName (tbl : List (List Codes × List Codes × Option (Codes × List MTok))) (ws : List Codes) : List Codes :=
@@ -10212,7 +10227,7 @@ def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     let body := Tm.mkAnd each adj
     return ⟨b.name, fty, if body == .tt then none else some (.lam fty .tt body)⟩
   let st00 ← get
-  let np := wordsOfEach st00.vocab (objNounWords st00.objNouns np)
+  let np := functionNoun st00 (wordsOfEach st00.vocab (objNounWords st00.objNouns np))
   -- `continuous $f$` (`Let $f,g$ be continuous.`): words before a letter, without a noun, are of
   -- a number (`every positive $x$`); where they do not fit a number, or the letter is not one that numbers
   -- have (`every positive $T$`), as `@some` below
@@ -31419,13 +31434,27 @@ def rangeOfNothing (v : Codes) : Codes :=
   w!"an earlier sentence says what " ++ q ++ w!" is, and the words that bind " ++ q ++ w!" again do not say whether this holds here too: say here what " ++ q ++
     w!" is (for every integer " ++ q ++ w!"), or leave the range out if the statement is about the " ++ q ++ w!" from before"
 
+/-- The finding about `every common divisor of $a$ and $b$`, where the words in front of `and` are read with the first letter alone: `and $b$` would say `for every $b$`. -/
+def rangeBehindPhrase (np : List Chunk) (v : Codes) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  let words := ((wordsOf (np.takeWhile fun ch => match ch with | .w _ => true | _ => false)).intersperse [32]).flatten
+  w!"`" ++ words ++ w!"` is read with the first letter behind it alone here, and `and " ++ q ++ w!"` would say `for every " ++ q ++
+    w!"`: name the object and write what holds of it in formulas (for every integer $d$ with $d\\mid a$ and $d\\mid b$)"
+
+/-- The letters without a domain that stand behind a noun with its object, `$b$` of `every common divisor of $a$ and $b$`, each with this noun. -/
+def lettersBehindPhrase : List Bind → List (Codes × List Chunk)
+  | .noun np :: .every vs d :: bs => (if (complementOf np).isSome then vs.map (·, np) else []) ++ lettersBehindPhrase (.every vs d :: bs)
+  | _ :: bs => lettersBehindPhrase bs
+  | [] => []
+
 /-- A range without a domain, `for all $x$`, of a number in force of which the text says more than that it is a real number (`Let $p$ be a prime number. … For all $p$ we have
 $p\ge2$.`), is a finding. Where the letter is the argument of a function (`$f(x)=0$ for all $x$`), the function says which values are meant. -/
 def rangeWithoutDomain (c : SentCtx) (binds : List Bind) (cls : List CClause) : M Unit := do
   if c.ctx.kind == .text then return
   let st ← get
   let parts (bs : List Bind) : List Bind := bs.flatMap fun b => match b with | .many bs => bs | b => [b]
-  let bare : List Codes := (parts (binds ++ cls.flatMap fun cl => cl.binds ++ bindersAround 8 cl.clause ++ rangesBehind 8 cl.clause)).flatMap fun b => match b with
+  let ranges := binds ++ cls.flatMap fun cl => cl.binds ++ bindersAround 8 cl.clause ++ rangesBehind 8 cl.clause
+  let bare : List Codes := (parts ranges).flatMap fun b => match b with
     | .every vs d => let (d, isAlone) := Math.aloneOf d; if isAlone && Math.isBareDomain d then vs else []
     | _ => []
   if bare.isEmpty then return
@@ -31441,7 +31470,10 @@ def rangeWithoutDomain (c : SentCtx) (binds : List Bind) (cls : List CClause) : 
     if st.letters.contains v || Math.isIndexLetter v then continue
     let some b := held v | continue
     let says : Bool := b.ty == .real && (match b.pred with | none | some (.lam _ _ .tt) => false | some _ => true)
-    if says && !maths.any (valueAt isMap (ofType (· == .real)) v 64) then fail E.stop (rangeOfNothing v)
+    if says && !maths.any (valueAt isMap (ofType (· == .real)) v 64) then
+      fail E.stop (match (ranges.flatMap fun b => match b with | .many bs => lettersBehindPhrase bs | _ => []).lookup v with
+        | some np => rangeBehindPhrase np v
+        | none => rangeOfNothing v)
 
 /-- The binders and the claims of a sentence, with the ranges that end an older bound (`rangeAnew`). -/
 def rangesOfKind (c : SentCtx) (binds : List Bind) (cls : List CClause) : M (List Bind × List CClause) := do
@@ -39234,6 +39266,41 @@ def labelBetween (a b : Nat) : List PTok → Bool
       match w.tok with | .word l => Grammar.inlineLabels.any (·.contains l) | _ => false) || labelBetween a b (w :: c :: r)
   | _ => false
 
+/-- Words that say something of two objects together, and with `to` something of one of them about the other. -/
+def wordsOfTwo : List Codes := [w!"equal", w!"isomorphic", w!"homeomorphic", w!"diffeomorphic", w!"isometric", w!"homotopic", w!"conjugate", w!"similar", w!"congruent", w!"equivalent"]
+
+/-- `$G$ and $H$ are isomorphic` as `$G$ is isomorphic to $H$`, everywhere in the pieces of a sentence; `none` where nothing changes. -/
+def saidOfTwo (is : Natural.Items) : Option Natural.Items :=
+  let letter (i : Natural.Item) : Bool := match i with
+    | .mt ts => (match Natural.letterAt (Natural.bodyOf ts) with | some (_, []) => true | _ => false)
+    | _ => false
+  let ends (is : Natural.Items) : Bool := match is with
+    | [] => true
+    | i :: _ => i.isIn [[44], [46], [59], w!"if", w!"iff", w!"then", w!"and", w!"or", w!"whenever", w!"when", w!"only", w!"exactly", w!"precisely", w!"but", w!"so"]
+  -- (`$F$, $G$ and $H$ are isomorphic`, `the groups $G$ and $H$ are isomorphic` are left as they are)
+  let free (seen : Natural.Items) : Bool := match seen with
+    | [] => true
+    | p :: more => p.isIn [[44], w!"then", w!"that", w!"if", w!"iff", w!"when", w!"whenever", w!"and", w!"or", w!"hence", w!"thus", w!"so", w!"moreover", w!"but"] &&
+      !(p.isIn [[44], w!"and", w!"or"] && more.head?.any letter)
+  let rec go : Nat → Natural.Items → Natural.Items → Bool → Option Natural.Items
+    | 0, _, _, _ => none
+    | _ + 1, seen, [], made => if made then some seen.reverse else none
+    | f + 1, seen, x :: r, made =>
+      let pair : Option (Natural.Items × Natural.Items) := match r with
+        | .wd a _ :: y :: .wd b p :: more =>
+          let not' : Natural.Items := more.takeWhile (·.isIn [w!"not"])
+          match more.drop not'.length with
+          | .wd w q :: tail =>
+            if a == w!"and" && b == w!"are" && letter x && letter y && not'.length < 2 && wordsOfTwo.contains w && ends tail && free seen then
+              some ([x] ++ Natural.say p.pos [w!"is"] ++ not' ++ [.wd w q] ++ Natural.say q.pos [w!"to"] ++ [y], tail)
+            else none
+          | _ => none
+        | _ => none
+      match pair with
+      | some (said, tail) => go f (said.reverse ++ seen) tail true
+      | none => go f (x :: seen) r made
+  go (is.length + 1) [] is false
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 open Compile in
@@ -40437,6 +40504,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     (verbToks asWritten).filterMap fun ts => match composeOf ts with
       | some (.ok r) => some ([({ s with toks := finish (standard ts) }, r.sent)], [])
       | _ => none
+  -- (`$G$ and $H$ are isomorphic if and only if $|G|=|H|$`: said of the first one about the second)
+  let pairGrouped : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ => if made then [] else
+    match (saidOfTwo (Natural.items asWritten)).map Natural.flat with
+    | none => []
+    | some ts => match composeOf ts with
+      | some (.ok r) => [([({ s with toks := finish (standard ts) }, r.sent)], [])]
+      | _ => []
   -- (a finding about the grouping of the words: the grouping stops the sentence only where its statements are read)
   let stops (u : Natural.Unclear) : Bool := u.parts.all fun ts => !(regrouped [] ts).isEmpty || !(Natural.readings regrouped false 40 context ts).isEmpty
   let ownForm : Unit → Bool := fun _ => (Grammar.parseSentence s).isSome || (partsOf ()).isSome
@@ -40861,7 +40935,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         -- (where the words have to be grouped so: this reading, or that of another wording with the same grouping)
         if grouped then do
           let st ← get
-          tryCatch (one s sn toks0 []) fun e => if e.isFinal then throw e else last st (verbGrouped () ++ naturalAlt true ++ onTwo) e
+          tryCatch (one s sn toks0 []) fun e => if e.isFinal then throw e else last st (verbGrouped () ++ pairGrouped () ++ naturalAlt true ++ onTwo) e
         else do
         let st ← get
         -- (a notion whose condition only another wording of the sentence reads: before its subject alone is kept)

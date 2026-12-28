@@ -18649,3 +18649,24 @@ Let $X$ and $Y$ be topological spaces. Then $\emptyset$ is open.
 Let $X$ and $Y$ be topological spaces, let $U$ be an open subset of $X$ and $V$ an open subset of $Y$. Then $U\times V$ is open.
 = Let $X$ and $Y$ be topological spaces, let $U$ be an open subset of $X$ and $V$ an open subset of $Y$. Then $U\times V$ is open in $X\times Y$.
 
+# What an equivalence says of two objects together is said of the one about the other, and a noun of the article for functions may stand before a signature
+
+Let $x$ and $y$ be real numbers. Then $x$ and $y$ are equal if and only if $x-y=0$.
+= Let $x$ and $y$ be real numbers. Then $x$ is equal to $y$ if and only if $x-y=0$.
+
+Let $a$ and $b$ be integers. Then every common divisor of $a$ and $b$ divides $a+b$.
+! is read with the first letter behind it alone
+
+\begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is a \emph{plateau} if $f(x)=f(1)$ for all $x$. \end{definition} \begin{theorem} Every plateau $f\colon\mathbb{R}\to\mathbb{R}$ is bounded. \end{theorem}
+= \begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is a \emph{plateau} if $f(x)=f(1)$ for all $x$. \end{definition} \begin{theorem} Every plateau $f$ is bounded. \end{theorem}
+
+\begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is a \emph{plateau} if $f(x)=f(1)$ for all $x$. \end{definition} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a plateau. Then $f(0)=f(2)$. \end{theorem}
+= \begin{definition} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is a \emph{plateau} if $f(x)=f(1)$ for all $x$. \end{definition} \begin{theorem} If $f\colon\mathbb{R}\to\mathbb{R}$ is a plateau, then $f(0)=f(2)$. \end{theorem}
+
+#vocab structures
+
+Let $G$ and $H$ be cyclic groups. Then $G$ and $H$ are isomorphic if and only if $|G|=|H|$.
+= Let $G$ and $H$ be cyclic groups. Then $G$ is isomorphic to $H$ if and only if $|G|=|H|$.
+
+Let $G$ and $H$ be groups. Then $|G|=|H|$ if and only if $G$ and $H$ are isomorphic.
+~ Let $G$ and $H$ be groups. Then $|G|=|H|$ if $G$ and $H$ are isomorphic.
