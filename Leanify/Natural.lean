@@ -12322,6 +12322,11 @@ def definesFor (vs : List Codes) (q : List PTok) (words : Bool) (l r : List PTok
     | some (h, _) => vs.contains h || !(letters q).contains h
     | none => true)
 
+/-- Whether a sign between two letters is an operation without a meaning of its own: `Set $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$.` gives it one for the numbers of the range. -/
+def isOwnOperation (t : Tok) : Bool := match t with
+  | .cmd n => Math.opSyms.contains n || [w!"oplus", w!"otimes", w!"circ", w!"sqcup", w!"sqcap"].contains n
+  | _ => false
+
 /-- Whether the left side is a mark on a letter or a sign around or between letters, in the place of a name: `1` for `x^+` and `x^*`, `2` for `\bar x`, `x_+`, `[x]`, `(x)_+`,
 `\langle x,y\rangle`, `|x|` and `x\oplus y`, `0` for all others. -/
 def markedSide (vs : List Codes) (l : List PTok) : Nat :=
@@ -12331,10 +12336,7 @@ def markedSide (vs : List Codes) (l : List PTok) : Nat :=
     | _ => false) || (match t.tok with | .cmd n => [w!"ast", w!"star", w!"circ", w!"perp", w!"dagger", w!"prime", w!"bullet", w!"sharp", w!"flat", w!"times"].contains n | _ => false)
   match letterAt l with
   | some (k, t :: rest) =>
-    let operation : Bool := t.tok == .msym 42 || (match t.tok with
-      | .cmd n => [w!"wedge", w!"vee", w!"oplus", w!"ominus", w!"otimes", w!"odot", w!"ast", w!"star", w!"circ", w!"bullet", w!"diamond", w!"boxplus", w!"boxtimes", w!"sqcup", w!"sqcap",
-          w!"cdot", w!"times", w!"uplus", w!"triangle", w!"triangleleft", w!"triangleright"].contains n
-      | _ => false)
+    let operation : Bool := t.tok == .msym 42 || isOwnOperation t.tok || [w!"wedge", w!"vee", w!"ast", w!"cdot", w!"times", w!"triangle"].any (t.tok == .cmd ·)
     let other : Bool := match letterAt rest with | some (k', []) => k' != k && vs.contains k' | _ => false
     if !vs.contains k then 0 else if operation && other then 2 else if !sign rest then 0 else if t.tok == .msym 94 then 1 else if t.tok == .msym 95 then 2 else 0
   | some _ => 0
@@ -12364,6 +12366,31 @@ def complementMark (l r : List PTok) : Bool :=
       | [.msym 94, .cmd f, .mvar c] => [w!"mathrm", w!"mathsf", w!"rm", w!"textup", w!"text"].contains f && (c == 99 || c == 67)
       | _ => false)
   | _, _ => false
+
+/-- `\{x\}=x-\lfloor x\rfloor`: the braces for the fractional part, with the sides `l` and `r`. -/
+def fractionMark (l r : List PTok) : Bool :=
+  let bare := (l.map fun (t : PTok) => t.tok).filter fun t => ![Tok.lbrace, .rbrace, .cmd w!"left", .cmd w!"right"].contains t
+  bare.length == 3 && bare.head? == some (.csym 123) && bare.getLast? == some (.csym 125) && r.any (·.tok == .cmd w!"lfloor")
+
+/-- The function that a mark on a letter or a sign around letters stands for, where a definition says for which objects it is made, `\operatorname{bar}(x)` for `\bar x`: its name and
+its arguments. -/
+def markName (l : List PTok) : Option (Codes × List PTok) :=
+  let l := l.filter fun t => t.tok != .cmd w!"left" && t.tok != .cmd w!"right"
+  let first (x : Tok) : Bool := l.head?.any (·.tok == x)
+  let last (x : Tok) : Bool := l.getLast?.any (·.tok == x)
+  let within (o c : Tok) (g : List PTok) : List PTok := if g.head?.any (·.tok == o) && g.getLast?.any (·.tok == c) then (g.drop 1).dropLast else g
+  let accents : List Codes := [w!"bar", w!"overline", w!"underline", w!"hat", w!"widehat", w!"tilde", w!"widetilde", w!"check", w!"breve"]
+  let index : List (Tok × Codes) := [(.msym 43, w!"subplus"), (.msym 45, w!"subminus"), (.msym 42, w!"subast"), (.cmd w!"circ", w!"subcirc")]
+  match accents.find? fun n => first (.cmd n) with
+  | some n => some (n, within .lbrace .rbrace (l.drop 1))
+  | none =>
+    if first (.cmd w!"langle") && last (.cmd w!"rangle") then some (w!"angle", (l.drop 1).dropLast) else
+    if first (.msym 91) && last (.msym 93) then some (w!"bracket", (l.drop 1).dropLast) else
+    if l.any (·.tok == .cmd w!"times") then some (w!"times", l.map fun (t : PTok) => if t.tok == .cmd w!"times" then { t with tok := .msym 44 } else t) else
+    let j := l.length - 1 - l.reverse.findIdx (·.tok == .msym 95)
+    match within .lbrace .rbrace (l.drop (j + 1)) with
+    | [t] => (index.lookup t.tok).map (·, within (.msym 40) (.msym 41) (l.take j))
+    | _ => none
 
 /-- What stands behind `for`, if it gives letters their values: the letters, the formula, whether words tell the kind, whether the letters are all real numbers and nothing else
 is said, and the rest of the sentence. -/
@@ -12476,10 +12503,10 @@ def namedSign (usual : List PTok → List PTok → List PTok → Bool) (is : Ite
     if others.all fun o => (listedIn o).any (fun ks => ks.all shown.contains) || (rangedLetters (formulaOf 0 o)).any fun (vs, d) =>
         vs.all shown.contains && (usual l r o || (letters (formulaOf 0 d)).all shown.contains) then some out else none
 
-/-- `We write $f(x)=x^2$ for $x\in\mathbb{R}$.` as `We set $f(x)=x^2$ for $x\in\mathbb{R}$.`, and a mark or a sign that is defined for all real numbers, with whatever verb,
-`Let $\bar x=1-x$ for $x\in\mathbb{R}$.`, `For $x\in\mathbb{R}$, let $x_+=\max\{x,0\}$.`, as `We write $\bar x$ for $1-x$.` Words behind such an equation tell what it is called,
-`We write $B=\{x:|x|<1\}$ for the open unit ball.`: `Let $B=\{x:|x|<1\}$ denote the open unit ball.` `usual` says whether an equation gives a sign the meaning that it has,
-`|x|=\max\{x,-x\}`: it is written `We write $|x|$ for $\max\{x,-x\}$.` then, which changes nothing. -/
+/-- `We write $f(x)=x^2$ for $x\in\mathbb{R}$.` as `We set $f(x)=x^2$ for $x\in\mathbb{R}$.`, and a mark or an operation that is defined for the objects of a range, with whatever verb,
+`Let $\bar x=1-x$ for $x\in\mathbb{R}$.`, `For $x\in\mathbb{R}$, let $x_+=\max\{x,0\}$.`, as `We set $\bar x\coloneqq1-x$ for $x\in\mathbb{R}$.` (`markApart`). Words behind such an
+equation tell what it is called, `We write $B=\{x:|x|<1\}$ for the open unit ball.`: `Let $B=\{x:|x|<1\}$ denote the open unit ball.` `usual` says whether an equation gives a sign the
+meaning that it has, `|x|=\max\{x,-x\}`: it is written `We write $|x|$ for $\max\{x,-x\}$.` then, which changes nothing. -/
 def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (toks : List PTok) : List PTok :=
   let verbs : List Codes := [w!"write", w!"set", w!"let", w!"put", w!"define"]
   if !toks.any (fun t => match t.tok with | .word w => !t.math && (verbs ++ [w!"denote", w!"denotes", w!"is", w!"use"]).contains (Grammar.lower w) | _ => false) then toks else
@@ -12519,26 +12546,43 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
     -- (`x` itself, and not only the terms `x_n`)
     let alone (v : Codes) : Bool := (r.zip (r.drop 1 ++ [period p])).any fun (t, u) => symKey t == v && u.tok != .msym 95
     complementMark l r || markedSide ((letters (formulaOf 0 l)).filter alone) l != 0 && !usual l [] []
-  let onlyOf (l : List PTok) (rest : Items) : Bool := rest.all fun i => match i with
-    | .mt ts => (listedIn (bodyOf ts)).any (fun ks => ks.all (letters (formulaOf 0 l)).contains) || (rangeAhead [i]).any fun (vs, _, _, reals, _) => reals && vs.all (letters (formulaOf 0 l)).contains
-    | _ => true
   -- (`Let us write` becomes `We set`)
   let replaced (at' : List (Nat × Codes)) : Items :=
     let out : Items := is.zipIdx.map fun (i, k) => match i, at'.lookup k with
       | .wd _ t, some w => .wd w (W t.pos (if capital t then w.zipIdx.map fun (c, j) => if j == 0 then c - 32 else c else w))
       | i, _ => i
     if starts ph!"let us" is && !at'.isEmpty then say p ph!"we" ++ out.drop 2 else out
-  -- (`1`: every left side is a mark like `x^+`, a name of its own; `2`: all are marks and signs, whose usual meaning nobody knows)
+  -- (`1`: every left side is a mark like `x^+` or `\bar x`, which stands for a function of its own; `2`: operations whose signs have no other meaning; `3`: marks that their right sides
+  -- explain for one kind of objects only. Another sign, `x*y`, keeps its usual meaning)
   let marked (vs : List Codes) (ds : List (List PTok × List PTok)) : Option Nat :=
-    let marks := ds.map fun (l, r) => if complementMark l r then 2 else markedSide vs l
-    if marks.all (· == 1) then some 1 else if marks.all (· != 0) && ds.all (fun (l, _) => !usual l [] []) then some 2 else none
+    let kinds := ds.map fun (l, r) => if complementMark l r || fractionMark l r then 3 else if usual l [] [] then 0 else match markedSide vs l with
+      | 2 => if l.any (isOwnOperation ·.tok) && !l.any (·.tok == .msym 95) then 2 else if (markName l).isSome then 1 else 0
+      | k => k
+    match kinds with
+    | k :: more => if k != 0 && more.all (· == k) then some k else none
+    | [] => none
   -- (the range in a formula: `for every real number $x$` as `for $x\in\mathbb{R}$`)
   let bareRange (q : Items) : Option (List PTok) := do
     let said := q.takeWhile (!·.isM)
     let (vs, ts, words, reals, more) ← rangeAhead q
+    let at' (t : Tok) : PTok := ⟨t, posOf q, true⟩
     if !more.isEmpty then none
-    else if !words then if said.all (·.isIn [w!"all", w!"every", w!"each", w!"any"]) then some (bodyOf ts) else none
-    else if reals && singles ts == some vs then some (bodyOf ts ++ [⟨.cmd w!"in", posOf q, true⟩, ⟨.cmd w!"mathbb", posOf q, true⟩, ⟨.mvar 82, posOf q, true⟩]) else none
+    else if !words then if said.all (·.isIn [w!"all", w!"every", w!"each", w!"any", w!"a", w!"an", w!"arbitrary", w!"real", w!"number", w!"numbers"]) then some (bodyOf ts) else none
+    else if !reals then none else
+    let names ← vs.mapM fun v => if v.length == 1 || Math.greekNames.contains (v.drop 1) then Math.keyTok v else none
+    some (((names.map fun t => [at' t]).intersperse [at' (.msym 44)]).flatten ++ [at' (.cmd w!"in"), at' (.cmd w!"mathbb"), at' .lbrace, at' (.mvar 82), at' .rbrace])
+  -- (what the words behind an equation say of its letters: the range of `the positive part of a real number $x$`, `some none` for `the positive part of $x$`)
+  let toldOf (l : List PTok) (rest : Items) : Option (Option (List PTok)) :=
+    let shown := letters (formulaOf 0 l)
+    let ks := (List.range rest.length).filter fun k => (rest[k]?).any (·.isM)
+    let ranges := ks.filterMap fun k =>
+      let q := ((rest.take k).reverse.takeWhile (·.isIn rangeKinds)).reverse ++ rest.drop k
+      (rangeAhead q).map fun (vs, _, _, _, _) => if vs.all shown.contains then bareRange q else none
+    if ranges.isEmpty then
+      if rest.all fun i => match i with | .mt ts => (listedIn (bodyOf ts)).any (·.all shown.contains) | _ => true then some none else none
+    else match ks, ranges with
+      | [_], [some range] => some (some range)
+      | _, _ => none
   -- (`We set $x^+\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$.`)
   let defined (before : Items) (ds : List (List PTok × List PTok)) (range : List PTok) : Items :=
     front before ++ say p ph!"we set" ++ ((ds.map fun (l, r) => [fm p (l ++ ⟨.cmd w!"coloneqq", p, true⟩ :: r)]).intersperse (say p ph!"and")).flatten ++ say p ph!"for" ++ [fm p range]
@@ -12548,13 +12592,20 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
     if !more.isEmpty || !ds.all (fun (l, r) => definesFor vs ts words l r) then none
     if ds.all (fun (l, r) => usual l r (bodyOf ts)) then some (flat (notation' [] ds)) else
     match marked vs ds, bareRange q with
-    | some 1, some range => some (flat (defined [] ds range))
-    | some 2, _ => if reals then some (flat (notation' [] ds)) else none
+    | some 3, _ => if reals then some (flat (notation' [] ds)) else none
+    | some _, some range => some (flat (defined [] ds range))
     | _, _ => none
   -- (the range in front of a verb, `none` if there is none)
   let ahead (before : Items) : Option Items := if !before.head?.any (·.isIn [w!"for"]) then none else
     let r := (before.drop 1).reverse.dropWhile fun x => x.isIn [w!"we", w!"us", w!"let", w!"denote", w!"by"]
     some (r.dropWhile (·.isIn [[44]])).reverse
+  -- (`We write $x^+=\max\{x,0\}$ for the positive part of $x$`: a notation, and a function where the words say for which `x`)
+  let called (before : Items) (l r : List PTok) (told : Option (Option (List PTok))) : Option (List PTok) :=
+    if usual l r [] then some (flat (notation' before [(l, r)])) else if !ownMark l r then none else
+    match told with
+    | some none => some (flat (notation' before [(l, r)]))
+    | some (some range) => if complementMark l r || fractionMark l r then some (flat (notation' before [(l, r)])) else some (flat (defined before [(l, r)] range))
+    | none => none
   let one (i : Nat) : Option (List PTok) := do
     let v ← is[i]?
     if !v.isIn verbs || !opens (is.take i) then none
@@ -12572,10 +12623,11 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
         let set : List (Nat × Codes) := (if writes then [(i, w!"set")] else []) ++
           if con.isIn [w!"when", w!"whenever"] then [(i + 1 + run.length, w!"for")] else []
         if more.isEmpty && ds.all (fun (l, r) => usual l r (bodyOf ts)) then some (flat (notation' (is.take i) ds)) else
+        let changed : Option (List PTok) := if set.isEmpty then none else some (flat (replaced set))
         match more.isEmpty, marked vs ds, bareRange q with
-        | true, some 1, some range => some (flat (defined (is.take i) ds range))
-        | true, some 2, _ => if reals then some (flat (notation' (is.take i) ds)) else if set.isEmpty then none else some (flat (replaced set))
-        | _, _, _ => if set.isEmpty then none else some (flat (replaced set))
+        | true, some 3, _ => if reals then some (flat (notation' (is.take i) ds)) else changed
+        | true, some k, some range => if k == 2 && set.isEmpty && q.length == 1 then none else some (flat (defined (is.take i) ds range))
+        | _, _, _ => changed
       | none =>
         -- (`for the open unit ball`: a name; not `for the relation …`)
         match ds, q with
@@ -12584,8 +12636,9 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
           -- (a set of numbers, `\mathbb{N}_0=\{0,1,2,\dots\}`: `Marks.namedNumbers`)
           if !writes || !con.isIn [w!"for"] || !art.isIn [w!"the"] || !name.any (!·.isM) || (single (formulaOf 0 r)).isSome || l.head?.any (·.tok == .cmd w!"mathbb") then none
           -- (`For $x\in\mathbb{R}$, we write $x^+=\max\{x,0\}$ for the positive part of $x$.`)
-          if let some out := if onlyOf l name then (ahead (is.take i)).bind (forRange ds) else none then some out else
-          if (ahead (is.take i)).isNone && (usual l r [] || (ownMark l r && onlyOf l name)) then some (flat (notation' (is.take i) [(l, r)])) else
+          let told := toldOf l name
+          if let some out := if told.isSome then (ahead (is.take i)).bind (forRange ds) else none then some out else
+          if let some out := if (ahead (is.take i)).isSome then none else called (is.take i) l r told then some out else
           if has [w!"relation", w!"statement", w!"condition", w!"fact", w!"event", w!"equation", w!"property", w!"equality", w!"assertion", w!"claim", w!"proposition", w!"case", w!"existence",
             w!"identity"] name then none
           some (flat (front (is.take i) ++ say p ph!"let" ++ run.filter (·.isM) ++ say p ph!"denote" ++ q))
@@ -12608,13 +12661,42 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
     let named : Bool := if before.getLast?.any (·.isIn [w!"by"]) then v.isIn [w!"the", w!"its"] && has [w!"denote"] before else
       rest.head?.any (·.isIn [w!"the", w!"its"]) && ((v.isIn [w!"denote", w!"be"] && verb.length == 1 && verb.all (·.isIn [w!"let"])) ||
         (v.isIn [w!"denotes", w!"is"] && range.isNone && before.all (·.isIn [w!"here", w!"as", w!"usual", [44]])))
-    if !named || !onlyOf l rest then none
+    let told := toldOf l rest
+    if !named || told.isNone then none
     match range with
     | some q => forRange [(l, r)] q
-    | none => if ownMark l r then some (flat (notation' [] [(l, r)])) else none
+    | none => if usual l r [] && !ownMark l r then none else called [] l r told
   match ((List.range is.length).findSome? one).orElse fun _ => calledSo with
   | some out => out ++ tail
   | none => toks
+
+/-- `We set $\bar x\coloneqq1-x$ for $x\in\mathbb{R}$.` (`writtenDefinition`) as `We set $\operatorname{bar}(x)\coloneqq1-x$ for $x\in\mathbb{R}$.` and `We write $\bar x$ for
+$\operatorname{bar}(x)$.`: the mark has a meaning for the objects of the range, and for no others. All other sentences are one sentence. -/
+def markApart (toks : List PTok) : List (List PTok) :=
+  let body := sentenceBody toks
+  match (items body).reverse with
+  | .mt range :: f :: rest =>
+    let ds := (rest.takeWhile fun x => x.isM || x.isIn [w!"and"]).reverse
+    let front := (rest.drop ds.length).reverse
+    let vs : List Codes := ((rangedLetters range).map (·.1)).getD []
+    let word (p : Nat) (n : Codes) (args : List PTok) : List PTok :=
+      let at' (t : Tok) : PTok := ⟨t, p, true⟩
+      [at' (.cmd w!"operatorname"), at' .lbrace] ++ n.map (fun c => at' (.mvar c)) ++ [at' .rbrace, at' (.msym 40)] ++ args ++ [at' (.msym 41)]
+    let each : List (Item × Option (List PTok × List PTok)) := ds.map fun x => match x with
+      | .mt ts => match definingSides (bodyOf ts) with
+        | some (l, r) => match if markedSide vs l == 2 then markName l else none with
+          | some (n, args) =>
+            let p := (l.head?.map (·.pos)).getD 0
+            (fm p (word p n args ++ ⟨.cmd w!"coloneqq", p, true⟩ :: r), some (l, word p n args))
+          | none => (x, none)
+        | none => (x, none)
+      | _ => (x, none)
+    let signs := each.filterMap (·.2)
+    if signs.isEmpty || !f.isIn [w!"for"] || !(front.drop (front.length - 2)).map (·.key) == ph!"we set" then [toks] else
+    (flat (front ++ each.map (·.1) ++ [f, .mt range]) ++ toks.drop body.length) :: signs.map fun (l, w) =>
+      let p := (l.head?.map (·.pos)).getD 0
+      flat (say p ph!"We write" ++ [fm p l] ++ say p ph!"for" ++ [fm p w]) ++ [period p]
+  | _ => [toks]
 
 /-- `We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of rational numbers.`, `We denote the integers by $\mathbb{Z}$ and the rational numbers by
 $\mathbb{Q}$.`, `The set of integers is denoted by $\mathbb{Z}$ and the set of rational numbers by $\mathbb{Q}$.`, `Let $\mathbb{Z}$ denote the set of integers and $\mathbb{Q}$ the
