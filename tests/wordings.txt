@@ -9823,7 +9823,7 @@ Then $f(x)<f(y)$ for all $x<y$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a stri
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a strictly increasing function. Then $f(x)<f(y)$ for all $x<y$.
 
 Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.
-! the letters of `where $k$ is …` come first
+! nothing says whether the equation
 
 Every real number $a$ satisfies $f(0)=a$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a function.
 ! the letters of `where $k$ is …` come first
@@ -10055,6 +10055,170 @@ The constant $c$ is the length of the wibble. \begin{lemma} Let $c>1$. Then $c^2
 
 \begin{theorem} Let $x$ be a real number. Then $x>0$ if and only if $x^3>0$. \end{theorem} \begin{proof} \begin{description} \item[Only if] Suppose that $x>0$. Then $x^3>0$. \item[If] Suppose that $x^3>0$. Then $x>0$. \end{description} \end{proof}
 = \begin{theorem} Let $x$ be a real number. Then $x>0$ if and only if $x^3>0$. \end{theorem} \begin{proof} \begin{itemize} \item ($\Rightarrow$) Suppose that $x>0$. Then $x^3>0$. \item ($\Leftarrow$) Suppose that $x^3>0$. Then $x>0$. \end{itemize} \end{proof}
+
+# Lists of conditions closed by `and` in front of a claim with no word between them
+
+For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$.
+
+For all real numbers $x$ and $y$ with $x>0$, $y>0$, and $x+y=1$, $xy\le1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$.
+
+For all real numbers $x$ and $y$ such that $x>0$, $y>0$ and $x+y=1$, the number $xy$ is at most $1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$.
+
+For all real numbers $x$ and $y$ with $x>0$ and $y>0$ and $x+y=1$, $xy\le1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$.
+
+For all $x>0$, $y>0$ and $z>0$, $xyz>0$.
+= For all $x>0$, $y>0$ and $z>0$ we have $xyz>0$.
+
+Let $x$ and $y$ be real numbers. If $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+= Let $x$ and $y$ be real numbers. If $x>0$, $y>0$ and $x+y=1$, then $xy\le1$.
+
+Let $x$ and $y$ be real numbers. If $x$ is positive, $y$ is positive and $x+y=1$, $xy\le1$.
+= Let $x$ and $y$ be real numbers. If $x$ is positive, $y$ is positive and $x+y=1$, then $xy\le1$.
+
+Let $x$ and $y$ be real numbers. Whenever $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+= Let $x$ and $y$ be real numbers. If $x>0$, $y>0$ and $x+y=1$, then $xy\le1$.
+
+Let $A$ and $B$ be sets of real numbers. If $A$ is finite, $B$ is finite and $A\subseteq B$, $A\cup B$ is finite.
+= Let $A$ and $B$ be sets of real numbers. If $A$ is finite, $B$ is finite and $A\subseteq B$, then $A\cup B$ is finite.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f(0)<0$ and $f(1)>0$, $f(x)=0$ for some real number $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f(0)<0$ and $f(1)>0$, then $f(x)=0$ for some real number $x$.
+
+Let $x$, $y$ and $z$ be real numbers. If $x=0$, $y=0$ or $z=0$, $xyz=0$.
+= Let $x$, $y$ and $z$ be real numbers. If $x=0$, $y=0$ or $z=0$, then $xyz=0$.
+
+Let $x$, $y$ and $z$ be real numbers. If $x>0$, $y>0$ and $z>0$, for every real number $w>0$ we have $xyzw>0$.
+= Let $x$, $y$ and $z$ be real numbers. If $x>0$, $y>0$ and $z>0$, then for every real number $w>0$ we have $xyzw>0$.
+
+Let $x$ and $y$ be real numbers with $x>0$, $y>0$ and $x+y=1$. Since $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+= Let $x$ and $y$ be real numbers with $x>0$, $y>0$ and $x+y=1$. Since $x>0$, $y>0$ and $x+y=1$, we have $xy\le1$.
+
+Every real number $x$ with $x>0$, $x<1$ and $x\ne\frac12$ satisfies $x^2<1$.
+= For every real number $x$ with $x>0$, $x<1$ and $x\ne\frac12$ we have $x^2<1$.
+
+# Such a list without `and` leaves open where the claim begins
+
+Let $x$, $y$ and $z$ be real numbers. If $x>0$, $y>0$, $z>0$, $xyz>0$.
+! write `then`
+
+Let $x$ and $y$ be real numbers. If $x>0$, $x^2>0$, $x^3>0$.
+! write `then`
+
+Let $x$, $y$ and $z$ be real numbers. If $x=1$ or $x=2$, $y=1$ or $y=2$, $xy\le4$.
+! `or`
+
+# A reason behind a condition is a reason for the statement, never a condition
+
+For every real number $x$ we have $x^2>1$ if $x>1$, because $x^3>1$.
+= For every real number $x$, $x^2>1$ if $x>1$, because $x^3>1$.
+
+Let $x$ be a real number. Then $x^2>1$ if $x>1$, since $x^3>1$.
+= Let $x$ be a real number. Then $x^2>1$ if $x>1$, because $x^3>1$.
+
+For every real number $x$ we have $x^2>1$ whenever $x>1$, since $x^3>1$.
+~ For every real number $x$ we have $x^2>1$ whenever $x>1$ and $x^3>1$.
+
+For every real number $x$ we have $x^2>0$ if and only if $x^4>0$, since $x^2\ge0$.
+~ For every real number $x$ we have $x^2>0$ if and only if $x^4>0$ and $x^2\ge0$.
+
+# A consequence keeps the range of the statement in front of it
+
+Let $x$ be a real number. Then for all $x>1$, $x^2>1$, hence $x^2-1>0$.
+= For all $x>1$ we have $x^2>1$, hence $x^2-1>0$.
+
+Let $x$ be a real number. Then for all $x>1$ we have $x^2>1$, so $x^2-1>0$.
+= For all $x>1$ we have $x^2>1$, so $x^2-1>0$.
+
+# A clause with `where` behind the letters it speaks of
+
+Let $x$ and $y$ be real numbers, where $x=2y$. Then $x-y=y$.
+= Let $x$ and $y$ be real numbers with $x=2y$. Then $x-y=y$.
+
+Let $x$ and $y$ be real numbers, where $x>y$. Then $x-y>0$.
+= Let $x$ and $y$ be real numbers with $x>y$. Then $x-y>0$.
+
+For all real numbers $x$ and $y$, where $x=2y$, we have $x-y=y$.
+= For all real numbers $x$ and $y$ with $x=2y$ we have $x-y=y$.
+
+For all integers $m$ and $n$, where $m$ is a divisor of $n$, we have $m\mid n^2$.
+= For all integers $m$ and $n$ such that $m$ is a divisor of $n$ we have $m\mid n^2$.
+
+For every integer $n$, where $n$ is positive, we have $n^2>0$.
+= For every integer $n$ such that $n$ is positive we have $n^2>0$.
+
+Let $m$ and $n$ be integers, where $n$ is a positive integer. Then $m+n>m$.
+= Let $m$ and $n$ be integers such that $n$ is positive. Then $m+n>m$.
+
+# Surjective is said of the codomain, also for functions on the natural numbers
+
+Let $f\colon\mathbb{N}\to\mathbb{N}$ be surjective. Then $f(n)=1$ for some $n\in\mathbb{N}$.
+= Let $f\colon\mathbb{N}\to\mathbb{N}$ be a surjective function. Then $f(n)=1$ for some $n\in\mathbb{N}$.
+
+Every surjective function $f\colon\mathbb{N}\to\mathbb{N}$ satisfies $f(n)=1$ for some $n\in\mathbb{N}$.
+= Let $f\colon\mathbb{N}\to\mathbb{N}$ be a function such that for every $m\in\mathbb{N}$ there is $k\in\mathbb{N}$ with $f(k)=m$. Then $f(n)=1$ for some $n\in\mathbb{N}$.
+
+# Uniform continuity and the like, said with `implies`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for every $\varepsilon>0$ there is $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all $x,y\in\mathbb{R}$. Then $f$ is continuous.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for every $\varepsilon>0$ there is $\delta>0$ such that for all $x,y\in\mathbb{R}$, if $|x-y|<\delta$, then $|f(x)-f(y)|<\varepsilon$. Then $f$ is continuous.
+
+# A word of the article with a parameter has the meaning the article gives
+
+\begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be $L$-Lipschitz. Then $|f(1)-f(0)|\le L$.\end{lemma}
+= \begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be an $L$-Lipschitz function. Then $|f(1)-f(0)|\le L$.\end{lemma}
+
+# Words and reasons in front of a statement do not change what it says
+
+Let $x$ be a real number. Moreover, $x^2\ge0$, and $x^2>0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$, and $x^2>0$ if $x\ne0$.
+
+Let $n$ be an integer. Note that $n^2$ is even if and only if $n$ is even.
+= Let $n$ be an integer. Then $n^2$ is even if and only if $n$ is even.
+
+Let $x$ and $y$ be real numbers. Clearly, $x^2+y^2\ge2xy$, with equality if and only if $x=y$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2xy$, with equality if and only if $x=y$.
+
+Let $x$ be a real number. Hence there is an integer $n$ with $n\le x<n+1$.
+= Let $x$ be a real number. Then there is an integer $n$ with $n\le x<n+1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)<0<f(1)$. By continuity, there is a real number $x$ with $f(x)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)<0<f(1)$. Then there is a real number $x$ with $f(x)=0$.
+
+Let $x$ be a real number. It is easy to see that $x^2=1$ if and only if $x=1$ or $x=-1$.
+= Let $x$ be a real number. Then $x^2=1$ if and only if $x=1$ or $x=-1$.
+
+Let $x$ be a real number. It follows that if $x>1$, then $x^2>1$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$.
+
+Let $x$ be a real number. Consequently, $x^2\ge0$ and $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2\ge0$ and $x^2+1>0$.
+
+Let $n$ be a positive integer. Moreover, there are integers $a$ and $b$ such that $n=a+b$ and $a\le b$.
+= Let $n$ be a positive integer. Then there are integers $a$ and $b$ such that $n=a+b$ and $a\le b$.
+
+Let $A$ be a finite set of real numbers. Clearly, if $A$ is nonempty, then $A$ has a largest element.
+= Let $A$ be a finite set of real numbers. If $A$ is nonempty, then $A$ has a largest element.
+
+# A gloss with `that is` behind a condition with its range
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for all $x$, that is, $f$ is nonnegative. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is nonnegative. Then $f(1)\ge0$.
+
+Let $n$ be an integer. Suppose that $n=2k$ for some integer $k$, that is, $n$ is even. Then $n\ne1$.
+= Let $n$ be an integer. Suppose that $n$ is even. Then $n\ne1$.
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f(x)\ge0$ for all $x$, that is, $f$ is nonnegative.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\ge0$.\end{lemma}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f$ is nonnegative.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\ge0$.\end{lemma}
+
+\begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $x\le y$ implies $f(x)\le f(y)$ for all real numbers $x$ and $y$, that is, $f$ is nondecreasing.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\le f(2)$.\end{lemma}
+= \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f$ is nondecreasing.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\le f(2)$.\end{lemma}
+
+\begin{definition}A set $A$ of real numbers is called \emph{tame} if $x>0$ for all $x\in A$, that is, $A\subseteq(0,\infty)$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
+= \begin{definition}A set $A$ of real numbers is called \emph{tame} if $A\subseteq(0,\infty)$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
@@ -12407,7 +12571,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=n$ for ev
 ! come first, for the whole sentence
 
 For every real number $x$ we have $x=y+1$, where $y$ is a real number.
-! come first, for the whole sentence
+! nothing says whether the equation
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a bounded function. Then $|f(x)|\le M$ for all $x\in\mathbb{R}$, where $M$ is a real number.
 ! come first, for the whole sentence

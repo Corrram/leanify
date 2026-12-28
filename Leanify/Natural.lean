@@ -1636,16 +1636,20 @@ def Restated.ofLast (p : Restated) : Bool := !p.whole && !has (w!"implies" :: al
 
 /-- What the part says to introduce letters that nothing has introduced, and what therefore stays beside its restatement: all of it where a noun says what they
 are (`$a$ and $b$ are coprime integers`, `$p$ is an odd prime`; not `$x$ is a small number`), or a word about integers says so of a letter that is none by its
-name (`$p$ is prime`), and of `$x>0$ is small` and `$a,b\in\mathbb{Z}$ are coprime` the formulas. -/
+name (`$p$ is prime`), and of `$x>0$ is small` and `$a,b\in\mathbb{Z}$ are coprime` the formulas. A letter that the part binds itself, in a range or with
+`some`, is no new letter (`$f(x)\ge0$ for all $x$`). -/
 def Restated.introduces (avoid : List Codes) (p : Restated) : Option Items :=
   let known := avoid ++ lettersIn p.before
+  let own := boundIn known p.old ++ quantified p.old ++ (match cutLast [ph!"for"] p.old with | some (_, _, q) => lettersIn q | none => [])
   let subject := (p.old.takeWhile fun i => i.isM || i.isIn [[44], w!"and", w!"both"])
-  if !(lettersIn subject).any (!known.contains ·) then none else
+  if !(lettersIn subject).any (fun l => !known.contains l && !own.contains l) then none else
   let formulas := subject.filterMap fun i => match i with | .mt ts => some ts | _ => none
   match p.old.drop subject.length with
   | [] => if formulas.any fun ts => isSignature ts || (splitTop isRelTok (bodyOf ts)).any fun x => [w!"in", w!"subseteq", w!"subset", w!"subsetneq"].any (x.2.1.tok == .cmd ·) then
       some p.old else none
   | v :: np =>
+    -- (`$a>0$ and $f(x)\ge a$ for all $x$`: the range stays with it)
+    if v.isIn [w!"for"] then some p.old else
     let ws := np.takeWhile fun i => match i with | .wd w _ => !goesOn.contains w || [w!"a", w!"an"].contains w | .ot t => t.tok == .punct 45 | _ => false
     let last : Codes := ((ws.getLast?).map (·.key)).getD []
     let noun : Bool := (v.isIn [w!"is"] && np.head?.any (·.isIn [w!"a", w!"an"])) || (v.isIn [w!"are"] && (Grammar.DefForm.singular last).isSome)
