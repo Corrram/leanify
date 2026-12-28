@@ -23,9 +23,9 @@ theorem proof1 : obligation1 := ⟨by
   unfold claim1; intro K _ G _ _ _ V _ _ _ _ r f hf g h; exact (h.2 g).comp (hf.comp (continuous_const.mul continuous_id))⟩
 theorem proof2 : obligation2 := ⟨by
   unfold meaningful2; intros; assumption, by
-  unfold claim2; intro K _ G _ _ _ V _ _ _ _ r f g h u w hr hu
+  unfold claim2; intro K _ G _ _ _ V _ _ _ _ r f g h u w hr hu hw
   obtain ⟨⟨φ, rfl⟩, _⟩ := hr
-  funext x; rw [(hu x).2, (hu x).1]; simp [map_mul, mul_assoc]⟩
+  funext x; rw [hw x, hu]; simp [map_mul, mul_assoc]⟩
 theorem proof3 : obligation3 := ⟨by
   unfold meaningful3; intros; assumption, by
   unfold claim3; intro K _ G _ _ _ V _ _ _ _ r v f hf g hr

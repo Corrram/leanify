@@ -12,7 +12,7 @@ open GapSortJF54 Leanify.Types CategoryTheory AlgebraicGeometry
 
 /- affineopen -/
 theorem proof0 : obligation0 := ⟨True.intro, by
-  unfold claim0; intro A Y X U hU; exact ⟨hU, Iff.rfl⟩⟩
+  unfold claim0; intro A Y X U hU; exact Iff.rfl⟩
 /- affinecompact -/
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1; intro A Y X U hU h; exact AlgebraicGeometry.IsAffineOpen.isCompact h⟩
@@ -21,7 +21,7 @@ theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2; intro A Y X U hU; exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion U.2.ι)⟩
 /- tospeciso -/
 theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; intro A Y X U hU; refine ⟨hU, fun h => ?_, fun h => ?_⟩
+  unfold claim3; intro A Y X U hU; refine ⟨fun h => ?_, fun h => ?_⟩
   · have : AlgebraicGeometry.IsAffine U.2.toScheme := h
     change CategoryTheory.IsIso U.2.toSpecΓ
     rw [AlgebraicGeometry.Scheme.Opens.toSpecΓ]; infer_instance
