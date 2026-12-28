@@ -4401,13 +4401,13 @@ def bareFact (x : Items) : Bool := match x with
 def isRange (φ : List PTok) : Bool := isStatement φ && !isSignature φ && !isAlso φ && bareOn (headLetters φ) φ
 
 /-- The ranges behind the first one in `for all $x>0$, $y>0$ and $z>0$` (`is`: the words behind the first formula), and what stands behind them. -/
-def furtherRanges : Nat → Items → List (List PTok) → List (List PTok) × Items
+def rangesInList : Nat → Items → List (List PTok) → List (List PTok) × Items
   | 0, r, l => (l.reverse, r)
   | f + 1, r, l => match r with
     | c :: .mt ψ :: r' =>
       -- (`$x>0$ and $y>0$ and $z>0$`)
       let another : Bool := match r' with | a :: .mt χ :: _ => a.key == w!"and" && isRange χ | _ => false
-      if !isRange ψ then (l.reverse, r) else if c.key == [44] || (c.key == w!"and" && another) then furtherRanges f r' (ψ :: l) else
+      if !isRange ψ then (l.reverse, r) else if c.key == [44] || (c.key == w!"and" && another) then rangesInList f r' (ψ :: l) else
       if c.key == w!"and" then ((ψ :: l).reverse, r') else (l.reverse, r)
     | c :: a :: .mt ψ :: r' => if c.key == [44] && a.key == w!"and" && !l.isEmpty && isRange ψ then ((ψ :: l).reverse, r') else (l.reverse, r)
     | _ => (l.reverse, r)
@@ -4503,7 +4503,7 @@ def listAtEnd (known : List Codes) (toks : List PTok) : Except Codes (List PTok)
   let ranges (before r : Items) : Option (Except Codes (Nat × Items)) := do
     let w ← ([ph!"for all", ph!"for every", ph!"for each", ph!"for any"] : List (List Codes)).find? (starts · r)
     let .mt φ :: rest := r.drop w.length | none
-    let (ψs, tail) := furtherRanges fuel rest []
+    let (ψs, tail) := rangesInList fuel rest []
     -- (`for all $x>0$ and $y>0$ and $z>0$`)
     let ands : Bool := ψs.length > 1 && rest.head?.any (·.key == w!"and")
     if !isRange φ || ψs.isEmpty || !(ands || rest.head?.any (·.key == [44])) || !ended true tail || !behindStatement before || (waits before && tail.isEmpty) then none
@@ -4534,7 +4534,7 @@ def rangeList (known : List Codes) (toks : List PTok) : List PTok :=
   let here (r : Items) : Option (Items × Items) := do
     let w ← ([ph!"for all", ph!"for every", ph!"for each", ph!"for any"] : List (List Codes)).find? (starts · r)
     let .mt φ :: rest := r.drop w.length | none
-    let (ψs, tail) := furtherRanges (is.length + 1) rest []
+    let (ψs, tail) := rangesInList (is.length + 1) rest []
     if !isRange φ || ψs.isEmpty || !rest.head?.any (·.key == [44]) then none
     let goesOn : Bool := match tail with
       | i :: r' => i.isIn (clause ++ [w!"with", w!"such", w!"satisfying"]) || (i.key == [44] && r'.head?.any (·.isIn clause))
