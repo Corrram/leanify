@@ -215,7 +215,7 @@ letters in force that a condition there is about. `goesOn`: the statement that i
 condition or an assumption. `objects`: the letters of the phrases `there is … such that` that it is a condition of. `olds`: the letters in force before
 the sentence that a phrase `there is` in front of this statement or an earlier one introduces again (`Scope.older`). `start`: the words that are read are the
 first ones of a claim. `indices`: the letters in force of which only the range of a definition speaks, `n` after `Let $a_n=\frac1n$ for $n\ge1$.` `domains`: the functions in force
-with the domain that their signature names, `$f\colon[0,1]\to\mathbb{R}$`. -/
+with the domain that their signature names, `$f\colon[0,1]\to\mathbb{R}$`. `unread`: the letters that an earlier sentence introduces which is not read. -/
 structure Env where
   parse : Items → Option Sent
   known : List Codes
@@ -239,6 +239,7 @@ structure Env where
   start : Bool := false
   indices : List Codes := []
   domains : List (Codes × MT) := []
+  unread : List Codes := []
 
 def Env.with (e : Env) (ls : List Codes) : Env := { e with known := ls ++ e.known, vars := ls ++ e.vars, own := ls ++ e.own }
 
@@ -1363,13 +1364,13 @@ def Run.rangeOn (p s : Run) : Bool :=
 
 /-- A letter in force that one statement introduces again, while a statement beside it names the letter too. The range behind a statement: `$f(x)>0$ if
 $f(x)>1$ for all $x\in A$` after `Let $x$ be a real number.` or `For every real number $x$,`. Its subject, for the statements behind it: `every $x\in A$
-is positive if $f(x)>1$`. The words do not say whether the other `x` is the new one. A comma parts two statements, other than one before `or` and those of
-a list `$A$, $B$, and $C$` (`across`: also statements that a comma parts). With whether it is the range. -/
+is positive if $f(x)>1$`. The words do not say whether the other `x` is the new one. A comma parts two statements, other than one before `or`, one before a condition of what
+stands before it (`…, provided that $f(x)>1$`), and those of a list `$A$, $B$, and $C$` (`across`: also statements that a comma parts). With whether it is the range. -/
 def takenAgain (e : Env) (rs : List Run) (across : Bool := false) : Option (Codes × Bool) :=
   let listed (r : Run) (i : Nat) : Bool := !r.that && !r.thatIn && (r.op == .list ||
     (r.op == .and && i > 0 && (rs[i - 1]?).any fun s => s.op == .list || has [[44]] s.body))
   let rs := rs.zipIdx.map fun (r, i) => if listed r i then { r with comma := false } else r
-  let parted (r : Run) : Bool := r.comma && r.op != .or && !across
+  let parted (r : Run) : Bool := r.comma && r.op != .or && r.op != .cond && r.op != .unless && !across
   let led (r : Run) : List Codes := r.fronts.flatMap (·.own)
   let first := (rs.head?.map led).getD []
   (blocks parted rs).findSome? fun b => b.zipIdx.findSome? fun (r, i) =>
@@ -1445,7 +1446,7 @@ def olderNamed (e : Env) : List Run → Option Codes
   | r :: rest =>
     let object := (r.fronts.getLast?).any (·.object)
     let near := behindSuch (fun _ => false) object rest
-    let near := if object then min near ((rest.findIdx? fun s => s.op.isLink || s.op == .but).getD near) else near
+    let near := if object then min near ((rest.findIdx? fun s => (s.op.isLink && !s.comma) || s.op == .but).getD near) else near
     let far := rest.drop near
     -- (up to a phrase that introduces it once more)
     let next (v : Codes) : List Run := far.takeWhile fun s => !s.fronts.any (·.own.contains v)
@@ -2531,8 +2532,9 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let natural (rs : List Run) : Bool := match t.wrap .absurd with
       | .under (.every _ d) _ => e.domains.any fun (f, d') => Math.sameTerm 32 d' d && rs.any fun s => (s.names e).contains f
       | _ => false
+    -- (`$f(x)>0\iff x>0$, and $f(x)<1$ for all $x<1$` after `Let $x$ be a frobnicated gadget.`: the forms do not read the equivalence as one about every `x`)
     let complete (j : Nat) : Bool :=
-      (grp[j]?).any (fun s => linked s && (s.links t.own || ([Op.iff, .only, .implies, .imply, .cond, .unless].contains s.op && (grp.take j).any linked))) && !natural (grp.take (j + 1)) &&
+      (grp[j]?).any (fun s => linked s && (s.links t.own || (s.isEquivalence && t.own.any e.unread.contains) || ([Op.iff, .only, .implies, .imply, .cond, .unless].contains s.op && (grp.take j).any linked))) && !natural (grp.take (j + 1)) &&
         ((grp.drop (j + 1)).take (i - k - j)).any fun s => s.comma && !s.op.isLink
     if !e.lenient && !t.parted && (t.narrows || grp.any fun s => (setsIn s.body).any (setsIn t.words).contains) && (List.range grp.length).any complete then unclear unclearRangeBeside
     -- (`There is $x$ with $x^2=a$ if and only if $a\ge0$, for every $a$`: one `x` for all `a`, or the existence as one side of the equivalence? So it is where what stands behind
@@ -3436,9 +3438,10 @@ names of the article; `constants`: the letters among them that are numbers, `\pi
 `A and B if and only if C` gets no reading (the author's sentence may say it of one statement, `$a$ divides both $b$ and $c$ if and only if $C$`). An
 error is the finding about its grouping, with whether each of its statements is read. `together`: the displays whose words join statements, which stand
 in the line here. `ofResult`: the letters that the result has introduced before; `given`: those that a part of the author's sentence in front of this
-one has introduced; `loose`: `Env.loose`; `ofText`: the letters of the running text that the result has not used; `indices`, `domains`: those of `Env`. -/
+one has introduced; `loose`: `Env.loose`; `ofText`: the letters of the running text that the result has not used; `indices`, `domains`: those of `Env`;
+`strange`: the letters that a sentence introduces which is not read. -/
 def read (parse : List PTok → Option Sent) (vars names constants : List Codes) (toks : List PTok) (reworded : Bool := false) (together : List (Nat × Nat) := [])
-    (ofResult given loose ofText indices : List Codes := []) (domains : List (Codes × MT) := []) :
+    (ofResult given loose ofText indices : List Codes := []) (domains : List (Codes × MT) := []) (strange : List Codes := []) :
     Option (Except (Codes × Bool) Reading) :=
   let is := items (sentenceBody (punctuationOut toks))
   let is := match is.getLast? with | some i => if i.key == [44] then is.dropLast else is | none => is
@@ -3447,7 +3450,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let anew := indices.filter (Natural.phraseLetters is).contains
   let less (ls : List Codes) : List Codes := if anew.isEmpty then ls else ls.filter (!anew.contains ·)
   let ofText := less ofText
-  let e := { envOf parse (less vars) names constants pos reworded together (less ofResult) given (less loose) with indices := less indices, domains }
+  let e := { envOf parse (less vars) names constants pos reworded together (less ofResult) given (less loose) with indices := less indices, domains, unread := strange }
   let joined := has (w!"such" :: enders.filter fun w => ![w!"as", w!"so", w!"given", w!"in", w!"just"].contains w) is
   -- (`Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.`)
   let sinceParted : Bool := is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) && rangeParted e is

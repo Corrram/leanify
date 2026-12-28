@@ -156,11 +156,13 @@ def ren(s, env):
 # the letter of a limit, a sum, a supremum, and that of a set
 OPERATOR = re.compile(r"_\{([a-z])(?=\\to|=|\\in )")
 OF_SET = re.compile(r"\\\{([a-z])(?= : \1\\in )")
+# that of a statement inside an object: `\max\{x\in \mathbb{R} : \exists i\in \mathbb{Z} (…), …\}`
+INSIDE = re.compile(r"(?:\\(?:iota|exists|forall) |\\\{)([a-z])(?=\\in )")
 
 
 def atom(s, env):
     """An atom with its bound letters numbered; the letter of a map `z\\mapsto …` is `d`, those of limits, sums and sets are `big0`, `big1`, …"""
-    own = [c for c in dict.fromkeys(OPERATOR.findall(s) + OF_SET.findall(s)) if c not in env]
+    own = [c for c in dict.fromkeys(OPERATOR.findall(s) + OF_SET.findall(s) + INSIDE.findall(s)) if c not in env]
     s = letters(s, lambda c: f"big{own.index(c)}" if c in own else c)
     while True:
         m = re.search(r"(?<![A-Za-z\\])([a-ce-z])\\mapsto ", s)
@@ -215,12 +217,22 @@ def kind(T, v):
     return []
 
 
+# a bound of a letter that says more than `0\\le v`
+ABOVE = re.compile(r"(?:[1-9]\d*(?:\\le |<)|0<)(v\d+)")
+
+
+def sharp(cs):
+    """Conditions without `0\\le v` beside `1\\le v`: the natural numbers from 1 on are the integers from 1 on."""
+    above = {m[1] for c in cs if c[0] == "a" and (m := ABOVE.fullmatch(c[1]))}
+    return frozenset(c for c in cs if not (c[0] == "a" and c[1].startswith("0\\le ") and c[1][5:] in above))
+
+
 def imp(cs, b):
     if b == ("top",):
         return b
     if b[0] == "imp":
-        return ("imp", cs | b[1], b[2])
-    return ("imp", cs, b) if cs else b
+        return ("imp", sharp(cs | b[1]), b[2])
+    return ("imp", sharp(cs), b) if cs else b
 
 
 def tree(s, env=None, k=0):
@@ -238,7 +250,7 @@ def tree(s, env=None, k=0):
             return ("ae", T, imp(conj(cs), b))
         if m.group(1) == "forall":
             return ("all", T, imp(conj(cs), b)) if b != ("top",) else b
-        return ("ex", T, mk([cs, b]))
+        return ("ex", T, mk([*sharp(conj(mk([cs, b])))]))
     for sep, name in (("\\Leftrightarrow ", "iff"), ("\\Rightarrow ", "imp")):
         ps = split(s, sep)
         if len(ps) > 1:

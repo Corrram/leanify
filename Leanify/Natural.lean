@@ -2057,6 +2057,8 @@ def unclearRestatedOr (toks : List PTok) : Option Unclear := do
   let last := ((b.reverse.findIdx? (·.key == w!"or")).map (b.length - 1 - ·)).getD 0
   if last > 0 && startsClause (dropCommaEnd (b.take last)) && startsClause (b.drop (last + 1)) then
     if (restatedChoice toks).isSome then none
+    -- (`the minimizer is an upper extremizer $A$ or $B$ itself, that is, …`: two objects)
+    if (match b.drop (last + 1) with | [.mt ts, i] => !isStatement ts && i.isIn [w!"itself", w!"themselves", w!"alone"] | _ => false) then none
     some ⟨w!"`that is` may restate all the statements before it or the last one alone: write the restatement in the place of what it restates ($A$ or $C$), or give it a sentence of its own ($A$ or $B$. That is, $C$.)",
       [sentence (pre ++ b), sentence (pre ++ r)]⟩
   else
