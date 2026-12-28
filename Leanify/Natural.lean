@@ -4624,9 +4624,15 @@ def ownWhereStep (is : Items) : Step := (do
       return [s ++ joined phrase r]
   else
   let vs := objectLetters own
+  -- (`Let $f\colon\mathbb{R}\to\mathbb{R}$, where $f(x)=x^2$.`: the formula defines the function, and is no condition)
+  let defines (cond : Items) : Bool := match cond with
+    | [.mt ts] => (match splitTop isRelTok (bodyOf ts) with
+      | some (f :: p :: _, s, _) => s.tok == .msym 61 && p.tok == .msym 40 && (letters [f]).any vs.contains
+      | _ => false)
+    | _ => false
   if first [w!"let", w!"suppose", w!"assume", w!"fix", w!"take", w!"choose"] then
     let (cond, rest) := (upTo fun x => starts ph!"and let" x || starts ph!"let" x).getD (r, [])
-    if !names cond vs then none
+    if !names cond vs || defines cond then none
     let rest := match rest with | .wd w _ :: rest' => if w == w!"and" then rest' else rest | _ => rest
     return [s, say p ph!"suppose that" ++ cond] ++ (if rest.isEmpty then [] else [rest])
   else if first [w!"if", w!"when", w!"whenever"] then
