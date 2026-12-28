@@ -13628,6 +13628,9 @@ Let $x$ be a real number. Then $x\le1$ or $x\ge2$, that is, $x\notin(1,2)$.
 Let $x$ be a real number. Then $x\in(0,1)$ or $x\in(1,2)$, that is, $x\in(0,2)$ and $x\ne1$.
 = Let $x$ be a real number. Then $x\in(0,1)$ or $x\in(1,2)$. That is, $x\in(0,2)$. That is, $x\ne1$.
 
+Let $x$ be a real number. Then $x\in(0,2)$ and $x\ne1$, that is, $x\in(0,1)$ or $x\in(1,2)$.
+= Let $x$ be a real number. Then $x\in(0,2)$ and $x\ne1$. That is, $x\in(0,1)$ or $x\in(1,2)$.
+
 For every real number $x$ we have $x>0$ or $x=0$, that is, $x\ge0$.
 = For every real number $x$ we have $x>0$ or $x=0$. For every real number $x$ we have $x\ge0$.
 
