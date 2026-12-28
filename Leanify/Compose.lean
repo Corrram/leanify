@@ -671,7 +671,7 @@ def manyPhrase (e : Env) (q : Items) : Option Scope := do
 several letters the grammar reads such a noun phrase behind `are` alone. -/
 def severalOf (e : Env) (q : Items) : Option Items := do
   let np ← after [ph!"for all", ph!"for any", ph!"for every", ph!"for each"] q
-  let l ← Natural.letOf { avoid := e.known } (posOf q) true np
+  let [l] ← Natural.letOf { avoid := e.known } (posOf q) true np | none
   let i ← l.findIdx? (·.key == w!"be")
   let objs := (l.take i).drop 1
   if (namedBy objs).length < 2 then none
