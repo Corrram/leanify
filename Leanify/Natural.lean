@@ -1958,9 +1958,13 @@ def leadingCondition (is : Items) : Step :=
     | none => []
   | none => []
 
-/-- The letter of the sequence that a formula names: `x` of `$(x_n)$`, `$(x_n)_{n\ge1}$` and `$\{x_n\}$`. -/
+/-- The letter of the sequence that a formula names: `x` of `$(x_n)$`, `$(x_n)_{n\ge1}$` and `$\{x_n\}$`. Beside a number `x` it is named as `letters` names it, another letter
+than `x` (`Marks.ownNames`). -/
 def sequenceLetter (ts : List PTok) : Option Codes := match bodyOf ts with
   | o :: x :: s :: r =>
+    let symKey (t : PTok) : Codes := match t.tok with
+      | .cmd n => if n.take 2 == [64, 59] then n else Flex.symKey t
+      | _ => Flex.symKey t
     if !(o.tok == .msym 40 || o.tok == .csym 123) || s.tok != .msym 95 || (symKey x).isEmpty then none else
     let close (t : PTok) : Bool := t.tok == .msym 41 || t.tok == .csym 125
     let range (r : List PTok) : Bool := r.isEmpty || r.head?.any (·.tok == .msym 95)
@@ -2315,8 +2319,8 @@ def quantifiedIn (signs : List Codes) (ts : List PTok) : List Codes :=
 number $x$`, `if $x$ is an integer`), behind `let` or a word like it with a set, a value or words that say more than a relation (`let $x\in A$`, `put $x=2$`, `fix
 $x>0$ with …`), with a signature, as the argument or the index of what the sentence defines, as the index of a sequence that it introduces, and behind `\forall` and
 `\exists`. A relation alone says nothing of what the letter is: `x` of `suppose that $x<1$`, of `for $x>0$` and of `Let $x<1$.`, and neither does an adjective
-(`Let $x$ be odd.`). -/
-def madeNew (is : Items) : List Codes :=
+(`Let $x$ be odd.`). `bounds`: `Let $x>0$.` does, too: so it is where the letter of an earlier sentence holds in that sentence alone (`There is an $x>0$ with $x^2=2$.`). -/
+def madeNew (is : Items) (bounds : Bool := false) : List Codes :=
   let choices : List Codes := [w!"let", w!"set", w!"put", w!"define", w!"fix", w!"choose", w!"take", w!"pick", w!"consider"]
   let leads : List Codes := choices ++ [w!"given", w!"every", w!"each", w!"all", w!"any", w!"some", w!"no", w!"there", w!"for", w!"where", w!"if", w!"when",
     w!"whenever", w!"suppose", w!"assume", w!"provided", w!"with", w!"satisfying", w!"that"]
@@ -2348,7 +2352,7 @@ def madeNew (is : Items) : List Codes :=
     | _ => false
   let new (x : New) : Bool :=
     let l := lead x.place
-    if choices.contains l then !alone x.place || (x.noun && !(behind x.place).head?.any (·.isIn [w!"be"])) else
+    if choices.contains l then !alone x.place || (bounds && l == w!"let" && !(relsOf (formula x.place)).isEmpty) || (x.noun && !(behind x.place).head?.any (·.isIn [w!"be"])) else
       x.noun || (!x.cond && (x.again || l == w!"given" || (l == w!"for" && values x) || (l == w!"where" && !(relsOf (formula x.place)).all relation)))
   let phrases := introducedIn is
   let named : List Codes := phrases.flatMap fun x => if new x then x.letters.map (·.1) ++ newNames (formula x.place) x.letters else []
@@ -3655,7 +3659,7 @@ where
         | .mt ts => (namesOf ts).any fun n => n.1 == v && (if keys.contains v then nameKey n == v else keys.contains (nameKey n))
         | _ => false
       if !startsClause x || !overAll q || !(more.isEmpty || (explanation more).isSome) || !((sayings q).any fun v => avoid.contains v.1 && same v.1) then none
-      some ⟨w!"the range of the first statement may be one of its consequence too: put it first (For all $x>1$ we have $A$, and hence $B$), or give the consequence a sentence of its own ($A$ for all $x>1$. Hence $B$)",
+      some ⟨w!"the range of the first statement may be one of its consequence too: put it first (For all $x>1$ we have $A$, and hence $B$), or begin a new sentence with `moreover` where the consequence holds without it ($A$ for all $x>1$. Moreover, $B$)",
         [ends (pre ++ q ++ say (posOf y) ph!"we have" ++ x), ends (pre ++ r)]⟩
     let (x, y) ← match cut (conditionWords ++ [ph!"unless"]) a with
       | some (x, w, y) => if w == ph!"unless" || endsEven x then none else some (x, y)
@@ -3664,7 +3668,7 @@ where
         | _ => if range.isSome then return ← range else none
     if !startsClause x || !(lettersIn y).any (names r) then none
     let under ← addCond pre y
-    some ⟨w!"the condition of the first statement may be one of its consequence too: put it first (If $C$, then $A$, and hence $B$), or give the consequence a sentence of its own ($A$ if $C$. Hence $B$)",
+    some ⟨w!"the condition of the first statement may be one of its consequence too: put it first (If $C$, then $A$, and hence $B$), or begin a new sentence with `moreover` where the consequence holds without it ($A$ if $C$. Moreover, $B$)",
       [ends (under ++ x), ends (pre ++ r)]⟩
   go (pre : Items) : Nat → Items → Option Unclear
     | 0, _ => none
