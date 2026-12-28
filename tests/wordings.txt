@@ -17805,3 +17805,260 @@ For every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>0$ if $x>0$, we h
 For every function $f\colon\mathbb{R}\to\mathbb{R}$ satisfying $f(x)>0$ if $x>0$, we have $f(1)>0$.
 = For every function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)>0$ whenever $x>0$ we have $f(1)>0$.
 
+# A word that the article defines for functions on a set is said of these functions
+
+\begin{definition} A function $f\colon\mathbb{R}\to\mathbb{Z}$ is called \emph{tame} if $f(1)\le1$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{Z}$ be a tame function. Then $f(1)\le2$. \end{lemma}
+= \begin{definition} A function $f\colon\mathbb{R}\to\mathbb{Z}$ is called \emph{tame} if $f(1)\le1$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{Z}$ be a function. Suppose that $f$ is tame. Then $f(1)\le2$. \end{lemma}
+
+# `open` of a subset is meant in the space that its noun names, and `normal` of a subgroup in the group
+#vocab structures
+
+Let $X$ be a connected space and let $A$ be a nonempty open and closed subset of $X$. Then $A=X$.
+= Let $X$ be a connected space and let $A$ be a closed subset of $X$ that is nonempty and open in $X$. Then $A=X$.
+
+Let $X$ be a topological space and let $A$ be a finite open subset of $X$. Then $X\setminus A$ is closed.
+= Let $X$ be a topological space and let $A$ be an open subset of $X$ that is finite. Then $X\setminus A$ is closed.
+
+Let $G$ be a group and let $H$ be a subgroup of $G$ that is not normal. Then $H\ne G$.
+= Let $G$ be a group and let $H$ be a subgroup of $G$. If $H$ is not normal in $G$, then $H\ne G$.
+
+Let $G$ be a group and let $H$ be a normal abelian subgroup of $G$. Then $H$ is normal in $G$.
+= Let $G$ be a group and let $H$ be a subgroup of $G$ that is normal in $G$ and abelian. Then $H$ is normal in $G$.
+
+Let $G$ be a group. Every subgroup of $G$ that is normal and abelian is normal in $G$.
+= Let $G$ be a group. If $H$ is a subgroup of $G$ that is normal in $G$ and abelian, then $H$ is normal in $G$.
+
+Let $X$ be a normal space and let $A$ be a closed subset of $X$. Then $A$ is normal.
+~ Let $X$ be a normal space and let $A$ be a closed subset of $X$. Then $A$ is normal in $X$.
+
+# A word that the article defines for the maps $f\colon X\to Y$ takes the set from the map that it is said of
+#vocab structures
+
+\begin{definition}Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be metric spaces, and let $g\colon Y\to Z$ be a short map. Then $g$ is continuous.\end{theorem}
+= \begin{definition}Let $U$ and $V$ be metric spaces. A map $f\colon U\to V$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in U$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be metric spaces, and let $g\colon Y\to Z$ be a short map. Then $g$ is continuous.\end{theorem}
+
+\begin{definition}Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $f\colon Y\to X$ be a map. If $f$ is short, then $f$ is continuous.\end{theorem}
+= \begin{definition}Let $U$ and $V$ be metric spaces. A map $f\colon U\to V$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in U$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $f\colon Y\to X$ be a map. If $f$ is short, then $f$ is continuous.\end{theorem}
+
+\begin{definition}Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be metric spaces, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be short maps. Then $g\circ f$ is short.\end{theorem}
+= \begin{definition}Let $U$ and $V$ be metric spaces. A map $f\colon U\to V$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in U$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be metric spaces, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be maps. If $f$ is short and $g$ is short, then $g\circ f$ is short.\end{theorem}
+
+\begin{definition}Let $X$ be a metric space. A map $f\colon X\to X$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $f\colon X\to Y$ be a short map. Then $f$ is continuous.\end{theorem}
+! is defined for the objects
+
+\begin{definition}Let $X$ be a metric space. A map $f\colon X\to X$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $f\colon Y\to Y$ be a short map. Then $f$ is continuous.\end{theorem}
+= \begin{definition}Let $U$ be a metric space. A map $f\colon U\to U$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in U$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $f\colon Y\to Y$ be a short map. Then $f$ is continuous.\end{theorem}
+
+\begin{definition}Let $X$ be a metric space. A point $x\in X$ is called \emph{far} if $d(x,y)\ge1$ for all $y\in X$ with $y\ne x$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $y\in Y$ be far. Then $d(y,z)\ge1$ for all $z\in Y$ with $z\ne y$.\end{theorem}
+= \begin{definition}Let $U$ be a metric space. A point $x\in U$ is called \emph{far} if $d(x,y)\ge1$ for all $y\in U$ with $y\ne x$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $y\in Y$ be far. Then $d(y,z)\ge1$ for all $z\in Y$ with $z\ne y$.\end{theorem}
+
+\begin{definition}Let $X$ be a metric space and let $A$ be a subset of $X$. We say that $A$ is \emph{tame} if $d(x,y)\le1$ for all $x,y\in A$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $B$ be a tame subset of $Y$. Then $B$ is bounded.\end{theorem}
+= \begin{definition}Let $U$ be a metric space and let $A$ be a subset of $U$. We say that $A$ is \emph{tame} if $d(x,y)\le1$ for all $x,y\in A$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $B$ be a tame subset of $Y$. Then $B$ is bounded.\end{theorem}
+
+\begin{definition}Let $G$ and $H$ be groups. A homomorphism $\varphi\colon G\to H$ is called \emph{trivial} if $\varphi(g)=1$ for all $g\in G$.\end{definition} \begin{theorem}Let $G$, $H$ and $K$ be groups, and let $\psi\colon H\to K$ be a trivial homomorphism. Then $\psi(h)=1$ for all $h\in H$.\end{theorem}
+= \begin{definition}Let $L$ and $M$ be groups. A homomorphism $\varphi\colon L\to M$ is called \emph{trivial} if $\varphi(g)=1$ for all $g\in L$.\end{definition} \begin{theorem}Let $G$, $H$ and $K$ be groups, and let $\psi\colon H\to K$ be a trivial homomorphism. Then $\psi(h)=1$ for all $h\in H$.\end{theorem}
+
+\begin{definition}Let $a<b$ be real numbers. A function $f\colon[a,b]\to\mathbb{R}$ is called \emph{flat} if $f(a)=f(b)$.\end{definition} \begin{theorem}Let $a<b$ be real numbers and let $f\colon\mathbb{R}\to\mathbb{R}$ be a flat function. Then $f(b)=f(a)$.\end{theorem}
+! flat
+
+# A list of letters: the noun counts for all of them, and a letter behind a range is one of its letters
+
+Let $0<a<1$ and $b$ be real numbers. Then $ab\le|b|$.
+= Let $a$ and $b$ be real numbers with $0<a<1$. Then $ab\le|b|$.
+
+Let $x\in[0,1]$ and $y$ be real numbers. Then $xy\le|y|$.
+= Let $x$ and $y$ be real numbers with $x\in[0,1]$. Then $xy\le|y|$.
+
+Let $a_n=2^n$ for every integer $n\ge0$. Then $a_{m+n}=a_ma_n$ for all nonnegative integers $m$ and $n$.
+= Let $a_n=2^n$ for every integer $n\ge0$. Then for all nonnegative integers $m$ and $n$ we have $a_{m+n}=a_ma_n$.
+
+Let $a_n=2^n$ for $n\ge1$. Then $a_ma_n\ge1$ for all positive integers $m$ and $n$.
+= Let $a_n=2^n$ for $n\ge1$. Then $a_ka_l\ge1$ for all positive integers $k$ and $l$.
+
+Let $n$ be a positive integer. Then $m+n\ge2$ for all positive integers $m$ and $n$.
+= Let $n$ be a positive integer. Then $k+l\ge2$ for all positive integers $k$ and $l$.
+
+Let $n$ be a positive integer. Then $m\ge1$ for all positive integers $m$ and $n>2$.
+! names no letter of the range
+
+# A plural noun for numbers is not said of a letter that one gives to other numbers
+
+For all primes $p\le x$ we have $p\le x+1$.
+= For every real number $x$ and every prime $p$ with $p\le x$ we have $p\le x+1$.
+
+For all primes $p\le x$ we have $p\le x+1$.
+~ For all primes $p$ and $x$ with $p\le x$ we have $p\le x+1$.
+
+For all integers $n>1/\varepsilon$ we have $n\varepsilon>1$ or $\varepsilon\le0$.
+= For every real number $\varepsilon$ and every integer $n$ with $n>1/\varepsilon$ we have $n\varepsilon>1$ or $\varepsilon\le0$.
+
+For all primes $p<n$ we have $p<n+1$.
+= For every integer $n$ and every prime $p$ with $p<n$ we have $p<n+1$.
+
+For all primes $p\mid n$ we have $p\le|n|$ or $n=0$.
+= For every integer $n$ and every prime $p$ with $p\mid n$ we have $p\le|n|$ or $n=0$.
+
+For all primes $p\mid n$ we have $p\le|n|$ or $n=0$.
+~ For all primes $p$ and $n$ with $p\mid n$ we have $p\le|n|$ or $n=0$.
+
+Let $n$ be a positive integer. For all primes $p\mid n$ we have $p\le n$.
+= Let $n$ be a positive integer. For every prime $p$ with $p\mid n$ we have $p\le n$.
+
+We have $p\le x+1$ for all primes $p\le x$.
+= For every real number $x$ and every prime $p$ with $p\le x$ we have $p\le x+1$.
+
+For all integers $m<x$ and $n<x$ we have $m+n<2x$.
+= For every real number $x$, every integer $m$ with $m<x$ and every integer $n$ with $n<x$ we have $m+n<2x$.
+
+Let $n<x$ be integers. Then $n+1\le x$.
+= Let $n$ and $x$ be integers with $n<x$. Then $n+1\le x$.
+
+If $n<x$ are integers, then $n+1\le x$.
+= Let $n$ and $x$ be integers with $n<x$. Then $n+1\le x$.
+
+There are integers $n<x$ with $n+x=3$.
+= There are integers $n$ and $x$ with $n<x$ and $n+x=3$.
+
+For all primes $p\ne q$ we have $p-q\ne0$.
+= For all primes $p$ and $q$ with $p\ne q$ we have $p-q\ne0$.
+
+For all integers $a<b+1$ we have $a\le b$.
+= For all integers $a$ and $b$ with $a<b+1$ we have $a\le b$.
+
+For all integers $a<b+1$ we have $a\le b$.
+~ For every real number $b$ and every integer $a$ with $a<b+1$ we have $a\le b$.
+
+For all integers $a<b+1$ and $c$ we have $a+c<b+c+1$.
+= For all integers $a$, $b$ and $c$ with $a<b+1$ we have $a+c<b+c+1$.
+
+For all integers $n>x$ we have $n+1>x$. For all integers $m>x$ we have $m+2>x$.
+= For every integer $n>x$ we have $n+1>x$. For every integer $m>x$ we have $m+2>x$.
+
+For every set $A\subseteq\mathbb{R}$ and $B$ we have $A\cap B\subseteq A$.
+! no form reads
+
+# A word that the article defines for the points of a set of numbers is meant in the set of the point
+
+\begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. Then every point $x\in F$ is lonely.\end{theorem}
+= \begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. Then every $x\in F$ is lonely.\end{theorem}
+
+\begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. If $x\in F$, then $x$ is lonely.\end{theorem}
+= \begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. Then every $x\in F$ is lonely.\end{theorem}
+
+\begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. Then every $x\in F$ is lonely.\end{theorem}
+~ \begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. Then every $x\in E$ is lonely.\end{theorem}
+
+\begin{definition}Let $n$ be a positive integer. A set $A\subseteq\{1,\dots,n\}$ is called \emph{full} if $n\in A$.\end{definition} \begin{theorem}Let $m$ and $n$ be positive integers. Then every set $A\subseteq\{1,\dots,m\}$ that is full contains $m$.\end{theorem}
+= \begin{definition}Let $k$ be a positive integer. A set $A\subseteq\{1,\dots,k\}$ is called \emph{full} if $k\in A$.\end{definition} \begin{theorem}Let $m$ and $n$ be positive integers. Then every set $A\subseteq\{1,\dots,m\}$ that is full contains $m$.\end{theorem}
+
+\begin{definition}Let $n$ be a positive integer. An integer $k\in\{1,\dots,n\}$ is called \emph{low} if $2k\le n$.\end{definition} \begin{theorem}Let $m$ and $n$ be positive integers and let $k\in\{1,\dots,m\}$ be low. Then $2k\le m$.\end{theorem}
+= \begin{definition}Let $l$ be a positive integer. An integer $k\in\{1,\dots,l\}$ is called \emph{low} if $2k\le l$.\end{definition} \begin{theorem}Let $m$ and $n$ be positive integers and let $k\in\{1,\dots,m\}$ be low. Then $2k\le m$.\end{theorem}
+
+\begin{definition}Let $n$ be a positive integer. A set $A\subseteq\{1,\dots,n\}$ is called \emph{full} if $n\in A$.\end{definition} \begin{theorem}Let $n\ge2$ be an integer and let $A\subseteq\{1,\dots,n-1\}$ be full. Then $A$ is nonempty.\end{theorem}
+= \begin{definition}Let $k$ be a positive integer. A set $A\subseteq\{1,\dots,k\}$ is called \emph{full} if $k\in A$.\end{definition} \begin{theorem}Let $n\ge2$ be an integer and let $A\subseteq\{1,\dots,n-1\}$ be full. Then $A$ is nonempty.\end{theorem}
+
+# A word of the article in front of `and`
+
+\begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be a tame and increasing sequence of real numbers. Then $(a_n)$ converges. \end{lemma}
+= \begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be an increasing and tame sequence of real numbers. Then $(a_n)$ converges. \end{lemma}
+
+\begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Every tame and increasing sequence of real numbers converges. \end{lemma}
+= \begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be an increasing and tame sequence of real numbers. Then $(a_n)$ converges. \end{lemma}
+
+\begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Every sequence of real numbers that is tame and increasing converges. \end{lemma}
+= \begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be an increasing and tame sequence of real numbers. Then $(a_n)$ converges. \end{lemma}
+
+\begin{definition} A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f(x)\le1$ for all $x$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame and continuous function. Then $f(0)\le1$. \end{lemma}
+= \begin{definition} A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f(x)\le1$ for all $x$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that $f$ is tame. Then $f(0)\le1$. \end{lemma}
+
+# The noun of an index letter in a claim
+
+If $n^2$ is even, then the integer $n$ is even.
+= If $n$ is an integer and $n^2$ is even, then $n$ is even.
+
+The integer $n$ is even if $n^2$ is even.
+= If $n$ is an integer and $n^2$ is even, then $n$ is even.
+
+# A word that the article defines for the elements of a structure takes the structure from the element
+#vocab structures
+
+\begin{definition}Let $G$ be a group. An element $x\in G$ is called \emph{shy} if $xy=yx$ for all $y\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, and let $x,y\in H$ be shy. Then $xy^{-1}$ is shy.\end{theorem}
+= \begin{definition}Let $K$ be a group. An element $x\in K$ is called \emph{shy} if $xy=yx$ for all $y\in K$.\end{definition} \begin{theorem}Let $H$ be a group and let $G$ be a group. Let $x$ and $y$ be shy elements of $H$. Then $xy^{-1}$ is shy.\end{theorem}
+
+\begin{definition}Let $G$ be a group. An element $x\in G$ is called \emph{shy} if $xy=yx$ for all $y\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups. If every element of $H$ is shy, then $H$ is abelian.\end{theorem}
+= \begin{definition}Let $G$ be a group. An element $x\in G$ is called \emph{shy} if $xy=yx$ for all $y\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups. If all elements of $H$ are shy, then $H$ is abelian.\end{theorem}
+
+\begin{definition}Let $G$ be a group. An element $x\in G$ is called \emph{shy} if $xy=yx$ for all $y\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, let $\varphi\colon G\to H$ be a surjective homomorphism, and let $x\in G$ be shy. Then $\varphi(x)$ is shy.\end{theorem}
+! it can be meant in
+
+\begin{definition}Let $X$ be a metric space and let $A\subseteq X$. A point $a\in A$ is called \emph{lonely} if $d(a,b)\ge1$ for all $b\in A$ with $b\ne a$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, let $B\subseteq Y$ and let $b\in B$ be lonely. Then $d(b,c)\ge1$ for all $c\in B$ with $c\ne b$.\end{theorem}
+! lies in $Y$
+
+\begin{definition}Let $X$ be a metric space. A set $A\subseteq X$ is called \emph{wide} if for every $x\in X$ there is an $a\in A$ with $d(x,a)\le1$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces and let $A,B\subseteq Y$. If $A$ is wide, then $A\cup B$ is wide.\end{theorem}
+= \begin{definition}Let $Z$ be a metric space. A set $A\subseteq Z$ is called \emph{wide} if for every $x\in Z$ there is an $a\in A$ with $d(x,a)\le1$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces and let $A$ and $B$ be subsets of $Y$. If $A$ is wide, then $A\cup B$ is wide.\end{theorem}
+
+# A subset of a space that is normal is a normal space
+#vocab structures
+
+Let $X$ be a topological space and let $A$ be a closed subset of $X$ that is normal. Then $A=X$ or $A\ne X$.
+= Let $X$ be a topological space and let $A$ be a closed subset of $X$. Suppose that $A$ is normal. Then $A=X$ or $A\ne X$.
+
+# A subgroup that a formula gives is normal in the group around it, and no normal space
+
+Let $f\colon G\to H$ be a homomorphism of groups. Then $\ker f$ is normal.
+= Let $f\colon G\to H$ be a homomorphism of groups. Then $\ker f$ is normal in $G$.
+
+Let $f\colon G\to H$ be a homomorphism of groups. Then the kernel of $f$ is normal.
+= Let $f\colon G\to H$ be a homomorphism of groups. Then $\ker f$ is normal in $G$.
+
+Let $G$ be a group. Then the center of $G$ is normal.
+= Let $G$ be a group. Then the center of $G$ is normal in $G$.
+
+The center of a group is normal.
+= Let $G$ be a group. Then the center of $G$ is normal in $G$.
+
+Let $G$ be a group and let $M$ and $N$ be normal subgroups of $G$. Then $M\cap N$ is normal.
+= Let $G$ be a group and let $M$ and $N$ be normal subgroups of $G$. Then $M\cap N$ is normal in $G$.
+
+Let $G$ and $H$ be groups, let $f\colon G\to H$ be a surjective homomorphism, and let $N$ be a normal subgroup of $G$. Then $f(N)$ is normal.
+= Let $G$ and $H$ be groups, let $f\colon G\to H$ be a surjective homomorphism, and let $N$ be a normal subgroup of $G$. Then $f(N)$ is normal in $H$.
+
+Let $G$ and $H$ be groups, let $f\colon G\to H$ be a homomorphism, and let $N$ be a normal subgroup of $H$. Then $f^{-1}(N)$ is normal.
+= Let $G$ and $H$ be groups, let $f\colon G\to H$ be a homomorphism, and let $N$ be a normal subgroup of $H$. Then $f^{-1}(N)$ is normal in $G$.
+
+Let $G$ be a group, let $H$ be a subgroup of $G$ and let $N$ be a normal subgroup of $G$. Then $H\cap N$ is normal.
+! nothing says in which group it is meant
+
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then the center of $H$ is normal.
+! nothing says in which group it is meant
+
+# A set in a space that a formula gives is open in this space
+
+Let $X$ be a metric space, let $x\in X$ and let $r>0$. Then the set $\{y\in X:d(x,y)<r\}$ is open.
+= Let $X$ be a metric space, let $x\in X$ and let $r>0$. Then the set $\{y\in X:d(x,y)<r\}$ is open in $X$.
+
+Let $X$ be a topological space and let $f\colon X\to\mathbb{R}$ be a continuous function. Then the set $\{x\in X:f(x)=0\}$ is closed.
+= Let $X$ be a topological space and let $f\colon X\to\mathbb{R}$ be a continuous function. Then the set $\{x\in X:f(x)=0\}$ is closed in $X$.
+
+Let $X$ be a topological space and let $(U_n)$ be a sequence of open subsets of $X$. Then $\bigcup_{n=1}^\infty U_n$ is open.
+= Let $X$ be a topological space and let $(U_n)$ be a sequence of open subsets of $X$. Then $\bigcup_{n=1}^\infty U_n$ is open in $X$.
+
+Let $X$ be a topological space, let $A$ be a subset of $X$ and let $f\colon X\to\mathbb{R}$ be a continuous function. Then the set $\{x\in A:f(x)>0\}$ is open.
+! `open` can be meant in
+
+Let $X$ be a topological space. Then $X$ is open.
+! nothing says here in which structure it is meant
+
+# A word of the article said of a composition, an image or a preimage takes the sets from the maps
+
+\begin{definition}Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be sets, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be onto maps. Then $g\circ f$ is onto.\end{theorem}
+= \begin{definition}Let $U$ and $V$ be sets. A map $f\colon U\to V$ is called \emph{onto} if for every $y\in V$ there is $x\in U$ with $f(x)=y$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be sets, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be onto maps. Then $g\circ f$ is onto.\end{theorem}
+
+\begin{definition}Let $G$ be a group. An element $z\in G$ is called \emph{shy} if $zg=gz$ for all $g\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, and let $f\colon G\to H$ be a surjective homomorphism. If $a\in G$ is shy, then $f(a)$ is shy.\end{theorem}
+= \begin{definition}Let $K$ be a group. An element $z\in K$ is called \emph{shy} if $zg=gz$ for all $g\in K$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, let $f\colon G\to H$ be a surjective homomorphism and let $a$ be a shy element of $G$. Then $f(a)$ is a shy element of $H$.\end{theorem}
+
+\begin{definition}Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{tame} if $A$ is open in $X$ and closed in $X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a homeomorphism, and let $A$ be a tame subset of $X$. Then $f(A)$ is tame.\end{theorem}
+= \begin{definition}Let $Z$ be a topological space. A subset $A$ of $Z$ is called \emph{tame} if $A$ is open in $Z$ and closed in $Z$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a homeomorphism, and let $A$ be a tame subset of $X$. Then $f(A)$ is a tame subset of $Y$.\end{theorem}
+
+\begin{definition}Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{tame} if $A$ is open in $X$ and closed in $X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a continuous map, and let $B$ be a tame subset of $Y$. Then $f^{-1}(B)$ is tame.\end{theorem}
+= \begin{definition}Let $Z$ be a topological space. A subset $A$ of $Z$ is called \emph{tame} if $A$ is open in $Z$ and closed in $Z$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a continuous map, and let $B$ be a tame subset of $Y$. Then $f^{-1}(B)$ is a tame subset of $X$.\end{theorem}
