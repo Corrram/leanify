@@ -2145,6 +2145,8 @@ def apartFrom : Nat → Env → Items → Items → Items → R (Option Nat)
   | f + 1, e, cur, h, behind =>
     let aside (i : Nat) : Option (R Nat) :=
       if i == 0 || !(h[i]?).any (·.key == w!"and") then none else
+      -- (`if $|f(x)|\le y$ for every $y>0$ and every $x\in\mathbb{R}$`: one more range)
+      if (h[i + 1]?).any (·.isIn [w!"every", w!"all", w!"each", w!"any", w!"some", w!"for"]) && !startsClause (h.drop (i + 1)) then none else
       match runs f e.inside .and false (h.take i), runs f e.inside .and false (h.drop (i + 1)) with
       | .ok bs, .ok cs =>
         let own := newIn e bs

@@ -660,6 +660,13 @@ def afterOpening (is : Items) : Option Items :=
         if r.head?.any (·.isIn every) || (r.head?.any (·.key == w!"for") && (r[1]?).any (·.isIn every)) then some r else none
       | none => announcements.findSome? (afterWords · is) <|> impliesWords.findSome? fun v => afterVerb [w!"this", v] is
 
+/-- The sentence without `Then` and the words that open it (`afterOpening`), one after the other: `Then, clearly, $A$`, `Hence it follows that $A$`. -/
+def withoutOpenings : Nat → Items → Items
+  | 0, is => is
+  | f + 1, is => match (after [ph!"then"] is).map dropComma <|> afterOpening is with
+    | some r => withoutOpenings f r
+    | none => is
+
 def fillers : List Codes := [w!"also", w!"still", w!"again", w!"necessarily", w!"automatically", w!"clearly", w!"obviously",
   w!"evidently", w!"certainly", w!"therefore", w!"thus", w!"hence", w!"consequently", w!"indeed", w!"moreover", w!"furthermore",
   w!"then", w!"always", w!"actually", w!"trivially", w!"accordingly", w!"similarly"]
@@ -1942,7 +1949,9 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
       let own := quantified b
       if !(lettersIn r).any own.contains then some [[a, pre ++ r], [pre ++ r]] else
       let r' := (after suchWords r).getD r
-      if (quantified r').any own.contains then none
+      -- (`There is exactly one real number $x$ with $x^3=8$, that is, $x=2$.`: the restatement is no further condition on the objects that are counted)
+      let counted : Bool := has [w!"no", w!"exactly", w!"precisely", w!"most", w!"unique", w!"finitely", w!"only", w!"just", w!"fewer"] (nr.takeWhile (!·.isM))
+      if counted || (quantified r').any own.contains then none
       let such := say p ph!"such that" ++ r'
       match cut suchWords nr with
       | some (np, _, y) =>
@@ -3201,7 +3210,7 @@ def unclearFront (avoid : List Codes) (read : Bool) (toks : List PTok) : Option 
       else if i.isIn [w!"while", w!"but", w!"whereas"] && rest.head?.any (·.key == w!"if") then cur :: split [] rest
       else split (cur ++ [i]) rest
   (split [] is).findSome? fun p => do
-    let p := (afterOpening p).getD p
+    let p := withoutOpenings 4 p
     let pre := ownFront p
     let said := sayings pre
     if said.isEmpty then none
@@ -3249,7 +3258,7 @@ def unclearFront (avoid : List Codes) (read : Bool) (toks : List PTok) : Option 
 one of `B_1` and of `B_2` there, and none of `D`. -/
 def ifsInFront (toks : List PTok) : Bool :=
   let is := items (sentenceBody toks)
-  let (pre, b) := front 4 ((afterOpening is).getD is)
+  let (pre, b) := front 4 (withoutOpenings 4 is)
   has [w!"if"] pre && (List.range b.length).any fun i =>
     let r := b.drop i
     let own := ownFront r
@@ -3262,7 +3271,7 @@ for fixed $u>1$ it is large, that is, for every $u\in A$, we have $B$.` -/
 def restatesRange (toks : List PTok) : Bool := match cutLast [ph!", that is ,"] (items (sentenceBody toks)) with
   | some (a, _, r) =>
     let own := quantified (ownFront r)
-    let first := sayings (ownFront ((afterOpening a).getD a))
+    let first := sayings (ownFront (withoutOpenings 4 a))
     !first.isEmpty && first.all fun (v, _, _) => own.contains v
   | none => false
 
@@ -4051,6 +4060,10 @@ def nounIfs (known : List Codes) (toks : List PTok) : List PTok :=
     | some (v :: vs, r) => if vs.all (· == v) && !known.contains v then flat r ++ toks.drop body.length else toks
     | _ => toks
 
+/-- The finding about a reason at the end of a sentence with several statements. -/
+def reasonText : Codes :=
+  w!"the words do not say of which statement the reason at the end is one: put the condition first (If $x>1$, then $x^2>1$, because $x>0$), or give the reason in a sentence of its own"
+
 /-- `A if B, because C`: the reason is one of `A` under the condition, `A, because C, if B`, as in `If B, then A, because C`. Behind `A if and only if B` and `A, or B`, it is one of
 the whole statement, `Since C, A if and only if B`. (Where it stands, it would be read with the condition alone, `B` and `C`.) Behind several statements the words do not say
 which of them it is about. A reason in words states nothing. A reason that names a letter of the range behind `A` holds in this range: `$x^2>1$ for $x>1$, because $x>0$` is `for
@@ -4094,8 +4107,7 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
     let p := posOf c
     let ends (ws : List Codes) (x : Items) : Bool := x.getLast?.any (·.isIn ws)
     let made (is : Items) : Except Codes (Option (List PTok)) := .ok (some (flat is ++ toks.drop body.length))
-    let unclear : Except Codes (Option (List PTok)) := .error (w!"the words do not say of which statement the reason at the end is one: put the condition first (If $x>1$, then $x^2>1$, because $x>0$), " ++
-      w!"or give the reason in a sentence of its own")
+    let unclear : Except Codes (Option (List PTok)) := .error reasonText
     -- (`…, because C, and D`)
     let alone : Bool := (listBehind c).isNone && match behindCondition false c with | some (_, []) => true | _ => false
     -- (`We have $A$, because $C$` is `Since $C$, we have $A$`: these words stay in front of the statement)
@@ -4135,7 +4147,12 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
         if below x || below y then unclear else
         if iff then whole else
         let s := dropCommaEnd x
-        if !alone || joined || !startsClause s || (clausesOf s).length != 1 || has (w!"then" :: w!"only" :: [59] :: sideLinks) s then unclear else
+        let plain : Bool := alone && startsClause s && (clausesOf s).length == 1 && !has (w!"then" :: w!"only" :: [59] :: sideLinks) s
+        -- (`$n^2\ge n$ if $n\ge0$, because $n\ge1$ or $n=0$`: the parts of the reason stand at the end of the sentence, where the words behind them cannot join them)
+        let choice : Bool := !conditional && factual c && [ph!"if", ph!"when", ph!"whenever"].contains w && !has [w!"neither", w!"implies", w!"imply", w!"and"] c &&
+          (cut [ph!"or"] c).any fun (u, _, v) => startsClause u && startsClause v
+        if plain && joined && choice then made (pre.take k ++ say p ph!"if" ++ y ++ say p ph!", then" ++ pre.drop k ++ s ++ say p ph!", because" ++ c) else
+        if !plain || joined then unclear else
         made (pre ++ s ++ say p ph!", because" ++ c ++ say p ph!"," ++ say p w ++ y)
     | none =>
       let either : Unit → Except Codes (Option (List PTok)) := fun _ => if joined then whole else if !has [w!"or"] a then .ok none else if comma then whole else unclear
@@ -4157,6 +4174,133 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
         let we : Items := match s with | [.mt _] => say p ph!"we have" | _ => if starts ph!"we" s then [] else say p ph!","
         -- (`We have $x+a>1$, because $a>-1$, for $x>1$ and $a>0$`: `we have` is said behind the range)
         made (pre.take k ++ y ++ we ++ s ++ say p ph!", because" ++ c)
+
+/-! ### The sentence without its reason
+
+A reason changes nothing in what the statement beside it claims, nor in what the words leave open: `$A$ if and only if $B$, because $C$.` claims `$C$`, and what `$A$ if and only if $B$.` claims.
+The forms that know a reason group the words of the statement in their own way, so the reading of a sentence is compared with the one of the sentence without its reason
+(`Doc.compileReasoned`). The same holds for the words that open a sentence, and `$A$, that is, $B$` claims what `$A$` does. -/
+
+/-- A sentence without its reason. `said`: the sentence without it; `reason`: `Then $C$.`, where a formula of the reason says something (a reason in words claims nothing); `names`: the letters of the
+reason; `own`: the letters that the statement introduces itself and, for a reason at the end, those of its conditions: a reason that names one of them says nothing outside of the statement. `start`, `stop`:
+the place of the reason in the source. `asks`: the finding where the two readings differ. `groups`: whether the statement has words that can be grouped in more than one way. -/
+structure Reasoned where
+  said : List PTok
+  reason : Option (List PTok)
+  names : List Codes
+  own : List Codes
+  start : Nat
+  stop : Option Nat
+  asks : Codes
+  groups : Bool
+
+/-- Words of a statement that has a condition, a range, or several parts. -/
+def groupingWords : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"for", w!"every", w!"all", w!"each", w!"any", w!"some", w!"there", w!"no", w!"not",
+  w!"either", w!"neither", w!"both", w!"and", w!"or", w!"but", w!"while", w!"whereas", w!"with", w!"without", w!"where", w!"exactly", w!"precisely", w!"implies", w!"imply", w!"that", w!"so", w!"hence",
+  w!"such", w!"between", w!"except", [44], [59]]
+
+/-- What a reason says, from the word on with which it begins. `comma`: whether a comma stands in front of it (`, as $x>0$`). -/
+def reasonAt (comma : Bool) (r : Items) : Option Items :=
+  match after [ph!"because of", ph!"due to", ph!"thanks to", ph!"owing to", ph!"in view of", ph!"by virtue of", ph!"in light of"] r with
+  | some c => some ((after statementNouns c).getD c)
+  | none => match after [ph!"which holds because", ph!"which holds since", ph!"which is true because", ph!"which is true since", ph!"which follows because", ph!"which follows since",
+      ph!"because", ph!"since"] r with
+    | some c => some c
+    | none => if comma then (after [ph!"as"] r).filter asReason else none
+
+/-- The formulas behind the words that begin a condition or a range: `$x>1$` of `$x^2>1$ if $x>1$`. Not behind `if and only if`. -/
+def conditionFormulas : Nat → Bool → Items → Items
+  | 0, _, _ | _, _, [] => []
+  | f + 1, on, i :: r =>
+    match (iffWords ++ [ph!"only if", ph!"only when"]).find? (starts · (i :: r)) with
+    | some p => conditionFormulas f false ((i :: r).drop p.length)
+    | none =>
+      if i.isIn [w!"then", w!"we", w!"there", [59]] then conditionFormulas f false r
+      else if i.isIn [w!"for", w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"given", w!"once", w!"long"] then conditionFormulas f true r
+      else if i.key == [44] then conditionFormulas f (on && r.head?.any (·.isM)) r
+      else if on && i.isM then i :: conditionFormulas f on r else conditionFormulas f on r
+
+/-- The letters that a statement introduces itself. -/
+def introducedLetters (is : Items) : List Codes := (phraseLetters is ++ quantified is ++ (introducedIn is).flatMap fun x => x.letters.map (·.1)).eraseDups
+
+/-- Words behind a comma with which a reason goes on: `Since the function is continuous, and the set is compact, $A$`, `Since $n$, which is positive, …`. -/
+def reasonGoesOn (r : Items) : Bool := r.head?.any (·.isIn [w!"which", w!"whose", w!"who", w!"whom", w!"where", w!"and", w!"or", w!"but", w!"nor", w!"that", w!"while", w!"whereas", w!"so", w!"hence",
+  w!"thus", w!"not", w!"namely", w!"because", w!"since"])
+
+/-- The reason and the statement of `R, $A$` (the words behind `since`). The words behind a comma belong to the reason where they go on with it: another clause or a formula of a list
+(`$x>0$, $y>0$ and $z>0$, we have $A$`), or a relative clause. All others belong to the statement: `the rationals are dense, between any two real numbers there is a rational number`. -/
+def reasonAndStatement (r : Items) : Option (Items × Items) :=
+  let commas := (List.range r.length).filter fun i => i > 0 && (r[i]?).any (·.key == [44])
+  let behind (i : Nat) : Items := let b := r.drop (i + 1); (after [ph!"then"] b).getD b
+  let other (i : Nat) : Bool := !(startsClause (behind i) || (behind i).head?.any (·.isM) || reasonGoesOn (behind i))
+  match reasonAhead r with
+  | some (x, y) => match commas.find? fun i => i < x.length && other i with
+    | some i => some (r.take i, behind i)
+    | none => some (x, y)
+  | none =>
+    -- (a reason in words ends with the first comma: `Since squaring keeps the order, $a>1$ and $a<3$ if and only if …`)
+    (commas.find? fun i => if factual (r.take i) then other i else !reasonGoesOn (behind i)).map fun i => (r.take i, behind i)
+
+/-- The sentence without the reason at its end or in front of its statement. None for a sentence without a reason, for an assumption and for a definition, and where the words go on behind the
+reason. `known`: the letters in force. -/
+def withoutReason (known : List Codes) (toks : List PTok) : Option Reasoned := do
+  let body := sentenceBody toks
+  let is := items body
+  if has [w!"suppose", w!"assume", w!"supposing", w!"let", w!"called", w!"call", w!"say", w!"said", w!"denote", w!"denotes", w!"denoted", w!"write", w!"define", w!"defined"] is then none
+  let tail := toks.drop body.length
+  let then' (x : Items) : List PTok := flat (say (posOf x) ph!"then" ++ x) ++ tail
+  -- (words that belong to the reason: `, and because $C$`, `precisely because $C$`)
+  let joining : List Codes := [w!"and", w!"or", w!"but", w!"then", w!"that", w!"hence", w!"so", w!"thus", w!"therefore", w!"if", w!"iff", w!"when", w!"whenever", w!"not", w!"only", w!"just", w!"simply",
+    w!"precisely", w!"exactly", w!"partly", w!"is", w!"are", w!"was", w!"be", w!"also", w!"now", w!"moreover", w!"which", w!"for", w!"where", w!"with", w!"unless", [59]]
+  let atEnd : Option (Nat × Items) := (List.range is.length).findSome? fun i =>
+    if i == 0 then none else
+    let a := is.take i
+    (reasonAt (a.getLast?.any (·.key == [44])) (is.drop i)).bind fun c => if c.isEmpty || (dropCommaEnd a).getLast?.all (·.isIn joining) then none else some (i, c)
+  -- (`$A$, because $C$, and $D$`, `$A$, because $C$, if $B$`)
+  let ends (c : Items) : Bool := !has [[59], w!"then"] (if c.head?.any (·.isIn [w!"if"]) then [] else c) &&
+    (match behindCondition false c with | some (_, []) => true | _ => false) &&
+    (cut ((w!"for" :: ph!"if when whenever unless provided assuming").map ([[44], ·])) c).isNone
+  match atEnd with
+  | some (i, c) =>
+    if !ends c then none
+    let a := dropCommaEnd (is.take i)
+    some { said := flat a ++ tail, reason := if factual c then some (then' c) else none, names := lettersIn c, own := introducedLetters a ++ lettersIn (conditionFormulas (a.length + 1) false a)
+           start := posOf (is.drop i), stop := tail.head?.map (·.pos), asks := reasonText, groups := has groupingWords a }
+  | none =>
+    let lead := withoutOpenings 4 is
+    let opening := if lead.length < is.length then is.take (is.length - lead.length) else say (posOf is) ph!"then"
+    let made (why a : Items) (states : Bool) : Option Reasoned :=
+      let gives := (phraseLetters why ++ quantified why).filter (!known.contains ·)
+      -- (`Since $n=2k$ for some integer $k$, $n+2=2(k+1)$ is even.`)
+      if a.isEmpty || (lettersIn a).any gives.contains then none else
+      some { said := flat (opening ++ a) ++ tail, reason := if states && factual why then some (then' why) else none, names := lettersIn why, own := (introducedLetters a).filter (!known.contains ·)
+             start := posOf lead, stop := some (posOf a), asks := unclearBehindReason, groups := has groupingWords a || has [[44]] why }
+    match after [ph!"for this reason", ph!"for these reasons", ph!"for this purpose"] lead with
+    | some r => made [] (dropComma r) false
+    | none => match lead with
+      | .wd w _ :: r =>
+        if w == w!"since" || w == w!"because" || (w == w!"as" && asReason r) then (reasonAndStatement (dropComma r)).bind fun (why, a) => made why a true else none
+      | _ => none
+
+/-- `$A$.` of `$A$, that is, $B$.`, and the place of `that is`. Not for an assumption and a definition, of which the restatement counts, nor for one case of several. -/
+def beforeThatIs (toks : List PTok) : Option (List PTok × Nat) := do
+  let is := items (sentenceBody toks)
+  let is := match thatIsStep is with | [[s]] => s | _ => is
+  let (a, _, r) ← cut [ph!", that is ,"] is
+  let a := dropCommaEnd a
+  if a.isEmpty || r.isEmpty || has [w!"suppose", w!"assume", w!"supposing", w!"assuming", w!"let", w!"called", w!"call", w!"say", w!"said", w!"denote", w!"denotes", w!"denoted", w!"write", w!"define",
+      w!"defined", w!"either", w!"contrary"] a then none
+  some (flat a ++ [period (posOf r)], posOf r)
+
+/-- The sentence without the words that open it, `For $x>1$ we have $A$, and $B$ for $x\le1$.` of `Hence for $x>1$ …`, where two of its statements can have a range or a condition of their own: what the
+words leave open then does not depend on such a word. Not behind `Conversely`, which says something of the conditions. -/
+def withoutOpening (toks : List PTok) : Option (List PTok) :=
+  let body := sentenceBody toks
+  let is := items body
+  let lead := withoutOpenings 4 is
+  let ranges := lead.filter (·.isIn [w!"for", w!"if", w!"when", w!"whenever", w!"unless", w!"provided"])
+  if lead.length == is.length || lead.isEmpty || ranges.length < 2 || has [w!"conversely"] (is.take (is.length - lead.length)) || !has [w!"and", w!"but", w!"while", w!"whereas", [59]] lead then none else
+    some (flat lead ++ toks.drop body.length)
 
 /-- `A for every NP` as `for every NP, A`. Not if `A` says that something exists (`has a zero`, `there is`,
 a letter of its own): which of the two comes first is then the author's to say. A formula after `for` that
@@ -12922,6 +13066,8 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
           if let some out := if (ahead (is.take i)).isSome then none else called (is.take i) l r told then some out else
           if has [w!"relation", w!"statement", w!"condition", w!"fact", w!"event", w!"equation", w!"property", w!"equality", w!"assertion", w!"claim", w!"proposition", w!"case", w!"existence",
             w!"identity"] name then none
+          -- (`For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$ for the transpose of $C$.`: a function for each object of the range in front)
+          if (ahead (is.take i)).isSome && (l[1]?).any (·.tok == .msym 94) && l.getLast?.any (·.tok == .msym 41) then none
           some (flat (front (is.take i) ++ say p ph!"let" ++ run.filter (·.isM) ++ say p ph!"denote" ++ q))
         | _, _ => none
     | [] =>
@@ -13026,7 +13172,12 @@ def namesApart (toks : List PTok) : List (List PTok) :=
     if (is[k]?).any (·.isIn [w!"write"]) then
       let parts := cut (fun x => match x with | .mt _ :: f :: _ => f.isIn [w!"for"] | _ => false) r
       -- (not `the sum of $g$ and $h$ for $x\in A$`)
-      let clear : Bool := (parts.zip (parts.drop 1)).all fun (p, q) => q.length != 3 || p.length == 3 || !p.getLast?.any (·.isM)
+      -- (`We write $B(a,b,x,r,t)$ for the price with values $a$ and $b$ for the probability $x$, the rate $r$ and …`: `$b$ for the probability` is no name of its own)
+      let ownName (p q : Items) : Bool := match p.head?, q.head? with
+        | some (.mt a), some (.mt b) => (match single b with | some v => (single a).isNone && (letters a).contains v | none => false)
+        | _, _ => false
+      let clear : Bool := ((parts.zip (parts.drop 1)).all fun (p, q) => q.length != 3 || p.length == 3 || !p.getLast?.any (·.isM)) &&
+        (List.range parts.length).all fun j => (parts.take j).all fun p => !ownName p (parts.getD j [])
       if agent && clear && parts.all written then sentences parts fun at' p => at' lead ++ p else []
     else if denote && agent && r.head?.any (·.isIn [w!"by"]) then
       let parts := cut (fun x => match x with | b :: .mt _ :: _ => b.isIn [w!"by"] | _ => false) r
