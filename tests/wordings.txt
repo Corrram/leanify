@@ -12764,9 +12764,6 @@ Graphs are not assumed to be finite. \begin{theorem} Every tree is a connected g
 If a function is differentiable, then it is \emph{continuous}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
 ! emphasizes `continuous` as a definition does
 
-If a function is differentiable, then it is continuous. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
-= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
-
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
 By a prime we mean an odd prime number. \begin{theorem} The number $2$ is a prime. \end{theorem}
