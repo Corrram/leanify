@@ -1072,7 +1072,9 @@ def frontAndStatement (is : Items) : Items × Items :=
   -- (`By continuity, $A$`, `Using $x>0$, $y>0$, and $z>0$, we have $A$`; not `By a prime we mean …`)
   let caused (r : Items) : Option Items := do
     let commas := (List.range r.length).filter fun i => (r[i]?).any (·.key == [44]) && startsClause (r.drop (i + 1))
-    let opens : List (List Codes) := statedWords ++ [ph!"for", ph!"if", ph!"every", ph!"each", ph!"all", ph!"no"]
+    -- (`By continuity, either there is no $x$ with $A$ or $B$`: not at `there is`)
+    let opens : List (List Codes) := statedWords ++ [ph!"for", ph!"if", ph!"every", ph!"each", ph!"all", ph!"no", ph!"either", ph!"both", ph!"neither", ph!"at least", ph!"at most",
+      ph!"exactly", ph!"whenever"]
     -- (`From $x>1$ we get $A$`, `By continuity we have $A$`)
     let bare := (List.range r.length).find? fun i => i > 0 && statedWords.any (starts · (r.drop i)) && startsClause (r.drop i)
     match commas.find? (fun i => opens.any (starts · (r.drop (i + 1)))), bare with
@@ -1115,6 +1117,23 @@ def reasonInFront (toks : List PTok) : Option (Option (List PTok) × List PTok) 
   let why := (why.reverse.dropWhile (·.key == [44])).reverse
   let sentence (x : Items) : List PTok := flat (say (posOf is) ph!"then" ++ x) ++ toks.drop body.length
   some (if factual why then some (sentence why) else none, sentence r)
+
+/-- `Then $A$.` of a sentence whose first words `frontAndStatement` does not know, with these words: up to the first comma (`For this reason, $A$`), and up to the first `that`
+(`A direct computation shows that $A$`). Whether they say something of `$A$` is for the forms of the grammar to decide. Only for a statement whose words can be grouped. -/
+def wordsInFront (toks : List PTok) : List (Items × List PTok) :=
+  let body := sentenceBody toks
+  let is := items body
+  let behind (k : Nat) : Option (Items × List PTok) :=
+    let r := is.drop (k + 1)
+    if k == 0 || !startsClause r || !has [w!"and", w!"or", w!"either", w!"neither", w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"for", w!"with", w!"there", w!"no", [44]] r then none
+    else some (is.take (k + 1), flat (say (posOf is) ph!"then" ++ r) ++ toks.drop body.length)
+  let opens : List Codes := [w!"then", w!"if", w!"let", w!"suppose", w!"assume", w!"given", w!"every", w!"each", w!"all", w!"any", w!"no", w!"there", w!"when", w!"whenever", w!"since",
+    w!"because", w!"either", w!"neither"]
+  match is with
+  | .wd w _ :: r =>
+    if opens.contains w || (w == w!"for" && r.head?.any fun i => i.isM || i.isIn [w!"every", w!"each", w!"all", w!"any", w!"some", w!"no"]) then [] else
+      ((is.findIdx? (·.key == [44])).bind behind).toList ++ ((is.findIdx? (·.key == w!"that")).bind behind).toList
+  | _ => []
 
 /-- The finding about a statement whose words `Compose` groups, behind a reason that is not read as a sentence. -/
 def unclearBehindReason : Codes :=
@@ -3467,7 +3486,8 @@ def soIsStep (pre b : Items) : Step :=
   | none => (do
       let (a, _, r) ← cut [ph!", and so", ph!"and so", ph!"if and only if so"] b
       if !r.head?.any (·.isIn [w!"is", w!"are"]) then none
-      let (are, p) ← predicate a
+      -- (`We have that $S$ is $P$, and so is $T$`)
+      let (are, p) ← predicate (frontAndStatement a).2
       let out ← build are p r
       let link := if (cut [ph!"if and only if so"] b).isSome then ph!"if and only if" else ph!"and"
       some [pre ++ a ++ say (posOf r) link ++ out] : Option (List Items)).toList
@@ -3483,7 +3503,8 @@ def soDoesStep (pre b : Items) : Step :=
     let s := a.take i
     let p := a.drop (i + 1)
     let links : List Codes := [w!"and", w!"or", w!"not", w!"if", w!"but", w!"for", w!"when", w!"whenever", w!"that", w!"which", w!"such", w!"where", [44], [59]]
-    if s.isEmpty || has verbWords s || has (verbWords ++ links) p || (lettersIn p).any (lettersIn s).contains then none
+    -- (not the verb of `we have`)
+    if s.isEmpty || s.getLast?.any (·.isIn [w!"we", w!"one", w!"i"]) || has verbWords s || has (verbWords ++ links) p || (lettersIn p).any (lettersIn s).contains then none
     some (f, p)
   let build (f : Codes × Codes) (p r : Items) : Option Items := do
     let .wd v _ :: t := r | none
@@ -3500,7 +3521,8 @@ def soDoesStep (pre b : Items) : Step :=
       some [pre ++ (← build f p r)] : Option (List Items)).toList
   | none => (do
       let (a, w, r) ← cut [ph!", and so", ph!"and so", ph!"if and only if so"] b
-      let (f, p) ← predicate a
+      -- (`We have $f$ vanishes at $0$ if and only if so does $2f$`)
+      let (f, p) ← predicate (frontAndStatement a).2
       some [pre ++ a ++ say (posOf r) (if w == ph!"if and only if so" then ph!"if and only if" else ph!"and") ++ (← build f p r)] : Option (List Items)).toList
 
 /-- `it` and `its` after the only formula before them: the object is named again. With two formulas
@@ -4079,7 +4101,10 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
     -- (`We have $A$, because $C$` is `Since $C$, we have $A$`: these words stay in front of the statement)
     let stated : List (List Codes) := statedWords ++ statedWords.map (· ++ ph!"that")
     let k := ((List.range pre.length).find? fun k => stated.contains ((pre.drop k).map (·.key))).getD pre.length
-    let whole := if alone then made (pre.take k ++ say p ph!"since" ++ c ++ say p ph!"," ++ pre.drop k ++ a) else unclear
+    -- (`Since $B$, $A$, because $C$`: two reasons cannot stand in front)
+    let whole : Except Codes (Option (List PTok)) := if !alone then unclear else
+      if has [w!"since", w!"because"] (pre.take k) || (match pre.take k with | .wd w _ :: r => w == w!"as" && asReason r | _ => false) then .error (w!"this statement has a reason in front of it and another one behind it: give one of them in a sentence of its own") else
+      made (pre.take k ++ say p ph!"since" ++ c ++ say p ph!"," ++ pre.drop k ++ a)
     -- (`…, because $n$ is even or $n+1$ is even`, `because $x\in A$ implies $x\in B$`, `because one of $n$ and $n+1$ is even`: the word joins what the reason says, and nothing
     -- to the statement. `because $x>1$ and $y>0$` are two claims, wherever the second one stands)
     -- (`The prime $p$ is odd, because $p=2$ if $p$ is even`: a condition of the reason alone. Behind a comma, `because $x>1$, if $x>0$`, it is one of the whole sentence)
@@ -4130,7 +4155,8 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
           (isStatement φ && (sidesOf φ).any fun t => ((singles (formulaOf 0 t)).getD []).any (lettersIn s).contains)
         if !alone || joined || !startsClause s || (clausesOf s).length != 1 || has (w!"and" :: w!"then" :: w!"only" :: [59] :: sideLinks) s || (list && !(formulas y).all about) then unclear else
         let we : Items := match s with | [.mt _] => say p ph!"we have" | _ => if starts ph!"we" s then [] else say p ph!","
-        made (pre ++ y ++ we ++ s ++ say p ph!", because" ++ c)
+        -- (`We have $x+a>1$, because $a>-1$, for $x>1$ and $a>0$`: `we have` is said behind the range)
+        made (pre.take k ++ y ++ we ++ s ++ say p ph!", because" ++ c)
 
 /-- `A for every NP` as `for every NP, A`. Not if `A` says that something exists (`has a zero`, `there is`,
 a letter of its own): which of the two comes first is then the author's to say. A formula after `for` that

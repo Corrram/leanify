@@ -41268,11 +41268,18 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | some (.ok r) => some (.ok { r with sent := sidesApart (lettersOfWhenever ts) varsHere r.sent })
     | none => none
   let composedAsWritten : Option (Except (Codes × Bool) Compose.Reading) := if made then none else composeOf asWritten
+  -- (`For this reason, $A$`, `A direct computation shows that $A$`: `Then $A$`, where the forms of the grammar leave the words in front out of the reading)
+  let behindWords (ts : List PTok) : Option (List PTok) := (Natural.wordsInFront ts).findSome? fun (front, rest) =>
+    match parseWritten (Natural.flat (front ++ [Compose.markItem 0]) ++ [Flex.period 0]) with
+    | some (.claims .none [] [c]) => if c.binds.isEmpty && c.defs.isEmpty && c.forDefs.isEmpty && Compose.isMark c.clause then some rest else none
+    | _ => none
+  -- (the statement behind the words in front of it as behind `Then`, and what a reason in front of it claims)
+  let withReason (ts : List PTok) : Option (Option (List PTok) × List PTok) := (Natural.reasonInFront ts).orElse fun _ => (behindWords ts).map (none, ·)
   -- (`Since $R$, we have $A$ and $B$, or $C$.`, `By continuity, either $A$ or $B$ if and only if $C$.`: `Compose` does not know a reason in front. Where it groups the words behind the reason in
   -- another way than the forms of the grammar do, they are read as behind `Then`, and what the reason claims stands in front. The findings about them: `behindFront`)
   let composed : Option (Except (Codes × Bool) Compose.Reading) := composedAsWritten.orElse fun _ => do
     if made || !(match s.ctx.kind with | .result n => n != w!"definition" | .proof => true | _ => false) then none
-    let (reason, ts) ← Natural.reasonInFront asWritten
+    let (reason, ts) ← withReason asWritten
     match ← composeOf ts with
     | .error _ => none
     | .ok r =>
@@ -41319,8 +41326,12 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let heads := (Natural.items letter).flatMap fun i => match i with | .mt ts => Natural.headLetters ts | _ => []
     let known := if heads.isEmpty then ls else heads
     -- (`By continuity, $A$, where …`: what is a finding behind `Then` is one here)
-    let behindFront : Unit → Option (Except (Codes × Bool) Compose.Reading) := fun _ =>
-      ((Natural.withoutFront claim).bind fun t => composeOf t false known).filter fun r => match r with | .error _ => true | _ => false
+    let behindFront : Unit → Option (Except (Codes × Bool) Compose.Reading) := fun _ => match withReason claim with
+      -- (`By continuity, either $A$ or $B$ if and only if $C$, where …`: the grouping behind `Then`, where the forms of the grammar have another one)
+      | some (reason, t) => match composeOf t false known with
+        | some (.ok r) => if !r.hard then none else if reason.isNone then some (.ok r) else some (.error (Natural.unclearBehindReason, true))
+        | r => r
+      | none => ((Natural.withoutFront claim).bind fun t => composeOf t false known).filter fun r => match r with | .error _ => true | _ => false
     match ← (composeOf claim false known).orElse behindFront with
     | .error e => some (.error e)
     | .ok r =>
@@ -41563,7 +41574,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | none => (unclearLast ts).bind fun u =>
         if !stops u || (asIs (finish (standard ts))).isSome || !(regrouped [] ts).isEmpty || !(Natural.readings regrouped false 40 context ts).isEmpty then none else some (u.msg, true)
   let behindFront : Unit → Option (Codes × Bool) := fun _ => if context.defining then none else
-    let claims : List (List PTok) := if inResult || s.ctx.kind == .proof then (Natural.withoutFront asWritten).toList ++ (Natural.commaFront asWritten).toList else []
+    let claims : List (List PTok) := if inResult || s.ctx.kind == .proof then
+      ((Natural.withoutFront asWritten).orElse fun _ => behindWords asWritten).toList ++ (Natural.commaFront asWritten).toList else []
     (claims.findSome? (aboutThen false)).orElse fun _ => (Natural.assumedStatement asWritten).bind (aboutThen true)
   let grouping : Option (Codes × Bool) := if made then none else
     -- (`\[A,\qquad B\quad\text{or}\quad C\]` in a result)
@@ -43979,6 +43991,8 @@ def reading (toks : List PTok) : Option (List Codes × Option (Bool × List PTok
   let noun := after [ph!"the letters", ph!"the letter", ph!"the symbols", ph!"the symbol", ph!"the variables", ph!"the variable", ph!"the numbers", ph!"the number", ph!"the parameters",
     ph!"the parameter", ph!"the quantities", ph!"the indices", ph!"the index", ph!"letters", ph!"variables"] js
   let lasting : Bool := placed || steady || usual || noun.isSome
+  -- (`The number $e$ is irrational.`, `The number $\pi$ satisfies $3<\pi<4$.` speak of the constants)
+  let constants (vs : List Codes) : Bool := noun.isSome && js.any (·.isIn [w!"number", w!"numbers"]) && vs.any fun v => v == [101] || v == w!"\\pi"
   -- (a kind of objects, and not one of them; constants have forms of their own)
   let kind (np : Items) : Bool := !np.isEmpty && np.length ≤ 14 && !np.any (·.isIn [w!"constant", w!"constants", w!"respectively"]) && (match np.head? with
     | some (.wd w _) => ![w!"the", w!"its", w!"their", w!"this", w!"these", w!"that", w!"those", w!"any", w!"some", w!"one", w!"either", w!"what", w!"how", w!"by", w!"as", w!"not"].contains w
@@ -44002,6 +44016,7 @@ def reading (toks : List PTok) : Option (List Codes × Option (Bool × List PTok
       let isAre := after [[w!"are"], [w!"is"]] r
       let more := after [ph!"range over", ph!"ranges over", ph!"run over", ph!"runs over", ph!"run through", ph!"runs through", ph!"belong to", ph!"belongs to", ph!"lie in", ph!"lies in",
         ph!"satisfy", ph!"satisfies"] r
+      if constants vs then none else
       match isAre, more with
       | some np, _ => if !lasting || !kind np then none else
           some (vs, if direct || inPart || !(np.all fun i => match i with | .wd .. => true | i => i.key == [45] || i.key == [44]) then none else
