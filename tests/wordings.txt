@@ -13899,3 +13899,326 @@ Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ and $x<1$ imply $x+y>0$, so $
 Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $x+y>0$, and $xy>0$.
 ~ Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $x+y>0$. Then $xy>0$.
 
+# What a comma, `hold` and a condition at the end close
+
+Let $a$ be a real number. Then for every $x\in\mathbb{R}$, $x\ne0$, we have $ax^2>0$ if and only if $a>0$.
+= Let $a$ be a real number. Then for every $x\in\mathbb{R}$ with $x\ne0$, we have $ax^2>0$ if and only if $a>0$.
+
+Let $a$ be a real number. Then for every $x\in\mathbb{R}$, $x\ne0$, we have $ax^2>0$ and $a>0$.
+= Let $a$ be a real number. Then for every $x\in\mathbb{R}$ with $x\ne0$, we have $ax^2>0$ and $a>0$.
+
+Let $a$ be a real number. Then for every $x\in\mathbb{R}$, $x\ne0$, we have $ax^2>0$ or $a\le0$.
+= Let $a$ be a real number. Then for every $x\in\mathbb{R}$ with $x\ne0$, we have $ax^2>0$ or $a\le0$.
+
+Let $a$ be a real number. Then for every $x\in\mathbb{R}$, $x\ne0$, we have $ax^2>0$ whenever $a>0$.
+= Let $a$ be a real number. Then for every $x\in\mathbb{R}$ with $x\ne0$, we have $ax^2>0$ whenever $a>0$.
+
+Let $a$ be a real number. Then for all $x,y\in\mathbb{R}$, $x<y$, we have $ax<ay$ if $a>0$.
+= Let $a$ be a real number. Then for all $x,y\in\mathbb{R}$ with $x<y$, we have $ax<ay$ if $a>0$.
+
+Let $a$ be a real number. Then for every $x\in\mathbb{R}$, $x\ne0$, $ax^2>0$ if $a>0$.
+= Let $a$ be a real number. Then for every $x\in\mathbb{R}$ with $x\ne0$, we have $ax^2>0$ if $a>0$.
+
+Let $A$ be a set of real numbers. Then for every $x\in A$ such that $x>0$, $x<1$, we get $x^2<1$ and $x^3<1$.
+= Let $A$ be a set of real numbers. Then for every $x\in A$ with $x>0$ and $x<1$, we get $x^2<1$ and $x^3<1$.
+
+Then for every $x\in\mathbb{R}$, $x\ne0$, $x^2>0$.
+= Then $x^2>0$ for every real number $x$ with $x\ne0$.
+
+Then for every $x\in\mathbb{R}$, $x<0$, $x=0$ or $x>0$.
+= Then every real number $x$ satisfies $x<0$ or $x=0$ or $x>0$.
+
+Let $A$ be a set of real numbers. Then for every $x\in A$, $x>0$, $x+1>0$ and $x+2>0$.
+! write `with` for a condition
+
+Let $c$ be a real number. Then for every $x\in\mathbb{R}$, $c>0$, we have $cx^2\ge0$.
+! write `with` for a condition
+
+Let $A$ be a set of real numbers. Then for every $x\in A$ we have $x>0$, $x+1>0$ and $x+2>0$.
+= Let $A$ be a set of real numbers. Then for every $x\in A$ we have $x>0$ and $x+1>0$ and $x+2>0$.
+
+Let $a$ and $b$ be real numbers. Then $a<b$, $a=b$ or $a>b$ if $a>0$.
+= Let $a$ and $b$ be real numbers. If $a>0$, then $a<b$ or $a=b$ or $a>b$.
+
+Let $a$ and $b$ be real numbers. Then $a<b$, $a=b$ or $a>b$ whenever $a>0$.
+= Let $a$ and $b$ be real numbers. If $a>0$, then $a<b$ or $a=b$ or $a>b$.
+
+Let $a$ and $b$ be real numbers. Then $ab>0$, $a=0$ or $b=0$ unless $a<0$.
+= Let $a$ and $b$ be real numbers. Unless $a<0$, $ab>0$ or $a=0$ or $b=0$.
+
+Let $a$ and $b$ be real numbers. Suppose that $a<b$, $a=b$ or $a>b$ if $a>0$. Then $a^2\ge0$.
+= Let $a$ and $b$ be real numbers. Suppose that if $a>0$, then $a<b$ or $a=b$ or $a>b$. Then $a^2\ge0$.
+
+Let $n$ be an integer. Then $n$ is positive, $n=0$ or $n$ is negative if $n$ is even.
+= Let $n$ be an integer. If $n$ is even, then $n$ is positive or $n=0$ or $n$ is negative.
+
+Then $a<b$, $a=b$ or $a>b$ for all real numbers $a$ and $b$.
+= Then for all real numbers $a$ and $b$ we have $a<b$ or $a=b$ or $a>b$.
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>0$, $b>0$ or $c>0$ if and only if $a+b+c>3$.
+! write `either` if it is about both
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>0$, $b>0$ or $c>0$ only if $a+b+c>3$.
+! write `either` if it is about both
+
+Let $a$, $b$ and $c$ be real numbers. Then $a+b+c>3$ if and only if $a>0$, $b>0$ or $c>0$ if $a>b$.
+= Let $a$, $b$ and $c$ be real numbers. If $a>b$, then $a+b+c>3$ if and only if $a>0$, $b>0$ or $c>0$.
+
+Let $S$ be a set of real numbers and let $a$ be a real number. Then $S$ is compact if and only if $S$ is closed, bounded and nonempty if $a>0$.
+= Let $S$ be a set of real numbers and let $a$ be a real number. If $a>0$, then $S$ is compact if and only if $S$ is closed, bounded and nonempty.
+
+Let $S$ be a set of real numbers and let $a$ be a real number. Then $S$ is compact if and only if $S$ is closed, bounded and nonempty whenever $a>0$.
+= Let $S$ be a set of real numbers and let $a$ be a real number. If $a>0$, then $S$ is compact if and only if $S$ is closed, bounded and nonempty.
+
+Let $S$ be a set of real numbers and let $a$ be a real number. Then $S$ is compact if $S$ is closed and bounded whenever $a>0$.
+! put the last condition first
+
+Let $n$ be an integer. Then $n^2$ is even if $n$ is even and odd if $n$ is odd.
+= Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n$ is odd, then $n^2$ is odd.
+
+Let $a$, $b$ and $c$ be real numbers. Then exactly one of $a<b$, $a=b$ and $a>b$ holds and $c^2\ge0$.
+= Let $a$, $b$ and $c$ be real numbers. Then exactly one of $a<b$, $a=b$ and $a>b$ holds. Moreover, $c^2\ge0$.
+
+Let $a$, $b$ and $c$ be real numbers. Then exactly one of $a<b$, $a=b$ and $a>b$ holds, and $c^2\ge0$.
+= Let $a$, $b$ and $c$ be real numbers. Then exactly one of $a<b$, $a=b$ and $a>b$ holds. Moreover, $c^2\ge0$.
+
+Let $a$, $b$ and $c$ be real numbers. Then at least one of $a\le b$ and $a\ge b$ holds and $c^2\ge0$.
+= Let $a$, $b$ and $c$ be real numbers. Then $a\le b$ or $a\ge b$. Moreover, $c^2\ge0$.
+
+Let $a$, $b$ and $c$ be real numbers. Then none of $a<b$ and $a>b$ holds and $c^2\ge0$.
+= Let $a$, $b$ and $c$ be real numbers. Then $a\not<b$ and $a\not>b$. Moreover, $c^2\ge0$.
+
+Let $a$, $b$ and $c$ be real numbers. Suppose that exactly one of $a>0$ and $b>0$ holds and $c>0$. Then $c>0$.
+= Let $a$, $b$ and $c$ be real numbers. Suppose that exactly one of $a>0$ and $b>0$ holds. Suppose that $c>0$. Then $c>0$.
+
+Let $a$, $b$ and $c$ be real numbers. If exactly one of $a>0$ and $b>0$ holds and $c>0$, then $c>0$.
+= Let $a$, $b$ and $c$ be real numbers. If $c>0$ and exactly one of $a>0$ and $b>0$ holds, then $c>0$.
+
+Let $a$, $b$ and $c$ be real numbers. Then exactly one of $a>0$ and $b>0$ holds, or $c>0$.
+= Let $a$, $b$ and $c$ be real numbers. Then either exactly one of $a>0$ and $b>0$ holds or $c>0$.
+
+Let $a$, $b$ and $c$ be real numbers. Then at most one of $a>0$ and $b>0$ holds, or $c>0$.
+= Let $a$, $b$ and $c$ be real numbers. Then $c>0$, or at most one of $a>0$ and $b>0$ holds.
+
+Let $a$, $b$ and $c$ be real numbers. Then exactly one of $a>0$, $b>0$ and $c>0$ holds.
+~ Let $a$, $b$ and $c$ be real numbers. Then exactly one of $a>0$ and $b>0$ holds, and $c>0$.
+
+Let $a$, $b$ and $c$ be real numbers. Then exactly one of $a$ and $b$ is positive and $c$ is positive.
+= Let $a$, $b$ and $c$ be real numbers. Then exactly one of $a$ and $b$ is positive. Moreover, $c$ is positive.
+
+Let $a$, $b$ and $c$ be real numbers. Then $a\le b$ and $a\ge b$ hold or $c^2\ge0$.
+= Let $a$, $b$ and $c$ be real numbers. Then $a\le b$ and $a\ge b$, or $c^2\ge0$.
+
+Let $a$, $b$ and $c$ be real numbers. Then both $a\le b$ and $a\ge b$ hold or $c^2\ge0$.
+= Let $a$, $b$ and $c$ be real numbers. Then $a\le b$ and $a\ge b$, or $c^2\ge0$.
+
+Let $a$, $b$ and $c$ be real numbers. Then $a\le b$ and $a\ge b$ hold and $c^2\ge0$.
+= Let $a$, $b$ and $c$ be real numbers. Then $a\le b$ and $a\ge b$ and $c^2\ge0$.
+
+Let $x$ be a real number. Then $x^2>0$ if $x>0$, $x\ne1$, and $x\ne2$, and $x^2+1>0$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ be a real number. Then $x^2>0$ if $x>0$, $x\ne1$, and $x\ne2$.
+= Let $x$ be a real number. If $x>0$, $x\ne1$ and $x\ne2$, then $x^2>0$.
+
+Let $x$ be a real number. Then $x^2>0$ if $x>0$, $x\ne1$, and $x\ne2$, or $x^2+1>0$.
+! what stands after `, or` may go on with the condition
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if and only if $b>2$, $c>3$, and $d>4$, and $a>0$.
+! a list beside another word can be grouped in more than one way
+
+Then $n^2$ is even if $n$ is even, and $n^2\ge0$.
+= Then for every integer $n$, $n^2$ is even if $n$ is even, and $n^2\ge0$.
+
+Let $n$ be an integer. Then $n^2$ is even if $n$ is even, and odd if $n$ is odd, and $n^2\ge0$.
+= Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n$ is odd, then $n^2$ is odd. Moreover, $n^2\ge0$.
+
+Let $n$ be an integer. Then $n^2$ is even if $n$ is even, and odd if $n$ is odd, or $n^2\ge0$.
+! what stands after `, or` may go on with the condition
+
+For all real numbers $x$ and $y$, we have $x+y>2$ for $x>1$ and $y>1$.
+= Let $x$ and $y$ be real numbers. If $x>1$ and $y>1$, then $x+y>2$.
+
+For all real numbers $x$ and $y$, $x+y>2$ for $x>1$ and $y>1$.
+= Let $x$ and $y$ be real numbers. If $x>1$ and $y>1$, then $x+y>2$.
+
+For every real number $x$, $x^2<1$ for $x>-1$ and $x<1$.
+= Let $x$ be a real number. If $x>-1$ and $x<1$, then $x^2<1$.
+
+For every real number $x$ we have $x^2>1$ for $x>1$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$.
+
+Let $x$ be a real number. Then there are exactly two integers $k$ with $0<k<3$, or $x>0$.
+= Let $x$ be a real number. Then $x>0$, or there are exactly two integers $k$ with $0<k<3$.
+
+Let $x$ be a real number. Then there are at least two integers $k$ with $0<k<3$, or $x>0$.
+= Let $x$ be a real number. Then $x>0$, or there are at least two integers $k$ with $0<k<3$.
+
+Let $x$ be a real number. Then there are at most two integers $k$ with $0<k<3$, or $x>0$.
+= Let $x$ be a real number. Then $x>0$, or there are at most two integers $k$ with $0<k<3$.
+
+Let $x$ be a real number. Then there are exactly two integers $k$ with $0<k<3$ or $x>0$.
+! does not name the objects that are counted
+
+Let $x$ be a real number. Then there is no integer $k$ with $0<k<1$ or $x>0$.
+! does not name the objects that are counted
+
+Let $x$ be a real number. Then there are exactly two integers $k$ with $0<k<3$ or $k=7$.
+= Let $x$ be a real number. Then there are exactly two integers $k$ such that $0<k<3$ or $k=7$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>0$ and $b>1$, $c>2$ or $d>3$.
+! put a comma where the outer one joins
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>0$ or $b>1$, $c>2$ and $d>3$.
+! put a comma where the outer one joins
+
+Let $a$, $b$, $c$ and $d$ be real numbers. If $a>0$ and $b>1$, $c>2$ or $d>3$, then $a+b+c+d>0$.
+! put a comma where the outer one joins
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Suppose that $a>0$ or $b>1$, $c>2$ and $d>3$. Then $a+b+c+d>0$.
+! put a comma where the outer one joins
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>0$ and $b>1$, $c>2$ and $d>3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>0$, $b>1$, $c>2$ and $d>3$.
+
+Then either $a>1$ or $b>2$ if and only if $c>3$, where $a$, $b$ and $c$ are real numbers.
+= Let $a$, $b$ and $c$ be real numbers. Then either $a>1$ or $b>2$ if and only if $c>3$.
+
+Then $a>1$ or $b>2$ if and only if $c>3$, where $a$, $b$ and $c$ are real numbers.
+! write `either` if it is about both
+
+Then both $x=0$ and $y=0$ hold if and only if $x^2+y^2=0$, where $x$ and $y$ are real numbers.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=0$ if and only if $x=0$ and $y=0$.
+
+Let $a$, $b$ and $c$ be real numbers. If $1<2$, then $a>1$ or $b>2$, with $c>3$.
+! what stands behind `, with` may be about the last alternative alone
+
+Let $a$, $b$ and $c$ be real numbers. If $1<2$, then $a>1$ and $b>2$, with $c>3$.
+= Let $a$, $b$ and $c$ be real numbers. If $1<2$, then $a>1$ and $b>2$ and $c>3$.
+
+Let $a$ be a real number. Then for every $x\in\mathbb{R}$, $x\ne0$, we have $ax^2>0$ for $a>0$.
+= Let $a$ be a real number. Then for every $x\in\mathbb{R}$ with $x\ne0$, we have $ax^2>0$ for $a>0$.
+
+Let $a$ and $b$ be real numbers. Then for every $x\in\mathbb{R}$, $x<a$, $x=a$ or $x>a$ if $b>0$.
+= Let $a$ and $b$ be real numbers. If $b>0$, then for every $x\in\mathbb{R}$ we have $x<a$ or $x=a$ or $x>a$.
+
+Then for every $x\in\mathbb{R}$, $x\ne0$ and $x\ne1$, we have $x^2>0$ and $(x-1)^2>0$.
+= Then for every $x\in\mathbb{R}$ with $x\ne0$ and $x\ne1$, we have $x^2>0$ and $(x-1)^2>0$.
+
+Then for every $x\in\mathbb{R}$, $x>1$ or $x<-1$, we have $x^2>1$ and $x^4>1$.
+= Then for every $x\in\mathbb{R}$ with $x>1$ or $x<-1$, we have $x^2>1$ and $x^4>1$.
+
+Then for each $x\in\mathbb{R}$, $x\neq 0$, the number $x^2$ is positive and $x^4>0$.
+! the formula between commas behind the range
+
+For every $x\in\mathbb{R}$, $x^2\ge0$, $x^4\ge0$, and $x^6\ge0$.
+= For every $x\in\mathbb{R}$ we have $x^2\ge0$, $x^4\ge0$, and $x^6\ge0$.
+
+Let $x$ be a real number. Then $x^2>0$ whenever $x>0$, $x\ne1$ and $x\ne2$, and $x^2+1>0$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ be a real number. Then $x^2>0$ whenever $x>0$ and $x\ne1$, and $x^2+1>0$.
+= Let $x$ be a real number. If $x>0$ and $x\ne1$, then $x^2>0$. Moreover, $x^2+1>0$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if $b>2$, $c>3$ or $d>4$, and $a>0$.
+! a list beside another word can be grouped in more than one way
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if $b>2$ or $c>3$, and $a>0$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $b>2$ or $c>3$, then $a>1$. Moreover, $a>0$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if $b>2$, $c>3$ and $d>4$, $a>0$ and $b>0$.
+! what stands behind a condition between commas may go on with the condition
+
+Let $S$ be a set of real numbers and let $n$ be an integer. Then $S$ is closed if $n$ is even and bounded if $n$ is odd, and $n^2\ge0$.
+= Let $S$ be a set of real numbers and let $n$ be an integer. If $n$ is even, then $S$ is closed. If $n$ is odd, then $S$ is bounded. Moreover, $n^2\ge0$.
+
+For every real number $x$, we have $x^2\ge0$ for $x>1$ and $x^4\ge0$.
+! the last formula may be a further condition or a further statement about $x$
+
+For all real numbers $x$ and $y$, we have $x+y>2$ for $x>1$ and $y>1$, and $x^2\ge0$.
+= For all real numbers $x$ and $y$, we have $x+y>2$ if $x>1$ and $y>1$. For all real numbers $x$, we have $x^2\ge0$.
+
+For every real number $x$ and every real number $y$, $x+y>2$ for $x>1$ and $y>1$.
+= Let $x$ and $y$ be real numbers. If $x>1$ and $y>1$, then $x+y>2$.
+
+Then $x=0$ and $y=0$ hold if and only if $x^2+y^2=0$, where $x$ and $y$ are real numbers.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=0$ if and only if $x=0$ and $y=0$.
+
+Then for every $x\in\mathbb{R}$, $x\ne0$, and every $y\in\mathbb{R}$, we have $x^2+y^2>0$.
+= Then for every $x\in\mathbb{R}$ with $x\ne0$, and every $y\in\mathbb{R}$, we have $x^2+y^2>0$.
+
+Then for every $x\in\mathbb{R}$, $x\ne0$, and every $y\in\mathbb{R}$, $y\ne0$, we have $x^2>0$ and $y^2>0$.
+= Then for every $x\in\mathbb{R}$ with $x\ne0$, and every $y\in\mathbb{R}$ with $y\ne0$, we have $x^2>0$ and $y^2>0$.
+
+Then for every $x\in\mathbb{R}$, $x\ne0$, and for every $y\in\mathbb{R}$, we have $x^2+y^2>0$.
+! write `with` for a condition
+
+Then for every $x\in\mathbb{R}$, $x^2\ge0$, and for every $y\in\mathbb{R}$ we have $y^4\ge0$.
+= Then for every $x\in\mathbb{R}$ we have $x^2\ge0$. For every $y\in\mathbb{R}$ we have $y^4\ge0$.
+
+Let $a$, $b$ and $c$ be real numbers. Then $c>0$, or $a\le b$ and $a\ge b$ hold.
+= Let $a$, $b$ and $c$ be real numbers. Then $c>0$, or $a\le b$ and $a\ge b$.
+
+Let $a$, $b$ and $c$ be real numbers. Then $c>0$ or $a\le b$ and $a\ge b$ hold.
+! can be grouped in two ways
+
+Let $a$, $b$ and $c$ be real numbers. Then $c>0$ or $a\le b$, and $a\ge b$ hold.
+= Let $a$, $b$ and $c$ be real numbers. Then $c>0$ or $a\le b$, and $a\ge b$.
+
+Let $a$, $b$ and $c$ be real numbers. Then $a\le b$ and $a\ge b$ hold, or $c>0$ and $c<9$ hold.
+= Let $a$, $b$ and $c$ be real numbers. Then $a\le b$ and $a\ge b$, or $c>0$ and $c<9$.
+
+Then $a>1$, and $b>1$ if $c>0$, where $a$, $b$ and $c$ are real numbers.
+= Let $a$, $b$ and $c$ be real numbers. Then $a>1$, and $b>1$ if $c>0$.
+
+Then $a_n>0$ for all $n\ge1$ and $a_0=5$, where $(a_n)$ is a sequence of real numbers.
+! a claim of several statements is not read in front of
+
+Then for all $x\in\mathbb{R}$, $x>1$, $x>0$ and $x^2>1$ hold.
+! write `with` for a condition
+
+Then for every $x\in\mathbb{R}$, $x=0$ or $x^2>0$.
+= Then for every $x\in\mathbb{R}$ we have $x=0$ or $x^2>0$.
+
+Then $x+y>2$ for $x>1$ and $y>1$, where $x$ and $y$ are real numbers.
+= Let $x$ and $y$ be real numbers. If $x>1$ and $y>1$, then $x+y>2$.
+
+For every real number $x$ we have $x^2=1$ for $x=1$ and $x=-1$.
+= Let $x$ be a real number. If $x=1$ or $x=-1$, then $x^2=1$.
+
+For all real numbers $x$ and $y$, we have $x+y>2$ for $x>1$, and $y^2\ge0$.
+= For all real numbers $x$ and $y$, we have $x+y>2$ if $x>1$. For all real numbers $y$, we have $y^2\ge0$.
+
+Let $n$ be an integer. Then $n^2$ is even whenever $n$ is even and odd if $n$ is odd.
+= Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n$ is odd, then $n^2$ is odd.
+
+# One predicate behind two terms with `or`
+
+For any integer $n$, either $n$ or $n+1$ is even.
+= For every integer $n$, either $n$ is even or $n+1$ is even.
+
+Let $n$ be an integer. Then $n$ or $n+1$ is even.
+= Let $n$ be an integer. Then $n$ is even or $n+1$ is even.
+
+Let $a$ and $b$ be real numbers. If $a$ or $b$ is zero, then $ab=0$.
+= Let $a$ and $b$ be real numbers. If $a$ is zero or $b$ is zero, then $ab=0$.
+
+Let $a$ and $b$ be real numbers. Then $ab=0$ if and only if $a$ or $b$ is zero.
+= Let $a$ and $b$ be real numbers. Then $ab=0$ if and only if either $a$ is zero or $b$ is zero.
+
+Let $a$ and $b$ be real numbers. Suppose that $a$ or $b$ is positive. Then $a^2+b^2>0$.
+= Let $a$ and $b$ be real numbers. Suppose that $a$ is positive or $b$ is positive. Then $a^2+b^2>0$.
+
+Let $a$, $b$ and $c$ be real numbers. If $a$ or $b$ is zero and $c>0$, then $abc=0$.
+! can be grouped in two ways
+
+# A range about a letter with which the text describes the object of the statement, and one behind a semicolon
+
+Let $x>0$ and let $f$ be a continuous function on $[0,x]$. Then $f$ is bounded for every $x>1$.
+! the range is about $x$, and the statement under it does not name $x$
+
+If $a>2$, then $a^2>4$; for every $a>1$ we have $a^2>1$.
+= For every $a>2$ we have $a^2>4$. For every $a>1$ we have $a^2>1$.
+
+If $x>2$, then $x^2>4$; moreover, $x^2>1$ for every $x>1$.
+= For every $x>2$ we have $x^2>4$. For every $x>1$ we have $x^2>1$.

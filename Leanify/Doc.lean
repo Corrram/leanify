@@ -14170,6 +14170,8 @@ structure SentCtx where
   defining : Bool := false
   /-- The letters that stand behind `for` in the sentence (`For $x<0$ we have …`, `… for $n=1$`). -/
   forOf : List Codes := []
+  /-- Whether a semicolon stands in the sentence: what follows it is a statement of its own. -/
+  semicolon : Bool := false
   /-- Whether the proof speaks of a contradiction, in this sentence or behind it, before it assumes something else (`proofWords`). -/
   refutes : Bool := false
 
@@ -18455,8 +18457,9 @@ def definesBy (is : Natural.Items) : Bool :=
           (match pre.getLast? with | some p => p.key == [44] || p.isIn [w!"we", w!"us", w!"and", w!"now", w!"then", w!"also", w!"to"] | none => true))
     | _ => false
 
-/-- The rest `r` of a sentence, after its words `before`, with the equations after `for` as ranges and as conditions. -/
-def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (Except Codes Natural.Items)
+/-- The rest `r` of a sentence, after its words `before`, with the equations after `for` as ranges and as conditions. `late`: the letters that a clause
+at its end introduces, `$x+y>2$ for $x>1$ and $y>1$, where $x$ and $y$ are real numbers`. -/
+def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → Natural.Items → M (Except Codes Natural.Items)
   | 0, before, r => pure (.ok (before ++ r))
   | f + 1, before, r => do
     let some i := r.head? | return .ok before
@@ -18466,7 +18469,7 @@ def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (
     let next : Option (List PTok × Natural.Items) := match r.drop (quant.length + 1) with
       | .mt ts :: r' => if i.isIn [w!"for"] && Natural.isStatement ts && !(before.getLast?.any (·.isIn named)) then some (ts, r') else none
       | _ => none
-    let some (ts, r') := next | equationsFrom sc f (before ++ [i]) (r.drop 1)
+    let some (ts, r') := next | equationsFrom sc late f (before ++ [i]) (r.drop 1)
     let own (r : Natural.Items) : Bool :=
       r.head?.any (·.isIn [w!"for", w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided", w!"where", w!"with"])
     let clauseNext (r : Natural.Items) : Bool := Natural.startsClause (Natural.dropComma r)
@@ -18495,6 +18498,11 @@ def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (
       let ls := aboutLetters ts
       Natural.isStatement ts && !own r && !ls.isEmpty && ls.all (fun v => said.contains (v.takeWhile (· != 95))) && !(Natural.has [w!"for"] sep && clauseNext r) &&
         (ofTerms || !ls.any term)
+    -- (`For every $x\in\mathbb{R}$, $x<0$, $x=0$ or $x>0$.`: the list at the end is the statement)
+    let (cases, rest) := formulaList (fun sep t _ => Natural.isStatement t && !Natural.has [w!"and", w!"for"] sep) (r'.length + 1) r'
+    if opens && !front && !quant.isEmpty && (rest.isEmpty || own (Natural.dropComma rest)) && (cases.head?).any (fun (sep, _) => !joined sep) &&
+        cases.length > 1 && (cases.getLast?).any fun (sep, _) => joined sep then
+      return ← equationsFrom sc late f (before ++ r.take (quant.length + 2)) r'
     let (more, after) := if front then (moreF, afterF) else formulaList behind (r'.length + 1) r'
     let all : List (Natural.Items × List PTok) := ([], ts) :: more
     let mut eqs : List (Option Equation) := []
@@ -18509,7 +18517,7 @@ def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (
     -- (with the letters of what stands in front of the statement: `For all real numbers $x$ and $y$, we have $x+y>2$ for $x>1$ and $y>1$.`)
     let led : List Codes := (before.reverse.dropWhile fun j => !(j.key == [44] || j.isIn [[59], w!"we", w!"it", w!"one", w!"there", w!"then", w!"that"])).flatMap fun j =>
       match j with | .mt us => Natural.headLetters us | _ => []
-    let known (v : Codes) : Bool := (Elab.lookupLocal sc v).isSome || st.globs.zipIdx.any fun (g, i) => g.key == v && !g.family && Elab.visibleIn st i
+    let known (v : Codes) : Bool := late.contains v || (Elab.lookupLocal sc v).isSome || st.globs.zipIdx.any fun (g, i) => g.key == v && !g.family && Elab.visibleIn st i
     let inForce (v : Codes) : Bool := known v || led.contains v
     let ofForce (t : List PTok) : Bool := !(aboutLetters t).isEmpty && (aboutLetters t).all inForce
     let conditions : Bool := !front && !opens && quant.isEmpty && all.all fun (_, t) => ofForce t
@@ -18534,13 +18542,19 @@ def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (
           return .error bothText
         if let some (_, t) := more.find? fun (_, t) => (aboutLetters t).any sides.contains then return .error (further ((aboutLetters t).headD []))
         -- (`For every real number $x$, we have $x^2\ge0$ for $x>1$ and $x^4\ge0$.`)
-        if let some (_, t) := more.find? fun (_, t) => !(aboutLetters t).all known && (Compose.rangeLetters t).isEmpty then return .error (further ((aboutLetters t).headD []))
+        let value (t : List PTok) : Bool := match equationSides t with
+          | some (l :: _) => (((Math.simplify (l.length + 1) l).bind Math.parseDisplay).bind Elab.symKey).isSome
+          | _ => false
+        -- (not `…, we have $x+y>2$ for $x>1$, and $y^2\ge0$`: a statement of its own)
+        let apart (s : Natural.Items) : Bool := Natural.has [[44]] s && joined s && (more.filter fun (s, _) => Natural.has [[44]] s).length == 1
+        if let some (_, t) := more.find? fun (s, t) => !(aboutLetters t).all known && (Compose.rangeLetters t).isEmpty && !value t && !apart s then
+          return .error (further ((aboutLetters t).headD []))
         -- (`A for $a>1$, and $b>1$.`: two statements, as with other conditions)
         if rest.isEmpty && Natural.has [[44]] s && joined s then
           if (equationSides t).isSome then return .error (further ((aboutLetters t).headD []))
-          return ← equationsFrom sc f (before ++ r.take (quant.length + 2)) r'
+          return ← equationsFrom sc late f (before ++ r.take (quant.length + 2)) r'
         if all.all fun (_, t) => (equationSides t).isNone then
-          return ← equationsFrom sc f (before ++ Natural.say i.pos [word] ++ joinedList i.pos (all.map fun (s, t) => (s, .mt t)) ++ commaFor after) after
+          return ← equationsFrom sc late f (before ++ Natural.say i.pos [word] ++ joinedList i.pos (all.map fun (s, t) => (s, .mt t)) ++ commaFor after) after
     -- (`$f(x)\ge0$ for $x<0$ or $x>1$`: a range of a new letter with two conditions)
     if !front && !opens && quant.isEmpty && more.any (fun (s, _) => Natural.has [w!"or"] s) then
       if let [v] := aboutLetters ts then
@@ -18548,7 +18562,7 @@ def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (
     let isMeaning (e : Option Equation) : Bool := match e with | some .meaning => true | _ => false
     let isCond (e : Option Equation) : Bool := match e with | some .condition => true | _ => false
     let values : List (Codes × List PTok × List PTok) := eqs.filterMap fun e => match e with | some (.value v l e) => some (v, l, e) | _ => none
-    let asIs : M (Except Codes Natural.Items) := equationsFrom sc f (before ++ r.take (quant.length + 2)) r'
+    let asIs : M (Except Codes Natural.Items) := equationsFrom sc late f (before ++ r.take (quant.length + 2)) r'
     if eqs.all (·.isNone) || (eqs.any isMeaning && values.isEmpty) || (eqs.any isMeaning && eqs.any isCond) then return ← asIs
     if let some v := eqs.findSome? fun e => match e with | some (.known v) => some v | _ => none then
       let q := w!"$" ++ v ++ w!"$"
@@ -18571,11 +18585,11 @@ def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (
       if front then
         let rest := Natural.dropComma after
         let rest := if rest.head?.any (·.isIn [w!"then"]) then rest.drop 1 else rest
-        equationsFrom sc f (before ++ Natural.say pos [w!"if"] ++ joinedList pos (all.map fun (s, t) => (s, .mt t)) ++ Natural.say pos [[44], w!"then"]) rest
+        equationsFrom sc late f (before ++ Natural.say pos [w!"if"] ++ joinedList pos (all.map fun (s, t) => (s, .mt t)) ++ Natural.say pos [[44], w!"then"]) rest
       else
         if after.head?.any (·.isIn [w!"or"]) then
           return .error w!"the words do not say whether the condition after `for` belongs to both statements: write a sentence for each"
-        equationsFrom sc f (before ++ Natural.say pos [word] ++ joinedList pos (all.map fun (s, t) => (s, .mt t)) ++ commaFor after) after
+        equationsFrom sc late f (before ++ Natural.say pos [word] ++ joinedList pos (all.map fun (s, t) => (s, .mt t)) ++ commaFor after) after
     else
       -- (`for $x>1$ and $x=0$`)
       let ranged : List Codes := (all.zip eqs).flatMap fun ((_, t), e) => if e.isSome then [] else aboutLetters t
@@ -18598,8 +18612,8 @@ def equationsFrom (sc : Scope) : Nat → Natural.Items → Natural.Items → M (
             out := out ++ [(s, .mt (t.take 1 ++ body ++ tail ++ t.drop (t.length - 1)))]
         | _ => out := out ++ [(s, .mt t)]
       if conditions && out.length > 1 then
-        equationsFrom sc f (before ++ Natural.say pos [word] ++ joinedList pos out ++ commaFor after) after
-      else equationsFrom sc f (before ++ r.take (quant.length + 1) ++ joinedList pos out) after
+        equationsFrom sc late f (before ++ Natural.say pos [word] ++ joinedList pos out ++ commaFor after) after
+      else equationsFrom sc late f (before ++ r.take (quant.length + 1) ++ joinedList pos out) after
 
 /-- The sentence with `if` before the first of its equations after `for`, and without the words before the others: every form has a condition there, so
 that the finding about the equations is one about a sentence that is read. -/
@@ -18617,7 +18631,7 @@ def equationsAfterFor (sc : Scope) (toks : List PTok) : M (Except Codes (List PT
   let body := Flex.sentenceBody toks
   let is := Natural.items body
   if body.any (·.tok == .cmd w!"coloneqq") || definesBy is then return .ok toks
-  pure ((← equationsFrom sc (is.length + 1) [] is).map fun is => Natural.flat is ++ toks.drop body.length)
+  pure ((← equationsFrom sc (Grammar.whereLetters toks) (is.length + 1) [] is).map fun is => Natural.flat is ++ toks.drop body.length)
 
 /-- Words about one number, one set or one function. Said of the general term of a sequence, they are about every term; `bounded`, `increasing` and `convergent` are about the
 sequence. -/
@@ -19545,6 +19559,47 @@ def aboutFunction (sc : Scope) : Nat → MT → M Bool
       aboutFunction sc f b
     | _ => pure false
 
+/-- Whether `v` is the letter of a sequence `(v_n)` in force here. -/
+def isSequence (st : St) (v : Codes) : Bool :=
+  st.infSeqs.any fun (e, k) => k == v && (e == st.curEnv || st.curProved == some e || e ≥ Elab.textEnv 0)
+
+/-- The letters of the sequences and lists in force whose terms a formula names: `x` in `x_n>0`, and not in `x_0>0` where `x_0` is a letter or a definition of
+its own. -/
+def sequencesIn (st : St) (names : List Codes) : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m =>
+    (match m with
+      | .sub (.id k) _ =>
+        let many : Bool := st.seqs.any (·.1 == k) || isSequence st k ||
+          st.envBinders.any fun (b : BindInfo) => b.name == k && (match b.ty with | .fn _ _ => true | _ => false)
+        let own : Bool := (Elab.symKey m).any fun (n : Codes) => names.contains n || st.globs.any fun (g : Glob) => g.key == n
+        if many && !own then [k] else []
+      | _ => []) ++ (mtChildren m).flatMap (sequencesIn st names f)
+
+/-- The variables of `names` that a hypothesis is about, with those of the definitions that it names (`y` for `$y\coloneqq\sqrt x$`: `x`) and the
+sequences of whose terms it speaks (`Suppose that $x_n>0$ for all $n$.`). -/
+def hypLetters (st : St) (names : List Codes) (h : Hyp) : List Codes :=
+  let ms := clauseMaths h.clause
+  let ids := ms.flatMap fun m => freeIds 64 [] m ++ subKeys 64 m
+  (hypAbout names h ++ (implicitVars st ids).filter names.contains ++
+    ((ms ++ clauseRanges 16 h.clause).flatMap (sequencesIn st names 64)).filter names.contains).eraseDups
+
+/-- Whether the variable `o` in force is what a sentence means that introduces the letter `v` again: `x`, or `x_` for a sequence `(x_n)`. A number `x` and a
+sequence `(x_n)` beside it are two objects. -/
+def sameVariable (st : St) (v : Codes) (o : BindInfo) : Bool :=
+  let seq : Bool := v.getLast? == some 95
+  let x : Codes := if seq then v.dropLast else v
+  o.name == x && (!(seq || isSequence st x) || (o.ty != .real) == seq)
+
+/-- Whether what holds of the letter `n` says something of the letter `v` (`Let $n>v$.`, `Suppose that $n>v$.` about two numbers, a list `$n_1,\ldots,n_v$`): the words
+that introduce `n` or an assumption. -/
+def isDescribedBy (st : St) (v n : Codes) : Bool :=
+  let names := st.envBinders.map (·.name)
+  let number (x : Codes) : Bool := st.envBinders.any fun (b : BindInfo) => b.name == x && b.ty == .real
+  n != v && names.contains v && names.contains n && (!((notHidden st.envBinders (sameVariable st v)).any fun (x : Nat × BindInfo) => x.2.name == n) ||
+    (st.seqs.any fun (x, lo, hi) => x == n && (freeIds 64 [] lo ++ freeIds 64 [] hi).contains v) ||
+    (number v && number n && st.envHyps.any fun h => let ls := hypLetters st names h; ls.contains v && ls.contains n))
+
 def idleRangeText (v : Codes) (one : Bool := false) : Codes :=
   w!"the range is about $" ++ v ++ (if one then w!"$, and one of the statements under it does not name $" else w!"$, and the statement under it does not name $") ++ v ++
     w!"$: write it for the values ($f(x)>0$ for $x>0$) or on a set ($f$ is positive on $(0,\\infty)$)"
@@ -19836,10 +19891,12 @@ def statedOn (sc : Scope) (vs : List Codes) (S : RangeSet) : Nat → Clause → 
       | .both _ => false
       | .ifClause h q => names q || (names h && !ownRange h)
       | k => names k
-    if named then return none
+    -- (`Let $a>0$ and let $f$ be a continuous function on $[0,a]$. Then $f$ is bounded for every $a>1$.`: the statement is about `a` by way of `f`)
+    let byWay : Bool := ((clauseMaths k).flatMap (MT.names 64)).any fun n => vs.any (isDescribedBy st · n)
+    if named || (byWay && !argumentLetters.contains v) then return none
     -- (the letter is one for an argument, and what is said is not said of a sequence)
     let readable (ms : List MT) : M Unit := do
-      if (S matches .words) || !argumentLetters.contains v || ms.any fun m => (MT.names 64 m).any (sequenceLetter st) then idle
+      if (S matches .words) || byWay || !argumentLetters.contains v || ms.any fun m => (MT.names 64 m).any (sequenceLetter st) then idle
       -- (`If $f(x)=x^2$, then $f$ is convex.`: the condition is about the function, for every argument, and not about its argument)
       if let .set (.setCond _ φs) _ := S then
         for n in (φs.flatMap (MT.names 64)).eraseDups do
@@ -26092,38 +26149,6 @@ def hypParts : Nat → Clause → List Clause
     | .fact (.land a b) | .scoped (.land a b) [] none none => hypParts f (.fact a) ++ hypParts f (.fact b)
     | h => [h]
 
-/-- Whether `v` is the letter of a sequence `(v_n)` in force here. -/
-def isSequence (st : St) (v : Codes) : Bool :=
-  st.infSeqs.any fun (e, k) => k == v && (e == st.curEnv || st.curProved == some e || e ≥ Elab.textEnv 0)
-
-/-- The letters of the sequences and lists in force whose terms a formula names: `x` in `x_n>0`, and not in `x_0>0` where `x_0` is a letter or a definition of
-its own. -/
-def sequencesIn (st : St) (names : List Codes) : Nat → MT → List Codes
-  | 0, _ => []
-  | f + 1, m =>
-    (match m with
-      | .sub (.id k) _ =>
-        let many : Bool := st.seqs.any (·.1 == k) || isSequence st k ||
-          st.envBinders.any fun (b : BindInfo) => b.name == k && (match b.ty with | .fn _ _ => true | _ => false)
-        let own : Bool := (Elab.symKey m).any fun (n : Codes) => names.contains n || st.globs.any fun (g : Glob) => g.key == n
-        if many && !own then [k] else []
-      | _ => []) ++ (mtChildren m).flatMap (sequencesIn st names f)
-
-/-- The variables of `names` that a hypothesis is about, with those of the definitions that it names (`y` for `$y\coloneqq\sqrt x$`: `x`) and the
-sequences of whose terms it speaks (`Suppose that $x_n>0$ for all $n$.`). -/
-def hypLetters (st : St) (names : List Codes) (h : Hyp) : List Codes :=
-  let ms := clauseMaths h.clause
-  let ids := ms.flatMap fun m => freeIds 64 [] m ++ subKeys 64 m
-  (hypAbout names h ++ (implicitVars st ids).filter names.contains ++
-    ((ms ++ clauseRanges 16 h.clause).flatMap (sequencesIn st names 64)).filter names.contains).eraseDups
-
-/-- Whether the variable `o` in force is what a sentence means that introduces the letter `v` again: `x`, or `x_` for a sequence `(x_n)`. A number `x` and a
-sequence `(x_n)` beside it are two objects. -/
-def sameVariable (st : St) (v : Codes) (o : BindInfo) : Bool :=
-  let seq : Bool := v.getLast? == some 95
-  let x : Codes := if seq then v.dropLast else v
-  o.name == x && (!(seq || isSequence st x) || (o.ty != .real) == seq)
-
 /-- The letter `v` that the words `b` introduce: `x_` for a sequence `(x_n)`, and for a list `$x_1,\ldots,x_n$` where a sequence or a list has this letter already. -/
 def asIntroduced (st : St) (b : Bind) (v : Codes) : Codes := match b with
   | .noun np => if ((mathsOf np).any fun ts => seqVarName ts == some v) || (isSequence st v && (listsOfBind b).contains v) then v ++ [95] else v
@@ -27474,15 +27499,6 @@ def outsidePhrases (st : St) (binds : List Bind) (cls : List CClause) : List Cod
 def twoMeanings (v : Codes) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
   w!"the sentence introduces " ++ q ++ w!" anew for a part of it, and " ++ q ++ w!" in the rest of it is the letter introduced before, of which something is assumed: use another letter for the new one"
-
-/-- Whether what holds of the letter `n` says something of the letter `v` (`Let $n>v$.`, `Suppose that $n>v$.` about two numbers, a list `$n_1,\ldots,n_v$`): the words
-that introduce `n` or an assumption. -/
-def isDescribedBy (st : St) (v n : Codes) : Bool :=
-  let names := st.envBinders.map (·.name)
-  let number (x : Codes) : Bool := st.envBinders.any fun (b : BindInfo) => b.name == x && b.ty == .real
-  n != v && names.contains v && names.contains n && (!((notHidden st.envBinders (sameVariable st v)).any fun (x : Nat × BindInfo) => x.2.name == n) ||
-    (st.seqs.any fun (x, lo, hi) => x == n && (freeIds 64 [] lo ++ freeIds 64 [] hi).contains v) ||
-    (number v && number n && st.envHyps.any fun h => let ls := hypLetters st names h; ls.contains v && ls.contains n))
 
 /-- The statements that clauses make of the letters in force, one by one; none if one of them is not understood. The state stays as it is. -/
 def statedTerms (c : SentCtx) (ks : List Clause) : M (List Tm) := do
@@ -29524,7 +29540,8 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   let (binds, cls) ← withoutIdle c binds cls
   let st0 ← get
   let outer := scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec)
-  for cl in cls do notBehindCondition outer (binds ++ cl.binds) cl.clause
+  -- (`If $a>2$, then $a^2>4$; $a^2>1$ for every $a>1$.`: two statements)
+  for (cl, i) in cls.zipIdx do if i == 0 || !c.semicolon then notBehindCondition outer (binds ++ cl.binds) cl.clause
   let (binds, cls) ← letterCondition outer binds cls
   -- (`For all $x<y<z$, …`)
   let binds ← binds.mapM (chainBind outer)
@@ -36407,7 +36424,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
                  ofText := [],
                  envHyps := hyps, openBinders := loose, frames := [], ended := [] }
     else st0
-  let here : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks),
+  let here : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks), semicolon := s.toks.any fun t => !t.math && t.tok == .punct 59,
                             refutes := s.ctx.kind == .proof && speaksOfAbsurd envs s.ctx.env c.idx }
   -- (`Let $x$ be a real number. If $x>1$, then $x^2>x$.`: the proof is about an `x` with `$x>1$`, unless it says that it shows the contrapositive or a converse)
   let st0 := match proved with
@@ -36902,6 +36919,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let asWritten := if made then asWritten else Natural.joinedConditions (Natural.described (Compose.introduced avoidVars asWritten))
   -- (`Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"than") then asWritten else Natural.boundOfOuter avoidVars asWritten
+  -- (`Then either $n$ or $n+1$ is even.`)
+  let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"or") then asWritten else Natural.subjectsWithOr asWritten
   -- (`For every $x\in\mathbb{R}$, $x\ne0$, we have $A$ if and only if $B$.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then asWritten else Natural.rangeConditions avoidVars asWritten
   -- (`A and B hold if C`: the condition first, as one of both)
@@ -37275,6 +37294,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let q : Sentence := { s with toks := finish (standard claim) }
       -- (`Then $A$, and $B$ if $C$, where …`: the forms of the grammar have no reading)
       if !r.hard && (Grammar.parseSentence q).isSome then none
+      -- (`Let $(a_n)$ be a sequence.` is more than a form of the grammar)
+      if (Natural.items letter).any fun i => match i with | .mt ts => ((Natural.bodyOf ts).head?).any (·.tok == .msym 40) | _ => false then
+        some (.error (w!"a claim of several statements is not read in front of `, where $(a_n)$ is a sequence`: introduce the sequence first (Let $(a_n)$ be a sequence … Then …)", true)) else
       let p : Sentence := { s with toks := finish (standard letter) }
       match Grammar.parseSentence p with
       | some (.assume a) => some (.ok [(p, .assume a), (q, r.sent)])
@@ -37506,7 +37528,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let sent : Grammar.Sent := match parts with
       | [(_, sn)] => sn
       | _ => .constDefs none [] []
-    let sc : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks),
+    let sc : SentCtx := { ctx := s.ctx, target := (envs.lookup s.ctx.proves).getD 0, idx := c.idx, forOf := lettersOfFor (Flex.displaysInLine s.toks), semicolon := s.toks.any fun t => !t.math && t.tok == .punct 59,
                             refutes := s.ctx.kind == .proof && speaksOfAbsurd envs s.ctx.env c.idx }
     -- (`Let $f$ be a continuous function on $[a,b]$ and let $a<b$.`: a condition on the `a` and the `b` before it)
     let phrased : List Codes := if made then [] else
