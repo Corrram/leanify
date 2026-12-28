@@ -1498,9 +1498,6 @@ For every prime $p$ we have $p\ge2$. For every $p\ge3$ we have $p>2$.
 For every integer $n>2$ we have $n^2>4$. For every even integer $n$ we have $n^2\ne3$.
 = For every integer $n>2$ we have $n^2>4$. For every even integer $m$ we have $m^2\ne3$.
 
-If $a>0$, then $a^3>0$. If $x>a$, then $x+a>2a$.
-= Let $a>0$. Then $a^3>0$. If $x$ is a real number with $x>a$, then $x+a>2a$.
-
 Let $x>0$. Then $x^3>0$. Let $x<0$. Then $x^3<0$.
 = Let $x$ be a real number. If $x>0$, then $x^3>0$. If $x<0$, then $x^3<0$.
 
@@ -3621,7 +3618,7 @@ Let $a$ and $b$ be real numbers. We call $a$ a \emph{mate of $b$} if $a+b=7$. \b
 ~ \begin{theorem}The integer $1$ is a quadratic non-residue modulo $6$.\end{theorem}
 
 Define $a*b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} We have $2*3=6$. \end{theorem}
-= \begin{theorem} We have $2+3+2\cdot3=6$. \end{theorem}
+! gives the sign $*$ another meaning than the usual one
 
 Let $a\cdot b=a+b$ for all real numbers $a$ and $b$. \begin{theorem} We have $2\cdot3=6$. \end{theorem}
 ! gives the sign $\cdot$ another meaning than the usual one
@@ -8307,9 +8304,6 @@ Let $x$ be a real number with $0<x<\frac12$. Then either $x>0$, $x<1$ and $x\ne\
 Let $A$ be a set of integers. If $A$ is finite, $0\in A$ and $1\in A$, or $A$ is empty, then $A$ is finite.
 ! a list beside another word can be grouped in more than one way
 
-Let $x$ be a real number. If $x=-2$, or $x>0$, $x<1$ and $x\ne\frac12$, then $x<1$.
-! a list beside another word can be grouped in more than one way
-
 Let $x$ be a real number. We have $x^2>0$ if $x=1$, $x=2$ or $x=3$, and $x>0$.
 ! a list beside another word can be grouped in more than one way
 
@@ -9906,7 +9900,7 @@ For every even integer $n$ we have $n=2k$ for some $k\in\mathbb{Z}$.
 = For every even integer $n$ there is an integer $k$ with $n=2k$.
 
 For every even integer $n$ we have $n=2k$, where $k$ is an integer.
-! come first, for the whole sentence
+! nothing says whether the equation is meant for every
 
 For every sequence $(a_n)$ of real numbers, $a_n>0$ if and only if $a_n\ge1$.
 ! nothing says for which $n$
@@ -9957,7 +9951,7 @@ Let $x$ be a real number. Suppose that $x>1$ implies $x^3>1$, that is, $x^3-1>0$
 ! the words after two connected statements
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=f(y)$ implies $x=y$, that is, $f$ is injective. Then $f(0)\ne f(1)$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be an injective function. Then $f(0)\ne f(1)$.
+! the words after two connected statements
 
 Let $x$ and $y$ be real numbers. Suppose that $x^2>1$ if $x>1$, and $y^2>1$ if $y>1$, since $x>0$. Then $x^2\ge0$.
 ! the words do not say of which statement the reason at the end is one
@@ -10002,16 +9996,7 @@ Let $I=[0,1]$. Let $f$ be a continuous function on $I$. Then $f$ is bounded.
 = Let $I=[0,1]$. Let $f\colon I\to\mathbb{R}$ be continuous. Then $f$ is bounded.
 
 Let $a>0$. Let $I=[0,a]$. Let $x\in I$. Then $x\ge0$.
-= Let $a>0$ and let $0\le x\le a$. Let $I=[0,a]$. Then $x\ge0$.
-
-We now study powers of a real number $x$. \begin{lemma} Let $x>1$. Then $x^2>x$. \end{lemma}
-= \begin{lemma} Let $x>1$. Then $x^2>x$. \end{lemma}
-
-The value of the parameter $\varepsilon$ will be fixed later. \begin{lemma} Let $\varepsilon>0$. Then $\varepsilon^2>0$. \end{lemma}
-= \begin{lemma} Let $\varepsilon>0$. Then $\varepsilon^2>0$. \end{lemma}
-
-\begin{definition} Let $a>0$ and $b>0$. The number $\sqrt{ab}$ is called the \emph{geometric mean} of $a$ and $b$. \end{definition} \begin{lemma} Let $a>0$ and $b>0$. Then $\sqrt{ab}\le\frac{a+b}2$. \end{lemma}
-= \begin{lemma} Let $a>0$ and $b>0$. Then $\sqrt{ab}\le\frac{a+b}2$. \end{lemma}
+= Let $a>0$. Let $I=[0,a]$. Let $x$ be an element of $I$. Then $x\ge0$.
 
 Throughout, we work with a wibble real number $x$. \begin{lemma} Let $x>1$. Then $x^2>x$. \end{lemma}
 ! x is not defined
@@ -10028,13 +10013,13 @@ The constant $c$ is the length of the wibble. \begin{lemma} Let $c>1$. Then $c^2
 = \begin{definition}A function $f\colon[0,1]\to\mathbb{R}$ is called \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a tame function. Then $f(1)\le2$.\end{theorem}
 
 \begin{definition}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a tame function. Then $f(1)\le2$.\end{theorem}
-= \begin{definition}A function $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a tame function. Then $f(1)\le2$.\end{theorem}
+= \begin{definition}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Every tame function $f\colon\mathbb{Z}\to\mathbb{Z}$ satisfies $f(1)\le2$.\end{theorem}
 
 \begin{definition}A map $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{additive} if $f(a+b)=f(a)+f(b)$ for all integers $a$ and $b$.\end{definition} \begin{theorem}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be an additive map. Then $f(0)=0$.\end{theorem}
 = \begin{definition}A map $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{additive} if $f(a+b)=f(a)+f(b)$ for all integers $a$ and $b$.\end{definition} \begin{theorem}Every additive map $f\colon\mathbb{Z}\to\mathbb{Z}$ satisfies $f(0)=0$.\end{theorem}
 
 \begin{definition}Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_1\le1$.\end{definition} \begin{theorem}Let $(a_n)$ be a tame sequence of real numbers. Then $a_1\le2$.\end{theorem}
-= \begin{definition}A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_1\le1$.\end{definition} \begin{theorem}Let $(a_n)$ be a tame sequence of real numbers. Then $a_1\le2$.\end{theorem}
+= \begin{definition}Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_1\le1$.\end{definition} \begin{theorem}Let $(a_n)$ be a sequence of real numbers. Suppose that $(a_n)$ is tame. Then $a_1\le2$.\end{theorem}
 
 \begin{definition}Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame function. Then $f(1)\le2$.\end{theorem}
 ! of which the definition says nothing
@@ -10109,7 +10094,7 @@ Let $x$ and $y$ be real numbers. If $x>0$, $x^2>0$, $x^3>0$.
 ! write `then`
 
 Let $x$, $y$ and $z$ be real numbers. If $x=1$ or $x=2$, $y=1$ or $y=2$, $xy\le4$.
-! `or`
+! write `then`
 
 # A reason behind a condition is a reason for the statement, never a condition
 
@@ -10168,8 +10153,8 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for every $\varepsi
 
 # A word of the article with a parameter has the meaning the article gives
 
-\begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be $L$-Lipschitz. Then $|f(1)-f(0)|\le L$.\end{lemma}
-= \begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be an $L$-Lipschitz function. Then $|f(1)-f(0)|\le L$.\end{lemma}
+\begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is $L$-Lipschitz. Then $|f(1)-f(0)|\le L$.\end{lemma}
+= \begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f$ is $L$-Lipschitz. Then $|f(1)-f(0)|\le L$.\end{lemma}
 
 # Words and reasons in front of a statement do not change what it says
 
@@ -10218,7 +10203,99 @@ Let $n$ be an integer. Suppose that $n=2k$ for some integer $k$, that is, $n$ is
 = \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f$ is nondecreasing.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\le f(2)$.\end{lemma}
 
 \begin{definition}A set $A$ of real numbers is called \emph{tame} if $x>0$ for all $x\in A$, that is, $A\subseteq(0,\infty)$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
-= \begin{definition}A set $A$ of real numbers is called \emph{tame} if $A\subseteq(0,\infty)$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
+= \begin{definition}A set $A$ of real numbers is called \emph{tame} if $x>0$ for all $x\in A$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
+
+# A list of conditions behind its statement
+
+Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
+= For all real numbers $x$ and $y$ with $x>0$ and $y>0$ and $x+y=1$, we have $xy\le1$.
+
+Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$, and $x+y=1$.
+= Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
+
+Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$, $x+y=1$.
+= Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
+
+We have $xy\le1$ for $x,y\in\mathbb{R}$ with $x>0$, $y>0$ and $x+y=1$.
+= Then $xy\le1$ for all $x,y\in\mathbb{R}$ with $x>0$ and $y>0$ and $x+y=1$.
+
+Then $x^2<1$ for every real number $x$ such that $x$ is positive, $x<1$ and $x\ne\frac12$.
+= Every real number $x$ with $x>0$, $x<1$ and $x\ne\frac12$ satisfies $x^2<1$.
+
+Suppose that $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$. Then $0<1$.
+= Suppose that for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$. Then $0<1$.
+
+Let $a$ be a real number. If $a>1$, then $xy\le a$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
+= Let $a$ be a real number. If $a>1$, then for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le a$.
+
+If $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, then $0<1$.
+= If for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$, then $0<1$.
+
+Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, and $0<1$.
+= We have $0<1$. For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, we have $xy\le1$.
+
+Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$ and $y>0$, $x+y=1$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f(x)>0$ for all real numbers $x$ with $x>1$, $g(x)>0$ and $f(0)=0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all real numbers $x$ with $x>1$, $f(1)=0$ and $f(0)=2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all real numbers $x$ with $x>1$ we have $f(x)>0$. Moreover, $f(1)=0$ and $f(0)=2$.
+
+Let $x$ and $y$ be real numbers. Then $xy>0$ whenever $x>0$, $y>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$.
+
+Let $x$ and $y$ be real numbers. Then $xy>0$ if $x>0$, $y>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$.
+
+Let $x$ and $y$ be real numbers. We have $xy>0$ if and only if $x>0$, $y>0$.
+= Let $x$ and $y$ be real numbers. We have $xy>0$ if and only if $x>0$ and $y>0$.
+
+Let $x$ and $y$ be real numbers. Then $xy>0$, provided that $x>0$, $y>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$.
+
+Let $x$ and $y$ be real numbers. Then $xy\le1$ if $x>0$, $x+y=1$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=1$ if $x>0$, $f(0)=0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>0$, $x\ne1$. Then $f(2)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>0$ and $x\ne1$. Then $f(2)>0$.
+
+Let $x$ and $y$ be real numbers. For $x>0$, $y>0$, $xy>0$.
+! the words do not say where the conditions in front end and where the statement begins
+
+Let $x$ and $y$ be real numbers. Provided that $x>0$, $y>0$, $xy>0$.
+! the words do not say where the conditions in front end and where the statement begins
+
+Let $x$ and $y$ be real numbers. Provided that $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+= Let $x$ and $y$ be real numbers. If $x>0$, $y>0$ and $x+y=1$, then $xy\le1$.
+
+Then $xyz>0$ for all $x>0$, $y>0$ and $z>0$.
+= For all $x>0$, all $y>0$ and all $z>0$ we have $xyz>0$.
+
+Then $xy>0$ for all $x>0$, $y>0$.
+= Then $xy>0$ for all $x>0$ and all $y>0$.
+
+Let $x$ and $y$ be real numbers. Then $xy>0$ for all $x>0$, $y>0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+For all $x>0$, $y>0$ and $z>0$ we have $xyz>0$.
+= For all $x>0$, all $y>0$ and all $z>0$ we have $xyz>0$.
+
+For every $x>0$, $y>0$ and $z>0$ there is a real number $w$ with $w>xyz$.
+= For all $x>0$, all $y>0$ and all $z>0$ there is a real number $w$ with $w>xyz$.
+
+For all $x>0$, $y>0$ with $x\ne y$ we have $xy>0$.
+= For all $x>0$ and all $y>0$ with $x\ne y$ we have $xy>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f(0)=0$ and $f(x)>0$ for all $x$ with $x>0$, $x<1$ and $x\ne\frac12$, $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f(0)=0$, and $f(x)>0$ for all $x$ with $x>0$ and $x<1$ and $x\ne\frac12$, then $f(1)\ge0$.
+
+Let $a$ be a real number. If $a>0$, for all real numbers $x$ with $x>0$, $x<1$ and $x\ne a$, $xa>0$.
+= Let $a$ be a real number. If $a>0$, then for all real numbers $x$ with $x>0$, $x<1$ and $x\ne a$ we have $xa>0$.
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
@@ -13055,7 +13132,7 @@ Throughout, $k$ denotes an integer. \begin{theorem}For every $k>0$ we have $k+\f
 # The condition of the part that is proved
 
 \begin{theorem}Let $x$ be a real number. \begin{enumerate} \item[(a)] If $x>1$, then $x^2>1$. \item[(b)] If $x<-1$, then $x^2>1$. \end{enumerate}\end{theorem} \begin{proof}\emph{Proof of (b).} We have $x^2>-x$. Hence $x^2>1$.\end{proof}
-! under the condition $x<-1$
+= \begin{theorem}Let $x$ be a real number. \begin{enumerate} \item[(a)] If $x>1$, then $x^2>1$. \item[(b)] If $x<-1$, then $x^2>1$. \end{enumerate}\end{theorem} \begin{proof}\emph{Proof of (b).} Suppose that $x<-1$. Then $x^2>-x$. Hence $x^2>1$.\end{proof}
 
 \begin{theorem}Let $x$ be a real number. \begin{enumerate} \item[(a)] If $x>1$, then $x^2>1$. \item[(b)] If $x<-1$, then $x^2>1$. \end{enumerate}\end{theorem} \begin{proof}[Proof of (b)] We have $x^2>-x$. Hence $x^2>1$.\end{proof}
 ! under more than one condition ($x>1$, $x<-1$)
@@ -16303,16 +16380,16 @@ For a real number $x$, let $x^+=\max\{x,0\}$ and $x^-=\max\{-x,0\}$. \begin{theo
 = Set $x^+\coloneqq\max\{x,0\}$ and $x^-\coloneqq\max\{-x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y=y^+-y^-$. \end{theorem}
 
 We write $\bar x=1-x$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
-= We write $\bar x$ for $1-x$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+= Set $\operatorname{bar}(x)\coloneqq1-x$ for $x\in\mathbb{R}$. We write $\bar x$ for $\operatorname{bar}(x)$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
 
 Let $\bar x=1-x$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
-= We write $\bar x$ for $1-x$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+= Set $\operatorname{bar}(x)\coloneqq1-x$ for $x\in\mathbb{R}$. We write $\bar x$ for $\operatorname{bar}(x)$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
 
 We write $x_+=\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
-= We write $x_+$ for $\max\{x,0\}$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
+= Set $\operatorname{subplus}(x)\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. We write $x_+$ for $\operatorname{subplus}(x)$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
 
 We write $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
-= We write $x\oplus y$ for $x+y+1$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
+= Define $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
 
 We use the notation $x^+=\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
 = Set $x^+\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
@@ -16456,7 +16533,7 @@ We denote by $\mathbb{N}=\{1,2,3,\dots\}$ the set of natural numbers. \begin{the
 = Let $\mathbb{N}$ denote the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
 
 Throughout, $\mathbb{N}=\{0,1,2,\dots\}$. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge0$. \end{theorem}
-= Throughout, let $\mathbb{N}$ denote the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge0$. \end{theorem}
+= Throughout, $\mathbb{N}$ denotes the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge0$. \end{theorem}
 
 We write $\mathbb{N}_0=\mathbb{N}\cup\{0\}$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}_0$. Then $n\ge0$. \end{theorem}
 = Let $\mathbb{N}_0$ denote the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}_0$. Then $n\ge0$. \end{theorem}
@@ -16544,6 +16621,148 @@ We have $\sin x/2\le1$ for all $x>0$.
 
 We have $\log1/x\le1$ for all $x\ge1$.
 ! a function name before a quotient does not say what it applies to
+
+# The least natural number of the article: `(a_n)` and `\mathbb{N}` where it says that this is the set of positive integers
+
+We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+
+We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)_{n\in\mathbb{N}}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)_{n\ge1}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
+
+We write $\mathbb{N}$ for the set of nonnegative integers. \begin{theorem} Let $(a_n)_{n\in\mathbb{N}}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
+= \begin{theorem} Let $(a_n)_{n\ge0}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
+
+We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_0=1$ and $a_{n+1}=2a_n$ for all $n\ge0$. Then $(a_n)$ is increasing. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)_{n\ge0}$ be a sequence of real numbers with $a_0=1$ and $a_{n+1}=2a_n$ for all $n\ge0$. Then $(a_n)$ is increasing. \end{theorem}
+
+We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} The sequence $(\frac1n)_{n\in\mathbb{N}}$ is decreasing. \end{theorem}
+= \begin{theorem} The sequence $(\frac1n)_{n\ge1}$ is decreasing. \end{theorem}
+
+Let $\mathbb{N}=\{1,2,\dots\}$, and let $(a_n)$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
+= Let $\mathbb{N}=\{1,2,\dots\}$, and let $(a_n)_{n\ge1}$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
+
+# Conventions about two names
+
+Throughout, $x$ denotes a real number and $n$ denotes a positive integer. \begin{theorem} Let $x>0$. Then $x^n>0$. \end{theorem}
+= Throughout, $x$ denotes a real number and $n$ a positive integer. \begin{theorem} Let $x>0$. Then $x^n>0$. \end{theorem}
+
+Throughout this paper, $G$ is a group and $H$ is a subgroup of $G$. \begin{theorem} If $G$ is abelian, then $H$ is abelian. \end{theorem}
+= Throughout this paper, let $G$ be a group and let $H$ be a subgroup of $G$. \begin{theorem} If $G$ is abelian, then $H$ is abelian. \end{theorem}
+
+Throughout, $\log$ is the natural logarithm and $\mathbb{N}$ is the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $\log n\ge0$. \end{theorem}
+= Throughout, $\mathbb{N}$ is the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $\log n\ge0$. \end{theorem}
+
+Let $\mathbb{N}$ denote the set of positive integers. Let $\mathbb{N}_0$ denote the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. We write $\mathbb{N}_0$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
+
+Let $\mathbb{N}$ denote the set of positive integers and $\mathbb{N}_0$ the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
+= Let $\mathbb{N}=\{1,2,\dots\}$ and $\mathbb{N}_0=\{0,1,2,\dots\}$. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
+
+Let $\mathbb{Z}$ be the set of integers. \begin{theorem} Let $n\in\mathbb{Z}$. Then $n^2\ge0$. \end{theorem}
+= \begin{theorem} Let $n\in\mathbb{Z}$. Then $n^2\ge0$. \end{theorem}
+
+We write $\mathbb{N}$ for the set of positive integers. Throughout this section, $\mathbb{N}$ denotes the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+! is introduced anew here
+
+We write $e$ for the base of the natural logarithm and $\exp(x)=e^x$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ be a real number. Then $\exp(x)>0$. \end{theorem}
+= Let $\exp(x)=e^x$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ be a real number. Then $\exp(x)>0$. \end{theorem}
+
+# A mark or an operation that is defined for the objects of a range means nothing for others
+
+Let $\bar x=1-x$ for every real number $x$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+= Let $\bar x=1-x$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+
+Let $\bar x=1-x$ for $x\in\mathbb{R}$. \begin{theorem} Let $z\in\mathbb{C}$. Then $\bar z+z=1$. \end{theorem}
+! type mismatch
+
+For $x\in[0,1]$, let $\bar x=1-x$. \begin{theorem} Let $x\in[0,1]$. Then $\bar x+x=1$. \end{theorem}
+= Let $\bar x=1-x$ for $x\in[0,1]$. \begin{theorem} Let $x\in[0,1]$. Then $\bar x+x=1$. \end{theorem}
+
+We write $\bar x=1-x$ for the reflection of $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+= Let $\bar x=1-x$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+
+We write $\bar x=1-x$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+= We write $\bar x$ for $1-x$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+
+Define $x\oplus y=x+y+1$ for all real numbers $x$ and $y$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
+= Define $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
+
+Define $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} Let $z,w\in\mathbb{C}$. Then $z\oplus w=w\oplus z$. \end{theorem}
+! type mismatch
+
+We set $x\times y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} We have $1\times2=4$. \end{theorem}
+= Set $\operatorname{times}(x,y)\coloneqq x+y+1$ for $x,y\in\mathbb{R}$. We write $x\times y$ for $\operatorname{times}(x,y)$. \begin{theorem} We have $1\times2=4$. \end{theorem}
+
+Define $a*b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $a$ and $b$ be real numbers. Then $a*b=b*a$. \end{theorem}
+! gives the sign $*$ another meaning than the usual one
+
+We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $f\colon\mathbb{N}\to\mathbb{N}$ be a function with $f(n+1)>f(n)$ for all $n\in\mathbb{N}$. Then $f$ is injective. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{Z}_{>0}\to\mathbb{Z}_{>0}$ be a function with $f(n+1)>f(n)$ for all $n\in\mathbb{Z}_{>0}$. Then $f$ is injective. \end{theorem}
+
+We set $\mathbb{N}=\{1,2,3,\dots\}$ and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
+= Let $\mathbb{N}=\{1,2,\dots\}$ and $\mathbb{N}_0=\{0,1,2,\dots\}$. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
+
+The natural numbers $\mathbb{N}$ start with $1$. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+
+For us, $0$ is not an element of $\mathbb{N}$. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+
+All sequences start with the index $1$. \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_{n+1}>a_n$ for all $n$. Then $(a_n)$ is increasing. \end{theorem}
+! with which index its sequences begin
+
+# The signs `\wedge` and `\vee` for the minimum and the maximum
+
+We write $a\wedge b$ for $\min\{a,b\}$. \begin{theorem} Let $x$ be a real number. Then $0\le|x|\wedge1\le1$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $0\le\min\{|x|,1\}\le1$. \end{theorem}
+
+We denote by $a\wedge b$ the minimum of $a$ and $b$. \begin{theorem} Let $x$ be a real number. Then $0\le|x|\wedge1\le1$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $0\le\min\{|x|,1\}\le1$. \end{theorem}
+
+Throughout, $a\wedge b=\min\{a,b\}$ and $a\vee b=\max\{a,b\}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\wedge y\le x\vee y$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $\min\{x,y\}\le\max\{x,y\}$. \end{theorem}
+
+For real numbers $a$ and $b$ we write $a\wedge b$ for $\min\{a,b\}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $|x\wedge y|\le|x|+|y|$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $|\min\{x,y\}|\le|x|+|y|$. \end{theorem}
+
+We write $a\wedge b$ for $\min\{a,b\}$. \begin{theorem} We have $\sum_{k=1}^{3}k\wedge2=5$. \end{theorem}
+! does not say which is applied first
+
+We have $\sum_{k=1}^{3}k\wedge2=5$.
+! does not say where its argument ends
+
+We have $\left(\sum_{k=1}^{3}k\right)\wedge2=2$.
+= We have $\min\{\sum_{k=1}^{3}k,2\}=2$.
+
+# Signs that a sentence of the article explains
+
+We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $x$ be a real number. Then $0\le\{x\}<1$. \end{theorem}
+= We write $\operatorname{fr}(x)$ for the fractional part of $x$. \begin{theorem} Let $x$ be a real number. Then $0\le\operatorname{fr}(x)<1$. \end{theorem}
+
+We write $\{x\}$ for $x-\lfloor x\rfloor$. \begin{theorem} Let $x$ be a real number. Then $0\le\{x\}<1$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $0\le x-\lfloor x\rfloor<1$. \end{theorem}
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $f*g$ is continuous.
+! may be their product or their convolution
+
+We write $f*g$ for the convolution of two functions $f$ and $g$. \begin{theorem} Let $a$ and $b$ be real numbers. Then $a*b=b*a$. \end{theorem}
+! gives the sign $*$ another meaning than the usual one
+
+We write $x\circ y$ for the Jordan product of $x$ and $y$. \begin{theorem} Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $f\circ g$ is continuous. \end{theorem}
+! gives the sign $\circ$ another meaning than the usual one
+
+Here $\log_2x=\log\log x$ is the iterated logarithm. \begin{theorem} We have $\log_28=3$. \end{theorem}
+! gives the sign $\log_2$ another meaning than the usual one
+
+We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $x\in\mathbb{R}\setminus\{1\}$. Then $(x-1)^2>0$. \end{theorem}
+= \begin{theorem} Let $x\in\mathbb{R}\setminus\{1\}$. Then $(x-1)^2>0$. \end{theorem}
+
+We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $\varepsilon\in\{-1,1\}$. Then $\varepsilon^2=1$. \end{theorem}
+= \begin{theorem} Let $\varepsilon\in\{-1,1\}$. Then $\varepsilon^2=1$. \end{theorem}
+
+We write $A\times B$ for the set of all pairs of elements of $A$ and $B$. \begin{theorem} Let $a$ and $b$ be real numbers. Then $a\times b=b\times a$. \end{theorem}
+= \begin{theorem} Let $a$ and $b$ be real numbers. Then $a\times b=b\times a$. \end{theorem}
 
 # A noun in the plural counts for every letter behind it, whatever relation stands between the letters
 
@@ -16967,4 +17186,628 @@ Then $a\ge0$ for every real number $a$ such that $x+a>0$ if $x>0$.
 
 Then $x^2>1$ for every real number $x$ with $x>a$ if $a>1$.
 = If $a>1$, then $x^2>1$ for every real number $x$ with $x>a$.
+
+# A conclusion behind a statement with a condition: what is read, and what is refused
+
+Let $x$ and $y$ be real numbers. If $x\le y$, then $x^3\le y^3$. Hence $x\le y$ if and only if $x^3\le y^3$.
+= Let $x$ and $y$ be real numbers. If $x\le y$, then $x^3\le y^3$. Then $x\le y$ if and only if $x^3\le y^3$.
+
+Let $n$ be an integer. If $n$ is even, then $n^2+n$ is even, and if $n$ is odd, then $n^2+n$ is even. Hence $n^2+n$ is even.
+= Let $n$ be an integer. If $n$ is even, then $n^2+n$ is even, and if $n$ is odd, then $n^2+n$ is even. Then $n^2+n$ is even.
+
+Let $n$ be an integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. Hence $n^2-1$ is even whenever $n$ is odd.
+= Let $n$ be an integer. If $n$ is odd, then $n^2-1$ is divisible by $8$. If $n$ is odd, then $n^2-1$ is even.
+
+If $n$ is an even integer, then $n^2+n$ is even. If $n$ is an odd integer, then $n^2+n$ is even. Hence $n^2+n$ is even for every integer $n$.
+= If $n$ is an even integer, then $n^2+n$ is even. If $n$ is an odd integer, then $n^2+n$ is even. For every integer $n$, $n^2+n$ is even.
+
+Let $x$ and $y$ be real numbers. If $x<y$, then $x^3<y^3$. Hence $x<y$ implies $x^3<y^3$.
+= Let $x$ and $y$ be real numbers. If $x<y$, then $x^3<y^3$. If $x<y$, then $x^3<y^3$.
+
+Let $x$ and $y$ be real numbers. If $x<y$, then $x^3<y^3$. Hence $x^3<y^3$ exactly when $x<y$.
+= Let $x$ and $y$ be real numbers. If $x<y$, then $x^3<y^3$. Then $x^3<y^3$ if and only if $x<y$.
+
+If $x>0$, then $x^2>0$. If $x<0$, then $x^2>0$. Hence $x^2\ge0$ for every real number $x$.
+= If $x>0$, then $x^2>0$. If $x<0$, then $x^2>0$. For every real number $x$, $x^2\ge0$.
+
+If $x>0$, then $x^2>0$. If $x<0$, then $x^2>0$. Hence $x^2\ge0$.
+! exclude each other
+
+If $n$ is an even integer, then $n^2+n$ is even. If $n$ is an odd integer, then $n^2+n$ is even. Hence $n^2+n$ is even.
+! exclude each other
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$. This gives $x^2-1>0$.
+! draw a consequence from it
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$. This yields $x^2-1>0$.
+! draw a consequence from it
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$. We obtain $x^2-1>0$.
+! draw a consequence from it
+
+Let $x$ be a real number. Suppose that $x^2\le1$. If $x>1$, then $x^2>1$. Hence $x\le1$.
+= Let $x$ be a real number. Suppose that $x^2\le1$. If $x>1$, then $x^2>1$. Then $x\le1$.
+
+Let $A$ and $B$ be sets of real numbers and let $x$ be a real number. If $x\in A$, then $x\in B$. Hence $A\subseteq B$.
+= Let $A$ and $B$ be sets of real numbers and let $x$ be a real number. If $x\in A$, then $x\in B$. Then $A\subseteq B$.
+
+# A converse with an object of its own
+
+Let $n$ be an even integer. Then $n^2$ is even. Conversely, if $n$ is an integer such that $n^2$ is even, then $n$ is even.
+= Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n^2$ is even, then $n$ is even.
+
+# A where-clause that introduces the object of the condition
+
+If $G$ is cyclic, then $H\cap K$ is normal in $G$, where $H$ and $K$ are normal subgroups of a group $G$.
+= Let $H$ and $K$ be normal subgroups of a group $G$. If $G$ is cyclic, then $H\cap K$ is normal in $G$.
+
+If $G$ is abelian, then $(ab)^2=a^2b^2$, where $a$ and $b$ are elements of a group $G$.
+= Let $a$ and $b$ be elements of a group $G$. If $G$ is abelian, then $(ab)^2=a^2b^2$.
+
+If $G$ is abelian, then $a=b^2$, where $a$ and $b$ are elements of a group $G$.
+! the letters of `where $k$ is …` come first
+
+# The letters of a condition inside of an assumption belong to the assumption
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\le1$ whenever $x\ge0$. Then $f(x+1)\le1$ for all $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(t)\le1$ whenever $t\ge0$. Then $f(x+1)\le1$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\le1$ if $x\ge0$. Then $f(x+1)\le1$ for all $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(t)\le1$ if $t\ge0$. Then $f(x+1)\le1$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\le1$ for $x\ge0$. Then $f(x+1)\le1$ for all $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(t)\le1$ for $t\ge0$. Then $f(x+1)\le1$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)\le1$ whenever $x\ge0$. If $x>0$, then $f(x+1)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(t)\le1$ whenever $t\ge0$. If $x>0$, then $f(x+1)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ whenever $x\ge0$. If $x>0$, then $f(x+1)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(t)\le1$ whenever $t\ge0$. If $x>0$, then $f(x+1)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ whenever $x\ge0$. Then $f(x+1)\le1$ for all $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(t)\le1$ whenever $t\ge0$. Then $f(x+1)\le1$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\le f(y)$ whenever $x\le y$. If $x\le y$, then $f(x)\le f(y+1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(s)\le f(t)$ whenever $s\le t$. If $x\le y$, then $f(x)\le f(y+1)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\le f(y)$ whenever $x\le y$. Then $f(x)\le f(x+1)$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(s)\le f(t)$ whenever $s\le t$. Then $f(x)\le f(x+1)$ for all $x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=f(y)$ whenever $x-y\in\mathbb{Z}$. Then $f(x)=f(x+1)$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(s)=f(t)$ whenever $s-t\in\mathbb{Z}$. Then $f(x)=f(x+1)$ for all $x\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\le1$ whenever $x\ge0$. Let $x>0$. Then $f(x+1)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(t)\le1$ whenever $t\ge0$. Let $x>0$. Then $f(x+1)\le1$.
+
+Let $A$ be a set of real numbers such that $x+1\in A$ whenever $x\in A$. If $x\in A$, then $x+2\in A$.
+= Let $A$ be a set of real numbers such that $t+1\in A$ whenever $t\in A$. If $x\in A$, then $x+2\in A$.
+
+Let $A$ be a set of real numbers such that $x+1\in A$ whenever $x\in A$. Let $x\in A$. Then $x+2\in A$.
+= Let $A$ be a set of real numbers such that $t+1\in A$ whenever $t\in A$. Let $x\in A$. Then $x+2\in A$.
+
+Let $(a_n)$ be a sequence of real numbers with $a_n>0$ for $n\ge1$. Then $\sum_{k=1}^na_k>0$ for all $n\ge1$.
+= Let $(a_n)$ be a sequence of real numbers with $a_m>0$ for $m\ge1$. Then $\sum_{k=1}^na_k>0$ for all $n\ge1$.
+
+Let $(a_n)$ be a sequence of real numbers with $a_{n+1}\le\frac12a_n$ for $n\ge0$. Then $a_n\le2^{-n}a_0$ for all $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers with $a_{m+1}\le\frac12a_m$ for $m\ge0$. Then $a_n\le2^{-n}a_0$ for all $n\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function such that $f'(x)>0$ for $x>0$. Then $f(x)>f(0)$ for all $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function such that $f'(t)>0$ for $t>0$. Then $f(x)>f(0)$ for all $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ for $0\le x\le1$. Then $f(x)^2\ge0$ for all $x\in[0,1]$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(t)\ge0$ for $0\le t\le1$. Then $f(x)^2\ge0$ for all $x\in[0,1]$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $x\le y$ implies $f(x)\le f(y)$. Then $f(x)\le f(x+1)$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $s\le t$ implies $f(s)\le f(t)$. Then $f(x)\le f(x+1)$ for all $x\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ whenever $x\ge0$. Then $f(x)\ge0$ for some $x\in[0,1]$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(t)\ge0$ whenever $t\ge0$. Then $f(x)\ge0$ for some $x\in[0,1]$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ whenever $x\ge0$. Then there is $x>0$ with $f(x)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(t)\ge0$ whenever $t\ge0$. Then there is $x>0$ with $f(x)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ whenever $x\ge0$. Then every $x\in[0,1]$ satisfies $f(x)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(t)\ge0$ whenever $t\ge0$. Then every $x\in[0,1]$ satisfies $f(x)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ whenever $x\ge0$. If $f(x)\le1$ for all $x\ge0$, then $f(0)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(t)\ge0$ whenever $t\ge0$. If $f(x)\le1$ for all $x\ge0$, then $f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ whenever $x\ge0$. Then $f(1)\ge0$ and $f(x)\ge0$ for some $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(t)\ge0$ whenever $t\ge0$. Then $f(1)\ge0$ and $f(x)\ge0$ for some $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $x\ge0$ implies $f(x)\ge0$. Then $f(x)\ge0$ for all $x\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $t\ge0$ implies $f(t)\ge0$. Then $f(x)\ge0$ for all $x\ge1$.
+
+# The letters of a condition inside of a condition belong to it, also beside a range at the end
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ whenever $t\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ for $x\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ for $t\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is a function such that $f(x)\ge0$ whenever $x\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+= If $f\colon\mathbb{R}\to\mathbb{R}$ is a function such that $f(t)\ge0$ whenever $t\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is a function with $f(x)\ge0$ for $x\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+= If $f\colon\mathbb{R}\to\mathbb{R}$ is a function with $f(t)\ge0$ for $t\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x\ge0$, then $f(x+1)\ge0$.
+! x is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x>M$, then $f(M+1)\ge0$ for all $M>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $M>0$, if $f(x)\ge0$ whenever $x>M$, then $f(M+1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x+1)\ge0$ for all $x\ge0$ if $f(x)\ge0$ whenever $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x+1)\ge0$ for all $x\ge0$ if $f(t)\ge0$ whenever $t\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x\ge0$ implies $f(x)\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $t\ge0$ implies $f(t)\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x\ge0$ and $f(x)\le1$ whenever $x\le0$, then $f(x)\ge0$ for all $x\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ whenever $t\ge0$ and $f(t)\le1$ whenever $t\le0$, then $f(x)\ge0$ for all $x\ge1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ for $x\ge0$, then $f(x)\ge0$ for some $x\in[0,1]$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ for $t\ge0$, then $f(x)\ge0$ for some $x\in[0,1]$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x\ge0$, then every $x\in[0,1]$ satisfies $f(x)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ whenever $t\ge0$, then every $x\in[0,1]$ satisfies $f(x)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x\ge0$, then there is $x>0$ with $f(x)\ge0$.
+! two phrases introduce $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le f(y)$ whenever $x\le y$, then $f(x)\le f(x+1)$ for all $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(s)\le f(t)$ whenever $s\le t$, then $f(x)\le f(x+1)$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $x\ge0$, if $f(x)\ge0$ whenever $x\ge1$, then $f(x)\ge-1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x\ge0$. If $x\ge1$ implies $f(x)\ge0$, then $f(x)\ge-1$.
+
+# The letter of a subject belongs to its statement
+
+Every nonempty set $A$ of positive integers has a smallest element. If $A$ is a finite set of real numbers, then $A$ is closed.
+= Every nonempty set $B$ of positive integers has a smallest element. If $A$ is a finite set of real numbers, then $A$ is closed.
+
+Every finite set $A$ of integers is bounded. If $A$ is a finite set of real numbers, then $A$ is closed.
+= Every finite set $B$ of integers is bounded. If $A$ is a finite set of real numbers, then $A$ is closed.
+
+Every bounded sequence $(a_n)$ of integers has a constant subsequence. If $(a_n)$ is a convergent sequence of real numbers, then $(a_n)$ is bounded.
+= Every bounded sequence $(b_n)$ of integers has a constant subsequence. If $(a_n)$ is a convergent sequence of real numbers, then $(a_n)$ is bounded.
+
+# A condition that says again all of an older one, with a new letter
+
+If $x>0$, then $\sqrt x>0$. If $0<x<y$, then $\sqrt x<\sqrt y$.
+= If $z>0$, then $\sqrt z>0$. If $0<x<y$, then $\sqrt x<\sqrt y$.
+
+If $x>1$, then $x^2>x$. If $1<x<y$, then $x^2<y^2$.
+= If $z>1$, then $z^2>z$. If $1<x<y$, then $x^2<y^2$.
+
+If $x<y$, then $x^3<y^3$. If $x<y<z$, then $x^3<z^3$.
+= If $s<t$, then $s^3<t^3$. If $x<y<z$, then $x^3<z^3$.
+
+If $0<x<1$, then $x^2<x$. If $0<x<y<1$, then $x^2<y$.
+= If $0<z<1$, then $z^2<z$. If $0<x<y<1$, then $x^2<y$.
+
+For every $x>0$ we have $\sqrt x>0$. If $0<x<y$, then $\sqrt x<\sqrt y$.
+= For every $z>0$ we have $\sqrt z>0$. If $0<x<y$, then $\sqrt x<\sqrt y$.
+
+# A letter with a condition from before, and a new letter in the condition
+
+If $x>1$, then $x^2>x$. If $y>x$, then $y^3>x^3$.
+! an earlier sentence states a condition on $x$, and this sentence compares $x$ with a new letter
+
+If $x>1$, then $x^2>x$. If $x\ne y$, then $x^3\ne y^3$.
+! an earlier sentence states a condition on $x$, and this sentence compares $x$ with a new letter
+
+If $x>1$, then $x^2>x$. If $x^2=y^2$, then $|x|=|y|$.
+! an earlier sentence states a condition on $x$, and this sentence has a condition on $x$ and a new letter
+
+If $x>1$, then $x^2>x$. If $xy=0$, then $x=0$ or $y=0$.
+! an earlier sentence states a condition on $x$, and this sentence has a condition on $x$ and a new letter
+
+If $a>0$, then $a^3>0$. If $x>a$, then $x+a>2a$.
+! an earlier sentence states a condition on $a$, and this sentence compares $a$ with a new letter
+
+For every $x>0$ we have $\sqrt x>0$. If $x<y$, then $x^3<y^3$.
+! an earlier sentence states a condition on $x$, and this sentence compares $x$ with a new letter
+
+For every $x\in[0,1]$ we have $x^2\le x$. If $x<y$, then $x^3<y^3$.
+! an earlier sentence states a condition on $x$, and this sentence compares $x$ with a new letter
+
+For every positive real number $x$ we have $\sqrt x>0$. If $x<y$, then $x^3<y^3$.
+! an earlier sentence states a condition on $x$, and this sentence compares $x$ with a new letter
+
+If $x>1$, then $x^2>x$. Suppose that $y>x$. Then $y^3>x^3$.
+! an earlier sentence states a condition on $x$, and this sentence compares $x$ with a new letter
+
+If $x>1$, then $x^2>x$. Suppose that $x<y$. Then $x^3<y^3$.
+! an earlier sentence states a condition on $x$, and this sentence compares $x$ with a new letter
+
+If $a>0$, then $a^3>0$. If $x$ is a real number with $x>a$, then $x+a>2a$.
+= Let $a>0$. Then $a^3>0$. If $x$ is a real number with $x>a$, then $x+a>2a$.
+
+If $x>1$, then $x^2>x$. For every $y>x$ we have $y>1$.
+= Let $x>1$. Then $x^2>x$. For every $y>x$ we have $y>1$.
+
+For every integer $n$, if $n>2$, then $n^2>4$. If $m>n$, then $m+1>n$.
+= For every integer $n$, if $n>2$, then $n^2>4$. For every integer $n$, if $m>n$, then $m+1>n$.
+
+For every positive integer $n$ we have $2^n>n$. If $m>n$, then $m+1>n$.
+= Let $n$ be a positive integer. Then $2^n>n$. If $m>n$, then $m+1>n$.
+
+# Two cases that share an end
+
+If $x\in[0,1]$, then $x^2\le x$. If $x\ge1$, then $x^2\ge x$.
+= Let $x$ be a real number. If $x\in[0,1]$, then $x^2\le x$. If $x\ge1$, then $x^2\ge x$.
+
+If $x\ge1$, then $x^2\ge x$. If $x\in[0,1]$, then $x^2\le x$.
+= Let $x$ be a real number. If $x\ge1$, then $x^2\ge x$. If $x\in[0,1]$, then $x^2\le x$.
+
+If $x\in[0,1]$, then $x^2\le x$. If $x\ge\frac12$, then $x^2\ge\frac14$.
+! an earlier sentence states a condition on $x$, and the words do not say
+
+If $x\in\mathbb{Q}$, then $x+1\in\mathbb{Q}$. If $x>0$, then $x+1>1$.
+! an earlier sentence states a condition on $x$, and the words do not say
+
+# An item of a proof stands under the condition of the item of the result that it answers
+
+\begin{lemma} Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>x$. \item If $0<x<1$, then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item We have $x\cdot x>1\cdot x$. \item We have $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+= \begin{lemma} Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>x$. \item If $0<x<1$, then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item Suppose that $x>1$. Then $x\cdot x>1\cdot x$. \item Suppose that $0<x<1$. Then $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+
+\begin{lemma} \begin{enumerate} \item If $x>1$, then $x^2>x$. \item If $0<x<1$, then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item We have $x\cdot x>1\cdot x$. \item We have $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+= \begin{lemma} \begin{enumerate} \item If $x>1$, then $x^2>x$. \item If $0<x<1$, then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item For every $x>1$ we have $x\cdot x>1\cdot x$. \item For every $x\in(0,1)$ we have $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+
+\begin{lemma} Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>x$. \item If $0<x<1$, then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} Proof of (i). We have $x\cdot x>1\cdot x$. Proof of (ii). We have $x\cdot x<1\cdot x$. \end{proof}
+= \begin{lemma} Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>x$. \item If $0<x<1$, then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} Suppose first that $x>1$. Then $x\cdot x>1\cdot x$. Suppose now that $0<x<1$. Then $x\cdot x<1\cdot x$. \end{proof}
+
+\begin{lemma} Let $x$ be a real number. \begin{enumerate} \item Suppose that $x>1$. Then $x^2>x$. \item Suppose that $0<x<1$. Then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item We have $x\cdot x>1\cdot x$. \item We have $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+= \begin{lemma} Let $x$ be a real number. \begin{enumerate} \item Suppose that $x>1$. Then $x^2>x$. \item Suppose that $0<x<1$. Then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item Suppose that $x>1$. Then $x\cdot x>1\cdot x$. \item Suppose that $0<x<1$. Then $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+
+\begin{lemma} Let $x$ be a real number. (i) If $x>1$, then $x^2>x$. (ii) If $0<x<1$, then $x^2<x$. \end{lemma}
+\begin{proof} \begin{enumerate} \item We have $x\cdot x>1\cdot x$. \item We have $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+= \begin{lemma} Let $x$ be a real number. (i) If $x>1$, then $x^2>x$. (ii) If $0<x<1$, then $x^2<x$. \end{lemma}
+\begin{proof} \begin{enumerate} \item Suppose that $x>1$. Then $x\cdot x>1\cdot x$. \item Suppose that $0<x<1$. Then $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+
+\begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. \begin{enumerate} \item If $f$ is strictly increasing, then $f$ is injective. \item If $f$ is strictly decreasing, then $f$ is injective. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item Let $x<y$. Then $f(x)<f(y)$. \item Let $x<y$. Then $f(x)>f(y)$. \end{enumerate} \end{proof}
+= \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. \begin{enumerate} \item If $f$ is strictly increasing, then $f$ is injective. \item If $f$ is strictly decreasing, then $f$ is injective. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item Suppose that $f$ is strictly increasing. Let $x<y$. Then $f(x)<f(y)$. \item Suppose that $f$ is strictly decreasing. Let $x<y$. Then $f(x)>f(y)$. \end{enumerate} \end{proof}
+
+\begin{lemma} Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>x$. \item If $0<x<1$, then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item We have $x^2-x=x(x-1)$. \item Suppose that $x>1$. Then $x(x-1)>0$. \item Suppose that $0<x<1$. Then $x(x-1)<0$. \end{enumerate} \end{proof}
+= \begin{lemma} Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>x$. \item If $0<x<1$, then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} For every real number $x$ we have $x^2-x=x(x-1)$. If $x>1$, then $x(x-1)>0$. If $0<x<1$, then $x(x-1)<0$. \end{proof}
+
+\begin{lemma} Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>x$. \item If $0<x<1$, then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item Suppose first that $x\le1$. Then $x-1\le0$. \item We have $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+= \begin{lemma} Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>x$. \item If $0<x<1$, then $x^2<x$. \end{enumerate} \end{lemma}
+\begin{proof} \begin{enumerate} \item If $x\le1$, then $x-1\le0$. \item If $0<x<1$, then $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+
+# `As soon as`, and an implication as the second of two joined assumptions
+
+Let $a$ be a real number. Then $a^2>a$ and $a^3>a^2$ as soon as $a>1$.
+! the condition at the end may be one of the last statement alone or of both
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $x\le y$ and that $x>0$ implies $f(x)>0$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $x\le y$. Suppose that $x>0$ implies $f(x)>0$. Then $f(1)>0$.
+
+# The letter of an existence sentence, where the words may mean it or a new one
+
+There is a real number $x$ with $x^2=2$. For $x>0$ we have $x+\frac1x\ge2$.
+! x is not defined outside the phrase that introduces it
+
+There are real numbers $x$ and $y$ with $x+y=1$. Let $x<y$. Then $x^3<y^3$.
+! is not defined outside the phrase that introduces it
+
+# A conclusion behind a statement with a condition, in a proof
+
+\begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. \end{theorem}
+\begin{proof} If $x>1$, then $x^2>1$. Hence $x^2-1>0$. \end{proof}
+! draw a consequence from it
+
+\begin{theorem} Let $x$ be a real number. Then $x^2\ge0$. \end{theorem}
+\begin{proof} If $x>1$, then $x^2>1$. This gives $x^2-1>0$. \end{proof}
+! draw a consequence from it
+
+\begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} If $x>1$, then $x-1>0$. Hence $x(x-1)>0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. If $x>1$, then $x^2>x$. \end{theorem}
+\begin{proof} Suppose that $x>1$. Then $x-1>0$. Then $x(x-1)>0$. \end{proof}
+
+# A condition that says again all of an older one, further cases
+
+If $n\ge1$, then $2^n>n$. If $m>n\ge1$, then $2^m>2^n$.
+= If $k\ge1$, then $2^k>k$. If $m>n\ge1$, then $2^m>2^n$.
+
+If $n\ge1$, then $2^n>n$. If $m\ge n\ge1$, then $2^m\ge2^n$.
+= If $k\ge1$, then $2^k>k$. If $m\ge n\ge1$, then $2^m\ge2^n$.
+
+If $x>0$ and $y>0$, then $xy>0$. If $x>y>0$, then $x^2>y^2$.
+= If $s>0$ and $t>0$, then $st>0$. If $x>y>0$, then $x^2>y^2$.
+
+If $x,y>0$, then $x+y>0$. If $0<x<y$, then $x^2<y^2$.
+= If $s,t>0$, then $s+t>0$. If $0<x<y$, then $x^2<y^2$.
+
+If $x>0$ and $y>0$, then $xy>0$. If $x>y$, then $x^3>y^3$.
+! an earlier sentence states a condition on $x$, and the words do not say
+
+# A letter in force in front of a new letter in a range
+
+Let $a$ be a positive real number. For all $a<x$ we have $x>0$.
+! the range introduces $a$ anew
+
+Let $a$ be a positive real number. For every $a<x$ we have $x>0$.
+! the range introduces $a$ anew
+
+Let $a$ be a positive real number. For all real numbers $a<x$ we have $x>0$.
+! the range introduces $a$ anew
+
+Let $a$ be a positive real number. For all $a\ne x$ we have $(x-a)^2>0$.
+! the range introduces $a$ anew
+
+Let $a$ be a positive real number. We have $x>0$ for all $a<x$.
+! the range introduces $a$ anew
+
+Let $n$ be a positive integer. For all $n<m$ we have $m>1$.
+! the range introduces $n$ anew
+
+Let $n$ be a positive integer. We have $m>1$ for all integers $n<m$.
+! the range introduces $n$ anew
+
+Let $a>0$. For all $a<x$ we have $x>0$.
+! the range introduces $a$ anew
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a positive real number. Suppose that $f(x)>0$ for all $a<x$. Then $f(2a)>0$.
+! the range introduces $a$ anew
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a positive real number. If $f(x)>0$ for all $a<x$, then $f(2a)>0$.
+! the range introduces $a$ anew
+
+Let $a$ be a positive real number. \begin{theorem} For all $a<x$ we have $x>0$. \end{theorem}
+! the range introduces $a$ anew
+
+Let $n$ be a positive integer. We have $m>1$ for all $n<m$.
+= Let $n$ be a positive integer. For every integer $m>n$ we have $m>1$.
+
+Let $n$ be a positive integer. Then $2^n>n$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge N$. Then $a_N>0$.
+= Let $n$ be a positive integer. Then $2^n>n$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_m>0$ for all $m\ge N$. Then $a_N>0$.
+
+Throughout, $n$ denotes a positive integer. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge N$. Then $a_n\ge0$ for all $n\ge N$. \end{theorem}
+= Throughout, $m$ denotes a positive integer. \begin{theorem} Let $(b_m)$ be a sequence of real numbers. Suppose that $b_m>0$ for all $m\ge N$. Then $b_m\ge0$ for all $m\ge N$. \end{theorem}
+
+Throughout, $n$ denotes a positive integer. \begin{theorem} For all $n\ge N$ we have $2^n\ge2^N$. \end{theorem}
+= Throughout, $m$ denotes a positive integer. \begin{theorem} For all $m\ge N$ we have $2^m\ge2^N$. \end{theorem}
+
+Let $x$ be a positive real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x>M$. Then $f(M+1)>0$.
+= Let $x$ be a positive real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(t)>0$ for all $t>M$. Then $f(M+1)>0$.
+
+Let $a$ be a positive real number. For $a<x$ we have $x>0$.
+= Let $a$ be a positive real number. If $x$ is a real number with $x>a$, then $x>0$.
+
+Let $a$ be a positive real number. For all $x>a$ we have $x>0$.
+= Let $a$ be a positive real number. If $x$ is a real number with $x>a$, then $x>0$.
+
+Let $a$ be a positive real number. For all $a<x<2$ we have $x>0$.
+= Let $a$ be a positive real number. For all real numbers $x$ with $a<x<2$ we have $x>0$.
+
+Let $a$ be a positive real number. For all $x\ne a$ we have $(x-a)^2>0$.
+= Let $a$ be a positive real number. For all real numbers $x$ with $x\ne a$ we have $(x-a)^2>0$.
+
+Let $a$ be a positive real number. For every $x>0$ and every $a<x$ we have $a<x+1$.
+= For every $x>0$ and every $b<x$ we have $b<x+1$.
+
+Let $a$ be a positive real number. For all real numbers $a$ and $x$ with $a<x$ we have $a<x+1$.
+= For all real numbers $b$ and $x$ with $b<x$ we have $b<x+1$.
+
+Let $x$ be a real number. For all $x<y$ we have $x<y+1$.
+= Let $x$ be a real number. For all real numbers $y$ with $x<y$ we have $x<y+1$.
+
+Let $x$ be a real number. For all real numbers $x<y$ we have $x^3<y^3$.
+= Let $x$ and $y$ be real numbers. If $x<y$, then $x^3<y^3$.
+
+If $a>0$, then $a^2>0$. For all real numbers $a<x$ we have $a<x+1$.
+= If $a>0$, then $a^2>0$. For all real numbers $b$ and $x$ with $b<x$ we have $b<x+1$.
+
+# An item of a proof that answers an item of a list in one paragraph
+
+\begin{lemma} Let $x$ be a real number. (i) If $x>1$, then $x^2>x$. (ii) If $0<x<1$, then $x^2<x$. \end{lemma}
+\begin{proof} Proof of (i). We have $x\cdot x>1\cdot x$. Proof of (ii). We have $x\cdot x<1\cdot x$. \end{proof}
+= \begin{lemma} Let $x$ be a real number. (i) If $x>1$, then $x^2>x$. (ii) If $0<x<1$, then $x^2<x$. \end{lemma}
+\begin{proof} Suppose first that $x>1$. Then $x\cdot x>1\cdot x$. Suppose now that $0<x<1$. Then $x\cdot x<1\cdot x$. \end{proof}
+
+\begin{lemma} (i) If $x>1$, then $x^2>x$. (ii) If $0<x<1$, then $x^2<x$. \end{lemma}
+\begin{proof} \begin{enumerate} \item We have $x\cdot x>1\cdot x$. \item We have $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+= \begin{lemma} (i) If $x>1$, then $x^2>x$. (ii) If $0<x<1$, then $x^2<x$. \end{lemma}
+\begin{proof} \begin{enumerate} \item For every $x>1$ we have $x\cdot x>1\cdot x$. \item For every $x\in(0,1)$ we have $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+
+# One letter with a condition in one statement and a range in another
+
+Then $x^2>0$ if $x>0$, and $x^3>1$ for all $x>1$.
+= Then $x^2>0$ if $x>0$, and $y^3>1$ for all $y>1$.
+
+We have $x^2>0$ for all $x>0$, and $x^3>1$ if $x>1$.
+= We have $x^2>0$ for all $x>0$, and $y^3>1$ if $y>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ whenever $x>0$, and $f(x)<1$ for all $x<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ whenever $x>0$, and $f(y)<1$ for all $y<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x>0$, and $f(x)<1$ whenever $x<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x>0$, and $f(y)<1$ whenever $y<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, but $f(x)<1$ for all real numbers $x<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, but $f(y)<1$ for all real numbers $y<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, and $f(x)<1$ for some $x<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, and $f(y)<1$ for some $y<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, and there is $x<1$ with $f(x)<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, and there is $y<1$ with $f(y)<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, and for all $x<1$ we have $f(x)<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, and for all $y<1$ we have $f(y)<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, and every integer $x$ satisfies $f(x)<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>0$, and every integer $y$ satisfies $f(y)<1$.
+
+Then $n^2$ is even if $n$ is an even integer, and there is an odd integer $n$ such that $n^2$ is odd.
+= Then $n^2$ is even if $n$ is an even integer, and there is an odd integer $m$ such that $m^2$ is odd.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>y$ if $x>0$, and $f(y)<1$ for all $y<1$.
+! is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>y$, and $f(y)<1$ for all $y<1$.
+! is not defined outside the phrase that introduces it
+
+If $n$ is an even integer, then $n^2$ is even, and every odd integer $n$ satisfies $n^2>0$.
+! for two things
+
+# Two letters with a condition in one statement and a range in another
+
+Then $xy>0$ if $x>0$ and $y>0$, and $x+y>-2$ for all $x>-1$ and $y>-1$.
+= Then $xy>0$ if $x>0$ and $y>0$, and $a+b>-2$ for all $a>-1$ and $b>-1$.
+
+Then $xy>0$ if $x>0$ and $y>0$, and $x+y>-2$ for all real numbers $x>-1$ and $y>-1$.
+= Then $xy>0$ if $x>0$ and $y>0$, and $a+b>-2$ for all real numbers $a>-1$ and $b>-1$.
+
+Then $xy>0$ if $x>0$ and $y>0$, and $x^2+y^2\ge0$ for all $x,y\in\mathbb{R}$.
+= Then $xy>0$ if $x>0$ and $y>0$, and $a^2+b^2\ge0$ for all $a,b\in\mathbb{R}$.
+
+Then $xy>0$ if $x>0$ and $y>0$, and $x^2+y^2\ge0$ for all real numbers $x$ and $y$.
+= Then $xy>0$ if $x>0$ and $y>0$, and $a^2+b^2\ge0$ for all real numbers $a$ and $b$.
+
+Then $xy>0$ if $x>0$ and $y>0$, and for all $x>-1$ and $y>-1$ we have $x+y>-2$.
+= Then $xy>0$ if $x>0$ and $y>0$, and for all $a>-1$ and $b>-1$ we have $a+b>-2$.
+
+Then $xy>0$ if $x>0$ and $y>0$, and $x^2+1>0$ for all $x<0$.
+= Then $xy>0$ if $x>0$ and $y>0$, and $a^2+1>0$ for all $a<0$.
+
+Then $xy>0$ for all $x>0$ and $y>0$, and $x+y>-2$ if $x>-1$ and $y>-1$.
+= Then $xy>0$ for all $x>0$ and $y>0$, and $a+b>-2$ if $a>-1$ and $b>-1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ if $x<y$, and $f(x)\le f(y)$ for all $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ if $x<y$. For all $a\le b$ we have $f(a)\le f(b)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$, and $f(x)+f(y)>0$ for all $x>0$ and $y>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$, and $f(a)+f(b)>0$ for all $a>0$ and $b>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ if $x\ge0$, and $f(x)<f(y)$ for all $x<y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ if $x\ge0$. For all $a<b$ we have $f(a)<f(b)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x\ge0$, and $f(x)<f(y)$ if $x<y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x\ge0$, and $f(a)<f(b)$ if $a<b$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ if $0\le x\le y$, and $f(x)\ge f(y)$ for all $x\le y\le0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ if $0\le x\le y$, and $f(a)\ge f(b)$ for all $a\le b\le0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x+y)>0$ if $x+y>0$, and $f(x)<1$ for all $x<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x+y)>0$ if $x+y>0$, and $f(a)<1$ for all $a<1$.
+
+Let $A$ and $B$ be sets of real numbers. Then $x+y>0$ if $x\in A$ and $y\in B$, and $x>1$ for all $x\in A$.
+= Let $A$ and $B$ be sets of real numbers. Then $x+y>0$ if $x\in A$ and $y\in B$, and $a>1$ for all $a\in A$.
+
+Then $x+y>0$ if $x>0$ and $y>0$, and there are $x<1$ and $y<1$ with $x+y<1$.
+! for two things
+
+# An equivalence or an implication beside a statement with a narrower range
+
+Then $x^2=1$ if and only if $x=\pm1$, and $x^2>1$ for all $x>1$.
+! about the equivalence or implication in front of it too
+
+Then $x^2=1$ if and only if $x=1$ or $x=-1$, and $x^2>1$ for all $x>1$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if and only if $x>0$, and $f(x)<1$ for every $x<1$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if and only if $x>0$, and $f(x)<1$ if $x<1$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if and only if $x>0$, and $f(x)<1$ whenever $x<1$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if and only if $x>0$, and $f(x)\ge0$ for every $x\in[0,1]$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if and only if $x>0$, and $f(x)=1$ for some real number $x$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $x>0$ implies $f(x)>0$, and $f(x)<1$ for all $x<1$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $x>0\Rightarrow f(x)>0$, and $f(x)<1$ for all $x<1$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ only if $x>0$, and $f(x)<1$ for all $x<1$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ is equivalent to $x>0$, and $f(x)<1$ for all $x<1$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then the conditions $f(x)>0$ and $x>0$ are equivalent, and $f(x)<1$ for all $x<1$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if and only if $x>0$, $f(0)=0$, and $f(x)<1$ for all $x<1$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ if and only if $x>0$, and $f(x)<1$ for all $x<1$. Then $f(1)>0$.
+! about the equivalence or implication in front of it too
+
+Then $n$ is odd if and only if $n^2$ is odd, and $n^2>n$ for all integers $n>1$.
+! about the equivalence or implication in front of it too
+
+Then $xy=0$ if and only if $x=0$ or $y=0$, and $xy>0$ for all positive real numbers $x$ and $y$.
+! about the equivalence or implication in front of it too
+
+Let $A$ and $B$ be sets of real numbers. Then $x\in A$ if and only if $x\in B$, and $x>1$ for all $x\in A$.
+! about the equivalence or implication in front of it too
+
+Let $A$ and $B$ be sets of real numbers. Then $x\in A$ implies $x\in B$, and $x>1$ for every element $x$ of $A$.
+! about the equivalence or implication in front of it too
+
+# An equivalence beside a statement whose range says what the letter is
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if and only if $x>0$, and $f(x)<1$ for every real number $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every real number $x$ we have $f(x)>0$ if and only if $x>0$. For every real number $x$ we have $f(x)<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ if and only if $x=0$, and $f(x)\ge0$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x$ we have $f(x)=0$ if and only if $x=0$. For all $x$ we have $f(x)\ge0$.
+
+Then $n^2$ is even if and only if $n$ is even, and $n^2\ge n$ for all integers $n$.
+= For all integers $n$, $n^2$ is even if and only if $n$ is even. For all integers $n$ we have $n^2\ge n$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)=0$ if and only if $x=0$, and $f(x)\le1$ for all $x\in[0,1]$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. For all $x\in[0,1]$ we have $f(x)=0$ if and only if $x=0$. For all $x\in[0,1]$ we have $f(x)\le1$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $x^2=1$ if and only if $x=1$, and $f(x)\le1$ for all $x\in[0,1]$.
+! about the equivalence or implication in front of it too
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0\iff x>0$, and $f(x)<1$ for all $x<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x$ we have $f(x)>0$ if and only if $x>0$. For all $y<1$ we have $f(y)<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<1$ for all $x<1$, and $f(x)>0$ if and only if $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x<1$ we have $f(x)<1$. For all $x$ we have $f(x)>0$ if and only if $x>0$.
+
+Then $x^2>1$ if and only if $x>1$, for all $x>0$.
+= For all $x>0$ we have $x^2>1$ if and only if $x>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if and only if $x>0$, and $f(y)<1$ for all $y<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x$ we have $f(x)>0$ if and only if $x>0$. For all $y<1$ we have $f(y)<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=0$ if and only if $x=0$, and that $f(x)>0$ for all $x>0$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=0$ if and only if $x=0$. Suppose that $f(x)>0$ for all $x>0$. Then $f(1)>0$.
+
+# A condition inside of a phrase with `with` or `satisfying`
+
+For every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>0$ if $x>0$, we have $f(1)>0$.
+= For every function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)>0$ whenever $x>0$ we have $f(1)>0$.
+
+For every function $f\colon\mathbb{R}\to\mathbb{R}$ satisfying $f(x)>0$ if $x>0$, we have $f(1)>0$.
+= For every function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)>0$ whenever $x>0$ we have $f(1)>0$.
 

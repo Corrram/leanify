@@ -3799,7 +3799,7 @@ def latticeMT : Nat → MT → Option MT
   | 0, _ => none
   | f + 1, m =>
     let side (m : MT) : Option (MT × List (Rel × MT)) :=
-      match (match m with | .app (.id h) [x] => if h == w!"@besidesum" then x else m | _ => m) with
+      match (match m with | .app (.id h) [x] => if Math.besideMarks.contains h then x else m | _ => m) with
       | .lor _ _ | .land _ _ => (latticeMT f m).map fun r => match r with
         | .chain h rs => (h, rs)
         | t => (t, [])
@@ -3818,34 +3818,37 @@ def latticeMT : Nat → MT → Option MT
     | .land a b => both w!"\\sqcap" a b
     | _ => none
 
-/-- Whether a sum without parentheses stands beside `\wedge` or `\vee` in the formula (`Math.besideSums`). -/
-def sumBeside : Nat → MT → Bool
-  | 0, _ => false
-  | f + 1, m => match m with
-    | .land a b | .lor a b => sumBeside f a || sumBeside f b
-    | .app (.id h) [_] => h == w!"@besidesum"
-    | _ => false
-
 def sumBesideText : Codes :=
   w!"$x\\wedge y$ or $x\\vee y$ beside a sum does not say which is applied first: write parentheses, $(x\\wedge y)+z$ or $x\\wedge(y+z)$"
+
+def largeBesideText : Codes :=
+  w!"an operator such as $\\sum$, $\\lim$ or $\\sup$ stands before $x\\wedge y$ or $x\\vee y$, and the formula does not say where its argument ends: write parentheses, $\\sum_k(x_k\\wedge y)$ or $(\\sum_kx_k)\\wedge y$"
+
+/-- The finding about a sum without parentheses, or an operator such as `\sum`, beside `\wedge` or `\vee` in the formula (`Math.besideSums`). -/
+def sumBeside : Nat → MT → Option Codes
+  | 0, _ => none
+  | f + 1, m => match m with
+    | .land a b | .lor a b => (sumBeside f a).orElse fun _ => sumBeside f b
+    | .app (.id h) [_] => if h == w!"@besidesum" then some sumBesideText else if h == w!"@besidelarge" then some largeBesideText else none
+    | _ => none
 
 /-- Whether each part of a formula with `\wedge` or `\vee` is a relation of its own: `$x^2=0\lor1+1=0$`. -/
 def joinsRelations : Nat → MT → Bool
   | 0, _ => false
   | f + 1, m => match m with
     | .land a b | .lor a b => joinsRelations f a && joinsRelations f b
-    | .app (.id h) [x] => h == w!"@besidesum" && joinsRelations f x
+    | .app (.id h) [x] => Math.besideMarks.contains h && joinsRelations f x
     | .chain _ rs => !rs.isEmpty
     | _ => false
 
 /-- The formula `m`, `a\wedge b` or `a\vee b`, that is no statement for the reason `e`: read with the two as operations (`latticeMT`). Not two relations, which are
 statements by their form: `with $x^2=0$ or $1+1=0$` about an element of a ring is not `$x^2=(0\vee(1+1))=0$`. -/
 def latticeTerm (T : MT → M (Tm × Ty)) (m : MT) (st0 : St) (e : Err) : M (Tm × Ty) := do
-  if (e.code == E.final && e.detail == sumBesideText) || joinsRelations 16 m then throw e
+  if (e.code == E.final && (e.detail == sumBesideText || e.detail == largeBesideText)) || joinsRelations 16 m then throw e
   set st0
   let some m' := latticeMT 16 m | throw e
   let r ← tryCatch (T m') fun _ => do set st0; throw e
-  if sumBeside 16 m then fail E.final sumBesideText
+  if let some text := sumBeside 16 m then fail E.final text
   pure r
 
 /-- A set of objects that are built from the types of the article (a set of relations on a
@@ -9665,7 +9668,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let _ ← term f sc none m
         fail E.final w!"an operation sign of the article stands beside another operation or a product here, and the formula does not say which is applied first: write parentheses, $(x+y)\\oplus z$ or $x+(y\\oplus z)$, $(2x)\\star y$ or $2(x\\star y)$"
       -- (marks of the formula parser: `Math.besideSums`, and `Math.linked` where the chain is no statement of its own)
-      if h == w!"@besidesum" then return ← term f sc pf m
+      if Math.besideMarks.contains h then return ← term f sc pf m
       if h == w!"@more" then
         fail E.final w!"a chain of the signs $\\iff$ or $\\implies$ ($A\\iff B\\iff C$) is read where it is a statement of its own. In a condition, write its parts: $A\\iff B$ and $B\\iff C$"
       if h == w!"@mixedsigns" then
