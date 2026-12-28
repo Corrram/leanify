@@ -609,6 +609,7 @@ def numberSetOf (what : Items) : Option NumberSet :=
   let ones : List (List Codes) := [ph!"without zero", ph!"excluding zero", ph!"not including zero", ph!"starting at one", ph!"starting from one", ph!"starting with one"]
   let naturals : List (List Codes) := [ph!"natural numbers", ph!"naturals"]
   let value : Option NumberSet := what.findSome? fun i => match i with | .mt ts => numberSetValue (inside ts) | _ => none
+  let named (ws : List Codes) : Option NumberSet :=
   if [ph!"nonnegative integers", ph!"nonnegative integer numbers", ph!"nonnegative natural numbers"].contains ws then some .natural
   else if [ph!"positive integers", ph!"positive integer numbers", ph!"positive natural numbers", ph!"nonzero natural numbers", ph!"positive naturals"].contains ws then some .positive
   else if naturals.contains ws then some .natural
@@ -620,9 +621,11 @@ def numberSetOf (what : Items) : Option NumberSet :=
   else if [ph!"complex numbers", ph!"complex plane"].contains ws then some .complex
   else if [ph!"positive real numbers", ph!"positive reals", ph!"positive numbers"].contains ws then some .positiveReals
   else if [ph!"nonnegative real numbers", ph!"nonnegative reals", ph!"nonnegative numbers"].contains ws then some .nonnegativeReals
-  -- (`the natural numbers $\{1,2,\dots\}$`)
-  else match value with
-    | some v => if ws == [[0]] || ((naturals ++ [ph!"positive integers"]).any fun n => ws == n ++ [[0]] && (v == .natural || v == .positive)) then some v else none
+  else none
+  (named ws).orElse fun _ => match value with
+    -- (`the natural numbers $\{1,2,\dots\}$`; `let $\mathbb{N}=\{0,1,2,\dots\}$ be the set of nonnegative integers`: the formula and the words say the same)
+    | some v => if ws == [[0]] || ((naturals ++ [ph!"positive integers"]).any fun n => ws == n ++ [[0]] && (v == .natural || v == .positive)) ||
+        named (ws.filter (· != [0])) == some v then some v else none
     | none => none
 
 /-- A symbol for a set of numbers with a fixed meaning, and that meaning: `\mathbb{N}` contains `0`. -/
@@ -851,6 +854,12 @@ def tellings (ts : List PTok) : List Telling :=
     -- `By $q$ we mean …`, `denote … by $q$`
     else if lead.head?.any (·.isIn [w!"by"]) then
       let back := lead.drop 1
+      -- (`We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of rational numbers.`, `We denote the integers by $\mathbb{Z}$ and the rational numbers by
+      -- $\mathbb{Q}$.`: each name with its own words)
+      let goesOn : Bool := tail.head?.any (·.isIn [w!"and", [44], [59]])
+      let own (w : Items) : Items := ((cut [ph!", and by", ph!"and by", ph!", by", ph!"; by"] w).map (·.1)).getD w
+      let second : Bool := back.head?.any (·.isIn [w!"and", [44], [59]]) && tail.head?.any (·.isIn dets) && back.any (·.isIn [w!"denote", w!"denotes", w!"denoting"])
+      if second then some (how, true, own tail, true) else
       match after [ph!"we mean", ph!"we denote", ph!"we understand", ph!"we shall mean", ph!"we will mean", ph!"we always mean", ph!"we refer to", ph!"we designate", ph!"one means",
           ph!"is meant", ph!"will be meant"] tail with
       | some w => some (how, true, w, true)
@@ -858,8 +867,11 @@ def tellings (ts : List PTok) : List Telling :=
         let j := back.findIdx (·.isIn [w!"denote", w!"denotes", w!"denoted", w!"denoting", w!"abbreviate", w!"abbreviated"])
         if j == back.length then none else
         let said := ((back.take j).reverse).filter fun i => !i.isIn [w!"usually", w!"often", w!"simply", w!"always", w!"also", w!"as", w!"usual"]
+        let said := match cutLast [ph!"by" ++ [[0]] ++ ph!", and", ph!"by" ++ [[0]] ++ ph!"and", ph!"by" ++ [[0]] ++ ph!","] said with
+          | some (_, _, r) => r
+          | none => said
         if !said.isEmpty then some (how, true, said, false)
-        else if !tail.isEmpty then some (how, true, tail, true)
+        else if !tail.isEmpty && !goesOn then some (how, true, own tail, true)
         else some (how, true, ((((back.drop (j + 1)).dropWhile (·.isIn [w!"is", w!"are", w!"be", w!"will", w!"shall", w!"can", w!"may", w!"usually", w!"often", w!"always"])).takeWhile
           (·.key != [44])).reverse), false)
     -- `…, denoted $q$, …`, `we call this number $q$`
@@ -1258,9 +1270,24 @@ def isFactorial (formula : List PTok) (what : Items) : Bool :=
         ph!"product positive integers less than or equal to" ++ [[0]], ph!"product positive integers not exceeding" ++ [[0]]].contains (plainWords what)
     | _ => false
 
+/-- Whether a sentence says of `$\binom nk$` what the sign means: `the number of subsets with $k$ elements of a set with $n$ elements`, `the number of $k$-element subsets of an
+$n$-element set`. -/
+def isBinomial (formula : List PTok) (what : Items) : Bool :=
+  let args : List Tok := ((inside formula).map (·.tok)).filter fun t => t != .lbrace && t != .rbrace
+  let shown : List (List Tok) := what.filterMap fun i => match i with | .mt ts => some ((inside ts).map (·.tok)) | _ => none
+  let ways : List (List Codes) := ([ph!"number ways to choose", ph!"number ways choosing", ph!"number ways to select", ph!"number ways selecting"].flatMap fun w =>
+    [ph!"elements", ph!"objects", ph!"things", ph!"items"].flatMap fun o => [ph!"from", ph!"out", ph!"among"].flatMap fun f =>
+      [w ++ [[0]] ++ o ++ f ++ [[0]], w ++ [[0]] ++ o ++ f ++ [[0]] ++ o, w ++ [[0]] ++ f ++ [[0]] ++ o])
+  let ofSet : List (List Codes) := [ph!"with" ++ [[0]] ++ ph!"elements", [[0]] ++ ph!"element", ph!"size" ++ [[0]], ph!"cardinality" ++ [[0]], ph!"having" ++ [[0]] ++ ph!"elements"]
+  let subsets : List (List Codes) := ofSet.flatMap fun k => ofSet.flatMap fun n => [ph!"number" ++ k ++ ph!"subsets" ++ n, ph!"number subsets" ++ k ++ n]
+  match args with
+  | [.cmd _, n, k] => shown == [[k], [n]] && (ways ++ subsets).contains (plainWords what)
+  | _ => false
+
 /-- Whether what a sentence says of a symbol is what the symbol means already: `the circle number` of `\pi`, `the absolute value of $x$` of `|x|`. -/
 def agrees (key : Codes) (formula : List PTok) (what : Items) : Bool :=
   if key == w!"@factorial" && isFactorial formula what then true else
+  if key == w!"@binom" && isBinomial formula what then true else
   let ws := plainWords what
   -- (what a quantity is of: `the absolute value of a real number $x$`, and not `the absolute value of the largest eigenvalue of $A$`)
   let sorts : List Codes := [w!"number", w!"numbers", w!"real", w!"complex", w!"matrix", w!"matrices", w!"finite", w!"vector", w!"vectors", w!"graph", w!"function", w!"map",
