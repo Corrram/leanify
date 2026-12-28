@@ -29678,6 +29678,69 @@ def lettersWithCondition (ws : List Codes) (words : Bool) (toks : List PTok) : L
 /-- The letters that stand behind `for` alone (`SentCtx.forOf`). -/
 def lettersOfFor (toks : List PTok) : List Codes := lettersBehind [w!"for"] toks
 
+/-- The ranges of a statement that end with it: those behind it (`$p\ge2$ for every prime $p$`), its subject (`Every prime $p>2$ is odd.`), and the objects that it denies (`No prime $p$ …`). -/
+def closedRanges : Nat → Clause → List Bind
+  | 0, _ => []
+  | f + 1, k => match k with
+    | .scoped _ vs (some d) _ | .every vs d _ => if vs.isEmpty then [] else [.every vs d]
+    | .forEveryNP k np => .noun np :: closedRanges f k
+    | .everyNP np _ _ | .everyIs np _ _ | .everyMod np _ => [.noun np]
+    | .ifClause _ k | .ifThen _ k | .aliased _ k | .under _ k => closedRanges f k
+    | .noneExist (.thereIs b _) => [b]
+    | .noneExist (.existsNP np _ _) => [.noun np]
+    | .noneExist (.existsNPs nps _) => nps.map .noun
+    | .both cs => cs.flatMap (closedRanges f)
+    | _ => []
+
+/-- Notes these ranges for the sentences after a claim (`closedBefore`). -/
+def noteClosed (c : SentCtx) (cls : List CClause) : M Unit := do
+  if c.ctx.kind == .text then return
+  let new := (cls.flatMap fun cl => closedRanges 8 cl.clause).flatMap fun b =>
+    (match b with | .noun np => npNew np | b => lettersOfBind b).map fun v => (c.ctx.env, v, b)
+  if !new.isEmpty then modify fun st => { st with closed := new ++ st.closed.filter fun x => !new.any fun y => y.1 == x.1 && y.2.1 == x.2.1 }
+
+/-- Whether a claim says of `v` what the range `r` of an earlier statement says, as the converse of `$f(x)\le1$ for every $x\in A$` does: `Conversely, if $f(x)\le1$, then $x\in A$.` -/
+def givesBack (v : Codes) (r : Bind) : Nat → Clause → Bool
+  | 0, _ => false
+  | f + 1, k => match k with
+    | .ifClause _ k | .ifThen _ k | .aliased _ k | .under _ k => givesBack v r f k
+    | .both ks => ks.any (givesBack v r f)
+    | .scoped φ _ none _ => match r with
+      | .every _ d => (match φ with | .chain (.id w) [(.mem, s)] => w == v && Math.sameTerm 16 s d | _ => false) ||
+          (Math.boundOf φ).any fun (w, m) => w == v && Math.sameTerm 16 m (Math.aloneOf d).1
+      | _ => false
+    | .isA (.id w) np _ => match r with
+      | .noun ns => w == v && ns.all fun p => match p with | .w a => np.any (fun q => match q with | .w b => a == b | _ => false) | .m [.id u] => u == v | _ => false
+      | _ => false
+    | _ => false
+
+/-- The finding about a condition on the letter of a range that has ended with its statement. -/
+def closedText (v : Codes) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  v ++ w!" is not defined outside the phrase that introduces it: an earlier sentence makes a statement about every such " ++ q ++ w!", and its letter holds in that sentence alone. Introduce " ++
+    q ++ w!" for the sentences after it (Let " ++ q ++ w!" be …), or say here what it is (If " ++ q ++ w!" is … with …, then …)"
+
+/-- Whether a range says something of its letter that the binder `b` does not say (`$x>0$` in front of `If $x<1$, …`): the letter of the range is one of `olds`, `none` if the range is not known.
+Two that exclude each other (`for all $x\in[0,1]$`, `If $x>1$, …`) are about two letters, and so is a condition that holds in all of the range (`for all $x>0$`, `If $x\ge0$, …`). -/
+def rangeSaysMore (st : St) (olds : List BindInfo) (b : BindInfo) : Bool := match olds.find? (·.name == b.name) with
+  | none => true
+  | some o => if o.ty != b.ty then true else if o.ty != .real then !(o.pred == b.pred) else
+    let index : Bool := st.letters.contains b.name || Math.isIndexLetter b.name
+    let old := numberFacts o
+    let now := numberFacts b
+    let isInt (t : Tm) : Bool := t == .app (.prim .isInt) (.loc 0)
+    let isBound (t : Tm) : Bool := match t with | .lt (.num _) (.loc 0) | .le (.num _) (.loc 0) | .lt (.loc 0) (.num _) | .le (.loc 0) (.num _) => true | t => index && isInt t
+    old.any (fun t => !(saidAgain now t || (index && isInt t))) && !excludeEach old now && !(old.all isBound && now.all fun t => isInt t || saidAgain old t)
+
+/-- `We have $p\ge2$ for every prime $p$. If $p>2$, then $p$ is odd.`: the letter of the first statement ends with it, and the condition alone would introduce a real number `p`. A finding where
+the range says something of the letter that the binder `b` does not say (`rangeSaysMore`). -/
+def closedBefore (b : BindInfo) : M Unit := do
+  let st ← get
+  let some (_, _, r) := st.closed.find? fun x => (x.1 == st.curEnv || st.curProved == some x.1) && x.2.1 == b.name | return
+  let olds ← tryCatch (binderInfos r st.envBinders) fun _ => pure []
+  set st
+  if rangeSaysMore st olds b then fail E.stop (closedText b.name)
+
 /-- Record how the binders `binds` of a sentence introduce the letters `bs` (called before these are bound). -/
 def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) : M Unit := do
   if c.ctx.kind == .text then return
@@ -29708,6 +29771,11 @@ def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List 
       pure { env := st.curEnv, name := b.name, sent := c.idx, how, bind, more, subject := subject && (match bind with | .noun _ => true | _ => false), ofRange }
     | none => if b.ty != .real || how == .byLet then none else
       some { env := st.curEnv, name := b.name, sent := c.idx, how, bind := .every [b.name] (Grammar.bareDomain b.name), more := besides b.name, ofRange }
+  -- (`We have $p\ge2$ for every prime $p$. If $p>2$, …`; `For every $p>2$ …` introduces a letter of its own, and so does `Let $p>2$.`)
+  let byWords (v : Codes) : Bool := !new.any fun o => o.name == v && (match o.bind with | .every _ d => (Math.aloneOf d).2 | .ifCond _ => true | _ => false)
+  if !st.closed.isEmpty && (if how == .byLet then st.sentWords.any [w!"suppose", w!"assume"].contains else st.lead != .every) then
+    for b in bs do
+      if !byWords b.name && !st.standing.contains b.name then closedBefore b
   let names := bs.map (·.name)
   let kept := dropHidden st bs
   let old := st.envBinders.filter fun b => names.contains b.name && !kept.any (·.name == b.name)
@@ -29722,6 +29790,7 @@ def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List 
     (old.head?).map fun a => (st.curEnv, b.name, a.name)
   modify fun st => { st with
     dropped := gone ++ st.dropped
+    closed := st.closed.filter fun x => !((x.1 == st.curEnv || st.curProved == some x.1) && names.contains x.2.1 && (how == .byLet || byWords x.2.1))
     opened := new ++ st.opened.filter fun o => !(o.env == st.curEnv && names.contains o.name)
     said := st.said.filter fun s => !(s.env == st.curEnv && s.letters.any fun n => old.any (·.name == n))
     renewed := old.map (fun b => (st.curEnv, b.name, plainNumber b)) ++ st.renewed }
@@ -31945,15 +32014,21 @@ def claimSentence (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List 
   notTakenUp c (binds ++ cls.flatMap fun cl => cl.binds ++ bindersAround 8 cl.clause ++ rangesBehind 8 cl.clause)
   noteExisting c (cls.map (·.clause))
   let beside ← rangesBeside c binds cls
+  -- (`We have $f(x)\le1$ for every $x\in A$. Conversely, if $f(x)\le1$, then $x\in A$.`: the converse is about every number `x`)
+  if (← get).sentWords.contains w!"conversely" then
+    modify fun st => { st with closed := st.closed.filter fun (_, v, r) => !cls.any fun cl => givesBack v r 16 cl.clause }
+  let written := cls
   let (binds, cls) ← rangesOfKind c binds cls
   let anew ← rangesAnew c binds cls
   if let some msg := beside then fail E.stop msg
-  match anew with
-  | none => claimSentenceHere c topic binds cls
-  | some (old, gone) =>
-    let ids ← claimSentenceHere c topic binds cls
-    endRanges old gone
-    pure ids
+  let ids ← match anew with
+    | none => claimSentenceHere c topic binds cls
+    | some (old, gone) => do
+      let ids ← claimSentenceHere c topic binds cls
+      endRanges old gone
+      pure ids
+  noteClosed c written
+  pure ids
 
 /-- The number of quantities that the article has introduced without defining them:
 the definitions whose value is a constant after those of the vocabulary. -/

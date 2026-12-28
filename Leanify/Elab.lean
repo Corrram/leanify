@@ -554,6 +554,8 @@ structure St where
   /-- The letters of the phrases that a sentence denies (`x` of `No real number $x$ satisfies $x^2<0$.` and of `Not every …`), with the environment of that
   sentence: they hold in it alone. -/
   denied : List (Nat × Codes) := []
+  /-- The letters of the ranges that end with their statement, `p` of `We have $p\ge2$ for every prime $p$.` and of `Every prime $p>2$ is odd.`, with the environment of the sentence. -/
+  closed : List (Nat × Codes × Bind) := []
   /-- The names that the sentence which is read writes only in front of parentheses (`Natural.onlyApplied`): functions, which the text has to introduce
   (`newNumber`). -/
   headOnly : List Codes := []
