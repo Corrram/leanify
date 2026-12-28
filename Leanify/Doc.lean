@@ -37623,7 +37623,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`There is no prime $p$ with $n<p\le2n$ for $n\ge1$.`, `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.`)
   let st0 := if made || st0.pendingFinding.isSome then st0 else
     let named := Marks.ownNames avoidVars [] asWritten
-    { st0 with pendingFinding := ((Natural.existenceIssue (avoidVars ++ (renew.map fun (x : Codes × Bool) => x.1) ++ numbers) named).orElse fun _ => Natural.whereBelow avoidVars asWritten).orElse fun _ => Natural.idleSet avoidVars named }
+    { st0 with pendingFinding := ((Natural.existenceIssue (avoidVars ++ (renew.map fun (x : Codes × Bool) => x.1) ++ numbers) named).orElse fun _ => (Natural.whereTwice asWritten).orElse fun _ =>
+      Natural.whereBelow avoidVars asWritten).orElse fun _ => Natural.idleSet avoidVars named }
   -- (`Then for continuous functions, $f$ is bounded.`)
   let st0 := if made || st0.pendingFinding.isSome || s.ctx.kind == .text || !Natural.restrictingFront asWritten (s.ctx.kind == .proof) then st0 else
     { st0 with pendingFinding := some w!"the words before the comma may say where this claim holds, and they are not read: say it of a letter (Let $f$ be a continuous function., If $f$ is continuous, then …), or leave them out" }
@@ -37989,20 +37990,54 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     Compose.mixedInside links (Compose.envOf parseWritten varsHere (namesIn ts) constants (Natural.posOf (Natural.items ts)) true st0.together) (Natural.items (Flex.sentenceBody ts))
   -- (`A and B if C`: of `B` alone or of both; `A and B or C`, `A or B if and only if C`: two groupings. No reading is tried)
   let asked (u : Natural.Unclear) : Codes × Bool := (u.msg, ownForm () || stops u)
+  -- (`$A$ is not empty and bounded`; `$A$ if and only if $B$, which means that $C$`; `$A$ if $C$, and hence $B$`. `issue`: the finding about what explains a statement)
+  let byWords (ts : List PTok) (issue : Option Natural.Unclear) : Option Natural.Unclear :=
+    let line := Flex.displaysInLine ts
+    ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) ts).orElse fun _ => (Natural.mixedPredicates ts).orElse fun _ => issue.orElse fun _ =>
+        (Natural.unclearWhere settled line).orElse fun _ =>
+        (Natural.unclearConsequence settled ts).orElse fun _ => (Natural.unclearRelative ts).orElse fun _ =>
+          (Natural.unclearConstant ts).orElse fun _ => (Natural.unclearOrder context.defining standing line).orElse fun _ =>
+            Natural.unclearIndefinite ts).orElse fun _ =>
+        (if isResult then Natural.unclearImplied ts else none).orElse fun _ => if (inResult || s.ctx.kind == .proof) && !context.defining then
+          -- (`Then $A$ or $B$, that is, $C$.`)
+          (Natural.unclearCase ts).orElse fun _ => Natural.unclearRestatedOr ts else none
+  -- (`if $A$ or $B$, that is, $C$`)
+  let byParts (ts : List PTok) : Option Natural.Unclear :=
+    ((Natural.unclearCondition settled ts).orElse fun _ => Natural.unclearAlternatives context.defining ts).orElse fun _ =>
+      -- (`For fixed $u<1$, the function is small, and for fixed $u>1$ it is large, that is, for every $u\in A$, we have $B$.`: nothing is claimed of the first range)
+      (Natural.unclearFront settled false ts).filter fun u => !(Natural.restatesRange ts && (u.parts.head?).any fun ts =>
+        (regrouped [] ts).isEmpty && (Natural.readings regrouped false 40 context ts).isEmpty)
+  -- (what stands after `be` may be said of the last object alone)
+  let unclearLast (ts : List PTok) : Option Natural.Unclear := (((Natural.unclearPredicate ts).orElse fun _ => Natural.unclearEquivalence ts).orElse fun _ =>
+    Natural.unclearTogether ts).orElse fun _ => Natural.unclearRestatement context.defining ts
+  -- (`Moreover, $A$ or $B$ because $C$.`, `Since $R$, we have $A$ and $B$ or $C$.`: the words in front of a statement change nothing in how its words can be grouped, so the finding about
+  -- `Then $A$ and $B$ or $C$.` is one about these sentences too)
+  let behindFront : Unit → Option (Codes × Bool) := fun _ => if !(inResult || s.ctx.kind == .proof) || context.defining then none else do
+    let ts ← Natural.withoutFront asWritten
+    if Natural.defines (Natural.items (Flex.sentenceBody ts)) then none
+    let read : Unit → Bool := fun _ => ownForm () || !(naturalAlt false).isEmpty
+    let issue : Option Natural.Unclear := match Natural.explained standing ts with | .error u => some u | .ok _ => none
+    match byWords ts issue with
+    | some u => some (u.msg, stops u || read ())
+    | none =>
+    let line := inLine ts
+    let grouped := composeOf ts
+    let links := Compose.conditionLinks ++ if grouped.isSome then [] else Natural.iffWords ++ Natural.conditionWords
+    if let some msg := Compose.mixedInside links (Compose.envOf parseWritten varsHere (namesIn line) constants (Natural.posOf (Natural.items line)) true st0.together)
+        (Natural.items (Flex.sentenceBody line)) then some (msg, read ()) else
+    match grouped with
+    | some (.ok _) => (Natural.unclearFront avoidVars true ts).map fun u => (u.msg, stops u || read ())
+    | some (.error (msg, known)) => some (msg, known || read ())
+    | none => match byParts ts with
+      | some u => some (u.msg, stops u || read ())
+      | none => (unclearLast ts).bind fun u =>
+        if !stops u || (asIs (finish (standard ts))).isSome || !(regrouped [] ts).isEmpty || !(Natural.readings regrouped false 40 context ts).isEmpty then none else some (u.msg, true)
   let grouping : Option (Codes × Bool) := if made then none else
     -- (`\[A,\qquad B\quad\text{or}\quad C\]` in a result)
     if inResult && st0.pendingFinding == some Compile.displayOrText then some (Compile.displayOrText, true) else
     -- (`We put $f(x)=\frac{\sin x}x$, and $f(0)=1$.`, `Let $f(x)=x^2$, $x>0$, and $g(x)=x+1$.`)
     if let some msg := (if ownForm () then none else Compile.valueOrRangeText asWritten) then some (msg, true) else
-    -- (`$A$ is not empty and bounded`; `$A$ if and only if $B$, which means that $C$`; `$A$ if $C$, and hence $B$`)
-    match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => (Natural.mixedPredicates asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
-        (Natural.unclearWhere settled (Flex.displaysInLine asWritten)).orElse fun _ =>
-        (Natural.unclearConsequence settled asWritten).orElse fun _ => (Natural.unclearRelative asWritten).orElse fun _ =>
-          (Natural.unclearConstant asWritten).orElse fun _ => (Natural.unclearOrder context.defining standing (Flex.displaysInLine asWritten)).orElse fun _ =>
-            Natural.unclearIndefinite asWritten).orElse fun _ =>
-        (if isResult then Natural.unclearImplied asWritten else none).orElse fun _ => if (inResult || s.ctx.kind == .proof) && !context.defining then
-          -- (`Then $A$ or $B$, that is, $C$.`)
-          (Natural.unclearCase asWritten).orElse fun _ => Natural.unclearRestatedOr asWritten else none with
+    match byWords asWritten explainedIssue with
     | some u => some (asked u)
     | none =>
     if let some (.error (msg, known)) := notion then some (msg, known || ownForm ()) else
@@ -38013,11 +38048,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       -- (`If $x\in A$, then $P$, while for every $x\in B$ we have $Q$`)
       | some (.ok _) => (Natural.unclearFront avoidVars true asWritten).map asked
       | some (.error (msg, known)) => some (msg, known || ownForm ())
-      -- (`if $A$ or $B$, that is, $C$`)
-      | none => (((Natural.unclearCondition settled asWritten).orElse fun _ => Natural.unclearAlternatives context.defining asWritten).orElse fun _ =>
-        -- (`For fixed $u<1$, the function is small, and for fixed $u>1$ it is large, that is, for every $u\in A$, we have $B$.`: nothing is claimed of the first range)
-        (Natural.unclearFront settled false asWritten).filter fun u => !(Natural.restatesRange asWritten && (u.parts.head?).any fun ts =>
-          (regrouped [] ts).isEmpty && (Natural.readings regrouped false 40 context ts).isEmpty)).map asked
+      | none => (byParts asWritten).map asked
+  let grouping := if made then grouping else grouping.orElse behindFront
   if let some (msg, known) := grouping then
     { c with st := st0u, idx := c.idx + 1, proofs := incomplete ps, outcomesRev := (if known then .failed ⟨E.finding, msg⟩ else .prose) :: c.outcomesRev }
   else
@@ -38039,9 +38071,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     | some p => some p
     | none => if composedAlt.isEmpty && (flex ()).isEmpty && (nestedPre ()).isEmpty && (verbAlt ()).isEmpty && (statementAlt ()).isEmpty &&
         (naturalAlt false).isEmpty then none else some []
-  -- (what stands after `be` may be said of the last object alone)
-  let unclear : Option Codes := ((((Natural.unclearPredicate asWritten).orElse fun _ => Natural.unclearEquivalence asWritten).orElse fun _ =>
-    Natural.unclearTogether asWritten).orElse fun _ => Natural.unclearRestatement context.defining asWritten).bind fun u => if stops u then some u.msg else none
+  let unclear : Option Codes := (unclearLast asWritten).bind fun u => if stops u then some u.msg else none
   match parsed with
   | none => { c with st := st0u, idx := c.idx + 1, proofs := incomplete ps,
                      outcomesRev := (match unclear with | some msg => .failed ⟨E.finding, msg⟩ | none => .prose) :: c.outcomesRev }

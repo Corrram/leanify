@@ -1202,7 +1202,8 @@ def numberSets (ts : List PTok) : Option (List PTok) := do
 /-- What symbols of the vocabulary stand for, in the words of articles: the symbols (as the lookups name them; bars around a number `|x|`, a set `|A|` and
 another object `|v|`), and what a description begins with. -/
 def usualWords : List (List Codes × List (List Codes)) := [
-  ([w!"\\pi"], [ph!"circle number", ph!"circle constant", ph!"ratio circumference", ph!"archimedes constant", ph!"constant pi", ph!"number pi"]),
+  ([w!"\\pi"], [ph!"circle number", ph!"circle constant", ph!"ratio circumference", ph!"ratio circumference circle", ph!"ratio circle's circumference", ph!"area unit disk", ph!"area unit disc",
+    ph!"archimedes constant", ph!"constant pi", ph!"number pi"]),
   -- (`\pi` in front of parentheses is a factor)
   ([w!"\\pi("], []),
   ([w!"e"], [ph!"base natural logarithm", ph!"base natural logarithms", ph!"euler's number", ph!"euler number", ph!"napier's constant"]),
@@ -1239,8 +1240,24 @@ def usualWords : List (List Codes × List (List Codes)) := [
 def hasUsual (key : Codes) : Bool := usualWords.any (·.1.contains key) || [w!"\\mathbb{N}", w!"\\mathbb{N}_0", w!"\\mathbb{Z}", w!"\\mathbb{Q}", w!"\\mathbb{R}", w!"\\mathbb{C}",
   w!"\\mathbb{R}_{\\ge0}", w!"\\mathbb{R}_{>0}", w!"\\mathbb{R}_+"].contains key
 
+/-- Whether a sentence says of `$n!$` what the sign means: `the product of the first $n$ positive integers`, `$n!=1\cdot2\cdots n$`, `$0!=1$`. -/
+def isFactorial (formula : List PTok) (what : Items) : Bool :=
+  let f : List Tok := (inside formula).map (·.tok)
+  let arg := f.takeWhile (· != .msym 33)
+  let dots : List Tok := [.cmd w!"cdots", .cmd w!"dots", .cmd w!"ldots", .cmd w!"dotsm", .cmd w!"dotsb"]
+  let product (v : List Tok) : Bool := v.any dots.contains && [[Tok.mnum 1, Tok.mnum 2] ++ arg, [Tok.mnum 1, Tok.mnum 2, Tok.mnum 3] ++ arg].contains
+    (v.filter fun t => !(dots ++ [Tok.cmd w!"cdot", Tok.cmd w!"times"]).contains t)
+  let shown : List (List Tok) := (what.filterMap fun i => match i with | .mt ts => some ((inside ts).map (·.tok)) | _ => none).filter (· != [Tok.mnum 1])
+  !arg.isEmpty && match f.drop (arg.length + 1) with
+    | .msym 61 :: v => product v || (arg == [Tok.mnum 0] && v == [Tok.mnum 1])
+    | [] => shown == [arg] && [ph!"product first" ++ [[0]] ++ ph!"positive integers", ph!"product positive integers up to" ++ [[0]], ph!"product positive integers from one to" ++ [[0]],
+        ph!"product integers from one to" ++ [[0]], ph!"product numbers from one to" ++ [[0]], ph!"product integers one through" ++ [[0]],
+        ph!"product positive integers less than or equal to" ++ [[0]], ph!"product positive integers not exceeding" ++ [[0]]].contains (plainWords what)
+    | _ => false
+
 /-- Whether what a sentence says of a symbol is what the symbol means already: `the circle number` of `\pi`, `the absolute value of $x$` of `|x|`. -/
 def agrees (key : Codes) (formula : List PTok) (what : Items) : Bool :=
+  if key == w!"@factorial" && isFactorial formula what then true else
   let ws := plainWords what
   -- (what a quantity is of: `the absolute value of a real number $x$`, and not `the absolute value of the largest eigenvalue of $A$`)
   let sorts : List Codes := [w!"number", w!"numbers", w!"real", w!"complex", w!"matrix", w!"matrices", w!"finite", w!"vector", w!"vectors", w!"graph", w!"function", w!"map",
