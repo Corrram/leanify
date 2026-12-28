@@ -17065,8 +17065,6 @@ Let $\mathbb{Z}$ be the set of integers. \begin{theorem} Let $n\in\mathbb{Z}$. T
 We write $\mathbb{N}$ for the set of positive integers. Throughout this section, $\mathbb{N}$ denotes the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
 ! the name of a set of its own
 
-! this sentence makes $\mathbb{N}$ the name of a set of its own
-
 We write $e$ for the base of the natural logarithm and $\exp(x)=e^x$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ be a real number. Then $\exp(x)>0$. \end{theorem}
 = Let $\exp(x)=e^x$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ be a real number. Then $\exp(x)>0$. \end{theorem}
 
@@ -19096,11 +19094,17 @@ Let $S$ be the set of all real numbers $x$ with $x^2=a$, where $a$ is a positive
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for all $x\ge0$, and that $f(y)<0$ for some $y<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$. Suppose that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ whenever $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$. Suppose that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there is $x<0$ with $f(x)<0$. Suppose that $f(x)\ge0$ for all $x\ge0$. Then $f(1)\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)<0$ for some $x<0$ and $f(x)\ge0$ whenever $x\ge0$. Then $f(1)\ge0$.
@@ -19129,6 +19133,4 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for some $x\in\m
 
 If there is an integer $n$ with $n>5$, then $n^2>9$ whenever $n>3$.
 ! n is not defined outside the phrase that introduces it
-
-= Let $a$ be a positive real number. If $S$ is the set of all real numbers $x$ with $x^2=a$, then $S$ is finite.
 
