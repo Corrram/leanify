@@ -4719,7 +4719,7 @@ Let $x$ be a real number and $A$ be a set of real numbers. Then every $x\in A$ i
 ! the subject of a statement introduces $x$ again
 
 Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every $x\in A$, and hence $x^2>1$.
-! introduces $x$ again
+! the range of the first statement may be one of its consequence too
 
 Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for some $x\in A$, and hence $x^2>1$.
 ! introduces $x$ again
@@ -4728,7 +4728,7 @@ Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every 
 ! introduces $x$ again
 
 Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every $x\in A$, so that $x^2>1$.
-! introduces $x$ again
+! the range of the first statement may be one of its consequence too
 
 Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every $x\in A$ if and only if $x>2$.
 ! introduces $x$ again
