@@ -42921,6 +42921,93 @@ def CState.goOn (c r : CState) (s : Sentence) (said : Option (Nat × List Nat ×
       | .cases => if s.ctx.kind == .proof then none else some (s.ctx.env, s.ctx.items, true, false)
       | _ => none }
 
+/-! ### Sentences that recall what a word means
+
+`Recall that an integer $n$ is even if $n=2k$ for some integer $k$.`, `As usual, a function $f$ is called convex if …`: the word has its usual meaning, and the sentence changes nothing.
+But `Recall that a function $f$ is increasing if $f(x)<f(y)$ whenever $x<y$.` says that it has another one. -/
+
+/-- The pieces behind `Recall that`, `Let us recall that`, `As usual,`. -/
+def recalledBody (is : Natural.Items) : Option Natural.Items :=
+  match Natural.after [ph!"as usual", ph!"as is usual", ph!"as is well known"] is with
+  | some r => some (r.dropWhile (·.isIn [[44]]))
+  | none => do
+    let k ← is.findIdx? (·.isIn [w!"that"])
+    let front := is.take k
+    if k > 6 || !front.any (·.isIn [w!"recall", w!"remember", w!"remind"]) || !front.all (·.isIn [w!"recall", w!"remember", w!"remind", w!"we", w!"us", w!"let", w!"now", w!"also",
+        w!"first", w!"finally", w!"here", w!"the", w!"reader", [44]]) then none
+    pure (is.drop (k + 1))
+
+/-- A sentence that recalls what a word of the vocabulary means. -/
+structure Reminder where
+  name : List Codes
+  /-- What it says the word of, without the article: `integer $n$`. -/
+  subject : Natural.Items
+  /-- Whether the word is said of several objects, `Integers are even if …`, and the word with its article (`is a prime`). -/
+  several : Bool
+  noun : Bool
+  /-- What goes with the word, `at $a$` of `continuous at $a$`. -/
+  beside : Natural.Items
+  /-- The condition, with its link. -/
+  condition : Natural.Items
+  deriving Inhabited
+
+/-- `Recall that a NOUN is WORD if …`, with a word that has a usual meaning. -/
+def reminder (V : Vocab) (ts : List PTok) : Option Reminder := do
+  let r ← recalledBody (withoutMarks (Natural.items (Flex.sentenceBody ts)))
+  let j ← r.findIdx? (·.isIn [w!"is", w!"are"])
+  let front := r.take j
+  let det : Bool := front.head?.any (·.isIn [w!"a", w!"an"])
+  let several : Bool := !det && front.head?.any fun (i : Natural.Item) => match i with | .wd w _ => (Grammar.DefForm.singular w).isSome | _ => false
+  let subject := if det then front.drop 1 else front
+  if !(det || several) || subject.isEmpty || j > 16 || Natural.has [w!"if", w!"iff", w!"when", w!"whenever", w!"then", w!"that", w!"which", w!"whose", w!"for", w!"let", w!"suppose", w!"such",
+      w!"every", w!"each", w!"all", w!"any", w!"no", w!"and", w!"or", w!"this", w!"these", w!"there", w!"it", w!"we", w!"both"] subject then none
+  let b := (r.drop (j + 1)).dropWhile (·.isIn [w!"also", w!"often", w!"usually", w!"commonly", w!"simply"])
+  let b := (Natural.after [[w!"called"], ph!"said to be", [w!"termed"]] b).getD b
+  let noun : Bool := b.head?.any (·.isIn [w!"a", w!"an", w!"the"])
+  let b := if noun then b.drop 1 else b
+  let name := Marks.nameWords b
+  if name.isEmpty || !hasMeaning V name then none
+  let links : List (List Codes) := [ph!"if", ph!"iff", ph!"when", ph!"whenever", ph!"provided", ph!"precisely when", ph!"precisely if", ph!"exactly when", ph!"exactly if", ph!"in case"]
+  let k ← (List.range b.length).find? fun k => k ≥ name.length && (Natural.after links (b.drop k)).isSome
+  pure { name, subject, several, noun, beside := (b.take k).drop name.length, condition := b.drop k }
+
+namespace Reminder
+
+/-- Whether the condition gives the word another meaning than the usual one, as far as its formulas show it: a word that can be `strictly` so (`increasing`, `convex`) by a strict
+inequality between values, `positive` by a weak one with `0`, `monotone` by one inequality. -/
+def otherwise (V : Vocab) (m : Reminder) : Bool :=
+  let isRel (t : PTok) : Option Bool := match t.tok with
+    | .msym 60 | .msym 62 => some true
+    | .cmd c => if [w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant"].contains c then some false else if [w!"lt", w!"gt"].contains c then some true else none
+    | _ => none
+  -- the two sides of each inequality, and whether it is strict
+  let rec sides : List PTok → List PTok → List (Bool × List PTok × List PTok)
+    | [], _ => []
+    | t :: r, before => match isRel t with
+      | some strict => (strict, before.reverse, r.takeWhile fun u => (isRel u).isNone && u.tok != .msym 44) :: sides r []
+      | none => sides r (if t.tok == .msym 44 then [] else t :: before)
+  let all := m.condition.flatMap fun (i : Natural.Item) => match i with | .mt ts => sides (Natural.bodyOf ts) [] | _ => []
+  let holds (c : Nat) (l : List PTok) : Bool := l.any fun t => t.tok == .msym c
+  let values (c : Nat) := all.filter fun x => holds c x.2.1 && holds c x.2.2
+  -- (`$f(x_1)<f(x_2)$ whenever $x_1<x_2$`: of the values)
+  let compared := if (values 40).isEmpty then values 95 else values 40
+  let isZero (l : List PTok) : Bool := l.map (·.tok) == [.mnum 0]
+  if [[w!"positive"], [w!"negative"]].contains m.name then all.any fun x => !x.1 && (isZero x.2.1 || isZero x.2.2)
+  else if [[w!"monotone"], [w!"monotonic"]].contains m.name then !compared.isEmpty && !Natural.has [w!"or", w!"either"] m.condition
+  else hasMeaning V (w!"strictly" :: m.name) && !compared.isEmpty && compared.all (·.1)
+
+/-- The sentence as a definition: `A function $f$ is called increasing if …`. -/
+def defining (m : Reminder) (pos : Nat) : List PTok :=
+  Natural.flat ((if m.several then [] else Natural.say pos [w!"A"]) ++ m.subject ++ Natural.say pos ((if m.several then ph!"are called" else ph!"is called") ++ (if m.noun then [w!"a"] else []) ++
+    m.name) ++ m.beside ++ m.condition) ++ [⟨.punct 46, pos, false⟩]
+
+/-- The sentence as a statement with the usual meaning of the word, `Every integer $n$ is even if …`; `whole = false`: without the condition. -/
+def stating (m : Reminder) (pos : Nat) (whole beside : Bool) : List PTok :=
+  Natural.flat (Natural.say pos [if m.several then w!"All" else w!"Every"] ++ m.subject ++ Natural.say pos ((if m.several then [w!"are"] else [w!"is"]) ++ (if m.noun && !m.several then [w!"a"] else []) ++
+    m.name) ++ (if beside then m.beside else []) ++ (if whole then m.condition else [])) ++ [⟨.punct 46, pos, false⟩]
+
+end Reminder
+
 /-- `compileOneEmphasized`, with what the sentence before says of this one: a sentence that says it again has its condition (`Compose.saidAgain`), and the items of a list may be a part of a
 sentence that is not read (`Natural.listFront`). -/
 def compileOneBehind (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
@@ -43016,93 +43103,6 @@ def compileConventions (envs : List (Codes × Nat)) (c : CState) (s : Sentence) 
       { env, name, message } :: if front.isEmpty || !hasMeaning c.st.vocab front || !isConventionNoun c.st.vocab (name.drop front.length) then [] else
         [{ env, name := front, alone := true, noun := name.drop front.length, message }]
     { r with ownWords := own ++ r.ownWords }
-
-/-! ### Sentences that recall what a word means
-
-`Recall that an integer $n$ is even if $n=2k$ for some integer $k$.`, `As usual, a function $f$ is called convex if …`: the word has its usual meaning, and the sentence changes nothing.
-But `Recall that a function $f$ is increasing if $f(x)<f(y)$ whenever $x<y$.` says that it has another one. -/
-
-/-- The pieces behind `Recall that`, `Let us recall that`, `As usual,`. -/
-def recalledBody (is : Natural.Items) : Option Natural.Items :=
-  match Natural.after [ph!"as usual", ph!"as is usual", ph!"as is well known"] is with
-  | some r => some (r.dropWhile (·.isIn [[44]]))
-  | none => do
-    let k ← is.findIdx? (·.isIn [w!"that"])
-    let front := is.take k
-    if k > 6 || !front.any (·.isIn [w!"recall", w!"remember", w!"remind"]) || !front.all (·.isIn [w!"recall", w!"remember", w!"remind", w!"we", w!"us", w!"let", w!"now", w!"also",
-        w!"first", w!"finally", w!"here", w!"the", w!"reader", [44]]) then none
-    pure (is.drop (k + 1))
-
-/-- A sentence that recalls what a word of the vocabulary means. -/
-structure Reminder where
-  name : List Codes
-  /-- What it says the word of, without the article: `integer $n$`. -/
-  subject : Natural.Items
-  /-- Whether the word is said of several objects, `Integers are even if …`, and the word with its article (`is a prime`). -/
-  several : Bool
-  noun : Bool
-  /-- What goes with the word, `at $a$` of `continuous at $a$`. -/
-  beside : Natural.Items
-  /-- The condition, with its link. -/
-  condition : Natural.Items
-  deriving Inhabited
-
-/-- `Recall that a NOUN is WORD if …`, with a word that has a usual meaning. -/
-def reminder (V : Vocab) (ts : List PTok) : Option Reminder := do
-  let r ← recalledBody (withoutMarks (Natural.items (Flex.sentenceBody ts)))
-  let j ← r.findIdx? (·.isIn [w!"is", w!"are"])
-  let front := r.take j
-  let det : Bool := front.head?.any (·.isIn [w!"a", w!"an"])
-  let several : Bool := !det && front.head?.any fun (i : Natural.Item) => match i with | .wd w _ => (Grammar.DefForm.singular w).isSome | _ => false
-  let subject := if det then front.drop 1 else front
-  if !(det || several) || subject.isEmpty || j > 16 || Natural.has [w!"if", w!"iff", w!"when", w!"whenever", w!"then", w!"that", w!"which", w!"whose", w!"for", w!"let", w!"suppose", w!"such",
-      w!"every", w!"each", w!"all", w!"any", w!"no", w!"and", w!"or", w!"this", w!"these", w!"there", w!"it", w!"we", w!"both"] subject then none
-  let b := (r.drop (j + 1)).dropWhile (·.isIn [w!"also", w!"often", w!"usually", w!"commonly", w!"simply"])
-  let b := (Natural.after [[w!"called"], ph!"said to be", [w!"termed"]] b).getD b
-  let noun : Bool := b.head?.any (·.isIn [w!"a", w!"an", w!"the"])
-  let b := if noun then b.drop 1 else b
-  let name := Marks.nameWords b
-  if name.isEmpty || !hasMeaning V name then none
-  let links : List (List Codes) := [ph!"if", ph!"iff", ph!"when", ph!"whenever", ph!"provided", ph!"precisely when", ph!"precisely if", ph!"exactly when", ph!"exactly if", ph!"in case"]
-  let k ← (List.range b.length).find? fun k => k ≥ name.length && (Natural.after links (b.drop k)).isSome
-  pure { name, subject, several, noun, beside := (b.take k).drop name.length, condition := b.drop k }
-
-namespace Reminder
-
-/-- Whether the condition gives the word another meaning than the usual one, as far as its formulas show it: a word that can be `strictly` so (`increasing`, `convex`) by a strict
-inequality between values, `positive` by a weak one with `0`, `monotone` by one inequality. -/
-def otherwise (V : Vocab) (m : Reminder) : Bool :=
-  let isRel (t : PTok) : Option Bool := match t.tok with
-    | .msym 60 | .msym 62 => some true
-    | .cmd c => if [w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant"].contains c then some false else if [w!"lt", w!"gt"].contains c then some true else none
-    | _ => none
-  -- the two sides of each inequality, and whether it is strict
-  let rec sides : List PTok → List PTok → List (Bool × List PTok × List PTok)
-    | [], _ => []
-    | t :: r, before => match isRel t with
-      | some strict => (strict, before.reverse, r.takeWhile fun u => (isRel u).isNone && u.tok != .msym 44) :: sides r []
-      | none => sides r (if t.tok == .msym 44 then [] else t :: before)
-  let all := m.condition.flatMap fun (i : Natural.Item) => match i with | .mt ts => sides (Natural.bodyOf ts) [] | _ => []
-  let holds (c : Nat) (l : List PTok) : Bool := l.any fun t => t.tok == .msym c
-  let values (c : Nat) := all.filter fun x => holds c x.2.1 && holds c x.2.2
-  -- (`$f(x_1)<f(x_2)$ whenever $x_1<x_2$`: of the values)
-  let compared := if (values 40).isEmpty then values 95 else values 40
-  let isZero (l : List PTok) : Bool := l.map (·.tok) == [.mnum 0]
-  if [[w!"positive"], [w!"negative"]].contains m.name then all.any fun x => !x.1 && (isZero x.2.1 || isZero x.2.2)
-  else if [[w!"monotone"], [w!"monotonic"]].contains m.name then !compared.isEmpty && !Natural.has [w!"or", w!"either"] m.condition
-  else hasMeaning V (w!"strictly" :: m.name) && !compared.isEmpty && compared.all (·.1)
-
-/-- The sentence as a definition: `A function $f$ is called increasing if …`. -/
-def defining (m : Reminder) (pos : Nat) : List PTok :=
-  Natural.flat ((if m.several then [] else Natural.say pos [w!"A"]) ++ m.subject ++ Natural.say pos ((if m.several then ph!"are called" else ph!"is called") ++ (if m.noun then [w!"a"] else []) ++
-    m.name) ++ m.beside ++ m.condition) ++ [⟨.punct 46, pos, false⟩]
-
-/-- The sentence as a statement with the usual meaning of the word, `Every integer $n$ is even if …`; `whole = false`: without the condition. -/
-def stating (m : Reminder) (pos : Nat) (whole beside : Bool) : List PTok :=
-  Natural.flat (Natural.say pos [if m.several then w!"All" else w!"Every"] ++ m.subject ++ Natural.say pos ((if m.several then [w!"are"] else [w!"is"]) ++ (if m.noun && !m.several then [w!"a"] else []) ++
-    m.name) ++ (if beside then m.beside else []) ++ (if whole then m.condition else [])) ++ [⟨.punct 46, pos, false⟩]
-
-end Reminder
 
 /-- A sentence that recalls what a word of the vocabulary means (`reminder`), if the article has not given the word a meaning of its own: in the running text it is passed over, and changes
 nothing; in a result it is read as a statement. One that gives the word another meaning is read as a definition. -/
