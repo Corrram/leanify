@@ -11311,7 +11311,9 @@ def ofTheNoun (np : List Chunk) (every : Bool) (w : Codes) : Bool :=
     let order : Bool := match Math.parseFormula ts with | some (.chain _ rest) => rest.all fun x => [Rel.lt, .le, .gt, .ge].contains x.1 | _ => false
     let greek (x : Codes) : Bool := x.head? == some 92 && Math.markBase x != w!"\\ell" && Math.greekNames.contains (Math.markBase (x.drop 1))
     let real (x : Codes) : Bool := [w!"x", w!"y", w!"z", w!"t"].contains (Math.markBase x) || greek x
-    if words.any [w!"prime", w!"primes"].contains then [w!"p", w!"q", w!"r", w!"s", w!"l", w!"\\ell", w!"P", w!"Q"].contains (Math.markBase w)
+    let ofPrime (x : Codes) : Bool := [w!"p", w!"q", w!"r", w!"s", w!"l", w!"\\ell", w!"P", w!"Q"].contains (Math.markBase x)
+    -- (`for all primes $a\ne b$`, `for all primes $x<y$`: the letters are of one kind)
+    if words.any [w!"prime", w!"primes"].contains && ofPrime v then ofPrime w
     else if Math.isIndexLetter v then Math.isIndexLetter w || (order && direct.contains w && !real w)
     else if Math.isIndexLetter w then false
     -- (`for all integers $a<x<b$`: all three)
