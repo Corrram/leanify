@@ -30164,6 +30164,16 @@ def introducedApart (known : List Codes) : Grammar.Sent → List Codes
     (parts.flatMap (·.1)).eraseDups.filter fun v => !front.contains v && parts.all (apart v)
   | _ => []
 
+/-- Whether a phrase of a statement introduces `v` in front of the statement whose condition does: `(i) For every integer $n>2$ we have $A$. (ii) If $n$ is even, then $B$.` -/
+def phrasedBefore (v : Codes) : Grammar.Sent → Bool
+  | .claims _ _ cls =>
+    let binds (cl : CClause) : Bool := (cl.binds.flatMap lettersOfBind ++ (boundAround 16 cl.clause).flatMap (·.1)).contains v
+    let conds (cl : CClause) : Bool := !binds cl && ((conditionsAround 8 cl.clause).1.flatMap (freeIds 64 [])).contains v
+    match cls.findIdx? binds, cls.findIdx? conds with
+    | some i, some j => i < j
+    | _, _ => false
+  | _ => false
+
 /-- The letters of `introducedApart` that no statement in front of such a condition says to exist: `x` of `$x^2>0$ if $x>0$, and $x^3<1$ for some $x<1$`. The condition of `there is a
 number $x$ with $x>5$, and $x^2>9$ if $x>3$` can be about that number. -/
 def conditionFirst (known : List Codes) (binds : List Bind) (cls : List CClause) : List Codes :=
@@ -40138,7 +40148,12 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       match reason with
       | none => some (.ok r)
       | some why => match parseWritten why, r.sent with
-        | some (.claims _ [] cs), .claims tp ls ds => some (.ok { r with sent := .claims tp ls (cs ++ ds) })
+        | some (.claims t [] cs), .claims tp ls ds =>
+          -- (`Since $0<1$, we get $f(v)\ge0$ for $0<v<1$, with …`: a reason that does not name `v` is a claim without the range)
+          let named := (cs.flatMap fun (cl : Grammar.CClause) => Compile.clauseMaths cl.clause).flatMap (Compile.freeIds 64 [])
+          let phrase (b : Grammar.Bind) : Bool := (Compile.eachBind 8 b).all fun b => match b with | .every .. | .noun _ => true | _ => false
+          if ls.isEmpty || !ls.all phrase || (ls.flatMap Compile.lettersOfBind).any named.contains then some (.ok { r with sent := .claims tp ls (cs ++ ds) })
+          else some (.ok { r with reason := some (.claims t [] cs) })
         | _, _ => some (.error (Natural.unclearBehindReason, true))
   -- (a trailing `, where $f$ is a NP` of a result binds a new letter, `Grammar.whereBinder`:
   -- not one that is bound here, which the binder would name again)
@@ -40440,13 +40455,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let nestedPre : Unit → List Grammar.Sent := fun _ => if inResult && !made then Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1)) else []
   let (grouped, composedAlt) : Bool × List (List (Sentence × Grammar.Sent) × List PTok) := match notion, composed with
     | some (.ok r), _ => (true, r.toList.map (·, []))
-    | _, some (.ok r) => (r.hard, [([(s, r.sent)], [])])
+    | _, some (.ok r) => (r.hard, [(r.reason.toList.map (s, ·) ++ [(s, r.sent)], [])])
     | _, _ => match composedWhere with
       | some (.ok ps) => (true, [(ps, [])])
       | _ => (false, [])
   -- (`$f(x)\le f(y)$ for $0\le x\le y$, and $f(x)\ge f(y)$ for $x\le y\le0$`: the ranges as conditions on both letters, where no other wording is read)
   let onTwo : List (List (Sentence × Grammar.Sent) × List PTok) := match composed with
-    | some (.ok r) => ((Compile.rangesOnTwo (varsHere ++ namesIn asWritten) r.sent).map fun sn => ([(s, sn)], [])).toList
+    | some (.ok r) => ((Compile.rangesOnTwo (varsHere ++ namesIn asWritten) r.sent).map fun sn => (r.reason.toList.map (s, ·) ++ [(s, sn)], [])).toList
     | _ => []
   let parsed := if grouped then (match composedAlt.head? with
       | some x => some x.1
@@ -40529,7 +40544,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         -- (not those of `for all $x<y<z$`, which introduces its three letters)
         let chained := (Compile.chainsOf used).filter fun (ls : List Codes) => ls.all made.contains
         -- (`$x^2>0$ if $x>0$, and $x^3>1$ for all $x>1$`)
-        let apart := if made.any phrased.contains then Compile.introducedApart avoidVars used else []
+        -- (`(i) For every integer $n>2$ we have $A$. (ii) If $n$ is even, then $B$.`: the integer `n` of the condition is no letter of the statement in front, which is read alone)
+        let sorted (v : Codes) : Bool := after.envBinders.any fun (b : BindInfo) => b.name == v && (match b.pred with | none | some (.lam _ .tt .tt) => false | some _ => true)
+        let apart := if made.any phrased.contains then (Compile.introducedApart avoidVars used).filter fun v => !(sorted v && Compile.phrasedBefore v used) else []
         -- (`Suppose that $f(x)\le g(x)$ whenever $x\ge0$. If $f(x)\ge0$ for all $x\ge0$, …`: the first `x` is a number of the hypothesis alone, which the claim states with it)
         let names (h : Hyp) (v : Codes) : Bool := (Compile.statedIn 16 h.clause).any fun m => (Compile.freeIds 64 [] m).contains v
         for v in (made.filter fun (v : Codes) => phrased.contains v && !apart.contains v && !chained.any (·.contains v)).eraseDups do

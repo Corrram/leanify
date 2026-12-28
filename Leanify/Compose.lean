@@ -2380,14 +2380,15 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let grp := (rs.drop k).take (i + 1 - k + n)
     if k < i && meet r.again t.own && !e.lenient then unclear unclearReach
     -- (`$x^2=1$ if and only if $x=\pm1$, and $x^2>1$ for all $x>1$`: the equivalence says something of every number `x` alone too. Not `… for all integers $x$`, which says what `x` is.
-    -- `$x\in A$ if and only if $x\in B$, and $f(x)>0$ for all $x\in A$`: under the range the equivalence would say less)
+    -- `$x\in A$ if and only if $x\in B$, and $f(x)>0$ for all $x\in A$`: under the range the equivalence would say less. So would `$n^2$ is even if $n$ is even, and $n^3>1$ for
+    -- all $n>1$`)
     let linked (s : Run) : Bool := t.own.any (s.leaves e)
     -- (`$f(x)=0$ if and only if $x=0$, and $f(x)\le1$ for all $x\in[0,1]$`, where `f` is defined on `[0,1]`: the `x` of the equivalence lies there too)
     let natural (rs : List Run) : Bool := match t.wrap .absurd with
       | .under (.every _ d) _ => e.domains.any fun (f, d') => Math.sameTerm 32 d' d && rs.any fun s => (s.names e).contains f
       | _ => false
     let complete (j : Nat) : Bool :=
-      (grp[j]?).any (fun s => linked s && (s.links t.own || ([Op.iff, .only, .implies, .imply].contains s.op && (grp.take j).any linked))) && !natural (grp.take (j + 1)) &&
+      (grp[j]?).any (fun s => linked s && (s.links t.own || ([Op.iff, .only, .implies, .imply, .cond, .unless].contains s.op && (grp.take j).any linked))) && !natural (grp.take (j + 1)) &&
         ((grp.drop (j + 1)).take (i - k - j)).any fun s => s.comma && !s.op.isLink
     if !e.lenient && !t.parted && (t.narrows || grp.any fun s => (setsIn s.body).any (setsIn t.words).contains) && (List.range grp.length).any complete then unclear unclearRangeBeside
     -- (`There is $x$ with $x^2=a$ if and only if $a\ge0$, for every $a$`: one `x` for all `a`, or the existence as one side of the equivalence? So it is where what stands behind
@@ -3172,6 +3173,8 @@ structure Reading where
   hard : Bool
   free : Bool
   sent : Sent
+  /-- What a reason in front of the statement claims, where it is no part of `sent`. -/
+  reason : Option Sent := none
 
 /-- Whether the range behind `, with` is about a letter that the condition in front introduces, where that condition is read by the forms of the grammar alone:
 `If $v$ is positive, then $A$, with $B$ for $v\ge\frac12$` (`withBehindIf`). -/

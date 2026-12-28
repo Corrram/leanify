@@ -10435,6 +10435,69 @@ If for every integer $N$, for every integer $n$ with $n\ge N+1$, for every integ
 Then $x^2>1$ for all $x>1$, and for every integer $k$ with $k>1$, $k<9$ and $k\ne8$ we have $k^2>1$.
 = Then $x^2>1$ for all $x>1$. For every integer $k$ with $k>1$, $k<9$ and $k\ne8$ we have $k^2>1$.
 
+# Words that join inside a reason, and predicates behind `and` in a condition
+
+Let $n$ be an integer. Then $n(n+1)$ is even, because $n$ is even or $n+1$ is even.
+= Let $n$ be an integer. Since $n$ is even or $n+1$ is even, $n(n+1)$ is even.
+
+Let $n$ be an integer. Then $n(n+1)$ is even, since either $n$ is even or $n+1$ is even.
+= Let $n$ be an integer. Since either $n$ is even or $n+1$ is even, $n(n+1)$ is even.
+
+Let $n$ be an integer. Then $n(n+1)$ is even, because $n$ is even or $n+1$ is even.
+~ Let $n$ be an integer. Then $n(n+1)$ is even or $n+1$ is even, because $n$ is even.
+
+Let $x$ be a nonzero real number. Then $x^2>0$, because $x>0$ or $x<0$.
+= Let $x$ be a nonzero real number. Since $x>0$ or $x<0$, $x^2>0$.
+
+Let $n$ be an integer. Then $n(n+1)$ is even, because one of $n$ and $n+1$ is even.
+= Let $n$ be an integer. Since one of $n$ and $n+1$ is even, $n(n+1)$ is even.
+
+Let $n$ be an integer. Then $n^2\ge n$ if $n\ge0$, because $n\ge1$ or $n=0$.
+! of which statement the reason at the end is one
+
+Let $x$ be a real number with $x^2=1$. Then $x=1$ or $x=-1$, so that $x^3=1$ or $x^3=-1$.
+= Let $x$ be a real number with $x^2=1$. Then $x=1$ or $x=-1$, so $x^3=1$ or $x^3=-1$.
+
+Let $x$ be a real number with $x^2=1$. Then $x=1$ or $x=-1$, so that $x^4=1$.
+= Let $x$ be a real number with $x^2=1$. Then $x=1$ or $x=-1$, so $x^4=1$.
+
+A group $G$ is abelian if $G$ is finite and cyclic.
+= A group $G$ is abelian if $G$ is finite and $G$ is cyclic.
+
+A group $G$ is abelian if $G$ is finite and cyclic.
+~ Let $G$ be a group. Then $G$ is cyclic, and $G$ is abelian if $G$ is finite.
+
+A subset $A$ of $\mathbb{R}$ is compact if $A$ is closed and bounded.
+= A subset $A$ of $\mathbb{R}$ is compact if $A$ is closed and $A$ is bounded.
+
+Let $n$ be an integer. Then $6\mid n$ if $n$ is even and divisible by $3$.
+= Let $n$ be an integer. Then $6\mid n$ if $n$ is even and $n$ is divisible by $3$.
+
+We write $a\wedge b$ for $\min\{a,b\}$. Let $x$ and $y$ be real numbers. If $x\wedge y>0$, then $x>0$.
+= We write $a\wedge b$ for $\min\{a,b\}$. Let $x$ and $y$ be real numbers with $x\wedge y>0$. Then $x>0$.
+
+# A condition in words in one statement and a range in another
+
+Then $n^2$ is even if $n$ is even, and $n^3>1$ for all $n>1$.
+! may be about the last statement alone
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x$ is positive, and $f(x)<1$ for all $x<1$.
+! may be about the last statement alone
+
+Then $n^2$ is odd whenever $n$ is odd, and $n^2\ge n$ for all integers $n$.
+= Then $n^2$ is odd whenever $n$ is odd. For all integers $n$ we have $n^2\ge n$.
+
+\begin{theorem} The following hold. \begin{enumerate} \item For every integer $n>2$ we have $n^2>4$. \item If $n$ is even, then $n^2$ is even. \end{enumerate} \end{theorem}
+= \begin{theorem} The following hold. \begin{enumerate} \item For every integer $m>2$ we have $m^2>4$. \item If $n$ is even, then $n^2$ is even. \end{enumerate} \end{theorem}
+
+\begin{theorem} The following hold. \begin{enumerate} \item For every $n>2$ we have $n^2>4$. \item If $n$ is even, then $n^2$ is even. \end{enumerate} \end{theorem}
+= \begin{theorem} The following hold. \begin{enumerate} \item For every $m>2$ we have $m^2>4$. \item If $n$ is even, then $n^2$ is even. \end{enumerate} \end{theorem}
+
+# What a reason in front claims stands outside of the range behind the statement
+
+Let $a$ be a positive real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Since $a>0$, we have $f(x)>a$ for all $x>1$, with $f(x)=2a$ if and only if $x\ge2$.
+= Let $a$ be a positive real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We have $a>0$. For all $x>1$ we have $f(x)>a$, with $f(x)=2a$ if and only if $x\ge2$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
