@@ -405,6 +405,19 @@ def headsOf (ts : List PTok) : List Codes := match Natural.headLetters ts with
     | none => Natural.letters ts
   | ls => ls
 
+/-- Whether two letters stand in the same places of a statement, as arguments of one function or as indices of one sequence: `x` and `y` of `$f(x)<f(y)$`, `m` and `n` of `$a_m<a_n$`. -/
+def alike (x y : Codes) (is : Items) : Bool := is.any fun i => match i with
+  | .mt ts => (Natural.letters ts).any fun g => let ls := Natural.argumentsOf [g] ts; ls.contains x && ls.contains y
+  | _ => false
+
+/-- The object of the existence `s` that the condition behind a later statement compares with a new letter, where the words do not say whether it is this object: `x` of `there is no $x$ with
+$f(x)=0$, and $f(x)<f(y)$ whenever $x<y$`. Not of `there is $x$ with $f(x)=0$, and $f(y)>0$ whenever $y>x$`, nor `a` of `there is $a$ with $a>0$, and $f(x)>a$ whenever $a<x$`. -/
+def namedAgain (e : Env) (s : Scope) (u : Run) : Option Codes := do
+  let t ← u.tail
+  if !(u.comma && u.op == .and && u.fronts.isEmpty) || t.kind != .cond then none
+  let ts ← (((t.given.head?).map (·.words)).getD []).findSome? fun i => match i with | .mt ts => some ts | _ => none
+  (headsOf ts).find? fun v => s.own.contains v && (u.names e).contains v && t.own.any fun w => w != v && (Natural.letters ts).contains w && (s.counted || alike v w u.body)
+
 /-- The sort of a statement as a condition: `0` a formula, `2` an object in a set, `3` the word for a formula (`positive`), `4` other words. -/
 def sortOf (is : Items) : Nat :=
   let signs : List Codes := [w!"positive", w!"negative", w!"nonnegative", w!"nonpositive", w!"nonzero", w!"zero"]
@@ -1174,6 +1187,11 @@ def unclearRangeBeside : Codes :=
 def unclearCounted : Codes :=
   w!"the statement behind `or` does not name the objects that are counted: it may be a part of their condition or an alternative of the whole statement. Put a comma before `or` for an alternative (There are exactly two integers $k$ with $A$, or $B$), or name the object in it for a condition"
 
+/-- The finding about `x` of `there is no $x$ with $f(x)=0$, and $f(x)<f(y)$ whenever $x<y$`. -/
+def unclearObject (x : Codes) : Codes :=
+  w!"the range or the condition at the end names $" ++ x ++ w!"$, which stands for an object of the statement before it: the words do not say whether it is about this $" ++ x ++
+    w!"$ or introduces another one. Write two sentences, or give the second statement letters of its own ($f(s)<f(t)$ whenever $s<t$)"
+
 /-- `A or B only if C`, `A or B if and only if C`. -/
 def unclearOrLink : Codes :=
   w!"the link at the end may be about the last statement alone or about the whole alternative: write `either` if it is about both (either $A$ or $B$ only if $C$, either $A$ or $B$ if and only if $C$), or write two sentences"
@@ -1387,7 +1405,9 @@ def Env.renewed (e : Env) (exist : Bool) (q : Items) (behind : Bool := false) : 
   if !e.lenient && (lost || (behind && now.all (!·.kind) && before.all (!·.kind) && !apart && !within)) then unclear Natural.reachText
   else if now.all (·.kind) || before.all (!·.kind) then .ok vs
   else if now.all (!·.kind) && before.all (fun g => g.kind && !g.more) then .ok (if apart then vs else [])
-  else if e.lenient then .ok vs else unclear Natural.reachText
+  else if e.lenient then .ok vs else
+  -- (`there is no $x\in\mathbb{R}$ with $f(x)=0$, and $f(x)\le1$ for all $x<0$`: the letter of an object)
+  unclear (match vs.find? e.objects.contains with | some v => unclearObject v | none => Natural.reachText)
 
 /-- The letters that the phrase in front of the statement `is` introduces again (`Env.renewed`). -/
 def Env.anew (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (List Codes) :=
@@ -1959,7 +1979,9 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       return front { s with subject := every.isSome, hard := s.hard || held } rest
     let e' := e.without older
     if let some (s, t) := existFront e' is then
-      return front { s with older } (← runs f { e'.under s with objects := s.own ++ e.objects, olds := older ++ e.olds } op comma t)
+      let rest ← runs f { e'.under s with objects := s.own ++ e.objects, olds := older ++ e.olds } op comma t
+      if let some x := (if e.lenient then none else (rest.drop 1).findSome? (namedAgain e s)) then unclear (unclearObject x)
+      return front { s with older } rest
     if is.head?.any (·.isIn [w!"both", w!"either"]) && startsClause (is.drop 1) then
       match ← runs f e op comma (is.drop 1) with
       | r :: rest =>
@@ -1988,6 +2010,9 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
           -- (`If $x\in A$, then $P$, and $Q$ for every $x\in B$` with `x` in force: the range stands in the words of the statement)
           | none => let q := Natural.ownTail body
             if Natural.overAll q then ((Natural.sayings q).map (·.1)).filter e.heldEarlier.contains else [] } : Run), next)
+    -- (`no real number $x$ satisfies $f(x)=0$, and $f(x)<f(y)$ whenever $x<y$`: the forms put the second statement under `no`)
+    if let some (a, _, b) := (if !e.lenient && r.done.isNone && r.body.head?.any (·.isIn [w!"no", w!"some"]) then cut [ph!", and"] r.body else none) then
+      if let some x := namedAgain e { counted := true, own := quantified e.settled a } { r with comma := true, op := .and, body := b } then unclear (unclearObject x)
     let mine ← behindWith e r next
     match next with
     | none => return mine
