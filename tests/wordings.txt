@@ -18576,3 +18576,52 @@ Let $L$ be a complete lattice. Then every set has a supremum.
 
 \begin{definition} Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$. \end{definition} \begin{theorem} Let $X$ and $Y$ be sets, and let $f\colon X\to Y$ and $g\colon X\to Y$ be onto maps. Then $f+g$ is onto. \end{theorem}
 ! nothing says here from where to where the map goes
+
+# Beside one space, open and closed of the space itself, of the empty set and of a set that the article defines from it are meant in this space
+
+#vocab structures
+
+Let $X$ be a topological space. If $U$ and $V$ are open subsets of $X$, then $U\cap V$ is open in $X$.
+= Let $X$ be a topological space and let $U$ and $V$ be open subsets of $X$. Then $U\cap V$ is open in $X$.
+
+Let $X$ be a metric space. If $A$ and $B$ are closed subsets of $X$, then $A\cup B$ is closed.
+= Let $X$ be a metric space and let $A$ and $B$ be closed subsets of $X$. Then $A\cup B$ is closed in $X$.
+
+Let $X$ be a topological space. If $A$ and $B$ are dense subsets of $X$, then $A\cup B$ is dense in $X$.
+= Let $X$ be a topological space and let $A$ and $B$ be dense subsets of $X$. Then $A\cup B$ is dense in $X$.
+
+Let $X$ be a topological space. Whenever $U$ and $V$ are open subsets of $X$, the set $U\cap V$ is open.
+= Let $X$ be a topological space and let $U$ and $V$ be open subsets of $X$. Then $U\cap V$ is open in $X$.
+
+Let $X$ be a topological space. If $U$, $V$ and $W$ are open subsets of $X$, then $U\cap V\cap W$ is open.
+= Let $X$ be a topological space and let $U$, $V$ and $W$ be open subsets of $X$. Then $U\cap V\cap W$ is open in $X$.
+
+Let $X$ be a topological space. If $U$ and $V$ are open sets in $X$, then $X\setminus U$ is closed.
+= Let $X$ be a topological space and let $U$ and $V$ be open subsets of $X$. Then $X\setminus U$ is closed in $X$.
+
+Let $X$ be a topological space. Then $X$ is open.
+= Let $X$ be a topological space. Then $X$ is open in $X$.
+
+Let $X$ be a topological space. Then $\emptyset$ and $X$ are open.
+= Let $X$ be a topological space. Then $\emptyset$ is open in $X$ and $X$ is open in $X$.
+
+Let $X$ be a topological space. Then $\emptyset$ and $X$ are open.
+~ Let $X$ be a topological space. Then $X$ is open in $X$.
+
+Let $X$ be a topological space. Then $X$ is open and closed.
+= Let $X$ be a topological space. Then $X$ is open in $X$ and $X$ is closed in $X$.
+
+Let $X$ be a topological space. Then $\emptyset$ is open.
+= Let $X$ be a topological space. Then $\emptyset$ is open in $X$.
+
+Let $X$ be a topological space. Then $\emptyset$ is open.
+~ Then $\emptyset$ is open.
+
+Let $X$ and $Y$ be topological spaces. Then $\emptyset$ is open.
+! name it
+
+\begin{definition} Let $X$ be a metric space, let $x\in X$ and let $r>0$. We define $B(x,r)=\{y\in X:d(x,y)<r\}$. \end{definition} \begin{theorem} Let $X$ be a metric space, let $x\in X$ and let $r>0$. Then $B(x,r)$ is open. \end{theorem}
+= \begin{definition} Let $X$ be a metric space, let $x\in X$ and let $r>0$. We define $B(x,r)=\{y\in X:d(x,y)<r\}$. \end{definition} \begin{theorem} Let $X$ be a metric space, let $x\in X$ and let $r>0$. Then $B(x,r)$ is open in $X$. \end{theorem}
+
+Let $X$ and $Y$ be topological spaces, let $U$ be an open subset of $X$ and $V$ an open subset of $Y$. Then $U\times V$ is open.
+= Let $X$ and $Y$ be topological spaces, let $U$ be an open subset of $X$ and $V$ an open subset of $Y$. Then $U\times V$ is open in $X\times Y$.

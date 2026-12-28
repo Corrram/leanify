@@ -7740,6 +7740,33 @@ def topologyOfPart (sc : Scope) (ws : List Codes) (aty : Ty) (s : MT) : M Unit :
   fail E.stop (w!"`" ++ w ++ w!"` can be meant in " ++ whole ++ w!" or in " ++ p.text ++ w!", and the two can differ: write `" ++ w ++ w!" in " ++ whole ++ w!"` or `" ++ w ++
     w!" in " ++ p.text ++ w!"` (a subset $U$ of " ++ p.text ++ w!" that is " ++ w ++ w!" in " ++ whole ++ w!")")
 
+/-- Whether the words with which the text introduces a structure say that it has a topology: `a compact metric space`, `a topological group`, not `a vector space` and `a subset of a
+metric space`. -/
+def hasTopology (o : Origin) : Bool :=
+  let ws := (o.words.map Grammar.lower).takeWhile fun w => ![w!"of", w!"in", w!"on", w!"from", w!"with", w!"that", w!"which", w!"whose"].contains w
+  let says (l : List Codes) : Bool := ws.any l.contains
+  o.inside.isNone && (says [w!"topological", w!"metric", w!"normed", w!"banach", w!"hilbert", w!"hausdorff"] ||
+    (says [w!"space", w!"spaces"] && !says [w!"vector", w!"linear", w!"affine", w!"projective", w!"dual", w!"probability", w!"measure", w!"measurable", w!"sample"]))
+
+/-- The letter of the structure with a topology in force, where the text speaks of one only: `Let $X$ be a topological space. Then $\emptyset$ and $X$ are open.` is meant in `X`. `none`: there
+are several, or a subspace beside it. -/
+def onlySpace (st : St) (sc : Scope) : Option Codes :=
+  let mentions (o : Origin) (l : List Codes) : Bool := o.words.any fun w => l.contains (Grammar.lower w)
+  let places := st.origins.filter fun (e, _, o) => (e == st.curEnv || st.curProved == some e) && o.isSet &&
+    (if o.inside.isNone then hasTopology o || mentions o [w!"space", w!"spaces"] else mentions o [w!"subspace", w!"subspaces"])
+  match (places.map (·.2.1)).eraseDups with
+  | [n] => if places.all (fun x => hasTopology x.2.2) && (Elab.lookupLocal sc n).isSome then some n else none
+  | _ => none
+
+/-- Whether a term is a value of a notion or a definition of the article. -/
+def ofArticle : Nat → Tm → Bool
+  | 0, _ => false
+  | f + 1, t => match t with
+    | .glob _ | .globAt _ _ => true
+    | .app g _ => ofArticle f g
+    | .guard _ e => ofArticle f e
+    | _ => false
+
 /-- The space in which the word `a` about the topology of the set `s` is meant in the field `structures`: `X`, for `$A$ is open`, `$X\setminus A$ is closed`, `$A\cap B$ is dense` and
 `the closure of $A$ is open` with subsets `A` and `B` of `X`. A finding, where the word can be meant in a mere subset of `X`. `none`: the text does not say where the set lies. -/
 def spaceAround (sc : Scope) (a : Codes) (aty : Ty) : Nat → MT → M (Option MT)
@@ -7767,6 +7794,14 @@ def spaceAround (sc : Scope) (a : Codes) (aty : Ty) : Nat → MT → M (Option M
       topologyOfPart sc [a] aty m
       pure (some m)
     let signature (g : Codes) : Option (MT × MT) := (st.objSigs.find? fun (x : Nat × Codes × MT × MT) => x.2.1 == g && here x.1).map (·.2.2)
+    -- (`$B(x,r)$ is open` with the article's own balls, beside one space: a set that the article makes of the space, its elements and numbers, and of no other set)
+    let ofNotion (m : MT) : M (Option MT) := do
+      let some n := onlySpace st sc | return none
+      let r ← tryCatch (do pure (some (← Elab.term 100000 sc none m))) fun _ => pure none
+      set st
+      let some (t, ty) := r | return none
+      let sets := sc.zipIdx.filter fun x => (match x.1.2 with | .fn _ .prop => true | _ => false) && occursLoc x.2 t
+      pure (if ty == aty && ofArticle 64 t && sets.map (·.1.1) == [n] then some (.id n) else none)
     match s with
     | .id n | .sub (.id n) _ =>
       let o := Elab.originOf st n
@@ -7792,7 +7827,16 @@ def spaceAround (sc : Scope) (a : Codes) (aty : Ty) : Nat → MT → M (Option M
         | _, _ => pure none
       else if [w!"\\cup", w!"\\cap", w!"\\setminus"].contains op then common args
       else if op == w!"@bigcup" || op == w!"@bigcap" then common (args.getLast?.toList)
-      else pure ((signature op).map (·.2))
+      -- (`$U\times V$ is open` with an open subset `U` of `X` and an open subset `V` of `Y`: in `X\times Y`)
+      else if op == w!"\\times" then
+        let rs ← args.mapM fun m => do pure ((← spaceAround sc a aty f m).orElse fun _ => if isSpace m then some m else none)
+        match rs with
+        | [some x, some y] => pure (some (.app (.id op) [x, y]))
+        | _ => pure none
+      else match signature op with
+        | some (_, c) => pure (some c)
+        | none => ofNotion s
+    | .app (.sub (.id _) _) _ => ofNotion s
     -- (the preimage of a set under a map with its signature)
     | .app (.sup (.id g) (.neg (.num 1))) [_] => pure ((signature g).map (·.1))
     -- (`$\{x\in X:f(x)>0\}$`)
@@ -23200,6 +23244,36 @@ def complementFits (sc : Scope) (m : Modifier) (ts : List MTok) : M Bool := do
   | some t, some want => pure (t == want)
   | _, _ => pure false
 
+/-- The space behind the last of several words about a topology, `dense in $X$` behind `open and`. -/
+def placeBehind : List Chunk → Option (List MTok)
+  | .w w :: r => if w == w!"in" then (match r with | .m ts :: _ => some ts | _ => none) else if w == w!"and" || topologicalWords.contains w then placeBehind r else none
+  | .p 44 :: r => placeBehind r
+  | _ => none
+
+/-- The sign for the empty set. -/
+def isEmptySign (m : MT) : Bool := match m with | .id n => n == w!"\\emptyset" || n == w!"\\varnothing" | _ => false
+
+/-- The empty set `x`, written `s`, as the subject of the words `ws` about a topology: the set of the elements of the space that stands behind them (`$\emptyset$ is open in $X$`: `place`), or of
+the one space in force, and none of real numbers. Beside several spaces, the text has to name one. -/
+def emptyInSpace (sc : Scope) (s : MT) (x : Tm × Ty) (ws : List Codes) (place : Option (List MTok)) : M (Tm × Ty) := do
+  if !isEmptySign s || x.2 != .fn .real .prop || ws.isEmpty || !ws.all topologicalWords.contains then return x
+  let st ← get
+  let ofElements (ty : Ty) : Bool := match ty with | .fn t .prop => !t.bound && Elab.ofElements st.vocab t | _ => false
+  if !sc.any (ofElements ·.2) then return x
+  let ty? : Option Ty ← match place.bind Math.parseFormula with
+    | some m => do
+      let r ← tryCatch (do pure (some (← Elab.term 100000 sc none m).2)) fun _ => pure none
+      set st
+      pure r
+    | none => pure ((onlySpace st sc).bind fun n => (Elab.lookupLocal sc n).map (·.2))
+  match ty?.filter ofElements with
+  | some (.fn t p) => pure (.lam t .tt (.not .tt), .fn t p)
+  | _ =>
+    if place.isNone && saidOfObjects st [w!"space", w!"spaces"] then
+      let a := ws.headD []
+      fail E.stop (w!"`" ++ a ++ w!"` is a word about a structure, and nothing says here in which structure it is meant: name it (" ++ a ++ w!" in $X$)")
+    pure x
+
 /-- The complement of the object `x` (`G` of `Let $H$ be a subgroup of $G$`), where the
 vocabulary has the adjective `a` relative to a structure (`normal in $G$`). `s`: the formula of the object, if the sentence writes one (`$X\setminus A$ is closed`). -/
 def relativeAdj (sc : Scope) (x : Tm × Ty) (a : Codes) (s : Option MT := none) : M (Option (List MTok)) := do
@@ -23213,13 +23287,18 @@ def relativeAdj (sc : Scope) (x : Tm × Ty) (a : Codes) (s : Option MT := none) 
   -- (in the field `structures`, a word about the topology of a set: in the space around it)
   if ofSets && m.ty == aty && topologicalWords.contains a then
     let some f := s.orElse fun _ => key.map MT.id | return none
-    let some r ← spaceAround sc a aty 8 f |
+    -- (`$\emptyset$ and $X$ are open` beside the one space `X`)
+    let ofOne : Option Codes := (onlySpace st sc).filter fun n => key == some n || (key.isNone && isEmptySign f)
+    let some r ← (match ofOne with | some n => pure (some (MT.id n)) | none => spaceAround sc a aty 8 f) |
       -- (the word alone is about the elements of all structures together, and so it is no statement about a space `X` itself)
       let itself : Bool := key.any fun k => (Elab.originOf st k).any fun o => o.inside.isNone && o.words.any [w!"space", w!"spaces"].contains
       if itself || (key.isNone && saidOfObjects st [w!"space", w!"spaces"]) then
         fail E.stop (w!"`" ++ a ++ w!"` is a word about a structure, and nothing says here in which structure it is meant: name it (" ++ a ++ w!" in $X$)")
       return none
-    return (Grammar.nameToks r).orElse fun _ => (st.complements.find? fun (e : Nat × Codes × List MTok) =>
+    let product : Option (List MTok) := match r with
+      | .app (.id op) [x, y] => if op != w!"\\times" then none else do some ((← Grammar.nameToks x) ++ [.cmd w!"times"] ++ (← Grammar.nameToks y))
+      | _ => none
+    return ((Grammar.nameToks r).orElse fun _ => product).orElse fun _ => (st.complements.find? fun (e : Nat × Codes × List MTok) =>
       (Math.parseFormula e.2.2).any (Math.sameTerm 16 r)).map fun e => e.2.2
   -- (`$\ker f$ is normal`, `the center of $G$ is normal`: a normal subgroup, and no normal space)
   if ofSets && m.ty == aty && a == w!"normal" && key.isNone then
@@ -23355,6 +23434,11 @@ modifiers with the same words. `s` is the subject as the text writes it: a funct
 formula says (`exprDomain`). -/
 def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT := none) : M Tm := do
   let stw ← get
+  -- (`$\emptyset$ is open in $X$`)
+  let x ← match s, cs.reverse with
+    | some e, .m ts :: .w i :: ws => if i != w!"in" then pure x else emptyInSpace sc e x ((wordsOf ws.reverse).filter (· != w!"and")) (some ts)
+    | some e, ws => emptyInSpace sc e x ((wordsOf ws.reverse).filter (· != w!"and")) none
+    | none, _ => pure x
   let cs := if isElementOf stw x (wordsOf cs) then cs else phraseFor stw x.2 cs
   -- (`$\{u,v\}$ is an edge of $G$`: the unordered pair, where the words are a noun of such pairs and of no set)
   let x ← match Elab.twoElements x.1 x.2 with
@@ -23608,7 +23692,12 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
             -- (`irreducible over $K$`: words that have an object of their own)
             let followed := match rest with | .w w :: _ => w == w!"in" || V.mods.any (fun m => m.ty == x.2 && Notation.hasSlots m.phrase &&
                 (Notation.matchPrefix m.phrase cs []).isSome) | _ => false
-            let rel ← if followed then pure none else relativeAdj sc x a s
+            -- (`open and closed in $X$`: the space behind the last word is that of each)
+            -- (`$X$ is open subset $U$ of` in a reading of `If $U$ and $V$ are open subsets of $X$, …` that fails: words with a formula go on behind the word)
+            let goesOn : Bool := (match rest with | .w w :: _ => w != w!"and" && w != w!"or" | [] => false | _ => true) && rest.any fun c => match c with | .m _ => true | _ => false
+            let rel ← if followed then pure none else match (if topologicalWords.contains a then placeBehind rest else none) with
+              | some ts => pure (some ts)
+              | none => tryCatch (relativeAdj sc x a s) fun e => if e.code == E.stop && goesOn then fail E.noun ((wordsOf cs).intersperse [32]).flatten else throw e
             match rel with
             | some ts => pure ([Chunk.w a, Chunk.w w!"in", Chunk.m ts] ++ rest)
             | none => pure cs
@@ -25809,6 +25898,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     if adjs.all fun (_, on) => on.isNone then
       if let some p ← ofDefinedSequence sc s (adjs.map (·.1)) then return p
     let (t, ty) ← subjTerm sc s
+    let (t, ty) ← if adjs.any (fun (_, on) => on.isSome) then pure (t, ty) else emptyInSpace sc s (t, ty) (adjs.flatMap (·.1)) none
     -- a function's domain is the one its definition states
     -- (a variable of the sentence comes before a definition of the article with its letter)
     let defDom : Option Tm ← match Elab.symKey s with
