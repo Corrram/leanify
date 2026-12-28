@@ -39195,6 +39195,16 @@ def besideInRange (toks : List PTok) : List (Codes × Codes) :=
       (ls.filter fun v => said.contains v && !elsewhere.contains v).flatMap fun v => (ls.filter fun w => w != v && !elsewhere.contains w).map (v, ·)
     | _, _ => []
 
+/-- Whether a phrase in front of a claim introduces a letter that a condition of the claim names and the claim itself does not, `x` of `If $f(x)\le1$ for $x\ge0$, then we have $\sup_{x\ge0}f(x)\le1$.`: the range is one of the
+condition, which holds for all of these `x`. -/
+def rangeOfCondition : Grammar.Sent → Bool
+  | .claims _ bs cls =>
+    let bs := bs.flatMap (Compile.eachBind 8)
+    let conds : List Codes := bs.flatMap fun b => match b with | .ifCond φ => Compile.freeIds 64 [] φ | _ => []
+    let own : List Codes := bs.flatMap fun b => match b with | .every vs _ => vs | _ => []
+    own.any fun v => conds.contains v && !cls.any fun cl => (Compile.lettersSaid cl).contains v
+  | _ => false
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 open Compile in
@@ -40246,7 +40256,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let p := { s with toks := ts }
     ((Grammar.parseSentence p).map fun sn => [(p, sn)]) <|>
     ((Grammar.partsOf p).bind fun ps => ps.mapM fun q => (Grammar.parseSentence q).map (q, ·)) <|>
-    (if inResult then (Grammar.nestedAlts avoidVars p (st0.verbs.map (·.1))).head?.map fun sn => [(p, sn)] else none)
+    (if inResult then ((Grammar.nestedAlts avoidVars p (st0.verbs.map (·.1))).filter (!rangeOfCondition ·)).head?.map fun sn => [(p, sn)] else none)
   -- (the sentence with a mark in place of its condition: as the forms read it, `Then $x$ is called good if …`, `By a \emph{good number} we mean a real number
   -- $x$ such that …` and `If …, then a real number $x$ is called good.` by `Grammar.defAlt`)
   let framed (c : Natural.Items × Natural.Items × Natural.Items) : Option ((Natural.Items × Natural.Items × Natural.Items) × List (Sentence × Grammar.Sent)) :=
@@ -40498,7 +40508,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let introduces : Bool := let is := Natural.items asWritten
     Natural.has [w!"suppose", w!"assume"] (is.take 4) && ((Natural.lettersIn is).any fun n => !settled.contains n && !Compile.constName n) &&
       (match composed with | some (.ok r) => r.free | _ => true)
-  let nestedPre : Unit → List Grammar.Sent := fun _ => if inResult && !made then Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1)) else []
+  let nestedPre : Unit → List Grammar.Sent := fun _ => if inResult && !made then (Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1))).filter (!rangeOfCondition ·) else []
   let (grouped, composedAlt) : Bool × List (List (Sentence × Grammar.Sent) × List PTok) := match notion, composed with
     | some (.ok r), _ => (true, r.toList.map (·, []))
     | _, some (.ok r) => (r.hard, [([(s, r.sent)], [])])
@@ -40846,7 +40856,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
             one s sn toks0 []
         | _ =>
         let alts : List Grammar.Sent := [Grammar.uniqueAlt s, ((undefinedAlt.orElse fun _ => Grammar.thatIsSentence s).orElse
-          fun _ => Grammar.defAlt s).orElse fun _ => Grammar.denoteAlt s].filterMap id ++ Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1))
+          fun _ => Grammar.defAlt s).orElse fun _ => Grammar.denoteAlt s].filterMap id ++ (Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1))).filter (!rangeOfCondition ·)
         tryCatch (one s sn toks0 alts) fun e => if e.code == E.stop then do set st; throw e else
           match partsOf () with
           | some ps@(_ :: _ :: _) => do
