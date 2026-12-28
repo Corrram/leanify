@@ -19547,6 +19547,8 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $x>0$ with
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $y>0$ with $f(y)=0$ and $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
 ~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
 
+= Let $a$ be a positive real number. If $S$ is the set of all real numbers $x$ with $x^2=a$, then $S$ is finite.
+
 # A notation in words names the object that the vocabulary has them for
 
 We write $|I|$ for the length of an interval $I$. \begin{theorem} Then $1\le2$. \end{theorem}
@@ -19758,3 +19760,35 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. The
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(x)\ge0$ whenever $x\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(y)\ge0$ for all $y\ge0$.
+
+# A notation for a map, with a sign that has a usual meaning
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f*g=g*f$. \end{theorem}
+! a map $x\mapsto e$ is read only after
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions and let $x$ be a real number. Then $(f*g)(x)=f(x)+g(x)$. \end{theorem}
+! a map $x\mapsto e$ is read only after
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $f*g$ is continuous. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $f+g$ is continuous. \end{theorem}
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x*y=y*x$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $xy=yx$. \end{theorem}
+
+We write $f\circ g$ for $x\mapsto f(g(x))$. \begin{theorem} Let $f$, $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $(f\circ g)\circ h=f\circ(g\circ h)$. \end{theorem}
+= \begin{theorem} Let $f$, $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $(f\circ g)\circ h=f\circ(g\circ h)$. \end{theorem}
+
+We write $f\circ g$ for $x\mapsto g(f(x))$. \begin{theorem} Let $f$, $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $(f\circ g)\circ h=f\circ(g\circ h)$. \end{theorem}
+! a map $x\mapsto e$ is read only after
+
+# A condition behind a statement introduces its letters, whatever another part of the text says with these letters
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for all $x\ge0$, and that $f(y)<0$ for some $y<0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$. Suppose that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ whenever $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$. Suppose that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there is $x<0$ with $f(x)<0$. Suppose that $f(x)\ge0$ for all $x\ge0$. Then $f(1)\ge0$.
+
