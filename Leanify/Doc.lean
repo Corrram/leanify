@@ -23376,13 +23376,23 @@ def placeBehind : List Chunk → Option (List MTok)
 /-- The sign for the empty set. -/
 def isEmptySign (m : MT) : Bool := match m with | .id n => n == w!"\\emptyset" || n == w!"\\varnothing" | _ => false
 
-/-- The empty set `x`, written `s`, as the subject of the words `ws` about a topology: the set of the elements of the space that stands behind them (`$\emptyset$ is open in $X$`: `place`), or of
-the one space in force, and none of real numbers. Beside several spaces, the text has to name one. -/
+/-- Words about a set in a space that say the same in every space around it. -/
+def wordsInEverySpace : List Codes := [w!"compact", w!"connected", w!"bounded"]
+
+/-- The finding about the word `a` about a topology, where the text does not name the space. -/
+def inWhichSpace (a : Codes) : Codes :=
+  w!"`" ++ a ++ w!"` is a word about a structure, and nothing says here in which structure it is meant: name it (" ++ a ++ w!" in $X$)"
+
+/-- The empty set `x`, written `s`, as the subject of the words `ws` about a set in a space: the set of the elements of the space that stands behind them (`$\emptyset$ is open in $X$`:
+`place`), or of the one space in force, and none of real numbers. Beside several spaces, and for `an open set`, the text has to name one. -/
 def emptyInSpace (sc : Scope) (s : MT) (x : Tm × Ty) (ws : List Codes) (place : Option (List MTok)) : M (Tm × Ty) := do
-  if !isEmptySign s || x.2 != .fn .real .prop || ws.isEmpty || !ws.all topologicalWords.contains then return x
+  let noun : Bool := ws.contains w!"set"
+  let ws := ws.filter fun w => ![w!"a", w!"an", w!"set"].contains w
+  let relative : Bool := ws.all topologicalWords.contains
+  if !isEmptySign s || x.2 != .fn .real .prop || ws.isEmpty || !(relative || ws.all wordsInEverySpace.contains) then return x
   let st ← get
   let ofElements (ty : Ty) : Bool := match ty with | .fn t .prop => !t.bound && Elab.ofElements st.vocab t | _ => false
-  if !sc.any (ofElements ·.2) then return x
+  if !(sc ++ scopeOf st.envBinders).any (ofElements ·.2) then return x
   let ty? : Option Ty ← match place.bind Math.parseFormula with
     | some m => do
       let r ← tryCatch (do pure (some (← Elab.term 100000 sc none m).2)) fun _ => pure none
@@ -23390,12 +23400,26 @@ def emptyInSpace (sc : Scope) (s : MT) (x : Tm × Ty) (ws : List Codes) (place :
       pure r
     | none => pure ((onlySpace st sc).bind fun n => (Elab.lookupLocal sc n).map (·.2))
   match ty?.filter ofElements with
-  | some (.fn t p) => pure (.lam t .tt (.not .tt), .fn t p)
+  | some (.fn t p) =>
+    if noun && relative && place.isNone then fail E.stop (inWhichSpace (ws.headD []))
+    pure (.lam t .tt (.not .tt), .fn t p)
   | _ =>
-    if place.isNone && saidOfObjects st [w!"space", w!"spaces"] then
-      let a := ws.headD []
-      fail E.stop (w!"`" ++ a ++ w!"` is a word about a structure, and nothing says here in which structure it is meant: name it (" ++ a ++ w!" in $X$)")
+    if relative && place.isNone && saidOfObjects st [w!"space", w!"spaces"] then fail E.stop (inWhichSpace (ws.headD []))
     pure x
+
+/-- The one space in force, where a claim says a word about a set in a space of the empty set (`$\emptyset$ is open`): the empty set is meant in it, and the claim does not name it. -/
+def spaceOfEmpty (st : St) (k : Clause) : List Codes :=
+  let said (ws : List Codes) : Bool := ws.any fun w => topologicalWords.contains w || wordsInEverySpace.contains w
+  let rec about : Nat → Clause → Bool
+    | 0, _ => false
+    | f + 1, k => match k with
+      | .ifThen _ k | .aliased _ k | .under _ k | .forEveryNP k _ => about f k
+      | .ifClause p q | .orC p q | .xorC p q | .iffC p q | .firstOf p q => about f p || about f q
+      | .both ks => ks.any (about f)
+      | .adjectives s adjs => isEmptySign s && said (adjs.flatMap (·.1))
+      | .isA s np _ => isEmptySign s && said (wordsOf np)
+      | _ => false
+  if about 32 k then (onlySpace st (scopeOf st.envBinders)).toList else []
 
 /-- The complement of the object `x` (`G` of `Let $H$ be a subgroup of $G$`), where the
 vocabulary has the adjective `a` relative to a structure (`normal in $G$`). `s`: the formula of the object, if the sentence writes one (`$X\setminus A$ is closed`). -/
@@ -23842,7 +23866,10 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
               | some ts => pure (some ts)
               | none => tryCatch (relativeAdj sc x a s) fun e => if e.code == E.stop && goesOn then fail E.noun ((wordsOf cs).intersperse [32]).flatten else throw e
             match rel with
-            | some ts => pure ([Chunk.w a, Chunk.w w!"in", Chunk.m ts] ++ rest)
+            | some ts =>
+              -- (`$A$ is an open set`: the words do not name the space)
+              if topologicalWords.contains a && rest.length == 1 && wordsOf rest == [w!"set"] then fail E.stop (inWhichSpace a)
+              pure ([Chunk.w a, Chunk.w w!"in", Chunk.m ts] ++ rest)
             | none => pure cs
           | _ => pure cs
         -- (`$v$ is of even degree`, of a vertex `v` of `G`: a modifier `of even degree in $v$`
@@ -31176,7 +31203,8 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   let earlier := said.filter fun s => joined.contains s.sent || s.letters.any (holds s)
   let builtKept := builtKept ++ (st0.opened.filter fun o => o.env == st0.curEnv && o.how != .byLet && joined.contains o.sent).map (·.name)
   -- (in a result, `This is a contradiction.` stands under all its hypotheses: the false statement has no letters that show which of them are meant)
-  let keptBy (k : Clause) : List Codes := if !((c.ctx.kind matches .result _) && ((conclusionOf 64 k).2 matches .absurd)) then builtKept else
+  -- (`Let $X$ be a topological space. Then $\emptyset$ is open.`: the space in which the claim means the empty set)
+  let keptBy (k : Clause) : List Codes := spaceOfEmpty st0 k ++ if !((c.ctx.kind matches .result _) && ((conclusionOf 64 k).2 matches .absurd)) then builtKept else
     builtKept ++ (st0.envBinders.filter fun b => !st0.openBinders.contains b && b.name.head? != some 0).map (·.name)
   let holding : List (List Said) := cls.map fun cl => if earlier.isEmpty then [] else
     let ms := clauseMaths cl.clause ++ (binds ++ cl.binds).flatMap bindFormulas
@@ -39935,7 +39963,9 @@ def otherReadings (st : St) (avoid : List Codes) (s : Sentence) : List Grammar.S
         let alike : Bool := match st.values[i]? with
           | some v => sameUpToOrder 60 (Notation.betaApply v [g, h]) (Notation.betaApply v [h, g])
           | none => false
-        let (x, y) := if alike then (x, y) else (y, x)
+        -- (`consecutive` of `$a$` and `$b$` in this order: `Grammar.nestedAlts`)
+        let inOrder : Bool := name.getLast?.any fun w => (w!"consecutive").isSuffixOf w
+        let (x, y) := if alike && !inOrder then (x, y) else (y, x)
         let np := ws.drop name.length
         [w!"to", w!"with", w!"from"].map fun prep => .assumeAll [.noun (np ++ [.m x]), .noun (np ++ [.m y] ++ ws.take name.length ++ [.w prep, .m x])] []
     | _ => []
