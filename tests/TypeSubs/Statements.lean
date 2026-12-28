@@ -59,18 +59,21 @@ example : claim13 = (∀ (G : Type) [Group G] (H : Subgroup G), indexIn Set.univ
 
 example : claim14 = (∀ (G : Type) [Group G] (g : G), orderOfElt g = 2 → g = g⁻¹) := rfl
 
-example : claim15 = (∀ (G : Type) [Group G] [IsCyclic G] (H : Subgroup G), IsCyclicSet (H : Set G)) := rfl
+example : claim15 = (∀ (G : Type) [Group G] (g : G) (n : ℝ), Leanify.Prelude.isInt n →
+    g ^ ⌊-n⌋ = (g ^ ⌊n⌋)⁻¹) := rfl
+
+example : claim16 = (∀ (G : Type) [Group G] [IsCyclic G] (H : Subgroup G), IsCyclicSet (H : Set G)) := rfl
 
 /-! ## Elements and maps -/
 
-example : claim16 = (∀ (G : Type) [Group G], (¬∀ (a b : G), a * b = b * a) → ∃ a b : G, ¬a * b = b * a) := rfl
+example : claim17 = (∀ (G : Type) [Group G], (¬∀ (a b : G), a * b = b * a) → ∃ a b : G, ¬a * b = b * a) := rfl
 
-example : claim17 = (∀ (G : Type) [Group G] (g h : G), g * h * g⁻¹ * h⁻¹ = 1 ↔ g * h = h * g) := rfl
-
-example : claim18 = (∀ (G : Type) [Group G] (H : Type) [Group H] (φ : G → H), IsGroupHom φ →
-    IsNormalIn Set.univ (kerOf φ)) := rfl
+example : claim18 = (∀ (G : Type) [Group G] (g h : G), g * h * g⁻¹ * h⁻¹ = 1 ↔ g * h = h * g) := rfl
 
 example : claim19 = (∀ (G : Type) [Group G] (H : Type) [Group H] (φ : G → H), IsGroupHom φ →
+    IsNormalIn Set.univ (kerOf φ)) := rfl
+
+example : claim20 = (∀ (G : Type) [Group G] (H : Type) [Group H] (φ : G → H), IsGroupHom φ →
     IsSubgroup (Set.range φ)) := rfl
 
 end TypeSubs.Stated

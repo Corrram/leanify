@@ -87,10 +87,9 @@ theorem proof15 : obligation15 := by
   have int_neg : ∀ n : ℝ, Leanify.Prelude.isInt n → Leanify.Prelude.isInt (-n) := by
     rintro _ ⟨k, rfl⟩
     exact ⟨-k, by push_cast; rfl⟩
-  refine ⟨fun _ _ _ n hn => ⟨int_neg n hn, hn⟩, fun G _ g n hn => ?_⟩
+  refine ⟨fun _ _ _ n hn => ⟨⟨int_neg n hn, int_neg n hn⟩, hn, hn⟩, fun G _ g n hn => ?_⟩
   obtain ⟨k, rfl⟩ := hn
   have e : -(k : ℝ) = ((-k : ℤ) : ℝ) := by push_cast; rfl
-  simp only [VZpowOf]
   rw [e, Int.floor_intCast, Int.floor_intCast, zpow_neg]
 
 theorem proof16 : obligation16 := ⟨True.intro, fun G _ _ K => by
