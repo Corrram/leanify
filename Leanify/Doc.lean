@@ -38326,6 +38326,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     (asWritten, { st0 with pendingFinding := (Natural.consecutiveIssue (Compile.moreThanInteger st1) is).orElse fun _ => Natural.contraryStep before (Compile.parityWords st1) is })
   -- (`Let $m$ be the smallest positive integer with $m^2>10$.`)
   let asWritten := if made then asWritten else Natural.joinedConditions (Natural.described (Compose.introduced avoidVars asWritten))
+  -- (`Let $f$ be a function such that $f(x)>0$ whenever $x>0$ and $f(0)=0$.`)
+  let (asWritten, st0) := if made || st0.pendingFinding.isSome then (asWritten, st0) else
+    match Compose.withStatementsApart avoidVars (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) asWritten with
+    | .ok ts => (ts, st0)
+    | .error msg => (asWritten, { st0 with pendingFinding := some msg })
   -- (`Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"than") then asWritten else Natural.boundOfOuter avoidVars asWritten
   -- (`Then either $n$ or $n+1$ is even.`)
