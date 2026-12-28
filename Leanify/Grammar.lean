@@ -7048,6 +7048,11 @@ def clauseBefore (a : List Chunk) : Bool :=
   let said : List Chunk := match a.dropWhile fun c => match c with | .w w => lower w != w!"that" | _ => false with
     | .w _ :: rest => if leads then rest else a
     | _ => a
+  -- (`Since $0<1$, $n^2$ is even and $n$ is nice`: the clauses stand behind the reason)
+  let said : List Chunk := match said with
+    | .w w :: _ => if [w!"since", w!"because", w!"as", w!"by", w!"from", w!"using", w!"applying", w!"in", w!"due", w!"thanks", w!"owing"].contains (lower w) then
+        (match said.dropWhile fun c => match c with | .p 44 => false | _ => true with | _ :: rest => rest | [] => said) else said
+    | _ => said
   go true false said
 
 /-- Whether `cs` breaks off between `either` and its `or`: `either $a<b$` in `either $a<b$, that is, $b-a>0$, or $a\ge b$`. (Not `in either case`.) -/

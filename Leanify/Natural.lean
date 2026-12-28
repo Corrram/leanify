@@ -1849,6 +1849,8 @@ def restatedStep (c : Ctx) (is : Items) : Step :=
   if (restatedPart definition is).isSome then (((replaced definition c.avoid is).map ([·])).orElse fun _ => besideOld definition c.avoid is).toList else (do
     let (a, _, r) ← cut [ph!", that is ,"] is
     let p := posOf r
+    -- (`Since $0<1$, we have $n^2$ is even; moreover, $n$ is nice, that is, …`: the sentence ends at the semicolon first)
+    if has [[59]] a then none
     -- (`It suffices to show that $x>2$, that is, $x-2>0$.` claims neither of the two)
     if Grammar.withholdsRestated (a.filterMap fun i => match i with | .wd w _ => some (Grammar.lower w) | i => if i.key == [44] then some [44] else none) then none
     -- (not inside the phrase in front)
@@ -4074,7 +4076,9 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
     let whole := if alone then made (pre ++ say p ph!"since" ++ c ++ say p ph!"," ++ a) else unclear
     -- (`…, because $n$ is even or $n+1$ is even`, `because $x\in A$ implies $x\in B$`, `because one of $n$ and $n+1$ is even`: the word joins what the reason says, and nothing
     -- to the statement. `because $x>1$ and $y>0$` are two claims, wherever the second one stands)
-    let joined : Bool := has [w!"or", w!"either", w!"neither", w!"implies", w!"imply"] c ||
+    -- (`The prime $p$ is odd, because $p=2$ if $p$ is even`: a condition of the reason alone. Behind a comma, `because $x>1$, if $x>0$`, it is one of the whole sentence)
+    let conditional : Bool := (cut (ph!"only if" :: ph!"unless" :: conditionWords) c).any fun (x, _, _) => startsClause x && !x.getLast?.any (·.key == [44])
+    let joined : Bool := conditional || has [w!"or", w!"either", w!"neither", w!"implies", w!"imply"] c ||
       (cut [ph!"one of", ph!"two of", ph!"all of", ph!"none of", ph!"some of", ph!"each of", ph!"any of", ph!"both"] c).any fun (_, _, r) => has [w!"and"] r
     let here : Except Codes (Option (List PTok)) := if joined then unclear else .ok none
     let formulas (x : Items) : List (List PTok) := x.filterMap fun i => match i with | .mt ts => some ts | _ => none
@@ -4779,6 +4783,8 @@ def closedList (known : List Codes) (toks : List PTok) : Except Codes (List PTok
       | none => if xs.length ≥ 2 && !reason && (cond || !xs.dropLast.all fun x => match x with | [.mt ts] => bareOn (lettersIn (r.take j)) ts | _ => false) then some (.error unclearClosed) else none
       | some k =>
         if !states d then none
+        -- (`Since $A$, $B$ or $C$, $D$.`: `$B$ or $C$` may be the reason with `$A$`, or what follows from it)
+        if reason && k == w!"or" then return .error unclearClosed
         -- (`If $A$ and $f(x)>0$ for all $x$ with $x>0$, $x<1$, $B$.`: the range may go on behind its comma)
         let range := ((xs.getLast?).getD []).dropWhile (·.key != w!"for")
         let bound := if has suchWords.flatten range then ((phraseNames range).map (·.1)).filter (!known.contains ·) else []
@@ -8648,6 +8654,16 @@ def phraseHeads (is : Items) : List Codes :=
     | on, i :: r => go (on && (i.key == w!"and" || (i.key == [44] && (r.head?.any (·.key == w!"and") || (r[1]?).any (·.isIn [[44], w!"and"]))))) r
   (phraseLetters is ++ go false is).eraseDups
 
+/-- Whether a formula is an estimate of a value of a function or a term of a sequence with the letters `vs` by one of the constants `own`, `|f(x)|\le C` and `|a_n|\le Cn` with
+`x` and `n`: a constant for each of the values would say nothing. -/
+def estimateBy (own vs : List Codes) (ts : List PTok) : Bool :=
+  let constant (v : Codes) : Bool := [w!"C", w!"c", w!"K", w!"M", w!"L"].contains (v.takeWhile fun c => c != 95 && c != 39)
+  let ls := letters ts
+  let rels := relsOf (bodyOf ts)
+  let mine := own.filter ls.contains
+  !rels.isEmpty && rels.all (fun t => isLe t || isGe t || t == .msym 60 || t == .msym 62) && !mine.isEmpty && mine.all constant &&
+    (vs.filter ls.contains).all (argumentsOf (ls.filter fun v => !own.contains v && !vs.contains v) ts).contains
+
 /-- What a sentence says behind one of its existences. -/
 def behindExistence (known : List Codes) (e : Existence) : Option BehindExistence :=
   let known := known ++ e.front
@@ -8700,6 +8716,10 @@ def behindExistence (known : List Codes) (e : Existence) : Option BehindExistenc
         else if ofOwn ls then (if (new ls).isEmpty && !e.behind then some onObject else on ())
         else if (new ls).isEmpty then (if !e.behind then some (.outside i.pos) else on ())
         else if e.one || (new'.all (arguments ()).contains && !(e.behind && i.key != w!"for")) then on ()
+        -- (`there is $C>0$ with $|f(x)|\le C$ for $|x|\le1$`: one constant, as behind `there is a constant $C>0$`)
+        else if !e.behind && !e.denied && !e.counted && (runs.flatMap fun s => s.filterMap fun x => match x with
+            | .mt ts => if ofOwn (letters ts) && (letters ts).any new'.contains then some ts else none
+            | _ => none).all (estimateBy e.own new') then on ()
         else if i.key == w!"whenever" && (new ls).all (ranged i.pos).contains then on ()
         else if e.behind then
           if !within runs new' then on () else
@@ -9254,6 +9274,114 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   let others : List Codes := [w!"let", w!"suppose", w!"assume", w!"some", w!"exists", w!"exist", w!"there", w!"infinitely", w!"finitely", w!"no", w!"not", w!"exactly", w!"precisely", w!"or"]
   if !has others main && holdsForEach known vs ks main then none
   some w!"the letters of `where $k$ is …` come first, for the whole sentence, and here they may depend on what stands before them (`every $x\\in A$ satisfies $x=2k$, where $k$ is an integer`): write `for some integer $k$`, or introduce the letter in a sentence of its own (Let $k$ be an integer.)"
+
+
+/-! ### A range of its own for each statement -/
+
+/-- The finding about a letter that a clause behind the range of an assumption bounds, `M` of `Suppose that $f(x)\le1$ for all $0\le x\le M$, where $M>0$.`: the range names it and nothing
+else says what it is, so that the assumption may be about one `M` or about every one. So it is behind `there is` (`there is $c$ with $f(x)\le c$ for all $0\le x\le M$, where $M>0$`). Not where the
+statement is about the letter too (`$f(x)\le f(y)$ for all $x\le y$, where $y>0$`), nor for an equation (`where $M=5$`), nor for a clause that says what sort of object the letter is (`where $M>0$
+is a real number`), which comes first. -/
+def whereOfRange (known : Codes → Bool) (toks : List PTok) : Option Codes :=
+  let is := items (sentenceBody toks)
+  let q (v : Codes) : Codes := w!"$" ++ v ++ w!"$"
+  if !has [w!"where", w!"with"] is then none else
+  (List.range is.length).findSome? fun k => do
+    let some (Item.mt us) := is[k]? | none
+    let clause ← match is.drop (k + 1) with
+      | c :: w :: r => if c.key == [44] && w.key == w!"where" then some r else if c.key == w!"with" then some (w :: r) else none
+      | _ => none
+    let some (Item.mt ts) := clause.head? | none
+    let rest := clause.drop 1
+    if !(rest.isEmpty || rest.head?.any (·.key == [44])) || !isStatement ts || (relsOf ts).any (· == .msym 61) then none
+    let front := is.take k
+    let p ← (List.range front.length).reverse.find? fun j => (front[j]?).any (·.isIn [w!"for", w!"whenever"])
+    let range := front.drop p
+    if range.any (·.isIn ([[44], w!"where", w!"we", w!"there"] ++ verbWords)) then none
+    let assumed : Bool := is.head?.any (·.isIn [w!"suppose", w!"assume"]) ||
+      (is.head?.any (·.isIn [w!"if", w!"when", w!"whenever"]) && !has [w!"then", w!"we"] front)
+    if !assumed && !has [w!"there"] (front.take p) then none
+    let own := lettersIn range
+    -- (the letter over which the range goes: in the middle of `0\le x\le M`, otherwise in front, `x\in[0,M]`)
+    let behind := ((bodyOf us).dropWhile (!isRelTok ·.tok)).drop 1
+    let over := letters (formulaOf 0 ((if (relsOf us).length == 2 then behind else bodyOf us).takeWhile (!isRelTok ·.tok)))
+    let v ← (namedOf ts).find? fun v => (letters us).contains v && !over.contains v && !own.contains v && !known v
+    let x ← over.find? fun x => !(letters ts).contains x && !known x
+    let others := (is.take p ++ rest).filterMap fun i => match i with | .mt fs => some fs | _ => none
+    if others.any fun fs => (argumentsOf (letters fs) fs).contains v then none
+    some (w!"nothing says whether " ++ q v ++ w!" is one number or varies with " ++ q x ++ w!": the clause behind the range introduces it. Introduce it before (Let " ++ q v ++
+      w!" be a real number.), or name both in the range (for all real numbers " ++ q x ++ w!" and " ++ q v ++ w!" with …)")
+
+/-- The sentence with `for all $x$ with $\lvert x\rvert\le1$` for the range `for $\lvert x\rvert\le1$` behind a statement, where another statement has a range or a condition of its own about
+the letter: `$\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $\lvert x\rvert\le1$`. The forms take only a bound (`for $x\le1$`) for words that introduce the letter, and put the other statement
+under the range of the first one. So it is with two letters that the statement names, `$f(x)\le f(y)$ for $0\le x\le y$, and $f(x)\ge f(y)$ for $x\le y\le0$`. Not for a letter in force
+(`known`), nor for one that words in front of the statements introduce (`For every real number $x$ we have …`, `If $x>0$, then …`), nor in a definition by cases. -/
+def withOwnRanges (known : Codes → Bool) (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  let conds : List Codes := [w!"if", w!"whenever", w!"when", w!"unless", w!"provided"]
+  let phrases : List Codes := [w!"for", w!"every", w!"each", w!"there", w!"no"]
+  let parts : List Codes := [[44], [59], w!"and", w!"or", w!"but", w!"then", w!"that", w!"have", w!"while", w!"whereas", w!"hence", w!"so", w!"thus"]
+  -- (behind a statement, not in front of one)
+  let behind (k : Nat) : Bool := k > 0 && (is[k - 1]?).any fun i => !i.isIn (parts ++ conds)
+  let nextOf (j : Nat) : List Codes := match (is.drop (j + 1)).find? (·.isM) with | some (.mt us) => letters us | _ => []
+  let defines : Bool := is.head?.any (·.isIn [w!"let", w!"define", w!"set", w!"put", w!"write"])
+  -- (`If $x>0$, then …`, `For every $x$ we have …`: the letter is in force. Not `If $f(x)\ge0$ for all $x\ge0$ and …, then …`)
+  let inFront (v : Codes) : Bool := match is.findIdx? fun i => match i with | .mt us => (letters us).contains v | _ => false with
+    | none => true
+    | some i0 =>
+      let before := is.take i0
+      let words := before.reverse.takeWhile fun i => !i.isM && !i.isIn parts
+      words.any (·.isIn (phrases ++ [w!"all", w!"any", w!"some", w!"let", w!"fix", w!"take", w!"given", w!"consider", w!"exists", w!"exist"])) ||
+        (before.any (·.isIn (conds ++ [w!"since", w!"as", w!"because"])) &&
+          !((List.range ((is.drop (i0 + 1)).takeWhile fun i => !i.isIn [[44], w!"then"]).length).any fun d =>
+            (is[i0 + 1 + d]?).any (·.isIn (w!"for" :: conds)) && (nextOf (i0 + 1 + d)).contains v))
+  let own (k : Nat) : Option Items := do
+    let some (Item.mt ts) := is[k + 1]? | none
+    if !(is[k]?).any (·.key == w!"for") || !behind k || !isStatement ts then none
+    if defines && !has [w!"such", w!"satisfying", w!"with"] (is.take k) then none
+    let new := (letters ts).filter (!known ·)
+    let b := bodyOf ts
+    if new.isEmpty || new.length > 3 || (new.length > 1 && b.any fun t => [w!"in", w!"notin", w!"subseteq", w!"subset"].any (t.tok == .cmd ·)) ||
+      (b.zip (b.drop 1)).any (fun (a, c) => new.contains (symKey a) && [Tok.msym 40, .msym 95, .msym 39].contains c.tok) then none
+    -- (`for $x\le1$` introduces its letter)
+    let bound : Bool := match introOf ts with
+      | some (xs, _, _) => (relsOf ts).length == 1 && new.all fun v => xs.any fun x => single (formulaOf 0 x) == some v
+      | none => false
+    let said := lettersIn ((is.take k).reverse.takeWhile fun i => !i.isIn parts)
+    -- (`For $x>1$ we have $x^2>1$, and $x^2\le1$ for $\lvert x\rvert\le1$.`: a range in front and another one of the second statement)
+    let again (v : Codes) : Bool := match is.findIdx? fun i => match i with | .mt us => (letters us).contains v | _ => false with
+      | some i0 => (match is[i0]? with | some (.mt us) => isStatement us | _ => false) && (is.take i0).any (·.key == w!"for") &&
+          (is.take i0).all (·.isIn [w!"for", w!"all", w!"every", w!"each", w!"any", w!"then", [44]]) &&
+          (List.range (k - i0)).any fun d => (is[i0 + d]?).any (·.isIn [[44], [59]]) && (is[i0 + d + 1]?).any (·.isIn [w!"and", w!"but", w!"while", w!"whereas"])
+      | none => false
+    if bound || !new.all said.contains || new.any (fun v => inFront v && !again v) then none
+    -- (not the condition of `$A$ if and only if $B$ for $\lvert x\rvert\le1$`, nor that of `is called good if $f(x)=0$ for $\lvert x\rvert\ge2$`)
+    let condition (j : Nat) : Bool := (is[j]?).any (·.isIn conds) && behind j && !(is[j + 1]?).any (·.key == w!"and") && !(is[j - 1]?).any (·.key == w!"only") &&
+      (match is[j + 1]? with | some (.mt us) => !new.any (argumentsOf (letters us) us).contains | _ => false) &&
+      ((is.take (max j k)).drop (min j k)).any (·.isIn parts)
+    let others := (List.range is.length).filter fun j => j != k && ((is[j]?).any (·.isIn phrases) || condition j) && !(j < k && !((is.take k).drop j).any (·.isM)) &&
+      new.any (nextOf j).contains
+    -- (`$A$ for $\lvert x\rvert\le1$ and $B$ for $\lvert x\rvert>1$` with one letter: each is about its own. Not behind a bound, `$A$ for $x>1$ and $B$ for $\lvert x\rvert\le1$`)
+    let apart (j : Nat) : Bool := (is[j]?).any (·.key == w!"for") && match is[j + 1]? with
+      | some (.mt us) => !(j < k && new.any (Flex.rangeOf (bodyOf us)).1.contains)
+      | _ => false
+    if !others.any (fun j => new.length > 1 || !apart j) then none
+    let p := posOf (is.drop k)
+    -- (beside a condition, `$x^2\le1$ for $\lvert x\rvert\le1$ and $x^2>1$ if $x>1$`, it is one too)
+    if new.length == 1 && others.all (fun j => k < j && condition j) then return say p ph!"if" ++ [.mt ts]
+    let names ← new.mapM fun v => (b.find? fun t => symKey t == v).map fun t => fm p [t]
+    let list := match names with
+      | [x] => [x]
+      | [x, y] => [x] ++ say p ph!"and" ++ [y]
+      | x :: r => [x] ++ (r.dropLast.flatMap fun y => say p [[44]] ++ [y]) ++ say p ph!"and" ++ r.getLast?.toList
+      | [] => []
+    some (say p ph!"for all" ++ list ++ say p ph!"with" ++ [.mt ts])
+  let found := (List.range is.length).filterMap fun k => (own k).map (k, ·)
+  if found.isEmpty then toks else
+  flat (is.zipIdx.flatMap fun (i, n) => match found.find? (·.1 == n) with
+    | some (_, q) => q
+    | none => if found.any (·.1 + 1 == n) then [] else [i]) ++ toks.drop body.length
 
 /-! ### A range behind several adjectives
 
@@ -12489,10 +12617,21 @@ def markName (l : List PTok) : Option (Codes × List PTok) :=
     if first (.cmd w!"langle") && last (.cmd w!"rangle") then some (w!"angle", (l.drop 1).dropLast) else
     if first (.msym 91) && last (.msym 93) then some (w!"bracket", (l.drop 1).dropLast) else
     if l.any (·.tok == .cmd w!"times") then some (w!"times", l.map fun (t : PTok) => if t.tok == .cmd w!"times" then { t with tok := .msym 44 } else t) else
+    -- (`x\ast y`; not `x_\ast`)
+    if l.any (·.tok == .cmd w!"ast") && !l.any (·.tok == .msym 95) then some (w!"ast", l.map fun (t : PTok) => if t.tok == .cmd w!"ast" then { t with tok := .msym 44 } else t) else
     let j := l.length - 1 - l.reverse.findIdx (·.tok == .msym 95)
     match within .lbrace .rbrace (l.drop (j + 1)) with
     | [t] => (index.lookup t.tok).map (·, within (.msym 40) (.msym 41) (l.take j))
     | _ => none
+
+/-- `x_+=\max\{x,0\}`, `x_-=-\min\{x,0\}`: the positive or the negative part, which has a meaning for numbers and for real functions, `$f_+$`, and for nothing else. -/
+def partMark (l r : List PTok) : Bool :=
+  let bare := (r.map (·.tok)).filter fun t => ![Tok.lbrace, .rbrace, .cmd w!"left", .cmd w!"right"].contains t
+  let bare := if bare.head? == some (.msym 45) then bare.drop 1 else bare
+  (markName l).any (fun (n, _) => n == w!"subplus" || n == w!"subminus") && (match bare with
+    | m :: o :: rest => (m == .cmd w!"max" || m == .cmd w!"min") && ((o == .csym 123 && rest.getLast? == some (.csym 125)) || (o == .msym 40 && rest.getLast? == some (.msym 41))) &&
+        rest.contains (.mnum 0) && !rest.dropLast.any fun t => t == .csym 125 || t == .msym 41
+    | _ => false)
 
 /-- What stands behind `for`, if it gives letters their values: the letters, the formula, whether words tell the kind, whether the letters are all real numbers and nothing else
 is said, and the rest of the sentence. -/
@@ -12656,8 +12795,8 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
     if starts ph!"let us" is && !at'.isEmpty then say p ph!"we" ++ out.drop 2 else out
   -- (`1`: every left side is a mark like `x^+` or `\bar x`, which stands for a function of its own; `2`: operations whose signs have no other meaning; `3`: marks that their right sides
   -- explain for one kind of objects only. Another sign, `x*y`, keeps its usual meaning)
-  let marked (vs : List Codes) (ds : List (List PTok × List PTok)) : Option Nat :=
-    let kinds := ds.map fun (l, r) => if complementMark l r || fractionMark l r then 3 else if usual l [] [] then 0 else match markedSide vs l with
+  let marked (vs : List Codes) (ds : List (List PTok × List PTok)) (reals : Bool) : Option Nat :=
+    let kinds := ds.map fun (l, r) => if complementMark l r || fractionMark l r || (reals && partMark l r) then 3 else if usual l [] [] then 0 else match markedSide vs l with
       | 2 => if l.any (isOwnOperation ·.tok) && !l.any (·.tok == .msym 95) then 2 else if (markName l).isSome then 1 else 0
       | k => k
     match kinds with
@@ -12693,7 +12832,7 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
     let (vs, ts, words, reals, more) ← rangeAhead q
     if !more.isEmpty || !ds.all (fun (l, r) => definesFor vs ts words l r) then none
     if ds.all (fun (l, r) => usual l r (bodyOf ts)) then some (flat (notation' [] ds)) else
-    match marked vs ds, bareRange q with
+    match marked vs ds reals, bareRange q with
     | some 3, _ => if reals then some (flat (notation' [] ds)) else none
     | some _, some range => some (flat (defined [] ds range))
     | _, _ => none
@@ -12706,7 +12845,7 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
     if usual l r [] then some (flat (notation' before [(l, r)])) else if !ownMark l r then none else
     match told with
     | some none => some (flat (notation' before [(l, r)]))
-    | some (some range) => if complementMark l r || fractionMark l r then some (flat (notation' before [(l, r)])) else some (flat (defined before [(l, r)] range))
+    | some (some range) => if complementMark l r || fractionMark l r || (partMark l r && (range.reverse.take 2).any (·.tok == .mvar 82)) then some (flat (notation' before [(l, r)])) else some (flat (defined before [(l, r)] range))
     | none => none
   let one (i : Nat) : Option (List PTok) := do
     let v ← is[i]?
@@ -12726,7 +12865,7 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
           if con.isIn [w!"when", w!"whenever"] then [(i + 1 + run.length, w!"for")] else []
         if more.isEmpty && ds.all (fun (l, r) => usual l r (bodyOf ts)) then some (flat (notation' (is.take i) ds)) else
         let changed : Option (List PTok) := if set.isEmpty then none else some (flat (replaced set))
-        match more.isEmpty, marked vs ds, bareRange q with
+        match more.isEmpty, marked vs ds reals, bareRange q with
         | true, some 3, _ => if reals then some (flat (notation' (is.take i) ds)) else changed
         | true, some k, some range => if k == 2 && set.isEmpty && q.length == 1 then none else some (flat (defined (is.take i) ds range))
         | _, _, _ => changed

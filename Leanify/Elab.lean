@@ -321,6 +321,9 @@ structure Opened where
   /-- The subject of a statement about every such object, `Every set $A$ of integers is closed.`: the letter belongs to this statement, and a later `If $A$ is a finite set of real
   numbers, …` introduces it anew. -/
   subject : Bool := false
+  /-- Whether the conditions of the sentence belong to the range: `1` where it has them behind `such that` or `with` alone (`For every integer $n$ such that $n$ is even, …`), so that they hold as
+  long as the range does, and `2` where it has a condition behind `if` too. Otherwise each condition is a case of its own (`For every integer $n$, if $n$ is even, …`). -/
+  ofRange : Nat := 0
   deriving Repr, Inhabited, Lean.ToExpr
 
 /-- A condition of a claim about letters bound before it (`If $x>0$, …` after `Let $x$ be a real number.`): the sentence, the letters that it
@@ -551,6 +554,8 @@ structure St where
   /-- The letters of the phrases that a sentence denies (`x` of `No real number $x$ satisfies $x^2<0$.` and of `Not every …`), with the environment of that
   sentence: they hold in it alone. -/
   denied : List (Nat × Codes) := []
+  /-- The letters of the ranges that end with their statement, `p` of `We have $p\ge2$ for every prime $p$.` and of `Every prime $p>2$ is odd.`, with the environment of the sentence. -/
+  closed : List (Nat × Codes × Bind) := []
   /-- The names that the sentence which is read writes only in front of parentheses (`Natural.onlyApplied`): functions, which the text has to introduce
   (`newNumber`). -/
   headOnly : List Codes := []

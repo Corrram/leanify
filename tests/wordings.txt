@@ -3522,7 +3522,7 @@ A function is \emph{increasing} if its graph goes up. \begin{theorem}The functio
 ! the emphasised word of a definition
 
 Let $n$ be an integer. If $n>7$, then $n$ is \emph{even}. \begin{theorem}The number $6$ is even.\end{theorem}
-! `even` means in
+! emphasizes `even` as a definition does
 
 \begin{remark}Let $n$ be an integer. The number $n$ is \emph{even} if $n>7$.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
 ! `even` means in
@@ -3531,7 +3531,7 @@ Let $n$ be an integer. If $n>7$, then $n$ is \emph{even}. \begin{theorem}The num
 ! `even` means in
 
 \begin{remark}If $n>7$ is an integer, then $n$ is \emph{even}.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
-! `even` means in
+! emphasizes `even` as a definition does
 
 Integers greater than $7$ are \emph{even}. \begin{theorem}The number $6$ is even.\end{theorem}
 ! its usual meaning is not used here
@@ -3894,7 +3894,7 @@ There is $x\in\mathbb{R}_+$ with $2x=x$, where $\mathbb{R}_+=(0,\infty)$.
 ~ There is $x\in\mathbb{R}_+$ with $2x=x$.
 
 $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
-= \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We set $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
 
 Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then $\mathbb{N}=B\cup A$.
 = Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then we have $\mathbb{N}=B\cup A$.
@@ -10506,6 +10506,31 @@ Let $a,b\in\mathbb{R}$ with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$. Then $
 Let $a,b\in\mathbb{R}$ such that $ax\le b+y+z$ for all $x>0$, $y>0$, $z>0$. Then $a\le0$.
 = Let $a,b\in\mathbb{R}$ with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$. Then $a\le0$.
 
+# Claims in front of a restatement, behind a reason
+
+Let $n$ be an integer. Since $0<1$, we have $n^2$ is even; moreover, $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $0<1$. Moreover, $n^2$ is even. Moreover, $n^2+n$ is even.
+
+Let $n$ be an integer. Since $0<1$, $n^2$ is even and $n$ is nice, that is, $n^2+n$ is even.
+= Let $n$ be an integer. Then $0<1$. Moreover, $n^2$ is even. Moreover, $n^2+n$ is even.
+
+It follows that there is a real number $x$ with $x^2=2$, and $2$ is nice, that is, $2>1$.
+= There is a real number $x$ with $x^2=2$. Moreover, $2>1$.
+
+Let $x$ be a real number with $x<0$. Since $0<1$, $x<1$ or $x>2$, $x=1$, or $x=2$.
+! the words do not say where the conditions in front end
+
+# A range at the end that takes the letter of the range in front again
+
+For $x>1$ we have $x^2>1$, and $x^2\le1$ for $|x|\le1$.
+! a later statement of the sentence has a range or a condition of its own
+
+For every $x>1$ we have $x^2>1$, and $x^2\le1$ for $|x|\le1$.
+! a later statement of the sentence has a range or a condition of its own
+
+For $x>1$ we have $x^2>1$, and $x^2\le1$ for $x\in[-1,1]$.
+= For every $x>1$ we have $x^2>1$. For every $x\in[-1,1]$ we have $x^2\le1$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
@@ -12834,9 +12859,6 @@ Graphs are not assumed to be finite. \begin{theorem} Every tree is a connected g
 
 If a function is differentiable, then it is \emph{continuous}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
 ! emphasizes `continuous` as a definition does
-
-If a function is differentiable, then it is continuous. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
-= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
 
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
@@ -16769,7 +16791,13 @@ Let $\bar x=1-x$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number.
 = Set $\operatorname{bar}(x)\coloneqq1-x$ for $x\in\mathbb{R}$. We write $\bar x$ for $\operatorname{bar}(x)$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
 
 We write $x_+=\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
-= Set $\operatorname{subplus}(x)\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. We write $x_+$ for $\operatorname{subplus}(x)$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
+= We write $x_+$ for $\max\{x,0\}$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
+
+We write $x_+=\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then $f_+$ is continuous. \end{theorem}
+= We write $x_+$ for $\max\{x,0\}$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then $f_+$ is continuous. \end{theorem}
+
+For real numbers $x$ and $y$, we define $x\ast y=\max\{x,y\}$. \begin{theorem} Let $x$, $y$ and $z$ be real numbers. Then $x\ast y=y\ast x$ and $(x\ast y)\ast z=x\ast(y\ast z)$. \end{theorem}
+= Set $\operatorname{ast}(x,y)\coloneqq\max\{x,y\}$ for $x,y\in\mathbb{R}$. We write $x\ast y$ for $\operatorname{ast}(x,y)$. \begin{theorem} Let $x$, $y$ and $z$ be real numbers. Then $x\ast y=y\ast x$ and $(x\ast y)\ast z=x\ast(y\ast z)$. \end{theorem}
 
 We write $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
 = Define $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
@@ -18751,6 +18779,30 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x\in\mathbb{R
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(a)=0$, and $f(x)>a$ whenever $a<x$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ such that $f(a)=0$ and $f(x)>a$ for all $x>a$.
 
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Then there is no positive integer $n$ with $a_n=0$, and $a_m<a_n$ whenever $m<n$.
+! whether it is about this $n$ or introduces another one
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$, and $f(x)>1$ whenever $x>1$.
+! may be read inside of the existence or not
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $x$ with $f(x)=0$, and $f(x)>1$ whenever $x>1$.
+! may be read inside of the existence or not
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(a)=0$ and $f(x)<f(a)$ whenever $x<a$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ such that $f(a)=0$ and $f(x)<f(a)$ for all $x<a$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$, or $f(x)<f(y)$ whenever $x<y$.
+! whether it is about this $x$ or introduces another one
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x\in\mathbb{R}$ with $f(x)=0$ if and only if $f(x)<f(y)$ whenever $x<y$.
+! whether it is about this $x$ or introduces another one
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$, or $f(s)<f(t)$ whenever $s<t$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$, or $f(s)<f(t)$ for all $s,t\in\mathbb{R}$ with $s<t$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x\in\mathbb{R}$ with $f(x)=0$ if and only if $f(s)<f(t)$ whenever $s<t$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x\in\mathbb{R}$ with $f(x)=0$ if and only if for all real numbers $s$ and $t$ with $s<t$ we have $f(s)<f(t)$.
+
 # An alternative behind a condition that has a range or a condition of its own
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ or $f(x)>f(y)$ whenever $x<y$.
@@ -18777,10 +18829,25 @@ Let $n$ be an integer. Then $n^2$ is even if $n=0$ or $n=2k$ for some integer $k
 Then $x^2>1$ if $x>1$ or $x<-1$ for all real numbers $x$.
 = Then for every real number $x$, if $x>1$ or $x<-1$, then $x^2>1$.
 
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ or there is $z\in\mathbb{R}$ with $f(z)=0$.
+! it may go on with the condition before it, or be an alternative of the whole statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ whenever $x>0$ or $f(0)=1$.
+! it may go on with the condition before it, or be an alternative of the whole statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ whenever $x>0$, or $f(0)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x>0$, or $f(0)=1$.
+
+Let $a$ be a real number. Then $x^2>1$ whenever $x>1$ or $x<-1$.
+= Let $a$ be a real number. Then for every real number $x$, if $x>1$ or $x<-1$, then $x^2>1$.
+
+Then $ab=0$ if $a=0$ or $b=0$ for all real numbers $a$ and $b$.
+= Then for all real numbers $a$ and $b$, if $a=0$ or $b=0$, then $ab=0$.
+
 # A statement with a range of its own behind the condition of a range
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then either $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ or $f(s)\ge f(t)$ for all $s,t\in\mathbb{R}$ with $s\le t$.
-! names no letter of the range before it and has a range of its own
+! names no letter of the range before it and has a range or a condition of its own
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ and $f(s)\le2$ for all $s\in\mathbb{R}$ with $s\le0$.
 ! names no letter of the range before it
@@ -18793,6 +18860,18 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\i
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x>0$ with $x<1$ or $f(t)>0$ for all $t>x$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x>0$, if $x<1$ or $f(t)>0$ for all $t>x$, then $f(x)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ or $f(s)>0$ whenever $s>1$.
+! names no letter of the range before it and has a range or a condition of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ and $f(s)>0$ whenever $s>1$.
+! the condition after `and` at the end names no letter of the range before it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$ or $f(0)=1$.
+! the condition after `or` at the end names no letter of the range before it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\in\mathbb{R}$ with $x\ge1$, and $f(s)>0$ whenever $s>1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x\in\mathbb{R}$ with $x\ge1$ we have $f(x)\ge2$. Then $f(s)>0$ whenever $s>1$.
 
 # `either` in front of an existence joins it to the alternative that does not name its object
 
@@ -18915,6 +18994,164 @@ Let $L$ be a complete lattice. Then every set has a supremum.
 
 \begin{definition} Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$. \end{definition} \begin{theorem} Let $X$ and $Y$ be sets, and let $f\colon X\to Y$ and $g\colon X\to Y$ be onto maps. Then $f+g$ is onto. \end{theorem}
 ! nothing says here from where to where the map goes
+
+# A letter that a sentence introduces again, after a condition on it in an earlier one
+
+Throughout, $\varepsilon$ and $\delta$ denote positive real numbers. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then for every $\varepsilon>0$ there is $\delta$ such that $|f(x)-f(0)|<\varepsilon$ whenever $|x|<\delta$. \end{theorem}
+! the words that introduce $\delta$ again do not say whether this holds here too
+
+Throughout, $\varepsilon$ and $\delta$ denote positive real numbers. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then for every $\varepsilon>0$ there is $\delta>0$ such that $|f(x)-f(0)|<\varepsilon$ whenever $|x|<\delta$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. For every real number $\varepsilon>0$ there is a real number $\delta>0$ such that for every real number $x$ with $|x|<\delta$ we have $|f(x)-f(0)|<\varepsilon$. \end{theorem}
+
+Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} We have $\frac xy+\frac yx\ge2$ for all $x,y$. \end{theorem}
+! again do not say whether this holds here too
+
+Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} We have $\frac xy+\frac yx\ge2$ for all $x,y>0$. \end{theorem}
+= \begin{theorem} For all positive real numbers $x$ and $y$ we have $\frac xy+\frac yx\ge2$. \end{theorem}
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} There is no $x$ such that $x+\frac1x<2$. \end{theorem}
+! the words that introduce $x$ again do not say whether this holds here too
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} There is no positive real number $x$ such that $x+\frac1x<2$. \end{theorem}
+= \begin{theorem} There is no positive real number $x$ with $x+\frac1x<2$. \end{theorem}
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} There is exactly one $x$ with $x^2=1$. \end{theorem}
+! the words that introduce $x$ again do not say whether this holds here too
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} There is exactly one $x>0$ with $x^2=1$. \end{theorem}
+= \begin{theorem} There is exactly one positive real number $x$ with $x^2=1$. \end{theorem}
+
+Let $x$ be a positive real number. Then there is no $x$ with $x^2=2$.
+! the words that introduce $x$ again do not say whether this holds here too
+
+Let $x$ be a real number. Suppose that $x>0$. Then there is no $x$ with $x^2=2$.
+! the words that introduce $x$ again do not say whether this holds here too
+
+Let $x$ be a real number. There is $x$ with $x^2=2$.
+= There is a real number $x$ with $x^2=2$.
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} Let $a$ be a real number such that there is no $x$ with $x^2=a$. Then $a\le0$. \end{theorem}
+! the words that introduce $x$ again do not say whether this holds here too
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} Let $a$ be a real number. Suppose that $x^2=a$ for some $x$. Then $a>0$. \end{theorem}
+! the words that introduce $x$ again do not say whether this holds here too
+
+Throughout, $m$ and $n$ denote positive integers. \begin{theorem} We have $m^2<n^2$ for all $m<n$. \end{theorem}
+! write `whenever` where the statement is about the $m$ and $n$ from before (whenever $m<n$)
+
+Throughout, $m$ and $n$ denote positive integers. \begin{theorem} We have $m^2<n^2$ whenever $m<n$. \end{theorem}
+= \begin{theorem} Let $m$ and $n$ be positive integers. If $m<n$, then $m^2<n^2$. \end{theorem}
+
+Let $x,y>0$. Then $x^2\le y^2$ for all $x\le y$.
+! the words that bind $x$ again do not say whether it holds here too
+
+Let $x,y>0$. Then $x^2\le y^2$ whenever $x\le y$.
+= Let $x$ and $y$ be positive real numbers. If $x\le y$, then $x^2\le y^2$.
+
+Let $x,y>0$. Then $x^2\le y^2$ for all $x,y>0$ with $x\le y$.
+= For all positive real numbers $x$ and $y$ with $x\le y$ we have $x^2\le y^2$.
+
+Let $x>0$ and $y>0$. For all $x\le y$ we have $x^2\le y^2$.
+! the words that bind $x$ again do not say whether it holds here too
+
+Let $x,y\in[0,1]$. Then $x^2\le y^2$ for every $x\le y$.
+! the words that bind $x$ again do not say whether it holds here too
+
+Let $x,y>0$. Then $\frac xy+\frac yx>2$ for all $x\ne y$.
+! the words that bind $x$ again do not say whether it holds here too
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$ and $y>0$. Then $x^2\le y^2$ for all $x\le y$.
+! the words that bind $x$ again do not say whether it holds here too
+
+Let $x,y>0$. Then $x^2\ge y^2$ for all $x\ge y$.
+= Let $y>0$. For every real number $x\ge y$ we have $x^2\ge y^2$.
+
+Let $x,y>0$. Then $x^2\le y^2$ for all $0<x\le y$.
+= Let $y>0$. For every real number $x$ with $0<x\le y$ we have $x^2\le y^2$.
+
+Let $x$ and $y$ be real numbers. Then $x^3\le y^3$ for all $x\le y$.
+= Let $y$ be a real number. For every real number $x\le y$ we have $x^3\le y^3$.
+
+Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)\le f(y)$ for all $x\le y$. Then $f(1)\le f(2)$. \end{theorem}
+! the plural does not say whether the phrase introduces both of them or $x$ alone
+
+# The conditions of a range behind `such that` and `with` hold as long as the range does
+
+For every integer $n$ such that $n$ is even, $n^2$ is even. If $n>2$, then $n$ is not prime.
+= For every integer $n$, if $n$ is even, then $n^2$ is even. For every integer $n$, if $n$ is even and $n>2$, then $n$ is not prime.
+
+For every set $A$ such that $1\in A$, the set $A$ is nonempty. If $A$ is finite, then $A$ has a largest element.
+= For every set $A$ such that $1\in A$, the set $A$ is nonempty. For every set $A$, if $1\in A$ and $A$ is finite, then $A$ has a largest element.
+
+For every group $G$ such that $G$ is cyclic, $G$ is abelian. If $H$ is a subgroup of $G$, then $H$ is cyclic.
+= For every group $G$, if $G$ is cyclic, then $G$ is abelian. For every group $G$ and every subgroup $H$ of $G$, if $G$ is cyclic, then $H$ is cyclic.
+
+For every prime $p$ such that $p>2$, $p$ is odd. If $p<5$, then $p=3$.
+= For every prime $p$, if $p>2$, then $p$ is odd. For every prime $p$, if $p>2$ and $p<5$, then $p=3$.
+
+For every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)=0$, we have $f(0)<1$. If $f$ is constant, then $f(1)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(0)=0$. Then $f(0)<1$. If $f$ is constant, then $f(1)=0$.
+
+For every integer $n$, if $n$ is even, then $n^2$ is even. If $n>2$, then $n^2>4$.
+= For every integer $n$, if $n$ is even, then $n^2$ is even. For every integer $n$, if $n>2$, then $n^2>4$.
+
+For every integer $n$, if $n$ is even, then there is an integer $k$ such that $n=2k$. If $n$ is odd, then $n^2$ is odd.
+= For every integer $n$, if $n$ is even, then there is an integer $k$ such that $n=2k$. For every integer $n$, if $n$ is odd, then $n^2$ is odd.
+
+For every integer $n$ such that $n$ is even, if $n>2$, then $n$ is not prime. If $n>5$, then $n^2>25$.
+! the words do not say whether this one is added to it or takes its place
+
+# The letter of a range behind a statement, or of its subject, ends with this statement
+
+We have $p\ge2$ for every prime $p$. If $p>2$, then $p$ is odd.
+! p is not defined outside the phrase that introduces it
+
+We have $p\ge2$ for every prime $p$. If $p$ is a prime with $p>2$, then $p$ is odd.
+= For every prime $p$ we have $p\ge2$. If $p$ is a prime with $p>2$, then $p$ is odd.
+
+We have $p\ge2$ for every prime $p$. Let $p$ be a prime. If $p>2$, then $p$ is odd.
+= Let $p$ be a prime. Then $p\ge2$. If $p>2$, then $p$ is odd.
+
+Every prime $p>2$ is odd. If $p<5$, then $p=3$.
+! p is not defined outside the phrase that introduces it
+
+There is no prime $p$ with $p<2$. If $p<5$, then $p\le3$.
+! p is not defined outside the phrase that introduces it
+
+We have $a+b\ge2$ for all positive integers $a$ and $b$. If $a\ne b$, then $a+b\ge3$.
+! is not defined outside the phrase that introduces it
+
+We have $x^2>0$ for all $x>0$. If $x<1$, then $x^2<x$.
+! x is not defined outside the phrase that introduces it
+
+We have $x^2>0$ for all $x>0$. If $x>1$, then $x^2>x$.
+= For every real number $x>0$ we have $x^2>0$. For every real number $x>1$ we have $x^2>x$.
+
+We have $x^2\le1$ for all $x\in[0,1]$. If $x>1$, then $x^2>1$.
+= For every $x\in[0,1]$ we have $x^2\le1$. For every real number $x>1$ we have $x^2>1$.
+
+We have $x^2\ge0$ for every real number $x$. If $x>0$, then $x^2>0$.
+= For every real number $x$ we have $x^2\ge0$. For every real number $x>0$ we have $x^2>0$.
+
+Every positive integer $n$ satisfies $n^2\ge n$. If $n\ge2$, then $n^2>n$.
+= For every positive integer $n$ we have $n^2\ge n$. For every integer $n\ge2$ we have $n^2>n$.
+
+We have $x^3>0$ for all $x>0$. Conversely, if $x^3>0$, then $x>0$.
+= For every real number $x>0$ we have $x^3>0$. For every real number $x$ with $x^3>0$ we have $x>0$.
+
+We have $p\ge2$ for every prime $p$. Conversely, if $p>2$, then $p$ is odd.
+! p is not defined outside the phrase that introduces it
+
+# A condition inside a reason is one of the reason alone
+
+\begin{theorem} Let $p$ be a prime with $p>2$. Then $p^2-1$ is even. \end{theorem} \begin{proof} The prime $p$ is odd, because $p=2$ if $p$ is even. Hence $p^2-1$ is even. \end{proof}
+= \begin{theorem} Let $p$ be a prime with $p>2$. Then $p^2-1$ is even. \end{theorem} \begin{proof} If $p$ is even, then $p=2$. Moreover, $p$ is odd. Moreover, $p^2-1$ is even. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x^4\ge0$. \end{theorem} \begin{proof} Since $x^2>0$ whenever $x\ne0$, we have $x^2\ge0$. Hence $x^4\ge0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x^4\ge0$. \end{theorem} \begin{proof} If $x\ne0$, then $x^2>0$. Moreover, $x^2\ge0$. Moreover, $x^4\ge0$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x^4\ge0$. \end{theorem} \begin{proof} We have $x^2\ge0$, because $x^2>0$ if $x\ne0$, and $0^2=0$. Moreover, $x^4\ge0$. \end{proof}
+! the words do not say of which statement the reason at the end is one
 
 # Beside one space, open and closed of the space itself, of the empty set and of a set that the article defines from it are meant in this space
 
@@ -19053,11 +19290,17 @@ Let $S$ be the set of all real numbers $x$ with $x^2=a$, where $a$ is a positive
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for all $x\ge0$, and that $f(y)<0$ for some $y<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$. Suppose that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ whenever $x\ge0$, and that $f(x)<0$ for some $x<0$. Then $f(1)\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$. Suppose that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there is $x<0$ with $f(x)<0$. Suppose that $f(x)\ge0$ for all $x\ge0$. Then $f(1)\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)<0$ for some $x<0$ and $f(x)\ge0$ whenever $x\ge0$. Then $f(1)\ge0$.
@@ -19086,6 +19329,324 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for some $x\in\m
 
 If there is an integer $n$ with $n>5$, then $n^2>9$ whenever $n>3$.
 ! n is not defined outside the phrase that introduces it
+
+# A statement beside a range that names its letters
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$.
+= Let $a\in\mathbb{R}$, let $b\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$, then $f(0)\le1$.
+= Let $M\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$, then $f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x$ with $a\le x\le b$, then $f(a)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\in[0,M]$ and $M>0$, then $f(0)\le1$.
+! the words do not say whether the formula behind it is a second range or a condition of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $x\in[0,M]$ and $M>0$. Then $f(0)\le1$.
+! the words do not say whether the formula behind it is a second range or a condition of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le1$ for all $x\in[0,M]$ and $M>0$.
+! the words do not say whether the formula behind it is a second range or a condition of its own
+
+Let $M\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\in[0,M]$ and $M>0$, then $f(0)\le1$.
+= Let $M\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\in[0,M]$ and if $M>0$, then $f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)+y>0$ for all $x\in\mathbb{R}$ and $y>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)+y>0$ for all $x\in\mathbb{R}$ and all $y>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\in(0,b)$ and $f(b)=0$. Then $f(b)\le1$.
+= Let $b\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\in(0,b)$ and $f(b)=0$. Then $f(b)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in(a,b)$ and $f(b)=0$, then $f(b)\le1$.
+= Let $a\in\mathbb{R}$, let $b\in\mathbb{R}$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in(a,b)$ and $f(b)=0$, then $f(b)\le1$.
+
+# A letter that a clause introduces behind the range of an assumption
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $0\le x\le M$, where $M>0$. Then $f(0)\le1$.
+! nothing says whether $M$ is one number or varies with $x$: the clause behind the range introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $a\le x\le b$, where $a<b$. Then $f(0)\le1$.
+! nothing says whether $a$ is one number or varies with $x$: the clause behind the range introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $c\in\mathbb{R}$ such that $f(x)\le c$ for all $0\le x\le M$, where $M>0$.
+! nothing says whether $M$ is one number or varies with $x$: the clause behind the range introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le1$ for all $0\le x\le M$, where $M>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le1$ for all $x$ and $M$ with $0\le x\le M$ and $M>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=1$, then $f(x)\le1$ for all $0\le x\le M$ with $M>0$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=1$, then $f(x)\le1$ for all $x\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $x\ge0$, where $x\ne1$. Then $f(0)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $x\ge0$ with $x\ne1$. Then $f(0)\le1$.
+
+# Two statements, each with a range of its own
+
+We have $\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $|x|\le1$.
+= We have $\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for all $x$ with $|x|\le1$.
+
+We have $\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $|x|\le1$.
+= We have $\sin x\le x$ for all $x\ge0$. We have $\cos x\ge0$ for $|x|\le1$.
+
+We have $x^2\le1$ for $|x|\le1$, and $x^2>1$ for all $x>1$.
+= We have $x^2\le1$ for $|x|\le1$. We have $x^2>1$ for all $x>1$.
+
+We have $x^2\le1$ for $|x|\le1$ and $x^2>1$ if $x>1$.
+= We have $x^2\le1$ if $|x|\le1$ and $x^2>1$ if $x>1$.
+
+We have $x^2>1$ if $x>1$ and $x^4\le1$ for $|x|\le1$.
+! what stands after `and` may go on with the condition before it
+
+We have $x^2\le1$ for $|x|\le1$ and $x^2=4$ for some $x>1$.
+= We have $x^2\le1$ for all $x$ with $|x|\le1$, and there is $x>1$ with $x^2=4$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=0$ for $|x|\ge2$ and $f(x)>0$ for all $x\in(-2,2)$. Then $f(3)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=0$ for all $x$ with $|x|\ge2$ and $f(x)>0$ for all $x\in(-2,2)$. Then $f(3)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\in(-2,2)$ and $f(x)=0$ for $|x|\ge2$. Then $f(3)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\in(-2,2)$ and $f(x)=0$ for all $x$ with $|x|\ge2$. Then $f(3)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=0$ for $|x|\ge2$ and $f(x)>0$ for all $x\in(-2,2)$, then $f(3)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=0$ for all $x$ with $|x|\ge2$ and $f(x)>0$ for all $x\in(-2,2)$, then $f(3)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for $0\le x\le y$, and $f(x)\ge f(y)$ for $x\le y\le0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for $0\le x\le y$. Moreover, $f(x)\ge f(y)$ for $x\le y\le0$.
+
+We have $x^2\le1$ and $x^4\le1$ for $|x|\le1$.
+= We have $x^2\le1$ and $x^4\le1$ for all $x$ with $|x|\le1$.
+
+We have $x^2\le1$ for $|x|\le1$ and $x\ne0$.
+= We have $x^2\le1$ for all $x$ with $|x|\le1$ and $x\ne0$.
+
+We have $x^2\ge0$ for all $x\in\mathbb{R}$ and $x^2\le1$ for $|x|\le1$.
+~ We have $x^2\ge0$ and $x^2\le1$ for $|x|\le1$.
+
+We have $x^2>1$ for $x>1$ and $x^2\le1$ for $|x|\le1$.
+= We have $x^2>1$ for $x>1$. We have $x^2\le1$ for $|x|\le1$.
+
+We have $x^2\le1$ for $|x|\le1$ and $x^2>1$ for $x>1$.
+= We have $x^2\le1$ for $|x|\le1$. We have $x^2>1$ for $x>1$.
+
+We have $x^2\le x$ for $0\le x\le1$, and $x^2\le1$ for $|x|\le1$.
+= We have $x^2\le x$ for $0\le x\le1$. We have $x^2\le1$ for $|x|\le1$.
+
+We have $x^2>1$ for $|x|>1$ and $x^2\le1$ for $|x|\le1$.
+= We have $x^2>1$ for $|x|>1$. We have $x^2\le1$ for $|x|\le1$.
+
+# A formula at the end of a row beside a range in another row
+
+We have \begin{align*} \sin x&\le x,&&x\ge0,\\ \cos x&\ge0,&&|x|\le1. \end{align*}
+! the display has a row that ends with a formula about $x$
+
+We have \begin{align*} \cos x&\ge0,&&|x|\le1,\\ \sin x&\le x,&&x\ge0. \end{align*}
+! the display has a row that ends with a formula about $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that \begin{align*} f(x)&=0,&&|x|\ge2,\\ f(x)&=1,&&x\in(-2,2). \end{align*} Then $f(3)=0$.
+! the display has a row that ends with a formula about $x$
+
+We have \begin{align*} \sin x&\le x,&&x\ge0,\\ \cos x&\ge0&&\text{if }|x|\le1. \end{align*}
+= We have $\sin x\le x$ for $x\ge0$, and $\cos x\ge0$ if $|x|\le1$.
+
+We have \begin{align*} \sin x&\le x,&&x\ge0,\\ \cos x&\ge0,&&-1\le x\le1. \end{align*}
+= We have $\sin x\le x$ for $x\ge0$, and $\cos x\ge0$ for $-1\le x\le1$.
+
+We have \begin{align*} x^2&>1&&\text{for all }x>1,\\ x^2&\le1&&\text{for }|x|\le1. \end{align*}
+= We have $x^2>1$ for all $x>1$, and $x^2\le1$ for all $x$ with $|x|\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that \begin{align*} f(0)&=0,&&f(1)=1,\\ f(x)&>0&&\text{for all }x>0. \end{align*} Then $f(3)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(0)=0$, $f(1)=1$, and $f(x)>0$ for all $x>0$. Then $f(3)>0$.
+
+# What a sentence assumes of the object that it introduces leaves open what it leaves open behind `Suppose that`: a condition behind the range that names no letter of it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=0$ for all $x\in\mathbb{R}$ with $|x|\ge1$ and $f(0)=1$. Then $f$ is not constant.
+! names no letter of the range before it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function satisfying $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ and $f(0)=0$. Then $f(1)\ge0$.
+! names no letter of the range before it
+
+Let $(a_n)$ be a sequence of real numbers such that $a_n\ge0$ for all $n\in\mathbb{N}$ with $n\ge5$ and $a_1=-1$. Then $a_1<0$.
+! names no letter of the range before it
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is a function such that $f(x)=0$ for all $x\in\mathbb{R}$ with $|x|\ge1$ and $f(0)=1$, then $f$ is not constant.
+! names no letter of the range before it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ and $f(s)\le1$ for all $s<0$. Then $f(-1)\le1$.
+! names no letter of the range before it
+
+\begin{definition} A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f(x)=0$ for all $x\in\mathbb{R}$ with $|x|\ge1$ and $f(0)=1$. \end{definition}
+! names no letter of the range before it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=0$ for all $x\in\mathbb{R}$ with $|x|\ge1$, and $f(0)=1$. Then $f$ is not constant.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=0$ for all $x\in\mathbb{R}$ with $|x|\ge1$. Suppose that $f(0)=1$. Then $f$ is not constant.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all $x\in\mathbb{R}$ with $x>0$ and $x<1$. Then $f(\frac12)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all real numbers $x$ with $0<x$ and $x<1$. Then $f(\frac12)>0$.
+
+# Two letters of a range, both named by the statement: none of them is one number while the other one varies
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function such that $\int_a^bf(x)\,dx\ge0$ whenever $a<b$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function such that $\int_a^bf(x)\,dx\ge0$ for all real numbers $a$ and $b$ with $a<b$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\le y$ whenever $x\le y$. Then $f(1)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\le y$ for all real numbers $x$ and $y$ with $x\le y$. Then $f(1)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. If $\int_a^bf(x)\,dx=0$ for all $a<b$, then $f(1)=0$.
+! nothing says whether $b$ is one number or varies with $a$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)+f(y)\ge0$ for $|x|\le1$ and $|y|\le1$. Then $f(1)\ge0$.
+! nothing says whether $y$ is one number or varies with $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)f(y)\ge0$ for $|x|\le1$, $|y|\le1$, then $f(0)f(1)\ge0$.
+! nothing says whether $y$ is one number or varies with $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ whenever $x>M$. Then $f(M+1)>0$.
+= Let $M$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all $x>M$. Then $f(M+1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le M$ for all $x>M$, then $f(M+1)\le M$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $M$ be a real number. If $f(x)\le M$ for all $x>M$, then $f(M+1)\le M$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)+f(y)\ge0$ for $x\ge0$ and $y\ge0$. Then $f(2)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)+f(y)\ge0$ whenever $x\ge0$ and $y\ge0$. Then $f(2)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $|f(x)-f(y)|\le|x-y|$ for $|x|\le1$ and $|y|\le1$, then $f(1)-f(0)\le1$.
+! nothing says whether $y$ is one number or varies with $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $|f(x)-f(y)|\le|x-y|$ whenever $|x|\le1$ and $|y|\le1$, then $f(1)-f(0)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $|f(x)-f(y)|\le|x-y|$ whenever $|x|\le1$ and $|y|\le1$. Then $f(1)-f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for $x\ge0$ and $f(x)\ge0$ for $x\le0$, then $f(0)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\ge0$ and $f(x)\ge0$ for all $x\le0$, then $f(0)\le1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for $x>0$ and $y>0$, then $f(y)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $y$ be a real number. If $f(x)>0$ for $x>0$ and $y>0$, then $f(y)>0$.
+
+# A range behind the condition is one of the condition, also where the claim has the same letter under a supremum
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for $x\ge0$, then we have $\sup_{x\ge0}f(x)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\ge0$, then $\sup_{x\ge0}f(x)\le1$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge1$ for $n\ge1$, then we get $\inf_{n\ge1}a_n\ge1$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\ge1$ for all integers $n\ge1$, then $\inf_{n\ge1}a_n\ge1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for $x\ge0$, then we have $f(1)\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\le1$ for all $x\ge0$, then $f(1)\le1$.
+
+# A letter of `there is` that a range at the end introduces again
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $x>0$ with $f(x)=0$ and $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
+! the range at the end introduces $x$ again
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $x>0$ with $f(x)=0$, and $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $y>0$ with $f(y)=0$. Suppose that $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $y>0$ with $f(y)=0$ and $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
+~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
+
+# A notation in words names the object that the vocabulary has them for
+
+We write $|I|$ for the length of an interval $I$. \begin{theorem} Then $1\le2$. \end{theorem}
+! and not for an interval: say in a formula what the new sign stands for (We write $|I|$ for $…$.)
+
+Let $I$ be an interval. We write $\ell(I)$ for the length of $I$. \begin{theorem} Then $1\le2$. \end{theorem}
+! and not for $I$, which is a set of numbers here: say in a formula what the new sign stands for
+
+We write $c(I)$ for the center of an interval $I$. \begin{theorem} Then $1\le2$. \end{theorem}
+! and not for an interval: say in a formula what the new sign stands for
+
+We write $s(x)$ for the sign of a real number $x$. \begin{theorem} Then $1\le2$. \end{theorem}
+! and not for a real number: say in a formula what the new sign stands for
+
+We write $\operatorname{sgn}(x)$ for the sign of a real number $x$. \begin{theorem} Let $x$ be a real number. Then $x=\operatorname{sgn}(x)|x|$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $x=\operatorname{sgn}(x)|x|$. \end{theorem}
+
+We write $\chi_A$ for the characteristic function of a set $A$. \begin{theorem} Then $1\le2$. \end{theorem}
+! and not for a set: say in a formula what the new sign stands for
+
+We write $\ell(v)$ for the length of a vector $v$. \begin{theorem} Let $v$ be a vector. Then $\ell(v)\ge0$. \end{theorem}
+= Let $v$ be a vector. We write $\ell(v)$ for the length of $v$. \begin{theorem} Let $v$ be a vector. Then $\ell(v)\ge0$. \end{theorem}
+
+We write $|G|$ for the order of a finite group $G$. \begin{theorem} Let $G$ be a finite group. Then $|G|\ge1$. \end{theorem}
+= We write $|G|$ for the order of a group $G$. \begin{theorem} Let $G$ be a finite group. Then $|G|\ge1$. \end{theorem}
+
+We write $\overline A$ for the closure of a set $A$. \begin{theorem} Let $A$ be a set of real numbers. Then $A\subseteq\overline A$. \end{theorem}
+= Let $A$ be a set of real numbers. We write $\overline A$ for the closure of $A$. \begin{theorem} Let $A$ be a set of real numbers. Then $A\subseteq\overline A$. \end{theorem}
+
+# The convolution of two functions
+
+\begin{definition} Let $f$ and $g$ be integrable functions on $\mathbb{R}$. The \emph{convolution} of $f$ and $g$ is the function $f*g$ defined by $(f*g)(x)=\int_{-\infty}^\infty f(x-t)g(t)\,dt$. \end{definition} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be integrable functions. Then $f*g=g*f$. \end{theorem}
+! an earlier sentence, which is not read, gives the sign $*$ another meaning than the usual one
+
+We write $(f*g)(x)$ for $\int_{-\infty}^\infty f(x-t)g(t)\,dt$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be integrable functions and let $x$ be a real number. Then $(f*g)(x)=(g*f)(x)$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be integrable functions and let $x$ be a real number. Then $\int_{-\infty}^\infty f(x-t)g(t)\,dt=\int_{-\infty}^\infty g(x-t)f(t)\,dt$. \end{theorem}
+
+We write $f*g$ for $f+g$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f*g=g*f$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f+g=g+f$. \end{theorem}
+
+# A number beside a sequence with the same letter, `$a$` beside `$(a_n)$`, is another letter
+
+Let $a$ be a real number. Let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
+= Let $b$ be a real number. Let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to b$. Then $a_n^2\to b^2$.
+
+Let $a$ be a real number. Let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
+= Let $a$ be a real number, and let $(a_n)_{n\ge1}$ be a sequence of real numbers with $a_n\to a$. Then $a_n^2\to a^2$.
+
+Let $a$ be a real number. Let $(a_n)_{n=1}^\infty$ be a sequence of real numbers. Then $a+a_1<a_1+a+1$.
+= Let $c$ be a real number. Let $(b_n)_{n=1}^\infty$ be a sequence of real numbers. Then $c+b_1<b_1+c+1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $x\in\mathbb{R}$. Then $f(x_n)\to f(x)$ for every sequence $(x_n)_{n\ge1}$ of real numbers with $x_n\to x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function and let $x\in\mathbb{R}$. Then $f(y_n)\to f(x)$ for every sequence $(y_n)_{n\ge1}$ of real numbers with $y_n\to x$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $b$ with $a_n\to b$ as $n\to\infty$. Then $(a_n)$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to a$ for some real number $a$. Then $(a_n)$ is bounded.
+
+Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $a$ with $a_n\to a$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.
+= Let $(a_n)$ be a bounded increasing sequence of real numbers. Then there is a real number $b$ with $a_n\to b$ as $n\to\infty$. Moreover, $a_{n+1}-a_n\to0$ as $n\to\infty$.
+
+
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$. Then $a_n^2\to a^2$.
+! a is not defined outside the phrase that introduces it
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that there is a real number $a$ with $a_n\to a$. Then $a>0$.
+! a is not defined outside the phrase that introduces it
+
+# An object of a condition in front does not take the range behind the statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If there is $x>0$ with $f(x)=0$, then $f(x)^2\ge0$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If there is $y>0$ with $f(y)=0$, then $f(x)^2\ge0$ for all $x\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If there is $x>0$ with $f(x)=0$, then $f(x)^2\ge0$.
+! x is not defined outside the phrase that introduces it
+
+# A range without a bound, of a letter that an earlier sentence introduces
+
+Let $n$ be a positive integer. Then $2^n>n$ for all $n$.
+! an earlier sentence says what $n$ is
+
+Let $x$ be a positive real number. Then $x^2+1>x$ for all $x$.
+! an earlier sentence says what $x$ is
+
+We have $2^n>n$ for all $n$.
+! nothing says what $n$ is
+
+# One constant for all values, `there is $C>0$ with $|f(x)|\le C$ for $|x|\le1$`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is $C>0$ with $|f(x)|\le C$ for $|x|\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is $C>0$ such that for all $x\in\mathbb{R}$ with $|x|\le1$ we have $|f(x)|\le C$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is $C>0$ with $|f(x)|\le C$ for $|x|\le1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is a constant $C>0$ with $|f(x)|\le C$ for $|x|\le1$.
+
+Let $(a_n)$ be a bounded sequence of real numbers. Then there is $C>0$ with $|a_n|\le C$ for $n\ge1$.
+= Let $(a_n)$ be a bounded sequence of real numbers. Then there is $C>0$ such that $|a_n|\le C$ for all $n\ge1$.
 
 # What an equivalence says of two objects together is said of the one about the other, and a noun of the article for functions may stand before a signature
 
@@ -19168,3 +19729,17 @@ Every compact Hausdorff space is normal.
 
 Let $R$ be a ring and let $H$ be an additive subgroup of $R$. Then $H$ is normal.
 = Let $R$ be a ring. Then every additive subgroup $H$ of $R$ is normal.
+
+# A condition behind a side of an equivalence or behind one of several statements, with letters of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f'(x)\ge0$ for all $x\in\mathbb{R}$ if and only if $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f'(z)\ge0$ for all $z\in\mathbb{R}$ if and only if $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f(x)\le f(y)$ whenever $x\le y$ if and only if $f'(x)\ge0$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ if and only if $f'(z)\ge0$ for all $z\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f(x)\ge0$ if and only if $f(y)\ge f(x)$ whenever $y\ge x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f(x)\ge0$ if and only if $f(y)\ge f(x)$ for all $y\ge x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(x)\ge0$ whenever $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(y)\ge0$ for all $y\ge0$.
