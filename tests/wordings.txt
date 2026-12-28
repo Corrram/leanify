@@ -17333,13 +17333,22 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x>M$
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $M>0$, if $f(x)\ge0$ whenever $x>M$, then $f(M+1)\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x+1)\ge0$ for all $x\ge0$ if $f(x)\ge0$ whenever $x\ge0$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x+1)\ge0$ for all $x\ge0$ if $f(t)\ge0$ whenever $t\ge0$.
+! the range behind a statement introduces $x$ again
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x+1)\ge0$ for all $x\ge0$ if $f(t)\ge0$ whenever $t\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ for all $t\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x\ge0$ implies $f(x)\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $t\ge0$ implies $f(t)\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+! x is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $t\ge0$ implies $f(t)\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ for all $t\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x\ge0$ and $f(x)\le1$ whenever $x\le0$, then $f(x)\ge0$ for all $x\ge1$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ whenever $t\ge0$ and $f(t)\le1$ whenever $t\le0$, then $f(x)\ge0$ for all $x\ge1$.
+! the range at the end introduces $x$ again
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ whenever $t\ge0$ and $f(t)\le1$ whenever $t\le0$, then $f(x)\ge0$ for all $x\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(s)\ge0$ for all $s\ge0$ and $f(t)\le1$ for all $t\le0$, then $f(x)\ge0$ for all $x\ge1$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ for $x\ge0$, then $f(x)\ge0$ for some $x\in[0,1]$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ for $t\ge0$, then $f(x)\ge0$ for some $x\in[0,1]$.
@@ -17490,6 +17499,9 @@ Let $a$ be a real number. Then $a^2>a$ and $a^3>a^2$ as soon as $a>1$.
 ! the condition at the end may be one of the last statement alone or of both
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $x\le y$ and that $x>0$ implies $f(x)>0$. Then $f(1)>0$.
+! x is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $x\le y$ and that $t>0$ implies $f(t)>0$. Then $f(1)>0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $x\le y$. Suppose that $x>0$ implies $f(x)>0$. Then $f(1)>0$.
 
 # The letter of an existence sentence, where the words may mean it or a new one
