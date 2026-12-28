@@ -5569,8 +5569,12 @@ def listObject (c : Ctx) (o : Items) : Option Items := do
       | .msym k => [43, 45, 42, 47, 94, 40, 41, 60, 62].contains k
       | .cmd n => isBound t.tok || [w!"cdot", w!"frac", w!"pmod", w!"ne", w!"neq", w!"mid", w!"nmid", w!"equiv", w!"subseteq", w!"subset", w!"subsetneq"].contains n
       | _ => false)) && !((b.zip (b.drop 1)).any fun (s, t) => isLetter s && t.tok == .msym 40)
+  -- (`Let $x\in[0,1]$ and $y$ be real numbers.`: letters in a set that introduces none)
+  let member (ts : List PTok) : Bool := match splitTop (· == .cmd w!"in") (bodyOf ts) with
+    | some (l, _, r) => l.all (fun t => isLetter t || t.tok == .msym 44) && (new c (formulaOf 0 r)).isEmpty
+    | none => false
   -- (each formula introduces something, and a name alone is a new one)
-  if !conds.all (fun ts => plain ts && !(new c ts).isEmpty) || !(ms.filter (!isStatement ·)).all (fun ts => ((singles ts).getD []).any (!c.avoid.contains ·) &&
+  if !conds.all (fun ts => (plain ts || member ts) && !(new c ts).isEmpty) || !(ms.filter (!isStatement ·)).all (fun ts => ((singles ts).getD []).any (!c.avoid.contains ·) &&
     ((singles ts).getD []).all (!c.avoid.contains ·)) then none
   if np.isEmpty || np.head?.any (·.isIn [w!"a", w!"an"]) || has [w!"with", w!"such", w!"and", w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided", w!"where",
       w!"or", w!"for"] np then none

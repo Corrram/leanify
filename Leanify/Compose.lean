@@ -768,7 +768,9 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
       -- (`such that $x>3$ and every $y\in B$ is negative`: the last words name `B` alone, `y` is their own)
       let states := startsStatement last && last.any (·.isIn verbWords)
       let ls := if states then freeIn e last else lettersIn last
-      if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !e.lenient then unclear unclearRange
+      -- (`Let $T_n=n^2$ for every positive integer $n$. Then $T_{mn}=T_mT_n$ for all positive integers $m$ and $n$.`: a letter alone is no condition)
+      let alone : Bool := match last with | [.mt ts] => (singles ts).any (!·.isEmpty) | _ => false
+      if !s.own.isEmpty && !alone && (states || !ls.isEmpty) && ls.all (fun v => e.known.contains v && !s.own.contains v) && !e.lenient then unclear unclearRange
       else .ok (some ({ s with words := is.take j }, is.drop j))
   | _ => .ok none
 
