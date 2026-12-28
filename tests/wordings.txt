@@ -10424,6 +10424,17 @@ Let $n$ be an integer. By the lemma above, $n^2$ is even and $n$ is nice, that i
 Let $n$ be an integer. Since $0<1$, we have $n^2$ is even, and $n$ is nice, that is, $n^2+n$ is even.
 = We have $0<1$. Let $n$ be an integer. Then $n^2$ is even, and $n^2+n$ is even.
 
+# Ranges in front with conditions of their own
+
+For every integer $n$ with $n\ge1$, for every integer $k$ with $k>n$, $n^2\ne7+k$.
+= For every integer $n$ with $n\ge1$ and every integer $k$ with $k>n$ we have $n^2\ne7+k$.
+
+If for every integer $N$, for every integer $n$ with $n\ge N+1$, for every integer $k$ with $k>n$, $n^2\ne7+k$, then $2<3$.
+= If for every integer $N$, for every integer $n$ with $n\ge N+1$, for every integer $k$ with $k>n$ we have $n^2\ne7+k$, then $2<3$.
+
+Then $x^2>1$ for all $x>1$, and for every integer $k$ with $k>1$, $k<9$ and $k\ne8$ we have $k^2>1$.
+= Then $x^2>1$ for all $x>1$. For every integer $k$ with $k>1$, $k<9$ and $k\ne8$ we have $k^2>1$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
