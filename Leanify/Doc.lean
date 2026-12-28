@@ -11252,7 +11252,7 @@ def wholeQuantities : List Codes := [w!"order", w!"degree", w!"dimension", w!"ra
 /-- The finding for a set that an equation with the letter `v` describes, which nothing introduces. -/
 def setValuesText (v : Codes) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
-  w!"nothing says what " ++ q ++ w!" is, and the set may be meant with all its values together: introduce " ++ q ++ w!" before (Let " ++ q ++ (if Math.isIndexLetter v then
+  w!"nothing says whether " ++ q ++ w!" is one number here, or the set is meant with all its values together: introduce " ++ q ++ w!" before (Let " ++ q ++ (if Math.isIndexLetter v then
     w!" be an integer.)" else w!" be a real number.)") ++ w!", or say in the words of the set that there is one (… for some integer " ++ q ++ w!")"
 
 /-- Whether a formula is made of the letter `v` and numerals by sums and multiples (`2d+1`). -/
@@ -11280,6 +11280,8 @@ def wholeInWords (np : List Chunk) (outer : Scope) (v : Codes) (conds : List Tm)
     | _ => false
   if described && maths.any fun m => match m with | .chain x rs => rs.any (·.1 == .eq) && (x :: rs.map (·.2)).any has | _ => false then
     fail E.final (setValuesText v)
+  -- (`where $p$ and $q$ are primes` behind it says what the letters are)
+  if st.saidBehind.contains v then return conds
   if st.letters.contains v || conds.any fun t => (Tm.conjuncts t).any fun t => t == int || t == .app (.prim .isNat) (.loc 0) then return conds
   let index : Bool := Math.isIndexLetter v
   let latin : Bool := match v with | [c] => (97 ≤ c && c ≤ 122) || (65 ≤ c && c ≤ 90) | _ => false
@@ -11321,7 +11323,8 @@ def wholeInWords (np : List Chunk) (outer : Scope) (v : Codes) (conds : List Tm)
         if index then whole := true
         else if latin && (counted || wholeQuantities.contains before) && sides.length == 1 then
           if multipleOf v 64 m then whole := true
-          else fail E.finding (w!"nothing says what $" ++ v ++ w!"$ is here: introduce it before (Let $" ++ v ++ w!"$ be a prime.)")
+          else fail E.finding (w!"nothing says what $" ++ v ++ w!"$ is here: introduce it before (Let $" ++ v ++ (if v == w!"p" || v == w!"q" then w!"$ be a prime.)" else
+            w!"$ be a positive integer.)"))
   return if whole then int :: conds else conds
 
 /-- `nounBinders`; and where a letter that nothing defines stands in a formula of the noun
@@ -37636,6 +37639,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     if let some msg := (if ownForm () then none else Compile.valueOrRangeText asWritten) then some (msg, true) else
     -- (`$A$ is not empty and bounded`; `$A$ if and only if $B$, which means that $C$`; `$A$ if $C$, and hence $B$`)
     match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => (Natural.mixedPredicates asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
+        (Natural.unclearWhere settled (Flex.displaysInLine asWritten)).orElse fun _ =>
         (Natural.unclearConsequence settled asWritten).orElse fun _ => (Natural.unclearRelative asWritten).orElse fun _ =>
           (Natural.unclearConstant asWritten).orElse fun _ => (Natural.unclearOrder context.defining standing (Flex.displaysInLine asWritten)).orElse fun _ =>
             Natural.unclearIndefinite asWritten).orElse fun _ =>
@@ -40541,6 +40545,10 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
                                       headOnly := Natural.onlyApplied s.toks,
                                       rangesBehind := Compose.rangesBehind asWritten,
                                       wrote := asWritten.map fun (i : Natural.Item) => match i with | .mt ts => Marks.quoteOf ts | _ => i.key,
+                                      saidBehind := if !Natural.has [w!"where"] asWritten then [] else
+                                        (asWritten.reverse.takeWhile fun (i : Natural.Item) => !i.isIn [w!"where"]).flatMap fun (i : Natural.Item) => match i with
+                                          | .mt ts => Natural.headLetters ts
+                                          | _ => [],
                                       sentWords := s.toks.filterMap fun (p : PTok) => match p.tok with
     | .word w => some (Grammar.lower w)
     | _ => none } }
