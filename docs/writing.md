@@ -21,13 +21,6 @@ still counts when Leanify checks what a later claim depends on.
 
 ### Sentence openings and local names
 
-* Repeating `We write $b_n$ for $n^2$.` with `k` in place of `n` keeps the
-  same meaning. If another visible convention gives the same pattern a
-  different meaning, Leanify refuses its use. Give the two quantities
-  different names.
-* Consecutive labels before a result leave its first sentence intact.
-  In `\label{square}\label{positive-square}Let $x$ be real.` use the first
-  label, `square`, to cite the result in Leanify.
 * Words that only place a sentence in the text add no hypothesis: `However,`,
   `Nevertheless,`, `But`, `In contrast,`, `Moreover,`, `Hence`, `In particular,`,
   `This shows that`, `It is easy to see that`. For instance, `Nevertheless,
@@ -35,13 +28,6 @@ still counts when Leanify checks what a later claim depends on.
   [Natural wordings](writing.md#natural-wordings) has more of them.
 * `Let $x$ be real. Set $r\coloneqq x^2$. If $r>1$, then $r>0$.`
   uses the value just defined in both parts of the conditional.
-* In the field `polynomials`, a real zero is a real root. For example,
-  `$P$ has at most $n$ real zeros` counts distinct real solutions of `$P(x)=0$`.
-* In the field `series`, `The sequence $(2^{-k})_{k\in\mathbb{N}}$ converges
-  to $0$.` indexes the whole power. When naming a sequence by its terms,
-  use the same index inside and outside the parentheses, as in
-  `$(a_n)_{n=1}^{\infty}$`. A finite upper bound cannot name an infinite
-  sequence.
 
 Text that is not a sentence of the article is not read, and it is not prose. The sentences
 around it read as they do without it (`tests/NotText`):
@@ -56,6 +42,7 @@ around it read as they do without it (`tests/NotText`):
 | `\item[\emph{Case $x\ge0$.}] …`, also at the start of a paragraph (`Case`, `Base`, `Induction`) | the heading of a case ([cases of a proof](writing.md#hypotheses-assumptions-cases-contradictions)) |
 | `\item[(i)] If $x>0$, then $x^3>0$.`, `\item[(a)] …`, `\item[b)] …`, `\item[2.] …`, `\item[\textbf{(c)}] …` | the mark of an item (at most six letters, digits and `().-*`, without a space) is layout: the sentence of the item is read without it (`tests/HeldOut`) |
 | `\item\label{i} If $x>0$, then $x^3>0$.`, `\item[(i)]\label{i} …`, `\item $x^2\ge0$. \label{i}`, and in a list that is the statement of the sentence, `Then: \begin{enumerate} \item\label{i} $x^2\ge0$, …` | the label of an item says nothing, and names the claims of the item (`tests/NaturalContext`) |
+| `\label{square}\label{positive-square}Let $x$ be real.` at the beginning of a result | the labels say nothing. Cite the result by the first one: `\ref{positive-square}` is not found |
 | `\newif\ifmarked`, `\newcommand{\rev}[1]{\ifmarked{\color{magenta}#1}\else#1\fi}`, `\marginpar{…}` | the marks of a revision: a conditional of the preamble (`\newif`, `\…true`, `\…false`, `\ifdefined`) selects its branch, and colour and margin notes are layout. The sentences are read as in the clean version |
 | `\footnote{…}`, `\textcolor{white}{…}` | A footnote is not read. In a result, `leanify check` warns about it, since it may state a condition: state a condition in the text. Text in white is not seen by a reader of the page, so a sentence that contains it is not read (`tests/Ambiguous`). |
 
@@ -215,7 +202,7 @@ Limits and orders of growth:
 | `$|a_n-L|<\varepsilon$ for all $n\ge N$`, `$d(x_m,x_n)<\varepsilon$ for all $m,n\ge N$`, after `Let $(a_n)$ be a sequence …` | a letter that the formula has only as the index of an infinite sequence of the result is a natural number: the natural numbers from the bound on, as `for all $n$` is every natural number. (A letter that is the index of a family or of a function is as its domain says.) |
 | `$b_n\sim\frac{n^2}{2}$`, `$a_n\sim b_n$`, `If $a_n\sim b_n$, then …` | where the article has no relation `\sim` and the index `n` is not bound: `$a_n\sim b_n$ as $n\to\infty$` (as `$a_n\to L$` is `$a_n\to L$ as $n\to\infty$`) |
 | `$a_n=O(1/n)$ as $n\to\infty$`, `$\sin(x)=O(x)$ as $x\to0$`, `$f(x)=O(g(x))$ as $x\to-\infty$` | **big O along the variable**: there are `C` and a bound `N` (for a finite `c`, a `δ>0`) such that at every point `x\ge N` (`x\le N`; `0<\lvert x-c\rvert<δ`) both sides are defined and `\lvert f(x)\rvert\le C\lvert g(x)\rvert`. An index runs through the natural numbers, and the points lie in the domains of the functions (Mathlib's `f =O[atTop] g`, `𝓝[≠] c`, with the definedness of both sides). It is read in a claim, and after `If` with an index (`If $a_n=O(1/n)$ as $n\to\infty$, then …`). Without `as`, `$A=O(B)$` is the bound with the implied constant of the article's convention |
-| `The sequence $(1/n)_{n\ge1}$ converges to $0$.`, `$(\frac{1}{2^k})_{k\ge0}$ is decreasing`, `$(e)_{n>0}$`, `$(e)_{k\in\mathbb{N}}$` | a sequence written by its terms with the range of its index (an index letter, from a natural number `c` on): its term at the natural number `j` is the formula at `n=j+c` (`1, 1/2, 1/3, …`), and `0` at the numbers that are no natural numbers |
+| `The sequence $(1/n)_{n\ge1}$ converges to $0$.`, `$(\frac{1}{2^k})_{k\ge0}$ is decreasing`, `$(e)_{n>0}$`, `$(2^{-k})_{k\in\mathbb{N}}$` | a sequence written by its terms with the range of its index (an index letter, from a natural number `c` on): its term at the natural number `j` is the formula at `n=j+c` (`1, 1/2, 1/3, …`), and `0` at the numbers that are no natural numbers. With another letter at the range, or with `$(\frac1n)_{n=1}^{\infty}$`, the sentence is not read |
 | `(a_n^2)`, `(a_n)_{n\ge1}`, `(a_n)_{n\ge0}`, `\{a_n\}_{n\in\mathbb{N}}` for a sequence `(a_n)` of the article | from the first index of `(a_n)` on. A formula with its terms is written without a range, and the range at `(a_n)` has to be the one that the article has introduced it with (from `0`, if it named none): with another one the sentence gets a finding |
 
 Sets:
@@ -349,6 +336,7 @@ Notations given by a formula:
 | --- | --- |
 | `We write $\langle a,b\rangle$ for $\frac{a+b}{2}$.` | later formulas `\langle x,y\rangle` are read as `\frac{x+y}{2}`; the letters and commands of the pattern that occur on the right are its arguments (`Let us write …` too) |
 | `We write $w(n)$ instead of $n^2+1$.`, `We denote $n^2+1$ by $w(n)$.` | `We write $w(n)$ for $n^2+1$.` |
+| `We write $b_n$ for $n^2$.`, and later `We write $b_k$ for $k^2$.` | one notation, written twice. If the second sentence gives another value (`We write $b_k$ for $k^3$.`), no sentence with the notation is read: give the two quantities different names |
 | `We write $|x|$ for $|x|+1$.`, `We write $\max(a,b)$ for $a$.` | not read. The first one gives `|x|` two meanings at once. The second one does not name `b` on the right, so that `b` would be no argument: only `\max(x,b)` with this very letter would change. Take a sign of your own. A right side that says the same when it is applied twice is read, with the usual sign in it: `We write $\log x$ for $\max\{1,\log x\}$.`, `We write $\mathbb{N}$ for $\mathbb{N}\setminus\{0\}$.` |
 | `We write $a\sim b$ if $|a-b|\le1$.` | a relation, read the same way |
 | `We write $a\to b$ for $\max\{b-a,0\}$.`, `We write $a\sim b$ for $a+2b$.` | a sign is a relation only where the article explains it by a statement, as in the row before. If it stands for a number or a set, it is an operation, also if it is an arrow or looks like a relation: `1\to3=2` is `\max\{3-1,0\}=2`, and the rules of `\star` below hold for it. The arrow of `$f\colon X\to Y$` stays the arrow of a map. Only signs that stand for a statement can be chained (`1\sim2\sim3`) |
@@ -12531,7 +12519,7 @@ Equations and polynomials:
 | `The equation $x^2=a$ has exactly two real solutions.` | `There are exactly two real numbers $x$ such that $x^2=a$.` |
 | `The equation $x^2=a$ has a real solution if and only if $a\ge0$.` (`if $a\ge0$`, `If $a\ge0$, then the equation …`) | `There is a real number $x$ such that $x^2=a$ if and only if $a\ge0$.` A condition that names the unknown is not read |
 | `The polynomial $x^3-x$ has a real root.`, `$x^2+1$ has no real zeros.` | `There is a real number $x$ such that $x^3-x=0$.` A number of roots, as in `$x^2-1$ has exactly two real roots`, is not read: it may count multiplicities |
-| `$f$ has at most $n$ real roots`, `exactly two`, `at least $n$`, after `Let $f$ be a polynomial.` (field `polynomials`) | the number of different real roots; the zero polynomial has infinitely many. `one real root` is not read: write `There is exactly one real number $x$ with $f(x)=0$.` |
+| `$f$ has at most $n$ real roots` (or `real zeros`), `exactly two`, `at least $n$`, after `Let $f$ be a polynomial.` (field `polynomials`) | the number of different real roots; the zero polynomial has infinitely many. `one real root` is not read: write `There is exactly one real number $x$ with $f(x)=0$.` |
 | `$f$ has no real zeros when $n>0$ and a real zero when $n\le0$.` | one claim for each condition, as for `is` |
 | `$n$ can be written as $a^2+b^2$ with integers $a$ and $b$.` (`expressed`, `represented`, `is of the form`, `has the form`) | `There exist integers $a$ and $b$ such that $n=a^2+b^2$.` |
 
@@ -12909,6 +12897,7 @@ After `Let $(a_n)$ be a sequence of real numbers.`, `a_n` is the general term. A
 | --- | --- |
 | `Let $(a_n)$ be a sequence with $a_n>0$.`, `Suppose that $a_n\le a_{n+1}$.`, `Then $a_n^2\ge0$.` | the same with `for all $n$` |
 | `Let $(a_n)_{n\ge1}$ be a sequence with $a_n>0$.` | for all `$n\ge1$`: a sequence begins at the index that it is introduced with, and at `0` without one |
+| `Let $(a_n)_{n=1}^{\infty}$ be a sequence of real numbers.` | as `$(a_n)_{n\ge1}$`. Another letter at the range (`$(a_n)_{k=1}^{\infty}$`), or a last index (`$(a_n)_{n=1}^{5}$`), is not read |
 | `If $a_n>1$, then $a_n^2>1$.` | for every index `n`, the condition and the claim |
 | `$(a_n)$ is bounded`, `$a_n$ is not bounded`, `$a_n$ is not increasing`, `$a_n\to0$`, in a claim `$a_n=O(1/n)$ as $n\to\infty$` | said of the sequence |
 | `Let $(x_n)$ be a sequence of real numbers that converges to $x$. Then $x_n\le x$ for all $n$.` | the limit may have the letter of the sequence: `$x$` alone is the number |
