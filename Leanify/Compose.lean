@@ -2450,9 +2450,10 @@ def combine : Nat → Env → Place → List Run → R Got
       if os.all (· == .list) then
         if listInside .and bs.dropLast then unclear unclearInner
         if bs.any fun b => !linked b && (b.drop 1).any (·.op == .and) && (b.drop 1).any (·.op == .or) then unclear unclearMix
-        -- (`A and B, C or D`, `A or B, C and D`)
+        -- (`A and B, C or D`, `A or B, C and D`. Not `A and B, that is, C or D`, where the first statements are said again, `Natural.restatedStep`)
         let word (b : List Run) : List Op := ((b.drop 1).takeWhile (!·.op.isLink)).map (·.op)
-        if bs.dropLast.any fun b => (word b).any fun o => (word (bs.getLast?.getD [])).any (· != o) then unclear unclearMix
+        let restated (b : List Run) : Bool := (b.getLast?).any fun r => (r.body.reverse.takeWhile (!·.isM)).any (·.key == [44])
+        if bs.dropLast.any fun b => !restated b && (word b).any fun o => (word (bs.getLast?.getD [])).any (· != o) then unclear unclearMix
       -- (`A, B and C`: the last comma is missing. `A, or B, C or D`)
       let (os, bs) : List Op × List (List Run) :=
         match bs.getLast? with
