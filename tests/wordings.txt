@@ -18984,6 +18984,164 @@ Let $L$ be a complete lattice. Then every set has a supremum.
 \begin{definition} Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$. \end{definition} \begin{theorem} Let $X$ and $Y$ be sets, and let $f\colon X\to Y$ and $g\colon X\to Y$ be onto maps. Then $f+g$ is onto. \end{theorem}
 ! nothing says here from where to where the map goes
 
+# A letter that a sentence introduces again, after a condition on it in an earlier one
+
+Throughout, $\varepsilon$ and $\delta$ denote positive real numbers. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then for every $\varepsilon>0$ there is $\delta$ such that $|f(x)-f(0)|<\varepsilon$ whenever $|x|<\delta$. \end{theorem}
+! the words that introduce $\delta$ again do not say whether this holds here too
+
+Throughout, $\varepsilon$ and $\delta$ denote positive real numbers. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then for every $\varepsilon>0$ there is $\delta>0$ such that $|f(x)-f(0)|<\varepsilon$ whenever $|x|<\delta$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. For every real number $\varepsilon>0$ there is a real number $\delta>0$ such that for every real number $x$ with $|x|<\delta$ we have $|f(x)-f(0)|<\varepsilon$. \end{theorem}
+
+Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} We have $\frac xy+\frac yx\ge2$ for all $x,y$. \end{theorem}
+! again do not say whether this holds here too
+
+Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} We have $\frac xy+\frac yx\ge2$ for all $x,y>0$. \end{theorem}
+= \begin{theorem} For all positive real numbers $x$ and $y$ we have $\frac xy+\frac yx\ge2$. \end{theorem}
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} There is no $x$ such that $x+\frac1x<2$. \end{theorem}
+! the words that introduce $x$ again do not say whether this holds here too
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} There is no positive real number $x$ such that $x+\frac1x<2$. \end{theorem}
+= \begin{theorem} There is no positive real number $x$ with $x+\frac1x<2$. \end{theorem}
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} There is exactly one $x$ with $x^2=1$. \end{theorem}
+! the words that introduce $x$ again do not say whether this holds here too
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} There is exactly one $x>0$ with $x^2=1$. \end{theorem}
+= \begin{theorem} There is exactly one positive real number $x$ with $x^2=1$. \end{theorem}
+
+Let $x$ be a positive real number. Then there is no $x$ with $x^2=2$.
+! the words that introduce $x$ again do not say whether this holds here too
+
+Let $x$ be a real number. Suppose that $x>0$. Then there is no $x$ with $x^2=2$.
+! the words that introduce $x$ again do not say whether this holds here too
+
+Let $x$ be a real number. There is $x$ with $x^2=2$.
+= There is a real number $x$ with $x^2=2$.
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} Let $a$ be a real number such that there is no $x$ with $x^2=a$. Then $a\le0$. \end{theorem}
+! the words that introduce $x$ again do not say whether this holds here too
+
+Throughout, $x$ denotes a positive real number. \begin{theorem} Let $a$ be a real number. Suppose that $x^2=a$ for some $x$. Then $a>0$. \end{theorem}
+! the words that introduce $x$ again do not say whether this holds here too
+
+Throughout, $m$ and $n$ denote positive integers. \begin{theorem} We have $m^2<n^2$ for all $m<n$. \end{theorem}
+! write `whenever` where the statement is about the $m$ and $n$ from before (whenever $m<n$)
+
+Throughout, $m$ and $n$ denote positive integers. \begin{theorem} We have $m^2<n^2$ whenever $m<n$. \end{theorem}
+= \begin{theorem} Let $m$ and $n$ be positive integers. If $m<n$, then $m^2<n^2$. \end{theorem}
+
+Let $x,y>0$. Then $x^2\le y^2$ for all $x\le y$.
+! the words that bind $x$ again do not say whether it holds here too
+
+Let $x,y>0$. Then $x^2\le y^2$ whenever $x\le y$.
+= Let $x$ and $y$ be positive real numbers. If $x\le y$, then $x^2\le y^2$.
+
+Let $x,y>0$. Then $x^2\le y^2$ for all $x,y>0$ with $x\le y$.
+= For all positive real numbers $x$ and $y$ with $x\le y$ we have $x^2\le y^2$.
+
+Let $x>0$ and $y>0$. For all $x\le y$ we have $x^2\le y^2$.
+! the words that bind $x$ again do not say whether it holds here too
+
+Let $x,y\in[0,1]$. Then $x^2\le y^2$ for every $x\le y$.
+! the words that bind $x$ again do not say whether it holds here too
+
+Let $x,y>0$. Then $\frac xy+\frac yx>2$ for all $x\ne y$.
+! the words that bind $x$ again do not say whether it holds here too
+
+Let $x$ and $y$ be real numbers. Suppose that $x>0$ and $y>0$. Then $x^2\le y^2$ for all $x\le y$.
+! the words that bind $x$ again do not say whether it holds here too
+
+Let $x,y>0$. Then $x^2\ge y^2$ for all $x\ge y$.
+= Let $y>0$. For every real number $x\ge y$ we have $x^2\ge y^2$.
+
+Let $x,y>0$. Then $x^2\le y^2$ for all $0<x\le y$.
+= Let $y>0$. For every real number $x$ with $0<x\le y$ we have $x^2\le y^2$.
+
+Let $x$ and $y$ be real numbers. Then $x^3\le y^3$ for all $x\le y$.
+= Let $y$ be a real number. For every real number $x\le y$ we have $x^3\le y^3$.
+
+Throughout, $x$ and $y$ denote positive real numbers. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)\le f(y)$ for all $x\le y$. Then $f(1)\le f(2)$. \end{theorem}
+! the plural does not say whether the phrase introduces both of them or $x$ alone
+
+# The conditions of a range behind `such that` and `with` hold as long as the range does
+
+For every integer $n$ such that $n$ is even, $n^2$ is even. If $n>2$, then $n$ is not prime.
+= For every integer $n$, if $n$ is even, then $n^2$ is even. For every integer $n$, if $n$ is even and $n>2$, then $n$ is not prime.
+
+For every set $A$ such that $1\in A$, the set $A$ is nonempty. If $A$ is finite, then $A$ has a largest element.
+= For every set $A$ such that $1\in A$, the set $A$ is nonempty. For every set $A$, if $1\in A$ and $A$ is finite, then $A$ has a largest element.
+
+For every group $G$ such that $G$ is cyclic, $G$ is abelian. If $H$ is a subgroup of $G$, then $H$ is cyclic.
+= For every group $G$, if $G$ is cyclic, then $G$ is abelian. For every group $G$ and every subgroup $H$ of $G$, if $G$ is cyclic, then $H$ is cyclic.
+
+For every prime $p$ such that $p>2$, $p$ is odd. If $p<5$, then $p=3$.
+= For every prime $p$, if $p>2$, then $p$ is odd. For every prime $p$, if $p>2$ and $p<5$, then $p=3$.
+
+For every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)=0$, we have $f(0)<1$. If $f$ is constant, then $f(1)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(0)=0$. Then $f(0)<1$. If $f$ is constant, then $f(1)=0$.
+
+For every integer $n$, if $n$ is even, then $n^2$ is even. If $n>2$, then $n^2>4$.
+= For every integer $n$, if $n$ is even, then $n^2$ is even. For every integer $n$, if $n>2$, then $n^2>4$.
+
+For every integer $n$, if $n$ is even, then there is an integer $k$ such that $n=2k$. If $n$ is odd, then $n^2$ is odd.
+= For every integer $n$, if $n$ is even, then there is an integer $k$ such that $n=2k$. For every integer $n$, if $n$ is odd, then $n^2$ is odd.
+
+For every integer $n$ such that $n$ is even, if $n>2$, then $n$ is not prime. If $n>5$, then $n^2>25$.
+! the words do not say whether this one is added to it or takes its place
+
+# The letter of a range behind a statement, or of its subject, ends with this statement
+
+We have $p\ge2$ for every prime $p$. If $p>2$, then $p$ is odd.
+! p is not defined outside the phrase that introduces it
+
+We have $p\ge2$ for every prime $p$. If $p$ is a prime with $p>2$, then $p$ is odd.
+= For every prime $p$ we have $p\ge2$. If $p$ is a prime with $p>2$, then $p$ is odd.
+
+We have $p\ge2$ for every prime $p$. Let $p$ be a prime. If $p>2$, then $p$ is odd.
+= Let $p$ be a prime. Then $p\ge2$. If $p>2$, then $p$ is odd.
+
+Every prime $p>2$ is odd. If $p<5$, then $p=3$.
+! p is not defined outside the phrase that introduces it
+
+There is no prime $p$ with $p<2$. If $p<5$, then $p\le3$.
+! p is not defined outside the phrase that introduces it
+
+We have $a+b\ge2$ for all positive integers $a$ and $b$. If $a\ne b$, then $a+b\ge3$.
+! is not defined outside the phrase that introduces it
+
+We have $x^2>0$ for all $x>0$. If $x<1$, then $x^2<x$.
+! x is not defined outside the phrase that introduces it
+
+We have $x^2>0$ for all $x>0$. If $x>1$, then $x^2>x$.
+= For every real number $x>0$ we have $x^2>0$. For every real number $x>1$ we have $x^2>x$.
+
+We have $x^2\le1$ for all $x\in[0,1]$. If $x>1$, then $x^2>1$.
+= For every $x\in[0,1]$ we have $x^2\le1$. For every real number $x>1$ we have $x^2>1$.
+
+We have $x^2\ge0$ for every real number $x$. If $x>0$, then $x^2>0$.
+= For every real number $x$ we have $x^2\ge0$. For every real number $x>0$ we have $x^2>0$.
+
+Every positive integer $n$ satisfies $n^2\ge n$. If $n\ge2$, then $n^2>n$.
+= For every positive integer $n$ we have $n^2\ge n$. For every integer $n\ge2$ we have $n^2>n$.
+
+We have $x^3>0$ for all $x>0$. Conversely, if $x^3>0$, then $x>0$.
+= For every real number $x>0$ we have $x^3>0$. For every real number $x$ with $x^3>0$ we have $x>0$.
+
+We have $p\ge2$ for every prime $p$. Conversely, if $p>2$, then $p$ is odd.
+! p is not defined outside the phrase that introduces it
+
+# A condition inside a reason is one of the reason alone
+
+\begin{theorem} Let $p$ be a prime with $p>2$. Then $p^2-1$ is even. \end{theorem} \begin{proof} The prime $p$ is odd, because $p=2$ if $p$ is even. Hence $p^2-1$ is even. \end{proof}
+= \begin{theorem} Let $p$ be a prime with $p>2$. Then $p^2-1$ is even. \end{theorem} \begin{proof} If $p$ is even, then $p=2$. Moreover, $p$ is odd. Moreover, $p^2-1$ is even. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x^4\ge0$. \end{theorem} \begin{proof} Since $x^2>0$ whenever $x\ne0$, we have $x^2\ge0$. Hence $x^4\ge0$. \end{proof}
+= \begin{theorem} Let $x$ be a real number. Then $x^4\ge0$. \end{theorem} \begin{proof} If $x\ne0$, then $x^2>0$. Moreover, $x^2\ge0$. Moreover, $x^4\ge0$. \end{proof}
+
+\begin{theorem} Let $x$ be a real number. Then $x^4\ge0$. \end{theorem} \begin{proof} We have $x^2\ge0$, because $x^2>0$ if $x\ne0$, and $0^2=0$. Moreover, $x^4\ge0$. \end{proof}
+! the words do not say of which statement the reason at the end is one
+
 # Beside one space, open and closed of the space itself, of the empty set and of a set that the article defines from it are meant in this space
 
 Let $X$ be a topological space. If $U$ and $V$ are open subsets of $X$, then $U\cap V$ is open in $X$.
@@ -19365,4 +19523,3 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $x>0$ with
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that there is $y>0$ with $f(y)=0$ and $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
 ~ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(1)\ge0$.
-

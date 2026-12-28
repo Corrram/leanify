@@ -4076,7 +4076,9 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
     let whole := if alone then made (pre ++ say p ph!"since" ++ c ++ say p ph!"," ++ a) else unclear
     -- (`…, because $n$ is even or $n+1$ is even`, `because $x\in A$ implies $x\in B$`, `because one of $n$ and $n+1$ is even`: the word joins what the reason says, and nothing
     -- to the statement. `because $x>1$ and $y>0$` are two claims, wherever the second one stands)
-    let joined : Bool := has [w!"or", w!"either", w!"neither", w!"implies", w!"imply"] c ||
+    -- (`The prime $p$ is odd, because $p=2$ if $p$ is even`: a condition of the reason alone. Behind a comma, `because $x>1$, if $x>0$`, it is one of the whole sentence)
+    let conditional : Bool := (cut (ph!"only if" :: ph!"unless" :: conditionWords) c).any fun (x, _, _) => startsClause x && !x.getLast?.any (·.key == [44])
+    let joined : Bool := conditional || has [w!"or", w!"either", w!"neither", w!"implies", w!"imply"] c ||
       (cut [ph!"one of", ph!"two of", ph!"all of", ph!"none of", ph!"some of", ph!"each of", ph!"any of", ph!"both"] c).any fun (_, _, r) => has [w!"and"] r
     let here : Except Codes (Option (List PTok)) := if joined then unclear else .ok none
     let formulas (x : Items) : List (List PTok) := x.filterMap fun i => match i with | .mt ts => some ts | _ => none
