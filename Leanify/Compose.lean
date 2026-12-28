@@ -1991,8 +1991,9 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let start := match (List.range i).reverse.find? fun j => (rs[j]?).any (·.closed) with | some j => j + 1 | none => 0
     if t.own.isEmpty && i > start && r.weight == 1 && !e.lenient then unclear unclearCond
     -- (`$n^2>1$ if $n$ is odd for $n>1$`, `$n>2$ if and only if $n^2>4$, for $n>0$` with `n` in force: a bound for the whole statement, not a part of its
-    -- condition; back to the comma in front of `B` in `A, and B if C for $n>1$`)
-    let over : Bool := t.own.isEmpty && i > start && !e.lenient && match r.op with | .cond | .unless | .iff => true | _ => false
+    -- condition; back to the comma in front of `B` in `A, and B if C for $n>1$`. Not a bound on a letter that the condition itself introduces, `$f(1)=5$ if for all $x$ and $y$
+    -- we have $f(x)<f(y)$ for $x<y$`)
+    let over : Bool := t.own.isEmpty && i > start && !e.lenient && !meet t.names (r.fronts.flatMap (·.own)) && match r.op with | .cond | .unless | .iff => true | _ => false
     let last : Nat := if !over then i else if r.comma then start else ((List.range i).reverse.find? fun j => j > start && (rs[j]?).any (·.comma)).getD start
     if over && ((rs.take (i + 1)).drop (last + 1)).any (!·.fronts.isEmpty) then unclear unclearCond
     let first (p : Run → Bool) : Option Nat := (List.range (i + 1)).find? fun j => j ≥ start && (t.own.isEmpty && j == last || (rs[j]?).any p)
@@ -2034,8 +2035,11 @@ def spans : Nat → Env → Place → List Run → R (List Run)
       else (do return t.on (← eval f (e.with t.own) .inner grp))
     let whole := k == 0 && i + 1 == rs.length && n == 0
     let easy := pl == .claim && rs.length == 2 && k == 1 && t.kind != .cond && !r.comma && !r.op.isLink
-    -- (`$f(x)<1$ if $f(0)<1$ for $x>0$`, as with `for all $x>0$`: the forms of the grammar read the range as a part of the condition)
-    let inCondition := (grp.drop 1).any (·.op.isLink) && t.kind != .some && (t.own.isEmpty || (t.words[1]?).any (·.isM))
+    -- (`$f(x)<1$ if $f(0)<1$ for $x>0$`, as with `for all $x>0$`: the forms of the grammar read the range as a part of the condition. Not where one of its letters stands in
+    -- the condition alone, `$f(x)<1$ if $f(y)<1$ for $y>0$ and $x>0$`)
+    let claim := grp.take 1 ++ (grp.drop 1).takeWhile (!·.op.isLink)
+    let inCondition := claim.length < grp.length && t.kind != .some && (t.own.isEmpty ||
+      ((t.words[1]?).any (·.isM) && t.own.all fun v => claim.any (·.leaves e v) || !grp.any (·.leaves e v)))
     let g := { g with hard := g.hard || !(whole || easy) || inCondition || (t.kind == .some && grp.length > 1 && pl != .claim) || r0.fronts.any (·.ordered t) }
     -- (`$s\ge0$, $x\ge-s$ and $x\le s$ for all $x\in A$`: the last word of the list stands under the range)
     let lastOp : Option Op := if r0.op == .list && grp.length > 1 then (grp.getLast?.map (·.op)).filter (fun o => o == .and || o == .or) else none
@@ -2295,7 +2299,9 @@ def combine : Nat → Env → Place → List Run → R Got
       if (at' i).op != .cond && (at' i).op != .unless && (rs.take i).any (·.drawn) then unclear unclearIff
       -- (`A iff B, iff C`, `A only if B, only if C`: with the comma too)
       let front := rs.take i
-      if (at' i).op == .iff && ((front.drop 1).any (·.op == .iff) || front.any (·.isEquivalence)) then unclear unclearChain
+      -- (not `A iff B, that is, iff C`, `Natural.restatedStep`)
+      let explained : Bool := ((at' (i - 1)).body.reverse.takeWhile (!·.isM)).any (·.key == [44])
+      if (at' i).op == .iff && !explained && ((front.drop 1).any (·.op == .iff) || front.any (·.isEquivalence)) then unclear unclearChain
       if (at' i).op == .only && (front.drop 1).any (·.op == .only) then unclear unclearMany
       -- (`A, if \[B,\quad\text{or}\quad C\] and hence D`)
       if (r.drop 1).any (·.drawn) then unclear unclearDrawn

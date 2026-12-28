@@ -36222,7 +36222,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     -- (`$A$ is not empty and bounded`; `$A$ if and only if $B$, which means that $C$`; `$A$ if $C$, and hence $B$`)
     match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => (Natural.mixedPredicates asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
         (Natural.unclearConsequence settled asWritten).orElse fun _ => (Natural.unclearRelative asWritten).orElse fun _ =>
-          (Natural.unclearConstant asWritten).orElse fun _ => (Natural.unclearOrder standing (Flex.displaysInLine asWritten)).orElse fun _ =>
+          (Natural.unclearConstant asWritten).orElse fun _ => (Natural.unclearOrder context.defining standing (Flex.displaysInLine asWritten)).orElse fun _ =>
             Natural.unclearIndefinite asWritten).orElse fun _ =>
         (if isResult then Natural.unclearImplied asWritten else none).orElse fun _ => if (inResult || s.ctx.kind == .proof) && !context.defining then Natural.unclearCase asWritten else none with
     | some u => some (asked u)

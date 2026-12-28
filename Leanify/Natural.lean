@@ -9923,10 +9923,33 @@ def unclearConstant (toks : List PTok) : Option Unclear := do
   some ⟨w!"behind a range, `for some constant " ++ c ++ w!"` can mean one constant for all of its values or a number for each: write `there is a constant " ++ c ++
       w!" such that … for all $n$`, or `for every $n$ there is a real number " ++ c ++ w!" such that …`", []⟩
 
+/-- The finding about a condition behind a condition which says that its letter is large, `$a_1<2$ whenever $a_n<1$ if $n$ is sufficiently large`: it can be a part of the condition
+before it, `whenever $a_n<1$ for all sufficiently large $n$`, or a condition of the whole sentence. Only for a letter that nothing else introduces, and that the statement does not name.
+`defining`: the first `if` of a definition is none of these conditions, `called tame if $a_n<1$ if $n$ is sufficiently large`. -/
+def unclearLarge (defining : Bool) (known : List Codes) (is : Items) : Option Unclear :=
+  let last : List (List Codes) := [ph!"if", ph!"whenever", ph!"when", ph!"provided that", ph!"provided", ph!"as long as"]
+  let words := last ++ [ph!"unless", ph!"iff"]
+  let sizes : List (List Codes) := [ph!"sufficiently large", ph!"sufficiently small", ph!"large enough", ph!"small enough"]
+  let conditionAt (is : Items) : Option Nat :=
+    (List.range is.length).find? fun j => j > 0 && words.any (starts · (is.drop j)) && !(is[j - 1]?).any (·.isIn [w!"only", w!"even", w!"and", w!"or"])
+  (List.range is.length).findSome? fun k => do
+    let .mt ts :: r := (← after last (is.drop k)) | none
+    let r ← after [ph!"is"] r
+    if !sizes.any (starts · r) || !(r[2]?).all (·.isIn [[44], [59]]) then none
+    let front := ((is.take k).reverse.takeWhile (!·.isIn [w!"then", [59], [58], w!"so", w!"hence", w!"thus", w!"therefore"])).reverse
+    let front := match defining, conditionAt front with | true, some j => front.drop (j + 1) | _, _ => front
+    let j ← conditionAt front
+    let cond := front.drop (j + 1)
+    let v ← (headLetters ts).find? fun v => !known.contains v && (lettersIn cond).contains v && !(lettersIn (front.take j)).contains v
+    if has [w!"for", w!"every", w!"all", w!"each", w!"any"] cond then none
+    let x := w!"$" ++ v ++ w!"$"
+    some ⟨w!"the condition on " ++ x ++ w!" at the end can be a part of the condition before it, or one of the whole sentence: write `for all sufficiently large " ++ x ++
+      w!"` behind the condition ($a_1<2$ whenever $a_n<1$ for all sufficiently large $n$), or put it first (If $n$ is sufficiently large, then …)", []⟩
+
 /-- The finding about two phrases behind a statement, `$f(x)\le C$ for all $x$, for some $C>0$.` and `$f(x)\le C$ for a suitable $C>0$ for all $x$.`: taken in this order, they say that
 there is such a `C` for each `x`, and mostly one for all of them is meant. `$f(x)\le C$ for all $x$ for some $C>0$` without the comma is one `C` for all `x`. Not where one phrase names
 the letter of the other one (`for all $x$, for some $y>x$`). -/
-def unclearOrder (known : List Codes) (toks : List PTok) : Option Unclear := do
+def unclearOrder (defining : Bool) (known : List Codes) (toks : List PTok) : Option Unclear := (unclearLarge defining known (items (sentenceBody toks))).orElse fun _ => do
   let is := items (sentenceBody toks)
   if (is.filter (·.key == w!"for")).isEmpty || !has [w!"some", w!"suitable", w!"certain", w!"least", w!"a", w!"an"] is then none
   let ends : List Codes := [[44], [59], w!"for", w!"if", w!"iff", w!"whenever", w!"when", w!"unless", w!"provided", w!"then", w!"we", w!"there", w!"it", w!"so", w!"hence", w!"thus",
