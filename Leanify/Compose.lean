@@ -2010,6 +2010,15 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
     if is.head?.any (·.isIn [w!"both", w!"either"]) && startsClause (is.drop 1) then
       match ← runs f e op comma (is.drop 1) with
       | r :: rest =>
+        -- (`either there is no $x$ with $A$ or $B$`, where `B` does not name the object: `either` joins the existence and `B`)
+        let objects := r.fronts.flatMap (·.own)
+        let named (s : Run) : List Codes := (s.names e).filter fun v => !s.tail.any (·.own.contains v)
+        if is.head?.any (·.key == w!"either") && r.group.isEmpty && !r.fronts.isEmpty && r.fronts.all (·.kind == .exist) then
+          let first := rest.takeWhile fun s => s.op == .and && !s.comma
+          let more := rest.drop first.length
+          if more.head?.any fun s => s.op == .or && !meet (named s) objects then
+            let g ← eval f e .inner ({ r with op := .and, comma := false } :: first)
+            return { op, comma, group := is.take 1, that, done := some { g with hard := true } } :: more
         -- (`both $a$ and $b$ are positive`: words of the statement)
         let w := if is.head?.any (·.key == w!"both") then w!"and" else w!"or"
         return (if has [w] r.body || !r.group.isEmpty || !r.fronts.isEmpty then { r with body := is.take 1 ++ r.body } else { r with group := is.take 1 }) :: rest

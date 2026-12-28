@@ -18578,6 +18578,20 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\i
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x>0$ with $x<1$ or $f(t)>0$ for all $t>x$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x>0$, if $x<1$ or $f(t)>0$ for all $t>x$, then $f(x)\ge0$.
 
+# `either` in front of an existence joins it to the alternative that does not name its object
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then either there is no $x\in\mathbb{R}$ with $f(x)=0$ or $f(t)\to0$ as $t\to\infty$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$, or $f(t)\to0$ as $t\to\infty$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then either there is no $x\in\mathbb{R}$ with $f(x)=0$ or $f(x)>0$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$, or $f(y)>0$ for all $y\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then either there is a real number $x$ with $f(x)=0$, or $f(1)=2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $x$ with $f(x)=0$, or $f(1)=2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no $x\in\mathbb{R}$ with $f(x)=0$ or $f(x)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no real number $x$ such that $f(x)=0$ or $f(x)=1$.
+
 # A list behind `whenever` in a definition or behind `such that`
 
 \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, $x\ne1$ and $x\ne2$.\end{definition}
