@@ -18731,3 +18731,23 @@ We write $(f*g)(x)$ for $\int_{-\infty}^\infty f(x-t)g(t)\,dt$. \begin{theorem} 
 
 We write $f*g$ for $f+g$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f*g=g*f$. \end{theorem}
 = \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f+g=g+f$. \end{theorem}
+
+# A notation for a map, with a sign that has a usual meaning
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f*g=g*f$. \end{theorem}
+! a map $x\mapsto e$ is read only after
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions and let $x$ be a real number. Then $(f*g)(x)=f(x)+g(x)$. \end{theorem}
+! a map $x\mapsto e$ is read only after
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $f*g$ is continuous. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $f+g$ is continuous. \end{theorem}
+
+We write $f*g$ for $x\mapsto f(x)+g(x)$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x*y=y*x$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $xy=yx$. \end{theorem}
+
+We write $f\circ g$ for $x\mapsto f(g(x))$. \begin{theorem} Let $f$, $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $(f\circ g)\circ h=f\circ(g\circ h)$. \end{theorem}
+= \begin{theorem} Let $f$, $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $(f\circ g)\circ h=f\circ(g\circ h)$. \end{theorem}
+
+We write $f\circ g$ for $x\mapsto g(f(x))$. \begin{theorem} Let $f$, $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $(f\circ g)\circ h=f\circ(g\circ h)$. \end{theorem}
+! a map $x\mapsto e$ is read only after

@@ -936,7 +936,24 @@ def rewriteSign (inForce declared numbers : List Tok) (i : Nat) (sig : List TIte
       steps.foldlM (init := if clear || !dots first then val first else []) fun acc (s, o) =>
         if !isOp s then some (acc ++ s ++ val o) else if acc.isEmpty then some (val o) else own tpl s acc (val o)
     let grouped (u : List PTok) : List PTok := match u with | [_] => u | _ => fixed .lbrace :: u ++ [fixed .rbrace]
-    let std : Option (List PTok) := (if sig.length == 1 then usual op else none).map fun op' => match clear, os with
+    -- (`We write $f*g$ for $x\mapsto f(x)+g(x)$.`: where such a map is not read, `$f*g$` is not the product of the two functions. `We write $f*g$ for $x\mapsto f(x)g(x)$.` says
+    -- the usual meaning, and `$x*y$` of two numbers has it)
+    let ownMap (tpl : Template) : Bool :=
+      let its := tpl.repl.filter fun it => !(it == .fixed .lbrace || it == .fixed .rbrace)
+      let arrow : TItem := .fixed (.cmd w!"mapsto")
+      match its.takeWhile (· != arrow), its.dropWhile (· != arrow) with
+      | [x], _ :: body =>
+        let value (k : Nat) : List TItem := [.slot k, .fixed (.msym 40), x, .fixed (.msym 41)]
+        let times : List Tok := [.msym 42, .cmd w!"cdot"]
+        let both (f : Codes) : Bool := body == [.fixed (.cmd f), .fixed (.csym 123)] ++ value i ++ .fixed (.msym 44) :: value j ++ [.fixed (.csym 125)]
+        !(body == value i ++ .fixed op :: value j || (times.contains op && (body == value i ++ value j || times.any fun o => body == value i ++ .fixed o :: value j)) ||
+          (op == .cmd w!"circ" && body == .slot i :: .fixed (.msym 40) :: value j ++ [.fixed (.msym 41)]) || (op == .cmd w!"vee" && both w!"max") || (op == .cmd w!"wedge" && both w!"min"))
+      | _, _ :: _ => true
+      | _, _ => false
+    let number (o : Parts) : Bool := match val o with
+      | [p] => numbers.contains p.tok || (match p.tok with | .mnum _ => true | _ => false)
+      | _ => false
+    let std : Option (List PTok) := (if sig.length == 1 && (os.all number || !members.any ownMap) then usual op else none).map fun op' => match clear, os with
       | true, [l, r] => val front ++ grouped (val l) ++ fixed op' :: grouped (val r)
       | _, _ => ps.flatMap fun p => if p.1 == .sign && isOp p.2 then [fixed op'] else inside p.2
     (match members.mapM reading with
