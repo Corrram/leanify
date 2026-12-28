@@ -83,24 +83,34 @@ theorem proof14 : obligation14 := ⟨True.intro, fun G _ g h => by
   rw [h2, sq] at this
   exact eq_inv_of_mul_eq_one_left this⟩
 
-theorem proof15 : obligation15 := ⟨True.intro, fun G _ _ K => by
+theorem proof15 : obligation15 := by
+  have int_neg : ∀ n : ℝ, Leanify.Prelude.isInt n → Leanify.Prelude.isInt (-n) := by
+    rintro _ ⟨k, rfl⟩
+    exact ⟨-k, by push_cast; rfl⟩
+  refine ⟨fun _ _ _ n hn => ⟨int_neg n hn, hn⟩, fun G _ g n hn => ?_⟩
+  obtain ⟨k, rfl⟩ := hn
+  have e : -(k : ℝ) = ((-k : ℤ) : ℝ) := by push_cast; rfl
+  simp only [VZpowOf]
+  rw [e, Int.floor_intCast, Int.floor_intCast, zpow_neg]
+
+theorem proof16 : obligation16 := ⟨True.intro, fun G _ _ K => by
   obtain ⟨g, hg⟩ := isCyclic_iff_exists_zpowers_eq_top.mp (inferInstance : IsCyclic K)
   refine ⟨(g : G), ?_⟩
   have h := congrArg (Subgroup.map K.subtype) hg
   rw [MonoidHom.map_zpowers, ← MonoidHom.range_eq_map, Subgroup.range_subtype] at h
   exact congrArg _ h⟩
 
-theorem proof16 : obligation16 := ⟨True.intro, fun G _ h => by
+theorem proof17 : obligation17 := ⟨True.intro, fun G _ h => by
   simpa only [not_forall] using h⟩
 
-theorem proof17 : obligation17 := ⟨True.intro, fun G _ g h => by
+theorem proof18 : obligation18 := ⟨True.intro, fun G _ g h => by
   rw [mul_inv_eq_one, mul_inv_eq_iff_eq_mul]⟩
 
-theorem proof18 : obligation18 := ⟨True.intro, fun G _ H _ φ hφ => by
+theorem proof19 : obligation19 := ⟨True.intro, fun G _ H _ φ hφ => by
   obtain ⟨ψ, rfl⟩ := hφ
   exact isNormalIn_univ.mpr ⟨ψ.ker, inferInstance, by ext x; simp [kerOf, MonoidHom.mem_ker]⟩⟩
 
-theorem proof19 : obligation19 := ⟨True.intro, fun G _ H _ φ hφ => by
+theorem proof20 : obligation20 := ⟨True.intro, fun G _ H _ φ hφ => by
   obtain ⟨ψ, rfl⟩ := hφ
   exact ⟨ψ.range, MonoidHom.coe_range ψ⟩⟩
 
