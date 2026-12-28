@@ -15281,6 +15281,23 @@ def bareValueText (key index : Codes) (args : List Codes) (n : Nat) : Codes :=
   w!"$" ++ key ++ w!"_" ++ k ++ w!"$ is given here as a number, and $" ++ key ++ w!"_" ++ index ++ xs ++ w!"$ has an argument: write it with the first value too ($" ++
     key ++ w!"_" ++ k ++ xs ++ w!"=…$)"
 
+/-- The findings about a sentence that defines a function by a formula and gives a value of it beside it, `We put $f(x)=\frac{\sin x}x$, and $f(0)=1$.` (`Natural.valueBeside`), and about one
+with a range between two definitions, `Let $f(x)=x^2$, $x>0$, and $g(x)=x+1$.` (`Natural.rangeInside`). -/
+def valueOrRangeText (toks : List PTok) : Option Codes :=
+  let is := Natural.items (Flex.sentenceBody toks)
+  let tex (ts : List PTok) : Codes := let us := (Flex.inner ts).map (·.tok); Notation.texOf (us.length + 1) us
+  let group (ts : List PTok) : Codes := if ts.any (·.tok == .msym 44) then w!"(" ++ tex ts ++ w!")" else tex ts
+  match Natural.valueBeside is with
+  | some ((f, x), (g, c)) =>
+    some (w!"this sentence defines $" ++ tex f ++ w!"$ and gives $" ++ tex g ++ w!"$ in an equation of its own, which can be a part of the definition or a claim about it. For a part of it, say for which $" ++
+      group x ++ w!"$ the formula holds, without this value (For $" ++ group x ++ w!"\\ne " ++ group c ++ w!"$ we set $" ++ tex f ++ w!"=…$, and $" ++ tex g ++
+      w!"=…$), or write one display with `cases`; a claim is a sentence of its own (Then $" ++ tex g ++ w!"=…$)")
+  | none => match Natural.rangeInside is with
+    | some (b, _, some l) => if l.isEmpty then none else
+      some (w!"the range $" ++ tex b ++ w!"$ stands between two definitions, and the words do not say whether it is meant for $" ++ tex l ++
+        w!"$ too: write a sentence for each definition, with its own range (Let $f(x)=…$ for $x>0$. Let $g(x)=…$ for $x<1$.)")
+    | _ => none
+
 /-- The first value of a sequence, or of a sequence of functions, that an equation gives (`a_0=1`, `T_1(x)=x`): the letter of the sequence. -/
 def firstEquation : MT → Option Codes
   | .chain (.sub (.id k) (.num _)) [(.defeq, _)] | .chain (.app (.sub (.id k) (.num _)) _) [(.defeq, _)] => some k
@@ -17124,6 +17141,18 @@ def outsideText (v : Codes) : Codes :=
   v ++ w!" is not defined outside the phrase that introduces it: say in this phrase all that is said of " ++ q ++ w!" (there is an integer " ++ q ++
     w!" with …), or introduce " ++ q ++ w!" before (Let " ++ q ++ w!" be …, If " ++ q ++ w!" is …, then …)"
 
+/-- What adjectives say of a sequence that the article defines, `$(a_n)$ is bounded` after `Let $a_n=\frac1n$ for $n\ge1$.`: it is said of the function of its index, on the range of
+its definition, as `$f$ is bounded` after `Let $f(n)=\frac1n$ for $n\ge1$.` -/
+def ofDefinedSequence (sc : Scope) (s : MT) (adjs : List (List Codes)) : M (Option Tm) := do
+  let .sub (.id k) (.id _) := s | return none
+  let whole : List Codes := [w!"bounded", w!"unbounded", w!"increasing", w!"decreasing", w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"monotonic"]
+  if (Elab.lookupLocal sc k).isSome || !adjs.all (·.any whole.contains) then return none
+  let some (i, g) ← lookupGlob k | return none
+  let st ← get
+  if !g.family || g.ty != .fn .real .real || !((st.implicits.lookup i).getD []).isEmpty || (openStart (keptRange st i)).isNone then return none
+  let some dom := firstDomain g | return none
+  pure ((adjs.mapM fun w => seqAdjective (.glob i) w dom).map conjAll)
+
 /-- What a clause says of single objects, also in its parts: each object with the words, those of each property. An object that tends to a limit, or has
 one, is convergent. -/
 def saidWith : Nat → Clause → List (MT × List (List Codes))
@@ -17152,7 +17181,9 @@ def ofWholeSequence (st : St) (sc : Scope) (known : List Codes) (s : MT) (ws : L
     let isSeq : Bool := st.infSeqs.any fun (e, k) => k == a && (e == st.curEnv || st.curProved == some e)
     let ofIndex (t : Ty) : Bool := match t with | .fn .real .real => true | .fn .real _ => isSeq | _ => false
     (ws.any fun w => w.any wordsOfSequences.contains || ((st.notions.lookup w).bind (st.globs[·]?)).any fun g => ofMaps g.ty) &&
-    (known.contains a || (Elab.lookupLocalTy ofIndex sc a).isSome)
+    -- (also a sequence that the article defines, `ofDefinedSequence`)
+    (known.contains a || (Elab.lookupLocalTy ofIndex sc a).isSome ||
+      ((Elab.lookupLocal sc a).isNone && st.globs.any fun (g : Glob) => g.key == a && g.family && g.ty == .fn .real .real))
   | _ => false
 
 /-- The sequences of which the clauses say something as a whole, `(a_n)` of `$(a_n)$ is bounded`: the letter `n` belongs to the name there, also behind
@@ -24202,6 +24233,8 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
         return conjAll ps
       else pure ()
     | _ => pure ()
+    if adjs.all fun (_, on) => on.isNone then
+      if let some p ← ofDefinedSequence sc s (adjs.map (·.1)) then return p
     let (t, ty) ← subjTerm sc s
     -- a function's domain is the one its definition states
     -- (a variable of the sentence comes before a definition of the article with its letter)
@@ -29490,8 +29523,13 @@ def letterCondition (outer : Scope) (binds : List Bind) (cls : List CClause) : M
   return (binds ++ [.ifCond φ], [{ cl with clause := k }])
 
 /-- `If $x>0$, then for all real numbers $x$ and $y$, …`: the condition names a letter that only the phrase behind it introduces. It would be about another `x`, which nothing
-else names, and the statement would have no condition. One letter is one thing in a sentence: the finding of `usedTwice`. -/
+else names, and the statement would have no condition. One letter is one thing in a sentence: the finding of `usedTwice`. (In `If $(a_n)$ is bounded, then $a_n\le1$ for all
+$n$.` the `n` of `$(a_n)$` belongs to the name of the sequence.) -/
 def notBehindCondition (outer : Scope) (binds : List Bind) (k : Clause) : M Unit := do
+  let st0 ← get
+  let stated (h : Clause) : List MT :=
+    let whole := wholeSequencesIn st0 outer [h]
+    (statedIn 16 h).filter fun m => !whole.any (Math.sameTerm 8 m)
   let one (b : Bind) : List MT × List Codes := match b with
     | .ifCond φ => ([φ], [])
     | b => ([], lettersOfBind b ++ listsOfBind b)
@@ -29499,7 +29537,7 @@ def notBehindCondition (outer : Scope) (binds : List Bind) (k : Clause) : M Unit
     | 0, _ => []
     | f + 1, k => match k with
       | .ifThen φ k => ([φ], []) :: around f k
-      | .ifClause h k => (statedIn 16 h, []) :: around f k
+      | .ifClause h k => (stated h, []) :: around f k
       | .under b k => (eachBind 8 b).map one ++ around f k
       | .scoped _ vs (some _) _ | .every vs _ _ => [([], vs)]
       | .forEveryNP _ np => [([], npOwn np)]
@@ -29575,8 +29613,12 @@ def claimSentenceHere (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       | _ => []
     lettersInside (bs.flatMap (fun b => (lettersOfBind b).map (·, Ty.fn .real .real)) ++ scopeOf st0.envBinders ++ scopeOf (st0.fixedAt c.ctx.sec))
       conds [cl.clause] isResult
-    -- (`A prime $p$ is odd if $p>2$.`: the phrase in front, behind the condition that has introduced the letter)
-    let phrases := (bs.flatMap (eachBind 8)).filter fun b => match b with | .noun _ => true | .every _ d => !(Math.boundAlone d || fewValues d) | _ => false
+    -- (`A prime $p$ is odd if $p>2$.`: the phrase in front, behind the condition that has introduced the letter. The adjectives of `If two integers $a$ and $b$ are odd, …` do
+    -- not say what the letters are)
+    let phrases := (bs.flatMap (eachBind 8)).filter fun b => match b with
+      | .noun np => (adjectiveSort st0 (wordsBefore np)).isNone
+      | .every _ d => !(Math.boundAlone d || fewValues d)
+      | _ => false
     onceInClause sc (.under (.many phrases) (.both [])) mine E.finding
     onceInClause sc cl.clause (mine ++ bs.flatMap kindsOfBind)
     -- (`If $n<9$, then for every integer $n$ we have $n^2\ge0$.`: the condition is about another letter than the phrase behind it)
@@ -31662,7 +31704,7 @@ def rangedDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes) 
     | .many bs => bs.filterMap fun b => match b with | .every _ d => some d | _ => none
     | _ => [])
   -- a variable of the result (it shadows a definition of the same name)
-  let used := (maths.flatMap (fun m => freeIds 64 [] m ++ subKeys 64 m) ++ familyVars st maths).eraseDups.filter fun n => env.any (·.name == n)
+  let used := (maths.flatMap (fun m => freeIds 64 [] m ++ subKeys 64 m ++ seqBases env m) ++ familyVars st maths).eraseDups.filter fun n => env.any (·.name == n)
   let used := used ++ lawIds st maths (maths.flatMap fun m => freeIds 64 [] m)
   let around (used : List Codes) : M (List BindInfo × List BindInfo) := do
     let imp := if c.ctx.kind == .text then [] else usedBinders env used (fun _ => true) (opening := looseIndices st env) (standing := true)
@@ -31705,7 +31747,7 @@ def rangedDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes) 
     | [] => fail E.finding w!"`On $D$, put …`: a definition under `On $D$` is a function of a variable of $D$; name it (For $x\\in D$, set $f(x)\\coloneqq …$)"
   let st ← get
   if res.1.length == defs.length then
-    if let some text := (defs.zip res.1).findSome? fun (m, i) => loseFirst st m i then fail E.finding text
+    if let some text := (defs.zip res.1).findSome? fun (m, i) => loseFirst st m i then fail E.stop text
   -- a function or a family defined inside a result or a proof is local to it, like a
   -- constant defined there (`localDef`: not in a definition environment)
   if localDef c then
@@ -37452,6 +37494,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let grouping : Option (Codes × Bool) := if made then none else
     -- (`\[A,\qquad B\quad\text{or}\quad C\]` in a result)
     if inResult && st0.pendingFinding == some Compile.displayOrText then some (Compile.displayOrText, true) else
+    -- (`We put $f(x)=\frac{\sin x}x$, and $f(0)=1$.`, `Let $f(x)=x^2$, $x>0$, and $g(x)=x+1$.`)
+    if let some msg := (if ownForm () then none else Compile.valueOrRangeText asWritten) then some (msg, true) else
     -- (`$A$ is not empty and bounded`; `$A$ if and only if $B$, which means that $C$`; `$A$ if $C$, and hence $B$`)
     match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => (Natural.mixedPredicates asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
         (Natural.unclearConsequence settled asWritten).orElse fun _ => (Natural.unclearRelative asWritten).orElse fun _ =>
@@ -40915,6 +40959,43 @@ def compileOneClear (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
         ambiguous := new.map (fun (x : Codes × Bool) => (env, (if x.2 then 0 else 1) :: x.1, c.idx)) ++ old
         dropped := along.map (fun (w, v) => (env, w, v)) ++ st.dropped } }
 
+/-! ### A restatement behind two statements
+
+`$x\ge0$ or $x$ is negative, that is, $x<0$` as a claim: the restatement may be one of all that stands before it or of the last part. Where what it says follows from the first
+part (`$x>0$ or $x=0$, that is, $x\ge0$`), it is claimed in both cases. -/
+
+/-- A statement with each equation of its conclusion as two bounds and each denied conjunction as a choice, for `Elab.surely`: `$x^2=1$` where `$x=1$`. -/
+def inBounds : Nat → Tm → Tm
+  | 0, t => t
+  | f + 1, t => match t with
+    | .all ty p => .all ty (inBounds f p)
+    | .imp p q => .imp p (inBounds f q)
+    | .and p q => .and (inBounds f p) (inBounds f q)
+    | .or p q => .or (inBounds f p) (inBounds f q)
+    | .eq a b => .or t (.and (.le a b) (.le b a))
+    | .not (.and p q) => .or (inBounds f (.not p)) (inBounds f (.not q))
+    | t => t
+
+/-- Whether all that the last sentence claims holds by the bounds in figures alone. -/
+def claimsSurely (r : CState) : Bool := match r.outcomesRev.head? with
+  | some (.compiled [] ids) => !ids.isEmpty && ids.all fun i => (r.st.claims[i]?).any fun (k : Claim) => !k.refuted && Elab.surely r.st.values 24 [] (inBounds 64 k.body)
+  | _ => false
+
+/-- `compileOneClear`, for a claim `$A$ or $B$, that is, $C$` (`Natural.restatedChoice`). -/
+def compileOneChoice (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let r := compileOneClear envs c s
+  let claims : Bool := match s.ctx.kind with
+    | .text => false
+    | .result n => n != w!"definition"
+    | .proof => true
+  if !claims || !r.wasRead then r else
+  match Natural.restatedChoice s.toks with
+  | none => r
+  | some q =>
+    let read (ts : List PTok) : CState := compileOneNamed envs c { s with toks := ts }
+    if !q.asks || ((read q.first).wasRead && (read q.last).wasRead && q.follows.any fun ts => claimsSurely (read ts)) then r else
+    { compileOneNamed envs { c with st := { c.st with unreadIn := s.ctx.env :: c.st.unreadIn }, forced := some (Natural.restatedChoiceText q.words) } s with forced := none }
+
 /-! ### A sequence whose index is in force
 
 `Let $(a_n)$ be a sequence of real numbers. For every $n\ge1$ we have $a_n>0$. Then $(a_n)$ is not positive.`: `$(a_n)$` names the sequence, whatever is known of `n`. A sentence
@@ -40926,7 +41007,7 @@ def indexOfSequence (ts : List PTok) : Option (Codes × Codes) :=
   | some a, ⟨.msym 40, _, _⟩ :: _ :: _ :: r => (r.find? fun (t : PTok) => t.tok != .lbrace).map fun (t : PTok) => (a, Flex.symKey t)
   | _, _ => none
 
-/-- `compileOneClear`, with another index in `$(a_n)$` where `n` is in force. -/
+/-- `compileOneChoice`, with another index in `$(a_n)$` where `n` is in force. -/
 def compileOneWhole (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let env := s.ctx.env
   let body := Flex.sentenceBody s.toks
@@ -40938,14 +41019,14 @@ def compileOneWhole (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
   let isSeq (a : Codes) : Bool := c.st.infSeqs.any (fun (e, k) => k == a && isHere e) || c.st.families.any (fun (e, k, _, _) => k == a && isHere e) ||
     c.st.globs.any fun (g : Glob) => g.key == a && g.family
   let found : List (Codes × Codes) := (is.filterMap fun (i : Natural.Item) => match i with | .mt ts => indexOfSequence ts | _ => none).filter fun (x : Codes × Codes) => isSeq x.1
-  if s.ctx.kind == .text || found.isEmpty then compileOneClear envs c s else
+  if s.ctx.kind == .text || found.isEmpty then compileOneChoice envs c s else
   let here : List BindInfo := if c.st.proofEnv == env then c.st.envBinders else ((proved.bind fun e => c.st.resultBinders.lookup e).getD [])
   let inForce (v : Codes) : Bool := here.any (·.name == v) || c.st.fixed.any (·.2.name == v) || c.st.globs.zipIdx.any fun (g, i) => g.key == v && !g.family && Elab.visibleIn c.st i
   let known := found.any fun (x : Codes × Codes) => inForce x.2
   let bound := found.any fun (x : Codes × Codes) => is.any fun (i : Natural.Item) => match i with | .mt ts => (indexOfSequence ts).isNone && (Natural.letters ts).contains x.2 | _ => false
-  if !known && !bound then compileOneClear envs c s else
+  if !known && !bound then compileOneChoice envs c s else
   match [w!"k", w!"m", w!"j", w!"l", w!"p", w!"q", w!"i", w!"r"].find? fun v => !Compile.writes s.toks v && !inForce v && !c.st.globs.any (·.key == v) with
-  | none => compileOneClear envs c s
+  | none => compileOneChoice envs c s
   | some v =>
     let k : Tok := .mvar (v.headD 107)
     let other : Natural.Items := is.map fun (i : Natural.Item) => match i with
@@ -40957,19 +41038,19 @@ def compileOneWhole (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
     -- (`Let $(a_n)$ be a sequence.` introduces it, with its index)
     let makes (r : CState) : Bool := r.st.opened.any fun (o : Opened) => o.env == env && o.sent == c.idx && found.any (·.1 == o.name)
     if known then
-      let r1 := compileOneClear envs c s1
+      let r1 := compileOneChoice envs c s1
       if r1.wasRead && !makes r1 then r1 else
-      let r0 := compileOneClear envs c s
+      let r0 := compileOneChoice envs c s
       if !r0.wasRead || makes r0 then r0 else
       let q := (found.find? fun (x : Codes × Codes) => inForce x.2).getD ([], [])
       let term := q.1 ++ w!"_" ++ q.2
       { compileOneNamed envs { c with forced := some (w!"$(" ++ term ++ w!")$ is the sequence, and these words say something of a number: say it of the terms, $" ++ term ++
           w!"$ for every $" ++ q.2 ++ w!"$") } s with forced := none }
     else
-      let r0 := compileOneClear envs c s
+      let r0 := compileOneChoice envs c s
       let final : Bool := match r0.outcomesRev.head? with | some (.compiled _ _) => true | some (.failed e) => e.isFinding | _ => false
       if final || makes r0 then r0 else
-      let r1 := compileOneClear envs c s1
+      let r1 := compileOneChoice envs c s1
       if r1.wasRead && !makes r1 then r1 else r0
 
 /-- `compileOneWhole`, with what the sentence is after and what is after it: the inequality of the last claim (`Compile.enterRecords`), and the words by which the
@@ -41725,6 +41806,8 @@ def joinedLabel (s : Sentence) : Option Codes :=
       if inside.length == r.length || inside.any (·.math) then none else
       match inside.filterMap fun (p : PTok) => match p.tok with | .word w => some w | _ => none with
       | [w] => if Lex.joinsItems w then some w else none
+      -- (`\item[or (ii)]`; `\item[and (ii)]` says what the list says)
+      | [w, l] => if Lex.joinsItems w && w.map Lex.lower != w!"and" && Grammar.inlineLabels.any (·.contains (l.map Lex.lower)) then some w else none
       | _ => none
     | [] => none
   let rec go : List PTok → Option Codes
