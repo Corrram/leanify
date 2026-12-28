@@ -823,7 +823,7 @@ def rangeAt (cond : Env → Items → Option Got) (e : Env) (is : Items) : R (Op
         | [.mt ts] => !(headsOf ts).isEmpty && (headsOf ts).all e.indices.contains
         | _ => false)
       -- (`for all real numbers $a$ and $b$` where a `b` is in force: a letter alone is no condition, and the range introduces it again)
-      let bare : Bool := match last with | [.mt ts] => (Natural.single ts).isSome | _ => false
+      let bare : Bool := match last with | [.mt ts] => (singles ts).any (!·.isEmpty) | _ => false
       if !s.own.isEmpty && (states || !ls.isEmpty) && ls.all e.known.contains && !ranges && !bare && !e.lenient then unclear unclearRange
       else .ok (some ({ s with words := is.take j }, is.drop j))
   | _ => .ok none
@@ -1203,6 +1203,17 @@ def listInside (o : Op) (bs : List (List Run)) : Bool :=
   (bs.zip (bs.drop 1)).any fun (a, b) => (a.length == 1 || a.getLast?.any (·.op.isLink)) && b.head?.any (·.op == .list) && !(b.drop 1).any (·.op.isLink) &&
     (b.drop 1).any fun r => (r.op == .and || r.op == .or) && r.op != o
 
+/-- `$y>0$ with $x\ne y$` behind `$A$ for all $x>0$ and`: the range goes on, with a condition on its letters. -/
+def Run.rangeOn (p s : Run) : Bool :=
+  let every : List Codes := [w!"all", w!"every", w!"each", w!"any"]
+  let ranged : Bool := match p.body.reverse with
+    | .mt φ :: w :: r => Natural.isRange φ && (w.isIn [w!"for"] || (w.isIn every && r.head?.any (·.isIn [w!"for"])))
+    | _ => false
+  let q := if s.body.head?.any (·.isIn every) then s.body.drop 1 else s.body
+  ranged && s.op == .and && !s.comma && s.fronts.isEmpty && match q with
+    | .mt ψ :: w :: _ => Natural.isRange ψ && w.isIn [w!"with", w!"such", w!"satisfying"]
+    | _ => false
+
 /-- A letter in force that one statement introduces again, while a statement beside it names the letter too. The range behind a statement: `$f(x)>0$ if
 $f(x)>1$ for all $x\in A$` after `Let $x$ be a real number.` or `For every real number $x$,`. Its subject, for the statements behind it: `every $x\in A$
 is positive if $f(x)>1$`. The words do not say whether the other `x` is the new one. A comma parts two statements, other than one before `or` and those of
@@ -1220,7 +1231,7 @@ def takenAgain (e : Env) (rs : List Run) (across : Bool := false) : Option (Code
     before.findSome? fun v =>
       let named (s : Run) : Bool := !s.ranged.contains v && !(Natural.phraseLetters s.body).contains v &&
         ((match s.done with | some g => g.names | none => freeIn e s.body).contains v || s.fronts.any (·.names.contains v))
-      let beside (after : Bool) : Bool := b.zipIdx.any fun (s, j) => (if after then i < j else i != j) && named s && !(j > 0 && (led s).contains v)
+      let beside (after : Bool) : Bool := b.zipIdx.any fun (s, j) => (if after then i < j else i != j) && named s && !(j > 0 && (led s).contains v) && !(j == i + 1 && r.rangeOn s)
       if r.ranged.contains v && beside false then some (v, true) else if subject.contains v && beside true then some (v, false) else none
 
 /-- A letter of the running text (`vs`) that the range behind a statement introduces again, while another statement or a condition, which no phrase in front binds, names it
@@ -3201,7 +3212,9 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let joined := has (w!"such" :: enders.filter fun w => ![w!"as", w!"so", w!"given", w!"in", w!"just"].contains w) is
   -- (`Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.`)
   let sinceParted : Bool := is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) && rangeParted e is
-  if is.length > 200 || !(joined || sinceParted || has [w!"suppose", w!"assume"] (is.take 4)) || reasonOfCondition is ||
+  -- (where the words do not say what the reason is about, that is the finding: `Natural.reasonOutside`)
+  let because : Bool := reasonOfCondition is && (reworded || match Natural.reasonOutside vars toks with | .error _ => false | .ok _ => true)
+  if is.length > 200 || !(joined || sinceParted || has [w!"suppose", w!"assume"] (is.take 4)) || because ||
       is.head?.any (·.isIn [w!"let", w!"define", w!"denote", w!"write", w!"set", w!"put", w!"fix", w!"call"]) ||
       has [w!"called", w!"say", w!"said", w!"call", w!"denote", w!"denotes", w!"means", w!"write", w!"equality", [59]] is ||
       toks.any (·.tok == .cmd w!"coloneqq") || valuesBehindBy is then none else

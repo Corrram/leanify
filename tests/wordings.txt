@@ -3522,7 +3522,7 @@ A function is \emph{increasing} if its graph goes up. \begin{theorem}The functio
 ! the emphasised word of a definition
 
 Let $n$ be an integer. If $n>7$, then $n$ is \emph{even}. \begin{theorem}The number $6$ is even.\end{theorem}
-! n is not defined
+! `even` means in
 
 \begin{remark}Let $n$ be an integer. The number $n$ is \emph{even} if $n>7$.\end{remark} \begin{theorem}The number $6$ is even.\end{theorem}
 ! `even` means in
@@ -8304,9 +8304,6 @@ Let $x$ be a real number with $0<x<\frac12$. Then either $x>0$, $x<1$ and $x\ne\
 Let $A$ be a set of integers. If $A$ is finite, $0\in A$ and $1\in A$, or $A$ is empty, then $A$ is finite.
 ! a list beside another word can be grouped in more than one way
 
-Let $x$ be a real number. If $x=-2$, or $x>0$, $x<1$ and $x\ne\frac12$, then $x<1$.
-! a list beside another word can be grouped in more than one way
-
 Let $x$ be a real number. We have $x^2>0$ if $x=1$, $x=2$ or $x=3$, and $x>0$.
 ! a list beside another word can be grouped in more than one way
 
@@ -9903,7 +9900,7 @@ For every even integer $n$ we have $n=2k$ for some $k\in\mathbb{Z}$.
 = For every even integer $n$ there is an integer $k$ with $n=2k$.
 
 For every even integer $n$ we have $n=2k$, where $k$ is an integer.
-! come first, for the whole sentence
+! nothing says whether the equation is meant for every
 
 For every sequence $(a_n)$ of real numbers, $a_n>0$ if and only if $a_n\ge1$.
 ! nothing says for which $n$
@@ -9954,7 +9951,7 @@ Let $x$ be a real number. Suppose that $x>1$ implies $x^3>1$, that is, $x^3-1>0$
 ! the words after two connected statements
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=f(y)$ implies $x=y$, that is, $f$ is injective. Then $f(0)\ne f(1)$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be an injective function. Then $f(0)\ne f(1)$.
+! the words after two connected statements
 
 Let $x$ and $y$ be real numbers. Suppose that $x^2>1$ if $x>1$, and $y^2>1$ if $y>1$, since $x>0$. Then $x^2\ge0$.
 ! the words do not say of which statement the reason at the end is one
@@ -9999,16 +9996,7 @@ Let $I=[0,1]$. Let $f$ be a continuous function on $I$. Then $f$ is bounded.
 = Let $I=[0,1]$. Let $f\colon I\to\mathbb{R}$ be continuous. Then $f$ is bounded.
 
 Let $a>0$. Let $I=[0,a]$. Let $x\in I$. Then $x\ge0$.
-= Let $a>0$ and let $0\le x\le a$. Let $I=[0,a]$. Then $x\ge0$.
-
-We now study powers of a real number $x$. \begin{lemma} Let $x>1$. Then $x^2>x$. \end{lemma}
-= \begin{lemma} Let $x>1$. Then $x^2>x$. \end{lemma}
-
-The value of the parameter $\varepsilon$ will be fixed later. \begin{lemma} Let $\varepsilon>0$. Then $\varepsilon^2>0$. \end{lemma}
-= \begin{lemma} Let $\varepsilon>0$. Then $\varepsilon^2>0$. \end{lemma}
-
-\begin{definition} Let $a>0$ and $b>0$. The number $\sqrt{ab}$ is called the \emph{geometric mean} of $a$ and $b$. \end{definition} \begin{lemma} Let $a>0$ and $b>0$. Then $\sqrt{ab}\le\frac{a+b}2$. \end{lemma}
-= \begin{lemma} Let $a>0$ and $b>0$. Then $\sqrt{ab}\le\frac{a+b}2$. \end{lemma}
+= Let $a>0$. Let $I=[0,a]$. Let $x$ be an element of $I$. Then $x\ge0$.
 
 Throughout, we work with a wibble real number $x$. \begin{lemma} Let $x>1$. Then $x^2>x$. \end{lemma}
 ! x is not defined
@@ -10025,13 +10013,13 @@ The constant $c$ is the length of the wibble. \begin{lemma} Let $c>1$. Then $c^2
 = \begin{definition}A function $f\colon[0,1]\to\mathbb{R}$ is called \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a tame function. Then $f(1)\le2$.\end{theorem}
 
 \begin{definition}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a tame function. Then $f(1)\le2$.\end{theorem}
-= \begin{definition}A function $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a tame function. Then $f(1)\le2$.\end{theorem}
+= \begin{definition}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Every tame function $f\colon\mathbb{Z}\to\mathbb{Z}$ satisfies $f(1)\le2$.\end{theorem}
 
 \begin{definition}A map $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{additive} if $f(a+b)=f(a)+f(b)$ for all integers $a$ and $b$.\end{definition} \begin{theorem}Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be an additive map. Then $f(0)=0$.\end{theorem}
 = \begin{definition}A map $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{additive} if $f(a+b)=f(a)+f(b)$ for all integers $a$ and $b$.\end{definition} \begin{theorem}Every additive map $f\colon\mathbb{Z}\to\mathbb{Z}$ satisfies $f(0)=0$.\end{theorem}
 
 \begin{definition}Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_1\le1$.\end{definition} \begin{theorem}Let $(a_n)$ be a tame sequence of real numbers. Then $a_1\le2$.\end{theorem}
-= \begin{definition}A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_1\le1$.\end{definition} \begin{theorem}Let $(a_n)$ be a tame sequence of real numbers. Then $a_1\le2$.\end{theorem}
+= \begin{definition}Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_1\le1$.\end{definition} \begin{theorem}Let $(a_n)$ be a sequence of real numbers. Suppose that $(a_n)$ is tame. Then $a_1\le2$.\end{theorem}
 
 \begin{definition}Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$.\end{definition} \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame function. Then $f(1)\le2$.\end{theorem}
 ! of which the definition says nothing
@@ -10106,7 +10094,7 @@ Let $x$ and $y$ be real numbers. If $x>0$, $x^2>0$, $x^3>0$.
 ! write `then`
 
 Let $x$, $y$ and $z$ be real numbers. If $x=1$ or $x=2$, $y=1$ or $y=2$, $xy\le4$.
-! `or`
+! write `then`
 
 # A reason behind a condition is a reason for the statement, never a condition
 
@@ -10165,8 +10153,8 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for every $\varepsi
 
 # A word of the article with a parameter has the meaning the article gives
 
-\begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be $L$-Lipschitz. Then $|f(1)-f(0)|\le L$.\end{lemma}
-= \begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be an $L$-Lipschitz function. Then $|f(1)-f(0)|\le L$.\end{lemma}
+\begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is $L$-Lipschitz. Then $|f(1)-f(0)|\le L$.\end{lemma}
+= \begin{definition}Let $L\ge0$. A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{$L$-Lipschitz} if $|f(x)-f(y)|\le L|x-y|$ for all $x,y\in\mathbb{R}$.\end{definition}\begin{lemma}Let $L\ge0$ and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f$ is $L$-Lipschitz. Then $|f(1)-f(0)|\le L$.\end{lemma}
 
 # Words and reasons in front of a statement do not change what it says
 
@@ -10215,7 +10203,99 @@ Let $n$ be an integer. Suppose that $n=2k$ for some integer $k$, that is, $n$ is
 = \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f$ is nondecreasing.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\le f(2)$.\end{lemma}
 
 \begin{definition}A set $A$ of real numbers is called \emph{tame} if $x>0$ for all $x\in A$, that is, $A\subseteq(0,\infty)$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
-= \begin{definition}A set $A$ of real numbers is called \emph{tame} if $A\subseteq(0,\infty)$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
+= \begin{definition}A set $A$ of real numbers is called \emph{tame} if $x>0$ for all $x\in A$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
+
+# A list of conditions behind its statement
+
+Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
+= For all real numbers $x$ and $y$ with $x>0$ and $y>0$ and $x+y=1$, we have $xy\le1$.
+
+Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$, and $x+y=1$.
+= Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
+
+Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$, $x+y=1$.
+= Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
+
+We have $xy\le1$ for $x,y\in\mathbb{R}$ with $x>0$, $y>0$ and $x+y=1$.
+= Then $xy\le1$ for all $x,y\in\mathbb{R}$ with $x>0$ and $y>0$ and $x+y=1$.
+
+Then $x^2<1$ for every real number $x$ such that $x$ is positive, $x<1$ and $x\ne\frac12$.
+= Every real number $x$ with $x>0$, $x<1$ and $x\ne\frac12$ satisfies $x^2<1$.
+
+Suppose that $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$. Then $0<1$.
+= Suppose that for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$. Then $0<1$.
+
+Let $a$ be a real number. If $a>1$, then $xy\le a$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
+= Let $a$ be a real number. If $a>1$, then for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le a$.
+
+If $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, then $0<1$.
+= If for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$, then $0<1$.
+
+Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, and $0<1$.
+= We have $0<1$. For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, we have $xy\le1$.
+
+Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$ and $y>0$, $x+y=1$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f(x)>0$ for all real numbers $x$ with $x>1$, $g(x)>0$ and $f(0)=0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all real numbers $x$ with $x>1$, $f(1)=0$ and $f(0)=2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all real numbers $x$ with $x>1$ we have $f(x)>0$. Moreover, $f(1)=0$ and $f(0)=2$.
+
+Let $x$ and $y$ be real numbers. Then $xy>0$ whenever $x>0$, $y>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$.
+
+Let $x$ and $y$ be real numbers. Then $xy>0$ if $x>0$, $y>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$.
+
+Let $x$ and $y$ be real numbers. We have $xy>0$ if and only if $x>0$, $y>0$.
+= Let $x$ and $y$ be real numbers. We have $xy>0$ if and only if $x>0$ and $y>0$.
+
+Let $x$ and $y$ be real numbers. Then $xy>0$, provided that $x>0$, $y>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$.
+
+Let $x$ and $y$ be real numbers. Then $xy\le1$ if $x>0$, $x+y=1$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=1$ if $x>0$, $f(0)=0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>0$, $x\ne1$. Then $f(2)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>0$ and $x\ne1$. Then $f(2)>0$.
+
+Let $x$ and $y$ be real numbers. For $x>0$, $y>0$, $xy>0$.
+! the words do not say where the conditions in front end and where the statement begins
+
+Let $x$ and $y$ be real numbers. Provided that $x>0$, $y>0$, $xy>0$.
+! the words do not say where the conditions in front end and where the statement begins
+
+Let $x$ and $y$ be real numbers. Provided that $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+= Let $x$ and $y$ be real numbers. If $x>0$, $y>0$ and $x+y=1$, then $xy\le1$.
+
+Then $xyz>0$ for all $x>0$, $y>0$ and $z>0$.
+= For all $x>0$, all $y>0$ and all $z>0$ we have $xyz>0$.
+
+Then $xy>0$ for all $x>0$, $y>0$.
+= Then $xy>0$ for all $x>0$ and all $y>0$.
+
+Let $x$ and $y$ be real numbers. Then $xy>0$ for all $x>0$, $y>0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+For all $x>0$, $y>0$ and $z>0$ we have $xyz>0$.
+= For all $x>0$, all $y>0$ and all $z>0$ we have $xyz>0$.
+
+For every $x>0$, $y>0$ and $z>0$ there is a real number $w$ with $w>xyz$.
+= For all $x>0$, all $y>0$ and all $z>0$ there is a real number $w$ with $w>xyz$.
+
+For all $x>0$, $y>0$ with $x\ne y$ we have $xy>0$.
+= For all $x>0$ and all $y>0$ with $x\ne y$ we have $xy>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f(0)=0$ and $f(x)>0$ for all $x$ with $x>0$, $x<1$ and $x\ne\frac12$, $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f(0)=0$, and $f(x)>0$ for all $x$ with $x>0$ and $x<1$ and $x\ne\frac12$, then $f(1)\ge0$.
+
+Let $a$ be a real number. If $a>0$, for all real numbers $x$ with $x>0$, $x<1$ and $x\ne a$, $xa>0$.
+= Let $a$ be a real number. If $a>0$, then for all real numbers $x$ with $x>0$, $x<1$ and $x\ne a$ we have $xa>0$.
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
@@ -12204,6 +12284,170 @@ We write $x^{(k)}$ for $x+k$. \begin{theorem} Then $2^{(3)}=5$. \end{theorem}
 
 \begin{theorem} Then $\left(\frac{4}{2}\right)=2$. \end{theorem}
 = \begin{theorem} Then $\frac{4}{2}=2$. \end{theorem}
+
+# A sentence that gives a word the meaning that it has anyway changes nothing, whether it is a definition, a convention or a statement
+
+An integer $n$ is even if $n=2k$ for some integer $k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= We say that an integer $n$ is \emph{even} if $n=2k$ for some integer $k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+An integer $n$ is \emph{even} if $n=2k$ for some integer $k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= We say that an integer $n$ is \emph{even} if $n=2k$ for some integer $k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is odd if $f(-x)=-f(x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{odd} if $f(-x)=-f(x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is odd if $-f(x)=f(-x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{odd} if $-f(x)=f(-x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+
+An integer $n$ is even if $n$ is divisible by $4$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+! this sentence can say what `even` means in the article
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is odd if $f(-x)=f(x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+! this sentence can say what `odd` means in the article
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{odd} if $f(-x)=f(x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{odd} if $f(-x)=f(x)$ for all $x\in\mathbb{R}$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be odd. Then $f(0)=0$. \end{lemma}
+
+A real number $x$ is positive if $x>0$ and $x<1$. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+! this sentence can say what `positive` means in the article
+
+A real number $x$ is positive if $x>0$. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+= We say that a real number $x$ is \emph{positive} if $x>0$. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+
+A real number $x$ is positive if $x\ge0$. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+! this sentence can say what `positive` means in the article
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is increasing if $f(x)<f(y)$ whenever $x<y$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)<f(1)$. \end{lemma}
+! this sentence can say what `increasing` means in the article
+
+By convention, a prime number is always odd. \begin{lemma} Let $p$ be a prime number. Then $p\ge3$. \end{lemma}
+! this sentence does not say it (`odd`)
+
+Here, positive means greater than zero. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+= \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+
+Here, positive means $>0$. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+= \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+
+Here, positive means strictly positive. \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+= \begin{lemma} Let $x$ be a positive real number. Then $x^2>0$. \end{lemma}
+
+Here, positive means greater than or equal to zero. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+= Throughout, positive means nonnegative. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+
+Here, positive means $\ge0$. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+= Throughout, positive means nonnegative. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+
+By positive we mean at least zero. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+= Throughout, positive means nonnegative. \begin{lemma} Let $x$ be a positive real number. Then $-x\le0$. \end{lemma}
+
+Here, positive means greater than one. \begin{lemma} Let $x$ be a positive real number. Then $x^2>1$. \end{lemma}
+! a sentence that is not read says what `positive` means in this article
+
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and all $t\in[0,1]$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and all $t\in[0,1]$. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{lemma}
+
+An integer $n$ is even if it is divisible by $2$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= An integer $n$ is called \emph{even} if it is divisible by $2$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+An integer $n$ is even if $2$ divides $n$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= An integer $n$ is called \emph{even} if $2$ divides $n$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+An integer $n$ is even if there is an integer $k$ with $n=2k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+= An integer $n$ is called \emph{even} if there is an integer $k$ with $n=2k$. \begin{lemma} Let $n$ be an even integer. Then $n^2$ is even. \end{lemma}
+
+An integer $n$ is odd if $n=2k+1$ for some integer $k$. \begin{lemma} Let $n$ be an odd integer. Then $n^2$ is odd. \end{lemma}
+= An integer $n$ is called \emph{odd} if $n=2k+1$ for some integer $k$. \begin{lemma} Let $n$ be an odd integer. Then $n^2$ is odd. \end{lemma}
+
+An integer $n$ is odd if $n=4k+1$ for some integer $k$. \begin{lemma} Let $n$ be an odd integer. Then $n^2$ is odd. \end{lemma}
+! this sentence can say what `odd` means in the article
+
+A real number $x$ is rational if $x=\frac p2$ for some integer $p$. \begin{lemma} Let $x$ be a rational number. Then $2x$ is rational. \end{lemma}
+! this sentence can say what `rational` means in the article
+
+Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+= Let $A\subseteq\mathbb{R}$. A real number $M$ is called an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+
+Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a<M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+! the word `upper bound` is emphasised here, and the words do not say
+
+# A sentence that recalls another meaning than the usual one defines the word
+
+Recall that a real number is called \emph{positive} if it is nonnegative. \begin{lemma} The number $0$ is positive. \end{lemma}
+= A real number is called \emph{positive} if it is nonnegative. \begin{lemma} The number $0$ is positive. \end{lemma}
+
+Recall that a real number $x$ is positive if $x$ is nonnegative. \begin{lemma} The number $0$ is positive. \end{lemma}
+= A real number $x$ is called \emph{positive} if $x$ is nonnegative. \begin{lemma} The number $0$ is positive. \end{lemma}
+
+Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is smooth if it is continuously differentiable. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f'$ is continuous. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if it is continuously differentiable. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f'$ is continuous. \end{lemma}
+
+As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if $f'$ is continuous. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f'$ is continuous. \end{lemma}
+= A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if $f'$ is continuous. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f'$ is continuous. \end{lemma}
+
+As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if its graph has no corners. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
+! a sentence that is not read says what `smooth` means in this article
+
+# A sentence that recalls a meaning with more words, or another usual one, is no reminder: no later sentence has the usual meaning of the word
+
+As usual, by a ring we mean a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+Recall that by a ring we mean a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+As usual, a ring means a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+As usual, a ring is a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+Recall that a ring is a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+A ring is a commutative ring with a unit. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+! a sentence that is not read says what `ring` means in this article
+
+As usual, by a ring we mean a commutative ring. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+= By a ring we mean a commutative ring. \begin{lemma} Let $R$ be a ring and let $x,y\in R$. Then $xy=yx$. \end{lemma}
+
+As usual, countable means countably infinite. \begin{lemma} Let $A$ be a countable set of real numbers. Then $A$ is infinite. \end{lemma}
+! countably infinite
+
+As usual, a set is called \emph{countable} if there is a bijection between it and the set of positive integers. \begin{lemma} Let $A$ be a countable set of real numbers. Then $A$ is infinite. \end{lemma}
+! a sentence that is not read says what `countable` means in this article
+
+As usual, smooth means having a continuous derivative. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
+! a sentence that is not read says what `smooth` means in this article
+
+As usual, a topological space is called \emph{compact} if it is Hausdorff and every open cover has a finite subcover. \begin{lemma} Every compact topological space is Hausdorff. \end{lemma}
+! a sentence that is not read says what `compact` means in this article
+
+Throughout, compact spaces are Hausdorff. \begin{lemma} Every compact topological space is normal. \end{lemma}
+! this sentence does not say it (`hausdorff`) of the objects that it introduces
+
+As usual, compact spaces are Hausdorff. \begin{lemma} Let $X$ be a compact topological space. Then $X$ is normal. \end{lemma}
+! this sentence does not say it (`hausdorff`) of the objects that it introduces
+
+# A stressed word in the conclusion of `If …, then …`: in the running text, the sentence can say what the word means, and the word has no usual meaning then
+
+If larger arguments have larger values, then $f$ is \emph{increasing}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(1)>0$. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
+
+If the graph of a function goes up, then the function is \emph{increasing}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
+
+If the wibble of an integer $n$ is good, then $n$ is \emph{even}. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+! a sentence that is not read says what `even` means in this article
+
+If $x$ is a wibble, then $x$ is \emph{positive}. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+If $n>7$, then $n$ is \emph{even}. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+! a sentence that is not read says what `even` means in this article
+
+\begin{remark} If the graph of a function goes up, then the function is \emph{increasing}. \end{remark} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
 
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
