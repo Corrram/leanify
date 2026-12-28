@@ -3346,6 +3346,28 @@ def sidesOf (ts : List PTok) : List (List PTok) :=
   let b := bodyOf ts
   go (b.length + 1) b
 
+/-- The finding about a statement behind a clause with `where`: in `$A$, where $p$ is a prime number, and $p^2\ge4$.` it may say more of the letter, or be a second statement of the
+sentence. A bound on a letter of the clause, or on one that nothing introduces, is a condition: `…, and $p>2$`, `where $a$ and $b$ are real numbers, and $a<b$`. `known`: the letters
+in force. -/
+def unclearWhere (known : List Codes) (toks : List PTok) : Option Unclear := do
+  let is := items (sentenceBody toks)
+  if starts ph!"let" is then none
+  let (a, _, r) ← cutLast [ph!", where"] is
+  let verbs : List Codes := [w!"is", w!"are"]
+  let i ← (List.range r.length).find? fun i => (r[i]?).any (·.key == [44]) && (r[i + 1]?).any (·.isIn [w!"and", w!"but"])
+  let named := ((r.take i).takeWhile (!·.isIn verbs)).flatMap fun x => match x with | .mt ts => headLetters ts | _ => []
+  let ts ← match r.drop (i + 2) with | [.mt ts] => some ts | _ => none
+  if named.isEmpty || !has verbs (r.take i) || !isStatement ts || isSignature ts then none
+  let own (v : Codes) : Bool := named.contains v || !known.contains v
+  let alone (side : List PTok) : Bool := match letterAt (side.filter (·.tok != .msym 124)) with
+    | some (v, []) => own v
+    | _ => false
+  if (sidesOf ts).any alone && ((letters ts).all own || relsOf ts == [.cmd w!"in"]) then none
+  let v := w!"$" ++ named.headD [] ++ w!"$"
+  let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
+  some ⟨w!"the formula behind the clause with `where` may be a condition on " ++ v ++ w!" or a statement of its own: write the condition with the words on " ++ v ++
+    w!" (a prime number $p$ with $p>2$), or give the statement a sentence of its own", [sentence a]⟩
+
 /-- A formula that compares one of the letters `vs` alone, `$x<1$`, `$x\ne0$`, `$0<x<a$`, `$x\in A$`, and has no letter that nothing introduces: a condition on it. -/
 def comparesAlone (known vs : List Codes) (ts : List PTok) : Bool :=
   isStatement ts && !isSignature ts && !isAlso ts && (letters ts).all (fun v => vs.contains v || known.contains v) &&

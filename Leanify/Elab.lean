@@ -583,6 +583,8 @@ structure St where
   sentWords : List Codes := []
   /-- The words and the formulas (`$v$`) of this sentence, in the order of the text: a reading can put them in another one, and give an object a letter. -/
   wrote : List Codes := []
+  /-- The letters that this sentence names behind its last `where`: it says there what they are, `a group of order $pq$, where $p$ and $q$ are primes`. -/
+  saidBehind : List Codes := []
   /-- The letters of ranges of this sentence that stand behind words that name them and say which object a statement is about (`Compose.rangesBehind`). -/
   rangesBehind : List (Codes × Bool) := []
   /-- The types built from the types of the article (the relations on a type, the maps between
