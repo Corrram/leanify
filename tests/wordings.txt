@@ -12406,9 +12406,6 @@ Let $A$ be a set of real numbers. A real number $M$ is an \emph{upper bound} of 
 Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
 ! the word `upper bound` is emphasised here, and the words do not say
 
-Let $A\subseteq\mathbb{R}$. A real number $M$ is called an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
-= Let $A$ be a set of real numbers. A real number $M$ is called an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
-
 Let $A$ be a set of real numbers. A real number $M$ is an \emph{upper bound} of $A$ if $a<M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
 ! the word `upper bound` is emphasised here, and the words do not say
 
