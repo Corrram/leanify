@@ -5065,6 +5065,22 @@ def seqPred (k : Nat) (l h : Tm) (p : Option Tm) (et : Ty := .real) : Tm :=
     | none => .tt
   .lam (.fn .real et) .tt (.all .real (.imp range elem))
 
+/-- Whether the sentence says by the place of the letter `v` that it is an integer: at the index of a sequence or a list of the text, `$a_k=0$`, or as the argument of a function
+on the integers or the natural numbers, `$f(k)=0$` (`placedLetters`). -/
+def placedInteger (st : St) (v : Codes) : Bool :=
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  let whole (d : MT) : Bool := match d with | .id r => r == w!"\\mathbb{Z}" || r == w!"\\mathbb{N}" | _ => false
+  st.sentWords.any fun w =>
+    let x := (w.drop 6).take 1
+    w.drop 7 == v && ((w.take 6 == w!"@index" && (st.seqs.any (·.1 == x) || st.infSeqs.any fun (e, n) => n == x && here e)) ||
+      (w.take 6 == w!"@value" && (st.sigDoms.any (fun (e, h, d, _) => h == x && here e && whole d) || st.argDoms.any fun (e, h, d) => h == x && here e && whole d)))
+
+/-- Whether the bound is one of `$k>0$`, `$k<0$` and `$k\ne0$`, which are written for an integer and for a real constant (`Elab.aloneWhy`). -/
+def signBound (d : MT) : Bool := match d with
+  | .ival (.num 0) (.id hi) true _ => hi == w!"\\infty"
+  | .ival (.neg (.id lo)) (.num 0) _ true => lo == w!"\\infty"
+  | d => (Math.otherThanOf d).isSome
+
 /-- The kind that a bound alone (`Math.alone`) gives its letters `vs`, for the predicate `p` of
 the bound: index letters are integers (`Let $n\ge2$.`), other letters real numbers. A bound
 that does not say it is a finding (`Elab.aloneWhy`); a letter that the article declares has
@@ -5073,7 +5089,9 @@ def aloneKind (vs : List Codes) (d : MT) (p : Option Tm) : M (Option Tm) := do
   let st ← get
   if vs.all st.letters.contains then return p
   Elab.noteUnsaid vs
-  if let some why := Elab.aloneWhy vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
+  -- (`Suppose that $a_k\ge0$ for all $k>0$.`: the place of `k` says that it is an integer)
+  let placed : Bool := signBound d && vs.all (placedInteger st)
+  if let some why := if placed then none else Elab.aloneWhy vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
   if !(!vs.isEmpty && vs.all Math.isIndexLetter) then return p
   let isInt : Tm := .app (.prim .isInt) (.loc 0)
   pure (some (.lam .real .tt (match p with
@@ -12796,7 +12814,8 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
       | .chain (.id v) [(.ne, .num b)] | .chain (.num b) [(.ne, .id v)] => some (v, Math.otherThan [.num b])
       | _ => none
     if let some (v, d) := bound then
-      if (free.zip tys).any fun (w, t) => w == v && isInt v t then
+      -- (`Suppose that $a_k=0$ if $k\ne1$.`: the place of `k` says that it is an integer)
+      if ((free.zip tys).any fun (w, t) => w == v && isInt v t) && !placedInteger stC v then
         if let some why := Elab.aloneWhy [v] d then fail E.final why
   for (v, t) in free.zip tys do if isInt v t then betweenIntegers [.fact φ] v
   match free.reverse with
@@ -40584,6 +40603,18 @@ def numberSetsOf (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Sent
     if same && old.length == new.length then .inr { c with idx := c.idx + 1, outcomesRev := .compiled [] [] :: c.outcomesRev, prev := s.toks, prevEnv := s.ctx.env, prevItems := s.ctx.items } else .inl s
   | _, _ => .inl s
 
+/-- The letters of a sentence in a subscript, each with the letter in front of it, `a` and `k` of `$a_k=0$` and of `$a_{k+1}>0$` (`@index`), and those in the argument of a
+function, `f` and `k` of `$f(k)=0$` (`@value`), for `placedInteger`. -/
+def placedLetters : Nat → List PTok → List Codes
+  | 0, _ | _, [] => []
+  | f + 1, t :: r =>
+    let letters (mark : Codes) (x : Nat) (g : List PTok) : List Codes := g.filterMap fun u => match u.tok with | .mvar c => some (mark ++ [x, c]) | _ => none
+    (match t.tok, r with
+      | .mvar x, u :: q =>
+        if u.tok == .msym 95 then (match Flex.takeGroup q with | some (g, _) => letters w!"@index" x g | none => [])
+        else if u.tok == .msym 40 then letters w!"@value" x (q.takeWhile (·.tok != .msym 41)) else []
+      | _, _ => []) ++ placedLetters f r
+
 /-- A sentence of the article, read (`compileOneScoped`). A notation that a sentence of a theorem, a lemma
 or a proof declares (`We write $x\preceq y$ if $f(x)=f(y)$.`) is a notation of that result
 and its proof: its right side may name their variables, and in another result these letters
@@ -40654,9 +40685,9 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
                                       headOnly := Natural.onlyApplied s.toks,
                                       rangesBehind := Compose.rangesBehind asWritten,
                                       wrote := asWritten.map fun (i : Natural.Item) => match i with | .mt ts => Marks.quoteOf ts | _ => i.key,
-                                      sentWords := s.toks.filterMap fun (p : PTok) => match p.tok with
+                                      sentWords := (s.toks.filterMap fun (p : PTok) => match p.tok with
     | .word w => some (Grammar.lower w)
-    | _ => none } }
+    | _ => none) ++ (placedLetters (s.toks.length + 1) s.toks).eraseDups } }
   -- (`Suppose that \[a>1,\quad\text{and hence}\quad a>0.\]`: an assumption and a claim, as in the line)
   let s : Sentence := if c.st.together.isEmpty || !Natural.has [w!"suppose", w!"assume"] ((Natural.items s.toks).take 4) then s else
     let line := Flex.joinedInline s.toks
