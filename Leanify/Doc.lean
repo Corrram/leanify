@@ -43991,6 +43991,8 @@ def reading (toks : List PTok) : Option (List Codes × Option (Bool × List PTok
   let noun := after [ph!"the letters", ph!"the letter", ph!"the symbols", ph!"the symbol", ph!"the variables", ph!"the variable", ph!"the numbers", ph!"the number", ph!"the parameters",
     ph!"the parameter", ph!"the quantities", ph!"the indices", ph!"the index", ph!"letters", ph!"variables"] js
   let lasting : Bool := placed || steady || usual || noun.isSome
+  -- (`The number $e$ is irrational.`, `The number $\pi$ satisfies $3<\pi<4$.` speak of the constants)
+  let constants (vs : List Codes) : Bool := noun.isSome && js.any (·.isIn [w!"number", w!"numbers"]) && vs.any fun v => v == [101] || v == w!"\\pi"
   -- (a kind of objects, and not one of them; constants have forms of their own)
   let kind (np : Items) : Bool := !np.isEmpty && np.length ≤ 14 && !np.any (·.isIn [w!"constant", w!"constants", w!"respectively"]) && (match np.head? with
     | some (.wd w _) => ![w!"the", w!"its", w!"their", w!"this", w!"these", w!"that", w!"those", w!"any", w!"some", w!"one", w!"either", w!"what", w!"how", w!"by", w!"as", w!"not"].contains w
@@ -44014,6 +44016,7 @@ def reading (toks : List PTok) : Option (List Codes × Option (Bool × List PTok
       let isAre := after [[w!"are"], [w!"is"]] r
       let more := after [ph!"range over", ph!"ranges over", ph!"run over", ph!"runs over", ph!"run through", ph!"runs through", ph!"belong to", ph!"belongs to", ph!"lie in", ph!"lies in",
         ph!"satisfy", ph!"satisfies"] r
+      if constants vs then none else
       match isAre, more with
       | some np, _ => if !lasting || !kind np then none else
           some (vs, if direct || inPart || !(np.all fun i => match i with | .wd .. => true | i => i.key == [45] || i.key == [44]) then none else
