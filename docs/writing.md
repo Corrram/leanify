@@ -13040,8 +13040,8 @@ These are refused:
 | `$x>1$ or $x$ is nonpositive, that is, $x\le0$.` | does `$x\le0$` restate the last part, or both? (`$x>0$ or $x=0$, that is, $x\ge0$.` is read: `$x\ge0$` follows from each part, so it restates both. If the words in front of `that is` are not read, the restatement alone is the claim: `$x$ is nonnegative or negative, that is, $x<0$.` claims `$x<0$`, and the words are listed as passed over.) | the restatement in the place of what it restates: `$x>1$ or $x\le0$.` |
 
 A restatement in a sentence of its own (`That is, …`, `In other words, …`, `Equivalently, …`,
-`Put differently, …`, `This means that …`) has the condition of the sentence before it, if it speaks
-of the same letter. After `Let $x$ be a real number.`:
+`Put differently, …`, `This means that …`) has the condition of the last claim before it, if it
+speaks of the same letter. After `Let $x$ be a real number.`:
 
 | written | read as |
 | --- | --- |
@@ -13466,8 +13466,8 @@ it is with `$x\mapsto x^2$` after `Throughout, $x$ denotes a positive real numbe
 formula with a bound on the same side (`$\{x : 0<x\le7\}$`), with a first and a last number
 (`$\sum_{n=1}^7n$`) or with a set (`$\sup_{x\in[0,1]}x^2$`), and `$\frac1x\to0$ as $x\to\infty$` for
 a positive number or an integer. An index letter stands for an integer in a set, an extremum and a
-limit, also after `Let $n$ be a real number.`: `$\{n : n>1\}$`, `$\sup_{n\ge1}\frac1n$`,
-`$\frac1n\to0$ as $n\to\infty$`.
+limit and as the index of a sequence, also after `Let $n$ be a real number.`: `$\{n : n>1\}$`,
+`$\sup_{n\ge1}\frac1n$`, `$\frac1n\to0$ as $n\to\infty$`, `$a_n>0$ for all $n\ge1$`.
 
 **Sentences that introduce no letter.** `Fix $x$.`, `Fix $x$ and $y$.`, `Let $x$ be fixed.` and
 `Let $n$ be arbitrary.` say nothing about a letter in force, in a result, in a proof and in the
@@ -14139,10 +14139,11 @@ functions, sets or sequences (`A function is called \emph{increasing} if larger 
 larger values.`, `We say that $(a_n)$ \emph{converges} to $a$ if …`), or says that the word has a
 meaning of its own in the article (`Throughout, an integer is called \emph{even} if …`, `A graph is
 called \emph{regular} if it is strongly regular and …`), the later sentences with the word are
-refused ([Letters that nothing introduces](#letters-that-nothing-introduces)). Before a noun for
-other objects the word keeps its usual meaning: `a positive integer`, where the sentence says which
-functions are positive. A sentence that only repeats the usual meaning changes nothing, with
-`Recall that` or without it.
+refused ([Letters that nothing introduces](#letters-that-nothing-introduces)). A noun for the
+objects of a special field (`kernel`, `statistic`: functions on the unit interval) is read with the
+meaning of the vocabulary also there. Before a noun for other objects the word keeps its usual
+meaning: `a positive integer`, where the sentence says which functions are positive. A sentence that
+only repeats the usual meaning changes nothing, with `Recall that` or without it.
 
 **Words that are said of several objects together.** From `$x$ and $y$ are close` alone, nobody can
 tell whether each of the numbers has a property or whether there is a relation between the two. The
@@ -14563,7 +14564,6 @@ These sentences are read, and an author may mean something else:
 | --- | --- |
 | `We have $x^3>1$ for every real number $x>1$. Conversely, if $x^3>1$, then $x>1$.` | `Conversely, if $x$ is a real number with $x^3>1$, then $x>1$.` More about a letter whose range has ended: [Letters that several sentences share](writing.md#letters-that-several-sentences-share) |
 | `Suppose that $a_n\to a$. Then …. Let $a$ be a real number. Then $a^2\ge0$.`, for a sequence `$(a_n)$` | another letter for the second number: `Let $b$ be a real number. Then $b^2\ge0$.` |
-| `Let $n\ge5$.` in a result, after `An integer $n$ is even if it is divisible by two.` in the running text: this sentence is not read, and [it may introduce](writing.md#letters-that-nothing-introduces) an `n` | `An integer $n$ is called even if …`, as for every definition, or `Let $n\ge5$ be an integer.` |
 | `If $n$ is an integer with $n^2$ even, then …` | `If $n$ is an integer such that $n^2$ is even, then …` |
 | `Every positive integer $n$ can be written as $n=2^km$, where …` | `Every positive integer $n$ is of the form $2^km$, where $k\ge0$ is an integer and $m$ is an odd integer.` |
 | `Let $G=(V,E)$ be a graph with $\lvert E\rvert\ge\lvert V\rvert$.` | `Let $G$ be a graph with $n$ vertices and at least $n$ edges.` |
