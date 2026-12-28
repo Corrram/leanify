@@ -8444,9 +8444,10 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     if let some p ← phraseOnDomain sc m (.loc 0, ty) own ats then return Tm.lam ty .tt p
     pure (Tm.lam ty .tt (Notation.betaApply m.pred (ats.map (·.2.1) ++ [.loc 0])))
   -- (`a subset $A$ of $X$ that is both open and closed`, `a nonempty open and closed subset of $X$`: open in `X`, as in `an open subset of $X$`)
+  let ofSubsets : Bool := match elementType ty with | some (t, isSet) => isSet && !t.bound && Elab.ofElements V t | none => false
   let inWhole (m : Modifier) : Option (Modifier × List Chunk) := do
     let [.w w] := m.phrase | none
-    if !topologicalWords.contains w || !(V.nouns.any fun n => n.arg.isSome && n.ty == ty) then none
+    if !topologicalWords.contains w || !ofSubsets || !(V.nouns.any fun n => n.arg.isSome && n.ty == ty) then none
     let comp ← complementOf np
     let m' ← V.mods.find? fun m' => m'.ty == m.ty && !m'.prenominal && m'.phrase == [PItem.w w, PItem.w w!"in", PItem.v]
     some (m', [.w w, .w w!"in", .m comp])
