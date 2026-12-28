@@ -216,8 +216,8 @@ def introducedNames : Nat → List PTok → List (Codes × Codes)
 
 /-- The tokens of a sentence with each name of the article that has an index or an accent (`names`) as one token, also with those that a phrase of the
 sentence introduces beside the letter alone (`there is $x_0\in A$ such that every $x\in A$ …`), and so with the letter of each family in front of its index
-(`heads`) where the sentence has the same letter alone. -/
-def ownNames (names heads : List Codes) (ts : List PTok) : List PTok :=
+(`heads`) where the sentence has the same letter alone. `beside`: the letters of such sequences that are numbers in force, whether the sentence writes the number or not. -/
+def ownNames (names heads : List Codes) (ts : List PTok) (beside : List Codes := []) : List PTok :=
   -- (the letters that stand alone: `x`, not the `x` of `x_0` or of `\bar x`)
   let rec alone : Nat → List PTok → List Codes
     | 0, _ | _, [] => []
@@ -237,7 +237,8 @@ def ownNames (names heads : List Codes) (ts : List PTok) : List PTok :=
       | some (own, k, letter, key, rest, r') =>
         if key.any names.contains then { t with tok := .cmd ([64, 58] ++ key.getD []) } :: go f r' else
         if own.length > 1 && names.contains k then { t with tok := .cmd ([64, 58] ++ k) } :: go f rest else
-        if bare.contains letter && heads.contains k && rest.head?.any (·.tok == .msym 95) then { t with tok := .cmd ([64, 59] ++ k) } :: go f rest else own ++ go f rest
+        if ((bare.contains letter && heads.contains k) || beside.contains k) && rest.head?.any (·.tok == .msym 95) then { t with tok := .cmd ([64, 59] ++ k) } :: go f rest
+        else own ++ go f rest
       | none => t :: go f r
   go (ts.length + 1) ts
 
@@ -608,6 +609,7 @@ def numberSetOf (what : Items) : Option NumberSet :=
   let ones : List (List Codes) := [ph!"without zero", ph!"excluding zero", ph!"not including zero", ph!"starting at one", ph!"starting from one", ph!"starting with one"]
   let naturals : List (List Codes) := [ph!"natural numbers", ph!"naturals"]
   let value : Option NumberSet := what.findSome? fun i => match i with | .mt ts => numberSetValue (inside ts) | _ => none
+  let named (ws : List Codes) : Option NumberSet :=
   if [ph!"nonnegative integers", ph!"nonnegative integer numbers", ph!"nonnegative natural numbers"].contains ws then some .natural
   else if [ph!"positive integers", ph!"positive integer numbers", ph!"positive natural numbers", ph!"nonzero natural numbers", ph!"positive naturals"].contains ws then some .positive
   else if naturals.contains ws then some .natural
@@ -619,9 +621,11 @@ def numberSetOf (what : Items) : Option NumberSet :=
   else if [ph!"complex numbers", ph!"complex plane"].contains ws then some .complex
   else if [ph!"positive real numbers", ph!"positive reals", ph!"positive numbers"].contains ws then some .positiveReals
   else if [ph!"nonnegative real numbers", ph!"nonnegative reals", ph!"nonnegative numbers"].contains ws then some .nonnegativeReals
-  -- (`the natural numbers $\{1,2,\dots\}$`)
-  else match value with
-    | some v => if ws == [[0]] || ((naturals ++ [ph!"positive integers"]).any fun n => ws == n ++ [[0]] && (v == .natural || v == .positive)) then some v else none
+  else none
+  (named ws).orElse fun _ => match value with
+    -- (`the natural numbers $\{1,2,\dots\}$`; `let $\mathbb{N}=\{0,1,2,\dots\}$ be the set of nonnegative integers`: the formula and the words say the same)
+    | some v => if ws == [[0]] || ((naturals ++ [ph!"positive integers"]).any fun n => ws == n ++ [[0]] && (v == .natural || v == .positive)) ||
+        named (ws.filter (· != [0])) == some v then some v else none
     | none => none
 
 /-- A symbol for a set of numbers with a fixed meaning, and that meaning: `\mathbb{N}` contains `0`. -/
@@ -731,6 +735,61 @@ def placeWords : List Codes := [w!"throughout", w!"henceforth", w!"hereafter", w
   w!"subsection", w!"chapter", w!"work", w!"text", w!"appendix", w!"part", w!"proof", w!"thesis", w!"survey", w!"until", w!"end", w!"everywhere", w!"always",
   w!"unless", w!"otherwise", w!"stated", w!"noted", w!"mentioned", w!"specified", w!"as", w!"usual", w!"where", w!"and", w!"below", w!"whole", w!"entire",
   w!"present", w!"moreover", w!"also", w!"that", w!"we", w!"assume", w!"suppose", w!"understand", w!"it", w!"is", w!"understood"]
+
+/-- `We write $\mathbb{N}=\{1,2,\dots\}$ for the set of positive integers.`, `Let $\mathbb{N}_0=\{0,1,2,\dots\}$ denote the set of nonnegative integers.`: the formula and the words name
+the same set of numbers, and `Let $\mathbb{N}$ denote the set of positive integers.` says it. Behind a formula `the set of natural numbers` is the set that the formula writes out.
+Without words so is `Let $\mathbb{N}=\{0,1,2,\dots\}$.`. -/
+def namedNumbers (toks : List PTok) : List PTok :=
+  if !toks.any (fun t => t.tok == .cmd w!"mathbb") then toks else
+  let body := sentenceBody toks
+  let is := items body
+  let k := is.findIdx (·.isM)
+  let before := is.take k
+  let rest := is.drop (k + 1)
+  let out : Option (List PTok) := do
+    let .mt ts ← is[k]? | none
+    let (l, _, r) ← splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf ts)
+    let l := if l.getLast?.any (·.tok == .msym 58) then l.dropLast else l
+    let _ ← numberSymbol l
+    let v ← numberSetValue r
+    let words ← match v with
+      | .natural => some ph!"the set of nonnegative integers"
+      | .positive => some ph!"the set of positive integers"
+      | .positiveReals => some ph!"the set of positive real numbers"
+      | .nonnegativeReals => some ph!"the set of nonnegative real numbers"
+      | _ => none
+    -- (what the words behind the formula say, `none` if they are no name)
+    let (lead, what) ← match before.reverse, rest with
+      | w :: u :: more, r =>
+        if w.isIn [w!"write"] && u.isIn [w!"we", w!"us"] then
+          let lead := if u.isIn [w!"us"] then (more.drop 1).reverse else more.reverse
+          match r with
+          | [] => some (lead, [])
+          | f :: what => if f.isIn [w!"for"] then some (lead, what) else none
+        else if w.isIn [w!"by"] && u.isIn [w!"denote"] && more.head?.any (·.isIn [w!"we"]) then (if r.isEmpty then none else some ((more.drop 1).reverse, r))
+        else if w.isIn [w!"let"] then match r with
+          | [] => some ((u :: more).reverse, [])
+          | f :: what => if f.isIn [w!"be", w!"denote"] then some ((u :: more).reverse, what) else none
+        else match r with
+          | [] => some (before, [])
+          | f :: what => if f.isIn [w!"denotes"] then some (before, what) else none
+      | [w], r =>
+        if w.isIn [w!"let", w!"write"] then match r with
+          | [] => some ([], [])
+          | f :: what => if (w.isIn [w!"let"] && f.isIn [w!"be", w!"denote"]) || (w.isIn [w!"write"] && f.isIn [w!"for"]) then some ([], what) else none
+        else match r with
+          | [] => some (before, [])
+          | f :: what => if f.isIn [w!"denotes"] then some (before, what) else none
+      | [], _ => none
+    if !lead.all (·.isIn (placeWords ++ [[44], w!"we", w!"as", w!"usual", w!"and"])) || has [w!"suppose", w!"assume"] lead then none
+    if what.isEmpty then (if v != .natural then none else some ()) else
+      if numberSetOf what == some v || ([ph!"natural numbers", ph!"naturals"].contains (plainWords what) && (v == .natural || v == .positive)) then some () else none
+    let p := posOf is
+    let name : Item := fm p l
+    -- (`Here $\mathbb{N}=\{0,1,2,\dots\}$.`)
+    let lead := if has [w!"here", w!"usual"] lead then [] else lead
+    some (flat (lead ++ say p ph!"let" ++ [name] ++ say p (ph!"denote" ++ words)) ++ toks.drop body.length)
+  out.getD toks
 
 /-- Whether pieces are a phrase for the place of a sentence: `true` where the sentence says it for the text after it (`Throughout this paper,`), `false` where
 it recalls it (`Here`, `As usual,`, `where`). -/
@@ -850,6 +909,12 @@ def tellings (ts : List PTok) : List Telling :=
     -- `By $q$ we mean …`, `denote … by $q$`
     else if lead.head?.any (·.isIn [w!"by"]) then
       let back := lead.drop 1
+      -- (`We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of rational numbers.`, `We denote the integers by $\mathbb{Z}$ and the rational numbers by
+      -- $\mathbb{Q}$.`: each name with its own words)
+      let goesOn : Bool := tail.head?.any (·.isIn [w!"and", [44], [59]])
+      let own (w : Items) : Items := ((cut [ph!", and by", ph!"and by", ph!", by", ph!"; by"] w).map (·.1)).getD w
+      let second : Bool := back.head?.any (·.isIn [w!"and", [44], [59]]) && tail.head?.any (·.isIn dets) && back.any (·.isIn [w!"denote", w!"denotes", w!"denoting"])
+      if second then some (how, true, own tail, true) else
       match after [ph!"we mean", ph!"we denote", ph!"we understand", ph!"we shall mean", ph!"we will mean", ph!"we always mean", ph!"we refer to", ph!"we designate", ph!"one means",
           ph!"is meant", ph!"will be meant"] tail with
       | some w => some (how, true, w, true)
@@ -857,13 +922,18 @@ def tellings (ts : List PTok) : List Telling :=
         let j := back.findIdx (·.isIn [w!"denote", w!"denotes", w!"denoted", w!"denoting", w!"abbreviate", w!"abbreviated"])
         if j == back.length then none else
         let said := ((back.take j).reverse).filter fun i => !i.isIn [w!"usually", w!"often", w!"simply", w!"always", w!"also", w!"as", w!"usual"]
+        let said := match cutLast [ph!"by" ++ [[0]] ++ ph!", and", ph!"by" ++ [[0]] ++ ph!"and", ph!"by" ++ [[0]] ++ ph!","] said with
+          | some (_, _, r) => r
+          | none => said
         if !said.isEmpty then some (how, true, said, false)
-        else if !tail.isEmpty then some (how, true, tail, true)
+        else if !tail.isEmpty && !goesOn then some (how, true, own tail, true)
         else some (how, true, ((((back.drop (j + 1)).dropWhile (·.isIn [w!"is", w!"are", w!"be", w!"will", w!"shall", w!"can", w!"may", w!"usually", w!"often", w!"always"])).takeWhile
           (·.key != [44])).reverse), false)
     -- `…, denoted $q$, …`, `we call this number $q$`
     else if lead.head?.any (·.isIn [w!"denoted"]) || (lead.head?.any (·.isIn [w!"written"]) && (lead.drop 1).head?.any (·.isIn [w!"is", w!"are", w!"be"]) && value.isEmpty && tail.isEmpty) then some (how, true, ((lead.drop 1).takeWhile (·.key != [44])).reverse, false)
-    else if (lead.take 5).any (·.isIn [w!"call", w!"called"]) && (lead.take 5).all (fun i => !i.isM) && tail.isEmpty then
+    -- (not `is called the geometric mean of $a$ and $b$`)
+    else if (lead.take 5).any (·.isIn [w!"call", w!"called"]) && (lead.take 5).all (fun i => !i.isM) && tail.isEmpty &&
+        !lead.head?.any (·.isIn [w!"of", w!"in", w!"for", w!"to", w!"by", w!"at", w!"on", w!"with", w!"from", w!"between", w!"over", w!"than"]) then
       some (how, true, ((lead.takeWhile (!·.isIn [w!"call", w!"called"])).reverse), false)
     else
     let isA := after [ph!"is always", ph!"are always", ph!"will always be", ph!"will be", ph!"shall be", ph!"is", ph!"are"] tail
@@ -1202,7 +1272,8 @@ def numberSets (ts : List PTok) : Option (List PTok) := do
 /-- What symbols of the vocabulary stand for, in the words of articles: the symbols (as the lookups name them; bars around a number `|x|`, a set `|A|` and
 another object `|v|`), and what a description begins with. -/
 def usualWords : List (List Codes × List (List Codes)) := [
-  ([w!"\\pi"], [ph!"circle number", ph!"circle constant", ph!"ratio circumference", ph!"archimedes constant", ph!"constant pi", ph!"number pi"]),
+  ([w!"\\pi"], [ph!"circle number", ph!"circle constant", ph!"ratio circumference", ph!"ratio circumference circle", ph!"ratio circle's circumference", ph!"area unit disk", ph!"area unit disc",
+    ph!"archimedes constant", ph!"constant pi", ph!"number pi"]),
   -- (`\pi` in front of parentheses is a factor)
   ([w!"\\pi("], []),
   ([w!"e"], [ph!"base natural logarithm", ph!"base natural logarithms", ph!"euler's number", ph!"euler number", ph!"napier's constant"]),
@@ -1239,16 +1310,49 @@ def usualWords : List (List Codes × List (List Codes)) := [
 def hasUsual (key : Codes) : Bool := usualWords.any (·.1.contains key) || [w!"\\mathbb{N}", w!"\\mathbb{N}_0", w!"\\mathbb{Z}", w!"\\mathbb{Q}", w!"\\mathbb{R}", w!"\\mathbb{C}",
   w!"\\mathbb{R}_{\\ge0}", w!"\\mathbb{R}_{>0}", w!"\\mathbb{R}_+"].contains key
 
+/-- Whether a sentence says of `$n!$` what the sign means: `the product of the first $n$ positive integers`, `$n!=1\cdot2\cdots n$`, `$0!=1$`. -/
+def isFactorial (formula : List PTok) (what : Items) : Bool :=
+  let f : List Tok := (inside formula).map (·.tok)
+  let arg := f.takeWhile (· != .msym 33)
+  let dots : List Tok := [.cmd w!"cdots", .cmd w!"dots", .cmd w!"ldots", .cmd w!"dotsm", .cmd w!"dotsb"]
+  let product (v : List Tok) : Bool := v.any dots.contains && [[Tok.mnum 1, Tok.mnum 2] ++ arg, [Tok.mnum 1, Tok.mnum 2, Tok.mnum 3] ++ arg].contains
+    (v.filter fun t => !(dots ++ [Tok.cmd w!"cdot", Tok.cmd w!"times"]).contains t)
+  let shown : List (List Tok) := (what.filterMap fun i => match i with | .mt ts => some ((inside ts).map (·.tok)) | _ => none).filter (· != [Tok.mnum 1])
+  !arg.isEmpty && match f.drop (arg.length + 1) with
+    | .msym 61 :: v => product v || (arg == [Tok.mnum 0] && v == [Tok.mnum 1])
+    | [] => shown == [arg] && [ph!"product first" ++ [[0]] ++ ph!"positive integers", ph!"product positive integers up to" ++ [[0]], ph!"product positive integers from one to" ++ [[0]],
+        ph!"product integers from one to" ++ [[0]], ph!"product numbers from one to" ++ [[0]], ph!"product integers one through" ++ [[0]],
+        ph!"product positive integers less than or equal to" ++ [[0]], ph!"product positive integers not exceeding" ++ [[0]]].contains (plainWords what)
+    | _ => false
+
+/-- Whether a sentence says of `$\binom nk$` what the sign means: `the number of subsets with $k$ elements of a set with $n$ elements`, `the number of $k$-element subsets of an
+$n$-element set`. -/
+def isBinomial (formula : List PTok) (what : Items) : Bool :=
+  let args : List Tok := ((inside formula).map (·.tok)).filter fun t => t != .lbrace && t != .rbrace
+  let shown : List (List Tok) := what.filterMap fun i => match i with | .mt ts => some ((inside ts).map (·.tok)) | _ => none
+  let ways : List (List Codes) := ([ph!"number ways to choose", ph!"number ways choosing", ph!"number ways to select", ph!"number ways selecting"].flatMap fun w =>
+    [ph!"elements", ph!"objects", ph!"things", ph!"items"].flatMap fun o => [ph!"from", ph!"out", ph!"among"].flatMap fun f =>
+      [w ++ [[0]] ++ o ++ f ++ [[0]], w ++ [[0]] ++ o ++ f ++ [[0]] ++ o, w ++ [[0]] ++ f ++ [[0]] ++ o])
+  let ofSet : List (List Codes) := [ph!"with" ++ [[0]] ++ ph!"elements", [[0]] ++ ph!"element", ph!"size" ++ [[0]], ph!"cardinality" ++ [[0]], ph!"having" ++ [[0]] ++ ph!"elements"]
+  let subsets : List (List Codes) := ofSet.flatMap fun k => ofSet.flatMap fun n => [ph!"number" ++ k ++ ph!"subsets" ++ n, ph!"number subsets" ++ k ++ n]
+  match args with
+  | [.cmd _, n, k] => shown == [[k], [n]] && (ways ++ subsets).contains (plainWords what)
+  | _ => false
+
+/-- Words for the objects that a sign is used with, `a real number $x$`, `an element $x$ of a finite set`. -/
+def sortWords : List Codes := [w!"number", w!"numbers", w!"real", w!"complex", w!"matrix", w!"matrices", w!"finite", w!"vector", w!"vectors", w!"graph", w!"function", w!"map",
+  w!"element", w!"elements", w!"integer", w!"integers", w!"permutation", w!"polynomial", w!"linear", w!"space", w!"operator", w!"square", w!"given", w!"subset", w!"two",
+  w!"positive", w!"natural", w!"field", w!"in", w!"every", w!"each", w!"any"]
+
 /-- Whether what a sentence says of a symbol is what the symbol means already: `the circle number` of `\pi`, `the absolute value of $x$` of `|x|`. -/
 def agrees (key : Codes) (formula : List PTok) (what : Items) : Bool :=
+  if key == w!"@factorial" && isFactorial formula what then true else
+  if key == w!"@binom" && isBinomial formula what then true else
   let ws := plainWords what
   -- (what a quantity is of: `the absolute value of a real number $x$`, and not `the absolute value of the largest eigenvalue of $A$`)
-  let sorts : List Codes := [w!"number", w!"numbers", w!"real", w!"complex", w!"matrix", w!"matrices", w!"finite", w!"vector", w!"vectors", w!"graph", w!"function", w!"map",
-    w!"element", w!"elements", w!"integer", w!"integers", w!"permutation", w!"polynomial", w!"linear", w!"space", w!"operator", w!"square", w!"given", w!"subset", w!"two",
-    w!"positive", w!"natural", w!"field", w!"in", w!"every", w!"each", w!"any"]
   let ends : List Codes := [[0], [44], [59], w!"on", w!"between", w!"for", w!"over", w!"and", w!"where", w!"if", w!"when", w!"at", w!"from", w!"to", w!"with", w!"that", w!"which",
     w!"so", w!"not", w!"less", w!"greater", w!"larger", w!"smaller", w!"below", w!"above", w!"whose"]
-  let whole (r : List Codes) : Bool := match r.dropWhile sorts.contains with
+  let whole (r : List Codes) : Bool := match r.dropWhile sortWords.contains with
     | [] => true
     | w :: _ => ends.contains w
   let value : Option (List Tok) := match what with
@@ -1412,6 +1516,39 @@ def Telling.keys (t : Telling) : List Codes :=
   -- (`$\pi(x)$ denotes the number of primes up to $x$`: nothing about the number `\pi`)
   if ks.contains w!"\\pi(" && t.what.any (·.isIn [w!"prime", w!"primes"]) then [w!"\\pi("] else ks
 
+/-- Whether a sentence only names a sign, or several, by what each of them means anyway: `We denote by $|x|$ the absolute value of $x$.`, `Here $n!$ denotes the product of the first $n$
+positive integers.`, `As usual, $\log$ denotes the natural logarithm.` Such a sentence changes nothing. Not a symbol for a set of numbers that `varies`, and not a sentence that says more
+(`…, which is at most $1$`). -/
+def saysUsual (toks : List PTok) : Bool :=
+  let is := items (sentenceBody toks)
+  let start (ts : List PTok) : Option Nat := ts.head?.map fun (t : PTok) => t.pos
+  -- (not the `$x$` of `the absolute value of a real number $x$`)
+  let all := tellings toks
+  let lettersIn (t : Telling) : List Codes := Natural.letters (formulaOf 0 t.formula)
+  let tells := all.filter fun t => !all.any fun u => start u.formula != start t.formula && !t.what.isEmpty && t.what.all (fun i => (u.what.map (·.pos)).contains i.pos) &&
+    !(lettersIn t).isEmpty && (lettersIn t).all (lettersIn u).contains
+  let frame : List Codes := (placeWords.filter fun w => ![w!"assume", w!"suppose", w!"unless", w!"otherwise", w!"that"].contains w) ++ [[44], w!"let", w!"us", w!"denote", w!"denotes",
+    w!"denoted", w!"by", w!"write", w!"stands", w!"stand", w!"be", w!"are", w!"use", w!"symbol", w!"notation", w!"mean", w!"means", w!"standard", w!"a", w!"an"]
+  let exact (t : Telling) : Bool :=
+    let ls := lettersIn t
+    -- (letters of the sign, `$x$`, `$x\in\mathbb{R}$`)
+    let own : Bool := t.what.all fun i => match i with
+      | .mt ts => (listedIn (inside ts)).any (·.all ls.contains) || (rangedLetters (formulaOf 0 (inside ts))).any (·.1.all ls.contains)
+      | _ => true
+    let ws := plainWords t.what
+    let behind (p : List Codes) : Bool := ws.take p.length == p && (ws.drop p.length).all fun w => [[0], [44], w!"and"].contains w || sortWords.contains w
+    let shown : List Tok := (t.formula.map (·.tok)).filter fun t => t != .lbrace && t != .rbrace
+    let root : Bool := match shown with
+      | [.cmd c, _] => c == w!"sqrt" && [ph!"square root", ph!"nonnegative square root"].any behind
+      | _ => false
+    own && (root || !t.keys.isEmpty) && !(t.formula.any fun u => saysOf u.tok) && t.keys.all fun k => hasUsual k && !varies k && agrees k t.formula t.what &&
+      ((numberSetOf t.what).isSome || (k == w!"@factorial" && isFactorial t.formula t.what) || (k == w!"@binom" && isBinomial t.formula t.what) ||
+        (usualWords.filter (·.1.contains k)).any fun (_, ps) => ps.any behind)
+  let key (i : Item) : Nat × Codes := (i.pos, i.key)
+  !tells.isEmpty && tells.all exact && is.all fun i => i.isIn frame || all.any fun t => (t.what.map key).contains (key i) || match i with
+    | .mt ts => (bodyOf ts).map (·.tok) == t.formula.map (·.tok)
+    | _ => false
+
 /-! ### Words that a sentence defines -/
 
 /-- What a sentence says of a word that it defines, by the words around it: for a sentence that no form reads. -/
@@ -1531,7 +1668,7 @@ def wordTellings (isDef : Bool) (ts : List PTok) : List WordTelling :=
     ws.length > name.length && ws.drop (ws.length - name.length) == name
   let words (behind : Items) : List Codes :=
     let r := dropDet behind
-    if r.all fun i => i.key == [45] || (match i with | .wd .. => true | _ => false) then r.map (·.key) else []
+    if r.all fun i => i.key == [45] || i.key == [44] || (match i with | .wd .. => true | _ => false) then r.map (·.key) else []
   let make (name ofNoun : List Codes) (behind : Items) (names : Bool) : List WordTelling :=
     if name.isEmpty || !(names || lasting || isDef) then [] else
       [{ name, ofNoun, lasting, names, narrows := narrows name behind || another name behind, means := words behind, recalled }]

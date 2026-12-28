@@ -6991,7 +6991,10 @@ def statesBefore (a r : List Chunk) : Bool :=
     w!"suppose", w!"assume", w!"since", w!"because", w!"of", w!"between", w!"both", w!"either", w!"neither"]
   let again (ts : List MTok) : Bool := r.any fun c => match c with | .m us | .d us _ => us == ts | _ => false
   -- (what follows the formula: a further clause, and no second subject, `$x>0$ and $y>0$ are equivalent`)
+  -- (or nothing: `Clearly, $x^2\ge0$`. And a range, `$x^2\ge0$ for all $x$`)
   let goesOn (rest : List Chunk) : Bool := match rest with
+    | [] => true
+    | .w w :: .w q :: _ => (lower w == w!"for" && [w!"all", w!"every", w!"each", w!"any"].contains (lower q)) || lower w == w!"and" || rest.any (link links)
     | .w w :: .m _ :: .w v :: _ => if lower w == w!"and" then ![w!"are", w!"have", w!"hold", w!"imply"].contains (lower v) else rest.any (link links)
     | .w w :: _ => lower w == w!"and" || rest.any (link links)
     | .p 44 :: _ | .p 59 :: _ => true
@@ -8077,7 +8080,11 @@ def notionCond (cs : List Chunk) : Option NotionCond :=
     let (m, r2) ← (display r1).map (fun (m, _, r') => (m, r')) <|> formula r1
     let r3 ← kw [w!"is"] (optPunct 44 r2)
     let (mono, r4) ← monoWord r3
-    if isEnd r4 then some (NotionCond.mono bs m mono) else none) <|>
+    if !isEnd r4 then none
+    -- (`$f$ is nondecreasing` is a clause, as `$f$ is increasing` is)
+    match m with
+    | .mapsto _ _ | .conj (.mapsto _ _ :: _) => some (NotionCond.mono bs m mono)
+    | _ => none) <|>
   (do
     let (φ, r1) ← formula cs
     if isEnd r1 then some (NotionCond.formula φ []) else do
@@ -14083,8 +14090,14 @@ def consequenceSplit (ts : List PTok) : Option (List PTok × List PTok × Bool) 
     | c :: r => if isTextComma c then r else rest
     | [] => []
   if rest.length < 2 || first.length < 3 then none
-  let (binder, claim) := leadingBinder ts
-  let claim := claim.take (k - binder.length)
+  -- (`Then for all $x>1$, $A$, hence $B$.`: the range behind `Then`)
+  let lead : Nat := match ts with
+    | a :: b :: _ => if (textWord a).any [w!"then", w!"moreover", w!"furthermore", w!"further", w!"also", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"finally",
+        w!"now", w!"clearly", w!"and", w!"but", w!"so"].contains then (if isTextComma b then 2 else 1) else 0
+    | _ => 0
+  let lead : Nat := if (leadingBinder (ts.drop lead)).1.isEmpty then 0 else lead
+  let (binder, claim) := leadingBinder (ts.drop lead)
+  let claim := claim.take (k - lead - binder.length)
   let cond ← if (claim.head? >>= textWord) == some w!"if" then
       ((List.range claim.length).find? fun i => (claim[i]? >>= textWord) == some w!"then").map fun i => claim.take (i + 1)
     else some []
