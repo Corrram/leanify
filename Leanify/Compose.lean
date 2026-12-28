@@ -2181,7 +2181,10 @@ def spans : Nat → Env → Place → List Run → R (List Run)
     let there : List Codes := ((rs.take (k + 1)).drop start).flatMap fun s => (s.fronts.filter (·.kind == .exist)).flatMap (·.own)
     let about : Bool := ((rs[k]?).any fun s => s.fronts.any (·.kind == .exist)) || (rs[k]?).any fun s => there.any (s.leaves e)
     let other := (grp.drop 1).dropWhile fun s => !(s.op.isLink || s.op == .or)
-    if !e.lenient && !t.own.isEmpty && !there.isEmpty && about && !other.isEmpty && !other.any (fun s => there.any (s.leaves e)) then unclear unclearRangeOver
+    -- (`there is $\delta>0$ such that $\lvert x-y\rvert<\delta$ implies $B$ for all $x,y$`: `implies` behind `such that` joins two statements about one `\delta`, and the range is one of both)
+    let within : Bool := other.head?.any (·.implied) && !((rs.take (k + 1)).drop start).any (fun s => s.fronts.any fun x => x.kind == .exist && x.object) &&
+      (rs[k]?).any fun s => there.any (lettersIn s.body).contains
+    if !e.lenient && !t.own.isEmpty && !there.isEmpty && about && !within && !other.isEmpty && !other.any (fun s => there.any (s.leaves e)) then unclear unclearRangeOver
     -- (`every $x\in A$ satisfies $x<k$ for some integer $k$`: the range stands under the words of its own statement, `one`)
     let alone := k == i && n == 0 && (r.above t || r.introduces t)
     if !alone && grp.any fun s => s.introduces t || (s.above t && meet (s.names e) t.own) then unread

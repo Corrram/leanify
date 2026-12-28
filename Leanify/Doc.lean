@@ -4723,6 +4723,8 @@ def theMeaning {α β : Type} [BEq β] (key : α → β) (field : α → Codes) 
     match distinct with
     | [c] => pure (some c)
     | _ =>
+      -- (a word that the article defines is the article's)
+      if let [c] := distinct.filter (field ·.1 == w!"this article") then return some c
       let ws := wordsOf (cs.take (cs.length - k))
       fail E.ambiguous (quoted ws ++ w!" has several meanings (in " ++
         fieldsText (distinct.map (field ·.1)) ++ [41])
@@ -4784,6 +4786,7 @@ def theMeaningBy {α β : Type} [BEq β] (key : α → β) (field : α → Codes
           fail E.ambiguous (quoted ws ++ w!" has several meanings (in " ++
             fieldsText (distinct.map (field ·.1)) ++ [41])
       | _ =>
+        if let [c] := fit.filter (field ·.1 == w!"this article") then return some c
         let ws := wordsOf (cs.take (cs.length - k))
         fail E.ambiguous (quoted ws ++ w!" has several meanings (in " ++
           fieldsText (distinct.map (field ·.1)) ++ [41])
@@ -38062,6 +38065,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"than") then asWritten else Natural.boundOfOuter avoidVars asWritten
   -- (`Then either $n$ or $n+1$ is even.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"or") then asWritten else Natural.subjectsWithOr asWritten
+  -- (`If $f$ is continuous, $f(0)<0$ and $f(1)>0$, $f(x)=0$ for some $x$.`)
+  let (asWritten, st0) := if made || st0.pendingFinding.isSome then (asWritten, st0) else
+    match Natural.closedList avoidVars asWritten with
+    | .ok ts => (ts, st0)
+    | .error msg => (asWritten, { st0 with pendingFinding := some msg })
   -- (`For every $x\in\mathbb{R}$, $x\ne0$, we have $A$ if and only if $B$.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then asWritten else Natural.rangeConditions avoidVars asWritten
   -- (`A and B hold if C`: the condition first, as one of both)
