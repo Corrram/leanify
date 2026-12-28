@@ -383,9 +383,9 @@ Signs with a fixed meaning, and names of sets:
 
 | Sentence | Effect |
 | --- | --- |
-| `For a real number $x$, let $\|x\|=|x|+1$.` | the article's own `\|x\|`: from here on it is this function, for the objects of its definition. `|x|`, `|A|`, `\sqrt{x}`, `\max(a,b)`, `\min(a,b)` and `a\mid b` have a fixed meaning. A sentence that gives one of these signs another meaning by a formula gets a finding, and so does every later sentence with the sign: take a name of your own, `N(x)`. A sentence that writes down the usual meaning (`$|x|=\max\{x,-x\}$`) stops no later sentence |
-| `Define $a*b=a+b+ab$ for $a,b\in\mathbb{R}$.`, `Here $\log_2x$ denotes $\log\log x$.`, `For integers $a\le b$ let $[a,b]=\{a,a+1,\dots,b\}$.`, `We write $\sin x$ for the sine of $x$ degrees.` | not read, and no later sentence with the sign is read either: `$2*3$` would be the usual product. This holds for `*`, `\cdot`, `\times`, `\wedge`, `\vee`, `\log`, `[a,b]`, `a\mid b`, `a\equiv b\pmod m`, `\lim`, `\sup`, `\inf`, `\max`, `\min`, `n!`, `f'` and the functions of an angle, if the words or the formula give the sign another meaning than the usual one |
-| `We write $a*b$ for $a+b+ab$.`, `Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{R}$.` | read: a notation with `We write`, and a sign without a meaning |
+| `For a real number $x$, let $\|x\|=|x|+1$.` | the article's own `\|x\|`: from here on it is this function, for the objects of its definition. `|x|`, `|A|`, `\sqrt{x}`, `\max(a,b)`, `\min(a,b)` and `a\mid b` have a fixed meaning. An equation that gives one of these signs another meaning (`let $|x|=x^2$`) gets a finding, and so does every later sentence with the sign: take a name of your own, `N(x)`. A sentence that writes down the usual meaning (`$|x|=\max\{x,-x\}$`) stops no later sentence |
+| `Define $a\cdot b=a+b$ for $a,b\in\mathbb{R}$.`, `Here $\log_2x$ denotes $\log\log x$.`, `For integers $a\le b$ let $[a,b]=\{a,a+1,\dots,b\}$.`, `We write $\sin x$ for the sine of $x$ degrees.` | not read, and no later sentence with the sign is read either: `$2\cdot3$` would be the usual product. This holds for `*`, `\cdot`, `\times`, `\wedge`, `\vee`, `\log`, `[a,b]`, `a\mid b`, `a\equiv b\pmod m`, `\lim`, `\sup`, `\inf`, `\max`, `\min`, `n!`, `f'` and the functions of an angle, if a sentence that is not read gives the sign another meaning than the usual one |
+| `We write $a*b$ for $a+b+ab$.`, `We write $|x|$ for $x^2$.`, `Define $a*b=a+b+ab$ for $a,b\in\mathbb{R}$.`, `Let $a\times b=a+b+ab$ for all real numbers $a$ and $b$.`, `Define $a\oplus b=a+b+ab$ for $a,b\in\mathbb{Z}$.` | read: a notation with `We write`, an operation that an equation defines for all real numbers, and on any set a sign without a usual meaning |
 | `We write $|A|$ for the capacity of $A$.`, `Let $\|\cdot\|$ be a norm on $\mathbb{R}^n$.` | words that give `|A|`, `|x|` or `\|x\|` another meaning than the number of elements, the absolute value and the Euclidean norm. If such a sentence is not read, no later sentence is read with the usual meaning of the sign, and the finding says so |
 | `Throughout, $\mathbb{N}$ denotes the set of positive integers.`, `Here $\mathbb{N}=\{1,2,\dots\}$.`, `$\mathbb{N}=\mathbb{Z}_{>0}$.`, `$\mathbb{N}$ is the set of positive integers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$.`, `In this paper, $\mathbb{N}$ does not contain $0$.`, `The symbol $\mathbb{N}$ is reserved for the set of positive integers.`, `We write $\mathbb{R}_+$ for the set of positive real numbers.` (`means`, `refers to`, `is used for`) | the symbol stands for this set from there on. Without such a sentence, `\mathbb{N}` contains `0`, and `\mathbb{R}_+` is the set of nonnegative real numbers. A sentence with the usual meaning (`As usual, $\mathbb{Z}$ denotes the integers.`) changes nothing |
 | `By a natural number we mean a positive integer.` | the words `a natural number` are read only where the article says which numbers they mean. `a set of natural numbers` is read without this, with `0`, and refused after this sentence: write `a set of positive integers` |
@@ -11556,7 +11556,7 @@ Symbols, constants and sets:
 | constants | `Set $r_0\coloneqq\frac{144+9\sqrt6}{500}\approx0.33209$.`, `Define \begin{equation}d_0\coloneqq…,\qquad\Delta_0\coloneqq….\end{equation}` |
 | a number by its name | `Throughout the paper, $c$ denotes the number $1+\sqrt2$.` |
 | a symbol after `let` | `Let $c\coloneqq2$.`, `For $k\ge1$, let \[h(k)=\sup_{\substack{n\ge1\\ n\le k}} j(n).\]` (as after `set`) |
-| `we write` a definition | `We write $s(t)\coloneqq t^3-t$.`, `For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$.` (as `set`) |
+| `we write` a definition | `We write $s(t)\coloneqq t^3-t$.`, `We write $f(x)=x^2$ for $x\in\mathbb{R}$.`, `For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$.` (as `set`) |
 | a named set | `The joint range of $\alpha$ and $\beta$ is \begin{equation}\Omega\coloneqq\{(\alpha(x),\beta(x)):x\in\mathcal{X}\}.\end{equation}` |
 | a set in words | `Let $A$ denote the set of all integers $m$ such that $m^2<5$.`, `Define $A$ to be the set of all integers $m$ with $m^2<5$.` (`as`), `Write $A$ for the set of all $x\in D$ with $x^2<2$.` is read as `Define $A\coloneqq\{m\in\mathbb{Z}:m^2<5\}$.` The condition is one formula |
 | a set of pairs | `For $w\in[\frac12,1)$, the support of $\gamma_{T_w}$ is \[S_w\coloneqq\{(x,1-x):0\le x\le1-w\}\cup\{(x,x+w-1):1-w\le x\le1\}.\]` (unions `\cup`, products `[a,b]\times\{c\}`) |
@@ -11779,7 +11779,7 @@ The use of a notion, and words with two meanings:
 | the usual definition of such a word | leaves the word as it is, in all its wordings: `$f(x)\le f(y)$ whenever $x\le y$` for `increasing`, `there is a real number $M$ with $|f(x)|\le M$ for all $x\in\mathbb{R}$` for `bounded`, `$f(x)=0$` for a zero `$x$` of `$f$` |
 | the definition of such a word without a verb that names | In a `definition`, `Let $n$ be an integer. The number $n$ is \emph{even} if $n>7$.`, `Then $n$ is \emph{even} if $n>7$.` and `If $n>7$, then $n$ is \emph{even}.` say what `even` means in the article, as `We say that $n$ is \emph{even} if $n>7$.` does |
 | words that may define or state | get a finding, as they may also state something with the usual meaning of the word. In a `definition` it is `If $n>7$, then $n$ is even.`, without the emphasis. Elsewhere it is a sentence that emphasizes the word under a condition (`Then $n$ is \emph{even} if $n>7$.`, and in the running text and in a remark also `If $n>7$, then $n$ is \emph{even}.` and `Integers greater than $7$ are \emph{even}.`). For a definition write `We say that …`; for a statement leave out the emphasis |
-| a notion of functions on one set | after the same definition, `Let $f\colon[0,1]\to\mathbb{R}$ be increasing.` and `Let $(a_n)$ be an increasing sequence of real numbers.` get a finding: the definition is about functions on `\mathbb{R}`, and says nothing of a sequence or of a function on `[0,1]`. Define the notion for these objects as well |
+| a notion of functions on one set | after the same definition, `Let $f\colon[0,1]\to\mathbb{R}$ be increasing.` and `Let $(a_n)$ be an increasing sequence of real numbers.` get a finding: the definition is about functions on `\mathbb{R}`, and says nothing of a sequence or of a function on `[0,1]`. Define the notion for these objects as well: `Let $A\subseteq\mathbb{R}$. A function $f\colon A\to\mathbb{R}$ is called \emph{increasing} if …` is for functions on every set of numbers |
 
 Symbols:
 
@@ -11925,9 +11925,11 @@ Clauses with `where`:
 | written | read as |
 | --- | --- |
 | `Then $y\ge0$, where $y=x^2$.`, `Then $m$ is even, where $m=n^2+n$.`, `Then \[u+v>0,\] where $u=x^2$ and $v=1$.` | the definition first, with `=` as `\coloneqq`: a new symbol, or a function `$f(x)=…$`, of this sentence. `…, where $x=1$` of a variable `x` is refused, since it would name the variable again: a condition on a variable is a hypothesis (`Suppose that $x=1$.`) |
-| `Let $x$ and $y$ be real numbers, where $x>y$.`, `Let $m$ and $n$ be integers, where $m$ divides $n$.`, `For all integers $m$ and $n$, where $m>n$, we have …`, `Every prime $p$, where $p>2$, is odd.` | a condition on the letters of the phrase, as behind `with` |
-| `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.`, `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.`, `If $x$ and $y$ are positive, then $x+y>0$, where $x$ and $y$ are real numbers.`, `Suppose that $\lvert f(x)-f(y)\rvert\le L\lvert x-y\rvert$ for all $x$ and $y$, where $L>0$ is a real number.` | in a result, the binder first: `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence. The letters are new: a letter that is bound before is refused. (`, where $N$ is the NAME` is a [notation](writing.md#definitions)) |
-| `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.`, `Not every divisor of $n$, where $n$ is a prime, is even.`, `Then $f(x)\le M$ for all $x$, where $M$ is a real number.` | refused beside a quantifier (also `some`, `there is` and `not every`) or behind a condition in front that does not name the letter (`If $x>1$, then $x+c>1$, where $c$ is a positive real number.`): is one `k` meant for all `x`? With the condition behind the claim, `Then $f(x)\le C$ if $x>0$, where $C>0$ is a constant.`, the claim is made for every `C`: for one `C` write `there is a constant $C>0$ such that …`. Write `for some integer $k$`. In an assumption, a real number behind one range is one number for all `x` (the row above) |
+| `Let $x$ and $y$ be real numbers, where $x>y$.`, `Let $m$ and $n$ be integers, where $m$ divides $n$.`, `For all integers $m$ and $n$, where $n$ is a positive integer, we have …`, `We have $x-y>0$ for all real numbers $x$ and $y$, where $x>y$.`, `Every prime $p$, where $p>2$, is odd.` | directly behind the words that introduce the letters: a condition on them, as behind `with`. Behind a claim it is refused: `For every real number $x$ we have $x\ge1$, where $x$ is a positive integer.` |
+| `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.` (also `… for all $x$, where …`), `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.`, `If $x$ and $y$ are positive, then $x+y>0$, where $x$ and $y$ are real numbers.`, `Suppose that $\lvert f(x)-f(y)\rvert\le L\lvert x-y\rvert$ for all $x$ and $y$, where $L>0$ is a real number.` | in a result, the binder first: `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence. The letters are new: a letter that is bound before is refused. For two kinds of objects write `is` once: `where $m$ is a positive integer and $x$ a real number`. A clause without a noun (`Then $x^2\ge0$, where $x\in\mathbb{R}$.`, `where $x>0$`) is not read: write `for $x\in\mathbb{R}$`. (`, where $N$ is the NAME` is a [notation](writing.md#definitions)) |
+| `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.`, `Then $f(x)\le M$ for all $x$, where $M$ is a real number.`, `If $x>1$, then $x+c>1$, where $c$ is a positive real number.`, `For every group $G$ we have $|H|\le|G|$, where $H$ is a subgroup of $G$.`, `There is an integer $k$ with $n=2k$, where $n$ is an even integer.`, `Not every divisor of $n$, where $n$ is a prime, is even.` | refused: the claim has a range, `some`, `there is` or a condition in front that does not name the letter, and the words do not say whether one `k` is meant for all `x`. Write `for some integer $k$`, introduce the letter before (`Let $c$ be a positive real number.`), or write `where $M$ is an arbitrary real number` for a claim about every `M` |
+| `We have $(1+x)^n\ge1+nx$ for all $x\ge-1$, where $n$ is a positive integer.`, `Then $x^n\ge1$ for all $x\ge1$, where …`, `There is a prime $p>n$, where $n$ is a positive integer.` | about every value of the new letter, as it can only be meant: the letter stands on both sides of the relation, or in an exponent beside `0` or `1`, or it bounds the object that there is |
+| `Then $f(x)\le C$ if $x>0$, where $C>0$ is a constant.`, `Suppose that $f(x)\le C$ for all $x$, where $C>0$ is a real number.` | with the condition behind the claim, it is made for every `C`: for one `C` write `there is a constant $C>0$ such that …`. In an assumption, a real number behind one range is one number for all `x` |
 | `Then $x+c>x$, where $c$ is a positive real number, and $c<1$.` | one more condition on the new letter: a bound of it alone, a set, or an order of two new letters (`where $a$ and $b$ are real numbers, and $a<b$`). Any other statement behind the clause (`…, and $x+c\ge x$`) is refused: is it a condition, or a claim? Write `with …`, or a sentence of its own. `, so …` and `, and hence …` begin a claim |
 | `can be written as $2k$, where $k$ is an integer`, `is of the form $2k$, where …` | there is such a `k` |
 
@@ -12240,7 +12242,7 @@ Objects named by words:
 
 | written | read as |
 | --- | --- |
-| `the integer $n$ is even`, `the number $x$ is positive`, `For every integer $n\ge0$, the number $n^3-n$ is divisible by $6$.` | `$n$ is even`, `$x$ is positive`, after `Let $n$ be an integer.`; `… $n^3-n$ is divisible by $6$.` |
+| `the integer $n$ is even`, `the number $x$ is positive`, `For every integer $n\ge0$, the number $n^3-n$ is divisible by $6$.` | `$n$ is even`, `$x$ is positive`, after `Let $n$ be an integer.`; `… $n^3-n$ is divisible by $6$.` Where nothing introduces the letter, a claim with `the integer $n$` is refused |
 | `the integer $x$ is positive` of a real number `x`, `the even number $p$ exceeds $2$`, `If the prime $p$ divides $x$, then …` | `$x$ is an integer and $x$ is positive`, `$p$ is even and $p>2$`, `If $p$ is a prime and $p$ divides $x$, then …`: a noun or an adjective that says more than the text is a part of the claim or of the condition, with every verb. `the function $f$` has to be a function, `the set $A$` a set |
 | `the number $x$`, `the value $f(x)$`, `the length $a+b$`, `the index $n$`; before a comparison also `the geometric mean $\sqrt{ab}$ is at most …`, `the variance $\operatorname{Var}(X)$`, `the denominator $x^2+1$` | the formula alone: words for the role of a number and the name of what the formula is written with say nothing more. `the geometric mean $\frac{a+b}{2}$` gets a finding: the formula is not one |
 | `the polynomial $x^2+x+1$ is at least $\frac34$`, `… is positive`; `the polynomial $x^2+x+1$ has no real root` | before a comparison or a sign, the value of the polynomial; elsewhere, the polynomial itself |
@@ -13157,12 +13159,13 @@ A second statement that does not name the object of the first one says what it s
 
 ### Letters that nothing introduces
 
-An author may write `Suppose that $f(x)>0$ for all $x>M$.` without saying what `M` is. In the range
-or the condition of a claim, such a letter is a number, and the claim holds for every value of it. A
-letter that only the statement itself names is not defined, and the sentence is refused. In an
-assumption, in the condition of a claim, after `such that` and in a definition, it matters where the
-number is bound: one number `M`, or every `M`. The place where the sentence writes the letter
-decides it:
+An author may write `Suppose that $f(x)>0$ for all $x>M$.` without saying what `M` is. In the
+condition of a claim (`If $x>M$, then $x^2\ge0$.`) and in a range in front of it (`For all $x>M$ we
+have …`), such a letter is a number, and the claim holds for every value of it. A claim is refused if
+its statement alone names the letter, or only a range at its end (`Then $f(x)>0$ for all $x>M$.`):
+say before it what `M` is. In an assumption, in the condition of a claim, after `such that` and in a
+definition, it matters where the number is bound: one number `M`, or every `M`. The place where the
+sentence writes the letter decides it:
 
 | written | read as |
 | --- | --- |
@@ -13243,7 +13246,8 @@ The term may stand in the statement, in a condition or in the bound of another l
 | `$g(x)\ge f(x)$ for all $x$`, with `$g\colon[0,2]\to\mathbb{R}$` | refused, as the terms exist for different values: say what `x` ranges over |
 | `Let $x>0$. Then $f(x)\ge0$.` (`Let $x<y$.`, `Let $x$ be positive.`) | refused, as the terms have to stand in the sentence that introduces the letter: write `Let $x\in(0,1]$.` The sentence is read where the text puts `x` in `[0,1]` (`Let $0<x<1$.`, `Let $x>0$. Suppose that $x\le1$.`) |
 
-It is the same with an index. For `$x_1,\dots,x_n$`, `$i=j$ whenever $x_i=x_j$` is about the
+It is the same for a function on a set with a name (`Let $I=[0,1]$ and let $f\colon I\to\mathbb{R}$ be
+a function.`), and with an index. For `$x_1,\dots,x_n$`, `$i=j$ whenever $x_i=x_j$` is about the
 integers from `1` to `n`. For a sequence `$(a_n)_{n\ge1}$`, `Let $m<n$. Then $a_m<a_n$.` is refused,
 and `Let $1\le m<n$. Then $a_m<a_n$.` is read.
 
@@ -13289,7 +13293,7 @@ symbol or the word is refused, and the finding quotes the sentence that is not r
 | `Let $H$ be a wibble with an edge $e\in H$.`, `Let $S$ be a wibble with projection $\pi\colon S\to T$.`, `Suppose that $\pi$ is a wibble.` | `$e>2$`, `$\pi>3$` |
 | `Here $\pi(x)$ denotes the number of primes up to $x$.`, `We write $\lVert x\rVert$ for the distance from $x$ to the next integer.` | `$\pi(x)$`, but not `$\pi$`; `$\lVert x\rVert$` |
 | `The set $\mathbb{N}$ of natural numbers consists of the integers $1,2,\dots$.`, `We work with $\mathbb{N}=\{1,2,\dots\}$.`, `Zero is not a natural number.` | `$n\in\mathbb{N}$` |
-| `Here $a\mid b$ means that $a$ is a proper divisor of $b$.`, `Define $a*b=a+b+ab$ for $a,b\in\mathbb{R}$.`, `We measure all angles in degrees.` | `$2\mid4$`, `$2*3$`, `$\sin\pi$` |
+| `Here $a\mid b$ means that $a$ is a proper divisor of $b$.`, `Define $a\cdot b=a+b$ for $a,b\in\mathbb{R}$.`, `We measure all angles in degrees.` | `$2\mid4$`, `$2\cdot3$`, `$\sin\pi$` |
 | `Let $q$ be the nice exponent of $G$.`, `There is a nice exponent $q$ with $q>7$.`, `There are nice exponents $p$ and $q$.`, where the text has defined or introduced `q` before (`Let $q=5$.`, `Let $q>5$ be a real number.`) | `$q>4$` |
 | `Let $s(n)=n^2$ for every wibble $n$.`, where the article writes `$s(n)$` for something else before | `$s(2)=4$` |
 | `For a wibble $a\in\mathbb{R}$, we write $h(a)\coloneqq a^2$.`, where the article writes `$h(A)$` for something else before | `$h(x)$` with a number `x`, but not `$h(B)$` with a set `B`: this is another kind of object |
@@ -13304,7 +13308,9 @@ symbol or the word is refused, and the finding quotes the sentence that is not r
 
 A sentence that says the usual meaning (`Here $\pi$ is the circle number.`, `As usual, $n!$ denotes
 the product of the first $n$ positive integers.`), one that recalls what a symbol is
-(`Recall that $q$ is …`) and one that only uses it (`The area is $\pi r^2$.`) change nothing. What a
+(`Recall that $q$ is …`), one that only uses it (`The area is $\pi r^2$.`) and one of the running
+text that only mentions a number (`We now study powers of a real number $x$.`, `The value of the
+parameter $\varepsilon$ will be fixed later.`) change nothing. What a
 result or its proof says counts there; what it says of a word with a usual meaning
 (`We call $n$ \emph{even} if …`) counts behind it too. The notions of an
 [appendix](writing.md#notions-in-an-appendix) keep their meaning if the sentence has the words of
@@ -13462,6 +13468,7 @@ first. These rules decide it:
 | --- | --- | --- |
 | `If $x>0$, then …` | `Moreover, $x^5>0$.` | the condition `$x>0$` still holds |
 | `If $x>0$, then …` | `If $x<0$, then …`, `Similarly, if $x<0$, then …` | the new condition takes the place of the old one. So with two properties (`is odd`, `is even`) and two sets (`$x\in[0,1]$`, `$x\in[2,3]$`) |
+| `For every $x\in[0,1]$ we have …`, `If $x\in[0,1]$, then …` | `For every $x\ge1$ we have …` | the new range takes the place of the old one |
 | `If $n$ is an odd integer, then …` | `If $n$ is even, then …` | `n` is still an integer |
 | `If $x$ is an integer, then …`, `For every rational number $x$ we have …` | `If $x$ is not an integer, then …`, `If $x\notin\mathbb{Z}$, then …`, `If $x$ is irrational, then …` | `x` is any other real number: the condition denies what the sentence before says that `x` is, and so it introduces `x` anew |
 | `If $n$ is a prime number, then …` | `If $n$ is composite, then …` | `n` is new: the word says itself what kind of number it is. `If $n$ is not prime, …` does not say it and is refused: write `If $n$ is an integer that is not prime, …` |
@@ -13480,7 +13487,10 @@ introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. 
 $x^4\ge0$.`), the condition after `if`, `whenever` or `for` belongs to its own statement, and the
 next claim is about every real number `x`. So it is where the earlier sentence is a claim that says
 what the letter is: `For every real number $x$ we have $x^2\ge0$.`, `If $x$ is a real number, then
-$x^2\ge0$.` A condition that holds for all that follows is written with `Suppose that`. In the proof
+$x^2\ge0$.` Words that draw a consequence (`Hence $x^4\ge1$.`, `Thus …`, `In particular, …`, `It
+follows that …`) do not say whether the condition still holds, and in a result the sentence is
+refused: write `In particular, if $x\ge1$, then $x^4\ge1$.` A condition that holds for all that
+follows is written with `Suppose that`. In the proof
 of the result, a condition that all its statements about `x` have holds from the beginning (**The
 condition of the result in its proof**, below).
 
@@ -13500,7 +13510,7 @@ write it:
 
 | written | write |
 | --- | --- |
-| `If $x\in[0,1]$, then …. If $x$ is irrational, then …`: a set and a property. Does `$x\in[0,1]$` still hold? | `If, in addition, $x$ is irrational, …`, or `If $x$ is an irrational real number, …` |
+| `If $x\in[0,1]$, then …. If $x$ is irrational, then …`: a set and a property (or a set and a bound, `If $x\ge1$, then …`). Does `$x\in[0,1]$` still hold? | `If, in addition, $x$ is irrational, …`, or `If $x$ is an irrational real number, …` |
 | `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.`, also after `Let $x$ be a real number.`; `If two integers $a$ and $b$ are odd, then …. If $a$ is even, then …` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
 | `Let $x>0$. …. If $x<0$, then …`: the two conditions exclude each other, so the statement would say nothing | `Let $x$ be a real number.`, and both conditions with `if` |
 | `Let $n$ be an integer. …. If $n$ is not an integer, …`, `…. If $0<n<1$, …`, `…. For $n=\frac12$ we have …`, `Let $x$ be a rational number. …. If $x=\sqrt2$, …`: the condition excludes what the letter is, so the statement would say nothing. (In a proof only a condition like the first one is refused: the others may lead to a contradiction.) | `Let $n$ be a real number.`, and both conditions with `if` |
