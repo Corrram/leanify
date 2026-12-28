@@ -1345,7 +1345,11 @@ def quoteOf (ts : List PTok) : Codes :=
         | none => false
         | some p =>
           if t.math && t.tok != .mopen then
-            (match p.tok, t.tok with | .cmd n, .mvar _ => n.getLast?.any Lex.isLetter | _, _ => false)
+            (match p.tok, t.tok with
+            | .cmd n, .mvar _ => n.getLast?.any Lex.isLetter
+            | .cmd n, .cmd m => n.getLast?.any Lex.isLetter && (Math.cmdKey m).head?.any Lex.isLetter
+            | .word _, .word _ => true
+            | _, _ => false)
           else
             (match t.tok with | .punct c => c == 40 | _ => true) && (match p.tok with | .punct c => c != 45 && c != 40 | _ => true)
       (if space then [32] else []) ++ shown t.tok ++ go (some t) r

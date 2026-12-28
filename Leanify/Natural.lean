@@ -9127,6 +9127,73 @@ def recursionAlone (c : Ctx) (is : Items) : Step := (do
       !(relsOf range).any fun t => isGe t || t == .msym 62 then none
   some [say (posOf is) ph!"let" ++ eqs ++ more] : Option (List Items)).toList
 
+/-- `Let $(a_n)$ be the sequence defined by $a_n=\frac1n$ for $n\ge1$.`, `Define the sequence $(a_n)$ by …`, `Consider the sequence $a_n=\frac1n$, $n\ge1$.`: one formula gives every
+term of a new sequence, `Let $a_n=\frac1n$ for $n\ge1$.` The range may stand at the sequence, `$(a_n)_{n\ge1}$` and `$(a_n)_{n=1}^\infty$`. Without a range, only in a result, where
+the finding about it is of use. -/
+def sequenceAlone (c : Ctx) (is : Items) : Step := (do
+  let isEquation (ts : List PTok) : Bool := [[Tok.msym 61], [Tok.cmd w!"coloneqq"]].contains (relsOf ts)
+  let one (front links : List (List Codes)) : Option (List PTok × Items) := do
+    let .mt s :: r ← after front is | none
+    some (bodyOf s, ← after links r)
+  let byWords : List (List Codes) := [ph!"defined by", ph!"given by"]
+  let (s, r) ←
+    one [ph!"let the sequence"] (byWords.map (w!"be" :: ·)) <|>
+    one [ph!"let"] ((byWords ++ [[w!"with"]]).map (ph!"be the sequence" ++ ·) ++ byWords.map (ph!"be a sequence" ++ ·) ++ byWords.map (w!"be" :: ·)) <|>
+    one [ph!"the sequence"] (byWords.map (w!"is" :: ·)) <|>
+    one [ph!"define the sequence", ph!"define a sequence", ph!"define"] [[w!"by"]] <|>
+    one [ph!"consider the sequence"] (byWords ++ [[w!"with"]]) <|> (do
+      let .mt s :: r ← after [ph!"consider the sequence"] is | none
+      if isEquation s then some ((bodyOf s).takeWhile (!isRelTok ·.tok), .mt s :: r) else none)
+  let .mt ts :: more := r | none
+  -- (the letter and the index of `a_n`)
+  let term (l : List PTok) : Option (PTok × PTok) := do
+    let x :: u :: g := l | none
+    let (g, []) ← takeGroup g | none
+    let [n] := unbrace g | none
+    if u.tok != .msym 95 || !Math.isIndexLetter (symKey n) then none
+    some (x, n)
+  let (inner, behind) : List PTok × List PTok := match s with
+    | o :: rest =>
+      -- (`$(a_n)$` and `$\{a_n\}$`)
+      let close : Option Tok := if o.tok == .msym 40 then some (.msym 41) else if o.tok == .csym 123 then some (.csym 125) else none
+      match close with
+      | some e => (rest.takeWhile (·.tok != e), (rest.dropWhile (·.tok != e)).drop 1)
+      | none => (s, [])
+    | [] => ([], [])
+  let (x, n) ← term inner
+  let (l, _, value) ← splitTop isRelTok (bodyOf ts)
+  let (y, m) ← term l
+  if !isEquation ts || y.tok != x.tok || m.tok != n.tok || value.any (·.tok == x.tok) || c.avoid.contains (symKey x) || c.unread.contains (symKey x) then none
+  -- (the range at the sequence)
+  let range : List PTok ← match behind with
+    | [] => some []
+    | u :: g => do
+      let (g, up) ← takeGroup g
+      let g := unbrace g
+      if u.tok != .msym 95 || !(g.head?.any (·.tok == n.tok)) then none
+      match up with
+      | [] => if (relsOf (formulaOf 0 g)).all fun t => isGe t || t == .msym 62 || t == .cmd w!"in" then some g else none
+      | h :: i => do
+        let (i, []) ← takeGroup i | none
+        let [a, e, k] := g | none
+        if h.tok != .msym 94 || (unbrace i).map (·.tok) != [.cmd w!"infty"] || e.tok != .msym 61 then none
+        some [a, { e with tok := .cmd w!"ge" }, k]
+  let p := posOf is
+  let own : Items := if range.isEmpty then [] else say p ph!"for" ++ [fm p range]
+  let same : Bool := match more.getLast? with | some (.mt r) => (bodyOf r).map (·.tok) == range.map (·.tok) | _ => false
+  if (more.isEmpty && range.isEmpty && !c.inResult) || (!more.isEmpty && !range.isEmpty && !same) then none
+  -- (`… for $n\ge1$`, `…, $n\ge1$`)
+  if !more.isEmpty && !(more.head?.any (·.key == w!"for") || (match more with | [k, .mt _] => k.key == [44] | _ => false)) then none
+  if has [w!"and", w!"or", w!"let", w!"where", w!"which", w!"such", w!"with", w!"if", w!"then", w!"so"] more then none
+  some [say p ph!"let" ++ [.mt ts] ++ (if more.isEmpty then own else more)] : Option (List Items)).toList
+
+/-- A sentence with `sequenceAlone`, in front of every other step: `$(a_n)_{n\ge1}$` would be a given sequence, and `$a_n=\frac1n$` a condition on it. -/
+def sequencePlain (avoid unread : List Codes) (inResult : Bool) (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  match sequenceAlone { avoid, unread, inResult } (items body) with
+  | [[s]] => flat s ++ toks.drop body.length
+  | _ => toks
+
 /-- `Let $a_1=1$ and $a_{n+1}=2a_n$ for $n\ge1$.`, `Define $a_1=1$ and …`, `Let $a_1=1$ and let …`: `Let $(a_n)$ be defined by $a_1=1$ and …`. The equations are about one new
 letter, some of them with its index and one with a numeral. -/
 def recursionStep (c : Ctx) (is : Items) : Step := (do
@@ -10209,6 +10276,57 @@ def eitherWhole (is : Items) : Bool := match is.reverse.findIdx? (·.isIn [w!"ei
   | some i => has [w!"or"] (is.drop (is.length - i))
   | none => true
 
+/-- `Let $x>0$, then $x^2>0$.`, `Assume $x>0$; then $x^2>0$.`, `With $m\coloneqq\frac{a+b}2$ we have $a<m$.`: the assumption or the definition ends in front of the
+statement, so these are two sentences. Not behind an `if`, to which the `then` belongs, and not in the running text, where a letter of a sentence of its own stands for what
+follows too. -/
+def thenSentence (c : Ctx) (is : Items) : Option (List Items) := do
+  if !(c.inResult || c.inProof) then none
+  -- (`With $m\coloneqq\frac{a+b}2$ we have $a<m$.`)
+  if let .wd w _ :: .mt ts :: r := is then
+    if w == w!"with" && ts.any (·.tok == .cmd w!"coloneqq") && !r.isEmpty then
+      let r := if r.head?.any (·.isIn [[44]]) then r.drop 1 else r
+      return ← if startsClause r then some [say (posOf is) ph!"set" ++ is.drop 1 |>.take 2, r] else none
+  let ends : List Codes ← if is.head?.any (·.isIn [w!"let", w!"fix"]) then some [[44], [59]]
+    else if is.head?.any (·.isIn [w!"suppose", w!"assume"]) then some [[59]] else none
+  let i ← (List.range is.length).find? fun i => i ≥ 2 && (is[i]?).any (·.isIn ends) && (is[i + 1]?).any (·.isIn [w!"then"])
+  if (is.take i).any (·.isIn [w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"since", w!"because", w!"as", w!"first"]) then none
+  some [is.take i, is.drop (i + 1)]
+
+/-- `Let $f(x)=x^2$, $x>0$.`, `Set $f(x)=x^2$, where $0<x<1$.`: a bound behind definitions, on an argument that each of them shows, is their range, and the sentences behind them
+may speak of such a number (`Then $f(x)>0$.`): `Let $f(x)=x^2$ for $x>0$. Let $x>0$.` In `Let $f(x)=x^2$ and $x>0$.` the number is an object of its own. What stands in front
+of the definitions, as in `Let $a>0$ and $f(x)=ax^2$, $x>0$.`, comes first. -/
+def rangeOfDefs (is : Items) : Option (List Items) := do
+  let v :: r := is | none
+  let .mt b ← r.getLast? | none
+  if !v.isIn [w!"let", w!"set", w!"put", w!"define"] then none
+  let front := r.dropLast.reverse
+  let front' := if front.head?.any (·.isIn [w!"where", w!"with"]) then front.drop 1 else front
+  let front' := if front'.head?.any (·.isIn [[44]]) then front'.drop 1 else front'
+  if front'.length == front.length then none
+  -- (`x>0`, `x,y\ge1`, `0<x<1`)
+  let order : List Tok := [.msym 60, .msym 62, .cmd w!"le", .cmd w!"leq", .cmd w!"ge", .cmd w!"geq", .cmd w!"ne", .cmd w!"neq"]
+  if !((bodyOf b).filter (isRelTok ·.tok)).all (order.contains ·.tok) then none
+  let s ← match chainTerms 3 (bodyOf b) with | [s, _] => some s | [_, s, _] => some s | _ => none
+  let vs := letters (formulaOf 0 s)
+  if vs.isEmpty || s.length + 1 != 2 * vs.length || (s.filter (·.tok == .msym 44)).length + 1 != vs.length then none
+  -- (`$f(x)=x^2$`, `$f(x)=x^2$, $g(x)=x+1$`, `$f(x)=x^2$ and $g(x)=x+1$`)
+  let link (i : Item) : Bool := i.isIn [[44], w!"and"]
+  let shows (i : Item) : Bool := match i with
+    | .mt ts => (do
+      let (l, e, _) ← splitTop isRelTok (bodyOf ts)
+      let h ← defHead l
+      let as := letters (formulaOf 0 (h.args.map fun t => ⟨t, 0, true⟩))
+      some ((e.tok == .msym 61 || e.tok == .cmd w!"coloneqq") && vs.all as.contains) : Option Bool).getD false
+    | _ => false
+  if !front'.head?.any shows then none
+  let back := (front'.takeWhile fun i => shows i || link i).reverse
+  let first := (front'.drop back.length).reverse
+  if !first.isEmpty && !(v.isIn [w!"let"] && back.head?.any link && first.all fun i => i.isM || link i) then none
+  let defs := back.dropWhile link
+  let p := posOf is
+  some ((if first.isEmpty then [] else [v :: first]) ++
+    [(if first.isEmpty then [v] else say p ph!"let") ++ defs ++ say p ph!"for" ++ [.mt b], say p ph!"let" ++ [.mt b]])
+
 /-- The sentences that one step gives, for each step that a sentence has. The steps that only leave
 out words come first. -/
 def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
@@ -10228,6 +10346,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
     | v => v
   let known : Step :=
     if !refuting.isEmpty then refuting else
+    if let some two := thenSentence c is <|> rangeOfDefs is then [two] else
     -- (`Let $(a_n)$ be …, and let $L$ denote its limit.`: two sentences)
     if defines is then (if c.defining then definitionSteps c is else []) ++ (if starts ph!"let" is then verbStep is else []) else
     (if c.defining then definitionSteps c is else []) ++
@@ -10247,8 +10366,8 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
     | [] => if (unclearRestatement (c.defining || !(c.inResult || c.inProof)) toks).isSome then [] else restatedStep c is ++ known
     | v => v
   let whole (v : List Items) : Bool := !eitherWhole is || v.all eitherWhole
-  let own := (((known ++ recursionAlone c is).map (setFirst c)).filter fun v => v != [is] && v.all (!·.isEmpty) && whole v).map (·.map sentence)
-  let recursion := (recursionStep c is).flatMap fun v => Flex.definitionForms c.avoid (v.flatMap sentence)
+  let own := (((known ++ recursionAlone c is ++ sequenceAlone c is).map (setFirst c)).filter fun v => v != [is] && v.all (!·.isEmpty) && whole v).map (·.map sentence)
+  let recursion := (recursionStep c is ++ sequenceAlone c is).flatMap fun v => Flex.definitionForms c.avoid (v.flatMap sentence)
   if defines is then own ++ recursion else
   own ++ recursion ++
     -- (in a proof not behind words like `We show that`: the steps have taken away those that say nothing)

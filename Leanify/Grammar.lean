@@ -496,8 +496,7 @@ def binderIn (ts : List MTok) : Option (List Codes × MT) := do
 /-- A binder written as a bound on one real variable: `c>0` is `c\in(0,\infty)`,
 `x\ge a` is `x\in[a,\infty)`, `x<b` is `x\in(-\infty,b)`, and `a<x\le b` is
 `x\in(a,b]`; `x\ne0` and `x\ne0,1` leave out values (`Math.otherThan`). -/
-def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
-  if Math.hasAlso ts then none
+def boundOf (m : MT) : Option (List Codes × MT) := do
   let inf : MT := .id w!"\\infty"
   let named : MT → Option Codes := fun m => match m with
     | .id x => some x
@@ -507,7 +506,7 @@ def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
   -- (not of a value that names the variable, `x\ne x^2`)
   let other (ns : List Codes) (bs : List MT) : Option (List Codes × MT) :=
     if ns.any fun n => bs.any (MT.mentions n 32) then none else some (ns, Math.otherThan bs)
-  match ← Math.parseFormula ts with
+  match m with
   -- `c_1,c_2>0`: the same bound on each variable
   | .tuple xs@(_ :: _ :: _) => do
     let (vs, last) ← match xs.reverse with
@@ -548,6 +547,10 @@ def boundBinder (ts : List MTok) : Option (List Codes × MT) := do
       else some ([x], .ival a b (r1 == .lt) (r2 == .lt))
     else none
   | _ => none
+
+/-- `boundOf` for the tokens of a formula. -/
+def boundBinder (ts : List MTok) : Option (List Codes × MT) :=
+  if Math.hasAlso ts then none else (Math.parseFormula ts).bind boundOf
 
 /-- The same bound on several variables: `a,b>0`, `c_1,c_2\ge1`; on each term of a
 sequence: `a_1,\ldots,a_n>0`. Several values that a variable does not have: `x\ne0,1`. -/
@@ -7464,6 +7467,23 @@ def isDefeq : MT → Bool
   | .chain _ ((.defeq, _) :: _) => true
   | _ => false
 
+/-- Whether each letter of `vs` is an argument or an index of a symbol that one of the definitions `defs` defines: `x` of `$f(x)=x^2$`, `n` of `$a_n=\frac1n$`. With `byIndex`,
+an index only. -/
+def shownByDefs (byIndex : Bool) (defs : List MT) (vs : List Codes) : Bool :=
+  let names (as : List MT) : List Codes := if byIndex then [] else as.filterMap fun a => match a with | .id x => some x | _ => none
+  let shown (m : MT) : List Codes := match m with
+    | .chain (.app (.sub _ (.id p)) args) _ => p :: names args
+    | .chain (.app _ args) _ => names args
+    | .chain (.sub _ (.id p)) _ => [p]
+    | _ => []
+  !vs.isEmpty && vs.all fun v => defs.any fun m => (shown m).contains v
+
+/-- A bound behind definitions, about letters that they show: their range, as in `Let $a_n=\frac1n$, $n\ge1$.` and `Let \[f(x)=x^2,\qquad x>0.\]` Read as a condition on a
+letter of its own, it would leave `f` defined for every `x`. For an argument in the line, `Let $f(x)=x^2$, $x>0$.`, see `Natural.rangeOfDefs`. -/
+def boundBehind (byIndex : Bool) (defs : List MT) (m : MT) : Option Bind := do
+  let (vs, d) ← boundOf m
+  if shownByDefs byIndex defs vs then some (.every vs (Math.alone d)) else none
+
 /-- Definitions joined by `,` and `and`, inline or displayed (a display may hold
 several, separated by `\qquad`). -/
 def defList : Nat → List Chunk → List MT → List Codes → Option (List MT × List Codes × List Chunk)
@@ -7471,7 +7491,11 @@ def defList : Nat → List Chunk → List MT → List Codes → Option (List MT 
   | f + 1, cs, acc, ls => do
     let (ms, ls', r) ← (do let (m, ls', r) ← display cs; some (m, ls', r)) <|>
       (do let (m, r) ← formula cs; some (m, [], r))
-    let items := match ms with | .conj xs => xs | m => [m]
+    let items := match ms with
+      | .conj xs => xs
+      -- (`\[f(x)=\frac1x,\qquad x>0\]`: a range or one more condition, `displayParts`; here a range, `boundBehind`)
+      | .app (.id op) [.conj xs, .quant true vs _ _] => if op == w!"@either" && shownByDefs false xs.dropLast vs then xs else [ms]
+      | m => [m]
     let acc := acc ++ items
     let ls := ls ++ ls'
     let next := (punct 44 r >>= fun r' => (kw [w!"and"] r').getD r' |> some) <|> kw [w!"and"] r
@@ -7501,6 +7525,7 @@ def constDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
       then rest.drop ws.length else cs
     | _ => cs
   let (items, ls, r) ← defList 6 cs [] []
+  let inLine : Bool := match (cs.take (cs.length - r.length)).getLast? with | some (.d ..) => false | _ => true
   -- (`let $K\coloneqq\{…\}$ be their contact set`: the name is not read)
   let r := match kw [w!"be", w!"the"] r <|> kw [w!"be", w!"their"] r <|> kw [w!"be", w!"its"] r with
     | some r2 =>
@@ -7513,7 +7538,7 @@ def constDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
   -- `b(x)\coloneqq x+1,\qquad x\in[0,1]`: the range of the variables, after the definitions
   let (items, b) := match b, items.reverse with
     | none, last :: defs@(_ :: _) =>
-      match rangeBind last with
+      match rangeBind last <|> boundBehind inLine defs last with
       | some bd => (defs.reverse, some bd)
       | none => (items, b)
     | _, _ => (items, b)
@@ -7524,6 +7549,12 @@ def constDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
     let (ts, r2) ← mathChunk ((kw [w!"every"] r1).getD r1)
     let (vs, d) ← binderMath ts
     if isEnd r2 then some (.constDefs (some (.every vs d)) items ls) else none
+  -- (`Let $f(x)=x^2$, where $x\in A$.`, `Let $a_n=\frac1n$, where $n\ge1$.`: the letters of the symbols. For `where $x>0$`, see `Natural.rangeOfDefs`)
+  | none, none => do
+    let r1 ← kw [w!"where"] ((punct 44 r).getD r) <|> kw [w!"with"] r
+    let (ts, r2) ← mathChunk r1
+    let (vs, d) ← binderMath ts
+    if isEnd r2 && shownByDefs (inLine && (boundBinder ts).isSome) items vs then some (.constDefs (some (.every vs d)) items ls) else none
   | _, _ => none
 
 /-- `class of [all]`, `set of [all]`. -/

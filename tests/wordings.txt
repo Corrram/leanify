@@ -3911,7 +3911,7 @@ Let $f(t)=t^2$. The derivative of $f$ is $g(t)\coloneqq2t$.
 = Let $f(t)=t^2$. Set $g(t)\coloneqq2t$. The derivative of $f$ is $g$.
 
 Let $a>0$. The optimal constant is $c\coloneqq a+1$.
-! write the definition first
+! define the symbol first and state the claim in a sentence of its own
 
 # Membership and intervals in words
 
@@ -4264,7 +4264,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=0$ or $f(x)=1$, the
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For every real number $x$, if $f(x)=0$ or $f(x)=1$, then $f(x)\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=0$ or $f(x)=1$. Then $f(1)\ge0$.
-! nothing says whether the condition is meant for every $x$ or for one $x$
+! nothing says whether it is meant for every $x$ or for one $x$
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(-x)=0$ or $f(x)=1$, then $f(x)\ge0$.
 ! nothing says whether the condition is meant for every $x$ or for one $x$
@@ -12399,4 +12399,210 @@ For every $x<a$ we have $x\le a$ for every $a>0$.
 
 For every vector $x\in\mathbb{R}^n$, $\|x\|\ge0$ for every integer $n\ge1$.
 ! two phrases introduce $n$
+
+# Definitions under a condition: the condition is an assumption of its own, or a range of the symbol
+
+Let $x$ be a real number. If $x<1$, let $y=1-x$. Then $y>0$.
+! this sentence defines $y$ under a condition on $x$: state the condition first as an assumption
+
+Let $x$ be a real number. If $x<1$, we set $y=1-x$. Then $y>0$.
+! state the condition first as an assumption (Suppose that $x<1$. Set $y=1-x$.)
+
+Let $x$ be a real number. For $x<1$, let $y=1-x$. Then $y>0$.
+! this sentence defines $y$ under a condition on $x$
+
+Let $x>0$ be a real number. Let $c=\sqrt x$ for $x>1$. Then $c>1$.
+! this sentence defines $c$ under a condition on $x$
+
+Let $x$ be a real number. For $x<1$, let $y=1-x$. Then $x^2\ge0$.
+! this sentence defines $y$ under a condition on $x$
+
+Let $n$ be an integer. For $n>2$, let $m=n+1$. Then $n^2\ge0$.
+! this sentence defines $m$ under a condition on $n$
+
+Let $x$ be a real number. If $x$ is positive, let $y=\sqrt x$. Then $y>0$.
+! a definition under a condition is not read
+
+Let $x$ be a real number. When $x$ is positive, set $y=\sqrt x$. Then $y>0$.
+! a definition under a condition is not read
+
+Let $x$ be a real number. If $x>0$, let $g(x)=\frac1x$. Then $x>0$.
+! write the condition as a range if $g$ is meant for every such value (For $x>0$, let $g(x)=\frac1x$.)
+
+Let $x$ be a real number. Suppose that $x<1$. Set $y=1-x$. Then $y>0$.
+= Let $t<1$ be a real number. Let $y=1-t$. Then $y>0$.
+
+Let $n\ge2$ be an integer. For $n\ge1$, let $m=n+1$. Then $m>n$.
+= Let $n\ge2$ be an integer. Let $m=n+1$ for $n\ge1$. Then $m>n$.
+
+Let $f(x)=x^2$, $x>0$. Then $f$ is injective.
+= Let $f(x)=x^2$ for $x>0$. Then $f$ is injective.
+
+Set $f(x)=x^2$, $x>0$. Then $f$ is injective.
+= Let $f(x)=x^2$ for $x>0$. Then $f$ is injective.
+
+Let $f(x)=x^2$, where $x>0$. Then $f$ is injective.
+= Let $f(x)=x^2$ for $x>0$. Then $f$ is injective.
+
+Let \[ f(x)=\frac1x,\qquad x>0. \] Then $f(1)=1$.
+= Let $f(x)=\frac1x$ for $x>0$. Then $f(1)=1$.
+
+Let $a_n=\frac1n$, $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+
+Let $f(x)=x^2$, and let $x>0$. Then $f(x)>0$.
+= Let $f(t)=t^2$ for every real number $t$. Let $x>0$. Then $f(x)>0$.
+
+Let $a_n=\frac1n$. Then $a_n\to0$.
+! this sentence defines $a_n$, and nothing says for which $n$
+
+# What a finding says of a letter
+
+Let $n$ be a positive integer. Then every integer $n>2$ satisfies $k<n$ for all $k<n$.
+= Then for every integer $m>2$ and all integers $k<m$ we have $k<m$.
+
+Let $a<b$ be real numbers. The midpoint is $m\coloneqq\frac{a+b}2$. Then $a<m$.
+! or write them with `let` (Let $m\coloneqq …$ be the midpoint.)
+
+Let $a<b$ be real numbers. Let $m\coloneqq\frac{a+b}2$ be the midpoint. Then $a<m$.
+= Let $a<b$ be real numbers. Set $m=\frac{a+b}2$. Then $a<m$.
+
+Let $a$ be a real number. The optimal constant is $c\coloneqq a+1$. Then $c>a$.
+! If they claim something, define the symbol first
+
+Let $a<b$ be real numbers. We call $m\coloneqq\frac{a+b}2$ the midpoint of $a$ and $b$. Then $a<m$.
+= Let $a<b$ be real numbers. Set $m=\frac{a+b}2$. Then $a<m$.
+
+Let $a<b$ be real numbers. With $m\coloneqq\frac{a+b}2$ we have $a<m$.
+= Let $a<b$ be real numbers. Set $m=\frac{a+b}2$. Then $a<m$.
+
+# Wordings of assumptions
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ satisfy $f(x)=f(-x)$ for all $x$. Then $f(1)=f(-1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be such that $f(x)=f(-x)$ for all $x$. Then $f(1)=f(-1)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ satisfy \[ f(x+y)=f(x)+f(y) \] for all $x,y\in\mathbb{R}$. Then $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be such that $f(x+y)=f(x)+f(y)$ for all $x,y\in\mathbb{R}$. Then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ satisfy $f(x)=f(-x)$. Then $f(1)=f(-1)$.
+! nothing says whether the condition is meant for every $x$ or for one $x$
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ satisfies $f(x)=f(-x)$ for all $x$, then $f(1)=f(-1)$.
+= If $f\colon\mathbb{R}\to\mathbb{R}$ is a function such that $f(x)=f(-x)$ for all $x$, then $f(1)=f(-1)$.
+
+Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is such that $f(0)=1$. Then $f(0)>0$.
+= Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a function such that $f(0)=1$. Then $f(0)>0$.
+
+Let $x>0$ satisfy $x^2<2$. Then $x<2$.
+= Let $x>0$ be such that $x^2<2$. Then $x<2$.
+
+Let $x>1$, and let $y>0$ satisfy $y<x$. Then $x+y>1$.
+= Let $x>1$. Let $y>0$ be such that $y<x$. Then $x+y>1$.
+
+Let $x$ satisfy $x>1$. Then $x^2>1$.
+! it does not say what $x$ is: introduce $x$ with a noun (Let $x$ be a real number such that …)
+
+Let $n$ be an integer. Let $n$ satisfy $n>1$. Then $n^2>1$.
+! or, where the text has done so before, assume the condition (Suppose that …)
+
+Let $x$ be a real number satisfying the inequality $x^2<1$. Then $x<1$.
+= Let $x$ be a real number satisfying $x^2<1$. Then $x<1$.
+
+Let $x$ be a real number satisfying the following condition: $x>1$. Then $x>0$.
+= Let $x$ be a real number satisfying $x>1$. Then $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function satisfying the functional equation $f(x+1)=f(x)$ for all $x$. Then $f(1)=f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function satisfying $f(x+1)=f(x)$ for all $x$. Then $f(1)=f(0)$.
+
+Let $x$ be a real number with the property that $x>1$. Then $x^2>1$.
+= Let $x$ be a real number such that $x>1$. Then $x^2>1$.
+
+Let $x$ be a real number bigger than $1$. Then $x^2>x$.
+= Let $x$ be a real number greater than $1$. Then $x^2>x$.
+
+If both $x$ and $y$ are positive, then $xy>0$.
+= If $x$ and $y$ are positive, then $xy>0$.
+
+If both $x$ and $y$ are integers, then $x+y$ is an integer.
+= If $x$ and $y$ are integers, then $x+y$ is an integer.
+
+If both $x>0$ and $y>0$, then $xy>0$.
+= If $x>0$ and $y>0$, then $xy>0$.
+
+Let $x$ be a real number, then $x^2\ge0$. Moreover, $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2\ge0$. Moreover, $x^2+1>0$.
+
+Let $x>0$ and $y>0$; then $xy>0$.
+= Let $x>0$ and $y>0$. Then $xy>0$.
+
+Let $x$ be a real number such that if $y>x$, then $y>0$. Then $x\ge0$.
+= Let $x$ be a real number such that for every real number $y>x$ we have $y>0$. Then $x\ge0$.
+
+Let $x>0$. Then: $x^2>0$.
+= Let $x>0$. Then $x^2>0$.
+
+Let $x>0$. We have: \[ x^2>0. \]
+= Let $x>0$. We have $x^2>0$.
+
+Let $x$ and $y$ be such that $x+y=1$. Then $y=1-x$.
+! it does not say what $x$ and $y$ are
+
+Let $x>0$. Prove that $x^2>0$.
+! it asks for a proof, and claims nothing
+
+Let $x$ be a real number ($x\ne1$). Then $x-1\ne0$.
+! it is read without the condition in parentheses
+
+Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then there is $x\in[0,1]$ with $f(x)=\max f$.
+! and the formula $f(x)=\max f$ is not read
+
+# A sequence that one formula gives
+
+Let $(a_n)$ be the sequence defined by $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+
+Let $(a_n)$ be defined by $a_n=\frac1n$ for all $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+
+Let $(a_n)_{n\ge1}$ be given by $a_n=\frac1n$. Then $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+
+Let $(a_n)_{n=1}^\infty$ be the sequence with $a_n=\frac1n$. Then $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+
+Let $\{a_n\}$ be the sequence defined by $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+
+Define the sequence $(a_n)$ by $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+
+Consider the sequence $a_n=\frac1n$, $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+
+The sequence $(a_n)$ is defined by $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n\le1$ for all $n\ge1$.
+
+Let $(a_n)$ be the sequence defined by $a_n=\frac1n$. Then $a_n\to0$.
+! this sentence defines $a_n$, and nothing says for which $n$
+
+Let $(a_n)$ be the sequence defined by $a_n=2a_{n-1}$ for $n\ge1$. Then $a_3=8$.
+! asks at $n=1$ for $a_{0}$, and nothing before it gives this value
+
+Let $f(x)=x^2$, $x>0$. Then $f(x)>0$.
+= Let $f(x)=x^2$ for $x>0$. Let $x>0$. Then $f(x)>0$.
+
+Let $f(x)=x^2$, where $x>0$. Then $f(x)>0$.
+= Let $f(x)=x^2$ for $x>0$. Let $x>0$. Then $f(x)>0$.
+
+Let $f(x)=x^2$ and $x>0$. Then $f(x)>0$.
+= Let $f(x)=x^2$. Let $x>0$. Then $f(x)>0$.
+
+Let $f(x)=x^2$ and $g(x)=x+1$, $x>0$. Then $f(x)+g(x)>0$.
+= Let $f(x)=x^2$ for $x>0$. Let $g(x)=x+1$ for $x>0$. Let $x>0$. Then $f(x)+g(x)>0$.
+
+Let $a>0$ and $f(x)=ax^2$, $x>0$. Then $f$ is injective.
+= Let $a>0$. Let $f(x)=ax^2$ for $x>0$. Then $f$ is injective.
+
+Let $a_n=\frac1n$ and $n\ge1$. Then $a_n>0$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $a_n>0$.
 
