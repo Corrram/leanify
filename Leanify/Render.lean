@@ -1066,7 +1066,10 @@ where
     | _ => s.texCore cs gs ls
   onDomain (p : Prim) (f s : Tm) : String :=
     let v := gs.var ls.length
-    primTex p ++ "(" ++ arg f ++ ")\\text{ on }\\{" ++ v ++ ":" ++ s.lamBody.texCore cs gs (v :: ls) ++ "\\}"
+    primTex p ++ "(" ++ arg f ++ ")\\text{ on }" ++
+      (match s with
+        | .lam .real _ .tt => "\\mathbb{R}"
+        | _ => "\\{" ++ v ++ ":" ++ s.lamBody.texCore cs gs (v :: ls) ++ "\\}")
   /-- The function of a derivative, in the names `ls'`: a sum or a product in parentheses, since the derivative is of the whole. -/
   derived (b : Tm) (ls' : List String) : String :=
     let s := b.texCore cs gs ls'
