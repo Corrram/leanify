@@ -30173,7 +30173,7 @@ def signFacts (v : Codes) : Nat → Clause → List Tm
     | _ => []
 
 /-- What a hypothesis says of the number `v` alone, as statements about `.loc 0`: by an adjective, or by a bound in figures, also beside another letter (`$0<x<y$`). -/
-def saidOf (v : Codes) (h : Clause) : List Tm :=
+def hypNumberFacts (v : Codes) (h : Clause) : List Tm :=
   let x : Tm := .loc 0
   let figure (a : Int) (b : Nat) : Tm :=
     let q : Tm := if b == 1 then .num a.natAbs else .div (.num a.natAbs) (.num b)
@@ -30200,7 +30200,7 @@ def leaveOne (s t : Tm) : Bool := match boundInFigures s, boundInFigures t with
 /-- Whether a range says something of its letter that the binder `b` does not say (`$x>0$` in front of `If $x<1$, …`): the letter of the range is one of `olds`, `none` if the range is not known.
 Two that exclude each other (`for all $x\in[0,1]$`, `If $x>1$, …`) or leave one number (`for all $x\ge0$`, `If $x\le0$, …`) are about two letters, and so is a bound that holds in all of the range (`for all $x>0$`, `If $x\ge0$, …`,
 `If $x\ne0$, …`).
-Nothing is lost where the condition gives the value (`for every prime $p$`, `If $p=2$, …`). `more`: what the condition says of the letter besides (`saidOf`). `noun`: a noun says what
+Nothing is lost where the condition gives the value (`for every prime $p$`, `If $p=2$, …`). `more`: what the condition says of the letter besides (`hypNumberFacts`). `noun`: a noun says what
 the letter is (`If $A$ is a matrix, …` after a statement about every subset `A`). -/
 def rangeSaysMore (st : St) (olds : List BindInfo) (b : BindInfo) (more : List Tm := []) (noun : Bool := false) : Bool := match olds.find? (·.name == b.name) with
   | none => true
@@ -30233,7 +30233,7 @@ def closedByWords (hs : List Clause) (bs : List BindInfo) : M Unit := do
   let st ← get
   if st.closed.isEmpty then return
   for b in bs do
-    if !st.standing.contains b.name && !(closedRange st b.name).any (fun r => hs.any (introducesAgain b.name r 8)) then closedBefore b (hs.flatMap (saidOf b.name))
+    if !st.standing.contains b.name && !(closedRange st b.name).any (fun r => hs.any (introducesAgain b.name r 8)) then closedBefore b (hs.flatMap (hypNumberFacts b.name))
 
 /-- A sentence with the conditions behind the sides of an equivalence or behind one of several statements as ranges, where they introduce letters of `whenever` that are not in force (`held`) and that the statement names:
 `$f$ is increasing if and only if $f(x)\\le f(y)$ whenever $x\\le y$.` -/
@@ -30257,8 +30257,8 @@ def lettersOfWhenever (toks : List PTok) : List Codes :=
     Natural.lettersIn ((is.drop (k + 1)).takeWhile fun i => i.isM || i.isIn [[44], w!"and"])).eraseDups
 
 /-- Record how the binders `binds` of a sentence introduce the letters `bs` (called before these are bound). `hs`: its hypotheses, of which one may say what a letter is
-(`introducesAgain`). -/
-def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) (hs : List Clause := []) : M Unit := do
+(`introducesAgain`). `lets`: the sentence introduces them as `Let` does, also `If $n$ is even, …` read as `Let $n$ be an even integer. Then …`. -/
+def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List BindInfo) (hs : List Clause := []) (lets : Bool := false) : M Unit := do
   if c.ctx.kind == .text then return
   keepOwn c (bs.map (·.name))
   let st ← get
@@ -30292,7 +30292,7 @@ def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List 
   let conditions := binds.flatMap (singleBinds st 6 false)
   let hs := hs ++ conditions.filterMap fun (b, _) => match b with | .ifCond φ => some (.fact φ) | _ => none
   let nounOf (v : Codes) : Option (List Chunk × Bool) := conditions.findSome? fun (b, h) => match b with
-    | .noun np => if !(h || how == .byLet) || !(npOwn np).contains v then none else
+    | .noun np => if !(h || (lets && how != .byFor)) || !(npOwn np).contains v then none else
       let ws := headWords np
       some (np, !ws.isEmpty && (List.range st.sentWords.length).any fun i => (st.sentWords[i]?).any [w!"a", w!"an", w!"are", w!"two", w!"both"].contains &&
         ws.isPrefixOf (st.sentWords.drop (i + 1)))
@@ -30302,7 +30302,7 @@ def noteLetters (c : SentCtx) (how : Introduced) (binds : List Bind) (bs : List 
     | none => !new.any fun o => o.name == v && (match o.bind with | .every _ d => (Math.aloneOf d).2 | .ifCond φ => !saysReal v φ | .many _ => true | _ => false)
   if !st.closed.isEmpty && (if how == .byLet then st.sentWords.any [w!"suppose", w!"assume"].contains else st.lead != .every) then
     for b in bs do
-      if !byWords b.name && !st.standing.contains b.name then closedBefore b (hs.flatMap (saidOf b.name)) ((nounOf b.name).any (·.2))
+      if !byWords b.name && !st.standing.contains b.name then closedBefore b (hs.flatMap (hypNumberFacts b.name)) ((nounOf b.name).any (·.2))
   let names := bs.map (·.name)
   let kept := dropHidden st bs
   let old := st.envBinders.filter fun b => names.contains b.name && !kept.any (·.name == b.name)
@@ -33048,7 +33048,7 @@ def assumeIn (c : SentCtx) (binds : List Bind) (defs : List MT) (beside : List M
     modify fun st => st.fix c.ctx.sec bs
   | _ =>
     let how : Introduced := match st0.lead with | .cond => .byIf | .range | .every => .byFor | .keep | .other => .byLet
-    noteLetters c how binds bs
+    noteLetters c how binds bs (lets := true)
     if !late then
       modify fun st => { st with envBinders := withNew bs (dropHidden st bs) }
     else modify fun st => { st with envBinders := st.envBinders ++ bs }

@@ -19150,7 +19150,7 @@ Throughout, $x$ denotes a positive real number. \begin{theorem} Let $a$ be a rea
 ! the words that introduce $x$ again do not say whether this holds here too
 
 Throughout, $m$ and $n$ denote positive integers. \begin{theorem} We have $m^2<n^2$ for all $m<n$. \end{theorem}
-! write `whenever` where the statement is about the $m$ and $n$ from before (whenever $m<n$)
+! an earlier sentence says what $m$ is, and the words that bind $m$ again do not say whether this holds here too
 
 Throughout, $m$ and $n$ denote positive integers. \begin{theorem} We have $m^2<n^2$ whenever $m<n$. \end{theorem}
 = \begin{theorem} Let $m$ and $n$ be positive integers. If $m<n$, then $m^2<n^2$. \end{theorem}
@@ -19348,7 +19348,7 @@ Every positive integer $n$ satisfies $n\ge1$. Suppose that $n$ is even. Then $n^
 Every positive integer $n$ satisfies $n\ge1$. If $n$ is an even integer, then $n^2$ is even.
 = Every positive integer $n$ satisfies $n\ge1$. If $m$ is an even integer, then $m^2$ is even.
 
-Every natural number $n>5$ satisfies $n\ge6$. If $n$ is an even number, then $n^2$ is even.
+Every prime number $p>2$ satisfies $p\ge3$. If $p$ is an even number, then $p^2$ is even.
 ! is not defined outside the phrase that introduces it
 
 Every positive integer $n$ satisfies $n\ge1$. If $n$ is a prime, then $n\ge2$.
@@ -19357,7 +19357,7 @@ Every positive integer $n$ satisfies $n\ge1$. If $n$ is a prime, then $n\ge2$.
 We have $n^2\ge9$ for every integer $n\ge3$. If $n$ is a prime, then $n\ge2$.
 ! is not defined outside the phrase that introduces it
 
-Every graph $G$ with $3$ vertices has at most $3$ edges. If $G$ is a tree, then $G$ is connected.
+Every tree $T$ is connected. If $T$ is a graph with $3$ vertices, then $T$ has at most $3$ edges.
 ! is not defined outside the phrase that introduces it
 
 # A condition inside a reason is one of the reason alone
