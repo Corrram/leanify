@@ -4736,6 +4736,36 @@ Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every 
 Let $x$ be a real number and $A$ be a set of real numbers. Since $x>1$ for every $x\in A$, we have $x^2>1$.
 ! introduces $x$ again
 
+Let $x$ be a real number and $A$ be a set of real numbers. As $x>1$ for every $x\in A$, it follows that $x^2>1$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Since $x>1$ for some $x\in A$, we have $x^2>1$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Since $x>1$ and $x<2$ for every $x\in A$, we have $x^2>1$.
+! the range at the end introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x^2>1$ because $x>1$ for every $x\in A$.
+! the range at the end introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then \[ x>1\quad\text{for every }x\in A, \] and hence $x^2>1$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Since \[ x>1\qquad(x\in A), \] we have $x^2>1$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x^2>1$, since $x>1$ for every $x\in A$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then $z>1$ for every $z\in A$. Then $x^2>1$.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Since $x^2>1$, we have $x>1$ for every $x\in A$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then $x^2>1$. Then $z>1$ for every $z\in A$.
+
+Let $x$ and $y$ be real numbers and $A$ be a set of real numbers. Since $x>1$ for every $x\in A$, we have $y>1$.
+= Let $x$ and $y$ be real numbers and $A$ be a set of real numbers. Then $z>1$ for every $z\in A$. Then $y>1$.
+
+Let $x$ and $y$ be real numbers and $A$ be a set of real numbers. Then \[ x>1\quad\text{for every }x\in A, \] and $y>1$ for every $y\in A$.
+= Let $x$ and $y$ be real numbers and $A$ be a set of real numbers. Then $z>1$ for every $z\in A$. Then $w>1$ for every $w\in A$.
+
 Let $x$ be a real number and $A$ be a set of real numbers. Then $x$ is positive for every $x\in A$, and $x$ is nonzero.
 ! introduces $x$ again
 
@@ -4770,7 +4800,7 @@ Let $s$ and $t$ be real numbers and $A$ be a set of real numbers. Then there is 
 ! the words `there is` introduce $s$ again
 
 Let $n$ be an integer. If $n>2$, then $n^2>4$ for all integers $n$.
-! the range at the end introduces $n$ again
+! the sentence introduces $n$ anew for a part of it
 
 Let $n$ and $k$ be integers. If $k>2$, then $n=2k$ for some integer $k$.
 ! the range at the end introduces $k$ again
@@ -4830,7 +4860,7 @@ For every real number $a$, if $a>2$, then $a^2>4$, and $b^2>1$ for every $b>1$.
 = For every real number $a>2$ we have $a^2>4$. For all real numbers $a>2$ and $b>1$ we have $b^2>1$.
 
 Let $x$ be a real number. Then every real number $x$ that is not positive satisfies $x<0$ or $x=0$.
-= Then every real number $z$ that is not positive satisfies $z<0$ or $z=0$.
+! the subject of a statement introduces $x$ again
 
 If $f\colon\mathbb{R}\to\mathbb{R}$ is a function and $x$ is a real number, then if $f(y)>f(x)$ for all $y\ne x$, then $x=0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. If $f(y)>f(x)$ for all real numbers $y$ with $y\ne x$, then $x=0$.
@@ -13562,7 +13592,49 @@ Let $x$ be a real number. For every $x>0$ we have $x^2>0$. Then $x^2>0$.
 = Let $x$ be a real number. For every $x>0$ we have $x^2>0$. For every real number $x$ we have $x^2>0$.
 
 Let $x>0$. For every $x>1$ we have $x^2>1$. Then $x>0$.
+! an earlier sentence introduces $x$ anew, so that $x$ may be either here
+
+Let $x>0$. For every $x>1$ we have $x^2>1$. Then $x^2>0$.
+! an earlier sentence introduces $x$ anew, so that $x$ may be either here
+
+Let $n$ be a positive integer. For every $n\ge2$ we have $2^n\ge4$. Then $n^2\ge n$.
+! an earlier sentence introduces $n$ anew, so that $n$ may be either here
+
+Let $x$ and $y$ be positive real numbers. For every $x>1$ we have $x^2>1$. Then $xy>0$.
+! an earlier sentence introduces $x$ anew, so that $x$ may be either here
+
+Let $x$ be a real number. For every real number $x>1$ we have $x^2>1$. Then $x^2\ge0$.
+! an earlier sentence introduces $x$ anew, so that $x$ may be either here
+
+Let $x\in[0,1]$. For every $x\in(0,1)$ we have $x>0$. Then $x\ge0$.
+! an earlier sentence introduces $x$ anew, so that $x$ may be either here
+
+Suppose that $x>0$. For every $x>1$ we have $x^2>1$. Then $x^2>0$.
+! an earlier sentence introduces $x$ anew, so that $x$ may be either here
+
+For every $x>1$ we have $x^2>1$. Then $x>0$.
 = For every real number $x>1$ we have $x^2>1$. For every real number $x>1$ we have $x>0$.
+
+Let $x>0$. For every $x>1$ we have $x^2>1$. Then $x^2>0$ for every $x>0$.
+= For every real number $x>1$ we have $x^2>1$. For every positive real number $x$ we have $x^2>0$.
+
+Let $n$ be a positive integer. For every $n\ge1$ we have $2^n\ge2$. Then $n^2\ge n$.
+= For every integer $n\ge1$ we have $2^n\ge2$. For every integer $n\ge1$ we have $n^2\ge n$.
+
+Let $n\ge1$ be an integer. For every positive integer $n$ we have $2^n\ge2$. Then $n^2\ge n$.
+= For every positive integer $n$ we have $2^n\ge2$. For every positive integer $n$ we have $n^2\ge n$.
+
+Let $x$ be a real number. For all real numbers $x$ and $y$ with $x<y$ we have $2x<2y$. Then $x^2\ge0$.
+= For all real numbers $x$ and $y$ with $x<y$ we have $2x<2y$. For every real number $x$ we have $x^2\ge0$.
+
+Let $k$ be an integer. For all integers $1\le k\le n$ we have $k>0$. Then $k\ge1$.
+! an earlier sentence introduces $k$ anew, so that $k$ may be either here
+
+For all integers $1\le k\le n$ we have $k>0$. Then $k\ge1$.
+= For all integers $1\le k\le n$ we have $k>0$. For all integers $1\le k\le n$ we have $k\ge1$.
+
+For all real numbers $x$ and $y$ with $0<x<y$ we have $y>0$. Then $x>0$.
+= For all real numbers $x$ and $y$ with $0<x<y$ we have $y>0$. For all real numbers $x$ and $y$ with $0<x<y$ we have $x>0$.
 
 Let $x$ be a positive real number. For every positive real number $x$ we have $x^2>0$. Then $x>0$.
 = For every positive real number $x$ we have $x^2>0$. For every positive real number $x$ we have $x>0$.
