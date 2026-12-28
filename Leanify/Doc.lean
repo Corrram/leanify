@@ -5067,13 +5067,13 @@ def seqPred (k : Nat) (l h : Tm) (p : Option Tm) (et : Ty := .real) : Tm :=
 
 /-- The kind that a bound alone (`Math.alone`) gives its letters `vs`, for the predicate `p` of
 the bound: index letters are integers (`Let $n\ge2$.`), other letters real numbers. A bound
-that does not say it is a finding (`Math.aloneIssue`); a letter that the article declares has
+that does not say it is a finding (`Elab.aloneWhy`); a letter that the article declares has
 its kind from there (`Throughout, $k$ denotes an integer.`, `declaredInts`). -/
 def aloneKind (vs : List Codes) (d : MT) (p : Option Tm) : M (Option Tm) := do
   let st ← get
   if vs.all st.letters.contains then return p
   Elab.noteUnsaid vs
-  if let some why := Math.aloneIssue vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
+  if let some why := Elab.aloneWhy vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
   if !(!vs.isEmpty && vs.all Math.isIndexLetter) then return p
   let isInt : Tm := .app (.prim .isInt) (.loc 0)
   pure (some (.lam .real .tt (match p with
@@ -12783,12 +12783,15 @@ def condInfos (φ : MT) (before : List BindInfo) : M (List BindInfo) := do
       | _ => 0).foldl max 0
     if isSeqIndex then Elab.termNumber first else .app (.prim .isInt) (.loc 0)
   for m in conjunctsOf 8 φ do
-    let positive : Option Codes := match m with
-      | .chain (.id v) [(.gt, .num 0)] | .chain (.num 0) [(.lt, .id v)] => some v
+    let inf : MT := .id w!"\\infty"
+    let bound : Option (Codes × MT) := match m with
+      | .chain (.id v) [(.gt, .num 0)] | .chain (.num 0) [(.lt, .id v)] => some (v, .ival (.num 0) inf true true)
+      | .chain (.id v) [(.lt, .num 0)] | .chain (.num 0) [(.gt, .id v)] => some (v, .ival (.neg inf) (.num 0) true true)
+      | .chain (.id v) [(.ne, .num b)] | .chain (.num b) [(.ne, .id v)] => some (v, Math.otherThan [.num b])
       | _ => none
-    if let some v := positive then
+    if let some (v, d) := bound then
       if (free.zip tys).any fun (w, t) => w == v && isInt v t then
-        if let some why := Math.aloneIssue [v] (.ival (.num 0) (.id w!"\\infty") true true) then fail E.final why
+        if let some why := Elab.aloneWhy [v] d then fail E.final why
   for (v, t) in free.zip tys do if isInt v t then betweenIntegers [.fact φ] v
   match free.reverse with
   | [] => fail E.unsupported
@@ -27491,8 +27494,16 @@ def leftOpenText (v x : Codes) (m : MT) (r : Elab.ValueRange) : Codes :=
   | some (what, range) => what ++ more ++ if !self then [] else if whole then w!" (Let " ++ q v ++ w!" be an integer with " ++ q range ++ w!" …)" else w!" (Let " ++ q range ++ w!" …)"
   | none => q x ++ w!" is defined for some numbers only" ++ more
 
+/-- The finding for the letter `v`, a real number by its name, at the end of a sum, a product or a list, `r` in `Let $r\ge1$. Then $\sum_{i=1}^ri\ge1$.` `says`: the bound. -/
+def realEndText (v : Codes) (says : List MT) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  let range : Codes := match says with
+    | [φ] => ((rangeText 8 φ).map fun φ => w!" with $" ++ φ ++ w!"$").getD []
+    | _ => []
+  w!"the last term of a sum, a product or a list has a whole number, and " ++ q ++ w!" is a real number by its name: say that it is an integer (Let " ++ q ++ w!" be an integer" ++ range ++ w!")"
+
 /-- Refuse the claim `body` about the variables `vars` where it takes a function or a sequence at a letter that an earlier sentence has introduced without a
-domain, and nothing says that the letter lies in the domain. `uses`: the formulas of the claim, with its hypotheses. Not the letters `skip`: the
+domain, and nothing says that the letter lies in the domain, and where such a letter is the end of a sum or a list and no integer (`realEndText`). `uses`: the formulas of the claim, with its hypotheses. Not the letters `skip`: the
 sentence itself introduces them, or a definition has left them bound. -/
 def checkReach (c : SentCtx) (vars : List BindInfo) (skip : List Codes) (uses : List MT) (body : Tm) : M Unit := do
   let st ← get
@@ -27504,6 +27515,15 @@ def checkReach (c : SentCtx) (vars : List BindInfo) (skip : List Codes) (uses : 
   let facts := hs.flatMap fun h => (betaDeep 64 h.2).conjuncts
   let parts := betaDeep 64 q :: facts
   let sc : Scope := scopeOf vars
+  for o in loose do
+    let bound : Bool := match o.bind with
+      | .every _ d => Math.boundAlone d
+      | .ifCond _ => true
+      | _ => false
+    if bound && !Math.isIndexLetter o.name && !st.letters.contains o.name && uses.any (Elab.atList st o.name 32) then
+      let e ← tryCatch (do pure (some (← term F sc none (.id o.name)).1)) fun _ => pure none
+      set st
+      if e.any fun e => !rangeKnown facts 16 (.app (.prim .isInt) e) then fail E.final (realEndText o.name (rangeOfBind o.bind).2)
   -- (what earlier sentences say of the other variables: `Let $x>0$. Let $y>f(x)$. Then $y>0$.`)
   let uses := uses ++ (vars.filterMap fun b => opened b.name).flatMap fun o => (rangeOfBind o.bind).2 ++ o.more
   for o in loose do
@@ -42836,22 +42856,26 @@ def ownDefinitions (letters : Nat → Sentence → List Codes) (ss : List Senten
     if ((letters i s).filter fun n => m.contains n && !own.contains n).isEmpty then s else
     { s with ctx := { s.ctx with kind := .result w!"definition", env := 2 * ownEnv + i } })
 
-/-! ### `$k>0$` for a real constant
+/-! ### `$k>0$`, `$k<0$` and `$k\ne0$` for a real constant
 
-`Let $k>0$.` and `for every $k>0$` do not say whether `k` is an integer (`Math.aloneIssue`). Where `k` stands beside other quantities as a constant does (`asConstant`), and nothing asks for
+`Let $k>0$.` and `for every $k>0$` do not say whether `k` is an integer (`Elab.aloneWhy`). Where `k` stands beside other quantities as a constant does (`asConstant`), and nothing asks for
 an integer, the words say it of every real number `k>0`: `$P(|X-\mathbb{E}[X]|\ge k\sigma)\le\frac1{k^2}$ for every $k>0$`. So it is in a condition, `If $x>0$ and $k>0$, then $kx>0$.` An
-assumption for every `$k>0$` would say more with real numbers, and stays without a reading, and so does a result about `k` alone (`$k^2\ge k$`). -/
+assumption for every `$k>0$` would say more with real numbers, and stays without a reading, and so does a result about `k` alone (`$k^2\ge k$`). The same holds of `$k<0$` and `$k\ne0$`:
+`Let $k\ne0$ and let $f(x)=kx$.` -/
 
 /-- Whether a sentence writes such a bound: a test of its tokens alone. -/
-def writesPositive : List PTok → Bool
-  | t :: u :: v :: rest => ((t.tok == .mvar 107 || t.tok == .mvar 109) && u.tok == .msym 62 && v.tok == .mnum 0) ||
-      (t.tok == .mnum 0 && u.tok == .msym 60 && (v.tok == .mvar 107 || v.tok == .mvar 109)) || writesPositive (u :: v :: rest)
+def writesSign : List PTok → Bool
+  | t :: u :: v :: rest =>
+    let letter (t : PTok) : Bool := t.tok == .mvar 107 || t.tok == .mvar 109
+    ((u.tok == .msym 62 || u.tok == .msym 60 || u.tok == .cmd w!"neq" || u.tok == .cmd w!"ne") && ((letter t && v.tok == .mnum 0) || (t.tok == .mnum 0 && letter v))) ||
+      writesSign (u :: v :: rest)
   | _ => false
 
-/-- The letter `k` or `m` of the bound `$k>0$`. -/
-def positiveAlone (i : Natural.Item) : Option Nat := match i with
+/-- The letter `k` or `m` of the bound `$k>0$`, `$k<0$` or `$k\ne0$`. -/
+def signAlone (i : Natural.Item) : Option Nat := match i with
   | .mt ts => (match ((Natural.bodyOf ts).map fun (t : PTok) => t.tok) with
-    | [.mvar c, .msym 62, .mnum 0] | [.mnum 0, .msym 60, .mvar c] => if c == 107 || c == 109 then some c else none
+    | [.mvar c, r, .mnum 0] | [.mnum 0, r, .mvar c] =>
+      if (c == 107 || c == 109) && (r == .msym 62 || r == .msym 60 || r == .cmd w!"neq" || r == .cmd w!"ne") then some c else none
     | _ => none)
   | _ => none
 
@@ -42899,14 +42923,18 @@ def asksInteger (v : Nat) (toks : List PTok) : Bool :=
   is.any (·.isIn words) || said is || is.any fun i => match i with | .mt ts => asks (ts.length + 1) none ts | _ => false
 
 /-- Whether the letter `v` stands in a formula only where a constant does: as a factor or a divisor (`k\sigma`, `\frac xk`), in a power with a number (`k^2`), as a side of a relation
-(`$|f(x)|\le k$`), under `\exp`, `\log` and a root. In a sum and as the argument of a function a whole number may be meant (`f(x+k)=f(x)`, `f(kx)=kf(x)`). -/
+(`$|f(x)|\le k$`), under `\exp`, `\log` and a root. In a sum it is a factor of a term with another quantity (`mx+1`): `f(x+k)=f(x)` may be about whole numbers, and so may the argument
+of a function, `f(kx)=kf(x)`. -/
 def asConstant (v : Codes) : Nat → MT → Bool
   | 0, _ => false
   | f + 1, m =>
     let go := asConstant v f
     let without (x : MT) : Bool := !(Compile.freeIds 64 [] x).contains v
+    let scaled (x : MT) : Bool := (match x with | .mul _ _ | .frac _ _ | .div _ _ | .neg (.mul _ _) | .neg (.frac _ _) => true | _ => false) &&
+      (Compile.freeIds 64 [] x).any fun w => w != v && w != [101] && !Math.isIndexLetter w
     match m with
     | .id _ => true
+    | .add x y | .minus x y => [x, y].all fun z => without z || (go z && (scaled z || (match z with | .add _ _ | .minus _ _ => true | _ => false)))
     | .mul x y | .div x y | .frac x y | .land x y | .lor x y | .limp x y | .liff x y | .equiv x y => go x && go y
     | .neg x | .abs x | .lnot x | .mapsto _ x => go x
     | .sup (.id [101]) e => go e
@@ -42947,7 +42975,7 @@ def realConstant (v : Nat) (first : Bool) (toks : List PTok) : List PTok :=
   let more (r : Natural.Items) : Bool := ends r || r.head?.any (·.isIn [w!"such", w!"with"])
   let drops : List Nat := (List.range is.length).flatMap fun k => match is.drop k with
     | l :: m :: b :: a :: r =>
-      if !(l.isIn [w!"let"] && positiveAlone m == some v && b.isIn [w!"be"]) then [] else
+      if !(l.isIn [w!"let"] && signAlone m == some v && b.isIn [w!"be"]) then [] else
       if a.isIn [w!"such"] then [k + 2] else
       if a.isIn [w!"arbitrary", w!"given", w!"fixed"] && ends r then [k + 2, k + 3] else
       if a.isIn [w!"a"] && r.head?.any (·.isIn [w!"constant"]) && more (r.drop 1) then [k + 2, k + 3, k + 4] else []
@@ -42956,7 +42984,7 @@ def realConstant (v : Nat) (first : Bool) (toks : List PTok) : List PTok :=
   let rec go : Natural.Items → Natural.Items → Natural.Items
     | before, [] => before.reverse
     | before, i :: r =>
-      if positiveAlone i != some v then go (i :: before) r else
+      if signAlone i != some v then go (i :: before) r else
       if before.head?.any (·.isIn [w!"let"]) && more r then go ((Natural.say i.pos [w!"be", w!"a", w!"real", w!"number"]).reverse ++ i :: before) r else
       if listed before && ends r then go ((Natural.say i.pos [w!"be", w!"a", w!"real", w!"number"]).reverse ++ i :: (Natural.say i.pos [w!"let"] ++ before)) r else
       if before.head?.any (·.isIn [w!"fix"]) && ends r then go (i :: (Natural.say i.pos [w!"a", w!"real", w!"number"]).reverse ++ before) r else
@@ -42973,7 +43001,7 @@ def realConstant (v : Nat) (first : Bool) (toks : List PTok) : List PTok :=
 /-- The sentences of an article, where the results in which `k` stands as a constant and nothing asks for an integer have `$k>0$` as a bound on a real number (`realConstant`). -/
 def realConstants (ss : List Sentence) : List Sentence :=
   let marked : List (Nat × Codes × Nat) := ss.flatMap fun s => match s.ctx.kind with
-    | .result n => if n == w!"definition" || !writesPositive s.toks then [] else ((Natural.items s.toks).filterMap positiveAlone).eraseDups.map fun v => (s.ctx.env, s.ctx.key, v)
+    | .result n => if n == w!"definition" || !writesSign s.toks then [] else ((Natural.items s.toks).filterMap signAlone).eraseDups.map fun v => (s.ctx.env, s.ctx.key, v)
     | _ => []
   if marked.isEmpty then ss else
   let states (e : Nat) (s : Sentence) : Bool := match s.ctx.kind with | .result _ => s.ctx.env == e | _ => false
@@ -42981,7 +43009,7 @@ def realConstants (ss : List Sentence) : List Sentence :=
   let says (v : Nat) (s : Sentence) : Bool := (Natural.lettersIn (Natural.items s.toks)).contains [v]
   -- (the other formulas with the letter, as terms)
   let formulas (v : Nat) (s : Sentence) : List (Option MT) := (Natural.items s.toks).filterMap fun i => match i with
-    | .mt ts => if (positiveAlone i).isSome || !(ts.any fun (t : PTok) => t.tok == .mvar v) then none else
+    | .mt ts => if (signAlone i).isSome || !(ts.any fun (t : PTok) => t.tok == .mvar v) then none else
         let b := Natural.bodyOf ts
         some ((Math.simplify (b.length + 1) b).bind Math.parseDisplay)
     | _ => none

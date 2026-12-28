@@ -14014,3 +14014,55 @@ Let $(a_n)$ be a sequence of real numbers. Then $\sum_{m=1}^la_m^2\ge0$ for all 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $\limsup_{t\to\infty}f(t)=1$. Then $f(0)^2\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $\limsup_{x\to\infty}f(x)=1$. Then $f(0)^2\ge0$.
 
+# `$k\ne0$` and `$k<0$` do not say whether `k` is an integer, as `$k>0$` does not
+
+Let $k\ne0$ and let $f(x)=kx$. Then $f$ is injective.
+= Let $k\ne0$ be a real number and let $f(x)=kx$. Then $f$ is injective.
+
+Let $m\ne0$ and let $f(x)=mx+1$. Then $f$ is injective.
+= Let $m\ne0$ be a real number and let $f(x)=mx+1$. Then $f$ is injective.
+
+Let $k<0$ and let $f(x)=kx^2$. Then $f$ is concave.
+= Let $k<0$ be a real number and let $f(x)=kx^2$. Then $f$ is concave.
+
+Let $x$ be a real number. If $x\ne0$ and $k\ne0$, then $kx\ne0$.
+= Let $x$ be a real number. If $x\ne0$ and $k$ is a real number with $k\ne0$, then $kx\ne0$.
+
+Suppose that $k\ne0$ and $x<k$. Then $\frac xk\ne1$.
+= Suppose that $k$ is a real number with $k\ne0$ and $x<k$. Then $\frac xk\ne1$.
+
+Let $x>0$. For all $k\ne0$ we have $kx\ne0$.
+= Let $x>0$. For all real numbers $k\ne0$ we have $kx\ne0$.
+
+Let $x>0$. Then $kx<0$ for every $k<0$.
+= Let $x>0$. Then $kx<0$ for every real number $k<0$.
+
+For all $k<0$ we have $k^2>0$.
+! is written for an integer and for a real constant
+
+Let $k\ne0$. Then $k^2>0$.
+! is written for an integer and for a real constant
+
+If $k<0$, then $k^2>0$.
+! is written for an integer and for a real constant
+
+Let $k\ne0$. Then $\int_0^{2\pi}\cos(kx)\,dx=0$.
+! is written for an integer and for a real constant
+
+Let $k$ be an integer. If $k\ne0$, then $k^2\ge1$.
+= Let $n$ be an integer. If $n\ne0$, then $n^2\ge1$.
+
+Let $k\ge1$ and let $f(x)=kx$. Then $f$ is injective.
+= Let $n$ be an integer with $n\ge1$ and let $f(x)=nx$. Then $f$ is injective.
+
+# A letter that is a real number by its name, at the end of a sum
+
+Let $r\ge1$. Then $\sum_{i=1}^ri\ge1$.
+! Let $r$ be an integer with $r\ge1$
+
+Let $r\ge1$ and let $x_1,\dots,x_r$ be real numbers. Then $\sum_{i=1}^rx_i^2\ge0$.
+! Let $r$ be an integer with $r\ge1$
+
+Let $x\ge1$. Then $\sum_{1\le n\le x}1\le x$.
+= Let $y\ge1$ be a real number. Then $\sum_{1\le n\le y}1\le y$.
+

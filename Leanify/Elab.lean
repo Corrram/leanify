@@ -5240,9 +5240,18 @@ def otherObjectText (v : Codes) : Codes :=
 from there. -/
 def noteUnsaid (vs : List Codes) : M Unit := modify fun st => { st with unsaid := (vs.filter fun v => !st.letters.contains v).reverse ++ st.unsaid }
 
+/-- Why the bound `d` alone does not say what its letters `vs` are (`Math.aloneIssue`). As `$k>0$` and `$k\ne0$`, `$k<0$` is written for an integer and for a real constant. -/
+def aloneWhy (vs : List Codes) (d : MT) : Option Codes := (Math.aloneIssue vs d).orElse fun _ =>
+  match d, vs.find? Math.isIndexLetter with
+  | .ival (.neg (.id lo)) (.num 0) _ true, some v =>
+    if lo == w!"\\infty" && (v.head? == some 107 || v.head? == some 109) then
+      some (w!"$" ++ v ++ w!"<0$ alone is written for an integer and for a real constant: write $" ++ v ++ w!"\\le-1$ for an integer, or say a real number $" ++ v ++ w!"$")
+    else none
+  | _, _ => none
+
 /-- The domain of the quantified variables `vs` without the mark of a bound alone (`for all
 $n\ge1$`, `Math.alone`), and whether they are integers: index letters are, others are real
-numbers. A bound that does not say it is a finding (`Math.aloneIssue`); a letter that the
+numbers. A bound that does not say it is a finding (`aloneWhy`); a letter that the
 article declares has its kind from there (`declaredInt`). -/
 def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
   let (d, isAlone) := Math.aloneOf dom
@@ -5257,7 +5266,7 @@ def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
     fail E.finding (w!"the text declares what $" ++ Math.markBase v ++ w!"$ is, and does not say what $" ++ v ++ w!"$ is: say it here (an integer $" ++
       v ++ w!"$)")
   -- (a letter that nothing explains may be explained by another wording, whose quantifier stands before it)
-  if let some why := Math.aloneIssue vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
+  if let some why := aloneWhy vs d then fail (if Math.isUnstatedReals d then E.finding else E.final) why
   pure (d, vs.all Math.isIndexLetter)
 
 /-- What letters are that nothing introduces (`x` in `for all $x$`, `for all $x>0$` and `If $x^2=0$, …`): real numbers, `none`; in the second
