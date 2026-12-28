@@ -17960,6 +17960,18 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>y$, and 
 If $n$ is an even integer, then $n^2$ is even, and every odd integer $n$ satisfies $n^2>0$.
 ! for two things
 
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f(x)\le f(y)$ whenever $x\le y$ if and only if $f'(x)\ge0$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f(x)\le f(y)$ whenever $x\le y$ if and only if $f'(t)\ge0$ for all $t\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x>1$ if and only if $f(x)>0$ whenever $x>2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x>1$ if and only if $f(t)>0$ whenever $t>2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ if and only if there is $x\in\mathbb{R}$ with $f(x)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ if and only if there is $t\in\mathbb{R}$ with $f(t)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ whenever $x>1$ if and only if $x>2$.
+! x
+
 # Two letters with a condition in one statement and a range in another
 
 Then $xy>0$ if $x>0$ and $y>0$, and $x+y>-2$ for all $x>-1$ and $y>-1$.

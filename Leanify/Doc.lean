@@ -30144,13 +30144,24 @@ def lettersOfConditions : Grammar.Sent → List Codes
     ((around ++ cls.flatMap fun (cl : CClause) => (conditionsAround 8 cl.clause).1).flatMap (freeIds 64 [])).eraseDups
   | _ => []
 
+/-- The two sides of an equivalence, and the alternatives of a statement. -/
+def clauseSides : Nat → Clause → List Clause
+  | 0, k => [k]
+  | f + 1, k => match k with
+    | .iffC p q | .orC p q | .xorC p q => clauseSides f p ++ clauseSides f q
+    | k => [k]
+
+/-- Each side of the claims of a sentence as a claim of its own (`clauseSides`). -/
+def sidesOfClaims (cls : List CClause) : List CClause := cls.flatMap fun cl => (clauseSides 8 cl.clause).map fun k => { cl with clause := k }
+
 /-- The letters that the condition of one statement of a sentence introduces and a phrase of another statement too: `x` of `$x^2>0$ if $x>0$, and $x^3>1$ for all $x>1$`, `x` and `y` of
-`$f(x)<f(y)$ if $x<y$, and $f(x)\le f(y)$ for all $x\le y$`. Each statement that names such a letter says itself what it is, by a condition or by a phrase. A condition introduces a letter
-where it says something of this letter alone, or where the statement names all of its letters. (Not `y` of `$f(x)>0$ if $x>y$`.) `known`: the letters in force. -/
+`$f(x)<f(y)$ if $x<y$, and $f(x)\le f(y)$ for all $x\le y$`, `x` of `$f(x)\le f(y)$ whenever $x\le y$ if and only if $f'(x)\ge0$ for all $x\in\mathbb{R}$`. Each statement that names such a
+letter says itself what it is, by a condition or by a phrase. A condition introduces a letter where it says something of this letter alone, or where the statement names all of its letters.
+(Not `y` of `$f(x)>0$ if $x>y$`.) `known`: the letters in force. -/
 def introducedApart (known : List Codes) : Grammar.Sent → List Codes
   | .claims _ bs cls =>
     let front := bs.flatMap lettersOfBind ++ (bindMaths bs).flatMap (freeIds 64 [])
-    let parts : List (List Codes × List (List Codes × MT)) := cls.map fun (cl : CClause) =>
+    let parts : List (List Codes × List (List Codes × MT)) := (sidesOfClaims cls).map fun (cl : CClause) =>
       let (conds, k) := conditionsAround 8 cl.clause
       let own (φ : MT) : List Codes := ((freeIds 64 [] φ).filter fun v => !known.contains v && !constName v).eraseDups
       let new := (conds.flatMap own).eraseDups
@@ -30167,6 +30178,8 @@ def introducedApart (known : List Codes) : Grammar.Sent → List Codes
 /-- The letters of `introducedApart` that no statement in front of such a condition says to exist: `x` of `$x^2>0$ if $x>0$, and $x^3<1$ for some $x<1$`. The condition of `there is a
 number $x$ with $x>5$, and $x^2>9$ if $x>3$` can be about that number. -/
 def conditionFirst (known : List Codes) (binds : List Bind) (cls : List CClause) : List Codes :=
+  -- (`$f(x)\ge0$ whenever $x\ge0$, or $f(x)\le-1$ for some $x<0$`)
+  let cls := sidesOfClaims cls
   let places (p : CClause → Bool) : List Nat := (cls.zipIdx.filter fun (x : CClause × Nat) => p x.1).map (·.2)
   (introducedApart known (.claims .none binds cls)).filter fun v =>
     let conds := places fun cl => (boundAround 16 cl.clause).any fun (x : List Codes × MT) => !x.1.contains v && (freeIds 64 [] x.2).contains v
