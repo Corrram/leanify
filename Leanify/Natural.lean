@@ -5287,9 +5287,15 @@ def objectCondition (o : Items) : Option (List Items) := do
   -- (`such that, for every $u\in X$, …`)
   let r := match r with | i :: r' => if last == w!"that" && i.key == [44] then r' else r | [] => r
   let subj? : Option Item := match a with | .mt ts :: .wd b _ :: _ => if b == w!"be" then some (match mapName ts with | some f => fm p f | none => .mt ts) else none | _ => none
+  -- (`$f$ and $g$ be functions that are continuous and positive on $[0,1]$`: each of them is, where the phrase has no other noun)
+  let several? : Option Items := match cut [ph!"be"] a with
+    | some (l, _, np) =>
+      if l.length > 1 && r.head?.any (·.isIn [w!"are", w!"have"]) && !np.isEmpty && !np.any (·.isM) && !has Grammar.complementWords np &&
+          l.all fun i => match i with | .mt ts => (singles ts).any (·.length == 1) | i => i.isIn [[44], w!"and"] then some l else none
+    | none => none
   let cond ← if w == ph!"such that" || w == ph!", such that" || w == ph!"for which" || w == ph!", for which" || last == w!"where" then some r
     else if last == w!"which" || last == w!"that" then
-      (if r.head?.any (·.isIn verbWords) then subj?.map (· :: r) else none)
+      (if r.head?.any (·.isIn verbWords) then (subj?.map (· :: r)).orElse fun _ => several?.map (· ++ r) else none)
     else (match r with | .mt ts :: _ => if isStatement ts then some r else none | _ => none)
   -- (`such that for every real number $x$, $φ$`: the clause is behind the comma)
   let behind : Bool := match cond with
