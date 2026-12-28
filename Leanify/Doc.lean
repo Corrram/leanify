@@ -15495,9 +15495,106 @@ def kindWords (vars : List Codes) (t : Tm) : M Tm := do
   | .ok t => pure t
   | .error e => fail E.stop e
 
-/-- A definition of the article, with `kindWords`: where the domain of an argument would be another one by them, it is refused. -/
+/-- Whether a structure or an element of one occurs in a term; `env`: which of the variables around it are of this kind. -/
+def speaksOfStructure (ofStructure : Ty → Bool) : List Bool → Tm → Bool
+  | env, .loc i => env.getD i false
+  | env, .all s c | env, .ex s c | env, .the s c => ofStructure s || speaksOfStructure ofStructure (false :: env) c
+  | env, .lam s d c => ofStructure s || speaksOfStructure ofStructure (false :: env) d || speaksOfStructure ofStructure (false :: env) c
+  | env, .app x y | env, .add x y | env, .sub x y | env, .mul x y | env, .div x y | env, .eq x y | env, .lt x y | env, .le x y | env, .and x y | env, .or x y | env, .imp x y
+  | env, .iff x y | env, .guard x y => speaksOfStructure ofStructure env x || speaksOfStructure ofStructure env y
+  | env, .neg x | env, .abs x | env, .powNat x _ | env, .not x => speaksOfStructure ofStructure env x
+  | env, .cases x y z => speaksOfStructure ofStructure env x || speaksOfStructure ofStructure env y || speaksOfStructure ofStructure env z
+  | _, _ => false
+
+/-- The variables of a statement for sets, sequences and functions of real numbers in whose scope no structure and no element of one occurs, and those for maps between structures
+(`isMap`): each with its place among the outermost variables, if it is one of them. `env`: whether the variables around are of the structures. -/
+def aloneBound (ofStructure isMap : Ty → Bool) : List Bool → Option Nat → Tm → List (Option Nat × Ty)
+  | env, at?, .all ty b =>
+    let alone := isMap ty || (ty == .fn .real .prop || ty == .fn .real .real) && !speaksOfStructure ofStructure (false :: env) b
+    (if alone then [(at?, ty)] else []) ++ aloneBound ofStructure isMap (ofStructure ty :: env) (at?.map (· + 1)) b
+  | env, _, .ex ty b =>
+    let alone := isMap ty || (ty == .fn .real .prop || ty == .fn .real .real) && !speaksOfStructure ofStructure (false :: env) b
+    (if alone then [(none, ty)] else []) ++ aloneBound ofStructure isMap (ofStructure ty :: env) none b
+  | env, _, .the ty b => aloneBound ofStructure isMap (ofStructure ty :: env) none b
+  | env, _, .lam ty d b => aloneBound ofStructure isMap (ofStructure ty :: env) none d ++ aloneBound ofStructure isMap (ofStructure ty :: env) none b
+  | env, at?, .imp p q => aloneBound ofStructure isMap env none p ++ aloneBound ofStructure isMap env at? q
+  | env, _, .app p q | env, _, .and p q | env, _, .or p q | env, _, .iff p q | env, _, .guard p q => aloneBound ofStructure isMap env none p ++ aloneBound ofStructure isMap env none q
+  | env, _, .not p => aloneBound ofStructure isMap env none p
+  | _, _, _ => []
+
+/-- Words that say of a set, a sequence or a function that it is one of numbers. -/
+def numberWords : List Codes :=
+  [w!"real", w!"reals", w!"number", w!"numbers", w!"integer", w!"integers", w!"rational", w!"rationals", w!"interval", w!"intervals", w!"increasing", w!"decreasing",
+    w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"convex", w!"concave", w!"differentiable", w!"smooth", w!"analytic", w!"periodic", w!"even", w!"odd", w!"integrable",
+    w!"polynomial"]
+
+/-- Whether the words and formulas `ws` of a sentence speak of a new object with one of the `nouns` and say neither where it is nor that it is one of numbers: `every closed
+set`, `a sequence`, `every open set $U$`, not `every sequence in $X$`, `a set of real numbers`, `a function $f\colon X\to\mathbb{R}$` and `the set`. -/
+def unplaced (nouns : List Codes) (ws : List Codes) : Bool :=
+  let formula (w : Codes) : Bool := w.head? == some 36
+  let ws := ws.map fun w => if formula w then w else w.map fun c => if 65 ≤ c && c ≤ 90 then c + 32 else c
+  let letter (w : Codes) : Bool := formula w && !w.any [58, 60, 61, 62, 91].contains &&
+    !(List.range w.length).any fun i => [w!"\\colon", w!"\\sub", w!"\\in", w!"\\to", w!"\\mapsto", w!"\\mathbb"].any (·.isPrefixOf (w.drop i))
+  let new : List Codes := [w!"every", w!"each", w!"any", w!"all", w!"a", w!"an", w!"no", w!"some", w!"two", w!"three", w!"finitely", w!"infinitely", w!"are", w!"be", w!"of", w!"then",
+    w!"if", w!"and", w!"or", w!"that"]
+  let known : List Codes := [w!"the", w!"this", w!"these", w!"those", w!"such", w!"its", w!"their", w!"our"]
+  (List.range ws.length).any fun i => nouns.contains (ws.getD i []) &&
+    (let front := (ws.take i).reverse.takeWhile fun w => !formula w && !new.contains w && !known.contains w
+      let det := ((ws.take i).reverse.drop front.length).head?
+      !det.any known.contains && !front.any numberWords.contains) &&
+    (let rest := ws.drop (i + 1)
+      let rest := if rest.head?.any letter then rest.drop 1 else rest
+      !(rest.head?.any fun w => formula w || [w!"in", w!"of", w!"on", w!"from", w!"over"].contains w))
+
+/-- The finding about a statement whose words say less than they mean beside a space (`Let $X$ be a compact metric space. Then every sequence has a convergent subsequence.`): a
+set, a sequence or a function without more words is one of real numbers in the vocabulary, and a homomorphism or a contraction without its domain one between any two structures.
+`vars`: the outermost variables of the statement `t`. -/
+def besideSpace (vars : List Codes) (t : Tm) : M Unit := do
+  let st ← get
+  let V := st.vocab
+  let field : Codes := w!"Leanify.Structures."
+  let namesOf (p : Tm) : List (Nat × Codes) := (constsNamed p).eraseDups.filterMap fun k =>
+    let n := V.constLean.getD k []
+    if field.isPrefixOf n then some (k, n.drop field.length) else none
+  let typeNamed (ns : List Codes) : Ty → Bool
+    | .base k => ns.any fun n => V.types[k]? == some n
+    | _ => false
+  let rec ofStructure : Ty → Bool
+    | .fn a b => ofStructure a || ofStructure b
+    | ty => typeNamed [w!"\\mathrm{El}", w!"\\mathrm{Map}"] ty
+  let signed := (namesOf t).any (·.2 == w!"MapSig")
+  let alone := aloneBound ofStructure (fun ty => !signed && typeNamed [w!"\\mathrm{Map}"] ty) [] (some 0) t
+  if alone.isEmpty then return
+  let kindsIn (b : BindInfo) : List StructKind := match b.pred with
+    | none => []
+    | some p => kindsOfVar (kindFacts (namesOf p) [.var 0] [] (.app p (.loc 0))) none 0
+  let inForce := (st.envBinders ++ st.fixed.map (·.2)).map fun b => (b.name, kindsIn b)
+  let isSpace (ks : List StructKind) : Bool := ks.any [.space, .metric].contains
+  -- (or the statement itself speaks of a space: `A space is compact if and only if every sequence has …`)
+  let ofSpace : Option (Codes × List StructKind) := (inForce.reverse.find? fun s => isSpace s.2).orElse fun _ =>
+    if (namesOf t).any fun (_, n) => ((kindNouns.lookup n).any isSpace || (kindProperties.lookup n).any fun p => isSpace p.2) then some ([], [.space]) else none
+  let subject (s : Codes × List StructKind) : Codes := if s.1.isEmpty then w!"the text speaks of " ++ kindText s.2 else w!"the text speaks of $" ++ s.1 ++ w!"$, " ++ kindText s.2
+  let nouns (ty : Ty) : List Codes := if ty == .fn .real .prop then [w!"set", w!"sets"] else [w!"sequence", w!"sequences", w!"function", w!"functions"]
+  for (i, ty) in alone do
+    if typeNamed [w!"\\mathrm{Map}"] ty then
+      if let some s := inForce.reverse.find? fun s => !s.2.isEmpty then
+        fail E.stop (subject s ++ w!", and a map without its domain is one between any two structures: say where it goes (`every contraction $f\\colon X\\to X$`, `every injective homomorphism " ++
+          w!"$f\\colon G\\to G$`)")
+    else if let some s := ofSpace then
+      let origin := i.bind fun i => Elab.originOf st (vars.getD i [])
+      let unsaid : Bool := match origin with
+        | some o => if o.words.isEmpty then unplaced (nouns ty) st.wrote else
+          o.words.any (nouns ty).contains && !o.words.any numberWords.contains && o.inside.isNone &&
+            !(o.said.any fun s => numberWords.any (Elab.hasWords s)) && !st.objSigs.any fun (_, n, _, _) => some n == i.map (vars.getD · [])
+        | none => unplaced (nouns ty) st.wrote
+      if unsaid then
+        fail E.stop (subject s ++ w!", and a set, a sequence or a function without more words is one of real numbers: say where it is meant (`every closed subset of $X$`, `every sequence in $X$`, " ++
+          w!"`every continuous function $f\\colon X\\to\\mathbb{R}$`), or write `of real numbers`")
+
+/-- A definition of the article, with `kindWords` and `besideSpace`: where the domain of an argument would be another one by them, it is refused. -/
 def addGlob (g : Glob) (v : Tm) : M Nat := do
   let v' ← kindWords [] v
+  besideSpace [] v'
   let rec doms : Tm → List Tm
     | .lam _ d b => d :: doms b
     | _ => []
@@ -15517,6 +15614,7 @@ def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars? : Option (List Co
   let st ← get
   let vars := vars?.getD []
   let body ← kindWords vars body
+  besideSpace vars body
   if existsOnly (fun k => st.vocab.typeLean[k]?.any fun (n, _) => Vocab.isDeclaredName n) body then
     fail E.finding w!"that such an object exists is not checked: a noun that the article does not define is assumed to have an element"
   -- (`Let $x>0$. … If $x<0$, …`: the claim would say nothing. In a proof, a contradiction may be the aim)
@@ -22461,15 +22559,70 @@ def exprSignature (sc : Scope) : Nat → Tm → M (Option (MT × MT × MT))
       let some (ma, da, ca) ← exprSignature sc f a | return none
       let m : MT := .sup ma (.neg (.num 1))
       pure (if ← same m then some (m, ca, da) else none)
-    -- (of functions between sets of real numbers, `x\mapsto g(f(x))`)
-    | .lam .real .tt (.app a inner) => do
-      if occursLoc 0 a then return none
-      let some (ma, da, ca) ← exprSignature sc f (lowerBy 1 a) | return none
-      if inner == .loc 0 then return some (ma, da, ca)
-      let some (mb, db, cb) ← exprSignature sc f (.lam .real .tt inner) | return none
-      let m : MT := .app (.id w!"\\circ") [ma, mb]
-      pure (if Math.sameTerm 16 da cb && (← same m) then some (m, db, ca) else none)
+    -- (of functions between sets of real numbers, `x\mapsto h(g(f(x)))`, with what the composition says of `x`)
+    | .lam .real d body => do
+      let rec heads : Tm → Option (List Tm)
+        | .guard _ b => heads b
+        | .loc 0 => some []
+        | .app a b => if occursLoc 0 a then none else (heads b).map (lowerBy 1 a :: ·)
+        | _ => none
+      let mut maps : List (MT × MT × MT) := []
+      for a in (heads body).getD [] do
+        let some s ← exprSignature sc f a | return none
+        maps := maps ++ [s]
+      let some first := maps.head? | return none
+      let some last := maps.getLast? | return none
+      if maps.length == 1 then return if d == .tt then some first else none
+      if !(maps.zip (maps.drop 1)).all fun (x, y) => Math.sameTerm 16 x.2.1 y.2.2 then return none
+      let comp (a b : MT) : MT := .app (.id w!"\\circ") [a, b]
+      for m in [maps.dropLast.foldr (fun x acc => comp x.1 acc) last.1, (maps.drop 1).foldl (fun acc x => comp acc x.1) first.1] do
+        if ← same m then return some (m, last.2.1, first.2.2)
+      pure none
     | _ => pure none
+
+/-- The variables of the scope that a term applies to an argument, each with whether this is the point of the outermost of the `n` binders between the scope and the term. -/
+def appliedMaps : Nat → Tm → List (Nat × Bool)
+  | n, .app (.loc j) a => (if n ≤ j then [(j - n, a == .loc (n - 1))] else []) ++ appliedMaps n a
+  | n, .app x y | n, .add x y | n, .sub x y | n, .mul x y | n, .div x y | n, .eq x y | n, .lt x y | n, .le x y | n, .and x y | n, .or x y | n, .imp x y | n, .iff x y
+  | n, .guard x y => appliedMaps n x ++ appliedMaps n y
+  | n, .neg x | n, .abs x | n, .powNat x _ | n, .not x => appliedMaps n x
+  | n, .cases x y z => appliedMaps n x ++ appliedMaps n y ++ appliedMaps n z
+  | n, .lam _ d b => appliedMaps (n + 1) d ++ appliedMaps (n + 1) b
+  | n, .all _ b | n, .ex _ b | n, .the _ b => appliedMaps (n + 1) b
+  | _, _ => []
+
+/-- The signature of an expression of maps (`$f+g$`, `$x\mapsto2f(x)$`, `$g\circ f$`) of which the word `name` is said, a word that the article defines for the maps from `d` to `c` with the
+letters `ns`: from the set on which the maps are defined that are applied to its point, into that of the last of them. `none`: no such map is in it. A finding where
+these maps do not give what the word speaks of: the letters `ns` in force can be those of other sets. -/
+def expressionShape (sc : Scope) (name : List Codes) (ns : List Codes) (d c : MT) (t : Tm) : M (Option MT) := do
+  let mut maps : List (Nat × MT × MT) := []
+  for ((k, _), j) in sc.zipIdx do
+    if occursLoc j t then
+      if let some (.sig _ d' c') ← objShape k then maps := maps ++ [(j, d', c')]
+  let some one := maps.head? | return none
+  let uses := match t with | .lam _ _ b => appliedMaps 1 b | _ => []
+  let atPoint := maps.filter fun m => uses.contains (m.1, true)
+  let on := (if atPoint.isEmpty then maps else atPoint).map (·.2.1)
+  let line : MT := .id w!"\\mathbb{R}"
+  let rec outer : Tm → Option Nat
+    | .guard _ b => outer b
+    | .app (.loc (j + 1)) _ => some j
+    | _ => none
+  let last : Option MT := match t with
+    | .lam _ _ b => (outer b).bind fun j => maps.lookup j |>.map (·.2)
+    | _ => none
+  let into : Option MT := last.orElse fun _ => if maps.all fun m => Math.sameTerm 16 m.2.2 line then some line else none
+  let named (m : MT) : Bool := ns.any (shapeNames · m)
+  let refused {α : Type} : M α := fail E.finding (quoted name ++ w!" is defined for the objects " ++ shapeText (.sig (.id w!"f") d c) ++
+    w!", and nothing says here from where to where the map goes that it is said of (one of the maps in it is $" ++ (((sc[one.1]?).map (·.1)).getD []) ++ w!"\\colon " ++ mtShort 6 one.2.1 ++ w!"\\to " ++
+    mtShort 6 one.2.2 ++ w!"$): introduce it with a letter and its signature, or write the condition in formulas")
+  let from_ ← if !named d then pure d else match on with
+    | d' :: rest => if rest.all (Math.sameTerm 16 d' ·) then pure d' else refused
+    | [] => refused
+  let to_ ← if !named c then pure c else match into with
+    | some c' => pure c'
+    | none => refused
+  pure (some (.sig (.id w!"\\cdot") from_ to_))
 
 /-- The set in which a term about elements lies: that of all its letters (`$xy^{-1}$` with `$x,y\in G$`, `$A\cup B$` with subsets of `X`), and of a value `$f(x)$` or an image `$f(A)$` the
 codomain of `f`, of a preimage `$f^{-1}(B)$` its domain. -/
@@ -22543,6 +22696,7 @@ def notionApp (x : Tm × Ty) (name : List Codes) (sc : Scope := []) : M Tm := do
     | t => if ((st.implicits.lookup i).getD []).isEmpty then pure none else do
       match st.notionShapes.lookup i, ← exprSignature sc 4 t with
       | _, some (m, d, c) => pure (some (MT.sig m d c))
+      | some (.sig _ d c), none => expressionShape sc nameSaid ((st.implicits.lookup i).getD []) d c t
       | some p, none => if (underMark wholeMark p).isSome then termInside sc t else pure none
       | none, none => pure none
   if let .loc j := x.1 then
