@@ -34444,7 +34444,7 @@ def sumOfCoordinates (piece : Tok → List Tok) (dim : Option Tok) (s : List Tok
     | _ => false)
 
 /-- Whether an equation `l=r` gives a sign with a fixed meaning just this meaning: `|x|=\max\{x,-x\}`, `\|x\|=\sqrt{x_1^2+x_2^2}`, `x\cdot y=x_1y_1+x_2y_2`,
-`a\wedge b=\min\{a,b\}`, `[a,b]=\{x\in\mathbb{R}:a\le x\le b\}`. `q` is the formula that says for which letters, `x\in\mathbb{R}^2`, if there is one. With an empty `r`: whether `l` is such a sign. -/
+`a\wedge b=\min\{a,b\}`, `[a,b]=\{x\in\mathbb{R}:a\le x\le b\}`, `\lfloor x\rfloor=\max\{n\in\mathbb{Z}:n\le x\}`. `q` is the formula that says for which letters, `x\in\mathbb{R}^2`, if there is one. With an empty `r`: whether `l` is such a sign. -/
 def usualEquation (l r q : List PTok) : Bool :=
   let bare (ts : List PTok) : List Tok := (bareToks ts).filter fun t => t != .lbrace && t != .rbrace
   let ls := bare l
@@ -34464,7 +34464,17 @@ def usualEquation (l r q : List PTok) : Bool :=
       letter a && letter b && a != b && ((c == w!"wedge" && m == w!"min") || (c == w!"vee" && m == w!"max")) &&
         ((o == .csym 123 && inside == [a, .msym 44, b, .csym 125]) || (o == .msym 40 && inside == [a, .msym 44, b, .msym 41]))
     | _, _ => false
-  if lattice then true else
+  -- (`\lfloor x\rfloor=\max\{n\in\mathbb{Z}:n\le x\}`; `bareToks` leaves out the colon)
+  let rounded : Bool := match ls, rs with
+    | [.cmd o, x, .cmd c], .cmd m :: .csym 123 :: n :: .cmd i :: .cmd f :: .mvar 90 :: inside =>
+      let below : Bool := o == w!"lfloor" && c == w!"rfloor" && (m == w!"max" || m == w!"sup")
+      let above : Bool := o == w!"lceil" && c == w!"rceil" && (m == w!"min" || m == w!"inf")
+      let inside := if inside.head? == some (.cmd w!"mid") || inside.head? == some (.msym 124) then inside.drop 1 else inside
+      letter x && letter n && n != x && i == w!"in" && f == w!"mathbb" && (below || above) && (match inside with
+        | [a, r, b, .csym 125] => (a == n && b == x && (if below then Natural.isLe r else Natural.isGe r)) || (a == x && b == n && (if below then Natural.isGe r else Natural.isLe r))
+        | _ => false)
+    | _, _ => false
+  if lattice || rounded then true else
   -- (`x,y\in\mathbb{R}^n`: the number of the coordinates)
   let (dim, ofVectors) : Option Tok × Bool := match (bare q).dropWhile (· != .cmd w!"in") with
     | [_, .cmd f, .mvar 82, .msym 94, n] => (some n, f == w!"mathbb")
@@ -41405,6 +41415,8 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
     | some (k, usual) => refuse (w!"this sentence says what $" ++ k ++ w!"$ is, and it is read as a statement about the set that the sign usually stands for (" ++ usual.words ++
         w!"), not as a definition: say what the sign means in a sentence of its own in the running text (" ++
         (if k == w!"\\mathbb{R}_+" then w!"Throughout, $\\mathbb{R}_+$ denotes the set of positive real numbers.)" else w!"Throughout, $\\mathbb{N}$ denotes the set of positive integers.)"))
+  -- (`We denote by $|x|$ the absolute value of $x$.` in the running text changes nothing)
+  let r := if read r || s.ctx.kind != .text || !s.ctx.label.isEmpty || !Marks.saysUsual s.toks then r else { r with outcomesRev := .compiled [] [] :: r.outcomesRev.drop 1 }
   -- (what a sentence that is not read says of its symbols)
   let tells : List Marks.Telling := if read r then [] else Marks.withoutZero s.toks ++ Marks.setsInPassing s.toks ++ if s.toks.any (·.math) then Marks.tellings s.toks else []
   let r := if tells.isEmpty then r else { r with st := noteUnread s tells (c.standsBehind s) r.st }
@@ -43073,29 +43085,44 @@ def inPart (toks : List PTok) : Option (List PTok) := match introduction toks wi
   | none => none
 
 /-- `Let $G$ be a group and suppose that $G$ is finite.` in the running text: two sentences. So is `Let $a$ be a real number, and let $f(x)=ax$ for $x\in\mathbb{R}$.`, where the
-second part defines a symbol by what it applies it to, and `We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of rational numbers.` -/
+second part defines a symbol by what it applies it to, and `We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of rational numbers.` In every part of the
+article `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and define $g\colon\mathbb{R}\to\mathbb{R}$ by $g(x)=f(x+1)$.` is two sentences. -/
 def twoSentences (s : Sentence) : List Sentence :=
-  if s.ctx.kind != .text || !s.ctx.label.isEmpty then [s] else
-  let named := Natural.namesApart s.toks
-  if named.length > 1 then named.map fun ts => { s with toks := ts } else
-  if (standing s.toks).isNone then [s] else
+  let text : Bool := s.ctx.kind == .text
+  if text && !s.ctx.label.isEmpty then [s] else
+  let named := if text then Natural.namesApart s.toks else []
+  if named.length > 1 then named.map fun ts => { s with toks := Natural.writtenDefinition usualEquation (Marks.namedNumbers ts) } else
+  if text && (standing s.toks).isNone then [s] else
   let body := Flex.sentenceBody s.toks
-  -- (`f(x)=…`, `a_n=…`: with an argument or an index)
-  let defines (is : Natural.Items) : Bool := match (match is with | .wd w _ :: r => if w == w!"we" then r else is | _ => is) with
-    | .wd v _ :: .mt f :: _ => [w!"let", w!"set", w!"put", w!"define", w!"write"].contains v &&
-        (Natural.definingSides (Natural.bodyOf f)).any fun (l, _) => (Natural.letterAt l).any fun (_, r) => r.head?.any fun t => t.tok == .msym 40 || t.tok == .msym 95
-    | _ => false
   let is := Natural.items body
-  let k := (List.range is.length).findIdx fun k => k > 1 && (is[k]?).any (·.isIn [w!"and"]) && defines (is.drop (k + 1))
+  if !text && !is.head?.any (·.isIn [w!"let", w!"suppose", w!"assume", w!"fix"]) then [s] else
+  let verb (is : Natural.Items) : Natural.Items := match is with | .wd w _ :: r => if w == w!"we" then r else is | _ => is
+  -- (`f(x)=…`, `a_n=…`: with an argument or an index, and a new letter: not `Let $a_0=1$ and let $a_{n+1}=2a_n$ for $n\ge0$.`)
+  let defines (first is : Natural.Items) : Bool := match verb is with
+    | .wd v _ :: .mt f :: _ => [w!"let", w!"set", w!"put", w!"define", w!"write"].contains v &&
+        (Natural.definingSides (Natural.bodyOf f)).any fun (l, _) => (Natural.letterAt l).any fun (h, r) =>
+          r.head?.any (fun t => t.tok == .msym 40 || t.tok == .msym 95) && !(Natural.lettersIn first).contains h
+    | _ => false
+  -- (`define $g\colon A\to B$ by $g(x)=…$`, `let $g\colon A\to B$ be given by $g(x)=…$`)
+  let sends (is : Natural.Items) : Bool := match verb is with
+    | .wd v _ :: r => match r.dropWhile (·.isIn [w!"the", w!"a", w!"function", w!"map"]) with
+      | .mt f :: more => (Natural.mapName f).isSome && match more with
+        | b :: .mt _ :: _ => v == w!"define" && b.isIn [w!"by"]
+        | b :: g :: y :: .mt _ :: _ => v == w!"let" && b.isIn [w!"be"] && g.isIn [w!"given", w!"defined"] && y.isIn [w!"by"]
+        | _ => false
+      | _ => false
+    | _ => false
+  let k := (List.range is.length).findIdx fun k => k > 1 && (is[k]?).any (·.isIn [w!"and"]) && ((text && defines (is.take k) (is.drop (k + 1))) || sends (is.drop (k + 1)))
   if k < is.length then
     let first := Natural.flat (Natural.dropCommaEnd (is.take k))
     let second := match Natural.flat (is.drop (k + 1)) with
       | t :: r => (match t.tok with | .word (c :: cs) => { t with tok := .word ((if 97 ≤ c && c ≤ 122 then c - 32 else c) :: cs) } | _ => t) :: r
       | [] => []
     let p := (second.head?.map (·.pos)).getD 0
-    if (standing (first ++ [Flex.period p])).isNone then [s] else
+    if text && (standing (first ++ [Flex.period p])).isNone then [s] else
     [{ s with toks := first ++ [Flex.period p] }, { s with toks := second ++ s.toks.drop body.length }]
   else
+  if !text then [s] else
   let i := (body.zip ((body.drop 1).zip (body.drop 2))).findIdx fun x =>
     Flex.isW x.1 w!"and" && Flex.isWs x.2.1 [w!"suppose", w!"assume"] && Flex.isW x.2.2 w!"that"
   match body.drop i with
@@ -43753,7 +43780,7 @@ definitions `Here …` of a statement before the sentences that use them, `hereF
 introduces as one token each (`Marks`; `TwoHats`: `\hat x` and `\widehat x`, where it introduces both; `UprightE`: `\mathrm{e}` beside a letter `e`). -/
 def expand (ss0 : List Sentence) : List Sentence :=
   -- (`We write $f(x)=x^2$ for $x\in\mathbb{R}$.` is a definition)
-  let ss0 := ss0.map fun s => { s with toks := Natural.writtenDefinition usualEquation s.toks }
+  let ss0 := ss0.map fun s => { s with toks := Natural.writtenDefinition usualEquation (Marks.namedNumbers s.toks) }
   let ss := (hereFirst (assumed (UprightE.apart (Marks.names (TwoHats.apart (realConstants ss0)))))).flatMap fun s => twoSentences (leadFirst s)
   let st := entries ss
   if st.isEmpty then ss else

@@ -11381,6 +11381,17 @@ def markedSide (vs : List Codes) (l : List PTok) : Nat :=
       | t :: g => if (t.tok == .msym 94 || t.tok == .msym 95) && sign g then 2 else 0
     | [] => 0
 
+/-- `A^c=\mathbb{R}\setminus A`: the mark for the complement of a set, with the sides `l` and `r`. -/
+def complementMark (l r : List PTok) : Bool :=
+  let bare (ts : List PTok) : List Tok := (ts.map fun (t : PTok) => t.tok).filter fun t => t != .lbrace && t != .rbrace
+  match letterAt l, (bare r).reverse with
+  | some (_, m), a :: s :: _ :: _ => (s == .cmd w!"setminus" || s == .cmd w!"backslash") && (bare l).head? == some a && (match bare m with
+      | [.msym 94, .mvar c] => c == 99 || c == 67
+      | [.msym 94, .cmd n] => n == w!"complement"
+      | [.msym 94, .cmd f, .mvar c] => [w!"mathrm", w!"mathsf", w!"rm", w!"textup", w!"text"].contains f && (c == 99 || c == 67)
+      | _ => false)
+  | _, _ => false
+
 /-- What stands behind `for`, if it gives letters their values: the letters, the formula, whether words tell the kind, whether the letters are all real numbers and nothing else
 is said, and the rest of the sentence. -/
 def rangeAhead (q : Items) : Option (List Codes × List PTok × Bool × Bool × Items) := do
@@ -11503,6 +11514,10 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
   let is := items body
   let tail := toks.drop body.length
   let p := posOf is
+  -- (`Let us set $b=a^2$.`)
+  let us : Bool := (is.head?.any (·.isIn [w!"let"])) && (is[1]?).any (·.isIn [w!"us"]) && ((is[2]?).any (·.isIn [w!"define"]) || ((is[2]?).any (·.isIn [w!"set", w!"put"]) && (is[3]?).any (·.isM)))
+  let is := if us then say p ph!"we" ++ is.drop 2 else is
+  let toks := if us then flat is ++ tail else toks
   -- (`We use the notation $x^+=\max\{x,0\}$.`)
   let is := match is.findIdx? (·.isIn [w!"use"]) with
     | some k => match is.drop (k + 1) with
@@ -11519,27 +11534,54 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
   let opens (before : Items) : Bool := before.getLast?.all (·.isIn [[44], [59], w!"we", w!"us", w!"and", w!"then", w!"also", w!"now", w!"shall", w!"will", w!"simply", w!"always",
     w!"usually", w!"here", w!"again", w!"often", w!"sometimes", w!"therefore", w!"thus", w!"hence", w!"just"])
   let capital (t : PTok) : Bool := match t.tok with | .word (c :: _) => 65 ≤ c && c ≤ 90 | _ => false
+  let front (before : Items) : Items := match before.reverse with
+    | u :: v :: more => if u.isIn [w!"us"] && v.isIn [w!"let"] then more.reverse else if u.isIn [w!"we"] then (v :: more).reverse else before
+    | [u] => if u.isIn [w!"we"] then [] else before
+    | [] => []
   -- (`We write`, `Set`, `Let`: the sentence `We write $l$ for $r$`)
   let notation' (before : Items) (ds : List (List PTok × List PTok)) : Items :=
-    let first := match before.reverse with
-      | u :: v :: front => if u.isIn [w!"us"] && v.isIn [w!"let"] then front.reverse else if u.isIn [w!"we"] then (v :: front).reverse else before
-      | [u] => if u.isIn [w!"we"] then [] else before
-      | [] => []
-    first ++ say p ph!"we write" ++ ((ds.map fun (l, r) => [fm p l] ++ say p ph!"for" ++ [fm p r]).intersperse (say p ph!"and")).flatten
+    front before ++ say p ph!"we write" ++ ((ds.map fun (l, r) => [fm p l] ++ say p ph!"for" ++ [fm p r]).intersperse (say p ph!"and")).flatten
   -- (`l` is a mark or a sign for letters that `r` names, and nobody has given them values: `$x^+=\max\{x,0\}$ for the positive part of $x$`)
   let ownMark (l r : List PTok) : Bool :=
     -- (`x` itself, and not only the terms `x_n`)
     let alone (v : Codes) : Bool := (r.zip (r.drop 1 ++ [period p])).any fun (t, u) => symKey t == v && u.tok != .msym 95
-    markedSide ((letters (formulaOf 0 l)).filter alone) l != 0 && !usual l [] []
+    complementMark l r || markedSide ((letters (formulaOf 0 l)).filter alone) l != 0 && !usual l [] []
   let onlyOf (l : List PTok) (rest : Items) : Bool := rest.all fun i => match i with
     | .mt ts => (listedIn (bodyOf ts)).any (fun ks => ks.all (letters (formulaOf 0 l)).contains) || (rangeAhead [i]).any fun (vs, _, _, reals, _) => reals && vs.all (letters (formulaOf 0 l)).contains
     | _ => true
-  let replaced (at' : List (Nat × Codes)) : List PTok := (is.zipIdx.map fun (i, k) => match i, at'.lookup k with
-    | .wd _ t, some w => .wd w (W t.pos (if capital t then w.zipIdx.map fun (c, j) => if j == 0 then c - 32 else c else w))
-    | i, _ => i) |> flat
-  let defeq (ts : List PTok) : List PTok := match splitTop (· == .msym 61) ts with
-    | some (l, e, r) => (if l.getLast?.any (·.tok == .msym 58) then l.dropLast else l) ++ [{ e with tok := .cmd w!"coloneqq" }] ++ r
-    | none => ts
+  -- (`Let us write` becomes `We set`)
+  let replaced (at' : List (Nat × Codes)) : Items :=
+    let out : Items := is.zipIdx.map fun (i, k) => match i, at'.lookup k with
+      | .wd _ t, some w => .wd w (W t.pos (if capital t then w.zipIdx.map fun (c, j) => if j == 0 then c - 32 else c else w))
+      | i, _ => i
+    if starts ph!"let us" is && !at'.isEmpty then say p ph!"we" ++ out.drop 2 else out
+  -- (`1`: every left side is a mark like `x^+`, a name of its own; `2`: all are marks and signs, whose usual meaning nobody knows)
+  let marked (vs : List Codes) (ds : List (List PTok × List PTok)) : Option Nat :=
+    let marks := ds.map fun (l, r) => if complementMark l r then 2 else markedSide vs l
+    if marks.all (· == 1) then some 1 else if marks.all (· != 0) && ds.all (fun (l, _) => !usual l [] []) then some 2 else none
+  -- (the range in a formula: `for every real number $x$` as `for $x\in\mathbb{R}$`)
+  let bareRange (q : Items) : Option (List PTok) := do
+    let said := q.takeWhile (!·.isM)
+    let (vs, ts, words, reals, more) ← rangeAhead q
+    if !more.isEmpty then none
+    else if !words then if said.all (·.isIn [w!"all", w!"every", w!"each", w!"any"]) then some (bodyOf ts) else none
+    else if reals && singles ts == some vs then some (bodyOf ts ++ [⟨.cmd w!"in", posOf q, true⟩, ⟨.cmd w!"mathbb", posOf q, true⟩, ⟨.mvar 82, posOf q, true⟩]) else none
+  -- (`We set $x^+\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$.`)
+  let defined (before : Items) (ds : List (List PTok × List PTok)) (range : List PTok) : Items :=
+    front before ++ say p ph!"we set" ++ ((ds.map fun (l, r) => [fm p (l ++ ⟨.cmd w!"coloneqq", p, true⟩ :: r)]).intersperse (say p ph!"and")).flatten ++ say p ph!"for" ++ [fm p range]
+  -- (`For $x\in\mathbb{R}$, let $x^+=\max\{x,0\}$.`: a definition whose range `q` stands in front)
+  let forRange (ds : List (List PTok × List PTok)) (q : Items) : Option (List PTok) := do
+    let (vs, ts, words, reals, more) ← rangeAhead q
+    if !more.isEmpty || !ds.all (fun (l, r) => definesFor vs ts words l r) then none
+    if ds.all (fun (l, r) => usual l r (bodyOf ts)) then some (flat (notation' [] ds)) else
+    match marked vs ds, bareRange q with
+    | some 1, some range => some (flat (defined [] ds range))
+    | some 2, _ => if reals then some (flat (notation' [] ds)) else none
+    | _, _ => none
+  -- (the range in front of a verb, `none` if there is none)
+  let ahead (before : Items) : Option Items := if !before.head?.any (·.isIn [w!"for"]) then none else
+    let r := (before.drop 1).reverse.dropWhile fun x => x.isIn [w!"we", w!"us", w!"let", w!"denote", w!"by"]
+    some (r.dropWhile (·.isIn [[44]])).reverse
   let one (i : Nat) : Option (List PTok) := do
     let v ← is[i]?
     if !v.isIn verbs || !opens (is.take i) then none
@@ -11556,52 +11598,47 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
         if (words && !con.isIn [w!"for"]) || !ds.all (fun (l, r) => definesFor vs ts words l r) then none
         let set : List (Nat × Codes) := (if writes then [(i, w!"set")] else []) ++
           if con.isIn [w!"when", w!"whenever"] then [(i + 1 + run.length, w!"for")] else []
-        let marks := ds.map fun (l, _) => markedSide vs l
-        if more.isEmpty && ds.all (fun (l, r) => usual l r (bodyOf ts)) then some (flat (notation' (is.take i) ds))
-        else if marks.all (· == 1) then some (flat ((items (replaced set)).zipIdx.map fun (x, j) => match x with
-          | .mt ts => if i < j && j ≤ i + run.length then .mt (defeq ts) else x
-          | _ => x))
-        else if more.isEmpty && marks.all (· != 0) && reals && ds.all (fun (l, _) => !usual l [] []) then some (flat (notation' (is.take i) ds))
-        else if set.isEmpty then none else some (replaced set)
+        if more.isEmpty && ds.all (fun (l, r) => usual l r (bodyOf ts)) then some (flat (notation' (is.take i) ds)) else
+        match more.isEmpty, marked vs ds, bareRange q with
+        | true, some 1, some range => some (flat (defined (is.take i) ds range))
+        | true, some 2, _ => if reals then some (flat (notation' (is.take i) ds)) else if set.isEmpty then none else some (flat (replaced set))
+        | _, _, _ => if set.isEmpty then none else some (flat (replaced set))
       | none =>
         -- (`for the open unit ball`: a name; not `for the relation …`)
         match ds, q with
         | [(l, r)], art :: name =>
-          if !writes || !con.isIn [w!"for"] || !art.isIn [w!"the"] || !name.head?.any (!·.isM) || (single (formulaOf 0 r)).isSome then none
-          if usual l r [] || (ownMark l r && onlyOf l name) then some (flat (notation' (is.take i) [(l, r)])) else
+          -- (`the $n$th harmonic number`)
+          -- (a set of numbers, `\mathbb{N}_0=\{0,1,2,\dots\}`: `Marks.namedNumbers`)
+          if !writes || !con.isIn [w!"for"] || !art.isIn [w!"the"] || !name.any (!·.isM) || (single (formulaOf 0 r)).isSome || l.head?.any (·.tok == .cmd w!"mathbb") then none
+          -- (`For $x\in\mathbb{R}$, we write $x^+=\max\{x,0\}$ for the positive part of $x$.`)
+          if let some out := if onlyOf l name then (ahead (is.take i)).bind (forRange ds) else none then some out else
+          if (ahead (is.take i)).isNone && (usual l r [] || (ownMark l r && onlyOf l name)) then some (flat (notation' (is.take i) [(l, r)])) else
           if has [w!"relation", w!"statement", w!"condition", w!"fact", w!"event", w!"equation", w!"property", w!"equality", w!"assertion", w!"claim", w!"proposition", w!"case", w!"existence",
             w!"identity"] name then none
-          let front := match (is.take i).reverse with
-            | u :: w :: more => if u.isIn [w!"us"] && w.isIn [w!"let"] then more.reverse else if u.isIn [w!"we"] then (w :: more).reverse else is.take i
-            | [u] => if u.isIn [w!"we"] then [] else [u]
-            | [] => []
-          some (flat (front ++ say p ph!"let" ++ run.filter (·.isM) ++ say p ph!"denote" ++ q))
+          some (flat (front (is.take i) ++ say p ph!"let" ++ run.filter (·.isM) ++ say p ph!"denote" ++ q))
         | _, _ => none
     | [] =>
       -- (`We write $x^+=\max\{x,0\}$.`)
       if writes && run.getLast?.any (·.isM) && ds.all (fun (l, r) => ownMark l r) && !is.head?.any (·.isIn [w!"for"]) then some (flat (notation' (is.take i) ds)) else
       -- (`For $x\in\mathbb{R}$, let $x_+=\max\{x,0\}$.`: the range in front)
       if !is.head?.any (·.isIn [w!"for"]) || !run.getLast?.any (·.isM) then none
-      let front := ((is.take i).drop 1).reverse.dropWhile fun x => x.isIn [w!"we", w!"us", w!"let"]
-      let (vs, ts, words, reals, more) ← rangeAhead (front.dropWhile (·.isIn [[44]])).reverse
-      if !more.isEmpty || !ds.all (fun (l, r) => definesFor vs ts words l r) then none
-      let marks := ds.map fun (l, _) => markedSide vs l
-      if ds.all (fun (l, r) => usual l r (bodyOf ts)) then some (flat (notation' [] ds))
-      else if marks.all (· == 1) then some (flat (is.zipIdx.map fun (x, j) => match x with
-        | .mt ts => if i < j then .mt (defeq ts) else x
-        | _ => x))
-      else if marks.all (· != 0) && reals && ds.all (fun (l, _) => !usual l [] []) then some (flat (notation' [] ds)) else none
+      forRange ds (← ahead (is.take i))
   -- (`Let $x^+=\max\{x,0\}$ denote the positive part of $x$.`, `We denote by $x^+=\max\{x,0\}$ the positive part of $x$.`)
   let calledSo : Option (List PTok) := do
-    let k ← is.findIdx? (·.isM)
+    let k ← is.findIdx? fun (i : Item) => match i with | .mt ts => (definingSides (bodyOf ts)).isSome | _ => false
     let .mt ts :: v :: rest := is.drop k | none
     let (l, r) ← definingSides (bodyOf ts)
     let before := is.take k
-    let named : Bool := if before.getLast?.any (·.isIn [w!"by"]) then v.isIn [w!"the"] && has [w!"denote"] before else
-      rest.head?.any (·.isIn [w!"the"]) && ((v.isIn [w!"denote", w!"be"] && before.length == 1 && before.all (·.isIn [w!"let"])) ||
-        (v.isIn [w!"denotes", w!"is"] && before.all (·.isIn [w!"here", w!"as", w!"usual", [44]])))
-    if !named || !ownMark l r || !onlyOf l rest then none
-    some (flat (notation' [] [(l, r)]))
+    -- (what stands in front beside the range: `let`, `we denote by`)
+    let range := ahead before
+    let verb := if range.isNone then before else (before.reverse.takeWhile fun x => !x.isM && x.key != [44]).reverse
+    let named : Bool := if before.getLast?.any (·.isIn [w!"by"]) then v.isIn [w!"the", w!"its"] && has [w!"denote"] before else
+      rest.head?.any (·.isIn [w!"the", w!"its"]) && ((v.isIn [w!"denote", w!"be"] && verb.length == 1 && verb.all (·.isIn [w!"let"])) ||
+        (v.isIn [w!"denotes", w!"is"] && range.isNone && before.all (·.isIn [w!"here", w!"as", w!"usual", [44]])))
+    if !named || !onlyOf l rest then none
+    match range with
+    | some q => forRange [(l, r)] q
+    | none => if ownMark l r then some (flat (notation' [] [(l, r)])) else none
   match ((List.range is.length).findSome? one).orElse fun _ => calledSo with
   | some out => out ++ tail
   | none => toks

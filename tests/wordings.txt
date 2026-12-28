@@ -3621,7 +3621,7 @@ Let $a$ and $b$ be real numbers. We call $a$ a \emph{mate of $b$} if $a+b=7$. \b
 ~ \begin{theorem}The integer $1$ is a quadratic non-residue modulo $6$.\end{theorem}
 
 Define $a*b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} We have $2*3=6$. \end{theorem}
-! gives the sign $*$ another meaning than the usual one
+= \begin{theorem} We have $2+3+2\cdot3=6$. \end{theorem}
 
 Let $a\cdot b=a+b$ for all real numbers $a$ and $b$. \begin{theorem} We have $2\cdot3=6$. \end{theorem}
 ! gives the sign $\cdot$ another meaning than the usual one
@@ -15299,4 +15299,294 @@ Let $n\ge2$ be an integer and let $x_1,\dots,x_n$ be real numbers. Let $1\le l\l
 
 Let $x\ge1$. Then $\sum_{1\le n\le x}1\le x$.
 = Let $y\ge1$ be a real number. Then $\sum_{1\le n\le y}1\le y$.
+
+# A definition with a range in the words of a notation
+
+We write $f(x)=x^2$ for $x\in\mathbb{R}$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+= Let $f(x)=x^2$ for $x\in\mathbb{R}$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+
+Let us write $f(x)=x^2$ for all $x\in\mathbb{R}$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+= Let $f(x)=x^2$ for all $x\in\mathbb{R}$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+
+Write $f(x)=x^2$ for every real number $x$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+= Let $f(x)=x^2$ for every real number $x$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+
+We write $f(x)=x^2$ for real $x$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+= Let $f(x)=x^2$ for $x\in\mathbb{R}$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+
+We write $f(x)\coloneqq x^2$ for $x>0$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+= Let $f(x)=x^2$ for $x>0$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+
+We write $f(x)=\frac1{1-x}$ for $|x|<1$. \begin{theorem} Then $f(0)=1$. \end{theorem}
+= Let $f(x)=\frac1{1-x}$ for $|x|<1$. \begin{theorem} Then $f(0)=1$. \end{theorem}
+
+We write $f(x)=x^2$ and $g(x)=x^3$ for $x\in\mathbb{R}$. \begin{theorem} Then $g(2)=2f(2)$. \end{theorem}
+= Let $f(x)=x^2$ and $g(x)=x^3$ for $x\in\mathbb{R}$. \begin{theorem} Then $g(2)=2f(2)$. \end{theorem}
+
+We write $f(x,y)=x+y$ for $x,y\in\mathbb{R}$. \begin{theorem} Then $f(1,2)=3$. \end{theorem}
+= Let $f(x,y)=x+y$ for $x,y\in\mathbb{R}$. \begin{theorem} Then $f(1,2)=3$. \end{theorem}
+
+We write $s_n=\sum_{k=1}^nk$ for $n\ge1$. \begin{theorem} Then $s_2=3$. \end{theorem}
+= Let $s_n=\sum_{k=1}^nk$ for $n\ge1$. \begin{theorem} Then $s_2=3$. \end{theorem}
+
+We write $a_n=2n$ for positive integers $n$. \begin{theorem} Then $a_2=4$. \end{theorem}
+= Let $a_n=2n$ for positive integers $n$. \begin{theorem} Then $a_2=4$. \end{theorem}
+
+Let $a>0$. We write $f(x)=ax$ for $x\in\mathbb{R}$. Then $f(1)=a$.
+= Let $a>0$. Let $f(x)=ax$ for $x\in\mathbb{R}$. Then $f(1)=a$.
+
+We write $f(x)=x^2$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. If $f(x)=f(y)$, then $|x|=|y|$. \end{theorem}
+= Let $f(x)=x^2$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. If $f(x)=f(y)$, then $|x|=|y|$. \end{theorem}
+
+We write $x^+=\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+= Set $x^+\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+
+Let $x^+=\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+= Set $x^+\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+
+For a real number $x$, let $x^+=\max\{x,0\}$ and $x^-=\max\{-x,0\}$. \begin{theorem} Let $y$ be a real number. Then $y=y^+-y^-$. \end{theorem}
+= Set $x^+\coloneqq\max\{x,0\}$ and $x^-\coloneqq\max\{-x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y=y^+-y^-$. \end{theorem}
+
+We write $\bar x=1-x$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+= We write $\bar x$ for $1-x$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+
+Let $\bar x=1-x$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+= We write $\bar x$ for $1-x$. \begin{theorem} Let $y$ be a real number. Then $\bar y+y=1$. \end{theorem}
+
+We write $x_+=\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
+= We write $x_+$ for $\max\{x,0\}$. \begin{theorem} Let $y$ be a real number. Then $y_+\ge0$. \end{theorem}
+
+We write $x\oplus y=x+y+1$ for $x,y\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
+= We write $x\oplus y$ for $x+y+1$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\oplus y=y\oplus x$. \end{theorem}
+
+We use the notation $x^+=\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+= Set $x^+\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+
+We write $x^+=\max\{x,0\}$ for the positive part of $x$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+= We write $x^+$ for $\max\{x,0\}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+
+For $x\in\mathbb{R}$, we write $x^+=\max\{x,0\}$ for the positive part of $x$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+= Set $x^+\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+
+For $x\in\mathbb{R}$, let $x^+=\max\{x,0\}$ denote its positive part. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+= Set $x^+\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+
+Let $x^+=\max\{x,0\}$ denote the positive part of $x$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+= We write $x^+$ for $\max\{x,0\}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+
+We write $x^+$ for $\max\{x,0\}$ and $x^-$ for $\max\{-x,0\}$. \begin{theorem} Let $y$ be a real number. Then $y=y^+-y^-$. \end{theorem}
+= We write $x^+$ for $\max\{x,0\}$. We write $x^-$ for $\max\{-x,0\}$. \begin{theorem} Let $y$ be a real number. Then $y=y^+-y^-$. \end{theorem}
+
+Let $[n]=\{1,\dots,n\}$ for $n\ge1$. \begin{theorem} Let $n\ge1$ be an integer. Then $1\in[n]$. \end{theorem}
+= We write $[n]$ for $\{1,\dots,n\}$. \begin{theorem} Let $n\ge1$ be an integer. Then $1\in[n]$. \end{theorem}
+
+Let $[n]=\{1,\dots,n\}$ denote the set of the first $n$ positive integers. \begin{theorem} Let $n\ge1$ be an integer. Then $1\in[n]$. \end{theorem}
+= We write $[n]$ for $\{1,\dots,n\}$. \begin{theorem} Let $n\ge1$ be an integer. Then $1\in[n]$. \end{theorem}
+
+We write $x^+=\max\{x,0\}$ for every real number $x$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+= Set $x^+\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+
+Let $x^+=\max\{x,0\}$ for all $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+= Set $x^+\coloneqq\max\{x,0\}$ for $x\in\mathbb{R}$. \begin{theorem} Let $y$ be a real number. Then $y^+\ge0$. \end{theorem}
+
+We write $A^c=\mathbb{R}\setminus A$ for $A\subseteq\mathbb{R}$. \begin{theorem} Let $B\subseteq\mathbb{R}$. Then $B\cap B^c=\emptyset$. \end{theorem}
+= We write $A^c$ for $\mathbb{R}\setminus A$. \begin{theorem} Let $B\subseteq\mathbb{R}$. Then $B\cap B^c=\emptyset$. \end{theorem}
+
+Let us set $A=\{x\in\mathbb{R}:x>1\}$. \begin{theorem} Let $x\in A$. Then $x>0$. \end{theorem}
+= We set $A=\{x\in\mathbb{R}:x>1\}$. \begin{theorem} Let $x\in A$. Then $x>0$. \end{theorem}
+
+Let us define $f\colon\mathbb{R}\to\mathbb{R}$ by $f(x)=x^2$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+= We define $f\colon\mathbb{R}\to\mathbb{R}$ by $f(x)=x^2$. \begin{theorem} Then $f(2)=4$. \end{theorem}
+
+# (a relation or a letter that the sentence does not define: the notation as before)
+
+We write $x\sim y$ for $x-y\in\mathbb{Z}$. \begin{theorem} Let $a$ and $b$ be real numbers. If $a\sim b$, then $b\sim a$. \end{theorem}
+= \begin{theorem} Let $a$ and $b$ be real numbers. If $a-b\in\mathbb{Z}$, then $b-a\in\mathbb{Z}$. \end{theorem}
+
+We write $y=x^2$ for $x\in\mathbb{R}$. \begin{theorem} Let $x$ and $y$ be real numbers. If $y=x^2$, then $y\ge0$. \end{theorem}
+! if it defines $y$, write `Let` and show in the symbol what it depends on
+
+We write $|x|=x$ for $x\ge0$. \begin{theorem} Then $|2|=2$. \end{theorem}
+! has a fixed meaning, and this sentence gives it another one
+
+# An equation and its name
+
+We write $B=\{x\in\mathbb{R}:|x|<1\}$ for the open unit ball. \begin{theorem} Then $0\in B$. \end{theorem}
+= Let $B=\{x\in\mathbb{R}:|x|<1\}$. \begin{theorem} Then $0\in B$. \end{theorem}
+
+We write $H_n=\sum_{k=1}^n\frac1k$ for the $n$th harmonic number. \begin{theorem} Then $H_1=1$. \end{theorem}
+! this sentence defines $H_n$, and nothing says for which $n$
+
+We write $\|f\|=\sup_{x\in[0,1]}|f(x)|$ for the supremum norm of $f$. \begin{theorem} Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $|f(x)|\le\|f\|$ for all $x\in[0,1]$. \end{theorem}
+= We write $\|f\|$ for $\sup_{x\in[0,1]}|f(x)|$. \begin{theorem} Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $|f(x)|\le\|f\|$ for all $x\in[0,1]$. \end{theorem}
+
+Let $\|f\|=\sup_{x\in[0,1]}|f(x)|$ denote the supremum norm of $f$. \begin{theorem} Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $|f(x)|\le\|f\|$ for all $x\in[0,1]$. \end{theorem}
+= We write $\|f\|$ for $\sup_{x\in[0,1]}|f(x)|$. \begin{theorem} Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $|f(x)|\le\|f\|$ for all $x\in[0,1]$. \end{theorem}
+
+For a continuous function $f\colon[0,1]\to\mathbb{R}$, let $\|f\|_\infty=\max_{x\in[0,1]}|f(x)|$ be its supremum norm. \begin{theorem} Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $|f(x)|\le\|f\|_\infty$ for all $x\in[0,1]$. \end{theorem}
+= We write $\|f\|_\infty$ for $\max_{x\in[0,1]}|f(x)|$. \begin{theorem} Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $|f(x)|\le\|f\|_\infty$ for all $x\in[0,1]$. \end{theorem}
+
+We write $\|f\|=\sup_{x\in[0,1]}|f(x)|$ for every continuous function $f\colon[0,1]\to\mathbb{R}$. \begin{theorem} Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $|f(x)|\le\|f\|$ for all $x\in[0,1]$. \end{theorem}
+= We write $\|f\|$ for $\sup_{x\in[0,1]}|f(x)|$. \begin{theorem} Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then $|f(x)|\le\|f\|$ for all $x\in[0,1]$. \end{theorem}
+
+For $n\ge1$, we write $H_n=\sum_{k=1}^n\frac1k$ for the $n$th harmonic number. \begin{theorem} Then $H_1=1$. \end{theorem}
+= For $n\ge1$, let $H_n=\sum_{k=1}^n\frac1k$ denote the $n$th harmonic number. \begin{theorem} Then $H_1=1$. \end{theorem}
+
+# A convention that says the usual meaning changes nothing
+
+We write $a_n\to a$ as $n\to\infty$ if $\lim_{n\to\infty}a_n=a$. \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_n\to a$ as $n\to\infty$. Then $2a_n\to2a$ as $n\to\infty$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_n\to a$ as $n\to\infty$. Then $2a_n\to2a$ as $n\to\infty$. \end{theorem}
+
+We write $a_n\to a$ for $\lim_{n\to\infty}a_n=a$. \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_n\to a$ as $n\to\infty$. Then $2a_n\to2a$ as $n\to\infty$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_n\to a$ as $n\to\infty$. Then $2a_n\to2a$ as $n\to\infty$. \end{theorem}
+
+We write $a_n\to a$ if $(a_n)$ converges to $a$. \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_n\to a$ as $n\to\infty$. Then $2a_n\to2a$ as $n\to\infty$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_n\to a$ as $n\to\infty$. Then $2a_n\to2a$ as $n\to\infty$. \end{theorem}
+
+We write $a\wedge b=\min\{a,b\}$ and $a\vee b=\max\{a,b\}$ for real numbers $a$ and $b$. \begin{theorem} Let $x$ and $y$ be real numbers. Then $x\wedge y\le x\vee y$. \end{theorem}
+= \begin{theorem} Let $x$ and $y$ be real numbers. Then $\min\{x,y\}\le\max\{x,y\}$. \end{theorem}
+
+We write $\lfloor x\rfloor=\max\{n\in\mathbb{Z}:n\le x\}$ for the integer part of $x$. \begin{theorem} Let $x$ be a real number. Then $\lfloor x\rfloor\le x$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $\lfloor x\rfloor\le x$. \end{theorem}
+
+We write $|x|=\max\{x,-x\}$ for the absolute value of $x$. \begin{theorem} Let $x$ be a real number. Then $|x|\ge0$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $|x|\ge0$. \end{theorem}
+
+We write $\|x\|=\sqrt{x_1^2+x_2^2}$ for the Euclidean norm of $x\in\mathbb{R}^2$. \begin{theorem} Let $x\in\mathbb{R}^2$. Then $\|x\|\ge0$. \end{theorem}
+= \begin{theorem} Let $x\in\mathbb{R}^2$. Then $\|x\|\ge0$. \end{theorem}
+
+Let $x\cdot y=x_1y_1+x_2y_2$ denote the inner product of $x,y\in\mathbb{R}^2$. \begin{theorem} Let $x,y\in\mathbb{R}^2$. Then $x\cdot y=y\cdot x$. \end{theorem}
+= \begin{theorem} Let $x,y\in\mathbb{R}^2$. Then $x\cdot y=y\cdot x$. \end{theorem}
+
+We write $\|x\|=|x_1|+|x_2|$ for $x\in\mathbb{R}^2$. \begin{theorem} Let $x\in\mathbb{R}^2$. Then $\|x\|\ge0$. \end{theorem}
+! says what $\|x\|$ means in this article
+
+We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of rational numbers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+= We denote by $\mathbb{Z}$ the set of integers. We denote by $\mathbb{Q}$ the set of rational numbers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+
+We denote the set of real numbers by $\mathbb{R}$ and the set of integers by $\mathbb{Z}$. \begin{theorem} Let $x\in\mathbb{R}$. Then there is $n\in\mathbb{Z}$ with $n>x$. \end{theorem}
+= We denote the set of real numbers by $\mathbb{R}$. We denote the set of integers by $\mathbb{Z}$. \begin{theorem} Let $x\in\mathbb{R}$. Then there is $n\in\mathbb{Z}$ with $n>x$. \end{theorem}
+
+The set of integers is denoted by $\mathbb{Z}$ and the set of rational numbers by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+= The set of integers is denoted by $\mathbb{Z}$. The set of rational numbers is denoted by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+
+We denote the integers by $\mathbb{Z}$ and the rational numbers by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+= \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+
+We denote by $\mathbb{N}$ the set of positive integers and by $\mathbb{R}$ the set of real numbers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+= We denote by $\mathbb{N}$ the set of positive integers. We denote by $\mathbb{R}$ the set of real numbers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+
+We denote by $S$ the set of even integers and by $T$ the set of odd integers. \begin{theorem} Then $0\in S$ and $1\in T$. \end{theorem}
+= We denote by $S$ the set of even integers. We denote by $T$ the set of odd integers. \begin{theorem} Then $0\in S$ and $1\in T$. \end{theorem}
+
+We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of even integers. \begin{theorem} We have $\mathbb{Q}\subseteq\mathbb{Z}$. \end{theorem}
+= We denote by $\mathbb{Z}$ the set of integers. We denote by $\mathbb{Q}$ the set of even integers. \begin{theorem} We have $\mathbb{Q}\subseteq\mathbb{Z}$. \end{theorem}
+
+Here $n!$ denotes the product of the first $n$ positive integers. \begin{theorem} Let $n\ge1$ be an integer. Then $n!\ge n$. \end{theorem}
+= \begin{theorem} Let $n\ge1$ be an integer. Then $n!\ge n$. \end{theorem}
+
+We write $\binom nk$ for the number of subsets with $k$ elements of a set with $n$ elements. \begin{theorem} Let $n\ge1$ be an integer. Then $\binom n1=n$. \end{theorem}
+= \begin{theorem} Let $n\ge1$ be an integer. Then $\binom n1=n$. \end{theorem}
+
+For real numbers $a<b$ we write $[a,b]=\{x\in\mathbb{R}:a\le x\le b\}$ and $(a,b)=\{x\in\mathbb{R}:a<x<b\}$. \begin{theorem} Let $a<b$ be real numbers. Then $(a,b)\subseteq[a,b]$. \end{theorem}
+= \begin{theorem} Let $a<b$ be real numbers. Then $(a,b)\subseteq[a,b]$. \end{theorem}
+
+Let $\mathbb{N}=\{0,1,2,\dots\}$ be the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge0$. \end{theorem}
+= Let $\mathbb{N}$ denote the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge0$. \end{theorem}
+
+We write $\mathbb{N}=\{1,2,\dots\}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+= Let $\mathbb{N}$ denote the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+
+We denote by $\mathbb{N}=\{1,2,3,\dots\}$ the set of natural numbers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+= Let $\mathbb{N}$ denote the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+
+Throughout, $\mathbb{N}=\{0,1,2,\dots\}$. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge0$. \end{theorem}
+= Throughout, let $\mathbb{N}$ denote the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge0$. \end{theorem}
+
+We write $\mathbb{N}_0=\mathbb{N}\cup\{0\}$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}_0$. Then $n\ge0$. \end{theorem}
+= Let $\mathbb{N}_0$ denote the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}_0$. Then $n\ge0$. \end{theorem}
+
+We write $\mathbb{N}=\{0,1,2,\dots\}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+! says what $\mathbb{N}$ means in this article
+
+We denote by $|x|$ the absolute value of a real number $x$. \begin{theorem} Let $x$ be a real number. Then $|x|\ge x$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $|x|\ge x$. \end{theorem}
+
+We denote by $|A|$ the number of elements of a finite set $A$. \begin{theorem} Let $A$ be a finite set. Then $|A|\ge0$. \end{theorem}
+= \begin{theorem} Let $A$ be a finite set. Then $|A|\ge0$. \end{theorem}
+
+We denote by $\sqrt x$ the square root of $x$. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+= \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+We denote by $|x|$ the integer part of $x$. \begin{theorem} Let $x$ be a real number. Then $|x|\le x$. \end{theorem}
+! says what $|x|$ means in this article
+
+# A second part of a sentence of the running text that defines a function
+
+Let $a$ be a real number, and let $f(x)=ax$ for $x\in\mathbb{R}$. \begin{theorem} We have $f(0)=0$. \end{theorem}
+= Let $a$ be a real number. Let $f(x)=ax$ for $x\in\mathbb{R}$. \begin{theorem} We have $f(0)=0$. \end{theorem}
+
+Let $f\colon[0,1]\to\mathbb{R}$ be continuous, and let $F(x)=\int_0^xf(t)\,dt$ for $x\in[0,1]$. \begin{theorem} Then $F(0)=0$. \end{theorem}
+= Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Let $F(x)=\int_0^xf(t)\,dt$ for $x\in[0,1]$. \begin{theorem} Then $F(0)=0$. \end{theorem}
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $g(x)=f(x)+1$ for $x\in\mathbb{R}$. \begin{theorem} Then $g(0)=f(0)+1$. \end{theorem}
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $g(x)=f(x)+1$ for $x\in\mathbb{R}$. \begin{theorem} Then $g(0)=f(0)+1$. \end{theorem}
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and define $g\colon\mathbb{R}\to\mathbb{R}$ by $g(x)=f(x+1)$. Then $g(0)=f(1)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Define $g\colon\mathbb{R}\to\mathbb{R}$ by $g(x)=f(x+1)$. Then $g(0)=f(1)$.
+
+Let $a>0$ and define $f\colon\mathbb{R}\to\mathbb{R}$ by $f(x)=ax$. Then $f(1)=a$.
+= Let $a>0$. Define $f\colon\mathbb{R}\to\mathbb{R}$ by $f(x)=ax$. Then $f(1)=a$.
+
+Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is continuous, and let $g\colon\mathbb{R}\to\mathbb{R}$ be given by $g(x)=f(x+1)$. Then $g(0)=f(1)$.
+= Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is continuous. Let $g\colon\mathbb{R}\to\mathbb{R}$ be given by $g(x)=f(x+1)$. Then $g(0)=f(1)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and define $g\colon\mathbb{R}\to\mathbb{R}$ by $g(x)=f(x+1)$. \begin{theorem} Then $g(0)=f(1)$. \end{theorem}
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Define $g\colon\mathbb{R}\to\mathbb{R}$ by $g(x)=f(x+1)$. \begin{theorem} Then $g(0)=f(1)$. \end{theorem}
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers, and let $s_n=\sum_{k=1}^na_k$ for $n\ge1$. \begin{theorem} Then $s_1=a_1$. \end{theorem}
+= Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Let $s_n=\sum_{k=1}^na_k$ for $n\ge1$. \begin{theorem} Then $s_1=a_1$. \end{theorem}
+
+Let $c$ denote the constant $\frac1{\sqrt2}$. \begin{theorem} Then $c<1$. \end{theorem}
+= Let $c$ denote the number $\frac1{\sqrt2}$. \begin{theorem} Then $c<1$. \end{theorem}
+
+Let $c$ be the constant $\frac1{\sqrt2}$. \begin{theorem} Then $c<1$. \end{theorem}
+= Let $c$ denote the number $\frac1{\sqrt2}$. \begin{theorem} Then $c<1$. \end{theorem}
+
+# A notation with a mark behind the value of a function
+
+We write $x^+$ for $\max\{x,0\}$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(x)^+$ for all $x\in\mathbb{R}$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le\max\{f(x),0\}$ for all $x\in\mathbb{R}$. \end{theorem}
+
+We write $x_+$ for $\max\{x,0\}$. \begin{theorem} Let $x$ be a real number. Then $\sin(x)_+\le1$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number. Then $\max\{\sin(x),0\}\le1$. \end{theorem}
+
+We write $x^+$ for $\max\{x,0\}$. \begin{theorem} Let $c$ and $x$ be real numbers with $c>0$. Then $c(x-1)^+\ge0$. \end{theorem}
+= \begin{theorem} Let $c$ and $x$ be real numbers with $c>0$. Then $c\max\{x-1,0\}\ge0$. \end{theorem}
+
+Set $c=3$. We write $x^+$ for $\max\{x,0\}$. \begin{theorem} Let $x$ be a real number. Then $c(x-1)^+\ge0$. \end{theorem}
+= Set $c=3$. \begin{theorem} Let $x$ be a real number. Then $c\max\{x-1,0\}\ge0$. \end{theorem}
+
+# A name of a function before a quotient whose denominator names its argument again
+
+We have $\sin x/x\le1$ for all $x>0$.
+= We have $\frac{\sin x}x\le1$ for all $x>0$.
+
+We have $\log n/n^2\le1$ for all integers $n\ge1$.
+= We have $\frac{\log n}{n^2}\le1$ for all integers $n\ge1$.
+
+Then $\lim_{x\to0}\sin x/x=1$.
+= Then $\lim_{x\to0}\frac{\sin x}x=1$.
+
+We have $\log n/\sqrt n\le1$ for all integers $n\ge1$.
+= We have $\frac{\log n}{\sqrt n}\le1$ for all integers $n\ge1$.
+
+We have $\log x/y\le1$ for all $x,y\ge1$.
+! a function name before a quotient does not say what it applies to
+
+We have $\sin x/2\le1$ for all $x>0$.
+! a function name before a quotient does not say what it applies to
+
+We have $\log1/x\le1$ for all $x\ge1$.
+! a function name before a quotient does not say what it applies to
 
