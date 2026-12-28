@@ -1716,15 +1716,17 @@ def unclearAlternatives (definition : Bool) (toks : List PTok) : Option Unclear 
   if p.whole || oneCondition p.old || !has alternativeWords p.old then none else
     some ⟨w!"`that is` may restate all the conditions before it or the last one alone: repeat the word before them where it restates all (if $A$ or $B$, that is, if $C$), else put the restated condition first (if $B$, that is, $C$, or $A$)", [sentence (p.before ++ p.old ++ p.rest), sentence (p.before ++ p.new ++ p.rest)]⟩
 
-/-- The sentences of a claim `$A$ or $B$, that is, $C$` that show what `C` says again: `$A$`, `$C$`, and `$C$ whenever $A$` in one of the wordings `follows`. -/
+/-- The sentences of a claim `$A$ or $B$, that is, $C$` that show what `C` says again: `$A$`, `$C$`, and `$C$ whenever $A$` in one of the wordings `follows`. `words`: those of the
+restatement, `that is` or `which means that`. -/
 structure RestatedChoice where
+  words : Codes
   first : List PTok
   last : List PTok
   follows : List (List PTok)
 
 /-- The finding about such a claim, `$x\ge0$ or $x$ is negative, that is, $x<0$`: the restatement may be one of all that stands before it or of the last part. -/
-def restatedChoiceText : Codes :=
-  w!"`that is` may restate all that stands before it or the last part alone: give the restatement a sentence of its own ($A$ or $B$. That is, $C$), or leave the words in front of it out ($A$ or $C$)"
+def restatedChoiceText (words : Codes) : Codes :=
+  w!"`" ++ words ++ w!"` may restate all that stands before it or the last part alone: give the restatement a sentence of its own ($A$ or $B$. That is, $C$), or leave the words in front of it out ($A$ or $C$)"
 
 /-- Whether the sentence is such a claim. Not `$x$ is zero or $y$ is zero, that is, $xy=0$`, which speaks of the first part too. -/
 def restatedChoice (toks : List PTok) : Option RestatedChoice := do
@@ -1732,7 +1734,7 @@ def restatedChoice (toks : List PTok) : Option RestatedChoice := do
   let is := match thatIsStep is with | [[s]] => s | _ => is
   let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
   if has [w!"called", w!"call", w!"say", w!"said"] is || (restatedPart false is).isSome then none
-  let (a, _, r) ← cut [ph!", that is ,"] is
+  let (a, w, r) ← cut [ph!", that is ,", ph!", which means that", ph!", which means", ph!", meaning that", ph!", meaning"] is
   if ownForce r || has (w!"either" :: alternativeWords) r then none
   let (pre, b) := front 4 a
   -- (`For every real number $x$ we have $A$ or $B$`)
@@ -1744,7 +1746,7 @@ def restatedChoice (toks : List PTok) : Option RestatedChoice := do
   let (x, _, y) ← cutLast [ph!"or"] b
   if !verbAhead x || !startsClause y || (lettersIn r).any fun l => (lettersIn x).contains l && !(lettersIn y).contains l then none
   let ifFirst : List Items := if pre.any (·.isM) then [] else [say (posOf x) ph!"if" ++ x ++ say (posOf r) ph!", then" ++ r]
-  some ⟨sentence (pre ++ x), sentence (pre ++ r), ((pre ++ r ++ say (posOf r) ph!"whenever" ++ x) :: ifFirst).map sentence⟩
+  some ⟨w!" ".intercalate (w.filter (· != [44])), sentence (pre ++ x), sentence (pre ++ r), ((pre ++ r ++ say (posOf r) ph!"whenever" ++ x) :: ifFirst).map sentence⟩
 
 /-- The finding about a restatement after a condition (`$A$ if $B$, that is, $C$`), where it may restate the condition or the whole statement. -/
 def unclearRestatement (definition : Bool) (toks : List PTok) : Option Unclear := do

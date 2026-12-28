@@ -11910,6 +11910,12 @@ For every real number $x$ we have $x>0$ or $x\le0$, that is, $x\le0$.
 Let $x$ and $y$ be real numbers. Then either $x=0$ or $y-x\le0$, that is, $y\le x$.
 ! `that is` may restate all that stands before it or the last part alone
 
+Let $x$ be a real number. Then $x\ge0$ or $x$ is negative, which means that $x<0$.
+! `which means that` may restate all that stands before it or the last part alone
+
+Let $x$ be a real number. Then $x>0$ or $x=0$, which means that $x\ge0$.
+= Let $x$ be a real number. Then $x>0$ or $x=0$. That is, $x\ge0$.
+
 Let $n$ be an integer. If $n$ is even and $n$ is positive, then $n$ is nice, that is, $n^2+n$ is even.
 = Let $n$ be an integer. If $n$ is even and $n$ is positive, then $n^2+n$ is even.
 
