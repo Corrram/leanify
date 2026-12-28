@@ -43103,13 +43103,13 @@ def twoSentences (s : Sentence) : List Sentence :=
         (Natural.definingSides (Natural.bodyOf f)).any fun (l, _) => (Natural.letterAt l).any fun (h, r) =>
           r.head?.any (fun t => t.tok == .msym 40 || t.tok == .msym 95) && !(Natural.lettersIn first).contains h
     | _ => false
-  -- (`define $g\colon A\to B$ by $g(x)=…$`, `let $g\colon A\to B$ be given by $g(x)=…$`)
+  -- (`define $g\colon A\to B$ by $g(x)=…$`, `let $g\colon A\to B$ be given by $x\mapsto …$`)
+  let values (f g : List PTok) : Bool := (Natural.mapName f).any fun name => g.any (·.tok == .cmd w!"mapsto") ||
+    (Natural.definingSides (Natural.bodyOf g)).any fun (l, _) => (l.take name.length).map (·.tok) == name.map (·.tok)
   let sends (is : Natural.Items) : Bool := match verb is with
     | .wd v _ :: r => match r.dropWhile (·.isIn [w!"the", w!"a", w!"function", w!"map"]) with
-      | .mt f :: more => (Natural.mapName f).isSome && match more with
-        | b :: .mt _ :: _ => v == w!"define" && b.isIn [w!"by"]
-        | b :: g :: y :: .mt _ :: _ => v == w!"let" && b.isIn [w!"be"] && g.isIn [w!"given", w!"defined"] && y.isIn [w!"by"]
-        | _ => false
+      | .mt f :: b :: .mt g :: _ => v == w!"define" && b.isIn [w!"by"] && values f g
+      | .mt f :: b :: d :: y :: .mt g :: _ => v == w!"let" && b.isIn [w!"be"] && d.isIn [w!"given", w!"defined"] && y.isIn [w!"by"] && values f g
       | _ => false
     | _ => false
   let k := (List.range is.length).findIdx fun k => k > 1 && (is[k]?).any (·.isIn [w!"and"]) && ((text && defines (is.take k) (is.drop (k + 1))) || sends (is.drop (k + 1)))
