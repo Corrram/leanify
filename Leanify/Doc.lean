@@ -39144,6 +39144,31 @@ def labelBetween (a b : Nat) : List PTok → Bool
       match w.tok with | .word l => Grammar.inlineLabels.any (·.contains l) | _ => false) || labelBetween a b (w :: c :: r)
   | _ => false
 
+/-- The condition that a sentence states of the object that it introduces, as an assumption of its own, and the letters in front of it: `Suppose that $A$.` and `f` for `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function
+such that $A$.`, `Consider a function $f$ with $A$.` and `If $f$ is a function satisfying $A$, then $B$.` What its words leave open behind `Suppose that`, they leave open here too. -/
+def conditionOfObject (toks : List PTok) : Option (List PTok × List Codes) := do
+  let body := Flex.sentenceBody toks
+  let (a, _, b) ← Natural.cut Natural.suchWords (Natural.items body)
+  let first := a.take 5
+  let byIf : Bool := Natural.has [w!"if", w!"when", w!"whenever"] first
+  let introduces : Bool := Natural.has [w!"let", w!"consider", w!"fix", w!"take", w!"choose", w!"pick"] first ||
+    ((byIf || Natural.has [w!"suppose", w!"assume"] first) && Natural.has [w!"is", w!"are", w!"be"] a)
+  if !introduces || Natural.has [w!"for", w!"there", w!"every", w!"each", w!"all", w!"any", w!"no", w!"not", w!"then", w!"where", [59]] a then none
+  let c := if byIf then b.takeWhile (·.key != w!"then") else b
+  if byIf && c.length == b.length then none
+  let c := if (c.getLast?).any (·.key == [44]) then c.dropLast else c
+  if Natural.has [w!"let", w!"suppose", w!"assume", w!"where", w!"define", w!"denote", [59]] c || !Natural.startsClause c then none
+  let named (i : Natural.Item) : List Codes := match i with
+    | .mt ts => (match Natural.sequenceLetter ts with | some v => [v] | none => Natural.headLetters ts)
+    | _ => []
+  some (Natural.flat (Natural.say (Natural.posOf c) [w!"suppose", w!"that"] ++ c) ++ toks.drop body.length, (a.flatMap named).eraseDups)
+
+/-- Whether the last range with a condition of its own says with a noun what its letters are, `for all real numbers $x$ with $x>0$`, and not `for all $x\in\mathbb{R}$ with $x>0$`. -/
+def nounOfRange (is : Natural.Items) : Bool :=
+  match (List.range is.length).reverse.find? fun k => (is[k]?).any (·.key == w!"for") && Natural.has [w!"with", w!"satisfying", w!"such"] (is.drop k) with
+  | some k => ((is.drop (k + 1)).takeWhile (!·.isM)).any fun i => !i.isIn Compose.rangeWords
+  | none => false
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 open Compile in
@@ -40428,7 +40453,17 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | some (.ok _) => (Natural.unclearFront avoidVars true asWritten).map asked
       | some (.error (msg, known)) => some (msg, known || ownForm ())
       | none => (byParts asWritten).map asked
-  let grouping := if made then grouping else grouping.orElse behindFront
+  -- (`Let $f$ be a function such that $f(x)=0$ for all $x\in\mathbb{R}$ with $|x|\ge1$ and $f(0)=1$.`, `… is called tame if …`: the questions about a range and what stands beside it are those of
+  -- `Suppose that`. Not behind `for all real numbers $x$ with $x>0$`, where the forms of the grammar end the range before `and`)
+  let ofObject : Unit → Option (Codes × Bool) := fun _ => do
+    let (ts, ls) ← if context.defining then (notionParts asWritten).map fun (e, cond, _, _) =>
+        (Natural.flat (Natural.say (Natural.posOf cond) [w!"suppose", w!"that"] ++ cond) ++ asWritten.drop (Flex.sentenceBody asWritten).length, e.own)
+      else conditionOfObject asWritten
+    let .error (msg, _) ← composeOf ts false ls | none
+    let said := Natural.items (Flex.sentenceBody ts)
+    if (msg == Compose.unclearRange && !nounOfRange said) || msg == Compose.unclearBeside || (msg == Compose.unclearReach && Natural.has [w!"there"] said) ||
+        (Natural.lettersIn said).any (fun v => msg == Compose.unclearAgain (v, true)) then some (msg, true) else none
+  let grouping := if made then grouping else (grouping.orElse behindFront).orElse ofObject
   if let some (msg, known) := grouping then
     { c with st := st0u, idx := c.idx + 1, proofs := incomplete ps, outcomesRev := (if known then .failed ⟨E.finding, msg⟩ else .prose) :: c.outcomesRev }
   else
