@@ -3668,8 +3668,9 @@ def severalClauses (known : List Codes) (is : Items) : Bool :=
 
 /-- `For every $x\in\mathbb{R}$, $x\ne0$, we have $A$ if and only if $B$`, `for all $x,y\in A$, $x<y$, the number $x$ is …`: a formula between commas behind a range, about
 its letters and in front of the statement, is a condition on them, `for every $x\in\mathbb{R}$ with $x\ne0$, we have …`, whatever stands behind. So is one that has
-the form of such a condition in front of one formula, `For every $x\in\mathbb{R}$, $x\ne0$, $x^2>0$.` Where a list of statements follows, the words do not say it:
-`For every $x\in A$, $x>0$, $f(x)>0$ and $g(x)>0$.` (`Compose.unclearApposed`), and `For every $x$, $x<0$, $x=0$ or $x>0$.` is such a list. `known`: the letters in force. -/
+the form of such a condition in front of one formula, `For every $x\in\mathbb{R}$, $x\ne0$, $x^2>0$.`, or in front of the rest of the phrase, `for every $x\in A$, $x\ne0$, and
+every $y\in B$, we have …`. Where a list of statements follows, the words do not say it: `For every $x\in A$, $x>0$, $f(x)>0$ and $g(x)>0$.` (`Compose.unclearApposed`), and
+`For every $x$, $x<0$, $x=0$ or $x>0$.` is such a list. `known`: the letters in force. -/
 def rangeConditions (known : List Codes) (toks : List PTok) : List PTok :=
   let body := sentenceBody toks
   let is := items body
@@ -3698,10 +3699,17 @@ def rangeConditions (known : List Codes) (toks : List PTok) : List PTok :=
       | some (w, φ, r') => if states φ then run f r' ((w, φ) :: l) else (l.reverse, r)
       | none => (l.reverse, r)
     | 0, r, l => (l.reverse, r)
+  let quantWords : List Codes := [w!"all", w!"every", w!"each", w!"any"]
+  -- (`and every $y\in B$, we have …`: a phrase without a verb)
+  let further (is : Items) : Bool := match is with
+    | a :: q :: r =>
+      let p := r.takeWhile (·.key != [44])
+      a.key == w!"and" && q.isIn quantWords && p.any (·.isM) && !p.any (·.isIn (stops ++ verbWords)) && startsClause (dropComma (r.drop p.length))
+    | _ => false
   let here (i : Item) (rest : Items) : Option (Items × Items) := do
-    if i.key != w!"for" then none
+    if !(i.key == w!"for" || further (i :: rest)) then none
     let p := rest.takeWhile (·.key != [44])
-    let quant : Bool := p.head?.any (·.isIn [w!"all", w!"every", w!"each", w!"any"])
+    let quant : Bool := p.head?.any (·.isIn quantWords)
     let first ← p.findSome? fun x => match x with | .mt ts => some ts | _ => none
     if !(quant || p.length == 1) || p.any (·.isIn stops) || (p.takeWhile (!·.isIn relative)).any (·.isIn verbWords) || !inline first then none
     let own := if quant then (phraseNames (i :: p)).map (·.1) ++ (lettersIn (p.takeWhile (!·.isIn relative))).filter (!known.contains ·) else headLetters first
@@ -3713,13 +3721,13 @@ def rangeConditions (known : List Codes) (toks : List PTok) : List PTok :=
     let t' := dropComma t
     let parted := t.head?.any (·.key == [44])
     let strong : Bool := startsClause t' && (t'.head?.any (·.isIn [w!"we", w!"it"]) || (t'.head?.any (·.key == w!"one") && (t'[1]?).any (·.isIn verbWords)) ||
-      (parted && ((t'.head?.any (·.key == w!"if") && has [w!"then"] t') || (t'.head?.any (·.key == w!"for") && (t'[1]?).any (·.isIn [w!"all", w!"every", w!"each", w!"any"])))))
+      (parted && ((t'.head?.any (·.key == w!"if") && has [w!"then"] t') || (t'.head?.any (·.key == w!"for") && (t'[1]?).any (·.isIn quantWords)))))
     let clause : Bool := (parted || t'.head?.any (·.key == w!"there")) && startsClause t' && (match t'.head? with
       | some (.mt ts) => !isStatement ts
       | some w => w.isIn [w!"there", w!"one", w!"the", w!"every", w!"each", w!"no", w!"both", w!"either", w!"neither", w!"all", w!"exactly", w!"at", w!"a", w!"an", w!"some", w!"none"]
       | none => false) && !severalClauses known (t'.takeWhile (!·.isIn links))
     let (cs, t) ←
-      if strong || clause then some (l, t)
+      if strong || clause || further t' then some (l, t)
       else match l.reverse with
         | (w, φ) :: more => if w == [44] && !more.isEmpty && more.all (fun x => bareOn own x.2) && (t.isEmpty || t'.head?.any (·.isIn links)) then
             some (more.reverse, say (posOf r) [[44]] ++ .mt φ :: t) else none
