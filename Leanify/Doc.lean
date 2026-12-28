@@ -20804,11 +20804,13 @@ def pluralIn (every : Bool) (sc : Scope) (named : Option (List Codes)) (b : Bind
     let some m := Math.parseFormula ts | continue
     if (← newLetters sc m).isEmpty || loose v then known := v :: known
     else if st.unreadHere v then fail E.undefined v
+  -- (`for any two integers $n<x$`: `x` is an integer too)
+  let range : Bool := every && !names.any fun x => st.everyOf.contains (w!"@" ++ x.1)
   for np in nps do
     if let some (phrase, _ :: others, _) := pluralChain np (ne := !every) every then
       for (v, ts) in others do
-        if loose v && ofTheNoun np every v && !(every && (← sameObject v (.noun (phrase ts)))) then fail E.final (takenUp every v)
-  match pluralBind known.contains named b (ne := !every) every (range := every) with
+        if loose v && ofTheNoun np range v && !(every && (← sameObject v (.noun (phrase ts)))) then fail E.final (takenUp every v)
+  match pluralBind known.contains named b (ne := !every) every (range := range) with
   | .error e => fail E.final e
   | .ok r => pure r
 
@@ -29707,6 +29709,18 @@ def lettersBehind (ws : List Codes) (toks : List PTok) : List Codes :=
 
 /-- The letters that stand behind `all`, `every`, `each`, `any` or `no` (`St.everyOf`). -/
 def lettersOfEvery (toks : List PTok) : List Codes := lettersBehind [w!"all", w!"every", w!"each", w!"any", w!"no"] toks
+
+/-- The letters of a relation behind a noun that is said of each of them, with `@` in front (`St.everyOf`): `for any two integers $n<x$`, `Given integers $n<x$, …`. Behind
+`all` it is said of the letters of its own kind alone (`ofTheNoun`). -/
+def lettersOfSeveral (is : Natural.Items) : List Codes :=
+  (List.range is.length).flatMap fun i =>
+    let r := is.drop (i + 1)
+    let ws := r.takeWhile fun x => match x with | .wd .. => true | .ot t => t.tok == .punct 45 | .mt _ => false
+    let several : Bool := (is[i]?).any (·.isIn [w!"two", w!"three", w!"four"]) && i > 0 && (is[i - 1]?).any (·.isIn [w!"any", w!"every", w!"each", w!"all", w!"given"])
+    let given : Bool := (is[i]?).any (·.isIn [w!"given"]) && !ws.head?.any (·.isIn [w!"a", w!"an", w!"the", w!"every", w!"each", w!"all", w!"some", w!"that"])
+    if !(several || given) || ws.isEmpty || ws.length > 5 then [] else match r[ws.length]? with
+      | some (.mt m) => (Natural.lettersIn [.mt m]).map (w!"@" ++ ·)
+      | _ => []
 
 /-- Whether the domain says more of a letter than that it is a real number: a bound, a set, other numbers. -/
 def saysMore (d : MT) : Bool := Math.boundAlone d || match Math.aloneOf d with
@@ -39524,7 +39538,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     before.length < pieces.length && before.length < 4 &&
       (before.any (·.isIn [w!"now", w!"next"]) || ((pieces.drop (before.length + 1)).head?).any (·.isIn [w!"now", w!"next"]))
   let st0 := { st0 with additive := added.isSome, lead := Natural.sentenceLead pieces, loose := loose, quantified := quantifiedBounds (Flex.displaysInLine s.toks), another := another,
-                        everyOf := lettersOfEvery (Flex.displaysInLine s.toks),
+                        everyOf := lettersOfEvery (Flex.displaysInLine s.toks) ++ lettersOfSeveral pieces,
                         written := (Natural.lettersIn pieces).filter (!(lettersOfEvery (Flex.displaysInLine s.toks)).contains ·),
                         rangedHere := (s.ctx.env, lettersWithRange (Flex.displaysInLine s.toks)),
                         rangedBefore := if st0.rangedHere.1 == s.ctx.env then st0.rangedHere.2 else [],

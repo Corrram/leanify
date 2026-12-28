@@ -18686,3 +18686,23 @@ Let $G$ and $H$ be groups. Then $|G|=|H|$ if and only if $G$ and $H$ are isomorp
 
 \begin{definition} A subgroup $H$ of a group $G$ is called \emph{normal} if $xhx^{-1}\in H$ for all $x\in G$ and $h\in H$. \end{definition} \begin{theorem} Let $H$ be a subgroup of an abelian group $G$. Then $H$ is normal in $G$. \end{theorem}
 = \begin{definition} A subgroup $H$ of a group $G$ is called \emph{normal} if $xhx^{-1}\in H$ for all $x\in G$ and $h\in H$. \end{definition} \begin{theorem} Let $H$ be a subgroup of an abelian group $G$. Then $H$ is normal. \end{theorem}
+
+# A noun behind `any two` and `given` is said of each letter of the relation, behind `all` of the letters of its own kind
+
+For any two integers $n<x$ we have $n+1\le x$.
+= Let $n<x$ be integers. Then $n+1\le x$.
+
+For any two integers $n<x$ we have $n+1\le x$.
+~ For every integer $n<x$ we have $n+1\le x$.
+
+For any two primes $p<x$ we have $p+1\le x$.
+= Let $p<x$ be primes. Then $p+1\le x$.
+
+Given integers $n<x$, we have $n+1\le x$.
+= Let $n<x$ be integers. Then $n+1\le x$.
+
+Any two integers $n<x$ satisfy $n+1\le x$.
+= Let $n<x$ be integers. Then $n+1\le x$.
+
+For all integers $n<x$ we have $n^2\ge0$.
+= For every integer $n<x$ we have $n^2\ge0$.
