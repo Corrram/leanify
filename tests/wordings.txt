@@ -12622,6 +12622,38 @@ As usual, we count zero as a positive number. \begin{theorem} Let $x$ be a posit
 Recall that a sequence is increasing if every term is larger than the one before it. \begin{theorem} Let $(a_n)$ be an increasing sequence of real numbers. Then $a_1\le a_2$. \end{theorem}
 ! a sentence that is not read says what `increasing` means in this article
 
+# Conventions about words: `below` says a side, and `not` belongs to what the word means
+
+Throughout, bounded means bounded above and below. \begin{theorem} Let $A\subseteq\mathbb{R}$ be a nonempty bounded set. Then $A$ has a supremum. \end{theorem}
+= \begin{theorem} Let $A\subseteq\mathbb{R}$ be a nonempty bounded set. Then $A$ has a supremum. \end{theorem}
+
+Throughout, bounded means bounded above and below. \begin{theorem} Let $A\subseteq\mathbb{R}$ be a nonempty bounded set. Then $A$ has a supremum. \end{theorem}
+~ Throughout, bounded means bounded above. \begin{theorem} Let $A\subseteq\mathbb{R}$ be a nonempty bounded set. Then $A$ has a supremum. \end{theorem}
+
+By a bounded set we mean a set that is bounded above and below. \begin{theorem} Let $A\subseteq\mathbb{R}$ be a bounded set. Then $A$ is bounded above. \end{theorem}
+= By a bounded set we mean a set that is bounded. \begin{theorem} Let $A\subseteq\mathbb{R}$ be a bounded set. Then $A$ is bounded above. \end{theorem}
+
+In this paper, tame means bounded below. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f+1$ is tame. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be bounded below. Then $f+1$ is bounded below. \end{theorem}
+
+In this paper, tame means bounded above and below. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f+1$ is tame. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be bounded. Then $f+1$ is bounded. \end{theorem}
+
+Below, increasing means strictly increasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be strictly increasing. Then $f$ is injective. \end{theorem}
+
+By an irrational number we mean a real number that is not rational. \begin{theorem} Let $x$ be an irrational number. Then $x+1$ is an irrational number. \end{theorem}
+= Throughout, an irrational number means a real number that is not rational. \begin{theorem} Let $x$ be an irrational number. Then $x+1$ is an irrational number. \end{theorem}
+
+By an unbounded set we mean a set that is not bounded. \begin{theorem} Let $A\subseteq\mathbb{R}$ be an unbounded set. Then $A$ is infinite. \end{theorem}
+= Throughout, an unbounded set means a set that is not bounded. \begin{theorem} Let $A\subseteq\mathbb{R}$ be an unbounded set. Then $A$ is infinite. \end{theorem}
+
+Increasing means strictly increasing, but not in the proof of Theorem 1. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+! says what `increasing` means
+
+Increasing means strictly increasing, not only nondecreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f$ is injective. \end{theorem}
+! says what `increasing` means
+
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
 By a prime we mean an odd prime number. \begin{theorem} The number $2$ is a prime. \end{theorem}

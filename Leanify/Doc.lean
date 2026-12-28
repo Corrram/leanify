@@ -44893,10 +44893,10 @@ def clause (r : Items) : Option WordConvention :=
     if bare && names.length < 2 && !(names.head?.bind List.getLast?).any (fun w => (Grammar.DefForm.singular w).isSome) then none
     pure { names, det, loose, said := front.isSome, rhs }
 
-/-- What explains the words, without what only ends the sentence. -/
+/-- What explains the words, without what only ends the sentence. `below` is no such word: it says a side (`bounded below`, `bounded above and below`). -/
 def ending : Nat → Items → Items
   | 0, r => r
-  | f + 1, r => match [ph!"for us", ph!"by convention", ph!"as usual", ph!"respectively", ph!"here", ph!"below", ph!"everywhere", ph!"in the usual sense", [[44]]].find? fun p =>
+  | f + 1, r => match [ph!"for us", ph!"by convention", ph!"as usual", ph!"respectively", ph!"here", ph!"everywhere", ph!"in the usual sense", [[44]]].find? fun p =>
       r.length > p.length && (r.drop (r.length - p.length)).map (·.key) == p with
     | some p => ending f (r.take (r.length - p.length))
     | none => r
@@ -44916,7 +44916,7 @@ def clauses : Nat → Items → List WordConvention
 /-- What only leads to a convention of the article. -/
 def lead : Nat → Items → Items
   | 0, is => is
-  | f + 1, is => match after [ph!"here", ph!"for us", ph!"in our terminology", ph!"in our convention", ph!"as usual", ph!"as before", ph!"as always", ph!"as above", ph!"we recall that", ph!"recall that", ph!"let us recall that", ph!"remember that",
+  | f + 1, is => match after [ph!"here", ph!"below", ph!"for us", ph!"in our terminology", ph!"in our convention", ph!"as usual", ph!"as before", ph!"as always", ph!"as above", ph!"we recall that", ph!"recall that", ph!"let us recall that", ph!"remember that",
       ph!"please note that", ph!"note that", ph!"notice that", ph!"observe that", ph!"beware that", ph!"be aware that", ph!"the reader should note that",
       ph!"the reader should be aware that", ph!"the reader should keep in mind that", ph!"keep in mind that", ph!"we remind the reader that", ph!"we agree that",
       ph!"let us agree that", ph!"we stipulate that", ph!"by convention", ph!"convention", ph!"conventions", ph!"for brevity", ph!"for short", ph!"for simplicity",
@@ -44953,6 +44953,17 @@ def signWord (rhs : Natural.Items) : Option Codes :=
     | [.cmd r, .mnum 0] => if [w!"ge", w!"geq", w!"geqslant"].contains r then some w!"nonnegative" else if [w!"le", w!"leq", w!"leqslant"].contains r then some w!"nonpositive" else none
     | _ => none
   | _ => (signs.find? fun x => (Natural.after x.1 rhs).any isZero).map (·.2)
+
+/-- `bounded above and below` in an explanation is `bounded`. Not with a bound behind it (`bounded above and below by $1$`). -/
+def boundedBothWays : Nat → Natural.Items → Natural.Items
+  | 0, r => r
+  | _ + 1, [] => []
+  | f + 1, i :: r =>
+    let maybe (w : Codes) : List (List Codes) := [[], [w]]
+    let sides : List (List Codes) := (maybe w!"both").flatMap fun a => (maybe w!"from").flatMap fun b => (maybe w!"bounded").flatMap fun c => (maybe w!"from").flatMap fun d =>
+      [a ++ b ++ [w!"above", w!"and"] ++ c ++ d ++ [w!"below"], a ++ b ++ [w!"below", w!"and"] ++ c ++ d ++ [w!"above"]]
+    let rest := if i.isIn [w!"bounded"] then (Natural.after sides r).filter fun r => !r.head?.any (·.isIn [w!"by"]) else none
+    i :: boundedBothWays f (rest.getD r)
 
 /-- What is to be done with a sentence that says what words mean. -/
 structure ConventionPlan where
@@ -44991,9 +45002,10 @@ def conventionPlan (V : Vocab) (ts : List PTok) : Option ConventionPlan :=
     if name.isEmpty || !hasMeaning V name then none else some { toks := [], names := [name], told := [name], direct := false }
   else
   let pos := (ts.head?.map (·.pos)).getD 0
-  -- (`In this section, …` does not hold to the end)
-  let partly : Bool := whole.any (·.isIn [w!"section", w!"subsection", w!"chapter", w!"appendix", w!"proof", w!"paragraph", w!"part", w!"theorem", w!"lemma", w!"proposition",
-    w!"corollary", w!"definition", w!"remark", w!"example", w!"case", w!"step", w!"not"])
+  -- (`In this section, …` does not hold to the end; `not` and `step` of `a real number that is not rational` and `a step function` explain the words)
+  let explains (i : Natural.Item) : Bool := cs.any fun c => c.rhs.any fun j => j.pos == i.pos && j.key == i.key
+  let partly : Bool := whole.any (·.isIn [w!"section", w!"subsection", w!"chapter", w!"appendix", w!"proof", w!"paragraph", w!"theorem", w!"lemma", w!"proposition",
+    w!"corollary", w!"definition", w!"remark"]) || whole.any fun i => i.isIn [w!"part", w!"example", w!"case", w!"step", w!"not"] && !explains i
   let recalled : Bool := (whole.take 6).any (·.isIn [w!"recall", w!"recalls", w!"remember", w!"usual", w!"known", w!"remind"])
   let isAdverb (w : Codes) : Bool := w == [45] || (w.length > 4 && w.drop (w.length - 2) == w!"ly")
   let isNoun (ws : List Codes) : Bool := ws.getLast?.any fun w => (kindOfWord w).isSome && w != w!"prime" || isConventionNoun V [w]
@@ -45009,7 +45021,7 @@ def conventionPlan (V : Vocab) (ts : List PTok) : Option ConventionPlan :=
   let form (det : Bool) (name : List Codes) (rhs : List PTok) : List PTok :=
     toks ([w!"Throughout", [44]] ++ (if det then [article name] else []) ++ name ++ [w!"means"]) ++ rhs ++ [⟨.punct 46, pos, false⟩]
   let one? (name : List Codes) (c : WordConvention) (rhs : Natural.Items) : Option (Option (List PTok) × List (List Codes)) :=
-    let rhs := ((signWord rhs).map fun w => Natural.say pos [w]).getD rhs
+    let rhs := ((signWord rhs).map fun w => Natural.say pos [w]).getD (boundedBothWays (rhs.length + 1) rhs)
     let words : Option (List Codes) := if !rhs.isEmpty && rhs.all (fun i => match i with | .wd .. => true | i => i.isIn [[44], [45]]) then some (rhs.map (·.key)) else none
     let rhsDet : Bool := rhs.head?.any (·.isIn [w!"a", w!"an"])
     let core : Option (List Codes) := words.map fun ws => if rhsDet then ws.drop 1 else ws
