@@ -14889,3 +14889,253 @@ Let $n\ge2$ be an integer and let $x_1,\dots,x_n$ be real numbers. Let $1\le l\l
 Let $x\ge1$. Then $\sum_{1\le n\le x}1\le x$.
 = Let $y\ge1$ be a real number. Then $\sum_{1\le n\le y}1\le y$.
 
+# A noun in the plural counts for every letter behind it, whatever relation stands between the letters
+
+For all integers $a\ne b$ we have $(a-b)^2\ge1$.
+= For all integers $a$ and $b$ with $a\ne b$ we have $(a-b)^2\ge1$.
+
+For all integers $a\ne b$ we have $(a-b)^2\ge1$.
+~ For every integer $a$ and every real number $b$ with $a\ne b$ we have $(a-b)^2\ge1$.
+
+We have $(a-b)^2\ge1$ for all integers $a\ne b$.
+= For all integers $a$ and $b$ with $a\ne b$ we have $(a-b)^2\ge1$.
+
+For all primes $p\ne q$ the number $pq$ is not prime.
+= For all primes $p$ and $q$ with $p\ne q$ the number $pq$ is not prime.
+
+Let $A$ be a set of real numbers. For all elements $a\ne b$ of $A$ we have $(a-b)^2>0$.
+= Let $A$ be a set of real numbers. For all $a\in A$ and $b\in A$ with $a\ne b$ we have $(a-b)^2>0$.
+
+For all integers $a\equiv b\pmod5$ we have $a^2\equiv b^2\pmod5$.
+= For all integers $a$ and $b$ with $a\equiv b\pmod5$ we have $a^2\equiv b^2\pmod5$.
+
+For all positive integers $a\mid b$ we have $a\le b$.
+= For all positive integers $a$ and $b$ with $a\mid b$ we have $a\le b$.
+
+For all positive integers $a\mid b$ we have $a\le b$.
+~ For all integers $a$ and $b$ with $a\mid b$ we have $a\le b$.
+
+For all integers $a\mid b$ and $b\mid c$ we have $a\mid c$.
+= For all integers $a$, $b$ and $c$ with $a\mid b$ and $b\mid c$ we have $a\mid c$.
+
+For all real numbers $a<b$ and $b<c$ we have $a<c$.
+= For all real numbers $a$, $b$ and $c$ with $a<b$ and $b<c$ we have $a<c$.
+
+For all integers $a<b$ and $b<c$ we have $a<c$.
+= For all integers $a$, $b$ and $c$ with $a<b$ and $b<c$ we have $a<c$.
+
+For all integers $a<b$ and $b<c$ we have $a<c$.
+~ For all real numbers $a$, $b$ and $c$ with $a<b$ and $b<c$ we have $a<c$.
+
+For all integers $a>0$ and $b$ the number $ab$ is an integer.
+= For all integers $a$ and $b$ with $a>0$ the number $ab$ is an integer.
+
+For all integers $a>0$ and $b$ the number $ab$ is an integer.
+~ For every integer $a>0$ and every real number $b$ the number $ab$ is an integer.
+
+For all integers $a\ne0$ and $b$ we have $ab=ba$.
+= For all integers $a$ and $b$ with $a\ne0$ we have $ab=ba$.
+
+For all integers $a>0$, $b$ and $c$ the number $a+b+c$ is an integer.
+= For all integers $a$, $b$ and $c$ with $a>0$ the number $a+b+c$ is an integer.
+
+For all integers $a<b$ and $c$ we have $a+c<b+c$.
+= For all integers $a$, $b$ and $c$ with $a<b$ we have $a+c<b+c$.
+
+For all integers $a<b$ and $c>0$ we have $ac<bc$.
+= For all integers $a$, $b$ and $c$ with $a<b$ and $c>0$ we have $ac<bc$.
+
+For all integers $a<b$ and $c>0$ we have $ac<bc$.
+~ For all integers $a$ and $c$ and every real number $b$ with $a<b$ and $c>0$ we have $ac<bc$.
+
+Let $n$ be an integer. For all integers $m<n$ and $k>0$ we have $m<n+k$.
+= Let $n$ be an integer. For all integers $m$ and $k$ with $m<n$ and $k>0$ we have $m<n+k$.
+
+There are integers $a>0$ and $b$ with $a+b=0$.
+= There are integers $a$ and $b$ with $a>0$ and $a+b=0$.
+
+If $a<b$ and $c>0$ are integers, then $ac<bc$.
+= If $a$, $b$ and $c$ are integers with $a<b$ and $c>0$, then $ac<bc$.
+
+Let $a<b$ and $c$ be integers. Then $a+c<b+c$.
+= Let $a$, $b$ and $c$ be integers with $a<b$. Then $a+c<b+c$.
+
+Let $p<q$ and $r$ be primes. Then $p+r<q+r$.
+= Let $p$, $q$ and $r$ be primes with $p<q$. Then $p+r<q+r$.
+
+Let $a\ne b$ and $c$ be integers. Then $(a-b)^2\ge1$.
+= Let $a$, $b$ and $c$ be integers with $a\ne b$. Then $(a-b)^2\ge1$.
+
+Let $a\ne b$ and $c$ be integers. Then $(a-b)^2\ge1$.
+~ Let $a$ and $c$ be integers and let $b$ be a real number with $a\ne b$. Then $(a-b)^2\ge1$.
+
+Let $a\ne b$ and $c\ne d$ be integers. Then $(a-b)^2+(c-d)^2\ge2$.
+= Let $a$, $b$, $c$ and $d$ be integers with $a\ne b$ and $c\ne d$. Then $(a-b)^2+(c-d)^2\ge2$.
+
+Let $a\mid b$ and $c$ be integers. Then $a\mid bc$.
+= Let $a$, $b$ and $c$ be integers with $a\mid b$. Then $a\mid bc$.
+
+Let $a\equiv b\pmod5$ be integers. Then $a^2\equiv b^2\pmod5$.
+= Let $a$ and $b$ be integers with $a\equiv b\pmod5$. Then $a^2\equiv b^2\pmod5$.
+
+Let $A\subseteq B$ and $C$ be sets. Then $A\cap C\subseteq B\cap C$.
+= Let $A$, $B$ and $C$ be sets with $A\subseteq B$. Then $A\cap C\subseteq B\cap C$.
+
+Let $a\le b\le c$ and $d>0$ be integers. Then $ad\le cd$.
+= Let $a$, $b$, $c$ and $d$ be integers with $a\le b\le c$ and $d>0$. Then $ad\le cd$.
+
+Let $a<b+1$ and $c$ be integers. Then $a+c\le b+c$.
+= Let $a$, $b$ and $c$ be integers with $a<b+1$. Then $a+c\le b+c$.
+
+Let $n$ be an integer. Let $a<n+1$ and $c$ be integers. Then $a+c\le n+c$.
+= Let $n$ be an integer. Let $a$ and $c$ be integers with $a<n+1$. Then $a+c\le n+c$.
+
+# A noun in the singular counts for one letter
+
+For every integer $a>0$ and $b$ we have $ab=ba$.
+! integer
+
+Fix an integer $a>0$ and $b$. Then $ab=ba$.
+! integer
+
+Fix an integer $n$ and $x>0$. Then $nx+1>nx$.
+= Let $n$ be an integer and let $x>0$. Then $nx+1>nx$.
+
+For every integer $n\ge1$ and $x>0$ we have $nx>0$.
+= For every integer $n\ge1$ and every real number $x>0$ we have $nx>0$.
+
+# Two letters with a relation behind a plural noun stand in the order of the text
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $x\ne y$. Then $f(1)\ne f(2)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $x$ and $y$ with $x\ne y$. Then $f(1)\ne f(2)$.
+
+# `the integers $a$ and $b$` in a claim are letters that the text has introduced
+
+The integers $a$ and $b$ are both odd if and only if $ab$ is odd.
+! nothing introduces $a$
+
+The prime $p$ is odd if and only if $p\ne2$.
+! nothing introduces $p$
+
+If $p>2$, then the prime $p$ is odd.
+! nothing introduces $p$
+
+Let $a$ and $b$ be integers. If $ab$ is odd, then the integers $a$ and $b$ are odd.
+= Let $a$ and $b$ be integers. If $ab$ is odd, then $a$ and $b$ are odd and $a$ and $b$ are integers.
+
+If $n\in\mathbb{Z}$, then the integer $n^2+n$ is even.
+= If $n\in\mathbb{Z}$, then $n^2+n$ is even.
+
+Let $a$ and $b$ be integers. Then $4\mid a+b$ or $2\mid a^2+1$ or $ab=ba$. Moreover, $a$ and $b$ are even if $2\mid a$ and $2\mid b$.
+= Let $a$ and $b$ be integers. Then $4\mid a+b$ or $2\mid a^2+1$ or $ab=ba$. Moreover, $a$ is even if $2\mid a$ and $2\mid b$. Moreover, $b$ is even if $2\mid a$ and $2\mid b$.
+
+Let $x$ and $y$ be real numbers. Then $x$ and $y$ are positive if $x>1$ and $y>1$.
+= Let $x$ and $y$ be real numbers. If $x>1$ and $y>1$, then $x$ is positive. If $x>1$ and $y>1$, then $y$ is positive.
+
+# `, that is, …` behind letters keeps their noun
+
+Suppose that $a$ and $b$ are positive integers, that is, $a\ge1$ and $b\ge1$. Then $ab$ is an integer.
+= Suppose that $a$ and $b$ are positive integers. Suppose further that $a\ge1$ and $b\ge1$. Then $ab$ is an integer.
+
+Suppose that $a$ and $b$ are integers, that is, $a,b\in\mathbb{Z}$. Then $ab$ is an integer.
+= Suppose that $a$ and $b$ are integers. Then $ab$ is an integer.
+
+If $p$ and $q$ are distinct primes, that is, $p\ne q$, then $p$ and $q$ are coprime.
+= If $p$ and $q$ are distinct primes and $p\ne q$, then $p$ and $q$ are coprime.
+
+If $p$ is an odd prime, that is, $p\ne2$, then $p\ge3$.
+= If $p$ is an odd prime and $p\ne2$, then $p\ge3$.
+
+If $p$ is an odd prime, that is, $p\ne2$, then $p\ge3$.
+~ If $p$ is a real number with $p\ne2$, then $p\ge3$.
+
+Suppose that $a,b\in\mathbb{Z}$ are coprime, that is, $\gcd(a,b)=1$. Then $ab$ is an integer.
+= Suppose that $a,b\in\mathbb{Z}$. Suppose further that $\gcd(a,b)=1$. Then $ab$ is an integer.
+
+If $x>0$ is small, that is, $x<1$, then $x^2<x$.
+= If $x>0$ and $x<1$, then $x^2<x$.
+
+If $x>0$ is small, that is, $x<1$, then $x^2<x$.
+~ If $x<1$, then $x^2<x$.
+
+If $x$ is a small real number, that is, $|x|<1$, then $x<1$.
+= If $|x|<1$, then $x<1$.
+
+Let $a$ and $b$ be integers. Suppose that $a$ and $b$ are coprime, that is, $\gcd(a,b)=1$. Then $ab$ is an integer.
+= Let $a$ and $b$ be integers. Suppose that $\gcd(a,b)=1$. Then $ab$ is an integer.
+
+If $a$ and $b$ are coprime, that is, $\gcd(a,b)=1$, then $a$ and $b$ are integers.
+= If $\gcd(a,b)=1$, then $a$ and $b$ are integers.
+
+# A word that the article defines says what its object is, and a noun of the article is a noun
+
+\begin{definition} A set $A\subseteq\mathbb{R}$ is called \emph{additive} if $x+y\in A$ for all $x,y\in A$. \end{definition} \begin{lemma} Let $A$ be additive. Then $2a\in A$ for all $a\in A$. \end{lemma}
+= \begin{definition} A set $A\subseteq\mathbb{R}$ is called \emph{additive} if $x+y\in A$ for all $x,y\in A$. \end{definition} \begin{lemma} Let $A\subseteq\mathbb{R}$ be additive. Then $2a\in A$ for all $a\in A$. \end{lemma}
+
+\begin{definition} A sequence $(a_n)$ of real numbers is called \emph{good} if $a_n\ge0$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be good. Then $a_1\ge0$. \end{lemma}
+= \begin{definition} A sequence $(a_n)$ of real numbers is called \emph{good} if $a_n\ge0$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be a good sequence of real numbers. Then $a_1\ge0$. \end{lemma}
+
+\begin{definition} A set $A$ of real numbers is called \emph{symmetric} if $-a\in A$ for all $a\in A$. \end{definition} \begin{lemma} If $A$ and $B$ are symmetric, then $A\cup B$ is symmetric. \end{lemma}
+= \begin{definition} A set $A$ of real numbers is called \emph{symmetric} if $-a\in A$ for all $a\in A$. \end{definition} \begin{lemma} Let $A$ and $B$ be symmetric sets of real numbers. Then $A\cup B$ is symmetric. \end{lemma}
+
+\begin{definition} A real number $x$ is called \emph{tiny} if $|x|<1$. \end{definition} \begin{lemma} If $x$ and $y$ are tiny, then $xy$ is tiny. \end{lemma}
+= \begin{definition} A real number $x$ is called \emph{tiny} if $|x|<1$. \end{definition} \begin{lemma} Let $x$ and $y$ be tiny real numbers. Then $xy$ is tiny. \end{lemma}
+
+\begin{definition} Let $x$ be a real number. We say that $x$ is a \emph{dwarf} if $|x|<1$. \end{definition} \begin{lemma} Let $x$ be a dwarf. Then $x<1$. \end{lemma}
+= \begin{definition} A real number $x$ is called a \emph{dwarf} if $|x|<1$. \end{definition} \begin{lemma} Let $x$ be a dwarf. Then $x<1$. \end{lemma}
+
+\begin{definition} A real number $x$ is called a \emph{dwarf} if $|x|<1$. \end{definition} \begin{lemma} Every dwarf is less than $1$. \end{lemma}
+= \begin{definition} A real number $x$ is called a \emph{dwarf} if $|x|<1$. \end{definition} \begin{lemma} Let $x$ be a dwarf. Then $x<1$. \end{lemma}
+
+\begin{definition} A positive integer $n$ is called a \emph{blob} if $n+1$ is prime. \end{definition} \begin{lemma} Every blob is at least $1$. \end{lemma}
+= \begin{definition} A positive integer $n$ is called a \emph{blob} if $n+1$ is prime. \end{definition} \begin{lemma} Let $n$ be a blob. Then $n\ge1$. \end{lemma}
+
+\begin{definition} Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(b_n)$ be a tame sequence of real numbers. Then $b_1\le1$. \end{lemma}
+= \begin{definition} Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(b_n)$ be a sequence of real numbers. Suppose that $(b_n)$ is tame. Then $b_1\le1$. \end{lemma}
+
+\begin{definition} Let $(a_n)$ be a sequence of real numbers. We say that $(a_n)$ is \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame function. Then $f(1)\le1$. \end{lemma}
+! tame
+
+\begin{definition} Let $(a_n)$ be a sequence of real numbers and let $a\in\mathbb{R}$. We say that $(a_n)$ \emph{homes in on} $a$ if for every $\varepsilon>0$ there is an integer $N$ such that $|a_n-a|<\varepsilon$ for all $n\ge N$. \end{definition} \begin{lemma} Let $(b_n)$ be a sequence of real numbers and let $b\in\mathbb{R}$. If $(b_n)$ homes in on $b$, then $(b_n)$ is bounded. \end{lemma}
+= \begin{definition} Let $(a_n)$ be a sequence of real numbers and let $x\in\mathbb{R}$. We say that $(a_n)$ \emph{homes in on} $x$ if for every $\varepsilon>0$ there is an integer $N$ such that $|a_n-x|<\varepsilon$ for all $n\ge N$. \end{definition} \begin{lemma} Let $(b_n)$ be a sequence of real numbers and let $b\in\mathbb{R}$. If $(b_n)$ homes in on $b$, then $(b_n)$ is bounded. \end{lemma}
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. A real number $x$ is a \emph{zork} of $f$ if $f(x)=x$. \begin{lemma} Let $g\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a zork of $g$. Then $g(g(x))=x$. \end{lemma}
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. A real number $x$ is called a \emph{zork} of $f$ if $f(x)=x$. \begin{lemma} Let $g\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a zork of $g$. Then $g(g(x))=x$. \end{lemma}
+
+Throughout, let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. \begin{definition} We say that a real number $x$ is \emph{fixed} if $f(x)=x$. \end{definition} \begin{lemma} Let $x$ be fixed. Then $f(f(x))=x$. \end{lemma}
+! fixed
+
+Let $c>0$ be fixed. Then $c^2>0$.
+= Let $c>0$. Then $c^2>0$.
+
+# A word that the article defines for functions on a set is said of these functions
+
+\begin{definition} A map $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{additive} if $f(a+b)=f(a)+f(b)$ for all integers $a$ and $b$. \end{definition} \begin{lemma} Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be an additive map. Then $f(0)=0$. \end{lemma}
+= \begin{definition} A map $f\colon\mathbb{Z}\to\mathbb{Z}$ is called \emph{additive} if $f(a+b)=f(a)+f(b)$ for all integers $a$ and $b$. \end{definition} \begin{lemma} Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a map. If $f$ is additive, then $f(0)=0$. \end{lemma}
+
+\begin{definition} Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$. \end{definition} \begin{lemma} Let $f\colon[0,1]\to\mathbb{R}$ be a tame function. Then $f(1)\le2$. \end{lemma}
+= \begin{definition} Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$. \end{definition} \begin{lemma} Let $f\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $f$ is tame. Then $f(1)\le2$. \end{lemma}
+
+\begin{definition} Let $f\colon[0,1]\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if $f(1)\le1$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame function. Then $f(1)\le2$. \end{lemma}
+! tame
+
+\begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $f\colon\mathbb{Z}\to\mathbb{Z}$ be a tame function. Then $f(1)\le1$. \end{lemma}
+! tame
+
+# `open` of a subset is meant in the space that its noun names
+#vocab structures
+
+Let $X$ be a topological space and let $A$ be a subset of $X$ that is not open. Then $X\setminus A$ is not closed.
+= Let $X$ be a topological space and let $A$ be a subset of $X$ that is not open in $X$. Then $X\setminus A$ is not closed.
+
+Let $X$ be a connected space and let $A$ be a nonempty subset of $X$ that is both open and closed. Then $A=X$.
+= Let $X$ be a connected space and let $A$ be a nonempty subset of $X$ that is open in $X$ and closed in $X$. Then $A=X$.
+
+Let $X$ be a topological space and let $A$ be an open connected subset of $X$. Then $X\setminus A$ is closed.
+= Let $X$ be a topological space and let $A$ be a subset of $X$ that is open in $X$ and connected. Then $X\setminus A$ is closed.
+
+Let $X$ be a topological space. Then $X$ is connected if and only if every nonempty subset of $X$ that is both open and closed is equal to $X$.
+= Let $X$ be a topological space. Then $X$ is connected if and only if every nonempty subset of $X$ that is open in $X$ and closed in $X$ is equal to $X$.
+
+Let $X$ be a topological space, let $A$ be a subset of $X$ and let $U$ be a subset of $A$ that is not open. Then $U$ is nonempty.
+! `open` can be meant in $A$ or in $X$
