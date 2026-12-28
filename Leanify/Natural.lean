@@ -9955,6 +9955,41 @@ def thenSentence (c : Ctx) (is : Items) : Option (List Items) := do
   if (is.take i).any (·.isIn [w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"since", w!"because", w!"as", w!"first"]) then none
   some [is.take i, is.drop (i + 1)]
 
+/-- `Let $f(x)=x^2$, $x>0$.`, `Set $f(x)=x^2$, where $0<x<1$.`: a bound behind definitions, on an argument that each of them shows, is their range, and the sentences behind them
+may speak of such a number (`Then $f(x)>0$.`): `Let $f(x)=x^2$ for $x>0$. Let $x>0$.` In `Let $f(x)=x^2$ and $x>0$.` the number is an object of its own. What stands in front
+of the definitions, as in `Let $a>0$ and $f(x)=ax^2$, $x>0$.`, comes first. -/
+def rangeOfDefs (is : Items) : Option (List Items) := do
+  let v :: r := is | none
+  let .mt b ← r.getLast? | none
+  if !v.isIn [w!"let", w!"set", w!"put", w!"define"] then none
+  let front := r.dropLast.reverse
+  let front' := if front.head?.any (·.isIn [w!"where", w!"with"]) then front.drop 1 else front
+  let front' := if front'.head?.any (·.isIn [[44]]) then front'.drop 1 else front'
+  if front'.length == front.length then none
+  -- (`x>0`, `x,y\ge1`, `0<x<1`)
+  let order : List Tok := [.msym 60, .msym 62, .cmd w!"le", .cmd w!"leq", .cmd w!"ge", .cmd w!"geq", .cmd w!"ne", .cmd w!"neq"]
+  if !((bodyOf b).filter (isRelTok ·.tok)).all (order.contains ·.tok) then none
+  let s ← match chainTerms 3 (bodyOf b) with | [s, _] => some s | [_, s, _] => some s | _ => none
+  let vs := letters (formulaOf 0 s)
+  if vs.isEmpty || s.length + 1 != 2 * vs.length || (s.filter (·.tok == .msym 44)).length + 1 != vs.length then none
+  -- (`$f(x)=x^2$`, `$f(x)=x^2$, $g(x)=x+1$`, `$f(x)=x^2$ and $g(x)=x+1$`)
+  let link (i : Item) : Bool := i.isIn [[44], w!"and"]
+  let shows (i : Item) : Bool := match i with
+    | .mt ts => (do
+      let (l, e, _) ← splitTop isRelTok (bodyOf ts)
+      let h ← defHead l
+      let as := letters (formulaOf 0 (h.args.map fun t => ⟨t, 0, true⟩))
+      some ((e.tok == .msym 61 || e.tok == .cmd w!"coloneqq") && vs.all as.contains) : Option Bool).getD false
+    | _ => false
+  if !front'.head?.any shows then none
+  let back := (front'.takeWhile fun i => shows i || link i).reverse
+  let first := (front'.drop back.length).reverse
+  if !first.isEmpty && !(v.isIn [w!"let"] && back.head?.any link && first.all fun i => i.isM || link i) then none
+  let defs := back.dropWhile link
+  let p := posOf is
+  some ((if first.isEmpty then [] else [v :: first]) ++
+    [(if first.isEmpty then [v] else say p ph!"let") ++ defs ++ say p ph!"for" ++ [.mt b], say p ph!"let" ++ [.mt b]])
+
 /-- The sentences that one step gives, for each step that a sentence has. The steps that only leave
 out words come first. -/
 def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
@@ -9974,7 +10009,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
     | v => v
   let known : Step :=
     if !refuting.isEmpty then refuting else
-    if let some two := thenSentence c is then [two] else
+    if let some two := thenSentence c is <|> rangeOfDefs is then [two] else
     -- (`Let $(a_n)$ be …, and let $L$ denote its limit.`: two sentences)
     if defines is then (if c.defining then definitionSteps c is else []) ++ (if starts ph!"let" is then verbStep is else []) else
     (if c.defining then definitionSteps c is else []) ++

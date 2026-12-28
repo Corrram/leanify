@@ -7458,9 +7458,10 @@ def isDefeq : MT → Bool
   | .chain _ ((.defeq, _) :: _) => true
   | _ => false
 
-/-- Whether each letter of `vs` is an argument or an index of a symbol that one of the definitions `defs` defines: `x` of `$f(x)=x^2$`, `n` of `$a_n=\frac1n$`. -/
-def shownByDefs (defs : List MT) (vs : List Codes) : Bool :=
-  let names (as : List MT) : List Codes := as.filterMap fun a => match a with | .id x => some x | _ => none
+/-- Whether each letter of `vs` is an argument or an index of a symbol that one of the definitions `defs` defines: `x` of `$f(x)=x^2$`, `n` of `$a_n=\frac1n$`. With `byIndex`,
+an index only. -/
+def shownByDefs (byIndex : Bool) (defs : List MT) (vs : List Codes) : Bool :=
+  let names (as : List MT) : List Codes := if byIndex then [] else as.filterMap fun a => match a with | .id x => some x | _ => none
   let shown (m : MT) : List Codes := match m with
     | .chain (.app (.sub _ (.id p)) args) _ => p :: names args
     | .chain (.app _ args) _ => names args
@@ -7468,11 +7469,11 @@ def shownByDefs (defs : List MT) (vs : List Codes) : Bool :=
     | _ => []
   !vs.isEmpty && vs.all fun v => defs.any fun m => (shown m).contains v
 
-/-- A bound behind definitions, about letters that they show: their range, as in `Let $f(x)=x^2$, $x>0$.` and `Let $a_n=\frac1n$, $n\ge1$.` Read as a condition on a letter of
-its own, it would leave `f` defined for every `x`. -/
-def boundBehind (defs : List MT) (m : MT) : Option Bind := do
+/-- A bound behind definitions, about letters that they show: their range, as in `Let $a_n=\frac1n$, $n\ge1$.` and `Let \[f(x)=x^2,\qquad x>0.\]` Read as a condition on a
+letter of its own, it would leave `f` defined for every `x`. For an argument in the line, `Let $f(x)=x^2$, $x>0$.`, see `Natural.rangeOfDefs`. -/
+def boundBehind (byIndex : Bool) (defs : List MT) (m : MT) : Option Bind := do
   let (vs, d) ← boundOf m
-  if shownByDefs defs vs then some (.every vs (Math.alone d)) else none
+  if shownByDefs byIndex defs vs then some (.every vs (Math.alone d)) else none
 
 /-- Definitions joined by `,` and `and`, inline or displayed (a display may hold
 several, separated by `\qquad`). -/
@@ -7484,7 +7485,7 @@ def defList : Nat → List Chunk → List MT → List Codes → Option (List MT 
     let items := match ms with
       | .conj xs => xs
       -- (`\[f(x)=\frac1x,\qquad x>0\]`: a range or one more condition, `displayParts`; here a range, `boundBehind`)
-      | .app (.id op) [.conj xs, .quant true vs _ _] => if op == w!"@either" && shownByDefs xs.dropLast vs then xs else [ms]
+      | .app (.id op) [.conj xs, .quant true vs _ _] => if op == w!"@either" && shownByDefs false xs.dropLast vs then xs else [ms]
       | m => [m]
     let acc := acc ++ items
     let ls := ls ++ ls'
@@ -7515,6 +7516,7 @@ def constDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
       then rest.drop ws.length else cs
     | _ => cs
   let (items, ls, r) ← defList 6 cs [] []
+  let inLine : Bool := match (cs.take (cs.length - r.length)).getLast? with | some (.d ..) => false | _ => true
   -- (`let $K\coloneqq\{…\}$ be their contact set`: the name is not read)
   let r := match kw [w!"be", w!"the"] r <|> kw [w!"be", w!"their"] r <|> kw [w!"be", w!"its"] r with
     | some r2 =>
@@ -7527,7 +7529,7 @@ def constDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
   -- `b(x)\coloneqq x+1,\qquad x\in[0,1]`: the range of the variables, after the definitions
   let (items, b) := match b, items.reverse with
     | none, last :: defs@(_ :: _) =>
-      match rangeBind last <|> boundBehind defs last with
+      match rangeBind last <|> boundBehind inLine defs last with
       | some bd => (defs.reverse, some bd)
       | none => (items, b)
     | _, _ => (items, b)
@@ -7538,12 +7540,12 @@ def constDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
     let (ts, r2) ← mathChunk ((kw [w!"every"] r1).getD r1)
     let (vs, d) ← binderMath ts
     if isEnd r2 then some (.constDefs (some (.every vs d)) items ls) else none
-  -- (`Let $f(x)=x^2$, where $x>0$.`: the letters of the symbols)
+  -- (`Let $f(x)=x^2$, where $x\in A$.`, `Let $a_n=\frac1n$, where $n\ge1$.`: the letters of the symbols. For `where $x>0$`, see `Natural.rangeOfDefs`)
   | none, none => do
     let r1 ← kw [w!"where"] ((punct 44 r).getD r) <|> kw [w!"with"] r
     let (ts, r2) ← mathChunk r1
     let (vs, d) ← binderMath ts
-    if isEnd r2 && shownByDefs items vs then some (.constDefs (some (.every vs d)) items ls) else none
+    if isEnd r2 && shownByDefs (inLine && (boundBinder ts).isSome) items vs then some (.constDefs (some (.every vs d)) items ls) else none
   | _, _ => none
 
 /-- `class of [all]`, `set of [all]`. -/
