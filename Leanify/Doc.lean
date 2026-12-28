@@ -26904,6 +26904,12 @@ def rowsAsText (kind : Codes → RangeOn) (isTerm assumed : Codes → Bool) (inA
   let ends := ends.map fun (e, sides) => match e with
     | .range vs true => if sides.getLast?.any saysSomething && vs.any (sides.flatMap Natural.letters).contains then (e, sides) else (.nothing, sides)
     | _ => (e, sides)
+  -- (`\sin x&\le x,&&x\ge0,\\\cos x&\ge0,&&|x|\le\tfrac\pi2`: the last formula of a row, no bound of its letter alone, on the letter over which another row ranges)
+  let ranged : List Codes := ends.flatMap fun (e, _) => match e with | .range vs _ => vs | _ => []
+  let besides : Option Codes := ends.findSome? fun (e, sides) => match e, sides.reverse with
+    | .nothing, q :: more@(_ :: _) => (Natural.letters q).find? fun v => ranged.contains v && (more.flatMap Natural.letters).contains v
+    | _, _ => none
+  if let some v := besides then throw (displayRowText v)
   let ended := ends.zipIdx.filter fun ((e, _), _) => e != .nothing
   -- (the rows as statements of the line, a formula at the end of a row as the range of the one before it or as a statement)
   let inLine (range : Bool) : Option (List PTok) := do
@@ -39991,6 +39997,9 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match Compose.withStatementsApart avoidVars (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) asWritten with
     | .ok ts => (ts, st0)
     | .error msg => (asWritten, { st0 with pendingFinding := some msg })
+  -- (`Then $\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $\lvert x\rvert\le1$.`)
+  let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for") then asWritten else
+    Natural.withOwnRanges (fun v => Compile.constName v || avoidVars.contains v) asWritten
   -- (`Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"than") then asWritten else Natural.boundOfOuter avoidVars asWritten
   -- (`Then either $n$ or $n+1$ is even.`)
@@ -40233,7 +40242,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let named := Marks.ownNames avoidVars [] asWritten
     { st0 with pendingFinding := ((Natural.existenceIssue (avoidVars ++ (renew.map fun (x : Codes × Bool) => x.1) ++ numbers) named).orElse fun _ => (Natural.whereTwice asWritten).orElse fun _ =>
       (Natural.whereBelow avoidVars asWritten).orElse fun _ => Compile.valueOfClause avoidVars.contains (fun v => Compile.constName v || st0.vocab.symbols.any (·.sym == v)) asWritten).orElse fun _ =>
-      Natural.idleSet avoidVars named }
+      (Natural.idleSet avoidVars named).orElse fun _ =>
+      Natural.whereOfRange (fun v => Compile.constName v || avoidVars.contains v || numbers.contains v) asWritten }
   -- (`Then for continuous functions, $f$ is bounded.`)
   let st0 := if made || st0.pendingFinding.isSome || s.ctx.kind == .text || !Natural.restrictingFront asWritten (s.ctx.kind == .proof) then st0 else
     { st0 with pendingFinding := some w!"the words before the comma may say where this claim holds, and they are not read: say it of a letter (Let $f$ be a continuous function., If $f$ is continuous, then …), or leave them out" }
