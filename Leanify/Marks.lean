@@ -1391,6 +1391,35 @@ def usualSets (own : List Codes) (toks : List PTok) : List PTok :=
     flat (say p ph!"We write" ++ [fm p sym] ++ say p (ph!"for" ++ what)) ++ [period p]
   | _ => toks
 
+/-- Whether the first formula of a sentence begins with a symbol for a set of numbers, `Let $\mathbb{N}$ be …`: only then can the sentence explain it. -/
+def beginsWithSet (toks : List PTok) : Bool := match toks.dropWhile (·.tok != .mopen) with
+  | _ :: t :: _ => t.tok == .cmd w!"mathbb"
+  | _ => false
+
+/-- Whether a sentence of a result says with `let`, `write`, `denote` or a word like them for which set of numbers a symbol stands. `$\mathbb{N}_0=\mathbb{N}\cup\{0\}$.` and
+`The set $\mathbb{N}$ is the set of nonnegative integers.` are claims there. -/
+def namesSet (toks : List PTok) : Bool :=
+  beginsWithSet toks &&
+    let is := items toks
+    let pre := is.takeWhile (!·.isM)
+    pre.any (·.isIn [w!"let", w!"write", w!"denote", w!"denoted", w!"define", w!"put"]) || (pre.any (·.isIn [w!"set"]) && !pre.any (·.isIn [w!"the"])) ||
+      (is[pre.length + 1]?).any (·.isIn [w!"denotes", w!"stands"])
+
+/-- `Let $\mathbb{N}$ denote the set of positive integers, and let $(a_n)$ be a sequence of real numbers.` as two sentences: the first one says for which set of numbers the
+symbol stands, and in the second one `(a_n)` begins with `a_1`. -/
+def setsFirst (toks : List PTok) : List (List PTok) :=
+  if !beginsWithSet toks || (numberConvention toks).isSome then [toks] else
+  let body := sentenceBody toks
+  let is := items body
+  let joins (i : Item) : Bool := i.isIn [[44], w!"and"]
+  let front (k : Nat) : List PTok := flat ((is.take k).reverse.dropWhile joins).reverse ++ [period (posOf is)]
+  let begins (i : Item) : Bool := i.isIn [w!"let", w!"fix", w!"suppose", w!"assume", w!"define", w!"set", w!"put", w!"consider", w!"write"]
+  let cuts := (List.range is.length).filter fun (k : Nat) => k > 1 && (is[k]?).any begins && (is[k - 1]?).any joins
+  let capital (w : Codes) : Codes := match w with | c :: r => (if 97 ≤ c && c ≤ 122 then c - 32 else c) :: r | [] => []
+  match cuts.find? fun k => (numberConvention (front k)).isSome with
+  | some k => [front k, flat (match is.drop k with | i :: r => say i.pos [capital i.key] ++ r | [] => []) ++ toks.drop body.length]
+  | none => [toks]
+
 /-- What symbols of the vocabulary stand for, in the words of articles: the symbols (as the lookups name them; bars around a number `|x|`, a set `|A|` and
 another object `|v|`), and what a description begins with. -/
 def usualWords : List (List Codes × List (List Codes)) := [

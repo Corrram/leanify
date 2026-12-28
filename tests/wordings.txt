@@ -2313,7 +2313,7 @@ Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$ and $y>0$ and $b>
 ! $b$ has been introduced before, and the bound on it behind
 
 Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$, $y>0$. Then $a\le0$.
-! nothing says whether the condition is meant for every $y$ or for one $y$
+= Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$ and $y>0$. Then $a\le0$.
 
 Let $(a_n)$ be a sequence of real numbers with $a_n\le M$ for all $n\ge1$, $M>0$. Then $a_1\le1$.
 ! nothing says whether the condition is meant for every $M$ or for one $M$
@@ -3894,7 +3894,7 @@ There is $x\in\mathbb{R}_+$ with $2x=x$, where $\mathbb{R}_+=(0,\infty)$.
 ~ There is $x\in\mathbb{R}_+$ with $2x=x$.
 
 $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
-= We have $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
 
 Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then $\mathbb{N}=B\cup A$.
 = Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then we have $\mathbb{N}=B\cup A$.
@@ -8259,7 +8259,7 @@ Let $x$ and $a$ be real numbers. Then $x^2>1$ for $x>1$ and $a>0$, because $a>-1
 ! the condition after `and` at the end names no letter of the range before it
 
 Let $x$ and $y$ be real numbers. Then $x^2+y>1$ for $x>1$ if $y>0$, because $x>0$.
-! the words do not say of which statement the reason at the end is one
+! a form reads it up to
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $f(x)>a$ for $x>1$, because $x>0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. For all $x>1$ we have $f(x)>a$, because $x>0$.
@@ -9293,7 +9293,7 @@ Let $x$ and $y$ be real numbers. Suppose that $x>1$. Then $x^2>1$. Moreover, if 
 # A number that the words of an object give, in a notion of the object
 
 \begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $H$ be a finite group and let $n\ge1$ be an integer. If $h\in H$ is full, then $h^n=1$. \end{theorem}
-! is defined with $G$ of the result of its definition
+= \begin{definition} Let $K$ be a finite group with $m$ elements. An element $g\in K$ is called \emph{full} if the order of $g$ is $m$. \end{definition} \begin{theorem} Let $H$ be a finite group and let $k\ge1$ be an integer. If $h$ is a full element of $H$, then $h^k=1$. \end{theorem}
 
 \begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $G$ be a finite group and let $n\ge1$ be an integer. If $g\in G$ is full, then $g^n=1$. \end{theorem}
 = \begin{definition} Let $G$ be a finite group with $n$ elements. An element $g\in G$ is called \emph{full} if the order of $g$ is $n$. \end{definition} \begin{theorem} Let $G$ be a finite group and let $m\ge1$ be an integer. If $g\in G$ is full, then $g^m=1$. \end{theorem}
@@ -9954,7 +9954,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=f(y)$ imp
 ! the words after two connected statements
 
 Let $x$ and $y$ be real numbers. Suppose that $x^2>1$ if $x>1$, and $y^2>1$ if $y>1$, since $x>0$. Then $x^2\ge0$.
-! the words do not say of which statement the reason at the end is one
+! a form reads it up to
 
 Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. For all $x\in A$, $x\in B$.
 = Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. For all $x\in A$ we have $x\in B$.
@@ -10202,9 +10202,6 @@ Let $n$ be an integer. Suppose that $n=2k$ for some integer $k$, that is, $n$ is
 \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $x\le y$ implies $f(x)\le f(y)$ for all real numbers $x$ and $y$, that is, $f$ is nondecreasing.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\le f(2)$.\end{lemma}
 = \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f$ is nondecreasing.\end{definition}\begin{lemma}Let $f\colon\mathbb{R}\to\mathbb{R}$ be tame. Then $f(1)\le f(2)$.\end{lemma}
 
-\begin{definition}A set $A$ of real numbers is called \emph{tame} if $x>0$ for all $x\in A$, that is, $A\subseteq(0,\infty)$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
-= \begin{definition}A set $A$ of real numbers is called \emph{tame} if $x>0$ for all $x\in A$.\end{definition}\begin{lemma}Let $A$ be a tame set of real numbers. Then $0\notin A$.\end{lemma}
-
 # A list of conditions behind its statement
 
 Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
@@ -10232,7 +10229,7 @@ If $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, then
 = If for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$ we have $xy\le1$, then $0<1$.
 
 Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, and $0<1$.
-= We have $0<1$. For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, we have $xy\le1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$, we have $xy\le1$. Moreover, $0<1$.
 
 Then $xy\le1$ for all real numbers $x$ and $y$ with $x>0$ and $y>0$, $x+y=1$.
 ! the words do not say whether the list at the end goes on with the condition or with the statement
@@ -10256,7 +10253,7 @@ Let $x$ and $y$ be real numbers. Then $xy>0$, provided that $x>0$, $y>0$.
 = Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$.
 
 Let $x$ and $y$ be real numbers. Then $xy\le1$ if $x>0$, $x+y=1$.
-! the words do not say whether the list at the end goes on with the condition or with the statement
+! its form is read
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=1$ if $x>0$, $f(0)=0$.
 ! the words do not say whether the list at the end goes on with the condition or with the statement
@@ -10280,7 +10277,7 @@ Then $xy>0$ for all $x>0$, $y>0$.
 = Then $xy>0$ for all $x>0$ and all $y>0$.
 
 Let $x$ and $y$ be real numbers. Then $xy>0$ for all $x>0$, $y>0$.
-! the words do not say whether the list at the end goes on with the condition or with the statement
+= Let $x$ and $y$ be real numbers. Then $xy>0$ for all $x>0$ and all $y>0$.
 
 For all $x>0$, $y>0$ and $z>0$ we have $xyz>0$.
 = For all $x>0$, all $y>0$ and all $z>0$ we have $xyz>0$.
@@ -10331,6 +10328,90 @@ Suppose that $abc\le1$ for all $a>0$, $b>0$ and $c>0$ with $a+b+c=1$. Then $0<1$
 
 Then $abc\le1$ for all $a>0$, $b>0$ and $c>0$ such that $a+b+c=1$, $a<b$ and $b<c$.
 = Then $abc\le1$ for all $a>0$ and $b>0$ and $c>0$ such that $a+b+c=1$ and $a<b$ and $b<c$.
+
+# Conditions between `every … with` and its verb
+
+Every real number $x$ with $x>0$, $x<1$ satisfies $x^2<1$.
+= Every real number $x$ with $x>0$ and $x<1$ satisfies $x^2<1$.
+
+Every real number $x$ with $x>0$, $x<1$, satisfies $x^2<1$.
+= Every real number $x$ with $x>0$ and $x<1$ satisfies $x^2<1$.
+
+Every real number $x$ such that $x>0$ and $x<1$ satisfies $x^2<1$.
+= Every real number $x$ with $x>0$ and $x<1$ satisfies $x^2<1$.
+
+Then every function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(0)=0$ and $f(1)=1$ is nonconstant.
+= Every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(0)=0$ and $f(1)=1$ is nonconstant.
+
+No real number $x$ with $x>0$, $x<1$ satisfies $x^2>1$.
+= No real number $x$ with $0<x<1$ satisfies $x^2>1$.
+
+No real number $x$ such that $x>0$ and $x<1$ satisfies $x^2>1$.
+= No real number $x$ with $0<x<1$ satisfies $x^2>1$.
+
+Any two real numbers $x$ and $y$ with $x>0$, $y>0$ satisfy $x+y>0$.
+= Any two real numbers $x$ and $y$ with $(x>0)\land(y>0)$ satisfy $x+y>0$.
+
+For every real number $x$ such that $x>0$, $x<1$ is false.
+! "real number" is read, but not the words after it
+
+# Ranges behind each other without `and`: neighbouring letters of the alphabet
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x+y)=f(x)+f(y)$ for all $x\in\mathbb{R}$, $y\in\mathbb{R}$. Then $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x+y)=f(x)+f(y)$ for all $x\in\mathbb{R}$ and $y\in\mathbb{R}$. Then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x+y)=f(x)+f(y)$ for all $x\in\mathbb{R}$, $y\in\mathbb{R}$, then $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x+y)=f(x)+f(y)$ for all $x\in\mathbb{R}$ and $y\in\mathbb{R}$, then $f(0)=0$.
+
+Then $a+b+c>0$ for all $a>0$, $b>0$, $c>0$.
+= For all $a>0$, $b>0$ and $c>0$ we have $a+b+c>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $|f(x)|\le C$ for all $x>0$, $C>0$. Then $f(1)\le1$.
+! behind the comma, nothing says whether the condition is meant for every $C$ or for one $C$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $|f(x)|\le C$ for all $x>0$, $C>0$. Then $f(1)\le1$.
+! the formula behind the range may be a part of it or a statement of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $|f(x)|\le Cx$ for all $x>0$, $C>0$.
+! the formula behind the range may be a part of it or a statement of its own
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\le M$ for all $n\ge1$, $M>0$.
+! the formula behind the range may be a part of it or a statement of its own
+
+Let $x$ and $t$ be real numbers. Then $xt>0$ for all $x>0$, $t>0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+# Statements of several parts behind a reason in front: as behind `Then`
+
+Let $a$, $b$ and $c$ be real numbers. Since $0<1$, we have $a>1$ and $b>1$, or $c>1$.
+= We have $0<1$. Let $a$, $b$ and $c$ be real numbers. Then $a>1$ and $b>1$, or $c>1$.
+
+Let $a$, $b$ and $c$ be real numbers. By continuity, either $a>1$ or $b>1$ if and only if $c>1$.
+= Let $a$, $b$ and $c$ be real numbers. Then either $a>1$ or $b>1$ if and only if $c>1$.
+
+Let $x$ be a real number. By continuity, there are at most two integers $k$ with $0<k<3$, or $x>0$.
+= Let $x$ be a real number. Then there are at most two integers $k$ with $0<k<3$, or $x>0$.
+
+Let $a$ be a real number. Since $0<1$, there is no real number $s$ such that $s\ge0$, $s\ge1$ and $s\le-1$, and $a>0$.
+= We have $0<1$. Let $a$ be a real number. Then there is no real number $s$ such that $s\ge0$, $s\ge1$ and $s\le-1$, and $a>0$.
+
+Let $n$ be an integer. From $0<1$ we get $n>5$ and $n\ne6$, or $n>7$.
+= We have $0<1$. Let $n$ be an integer. Then $n>5$ and $n\ne6$, or $n>7$.
+
+Let $x$ be a real number. From $0<1$ we get $x^2\ge0$, $x^2>0$ if $x\ne0$.
+= We have $0<1$. Let $x$ be a real number. Then $x^2\ge0$, $x^2>0$ if $x\ne0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. From $0<1$ we get $f(v)\ge0$ for $0<v<1$, with $f(v)=0$ if and only if $v\ge\frac12$.
+= We have $0<1$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(v)\ge0$ for $0<v<1$, with $f(v)=0$ if and only if $v\ge\frac12$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Since $0<1$, we have $f(x)>0$ for all real numbers $x$ with $x>1$, $g(x)>0$ and $f(0)=0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $x$ and $y$ be real numbers. Since $0<1$, either $x=0$ or $y-x\le0$, that is, $y\le x$.
+! `that is` may restate all that stands before it or the last part alone
+
+By continuity, $a_n>0$ for all $n\ge1$ and $a_0=5$, where $(a_n)$ is a sequence of real numbers.
+! the condition after `and` at the end names no letter of the range before it
 
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
@@ -12400,10 +12481,13 @@ An integer $n$ is odd if $n=4k+1$ for some integer $k$. \begin{lemma} Let $n$ be
 A real number $x$ is rational if $x=\frac p2$ for some integer $p$. \begin{lemma} Let $x$ be a rational number. Then $2x$ is rational. \end{lemma}
 ! this sentence can say what `rational` means in the article
 
-Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
-= Let $A\subseteq\mathbb{R}$. A real number $M$ is called an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+Let $A$ be a set of real numbers. A real number $M$ is an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+= Let $A$ be a set of real numbers. A real number $M$ is called an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
 
-Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a<M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+! the word `upper bound` is emphasised here, and the words do not say
+
+Let $A$ be a set of real numbers. A real number $M$ is an \emph{upper bound} of $A$ if $a<M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
 ! the word `upper bound` is emphasised here, and the words do not say
 
 # A sentence that recalls another meaning than the usual one defines the word
@@ -12422,6 +12506,9 @@ As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if
 
 As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if its graph has no corners. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
 ! a sentence that is not read says what `smooth` means in this article
+
+As usual, a function is called \emph{increasing} if its graph goes up. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{lemma}
+! a sentence that is not read says what `increasing` means in this article
 
 # A sentence that recalls a meaning with more words, or another usual one, is no reminder: no later sentence has the usual meaning of the word
 
@@ -12464,6 +12551,9 @@ Throughout, compact spaces are Hausdorff. \begin{lemma} Every compact topologica
 As usual, compact spaces are Hausdorff. \begin{lemma} Let $X$ be a compact topological space. Then $X$ is normal. \end{lemma}
 ! this sentence does not say it (`hausdorff`) of the objects that it introduces
 
+As usual, a ring is commutative. \begin{lemma} Let $R$ be a ring. Then $0\in R$. \end{lemma}
+! this sentence does not say it (`commutative`) of the objects that it introduces
+
 # A stressed word in the conclusion of `If …, then …`: in the running text, the sentence can say what the word means, and the word has no usual meaning then
 
 If larger arguments have larger values, then $f$ is \emph{increasing}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(1)>0$. \end{theorem}
@@ -12482,6 +12572,32 @@ If $n>7$, then $n$ is \emph{even}. \begin{theorem} Let $n$ be an even integer. T
 ! a sentence that is not read says what `even` means in this article
 
 \begin{remark} If the graph of a function goes up, then the function is \emph{increasing}. \end{remark} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
+
+Because of this, an integer is \emph{even} if its wibble is good. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+! a sentence that is not read says what `even` means in this article
+
+Since the graph matters, a function is \emph{increasing} whenever its graph goes up. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
+
+# A sentence that says what a word includes or means blocks the word also behind a reason, `As usual, …` and `Recall that …`
+
+Because zero causes no trouble, positive numbers may be zero. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+Since we work with real numbers, \emph{positive} means at least $1$. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+As usual, positive numbers include zero. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+Recall that a positive number may be zero. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+As usual, we count zero as a positive number. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+Recall that a sequence is increasing if every term is larger than the one before it. \begin{theorem} Let $(a_n)$ be an increasing sequence of real numbers. Then $a_1\le a_2$. \end{theorem}
 ! a sentence that is not read says what `increasing` means in this article
 
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
@@ -16523,25 +16639,25 @@ We write $\|x\|=|x_1|+|x_2|$ for $x\in\mathbb{R}^2$. \begin{theorem} Let $x\in\m
 ! says what $\|x\|$ means in this article
 
 We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of rational numbers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
-= We denote by $\mathbb{Z}$ the set of integers. We denote by $\mathbb{Q}$ the set of rational numbers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+= We write $\mathbb{Z}$ for the set of integers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
 
 We denote the set of real numbers by $\mathbb{R}$ and the set of integers by $\mathbb{Z}$. \begin{theorem} Let $x\in\mathbb{R}$. Then there is $n\in\mathbb{Z}$ with $n>x$. \end{theorem}
-= We denote the set of real numbers by $\mathbb{R}$. We denote the set of integers by $\mathbb{Z}$. \begin{theorem} Let $x\in\mathbb{R}$. Then there is $n\in\mathbb{Z}$ with $n>x$. \end{theorem}
+= We write $\mathbb{R}$ for the set of real numbers. \begin{theorem} Let $x\in\mathbb{R}$. Then there is $n\in\mathbb{Z}$ with $n>x$. \end{theorem}
 
 The set of integers is denoted by $\mathbb{Z}$ and the set of rational numbers by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
-= The set of integers is denoted by $\mathbb{Z}$. The set of rational numbers is denoted by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+= We write $\mathbb{Z}$ for the set of integers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
 
 We denote the integers by $\mathbb{Z}$ and the rational numbers by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
-= \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+= We write $\mathbb{Z}$ for the set of integers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
 
 We denote by $\mathbb{N}$ the set of positive integers and by $\mathbb{R}$ the set of real numbers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
-= We denote by $\mathbb{N}$ the set of positive integers. We denote by $\mathbb{R}$ the set of real numbers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+= We denote by $\mathbb{N}$ the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
 
 We denote by $S$ the set of even integers and by $T$ the set of odd integers. \begin{theorem} Then $0\in S$ and $1\in T$. \end{theorem}
 = We denote by $S$ the set of even integers. We denote by $T$ the set of odd integers. \begin{theorem} Then $0\in S$ and $1\in T$. \end{theorem}
 
 We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of even integers. \begin{theorem} We have $\mathbb{Q}\subseteq\mathbb{Z}$. \end{theorem}
-= We denote by $\mathbb{Z}$ the set of integers. We denote by $\mathbb{Q}$ the set of even integers. \begin{theorem} We have $\mathbb{Q}\subseteq\mathbb{Z}$. \end{theorem}
+= We denote the set of integers by $\mathbb{Z}$ and the set of even integers by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Q}\subseteq\mathbb{Z}$. \end{theorem}
 
 Here $n!$ denotes the product of the first $n$ positive integers. \begin{theorem} Let $n\ge1$ be an integer. Then $n!\ge n$. \end{theorem}
 = \begin{theorem} Let $n\ge1$ be an integer. Then $n!\ge n$. \end{theorem}
@@ -16660,16 +16776,16 @@ We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_
 = We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)_{n\ge1}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
 
 We write $\mathbb{N}$ for the set of nonnegative integers. \begin{theorem} Let $(a_n)_{n\in\mathbb{N}}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
-= \begin{theorem} Let $(a_n)_{n\ge0}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
+= We write $\mathbb{N}$ for the set of nonnegative integers. \begin{theorem} Let $(a_n)_{n\ge0}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
 
 We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_0=1$ and $a_{n+1}=2a_n$ for all $n\ge0$. Then $(a_n)$ is increasing. \end{theorem}
 = We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)_{n\ge0}$ be a sequence of real numbers with $a_0=1$ and $a_{n+1}=2a_n$ for all $n\ge0$. Then $(a_n)$ is increasing. \end{theorem}
 
 We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} The sequence $(\frac1n)_{n\in\mathbb{N}}$ is decreasing. \end{theorem}
-= \begin{theorem} The sequence $(\frac1n)_{n\ge1}$ is decreasing. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} The sequence $(\frac1n)_{n\ge1}$ is decreasing. \end{theorem}
 
 Let $\mathbb{N}=\{1,2,\dots\}$, and let $(a_n)$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
-= Let $\mathbb{N}=\{1,2,\dots\}$, and let $(a_n)_{n\ge1}$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
+= Let $\mathbb{N}=\{1,2,\dots\}$. Let $(a_n)$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
 
 # Conventions about two names
 
@@ -16689,7 +16805,7 @@ Let $\mathbb{N}$ denote the set of positive integers and $\mathbb{N}_0$ the set 
 = Let $\mathbb{N}=\{1,2,\dots\}$ and $\mathbb{N}_0=\{0,1,2,\dots\}$. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
 
 Let $\mathbb{Z}$ be the set of integers. \begin{theorem} Let $n\in\mathbb{Z}$. Then $n^2\ge0$. \end{theorem}
-= \begin{theorem} Let $n\in\mathbb{Z}$. Then $n^2\ge0$. \end{theorem}
+= We write $\mathbb{Z}$ for the set of integers. \begin{theorem} Let $n\in\mathbb{Z}$. Then $n^2\ge0$. \end{theorem}
 
 We write $\mathbb{N}$ for the set of positive integers. Throughout this section, $\mathbb{N}$ denotes the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
 ! is introduced anew here
@@ -16727,7 +16843,7 @@ Define $a*b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $a$ and $b$ be r
 ! gives the sign $*$ another meaning than the usual one
 
 We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $f\colon\mathbb{N}\to\mathbb{N}$ be a function with $f(n+1)>f(n)$ for all $n\in\mathbb{N}$. Then $f$ is injective. \end{theorem}
-= \begin{theorem} Let $f\colon\mathbb{Z}_{>0}\to\mathbb{Z}_{>0}$ be a function with $f(n+1)>f(n)$ for all $n\in\mathbb{Z}_{>0}$. Then $f$ is injective. \end{theorem}
+= Let $\mathbb{N}$ denote the set of positive integers. \begin{theorem} Let $f\colon\mathbb{N}\to\mathbb{N}$ be a function such that $f(n)<f(n+1)$ for every $n\in\mathbb{N}$. Then $f$ is injective. \end{theorem}
 
 We set $\mathbb{N}=\{1,2,3,\dots\}$ and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
 = Let $\mathbb{N}=\{1,2,\dots\}$ and $\mathbb{N}_0=\{0,1,2,\dots\}$. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
@@ -16767,7 +16883,7 @@ We have $\left(\sum_{k=1}^{3}k\right)\wedge2=2$.
 # Signs that a sentence of the article explains
 
 We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $x$ be a real number. Then $0\le\{x\}<1$. \end{theorem}
-= We write $\operatorname{fr}(x)$ for the fractional part of $x$. \begin{theorem} Let $x$ be a real number. Then $0\le\operatorname{fr}(x)<1$. \end{theorem}
+= We write $\{x\}$ for the fractional part of a real number $x$. \begin{theorem} Let $x$ be a real number. Then $0\le\{x\}<1$. \end{theorem}
 
 We write $\{x\}$ for $x-\lfloor x\rfloor$. \begin{theorem} Let $x$ be a real number. Then $0\le\{x\}<1$. \end{theorem}
 = \begin{theorem} Let $x$ be a real number. Then $0\le x-\lfloor x\rfloor<1$. \end{theorem}
@@ -16785,13 +16901,69 @@ Here $\log_2x=\log\log x$ is the iterated logarithm. \begin{theorem} We have $\l
 ! gives the sign $\log_2$ another meaning than the usual one
 
 We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $x\in\mathbb{R}\setminus\{1\}$. Then $(x-1)^2>0$. \end{theorem}
-= \begin{theorem} Let $x\in\mathbb{R}\setminus\{1\}$. Then $(x-1)^2>0$. \end{theorem}
+= We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $x$ be a real number with $x\ne1$. Then $(x-1)^2>0$. \end{theorem}
 
 We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $\varepsilon\in\{-1,1\}$. Then $\varepsilon^2=1$. \end{theorem}
-= \begin{theorem} Let $\varepsilon\in\{-1,1\}$. Then $\varepsilon^2=1$. \end{theorem}
+= We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $\varepsilon$ be a real number such that $\varepsilon=-1$ or $\varepsilon=1$. Then $\varepsilon^2=1$. \end{theorem}
 
-We write $A\times B$ for the set of all pairs of elements of $A$ and $B$. \begin{theorem} Let $a$ and $b$ be real numbers. Then $a\times b=b\times a$. \end{theorem}
-= \begin{theorem} Let $a$ and $b$ be real numbers. Then $a\times b=b\times a$. \end{theorem}
+Let $\mathbb{N}$ denote the set of positive integers, and let $(a_n)$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
+= Let $\mathbb{N}$ denote the set of positive integers. Let $(a_n)$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
+
+\begin{theorem} Let $\mathbb{N}$ be the set of positive integers, and let $(a_n)$ be a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+= \begin{theorem} We write $\mathbb{N}$ for the set of positive integers. Let $(a_n)$ be a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+
+\begin{theorem} Let $\mathbb{N}$ be the set of positive integers. Let $f\colon\mathbb{N}\to\mathbb{R}$ be a function with $f(n+1)>f(n)$ for all $n\in\mathbb{N}$. Then $f$ is injective. \end{theorem}
+= \begin{theorem} We write $\mathbb{N}$ for the set of positive integers. Let $f\colon\mathbb{N}\to\mathbb{R}$ be a function with $f(n+1)>f(n)$ for all $n\in\mathbb{N}$. Then $f$ is injective. \end{theorem}
+
+\begin{theorem} Let $\mathbb{N}$ be the set of nonnegative integers. Let $(a_n)$ be a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+= \begin{theorem} We write $\mathbb{N}$ for the set of nonnegative integers. Let $(a_n)$ be a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+
+Let $\mathbb{N}$ be the set of positive integers. \begin{theorem} Let $\mathbb{N}$ be the set of positive integers. Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+= Let $\mathbb{N}$ be the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+
+\begin{theorem} Let $\mathbb{N}$ be the set of even integers. Let $f\colon\mathbb{N}\to\mathbb{R}$ be a bounded function. Then $f$ is bounded. \end{theorem}
+! this sentence makes $\mathbb{N}$ the name of a set of its own
+
+\begin{theorem} Let $\mathbb{N}$ be the set of positive integers and $(a_n)$ a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+! this sentence makes $\mathbb{N}$ the name of a set of its own
+
+Let $\mathbb{R}_+=[0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+$ for the interval $[0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $x\ge0$. \end{theorem}
+
+Let $\mathbb{R}_{>0}$ denote the set of positive real numbers. \begin{theorem} Let $x\in\mathbb{R}_{>0}$. Then $x>0$. \end{theorem}
+= Let $\mathbb{R}_{>0}$ denote the set of all positive real numbers. \begin{theorem} Let $x\in\mathbb{R}_{>0}$. Then $x>0$. \end{theorem}
+
+\begin{theorem} $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \end{theorem}
+= \begin{theorem} We have $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \end{theorem}
+
+# The letter of a phrase may be a Greek one, and a condition behind `or` is about it
+
+Let $\alpha$ be a real number with $\alpha=-1$ or $\alpha=1$. Then $\alpha^2=1$.
+= Let $x$ be a real number with $x=-1$ or $x=1$. Then $x^2=1$.
+
+Let $\lambda$ be a real number with $\lambda<0$ or $\lambda>1$. Then $\lambda^2\ge\lambda$.
+= Let $x$ be a real number such that $x<0$ or $x>1$. Then $x^2\ge x$.
+
+Let $\alpha$ be an integer with $|\alpha|=1$ or $\alpha=0$. Then $\alpha^3=\alpha$.
+= Let $n$ be an integer with $|n|=1$ or $n=0$. Then $n^3=n$.
+
+Let $\varepsilon$ be a positive real number satisfying $\varepsilon<1$ or $\varepsilon\ge2$. Then $\varepsilon>0$.
+= Let $x$ be a positive real number satisfying $x<1$ or $x\ge2$. Then $x>0$.
+
+Suppose that $\alpha$ is a real number with $\alpha<0$ or $\alpha>1$. Then $\alpha^2>\alpha$.
+= Suppose that $x$ is a real number with $x<0$ or $x>1$. Then $x^2>x$.
+
+For every real number $\alpha$ with $\alpha<0$ or $\alpha>1$ we have $\alpha^2>\alpha$.
+= For every real number $x$ with $x<0$ or $x>1$ we have $x^2>x$.
+
+Let $x$ be a real number with $x>0$ or $y>0$. Then $x^2\ge0$.
+= Let $y$ be a real number. Let $x$ be a real number with $x>0$ or $y>0$. Then $x^2\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(0)=1$ or $c=1$. Then $f(0)^2\ge0$.
+= Let $c$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(0)=1$ or $c=1$. Then $f(0)^2\ge0$.
+
+Every real number greater than $\mu$ is positive.
+! say what kind of object $\mu$ is
 
 # A noun in the plural counts for every letter behind it, whatever relation stands between the letters
 
@@ -17368,13 +17540,22 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x>M$
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $M>0$, if $f(x)\ge0$ whenever $x>M$, then $f(M+1)\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x+1)\ge0$ for all $x\ge0$ if $f(x)\ge0$ whenever $x\ge0$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x+1)\ge0$ for all $x\ge0$ if $f(t)\ge0$ whenever $t\ge0$.
+! the range behind a statement introduces $x$ again
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x+1)\ge0$ for all $x\ge0$ if $f(t)\ge0$ whenever $t\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ for all $t\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x\ge0$ implies $f(x)\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $t\ge0$ implies $f(t)\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+! x is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $t\ge0$ implies $f(t)\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ for all $t\ge0$, then $f(x+1)\ge0$ for all $x\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ whenever $x\ge0$ and $f(x)\le1$ whenever $x\le0$, then $f(x)\ge0$ for all $x\ge1$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ whenever $t\ge0$ and $f(t)\le1$ whenever $t\le0$, then $f(x)\ge0$ for all $x\ge1$.
+! the range at the end introduces $x$ again
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ whenever $t\ge0$ and $f(t)\le1$ whenever $t\le0$, then $f(x)\ge0$ for all $x\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(s)\ge0$ for all $s\ge0$ and $f(t)\le1$ for all $t\le0$, then $f(x)\ge0$ for all $x\ge1$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ for $x\ge0$, then $f(x)\ge0$ for some $x\in[0,1]$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ for $t\ge0$, then $f(x)\ge0$ for some $x\in[0,1]$.
@@ -17525,6 +17706,9 @@ Let $a$ be a real number. Then $a^2>a$ and $a^3>a^2$ as soon as $a>1$.
 ! the condition at the end may be one of the last statement alone or of both
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $x\le y$ and that $x>0$ implies $f(x)>0$. Then $f(1)>0$.
+! x is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $x\le y$ and that $t>0$ implies $f(t)>0$. Then $f(1)>0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le f(y)$ for all $x\le y$. Suppose that $x>0$ implies $f(x)>0$. Then $f(1)>0$.
 
 # The letter of an existence sentence, where the words may mean it or a new one
@@ -17839,6 +18023,345 @@ For every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>0$ if $x>0$, we h
 
 For every function $f\colon\mathbb{R}\to\mathbb{R}$ satisfying $f(x)>0$ if $x>0$, we have $f(1)>0$.
 = For every function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)>0$ whenever $x>0$ we have $f(1)>0$.
+
+# A word that the article defines for functions on a set is said of these functions
+
+\begin{definition} A function $f\colon\mathbb{R}\to\mathbb{Z}$ is called \emph{tame} if $f(1)\le1$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{Z}$ be a tame function. Then $f(1)\le2$. \end{lemma}
+= \begin{definition} A function $f\colon\mathbb{R}\to\mathbb{Z}$ is called \emph{tame} if $f(1)\le1$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{Z}$ be a function. Suppose that $f$ is tame. Then $f(1)\le2$. \end{lemma}
+
+# `open` of a subset is meant in the space that its noun names, and `normal` of a subgroup in the group
+#vocab structures
+
+Let $X$ be a connected space and let $A$ be a nonempty open and closed subset of $X$. Then $A=X$.
+= Let $X$ be a connected space and let $A$ be a closed subset of $X$ that is nonempty and open in $X$. Then $A=X$.
+
+Let $X$ be a topological space and let $A$ be a finite open subset of $X$. Then $X\setminus A$ is closed.
+= Let $X$ be a topological space and let $A$ be an open subset of $X$ that is finite. Then $X\setminus A$ is closed.
+
+Let $G$ be a group and let $H$ be a subgroup of $G$ that is not normal. Then $H\ne G$.
+= Let $G$ be a group and let $H$ be a subgroup of $G$. If $H$ is not normal in $G$, then $H\ne G$.
+
+Let $G$ be a group and let $H$ be a normal abelian subgroup of $G$. Then $H$ is normal in $G$.
+= Let $G$ be a group and let $H$ be a subgroup of $G$ that is normal in $G$ and abelian. Then $H$ is normal in $G$.
+
+Let $G$ be a group. Every subgroup of $G$ that is normal and abelian is normal in $G$.
+= Let $G$ be a group. If $H$ is a subgroup of $G$ that is normal in $G$ and abelian, then $H$ is normal in $G$.
+
+Let $X$ be a normal space and let $A$ be a closed subset of $X$. Then $A$ is normal.
+~ Let $X$ be a normal space and let $A$ be a closed subset of $X$. Then $A$ is normal in $X$.
+
+# A word that the article defines for the maps $f\colon X\to Y$ takes the set from the map that it is said of
+#vocab structures
+
+\begin{definition}Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be metric spaces, and let $g\colon Y\to Z$ be a short map. Then $g$ is continuous.\end{theorem}
+= \begin{definition}Let $U$ and $V$ be metric spaces. A map $f\colon U\to V$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in U$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be metric spaces, and let $g\colon Y\to Z$ be a short map. Then $g$ is continuous.\end{theorem}
+
+\begin{definition}Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $f\colon Y\to X$ be a map. If $f$ is short, then $f$ is continuous.\end{theorem}
+= \begin{definition}Let $U$ and $V$ be metric spaces. A map $f\colon U\to V$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in U$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $f\colon Y\to X$ be a map. If $f$ is short, then $f$ is continuous.\end{theorem}
+
+\begin{definition}Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be metric spaces, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be short maps. Then $g\circ f$ is short.\end{theorem}
+= \begin{definition}Let $U$ and $V$ be metric spaces. A map $f\colon U\to V$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in U$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be metric spaces, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be maps. If $f$ is short and $g$ is short, then $g\circ f$ is short.\end{theorem}
+
+\begin{definition}Let $X$ be a metric space. A map $f\colon X\to X$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $f\colon X\to Y$ be a short map. Then $f$ is continuous.\end{theorem}
+! is defined for the objects
+
+\begin{definition}Let $X$ be a metric space. A map $f\colon X\to X$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $f\colon Y\to Y$ be a short map. Then $f$ is continuous.\end{theorem}
+= \begin{definition}Let $U$ be a metric space. A map $f\colon U\to U$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in U$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $f\colon Y\to Y$ be a short map. Then $f$ is continuous.\end{theorem}
+
+\begin{definition}Let $X$ be a metric space. A point $x\in X$ is called \emph{far} if $d(x,y)\ge1$ for all $y\in X$ with $y\ne x$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $y\in Y$ be far. Then $d(y,z)\ge1$ for all $z\in Y$ with $z\ne y$.\end{theorem}
+= \begin{definition}Let $U$ be a metric space. A point $x\in U$ is called \emph{far} if $d(x,y)\ge1$ for all $y\in U$ with $y\ne x$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $y\in Y$ be far. Then $d(y,z)\ge1$ for all $z\in Y$ with $z\ne y$.\end{theorem}
+
+\begin{definition}Let $X$ be a metric space and let $A$ be a subset of $X$. We say that $A$ is \emph{tame} if $d(x,y)\le1$ for all $x,y\in A$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $B$ be a tame subset of $Y$. Then $B$ is bounded.\end{theorem}
+= \begin{definition}Let $U$ be a metric space and let $A$ be a subset of $U$. We say that $A$ is \emph{tame} if $d(x,y)\le1$ for all $x,y\in A$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, and let $B$ be a tame subset of $Y$. Then $B$ is bounded.\end{theorem}
+
+\begin{definition}Let $G$ and $H$ be groups. A homomorphism $\varphi\colon G\to H$ is called \emph{trivial} if $\varphi(g)=1$ for all $g\in G$.\end{definition} \begin{theorem}Let $G$, $H$ and $K$ be groups, and let $\psi\colon H\to K$ be a trivial homomorphism. Then $\psi(h)=1$ for all $h\in H$.\end{theorem}
+= \begin{definition}Let $L$ and $M$ be groups. A homomorphism $\varphi\colon L\to M$ is called \emph{trivial} if $\varphi(g)=1$ for all $g\in L$.\end{definition} \begin{theorem}Let $G$, $H$ and $K$ be groups, and let $\psi\colon H\to K$ be a trivial homomorphism. Then $\psi(h)=1$ for all $h\in H$.\end{theorem}
+
+\begin{definition}Let $a<b$ be real numbers. A function $f\colon[a,b]\to\mathbb{R}$ is called \emph{flat} if $f(a)=f(b)$.\end{definition} \begin{theorem}Let $a<b$ be real numbers and let $f\colon\mathbb{R}\to\mathbb{R}$ be a flat function. Then $f(b)=f(a)$.\end{theorem}
+! flat
+
+# A list of letters: the noun counts for all of them, and a letter behind a range is one of its letters
+
+Let $0<a<1$ and $b$ be real numbers. Then $ab\le|b|$.
+= Let $a$ and $b$ be real numbers with $0<a<1$. Then $ab\le|b|$.
+
+Let $x\in[0,1]$ and $y$ be real numbers. Then $xy\le|y|$.
+= Let $x$ and $y$ be real numbers with $x\in[0,1]$. Then $xy\le|y|$.
+
+Let $a_n=2^n$ for every integer $n\ge0$. Then $a_{m+n}=a_ma_n$ for all nonnegative integers $m$ and $n$.
+= Let $a_n=2^n$ for every integer $n\ge0$. Then for all nonnegative integers $m$ and $n$ we have $a_{m+n}=a_ma_n$.
+
+Let $a_n=2^n$ for $n\ge1$. Then $a_ma_n\ge1$ for all positive integers $m$ and $n$.
+= Let $a_n=2^n$ for $n\ge1$. Then $a_ka_l\ge1$ for all positive integers $k$ and $l$.
+
+Let $n$ be a positive integer. Then $m+n\ge2$ for all positive integers $m$ and $n$.
+= Let $n$ be a positive integer. Then $k+l\ge2$ for all positive integers $k$ and $l$.
+
+Let $n$ be a positive integer. Then $m\ge1$ for all positive integers $m$ and $n>2$.
+! names no letter of the range
+
+# A plural noun for numbers is not said of a letter that one gives to other numbers
+
+For all primes $p\le x$ we have $p\le x+1$.
+= For every real number $x$ and every prime $p$ with $p\le x$ we have $p\le x+1$.
+
+For all primes $p\le x$ we have $p\le x+1$.
+~ For all primes $p$ and $x$ with $p\le x$ we have $p\le x+1$.
+
+For all integers $n>1/\varepsilon$ we have $n\varepsilon>1$ or $\varepsilon\le0$.
+= For every real number $\varepsilon$ and every integer $n$ with $n>1/\varepsilon$ we have $n\varepsilon>1$ or $\varepsilon\le0$.
+
+For all primes $p<n$ we have $p<n+1$.
+= For every integer $n$ and every prime $p$ with $p<n$ we have $p<n+1$.
+
+For all primes $p\mid n$ we have $p\le|n|$ or $n=0$.
+= For every integer $n$ and every prime $p$ with $p\mid n$ we have $p\le|n|$ or $n=0$.
+
+For all primes $p\mid n$ we have $p\le|n|$ or $n=0$.
+~ For all primes $p$ and $n$ with $p\mid n$ we have $p\le|n|$ or $n=0$.
+
+Let $n$ be a positive integer. For all primes $p\mid n$ we have $p\le n$.
+= Let $n$ be a positive integer. For every prime $p$ with $p\mid n$ we have $p\le n$.
+
+We have $p\le x+1$ for all primes $p\le x$.
+= For every real number $x$ and every prime $p$ with $p\le x$ we have $p\le x+1$.
+
+For all integers $m<x$ and $n<x$ we have $m+n<2x$.
+= For every real number $x$, every integer $m$ with $m<x$ and every integer $n$ with $n<x$ we have $m+n<2x$.
+
+Let $n<x$ be integers. Then $n+1\le x$.
+= Let $n$ and $x$ be integers with $n<x$. Then $n+1\le x$.
+
+If $n<x$ are integers, then $n+1\le x$.
+= Let $n$ and $x$ be integers with $n<x$. Then $n+1\le x$.
+
+There are integers $n<x$ with $n+x=3$.
+= There are integers $n$ and $x$ with $n<x$ and $n+x=3$.
+
+For all primes $p\ne q$ we have $p-q\ne0$.
+= For all primes $p$ and $q$ with $p\ne q$ we have $p-q\ne0$.
+
+For all integers $a<b+1$ we have $a\le b$.
+= For all integers $a$ and $b$ with $a<b+1$ we have $a\le b$.
+
+For all integers $a<b+1$ we have $a\le b$.
+~ For every real number $b$ and every integer $a$ with $a<b+1$ we have $a\le b$.
+
+For all integers $a<b+1$ and $c$ we have $a+c<b+c+1$.
+= For all integers $a$, $b$ and $c$ with $a<b+1$ we have $a+c<b+c+1$.
+
+For all integers $n>x$ we have $n+1>x$. For all integers $m>x$ we have $m+2>x$.
+= For every integer $n>x$ we have $n+1>x$. For every integer $m>x$ we have $m+2>x$.
+
+For every set $A\subseteq\mathbb{R}$ and $B$ we have $A\cap B\subseteq A$.
+! no form reads
+
+# A word that the article defines for the points of a set of numbers is meant in the set of the point
+
+\begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. Then every point $x\in F$ is lonely.\end{theorem}
+= \begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. Then every $x\in F$ is lonely.\end{theorem}
+
+\begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. If $x\in F$, then $x$ is lonely.\end{theorem}
+= \begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. Then every $x\in F$ is lonely.\end{theorem}
+
+\begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. Then every $x\in F$ is lonely.\end{theorem}
+~ \begin{definition}Let $E\subseteq\mathbb{R}$ be a set. A point $x\in E$ is called \emph{lonely} if there is a $\delta>0$ such that $|x-y|\ge\delta$ for all $y\in E$ with $y\ne x$.\end{definition} \begin{theorem}Let $E,F\subseteq\mathbb{R}$ be finite sets. Then every $x\in E$ is lonely.\end{theorem}
+
+\begin{definition}Let $n$ be a positive integer. A set $A\subseteq\{1,\dots,n\}$ is called \emph{full} if $n\in A$.\end{definition} \begin{theorem}Let $m$ and $n$ be positive integers. Then every set $A\subseteq\{1,\dots,m\}$ that is full contains $m$.\end{theorem}
+= \begin{definition}Let $k$ be a positive integer. A set $A\subseteq\{1,\dots,k\}$ is called \emph{full} if $k\in A$.\end{definition} \begin{theorem}Let $m$ and $n$ be positive integers. Then every set $A\subseteq\{1,\dots,m\}$ that is full contains $m$.\end{theorem}
+
+\begin{definition}Let $n$ be a positive integer. An integer $k\in\{1,\dots,n\}$ is called \emph{low} if $2k\le n$.\end{definition} \begin{theorem}Let $m$ and $n$ be positive integers and let $k\in\{1,\dots,m\}$ be low. Then $2k\le m$.\end{theorem}
+= \begin{definition}Let $l$ be a positive integer. An integer $k\in\{1,\dots,l\}$ is called \emph{low} if $2k\le l$.\end{definition} \begin{theorem}Let $m$ and $n$ be positive integers and let $k\in\{1,\dots,m\}$ be low. Then $2k\le m$.\end{theorem}
+
+\begin{definition}Let $n$ be a positive integer. A set $A\subseteq\{1,\dots,n\}$ is called \emph{full} if $n\in A$.\end{definition} \begin{theorem}Let $n\ge2$ be an integer and let $A\subseteq\{1,\dots,n-1\}$ be full. Then $A$ is nonempty.\end{theorem}
+= \begin{definition}Let $k$ be a positive integer. A set $A\subseteq\{1,\dots,k\}$ is called \emph{full} if $k\in A$.\end{definition} \begin{theorem}Let $n\ge2$ be an integer and let $A\subseteq\{1,\dots,n-1\}$ be full. Then $A$ is nonempty.\end{theorem}
+
+# A word of the article in front of `and`
+
+\begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be a tame and increasing sequence of real numbers. Then $(a_n)$ converges. \end{lemma}
+= \begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be an increasing and tame sequence of real numbers. Then $(a_n)$ converges. \end{lemma}
+
+\begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Every tame and increasing sequence of real numbers converges. \end{lemma}
+= \begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be an increasing and tame sequence of real numbers. Then $(a_n)$ converges. \end{lemma}
+
+\begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Every sequence of real numbers that is tame and increasing converges. \end{lemma}
+= \begin{definition} A sequence $(a_n)$ of real numbers is called \emph{tame} if $a_n\le1$ for all $n$. \end{definition} \begin{lemma} Let $(a_n)$ be an increasing and tame sequence of real numbers. Then $(a_n)$ converges. \end{lemma}
+
+\begin{definition} A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f(x)\le1$ for all $x$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a tame and continuous function. Then $f(0)\le1$. \end{lemma}
+= \begin{definition} A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{tame} if $f(x)\le1$ for all $x$. \end{definition} \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Suppose that $f$ is tame. Then $f(0)\le1$. \end{lemma}
+
+# The noun of an index letter in a claim
+
+If $n^2$ is even, then the integer $n$ is even.
+= If $n$ is an integer and $n^2$ is even, then $n$ is even.
+
+The integer $n$ is even if $n^2$ is even.
+= If $n$ is an integer and $n^2$ is even, then $n$ is even.
+
+# A word that the article defines for the elements of a structure takes the structure from the element
+#vocab structures
+
+\begin{definition}Let $G$ be a group. An element $x\in G$ is called \emph{shy} if $xy=yx$ for all $y\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, and let $x,y\in H$ be shy. Then $xy^{-1}$ is shy.\end{theorem}
+= \begin{definition}Let $K$ be a group. An element $x\in K$ is called \emph{shy} if $xy=yx$ for all $y\in K$.\end{definition} \begin{theorem}Let $H$ be a group and let $G$ be a group. Let $x$ and $y$ be shy elements of $H$. Then $xy^{-1}$ is shy.\end{theorem}
+
+\begin{definition}Let $G$ be a group. An element $x\in G$ is called \emph{shy} if $xy=yx$ for all $y\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups. If every element of $H$ is shy, then $H$ is abelian.\end{theorem}
+= \begin{definition}Let $G$ be a group. An element $x\in G$ is called \emph{shy} if $xy=yx$ for all $y\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups. If all elements of $H$ are shy, then $H$ is abelian.\end{theorem}
+
+\begin{definition}Let $X$ be a metric space and let $A\subseteq X$. A point $a\in A$ is called \emph{lonely} if $d(a,b)\ge1$ for all $b\in A$ with $b\ne a$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces, let $B\subseteq Y$ and let $b\in B$ be lonely. Then $d(b,c)\ge1$ for all $c\in B$ with $c\ne b$.\end{theorem}
+! lies in $Y$
+
+\begin{definition}Let $X$ be a metric space. A set $A\subseteq X$ is called \emph{wide} if for every $x\in X$ there is an $a\in A$ with $d(x,a)\le1$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces and let $A,B\subseteq Y$. If $A$ is wide, then $A\cup B$ is wide.\end{theorem}
+= \begin{definition}Let $Z$ be a metric space. A set $A\subseteq Z$ is called \emph{wide} if for every $x\in Z$ there is an $a\in A$ with $d(x,a)\le1$.\end{definition} \begin{theorem}Let $X$ and $Y$ be metric spaces and let $A$ and $B$ be subsets of $Y$. If $A$ is wide, then $A\cup B$ is wide.\end{theorem}
+
+# A subset of a space that is normal is a normal space
+#vocab structures
+
+Let $X$ be a topological space and let $A$ be a closed subset of $X$ that is normal. Then $A=X$ or $A\ne X$.
+= Let $X$ be a topological space and let $A$ be a closed subset of $X$. Suppose that $A$ is normal. Then $A=X$ or $A\ne X$.
+
+# A subgroup that a formula gives is normal in the group around it, and no normal space
+
+Let $f\colon G\to H$ be a homomorphism of groups. Then $\ker f$ is normal.
+= Let $f\colon G\to H$ be a homomorphism of groups. Then $\ker f$ is normal in $G$.
+
+Let $f\colon G\to H$ be a homomorphism of groups. Then the kernel of $f$ is normal.
+= Let $f\colon G\to H$ be a homomorphism of groups. Then $\ker f$ is normal in $G$.
+
+Let $G$ be a group. Then the center of $G$ is normal.
+= Let $G$ be a group. Then the center of $G$ is normal in $G$.
+
+The center of a group is normal.
+= Let $G$ be a group. Then the center of $G$ is normal in $G$.
+
+Let $G$ be a group and let $M$ and $N$ be normal subgroups of $G$. Then $M\cap N$ is normal.
+= Let $G$ be a group and let $M$ and $N$ be normal subgroups of $G$. Then $M\cap N$ is normal in $G$.
+
+Let $G$ and $H$ be groups, let $f\colon G\to H$ be a surjective homomorphism, and let $N$ be a normal subgroup of $G$. Then $f(N)$ is normal.
+= Let $G$ and $H$ be groups, let $f\colon G\to H$ be a surjective homomorphism, and let $N$ be a normal subgroup of $G$. Then $f(N)$ is normal in $H$.
+
+Let $G$ and $H$ be groups, let $f\colon G\to H$ be a homomorphism, and let $N$ be a normal subgroup of $H$. Then $f^{-1}(N)$ is normal.
+= Let $G$ and $H$ be groups, let $f\colon G\to H$ be a homomorphism, and let $N$ be a normal subgroup of $H$. Then $f^{-1}(N)$ is normal in $G$.
+
+Let $G$ be a group, let $H$ be a subgroup of $G$ and let $N$ be a normal subgroup of $G$. Then $H\cap N$ is normal.
+! nothing says in which group it is meant
+
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then the center of $H$ is normal.
+! nothing says in which group it is meant
+
+# A set in a space that a formula gives is open in this space
+
+Let $X$ be a metric space, let $x\in X$ and let $r>0$. Then the set $\{y\in X:d(x,y)<r\}$ is open.
+= Let $X$ be a metric space, let $x\in X$ and let $r>0$. Then the set $\{y\in X:d(x,y)<r\}$ is open in $X$.
+
+Let $X$ be a topological space and let $f\colon X\to\mathbb{R}$ be a continuous function. Then the set $\{x\in X:f(x)=0\}$ is closed.
+= Let $X$ be a topological space and let $f\colon X\to\mathbb{R}$ be a continuous function. Then the set $\{x\in X:f(x)=0\}$ is closed in $X$.
+
+Let $X$ be a topological space and let $(U_n)$ be a sequence of open subsets of $X$. Then $\bigcup_{n=1}^\infty U_n$ is open.
+= Let $X$ be a topological space and let $(U_n)$ be a sequence of open subsets of $X$. Then $\bigcup_{n=1}^\infty U_n$ is open in $X$.
+
+Let $X$ be a topological space, let $A$ be a subset of $X$ and let $f\colon X\to\mathbb{R}$ be a continuous function. Then the set $\{x\in A:f(x)>0\}$ is open.
+! `open` can be meant in
+
+Let $X$ be a topological space. Then $X$ is open.
+! nothing says here in which structure it is meant
+
+# A word of the article said of a composition, an image or a preimage takes the sets from the maps
+
+\begin{definition}Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be sets, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be onto maps. Then $g\circ f$ is onto.\end{theorem}
+= \begin{definition}Let $U$ and $V$ be sets. A map $f\colon U\to V$ is called \emph{onto} if for every $y\in V$ there is $x\in U$ with $f(x)=y$.\end{definition} \begin{theorem}Let $X$, $Y$ and $Z$ be sets, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be onto maps. Then $g\circ f$ is onto.\end{theorem}
+
+\begin{definition}Let $G$ be a group. An element $z\in G$ is called \emph{shy} if $zg=gz$ for all $g\in G$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, and let $f\colon G\to H$ be a surjective homomorphism. If $a\in G$ is shy, then $f(a)$ is shy.\end{theorem}
+~ \begin{definition}Let $K$ be a group. An element $z\in K$ is called \emph{shy} if $zg=gz$ for all $g\in K$.\end{definition} \begin{theorem}Let $G$ and $H$ be groups, let $f\colon G\to H$ be a surjective homomorphism and let $a$ be a shy element of $G$. Then $f(a)$ is a shy element of $G$.\end{theorem}
+
+\begin{definition}Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{tame} if $A$ is open in $X$ and closed in $X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a homeomorphism, and let $A$ be a tame subset of $X$. Then $f(A)$ is tame.\end{theorem}
+~ \begin{definition}Let $Z$ be a topological space. A subset $A$ of $Z$ is called \emph{tame} if $A$ is open in $Z$ and closed in $Z$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a homeomorphism, and let $A$ be a tame subset of $X$. Then $f(A)$ is a tame subset of $X$.\end{theorem}
+
+\begin{definition}Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{tame} if $A$ is open in $X$ and closed in $X$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a continuous map, and let $B$ be a tame subset of $Y$. Then $f^{-1}(B)$ is tame.\end{theorem}
+~ \begin{definition}Let $Z$ be a topological space. A subset $A$ of $Z$ is called \emph{tame} if $A$ is open in $Z$ and closed in $Z$.\end{definition} \begin{theorem}Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a continuous map, and let $B$ be a tame subset of $Y$. Then $f^{-1}(B)$ is a tame subset of $Y$.\end{theorem}
+
+# A word that the vocabulary knows for one kind of structures is not said of another kind
+#vocab structures
+
+Every nonabelian simple group is perfect.
+! the vocabulary knows `perfect` for fields only
+
+Let $G$ be a perfect group and let $N$ be a normal subgroup of $G$. Then $G/N$ is perfect.
+! $G$ is a group here
+
+Let $R$ be a commutative ring. If $R$ is simple, then $R$ is a field.
+! the vocabulary knows `simple` for groups only, and $R$ is a ring here
+
+Every simple module over a commutative ring is cyclic.
+! the vocabulary knows `simple` for groups only
+
+Every principal ideal domain is normal.
+! the vocabulary knows `normal` for topological spaces only
+
+Let $K$ be a field of characteristic $0$. Then every algebraic extension of $K$ is separable.
+! the vocabulary knows `separable` for topological spaces only
+
+Every finite lattice is complete.
+! say `a complete lattice`
+
+Let $G$ be a compact group. Then $G$ is finite.
+! define the word for it in the article (`A group $G$ is called \emph{compact} if
+
+Let $R$ be a commutative Noetherian ring and let $I$ be an ideal of $R$. Then $I$ is finitely generated.
+! $I$ is an ideal here
+
+Let $R$ be a commutative ring and let $M$ be a module over $R$. If $M$ is finitely generated, then $M$ is finite.
+! say `a finitely generated module over $R$`
+
+\begin{definition} A ring $R$ is called \emph{tame} if $R$ is simple. \end{definition} \begin{theorem} Every field is tame. \end{theorem}
+! the vocabulary knows `simple` for groups only, and here it is said of a ring
+
+Every finite integral domain is a perfect field.
+= Let $R$ be a finite integral domain. Then $R$ is a perfect field.
+
+Every algebraically closed field is perfect.
+= Let $K$ be an algebraically closed field. Then $K$ is perfect.
+
+Every subspace of a separable metric space is separable.
+= Let $X$ be a separable metric space and let $Y$ be a subspace of $X$. Then $Y$ is separable.
+
+\begin{definition} A group $G$ is called \emph{perfect} if for every $x\in G$ there are $a,b\in G$ with $x=ab$. \end{definition} \begin{theorem} Every nonabelian simple group is perfect. \end{theorem}
+= \begin{definition} A group $H$ is called \emph{perfect} if for every $y\in H$ there are $a,b\in H$ with $y=ab$. \end{definition} \begin{theorem} Let $G$ be a nonabelian simple group. Then $G$ is perfect. \end{theorem}
+
+# A homomorphism of rings is a ring homomorphism, one of vector spaces a linear map
+#vocab structures
+
+Let $R$ and $S$ be rings, and let $f\colon R\to S$ be a homomorphism. Then $f(a+b)=f(a)+f(b)$ for all $a,b\in R$.
+= Let $R$ and $S$ be rings, and let $f\colon R\to S$ be a ring homomorphism. Then $f(a+b)=f(a)+f(b)$ for all $a,b\in R$.
+
+Let $K$ and $L$ be fields. Every homomorphism $f\colon K\to L$ is injective.
+= Let $K$ and $L$ be fields. Every ring homomorphism $f\colon K\to L$ is injective.
+
+Let $V$ and $W$ be vector spaces, and let $f\colon V\to W$ be a homomorphism. Then $f(0)=0$.
+= Let $V$ and $W$ be vector spaces, and let $f\colon V\to W$ be a linear map. Then $f(0)=0$.
+
+Let $V$ and $W$ be vector spaces over a field $K$, and let $f\colon V\to W$ be an isomorphism. Then $f(cv)=cf(v)$ for all $c\in K$ and $v\in V$.
+= Let $V$ and $W$ be vector spaces over a field $K$, and let $f\colon V\to W$ be a linear isomorphism. Then $f(cv)=cf(v)$ for all $c\in K$ and $v\in V$.
+
+Let $G$ and $H$ be groups, and let $f\colon G\to H$ be a homomorphism. Then $f(1)=1$.
+= Let $G$ and $H$ be groups, and let $f\colon G\to H$ be a group homomorphism. Then $f(1)=1$.
+
+Let $R$ and $S$ be isomorphic rings. If $R$ is a field, then $S$ is a field.
+= Let $R$ and $S$ be rings such that there is an isomorphism $f\colon S\to R$. If $R$ is a field, then $S$ is a field.
+
+Let $V$ and $W$ be vector spaces over a field $K$. If $V$ and $W$ are isomorphic, then $\dim V=\dim W$.
+= Let $V$ and $W$ be vector spaces over a field $K$. If there is a linear isomorphism $f\colon V\to W$, then $\dim V=\dim W$.
+
+Let $R$ and $S$ be rings, and let $f\colon R\to S$ be a group homomorphism. Then $f(0)=0$.
+! say what is respected (`a ring homomorphism`
+
+Let $R$ be a ring and let $G$ be a group. If $R$ is isomorphic to $G$, then $R$ is finite.
+! one of the two objects is a ring, the other a group
+
+Let $L$ and $M$ be isomorphic lattices. If $L$ is finite, then $M$ is finite.
+! each of the two objects is an ordered set
+
+Let $V$ and $W$ be vector spaces, and let $f\colon V\to W$ be a linear map. Then $f$ is continuous.
+! the vocabulary knows `continuous` for maps between topological spaces only
 
 # A closed range about two letters: `$0\le x\le y$` as `$0<x<y$`
 

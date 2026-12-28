@@ -19,4 +19,4 @@ set_option maxHeartbeats 0
 def NaturalUnread.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "realsets", "realfunctions", "calculus", "types"]
 
-#leanify_article NaturalUnread "article.tex" "fnv1a64:bc2e2749aed51163" with NaturalUnread.vocabulary
+#leanify_article NaturalUnread "article.tex" "fnv1a64:a1b85f7aba6e5046" with NaturalUnread.vocabulary
