@@ -3894,7 +3894,7 @@ There is $x\in\mathbb{R}_+$ with $2x=x$, where $\mathbb{R}_+=(0,\infty)$.
 ~ There is $x\in\mathbb{R}_+$ with $2x=x$.
 
 $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
-= We have $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
 
 Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then $\mathbb{N}=B\cup A$.
 = Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then we have $\mathbb{N}=B\cup A$.
@@ -16607,25 +16607,25 @@ We write $\|x\|=|x_1|+|x_2|$ for $x\in\mathbb{R}^2$. \begin{theorem} Let $x\in\m
 ! says what $\|x\|$ means in this article
 
 We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of rational numbers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
-= We denote by $\mathbb{Z}$ the set of integers. We denote by $\mathbb{Q}$ the set of rational numbers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+= We write $\mathbb{Z}$ for the set of integers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
 
 We denote the set of real numbers by $\mathbb{R}$ and the set of integers by $\mathbb{Z}$. \begin{theorem} Let $x\in\mathbb{R}$. Then there is $n\in\mathbb{Z}$ with $n>x$. \end{theorem}
-= We denote the set of real numbers by $\mathbb{R}$. We denote the set of integers by $\mathbb{Z}$. \begin{theorem} Let $x\in\mathbb{R}$. Then there is $n\in\mathbb{Z}$ with $n>x$. \end{theorem}
+= We write $\mathbb{R}$ for the set of real numbers. \begin{theorem} Let $x\in\mathbb{R}$. Then there is $n\in\mathbb{Z}$ with $n>x$. \end{theorem}
 
 The set of integers is denoted by $\mathbb{Z}$ and the set of rational numbers by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
-= The set of integers is denoted by $\mathbb{Z}$. The set of rational numbers is denoted by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+= We write $\mathbb{Z}$ for the set of integers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
 
 We denote the integers by $\mathbb{Z}$ and the rational numbers by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
-= \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
+= We write $\mathbb{Z}$ for the set of integers. \begin{theorem} We have $\mathbb{Z}\subseteq\mathbb{Q}$. \end{theorem}
 
 We denote by $\mathbb{N}$ the set of positive integers and by $\mathbb{R}$ the set of real numbers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
-= We denote by $\mathbb{N}$ the set of positive integers. We denote by $\mathbb{R}$ the set of real numbers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+= We denote by $\mathbb{N}$ the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
 
 We denote by $S$ the set of even integers and by $T$ the set of odd integers. \begin{theorem} Then $0\in S$ and $1\in T$. \end{theorem}
 = We denote by $S$ the set of even integers. We denote by $T$ the set of odd integers. \begin{theorem} Then $0\in S$ and $1\in T$. \end{theorem}
 
 We denote by $\mathbb{Z}$ the set of integers and by $\mathbb{Q}$ the set of even integers. \begin{theorem} We have $\mathbb{Q}\subseteq\mathbb{Z}$. \end{theorem}
-= We denote by $\mathbb{Z}$ the set of integers. We denote by $\mathbb{Q}$ the set of even integers. \begin{theorem} We have $\mathbb{Q}\subseteq\mathbb{Z}$. \end{theorem}
+= We denote the set of integers by $\mathbb{Z}$ and the set of even integers by $\mathbb{Q}$. \begin{theorem} We have $\mathbb{Q}\subseteq\mathbb{Z}$. \end{theorem}
 
 Here $n!$ denotes the product of the first $n$ positive integers. \begin{theorem} Let $n\ge1$ be an integer. Then $n!\ge n$. \end{theorem}
 = \begin{theorem} Let $n\ge1$ be an integer. Then $n!\ge n$. \end{theorem}
@@ -16744,16 +16744,16 @@ We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_
 = We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)_{n\ge1}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
 
 We write $\mathbb{N}$ for the set of nonnegative integers. \begin{theorem} Let $(a_n)_{n\in\mathbb{N}}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
-= \begin{theorem} Let $(a_n)_{n\ge0}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
+= We write $\mathbb{N}$ for the set of nonnegative integers. \begin{theorem} Let $(a_n)_{n\ge0}$ be a convergent sequence of real numbers. Then $(a_n)$ is bounded. \end{theorem}
 
 We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)$ be a sequence of real numbers with $a_0=1$ and $a_{n+1}=2a_n$ for all $n\ge0$. Then $(a_n)$ is increasing. \end{theorem}
 = We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $(a_n)_{n\ge0}$ be a sequence of real numbers with $a_0=1$ and $a_{n+1}=2a_n$ for all $n\ge0$. Then $(a_n)$ is increasing. \end{theorem}
 
 We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} The sequence $(\frac1n)_{n\in\mathbb{N}}$ is decreasing. \end{theorem}
-= \begin{theorem} The sequence $(\frac1n)_{n\ge1}$ is decreasing. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} The sequence $(\frac1n)_{n\ge1}$ is decreasing. \end{theorem}
 
 Let $\mathbb{N}=\{1,2,\dots\}$, and let $(a_n)$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
-= Let $\mathbb{N}=\{1,2,\dots\}$, and let $(a_n)_{n\ge1}$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
+= Let $\mathbb{N}=\{1,2,\dots\}$. Let $(a_n)$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
 
 # Conventions about two names
 
@@ -16773,7 +16773,7 @@ Let $\mathbb{N}$ denote the set of positive integers and $\mathbb{N}_0$ the set 
 = Let $\mathbb{N}=\{1,2,\dots\}$ and $\mathbb{N}_0=\{0,1,2,\dots\}$. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
 
 Let $\mathbb{Z}$ be the set of integers. \begin{theorem} Let $n\in\mathbb{Z}$. Then $n^2\ge0$. \end{theorem}
-= \begin{theorem} Let $n\in\mathbb{Z}$. Then $n^2\ge0$. \end{theorem}
+= We write $\mathbb{Z}$ for the set of integers. \begin{theorem} Let $n\in\mathbb{Z}$. Then $n^2\ge0$. \end{theorem}
 
 We write $\mathbb{N}$ for the set of positive integers. Throughout this section, $\mathbb{N}$ denotes the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
 ! is introduced anew here
@@ -16811,7 +16811,7 @@ Define $a*b=a+b+ab$ for $a,b\in\mathbb{R}$. \begin{theorem} Let $a$ and $b$ be r
 ! gives the sign $*$ another meaning than the usual one
 
 We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $f\colon\mathbb{N}\to\mathbb{N}$ be a function with $f(n+1)>f(n)$ for all $n\in\mathbb{N}$. Then $f$ is injective. \end{theorem}
-= \begin{theorem} Let $f\colon\mathbb{Z}_{>0}\to\mathbb{Z}_{>0}$ be a function with $f(n+1)>f(n)$ for all $n\in\mathbb{Z}_{>0}$. Then $f$ is injective. \end{theorem}
+= Let $\mathbb{N}$ denote the set of positive integers. \begin{theorem} Let $f\colon\mathbb{N}\to\mathbb{N}$ be a function such that $f(n)<f(n+1)$ for every $n\in\mathbb{N}$. Then $f$ is injective. \end{theorem}
 
 We set $\mathbb{N}=\{1,2,3,\dots\}$ and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
 = Let $\mathbb{N}=\{1,2,\dots\}$ and $\mathbb{N}_0=\{0,1,2,\dots\}$. \begin{theorem} Let $n\in\mathbb{N}_0$ and $m\in\mathbb{N}$. Then $n+m\ge1$. \end{theorem}
@@ -16851,7 +16851,7 @@ We have $\left(\sum_{k=1}^{3}k\right)\wedge2=2$.
 # Signs that a sentence of the article explains
 
 We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $x$ be a real number. Then $0\le\{x\}<1$. \end{theorem}
-= We write $\operatorname{fr}(x)$ for the fractional part of $x$. \begin{theorem} Let $x$ be a real number. Then $0\le\operatorname{fr}(x)<1$. \end{theorem}
+= We write $\{x\}$ for the fractional part of a real number $x$. \begin{theorem} Let $x$ be a real number. Then $0\le\{x\}<1$. \end{theorem}
 
 We write $\{x\}$ for $x-\lfloor x\rfloor$. \begin{theorem} Let $x$ be a real number. Then $0\le\{x\}<1$. \end{theorem}
 = \begin{theorem} Let $x$ be a real number. Then $0\le x-\lfloor x\rfloor<1$. \end{theorem}
@@ -16869,13 +16869,40 @@ Here $\log_2x=\log\log x$ is the iterated logarithm. \begin{theorem} We have $\l
 ! gives the sign $\log_2$ another meaning than the usual one
 
 We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $x\in\mathbb{R}\setminus\{1\}$. Then $(x-1)^2>0$. \end{theorem}
-= \begin{theorem} Let $x\in\mathbb{R}\setminus\{1\}$. Then $(x-1)^2>0$. \end{theorem}
+= We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $x$ be a real number with $x\ne1$. Then $(x-1)^2>0$. \end{theorem}
 
 We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $\varepsilon\in\{-1,1\}$. Then $\varepsilon^2=1$. \end{theorem}
-= \begin{theorem} Let $\varepsilon\in\{-1,1\}$. Then $\varepsilon^2=1$. \end{theorem}
+= We write $\{x\}$ for the fractional part of $x$. \begin{theorem} Let $\varepsilon$ be a real number such that $\varepsilon=-1$ or $\varepsilon=1$. Then $\varepsilon^2=1$. \end{theorem}
 
-We write $A\times B$ for the set of all pairs of elements of $A$ and $B$. \begin{theorem} Let $a$ and $b$ be real numbers. Then $a\times b=b\times a$. \end{theorem}
-= \begin{theorem} Let $a$ and $b$ be real numbers. Then $a\times b=b\times a$. \end{theorem}
+Let $\mathbb{N}$ denote the set of positive integers, and let $(a_n)$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
+= Let $\mathbb{N}$ denote the set of positive integers. Let $(a_n)$ be a sequence of real numbers. \begin{theorem} If $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$, then $(a_n)$ is decreasing. \end{theorem}
+
+\begin{theorem} Let $\mathbb{N}$ be the set of positive integers, and let $(a_n)$ be a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+= \begin{theorem} We write $\mathbb{N}$ for the set of positive integers. Let $(a_n)$ be a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+
+\begin{theorem} Let $\mathbb{N}$ be the set of positive integers. Let $f\colon\mathbb{N}\to\mathbb{R}$ be a function with $f(n+1)>f(n)$ for all $n\in\mathbb{N}$. Then $f$ is injective. \end{theorem}
+= \begin{theorem} We write $\mathbb{N}$ for the set of positive integers. Let $f\colon\mathbb{N}\to\mathbb{R}$ be a function with $f(n+1)>f(n)$ for all $n\in\mathbb{N}$. Then $f$ is injective. \end{theorem}
+
+\begin{theorem} Let $\mathbb{N}$ be the set of nonnegative integers. Let $(a_n)$ be a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+= \begin{theorem} We write $\mathbb{N}$ for the set of nonnegative integers. Let $(a_n)$ be a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+
+Let $\mathbb{N}$ be the set of positive integers. \begin{theorem} Let $\mathbb{N}$ be the set of positive integers. Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+= Let $\mathbb{N}$ be the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge1$. \end{theorem}
+
+\begin{theorem} Let $\mathbb{N}$ be the set of even integers. Let $f\colon\mathbb{N}\to\mathbb{R}$ be a bounded function. Then $f$ is bounded. \end{theorem}
+! this sentence makes $\mathbb{N}$ the name of a set of its own
+
+\begin{theorem} Let $\mathbb{N}$ be the set of positive integers and $(a_n)$ a sequence of real numbers with $a_{n+1}\le a_n$ for all $n\in\mathbb{N}$. Then $(a_n)$ is decreasing. \end{theorem}
+! this sentence makes $\mathbb{N}$ the name of a set of its own
+
+Let $\mathbb{R}_+=[0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+$ for the interval $[0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $x\ge0$. \end{theorem}
+
+Let $\mathbb{R}_{>0}$ denote the set of positive real numbers. \begin{theorem} Let $x\in\mathbb{R}_{>0}$. Then $x>0$. \end{theorem}
+= Let $\mathbb{R}_{>0}$ denote the set of all positive real numbers. \begin{theorem} Let $x\in\mathbb{R}_{>0}$. Then $x>0$. \end{theorem}
+
+\begin{theorem} $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \end{theorem}
+= \begin{theorem} We have $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \end{theorem}
 
 # A noun in the plural counts for every letter behind it, whatever relation stands between the letters
 
