@@ -1779,16 +1779,93 @@ def joinedVars (cs : List Chunk) : Option (List MTok × List Chunk) := do
     | _ => some (ts, r)
   else some (ts, r)
 
-/-- The letters of a chain, `x<y` or `n\ge k\ge0`: letters and numbers. -/
+/-- The letters of a chain, `x<y` or `n\ge k\ge0`, and of a congruence `a\equiv b\pmod5`: letters and numbers. -/
 def chainLetters (ts : List MTok) : Option (List Codes) := do
   let m ← Math.parseFormula ts
   let .chain (.id x) rest := m | none
   let ys ← rest.mapM fun (_, y) => match y with
     | .id y => some (some y)
     | .num _ => some none
+    | .app (.id f) [.id y, _] => if f == w!"@mod" then some (some y) else none
     | _ => none
   let ys := ys.filterMap id
   if ys.isEmpty then none else some (x :: ys)
+
+/-- The name of one variable: a letter, or a letter with a number below it (`a_1`; `a_n` may be a term). -/
+def plainName (ts : List MTok) : Bool := match ts with
+  | [.id _] => true
+  | [.cmd c] => Math.greekNames.contains c
+  | _ => !(ts.any fun t => (Math.relOf t).isSome) && match Math.parseFormula ts with | some (.sub (.id _) (.num _)) => true | _ => false
+
+/-- What stands between the relations of a formula. -/
+def betweenRels (ts : List MTok) : List (List MTok) :=
+  ts.foldr (fun t acc => if (Math.relOf t).isSome then [] :: acc else match acc with
+    | p :: r => (t :: p) :: r
+    | [] => [[t]]) [[]]
+
+/-- A noun in the plural (`class`, `basis`, `modulus` are none). -/
+def pluralNounWord (w : Codes) : Bool := match w.reverse with
+  | 115 :: c :: _ => c != 115 && c != 117 && c != 105
+  | _ => false
+
+/-- The names of a list behind a noun in the plural, whichever of them have a bound: `$a>0$ and $b$`, `$a\ne0$, $b$ and $c$`, `$a$ and $b,c\ge1$`,
+`$a<b$ and $c$`. The noun counts for all of them. Each name with its bound (a chain of names as it is), and the rest; `none` where a formula may be a
+claim (`for all integers $n\ge1$, $a>n$ and $b>n$.`) or says itself what its letter is (`integers $n\ge1$ and $x\in\mathbb{R}$`, `… and $\varepsilon>0$`).
+`numbers`: the noun is one of numbers, `integers $a\in A$ and $b\in B$`. -/
+def boundedNames (numbers : Bool) (first : List MTok) (r : List Chunk) : Option (List (List MTok) × List Chunk) := do
+  let rels (ts : List MTok) : List Rel := ts.filterMap Math.relOf
+  let namesIn (ts : List MTok) : List Codes := ((betweenRels ts).filter plainName).map toksName
+  -- (a formula of the list: names with one bound behind them, or one with bounds or a chain)
+  let part (ts : List MTok) : Option (List (List MTok)) :=
+    let vs := (splitVars ts).getD [ts]
+    if vs.all fun v => match rels v with
+      | [] => plainName v
+      | rs => !(namesIn v).isEmpty && rs.all [Rel.lt, .le, .gt, .ge, .ne, .dvd, .ndvd, .mem, .nmem, .subset, .psubset].contains
+    then some vs else none
+  let greek (ts : List MTok) : Bool := match ts with | .cmd c :: _ => Math.greekNames.contains c | _ => false
+  let next (ts : List MTok) : Option (List (List MTok)) := do
+    -- (a set with a letter of its own; `x\in\mathbb{R}` says what `x` is)
+    let ofSet : Bool := match ts.reverse with
+      | .id s :: .cmd i :: _ => i == w!"in" && s.head? != some 92 && numbers && (rels first).contains .mem
+      | _ => false
+    if greek ts && !greek first && !(rels ts).isEmpty then none
+    if !ofSet && (rels ts).any [Rel.mem, .nmem, .subset, .psubset].contains then none
+    part ts
+  -- (what stands behind the list: no verb of `$b$ is even`)
+  let ends (r : List Chunk) : Bool := match r with
+    | [] => true
+    | .p c :: _ => c != 45
+    | .w w :: _ => w.getLast? != some 115 && ![w!"can", w!"cannot", w!"may", w!"must", w!"will", w!"would", w!"could", w!"might", w!"should"].contains w
+    | _ => false
+  let claimed (r : List Chunk) : Bool := match r with
+    | .w w :: _ | .p 44 :: .w w :: _ => ![w!"with", w!"such", w!"we", w!"the", w!"there", w!"let"].contains w
+    | _ => true
+  let rec go : Nat → Bool → List Chunk → List (List MTok) → Option (List (List MTok) × List Chunk)
+    | 0, _, _, _ => none
+    | f + 1, comma, cs, acc =>
+      let done (acc : List (List MTok)) (r : List Chunk) : Option (List (List MTok) × List Chunk) :=
+        if !ends r || (comma && acc.all (fun v => !(rels v).isEmpty) && claimed r) then none else some (acc, r)
+      match cs with
+      | .p 44 :: .w w :: .m b :: r => if w == w!"and" then do done (acc ++ (← next b)) r else none
+      | .w w :: .m b :: r => if w == w!"and" then do
+          let acc := acc ++ (← next b)
+          go f comma r acc <|> done acc r else none
+      | .p 44 :: .m b :: r => do
+        let acc := acc ++ (← next b)
+        go f true r acc <|> (match r with
+          | .w w :: _ => if w == w!"with" || w == w!"such" then some (acc, r) else none
+          | _ => none)
+      | _ => none
+  let vs0 ← part first
+  let (vs, r') ← go (r.length + 1) false r []
+  -- (no name twice: `$a>0$ and $a<5$` is a condition on one letter. `$n>k$ and $k$` names `k` alone the second time)
+  let add (acc : Option (List (List MTok))) (v : List MTok) : Option (List (List MTok)) := do
+    let acc ← acc
+    let n ← (namesIn v).head?
+    if !(acc.flatMap namesIn).contains n then some (acc ++ [v]) else
+      if (rels v).isEmpty && !acc.contains v then some acc else none
+  let vs ← (vs0 ++ vs).foldl add (some [])
+  some (vs, r')
 
 /-- One binder after `for every|each|all`: a smallness chain, `$x\in A$` (with
 conditions), or `NP $x$` (`For every LTD copula $C$`, as `For an LTD copula $C$`). -/
@@ -1816,7 +1893,18 @@ def everyOne (r : List Chunk) : Option (Bind × List Chunk) :=
     if ws.isEmpty then none else
     let ws := lead ++ ws
     let ws0 := lead ++ ws0
-    let (vars, conds, r'') : List (List MTok) × List Bind × List Chunk ← match np.drop ws0.length, r' with
+    let noun : Codes := match ws.getLast? with | some (.w w) => w | _ => []
+    let numbers : Bool := [w!"integers", w!"numbers", w!"primes", w!"reals", w!"rationals", w!"naturals"].contains noun
+    -- `all integers $a>0$ and $b$`: a list of names, some with bounds
+    let listed : Option (List (List MTok) × List Bind × List Chunk) := do
+      let [.m ts] := np.drop ws0.length | none
+      if !pluralNounWord noun then none
+      let (vs, r'') ← boundedNames numbers ts r'
+      -- (`distinct integers $a<b$ and $c$`: the names of a chain are not taken apart for the words)
+      if !ps.isEmpty && vs.any (fun v => ((betweenRels v).filter plainName).length > 1) then none
+      some (vs, [], r'')
+    let (vars, conds, r'') : List (List MTok) × List Bind × List Chunk ← if let some l := listed then some l else
+      match np.drop ws0.length, r' with
       | [.m [a]], .w w :: .m [b] :: r'' => if w == w!"and" then some ([[a], [b]], [], r'') else none
       -- `all real numbers $a_1,\ldots,a_n$ and $b_1,\ldots,b_n$`: two sequences
       | [.m sa], .w w :: .m sb :: r'' =>
@@ -2050,6 +2138,26 @@ def shallowVars (b : Bind) : List Codes :=
   | .many bs => bs.flatMap one
   | b => one b
 
+/-- Whether a letter alone behind `and`, `$b$` of `for every integer $a>0$ and $b$`, is one of which the noun phrase before it may say what it is: a noun in the
+plural, or one with a bound on its letter, for a number or for an object that has a letter like the first one (`every set $A\subseteq\mathbb{R}$ and $B$`, not `… and $x$`).
+Then it is not a real number of its own. -/
+def nounBefore (b : Bind) (next : List MTok) : Bool :=
+  let name (ts : List MTok) : Codes := match ts.head? with | some (.id v) => v | some (.cmd c) => [92] ++ c | _ => []
+  let ofPhrase (np : List Chunk) : Bool := match np.reverse with
+    | .m ts :: .w w :: rest =>
+      -- (`all functions $f\colon A\to B$ and $x$`: a map with its signature, and a number)
+      if (Math.parseSig ts).isSome then false else
+      let real : Bool := w == w!"reals" || ((w == w!"number" || w == w!"numbers") && match rest with | [] => true | .w r :: _ => r == w!"real" | _ => false)
+      let number : Bool := [w!"integer", w!"prime", w!"number", w!"divisor", w!"natural", w!"rational"].contains w
+      !real && (pluralNounWord w || (ts.any (fun t => (Math.relOf t).isSome) && (number || besideLetters (name ts) (name next))))
+    | _ => false
+  plainName next && match b with
+    | .noun np => ofPhrase np
+    | .many bs => match bs.getLast? with
+      | some (.noun np) => ofPhrase np
+      | _ => false
+    | _ => false
+
 /-- Further binders: `and every NP $y$`, `and $y\in B$`. A formula after `and` about
 variables that the list has already bound (`for every integer $x$ with $x>1$ and $x<5$`) is
 a condition on them, not a new variable with the same letter. -/
@@ -2063,6 +2171,7 @@ def everyMore : Nat → List Chunk → List Bind → List Bind × List Chunk
         some (Bind.ifCond (← rangeOn seen ts), r')) with
     | some (b, r) => everyMore f r (b :: acc)
     | none =>
+    if (match acc, cs with | prev :: _, .w w :: .m b :: _ => w == w!"and" && nounBefore prev b | _, _ => false) then (acc.reverse, cs) else
     let next := (kw [w!"and", w!"every"] cs <|> kw [w!"and", w!"each"] cs <|> kw [w!"and", w!"all"] cs <|>
       (do let r ← kw [w!"and"] cs; match r with | .m _ :: _ => some r | _ => none) <|>
       (do let r ← punct 44 cs; kw [w!"and", w!"every"] r))
@@ -8120,8 +8229,8 @@ def prenominalWords (cs : List Chunk) : List Chunk :=
 
 /-- `$R>0$ and $h$`, `$a$, $b>1$ and $c$`: names joined by commas and `and`, some of them with
 a condition (`$R>0$`: the name, then a comparison), at least one. -/
-def condVars (cs : List Chunk) : Option (List (MTok × Option MT) × List Chunk) := do
-  let one (ts : List MTok) : Option (MTok × Option MT) :=
+def condVars (cs : List Chunk) : Option (List (MTok × Option (MT × List MTok)) × List Chunk) := do
+  let one (ts : List MTok) : Option (MTok × Option (MT × List MTok)) :=
     match ts with
     | [t@(.id _)] => some (t, none)
     | [t@(.cmd c)] => if Math.greekNames.contains c then some (t, none) else none
@@ -8129,10 +8238,10 @@ def condVars (cs : List Chunk) : Option (List (MTok × Option MT) × List Chunk)
       let m ← Math.parseFormula ts
       let .chain (.id x) [_] := m | none
       if !isCondition m then none
-      some (.id x, some m)
+      some (.id x, some (m, ts))
   let (ts, r) ← mathChunk cs
   let first ← one ts
-  let rec go : Nat → List (MTok × Option MT) → List Chunk → Option (List (MTok × Option MT) × List Chunk)
+  let rec go : Nat → List (MTok × Option (MT × List MTok)) → List Chunk → Option (List (MTok × Option (MT × List MTok)) × List Chunk)
     | 0, acc, r => some (acc, r)
     | f + 1, acc, r =>
       match (punct 44 r >>= kw [w!"and"]) <|> kw [w!"and"] r <|> punct 44 r with
@@ -8256,10 +8365,22 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
     let r1 ← kw [w!"be"] r
     let joined : List MTok := (items.map fun (t, _) => [t]).intersperse [MTok.sym 44] |>.flatten
     let (b, r2) ← pluralNoun joined r1
-    let conds := items.filterMap fun (_, c) => c.map Bind.ifCond
+    -- (`$a<b$ and $c$ be integers`: `b` is an integer too, if it is not in force, `Compile.pluralNouns`)
+    let own : List Codes := items.filterMap fun (t, _) => match t with | .id v => some v | _ => none
+    let chain (x : MTok × Option (MT × List MTok)) : Option (List MTok) := match x.2 with
+      | some (.chain _ [(rel, .id v)], ts) => if own.contains v || [w!"e", w!"\\pi", w!"\\infty"].contains v ||
+          ![Rel.lt, .le, .gt, .ge, .ne, .dvd, .ndvd, .subset, .supset, .psubset, .psupset].contains rel then none else some ts
+      | _ => none
+    if own.eraseDups.length != own.length && items.any fun x => (chain x).isSome then none
+    let withChain (b : Bind) : Bind := match b with
+      | .noun np => .noun (np.map fun c => match c with
+        | .m [t] => ((items.find? (·.1 == t)).bind chain).elim c Chunk.m
+        | _ => c)
+      | b => b
+    let conds := items.filterMap fun x => if (chain x).isSome then none else x.2.map fun c => Bind.ifCond c.1
     match b with
-    | .many bs => some (.many (bs ++ conds), r2)
-    | b => some (.many (b :: conds), r2)) <|>
+    | .many bs => some (.many (bs.map withChain ++ conds), r2)
+    | b => some (.many (withChain b :: conds), r2)) <|>
   -- `$K\subseteq L\subseteq M$ be fields`: new variables, each an object of the plural noun,
   -- in a chain of inclusions
   (do
@@ -12904,9 +13025,11 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
         else (pairForm prep f (.w a :: .m y :: .w are :: rest)).map (.m x :: ·)
       | c :: rest => (pairForm prep f rest).map (c :: ·)
       | [] => none
+  -- (`Moreover, $G$ and $H$ are isomorphic if $G=H$.` in a theorem names nothing, `namesNothing`: a claim, as behind `Then`)
   let pairs : List Sent := [w!"to", w!"with", w!"from"].filterMap fun prep => do
     let cs' ← pairForm prep (cs.length + 1) cs
-    sentence (lead ++ cs')
+    let sn ← sentence (lead ++ cs')
+    if namesNothing s.ctx.kind cs sn then (sentence (.w w!"then" :: (marker cs').2)).filter (!namesNothing s.ctx.kind cs ·) else some sn
   -- `$A$ and $B$ have the same characteristic polynomial`: `the characteristic polynomial of
   -- $A$ equals the characteristic polynomial of $B$`
   let rec sameForm : Nat → List Chunk → Option (List Chunk)
