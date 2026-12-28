@@ -11155,8 +11155,11 @@ def notBothSent (cs : List Chunk) : Option Sent := do
   | _ => none
 
 /-- `Not every NP VP.`, `Not all NOUNS are ADJ.`: the negation of the statement about every one
-of them (one statement, without definitions of its own). -/
+of them (one statement, without definitions of its own). Also behind words that join the sentence to the text (`Then not every NP VP.`, `We have that not every NP VP.`,
+`marker`). Not of two statements: in `not every NP VP or A` the words do not say whether `A` is denied too. -/
 def notEverySent (cs : List Chunk) : Option Sent := do
+  let (topic, r0) := marker cs
+  let cs := if r0.length < cs.length then (kw [w!"that"] r0).getD r0 else r0
   if subjectBeforeLink cs then none
   let r ← kw [w!"not"] cs
   let _ ← kw [w!"every"] r <|> kw [w!"all"] r
@@ -11165,8 +11168,9 @@ def notEverySent (cs : List Chunk) : Option Sent := do
     (everyVerbSent r >>= closedScope >>= sentence0)
   match s with
   | .claims t bs [cl] =>
-    if !cl.defs.isEmpty || !cl.forDefs.isEmpty || !cl.cites.isEmpty then none
-    some (.claims t [] [{ cites := [], clause := .noneExist ((bs ++ cl.binds).foldr (fun b acc => Clause.under b acc) cl.clause) }])
+    let two : Bool := (bs ++ cl.binds).isEmpty && match cl.clause with | .orC .. | .xorC .. | .ifThen .. | .ifClause .. => true | .both ks => ks.length > 1 | _ => false
+    if !cl.defs.isEmpty || !cl.forDefs.isEmpty || !cl.cites.isEmpty || two then none
+    some (.claims (if t == .none then topic else t) [] [{ cites := [], clause := .noneExist ((bs ++ cl.binds).foldr (fun b acc => Clause.under b acc) cl.clause) }])
   | _ => none
 
 def joinWords : List Codes := [w!"and", w!"or", w!"but"]
@@ -13405,12 +13409,11 @@ def parsePlainSentence (s : Sentence) : Option Sent := do
     | r => r
 
 
-/-- A bibliography at the end of a statement is attribution. Only the
+/-- A bibliography at the end of a statement of a result or a proof is attribution. Only the
 citation itself, or a complete parenthesis or comma clause naming it,
 can be removed. In particular no condition or proof reason is removed. -/
 def attribution (s : Sentence) : Option (List PTok × List Codes) := do
-  let .result env := s.ctx.kind | none
-  if env.take 3 == w!"def" then none
+  if !(match s.ctx.kind with | .result env => env.take 3 != w!"def" | .proof => true | .text => false) then none
   let period :: rest := s.toks.reverse | none
   unless period.tok == .punct 46 do none
   let paren := rest.head?.any (fun p => p.tok == .punct 41)
