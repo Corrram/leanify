@@ -19150,3 +19150,21 @@ For all primes $a\ne b$ we have $a\nmid b$.
 
 For all primes $p\le x$ we have $p\le x+1$.
 = For every prime $p\le x$ we have $p\le x+1$.
+
+# A word about subgroups and spaces is not said of a whole ring, and a finding names only letters that the text writes
+
+#vocab structures
+
+Every field is a simple ring.
+! for groups only, and here it is said of a field
+
+#vocab types
+
+Every principal ideal domain is normal.
+! the vocabulary knows `normal` for subgroups and for topological spaces only
+
+Every compact Hausdorff space is normal.
+= Let $X$ be a compact Hausdorff space. Then $X$ is normal.
+
+Let $R$ be a ring and let $H$ be an additive subgroup of $R$. Then $H$ is normal.
+= Let $R$ be a ring. Then every additive subgroup $H$ of $R$ is normal.
