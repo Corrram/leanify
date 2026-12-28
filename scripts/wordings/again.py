@@ -6,6 +6,8 @@ is about the letter of the result: the plain form has another letter in the phra
 the first statement is about, and a reading is a guess. So it is where the front of the sentence has introduced the letter: `For every real number $x$, …`.
 A statement behind the phrase that names the letter, `$f(x)>1$ for all $x\\in A$, and hence $f(x)>0$`, can be about the new one or about that of the result,
 whatever joins the two. What the words `such that` and `satisfies` govern is about the new letter: `every $x\\in A$ satisfies $f(x)>1$ or $f(x)>0$`.
+A single condition in front whose subject has the letter is a statement of its own: `If every $x\\in A$ is positive, then $f(x)>0$` is about the letter of the
+result.
 
 A condition about a letter in force and a new one (`CONDITIONS`): `if $x$ and $y$ are integers` says of `x` that it is an integer, and introduces `y`.
 What the result and the sentence have said of `x` still holds, also where the words say nothing new of it (`real numbers`)."""
