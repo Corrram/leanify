@@ -30258,17 +30258,21 @@ def closedByWords (hs : List Clause) (bs : List BindInfo) : M Unit := do
     if !st.standing.contains b.name && !(closedRange st b.name).any (fun r => hs.any (introducesAgain b.name r 8)) then closedBefore b (← hypFacts b.name hs)
 
 /-- A sentence with the conditions behind the sides of an equivalence or behind one of several statements as ranges, where they introduce letters of `whenever` that are not in force (`held`) and that the statement names:
-`$f$ is increasing if and only if $f(x)\\le f(y)$ whenever $x\\le y$.` -/
+`$f$ is increasing if and only if $f(x)\\le f(y)$ whenever $x\\le y$.` Not where a part behind it says that there is an object with this name, which the condition is not about
+(`$f(x)<f(y)$ whenever $x<y$ if and only if there is $x$ with $f(x)=0$`, `conditionFirst`). -/
 def sidesApart (whenever held : List Codes) (s : Sent) : Sent :=
-  let side (c : Clause) : Clause := match c with
+  let side (later : List Clause) (c : Clause) : Clause := match c with
     | .under (.ifCond φ) k =>
       let new := (freeIds 64 [] φ).eraseDups.filter fun v => whenever.contains v && !held.contains v
+      if new.any (later.flatMap fun k => existing true 16 k ++ thereIn 16 k).contains then c else
       (match k with
       | .scoped m [] none none | .fact m => if !new.isEmpty && new.all (freeIds 64 [] m).contains then .forCond m φ else c
       | _ => c)
     | _ => c
   match s with
-  | .claims tp hs ps => .claims tp hs (ps.map fun p => { p with clause := match p.clause with | .iffC a b => .iffC (side a) (side b) | c => if ps.length > 1 then side c else c })
+  | .claims tp hs ps => .claims tp hs (ps.zipIdx.map fun (p, i) =>
+    let later := (ps.drop (i + 1)).map (·.clause)
+    { p with clause := match p.clause with | .iffC a b => .iffC (side (b :: later) a) (side later b) | c => if ps.length > 1 then side later c else c })
   | s => s
 
 /-- The letters of the formulas that stand behind `whenever` (`SentCtx.wheneverOf`). -/
