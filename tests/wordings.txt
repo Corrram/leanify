@@ -3896,6 +3896,8 @@ There is $x\in\mathbb{R}_+$ with $2x=x$, where $\mathbb{R}_+=(0,\infty)$.
 $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
 = We set $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
 
+= We write $\mathbb{N}_0$ for $\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
 Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then $\mathbb{N}=B\cup A$.
 = Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then we have $\mathbb{N}=B\cup A$.
 
@@ -19320,7 +19322,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a nonnegative function. Then $f(x)=g(x)^
 ! nothing says whether the equation is meant for every $g$ or for some $g$
 
 Let $m$ and $n$ be odd integers. Then $m+n=2k$ for $k\in\mathbb{Z}$.
-! `for` does not say here whether one value is meant or all of them
+! nothing says whether the equation is meant for every $k$ or for some $k$
 
 Then $(a+b)^2=a^2+2ab+b^2$, where $a$ and $b$ are real numbers.
 = Let $a$ and $b$ be real numbers. Then $(a+b)^2=a^2+2ab+b^2$.
