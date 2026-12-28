@@ -10498,6 +10498,14 @@ Then $n^2$ is odd whenever $n$ is odd, and $n^2\ge n$ for all integers $n$.
 Let $a$ be a positive real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Since $a>0$, we have $f(x)>a$ for all $x>1$, with $f(x)=2a$ if and only if $x\ge2$.
 = Let $a$ be a positive real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We have $a>0$. For all $x>1$ we have $f(x)>a$, with $f(x)=2a$ if and only if $x\ge2$.
 
+# Three ranges behind an assumption with a formula
+
+Let $a,b\in\mathbb{R}$ with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$. Then $a\le0$.
+= Let $a$ and $b$ be real numbers. Suppose that $ax\le b+y+z$ for all $y>0$, for all $z>0$ and for all $x>0$. Then $a\le0$.
+
+Let $a,b\in\mathbb{R}$ such that $ax\le b+y+z$ for all $x>0$, $y>0$, $z>0$. Then $a\le0$.
+= Let $a,b\in\mathbb{R}$ with $ax\le b+y+z$ for all $x>0$, $y>0$ and $z>0$. Then $a\le0$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
