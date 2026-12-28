@@ -361,6 +361,15 @@ def Env.beside (e : Env) (cur : Items) (own named : List Codes) : Option Bool :=
   let applied : Bool := named.any fun v => cur.any fun j => match j with | .mt ts => meet (Natural.argumentsOf [v] ts) own | _ => false
   if e.hyp && applied then some true else if e.hyp || applied || named.isEmpty then some false else none
 
+/-- Whether the words are a predicate without a subject of its own: `cyclic`, `divisible by $3$` and `has no cycles` of `if $G$ is finite and cyclic`, `if $n$ is even and divisible by $3$`,
+`if $G$ is connected and has no cycles`. It goes on with the condition before it. -/
+def Run.noSubject (r : Run) : Bool :=
+  let is := r.body.dropWhile (·.isIn [w!"not", w!"also", w!"both"])
+  r.fronts.isEmpty && r.tail.isNone && r.done.isNone && !r.that && !r.stated && !(is.any fun i => match i with | .mt ts => isStatement ts | _ => false) &&
+    match is with
+    | i :: _ => !i.isM && (i.isIn verbWords || !has verbWords is)
+    | [] => false
+
 /-- Whether the statement is the second side of `implies`. -/
 def Run.implied (r : Run) : Bool := r.op == .implies
 
@@ -670,8 +679,10 @@ def connective (e : Env) (closed : Bool) (cur is : Items) : Option (Op × Bool �
     let drawn : Bool := (after drawnWords (dropComma x)).isSome && (Natural.phraseLetters cur).any e.vars.contains
     if closed || drawn || joins e cur (afterLink x) then go (if !comma && r.head?.any (·.key == w!"but") then .but else .and) x else none
   | none =>
-  -- (`$A$ if $B$, so $C$`: `C` follows from all that stands before it)
-  match (if comma && !starts ph!"so that" r then after [ph!"hence", ph!"thus", ph!"therefore", ph!"consequently", ph!"so"] r else none) with
+  -- (`$A$ if $B$, so $C$`: `C` follows from all that stands before it. So too `, so that $C$` behind a statement, and not where it says what an object is, `there is $y>0$, so that …`)
+  let soThat : Bool := starts ph!"so that" r
+  let such : Bool := e.hyp || has [w!"there", w!"exists", w!"exist", w!"some", w!"choose", w!"take", w!"find", w!"let", w!"such"] cur
+  match (if comma && !(soThat && such) then after [ph!"hence", ph!"thus", ph!"therefore", ph!"consequently", ph!"so that", ph!"so"] r else none) with
   | some x => if closed || joins e cur (afterLink x) then go .and x else none
   | none =>
   match after [ph!"or"] r with
@@ -2011,7 +2022,7 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
         if named then return { r with tail := none, fronts := [{ s with hard := true }] } :: { b with going := true } :: behind
         return mine ++ (← runs f { e with earlier := e.led, heldEarlier := e.held } .and true rest)
       let before := if (before.getLast?).any (·.key == [44]) then before.dropLast else before
-      let drawn := (before.getLast?).any (·.isIn [w!"hence", w!"thus", w!"therefore", w!"consequently", w!"so"])
+      let drawn := (before.getLast?).any (·.isIn [w!"hence", w!"thus", w!"therefore", w!"consequently", w!"so"]) || starts ph!"so that" (before.drop (before.length - 2))
       let inside := e.inOne before rest
       -- (`…, with $f(v)=0$ for $v\ge\frac12$ and $f(v)=1$ for $v\le\frac13$`: the words behind `, with` go on with the statement before them)
       let goesOn := (before.getLast?).any (·.key == w!"with") || (e.goesOn && !comma')
@@ -2037,7 +2048,7 @@ def apartFrom : Nat → Env → Items → Items → Items → R (Option Nat)
         let more : Bool := (after (ph!"unless" :: conditionWords) behind).isSome
         -- (`$ab\ne0$ if $a\ne0$ and $b\ne0$ for all real numbers $a$ and $b$`: the range is about the letters of the condition, see `scan`)
         let ranged := cs.flatMap fun r => (r.tail.map (·.own)).getD []
-        if own.isEmpty || (!that && (more || !(newIn e cs).isEmpty || h.head?.any (·.key == w!"both") || ranged.any fun v => (lettersIn cur).contains v && !own.contains v)) then none else
+        if own.isEmpty || (!that && !more && !cs.isEmpty && cs.all (·.noSubject)) || (!that && (more || !(newIn e cs).isEmpty || h.head?.any (·.key == w!"both") || ranged.any fun v => (lettersIn cur).contains v && !own.contains v)) then none else
         if that && more then some (.ok i) else
         let named := named.filter fun v => !cs.any fun r => r.tail.any (·.own.contains v)
         if meet own named then (if that then some (unclear unclearLinks) else none) else
@@ -2064,6 +2075,7 @@ def listBehind : Nat → Env → Items → Items → Items → R (Option (Nat ×
         -- (`none`: a part of the condition, about its letters or about others in force, `if $x>0$, $a<0$ and $b<0$`)
         let said (r : Run) : Option Bool :=
           let new := (r.names e).filter (!e.known.contains ·)
+          if r.noSubject then none else
           if meet own new || meet new (lettersIn cur) then none else if !new.isEmpty then some false else e.beside cur own (r.names e)
         let l := (c :: cs).map said
         if l.all (·.isNone) then some (.ok (j, true)) else
@@ -3087,11 +3099,16 @@ def withStatementsApart (known : List Codes) (defining : Bool) (toks : List PTok
       | .ok (some i) => some (.ok (is.take (start + i) ++ say (posOf (is.drop (start + i))) [[44]] ++ is.drop (start + i)))
       | .ok none => match listBehind fuel e cur h behind with
         | .error (.unclear msg) => some (.error msg)
-        -- (`…, $f(0)=0$ and $f(-1)=2$` as `…, and $f(0)=0$ and $f(-1)=2$`)
-        | .ok (some (j, false)) =>
-          let list := (behind.take j).filter fun i => i.isM
+        -- (`…, $f(0)=0$ and $f(-1)=2$` as `…, and $f(0)=0$ and $f(-1)=2$`; a list that goes on with the condition of a definition, `… is called good if $f(x)>0$ whenever $x>0$,
+        -- $x\ne1$ and $x\ne2$`, as `… whenever $x>0$ and $x\ne1$ and $x\ne2$`: the forms of the grammar take it for further parts of the definition)
+        | .ok (some (j, more)) =>
+          if more && !named then none else
+          let list := behind.take j
           let q := posOf behind
-          some (.ok (is.take (start + h.length) ++ say q [[44]] ++ list.flatMap (fun i => say q ph!"and" ++ [i]) ++ is.drop (start + h.length + j)))
+          let word : List Codes := if has [w!"or"] list then ph!"or" else ph!"and"
+          let joined := list.zipIdx.flatMap fun (i, n) =>
+            if i.key != [44] then [i] else if (list[n + 1]?).any (·.isIn [w!"and", w!"or"]) then [] else say q word
+          some (.ok (is.take (start + h.length) ++ (if more then [] else say q [[44]]) ++ joined ++ is.drop (start + h.length + j)))
         | _ => none
     match (List.range front.length).findSome? at' with
     | some (.ok is') => .ok (some is')
