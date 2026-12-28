@@ -1534,7 +1534,8 @@ def existForm (body : List PTok) : Option (List PTok) := do
 
 /-- `$φ$, with strict inequality if A` (`and the inequality is strict if A`), for `φ` one relation
 `L ≤ R` or `L ≥ R`: `We have $φ$.` and `If A, then $L<R$.`; for `if and only if A`, `We have $L<R$
-if and only if A.` -/
+if and only if A.` A statement behind it (`if $x\ne0$, and $x^4\ge0$`) is no part of `A`: `We have $L<R$ if A, and …`. What else stands
+behind it is read by `Natural.equalityCases`. -/
 def strictForm (body : List PTok) : Option (List (List PTok)) := do
   let pos := (body.head?.map (·.pos)).getD 0
   let (pre, b) := binderFront body
@@ -1551,7 +1552,9 @@ def strictForm (body : List PTok) : Option (List (List PTok)) := do
     | some r => some (true, r)
     | none => (afterAny [[w!"if"], [w!"when"], [w!"whenever"]] r).map (false, ·)
   let cond := wordsAt pos r ++ unsegs rest
-  if cond.isEmpty || cond.any (fun p => isWs p [w!"if", w!"iff", w!"only", w!"then", w!"or", w!"equality"] || isP p 59) then none
+  if cond.isEmpty || cond.any (fun p => isWs p [w!"if", w!"iff", w!"only", w!"then", w!"or", w!"equality", w!"provided", w!"unless", w!"assuming", w!"given", w!"when",
+      w!"whenever", w!"once", w!"case", w!"long"] || isP p 59) then none
+  let more : Bool := (cond.zip (cond.drop 1)).any fun (p, q) => isP p 44 && isWs q [w!"and", w!"but", w!"so", w!"hence", w!"thus", w!"therefore", w!"while", w!"whereas"]
   let (o, x, _) ← openFormula m
   if o.any (·.tok == .cmd w!"text") then none
   let (l, rel, rr) ← splitTop isRelTok x
@@ -1562,6 +1565,7 @@ def strictForm (body : List PTok) : Option (List (List PTok)) := do
   let have_ := wordsAt pos [w!"we", w!"have"]
   some [pre ++ have_ ++ formulaOf pos x ++ [period pos],
     pre ++ (if iff then have_ ++ s ++ wordsAt pos [w!"if", w!"and", w!"only", w!"if"] ++ cond
+      else if more then have_ ++ s ++ [W pos w!"if"] ++ cond
       else [W pos w!"if"] ++ cond ++ wordsAt pos [[44], w!"then"] ++ s) ++ [period pos]]
 
 /-- `For every real number $x$, the following are equivalent: …`, `The following are equivalent for a

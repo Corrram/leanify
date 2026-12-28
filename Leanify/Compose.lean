@@ -1038,7 +1038,7 @@ def unclearWithOr : Codes :=
 
 /-- `There are exactly two integers $k$ with $A$ or $B$`, where `B` does not name `k`. -/
 def unclearCounted : Codes :=
-  w!"the statement behind `or` does not name the objects that are counted: it may be a part of their condition or an alternative of the whole statement. Put it first ($B$, or there are exactly two integers $k$ with $A$), or name the object in it"
+  w!"the statement behind `or` does not name the objects that are counted: it may be a part of their condition or an alternative of the whole statement. Put a comma before `or` for an alternative (There are exactly two integers $k$ with $A$, or $B$), or name the object in it for a condition"
 
 /-- `A or B only if C`, `A or B if and only if C`. -/
 def unclearOrLink : Codes :=
@@ -1893,13 +1893,13 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
       if !e.lenient then checkDrawn h
       let rs ← settle e (← runs f e.inside .and false h)
       let new := newIn e rs
-      -- (`$x^2>1$ if $x>1$ and it is clear that $x^2\ge0$` with a new letter)
-      if !e.lenient && !new.isEmpty && (rs.drop 1).any (fun r => r.stated && !r.comma) then unclear unclearLinks
       -- (`$f(x)=1$ whenever $x\ge0$ and $f(x)=0$ for all $x<0$`, `… and $f(y)=0$ for all $y<0$`: the last statement with its range may stand beside the first one, or be a
       -- part of the condition)
       if let [b, c] := rs then
         let own := newIn e [b]
         if !e.lenient && !c.comma && c.tail.any (fun t => t.kind == .all && (meet t.own (b.names e) || (!own.isEmpty && !meet own (c.names e)))) then unclear unclearLinks
+      -- (`$x^2>1$ if $x>1$ and it is clear that $x^2\ge0$` with a new letter)
+      if !e.lenient && !new.isEmpty && (rs.drop 1).any (fun r => r.stated && !r.comma) then unclear unclearLinks
       if new.isEmpty then return (cur, none, some (.cond, comma, r))
       let behind := r.drop h.length
       let iffBehind := (after iffWords behind).isSome

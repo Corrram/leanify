@@ -375,6 +375,15 @@ inductive HeadingUse where
   /-- A formula before an empty line, `\item \emph{$x\ge0$.}`: the condition of what follows, or a claim. It is not read. -/
   | unclear
 
+/-- The place of the heading of words alone that the mark `t` begins and that ends with the first full stop of `ts`, if it says for what its item holds or states something: no claim has it
+(`Context.headings`). -/
+def headingSaid (t : PTok) (ts : List PTok) : List (Nat × Nat) :=
+  let title := ts.takeWhile fun p => p.tok != .punct 46
+  let words := title.filter fun p => match p.tok with | .ref .label _ => false | _ => true
+  match words, ts.drop title.length with
+  | a :: _, dot :: _ => if wordHeading (t :: title ++ [dot]) && (conditional words || statement words) then [(a.pos, dot.pos)] else []
+  | _, _ => []
+
 /-- The use of the mark `t` of a heading before the tokens `ts`. `\item \emph{Every} integer is a real number.` is a sentence, and so is an item that is emphasised as a
 whole, `\item \emph{$x^2\ge0$.}`, but for the cases of a proof. `inSentence`: the item belongs to the sentence before the list. -/
 def headingUse (isProof inSentence : Bool) (t : PTok) (ts : List PTok) : HeadingUse :=
@@ -711,7 +720,8 @@ def go : Nat → List PTok → St → St
       -- (`\item \emph{…`)
       else if n == w!"@heading" then
         match headingUse (s.ctx.kind == .proof) s.tfae t ts with
-        | .heading => go f ts { s with cur := t :: s.cur }
+        -- (in the list of a sentence no sentence of its own begins here, `flush`)
+        | .heading => go f ts { s with cur := t :: s.cur, heads := if s.tfae then s.heads ++ headingSaid t ts else s.heads }
         | .words => go f ts s
         | .title rest => go f rest s
         | .unclear => go f ts { s with cur := t :: t :: s.cur }
