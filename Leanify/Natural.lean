@@ -2978,6 +2978,14 @@ def pronounStep (is : Items) : Step :=
 
 def quantifiers : List Codes := [w!"all", w!"every", w!"each", w!"any"]
 
+/-- The formulas behind `for`, `$x>0$` and `$y>0$` of `$f(x)>y$ for all $x>0$ and $y>0$`: the place of each among the words, which are counted from `n` on, and the letters that it
+introduces. `range`: whether the words stand behind `for`. -/
+def rangesAt : Bool → Nat → Items → List (Nat × List Codes)
+  | _, _, [] => []
+  | range, n, .mt ts :: r => (if range then [(n, introduces { avoid := [] } ts)] else []) ++ rangesAt range (n + 1) r
+  | range, n, i :: r => rangesAt (i.isIn [w!"for"] || (range && !i.isIn [w!"if", w!"iff", w!"whenever", w!"when", w!"provided", w!"unless", w!"then", w!"we", w!"there",
+      w!"such", w!"that", w!"where", w!"is", w!"are", w!"has", w!"have", [59]])) (n + 1) r
+
 /-- The letters of the ranges behind the statement of a sentence, `$f(x)\ge0$ for all $x\in[0,1]$`, `… for $x>0$ and $y>0$`: they are those of this
 statement alone. A range in front of the statement, also after `we have` (`We have for all $x\in[0,1]$ …`), holds for the later sentences too. -/
 def lettersBehind (is : Items) : List Codes :=
@@ -2987,12 +2995,7 @@ def lettersBehind (is : Items) : List Codes :=
       | some r => skip f r
       | none => is
   let b := skip 4 (front 4 (skip 4 is)).2
-  let rec go : Bool → Items → List Codes
-    | _, [] => []
-    | range, .mt ts :: r => (if range then introduces { avoid := [] } ts else []) ++ go range r
-    | range, i :: r => go (i.isIn [w!"for"] || (range && !i.isIn [w!"if", w!"iff", w!"whenever", w!"when", w!"provided", w!"unless", w!"then", w!"we", w!"there",
-        w!"such", w!"that", w!"where", w!"is", w!"are", w!"has", w!"have", [59]])) r
-  if b.head?.any (·.isIn [w!"for", w!"every", w!"each", w!"all", w!"any", w!"no"]) then [] else go false b
+  if b.head?.any (·.isIn [w!"for", w!"every", w!"each", w!"all", w!"any", w!"no"]) then [] else (rangesAt false 0 b).flatMap (·.2)
 
 /-- A statement that says which object it is about, `$x$ is [not] the integer with $2x=4$`: what stands in front of `is`, and the words behind `the`. -/
 def isThe (is : Items) : Option (Items × Items) := do
@@ -8558,6 +8561,9 @@ def allNamed (bound unread : List Codes) (is : Items) : Option Items := do
 /-- `for $i=1,\dots,n$`, `for every $i=1,\dots,n$`: `for all $i\in\{1,\dots,n\}$`. `$x_i\neq x_j$ for all $i\neq j$`: `for all $i$ and $j$ with
 $i\neq j$`, where the words introduce both letters. `for at least one $i$`: `for some $i$`. -/
 def indexStep (c : Ctx) (is : Items) : Step :=
+  -- (the letters in force, those that the sentence binds before its last clause, and those that its condition gives a noun: `If $x$ is a real number, then if $f(y)>f(x)$ for all $y\ne x$, …`)
+  let boundBefore (q : Items) : List Codes := c.avoid ++ lettersIn (clausesOf q).dropLast.flatten ++
+    ((introducedIn (front 4 q).1).filter (·.noun)).flatMap fun x => x.letters.map (·.1)
   let rec go : Items → Items → Option Items
     | _, [] => none
     | acc, i :: rest =>
@@ -8570,9 +8576,7 @@ def indexStep (c : Ctx) (is : Items) : Step :=
           match rangeFormula ts with
           | some x => some (acc.reverse ++ say p out ++ [x] ++ more)
           | none =>
-            -- (the letters that the sentence binds before its last clause)
-            let before := (clausesOf acc.reverse).dropLast.flatten
-            match pairFormula (c.avoid ++ lettersIn before) ts with
+            match pairFormula (boundBefore acc.reverse) ts with
             | some (a, b, ends) =>
               -- (a letter that a sentence introduced which is not read is not one of this range, `$x<M$`)
               if !ends && (c.unread.contains (symKey a) || c.unread.contains (symKey b)) then none
@@ -8583,7 +8587,7 @@ def indexStep (c : Ctx) (is : Items) : Step :=
         | _ => if q == ph!"for at least one" then some (acc.reverse ++ say p out ++ r) else none
       -- (`there are $i<j$ with $x_i\ge x_j$`, `… for some $x_1<x_2$`)
       let named (_ : Unit) : Option Items := if !i.isIn [w!"there", w!"for"] then none else
-        (allNamed (c.avoid ++ lettersIn (clausesOf acc.reverse).dropLast.flatten) c.unread (i :: rest)).map (acc.reverse ++ ·)
+        (allNamed (boundBefore acc.reverse) c.unread (i :: rest)).map (acc.reverse ++ ·)
       match here.orElse named with
       | some r => some r
       | none => go (i :: acc) rest
@@ -8592,8 +8596,7 @@ def indexStep (c : Ctx) (is : Items) : Step :=
     let (a, _, r) ← cutLast [ph!", whenever", ph!"whenever"] is
     match r with
     | [.mt ts] =>
-      let before := (clausesOf a).dropLast.flatten
-      let _ ← pairFormula (c.avoid ++ lettersIn before) ts
+      let _ ← pairFormula (boundBefore a) ts
       some [a ++ say (posOf r) ph!"for all" ++ [.mt ts]]
     | _ => none : Option (List Items)).toList
   -- (`$x_i\ge0$, $i=1,\dots,n$.`)

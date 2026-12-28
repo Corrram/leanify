@@ -497,6 +497,15 @@ structure Again where
   aside : List Codes := []
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- A statement of the sentence that is read, under the phrases in front of it: the letters that they introduce, those of them that a noun describes, and the conditions in front of it.
+A phrase without a statement (`Let $x\in A$.`) has the letters alone. -/
+structure SaidPart where
+  front : List Codes := []
+  kinds : List Codes := []
+  hyps : List Clause := []
+  clause : Option Clause := none
+  deriving Inhabited, Lean.ToExpr
+
 /-- The letter of an object of which a sentence says that there is one, `c` of `There is a real number $c>0$ with $c^2=2$.`, with the environment and the items
 of that sentence, and whether it is read. The letter holds in that sentence alone. -/
 structure Existing where
@@ -1007,6 +1016,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   phrased : List Codes := []
   /-- The letters of the forms in a result, with the environment: `n` of `a real number of the form $n^2$` is bound there alone (`Compile.notOfPhrase`). -/
   ofForms : List (Nat × Codes) := []
+  /-- The statements of the sentence that is read (`Compile.notForItself`). -/
+  saidParts : List SaidPart := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The number of the first term of the sequence `x`: `1` after `Let $(x_n)_{n\ge1}$ be a sequence`, `0` where the text does not say it. -/

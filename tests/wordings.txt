@@ -4698,6 +4698,155 @@ Let $a\ge5$ be an integer. If $a$ and $b$ are integers, then $a+b\ge b+5$.
 Let $x>7$ be a real number. If $x$ and $y$ are real numbers, then $x+y>y+7$.
 = Let $x>7$ be a real number. For every real number $y$ we have $x+y>y+7$.
 
+# A letter in force that one statement introduces for itself, and that a later statement of the sentence names
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then every $x\in A$ satisfies $x>1$, and hence $x^2>1$.
+! the subject of a statement introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then every $x\in A$ satisfies $x>1$, so $x^2>1$.
+! the subject of a statement introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then every $x\in A$ is positive, and hence $x^2>0$.
+! the subject of a statement introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then every $x\in A$ satisfies $x>1$ if $x^2>1$.
+! the subject of a statement introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Since every $x\in A$ is positive, $x>0$.
+! the subject of a statement introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then every $x\in A$ is positive, or $x=0$.
+! the subject of a statement introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every $x\in A$, and hence $x^2>1$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for some $x\in A$, and hence $x^2>1$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every $x\in A$, but $x<2$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every $x\in A$, so that $x^2>1$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every $x\in A$ if and only if $x>2$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Since $x>1$ for every $x\in A$, we have $x^2>1$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x$ is positive for every $x\in A$, and $x$ is nonzero.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. If $x>1$ for some $x\in A$, then $x^2>1$.
+! introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then there is $x\in A$ with $x>1$, which implies that $x^2>1$.
+! the words `there is` introduce $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then there is $x\in A$ such that $x>1$ and that $x^2<9$.
+! the words `there is` introduce $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Suppose that there is $x\in A$ with $x>1$, and hence $x^2>1$. Then $A$ is nonempty.
+! the words `there is` introduce $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then no $x\in A$ satisfies $x>1$, and hence $x\le1$.
+! a phrase of the sentence introduces $x$ again
+
+Let $x$ be a real number and $A$ be a set of real numbers. If some $x\in A$ is positive, then $x>0$.
+! a phrase of the sentence introduces $x$ again
+
+Let $n$ and $k$ be integers. If $n$ is even, then $n=2k$ for some integer $k$, and hence $k\ge0$.
+! the range behind a statement introduces $k$ again
+
+Let $n$ and $k$ be integers. If $n=2k$ for some integer $k$, then $k\ge0$.
+! introduces $k$ again
+
+Let $n$ and $d$ be integers. Then $n$ has a divisor $d$ with $d>1$, and hence $d>0$.
+! a phrase of the sentence introduces $d$ again
+
+Let $s$ and $t$ be real numbers and $A$ be a set of real numbers. Then there is a real number $s$ such that $a\le s$ for all $a\in A$ and such that for every $t<s$ there is a $b\in A$ with $b>t$.
+! the words `there is` introduce $s$ again
+
+Let $n$ be an integer. If $n>2$, then $n^2>4$ for all integers $n$.
+! the range at the end introduces $n$ again
+
+Let $n$ and $k$ be integers. If $k>2$, then $n=2k$ for some integer $k$.
+! the range at the end introduces $k$ again
+
+Let $n$ and $k$ be integers. No integer $n$ satisfies $n=2k+1$ and $n=2k$ for some integer $k$.
+! the range at the end introduces $k$ again
+
+For every real number $a$, if $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.
+! two phrases introduce $a$
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then for every $x\in A$ we have $x>1$, and hence $x^2>1$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then for every $z\in A$ we have $z>1$. Hence, for every $z\in A$ we have $z^2>1$.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every $x\in A$, which implies that $x^2>1$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then for every $z\in A$ we have $z>1$. For every $z\in A$ we have $z^2>1$.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x>0$, and every $x\in A$ is positive.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then $x>0$, and every $z\in A$ is positive.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x$ is positive, and $x$ is nonzero for every $x\in A$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then $x$ is positive, and $z$ is nonzero for every $z\in A$.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x^2>1$ if every $x\in A$ satisfies $x>1$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then $x^2>1$ if every $z\in A$ satisfies $z>1$.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x^2>1$, since every $x\in A$ satisfies $x>1$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then $x^2>1$, since every $z\in A$ satisfies $z>1$.
+
+Let $x$ be a real number and $A$ be a set of real numbers. If every $x\in A$ satisfies $x>1$, then $x^2>1$.
+= Let $x$ be a real number and $A$ be a set of real numbers. If every $z\in A$ satisfies $z>1$, then $x^2>1$.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then every $x\in A$ satisfies $x>1$ and $x<3$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then every $z\in A$ satisfies $z>1$ and $z<3$.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then $x>1$ for every $x\in A$, and $x<2$ for every $x\in A$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then $z>1$ for every $z\in A$, and $w<2$ for every $w\in A$.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then every $x\in A$ satisfies $x>1$, and $A$ is nonempty.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then every $z\in A$ satisfies $z>1$, and $A$ is nonempty.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then every $z\in A$ satisfies $z>1$, and hence $x^2>1$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then every $z\in A$ satisfies $z>1$. Hence $x^2>1$.
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then there is $z\in A$ with $z>1$, which implies that $x^2>1$.
+= Let $x$ be a real number and $A$ be a set of real numbers. Then there is $z\in A$ with $z>1$. This implies that $x^2>1$.
+
+Let $n$ and $k$ be integers. If $n$ is even, then $n=2j$ for some integer $j$, and hence $k\ge0$.
+= Let $n$ and $k$ be integers. If $n$ is even, then $n=2j$ for some integer $j$. If $n$ is even, then $k\ge0$.
+
+Let $n$ and $k$ be integers. If $k>2$, then there is an integer $k$ with $n=2k$.
+= Let $n$ and $k$ be integers. If $k>2$, then there is an integer $j$ with $n=2j$.
+
+Let $a$ be an integer. If $a>2$, then $a^2>4$, and $a+1\ge3$ for every $a>1$.
+= Let $a$ be an integer. If $a>2$, then $a^2>4$. If $a>1$, then $a+1\ge3$.
+
+For every real number $a$, if $a>2$, then $a^2>4$, and $b^2>1$ for every $b>1$.
+= For every real number $a>2$ we have $a^2>4$. For all real numbers $a>2$ and $b>1$ we have $b^2>1$.
+
+Let $x$ be a real number. Then every real number $x$ that is not positive satisfies $x<0$ or $x=0$.
+= Then every real number $z$ that is not positive satisfies $z<0$ or $z=0$.
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is a function and $x$ is a real number, then if $f(y)>f(x)$ for all $y\ne x$, then $x=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. If $f(y)>f(x)$ for all real numbers $y$ with $y\ne x$, then $x=0$.
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is a function and $x$ is a real number, then if $f(y)>f(x)$ for all $y>x$, then $x=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. If $f(y)>f(x)$ for all real numbers $y>x$, then $x=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $x$ be a real number. If for all $x>0$, $f$ is positive, then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is positive on $(0,\infty)$, then $f(1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $x$ be a real number. If $f$ is positive for all $x>0$, then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is positive on $(0,\infty)$, then $f(1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $x$ be a real number. Then for all $x>0$, $f$ is positive.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is positive on $(0,\infty)$.
+
 Let $x>7$ be a real number. If $x$ and $y$ are real numbers and $y>0$, then $x+y>7$.
 ! says of $x$ only what it is
 
