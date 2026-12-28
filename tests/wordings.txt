@@ -18510,3 +18510,75 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ whenever $
 
 \begin{definition}A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)>0$ whenever $x>0$, $x\ne1$ and $f(0)=2$.\end{definition}
 ! the list behind the condition may be a part of it
+
+# Beside a space, a set, a sequence and a function are taken in it only where the text says so
+#vocab structures
+
+Let $X$ be a compact metric space. Then every sequence has a convergent subsequence.
+! the text speaks of $X$
+
+Let $X$ be a compact space. Then every closed set is compact.
+! say where it is meant (`every closed subset of $X$`
+
+Let $X$ be a compact space and let $A$ be a closed set. Then $A$ is compact.
+! the text speaks of $X$
+
+Let $X$ be a topological space. If $U$ and $V$ are open sets, then $U\cap V$ is open.
+! is one of real numbers
+
+Let $X$ be a metric space. A set is closed if and only if its complement is open.
+! the text speaks of $X$
+
+Let $X$ be a metric space. Then $X$ is compact if and only if every sequence has a convergent subsequence.
+! the text speaks of $X$
+
+Let $X$ be a separable metric space. Then there is a countable dense set.
+! the text speaks of $X$
+
+Let $X$ be a compact space. Then every continuous function is bounded.
+! the text speaks of $X$
+
+\begin{definition} A topological space $X$ is called \emph{tame} if every closed set is compact. \end{definition} \begin{theorem} Every finite topological space is tame. \end{theorem}
+! say where it is meant (`every closed subset of $X$`
+
+Let $G$ be a finite group. Then every injective homomorphism is surjective.
+! a map without its domain is one between any two structures
+
+Let $X$ be a complete metric space. Then every contraction has a fixed point.
+! say where it goes (`every contraction $f\colon X\to X$`
+
+Let $X$ be a compact space. Then every closed subset of $X$ is compact.
+= Let $X$ be a compact space and let $A$ be a closed subset of $X$. Then $A$ is compact.
+
+Let $X$ be a compact metric space. Then every bounded sequence of real numbers has a convergent subsequence.
+= Let $(a_n)$ be a bounded sequence of real numbers. Then $(a_n)$ has a convergent subsequence.
+
+Let $X$ be a metric space and let $\varphi\colon[0,\infty)\to[0,\infty)$ be an increasing function. Then $\varphi(1)\le\varphi(2)$.
+= Let $\varphi\colon[0,\infty)\to[0,\infty)$ be an increasing function. Then $\varphi(1)\le\varphi(2)$.
+
+Let $G$ be a group. Then every finite set of real numbers is bounded.
+= Every finite set of real numbers is bounded.
+
+Let $X$ be a complete metric space. Then every contraction $f\colon X\to X$ has a fixed point.
+= Let $X$ be a complete metric space and let $f\colon X\to X$ be a contraction. Then $f$ has a fixed point.
+
+# A word of the article that is said of a sum or a composition is meant on the set of these maps
+
+\begin{definition} Let $E$ and $F$ be sets. We say that a function $f\colon E\to F$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$ and $E$ be sets of real numbers and let $f\colon A\to E$ and $g\colon A\to E$ be low functions. Then $f+g$ is low. \end{theorem}
+= \begin{definition} Let $E$ and $F$ be sets. We say that a function $f\colon E\to F$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $E$ and $F$ be sets of real numbers and let $f\colon E\to F$ and $g\colon E\to F$ be low functions. Then $f+g$ is low. \end{theorem}
+
+\begin{definition} Let $E$ and $F$ be sets. We say that a function $f\colon E\to F$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$, $B$, $C$ and $E$ be sets, and let $f\colon A\to B$, $g\colon B\to C$ and $h\colon C\to E$ be low functions. Then $h\circ g\circ f$ is low. \end{theorem}
+= \begin{definition} Let $E$ and $F$ be sets. We say that a function $f\colon E\to F$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $E$, $P$, $Q$ and $S$ be sets, and let $f\colon E\to P$, $g\colon P\to Q$ and $h\colon Q\to S$ be low functions. Then $h\circ g\circ f$ is low. \end{theorem}
+
+\begin{definition} Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$. \end{definition} \begin{theorem} Let $X$, $Y$, $Z$ and $W$ be sets, and let $f\colon X\to Y$, $g\colon Y\to Z$ and $h\colon Z\to W$ be onto maps. Then $h\circ g\circ f$ is onto. \end{theorem}
+= \begin{definition} Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$. \end{definition} \begin{theorem} Let $X$, $P$, $Q$ and $Y$ be sets, and let $f\colon X\to P$, $g\colon P\to Q$ and $h\colon Q\to Y$ be onto maps. Then $h\circ g\circ f$ is onto. \end{theorem}
+
+\begin{definition} Let $E$ be a set. We say that a function $f\colon E\to\mathbb{R}$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$ and $E$ be sets of real numbers with $A\subseteq E$ and let $f\colon A\to\mathbb{R}$ be a low function. Then $f-1$ is low. \end{theorem}
+= \begin{definition} Let $E$ be a set. We say that a function $f\colon E\to\mathbb{R}$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $E$ and $F$ be sets of real numbers with $E\subseteq F$ and let $f\colon E\to\mathbb{R}$ be a low function. Then $f-1$ is low. \end{theorem}
+
+\begin{definition} Let $E$ be a set. We say that a function $f\colon E\to\mathbb{R}$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$ and $E$ be sets of real numbers with $A\subseteq E$ and let $f\colon A\to\mathbb{R}$ be a low function. Then the function $x\mapsto f(x)-1$ is low. \end{theorem}
+~ \begin{definition} Let $E$ be a set. We say that a function $f\colon E\to\mathbb{R}$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$ and $E$ be sets of real numbers with $A\subseteq E$ and let $f\colon E\to\mathbb{R}$ be a low function. Then the function $x\mapsto f(x)-1$ is low. \end{theorem}
+
+\begin{definition} Let $X$ and $Y$ be sets. A map $f\colon X\to Y$ is called \emph{onto} if for every $y\in Y$ there is $x\in X$ with $f(x)=y$. \end{definition} \begin{theorem} Let $X$ and $Y$ be sets, and let $f\colon X\to Y$ and $g\colon X\to Y$ be onto maps. Then $f+g$ is onto. \end{theorem}
+! nothing says here from where to where the map goes
+
