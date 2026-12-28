@@ -13814,6 +13814,21 @@ Let $x$ be a real number with $x>1$. Every real number $x$ satisfies $x^2\ge0$. 
 \begin{theorem} Let $x>0$. Then $x^2>0$. \end{theorem} \begin{proof} For every real number $x$ we have $x^2\ge0$. Hence $x>0$. \end{proof}
 = \begin{theorem} Let $x>0$. Then $x^2>0$. \end{theorem} \begin{proof} For every real number $y$ we have $y^2\ge0$. Hence $x>0$. \end{proof}
 
+Let $n$ and $k$ be integers. Suppose that $n=2k$ for some integer $k$. Then $k\ge0$.
+! an earlier sentence introduces $k$ anew
+
+Let $x$ be a real number and $A$ be a set of real numbers. Suppose that there is $x\in A$ with $x>1$. Then $x^2>1$.
+! an earlier sentence introduces $x$ anew
+
+Let $x$ be a real number and $A$ be a set of real numbers. Then there is $x\in A$ with $x>1$. Moreover, $x^2>1$.
+! an earlier sentence introduces $x$ anew
+
+Let $x$ be a real number and $A$ be a set of real numbers. Suppose that there is $x\in A$ with $x>1$. Then there is $x\in A$ with $x>0$.
+= Let $A$ be a set of real numbers. Suppose that there is $a\in A$ with $a>1$. Then there is $a\in A$ with $a>0$.
+
+Let $n$ and $k$ be integers. Suppose that $n=2k$ for some integer $k$. Then $n+1$ is odd.
+= Let $n$ be an integer. Suppose that $n=2k$ for some integer $k$. Then $n+1$ is odd.
+
 # A sequence whose index an earlier sentence has introduced
 
 Let $(a_n)$ be a sequence of real numbers. For every $n\ge1$ we have $a_n>0$. Then $(a_n)$ is not positive.
