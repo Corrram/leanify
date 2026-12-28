@@ -17105,8 +17105,12 @@ def deniedIn : Nat → Clause → List Codes
     | _ => []
 
 /-- The letters of the objects that the clauses of a sentence say there are, noted for the sentences after it (`St.existing`), and those of what they deny
-(`St.denied`). -/
+(`St.denied`). Of a letter that was in force before (`Let $n$ and $k$ be integers. Suppose that $n=2k$ for some integer $k$.`) a later sentence does not say which one it means
+(`St.ambiguous`, `compileOneClear`). -/
 def noteExisting (c : SentCtx) (ks : List Clause) : M Unit := do
+  let st ← get
+  let again := ((ks.flatMap (existing false 16)).eraseDups).filter st.standing.contains
+  if c.ctx.kind != .text && !again.isEmpty then set { st with ambiguous := again.map (fun v => (c.ctx.env, 0 :: v, c.idx)) ++ st.ambiguous }
   let vs := (ks.flatMap (thereIn 16)).eraseDups
   if !vs.isEmpty then modify fun st => { st with existing := vs.map (fun v => { env := c.place, items := c.ctx.items, name := v }) ++ st.existing }
   let denied := (ks.flatMap (deniedIn 16)).eraseDups
