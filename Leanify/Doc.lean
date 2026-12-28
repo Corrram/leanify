@@ -27778,11 +27778,20 @@ def leftOpenText (v x : Codes) (m : MT) (r : Elab.ValueRange) : Codes :=
   | some (what, range) => what ++ more ++ if !self then [] else if whole then w!" (Let " ++ q v ++ w!" be an integer with " ++ q range ++ w!" …)" else w!" (Let " ++ q range ++ w!" …)"
   | none => q x ++ w!" is defined for some numbers only" ++ more
 
+/-- Whether the letter `v` stands in the first or the last index of a sum, a product or a list (`Elab.listEnds`). -/
+def atEnd (v : Codes) : Nat → MT → Bool
+  | 0, _ => false
+  | f + 1, m => (Elab.listEnds m).any (Elab.ofIndex v 8) || (MT.children m).any (atEnd v f)
+
 /-- The finding for the letter `v`, a real number by its name, at the end of a sum, a product or a list, `r` in `Let $r\ge1$. Then $\sum_{i=1}^ri\ge1$.` `says`: the bound. -/
 def realEndText (v : Codes) (says : List MT) : Codes :=
   let q := w!"$" ++ v ++ w!"$"
   let range : Codes := match says with
-    | [φ] => ((rangeText 8 φ).map fun φ => w!" with $" ++ φ ++ w!"$").getD []
+    | [φ] =>
+      let φ : MT := match φ with
+        | .chain (.id w) [(.mem, .interval a b)] => .chain a [(.le, .id w), (.le, b)]
+        | φ => φ
+      ((rangeText 8 φ).map fun φ => w!" with $" ++ φ ++ w!"$").getD []
     | _ => []
   w!"the last term of a sum, a product or a list has a whole number, and " ++ q ++ w!" is a real number by its name: say that it is an integer (Let " ++ q ++ w!" be an integer" ++ range ++ w!")"
 
@@ -27804,7 +27813,7 @@ def checkReach (c : SentCtx) (vars : List BindInfo) (skip : List Codes) (uses : 
       | .every _ d => Math.boundAlone d
       | .ifCond _ => true
       | _ => false
-    if bound && !Math.isIndexLetter o.name && !st.letters.contains o.name && uses.any (Elab.atList st o.name 32) then
+    if bound && !Math.isIndexLetter o.name && !st.letters.contains o.name && uses.any (atEnd o.name 32) then
       let e ← tryCatch (do pure (some (← term F sc none (.id o.name)).1)) fun _ => pure none
       set st
       if e.any fun e => !rangeKnown facts 16 (.app (.prim .isInt) e) then fail E.final (realEndText o.name (rangeOfBind o.bind).2)
@@ -32120,8 +32129,11 @@ def rangedDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes) 
     | .every _ d => [d]
     | .many bs => bs.filterMap fun b => match b with | .every _ d => some d | _ => none
     | _ => [])
+  -- (the sequence of `Let $(a_n)$ be a sequence of real numbers. For $k\ge1$ let $s_k=\sum_{i=1}^ka_i$.`, not the one whose terms are defined, `s`: after `For $n\ge1$ let $a_n=n$.`
+  -- the letter `a` is this definition)
+  let own := defs.flatMap fun m => match m with | .chain l _ => subBases 64 l | _ => []
   -- a variable of the result (it shadows a definition of the same name)
-  let used := (maths.flatMap (fun m => freeIds 64 [] m ++ subKeys 64 m ++ seqBases env m) ++ familyVars st maths).eraseDups.filter fun n => env.any (·.name == n)
+  let used := (maths.flatMap (fun m => freeIds 64 [] m ++ subKeys 64 m ++ (seqBases env m).filter (!own.contains ·)) ++ familyVars st maths).eraseDups.filter fun n => env.any (·.name == n)
   let used := used ++ lawIds st maths (maths.flatMap fun m => freeIds 64 [] m)
   let around (used : List Codes) : M (List BindInfo × List BindInfo) := do
     let imp := if c.ctx.kind == .text then [] else usedBinders env used (fun _ => true) (opening := looseIndices st env) (standing := true)
@@ -32135,6 +32147,13 @@ def rangedDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes) 
     noCapture c binderNames (definedAs defs)
     pure (bis, imp.filter fun b => !binderNames.contains b.name)
   let (bis, imp) ← around used
+  -- (`Let $x_1,\dots,x_n$ be real numbers. For $1\le i\le n$ let $x_i=i$.`: the list has its terms already, and a claim would be about the list)
+  if let some (x, i) := defs.findSome? fun m => match m with
+      | .chain (.sub (.id x) i) _ => if st.seqs.any (·.1 == x) && imp.any (·.name == x) then some (x, i) else none
+      | _ => none then
+    let q (m : Codes) : Codes := w!"$" ++ m ++ w!"$"
+    fail E.finding (q x ++ w!" is a list that the text has introduced, and a definition does not change its terms: state a condition on them (Suppose that " ++
+      q (x ++ w!"_{" ++ (rangeText 8 i).getD w!"i" ++ w!"}=…") ++ w!" for all …), or use another letter")
   -- (`Let $c>0$. Let $a_0=c$ and $a_n=2a_{n-1}$ for $n\ge1$.`, `Let $x_0\in\mathbb{R}$. For $n\ge1$ let $x_n=\frac{x_{n-1}}2$.`: the variables of the
   -- first values of a sequence are its parameters)
   let first := (defs.filterMap stepEquation).flatMap fun (k, p, rhs) =>
@@ -40796,6 +40815,32 @@ def placedLetters : Nat → List PTok → List Codes
       | .mnum _, _ :: u :: _ => if rel u then bound (r.take 2) else []
       | _, _ => []) ++ placedLetters f r
 
+/-- The marks of `placedLetters`, without the bound of a letter whose place in the sentence says that it is an integer by an object that the sentence itself introduces: a sequence
+`$(a_n)$` or a list `$x_1,\dots,x_n$` with the letter in an index, `with $a_k=0$ for $k\ne1$`, and a function `$f\colon\mathbb{Z}\to\mathbb{R}$` with the letter as its argument. -/
+def placeMarks (toks : List PTok) : List Codes :=
+  let marks := (placedLetters (toks.length + 1) toks).eraseDups
+  let rec made : Nat → List PTok → List Codes
+    | 0, _ | _, [] => []
+    | f + 1, t :: r =>
+      (match t.tok, r with
+        | o, x :: u :: q => match x.tok, u.tok, Flex.takeGroup q with
+          -- (`(a_n)`, `\{a_n\}`)
+          | .mvar c, .msym 95, some (_, e :: _) => if (o == .msym 40 && e.tok == .msym 41) || (o == .csym 123 && e.tok == .csym 125) then [w!"@index" ++ [c]] else []
+          | _, _, _ => match o with
+            | .mvar c =>
+              -- (`x_1,\dots,x_n`, `f\colon\mathbb{Z}\to`)
+              if x.tok == .msym 95 then (match u.tok, q with | .mnum _, e :: _ => if e.tok == .msym 44 then [w!"@index" ++ [c]] else [] | _, _ => []) else
+              if (x.tok == .msym 58 || x.tok == .cmd w!"colon") && u.tok == .cmd w!"mathbb" then
+                (match Flex.takeGroup q with
+                  | some (g, _) => if g.any fun p => p.tok == .mvar 90 || p.tok == .mvar 78 then [w!"@value" ++ [c]] else []
+                  | none => [])
+              else []
+            | _ => []
+        | _, _ => []) ++ made f r
+  let objects := made (toks.length + 1) toks
+  let whole (v : Codes) : Bool := marks.any fun m => m.drop 7 == v && objects.contains (m.take 7)
+  marks.filter fun m => !(m.take 6 == w!"@bound" && whole (m.drop 6))
+
 /-- A sentence of the article, read (`compileOneScoped`). A notation that a sentence of a theorem, a lemma
 or a proof declares (`We write $x\preceq y$ if $f(x)=f(y)$.`) is a notation of that result
 and its proof: its right side may name their variables, and in another result these letters
@@ -40872,7 +40917,7 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
                                           | _ => [],
                                       sentWords := (s.toks.filterMap fun (p : PTok) => match p.tok with
     | .word w => some (Grammar.lower w)
-    | _ => none) ++ (placedLetters (s.toks.length + 1) s.toks).eraseDups } }
+    | _ => none) ++ (placeMarks s.toks) } }
   -- (`Suppose that \[a>1,\quad\text{and hence}\quad a>0.\]`: an assumption and a claim, as in the line)
   let s : Sentence := if c.st.together.isEmpty || !Natural.has [w!"suppose", w!"assume"] ((Natural.items s.toks).take 4) then s else
     let line := Flex.joinedInline s.toks
