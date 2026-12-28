@@ -10456,7 +10456,7 @@ Let $n$ be an integer. Then $n(n+1)$ is even, because one of $n$ and $n+1$ is ev
 = Let $n$ be an integer. Since one of $n$ and $n+1$ is even, $n(n+1)$ is even.
 
 Let $n$ be an integer. Then $n^2\ge n$ if $n\ge0$, because $n\ge1$ or $n=0$.
-= Let $n$ be an integer. Then $n\ge1$ or $n=0$. If $n\ge0$, then $n^2\ge n$.
+! do not say of which statement the reason at the end is one
 
 Let $x$ be a real number with $x^2=1$. Then $x=1$ or $x=-1$, so that $x^3=1$ or $x^3=-1$.
 = Let $x$ be a real number with $x^2=1$. Then $x=1$ or $x=-1$, so $x^3=1$ or $x^3=-1$.
@@ -14023,7 +14023,7 @@ Let $x$ be a real number. If $x>1$, then $x^2>1$, and if $x<5$, then $x^3<125$.
 = Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x<5$, then $x^3<125$.
 
 Let $x>1$ be a real number. For every $x<5$ we have $x^2<25$.
-= For every real number $x<5$ we have $x^2<25$.
+! do not say whether it holds here too
 
 # `whenever` with a term of a sequence is a condition
 
@@ -15531,7 +15531,7 @@ Let $n$ be an integer and $x$ be a real number. Then $n$ is even, that is, $n=2k
 ! the words after `, or`
 
 Let $x$ be a real number. Then $x$ is positive or zero, that is, $x\ge0$.
-= Let $x$ be a real number. Then $x\ge0$.
+= Let $x$ be a real number. Then $x>0$ or $x=0$. Then $x\ge0$.
 
 Let $n$ be an integer. Then $n$ is even, that is, $n=2k$ for some integer $k$.
 = Let $n$ be an integer. Then $n$ is even. We have $n=2k$ for some integer $k$.

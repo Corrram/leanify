@@ -5287,6 +5287,31 @@ def aloneWhy (st : St) (vs : List Codes) (d : MT) : Option Codes := (Math.aloneI
     else none
   | _, _ => none
 
+/-- Whether the running text says of the index letter `v` that it is a number, and not that it is an integer: `Throughout, $n$ is a real number.` Not where the result has introduced the letter itself. -/
+def saidReal (st : St) (v : Codes) : Bool :=
+  -- (`predSaysInt`)
+  let rec whole : Nat → Tm → Bool
+    | 0, _ => false
+    | f + 1, t => match t with
+      | .and p q => whole f p || whole f q
+      | .app (.lam _ _ p) (.loc 0) => whole f p
+      | .app (.prim .isInt) (.loc 0) | .app (.prim .isNat) (.loc 0) => true
+      | _ => false
+  Math.isIndexLetter v && st.textLetters.contains v && !st.letters.contains v && !(st.opened.any fun o => o.name == v && (o.env == st.curEnv || st.curProved == some o.env)) &&
+    ((st.fixed.map (·.2)).find? fun b => b.name == v).any fun b => b.ty == .real && match b.pred with
+      | some (.lam _ _ p) => !whole 64 p
+      | some _ => false
+      | none => true
+
+/-- Whether the letters `vs` of a bound alone are real numbers by the running text (`saidReal`): `for every $n>1$` after `Throughout, $n$ is a real number.` `none` where it says so of none of them. -/
+def realAgain (vs : List Codes) (d : MT) : M (Option Bool) := do
+  let st ← get
+  if Math.isBareDomain d || (Math.sharedWith d).isSome || !vs.any (saidReal st) then return none
+  if let some w := vs.find? fun v => Math.isIndexLetter v && !saidReal st v then
+    let v := (vs.find? (saidReal st)).getD []
+    fail E.final (w!"an earlier sentence says that $" ++ v ++ w!"$ is a real number, $" ++ w ++ w!"$ names an integer, and one bound introduces both: give each its own")
+  pure (some true)
+
 /-- The domain of the quantified variables `vs` without the mark of a bound alone (`for all
 $n\ge1$`, `Math.alone`), and whether they are integers: index letters are, others are real
 numbers. A bound that does not say it is a finding (`aloneWhy`); a letter that the
@@ -5298,6 +5323,7 @@ def aloneDom (vs : List Codes) (dom : MT) : M (MT × Bool) := do
     if let some v := otherObject (← get) vs then fail E.finding (otherObjectText v)
   let declared := (← get).letters
   if vs.all declared.contains then return (if (Math.sharedWith d).isSome then Math.unstatedReals else d, false)
+  if (← realAgain vs d).isSome then return (d, false)
   noteUnsaid vs
   -- (`p'` beside `Throughout, $p$ denotes an integer.`: the convention is about `p` alone)
   if let some v := vs.find? fun v => Math.isMarked v && declared.contains (Math.markBase v) then
