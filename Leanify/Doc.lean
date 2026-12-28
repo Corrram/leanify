@@ -12039,8 +12039,8 @@ def nounBindersImplicitCore (np : List Chunk) (outer : Scope) : M (List BindInfo
           if w == w!"by" && (match np[i - 2]? with | some (.w x) => x == w!"indexed" | _ => false) then none else
           match Math.parseFormula ts with
           | some m@(.chain (.id v) [(_, _)]) =>
-            -- (nor a condition on the object's own variable)
-            if np.any (fun c => match c with | .m ts => varName ts == some v | _ => false) then none else some (i, v, m)
+            -- (nor a condition on the object's own variable. The limit `$a>0$` of `a sequence $(a_n)$ converging to $a>0$` is another one than the sequence)
+            if np.any (fun c => match c with | .m [.id u] => u == v | .m [.cmd g] => 92 :: g == v | _ => false) then none else some (i, v, m)
           | _ => none
         | _, _ => none).head?
   match hit with
@@ -23420,13 +23420,23 @@ def placeBehind : List Chunk → Option (List MTok)
 /-- The sign for the empty set. -/
 def isEmptySign (m : MT) : Bool := match m with | .id n => n == w!"\\emptyset" || n == w!"\\varnothing" | _ => false
 
-/-- The empty set `x`, written `s`, as the subject of the words `ws` about a topology: the set of the elements of the space that stands behind them (`$\emptyset$ is open in $X$`: `place`), or of
-the one space in force, and none of real numbers. Beside several spaces, the text has to name one. -/
+/-- Words about a set in a space that say the same in every space around it. -/
+def wordsInEverySpace : List Codes := [w!"compact", w!"connected", w!"bounded"]
+
+/-- The finding about the word `a` about a topology, where the text does not name the space. -/
+def inWhichSpace (a : Codes) : Codes :=
+  w!"`" ++ a ++ w!"` is a word about a structure, and nothing says here in which structure it is meant: name it (" ++ a ++ w!" in $X$)"
+
+/-- The empty set `x`, written `s`, as the subject of the words `ws` about a set in a space: the set of the elements of the space that stands behind them (`$\emptyset$ is open in $X$`:
+`place`), or of the one space in force, and none of real numbers. Beside several spaces, and for `an open set`, the text has to name one. -/
 def emptyInSpace (sc : Scope) (s : MT) (x : Tm × Ty) (ws : List Codes) (place : Option (List MTok)) : M (Tm × Ty) := do
-  if !isEmptySign s || x.2 != .fn .real .prop || ws.isEmpty || !ws.all topologicalWords.contains then return x
+  let noun : Bool := ws.contains w!"set"
+  let ws := ws.filter fun w => ![w!"a", w!"an", w!"set"].contains w
+  let relative : Bool := ws.all topologicalWords.contains
+  if !isEmptySign s || x.2 != .fn .real .prop || ws.isEmpty || !(relative || ws.all wordsInEverySpace.contains) then return x
   let st ← get
   let ofElements (ty : Ty) : Bool := match ty with | .fn t .prop => !t.bound && Elab.ofElements st.vocab t | _ => false
-  if !sc.any (ofElements ·.2) then return x
+  if !(sc ++ scopeOf st.envBinders).any (ofElements ·.2) then return x
   let ty? : Option Ty ← match place.bind Math.parseFormula with
     | some m => do
       let r ← tryCatch (do pure (some (← Elab.term 100000 sc none m).2)) fun _ => pure none
@@ -23434,12 +23444,26 @@ def emptyInSpace (sc : Scope) (s : MT) (x : Tm × Ty) (ws : List Codes) (place :
       pure r
     | none => pure ((onlySpace st sc).bind fun n => (Elab.lookupLocal sc n).map (·.2))
   match ty?.filter ofElements with
-  | some (.fn t p) => pure (.lam t .tt (.not .tt), .fn t p)
+  | some (.fn t p) =>
+    if noun && relative && place.isNone then fail E.stop (inWhichSpace (ws.headD []))
+    pure (.lam t .tt (.not .tt), .fn t p)
   | _ =>
-    if place.isNone && saidOfObjects st [w!"space", w!"spaces"] then
-      let a := ws.headD []
-      fail E.stop (w!"`" ++ a ++ w!"` is a word about a structure, and nothing says here in which structure it is meant: name it (" ++ a ++ w!" in $X$)")
+    if relative && place.isNone && saidOfObjects st [w!"space", w!"spaces"] then fail E.stop (inWhichSpace (ws.headD []))
     pure x
+
+/-- The one space in force, where a claim says a word about a set in a space of the empty set (`$\emptyset$ is open`): the empty set is meant in it, and the claim does not name it. -/
+def spaceOfEmpty (st : St) (k : Clause) : List Codes :=
+  let said (ws : List Codes) : Bool := ws.any fun w => topologicalWords.contains w || wordsInEverySpace.contains w
+  let rec about : Nat → Clause → Bool
+    | 0, _ => false
+    | f + 1, k => match k with
+      | .ifThen _ k | .aliased _ k | .under _ k | .forEveryNP k _ => about f k
+      | .ifClause p q | .orC p q | .xorC p q | .iffC p q | .firstOf p q => about f p || about f q
+      | .both ks => ks.any (about f)
+      | .adjectives s adjs => isEmptySign s && said (adjs.flatMap (·.1))
+      | .isA s np _ => isEmptySign s && said (wordsOf np)
+      | _ => false
+  if about 32 k then (onlySpace st (scopeOf st.envBinders)).toList else []
 
 /-- The complement of the object `x` (`G` of `Let $H$ be a subgroup of $G$`), where the
 vocabulary has the adjective `a` relative to a structure (`normal in $G$`). `s`: the formula of the object, if the sentence writes one (`$X\setminus A$ is closed`). -/
@@ -23886,7 +23910,10 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) (s : Option MT 
               | some ts => pure (some ts)
               | none => tryCatch (relativeAdj sc x a s) fun e => if e.code == E.stop && goesOn then fail E.noun ((wordsOf cs).intersperse [32]).flatten else throw e
             match rel with
-            | some ts => pure ([Chunk.w a, Chunk.w w!"in", Chunk.m ts] ++ rest)
+            | some ts =>
+              -- (`$A$ is an open set`: the words do not name the space)
+              if topologicalWords.contains a && rest.length == 1 && wordsOf rest == [w!"set"] then fail E.stop (inWhichSpace a)
+              pure ([Chunk.w a, Chunk.w w!"in", Chunk.m ts] ++ rest)
             | none => pure cs
           | _ => pure cs
         -- (`$v$ is of even degree`, of a vertex `v` of `G`: a modifier `of even degree in $v$`
@@ -27102,6 +27129,13 @@ def rowsAsText (kind : Codes → RangeOn) (isTerm assumed : Codes → Bool) (inA
     let lines ← (rows.zip ends).mapM fun (x : List PTok × Flex.RowEnd × List (List PTok)) => Flex.displayAsText x.1 (some (range && x.2.1 != Flex.RowEnd.nothing))
     -- (the comma at the end of a row, `\text{for }x\ge0,\\`)
     let lines := lines.map fun l => (l.reverse.dropWhile fun p => Flex.isP p 44 || Flex.isP p 59).reverse
+    -- (`\cos x&\ge0,&&\text{for }|x|\le1,\\\sin x&\le x,&&\text{for }x\ge0`: the comma before the range of a row parts nothing. In the line, the range would be about the rows beside it too.
+    -- One range at the end of the last row may be about all of them)
+    let single : Bool := match ended with | [(_, i)] => i + 1 == rows.length | _ => false
+    let lines := if single || !range then lines else (lines.zip ends).map fun (x : List PTok × Flex.RowEnd × List (List PTok)) => if x.2.1 == Flex.RowEnd.nothing then x.1 else
+      match x.1.findIdx? fun p => p.tok == Tok.mclose with
+      | some i => if (x.1[i + 1]?).any (Flex.isP · 44) then x.1.take (i + 1) ++ x.1.drop (i + 2) else x.1
+      | none => x.1
     some (lines.zipIdx.flatMap fun (l, i) => (if i == 0 then [] else let p := (l.head?.map (·.pos)).getD 0; [Flex.comma p, Flex.W p w!"and"]) ++ l)
   if ended.isEmpty then
     let terms : Bool := (ends.flatMap (·.2)).any fun q => (Flex.rangeParts q).any fun p => (Flex.rangeOf p).1.any isTerm
@@ -31274,7 +31308,8 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     (List.range 4).foldl (fun u _ => (u ++ bs.flatMap fun (b, j) => if !u.contains b.name then [] else
       (bs.filter fun (_, i) => i < j && b.pred.any (occursLoc (j - i))).map (·.1.name)).eraseDups) vs
   -- (in a result, `This is a contradiction.` stands under all its hypotheses: the false statement has no letters that show which of them are meant)
-  let keptBy (k : Clause) : List Codes := if !((c.ctx.kind matches .result _) && ((conclusionOf 64 k).2 matches .absurd)) then builtKept else
+  -- (`Let $X$ be a topological space. Then $\emptyset$ is open.`: the space in which the claim means the empty set)
+  let keptBy (k : Clause) : List Codes := spaceOfEmpty st0 k ++ if !((c.ctx.kind matches .result _) && ((conclusionOf 64 k).2 matches .absurd)) then builtKept else
     builtKept ++ (st0.envBinders.filter fun b => !st0.openBinders.contains b && b.name.head? != some 0).map (·.name)
   let holding : List (List Said) := cls.map fun cl => if earlier.isEmpty then [] else
     let ms := clauseMaths cl.clause ++ (binds ++ cl.binds).flatMap bindFormulas
@@ -39956,6 +39991,39 @@ def conditionOfObject (toks : List PTok) : Option (List PTok × List Codes) := d
     | _ => []
   some (Natural.flat (Natural.say (Natural.posOf c) [w!"suppose", w!"that"] ++ c) ++ toks.drop body.length, (a.flatMap named).eraseDups)
 
+/-- The finding about `elseBehindRange`. -/
+def elseText : Codes :=
+  w!"behind a range with a condition, `or` begins an alternative of the whole statement, and this is not read after `such that` or `with`: write the condition in a sentence of its own " ++
+    w!"(Suppose that $A$ for all $x\\in X$ with $B$, or $C$.)"
+
+/-- Whether `or` stands behind a range that has a condition of its own, and what follows is no alternative of this condition: `$f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$, or $f(0)=1$`. The forms of the
+grammar take it for one. Behind a noun and with a comma, `for all real numbers $x$ with $x>1$, or …`, they end the range. -/
+def elseBehindRange (is : Natural.Items) : Bool :=
+  (List.range is.length).any fun k =>
+    if k < 2 || !(is[k]?).any (·.key == w!"or") then false else
+    let comma : Bool := (is[k - 1]?).any (·.key == [44])
+    match (List.range k).reverse.find? fun i => (is[i]?).any (·.key == w!"for") with
+    | none => false
+    | some i =>
+      let range := (is.take k).drop (i + 1)
+      let head := range.takeWhile (!·.isIn [w!"with", w!"satisfying", w!"such"])
+      let own := head.flatMap fun (x : Natural.Item) => match x with | .mt ts => Natural.headLetters ts | _ => []
+      let next := (is.drop (k + 1)).dropWhile (·.key == w!"either")
+      i > 0 && (is[i - 1]?).any (·.isM) && head.length < range.length && !own.isEmpty && !Natural.has [w!"then", w!"is", w!"are", w!"has", w!"have"] range &&
+        (!comma || head.all fun x => x.isM || x.isIn ([[44], w!"and"] ++ Compose.rangeWords)) &&
+        (match next with
+          | .mt ts :: more => Natural.isStatement ts && (more.head?.any (·.key == w!"for") || !(Natural.letters ts).any own.contains)
+          | _ => false)
+
+/-- The same in the condition of a phrase that `conditionOfObject` leaves out: `For every function $f$ with $f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$, or $f(0)=1$, we have …`, `Let $A$ be the set of all
+real numbers $x$ with $x>y$ for all $y\in B$ with $y>0$, or $x=1$.` -/
+def elseInPhrase (toks : List PTok) : Bool :=
+  match Natural.cut Natural.suchWords (Natural.items (Flex.sentenceBody toks)) with
+  | some (a, _, b) =>
+    let ranges : Bool := match a with | f :: q :: _ => f.key == w!"for" && q.isIn Compose.rangeWords | _ => false
+    (ranges || Natural.has [w!"let", w!"consider", w!"fix"] (a.take 5)) && !Natural.has [w!"there", w!"then", w!"where", [59]] a && elseBehindRange (b.takeWhile (!·.isIn [w!"we", w!"then", [59]]))
+  | none => false
+
 /-- Whether the last range with a condition of its own says with a noun what its letters are, `for all real numbers $x$ with $x>0$`, and not `for all $x\in\mathbb{R}$ with $x>0$`. -/
 def nounOfRange (is : Natural.Items) : Bool :=
   match (List.range is.length).reverse.find? fun k => (is[k]?).any (·.key == w!"for") && Natural.has [w!"with", w!"satisfying", w!"such"] (is.drop k) with
@@ -40033,7 +40101,9 @@ def otherReadings (st : St) (avoid : List Codes) (s : Sentence) : List Grammar.S
         let alike : Bool := match st.values[i]? with
           | some v => sameUpToOrder 60 (Notation.betaApply v [g, h]) (Notation.betaApply v [h, g])
           | none => false
-        let (x, y) := if alike then (x, y) else (y, x)
+        -- (`consecutive` of `$a$` and `$b$` in this order: `Grammar.nestedAlts`)
+        let inOrder : Bool := name.getLast?.any fun w => (w!"consecutive").isSuffixOf w
+        let (x, y) := if alike && !inOrder then (x, y) else (y, x)
         let np := ws.drop name.length
         [w!"to", w!"with", w!"from"].map fun prep => .assumeAll [.noun (np ++ [.m x]), .noun (np ++ [.m y] ++ ws.take name.length ++ [.w prep, .m x])] []
     | _ => []
@@ -41395,11 +41465,20 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let (ts, ls) ← if context.defining then (notionParts asWritten).map fun (e, cond, _, _) =>
         (Natural.flat (Natural.say (Natural.posOf cond) [w!"suppose", w!"that"] ++ cond) ++ asWritten.drop (Flex.sentenceBody asWritten).length, e.own)
       else conditionOfObject asWritten
-    let .error (msg, _) ← composeOf ts false ls | none
     let said := Natural.items (Flex.sentenceBody ts)
-    if (msg == Compose.unclearRange && !nounOfRange said) || msg == Compose.unclearBeside || (msg == Compose.unclearReach && Natural.has [w!"there"] said) ||
-        (Natural.lettersIn said).any (fun v => msg == Compose.unclearAgain (v, true) || msg == Compose.unclearObject v) then some (msg, true) else none
-  let grouping := if made then grouping else (grouping.orElse behindFront).orElse ofObject
+    match ← composeOf ts false ls with
+    -- (`… such that $f(x)>0$ for all $x\in\mathbb{R}$ with $x>1$, or $f(0)=1$.`: in a definition, the condition is read as behind `Suppose that`)
+    | .ok _ => if !context.defining && elseBehindRange said then some (elseText, true) else none
+    | .error (msg, _) =>
+      if (msg == Compose.unclearRange && !nounOfRange said) || msg == Compose.unclearRangeOr || msg == Compose.unclearRangeElse ||
+        -- (`with $a_n\le M$ for all $n\ge1$, $M>0$`: a comma alone is asked about below, `openListText`)
+        (msg == Compose.unclearBeside && Natural.has [w!"and", w!"or"] said) ||
+        (msg == Compose.unclearReach && Natural.has [w!"there"] said) ||
+        (Natural.lettersIn said).any (fun v => msg == Compose.unclearAgain (v, true) ||
+          -- (also with the words about the comma behind it)
+          [true, false].any fun two => let text := Compose.unclearObject v two; msg.take text.length == text) then some (msg, true) else none
+  let ofPhrase : Unit → Option (Codes × Bool) := fun _ => if !context.defining && elseInPhrase asWritten then some (elseText, true) else none
+  let grouping := if made then grouping else ((grouping.orElse behindFront).orElse ofObject).orElse ofPhrase
   if let some (msg, known) := grouping then
     { c with st := st0u, idx := c.idx + 1, proofs := incomplete ps, outcomesRev := (if known then .failed ⟨E.finding, msg⟩ else .prose) :: c.outcomesRev }
   else

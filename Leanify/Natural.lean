@@ -4042,6 +4042,8 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
   let (pre, b) := front 4 is
   let pre := words ++ pre
   let conditions : List (List Codes) := ph!"unless" :: ph!"iff" :: conditionWords
+  -- (`$n$ is even or $n+1$ is even`, `$n$ is even and $n+1$ is odd`, `one of $n$ and $n+1$ is even`)
+  let joinsInside (c : Items) : Bool := has [w!"or", w!"either", w!"neither", w!"and", w!"implies", w!"imply"] c
   -- (`A, because C, for $x>1$ and $a>0$`: the reason, and the range behind it)
   let listBehind (c : Items) : Option (Items × Items) := (rangeAtEnd c).filter fun (c', y) => c'.getLast?.any (·.key == [44]) && has [[44], w!"and"] y
   let reasonAt (i : Nat) : Option (Items × Items × Bool) := do
@@ -4055,7 +4057,8 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
         let because := after [ph!"because", ph!"since", ph!"which holds because", ph!"which holds since", ph!"which is true because", ph!"which is true since",
           ph!"which follows because", ph!"which follows since"] r
         let as' := if comma then (after [ph!"as"] r).bind fun c => if asReason c then some c else none else none
-        (because <|> as').bind fun c => if startsClause c && factual c then some c else none
+        -- (`because $n$ is even or $n+1$ is even`: the words state nothing, and what they join is no part of the statement)
+        (because <|> as').bind fun c => if startsClause c && (factual c || joinsInside c) then some c else none
     if !startsClause (dropCommaEnd a) then none else
     -- (as `A for $x>1$ and $a>0$, because C`)
     match listBehind c with
@@ -4081,7 +4084,7 @@ def reasonOutside (known : List Codes) (toks : List PTok) : Except Codes (Option
     -- to the statement. `because $x>1$ and $y>0$` are two claims, wherever the second one stands)
     -- (`The prime $p$ is odd, because $p=2$ if $p$ is even`: a condition of the reason alone. Behind a comma, `because $x>1$, if $x>0$`, it is one of the whole sentence)
     let conditional : Bool := (cut (ph!"only if" :: ph!"unless" :: conditionWords) c).any fun (x, _, _) => startsClause x && !x.getLast?.any (·.key == [44])
-    let joined : Bool := conditional || has [w!"or", w!"either", w!"neither", w!"implies", w!"imply"] c ||
+    let joined : Bool := conditional || !factual c || has [w!"or", w!"either", w!"neither", w!"implies", w!"imply"] c ||
       (cut [ph!"one of", ph!"two of", ph!"all of", ph!"none of", ph!"some of", ph!"each of", ph!"any of", ph!"both"] c).any fun (_, _, r) => has [w!"and"] r
     let here : Except Codes (Option (List PTok)) := if joined then unclear else .ok none
     let formulas (x : Items) : List (List PTok) := x.filterMap fun i => match i with | .mt ts => some ts | _ => none
