@@ -19720,6 +19720,39 @@ We have $x^2\le x$ for $0\le x\le1$, and $x^2\le1$ for $|x|\le1$.
 We have $x^2>1$ for $|x|>1$ and $x^2\le1$ for $|x|\le1$.
 = We have $x^2>1$ for $|x|>1$. We have $x^2\le1$ for $|x|\le1$.
 
+We have $2^n>n$ for all $n\ge0$, and $2^n\le n^2$ for $2\le n\le4$.
+= We have $2^n>n$ for all $n\ge0$. We have $2^n\le n^2$ for $2\le n\le4$.
+
+We have $2^n\le n^2$ for $2\le n\le4$ and $2^n>n$ for all $n\ge0$.
+= We have $2^n\le n^2$ for $2\le n\le4$. We have $2^n>n$ for all $n\ge0$.
+
+We have $n!\le2^n$ for $1\le n\le3$ and $n!\ge n$ for $4\le n\le7$.
+= We have $n!\le2^n$ for $1\le n\le3$. We have $n!\ge n$ for $4\le n\le7$.
+
+Let $N$ be a positive integer. We have $2^n>n$ for all $n\ge0$, and $n^2\le N^2$ for $1\le n\le N$.
+= Let $N$ be a positive integer. We have $2^n>n$ for all $n\ge0$. We have $n^2\le N^2$ for $1\le n\le N$.
+
+We have $n^2\ge n$ for all $n\ge0$, and $n^2\le9$ for $|n|\le3$.
+= We have $n^2\ge n$ for all $n\ge0$. We have $n^2\le9$ for all integers $n$ with $|n|\le3$.
+
+We have $2^m\le2^n$ for $m\le n$, and $2^n>n$ for all $n\ge0$.
+= We have $2^m\le2^n$ for all integers $m$ and $n$ with $m\le n$. We have $2^n>n$ for all $n\ge0$.
+
+We have $n^2>0$ for $n\ne0$ and $n+1>1$ for all $n>0$.
+= We have $n^2>0$ for $n\ne0$. We have $n+1>1$ for all $n>0$.
+
+We have $n!\le2^n$ for $n=1,2,3$ and $n!>2^n$ for all $n>3$.
+= We have $n!\le2^n$ for $n=1,2,3$. We have $n!>2^n$ for all $n>3$.
+
+We have $x^2\le9$ for $x=1,2,3$ and $x^2>9$ for all $x>3$.
+= We have $x^2\le9$ for $x=1,2,3$. We have $x^2>9$ for all $x>3$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n=0$ for all $n\ge5$ and $a_n\le n$ for $n^2\le9$. Then $a_1\le1$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n=0$ for all $n\ge5$ and $a_n\le n$ for all $n$ with $n^2\le9$. Then $a_1\le1$.
+
+We have $k^2\ge0$ for all $k\ge0$, and $k^2\le1$ for $0<k<1$.
+! no integer is within the bound on $k$
+
 # A formula at the end of a row beside a range in another row
 
 We have \begin{align*} \sin x&\le x,&&x\ge0,\\ \cos x&\ge0,&&|x|\le1. \end{align*}

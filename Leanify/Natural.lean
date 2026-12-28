@@ -9402,13 +9402,21 @@ def withOwnRanges (known : Codes → Bool) (toks : List PTok) : List PTok :=
     let p := posOf (is.drop k)
     -- (beside a condition, `$x^2\le1$ for $\lvert x\rvert\le1$ and $x^2>1$ if $x>1$`, it is one too)
     if new.length == 1 && others.all (fun j => k < j && condition j) then return say p ph!"if" ++ [.mt ts]
+    -- (`for $2\le n\le4$`, `for $n\ne0$`: `for all $n$ with $2\le n\le4$` would not say what `n` is. Nor would `for all $n$ with $\lvert n\rvert\le3$`: these are integers. The statement says
+    -- it where it has the letter as an index or as an argument, `$a_n\le1$ for $2\le n\le4$`. `for all $n$ with $n=1,2,3$` is no phrase)
+    let valued : Bool := ((is.take k).reverse.takeWhile fun i => !i.isIn parts).any fun i => match i with
+      | .mt us => new.any (argumentsOf ((letters us).filter (!new.contains ·)) us).contains
+      | _ => false
+    let isIndex : Bool := new.all Math.isIndexLetter && !valued && ((Math.simplify (b.length + 1) b).bind Math.parseFormula).isSome
+    let listed : Bool := relsOf ts == [.msym 61] && b.head?.any (new.contains <| symKey ·) && (withTop 0 b).any fun (t, top) => top && t.tok == .msym 44
+    if listed || (isIndex && new.all (Flex.rangeOf b).1.contains) then return say p ph!"for all" ++ [.mt ts]
     let names ← new.mapM fun v => (b.find? fun t => symKey t == v).map fun t => fm p [t]
     let list := match names with
       | [x] => [x]
       | [x, y] => [x] ++ say p ph!"and" ++ [y]
       | x :: r => [x] ++ (r.dropLast.flatMap fun y => say p [[44]] ++ [y]) ++ say p ph!"and" ++ r.getLast?.toList
       | [] => []
-    some (say p ph!"for all" ++ list ++ say p ph!"with" ++ [.mt ts])
+    some (say p (if isIndex then ph!"for all integers" else ph!"for all") ++ list ++ say p ph!"with" ++ [.mt ts])
   let found := (List.range is.length).filterMap fun k => (own k).map (k, ·)
   if found.isEmpty then toks else
   flat (is.zipIdx.flatMap fun (i, n) => match found.find? (·.1 == n) with
