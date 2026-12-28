@@ -12701,6 +12701,29 @@ The letters $x$ and $y$ always denote positive real numbers. \begin{theorem} Let
 The letter $x$ always denotes a positive real number. \begin{theorem} For every integer $n$ we have $n^2\ge0$. \end{theorem}
 = \begin{theorem} For every integer $n$ we have $n^2\ge0$. \end{theorem}
 
+# `Recall that … is called …` with the usual meaning changes nothing, and with another one it is the definition
+
+Recall that an integer $n$ is called even if $n=2k$ for some integer $k$. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+= \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+
+Recall that an integer $n$ is said to be \emph{even} if $n=2k$ for some integer $k$. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+= \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+
+As usual, an integer $n$ is called \emph{even} if $n=2k$ for some integer $k$. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+= \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
+
+Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is called convex if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and all $t\in[0,1]$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{theorem}
+
+Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is \emph{convex} if $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for all $x,y\in\mathbb{R}$ and $t\in[0,1]$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be convex. Then $2f$ is convex. \end{theorem}
+
+Recall that a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{even} if $f(-x)=f(x)$ for all $x\in\mathbb{R}$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be even. Then $f(1)=f(-1)$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be even. Then $f(1)=f(-1)$. \end{theorem}
+
+Recall that an integer $n$ is called \emph{even} if $n=4k$ for some integer $k$. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is divisible by $4$. \end{theorem}
+~ \begin{theorem} Let $n$ be an even integer. Then $n^2$ is divisible by $4$. \end{theorem}
+
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 
 By a prime we mean an odd prime number. \begin{theorem} The number $2$ is a prime. \end{theorem}

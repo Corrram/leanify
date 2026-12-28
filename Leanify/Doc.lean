@@ -45436,7 +45436,16 @@ def compileReminder (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : O
   else if !(states (m.stating pos false true) || (!m.beside.isEmpty && states (m.stating pos false false))) then none
   else
     let passed : Bool := match s.ctx.kind with | .text => true | .result n => n == w!"remark" || n == w!"example" | .proof => false
-    if passed then
+    -- (`Recall that an integer $n$ is called even if $n=2k$ for some integer $k$.`: as the definition that it says, or, where this is the usual one, as a sentence that changes nothing)
+    let said : Sentence := { s with toks := m.defining pos }
+    let d := if passed then compileOneBehind envs c said else c
+    let defines : Bool := passed && d.wasRead && d.st.globs.length > c.st.globs.length && d.st.claims.length == c.st.claims.length
+    let names : Bool := Natural.has [w!"called", w!"said", w!"termed"] (Natural.items s.toks) || isEmphasized (emphasizedRuns s.toks) m.name
+    if defines && givesUsual envs c d said m.name then
+      some (c.goOn { c with idx := c.idx + 1, outcomesRev := .compiled [] [] :: c.outcomesRev, prev := s.toks, prevEnv := s.ctx.env, prevItems := s.ctx.items } s
+        (some (s.ctx.env, s.ctx.items, s.toks, c.inForce envs s)))
+    else if defines && names then some { d with prev := s.toks }
+    else if passed then
       let r : CState := { c with idx := c.idx + 1, outcomesRev := .prose :: c.outcomesRev, prev := s.toks, prevEnv := s.ctx.env, prevItems := s.ctx.items }
       some (c.goOn r s (some (s.ctx.env, s.ctx.items, s.toks, c.inForce envs s)))
     else
