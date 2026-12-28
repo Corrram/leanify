@@ -1312,23 +1312,6 @@ def unclearCondition (avoid : List Codes) (toks : List PTok) : Option Unclear :=
     some ⟨unclearCond, apart pre a b⟩
   else none
 
-/-- The finding about `A if C, and hence B`, `A for $x>1$, so B`: the consequence may be drawn under the condition or without it. Where `B` has a
-condition of its own or names no letter of `C`, there is nothing to ask. `avoid`: the bound letters. -/
-def unclearConsequence (avoid : List Codes) (toks : List PTok) : Option Unclear := do
-  let is := items (sentenceBody toks)
-  let (pre, b, _) := leadOf is
-  let (a, _, r) ← cut drawnLinks b
-  if (cut iffWords a).isSome || (cut (conditionWords ++ [ph!"unless", ph!"for"]) r).isSome || !startsClause r then none
-  let (x, y) ← match cut (conditionWords ++ [ph!"unless"]) a with
-    | some (x, w, y) => if w == ph!"unless" || endsEven x then none else some (x, y)
-    | none => match cutLast [ph!"for"] a with
-      | some (x, _, [.mt ts]) => if isStatement ts && (letters ts).all (avoid ++ lettersIn pre).contains then some (x, [.mt ts]) else none
-      | _ => none
-  if !startsClause x || !(lettersIn y).any (lettersIn r).contains then none
-  let under ← addCond pre y
-  some ⟨w!"the condition of the first statement may be one of its consequence too: put it first (If $C$, then $A$, and hence $B$), or give the consequence a sentence of its own ($A$ if $C$. Hence $B$)",
-    [under ++ x, pre ++ r].map fun is => flat is ++ [period (posOf is)]⟩
-
 /-- The finding about `A and B if and only if C` in a sentence without a reading: the equivalence may be one of `B` alone or of both. -/
 def unclearEquivalence (toks : List PTok) : Option Unclear := do
   let (pre, b, _) := leadOf (items (sentenceBody toks))
@@ -2603,6 +2586,43 @@ def ownTailAt (r : Items) : Option (Items × Nat) :=
 def ownTail (r : Items) : Items := match ownTailAt r with
   | some (stated, k) => stated.drop k
   | none => []
+
+/-- The finding about `A if C, and hence B`, `A for $x>1$, so B`: the consequence may be drawn under the condition or without it. Where `B` has a
+condition of its own or names no letter of `C`, there is nothing to ask. So too `A for all $x>1$, hence B` where the letter has a meaning already, so that `B`
+could be about any `x`. `avoid`: the letters in force. -/
+def unclearConsequence (avoid : List Codes) (toks : List PTok) : Option Unclear :=
+  let (pre, b, _) := leadOf (items (sentenceBody toks))
+  go pre 4 b
+where
+  ends (is : Items) : List PTok := flat is ++ [period (posOf is)]
+  -- (`a` stands before the link, `r` behind it)
+  about (pre a r : Items) : Option Unclear := do
+    -- (`$A$ for all $x>1$, hence $B$, and $C$ for all $x>2$`: `$B$` has no range)
+    let own := match cutClause r with | some (r, _, _) => r | none => r
+    if (cut iffWords a).isSome || (cut (conditionWords ++ [ph!"unless", ph!"for"]) own).isSome || !startsClause r then none
+    let range : Option Unclear := do
+      let (x, _, y) ← cutLast [ph!"for"] a
+      -- (`$A$ for all $x>1$, that is, $B$, and hence $C$`)
+      let words := y.takeWhile fun i => !i.isIn [[44], [59]]
+      let more := y.drop words.length
+      let q := say (posOf y) ph!"for" ++ words
+      if !startsClause x || !overAll q || !(more.isEmpty || (explanation more).isSome) || !((sayings q).any fun v => avoid.contains v.1 && (lettersIn r).contains v.1) then none
+      some ⟨w!"the range of the first statement may be one of its consequence too: put it first (For all $x>1$ we have $A$, and hence $B$), or give the consequence a sentence of its own ($A$ for all $x>1$. Hence $B$)",
+        [ends (pre ++ q ++ say (posOf y) ph!"we have" ++ x), ends (pre ++ r)]⟩
+    let (x, y) ← match cut (conditionWords ++ [ph!"unless"]) a with
+      | some (x, w, y) => if w == ph!"unless" || endsEven x then none else some (x, y)
+      | none => match cutLast [ph!"for"] a with
+        | some (x, _, [.mt ts]) => if isStatement ts && (letters ts).all (avoid ++ lettersIn pre).contains then some (x, [.mt ts]) else none
+        | _ => if range.isSome then return ← range else none
+    if !startsClause x || !(lettersIn y).any (lettersIn r).contains then none
+    let under ← addCond pre y
+    some ⟨w!"the condition of the first statement may be one of its consequence too: put it first (If $C$, then $A$, and hence $B$), or give the consequence a sentence of its own ($A$ if $C$. Hence $B$)",
+      [ends (under ++ x), ends (pre ++ r)]⟩
+  go (pre : Items) : Nat → Items → Option Unclear
+    | 0, _ => none
+    | f + 1, b => (cut (drawnLinks ++ [ph!", and in particular", ph!", in particular", ph!"; in particular", ph!"and in particular"]) b).bind fun (a, _, r) =>
+      let r := dropComma r
+      (about pre a r).orElse fun _ => go pre f r
 
 /-- Whether the words end behind `, with`, which goes on with the statement before it: `$a$ is decreasing on $(0,1)$, with $a(v)=0$`. -/
 def endsInWith (is : Items) : Bool := match cutLast [ph!", with"] is with
@@ -9920,10 +9940,14 @@ def definesSomething (toks : List PTok) : Bool := toks.any isDefSign || defines 
 (`$x^2>1$ for all $x>1$, that is, $x^2-1>0$`). -/
 def rangeTaken (avoid : List Codes) (a r : Items) : Option Items := do
   let (_, _, y) ← cutLast [ph!"for"] (front 4 a).2
-  let .mt ts ← y.getLast? | none
-  if y.length > 6 || y.dropLast.any (·.isM) || has [w!"some"] y || has [w!"for"] r || !startsClause r || (y.length == 1 && !isStatement ts) then none
-  if !((headLetters ts).any fun v => avoid.contains v && (lettersIn r).contains v) then none
-  some (say (posOf y) ph!"for" ++ y)
+  let q := say (posOf y) ph!"for" ++ y
+  if has [w!"some"] y || has [w!"for"] r || !startsClause r then none
+  let short : List Codes := match y.getLast? with
+    | some (.mt ts) => if y.length > 6 || y.dropLast.any (·.isM) || (y.length == 1 && !isStatement ts) then [] else headLetters ts
+    | _ => []
+  -- (`for all real numbers $x$ with $x>1$`)
+  let vs := if short.isEmpty && overAll q && !has [[44], [59]] y then (sayings q).map (·.1) else short
+  if vs.any fun v => avoid.contains v && (lettersIn r).contains v then some q else none
 
 /-- A statement with `$A$ is equivalent to $B$, which is equivalent to $C$` as `$A$ if and only if $B$, and $B$ if and only if $C$`. An error: an
 explanation behind two joined statements whose words do not say what it speaks of, with the words before it and what it says. `avoid`: the letters in
@@ -9941,8 +9965,10 @@ def chained (avoid : List Codes) : Nat → Items → Except (Codes × Items × I
       let said := a.any fun i => match i with | .mt ts => isStatement ts | _ => false
       -- (`$A$, which is equivalent to $B$, if and only if $C$`)
       let broken := (cut ((iffWords ++ [ph!"implies"]).map ([44] :: ·)) r1).isSome
-      let ranged : Items := if r1 != r || linked then b else match rangeTaken avoid a r with
-        | some q => dropCommaEnd a ++ say p ph!", and" ++ r ++ q
+      -- (the range is one of what the explanation says, and not of what follows it: `$A$ for all $x>1$, that is, $B$, and $C$`)
+      let own := match cutClause r1 with | some (x, _, _) => x | none => r1
+      let ranged : Items := if (lastJoined own).isSome then b else match rangeTaken avoid a own with
+        | some q => dropCommaEnd a ++ say p ph!", and" ++ own ++ q ++ r.drop own.length
         | none => b
       match how, lastJoined a with
       | .same _, some j =>
@@ -9967,8 +9993,10 @@ def unclearImplied (toks : List PTok) : Option Unclear := do
   let (pre, b, _) := leadOf (items (sentenceBody toks))
   let (a, _, r) ← cut drawnLinks b
   if (cut (conditionWords ++ iffWords ++ [ph!"unless", ph!"for"]) r).isSome || !startsClause r || hasCondition a then none
-  let j ← lastJoined a
-  if j.same || !(lettersIn j.first).any (lettersIn r).contains then none
+  -- (`$A$ and $B$ imply $C$, so $D$`)
+  let several : Option Items := (cutLast [ph!"imply that", ph!"imply"] a).bind fun (x, _, y) => if startsClause x && startsClause y then some x else none
+  let first ← several.orElse fun _ => (lastJoined a).bind fun j => if j.same then none else some j.first
+  if !(lettersIn first).any (lettersIn r).contains then none
   some ⟨w!"the condition may also be one of the consequence: put it first (If $A$, then $B$, and hence $C$), or give the consequence a sentence of its own ($A$ implies $B$. Hence $C$)",
     [pre ++ a, pre ++ r].map fun is => flat is ++ [period (posOf is)]⟩
 

@@ -173,6 +173,10 @@ structure Run where
   that : Bool := false
   /-- `that` stands before it, behind what stands in front of it (`if $A$, then we have that $B$`). -/
   thatIn : Bool := false
+  /-- Words that begin a statement and no condition stand before it, `it is clear that` (`announced`). -/
+  told : Bool := false
+  /-- Words stand before it that begin a statement as a rule, `we have`, `it follows that`. -/
+  stated : Bool := false
   /-- It stands in one display with the statement before it and with the word that joins them. -/
   inside : Bool := false
   /-- The letters that it introduces again, where a phrase in front of an earlier statement of the sentence has introduced them: `x` of the second
@@ -488,6 +492,14 @@ def opening (is : Items) : Items := (after openers is).getD is
 
 /-- Whether the words before a statement end with `that`. -/
 def thatAhead (is : Items) : Bool := openers.any fun p => p.getLast? == some w!"that" && starts p is
+
+/-- Whether words that announce a statement stand here, `it is clear that`, `one easily checks that`: what follows them is claimed, and assumed nowhere. The second part:
+so do words that may also stand in a condition, or that draw a consequence, `we have`, `it follows that`. -/
+def announced (is : Items) : Bool × Bool :=
+  let draw : List Codes := [w!"conclude", w!"deduce", w!"infer", w!"obtain", w!"obtains", w!"get", w!"gets", w!"follows", w!"out", w!"this"]
+  let words := announcements.filter fun p => (afterWords p is).isSome
+  let had := (after (openers.filter (· != ph!"that")) is).isSome
+  (!words.isEmpty && !words.any (·.any draw.contains) && !had, had || !words.isEmpty)
 
 /-- Words after `and`, `but` or a semicolon that say how the next statement follows, and add nothing to it. -/
 def linkFillers : List (List Codes) := [ph!"in addition", ph!"in particular", ph!"in fact", ph!"hence", ph!"thus", ph!"therefore", ph!"consequently",
@@ -995,6 +1007,9 @@ def unclearBoth : Codes :=
   w!"the implication may be about the last statement alone or about both: write it with `if` (If $A$ and $B$, then $C$), or give it a sentence of its own"
 
 def unclearReach : Codes := Natural.reachText
+
+def unclearWhole : Codes :=
+  w!"the condition at the end names a letter of the phrase before it, and behind a comma it may be about the whole statement: drop the comma, or put the condition first ($A$ if and only if for all $x$, if $C$, then $B$)"
 
 def unclearWith : Codes :=
   w!"what stands at the end introduces a letter that the statement before `, with` names too: the words do not say whether it is about this statement as well. If it is, put it in front (For all $x>1$, we have $A$ and $B$); if not, introduce the letter before (For every real number $x$ we have $A$, with $B$ for $x>1$)"
@@ -1751,7 +1766,7 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       let goesOn := (before.getLast?).any (·.key == w!"with") || (e.goesOn && !comma')
       let going := goesOn || (Natural.endsInWith r.body && op' == .and && !comma')
       match ← runs f { e with earlier := if going then [] else e.led, heldEarlier := if going then [] else e.held, goesOn } op' comma' rest with
-      | s :: rs => return mine ++ { s with drawn, inside, goesOn } :: rs
+      | s :: rs => return mine ++ { s with drawn, inside, goesOn, told := (announced rest).1, stated := (announced rest).2 } :: rs
       | [] => return mine
 
 /-- The statement that starts with `cur` and goes on with the pieces after it, its range, and the word that joins the next one. -/
@@ -1799,6 +1814,8 @@ def scan : Nat → Env → Items → Items → R (Items × Option Scope × Optio
       if !e.lenient then checkDrawn h
       let rs ← settle e (← runs f e.inside .and false h)
       let new := newIn e rs
+      -- (`$x^2>1$ if $x>1$ and it is clear that $x^2\ge0$` with a new letter)
+      if !e.lenient && !new.isEmpty && (rs.drop 1).any (fun r => r.stated && !r.comma) then unclear unclearLinks
       if new.isEmpty then return (cur, none, some (.cond, comma, r))
       let s ← hypoNew f e h rs new
       return (cur, some s, ← next (r.drop h.length))
@@ -2147,7 +2164,11 @@ def eval : Nat → Env → Place → List Run → R Got
       let parted (s : Run) : Bool := s.comma && !ownIn [s] && s.op == .and && s.fronts.any (·.kind != .exist)
       -- (up to a statement that introduces the object again: `There is $x\in A$ with $x>0$, and there is $x\in B$ with $x<0$`. What stands in front of
       -- the second statement of `$A$ if $n>3$` ends at the comma, `Scope.reach` for the others)
-      let most := if thereIs || subject then all.findIdx? fun s => meet s.again mine else if i > 0 && r.op.isLink then all.findIdx? parted else none
+      -- (`$A$ if and only if for all $x$ we have $B$, provided that $C$`: behind a comma the condition is one of the whole statement, as in `$A$ if and only if $B$,
+      -- provided that $C$`)
+      let whole := if i == 0 || !r.op.isLink then none else all.findIdx? fun s => s.comma && s.op.isLink
+      if !e.lenient && (whole.bind (all[·]?)).any fun s => ownIn [s] then unclear unclearWhole
+      let most := if thereIs || subject then all.findIdx? fun s => meet s.again mine else if i > 0 && r.op.isLink then all.findIdx? fun s => parted s || (s.comma && s.op.isLink) else none
       let rest := all.take (most.getD all.length)
       if (thereIs || subject) && !e.lenient && (all.drop rest.length).any (fun s => meet ((s.names e).filter fun v => !(againOf (all.drop rest.length)).contains v) mine) then
         unclear unclearReach
@@ -2213,6 +2234,8 @@ def eval : Nat → Env → Place → List Run → R Got
       -- (`there is no $s$ such that A, B, and C, and D`, where `D` does not name `s`: the forms of the grammar read a list of four)
       let g := { g with hard := g.hard || (last == .exist && under.any (·.op == .list) && (rest[n]?).any (·.op == .and)) ||
         (last == .all && pl != .claim && under.any fun s => !ownIn [s]) || (last == .exist && ((rest[n]?).any (·.op.isLink) || under.any (·.op.isLink))) || (i > 0 && r.comma && last != .exist) ||
+        -- (`$A$ and if $P$, then $Q$ and $R$`: the condition is one of both)
+        (i > 0 && kinds.contains .cond && !under.isEmpty) ||
         (!under.isEmpty && kinds.contains .exist && kinds.contains .cond) || (!inside.isEmpty && under.any fun s => !s.fronts.isEmpty) || (subject && (rest[n]?).any fun s => match s.op with
           | .cond | .unless => false
           -- (`every $x\in A$ satisfies $x>0$ and $x<9$, or $B$ is empty`)
@@ -2334,6 +2357,10 @@ def combine : Nat → Env → Place → List Run → R Got
       -- (`Then A or B, C, or D.`: the forms of the grammar read two statements)
       return { g with hard := g.hard || bs.dropLast.any linked || bs.any fun b => b.length > 1 && !linked b && ((list && o == .or) || (b.drop 1).any (·.op != o)) }
     let links := ix.filter fun i => (at' i).op.isLink
+    -- (`A if B and it is clear that C`: a statement of its own. `A if B and we have C`: that, or one more condition)
+    if let some j := ix.find? fun j => (at' j).op == .and && !(at' j).comma && (at' j).stated && links.any fun i => i < j && (at' i).op != .implies && (at' i).op != .imply then
+      if !(at' j).told then unclear unclearLinks
+      return { joinAll .and [← sub (rs.take j), ← sub (rs.drop j)] with hard := true }
     if (links.find? fun i => (at' i).op != .implies && (at' i).op != .imply).any fun i => (rs.drop (i + 1)).any (·.drawn) then unclear unclearDrawn
     let joints (rs : List Run) : List Op := ((rs.drop 1).map (·.op)).eraseDups
     match links with
