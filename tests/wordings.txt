@@ -12579,22 +12579,22 @@ As usual, a ring is commutative. \begin{lemma} Let $R$ be a ring. Then $0\in R$.
 # A stressed word in the conclusion of `If …, then …`: in the running text, the sentence can say what the word means, and the word has no usual meaning then
 
 If larger arguments have larger values, then $f$ is \emph{increasing}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(1)>0$. \end{theorem}
-! a sentence that is not read says what `increasing` means in this article
+! a sentence that is not read emphasizes `increasing` as a definition does
 
 If the graph of a function goes up, then the function is \emph{increasing}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
-! a sentence that is not read says what `increasing` means in this article
+! a sentence that is not read emphasizes `increasing` as a definition does
 
 If the wibble of an integer $n$ is good, then $n$ is \emph{even}. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
-! a sentence that is not read says what `even` means in this article
+! a sentence that is not read emphasizes `even` as a definition does
 
 If $x$ is a wibble, then $x$ is \emph{positive}. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
-! a sentence that is not read says what `positive` means in this article
+! a sentence that is not read emphasizes `positive` as a definition does
 
 If $n>7$, then $n$ is \emph{even}. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
-! a sentence that is not read says what `even` means in this article
+! a sentence that is not read emphasizes `even` as a definition does
 
 \begin{remark} If the graph of a function goes up, then the function is \emph{increasing}. \end{remark} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
-! a sentence that is not read says what `increasing` means in this article
+! a sentence that is not read emphasizes `increasing` as a definition does
 
 Because of this, an integer is \emph{even} if its wibble is good. \begin{theorem} Let $n$ be an even integer. Then $n^2$ is even. \end{theorem}
 ! a sentence that is not read says what `even` means in this article
@@ -12758,6 +12758,14 @@ Fields are not assumed to be commutative. \begin{theorem} Let $K$ be a field and
 
 Graphs are not assumed to be finite. \begin{theorem} Every tree is a connected graph. \end{theorem}
 ! says what `graphs` means
+
+# An emphasized word in a consequence of the running text can be a definition or not
+
+If a function is differentiable, then it is \emph{continuous}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
+! emphasizes `continuous` as a definition does
+
+If a function is differentiable, then it is continuous. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $2f$ is continuous. \end{theorem}
 
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article
 

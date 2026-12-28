@@ -35557,6 +35557,13 @@ def ownWordMessage (name : List Codes) (said : Codes) (anew : Bool) (ofCore : Bo
     (if ofCore then w!"say it in words that are read, or use another word; if it is the usual meaning, say so in the running text (`Recall that …`)"
     else w!"say it in words that are read, or use another word")
 
+/-- The finding behind `If a function is differentiable, then it is \emph{continuous}.` in the running text: the sentence can say what the word means, and it can say of the objects
+that they are so. -/
+def emphasisMessage (name : List Codes) (said : Codes) : Codes :=
+  let word := w!"`" ++ (name.intersperse [32]).flatten ++ w!"`"
+  w!"a sentence that is not read emphasizes " ++ word ++ w!" as a definition does (`" ++ said ++ w!"`), and it can say what the word means in this article, so its usual meaning is not used here: " ++
+    w!"write the word there without emphasis if it has its usual meaning, and if not, define it in words that are read (`We say that … is " ++ (name.intersperse [32]).flatten ++ w!" if …`)"
+
 /-- Whether pieces use the word: not where a word before it makes it another one (`strictly increasing`, `weakly closed`, `semi-open`). -/
 def OwnWord.usedIn (w : OwnWord) (is : Natural.Items) : Bool :=
   let keys : List Codes := is.map fun (i : Natural.Item) => i.key
@@ -42491,13 +42498,15 @@ def ownWordsOf (st : St) (behind : Nat → Bool) (s : Sentence) (letters : List 
   let ofResult : Bool := match s.ctx.kind with | .text => false | .result n => ![w!"definition", w!"remark", w!"example"].contains n | .proof => true
   let asserts : Bool := ofResult && !namesIt && (Natural.items s.toks).head?.any (·.isIn [w!"if", w!"when", w!"whenever"])
   let core := if runs.isEmpty || asserts then core else more core (coreDefined st true letters s.toks (some runs))
+  let ofConsequence : Bool := !inDef && !namesIt && (Natural.items s.toks).head?.any (·.isIn [w!"if", w!"when", w!"whenever"])
   -- (`Integers whose last digit is a $4$ are \emph{even}.`)
   let core := if asserts then core else more core ((emphasizedCore st.vocab inDef s.toks).map (·, []))
   -- (`As usual, a sequence $(a_n)$ \emph{converges} to $a$ if …`: with its usual meaning. Not `As usual, $f$ is \emph{increasing} if …`, which can say that it is strictly increasing)
   let varies (name : List Codes) : Bool := name.any variedWords.contains
   let core := if ((Natural.items s.toks).take 6).any (·.isIn [w!"usual"]) then core.filter fun (x : List Codes × List Nat) => varies x.1 else core
   let ofCore : List OwnWord := (core.filter fun (x : List Codes × List Nat) => !defined x.1).map fun (x : List Codes × List Nat) =>
-    { env := envCore, name := x.1, kinds := x.2, message := ownWordMessage x.1 (Marks.quoteOf s.toks) false true }
+    { env := envCore, name := x.1, kinds := x.2
+      message := if ofConsequence && isEmphasized runs x.1 then emphasisMessage x.1 (Marks.quoteOf s.toks) else ownWordMessage x.1 (Marks.quoteOf s.toks) false true }
   -- (`We call two real numbers $x$ and $y$ close if …`: also for a word that the vocabulary has of one object; not of two, `isomorphic`)
   let recalled : Bool := ((Natural.items s.toks).take 6).any (·.isIn [w!"recall", w!"recalls", w!"remember", w!"usual", w!"known"])
   let naming : Bool := inDef || Natural.definesSomething s.toks || (Natural.items s.toks).head?.any (·.isIn [w!"by"])
