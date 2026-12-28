@@ -140,7 +140,7 @@ Numbers:
 
 | Notation | Read as |
 | --- | --- |
-| `\mathbb{N}`, `\mathbb{N}_0`, `\mathbb{Z}` | the natural numbers (with 0, as in mathlib; write `n\ge1` for the positive ones) and the integers, as real numbers |
+| `\mathbb{N}`, `\mathbb{N}_0`, `\mathbb{Z}` | the natural numbers (with 0, as in Mathlib; write `n\ge1` for the positive ones) and the integers, as real numbers |
 | `\mathbb{Q}` | the rational numbers, as real numbers |
 | `\mathbb{R}_{>0}`, `\mathbb{R}_{\ge0}`, `\mathbb{R}_+` (or `\mathbb{R}_{+}`) | `(0,\infty)`, `[0,\infty)`, `[0,\infty)` |
 | `\mathbb{R}^+`, `\mathbb{R}^-`, `\mathbb{R}^*`, `\mathbb{Z}^\times` | names that the article has to define (`We write $\mathbb{R}^+$ for $(0,\infty)$.`): some authors count `0` in, and some do not. Without a definition the sentence gets a finding |
@@ -11951,6 +11951,7 @@ An object, and what is said of it:
 | `$[0,1]$ contains $1/2$`, `$(0,1)$ does not contain $0$`, `the kernel of $\varphi$ contains $1$`, `$C$ contains $B$`, `$N$ contains the commutator subgroup of $G$` | an element, `x\in S`, or a set of the same elements, `B\subseteq C`: the types decide |
 | `Let $A$ be a set of real numbers containing $0$.`, `Let $H$ be a subgroup of $G$ containing $g$.`, `every open subset of $X$ containing $x$` | the same, of the object of the noun |
 | `the identity of $G$ lies in $H$`, `$g$ belongs to $H$`, `the order of $H$ divides the order of $G$` (`does not lie in`, `does not divide`, `exceeds`) | membership, divisibility and `>` in words. Either side is a formula or a notion of the vocabulary with its arguments |
+| `$A$ is contained in $B$`, `$x$ and $y$ are equal`, `$A$ and $B$ coincide`, `$f$ and $g$ agree on $A$` | not read. Write the formula, `$A\subseteq B$`, `$x=y$`, `$f=g$ on $A$`, or `$A$ is a subset of $B$`, `$x$ is equal to $y$` |
 | `There are infinitely many primes of the form $4k+3$.`, `Every prime of the form $4k+1$ is a sum of two squares.`, `$n$ is of the form $2k+1$`, `primes of the form $2^n-1$` | the value of the formula for some values of its letters that nothing else binds: integers, and natural numbers where they stand in an exponent. The `e` of `$e^n$` is Euler's number |
 | `Let $x$ be a real number of the form $n^2$ with $n>2$.`, `… of the form $2t$ with $t\in[0,1]$`, `… of the form $a+b\sqrt2$, where $a$ and $b$ are integers with $b>0$` | the words behind the form are about its letters, and say what they are: `t` is a real number here. Refused is a bound alone on a letter that is not one of the usual names of integers (`… of the form $2t$ with $t>1$`) |
 
@@ -12170,7 +12171,7 @@ Statements and their links:
 | `Neither $a$ nor $b$ is negative.` | `$a$ is not negative and $b$ is not negative.` |
 | `Both $a$ and $b$ are even.`, `$a$ and $b$ are both even.` | `$a$ and $b$ are even.` |
 | `$n$ is both even and odd` | `$n$ is even and odd` |
-| `$a+b$ and $ab$ are even`, `both $2a$ and $2b$ are even and nonnegative`, `$a^2$ and $b^2$ are nonnegative`, `$U\cap W$ and $U+W$ are subspaces of $V$`, `$z$ and $o$ are binary words of length $3$.`, `If $f$ and $g$ are P-functions, then …` | a statement for each term. A plural noun is the noun in the singular, said of each (`a subspace of $V$`). `coprime`, `distinct`, `disjoint` and `isomorphic` are said of the terms together. `$2a$ and $2b$ are equal` is not read: write the equation |
+| `$a+b$ and $ab$ are even`, `both $2a$ and $2b$ are even and nonnegative`, `$a^2$ and $b^2$ are nonnegative`, `$U\cap W$ and $U+W$ are subspaces of $V$`, `$z$ and $o$ are binary words of length $3$.`, `If $f$ and $g$ are P-functions, then …` | a statement for each term. A plural noun is the noun in the singular, said of each (`a subspace of $V$`). `coprime`, `distinct`, `disjoint` and `isomorphic` are said of the terms together. |
 | `$a$ and $b$ are not both zero.`, `Let $a$ and $b$ be real numbers, not both zero.` | `$a\ne0$ or $b\ne0$` |
 | `$a$ and $b$ are coprime`, `relatively prime` | `$\gcd(a,b)=1$`. Of three or more numbers write `pairwise coprime`. Without the first word the sentence gets a finding |
 | `$A$ and $B$ are disjoint`, `$A$ is disjoint from $B$`, `$A$ and $B$ do not intersect`, `$A$ and $B$ have empty intersection` | `$A\cap B=\emptyset$`. Of three or more sets write `pairwise disjoint` |
@@ -13989,7 +13990,7 @@ entries without editing the article.
 ### Standard notions
 
 A claim `$X$ is ADJ, ADJ [on $A$] and ADJ` (also `The function|map|set|number $X$ is …`) uses the
-standard notions below, with their mathlib meaning (`Leanify.Prelude` in `Leanify/Denote.lean`). A
+standard notions below, with their meaning in Mathlib (`Leanify.Prelude` in `Leanify/Denote.lean`). A
 function has them on the domain its definition states, or on `A`, which must lie in that domain.
 
 | Of | Adjectives | Meaning |
@@ -14291,6 +14292,22 @@ Functions, statistics and operators:
 | `for every Borel measurable function $g:[0,1]^2\to[0,1]$` (field `unitsquare`) | a map of the square to `[0,1]`, measurable as a function of the pair; `\int g(u,v)\,\mathrm{d}C(u,v)` is its integral against the copula `C` |
 | `$T_C$ fixes the constants and maps $L^2_0$ into itself with norm at most $1$`, `$T$ is $r$ times the identity on $A$` (field `hilbert`) | the phrases of an operator: `T` maps every constant function to itself (up to a null set); maps the functions of `L^2_0` into `L^2_0`, with `\lVert T|_{L^2_0}\rVert\le1`; and `\lVert Tg-rg\rVert=0` for the `g` of `A` |
 | `\lVert T_C^{k+1}f\rVert\le\lVert T_C^kf\rVert` (field `hilbert`) | the powers of an operator, for a natural number `k` (`T^0` is the identity) |
+
+Wordings that only a result has. A step of a proof is worded like a statement of a result, but it
+names its objects, and it says what a letter is before it uses the letter:
+
+| read in a result only | in a proof, write |
+| --- | --- |
+| an object without a letter, as the subject or inside a phrase ([Indefinites](writing.md#indefinites-inside-other-noun-phrases)): `The square of an odd integer is odd.`, `Any two distinct primes are coprime.`, `Every subgroup of a cyclic group is cyclic.`, `Let $H$ be a subgroup of a cyclic group.` | a letter for the object: `If $n$ is an odd integer, then $n^2$ is odd.`, `If $p$ and $q$ are distinct primes, then …`, `Let $X$ be a cyclic group and let $H$ be a subgroup of $X$.` Or a lemma, which the proof cites. A simple subject after `every`, `some` or `no` needs no letter: `Every prime greater than $2$ is odd.` |
+| `Between any two real numbers there is a rational number.`, `There is no largest prime.`, `There is no rational number whose square is $2$.` | `For all real numbers $a<b$ there is a rational number $q$ with $a<q<b$.`, `For every prime $p$ there is a prime $q>p$.`, `There is no rational number $q$ with $q^2=2$.` |
+| `The polynomial $x^2+x+1$ has no real root.` | `The equation $x^2+x+1=0$ has no real solution.` |
+| `Then $x$ is positive, negative or zero.` | `Then $x>0$, $x<0$ or $x=0$.` |
+| `Then $x^2\ge0$, with strict inequality if $x\ne0$.` | `Then $x^2\ge0$. If $x\ne0$, then $x^2>0$.` |
+| `Then $n^2$ is even if $n$ is even, and odd if $n$ is odd.`, `If $a>2$, then $a^2>4$; if $a<0$, then $a^2>0$.` | a sentence for each condition |
+| a new letter in an assumption: `Suppose that $f(x)>0$ for all $x>M$.`, `Suppose that $f(x_0)=0$.`, `Suppose that $m=2a$.` | the letter first: `Let $M$ be a real number with $f(x)>0$ for all $x>M$.`, `Let $x_0$ be a real number with $f(x_0)=0$.`, `Let $m=2a$.` |
+| `Then $x+c=c+x$, where $c$ is a constant.` | `Let $c$ be a real number. Then $x+c=c+x$.` |
+| `Consider a real number $x$.` (`Take`, `Pick`) | `Let $x$ be a real number.` |
+| a name inside the claim: `The function $g(x)=x^2$ is convex. Moreover, $g(2)=4$.`, `The number $f(x)=x^2+1$ is nonzero for every $x\in\mathbb{R}$.`, `The sequence $d_n=1/n$ converges to $0$ as $n\to\infty$.` | the definition first: `Let $g(x)=x^2$. Then $g$ is convex.` |
 
 ## Checking while writing
 
