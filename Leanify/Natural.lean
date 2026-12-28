@@ -9385,6 +9385,20 @@ def describedBefore (is : Items) : List Codes :=
   phraseLetters is ++ if rest.any (·.isIn [w!"that", w!"which", w!"satisfying", w!"with", w!"such"]) then
     subject.flatMap fun i => match i with | .mt ts => (singles ts).getD [] | _ => [] else []
 
+/-- The letters of which an earlier clause of a condition says what they are: `x` of `Suppose that $x$ is a real number and $f(y)>f(x)$`. A range behind the last
+clause does not introduce them, `for all $y\ne x$`. Not the letters of terms, `$x_i\ne x_j$ and $y_i\ne y_j$ for all $i\ne j$`, nor those of a claim, `Then $x$ and
+$y$ are positive and $f(x)<f(y)$ for all $x<y$`. -/
+def describedEarlier (is : Items) : List Codes :=
+  let conds : List Codes := [w!"suppose", w!"assume", w!"if", w!"when", w!"whenever", w!"provided"]
+  (List.range is.length).flatMap fun k =>
+    if !((is.take k).reverse.find? (·.isIn (w!"then" :: conds))).any (·.isIn conds) then [] else
+    let r := is.drop k
+    let subject := r.takeWhile fun i => i.isM || i.isIn [[44], w!"and"]
+    let names := subject.map fun i => match i with | .mt ts => singles ts | _ => some []
+    let begins : Bool := (is[k - 1]?).any (·.isIn ([[44], w!"and", w!"that"] ++ conds))
+    if begins && r.head?.any (·.isM) && names.all (·.isSome) && (r.drop subject.length).head?.any (·.isIn [w!"is", w!"are"]) && (clausesOf r).length > 1 then
+      names.flatMap (·.getD []) else []
+
 /-- `for $i=1,\dots,n$`, `for every $i=1,\dots,n$`: `for all $i\in\{1,\dots,n\}$`. `$x_i\neq x_j$ for all $i\neq j$`: `for all $i$ and $j$ with
 $i\neq j$`, where the words introduce both letters. `for at least one $i$`: `for some $i$`. -/
 def indexStep (c : Ctx) (is : Items) : Step :=
@@ -9392,7 +9406,7 @@ def indexStep (c : Ctx) (is : Items) : Step :=
   -- then if $f(y)>f(x)$ for all $y\ne x$, …`)
   let boundBefore (q : Items) : List Codes :=
     let cs := clausesOf q
-    c.avoid ++ lettersIn cs.dropLast.flatten ++ describedBefore (cs.getLast?.getD []) ++ ((introducedIn (front 4 q).1).filter (·.noun)).flatMap fun x => x.letters.map (·.1)
+    c.avoid ++ lettersIn cs.dropLast.flatten ++ describedBefore (cs.getLast?.getD []) ++ describedEarlier q ++ ((introducedIn (front 4 q).1).filter (·.noun)).flatMap fun x => x.letters.map (·.1)
   let rec go : Items → Items → Option Items
     | _, [] => none
     | acc, i :: rest =>

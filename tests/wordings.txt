@@ -4868,6 +4868,39 @@ If $f\colon\mathbb{R}\to\mathbb{R}$ is a function and $x$ is a real number, then
 If $f\colon\mathbb{R}\to\mathbb{R}$ is a function and $x$ is a real number, then if $f(y)>f(x)$ for all $y>x$, then $x=0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. If $f(y)>f(x)$ for all real numbers $y>x$, then $x=0$.
 
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $x$ is a real number and $f(y)>f(x)$ for all $y\ne x$. Then $x=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $x$ is a real number and that $f(y)>f(x)$ for all real numbers $y$ with $y\ne x$. Then $x=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $x$ and $z$ are real numbers and $f(y)>f(x)+f(z)$ for all $y\ne x$. Then $x=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $x$ and $z$ are real numbers and that $f(y)>f(x)+f(z)$ for all real numbers $y$ with $y\ne x$. Then $x=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing and $f(x)\ne f(y)$ for all $x\ne y$. Then $f(1)<f(2)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing and that $f(x)\ne f(y)$ for all $x\ne y$. Then $f(1)<f(2)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ and $y$ be real numbers. Suppose that $f(x)<f(y)$ for all $x<y$. Then $f(1)<f(2)$.
+! the plural does not say whether the phrase introduces both of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ and $y$ be real numbers. If for all $x<y$ we have $f(x)<f(y)$, then $f(1)<f(2)$.
+! the plural does not say whether the phrase introduces both of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $x$ and $y$ are real numbers and $f(x)\ne f(y)$ for all $x\ne y$. Then $f(1)\ne f(2)$.
+! the plural does not say whether the phrase introduces both of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. For all $x<y$ we have $f(x)<f(y)$. Suppose that $g(x)<g(y)$ for all $x<y$. Then $g(0)<g(1)$.
+! the plural does not say whether the phrase introduces both of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ and $y$ be real numbers. We say that $f$ is \emph{nice} if $f(x)<f(y)$ for all $x<y$. If $f$ is nice, then $f(1)<f(2)$.
+! the plural does not say whether the phrase introduces both of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ and $y$ be real numbers. If $f(x)<f(y)$ for every $x<y$, then $f(y-1)<f(y)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $y$ be a real number. If $f(x)<f(y)$ for every real number $x<y$, then $f(y-1)<f(y)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ and $y$ be real numbers. If $f(x)<1$ for all $x<y$, then $f(y-1)<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $y$ be a real number. If $f(x)<1$ for every real number $x<y$, then $f(y-1)<1$.
+
+Let $x$ and $y$ be real numbers. Then $x<y+1$ for all $x<y$.
+= For all real numbers $x$ and $y$ with $x<y$ we have $x<y+1$.
+
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $x$ be a real number. If for all $x>0$, $f$ is positive, then $f(1)>0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is positive on $(0,\infty)$, then $f(1)>0$.
 
