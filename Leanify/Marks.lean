@@ -518,6 +518,177 @@ def givesMeaning (ts : List PTok) (key : Codes) : Bool :=
     | some ds => key == x ++ [95] ++ ds
     | none => false
 
+/-! ### Sets of numbers -/
+
+def joinNon : List Codes → List Codes
+  | a :: b :: r => if a == w!"non" then (a ++ b) :: joinNon r else a :: joinNon (b :: r)
+  | l => l
+
+/-- The words of a description that say something, `real numbers` of `the set of all real numbers`. A formula is `[0]`, and `$0$` and `$1$` are `zero` and `one`. -/
+def plainWords (what : Items) : List Codes :=
+  let fill : List Codes := [w!"the", w!"a", w!"an", w!"usual", w!"standard", w!"ordinary", w!"classical", w!"well", w!"known", w!"set", w!"sets", w!"field", w!"ring",
+    w!"group", w!"semiring", w!"monoid", w!"additive", w!"multiplicative", w!"collection", w!"of", w!"all", w!"always", w!"as", w!"usually", w!"simply", w!"its"]
+  let word (i : Item) : Codes := match i with
+    | .mt ts =>
+      let b : List Tok := (bodyOf ts).map (·.tok)
+      if b == [Tok.mnum 0] then w!"zero" else if b == [Tok.mnum 1] then w!"one" else [0]
+    | i => if i.key == w!"0" then w!"zero" else if i.key == w!"1" then w!"one" else i.key.map fun c => if c == 8217 then 39 else c
+  (joinNon ((what.map word).filter fun k => k != [45])).filter fun k => !fill.contains k
+
+/-- The sets of numbers that a description names. -/
+inductive NumberSet where
+  | natural | positive | integers | rationals | reals | positiveReals | nonnegativeReals | complex
+  deriving DecidableEq, Inhabited, Repr
+
+/-- A formula without its delimiters, or a part of one, which has none. -/
+def inside (ts : List PTok) : List PTok := if ts.head?.any (·.tok == .mopen) then bodyOf ts else ts
+
+/-- The numbers of a set from a bound on: `\ge1` of `\mathbb{Z}_{\ge1}`, `>0` of `\{x\in\mathbb{R}:x>0\}`. `set`: the letter of the set. No bound `\ge0` for `\mathbb{N}`, which has the
+`0` in some articles and not in others. -/
+def boundedSet (set : Nat) (bound : List Tok) : Option NumberSet := match bound with
+  | [.msym 62, .mnum 0] => if set == 82 then some .positiveReals else if set == 78 || set == 90 then some .positive else none
+  | [.cmd c, .mnum n] =>
+    if [w!"ge", w!"geq", w!"geqslant"].contains c then
+      (if n == 0 then (if set == 82 then some .nonnegativeReals else if set == 90 then some .natural else none)
+        else if n == 1 && (set == 78 || set == 90) then some .positive else none)
+    else if [w!"ne", w!"neq"].contains c && n == 0 && set == 78 then some .positive else none
+  | _ => none
+
+/-- The set of numbers that a formula writes out, the same whether `\mathbb{N}` has the `0` or not: `\{0,1,2,\dots\}`, `\{1,2,\dots\}`, `(0,\infty)`, `[0,\infty)`, `\mathbb{N}\cup\{0\}`,
+`\mathbb{N}\setminus\{0\}`, `\mathbb{Z}_{\ge1}`, `\{n\in\mathbb{Z}:n\ge1\}`. -/
+def numberSetValue (ts : List PTok) : Option NumberSet :=
+  let one (ts : List PTok) : Option NumberSet :=
+    let ks : List Tok := (ts.filter fun t => t.tok != .cmd w!"left" && t.tok != .cmd w!"right" && t.tok != .lbrace && t.tok != .rbrace).map (·.tok)
+    let listed (r : List Tok) : Bool := r.getLast? == some (.csym 125) && r.dropLast.any (fun t => Math.wDots.any (t == .cmd ·)) &&
+      r.dropLast.all fun t => match t with
+        | .mnum _ => true
+        | t => t == .msym 44 || Math.wDots.any (t == .cmd ·)
+    let such : List Tok := [.msym 58, .msym 124, .cmd w!"colon", .cmd w!"mid", .cmd w!"@suchthat"]
+    match ks with
+    | .csym 123 :: .mnum 0 :: .msym 44 :: .mnum 1 :: r => if listed r then some .natural else none
+    | .csym 123 :: .mnum 1 :: .msym 44 :: .mnum 2 :: r => if listed r then some .positive else none
+    | [.csym 123, .mnum 0, .csym 125, .cmd u, .cmd f, .mvar 78] => if u == w!"cup" && f == w!"mathbb" then some .natural else none
+    | .csym 123 :: .mvar v :: .cmd i :: .cmd f :: .mvar c :: t :: .mvar w :: r =>
+      if i == w!"in" && f == w!"mathbb" && v == w && such.contains t && r.getLast? == some (.csym 125) then boundedSet c r.dropLast else none
+    | [.msym 40, .mnum 0, .msym 44, .cmd c, .msym 41] | [.msym 93, .mnum 0, .msym 44, .cmd c, .msym 91] => if c == w!"infty" then some .positiveReals else none
+    | [.msym 91, .mnum 0, .msym 44, .cmd c, .msym 41] | [.msym 91, .mnum 0, .msym 44, .cmd c, .msym 91] => if c == w!"infty" then some .nonnegativeReals else none
+    | [.msym 40, .msym 45, .cmd c, .msym 44, .cmd e, .msym 41] => if c == w!"infty" && e == w!"infty" then some .reals else none
+    | .cmd f :: .mvar c :: r =>
+      if f != w!"mathbb" then none else
+      let r : List Tok := if c == 78 && r.take 2 == [.msym 95, .mnum 0] then r.drop 2 else r
+      (match r with
+      | [.cmd u, .csym 123, .mnum 0, .csym 125] => if c != 78 then none else if u == w!"cup" then some .natural else if u == w!"setminus" then some .positive else none
+      | .msym 95 :: r => boundedSet c r
+      | _ => none)
+    | _ => none
+  -- (`\mathbb{Z}_{>0}=\{1,2,\dots\}`: twice the same)
+  match (partsTop (·.tok == .msym 61) 0 [] ts).map one with
+  | k :: r => if r.all (· == k) then k else none
+  | [] => none
+
+/-- The set of numbers that a description names, if it says nothing else: `the set of positive integers`. -/
+def numberSetOf (what : Items) : Option NumberSet :=
+  let ws := (plainWords what).filter fun w => w != w!"number" && w != [44] && w != w!"consisting" && w != w!"strictly"
+  let zeros : List (List Codes) := [ph!"including zero", ph!"with zero", ph!"including zero element", ph!"containing zero", ph!"starting at zero", ph!"starting from zero",
+    ph!"starting with zero"]
+  let ones : List (List Codes) := [ph!"without zero", ph!"excluding zero", ph!"not including zero", ph!"starting at one", ph!"starting from one", ph!"starting with one"]
+  let naturals : List (List Codes) := [ph!"natural numbers", ph!"naturals"]
+  let value : Option NumberSet := what.findSome? fun i => match i with | .mt ts => numberSetValue (inside ts) | _ => none
+  if [ph!"nonnegative integers", ph!"nonnegative integer numbers", ph!"nonnegative natural numbers"].contains ws then some .natural
+  else if [ph!"positive integers", ph!"positive integer numbers", ph!"positive natural numbers", ph!"nonzero natural numbers", ph!"positive naturals"].contains ws then some .positive
+  else if naturals.contains ws then some .natural
+  else if naturals.any fun n => zeros.any fun z => ws == n ++ z then some .natural
+  else if naturals.any fun n => ones.any fun z => ws == n ++ z then some .positive
+  else if [ph!"integers", ph!"integer numbers"].contains ws then some .integers
+  else if [ph!"rational numbers", ph!"rationals"].contains ws then some .rationals
+  else if [ph!"real numbers", ph!"reals", ph!"real line"].contains ws then some .reals
+  else if [ph!"complex numbers", ph!"complex plane"].contains ws then some .complex
+  else if [ph!"positive real numbers", ph!"positive reals", ph!"positive numbers"].contains ws then some .positiveReals
+  else if [ph!"nonnegative real numbers", ph!"nonnegative reals", ph!"nonnegative numbers"].contains ws then some .nonnegativeReals
+  -- (`the natural numbers $\{1,2,\dots\}$`)
+  else match value with
+    | some v => if ws == [[0]] || ((naturals ++ [ph!"positive integers"]).any fun n => ws == n ++ [[0]] && (v == .natural || v == .positive)) then some v else none
+    | none => none
+
+/-- A symbol for a set of numbers with a fixed meaning, and that meaning: `\mathbb{N}` contains `0`. -/
+def numberSymbol (ts : List PTok) : Option (Codes × NumberSet) :=
+  let ks : List Tok := (ts.filter fun t => t.tok != .lbrace && t.tok != .rbrace).map (·.tok)
+  match ks with
+  | .cmd f :: .mvar c :: r =>
+    if f != w!"mathbb" then none else
+    match c, r with
+    | 78, [] => some (w!"\\mathbb{N}", .natural)
+    | 78, [.msym 95, .mnum 0] => some (w!"\\mathbb{N}_0", .natural)
+    | 90, [] => some (w!"\\mathbb{Z}", .integers)
+    | 81, [] => some (w!"\\mathbb{Q}", .rationals)
+    | 82, [] => some (w!"\\mathbb{R}", .reals)
+    | 67, [] => some (w!"\\mathbb{C}", .complex)
+    | 82, [.msym 95, .msym 43] => some (w!"\\mathbb{R}_+", .nonnegativeReals)
+    | 82, [.msym 95, .msym 62, .mnum 0] => some (w!"\\mathbb{R}_{>0}", .positiveReals)
+    | 82, [.msym 95, .cmd g, .mnum 0] => if [w!"ge", w!"geq", w!"geqslant"].contains g then some (w!"\\mathbb{R}_{\\ge0}", .nonnegativeReals) else none
+    | _, _ => none
+  | _ => none
+
+/-- The symbols for sets of numbers in the formulas of a sentence, as `numberSymbol` names them. -/
+def numberSymbolsIn : Nat → List PTok → List Codes
+  | 0, _ => []
+  | _, [] => []
+  | f + 1, t :: r =>
+    if t.tok != .cmd w!"mathbb" then numberSymbolsIn f r else
+    match takeGroup r with
+    | none => []
+    | some (g, r1) =>
+      let below : List PTok := match r1 with
+        | u :: r2 => if u.tok == .msym 95 then u :: ((takeGroup r2).map (·.1)).getD [] else []
+        | [] => []
+      let k := (numberSymbol (t :: g ++ below)).orElse fun _ => if below.isEmpty then none else numberSymbol (t :: g)
+      (k.map (·.1)).toList ++ numberSymbolsIn f r1
+
+/-- Whether an article may give a symbol for a set of numbers another meaning than it has here: `\mathbb{N}` with or without `0`, `\mathbb{R}_+` too. -/
+def varies (key : Codes) : Bool := [w!"\\mathbb{N}", w!"\\mathbb{N}_0", w!"\\mathbb{R}_+"].contains key
+
+/-- Whether pieces describe a set with words, with the signs that every reader knows and with one letter of their own for its elements: `$\{n\in\mathbb{Z}:n\ge2\}$`, `the set of all
+integers $n$ with $n\ge1$`. Not `$A\cup B$`, not `the set of the values of $f$`, and nothing with the symbol `key`. -/
+def isWrittenOut (key : Codes) (what : Items) : Bool :=
+  let rec letters : List Tok → List Tok
+    | [] => []
+    | .cmd f :: .mvar c :: r => if f == w!"mathbb" then letters r else (if Math.greekNames.contains f then [.cmd f] else []) ++ .mvar c :: letters r
+    | .cmd f :: r => (if Math.greekNames.contains f then [.cmd f] else []) ++ letters r
+    | .mvar c :: r => .mvar c :: letters r
+    | _ :: r => letters r
+  let rec formulasOf : Codes → Items → List (Codes × List PTok)
+    | _, [] => []
+    | w, i :: r => match i with
+      | .mt ts => (w, inside ts) :: formulasOf [] r
+      | i => formulasOf i.key r
+  let fs := (formulasOf [] what).map fun (w, ts) => (w, ts, (ts.filter fun t => t.tok != .lbrace && t.tok != .rbrace).map (·.tok))
+  let named := fs.filter fun (_, _, ks) => !(letters ks).isEmpty
+  let ls := fs.flatMap fun (_, _, ks) => letters ks
+  fs.all (fun (_, ts, _) => !(numberSymbolsIn (ts.length + 1) ts).contains key) && ls.all (fun l => ls.head? == some l) && match named with
+    | [] => true
+    | (w, _, ks) :: _ => ks.head? == some (.csym 123) || (ks.length == 1 && !w.isEmpty && !mentions.contains w)
+
+/-- The words and signs that end the description of a set. -/
+def endsSet (i : Item) : Bool := i.isIn [w!"and", w!"while", w!"where", w!"as", w!"then", [44], [59], [58]]
+
+/-- What a sentence says that a symbol for a set of numbers is, where the symbol is the subject of `is the set of …` or stands alone before `=`, at the beginning of the sentence or of a part
+of it: `$\mathbb{N}$ is the set of positive integers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$.`, `Recall that $\mathbb{R}_+=(0,\infty)$.` `before`: the pieces before the formula `m`, the last one first;
+`rest`: those behind it. A set that the reading does not know counts for a symbol that `varies` alone, and not behind words that begin a statement (`It follows that $\mathbb{N}=A\cup B$.`). -/
+def saidOfNumbers (before rest : Items) (m : List PTok) : Option Items :=
+  let equation := splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") (bodyOf m)
+  match numberSymbol (match equation with | some (l, _, _) => l | none => bodyOf m) with
+  | none => none
+  | some (key, _) =>
+    let bare : Bool := before.head?.all (·.isIn [w!"and", w!"while", [44], [59], [58]])
+    let part : Bool := bare || before.head?.any (·.isIn [w!"that", w!"where", w!"if", w!"when", w!"since", w!"because", w!"as", w!"have", w!"moreover", w!"also", w!"furthermore", w!"set",
+      w!"symbol", w!"now", w!"here"])
+    match equation with
+    | some (_, _, r) =>
+      if part && rest.head?.all endsSet && ((numberSetValue r).isSome || (bare && varies key && isWrittenOut key [.mt r])) then some [.mt r] else none
+    | none =>
+      let what := rest.drop 1
+      if starts ph!"is the set" rest && part && ((numberSetOf (what.takeWhile (!endsSet ·))).isSome || (bare && varies key)) then some what else none
+
 /-! ### What a sentence says that a symbol is -/
 
 /-- How a sentence gives a symbol a meaning: for the text after it (`given`, `Let $q$ be …`, `$q$ denotes …`), as something that holds already (`told`,
@@ -700,6 +871,9 @@ def tellings (ts : List PTok) : List Telling :=
     match prev, joined && next.head?.any (·.isIn (dets ++ [w!"its", w!"their"])) with
     | some (h, l), true => some (h, l, next, true)
     | _, _ =>
+    match saidOfNumbers before rest m with
+    | some w => some (.told, false, w, equation m |>.isNone)
+    | none =>
     -- `$\mathbb{N}$ is the set of …`, `$e$ is the identity of …`
     let alone := after [ph!"is the", ph!"is an", ph!"is a"] rest
     if before.isEmpty && alone.any (fun r => (r.take 3).any (·.isIn [w!"set", w!"field", w!"identity", w!"neutral", w!"unit", w!"unity", w!"trivial", w!"idempotent"])) then
@@ -832,6 +1006,53 @@ def withoutZero (ts : List PTok) : List Telling :=
   if denied.any ofNaturals || is.any notIn then
     [{ formula := [⟨.cmd w!"mathbb", 0, true⟩, ⟨.lbrace, 0, true⟩, ⟨.mvar 78, 0, true⟩, ⟨.rbrace, 0, true⟩], how := .given, lasting := true, what := [] }] else []
 
+/-- What the formulas of a sentence say of symbols for sets of numbers, where it is another set than the one that the symbol stands for: `Let $x\in\mathbb{R}_+=(0,\infty)$.`, `a function on
+$\mathbb{N}=\{1,2,\dots\}$`. -/
+def setsInPassing (ts : List PTok) : List Telling :=
+  let rec go : Nat → List PTok → List Telling
+    | 0, _ => []
+    | f + 1, m => match splitTop saysOf m with
+      | none => []
+      | some (l, e, r) =>
+        let right := match splitTop saysOf r with | some (r, _, _) => r | none => r
+        (match (if e.tok == .msym 61 then numberSymbol l else none), numberSetValue right with
+          | some (_, usual), some k => if usual == k then [] else [{ formula := l ++ e :: right, how := .told, lasting := false, what := [.mt right] }]
+          | _, _ => []) ++ go f r
+  if !ts.any (·.tok == .cmd w!"mathbb") || !ts.any (·.tok == .msym 61) then [] else
+  (formulas ts).flatMap fun (_, m) => (partsTop (·.tok == .msym 44) 0 [] m).flatMap (go 8)
+
+/-- The symbols for sets of numbers of which a sentence says that they are another set than the one that they stand for (`$\mathbb{N}$ is the set of positive integers`), or, for a symbol that
+`varies`, a set that the reading does not compare with it (`isWrittenOut`): each with what it stands for. -/
+def otherSets (ts : List PTok) : List (Codes × NumberSet) :=
+  if !ts.any (·.tok == .cmd w!"mathbb") || !ts.any (fun t => t.tok == .msym 61 || t.tok == .cmd w!"coloneqq" || t.tok == .word w!"set") then [] else
+  let is := items (sentenceBody ts)
+  -- (`tellings` ends the description at the next letter, `the set of all integers $n$ with $n\ge1$`)
+  let described (t : Telling) : Items :=
+    let rest := is.drop (is.findIdx (fun i => match i with | .mt m => bodyOf m == t.formula | _ => false) + 1)
+    (if starts ph!"is the set" rest then rest.drop 1 else t.what).takeWhile (!endsSet ·)
+  (setsInPassing ts ++ tellings ts).filterMap fun t =>
+    match numberSymbol (match splitTop saysOf t.formula with | some (l, _, _) => l | none => t.formula) with
+    | none => none
+    | some (key, usual) =>
+      let what := described t
+      let isSet : Bool := match what with
+        | .mt _ :: _ => true
+        | a :: b :: _ => a.isIn [w!"the"] && b.isIn [w!"set"]
+        | _ => false
+      let value := numberSetOf what
+      if isSet && value != some usual && (value.isSome || (varies key && isWrittenOut key what)) then some (key, usual) else none
+
+/-- The words for a set of numbers in a message. -/
+def NumberSet.words : NumberSet → Codes
+  | .natural => w!"the integers $n\\ge0$"
+  | .positive => w!"the integers $n\\ge1$"
+  | .integers => w!"the integers"
+  | .rationals => w!"the rational numbers"
+  | .reals => w!"the real numbers"
+  | .positiveReals => w!"$(0,\\infty)$"
+  | .nonnegativeReals => w!"$[0,\\infty)$"
+  | .complex => w!"the complex numbers"
+
 /-- The names at the head of the parts of a list, each with its subscript: a numeral (`some`), or another one (`some []`, `a_n`), and whether arguments follow
 it (`V(P)`). No name is a letter with an exponent (`x^{(n)}`) or a term (`n+1`). -/
 def namesOfList (ts : List PTok) : List (Codes × Option Codes × Bool) :=
@@ -879,86 +1100,6 @@ def Telling.names (t : Telling) : List (Codes × Option Codes × Bool) :=
     own ++ (if (e.tok == .msym 61 || isDefSign e) && ((r.dropWhile (·.tok == .cmd w!"left")).head?.any (·.tok == .msym 40)) then namesOfList (strip r) else [])
 
 /-! ### What a symbol means already -/
-
-def joinNon : List Codes → List Codes
-  | a :: b :: r => if a == w!"non" then (a ++ b) :: joinNon r else a :: joinNon (b :: r)
-  | l => l
-
-/-- The words of a description that say something, `real numbers` of `the set of all real numbers`. A formula is `[0]`, and `$0$` and `$1$` are `zero` and `one`. -/
-def plainWords (what : Items) : List Codes :=
-  let fill : List Codes := [w!"the", w!"a", w!"an", w!"usual", w!"standard", w!"ordinary", w!"classical", w!"well", w!"known", w!"set", w!"sets", w!"field", w!"ring",
-    w!"group", w!"semiring", w!"monoid", w!"additive", w!"multiplicative", w!"collection", w!"of", w!"all", w!"always", w!"as", w!"usually", w!"simply", w!"its"]
-  let word (i : Item) : Codes := match i with
-    | .mt ts =>
-      let b : List Tok := (bodyOf ts).map (·.tok)
-      if b == [Tok.mnum 0] then w!"zero" else if b == [Tok.mnum 1] then w!"one" else [0]
-    | i => if i.key == w!"0" then w!"zero" else if i.key == w!"1" then w!"one" else i.key.map fun c => if c == 8217 then 39 else c
-  (joinNon ((what.map word).filter fun k => k != [45])).filter fun k => !fill.contains k
-
-/-- The sets of numbers that a description names. -/
-inductive NumberSet where
-  | natural | positive | integers | rationals | reals | positiveReals | nonnegativeReals | complex
-  deriving DecidableEq, Inhabited, Repr
-
-/-- A formula without its delimiters, or a part of one, which has none. -/
-def inside (ts : List PTok) : List PTok := if ts.head?.any (·.tok == .mopen) then bodyOf ts else ts
-
-/-- `\{0,1,2,\dots\}`, `\{1,2,\dots\}`, `(0,\infty)`, `[0,\infty)`. -/
-def numberSetValue (ts : List PTok) : Option NumberSet :=
-  let ks : List Tok := (ts.filter fun t => t.tok != .cmd w!"left" && t.tok != .cmd w!"right" && t.tok != .lbrace && t.tok != .rbrace).map (·.tok)
-  let listed (r : List Tok) : Bool := r.getLast? == some (.csym 125) && r.dropLast.any (fun t => Math.wDots.any (t == .cmd ·)) &&
-    r.dropLast.all fun t => match t with
-      | .mnum _ => true
-      | t => t == .msym 44 || Math.wDots.any (t == .cmd ·)
-  match ks with
-  | .csym 123 :: .mnum 0 :: .msym 44 :: .mnum 1 :: r => if listed r then some .natural else none
-  | .csym 123 :: .mnum 1 :: .msym 44 :: .mnum 2 :: r => if listed r then some .positive else none
-  | [.msym 40, .mnum 0, .msym 44, .cmd c, .msym 41] | [.msym 93, .mnum 0, .msym 44, .cmd c, .msym 91] => if c == w!"infty" then some .positiveReals else none
-  | [.msym 91, .mnum 0, .msym 44, .cmd c, .msym 41] | [.msym 91, .mnum 0, .msym 44, .cmd c, .msym 91] => if c == w!"infty" then some .nonnegativeReals else none
-  | _ => none
-
-/-- The set of numbers that a description names, if it says nothing else: `the set of positive integers`. -/
-def numberSetOf (what : Items) : Option NumberSet :=
-  let ws := (plainWords what).filter fun w => w != w!"number" && w != [44] && w != w!"consisting" && w != w!"strictly"
-  let zeros : List (List Codes) := [ph!"including zero", ph!"with zero", ph!"including zero element", ph!"containing zero", ph!"starting at zero", ph!"starting from zero",
-    ph!"starting with zero"]
-  let ones : List (List Codes) := [ph!"without zero", ph!"excluding zero", ph!"not including zero", ph!"starting at one", ph!"starting from one", ph!"starting with one"]
-  let naturals : List (List Codes) := [ph!"natural numbers", ph!"naturals"]
-  let value : Option NumberSet := what.findSome? fun i => match i with | .mt ts => numberSetValue (inside ts) | _ => none
-  if [ph!"nonnegative integers", ph!"nonnegative integer numbers", ph!"nonnegative natural numbers"].contains ws then some .natural
-  else if [ph!"positive integers", ph!"positive integer numbers", ph!"positive natural numbers", ph!"nonzero natural numbers", ph!"positive naturals"].contains ws then some .positive
-  else if naturals.contains ws then some .natural
-  else if naturals.any fun n => zeros.any fun z => ws == n ++ z then some .natural
-  else if naturals.any fun n => ones.any fun z => ws == n ++ z then some .positive
-  else if [ph!"integers", ph!"integer numbers"].contains ws then some .integers
-  else if [ph!"rational numbers", ph!"rationals"].contains ws then some .rationals
-  else if [ph!"real numbers", ph!"reals", ph!"real line"].contains ws then some .reals
-  else if [ph!"complex numbers", ph!"complex plane"].contains ws then some .complex
-  else if [ph!"positive real numbers", ph!"positive reals", ph!"positive numbers"].contains ws then some .positiveReals
-  else if [ph!"nonnegative real numbers", ph!"nonnegative reals", ph!"nonnegative numbers"].contains ws then some .nonnegativeReals
-  -- (`the natural numbers $\{1,2,\dots\}$`)
-  else match value with
-    | some v => if ws == [[0]] || ((naturals ++ [ph!"positive integers"]).any fun n => ws == n ++ [[0]] && (v == .natural || v == .positive)) then some v else none
-    | none => none
-
-/-- A symbol for a set of numbers with a fixed meaning, and that meaning: `\mathbb{N}` contains `0`. -/
-def numberSymbol (ts : List PTok) : Option (Codes × NumberSet) :=
-  let ks : List Tok := (ts.filter fun t => t.tok != .lbrace && t.tok != .rbrace).map (·.tok)
-  match ks with
-  | .cmd f :: .mvar c :: r =>
-    if f != w!"mathbb" then none else
-    match c, r with
-    | 78, [] => some (w!"\\mathbb{N}", .natural)
-    | 78, [.msym 95, .mnum 0] => some (w!"\\mathbb{N}_0", .natural)
-    | 90, [] => some (w!"\\mathbb{Z}", .integers)
-    | 81, [] => some (w!"\\mathbb{Q}", .rationals)
-    | 82, [] => some (w!"\\mathbb{R}", .reals)
-    | 67, [] => some (w!"\\mathbb{C}", .complex)
-    | 82, [.msym 95, .msym 43] => some (w!"\\mathbb{R}_{\\ge0}", .nonnegativeReals)
-    | 82, [.msym 95, .msym 62, .mnum 0] => some (w!"\\mathbb{R}_{>0}", .positiveReals)
-    | 82, [.msym 95, .cmd g, .mnum 0] => if [w!"ge", w!"geq", w!"geqslant"].contains g then some (w!"\\mathbb{R}_{\\ge0}", .nonnegativeReals) else none
-    | _, _ => none
-  | _ => none
 
 /-- `Here, $\mathbb{N}$ does not contain $0$.`, `We use the convention that $0\notin\mathbb{N}$.`, `Throughout, $\mathbb{N}$ starts with $1$.`: a sentence that only says
 whether `0` is a natural number. -/
@@ -1082,7 +1223,7 @@ def usualWords : List (List Codes × List (List Codes)) := [
 
 /-- Whether a symbol has a meaning that `agrees` knows in words. -/
 def hasUsual (key : Codes) : Bool := usualWords.any (·.1.contains key) || [w!"\\mathbb{N}", w!"\\mathbb{N}_0", w!"\\mathbb{Z}", w!"\\mathbb{Q}", w!"\\mathbb{R}", w!"\\mathbb{C}",
-  w!"\\mathbb{R}_{\\ge0}", w!"\\mathbb{R}_{>0}"].contains key
+  w!"\\mathbb{R}_{\\ge0}", w!"\\mathbb{R}_{>0}", w!"\\mathbb{R}_+"].contains key
 
 /-- Whether what a sentence says of a symbol is what the symbol means already: `the circle number` of `\pi`, `the absolute value of $x$` of `|x|`. -/
 def agrees (key : Codes) (formula : List PTok) (what : Items) : Bool :=
@@ -1252,21 +1393,6 @@ def Telling.keys (t : Telling) : List Codes :=
     t.names.filterMap fun (x, sub, applied) => if sub.isNone && !applied && hasUsual x then some x else none
   -- (`$\pi(x)$ denotes the number of primes up to $x$`: nothing about the number `\pi`)
   if ks.contains w!"\\pi(" && t.what.any (·.isIn [w!"prime", w!"primes"]) then [w!"\\pi("] else ks
-
-/-- The symbols for sets of numbers in the formulas of a sentence, as `numberSymbol` names them. -/
-def numberSymbolsIn : Nat → List PTok → List Codes
-  | 0, _ => []
-  | _, [] => []
-  | f + 1, t :: r =>
-    if t.tok != .cmd w!"mathbb" then numberSymbolsIn f r else
-    match takeGroup r with
-    | none => []
-    | some (g, r1) =>
-      let below : List PTok := match r1 with
-        | u :: r2 => if u.tok == .msym 95 then u :: ((takeGroup r2).map (·.1)).getD [] else []
-        | [] => []
-      let k := (numberSymbol (t :: g ++ below)).orElse fun _ => if below.isEmpty then none else numberSymbol (t :: g)
-      (k.map (·.1)).toList ++ numberSymbolsIn f r1
 
 /-! ### Words that a sentence defines -/
 

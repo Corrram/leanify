@@ -112,6 +112,11 @@ def vocab : Vocab where
       doms := [intDom, posIntDom], doc := "`a - b⌊a/b⌋` for `b > 0` (Mathlib `Int.emod`)" },
     { name := phrase!"quotient of $v$ by $v$", value := quotient, ty := .real ⟶ .real ⟶ .real,
       doms := [intDom, posIntDom], doc := "`⌊a/b⌋` for `b > 0` (Mathlib `Int.ediv`)" },
+    -- (the words of vectors are in the field `vectors`, those of points in `geometry`, those of vertices, with the graph, in `graphs`)
+    { name := phrase!"distance between $v$ and $v$", value := close <| lamR fun x => lamR fun y => abs (sub x y), ty := .real ⟶ .real ⟶ .real,
+      doc := "`|x - y|`, of two real numbers (Mathlib `Real.dist_eq`)" },
+    { name := phrase!"distance from $v$ to $v$", value := close <| lamR fun x => lamR fun y => abs (sub x y), ty := .real ⟶ .real ⟶ .real,
+      doc := "`|x - y|`, of two real numbers (Mathlib `Real.dist_eq`)" },
     { name := phrase!"integer part of $v$", value := integerPart, ty := .real ⟶ .real,
       doc := "`⌊x⌋` (Mathlib `Int.floor`)" },
     { name := phrase!"fractional part of $v$", value := fractionalPart, ty := .real ⟶ .real,

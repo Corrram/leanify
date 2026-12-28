@@ -286,7 +286,7 @@ Let $(a_n)$ and $(b_n)$ be sequences of real numbers converging to $a$ and $b$, 
 = Let $(a_n)$ and $(b_n)$ be sequences of real numbers with $a_n\to a$ and $b_n\to b$. Then $a_n+b_n\to a+b$.
 
 Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $(a_n)$ and $(b_n)$ converge to $a$ and $b$, respectively, then $(a_n+b_n)$ converges to $a+b$.
-= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $(a_n)$ converges to $a$ and $(b_n)$ converges to $b$, then $(a_n+b_n)$ converges to $a+b$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $a_n\to a$ and $b_n\to b$, then $(a_n+b_n)$ converges to $a+b$.
 
 Let $(a_n)$ be a convergent sequence of real numbers, and let $L$ denote its limit. Then $a_n-L\to0$.
 = Let $(a_n)$ be a convergent sequence of real numbers. Let $L=\lim_{n\to\infty}a_n$. Then $a_n-L\to0$.
@@ -3682,6 +3682,228 @@ We write $s(n)$ for $n^2+1$. Put $s=3$. \begin{theorem} We have $s(2)=6$. \end{t
 
 We write $s(n)$ for $n^2+1$. \begin{theorem} Suppose that $s=3$. Then $s(1+1)=6$. \end{theorem}
 = \begin{theorem} Suppose that $s=3$. Then $s\cdot(1+1)=6$. \end{theorem}
+
+# Names of sets and signs that an article defines: two that differ in print are two, and two spellings that print the same are one
+
+We write $\mathbb{R}_+$ for the set of positive real numbers. \begin{theorem} Let $x\in\mathbb{R}_{\ge0}$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+$ for the set of positive real numbers. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+Throughout, $\mathbb{R}_+$ denotes the set of positive real numbers. \begin{theorem} Let $x\in\mathbb{R}_{\ge0}$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+$ for the set of positive real numbers. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+Let $\mathbb{R}_+=(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{\geq 0}$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} For every $x\in\mathbb{R}_{\ge0}$ we have $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} For every real number $x\ge0$ we have $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $\sqrt x>0$. \end{theorem}
+~ We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{\ge0}$. Then $\sqrt x>0$. \end{theorem}
+
+We write $\mathbb{R}_{\ge0}=[0,\infty)$ and $\mathbb{R}_+=(0,\infty)$. \begin{theorem} We have $0\in\mathbb{R}_+$. \end{theorem}
+~ We write $\mathbb{R}_{\ge0}=[0,\infty)$ and $\mathbb{R}_+=(0,\infty)$. \begin{theorem} We have $0\in\mathbb{R}_{\ge0}$. \end{theorem}
+
+We write $\mathbb{R}_{+}$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $\sqrt x>0$. \end{theorem}
+= We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{+}$. Then $\sqrt x>0$. \end{theorem}
+
+\begin{theorem} Let $x\in\mathbb{R}_+$. Then $\sqrt x\ge0$. \end{theorem}
+= \begin{theorem} Let $x\in\mathbb{R}_{\ge0}$. Then $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}^+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}^+$ for $(0,\infty)$. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}^+$. Then $\sqrt x>0$. \end{theorem}
+! nothing says what $\mathbb{R}^+$ is
+
+We write $\mathbb{R}_{>0}$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{\ge0}$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_{>0}$ for $(0,\infty)$. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}_+^*$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+$. Then $\sqrt x\ge0$. \end{theorem}
+= We write $\mathbb{R}_+^*$ for $(0,\infty)$. \begin{theorem} Let $x\ge0$ be a real number. Then $\sqrt x\ge0$. \end{theorem}
+
+We write $\mathbb{R}_+^*$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}^\ast_+$. Then $\sqrt x>0$. \end{theorem}
+= We write $\mathbb{R}_+^*$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+^*$. Then $\sqrt x>0$. \end{theorem}
+
+We write $\mathbb{R}^*$ for $\mathbb{R}\setminus\{0\}$. \begin{theorem} Let $x\in\mathbb{R}^\ast$. Then $x^2>0$. \end{theorem}
+= We write $\mathbb{R}^*$ for $\mathbb{R}\setminus\{0\}$. \begin{theorem} Let $x\in\mathbb{R}^*$. Then $x^2>0$. \end{theorem}
+
+We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}_0$. Then $n^2\ge0$. \end{theorem}
+~ We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n^2\ge0$. \end{theorem}
+
+We write $\mathbb{N}_0$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n^2\ge0$. \end{theorem}
+~ We write $\mathbb{N}_0$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}_0$. Then $n^2\ge0$. \end{theorem}
+
+We write $\mathbb{N}^*$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}^\ast$. Then $n^2\ge1$. \end{theorem}
+= We write $\mathbb{N}^*$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}^*$. Then $n^2\ge1$. \end{theorem}
+
+We write $\mathbb{N}^*$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}^*$. Then $n^2\ge0$. \end{theorem}
+~ We write $\mathbb{N}^*$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}$. Then $n^2\ge0$. \end{theorem}
+
+We write $\mathbb{N}_{\geq 1}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}_{\ge1}$. Then $n^2\ge1$. \end{theorem}
+= We write $\mathbb{N}_{\geq 1}$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{N}_{\geq 1}$. Then $n^2\ge1$. \end{theorem}
+
+We write $\mathbb{Z}_{\geq 0}$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{Z}_{\ge0}$. Then $n^2\ge n$. \end{theorem}
+= We write $\mathbb{Z}_{\geq 0}$ for the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{Z}_{\geq 0}$. Then $n^2\ge n$. \end{theorem}
+
+We write $\mathbb{Z}_+$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{Z}_{\ge0}$. Then $n^2\ge n$. \end{theorem}
+! no form reads its beginning
+
+We write $\mathbb{Z}_+$ for the set of positive integers. \begin{theorem} Let $n\in\mathbb{Z}^+$. Then $n^2\ge n$. \end{theorem}
+! nothing says what $\mathbb{Z}^+$ is
+
+We write $\varnothing$ for $\{0\}$. \begin{theorem} We have $0\notin\emptyset$. \end{theorem}
+~ We write $\varnothing$ for $\{0\}$. \begin{theorem} We have $0\notin\varnothing$. \end{theorem}
+
+We write $a\leq b$ if $a<b+1$. \begin{theorem} We have $2\le\frac32$. \end{theorem}
+= \begin{theorem} We have $2<\frac32+1$. \end{theorem}
+
+We write $a\ge b$ if $a>b-1$. \begin{theorem} We have $2\geq\frac52$. \end{theorem}
+= \begin{theorem} We have $2>\frac52-1$. \end{theorem}
+
+We write $a\ne b$ if $a<b$. \begin{theorem} We have $1\neq2$. \end{theorem}
+= \begin{theorem} We have $1<2$. \end{theorem}
+
+We write $a|b$ if $a<b$. \begin{theorem} We have $2\mid3$. \end{theorem}
+= \begin{theorem} We have $2<3$. \end{theorem}
+
+We write $a\mid b$ if $a<b$. \begin{theorem} We have $2\in\{x\in\mathbb{R}\mid x>1\}$. \end{theorem}
+= \begin{theorem} We have $2\in\{x\in\mathbb{R}:x>1\}$. \end{theorem}
+
+We write $A\setminus B$ for $A\cap B$. \begin{theorem} We have $0\in\mathbb{R}\backslash\{0\}$. \end{theorem}
+= \begin{theorem} We have $0\in\mathbb{R}\cap\{0\}$. \end{theorem}
+
+We write $\|x\|$ for $x^2$. \begin{theorem} We have $\lVert3\rVert=9$ and $\Vert2\Vert=4$. \end{theorem}
+= \begin{theorem} We have $3^2=9$ and $2^2=4$. \end{theorem}
+
+We write $\lVert x\rVert$ for $x^2$. \begin{theorem} We have $\|3\|=9$ and $\lvert3\rvert=3$. \end{theorem}
+= \begin{theorem} We have $3^2=9$ and $\lvert3\rvert=3$. \end{theorem}
+
+We write $\lvert x\rvert$ for $x^2$. \begin{theorem} We have $|3|=9$. \end{theorem}
+= \begin{theorem} We have $3^2=9$. \end{theorem}
+
+We write $\mathbb{P}(x)$ for $x^2$. We write $P(x)$ for $x^3$. \begin{theorem} We have $\mathbb{P}(2)=4$ and $P(2)=8$. \end{theorem}
+= \begin{theorem} We have $2^2=4$ and $2^3=8$. \end{theorem}
+
+We write $E(x)$ for $x^2$. \begin{theorem} We have $\mathbb{E}(2)=2$. \end{theorem}
+= \begin{theorem} We have $\mathbb{E}(2)=2$. \end{theorem}
+
+Let $x$ be a real number. Let $\bar x=x+1$ and let $\overline x=x+2$. \begin{theorem} We have $\bar x>x$. \end{theorem}
+~ Let $x$ be a real number. Let $\bar x=x+1$ and let $\overline x=x+2$. \begin{theorem} We have $\overline x>x$. \end{theorem}
+
+Let $x$ be a real number. Let $\tilde x=x+1$ and let $\widetilde x=x+2$. \begin{theorem} We have $\tilde x>x$. \end{theorem}
+~ Let $x$ be a real number. Let $\tilde x=x+1$ and let $\widetilde x=x+2$. \begin{theorem} We have $\widetilde x>x$. \end{theorem}
+
+Let $x$ be a real number. Let $\hat x=x+1$ and let $\widehat x=x+2$. \begin{theorem} We have $\hat x>x$. \end{theorem}
+~ Let $x$ be a real number. Let $\hat x=x+1$ and let $\widehat x=x+2$. \begin{theorem} We have $\widehat x>x$. \end{theorem}
+
+Let $\hat f(x)=x+1$. Let $\widehat f(x)=x+2$. \begin{theorem} We have $\widehat{f}(1)=3$. \end{theorem}
+~ Let $\hat f(x)=x+1$. Let $\widehat f(x)=x+2$. \begin{theorem} We have $\hat{f}(1)=3$. \end{theorem}
+
+We write $f^{-1}$ for $\frac1f$. \begin{theorem} Let $f(x)=2$. Then $f^{-1}(1)=\frac12$. \end{theorem}
+= \begin{theorem} Let $f(x)=2$. Then $\frac1{f(1)}=\frac12$. \end{theorem}
+
+Let $f\colon\mathbb{R}\rightarrow\mathbb{R}$ be a function. \begin{theorem} We have $f(0)^2\ge0$. \end{theorem}
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. \begin{theorem} We have $f(0)^2\ge0$. \end{theorem}
+
+We write $a|b$ if there is an odd integer $k$ with $b=ka$. \begin{theorem} We have $2\mid4$. \end{theorem}
+! gives the sign $a\mid b$ another meaning than the usual one
+
+Let $e>0$ be a real number. \begin{theorem} We have $\mathrm{e}^{e}>1$. \end{theorem}
+= Let $t>0$ be a real number. \begin{theorem} We have $\exp(t)>1$. \end{theorem}
+
+Let $e>0$ be a real number. \begin{theorem} We have $e^{\mathrm{e}}>0$. \end{theorem}
+= Let $t>0$ be a real number. \begin{theorem} We have $t^{\exp(1)}>0$. \end{theorem}
+
+Let $e>0$ be a real number. \begin{theorem} We have $e+1<\mathrm{e}^e$ and $2<\mathrm{e}$. \end{theorem}
+= Let $t>0$ be a real number. \begin{theorem} We have $t+1<\exp(t)$ and $2<\exp(1)$. \end{theorem}
+
+We write $\exp(x)$ for $2^x$. Let $e>0$ be a real number. \begin{theorem} We have $\mathrm{e}^3=8$. \end{theorem}
+= \begin{theorem} We have $e^3=8$. \end{theorem}
+
+We write $\exp(x)$ for $2^x$. Let $e>0$ be a real number. \begin{theorem} If $x>\mathrm{e}$ and $\frac1{\mathrm{e}}<x$, then $\exp(x)>2$. \end{theorem}
+= \begin{theorem} If $x>e$ and $\frac1e<x$, then $2^x>2$. \end{theorem}
+
+Let $\mathrm{e}=3$. \begin{theorem} We have $\mathrm{e}<4$. \end{theorem}
+~ \begin{theorem} We have $\exp(1)<4$. \end{theorem}
+
+\begin{theorem} Let $t>0$ be a real number. Then $\mathrm{e}^{-t}<1$. \end{theorem}
+= \begin{theorem} Let $t>0$ be a real number. Then $e^{-t}<1$. \end{theorem}
+
+#vocab vectors
+
+We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_{\ge0}^n$. Then $x\ge0$. \end{theorem}
+~ We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} Let $x\in\mathbb{R}_+^n$. Then $x\ge0$. \end{theorem}
+
+\begin{theorem} Let $x\in\mathbb{R}_+^n$. Then $x\ge0$. \end{theorem}
+= \begin{theorem} Let $x\in\mathbb{R}_{\ge0}^n$. Then $x\ge0$. \end{theorem}
+
+# What a symbol for a set of numbers is, said beside another symbol or in passing
+
+$\mathbb{N}$ is the set of positive integers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+Here $\mathbb{N}$ is the set of positive integers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+Throughout, $\mathbb{N}$ is the set of positive integers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}_0$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}_0$ with $2n=n$. \end{theorem}
+
+In this paper, $\mathbb{N}$ is the set of positive integers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}_0=\mathbb{N}\cup\{0\}$, and $\mathbb{N}$ is the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}_0=\mathbb{N}\cup\{0\}$, where $\mathbb{N}$ is the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+Let $\mathbb{N}=\{1,2,\dots\}$ and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}=\mathbb{Z}_{>0}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{N}=\{n\in\mathbb{Z}:n\ge1\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+Recall that $\mathbb{N}$ is the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We write $\mathbb{N}$ for the set of positive integers. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+$\mathbb{R}_+=(0,\infty)$. \begin{theorem} There is $x\in\mathbb{R}_+$ with $2x=x$. \end{theorem}
+= We write $\mathbb{R}_+$ for $(0,\infty)$. \begin{theorem} There is $x\in\mathbb{R}_+$ with $2x=x$. \end{theorem}
+
+$\mathbb{N}$ is the set of positive integers, and $1>0$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! read as a statement about the set that the sign usually stands for
+
+$\mathbb{N}$ is the set of positive integers, and $1>0$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! a sentence that is not read says what $\mathbb{N}$ means
+
+$\mathbb{N}=\{n\in\mathbb{Z}:n\ge2\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+! read as a statement about the set that the sign usually stands for
+
+$\mathbb{N}$ is the set of positive integers. There is $n\in\mathbb{N}$ with $2n=n$.
+! read as a statement about the set that the sign usually stands for
+
+Let $f\colon\mathbb{R}_+\to\mathbb{R}$ be a function, where $\mathbb{R}_+=(0,\infty)$. Then there is $x\in\mathbb{R}_+$ with $f(x)=x$.
+! read as a statement about the set that the sign usually stands for
+
+Let $x\in\mathbb{R}_+=(0,\infty)$. Then there is $y\in\mathbb{R}_+$ with $2y=y$.
+! a sentence that is not read says what $\mathbb{R}_+$ means
+
+Suppose that $\mathbb{R}_+=(0,\infty)$. Then there is $x\in\mathbb{R}_+$ with $2x=x$.
+! read as a statement about the set that the sign usually stands for
+
+There is $x\in\mathbb{R}_+$ with $2x=x$, where $\mathbb{R}_+=(0,\infty)$.
+~ There is $x\in\mathbb{R}_+$ with $2x=x$.
+
+$\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+= We have $\mathbb{N}_0=\mathbb{N}\cup\{0\}$. \begin{theorem} There is $n\in\mathbb{N}$ with $2n=n$. \end{theorem}
+
+Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then $\mathbb{N}=B\cup A$.
+= Let $A,B\subseteq\mathbb{N}$ with $\mathbb{N}=A\cup B$. Then we have $\mathbb{N}=B\cup A$.
+
+$\mathbb{R}=\mathbb{Q}\cup(\mathbb{R}\setminus\mathbb{Q})$. \begin{theorem} There is $x\in\mathbb{R}$ with $2x=x$. \end{theorem}
+= We have $\mathbb{R}=\mathbb{Q}\cup(\mathbb{R}\setminus\mathbb{Q})$. \begin{theorem} There is $x\in\mathbb{R}$ with $2x=x$. \end{theorem}
 
 # Definitions inside a claim
 
@@ -7287,6 +7509,23 @@ If $p$ is a prime, then every group $G$ of order $p$ is cyclic.
 If $H$ is a finite group, then every group $G$ of order $|H|$ is finite.
 = Let $H$ be a finite group. Then every group $G$ of order $|H|$ is finite.
 
+# What the `If` of a sentence assumes of a letter that its claim names, also by a letter that the claim does not name
+
+If $x$ is a real number with $x>\mathcal{A}$, then $x>0$.
+= Let $x$ be a real number with $x>\mathcal{A}$. Then $x>0$.
+
+If $A$ is a set and $x$ is an element of $A$, then $A$ is nonempty.
+= Let $A$ be a set and let $x$ be an element of $A$. Then $A$ is nonempty.
+
+If $A$ is a subset of $\mathbb{R}$ and $x\in A$, then $A$ is nonempty.
+= Let $A$ be a subset of $\mathbb{R}$. If $x\in A$, then $A$ is nonempty.
+
+If $f\colon\mathbb{R}\to\mathbb{R}$ is a function and $x$ is a real number with $f(x)=0$, then $f$ has a zero.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number with $f(x)=0$. Then $f$ has a zero.
+
+If $G$ is a group and $H$ is a finite subgroup of $G$ of index $2$, then $G$ is finite.
+= Let $G$ be a group and let $H$ be a finite subgroup of $G$ of index $2$. Then $G$ is finite.
+
 # Letters beside a group or a ring
 
 #vocab types,numbers
@@ -9004,6 +9243,25 @@ Let $x$ be a real number such that $x>0$ and \[ x<1\quad\text{or}\quad x=-2. \] 
 Let $x$ be a real number such that \[ x>0\text{ and }x<1,\text{ or }x=-2. \] Then $x<1$.
 = Let $x$ be a real number such that $x>0$ and $x<1$, or $x=-2$. Then $x<1$.
 
+# The opposite of an assumption behind cases that are all refuted
+
+\begin{theorem}Let $x$ be a real number with $x^2=0$. Then $x=0$.\end{theorem}\begin{proof}Suppose that $x\ne0$. Suppose first that $x>0$. Then $x^2>0$, a contradiction. Suppose now that $x<0$. Then $x^2>0$, a contradiction. Hence $x=0$. Hence $x^3=0$.\end{proof}
+= \begin{theorem}Let $x$ be a real number with $x^2=0$. Then $x=0$.\end{theorem}\begin{proof}Suppose, for contradiction, that $x\ne0$. Suppose first that $x>0$. Then $x^2>0$, a contradiction. Suppose now that $x<0$. Then $x^2>0$, a contradiction. Hence $x=0$. Hence $x^3=0$.\end{proof}
+
+\begin{theorem}Let $n$ and $k$ be integers. Then $n^2\ge0$.\end{theorem}\begin{proof}Suppose that $n>3$. Suppose first that $k>1$. Then $n<0$, a contradiction. Suppose now that $k<0$. Then $n<0$, a contradiction. Hence $k\le1$.\end{proof}
+~ \begin{theorem}Let $n$ and $k$ be integers. Then $n^2\ge0$.\end{theorem}\begin{proof}Suppose, for contradiction, that $n>3$. Suppose first that $k>1$. Then $n<0$, a contradiction. Suppose now that $k<0$. Then $n<0$, a contradiction. Hence $k\le1$.\end{proof}
+
+# The statements of a display that is a condition, beside `if` and `or`
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Suppose that $a>1$ if \[ b>2,\quad\text{and}\quad c>3 \] and $d>4$. Then $a+d>1$.
+! the display puts statements together
+
+Let $a$, $b$ and $c$ be real numbers. Suppose that \[ a>1\quad\text{and}\quad b>2 \] if $c>3$. Then $a+c>1$.
+= Let $a$, $b$ and $c$ be real numbers. Suppose that if $c>3$, then $a>1$ and $b>2$. Then $a+c>1$.
+
+Let $a$, $b$ and $c$ be real numbers. Suppose that $a>1$ if \[ b>2\quad\text{and}\quad c>3. \] Then $a+c>1$.
+= Let $a$, $b$ and $c$ be real numbers. Suppose that if $b>2$ and $c>3$, then $a>1$. Then $a+c>1$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.
@@ -9375,6 +9633,260 @@ For $n\ge1$ let $c_n=\frac1n$. \begin{theorem} The sequence $(c_n)$ is decreasin
 
 Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $0$.
 ~ Let $(c_n)_{n\ge1}$ be a sequence of real numbers with $c_n=\frac1n$ for every integer $n\ge1$. The sequence $(c_n)$ is decreasing and converges to $1$.
+
+# A recursion whose values stand in a list behind `defined by`, and one that `define` or `let` states without the name of the sequence
+
+The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$, and $F_{n+2}=F_{n+1}+F_n$ for all $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and $F_n=F_{n-1}+F_{n-2}$ for $n\ge2$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_n=F_{n-1}+F_{n-2}$ for $n\ge2$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+\begin{definition} The sequence $(F_n)_{n\ge0}$ is defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \end{definition} \begin{theorem} We have $F_2=1$. \end{theorem}
+= \begin{definition} Let $(F_n)_{n\ge0}$ be the sequence defined by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \end{definition} \begin{theorem} We have $F_2=1$. \end{theorem}
+
+The sequence $(F_n)$ is given by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. Then $F_2=1$.
+= Let $(F_n)$ be the sequence given by $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. Then $F_2=1$.
+
+Define $a_0=1$ and $a_{n+1}=2a_n$ for all $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+= Let $a_0=1$ and $a_{n+1}=2a_n$ for $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+
+Define $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+= Let $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\ge0$. \begin{theorem} We have $F_2=1$. \end{theorem}
+
+Let $a_0=1$ and let $a_{n+1}=2a_n$ for $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+= Let $a_0=1$ and $a_{n+1}=2a_n$ for $n\ge0$. \begin{theorem} We have $a_1=2$. \end{theorem}
+
+# The index of a series that is written without its bounds
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum_na_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If the series $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+= Let $(a_n)$ be a sequence of real numbers. If the series $\sum_{n=0}^\infty a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $a_n\to0$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $a_n\to0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $a_n\to0$ as $n\to\infty$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then $a_n\to0$ as $n\to\infty$.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges and $a_n\ge0$ for all $n$, then $\sum a_n^2$ converges.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges and $a_n\ge0$ for all $n$, then $\sum_{n=0}^\infty a_n^2$ converges.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$ and $\sum a_n$ converges, then $\sum a_n^2$ converges.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$ and $\sum_{n=0}^\infty a_n$ converges, then $\sum_{n=0}^\infty a_n^2$ converges.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then for every $\varepsilon>0$ there exists an integer $N$ such that $|a_n|<\varepsilon$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ converges, then for every $\varepsilon>0$ there exists an integer $N$ such that $|a_n|<\varepsilon$ for all $n\ge N$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $\sum a_n$ and $\sum b_n$ converge, then $\sum(a_n+b_n)$ converges.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $\sum_{n=0}^\infty a_n$ and $\sum_{n=0}^\infty b_n$ converge, then $\sum_{n=0}^\infty(a_n+b_n)$ converges.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ diverges, then $\sum|a_n|$ diverges.
+= Let $(a_n)$ be a sequence of real numbers. If $\sum_{n=0}^\infty a_n$ diverges, then $\sum_{n=0}^\infty|a_n|$ diverges.
+
+Let $(a_n)$ be a sequence of real numbers. If $\sum a_n$ converges, then $\lim_{n\to\infty}a_n=0$.
+~ Let $(a_n)$ be a sequence of real numbers. If $\sum a_n^2$ converges, then $\lim_{n\to\infty}a_n=0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$, then $\sum a_n$ converges.
+! nothing says for which $n$ the statement about $a_n$ holds
+
+# A range at the end behind a condition on the whole sequence, which names no index
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there is a real number $M$ such that $|a_n|\le M$ for all $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there is a real number $M$ such that $|a_m|\le M$ for all $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there exists $M>0$ such that $|a_n|\le M$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there exists $M>0$ such that $|a_m|\le M$ for all $m$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges to $0$, then there is an integer $N$ such that $|a_n|<1$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to0$, then there is an integer $N$ such that $|a_m|<1$ for all $m\ge N$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges to $0$, then for every $\varepsilon>0$ there is an integer $N$ such that $|a_n|<\varepsilon$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\to0$, then for every $\varepsilon>0$ there is an integer $N$ such that $|a_m|<\varepsilon$ for all $m\ge N$.
+
+Let $(a_n)$ be a sequence of integers. If $(a_n)$ converges, then there is an integer $N$ such that $a_n=a_N$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of integers. If $(a_n)$ converges, then there is an integer $N$ such that $a_m=a_N$ for all $m\ge N$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_n\ge a_0$ for all $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_m\ge a_0$ for all $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_n\le a_{n+1}$ for each $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_m\le a_{m+1}$ for each $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing and $a_0>0$, then $a_n>0$ for all $n\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing and $a_0>0$, then $a_m>0$ for all $m\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_n\ge a_0$ for every integer $n\ge0$ and $(a_n)$ is bounded below.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then $a_m\ge a_0$ for every integer $m\ge0$ and $(a_n)$ is bounded below.
+
+Let $(a_n)$ be a sequence of positive real numbers. If $(a_n)$ is decreasing, then $a_n\le a_1$ for all $n\ge1$ and $a_{n+1}\le a_n$ for all $n\ge1$.
+= Let $(a_n)$ be a sequence of positive real numbers. If $(a_n)$ is decreasing, then $a_m\le a_1$ for all $m\ge1$ and $a_{m+1}\le a_m$ for all $m\ge1$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then $a_n\le1$ for some $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then $a_m\le1$ for some $m$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n>0$, then $a_n\le1$ for some $n$.
+! put them first
+
+# The index of a sequence that a range in the same sentence introduces too: in a limit, in front of the range, in a sum, and in a definition
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$ and $a_n\to0$, then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. If $a_m\ge0$ for all $m$ and $a_n\to0$, then $(a_n)$ is bounded.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\ge0$ for all $n$ and $a_n\to0$. Then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_m\ge0$ for all $m$ and $a_n\to0$. Then $(a_n)$ is bounded.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $0\le a_n\le b_n$ for all $n$ and $b_n\to0$, then $a_n\to0$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $0\le a_m\le b_m$ for all $m$ and $b_n\to0$, then $a_n\to0$.
+
+Let $(a_n)$, $(b_n)$ and $(c_n)$ be sequences of real numbers and let $L$ be a real number. Suppose that $a_n\le b_n\le c_n$ for all $n$, $a_n\to L$ and $c_n\to L$. Then $b_n\to L$.
+= Let $(a_n)$, $(b_n)$ and $(c_n)$ be sequences of real numbers and let $L$ be a real number. Suppose that $a_m\le b_m\le c_m$ for all $m$, $a_n\to L$ and $c_n\to L$. Then $b_n\to L$.
+
+Let $(a_n)$, $(b_n)$ and $(c_n)$ be sequences of real numbers. If $a_n\le b_n\le c_n$ for all $n$ and $a_n\to L$ and $c_n\to L$, then $b_n\to L$.
+= Let $(a_n)$, $(b_n)$ and $(c_n)$ be sequences of real numbers. If $a_m\le b_m\le c_m$ for all $m$ and $a_n\to L$ and $c_n\to L$, then $b_n\to L$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\ge0$ for all $n$ and $a_n\to0$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_m\ge0$ for all $m$ and $a_n\to0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$ and $\lim_{n\to\infty}a_n=0$, then $(a_n)$ is bounded.
+= Let $(a_n)$ be a sequence of real numbers. If $a_m\ge0$ for all $m$ and $\lim_{n\to\infty}a_n=0$, then $(a_n)$ is bounded.
+
+There is a sequence $(a_n)$ of real numbers such that $a_n\ge0$ for all $n$ and $a_n\to0$.
+= There is a sequence $(a_n)$ of real numbers such that $a_m\ge0$ for all $m$ and $a_n\to0$.
+
+There is a sequence $(a_n)$ of real numbers such that for all $n$ we have $a_n\ge0$ and $a_n\le1$.
+= There is a sequence $(a_n)$ of real numbers such that for all $m$ we have $a_m\ge0$ and $a_m\le1$.
+
+There is a sequence $(a_n)$ of real numbers such that $a_n\ge0$ for all $n$ and $a_n\le1$ for some $n$.
+= There is a sequence $(a_n)$ of real numbers such that $a_k\ge0$ for all $k$ and $a_m\le1$ for some $m$.
+
+There is a sequence $(a_n)$ of real numbers such that $a_n\ge0$ for all $n$ and $a_n\le1$.
+= There is a sequence $(a_n)$ of real numbers such that for all $m$ we have $a_m\ge0$ and $a_m\le1$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then for all $n\ge0$ we have $a_n\le a_0+1$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then for all $m\ge0$ we have $a_m\le a_0+1$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then for all $n$ we have $a_n\le a_{n+1}$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is increasing, then for all $m$ we have $a_m\le a_{m+1}$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then for every $n$ there is an integer $m$ with $a_m\le a_n$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then for every $k$ there is an integer $m$ with $a_m\le a_k$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there is $M$ such that for all $n$ we have $\lvert a_n\rvert\le M$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is bounded, then there is $M$ such that for all $m$ we have $\lvert a_m\rvert\le M$.
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is not bounded, then for every $M$ there is an $n$ such that $\lvert a_n\rvert>M$.
+= Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ is not bounded, then for every $M$ there is an $m$ such that $\lvert a_m\rvert>M$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is bounded and for every $n$ we have $a_n\le a_0$.
+= Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is bounded and for every $m$ we have $a_m\le a_0$.
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n>0$, then for all $n\ge0$ we have $a_n\le a_0$.
+! the sentence uses $n$ for two things
+
+Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$, then $\sum_{k=0}^n a_k\ge0$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n\ge0$ for all $n$, then $\sum_{k=0}^n a_k\ge0$ for all $n\in\mathbb{N}$.
+
+Let $(a_n)$ be a sequence of positive real numbers. Then $\prod_{k=0}^n a_k>0$ for all $n$.
+= Let $(a_n)$ be a sequence of positive real numbers. Then $\prod_{k=0}^n a_k>0$ for all $n\in\mathbb{N}$.
+
+Let $(a_n)$ be a sequence of real numbers. For all $n$ we have $\sum_{k=0}^n a_k\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. For all $n\in\mathbb{N}$ we have $\sum_{k=0}^n a_k\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $\sum_{k=0}^n a_k\ge0$ for every $n$. Then $a_0\ge0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $\sum_{k=0}^n a_k\ge0$ for every $n\in\mathbb{N}$. Then $a_0\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers with $\sum_{k=0}^n a_k\ge0$ for all $n$. Then $a_0\ge0$.
+= Let $(a_n)$ be a sequence of real numbers with $\sum_{k=0}^n a_k\ge0$ for all $n\in\mathbb{N}$. Then $a_0\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $\sum_{k=0}^n a_k\ge0$ for some $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then $\sum_{k=0}^n a_k\ge0$ for some $n\in\mathbb{N}$.
+
+Let $(a_n)$ be a sequence of real numbers. Then there is $M>0$ such that $\sum_{k=0}^n\lvert a_k\rvert\le M$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then there is $M>0$ such that $\sum_{k=0}^n\lvert a_k\rvert\le M$ for all $n\in\mathbb{N}$.
+
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $\sum_{k=1}^n a_k\ge0$ for all $n$. Then $a_1\ge0$.
+= Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $\sum_{k=1}^n a_k\ge0$ for all $n\in\mathbb{N}$ with $n\ge1$. Then $a_1\ge0$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $\sum_{k=n}^{2n}a_k\ge0$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then $\sum_{k=n}^{2n}a_k\ge0$ for all $n\in\mathbb{N}$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_0\ge\frac{1}{n+1}$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_0\ge\frac{1}{n+1}$ for all $n\in\mathbb{N}$.
+
+Let $x_1,\dots,x_n$ be real numbers. Then $\sum_{i=1}^kx_i\ge0$ for all $k$.
+= Let $x_1,\dots,x_n$ be real numbers. Then $\sum_{i=1}^kx_i\ge0$ for all $k\in\{1,\dots,n\}$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $2^n\ge1$ for all $n$.
+! nothing says what $n$ is
+
+Let $x$ be a real number. Then $\sum_{k=0}^nx^k\ge0$ for all $n$.
+! nothing says what $n$ is
+
+Let $n$ be a positive integer. Let $x_n=\frac1n$.
+\begin{theorem}
+Then $x_2=\frac12$.
+\end{theorem}
+= Let $n$ be a positive integer. Define $x_n=\frac1n$.
+\begin{theorem}
+Then $x_2=\frac12$.
+\end{theorem}
+
+Let $n$ be a positive integer. Let $S_n=\sum_{k=1}^nk$.
+\begin{theorem}
+Then $S_3=6$.
+\end{theorem}
+= Let $n$ be a positive integer. Define $S_n=\sum_{k=1}^nk$.
+\begin{theorem}
+Then $S_3=6$.
+\end{theorem}
+
+Let $t$ be a real number. Let $A_t=\{x\in\mathbb{R}:x<t\}$.
+\begin{theorem}
+Then $0\in A_1$.
+\end{theorem}
+= Let $t$ be a real number. Define $A_t=\{x\in\mathbb{R}:x<t\}$.
+\begin{theorem}
+Then $0\in A_1$.
+\end{theorem}
+
+Let $n$ be a positive integer. Let $x_n=\frac1n$.
+\begin{theorem}
+Then $x_{n+1}<x_n$.
+\end{theorem}
+= Let $n$ be a positive integer. Define $x_n=\frac1n$.
+\begin{theorem}
+Then $x_{n+1}<x_n$.
+\end{theorem}
+
+Let $a_n=\frac1n$ for $n\ge1$. There is $n\ge1$ with $a_n<\frac12$.
+= Let $a_n=\frac1n$ for $n\ge1$. There is an integer $n\ge1$ with $a_n<\frac12$.
+
+Let $S_n=\sum_{k=1}^nk$ for $n\ge1$. Then there is $n\ge1$ with $S_n>100$.
+= Let $S_n=\sum_{k=1}^nk$ for $n\ge1$. Then there is an integer $n\ge1$ with $S_n>100$.
+
+For $n\ge1$ let $a_n=\frac1n$. For every $\varepsilon>0$ there is $n\ge1$ with $a_n<\varepsilon$.
+= For $n\ge1$ let $a_n=\frac1n$. For every $\varepsilon>0$ there is an integer $n\ge1$ with $a_n<\varepsilon$.
+
+Let $n$ be a positive integer. There is $n\ge1$ with $n^2>5$.
+! is bound before, and `there is` would bind it again
+
+Define $(a_n)$ by $a_0=5$ and $a_n=\frac1n$ for $n\ge1$. Then $a_{n+1}\le a_n$ for all $n\ge0$ and $a_0=5$.
+= Define $(a_n)$ by $a_0=5$ and $a_n=\frac1n$ for $n\ge1$. Then $a_{n+1}\le a_n$ for all $n\ge0$, and $a_0=5$.
+
+Let $a_n=\frac1n$ for $n\ge1$. Then $0<a_n\le1$ for $n\ge1$ and $a_1=1$.
+= Let $a_n=\frac1n$ for $n\ge1$. Then $0<a_n\le1$ for $n\ge1$, and $a_1=1$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\le a_m$ for some $n<m$ or $(a_n)$ is decreasing.
+= Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is decreasing or $a_n\le a_m$ for some $n<m$.
 
 # Words in front of a definition that say something of its value
 
@@ -10646,7 +11158,7 @@ Let $X$ be a topological space. Then a subset of $X$ is open if and only if it i
 = \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x>0$.\end{theorem}
 
 \begin{theorem}Let $n$ be an integer. If $n$ is even, then the following hold: \begin{enumerate} \item $n\ne1$. \item If $n>5$, then $n>4$. \end{enumerate}\end{theorem}
-! its form is read, and what it says is not
+= \begin{theorem}Let $n$ be an integer. If $n$ is even, then $n\ne1$. If $n$ is even and $n>5$, then $n>4$.\end{theorem}
 
 \begin{theorem}Every real number $x$ satisfies \begin{enumerate} \item $x^2\ge0$; \item if $x>1$, then $x^2>1$. \end{enumerate}\end{theorem}
 = \begin{theorem}For every real number $x$ we have $x^2\ge0$. If $x>1$, then $x^2>1$.\end{theorem}
@@ -10827,4 +11339,421 @@ Let $X$ be a topological space. Then a subset of $X$ is open if and only if it i
 
 \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for some $x\in\mathbb{R}$, then $f(2x)>0$ for $x>0$.\end{theorem}
 ! is not defined outside the phrase that introduces it
+
+# A condition in front of statements with labels, and a range for its letter in one of them
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then (a) $x^2>1$, and (b) for $x<5$ we have $x^2<25$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x^2<25$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then (a) for every $x<5$ we have $x^2<25$, and (b) $x^2>1$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$ and $x<5$, then $x^2<25$. If $x>1$, then $x^2>1$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then the following hold: (a) $x^2>1$; (b) $x^2<25$ for all $x<5$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x^2<25$.\end{theorem}
+
+\begin{theorem}Let $x$ and $y$ be real numbers. If $x>y$, then (a) $x-y>0$, and (b) for $y>0$ we have $x>0$.\end{theorem}
+= \begin{theorem}Let $x$ and $y$ be real numbers. If $x>y$, then $x-y>0$. If $x>y$ and $y>0$, then $x>0$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then the following hold: \begin{enumerate} \item $x^2>1$. \item For $x<5$ we have $x^2<25$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x^2<25$.\end{theorem}
+
+\begin{theorem}If $x>1$, then (a) $x^2>1$, and (b) for every $x<5$ we have $x^2<25$.\end{theorem}
+! the condition in front of these statements is about $x$, and one of them has a range of its own for $x$
+
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for all $x\in\mathbb{R}$, then (a) $f(0)>0$, and (b) for every $x>1$ we have $f(2x)>0$.\end{theorem}
+= \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for all $x\in\mathbb{R}$, then (a) $f(0)>0$, and (b) for every $y>1$ we have $f(2y)>0$.\end{theorem}
+
+\begin{theorem}If $x>1$, then (a) for $x<5$ we have $x^2<25$, and (b) $x^2>1$.\end{theorem}
+= \begin{theorem}Let $x$ be a real number. If $x>1$ and $x<5$, then $x^2<25$. If $x>1$, then $x^2>1$.\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then (a) $x^2>1$, and (b) $x^2<25$ for every $x\in(0,5)$.\end{theorem}
+! the condition in front of these statements is about $x$, and one of them has a range of its own for $x$
+
+# An item whose label is a word that joins it with the other items
+
+\begin{theorem}Let $x$ be a real number. \begin{enumerate} \item[Either] $x<5$. \item[Or] $x^2>1$. \end{enumerate}\end{theorem}
+! the label of an item is the word "Either", which joins the items
+
+\begin{theorem}Let $x$ be a real number. \begin{description} \item[If] $x>5$, \item[then] $x^2>1$. \end{description}\end{theorem}
+! the label of an item is the word "then", which joins the items
+
+\begin{theorem}Let $x$ be a real number. Then the following hold: \begin{enumerate} \item $x<5$, \item[(or)] $x^2>1$. \end{enumerate}\end{theorem}
+! the label of an item is the word "or", which joins the items
+
+\begin{theorem}Let $x$ be a real number. \begin{enumerate} \item[Upper] $x^2\ge0$. \item[(ii)] $x^4\ge0$. \item[Lower bound.] $x^6\ge0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. \begin{enumerate} \item $x^2\ge0$. \item $x^4\ge0$. \item $x^6\ge0$. \end{enumerate}\end{theorem}
+
+# Words with a number that announce a list
+
+\begin{theorem}Let $x$ be a real number. The following three statements are true: \begin{enumerate} \item If $x>1$, then $x^2>1$. \item $x^2\ge0$. \item $x^4\ge0$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>1$. \item $x^2\ge0$. \item $x^4\ge0$. \end{enumerate}\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. If $x>1$, then the following two assertions are both true. \begin{enumerate} \item $x^2>1$. \item $x^3>1$. \end{enumerate}\end{theorem}
+= \begin{theorem}Let $x$ be a real number. \begin{enumerate} \item If $x>1$, then $x^2>1$. \item If $x>1$, then $x^3>1$. \end{enumerate}\end{theorem}
+
+\begin{theorem}Let $x$ be a real number. One of the following three statements is true: \begin{enumerate} \item $x>1$. \item $x=1$. \item $x<1$. \end{enumerate}\end{theorem}
+! no form reads its beginning "One of the following
+
+# Ordinary nouns: a Borel set, an integrable random variable, a finite connected graph, the distance between two numbers
+
+Let $X$ be an integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+= Let $X$ be a random variable. If $X$ is integrable, then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+
+Let $X$ be an integrable random variable and let $c$ be a real number. Then $\mathbb{E}[cX]=c\,\mathbb{E}[X]$.
+= Let $X$ be an integrable real random variable and let $c$ be a real number. Then $\mathbb{E}[cX]=c\,\mathbb{E}[X]$.
+
+Let $X$ be an integrable random variable. If $X$ is nonnegative, then $\mathbb{E}[X]\ge0$.
+= Let $X$ be a random variable. If $X$ is integrable and $X$ is nonnegative, then $\mathbb{E}[X]\ge0$.
+
+If $X$ is an integrable random variable, then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+= Let $X$ be an integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+
+Suppose that $X$ is an integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+= Let $X$ be an integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+
+Let $X$ be a square integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+= Let $X$ be a square-integrable random variable. Then $\mathbb{E}[X]\le\mathbb{E}[|X|]$.
+
+Let $X$ be a random variable with distribution function $F$. Then $F(0)\ge0$.
+! Let $X$ be a random variable. Let $F(t)=P(X\le t)$ for every real number $t$.
+
+Let $X$ be a random variable. Let $F(t)=P(X\le t)$ for every real number $t$. Then $F(0)\ge0$.
+~ Let $X$ be a random variable. Let $F(t)=P(X<t)$ for every real number $t$. Then $F(0)\ge0$.
+
+Let $X$ be a continuous random variable. Then $P(X=0)=0$.
+! `continuous` is not read of a random variable
+
+Let $X$ be a random variable. If $X$ is continuous, then $P(X=0)=0$.
+! `continuous` is not read of a random variable
+
+Let $X$ be a discrete random variable. Then $P(X=0)\ge0$.
+! `discrete` is not read of a random variable
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Let $f$ be continuous. Then $f(x)\le f(x)+1$ for all $x\in\mathbb{R}^n$.
+! `continuous` is not read of a real function of vectors
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a continuous function. Then $f(x)\le f(x)+1$ for all $x\in\mathbb{R}^n$.
+! `continuous` is not read of a real function of vectors
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Suppose that $f$ is differentiable. Then $f(x)\le f(x)+1$ for all $x\in\mathbb{R}^n$.
+! `differentiable` is not read of a real function of vectors
+
+Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a continuous function. Then $f(x,y)\le f(x,y)+1$ for all $x,y$.
+! `continuous` is not read of a function of two numbers
+
+Let $A$ be a matrix. Then $A$ is continuous.
+! `continuous` is not read of a matrix
+
+\begin{definition}A function $f\colon\mathbb{R}^n\to\mathbb{R}$ is called \emph{continuous} if for every $x\in\mathbb{R}^n$ and every $\varepsilon>0$ there is $\delta>0$ such that $|f(y)-f(x)|<\varepsilon$ for all $y\in\mathbb{R}^n$ with $\|y-x\|<\delta$.\end{definition}
+\begin{theorem}Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Let $f$ be continuous. Then $f(x)\le f(x)+1$ for all $x\in\mathbb{R}^n$.\end{theorem}
+= \begin{definition}A function $f\colon\mathbb{R}^n\to\mathbb{R}$ is called \emph{continuous} if for every $x\in\mathbb{R}^n$ and every $\varepsilon>0$ there is $\delta>0$ such that $|f(y)-f(x)|<\varepsilon$ for all $y\in\mathbb{R}^n$ with $\|y-x\|<\delta$.\end{definition}
+\begin{theorem}Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a continuous function. Then $f(x)\le f(x)+1$ for all $x\in\mathbb{R}^n$.\end{theorem}
+
+Let $G$ be a finite connected graph. Then $G$ is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+Let $G$ be a connected finite graph. Then $G$ is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+Let $G$ be a finite bipartite graph. Then $G$ is connected.
+= Let $G$ be a bipartite graph. Then $G$ is connected.
+
+Let $G$ be a finite tree. Then $G$ is bipartite.
+= Let $G$ be a tree. Then $G$ is bipartite.
+
+Let $G$ be a simple connected graph. Then $G$ is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+Let $G$ be a finite simple connected graph. Then $G$ is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+Every finite connected graph is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+If $G$ is a finite connected graph, then $G$ is bipartite.
+= Let $G$ be a connected graph. Then $G$ is bipartite.
+
+Let $G$ be a finite connected graph with $n$ vertices. Then $n\ge1$.
+= Let $G$ be a connected graph with $n$ vertices. Then $n\ge1$.
+
+There is a finite connected graph that is not bipartite.
+= There is a connected graph that is not bipartite.
+
+Let $G$ be an infinite graph. Then $G$ is connected.
+! `infinite` is not read of a graph
+
+Let $G$ be a graph. Then $G$ is finite.
+! every graph of the vocabulary is finite, so that `is finite` says nothing of one
+
+Let $G$ be a graph. If $G$ is simple, then $G$ is connected.
+! every graph of the vocabulary is simple, so that `is simple` says nothing of one
+
+The distance between $1$ and $3$ is $2$.
+= We have $|1-3|=2$.
+
+Let $x$ be a real number. If the distance between $x$ and $1$ is less than $1$, then $x>0$.
+= Let $x$ be a real number. If $|x-1|<1$, then $x>0$.
+
+Let $x$ and $y$ be real numbers. Then the distance between $x$ and $y$ is at most $|x|+|y|$.
+= Let $x$ and $y$ be real numbers. Then $|x-y|\le|x|+|y|$.
+
+Let $x$ and $y$ be real numbers, and let $d$ be the distance between $x$ and $y$. Then $d\ge0$.
+= Let $x$ and $y$ be real numbers, and let $d$ be a real number with $d=|x-y|$. Then $d\ge0$.
+
+Let $x$ and $y$ be real numbers. Then the distance from $x$ to $y$ is $|x-y|$.
+= Let $x$ and $y$ be real numbers. Then $|x-y|=|x-y|$.
+
+Let $G$ be a graph and let $v$ and $w$ be vertices of $G$. Then the distance between $v$ and $w$ is at most $1$.
+= Let $G$ be a graph and let $v$ and $w$ be vertices of $G$. Then the distance between $v$ and $w$ in $G$ is at most $1$.
+
+Let $G$ be a graph and let $v$ and $w$ be vertices of $G$. Then the distance from $v$ to $w$ is at most $1$.
+= Let $G$ be a graph and let $v$ and $w$ be vertices of $G$. Then the distance between $v$ and $w$ in $G$ is at most $1$.
+
+Let $G$ be a graph. Then the distance between $1$ and $2$ is at most $3$.
+! can be meant of numbers or of vertices of $G$
+
+Let $x,y\in\mathbb{R}^n$. Then the distance between $x$ and $y$ is $\|x-y\|$.
+= Let $x,y\in\mathbb{R}^n$. Then $\|x-y\|=\|x-y\|$.
+
+Let $d$ be a metric on $\mathbb{R}$ and let $x,y\in\mathbb{R}$. Then the distance between $x$ and $y$ is at most $1$.
+! can be meant for the metric $d$
+
+Let $A$ be a finite set of integers. Let $n$ be the smallest positive integer such that $a\le n$ for all $a\in A$. Then $n\ge1$.
+= Let $A$ be a finite set of integers. Let $n$ be the smallest positive integer such that $a\le n$ for each element $a$ of $A$. Then $n\ge1$.
+
+Let $x$ be a nonzero real number. Then the rank of $x$ is $1$.
+! `rank of` is read of a matrix
+
+Let $G$ be a graph and let $v$ be a vertex of $G$. Then the order of $v$ is $0$.
+! write `the degree of $v$ in $G$` for the number of its neighbours
+
+#vocab randomvariables,unitsquare
+
+Let $X$ be a random variable and let $A$ be a Borel set. Then $P(X\in A)+P(X\notin A)=1$.
+! borel set
+
+Let $A$ be a Borel set. Then $A$ is measurable.
+! borel set
+
+Let $\lambda$ be the Lebesgue measure on $[0,1]$. For every Borel set $A$ we have $\lambda(A)\le1$.
+! borel set
+
+Let $\lambda$ be the Lebesgue measure on $[0,1]$. For every Borel set $A$ of $[0,1]$ we have $\lambda(A)\le1$.
+= Let $\lambda$ be the Lebesgue measure on $[0,1]$. Let $A$ be a Borel subset of $[0,1]$. Then $\lambda(A)\le1$.
+
+Let $\lambda$ be the Lebesgue measure on $[0,1]$. Let $A$ be a Borel set in $[0,1]$. Then $\lambda(A)\le1$.
+= Let $\lambda$ be the Lebesgue measure on $[0,1]$. Let $A$ be a Borel subset of $[0,1]$. Then $\lambda(A)\le1$.
+
+#vocab types,numbers
+
+Let $G$ be a finite group. Let $n$ be the smallest positive integer such that $x^n=1$ for all $x\in G$. Then $n\ge1$.
+= Let $G$ be a finite group. Let $n$ be the smallest positive integer such that $x^n=1$ for each element $x$ of $G$. Then $n\ge1$.
+
+Let $G$ be a finite group and let $n$ be the smallest positive integer such that $x^n=1$ for every $x\in G$. Then $n\ge1$.
+= Let $G$ be a finite group. Let $n$ be the smallest positive integer such that $x^n=1$ for each element $x$ of $G$. Then $n\ge1$.
+
+# The zero of a space of vectors, and the complement of a set in the space that contains it
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Then $f(0)^2\ge0$.
+~ Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for all $x\in\mathbb{R}^n$.
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function with $f(0)=1$. Then $f(0)>0$.
+= Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Suppose that $f(0)=1$. Then $f(0)>0$.
+
+Let $f\colon\mathbb{R}^3\to\mathbb{R}$ be a function. Then $f(0)^2\ge0$.
+= Let $f\colon\mathbb{R}^3\to\mathbb{R}$ be a function. Then $f(0,0,0)^2\ge0$.
+
+Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function. Then $f(0)^2\ge0$.
+= Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function. Then $f(0,0)^2\ge0$.
+
+Let $f\colon\mathbb{R}^n\to\mathbb{R}$ be a function. Then $f(3)\ge0$.
+! a number stands where a vector or a matrix is asked
+
+Let $K$ be a subset of $\mathbb{R}^n$. Suppose that $0\in K$. Then $K$ is nonempty.
+~ Let $K$ be a subset of $\mathbb{R}^n$. Suppose that $x\in K$ for all $x\in\mathbb{R}^n$. Then $K$ is nonempty.
+
+Let $X$ be a topological space. Let $A\subseteq X$. Then $A$ is open if and only if $A^c$ is closed.
+= Let $X$ be a topological space. Let $A\subseteq X$. Then $A$ is open if and only if $X\setminus A$ is closed.
+
+Let $X$ be a topological space and let $A$ be a closed subset of $X$. Then the complement of $A$ is open.
+= Let $X$ be a topological space and let $A$ be a closed subset of $X$. Then $X\setminus A$ is open.
+
+Let $X$ be a topological space. If $A$ is an open subset of $X$, then the complement of $A$ is closed.
+= Let $X$ be a topological space. If $A$ is an open subset of $X$, then $X\setminus A$ is closed.
+
+Let $X$ be a topological space. Then the complement of every open subset of $X$ is closed.
+= Let $X$ be a topological space. Let $A$ be an open subset of $X$. Then $X\setminus A$ is closed.
+
+Let $X$ be a topological space and let $A\subseteq X$. Then $A$ is open if and only if the complement of $A$ in $X$ is closed.
+= Let $X$ be a topological space and let $A\subseteq X$. Then $A$ is open if and only if $X\setminus A$ is closed.
+
+Let $X$ be a set, let $Y\subseteq X$ and let $A\subseteq Y$. Then the complement of $A$ in $Y$ is nonempty.
+= Let $X$ be a set, let $Y\subseteq X$ and let $A\subseteq Y$. Then $Y\setminus A$ is nonempty.
+
+Let $A\subseteq\mathbb{R}$ be open. Then the complement of $A$ in $\mathbb{R}$ is closed.
+= Let $A\subseteq\mathbb{R}$ be open. Then $\mathbb{R}\setminus A$ is closed.
+
+Let $X$ be a metric space and let $A$ be a subset of $X$. If $A$ is open, then $A^c$ is closed.
+= Let $X$ be a metric space and let $A$ be a subset of $X$. If $A$ is open, then $X\setminus A$ is closed.
+
+Let $X$ be a set and let $A\subseteq X$. Then $A\cup A^c=X$.
+= Let $X$ be a set and let $A\subseteq X$. Then $A\cup(X\setminus A)=X$.
+
+Let $X$ be a set and let $A\subseteq X$. Then the complement of $A$ is nonempty.
+= Let $X$ be a set and let $A\subseteq X$. Then $X\setminus A$ is nonempty.
+
+Let $X$ be a set and let $A,B\subseteq X$. Then $(A\cup B)^c=A^c\cap B^c$.
+= Let $X$ be a set and let $A,B\subseteq X$. Then $X\setminus(A\cup B)=(X\setminus A)\cap(X\setminus B)$.
+
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. If $A\in\mathcal{A}$, then $A^c\in\mathcal{A}$.
+= Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. If $A\in\mathcal{A}$, then $X\setminus A\in\mathcal{A}$.
+
+Let $A\subseteq\mathbb{R}$. Then the complement of $A$ is nonempty.
+= Let $A\subseteq\mathbb{R}$. Then $\mathbb{R}\setminus A$ is nonempty.
+
+Let $X$ be a set, let $Y\subseteq X$ and let $A\subseteq Y$. Then the complement of $A$ is nonempty.
+! can be taken in
+
+Let $X$ be a set of real numbers and let $A\subseteq X$. Then the complement of $A$ is nonempty.
+! can be taken in
+
+Let $A\subseteq\mathbb{N}$. Then the complement of $A$ is infinite.
+! can be taken in
+
+# Relative clauses about two letters, and the finding where a condition is not read
+
+Let $f$ and $g$ be functions that are continuous and positive on $[0,1]$. Then $f(0)+g(0)>0$.
+= Let $f$ and $g$ be functions. Suppose that $f$ and $g$ are continuous and positive on $[0,1]$. Then $f(0)+g(0)>0$.
+
+Let $f$ and $g$ be functions which are continuous on $[0,1]$. Then $f+g$ is continuous on $[0,1]$.
+= Let $f$ and $g$ be functions. Suppose that $f$ and $g$ are continuous on $[0,1]$. Then $f+g$ is continuous on $[0,1]$.
+
+Let $f$ and $g$ be functions that are differentiable on $(0,1)$ and continuous on $[0,1]$. Then $f+g$ is continuous on $[0,1]$.
+= Let $f$ and $g$ be functions. Suppose that $f$ and $g$ are differentiable on $(0,1)$ and continuous on $[0,1]$. Then $f+g$ is continuous on $[0,1]$.
+
+Let $f$ and $g$ be functions continuous and positive on $[0,1]$. Then $f(0)+g(0)>0$.
+! the range at the end may belong to every word before it or to the last one alone
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ for all $x$ and $f(x)\le M$ for some $M$. Then $f$ is bounded.
+! the condition after `such that` is not read here: write it in a sentence of its own
+
+Let $f$ be a function such that $f(x)\ge0$ for all $x$ and $f(x)\le M$ for some $M$. Then $f$ is bounded.
+! write the condition in a sentence of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)\ge0$ for all $x$ and $f(x)\le M$ for all $x$ for some $M$. Then $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. Suppose that $f(x)\ge0$ for all $x$. Suppose that for some $M$ we have $f(x)\le M$ for all $x$. Then $f$ is bounded.
+
+# Words about densities and distributions that name another notion
+
+Let $f$ and $g$ be probability densities. Then the Hellinger distance between $f$ and $g$ is at most $1$.
+! For densities state it in a formula
+
+Let $f$ and $g$ be probability densities. Then the total variation distance between $f$ and $g$ is at most $1$.
+! For densities write the integral ($\frac12\int_{-\infty}^\infty|f(x)-g(x)|\,dx$)
+
+Let $f$ and $g$ be probability densities. Then $\frac12\int_{-\infty}^\infty|f(x)-g(x)|\,dx\le1$.
+~ Let $f$ and $g$ be probability densities. Then $\int_{-\infty}^\infty|f(x)-g(x)|\,dx\le1$.
+
+Let $f$ be a probability density. Then the entropy of $f$ is at most $1$.
+! write `the differential entropy of $f$`
+
+Let $f(x)=e^{-x}$ for $x\ge0$. Then the mean of $f$ is $1$.
+! for one on a part of it the integral ($\int_0^\infty xf(x)\,dx$)
+
+Let $f(x)=e^{-x}$ for $x\ge0$. Then $\int_0^\infty xf(x)\,dx=1$.
+~ Let $f(x)=e^{-x}$ for $x\ge0$. Then $\int_0^\infty f(x)\,dx=1$.
+
+Let $p$ be a probability distribution on $\mathbb{N}_0$. Then $p$ has finite mean.
+! State it with the series (Suppose that $\sum_{k=0}^\infty kp(k)$ converges.)
+
+Let $p$ be a probability distribution on $\mathbb{N}_0$ with finite variance. Then $p(0)\ge0$.
+! State it with the series (Suppose that $\sum_{k=0}^\infty k^2p(k)$ converges.)
+
+Let $p$ be a probability distribution on $\mathbb{N}_0$. Suppose that $\sum_{k=0}^\infty kp(k)$ converges. Then the mean of $p$ is nonnegative.
+~ Let $p$ be a probability distribution on $\mathbb{N}_0$. Suppose that $\sum_{k=0}^\infty k^2p(k)$ converges. Then the mean of $p$ is nonnegative.
+
+#vocab types,numbers
+
+Let $K$ be a field, let $V$ be a vector space over $K$ and let $W$ be a subspace of $V$. Then every basis of $W$ is linearly independent.
+! `basis of $W$` is meant in $W$, and `basis` is read of a whole structure only
+
+Let $R$ be a commutative ring and let $S$ be a subring of $R$. Then every prime element of $S$ is a prime element of $R$.
+! `prime element of $S$` is meant in $S$, and `prime` is read of a whole structure only
+
+Let $R$ be a commutative ring, let $S$ be a subring of $R$ and let $x\in S$ be invertible. Then $xy=1$ for some $y\in S$.
+! `invertible` can be meant in $S$ or in $R$
+
+# The set on which a formula has a value
+
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be continuous and let $F(x)=\int_0^xf(t)\,dt$. Then $F$ is differentiable and $F'=f$.\end{theorem}
+= \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. For every real number $x$, let $F(x)=\int_0^xf(t)\,dt$. Then $F$ is differentiable and $F'=f$.\end{theorem}
+
+\begin{theorem}Let $f(x)=e^{-x}$ and let $F(x)=\int_0^xf(t)\,dt$. Then $F'=f$.\end{theorem}
+= \begin{theorem}For every real number $x$, let $f(x)=e^{-x}$ and let $F(x)=\int_0^xf(t)\,dt$. Then $F'=f$.\end{theorem}
+
+\begin{theorem}Let $f(x)=\log(1+x^2)$ and let $g(x)=\frac{2x}{1+x^2}$. Then $f'=g$.\end{theorem}
+= \begin{theorem}For every real number $x$, let $f(x)=\log(1+x^2)$ and let $g(x)=\frac{2x}{1+x^2}$. Then $f'=g$.\end{theorem}
+
+\begin{theorem}Let $f_n(x)=\frac{nx}{1+n^2x^2}$ for $n\ge1$. Then $\lim_{n\to\infty}f_n(x)=0$ for every $x$.\end{theorem}
+= \begin{theorem}Let $f_n(x)=\frac{nx}{1+n^2x^2}$ for $n\ge1$. Then $\lim_{n\to\infty}f_n(x)=0$ for every real number $x$.\end{theorem}
+
+\begin{theorem}Let $f_n(x)=\frac1{1+nx^2}$ for $n\ge1$. Then $f_n(x)\le1$ for all $x$.\end{theorem}
+= \begin{theorem}Let $f_n(x)=\frac1{1+nx^2}$ for $n\ge1$. Then $f_n(x)\le1$ for all real numbers $x$.\end{theorem}
+
+\begin{theorem}Let $f_n(x)=\sqrt{x^2+\frac1n}$ for $n\ge1$. Then $\lim_{n\to\infty}f_n(x)=|x|$ for all $x$.\end{theorem}
+= \begin{theorem}Let $f_n(x)=\sqrt{x^2+\frac1n}$ for $n\ge1$. Then $\lim_{n\to\infty}f_n(x)=|x|$ for all $x\in\mathbb{R}$.\end{theorem}
+
+\begin{theorem}Let $f_n(x)=\frac1{x-n}$ for $n\ge1$. Then $f_n(x)\ne0$ for all $x$.\end{theorem}
+~ \begin{theorem}Let $f_n(x)=\frac1{x-n}$ for $n\ge1$. Then $f_n(x)\ne0$ for all real numbers $x$.\end{theorem}
+
+\begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Let $h(x)=f(x)+\sqrt{x}$. Then $h(x)\ge f(x)$ for all $x$.\end{theorem}
+= \begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Let $h(x)=f(x)+\sqrt{x}$. Then $h(x)\ge f(x)$ for all $x\in[0,1]$.\end{theorem}
+
+\begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Let $h(x)=f(x)+\frac1x$. Then $h(x)\ge f(x)$ for all $x$.\end{theorem}
+! do not exist for the same values
+
+\begin{theorem}Let $f\colon(0,\infty)\to\mathbb{R}$ be a function and let $h(x)=f(x)+\log x$. Then $h(x)\ge f(x)$ for all $x\ge1$.\end{theorem}
+= \begin{theorem}Let $f\colon(0,\infty)\to\mathbb{R}$ be a function and let $h(x)=f(x)+\log x$. For every $x\ge1$, we have $h(x)\ge f(x)$.\end{theorem}
+
+\begin{theorem}Let $f(x)=\log x$ and let $g(x)=\frac1x$. Then $f'=g$.\end{theorem}
+! the two functions of this equation are not defined on the same set
+
+\begin{theorem}Let $f(x)=\log x$ and let $g(x)=\frac1x$. Then $f'(x)=g(x)$ for all $x$.\end{theorem}
+! do not exist for the same values
+
+\begin{theorem}Let $f(x)=\log x$ and let $g(x)=\frac1x$. Then $f'(x)=g(x)$ for all $x>0$.\end{theorem}
+= \begin{theorem}Let $f(x)=\log x$ and let $g(x)=\frac1x$. Then $f'(x)=g(x)$ for all $x\in(0,\infty)$.\end{theorem}
+
+\begin{theorem}Let $f(x)=\frac{x^2-1}{x-1}$ and let $g(x)=x+1$. Then $f=g$.\end{theorem}
+! the two functions of this equation are not defined on the same set
+
+\begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a function and let $h(x)=\sqrt x$. Then $f(x)\le h(x)$ for all $x$.\end{theorem}
+= \begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a function and let $h(x)=\sqrt x$. Then $f(x)\le h(x)$ for all $x\in[0,1]$.\end{theorem}
+
+\begin{theorem}Let $f\colon[0,1]\to\mathbb{R}$ be a function and let $h(x)=\frac1x$. Then $f(x)\le h(x)$ for all $x$.\end{theorem}
+! do not exist for the same values
+
+\begin{theorem}Let $f(x)=1+x^2$ and let $g(x)=\log x$. Then $g(f(x))\ge0$ for all $x$.\end{theorem}
+= \begin{theorem}Let $f(x)=1+x^2$ and let $g(x)=\log x$. Then $g(f(x))\ge0$ for all real numbers $x$.\end{theorem}
+
+\begin{theorem}Let $f(x)=x^2$ and let $g(x)=\log x$. Then $g(f(x))\ge0$ for all $x$.\end{theorem}
+! is a formula of $x$
+
+\begin{theorem}Let $f(x,y)=\frac{xy}{x^2+y^2}$. Then $f(x,y)=f(y,x)$ for all $x$ and $y$.\end{theorem}
+! is defined on a set of pairs, or its domain at one argument depends on another
+
+\begin{theorem}Let $f(x)=\frac1{x-1}$ and let $g(x)=\frac1x$. Then $f(x)\ne g(x)$ for all $x>0$.\end{theorem}
+! leave these out of it (for all $x>0$ with $x\ne1$, for all $x\in A$)
+
+\begin{theorem}Let $f(x)=\frac1{x-1}$ and let $g(x)=\frac1x$. Then $f(x)\ne g(x)$ for all $x>0$ with $x\ne1$.\end{theorem}
+= \begin{theorem}Let $f(x)=\frac1{x-1}$ and let $g(x)=\frac1x$. Then $f(x)\ne g(x)$ for all $x\in(0,\infty)$ with $x\ne1$.\end{theorem}
+
+\begin{theorem}Let $f(x)=\log(1-x)$ and let $g(x)=\log(1+x)$. Then $f(x)+g(x)=\log(1-x^2)$ for all $x$ with $|x|<1$.\end{theorem}
+= \begin{theorem}Let $f(x)=\log(1-x)$ and let $g(x)=\log(1+x)$. Then $f(x)+g(x)=\log(1-x^2)$ for all $x\in\mathbb{R}$ with $|x|<1$.\end{theorem}
+
+\begin{theorem}Let $f(x)=\frac1x$ and let $F(x)=\int_1^xf(t)\,dt$. Then $F'(x)=f(x)$ for all $x>0$.\end{theorem}
+= \begin{theorem}Let $f(x)=\frac1x$ and let $F(x)=\int_1^xf(t)\,dt$. Then $F'(x)=f(x)$ for all $x\in(0,\infty)$.\end{theorem}
+
+\begin{theorem}Let $f(x,y)=\frac{xy}{x^2+y^2}$. Then $f(x,y)=f(y,x)$ for all $x$ and $y$ with $x^2+y^2\ne0$.\end{theorem}
+~ \begin{theorem}Let $f(x,y)=\frac{xy}{x^2+y^2}$. Then $f(x,y)=f(y,x)$ for all $x>0$ and $y>0$.\end{theorem}
 
