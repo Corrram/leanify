@@ -28,7 +28,7 @@ import tempfile
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_certificates import lean_env
+from check_certificates import lean_env, native_libraries
 
 HEADER = """open Lean Elab Command in
 elab "#in_file " f:str c:command : command =>
@@ -127,9 +127,7 @@ def main():
     if packs:
         subprocess.run(["lake", "build", "LeanifyNative:shared", "+Leanify.Certify", "+Leanify.Readable",
                         "+Leanify.Library.Fields", *sorted({f"+{m}" for models in groups for m in models})], check=True, stdout=sys.stderr)
-    lib = "leanify_LeanifyNative"
-    dll = lib + ".dll" if sys.platform == "win32" else "lib" + lib + (".dylib" if sys.platform == "darwin" else ".so")
-    command = ["lean", f"--load-dynlib={Path('.lake/build/lib', dll).absolute()}", "-DwarningAsError=true",
+    command = ["lean", *native_libraries(), "-DwarningAsError=true",
                "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
     # A pack runs in a folder of its own, where elan would choose its default version of Lean.
     env = {**lean_env(), "ELAN_TOOLCHAIN": Path("lean-toolchain").read_text(encoding="utf-8").strip()}
