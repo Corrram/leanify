@@ -18562,6 +18562,24 @@ Let $G$ be a group. Then every finite set of real numbers is bounded.
 Let $X$ be a complete metric space. Then every contraction $f\colon X\to X$ has a fixed point.
 = Let $X$ be a complete metric space and let $f\colon X\to X$ be a contraction. Then $f$ has a fixed point.
 
+Let $X$ be a complete metric space and let $(x_n)$ be a Cauchy sequence. Then $(x_n)$ converges.
+! the text speaks of $X$
+
+Let $X$ be a compact space and let $f$ be a continuous function. Then $f$ is bounded.
+! the text speaks of $X$
+
+Let $X$ be a metric space and let $(a_n)$ be a bounded sequence of real numbers. Then $(a_n)$ has a convergent subsequence.
+= Let $(a_n)$ be a bounded sequence of real numbers. Then $(a_n)$ has a convergent subsequence.
+
+Let $X$ be a metric space and let $f$ be a continuous function on $[0,1]$. Then $f$ is bounded on $[0,1]$.
+= Let $f$ be a continuous function on $[0,1]$. Then $f$ is bounded on $[0,1]$.
+
+Let $X$ be a metric space and let $(a_n)$ be a decreasing sequence. Then $a_2\le a_1$.
+= Let $(a_n)$ be a decreasing sequence. Then $a_2\le a_1$.
+
+Let $L$ be a complete lattice. Then every set has a supremum.
+! the text speaks of $L$
+
 # A word of the article that is said of a sum or a composition is meant on the set of these maps
 
 \begin{definition} Let $E$ and $F$ be sets. We say that a function $f\colon E\to F$ is \emph{low} if $f(x)\le x$ for all $x\in E$. \end{definition} \begin{theorem} Let $A$ and $E$ be sets of real numbers and let $f\colon A\to E$ and $g\colon A\to E$ be low functions. Then $f+g$ is low. \end{theorem}
