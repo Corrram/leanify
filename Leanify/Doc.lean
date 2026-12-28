@@ -38335,6 +38335,11 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"than") then asWritten else Natural.boundOfOuter avoidVars asWritten
   -- (`Then either $n$ or $n+1$ is even.`)
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"or") then asWritten else Natural.subjectsWithOr asWritten
+  -- (`Then $xy\le\frac14$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.`, `For all $x>0$, $y>0$ and $z>0$ we have $xyz>0$.`)
+  let (asWritten, st0) := if made || st0.pendingFinding.isSome then (asWritten, st0) else
+    match Natural.listAtEnd avoidVars asWritten with
+    | .ok ts => (Natural.rangeList avoidVars ts, st0)
+    | .error msg => (asWritten, { st0 with pendingFinding := some msg })
   -- (`If $f$ is continuous, $f(0)<0$ and $f(1)>0$, $f(x)=0$ for some $x$.`)
   let (asWritten, st0) := if made || st0.pendingFinding.isSome then (asWritten, st0) else
     match Natural.closedList avoidVars asWritten with
