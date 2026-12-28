@@ -4265,13 +4265,15 @@ def bareOn (ls : List Codes) (ts : List PTok) : Bool :=
   !called && !others && !(subscriptLetters ts).any ls.contains && own.any fun v => (b.filter fun t => symKey t == v).length == 1
 
 /-- The finding about a range behind `for all` that names the letter `a`, which is in force, in front of the new letter `x`: `For all $a<x$ we have $x>0$.` after `Let $a$ be a positive real number.` The range
-would introduce another `a`, and what is known of the older one would be lost. The same with a noun, `For all real numbers $a<x$ …`. `same`: whether the words of the noun say of `a` all that is known of it.
-`standing`: the letters that hold in every later sentence, `known`: all letters in force. -/
-def olderInRange (same : Codes → List Codes → Bool) (standing known : List Codes) (toks : List PTok) : Option Codes :=
+would introduce another `a`, and what is known of the older one would be lost. The same with a noun, `For all real numbers $a<x$ …`. Not where the statement of the range does not name `x`, which is a bound then
+(`$a_n>0$ for all $n\ge N$`), and not for `$m>1$ for all $n<m$`, which is read with the older `n`, for `m` is an index letter. `same`: whether the words of the noun say of `a` all that is known of it.
+`standing`: the letters that hold in every later sentence of the result, `ofText`: those of the running text, each of which a range about it introduces anew; `known`: all letters in force. -/
+def olderInRange (same : Codes → List Codes → Bool) (standing ofText known : List Codes) (toks : List PTok) : Option Codes :=
   let is := items (sentenceBody toks)
   let quants : List Codes := [w!"all", w!"every", w!"each", w!"any"]
-  if standing.isEmpty || !has quants is then none else
+  if (standing.isEmpty && ofText.isEmpty) || !has quants is then none else
   let heads := (phraseFormulas is).flatMap fun x => headLetters x.1
+  let links : List Codes := [[44], w!"and", w!"or", w!"but", w!"then", w!"that", w!"so", w!"hence", w!"thus", w!"therefore", w!"where", w!"implies"]
   let conds : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"suppose", w!"assume", w!"let", w!"with", w!"such", w!"satisfying", w!"there"]
   let stops : List Codes := [w!"we", w!"there", w!"it", w!"then", w!"if", w!"with", w!"such", w!"that", w!"which", w!"satisfying", w!"where", w!"of", w!"in"] ++ verbWords
   let q (v : Codes) : Codes := w!"$" ++ v ++ w!"$"
@@ -4287,7 +4289,12 @@ def olderInRange (same : Codes → List Codes → Bool) (standing known : List C
     let [a] ← singles (formulaOf 0 l) | none
     let vs ← singles (formulaOf 0 e)
     let x ← vs.head?
-    if !standing.contains a || same a noun || vs.any fun v => known.contains v || heads.contains v || given.contains v then none
+    -- (the statement of the range, in front of it or behind it)
+    let front := ((is.take (k - since.length - 1)).reverse.takeWhile fun i => !i.isIn (links ++ conds)).filter (·.isM)
+    let said := lettersIn (if front.isEmpty then is.drop (k + 1) else front)
+    let older : Bool := !front.isEmpty && noun.isEmpty && Math.isIndexLetter x && since.getLast?.any (·.key == w!"all")
+    if !(standing.contains a || (ofText.contains a && !said.contains a)) || !vs.any said.contains || older then none
+    if same a noun || vs.any fun v => known.contains v || heads.contains v || given.contains v then none
     some (w!"the range introduces " ++ q a ++ w!" anew, for the letter in front is the one of the range, and what an earlier sentence says of " ++ q a ++ w!" would be lost: if the older " ++ q a ++
       w!" is meant, write the new letter in front (For all real numbers " ++ q x ++ w!" with …), and if both letters are new, say so (For all real numbers " ++ q a ++ w!" and " ++ q x ++ w!" with …)")
 

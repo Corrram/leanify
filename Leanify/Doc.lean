@@ -37924,11 +37924,14 @@ def leaveUnread (s : Sentence) (vs : List Codes) (st : St) : St :=
   | .text => { st with unreadAt := st.unreadAt ++ symbols ++ own.map (s.ctx.sec, ·) }
   | _ => { st with unreadAt := st.unreadAt ++ symbols, unreadLocal := st.unreadLocal ++ own.map (s.ctx.env, ·) }
 
-/-- The numbers in force that hold in every later sentence, for a `Let`, an assumption or the running text has introduced them. -/
-def Compile.standingNumbers (st : St) (env sec : Nat) : List Codes :=
-  let loose (v : Codes) : Bool := st.opened.any fun o => o.env == env && o.name == v && o.how != .byLet
-  let own := (st.envBinders.filter fun b => b.ty == .real && !loose b.name).map (·.name)
-  own ++ ((st.fixedAt sec).filter fun b => b.ty == .real && !st.envBinders.any (·.name == b.name)).map (·.name)
+/-- The numbers in force that hold in every later sentence, for a `Let` or an assumption has introduced them. -/
+def Compile.standingNumbers (st : St) (env : Nat) : List Codes :=
+  let loose (v : Codes) : Bool := st.ofText.contains v || st.opened.any fun o => o.env == env && o.name == v && o.how != .byLet
+  (st.envBinders.filter fun b => b.ty == .real && !loose b.name).map (·.name)
+
+/-- The numbers of the running text in the section `sec` that no letter of the result hides. -/
+def Compile.numbersOfText (st : St) (sec : Nat) : List Codes :=
+  ((st.fixedAt sec).filter fun b => b.ty == .real && (st.ofText.contains b.name || !st.envBinders.any (·.name == b.name))).map (·.name)
 
 /-- Whether the words `ws` in front of a range (`integers`, or none) say of its letter `v` all that is known of the number `v` in force. -/
 def Compile.saysAsMuch (st : St) (sec : Nat) (v : Codes) (ws : List Codes) : Bool :=
@@ -38520,7 +38523,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let asWritten := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then asWritten else Natural.rangeConditions avoidVars asWritten
   -- (`For all $a<x$ we have $x>0$.` after `Let $a$ be a positive real number.`)
   let st0 := if made || st0.pendingFinding.isSome || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"For") then st0 else
-    { st0 with pendingFinding := Natural.olderInRange (Compile.saysAsMuch st0 s.ctx.sec) (Compile.standingNumbers st0 s.ctx.env s.ctx.sec) avoidVars asWritten }
+    { st0 with pendingFinding := Natural.olderInRange (Compile.saysAsMuch st0 s.ctx.sec) (Compile.standingNumbers st0 s.ctx.env) (Compile.numbersOfText st0 s.ctx.sec) avoidVars asWritten }
   -- (`A and B hold if C`: the condition first, as one of both)
   let asWritten := if made then asWritten else Natural.jointly asWritten
   -- (`Suppose that $x$ is large, that is, $x>5$`: what the restatement says)
