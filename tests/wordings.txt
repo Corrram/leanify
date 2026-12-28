@@ -18689,3 +18689,18 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. Then there is $C>
 
 Let $(a_n)$ be a bounded sequence of real numbers. Then there is $C>0$ with $|a_n|\le C$ for $n\ge1$.
 = Let $(a_n)$ be a bounded sequence of real numbers. Then there is $C>0$ such that $|a_n|\le C$ for all $n\ge1$.
+
+
+# A condition behind a side of an equivalence or behind one of several statements, with letters of its own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f'(x)\ge0$ for all $x\in\mathbb{R}$ if and only if $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f'(z)\ge0$ for all $z\in\mathbb{R}$ if and only if $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f(x)\le f(y)$ whenever $x\le y$ if and only if $f'(x)\ge0$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. Then $f(x)\le f(y)$ for all $x,y\in\mathbb{R}$ with $x\le y$ if and only if $f'(z)\ge0$ for all $z\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f(x)\ge0$ if and only if $f(y)\ge f(x)$ whenever $y\ge x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f(x)\ge0$ if and only if $f(y)\ge f(x)$ for all $y\ge x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(x)\ge0$ whenever $x\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<0$ for some $x<0$, and $f(y)\ge0$ for all $y\ge0$.
