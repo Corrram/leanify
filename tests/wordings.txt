@@ -18486,3 +18486,44 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=1$, then $f(x)\le1$
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $x\ge0$, where $x\ne1$. Then $f(0)\le1$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $x\ge0$ with $x\ne1$. Then $f(0)\le1$.
+
+# Two statements, each with a range of its own
+
+We have $\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $|x|\le1$.
+= We have $\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for all $x$ with $|x|\le1$.
+
+We have $\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $|x|\le1$.
+= We have $\sin x\le x$ for all $x\ge0$. We have $\cos x\ge0$ for $|x|\le1$.
+
+We have $x^2\le1$ for $|x|\le1$, and $x^2>1$ for all $x>1$.
+= We have $x^2\le1$ for $|x|\le1$. We have $x^2>1$ for all $x>1$.
+
+We have $x^2\le1$ for $|x|\le1$ and $x^2>1$ if $x>1$.
+= We have $x^2\le1$ if $|x|\le1$ and $x^2>1$ if $x>1$.
+
+We have $x^2>1$ if $x>1$ and $x^4\le1$ for $|x|\le1$.
+! what stands after `and` may go on with the condition before it
+
+We have $x^2\le1$ for $|x|\le1$ and $x^2=4$ for some $x>1$.
+= We have $x^2\le1$ for all $x$ with $|x|\le1$, and there is $x>1$ with $x^2=4$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=0$ for $|x|\ge2$ and $f(x)>0$ for all $x\in(-2,2)$. Then $f(3)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=0$ for all $x$ with $|x|\ge2$ and $f(x)>0$ for all $x\in(-2,2)$. Then $f(3)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\in(-2,2)$ and $f(x)=0$ for $|x|\ge2$. Then $f(3)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x\in(-2,2)$ and $f(x)=0$ for all $x$ with $|x|\ge2$. Then $f(3)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=0$ for $|x|\ge2$ and $f(x)>0$ for all $x\in(-2,2)$, then $f(3)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=0$ for all $x$ with $|x|\ge2$ and $f(x)>0$ for all $x\in(-2,2)$, then $f(3)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for $0\le x\le y$, and $f(x)\ge f(y)$ for $x\le y\le0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for $0\le x\le y$. Moreover, $f(x)\ge f(y)$ for $x\le y\le0$.
+
+We have $x^2\le1$ and $x^4\le1$ for $|x|\le1$.
+= We have $x^2\le1$ and $x^4\le1$ for all $x$ with $|x|\le1$.
+
+We have $x^2\le1$ for $|x|\le1$ and $x\ne0$.
+= We have $x^2\le1$ for all $x$ with $|x|\le1$ and $x\ne0$.
+
+We have $x^2\ge0$ for all $x\in\mathbb{R}$ and $x^2\le1$ for $|x|\le1$.
+~ We have $x^2\ge0$ and $x^2\le1$ for $|x|\le1$.

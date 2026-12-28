@@ -9273,6 +9273,68 @@ def whereOfRange (known : Codes → Bool) (toks : List PTok) : Option Codes :=
     some (w!"nothing says whether " ++ q v ++ w!" is one number or varies with " ++ q x ++ w!": the clause behind the range introduces it. Introduce it before (Let " ++ q v ++
       w!" be a real number.), or name both in the range (for all real numbers " ++ q x ++ w!" and " ++ q v ++ w!" with …)")
 
+/-- The sentence with `for all $x$ with $\lvert x\rvert\le1$` for the range `for $\lvert x\rvert\le1$` behind a statement, where another statement has a range or a condition of its own about
+the letter: `$\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $\lvert x\rvert\le1$`. The forms take only a bound (`for $x\le1$`) for words that introduce the letter, and put the other statement
+under the range of the first one. So it is with two letters that the statement names, `$f(x)\le f(y)$ for $0\le x\le y$, and $f(x)\ge f(y)$ for $x\le y\le0$`. Not for a letter in force
+(`known`), nor for one that words in front of the statements introduce (`For every real number $x$ we have …`, `If $x>0$, then …`), nor in a definition by cases. -/
+def withOwnRanges (known : Codes → Bool) (toks : List PTok) : List PTok :=
+  let body := sentenceBody toks
+  let is := items body
+  let conds : List Codes := [w!"if", w!"whenever", w!"when", w!"unless", w!"provided"]
+  let phrases : List Codes := [w!"for", w!"every", w!"each", w!"there", w!"no"]
+  let parts : List Codes := [[44], [59], w!"and", w!"or", w!"but", w!"then", w!"that", w!"have", w!"while", w!"whereas", w!"hence", w!"so", w!"thus"]
+  -- (behind a statement, not in front of one)
+  let behind (k : Nat) : Bool := k > 0 && (is[k - 1]?).any fun i => !i.isIn (parts ++ conds)
+  let nextOf (j : Nat) : List Codes := match (is.drop (j + 1)).find? (·.isM) with | some (.mt us) => letters us | _ => []
+  let defines : Bool := is.head?.any (·.isIn [w!"let", w!"define", w!"set", w!"put", w!"write"])
+  -- (`If $x>0$, then …`, `For every $x$ we have …`: the letter is in force. Not `If $f(x)\ge0$ for all $x\ge0$ and …, then …`)
+  let inFront (v : Codes) : Bool := match is.findIdx? fun i => match i with | .mt us => (letters us).contains v | _ => false with
+    | none => true
+    | some i0 =>
+      let before := is.take i0
+      let words := before.reverse.takeWhile fun i => !i.isM && !i.isIn parts
+      words.any (·.isIn (phrases ++ [w!"all", w!"any", w!"some", w!"let", w!"fix", w!"take", w!"given", w!"consider", w!"exists", w!"exist"])) ||
+        (before.any (·.isIn (conds ++ [w!"since", w!"as", w!"because"])) &&
+          !((List.range ((is.drop (i0 + 1)).takeWhile fun i => !i.isIn [[44], w!"then"]).length).any fun d =>
+            (is[i0 + 1 + d]?).any (·.isIn (w!"for" :: conds)) && (nextOf (i0 + 1 + d)).contains v))
+  let own (k : Nat) : Option Items := do
+    let some (Item.mt ts) := is[k + 1]? | none
+    if !(is[k]?).any (·.key == w!"for") || !behind k || !isStatement ts then none
+    if defines && !has [w!"such", w!"satisfying", w!"with"] (is.take k) then none
+    let new := (letters ts).filter (!known ·)
+    let b := bodyOf ts
+    if new.isEmpty || new.length > 3 || (new.length > 1 && b.any fun t => [w!"in", w!"notin", w!"subseteq", w!"subset"].any (t.tok == .cmd ·)) ||
+      (b.zip (b.drop 1)).any (fun (a, c) => new.contains (symKey a) && [Tok.msym 40, .msym 95, .msym 39].contains c.tok) then none
+    -- (`for $x\le1$` introduces its letter)
+    let bound : Bool := match introOf ts with
+      | some (xs, _, _) => (relsOf ts).length == 1 && new.all fun v => xs.any fun x => single (formulaOf 0 x) == some v
+      | none => false
+    let said := lettersIn ((is.take k).reverse.takeWhile fun i => !i.isIn parts)
+    if bound || !new.all said.contains || new.any inFront then none
+    -- (not the condition of `$A$ if and only if $B$ for $\lvert x\rvert\le1$`, nor that of `is called good if $f(x)=0$ for $\lvert x\rvert\ge2$`)
+    let condition (j : Nat) : Bool := (is[j]?).any (·.isIn conds) && behind j && !(is[j + 1]?).any (·.key == w!"and") && !(is[j - 1]?).any (·.key == w!"only") &&
+      (match is[j + 1]? with | some (.mt us) => !new.any (argumentsOf (letters us) us).contains | _ => false) &&
+      ((is.take (max j k)).drop (min j k)).any (·.isIn parts)
+    let others := (List.range is.length).filter fun j => j != k && ((is[j]?).any (·.isIn phrases) || condition j) && !(j < k && !((is.take k).drop j).any (·.isM)) &&
+      new.any (nextOf j).contains
+    -- (`$A$ for $\lvert x\rvert\le1$ and $B$ for $\lvert x\rvert>1$` with one letter: each is about its own)
+    if !others.any (fun j => new.length > 1 || !((is[j]?).any (·.key == w!"for") && (is[j + 1]?).any (·.isM))) then none
+    let p := posOf (is.drop k)
+    -- (beside a condition, `$x^2\le1$ for $\lvert x\rvert\le1$ and $x^2>1$ if $x>1$`, it is one too)
+    if new.length == 1 && others.all (fun j => k < j && condition j) then return say p ph!"if" ++ [.mt ts]
+    let names ← new.mapM fun v => (b.find? fun t => symKey t == v).map fun t => fm p [t]
+    let list := match names with
+      | [x] => [x]
+      | [x, y] => [x] ++ say p ph!"and" ++ [y]
+      | x :: r => [x] ++ (r.dropLast.flatMap fun y => say p [[44]] ++ [y]) ++ say p ph!"and" ++ r.getLast?.toList
+      | [] => []
+    some (say p ph!"for all" ++ list ++ say p ph!"with" ++ [.mt ts])
+  let found := (List.range is.length).filterMap fun k => (own k).map (k, ·)
+  if found.isEmpty then toks else
+  flat (is.zipIdx.flatMap fun (i, n) => match found.find? (·.1 == n) with
+    | some (_, q) => q
+    | none => if found.any (·.1 + 1 == n) then [] else [i]) ++ toks.drop body.length
+
 /-! ### A range behind several adjectives
 
 `$f$ is positive and decreasing on $(0,\infty)$`: on this set, `f` is positive and decreasing. The grammar reads each adjective with the range that stands behind it, so the range is
