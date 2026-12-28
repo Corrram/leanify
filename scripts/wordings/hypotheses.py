@@ -113,12 +113,17 @@ def placed():
 
 
 def sentences(text):
-    """The sentences of a text: a full stop outside a formula, before a capital letter or a formula, ends one."""
-    out, current, formula = [], "", False
+    """The sentences of a text: a full stop outside a formula, or at the end of a display, before a capital letter or a formula, ends one."""
+    out, current, formula, display = [], "", False, False
     for i, c in enumerate(text):
         formula ^= c == "$"
         current += c
-        if c == "." and not formula and re.match(r"\s+(?:[A-Z$]|\\)", text[i + 1 :]):
+        stop = c == "." and not display
+        if c == "[" and re.search(r"(?<!\\)\\\[$", current):
+            display = True
+        elif display and current.endswith("\\]"):
+            display, stop = False, bool(re.search(r"\.\s*\\\]$", current))
+        if stop and not formula and re.match(r"\s+(?:[A-Z$]|\\)", text[i + 1 :]):
             if not re.search(r"\b(?:i\.e|e\.g|resp|a\.e|cf)\.$", current):
                 out.append(current)
                 current = ""
@@ -170,9 +175,12 @@ def introduced(sentence):
                     break
 
 
-def names(letter, sentence):
-    """Whether a formula of the sentence has the letter: `$x''$` and `$x^*$` are other names."""
+def names(letter, sentence, text=""):
+    """Whether a formula of the sentence has the letter: `$x''$` and `$x^*$` are other names, so is `$x_0$` where the text introduces it, and `$(a_n)$` names no index."""
     formulas = " ".join(re.findall(r"\$([^$]*)\$", sentence) + re.findall(r"\\\[(.*?)\\\]", sentence, re.S))
+    for other in re.findall(r"\$(" + re.escape(letter) + r"_(?:\w|\{\w+\}))\$", text):
+        formulas = formulas.replace(other, " ")
+    formulas = re.sub(r"\(([a-zA-Z])_\{?" + re.escape(letter) + r"\}?\)", r"(\1)", formulas)
     if letter.startswith("\\"):
         return re.search(re.escape(letter) + r"(?![a-zA-Z])", formulas) is not None
     return re.search(re.escape(letter) + r"(?!'|\^\*|\^\+)", re.sub(r"\\[a-zA-Z]+", " ", formulas)) is not None
@@ -185,10 +193,13 @@ def bound(letter, sentence):
     if re.search(r"\bfor (?:every|all|each|any) " + phrase + r"|\bthere (?:is|are|exists?) (?:no )?" + phrase + "[^,]*$", sentence):
         return True
     # `there is a real number $s$ such that …`, `No real number $s$ satisfies …`, `for all $a>1$ and $b>1$`
-    alone, start = r"\$" + re.escape(letter) + r"\$", r"\$" + re.escape(letter) + r"\s*(?:[<>]|\\(?:ge|le|geq|leq|ne|neq)\b)[^$]*\$"
+    relation = r"\s*(?:[<>]|\\(?:ge|le|geq|leq|ne|neq)(?![a-zA-Z]))"
+    alone, start = r"\$" + re.escape(letter) + r"\$", r"\$" + re.escape(letter) + relation + r"[^$]*\$"
     kind = r"(?:an? |no |two )?(?:[a-z]+ )+"
-    ranges = rf"\bfor (?:every|all|each|any|some) (?:\$[^$]*\$(?:, | and ))*{start}"
-    return re.search(rf"\b[Tt]here (?:is|are|exists?) {kind}{alone}|\b(?:No|Every|Each|Some|Any) (?:[a-z]+ )+{alone}|{ranges}", sentence) is not None
+    ranges = rf"\bfor (?:every|all|each|any|some) (?:[a-z]+ )*(?:\$[^$]*\$(?:, | and ))*(?:{start}|{alone})"
+    # `\[ x^2>1\qquad\forall x>1. \]`, `for all \[ a>1\quad\text{and}\quad b>1. \]`
+    displays = rf"\\forall\s*{re.escape(letter)}(?![a-zA-Z])|\bfor (?:every|all|each|any) \\\[[^\]]*?(?<![a-zA-Z\\]){re.escape(letter)}{relation}"
+    return re.search(rf"\b[Tt]here (?:is|are|exists?) {kind}{alone}|\b(?:No|Every|Each|Some|Any) (?:[a-z]+ )+{alone}|{ranges}|{displays}", sentence) is not None
 
 
 def extended(text):
@@ -203,7 +214,7 @@ def extended(text):
     for sentence in parts[:-1]:
         if re.match(r"\s*(?:%vocab \S+\n)?(?:Let|Fix)\b", sentence):
             for letter, hypothesis in introduced(sentence.split("\n")[-1]):
-                if letter not in seen and names(letter, last) and not bound(letter, last):
+                if letter not in seen and names(letter, last, text) and not bound(letter, last):
                     seen.add(letter)
                     yield "".join(parts[:-1]).rstrip() + " Suppose that " + hypothesis + ". " + last.strip()
 

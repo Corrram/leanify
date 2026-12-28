@@ -255,6 +255,8 @@ def tree(s, env=None, k=0):
     if s == "\\top":
         return ("top",)
     ps = top(s, "\\text{ on }")
+    if len(ps) == 2 and ps[1] == "\\mathbb{R}":
+        return ("on", atom(ps[0], env), cond("\\top", env, k + 1))
     if len(ps) == 2 and ps[1].startswith("\\{"):
         v, _, c = ps[1][2:-2].partition(":")
         return ("on", atom(ps[0], env), cond(c, {**env, v: "d"}, k + 1))

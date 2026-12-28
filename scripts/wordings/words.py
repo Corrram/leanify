@@ -123,7 +123,7 @@ FREE = [
     (r"\bfor all real numbers $|\bFor all real numbers $", r"\$a<b\$", r"\$\[a,b\]\$"),
     # the words of a name that a formula defines: `The \emph{weight} of a real number $x$ with $x>1$ is $w(x)=e$.` defines `$w(x)$` for these numbers
     (r"\\emph\{[a-z ]+\} $", r"of", r""),
-    (r"\\emph\{[a-z ]+\} of $", r"an?|any", r""),
+    (r"\\emph\{[a-z ]+\} of $", r"an?|any|the", r""),
     (r"\\begin\{definition\}For [^.]*, $", r"the", r"^ \\emph\{"),
     (r"\\begin\{definition\}For [^.]*, the \\emph\{[a-z ]+\} of $", FORMULA, r"^ is \$"),
     # a reason in words in front of a statement, `By the argument in the first case, $x\le7$.`
@@ -132,8 +132,14 @@ FREE = [
     (rf"\bLet {FORMULA} be the [a-z ]+ of $", FORMULA, r""),
     # `both $A$ and $B$, or $C$`, `either $A$ and $B$, or $C$`
     (r"", r"both|either", r"^ [^,.]* and [^,.]*, or "),
-    # `at least one of $a$ or $b$`, `at least one of $a$ and $b$`
-    (rf"\bat least one of {FORMULA} $", r"and|or", r""),
+    # `at least one of $a$ or $b$`, `at least one of $a$ and $b$`, `exactly one of $a>0$ or $b>0$ holds`
+    (rf"\b(at least|exactly) one of {FORMULA} $", r"and|or", r""),
+    # the label of an item is a name
+    (r"\\item\[[^\]]*$", r"[A-Za-z]+", r"^[^\[\]]*\]"),
+    # a letter that a condition or a range in front introduces, and that a phrase behind the statement names once more
+    (r"\bIf [^.]*, where [^.]*$|\bif [^.]*, where [^.]*$|\bIf [^.]* for all real numbers [^.]*$", FORMULA, r"^( are real numbers)?\.$"),
+    # what a contradiction is with, where this is no statement
+    (r"\bThis contradicts $", FORMULA, r"^\."),
 ]
 KIND = {w: alternatives.split() for w, alternatives in (row.split(":") for row in KINDS.strip().splitlines())}
 

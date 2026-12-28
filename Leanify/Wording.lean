@@ -1192,6 +1192,7 @@ def solutionForm (avoid : List Codes) (body : List PTok) : Option (List PTok) :=
   let ws ← afterAny [[w!"has"], [w!"admits"], [w!"possesses"]] ws
   -- (the condition: the words from the first `if` on)
   let isIf (w : Codes) : Bool := [w!"if", w!"when", w!"whenever"].contains w
+  let isIfWord (p : PTok) : Bool := isWs p [w!"when", w!"whenever"]
   let trail (rs : List (Bool × List PTok)) (k : Nat) : List PTok := match rs with
     | (f, x) :: more => (if f then x else x.drop k) ++ unsegs more
     | [] => []
@@ -1238,6 +1239,8 @@ def solutionForm (avoid : List Codes) (body : List PTok) : Option (List PTok) :=
     | some x => if free.contains x && free.length == 1 then some x else none
     | none => match free with | [x] => some x | _ => none
   if cond.any (·.tok == x) then none
+  -- (`$x^2+a$ has no real zeros whenever $a>0$.`: the condition is one on the whole statement, as with `if`)
+  let cond := match cond with | c :: r => if isIfWord c then W c.pos w!"if" :: r else cond | [] => []
   let t (k : Tok) : PTok := ⟨k, pos, true⟩
   let eq ← if isEq then (splitTop isRelTok eq).bind fun (_, s, r) => if s.tok == .msym 61 && !hasTopRel r then some eq else none
     else if hasTopRel eq || eq.length < 2 then none else some (eq ++ [t (.msym 61), t (.mnum 0)])
@@ -1534,7 +1537,8 @@ def existForm (body : List PTok) : Option (List PTok) := do
 
 /-- `$φ$, with strict inequality if A` (`and the inequality is strict if A`), for `φ` one relation
 `L ≤ R` or `L ≥ R`: `We have $φ$.` and `If A, then $L<R$.`; for `if and only if A`, `We have $L<R$
-if and only if A.` -/
+if and only if A.` A statement behind it (`if $x\ne0$, and $x^4\ge0$`) is no part of `A`: `We have $L<R$ if A, and …`. What else stands
+behind it is read by `Natural.equalityCases`. -/
 def strictForm (body : List PTok) : Option (List (List PTok)) := do
   let pos := (body.head?.map (·.pos)).getD 0
   let (pre, b) := binderFront body
@@ -1551,7 +1555,9 @@ def strictForm (body : List PTok) : Option (List (List PTok)) := do
     | some r => some (true, r)
     | none => (afterAny [[w!"if"], [w!"when"], [w!"whenever"]] r).map (false, ·)
   let cond := wordsAt pos r ++ unsegs rest
-  if cond.isEmpty || cond.any (fun p => isWs p [w!"if", w!"iff", w!"only", w!"then", w!"or", w!"equality"] || isP p 59) then none
+  if cond.isEmpty || cond.any (fun p => isWs p [w!"if", w!"iff", w!"only", w!"then", w!"or", w!"equality", w!"provided", w!"unless", w!"assuming", w!"given", w!"when",
+      w!"whenever", w!"once", w!"case", w!"long"] || isP p 59) then none
+  let more : Bool := (cond.zip (cond.drop 1)).any fun (p, q) => isP p 44 && isWs q [w!"and", w!"but", w!"so", w!"hence", w!"thus", w!"therefore", w!"while", w!"whereas"]
   let (o, x, _) ← openFormula m
   if o.any (·.tok == .cmd w!"text") then none
   let (l, rel, rr) ← splitTop isRelTok x
@@ -1562,6 +1568,7 @@ def strictForm (body : List PTok) : Option (List (List PTok)) := do
   let have_ := wordsAt pos [w!"we", w!"have"]
   some [pre ++ have_ ++ formulaOf pos x ++ [period pos],
     pre ++ (if iff then have_ ++ s ++ wordsAt pos [w!"if", w!"and", w!"only", w!"if"] ++ cond
+      else if more then have_ ++ s ++ [W pos w!"if"] ++ cond
       else [W pos w!"if"] ++ cond ++ wordsAt pos [[44], w!"then"] ++ s) ++ [period pos]]
 
 /-- `For every real number $x$, the following are equivalent: …`, `The following are equivalent for a
