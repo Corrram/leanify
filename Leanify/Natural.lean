@@ -9340,8 +9340,11 @@ def withOwnRanges (known : Codes → Bool) (toks : List PTok) : List PTok :=
       ((is.take (max j k)).drop (min j k)).any (·.isIn parts)
     let others := (List.range is.length).filter fun j => j != k && ((is[j]?).any (·.isIn phrases) || condition j) && !(j < k && !((is.take k).drop j).any (·.isM)) &&
       new.any (nextOf j).contains
-    -- (`$A$ for $\lvert x\rvert\le1$ and $B$ for $\lvert x\rvert>1$` with one letter: each is about its own)
-    if !others.any (fun j => new.length > 1 || !((is[j]?).any (·.key == w!"for") && (is[j + 1]?).any (·.isM))) then none
+    -- (`$A$ for $\lvert x\rvert\le1$ and $B$ for $\lvert x\rvert>1$` with one letter: each is about its own. Not behind a bound, `$A$ for $x>1$ and $B$ for $\lvert x\rvert\le1$`)
+    let apart (j : Nat) : Bool := (is[j]?).any (·.key == w!"for") && match is[j + 1]? with
+      | some (.mt us) => !(j < k && new.any (Flex.rangeOf (bodyOf us)).1.contains)
+      | _ => false
+    if !others.any (fun j => new.length > 1 || !apart j) then none
     let p := posOf (is.drop k)
     -- (beside a condition, `$x^2\le1$ for $\lvert x\rvert\le1$ and $x^2>1$ if $x>1$`, it is one too)
     if new.length == 1 && others.all (fun j => k < j && condition j) then return say p ph!"if" ++ [.mt ts]

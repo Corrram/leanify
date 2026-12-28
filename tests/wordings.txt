@@ -19257,6 +19257,18 @@ We have $x^2\le1$ for $|x|\le1$ and $x\ne0$.
 We have $x^2\ge0$ for all $x\in\mathbb{R}$ and $x^2\le1$ for $|x|\le1$.
 ~ We have $x^2\ge0$ and $x^2\le1$ for $|x|\le1$.
 
+We have $x^2>1$ for $x>1$ and $x^2\le1$ for $|x|\le1$.
+= We have $x^2>1$ for $x>1$. We have $x^2\le1$ for $|x|\le1$.
+
+We have $x^2\le1$ for $|x|\le1$ and $x^2>1$ for $x>1$.
+= We have $x^2\le1$ for $|x|\le1$. We have $x^2>1$ for $x>1$.
+
+We have $x^2\le x$ for $0\le x\le1$, and $x^2\le1$ for $|x|\le1$.
+= We have $x^2\le x$ for $0\le x\le1$. We have $x^2\le1$ for $|x|\le1$.
+
+We have $x^2>1$ for $|x|>1$ and $x^2\le1$ for $|x|\le1$.
+= We have $x^2>1$ for $|x|>1$. We have $x^2\le1$ for $|x|\le1$.
+
 # A formula at the end of a row beside a range in another row
 
 We have \begin{align*} \sin x&\le x,&&x\ge0,\\ \cos x&\ge0,&&|x|\le1. \end{align*}
