@@ -14431,6 +14431,11 @@ If $a>2$, then $a^2>4$; for every $a>1$ we have $a^2>1$.
 If $x>2$, then $x^2>4$; moreover, $x^2>1$ for every $x>1$.
 = For every $x>2$ we have $x^2>4$. For every $x>1$ we have $x^2>1$.
 
+# A letter behind `for` that names an object of the text is no range
+
+Let $P$ be a set and let $f$ be a real function. We say that $f$ is a density for $P$ if $f(x)\in P$ for every real number $x$. If $f$ is a density for $P$, then $f(1)\in P$.
+= Let $P$ be a set and let $f$ be a real function. We say that $f$ is a density for $P$ if $f(x)\in P$ for every real number $x$. Let $f$ be a density for $P$. Then $f(1)\in P$.
+
 # Two relations with `or` between them are no chain in a lattice
 
 Let $R$ be a ring and let $x\in R$. If $x^2=0$ or $1+1=0$, then $x^3=0$.

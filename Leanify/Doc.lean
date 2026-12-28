@@ -19859,10 +19859,15 @@ def rangesOfPhrase : Nat → List Chunk → Option (List (List Chunk × Bind))
     let is (w : Codes) (c : Chunk) : Bool := match c with | .w u => u == w | _ => false
     let front := np.takeWhile (!is w!"for" ·)
     let back := (np.drop front.length).drop 1
+    -- (`$\pi$ is a reversible distribution for $P$`, `a density for the measure $\mu$`: an object of the text, and no range)
+    let named : Bool := match back with
+      | [.m ts] => (Grammar.binderMath ts).isNone && (varName ts).isSome
+      | c :: _ => is w!"the" c
+      | [] => false
     let back := match back with
       | .w w :: r => if [w!"all", w!"every", w!"each", w!"any"].contains w then r else back
       | r => r
-    if front.isEmpty then none else
+    if front.isEmpty || named then none else
     match back with
     | .m ts :: rest => do
       let b ← match Grammar.binderMath ts with
