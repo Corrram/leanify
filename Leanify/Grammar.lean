@@ -7713,7 +7713,7 @@ def pointDefsOf (b : Option Bind) (cs : List Chunk) : Option Sent := do
         some (range, items.take i ++ items.drop (i + 1) ++ ms, ls ++ ls', r)
       | none => do
         let r1 ← [w!"for", w!"if", w!"when", w!"whenever"].findSome? fun w => kw [w] r
-        let (range, r2) ← rangeWords ((kw [w!"every"] r1).getD r1)
+        let (range, r2) ← rangeWords (([w!"every", w!"all", w!"each", w!"any"].findSome? fun w => kw [w] r1).getD r1)
         let (ms, ls', r) ← more r2
         some (range, items ++ ms, ls ++ ls', r)
   if !isEnd (trailer r) then none
