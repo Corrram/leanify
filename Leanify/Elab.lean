@@ -318,6 +318,9 @@ structure Opened where
   how : Introduced
   bind : Bind
   more : List MT := []
+  /-- The subject of a statement about every such object, `Every set $A$ of integers is closed.`: the letter belongs to this statement, and a later `If $A$ is a finite set of real
+  numbers, …` introduces it anew. -/
+  subject : Bool := false
   deriving Repr, Inhabited, Lean.ToExpr
 
 /-- A condition of a claim about letters bound before it (`If $x>0$, …` after `Let $x$ be a real number.`): the sentence, the letters that it
