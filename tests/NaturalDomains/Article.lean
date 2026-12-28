@@ -1,7 +1,9 @@
 import NaturalDomains.Compiled
 import Leanify.Readable
+import Leanify.Library.TopologyModel
 import Leanify.Library.AnalysisModel
 import Leanify.Library.CalculusModel
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Leanify.Library.RandomVariablesModel
 
 /-! # The definitions and claims of `article.tex` as Lean
