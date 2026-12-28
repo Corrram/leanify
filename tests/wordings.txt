@@ -12183,6 +12183,24 @@ We say that a sequence $(a_n)$ of real numbers is \emph{tame} if $a_2<1$ wheneve
 \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$, for all $x>1$, then $f(2)>0$.\end{theorem}
 = \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for all $x>1$, then $f(2)>0$.\end{theorem}
 
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. If $f(x)>0$, for all $x>1$, then $f(2)>0$.\end{theorem}
+! the range behind the comma introduces a letter again that is in force
+
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. If $f(x)>0$, for all $x$, then $f(2)>0$.\end{theorem}
+= \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)>0$ for all $x$, then $f(2)>0$.\end{theorem}
+
+\begin{theorem}Let $(a_n)$ be a sequence of real numbers and let $n$ be a positive integer. If $a_n>0$, for every positive integer $n$, then $a_2>0$.\end{theorem}
+= \begin{theorem}Let $(a_n)$ be a sequence of real numbers. If $a_n>0$ for every positive integer $n$, then $a_2>0$.\end{theorem}
+
+\begin{theorem}Let $x$ and $y$ be real numbers. If $x+y>0$, for all $y>0$, then $x\ge0$.\end{theorem}
+! the range behind the comma introduces a letter again that is in force
+
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then $f(2)>0$ if $f(x)>0$, for all $x$.\end{theorem}
+! the range behind the comma introduces a letter again that is in force
+
+\begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then $f(2)>1$ if and only if $f(x)>0$, for all $x>1$.\end{theorem}
+! the range behind the comma introduces a letter again that is in force
+
 \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if $f(x)\ge0$ and $f(-x)\le0$ for all $x>0$.\end{theorem}
 = \begin{theorem}Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ and $f(-x)\le0$ for all $x>0$, then $f(0)=0$.\end{theorem}
 
