@@ -95,7 +95,7 @@ Functions:
 | `\cosh x`, `\arctan x` | a named function (LaTeX's operator names) applies to what follows it, with or without parentheses. What the name means is said by the core (`\exp`, `\log`, `\sin`, `\cos`, `\tan`) or by a field (`\cosh` in `hyperbolic`, `\arcsin` with its domain `[-1,1]` in `trigonometry`); a name without a meaning is reported, with the field that reads it |
 | `\dim\ker T+\dim\operatorname{im}T=\dim V` | an operator name after another applies to what follows it: `\dim(\operatorname{im}(T))` |
 | `\log(xy)`, `y\log x`, `\sin x\cos y` | a function name without parentheses takes one letter, number, fraction or root. Before a further factor, as in `\log xy` or `\sin 2x`, the text does not say how far the function reaches. Such a formula is **not read**: write `\log(xy)` or `(\log x)y`. The same holds for a function name that the article introduces itself: after `We write $\lg x$ for $\frac{\log x}{\log 2}$.`, `\lg(2x)`, `2\lg x` and `\lg f(x)` are read, `\lg 2x`, `\lg x/2` and `\lg n!` are not |
-| `\log x/y`, `\sin x/2` | **not read**: the text does not say whether the quotient is the argument. Write `\log(x/y)` or `\frac{\log x}{y}`. A quotient of two such values, `\log x/\log y`, is read |
+| `\log x/y`, `\sin x/2` | **not read**: the text does not say whether the quotient is the argument. Write `\log(x/y)` or `\frac{\log x}{y}`. A quotient of two such values, `\log x/\log y`, is read, and so is one whose denominator names the argument again, `\sin x/x`, `\log n/n^2`: `\frac{\sin x}x` |
 | `\sin^{-1}(x)`, `\tan^{-1}x` | **not read**: the inverse function to some readers and the reciprocal to others. Write `\arcsin(x)` or `\frac1{\sin(x)}` |
 | `f^{-1}(a)`, `\Phi_{\mathrm N}^{-1}(u)` | the inverse of a function that the article defined, at `a`: the element of the domain that the function sends to `a`. It is meaningful where exactly one element is sent to `a` |
 | `f'(0)`, `|f'(x)|\le1` of a real function `f` (`a differentiable function $f$`); `f''\ge0`, `f''(0)`; `(fg)'=f'g+fg'`, `(f+g)'(x)` | the derivative, the derivative of the derivative, and the derivative of a sum or a product of functions (`t\mapsto f(t)g(t)`), each defined where it exists |
@@ -371,7 +371,7 @@ Notations for notions of the vocabulary:
 | Sentence | Effect |
 | --- | --- |
 | `We write $\mathrm{Poi}(\lambda)$ for the Poisson distribution with mean $\lambda$.` | a symbol for a notion of the vocabulary, with its arguments |
-| `We denote by $a\oplus b$ the greatest common divisor of $a$ and $b$.` | an operator between two terms, for a notion of the vocabulary. A sentence such as `We denote by $\lvert A\rvert$ the cardinality of $A$.` or `… by $A^c$ the complement of $A$` is not read: bars and exponents have a meaning of their own, and a notation would take it away from the whole article |
+| `We denote by $a\oplus b$ the greatest common divisor of $a$ and $b$.` | an operator between two terms, for a notion of the vocabulary. A sentence that gives a sign its usual meaning changes nothing: `We denote by $\lvert A\rvert$ the cardinality of $A$.`, `We write $A^c=\mathbb{R}\setminus A$ for $A\subseteq\mathbb{R}$.`, `Here $n!$ denotes the product of the first $n$ positive integers.` |
 | `We write $C_n$ for the $n$th Catalan number.`, `We write $\deg_G(v)$ for the degree of $v$ in $G$.`, `We write $M_n$ for the set of $n\times n$ matrices.` | the same, for the notions of the fields of other branches (`docs/vocabulary.md`); `$n$-th` is `$n$th`, and a letter that stands for several arguments (`n` of `$n\times n$`) is one argument of the notation |
 | `We write $\mathcal P$ for the set of probability distributions on $\mathbb{N}_0$.` | a symbol for the class of a vocabulary noun |
 | `Let $\varphi$ denote Euler's totient function.` | as `We write $\varphi$ for Euler's totient function.`: a symbol for a notion of the vocabulary |
@@ -400,7 +400,7 @@ Words of the article:
 | Sentence | Effect |
 | --- | --- |
 | `By a distribution we mean a probability distribution on $\mathbb{N}_0$.`, `By an increasing function we mean a strictly increasing function.` | a noun of the article (`Let $\nu$ be a distribution.`), also where the vocabulary has these words with another meaning. The adjective alone (`$f$ is increasing`) is then refused. After `By a prime we mean an odd prime number.`, where the words on the right end with another noun, `$p$ is a prime` and `$p$ is prime` have the meaning of the article. After `By a natural number we mean a positive integer.`, `\mathbb{N}` is refused until the article says which set it is |
-| `Throughout, increasing means non-decreasing.`, `In this paper, …` | the words stand for the others in the following sentences (`strictly increasing` is unchanged) |
+| `Throughout, increasing means non-decreasing.`, `In this paper, increasing always means …`, `By positive we mean nonnegative.` | the words stand for the others in the following sentences (`strictly increasing` is unchanged) |
 | `A dynamical system is a pair $(X,T)$ where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.` | **a noun of the article for a tuple** (`pair`, `triple`, `tuple`, `quadruple`), a name for the list of its components |
 | `A pair $(X,\rho)$ is called a pointed space if $X$ is a metric space and $\rho\in X$.`, `A flow $(G,X,\varphi)$ consists of a topological group $G$, a topological space $X$ and a continuous map $\varphi\colon X\to X$.`, `A weighted Lie ring is a pair $(\mathfrak{g},B)$ consisting of a Lie ring $\mathfrak{g}$ and a map $B\colon\mathfrak{g}\to\mathbb{R}$.` | the same. Each of these definitions says what the components are, one after the other, as `$X$ is a NP`, `$T\colon X\to X$ is a NP`, `$\rho\in X$`, `$\delta\colon X\to\mathbb{R}$ satisfies …`, or as `a NP $X$`, each with one condition after `with` (`such that`, `satisfying`) at most |
 | `Let $(Y,S)$ be a dynamical system.`, `For every dynamical system $(X,T)$, …` (`each`, `any`), `For all flows $(H,Y,\psi)$, …` | the components one by one, with the names of this tuple: `Let $Y$ be a compact metric space and let $S\colon Y\to Y$ be a continuous map.` The definition is read only if such a sentence with its own names is read; otherwise the finding says which noun phrase is not |
@@ -11556,7 +11556,7 @@ Symbols, constants and sets:
 | constants | `Set $r_0\coloneqq\frac{144+9\sqrt6}{500}\approx0.33209$.`, `Define \begin{equation}d_0\coloneqq…,\qquad\Delta_0\coloneqq….\end{equation}` |
 | a number by its name | `Throughout the paper, $c$ denotes the number $1+\sqrt2$.` |
 | a symbol after `let` | `Let $c\coloneqq2$.`, `For $k\ge1$, let \[h(k)=\sup_{\substack{n\ge1\\ n\le k}} j(n).\]` (as after `set`) |
-| `we write` a definition | `We write $s(t)\coloneqq t^3-t$.`, `We write $f(x)=x^2$ for $x\in\mathbb{R}$.`, `For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$.` (as `set`) |
+| `we write` a definition | `We write $s(t)\coloneqq t^3-t$.`, `We write $f(x)=x^2$ for $x\in\mathbb{R}$.`, `For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$.` (as `set`); a name of the value may follow, `We write $x^+=\max\{x,0\}$ for the positive part of $x$.` |
 | a named set | `The joint range of $\alpha$ and $\beta$ is \begin{equation}\Omega\coloneqq\{(\alpha(x),\beta(x)):x\in\mathcal{X}\}.\end{equation}` |
 | a set in words | `Let $A$ denote the set of all integers $m$ such that $m^2<5$.`, `Define $A$ to be the set of all integers $m$ with $m^2<5$.` (`as`), `Write $A$ for the set of all $x\in D$ with $x^2<2$.` is read as `Define $A\coloneqq\{m\in\mathbb{Z}:m^2<5\}$.` The condition is one formula |
 | a set of pairs | `For $w\in[\frac12,1)$, the support of $\gamma_{T_w}$ is \[S_w\coloneqq\{(x,1-x):0\le x\le1-w\}\cup\{(x,x+w-1):1-w\le x\le1\}.\]` (unions `\cup`, products `[a,b]\times\{c\}`) |
@@ -11924,7 +11924,7 @@ Clauses with `where`:
 
 | written | read as |
 | --- | --- |
-| `Then $y\ge0$, where $y=x^2$.`, `Then $m$ is even, where $m=n^2+n$.`, `Then \[u+v>0,\] where $u=x^2$ and $v=1$.` | the definition first, with `=` as `\coloneqq`: a new symbol, or a function `$f(x)=…$`, of this sentence. `…, where $x=1$` of a variable `x` is refused, since it would name the variable again: a condition on a variable is a hypothesis (`Suppose that $x=1$.`) |
+| `Then $y\ge0$, where $y=x^2$.`, `Then $m$ is even, where $m=n^2+n$.`, `Then \[u+v>0,\] where $u=x^2$ and $v=1$.` | the definition first, with `=` as `\coloneqq`: a new symbol, or a function `$f(x)=…$`, of this sentence. `…, where $x=1$` of a variable `x` is refused, since it would name the variable again: a condition on a variable is a hypothesis (`Suppose that $x=1$.`). `where $s$ is the supremum of $A$`, with a set or a function of the text in the words, is not read: write `where $s=\sup A$` |
 | `Let $x$ and $y$ be real numbers, where $x>y$.`, `Let $m$ and $n$ be integers, where $m$ divides $n$.`, `For all integers $m$ and $n$, where $n$ is a positive integer, we have …`, `We have $x-y>0$ for all real numbers $x$ and $y$, where $x>y$.`, `Every prime $p$, where $p>2$, is odd.` | directly behind the words that introduce the letters: a condition on them, as behind `with`. Behind a claim it is refused: `For every real number $x$ we have $x\ge1$, where $x$ is a positive integer.` |
 | `Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.` (also `… for all $x$, where …`), `Then $p\ge2$, where $p$ is a prime number.`, `Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.`, `If $x$ and $y$ are positive, then $x+y>0$, where $x$ and $y$ are real numbers.`, `Suppose that $\lvert f(x)-f(y)\rvert\le L\lvert x-y\rvert$ for all $x$ and $y$, where $L>0$ is a real number.` | in a result, the binder first: `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.`, then the rest of the sentence. The letters are new: a letter that is bound before is refused. For two kinds of objects write `is` once: `where $m$ is a positive integer and $x$ a real number`. A clause without a noun (`Then $x^2\ge0$, where $x\in\mathbb{R}$.`, `where $x>0$`) is not read: write `for $x\in\mathbb{R}$`. (`, where $N$ is the NAME` is a [notation](writing.md#definitions)) |
 | `Every $x\in A$ satisfies $x=2k$, where $k$ is an integer.`, `Then $f(x)\le M$ for all $x$, where $M$ is a real number.`, `If $x>1$, then $x+c>1$, where $c$ is a positive real number.`, `For every group $G$ we have $|H|\le|G|$, where $H$ is a subgroup of $G$.`, `There is an integer $k$ with $n=2k$, where $n$ is an even integer.`, `Not every divisor of $n$, where $n$ is a prime, is even.` | refused: the claim has a range, `some`, `there is` or a condition in front that does not name the letter, and the words do not say whether one `k` is meant for all `x`. Write `for some integer $k$`, introduce the letter before (`Let $c$ be a positive real number.`), or write `where $M$ is an arbitrary real number` for a claim about every `M` |
@@ -12017,7 +12017,7 @@ Several variables of one noun:
 | `Let $f,g\colon[a,b]\to\mathbb{R}$ be continuous with $f(x)\le g(x)$ for all $x\in[a,b]$.`, `Let $(b_n)$ and $(c_n)$ be sequences of real numbers with $0\le b_n\le c_n$ for all $n$.` | the same: `Suppose that $0\le b_n\le c_n$ for all $n$.` after the binder |
 | `There are integers $c,d$ with $c+d=1$.`, `there are integers $x$ and $y$ such that …` | the condition is what `there are` asserts |
 | `Let $a<b$ be real numbers.`, `Let $0<s<t$ be real numbers.`, `Let $n\ge k\ge0$ be integers.`, `For all integers $n\ge k\ge0$, …` | each variable of the chain is of the noun, and the chain holds |
-| `Let $R>0$ and $h$ be real numbers with $0\le h\le2R$.`, `Let $a$, $b>1$ and $c$ be integers.`, `there are integers $p$ and $q\ne0$`, `for all integers $m$ and $n\ge1$`, `for all integers $m\ge0$ and $n\ge0$` | each variable is of the noun, and each condition is of the letter that it stands at: `integers $p$ and $q$ with $q\ne0$`. `$p,q\ne0$` is of both, and so is `Let $a$ and $b$ be integers greater than $2$.` |
+| `Let $R>0$ and $h$ be real numbers with $0\le h\le2R$.`, `Let $a$, $b>1$ and $c$ be integers.`, `Let $a<b$ and $c$ be integers.`, `there are integers $p$ and $q\ne0$`, `for all integers $m$ and $n\ge1$`, `for all integers $m\ge0$ and $n\ge0$` | each variable is of the noun, and each condition is of the letter that it stands at: `integers $p$ and $q$ with $q\ne0$`. `$p,q\ne0$` is of both, and so is `Let $a$ and $b$ be integers greater than $2$.` A noun in the singular is of one letter: `For every integer $a>0$ and $b$ …` is refused |
 | `If $a,b>0$ and $a+b=1$, then …` | `a>0` and `b>0` |
 | `for all integers $n\ge1$ and $x\in\mathbb{R}$` | behind a condition, a membership is not of the noun: the set says what `x` is |
 | `Let $a$ and $b$ be integers, not both zero.`, `$(a,b)\neq(0,0)$` | `a\neq0` or `b\neq0`. The second one compares pairs, not intervals |
@@ -12208,7 +12208,7 @@ Statements and their links:
 | `$x$ is even, and it is positive.` | `it` and `its` stand for the only formula before them. With two formulas before it, the sentence is not read |
 | `If there is $\mu\in\Gamma$ such that $\mu(K)=1$, then …` | an existence as a hypothesis |
 | `If $f$ is negligible compared to $g$ and $g$ is dominated by $h$, then …`, `If $a$ is a gradient descent sequence for $f$ with step size $h$ and $a(0)=4$, then $a(1)=2$ and $a(2)=1$.`, `Suppose that $y$ is a solution of … and that $z$ is …` | several clauses as the hypothesis, each read on its own |
-| `If $x$ commutes with $y$, $y$ commutes with $z$ and $x$ commutes with $z$, then …`, `If $A$ is open, $B$ is closed, and $f$ is continuous, then …` | `If CLAUSE and CLAUSE and CLAUSE, then …`: clauses about any subjects, apart by commas, the last after `and` (or `, and`). Only before `, then`: `If $x>0$, $x^2>0$ and $x^3>0$.` is the claim `$x^2>0$ and $x^3>0$` under `x>0` |
+| `If $x$ commutes with $y$, $y$ commutes with $z$ and $x$ commutes with $z$, then …`, `If $A$ is open, $B$ is closed, and $f$ is continuous, then …` | `If CLAUSE and CLAUSE and CLAUSE, then …`: clauses about any subjects, apart by commas, the last after `and` (or `, and`). Without `then` or `we have`, the comma behind the last condition ends the list: `If $f$ is continuous, $f(0)<0$ and $f(1)>0$, $f(x)=0$ for some real number $x$.` If no comma stands there, the claim begins after the first condition: `If $x>0$, $x^2>0$ and $x^3>0$.` is `$x^2>0$ and $x^3>0$` under `x>0`. `If $x>0$, $y>0$, $xy>0$.` is refused: write `and`, or `then` |
 | `$A$ is open exactly when $\mathbb{R}\setminus A$ is closed` (`iff`, `precisely when`, `precisely if`, `exactly if`, `just when`) | `$A$ is open if and only if …`. If a form reads it only with its sides exchanged, or as its two directions, it is read so |
 | `The converse holds.` after `If A, then B.`; `In this case, B.` after `A if and only if C.` | `If B, then A.`; `If A, then B.` |
 | `$a\le b$, with equality if and only if $a=0$ or $b=0$.` (`exactly when`, `if`, `only if`; also without the comma, `$\sqrt{ab}\le\frac{a+b}{2}$ with equality if and only if $a=b$`), `…, and equality holds if and only if $a=0$.` (`occurs`; `, where equality holds`), `…, and equality holds at $x=0$.` | the inequality, and when its sides are equal: `$a=b$ if and only if …`, `If …, then $a=b$.`, or, after `only if` alone, `If $a=b$, then …` |
@@ -12286,7 +12286,7 @@ Openings of sentences:
 | `More generally, for every $x\in A$ …` | the rest of the sentence. Without `for every`, `every`, … after them, the words may give up a condition, and the sentence is not read |
 | `Moreover, suppose that $y>0$.` (`furthermore`, `in addition`, `also`, `hence`, `thus`), `We further assume that $y>0$.` | `Suppose further that $y>0$.` After `similarly`, `but` or `however`, an assumption of a result or a proof may begin another case, and the sentence is not read. Write `Suppose further that …` or `Suppose now that …` |
 | `On the other hand, suppose that $y>0$.` (`now`, `next`, `finally`) | `Suppose now that $y>0$.` It begins another case where a statement stands between the assumption before it and this one. Where none does, the sentence gets a finding ([Hypotheses](writing.md#hypotheses-assumptions-cases-contradictions)) |
-| `Conversely, if $B$, then $A$.` after `Suppose that $A$. Then $B$.` | the assumption `$A$` ends before it. This is certain only where the sentence concludes exactly what the assumption says. In the other cases the words do not say whether the assumption still holds, and the finding proposes `Conversely, suppose that $B$. Then $A$.` After `If $A$, then $B$.` there is no assumption that could end |
+| `Conversely, if $B$, then $A$.` after `Suppose that $A$. Then $B$.` | the assumption `$A$` ends before it, and so does the condition of a `Let` (`Let $x$ and $y$ be real numbers with $x<y$. Then $e^x<e^y$. Conversely, if $e^x<e^y$, then $x<y$.`). This is certain only where the sentence concludes exactly what the assumption says. In the other cases the words do not say whether the assumption still holds, and the finding proposes `Conversely, suppose that $B$. Then $A$.` After `If $A$, then $B$.` there is no assumption that could end |
 | `Conversely, if $ac<bc$, then $a<b$.` after `If $a<b$, then $ac<bc$ for every $c>0$.` | refused in a result: it does not say which `$c$` it means. Write the range here too (`Conversely, if $ac<bc$ for some $c>0$, then $a<b$.`) |
 | `Similarly, if $B$, then $C$.` after `Suppose that $A$. Then $C$.` (`likewise`, `analogously`, `by symmetry`, `in the same way`, `the same argument shows that`, `on the other hand`) | not read where the assumption is about a letter of the sentence: it can be the parallel case, without `$A$`, or a statement under `$A$`. The finding proposes `Suppose now that $B$. Then $C$.` for the first and `Moreover, if $B$, then $C$.` for the second. After a statement with a condition of its own (`If $y>0$, then $xy>y$. Similarly, if $y<0$, then $xy<y$.`), the two statements are parallel, and the assumption holds for both |
 | `For the converse, suppose that $B$.` (`for the other direction`, `for the reverse inclusion`, `to prove the converse`) | `Conversely, suppose that $B$.` So it is with `assume`, `let` and `if` |
@@ -12353,7 +12353,7 @@ Quantifiers:
 | `All primes greater than $2$ are odd.`, `All subgroups of an abelian group are normal.` | `All NOUNS … are …` is `Every NOUN … is …`: each of them (not with words said of them together, `All primes greater than $2$ are distinct.`; `equal to $1$`, `coprime to $n$` are of each) |
 | `Every bounded monotone sequence converges.`, `Every NP diverges`, `… vanishes`, `… divides $n$` | for every object of the noun phrase, the verb said of it |
 | `Suppose that every $\sigma$-open set is $\tau$-open.`, `All $\tau$-open sets are open in $\sigma$.`, `If every set that is open in $\sigma$ is open in $\tau$, then …` for topologies `$\sigma$` and `$\tau$` on `$\mathbb{R}$`; with the field `types` also on a set `$X$`: `Every $\tau$-open subset of $X$ is $\sigma$-closed.` | a formula before a hyphen is a part of the adjective, and not the letter of the noun phrase |
-| `For every $x\in A$ such that $x>0$, $x<1$, and $x\ne\frac12$, we have …` | all three are conditions on `x`: the phrase ends at the comma before `we have` (`we get`, `there is`, `it holds`). Without such words it ends at the first comma that a statement follows |
+| `For every $x\in A$ such that $x>0$, $x<1$, and $x\ne\frac12$, we have …` | all three are conditions on `x`: the phrase ends at the comma before `we have` (`we get`, `there is`, `it holds`). Without such words it ends as a list after `If` does |
 | `For any $x$, …`, `Any NOUN $x$ satisfies …` | `For every $x$, …`, `Every NOUN $x$ satisfies …`. In a condition the sentence gets a finding: `If $f(x)=0$ for any $x$, then …` may ask for one `x` only. So it does after `whenever`, `unless`, `only if` and `if and only if`. Write `for every` or `for some` there |
 | `For an arbitrary integer $n$ we have …`, `Given any real number $x$, …`, `Given a real number $a>0$, we have …`, `Given $x>0$, we have …`, `For each …` | `For every integer $n$ we have …`, `For $x>0$, we have …`, and so on |
 | `For some integer $n$ we have $n^2=4$.`, `For a suitable integer $n$, …`, `For at least one …` | `There is an integer $n$ such that $n^2=4$.` |
@@ -12639,7 +12639,7 @@ Definitions:
 | `We denote by $Z$ the center of $G$.`, `We denote the center of $G$ by $Z$.`, `Let $Z$ denote the center of $G$.`, `The center of $G$ is denoted by $Z$.` | `Let $Z$ be the center of $G$.` (where the words name a value of the vocabulary; `NAME is denoted by $S$` for a named constant comes first) |
 | `For a positive integer $n$, we write $d(n)$ for the number of divisors of $n$.`, with `vocab=types` after `Let $G=(V,E)$ be a finite simple graph.` also `For $u\in V$, the neighborhood of $u$ in $G$ is denoted by $N(u)$.` | `For a positive integer $n$, define $d(n)\coloneqq\dots$`, where the words name a value of the vocabulary with its arguments |
 | `We write $\ell(P)$ for the length of a walk $P$ in $G$.`, `For a walk $P$ in $G$, we write …` | `Let $P$ be a walk in $G$.`, and the definition. The letter holds in this sentence alone |
-| `For a positive integer $n$, let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$.`, `Let $n$ be a positive integer. The height of $n$ is $h(n)=2n$.` in the running text | the formula defines the symbol. The words are its name. In a result, `Let $H_n$ denote …` is about the `n` of the sentence that names it: `H_n` is one object there, and `$H_n>0$ for every integer $n\ge1$` gets a finding. Define it for every `n` in the text before the result |
+| `For a positive integer $n$, let $H_n$ denote the $n$-th harmonic number, i.e., $H_n=\sum_{k=1}^n\frac1k$.`, `For $n\ge1$, we write $H_n=\sum_{k=1}^n\frac1k$ for the $n$th harmonic number.`, `Let $n$ be a positive integer. The height of $n$ is $h(n)=2n$.` in the running text | the formula defines the symbol. The words are its name. In a result, `Let $H_n$ denote …` is about the `n` of the sentence that names it: `H_n` is one object there, and `$H_n>0$ for every integer $n\ge1$` gets a finding. Define it for every `n` in the text before the result |
 | `Then $m\ge4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.`, `Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.` in the statement of a result or in a proof | the definition first: `Let $m$ be the smallest positive integer $k$ with $k^2>10$.` The letter is new |
 | `the number of all primes $p$ with $p<10$`, `the number of integers $k$ that satisfy $0<k<5$` | `the number of primes $p$ with $p<10$`, `the number of integers $k$ with $0<k<5$` |
 | `Given an integer $n\ge1$, let $m_n$ be the smallest …`, `For $t>0$, let $A_t$ be the set of all …` | `For an integer $n\ge1$, let $m_n$ be the smallest …`, a number for each `n`, a set for each `t` |
@@ -12958,7 +12958,7 @@ letter will do. These are refused:
 
 | written | read as |
 | --- | --- |
-| `Suppose that $x$ is very large, that is, $x>100$.`, `If $x$ is very large, that is, $x>100$, then …`, `A real number $x$ is called tiny if it is very small, that is, $\lvert x\rvert<1$.` | the restatement in the place of the condition. The words before it need no reading. If they have one, the restatement says what the author means by them, and it alone is the condition (`Suppose that $x$ is positive, that is, $x\ge0$.`) |
+| `Suppose that $x$ is very large, that is, $x>100$.`, `If $x$ is very large, that is, $x>100$, then …`, `A real number $x$ is called tiny if it is very small, that is, $\lvert x\rvert<1$.` | the restatement in the place of the condition. The words before it need no reading. If they have one, the restatement says what the author means by them, and it alone is the condition (`Suppose that $x$ is positive, that is, $x\ge0$.`). A noun and a bound that say what the letter is stay: `If $p$ is an odd prime, that is, $p\ne2$, then …`, `If $x>0$ is small, that is, $x<1$, then …` |
 | `Assume the contrary, that is, $x>1$.`, `Suppose the claim is false, that is, $x>1$.` in a proof | `Suppose, for contradiction, that $x>1$.` |
 | `We first consider the easy case, that is, $x\le1$.`, `We exclude the trivial case, that is, $x\le1$.` | a finding: the words choose a case, and nothing is claimed. Write `Suppose first that $x\le1$.` |
 | `Suppose that $x>0$ and $y$ is positive, that is, $y>0$.`, `… is called neat if it is finite and has no negative elements, that is, …` | several conditions joined by `and`: all of them and the restatement. So each of them has to be read |
@@ -13054,7 +13054,7 @@ end:
 | written | read as |
 | --- | --- |
 | `A if B and C.`, `A whenever B, C, and D.` | all of them are conditions of `A` |
-| `A if B, and C.`, `A only if B, and C.`, `A if and only if B, and C.` (`$xy=0$ if and only if $x=0$ or $y=0$, and $x^2\ge0$.`) | two statements. The second one is `C`: a new statement begins after a comma. So it does behind a range, `$f$ is positive for $x>0$ if $b>2$, and $f(0)=0$.`, and with `, but C`, `, while C` and `, whereas C`. In a definition, all of it is the condition: `$x$ is called good if B, and C.` |
+| `A if B, and C.`, `A only if B, and C.`, `A if and only if B, and C.` (`$xy=0$ if and only if $x=0$ or $y=0$, and $x^2\ge0$.`) | two statements. The second one is `C`: a new statement begins after a comma. So it does behind a range, `$f$ is positive for $x>0$ if $b>2$, and $f(0)=0$.`, and with `, but C`, `, while C` and `, whereas C`. Where the condition introduces its letter, and `C` is only a bound on it (`$x^2>0$ if $x>0$, and $x\ne1$.`), the sentence is refused. In a definition, all of it is the condition: `$x$ is called good if B, and C.` |
 | `A, and B if C.` (`$x^2\ge0$, and $x^2>0$ if $x\ne0$.`), `A, and hence B if C.` | `A`, and `If C, then B.` Also in an assumption and after `such that`. Without the comma, `A and hence B if C.` is not read |
 | `A, B if C.`, `A, B if and only if C.` (`only if`, `unless`, `whenever`) | the same without the `and`: what stands behind `B` is about `B` |
 | `A, or B if C.`, `A, B or C if D.` | both groupings say the same |
@@ -13160,12 +13160,13 @@ A second statement that does not name the object of the first one says what it s
 ### Letters that nothing introduces
 
 An author may write `Suppose that $f(x)>0$ for all $x>M$.` without saying what `M` is. In the
-condition of a claim (`If $x>M$, then $x^2\ge0$.`) and in a range in front of it (`For all $x>M$ we
-have …`), such a letter is a number, and the claim holds for every value of it. A claim is refused if
-its statement alone names the letter, or only a range at its end (`Then $f(x)>0$ for all $x>M$.`):
-say before it what `M` is. In an assumption, in the condition of a claim, after `such that` and in a
-definition, it matters where the number is bound: one number `M`, or every `M`. The place where the
-sentence writes the letter decides it:
+condition of a claim (`If $x>M$, then $x^2\ge0$.`), such a letter is a number, and the claim holds
+for every value of it. So it is in a range in front, which introduces both letters:
+`For all $x>M$ we have …`, `for all $m<n$`. A claim is refused if its statement alone names the
+letter, or only a range at its end (`Then $f(x)>0$ for all $x>M$.`): say before it what `M` is. In
+an assumption, in the condition of a claim, after `such that` and in a definition, it matters where
+the number is bound: one number `M`, or every `M`. The place where the sentence writes the letter
+decides it:
 
 | written | read as |
 | --- | --- |
@@ -13246,8 +13247,8 @@ The term may stand in the statement, in a condition or in the bound of another l
 | `$g(x)\ge f(x)$ for all $x$`, with `$g\colon[0,2]\to\mathbb{R}$` | refused, as the terms exist for different values: say what `x` ranges over |
 | `Let $x>0$. Then $f(x)\ge0$.` (`Let $x<y$.`, `Let $x$ be positive.`) | refused, as the terms have to stand in the sentence that introduces the letter: write `Let $x\in(0,1]$.` The sentence is read where the text puts `x` in `[0,1]` (`Let $0<x<1$.`, `Let $x>0$. Suppose that $x\le1$.`) |
 
-It is the same for a function on a set with a name (`Let $I=[0,1]$ and let $f\colon I\to\mathbb{R}$ be
-a function.`), and with an index. For `$x_1,\dots,x_n$`, `$i=j$ whenever $x_i=x_j$` is about the
+It is the same for a function on a set with a name (`Let $I=[0,1]$ and let $f\colon I\to\mathbb{R}$
+be a function.`), and with an index. For `$x_1,\dots,x_n$`, `$i=j$ whenever $x_i=x_j$` is about the
 integers from `1` to `n`. For a sequence `$(a_n)_{n\ge1}$`, `Let $m<n$. Then $a_m<a_n$.` is refused,
 and `Let $1\le m<n$. Then $a_m<a_n$.` is read.
 
@@ -13310,11 +13311,10 @@ A sentence that says the usual meaning (`Here $\pi$ is the circle number.`, `As 
 the product of the first $n$ positive integers.`), one that recalls what a symbol is
 (`Recall that $q$ is …`), one that only uses it (`The area is $\pi r^2$.`) and one of the running
 text that only mentions a number (`We now study powers of a real number $x$.`, `The value of the
-parameter $\varepsilon$ will be fixed later.`) change nothing. What a
-result or its proof says counts there; what it says of a word with a usual meaning
-(`We call $n$ \emph{even} if …`) counts behind it too. The notions of an
-[appendix](writing.md#notions-in-an-appendix) keep their meaning if the sentence has the words of
-the appendix.
+parameter $\varepsilon$ will be fixed later.`) change nothing. What a result or its proof says
+counts there; what it says of a word with a usual meaning (`We call $n$ \emph{even} if …`) counts
+behind it too. The notions of an [appendix](writing.md#notions-in-an-appendix) keep their meaning if
+the sentence has the words of the appendix.
 
 **A convention about all objects of a kind** is never applied to the results. After
 `Throughout, all groups are finite.`, `Unless otherwise stated, groups are finite.` or
@@ -13480,19 +13480,20 @@ first. These rules decide it:
 | `For every prime $p$ we have …` | `For every $p\ge3$ we have …` | `p` is still a prime |
 | `For every $n\in[-1,1]$ we have …`, `If $n\in(0,1)$, then …` | `For $n=1$, …` | the value takes the place of the condition: beside a value, another condition on `n` alone says nothing, or excludes it |
 | `For $n=1$, …`, `If $n=1$, then …` | `For $n\in(0,1)$, …`, `If $n>1$, then …` | the condition takes the place of the value |
-| `If $a>0$, then …` | `If $x>a$, then …` | `x` is new, and `a` is the number from before, with its condition |
+| `If $a>0$, then …` | `If $x>a$, then …` | `x` is new, and `a` is the number from before, with its condition. `If $a<x$, then …` is refused, as it may also be about two new letters: write `If $a>0$ and $x>a$, then …` |
+| `If $x<y$, then …` | `If $x>1$, then $x^2>x$.` | `x` is new, as the sentence does not name `y`. `If $x>1$, then $xy>y$.` is refused |
 
 The table above is about letters that the condition itself introduces. **If an earlier sentence has
 introduced the letter** (`Let $x$ be a real number. If $x\ge1$, then $x^2\ge1$. Moreover,
 $x^4\ge0$.`), the condition after `if`, `whenever` or `for` belongs to its own statement, and the
 next claim is about every real number `x`. So it is where the earlier sentence is a claim that says
-what the letter is: `For every real number $x$ we have $x^2\ge0$.`, `If $x$ is a real number, then
-$x^2\ge0$.` Words that draw a consequence (`Hence $x^4\ge1$.`, `Thus …`, `In particular, …`, `It
-follows that …`) do not say whether the condition still holds, and in a result the sentence is
-refused: write `In particular, if $x\ge1$, then $x^4\ge1$.` A condition that holds for all that
-follows is written with `Suppose that`. In the proof
-of the result, a condition that all its statements about `x` have holds from the beginning (**The
-condition of the result in its proof**, below).
+what the letter is: `For every real number $x$ we have $x^2\ge0$.`,
+`If $x$ is a real number, then $x^2\ge0$.` Words that draw a consequence (`Hence $x^4\ge1$.`,
+`Thus …`, `In particular, …`, `It follows that …`, `This gives …`) do not say whether the condition
+still holds, and the sentence is refused: write `In particular, if $x\ge1$, then $x^4\ge1$.` A
+condition that holds for all that follows is written with `Suppose that`. In the proof of the
+result, a condition that all its statements about `x` have holds from the beginning (**The condition
+of the result in its proof**, below).
 
 **A range in front of an earlier claim** holds for a later sentence only where that sentence names
 its letter (`tests/Scopes`):
@@ -14183,7 +14184,7 @@ Cases:
 | `Let $x$ be a real number with $x>y$.` under a case, about an `x` that stood before the case | the new `x` ends with the case. After it, in `Suppose now that $y>0$. Then $x>0$.`, the words do not say which `x` they mean: the sentence gets a finding, and has to say what `x` is. After a contradiction, and under the next heading (`Case 2.`), the older `x` holds again |
 | `\item \emph{$x\ge0$.} …`, `\item \emph{Case 2: $x<0$ and $y>0$.} …`, `\item \textbf{Case (b): $n$ is even.} …`, `\item[\emph{Case $x\ge0$.}] …` | the heading of a case: a hypothesis of the sentences of its item of an `enumerate`, `itemize` or `description`. It ends with the item, so the sentence after the list (`In both cases, …`) is made without it |
 | `\textbf{Case 1.} Suppose that $x\ge0$. …`, `\emph{Case 2: $x<0$.} …`, `Case 3. …`, `(b) …`, `\textbf{Part (b).} …`, `\textbf{Step 2.} …`, `$(\Leftarrow)$ …` at the start of a paragraph | the heading of a part of the proof. It ends the assumptions made since the heading of the same kind before it, as the next `\item` does. `In both cases, …` in a paragraph after the last case ends the cases |
-| `($\Rightarrow$) Suppose that …`, `$(\Leftarrow)$ …`, `(i)$\Rightarrow$(ii): …` at the start of a paragraph or behind `\item`; `\emph{Necessity.} …`, `\emph{Only if.} …`, `\item[Only if.] …` | the heading of a direction. In the brackets of an item, an arrow (`\item[$\Rightarrow$]`, `\item[(i)$\Rightarrow$(ii)]`) and words without a period (`\item[Only if]`) are not read, and neither is the assumption behind them |
+| `($\Rightarrow$) Suppose that …`, `$(\Leftarrow)$ …`, `(i)$\Rightarrow$(ii): …` at the start of a paragraph or behind `\item`; `\emph{Necessity.} …`, `\emph{Only if.} …`, `\item[Only if] …`, `\item[$\Rightarrow$] …`, `\item[(i)$\Rightarrow$(ii)] …` | the heading of a direction |
 | `\textbf{Case 1.} $x\ge0$. Then …`, `\emph{Base case.} $n=1$. Then …`; `We distinguish two cases:` before a list with `\item $x\ge0$. Then …` | a condition alone behind the heading of a case is the condition of the case. Behind a heading that names no case (`(i) $x\ge0$. Then …`), where it may as well be a claim, the sentence gets a finding: write `(i) Suppose that $x\ge0$.` or `(i) We have $x\ge0$.` |
 | `Suppose first that $x\ge0$. … Suppose now that $x<0$. … In both cases, $A$.` (`in either case`, `in each case`, `in any case`; `Both cases give $A$.`, `Combining the two cases gives $A$.`, `The cases are complete, so $A$.`, `One of the two cases holds, so $A$.`) | the sentence after the cases is made without their conditions, as after a list. After one assumption or one condition alone (`If $x>0$, then …. In both cases, $A$.`), and where no sentence names a case, it gets a finding, unless a statement before it names the cases (`Then $x>0$ or $x<0$. In both cases, …`) |
 | `We distinguish two cases:`, `There are three cases.`, `We argue by contradiction.`, `The proof is by contradiction.`, `We argue by contraposition.`, `We prove the contrapositive.` | a sentence that says how the proof is organized: it asserts nothing, and does not leave the proof incomplete |
