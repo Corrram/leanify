@@ -36169,14 +36169,18 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let (letter, claim) ← Grammar.whereBinder asWritten
     let ls := Grammar.whereLetters asWritten
     if ls.isEmpty || ls.any avoidVars.contains then none
-    match ← composeOf claim false ls with
+    -- (`where $(a_n)$ is a sequence`: `a` alone)
+    let heads := (Natural.items letter).flatMap fun i => match i with | .mt ts => Natural.headLetters ts | _ => []
+    match ← composeOf claim false (if heads.isEmpty then ls else heads) with
     | .error e => some (.error e)
     | .ok r =>
-      if !r.hard then none
+      let q : Sentence := { s with toks := finish (standard claim) }
+      -- (`Then $A$, and $B$ if $C$, where …`: the forms of the grammar have no reading)
+      if !r.hard && (Grammar.parseSentence q).isSome then none
       let p : Sentence := { s with toks := finish (standard letter) }
       match Grammar.parseSentence p with
-      | some (.assume a) => some (.ok [(p, .assume a), ({ s with toks := finish (standard claim) }, r.sent)])
-      | some (.assumeAll a b) => some (.ok [(p, .assumeAll a b), ({ s with toks := finish (standard claim) }, r.sent)])
+      | some (.assume a) => some (.ok [(p, .assume a), (q, r.sent)])
+      | some (.assumeAll a b) => some (.ok [(p, .assumeAll a b), (q, r.sent)])
       | _ => none
   -- (`A real number $x$ is called good if A and B, or C.`: the statements of the condition are grouped as those of a sentence are, `Leanify/Compose.lean`,
   -- and the forms of the grammar join what stands between two `and`. `none`: they group them in the same way. `some (.ok none)`: they do not, and this
