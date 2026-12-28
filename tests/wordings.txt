@@ -12365,10 +12365,16 @@ An integer $n$ is odd if $n=4k+1$ for some integer $k$. \begin{lemma} Let $n$ be
 A real number $x$ is rational if $x=\frac p2$ for some integer $p$. \begin{lemma} Let $x$ be a rational number. Then $2x$ is rational. \end{lemma}
 ! this sentence can say what `rational` means in the article
 
-Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
-= Let $A\subseteq\mathbb{R}$. A real number $M$ is called an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+Let $A$ be a set of real numbers. A real number $M$ is an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+= Let $A$ be a set of real numbers. A real number $M$ is called an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
 
-Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a<M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+Let $A\subseteq\mathbb{R}$. A real number $M$ is an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+! the word `upper bound` is emphasised here, and the words do not say
+
+Let $A\subseteq\mathbb{R}$. A real number $M$ is called an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+= Let $A$ be a set of real numbers. A real number $M$ is called an \emph{upper bound} of $A$ if $a\le M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
+
+Let $A$ be a set of real numbers. A real number $M$ is an \emph{upper bound} of $A$ if $a<M$ for all $a\in A$. \begin{lemma} Let $B$ be a set of real numbers and let $M$ be an upper bound of $B$. Then $M+1$ is an upper bound of $B$. \end{lemma}
 ! the word `upper bound` is emphasised here, and the words do not say
 
 # A sentence that recalls another meaning than the usual one defines the word
@@ -12387,6 +12393,9 @@ As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if
 
 As usual, a function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{smooth} if its graph has no corners. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be smooth. Then $f$ is continuous. \end{lemma}
 ! a sentence that is not read says what `smooth` means in this article
+
+As usual, a function is called \emph{increasing} if its graph goes up. \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{lemma}
+! a sentence that is not read says what `increasing` means in this article
 
 # A sentence that recalls a meaning with more words, or another usual one, is no reminder: no later sentence has the usual meaning of the word
 
@@ -12429,6 +12438,9 @@ Throughout, compact spaces are Hausdorff. \begin{lemma} Every compact topologica
 As usual, compact spaces are Hausdorff. \begin{lemma} Let $X$ be a compact topological space. Then $X$ is normal. \end{lemma}
 ! this sentence does not say it (`hausdorff`) of the objects that it introduces
 
+As usual, a ring is commutative. \begin{lemma} Let $R$ be a ring. Then $0\in R$. \end{lemma}
+! this sentence does not say it (`commutative`) of the objects that it introduces
+
 # A stressed word in the conclusion of `If …, then …`: in the running text, the sentence can say what the word means, and the word has no usual meaning then
 
 If larger arguments have larger values, then $f$ is \emph{increasing}. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(1)>0$. \end{theorem}
@@ -12453,6 +12465,26 @@ Because of this, an integer is \emph{even} if its wibble is good. \begin{theorem
 ! a sentence that is not read says what `even` means in this article
 
 Since the graph matters, a function is \emph{increasing} whenever its graph goes up. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be increasing. Then $f(0)\le f(1)$. \end{theorem}
+! a sentence that is not read says what `increasing` means in this article
+
+# A sentence that says what a word includes or means blocks the word also behind a reason, `As usual, …` and `Recall that …`
+
+Because zero causes no trouble, positive numbers may be zero. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+Since we work with real numbers, \emph{positive} means at least $1$. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+As usual, positive numbers include zero. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+Recall that a positive number may be zero. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+As usual, we count zero as a positive number. \begin{theorem} Let $x$ be a positive real number. Then $x^2>0$. \end{theorem}
+! a sentence that is not read says what `positive` means in this article
+
+Recall that a sequence is increasing if every term is larger than the one before it. \begin{theorem} Let $(a_n)$ be an increasing sequence of real numbers. Then $a_1\le a_2$. \end{theorem}
 ! a sentence that is not read says what `increasing` means in this article
 
 # `By a NOUN we mean …`: `is a NOUN` has the meaning of the article

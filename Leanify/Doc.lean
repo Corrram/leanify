@@ -41628,22 +41628,28 @@ def recalledBody (is : Natural.Items) : Option Natural.Items :=
 /-- The words with a usual meaning to which a sentence of the running text gives another one without a definition, with the kinds of the objects (`OwnWord.kinds`): `For us, increasing
 functions are strictly increasing.`, `We use the word increasing in the strict sense.`, `In this article the number $1$ counts as a prime.`, `Positive numbers may be zero.` Not where it
 says that the meaning is the usual one, nor where it says of `$0$`, `$1$` or the empty set what everyone does (`We regard $0$ as even.`). A sentence that recalls the meaning gives another
-one where it says the same word with others in front of it, `Recall that a ring is a commutative ring with a unit.` -/
-def conventionWords (V : Vocab) (ts : List PTok) : List (List Codes × List Nat) :=
+one where it says the same word with others in front of it, `Recall that a ring is a commutative ring with a unit.`, and of a word that authors use differently where it says what it
+includes or means, `As usual, positive numbers include zero.` `behind`: the pieces behind so many commas. -/
+def conventionWordsFrom (V : Vocab) (ts : List PTok) (behind : Nat) : List (List Codes × List Nat) :=
   let isMark (i : Natural.Item) : Bool := match i with
     | .ot t => (match t.tok with | .punct c => [39, 96, 34].contains c | .cmd c => emphasisMarks.contains c | _ => false)
     | _ => false
   let plain (w : Codes) : Codes := (((w.dropWhile fun c => [39, 96, 34].contains c).reverse).dropWhile fun c => [39, 96, 34].contains c).reverse
   let all : Natural.Items := ((Natural.items (Flex.sentenceBody ts)).filter fun i => !isMark i).map fun i => match i with | .wd w t => .wd (plain w) t | i => i
   let known : List Codes := [w!"usual", w!"standard", w!"classical", w!"ordinary", w!"recall", w!"recalls", w!"remember", w!"known", w!"clearly", w!"obviously", w!"so-called"]
+  let all := behind.repeat (fun (is : Natural.Items) => (is.dropWhile (!·.isIn [[44]])).drop 1) all
   let body := recalledBody all
+  let usual : Bool := (Natural.after [ph!"as usual", ph!"as is usual"] all).isSome
   let all := body.getD all
   if all.length < 3 || all.length > 40 || all.any (·.isIn known) then [] else
   let keys : List Codes := all.map (·.key)
   let again (name : List Codes) : Bool := (List.range keys.length).any fun j => j > 1 && sameWords ((keys.drop j).take name.length) name &&
     (keys[j - 1]?).any (fun w => w == [45] || (w.length > 2 && ![w!"the", w!"are", w!"mean", w!"means", w!"that", w!"iff", w!"when", w!"and", w!"not", w!"every", w!"each", w!"any", w!"all",
       w!"called", w!"always"].contains w)) && (List.range (j - 1)).any fun i => sameWords ((keys.drop i).take name.length) name
-  (fun (found : List (List Codes × List Nat)) => if body.isSome then found.filter fun x => again x.1 else found) <|
+  -- (`Recall that positive numbers may be zero.`, not `Recall that monotone functions are always measurable.`)
+  let widens : Bool := (usual && !keys.contains w!"always") || keys.any [w!"may", w!"can", w!"include", w!"includes", w!"count", w!"counts", w!"regard", w!"consider", w!"treat", w!"allow",
+    w!"permit", w!"sense"].contains
+  (fun (found : List (List Codes × List Nat)) => if body.isSome then found.filter fun x => again x.1 || (widens && x.1.any variedWords.contains) else found) <|
   let (is, placed) := Marks.withoutPlaces (all.length + 1) all
   -- the words that make the sentence a convention, in front of it or at its end (`Zero is positive for us.`), and those that only lead to it
   let strong : List (List Codes) := [ph!"for us", ph!"here and below", ph!"here and in the sequel", ph!"here and in what follows", ph!"here and throughout", ph!"by convention",
@@ -41802,9 +41808,19 @@ def conventionWords (V : Vocab) (ts : List PTok) : List (List Codes × List Nat)
         (subject.length ≥ 2 || !r.any (·.isIn [w!"if", w!"iff", w!"when", w!"whenever", w!"provided", w!"exactly", w!"precisely", w!"because", w!"since"])) &&
         ((r.head?.any (·.isIn [w!"one", w!"ones", w!"those"]) && goesOn 1 && !(r[1]?).any (·.isIn [w!"of"])) ||
           (run.getLast?.any (fun i => sameNoun i.key) && goesOn run.length) ||
-          (at? 0 [w!"a", w!"an"] && noun.length > run.length && noun.getLast?.any sameNoun))
+          (at? 0 [w!"a", w!"an"] && noun.length > run.length && noun.getLast?.any sameNoun) ||
+          (subject.length == 1 && noun.length > 1 && noun.getLast?.any fun w => subject.any fun i => sameWord w i.key))
       if explained then names subject else
       ofObjects (fun _ => names subject) r (said || n > 1)
+
+/-- `conventionWordsFrom`, also behind a reason, `Because zero causes no trouble, positive numbers may be zero.` Not `Because the interval is compact, continuous functions are always
+bounded.` -/
+def conventionWords (V : Vocab) (ts : List PTok) : List (List Codes × List Nat) :=
+  let found := conventionWordsFrom V ts 0
+  let is := Natural.items (Flex.sentenceBody ts)
+  if !found.isEmpty || !is.head?.any (·.isIn [w!"since", w!"because"]) || is.any (·.isIn [w!"always"]) || !is.any (·.isIn [w!"may", w!"can", w!"include", w!"includes", w!"mean", w!"means",
+      w!"meant", w!"sense", w!"regard", w!"regarded", w!"consider", w!"considered", w!"count", w!"counts", w!"counted", w!"treat", w!"treated", w!"allow", w!"allowed", w!"understood"]) then found else
+  (([1, 2, 3].map (conventionWordsFrom V ts)).find? (!·.isEmpty)).getD []
 
 /-- The words that a sentence which is not read gives a meaning of its own (`OwnWord`): those that the article has defined before, and those of the vocabulary
 where the sentence says it for the article (`Throughout, an integer is called even if …`), explains the word by itself (`By an increasing function we mean a
@@ -42144,7 +42160,7 @@ def conventionNoun (V : Vocab) (isRead : Bool) (ts : List PTok) : Option (List C
     | _ => said
   if said.isEmpty || said.length > 7 || !(said.all fun (j : Natural.Item) => match j with | .wd _ _ => true | j => j.isIn [[44], [45]]) ||
       said.head?.any (·.isIn [w!"a", w!"an", w!"the", w!"in", w!"of", w!"at", w!"called", w!"said", w!"denoted", w!"equal", w!"given", w!"defined"]) then none
-  let sure : Bool := placed || assumed || taken.isSome || the_ || all.head?.any (·.isIn [w!"here"])
+  let sure : Bool := placed || assumed || taken.isSome || the_ || all.head?.any (·.isIn [w!"here"]) || (Natural.after [ph!"as usual"] all).isSome
   let isNumber : Bool := noun.any Natural.numberNouns.contains
   if isNumber && !sure then none
   -- (`Groups are finite.`; `Throughout, a graph is finite and simple.`, `A graph is always simple.`)
@@ -44007,7 +44023,8 @@ def byOther (V : Vocab) (m : Reminder) : Bool :=
     (let name := said.map (·.key); name != m.name && Marks.nameWords said == name && hasMeaning V name)
 
 /-- Whether the condition gives the word another meaning than the usual one, as far as its words and its formulas show it: by another word of the vocabulary (`byOther`); a word that can be
-`strictly` so (`increasing`, `convex`) by a strict inequality between values, `positive` by a weak one with `0`, `monotone` by one inequality; `smooth` by anything but all derivatives,
+`strictly` so (`increasing`, `convex`) by a strict inequality between values, `increasing` also by its words (`if every term is larger than the one before it`), `positive` by a weak one with
+`0`, `monotone` by one inequality; `smooth` by anything but all derivatives,
 `compact` by the word `Hausdorff`, `countable` by a bijection alone. -/
 def otherwise (V : Vocab) (m : Reminder) : Bool :=
   if m.byOther V then true else
@@ -44035,6 +44052,8 @@ def otherwise (V : Vocab) (m : Reminder) : Bool :=
   let isZero (l : List PTok) : Bool := l.map (·.tok) == [.mnum 0]
   if [[w!"positive"], [w!"negative"]].contains m.name then all.any fun x => !x.1 && (isZero x.2.1 || isZero x.2.2)
   else if [[w!"monotone"], [w!"monotonic"]].contains m.name then !compared.isEmpty && !Natural.has [w!"or", w!"either"] m.condition
+  else if [[w!"increasing"], [w!"decreasing"]].contains m.name && Natural.has [w!"exceeds", w!"exceed", w!"larger", w!"greater", w!"bigger", w!"higher", w!"smaller", w!"less", w!"lower",
+      w!"strictly"] m.condition && !Natural.has [w!"equal", w!"equals", w!"least", w!"most", w!"not", w!"never", w!"no", w!"weakly"] m.condition then true
   else hasMeaning V (w!"strictly" :: m.name) && !compared.isEmpty && compared.all (·.1)
 
 /-- The sentence as a definition: `A function $f$ is called increasing if …`. -/
@@ -44566,7 +44585,8 @@ def compileConventions (envs : List (Codes × Nat)) (c : CState) (s : Sentence) 
     { r with ownWords := own ++ r.ownWords }
 
 /-- A sentence that recalls what a word of the vocabulary means (`reminder`), if the article has not given the word a meaning of its own: in the running text it is passed over, and changes
-nothing; in a result it is read as a statement. One that gives the word another meaning is read as a definition. -/
+nothing; in a result it is read as a statement. One that gives the word another meaning is read as a definition. Of a word that authors use differently, `As usual, a function is called
+increasing if its graph goes up.` has to be read. -/
 def compileReminder (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Option CState := do
   if (match s.ctx.kind with | .result n => n == w!"definition" | _ => false) then none
   let m ← reminder c.st.vocab s.toks
@@ -44578,7 +44598,8 @@ def compileReminder (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : O
     match (compileOneScoped envs c { s with toks, ctx := { s.ctx with kind := .result w!"lemma", env := ownEnv + c.idx, items := [] } }).outcomesRev.head? with
     | some (.compiled [] (_ :: _)) => true
     | _ => false
-  if m.otherwise c.st.vocab then
+  let usual : Bool := (Natural.after [ph!"as usual", ph!"as is usual"] (Natural.items (Flex.sentenceBody s.toks))).isSome
+  if m.otherwise c.st.vocab || (usual && m.name.any variedWords.contains && !states (m.stating pos true true)) then
     let r := compileOneBehind envs c { s with toks := m.defining pos }
     if r.wasRead && r.st.globs.length > c.st.globs.length then some { r with prev := s.toks } else
     let r := compileOneBehind envs c s
