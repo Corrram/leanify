@@ -27222,10 +27222,120 @@ def valueOfRange (sec : Nat) (toks : List PTok) : M (Option Codes) := do
               if !inForce || (freeIds 64 [] y).contains n then none else
               vs.find? fun v => (freeIds 64 [] y).contains v && (argumentsWith isMap v 64 y).isEmpty && !insideOperator v 64 y
             | _ => none
-          ((one l r).orElse fun _ => one r l).map someValueText
+          -- (`$m+n=2k$ for $k\in\mathbb{Z}$`: a term with numbers of the text, and none of its letters on the other side. Not `$a^2=2c$ for $c=\frac{a^2}2$`)
+          let term (x y : MT) : Option Codes :=
+            let ns := (freeIds 64 [] x).filter (!constName ·)
+            let ms := freeIds 64 [] y
+            if !w.isIn [w!"for"] || rs.any (·.tok == .msym 61) || !ns.any (fun n => binders.any fun b => b.name == n && b.ty == .real) ||
+              !ns.all (fun n => binders.any (·.name == n) || before.contains n) || ns.any ms.contains then none else
+            vs.find? fun v => ms.contains v && (argumentsWith isMap v 64 y).isEmpty && !insideOperator v 64 y
+          ((((one l r).orElse fun _ => one r l).orElse fun _ => term l r).orElse fun _ => term r l).map someValueText
         | _ => none
       | _ => none
     | _ => none
+
+/-- The subjects of a where-clause that says what its letters are, `$k$ is a nonnegative integer and $m$ is an odd integer`: the formulas in front of each `is a`, `is an` and `are`, the words of
+the noun behind it, and whether a condition follows (`integers with $0\le r<b$`). -/
+def clauseSubjects (w : Natural.Items) : List (List (List PTok) × Natural.Items × Bool) :=
+  (List.range w.length).filterMap fun i =>
+    let next (ws : List Codes) : Bool := (w[i + 1]?).any (·.isIn ws)
+    let behind : Option Natural.Items := if (w[i]?).any (·.key == w!"is") then (if next [w!"a", w!"an"] then some (w.drop (i + 2)) else none)
+      else if (w[i]?).any (·.key == w!"are") then (if next [w!"the", w!"both", w!"all"] then none else some (w.drop (i + 1))) else none
+    let front := ((w.take i).reverse.takeWhile fun x => x.isM || x.isIn [[44], w!"and"]).reverse
+    let formulas := front.filterMap fun x => match x with | .mt ts => some ts | _ => none
+    behind.bind fun r =>
+      let noun := r.takeWhile fun x => !x.isM && !x.isIn [[44], [59], w!"with", w!"such", w!"satisfying", w!"and", w!"for", w!"that", w!"which", w!"whose", w!"of", w!"in", w!"on", w!"from", w!"to"]
+      if formulas.isEmpty || noun.isEmpty then none else some (formulas, noun, (r.drop noun.length).head?.any fun x => !x.isIn [[44], [59], w!"and"])
+
+/-- The finding about an equation with letters `ks` that a where-clause introduces: for all of them or for some? It writes both out with the nouns of the clause. -/
+def someValuesText (eq : Bool) (ks : List Codes) (subjects : List (List (List PTok) × Natural.Items × Bool)) : Codes :=
+  let dollar (c : Codes) : Codes := w!"$" ++ c ++ w!"$"
+  let rec joined : List Codes → Codes
+    | [] => []
+    | [a] => a
+    | [a, b] => a ++ w!" and " ++ b
+    | a :: r => a ++ w!", " ++ joined r
+  -- (`$p_1,\dots,p_k$` as the clause writes it)
+  let dots (ts : List PTok) : Bool := ts.any fun t => [Tok.cmd w!"dots", .cmd w!"ldots", .cmd w!"cdots"].contains t.tok
+  let text (ts : List PTok) : Codes := dollar (Notation.texOf 200 ((Natural.bodyOf ts).map (·.tok)))
+  let names := joined ((subjects.flatMap (·.1)).flatMap fun ts => if dots ts then [text ts] else ((Natural.namedOf ts).filter ks.contains).map dollar)
+  let several : Bool := ks.length != 1 || subjects.any fun s => s.1.any dots
+  let one (s : List (List PTok) × Natural.Items × Bool) : Bool := s.1.length == 1 && !(s.2.1.getLast?.any fun x => x.key.getLast? == some 115)
+  let said (word : Bool → Codes) : Codes := joined (subjects.map fun s =>
+    word (one s) ++ (s.2.1.flatMap fun x => [32] ++ x.key) ++ [32] ++ joined (s.1.map text) ++ if s.2.2 then w!" …" else [])
+  w!"nothing says whether the " ++ (if eq then w!"equation" else w!"statement") ++ w!" is meant for " ++ (if several then w!"all " else w!"every ") ++ names ++ w!" or for some " ++ names ++
+    w!": write it out (… for " ++ said (fun _ => w!"some") ++ w!", … for " ++ said (fun o => if o then w!"every" else w!"all") ++ w!")"
+
+/-- `Then $a=bq+r$, where $q$ and $r$ are integers with $0\le r<b$.` about numbers `a` and `b` of the text: there are such `q` and `r`, and the equation does not hold for all of them. So it may be
+where a letter that the clause introduces stands on one side of an equation (`equals`) or in the set of a membership (`within`, `$x\in[k,k+1)$, where $k$ is an integer`), and the other side names
+something that the text or the words in front have introduced (`$\gcd(a,b)=ax+by$`, `$f(x)=g(x)^2$ for all $x$, where $g$ is a function`), or is a number on the left, `$\sqrt2=\frac ab$`. Not where
+the letter stands on both sides, `$(a+b)^2=a^2+2ab+b^2$`, or the other side names nothing, `$\sin(2k\pi)=0$`: this holds for each of them. Nor where the letters come first anyway: in an assumption,
+in the condition of a claim or in its range (`If $x=2k$, then $x^2=4k^2$`, `$\lfloor x\rfloor=k$ for all $x\in[k,k+1)$`), beside an object that there is (`there is $x$ with $x^2=a$, where $a$ is
+a positive real number`). Of the elements of a set, it is so where the equation gives the element itself, `the set of all integers $n$ with $n=4k+1$, where $k$ is an integer`: for one `k` that is
+one number. `known`: the letters in force. -/
+def valueOfClause (known isConst : Codes → Bool) (toks : List PTok) : Option Codes := do
+  let is := Natural.items (Flex.sentenceBody toks)
+  let j ← (List.range is.length).reverse.find? fun j => (is[j]?).any (·.key == w!"where") && (is[j + 1]?).any (·.isM) && !(clauseSubjects (is.drop (j + 1))).isEmpty
+  let main := is.take j
+  let clause := is.drop (j + 1)
+  let subjects := clauseSubjects clause
+  if Natural.has [w!"arbitrary", w!"any", w!"given", w!"fixed"] clause || Natural.has [w!"form", w!"written", w!"write", w!"expressed", w!"represented", w!"decomposed", w!"factored", w!"described",
+    w!"denote", w!"denotes", w!"denoted"] main then none
+  let introduced := (subjects.flatMap fun s => s.1.flatMap Natural.namedOf).eraseDups
+  let ks := introduced.filter fun v => !known v && !isConst v && !(Natural.phraseNames main).contains (v, true)
+  let lettersOf (s : List PTok) : List Codes := Natural.letters (Flex.formulaOf 0 s)
+  let conditions : List Codes := [w!"if", w!"when", w!"whenever", w!"unless", w!"provided"]
+  let assumes : List Codes := [w!"suppose", w!"assume", w!"let", w!"fix", w!"consider", w!"choose", w!"take", w!"define", w!"set", w!"put"]
+  let quantifiers : List Codes := [w!"for", w!"every", w!"each", w!"all", w!"any", w!"no"]
+  let ofPhrase : List Codes := [w!"with", w!"such", w!"satisfying", w!"whose", w!"which"]
+  -- (`0`: a statement of the sentence, `1`: a condition of an object that there is, `2`: one of the elements of a set, with the letters of the object, `3`: another condition or a range,
+  -- `4`: what introduces an object, `there is $c\in(a,b)$ with …`)
+  let place (i : Nat) : Nat × List Codes :=
+    let before := main.take i
+    let since := before.reverse.takeWhile (!·.isM)
+    let opener := before.reverse.findIdx? fun x => x.isIn (w!"then" :: conditions ++ ofPhrase)
+    let assumed : Bool := (before.head?.any (·.isIn assumes)) && !before.any (·.isIn [w!"then"])
+    if since.any (·.isIn [w!"there", w!"exists", w!"exist", w!"some", w!"set"]) && !since.any (·.isIn ofPhrase) then (4, []) else
+    match opener with
+    | none => if since.any (·.isIn quantifiers) && !since.any (·.isIn Natural.verbWords) then (3, []) else (if assumed then 3 else 0, [])
+    | some o =>
+      let w := before.reverse[o]?
+      if w.any (·.isIn conditions) then (3, []) else
+      if w.any (·.isIn [w!"then"]) then (if since.any (·.isIn quantifiers) && !since.any (·.isIn Natural.verbWords) then (3, []) else (0, [])) else
+      let head := ((before.reverse.drop (o + 1)).takeWhile fun x => !x.isIn ([[44], w!"then", w!"that"] ++ conditions)).reverse
+      let object := (head.reverse.find? (·.isM)).toList.flatMap fun x => match x with | .mt ts => lettersOf (Natural.bodyOf ts) | _ => []
+      if Natural.has [w!"set", w!"collection", w!"family", w!"smallest", w!"largest", w!"least", w!"greatest", w!"minimal", w!"maximal", w!"minimum", w!"maximum", w!"number", w!"sum", w!"product",
+        w!"infimum", w!"supremum"] head && Natural.has [w!"the", w!"a"] head then (2, object)
+      else if Natural.has [w!"infinitely", w!"finitely", w!"exactly", w!"precisely"] head then (2, object)
+      else if Natural.has [w!"there", w!"exists", w!"exist", w!"some"] head && !assumed then (1, (head.flatMap fun x => match x with | .mt ts => lettersOf (Natural.bodyOf ts) | _ => []))
+      else (3, [])
+  let formulas : List (List PTok × Nat × List Codes) := (List.range main.length).filterMap fun i => match (main[i]? : Option Natural.Item) with
+    | some (.mt ts) => some (ts, place i)
+    | _ => none
+  -- (the objects of `for some integer $q$` behind a statement)
+  let objects : List Codes := (List.range main.length).flatMap fun i => match (main[i]? : Option Natural.Item) with
+    | some (.mt ts) => if ((main.take i).reverse.takeWhile (!·.isM)).any (·.isIn [w!"some"]) then lettersOf (Natural.bodyOf ts) else []
+    | _ => []
+  let ranged := (formulas.filter (·.2.1 == 3)).flatMap fun (ts, _) => lettersOf (Natural.bodyOf ts)
+  let ks := ks.filter (!ranged.contains ·)
+  if ks.isEmpty then none
+  let modular (t : PTok) : Bool := [Tok.cmd w!"pmod", .cmd w!"bmod", .cmd w!"mod"].contains t.tok
+  let equals : List Tok := [.msym 61, .cmd w!"equiv", .cmd w!"cong", .cmd w!"simeq", .cmd w!"sim", .cmd w!"approx"]
+  let within : List Tok := [.cmd w!"in", .cmd w!"subseteq", .cmd w!"subset"]
+  let open_ (kind : Nat) (own : List Codes) (rel : List PTok × Tok × List PTok) : Bool :=
+    let (l, t, r) := rel
+    let r := r.takeWhile (!modular ·)
+    let (ls, rs) := (lettersOf l, lettersOf r)
+    ks.any fun k =>
+      if ls.contains k == rs.contains k || !(equals.contains t || (within.contains t && rs.contains k)) then false else
+      let other := if ls.contains k then rs else ls
+      let given := other.filter fun v => !ks.contains v && (known v || !isConst v)
+      if kind == 2 then t == .msym 61 && !(if ls.contains k then ls else rs).any own.contains &&
+        ((Natural.singles (Flex.formulaOf 0 (if ls.contains k then r else l))).getD []).any own.contains
+      else if given.isEmpty then kind == 0 && rs.contains k && other.isEmpty
+      else !given.any (own ++ objects).contains
+  let (ts, _) ← formulas.find? fun (ts, kind, own) => kind < 3 && Natural.isStatement ts && (Natural.relationsIn ts).any (open_ kind own)
+  some (someValuesText ((Natural.relsOf ts).contains (.msym 61)) ks (subjects.filter fun s => (s.1.flatMap Natural.namedOf).any ks.contains))
 
 /-- The finding about a formula at the end of a list, on a letter over which the words in front range. -/
 def lineRangeText (v : Codes) : Codes :=
@@ -39945,7 +40055,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let st0 := if made || st0.pendingFinding.isSome then st0 else
     let named := Marks.ownNames avoidVars [] asWritten
     { st0 with pendingFinding := ((Natural.existenceIssue (avoidVars ++ (renew.map fun (x : Codes × Bool) => x.1) ++ numbers) named).orElse fun _ => (Natural.whereTwice asWritten).orElse fun _ =>
-      Natural.whereBelow avoidVars asWritten).orElse fun _ => Natural.idleSet avoidVars named }
+      (Natural.whereBelow avoidVars asWritten).orElse fun _ => Compile.valueOfClause avoidVars.contains (fun v => Compile.constName v || st0.vocab.symbols.any (·.sym == v)) asWritten).orElse fun _ =>
+      Natural.idleSet avoidVars named }
   -- (`Then for continuous functions, $f$ is bounded.`)
   let st0 := if made || st0.pendingFinding.isSome || s.ctx.kind == .text || !Natural.restrictingFront asWritten (s.ctx.kind == .proof) then st0 else
     { st0 with pendingFinding := some w!"the words before the comma may say where this claim holds, and they are not read: say it of a letter (Let $f$ be a continuous function., If $f$ is continuous, then …), or leave them out" }
