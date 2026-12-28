@@ -460,7 +460,7 @@ Phrases of the vocabulary with several arguments:
 | Sentence | Reading |
 | --- | --- |
 | `the area of the triangle with vertices $A$, $B$ and $C$` | a phrase of the vocabulary may have commas |
-| `The number of $2$-permutations of $4$ elements is $12$.`, `The multinomial coefficient of $4$ over $1$, $2$ and $1$ is $12$.` (field `counting`) | a notion of the vocabulary as the subject: its hyphens (`$k$-element`) and the commas of a list of arguments ending in `and` are words of the notion |
+| `The number of $2$-permutations of $4$ elements is $12$.`, `The multinomial coefficient of $4$ over $1$, $2$ and $1$ is $12$.` (field `counting`) | a notion of the vocabulary as the subject: its hyphens (`$k$-element`) and the commas of a list of arguments ending in `and` are words of the notion. The coefficient is defined where the numbers after `over` have the sum `$4$` |
 | `For all $n\in\mathbb{N}$, the number of subsets of a set of $n$ elements is $2^n$.` (in a result) | a claim about the notion at the binder's variables, when it is no definition of the words (`For B, the NAME of $x$ is DEF` that defines nothing) |
 | `the mean number of customers in the M/M/1 queue with arrival rate $\lambda$ and service rate $\mu$` | a slash in a phrase of the vocabulary (`M/M/1`) is read as written |
 | `$c$ is a solution of the Fredholm integral equation with kernel $K$, right-hand side $o$ and parameter $\frac12$ on $[0,1]$.` | a phrase of the vocabulary goes on after an object: with `and` and a word, a preposition (`from $0$`), or a list of arguments after a comma |
@@ -13276,6 +13276,7 @@ real numbers:
 | written | read as |
 | --- | --- |
 | `Suppose that $m>1$.`, `Suppose that $m\in\{1,2,3\}$ and $m>1$.`, `Suppose that $m=2a$.` for an integer `a` | `n`, `m`, `k`, `j`, `i` and `N` are integers, also with an index (`n_0`). Every other letter is a real number |
+| `Suppose that $f(n)\le n$ for $1\le n\le3$.`, `… for all $n\ge5$.`, for a function `f` on real numbers | an integer `n` here too. `for all $n$ with $1\le n\le3$` is refused, and so is `$\lvert n\rvert\le3$` as a second range of the sentence (`… for all $n\ge5$ and … for $\lvert n\rvert\le3$`): write `for all integers $n$ with $\lvert n\rvert\le3$`. If `f` is defined for `$x>0$` alone, `for all $n$ with $1\le n\le3$` is about real numbers |
 | `Suppose that $x_l\ge0$ for all $1\le l\le n$.`, `Then $\sum_{i=1}^la_i\ge0$ for all $l\ge1$.`, for a list or a sequence of the text | at an index and at the end of a sum, any letter is an integer. With `Let` it needs the word: `Let $l$ be an integer with $1\le l\le n$.`, `Let $r\ge1$ be an integer.` before `$\sum_{i=1}^ri$` |
 | `Let $H_n$ denote the $n$-th harmonic number.`, `Let $p_n$ be the $n$-th prime number.`, `Suppose that $q$ is the $n$th prime.` | `n` is an integer with `$n\ge1$`: `the $n$-th … number` and `the $n$-th prime` count from one. For `$n\ge0$`, introduce the letter before (`Let $n\ge0$ be an integer.`); a later `for all $n\ge0$` is refused |
 | `Let $d$ be the square root of $n$.`, `Let $g$ be the $n$-th derivative of $f$.` | `n` is an integer, and one for which the vocabulary gives the words a meaning |
@@ -13435,6 +13436,7 @@ introduced too. Then it has its own:
 | `Let $x$ be an integer.`, `Consider a real number $x$.`, `Fix a real number $x$.` | a new `x` |
 | `Let $x>3$.`, `Let $x\in[0,1]$.`, `For every $x>3$ we have …` | a new `x`, without the condition of the text |
 | `For every $x<5$ we have …`; after `Let $x\in(1,2)$.`, also `For every $x>0$ we have …` | refused: does the condition of the text still hold? Write `For every real number $x<5$ we have …` |
+| after `Let $p$ be a prime.`: `Let $p>2$.`, `Fix $p>2$.`, `For all $p\in(2,10)$ we have …`; after `Let $A$ be a finite set of real numbers.`: `Let $A\subseteq[0,1]$.` | refused: is `p` still a prime, is `A` still finite? Write `Let $p>2$ be a prime.` for a new letter, and `Suppose that $p>2$.` for the letter of the text |
 | `If a real number $x$ is positive, then …`, `For some integer $x$ we have …`, `Every $x\in A$ is …` | a new `x`: its noun, or a word like `every`, stands before it |
 | `If $x>2$, then …`, `Suppose that $x<3$.` | a condition on the `x` of the text |
 | `Let $x=2$.` | a condition on the `x` of the text |
@@ -13443,7 +13445,8 @@ introduced too. Then it has its own:
 The word `every` introduces the letter of its own noun, and no letter behind a word such as `of`,
 `in` or `than`. So `Every subgroup of $G$ is finite.`, `Every divisor of $n$ is at most $n$.` and
 `Every group of order $n$ is finite.` speak about the `G` and the `n` of the text, with all that the
-text says of them. `Every subgroup of a finite group $G$ is finite.` introduces `G`.
+text says of them. `Every subgroup of a finite group $G$ is finite.` introduces `G`. With a second
+letter (`Every subgroup $H$ of a finite group $G$ …`), it is refused.
 
 Once a sentence of the result has introduced a letter itself, the sentences after it do not go back
 to the letter of the text. After `There is a real number $x$ with $x^2=2$.`, the sentence `Moreover,
@@ -13455,10 +13458,12 @@ bind their letter themselves. If an earlier sentence says more of it than `integ
 and after `Let $p$ be a prime.`, the formulas `$\sum_{p\le x}\frac1p$`, `$\{p : p\le7\}$`,
 `$\max_{p\le7}p$` and `$\frac1p\to0$ as $p\to\infty$` are refused. Write the set
 (`Let $P$ be the set of all primes.`, `$\sum_{p\in P,\,p\le x}\frac1p$`), or take another letter. So
-it is with `$x\mapsto x^2$` after `Throughout, $x$ denotes a positive real number.` Read are a
-formula with a bound on the same side (`$\{x : 0<x\le7\}$`), with a first and a last number
-(`$\sum_{n=1}^7n$`) or with a set (`$\sup_{x\in[0,1]}x^2$`), and `$\frac1x\to0$ as $x\to\infty$` for
-a positive number or an integer.
+it is with `$x\mapsto x^2$` after `Throughout, $x$ denotes a positive real number.`, and with
+`$\{n : n>1\}$`, `$\sup_{n\ge1}\frac1n$` and `$\frac1n\to0$ as $n\to\infty$` after
+`Throughout, $n$ is a real number.`, as `n` is an integer elsewhere. Read are a formula with a bound
+on the same side (`$\{x : 0<x\le7\}$`), with a first and a last number (`$\sum_{n=1}^7n$`) or with a
+set (`$\sup_{x\in[0,1]}x^2$`), and `$\frac1x\to0$ as $x\to\infty$` for a positive number or an
+integer.
 
 **Sentences that introduce no letter.** `Fix $x$.`, `Fix $x$ and $y$.`, `Let $x$ be fixed.` and
 `Let $n$ be arbitrary.` say nothing about a letter in force, in a result, in a proof and in the
@@ -13490,7 +13495,7 @@ text has described with the earlier letter ends with it:
 | --- | --- |
 | `Now let $a$ be a negative real number.` in the text or in a result | a new `a`. A result that uses `b` behind it is refused, because `b` was described with the earlier `a`: say there what `b` is, or use another letter |
 | `Let $a$ be a real number with $a>b$.` | a new `a`. The sentence names `b` itself: this is the `b` from before, described with the earlier `a` |
-| `Let $a>2$.` | bounds alone are one more condition on the `a` from before, if no result stands between the two sentences |
+| `Let $a>2$.` | the bound takes the place of `positive`. A bound on the other side (`Let $a<2$.`), and any bound alone after `Let $p$ be a prime.`, are refused: write `Suppose that $a<2$.` |
 | `There is a real number $a$ with $a<0$. Moreover, $ab>0$.` in a result | the second sentence is refused, because its `a` may be the one of the text |
 | `For every $a>1$ we have $b>1$.` in a result | refused: the words do not say which `a` is meant. For a condition on the `a` of the text, write `If $a>1$, then $b>1$.` |
 
@@ -13610,11 +13615,31 @@ write it:
 | `If $x\in[0,1]$, then …. If $x$ is irrational, then …`: a set and a property (or a set and a bound, `If $x\ge\frac12$, then …`). Does `$x\in[0,1]$` still hold? | `If, in addition, $x$ is irrational, …`, or `If $x$ is an irrational real number, …` |
 | `If $a>0$, then …. If $x>a$, then …` (`If $x\ne a$`, `If $x^2=a^2$`, `Suppose that $x>a$.`), with a new letter: does `$a>0$` still hold? | `If $a>0$ and $x>a$, then …`. `If $x$ is a real number with $x>a$, then …` and `For every $x>a$ we have …` are read, with `$a>0$` |
 | `If $x>0$ and $y>0$, then …. If $x<0$, then $xy<0$.`, also after `Let $x$ be a real number.`; `If two integers $a$ and $b$ are odd, then …. If $a$ is even, then …` Does `$y>0$` still hold? | `If $x<0$ and $y>0$, then $xy<0$.` |
-| `We have $p\ge2$ for every prime $p$. If $p>2$, then $p$ is odd.`, `Every prime $p>2$ is odd. If $p<5$, then $p=3$.`, `There is no prime $p$ with $p<2$. If $p>5$, …`: the letter of a range at the end, of the subject or of `there is` ends with its sentence | `Let $p$ be a prime.` in front, or `If $p$ is a prime with $p>2$, then …`. Read are a value (`If $p=2$, …`), and a condition on a real number that lies inside the range, or outside it up to an end: `We have $x^2>0$ for all $x>0$. If $x>1$, then $x^2>x$.`, `We have $|x|=x$ for all $x\ge0$. If $x\le0$, then $|x|=-x$.` |
 | `Let $x>0$. …. If $x<0$, then …`: the two conditions exclude each other, so the statement would say nothing | `Let $x$ be a real number.`, and both conditions with `if` |
 | `Let $n$ be an integer. …. If $n$ is not an integer, …`, `…. If $0<n<1$, …`, `…. For $n=\frac12$ we have …`, `Let $x$ be a rational number. …. If $x=\sqrt2$, …`: the condition excludes what the letter is, so the statement would say nothing. (In a proof only a condition like the first one is refused: the others may lead to a contradiction.) | `Let $n$ be a real number.`, and both conditions with `if` |
 | `Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then …. Let $x>y$. Then …`: `$y>x$` and `$x>y$` exclude each other | `Let $x$ be a real number with $x>y$.`, which introduces `x` anew, or another letter |
 | `If, in addition, $x<1$, …` after a sentence that is not read | all conditions in this sentence |
+
+**A letter taken up again.** The letter of a range at the end (`… for every prime $p$`), of a
+subject (`Every prime $p$ …`) or of `there is` ends with its sentence, and `Moreover, $p>1$.` behind
+it is refused. A condition may introduce the letter again. Then it has to say what the letter is:
+
+| after | written | read as |
+| --- | --- | --- |
+| `We have $p\ge2$ for every prime $p$.`, `Every prime $p>2$ is odd.`, `There is no prime $p$ with $p<2$.` | `If $p>2$, then …` | refused: write `If $p$ is a prime with $p>2$, then …`, or `Let $p$ be a prime.` in front of both sentences. A value (`If $p=2$, …`) is read |
+| `Every rational number $x$ satisfies $x^2\ge0$.`, `Every tree $T$ is connected.` | `If $x$ is irrational, then …`, `If $T$ is a graph with $3$ vertices, then …` | refused, also in the next item of a list: write `If $x$ is an irrational number, then …`, `Every graph $T$ with $3$ vertices …` |
+| `We have $x^2>0$ for all $x>0$.` | `If $x>1$, then …`, `If $x\le0$, then …`, `If $x$ is an integer greater than $1$, then …` | for every such number: a range of real numbers, or of an index letter (`for all $n\ge1$`), ends where the new one lies in it, contains it, or has at most an end in common with it. `If $x<1$, then …` and `If $x$ is an integer less than $1$, then …` are refused |
+| `We have $g(x)\ge2$ for every $x>0$.`, for a function `g` on `$x>0$` | `Moreover, $g(x)=2$ if and only if $x=1$.`, `If $g(x)=2$, then $x=1$.` | for every `$x>0$`, as the definition of `g` says. After `for every $x\ge1$`, both are refused |
+| `Every continuous function $f\colon[0,1]\to\mathbb{R}$ is bounded.` (`map`) | `If $f\colon\mathbb{R}\to\mathbb{R}$ is even and differentiable, then …` | a new `f`: its signature says all of it. After another noun (`Every polynomial $p$ is continuous.`), it is refused |
+
+These sentences are read without the earlier range, although the words may mean it. Say it again in
+the second sentence:
+
+| written | read as | write |
+| --- | --- | --- |
+| `Every graph $G$ with $3$ vertices has at most $3$ edges. If $G$ is a tree, then $G$ has $2$ edges.` | about every tree | `If $G$ is a tree with $3$ vertices, then …` |
+| `We have $g(x)\ge2$ for every $x\ge1$. Moreover, $x=1$ whenever $g(x)=2$.`, `Suppose that $f(x)\ge1$ for every $x\ge1$. Suppose that $f(x)=1$ if and only if $x=1$.` | about every `x` for which `g` or `f` is defined | `Moreover, for every $x\ge1$ we have …` |
+| in a proof, `We have $n^2>n$ for every integer $n>1$. If $n$ is even, then $n^2\ge4$.` | about every even integer | `If $n>1$ is an even integer, then …` |
 
 **A condition on a new letter and on letters in force.** A condition after `if` can do both: `Let
 $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$.` A later sentence
@@ -13732,6 +13757,12 @@ the same sentence has introduced: in `For all $a\in A$, if $a$ and $b$ are real 
 `a` is an element of `A`. Where only the condition of an earlier sentence has introduced `a` (`If
 $a\ge5$, then ….`), the phrase introduces both letters.
 
+Words in front of a known letter can say more of it, too. After `Let $n$ be an integer.` in the same
+result, the sentences `Let $d$ be a divisor of an odd integer $n$. Then $d$ is odd.` have the
+condition that `n` is odd. `Suppose that $d$ is a divisor of an odd integer $n$.` and
+`Every divisor $d$ of an odd integer $n$ is odd.` are refused: write `Suppose that $n$ is odd.`
+before them, or take another letter.
+
 A condition that names no new letter and says only what the known ones are
 (`If $a$ is an integer, then ….`, `… whenever $a$ is an integer.`) says nothing of this `a`. If more
 is known of `a`, here `$a\ge5$`, the words do not say whether it still holds, and the sentence is
@@ -13766,7 +13797,8 @@ up to one that has a range or a condition of its own on the same letter:
 | `If $a>2$, then $a^2>4$, and for $a<0$ we have $a^2>0$.`, `If $a>2$, then $a^2>4$, and $a^2>1$ for every $a>1$.` after `Let $a$ be a real number.` | two statements, each with its own condition or range |
 | `If $a>1$, then $a^2>1$, and if moreover $a<2$, then $a^2<4$.` (`in addition`, `also`, `further`, `if $a<2$ as well`), `If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.` after `Let $a$ be a real number.`, `Let $n$ be an integer.` | in the second statement both conditions hold |
 | `$f(x)\ge0$ for all $x\in\mathbb{R}$, and $\int_0^1f(x)\,dx=1$.`, `$a_n\ge0$ for all $n\ge1$, and $\lim_{n\to\infty}a_n=0$.`, `$x^2\ge0$ for every $x\in\mathbb{R}$, and there is a real number $x$ with $x^2=2$.` | two statements, also after `if` and `suppose that`. The letter that an integral, a sum, a limit, a supremum, a set or `there is` binds is its own: the range in front says nothing of it |
-| `Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$.`, `If $f'(x)\ge0$ for all $x\in\mathbb{R}$, then $f(x)\le f(y)$ whenever $x\le y$.`, `We have $\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $|x|\le1$.` | the same: a range or a condition behind its statement introduces its letters for this statement alone |
+| `Suppose that $f(x)\ge0$ for $x\ge0$, and that $f(x)<0$ for some $x<0$.`, `If $f'(x)\ge0$ for all $x\in\mathbb{R}$, then $f(x)\le f(y)$ whenever $x\le y$.`, `We have $\sin x\le x$ for all $x\ge0$ and $\cos x\ge0$ for $|x|\le1$.`, `Then $2^n>n$ for all $n\ge0$, and $2^n\le n^2$ for $2\le n\le4$.` | the same: a range or a condition behind its statement introduces its letters for this statement alone. `…, and $x+n\le3$ for $x+n\le1$` is refused: nothing says that `n` is an integer there |
+| `Then $f(x)<f(y)$ whenever $x<y$ if and only if there is $x\in\mathbb{R}$ with $f(x)=0$.` | the same. With the two sides exchanged it is refused, as the range at the end may be about the `x` of `there is`: take other letters |
 | `If $a>2$, then …; if $a<0$, then …`, `For every $a>2$ we have …; for every $a>1$ we have …`, `If $a>2$, then …; moreover, … for every $a>1$`, `If $a>2$, then …, while if $a<0$, then …` (`, but if`, `, whereas if`) | two sentences: what stands in front of the first one ends |
 | `For every prime $p$ we have $p\ge2$, and for $p>2$ we have $p\ge3$.` | one more condition: the first phrase says what `p` is, and nothing more |
 | `For every integer $n>2$ we have …, and for every $n>1$ we have …`, `If $a\in B$, then …, and for $a>1$ we have …` | refused: is the second `n` an integer, does `$a\in B$` still hold? Write two sentences, or say all of it again (`and for every integer $n>1$ we have …`) |
