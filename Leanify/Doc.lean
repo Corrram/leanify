@@ -29523,8 +29523,13 @@ def letterCondition (outer : Scope) (binds : List Bind) (cls : List CClause) : M
   return (binds ++ [.ifCond φ], [{ cl with clause := k }])
 
 /-- `If $x>0$, then for all real numbers $x$ and $y$, …`: the condition names a letter that only the phrase behind it introduces. It would be about another `x`, which nothing
-else names, and the statement would have no condition. One letter is one thing in a sentence: the finding of `usedTwice`. -/
+else names, and the statement would have no condition. One letter is one thing in a sentence: the finding of `usedTwice`. (In `If $(a_n)$ is bounded, then $a_n\le1$ for all
+$n$.` the `n` of `$(a_n)$` belongs to the name of the sequence.) -/
 def notBehindCondition (outer : Scope) (binds : List Bind) (k : Clause) : M Unit := do
+  let st0 ← get
+  let stated (h : Clause) : List MT :=
+    let whole := wholeSequencesIn st0 outer [h]
+    (statedIn 16 h).filter fun m => !whole.any (Math.sameTerm 8 m)
   let one (b : Bind) : List MT × List Codes := match b with
     | .ifCond φ => ([φ], [])
     | b => ([], lettersOfBind b ++ listsOfBind b)
@@ -29532,7 +29537,7 @@ def notBehindCondition (outer : Scope) (binds : List Bind) (k : Clause) : M Unit
     | 0, _ => []
     | f + 1, k => match k with
       | .ifThen φ k => ([φ], []) :: around f k
-      | .ifClause h k => (statedIn 16 h, []) :: around f k
+      | .ifClause h k => (stated h, []) :: around f k
       | .under b k => (eachBind 8 b).map one ++ around f k
       | .scoped _ vs (some _) _ | .every vs _ _ => [([], vs)]
       | .forEveryNP _ np => [([], npOwn np)]
