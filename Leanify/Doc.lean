@@ -15231,6 +15231,23 @@ def bareValueText (key index : Codes) (args : List Codes) (n : Nat) : Codes :=
   w!"$" ++ key ++ w!"_" ++ k ++ w!"$ is given here as a number, and $" ++ key ++ w!"_" ++ index ++ xs ++ w!"$ has an argument: write it with the first value too ($" ++
     key ++ w!"_" ++ k ++ xs ++ w!"=…$)"
 
+/-- The findings about a sentence that defines a function by a formula and gives a value of it beside it, `We put $f(x)=\frac{\sin x}x$, and $f(0)=1$.` (`Natural.valueBeside`), and about one
+with a range between two definitions, `Let $f(x)=x^2$, $x>0$, and $g(x)=x+1$.` (`Natural.rangeInside`). -/
+def valueOrRangeText (toks : List PTok) : Option Codes :=
+  let is := Natural.items (Flex.sentenceBody toks)
+  let tex (ts : List PTok) : Codes := let us := (Flex.inner ts).map (·.tok); Notation.texOf (us.length + 1) us
+  let group (ts : List PTok) : Codes := if ts.any (·.tok == .msym 44) then w!"(" ++ tex ts ++ w!")" else tex ts
+  match Natural.valueBeside is with
+  | some ((f, x), (g, c)) =>
+    some (w!"this sentence defines $" ++ tex f ++ w!"$ and gives $" ++ tex g ++ w!"$ in an equation of its own, which can be a part of the definition or a claim about it. For a part of it, say for which $" ++
+      group x ++ w!"$ the formula holds, without this value (For $" ++ group x ++ w!"\\ne " ++ group c ++ w!"$ we set $" ++ tex f ++ w!"=…$, and $" ++ tex g ++
+      w!"=…$), or write one display with `cases`; a claim is a sentence of its own (Then $" ++ tex g ++ w!"=…$)")
+  | none => match Natural.rangeInside is with
+    | some (b, _, some l) => if l.isEmpty then none else
+      some (w!"the range $" ++ tex b ++ w!"$ stands between two definitions, and the words do not say whether it is meant for $" ++ tex l ++
+        w!"$ too: write a sentence for each definition, with its own range (Let $f(x)=…$ for $x>0$. Let $g(x)=…$ for $x<1$.)")
+    | _ => none
+
 /-- The first value of a sequence, or of a sequence of functions, that an equation gives (`a_0=1`, `T_1(x)=x`): the letter of the sequence. -/
 def firstEquation : MT → Option Codes
   | .chain (.sub (.id k) (.num _)) [(.defeq, _)] | .chain (.app (.sub (.id k) (.num _)) _) [(.defeq, _)] => some k
@@ -17074,6 +17091,18 @@ def outsideText (v : Codes) : Codes :=
   v ++ w!" is not defined outside the phrase that introduces it: say in this phrase all that is said of " ++ q ++ w!" (there is an integer " ++ q ++
     w!" with …), or introduce " ++ q ++ w!" before (Let " ++ q ++ w!" be …, If " ++ q ++ w!" is …, then …)"
 
+/-- What adjectives say of a sequence that the article defines, `$(a_n)$ is bounded` after `Let $a_n=\frac1n$ for $n\ge1$.`: it is said of the function of its index, on the range of
+its definition, as `$f$ is bounded` after `Let $f(n)=\frac1n$ for $n\ge1$.` -/
+def ofDefinedSequence (sc : Scope) (s : MT) (adjs : List (List Codes)) : M (Option Tm) := do
+  let .sub (.id k) (.id _) := s | return none
+  let whole : List Codes := [w!"bounded", w!"unbounded", w!"increasing", w!"decreasing", w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"monotonic"]
+  if (Elab.lookupLocal sc k).isSome || !adjs.all (·.any whole.contains) then return none
+  let some (i, g) ← lookupGlob k | return none
+  let st ← get
+  if !g.family || g.ty != .fn .real .real || !((st.implicits.lookup i).getD []).isEmpty || (openStart (keptRange st i)).isNone then return none
+  let some dom := firstDomain g | return none
+  pure ((adjs.mapM fun w => seqAdjective (.glob i) w dom).map conjAll)
+
 /-- What a clause says of single objects, also in its parts: each object with the words, those of each property. -/
 def saidWith : Nat → Clause → List (MT × List (List Codes))
   | 0, _ => []
@@ -17094,7 +17123,11 @@ def ofWholeSequence (st : St) (sc : Scope) (known : List Codes) (s : MT) (ws : L
     (ws.any fun w => (w.any [w!"increasing", w!"decreasing", w!"nondecreasing", w!"nonincreasing", w!"monotone", w!"monotonic", w!"bounded", w!"unbounded",
         w!"convergent", w!"divergent", w!"converges", w!"diverges", w!"cauchy", w!"constant", w!"summable", w!"periodic", w!"injective", w!"sequence",
         w!"sequences"].contains) || ((st.notions.lookup w).bind (st.globs[·]?)).any fun g => ofMaps g.ty) &&
-    (known.contains a || match Elab.lookupLocal sc a with | some (_, .fn .real .real) => true | _ => false)
+    (known.contains a || match Elab.lookupLocal sc a with
+      | some (_, .fn .real .real) => true
+      -- (a sequence that the article defines, `ofDefinedSequence`)
+      | none => st.globs.any fun (g : Glob) => g.key == a && g.family && g.ty == .fn .real .real
+      | _ => false)
   | _ => false
 
 /-- The sequences of which the clauses say something as a whole, `(a_n)` of `$(a_n)$ is bounded`: the letter `n` belongs to the name there, also behind
@@ -24020,6 +24053,8 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
         return conjAll ps
       else pure ()
     | _ => pure ()
+    if adjs.all fun (_, on) => on.isNone then
+      if let some p ← ofDefinedSequence sc s (adjs.map (·.1)) then return p
     let (t, ty) ← subjTerm sc s
     -- a function's domain is the one its definition states
     -- (a variable of the sentence comes before a definition of the article with its letter)
@@ -31432,7 +31467,7 @@ def rangedDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes) 
     | .many bs => bs.filterMap fun b => match b with | .every _ d => some d | _ => none
     | _ => [])
   -- a variable of the result (it shadows a definition of the same name)
-  let used := (maths.flatMap (fun m => freeIds 64 [] m ++ subKeys 64 m) ++ familyVars st maths).eraseDups.filter fun n => env.any (·.name == n)
+  let used := (maths.flatMap (fun m => freeIds 64 [] m ++ subKeys 64 m ++ seqBases env m) ++ familyVars st maths).eraseDups.filter fun n => env.any (·.name == n)
   let used := used ++ lawIds st maths (maths.flatMap fun m => freeIds 64 [] m)
   let around (used : List Codes) : M (List BindInfo × List BindInfo) := do
     let imp := if c.ctx.kind == .text then [] else usedBinders env used (fun _ => true) (opening := looseIndices st env) (standing := true)
@@ -31475,7 +31510,7 @@ def rangedDefs (c : SentCtx) (bd : Bind) (defs : List MT) (labels : List Codes) 
     | [] => fail E.finding w!"`On $D$, put …`: a definition under `On $D$` is a function of a variable of $D$; name it (For $x\\in D$, set $f(x)\\coloneqq …$)"
   let st ← get
   if res.1.length == defs.length then
-    if let some text := (defs.zip res.1).findSome? fun (m, i) => loseFirst st m i then fail E.finding text
+    if let some text := (defs.zip res.1).findSome? fun (m, i) => loseFirst st m i then fail E.stop text
   -- a function or a family defined inside a result or a proof is local to it, like a
   -- constant defined there (`localDef`: not in a definition environment)
   if localDef c then
@@ -37210,6 +37245,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let grouping : Option (Codes × Bool) := if made then none else
     -- (`\[A,\qquad B\quad\text{or}\quad C\]` in a result)
     if inResult && st0.pendingFinding == some Compile.displayOrText then some (Compile.displayOrText, true) else
+    -- (`We put $f(x)=\frac{\sin x}x$, and $f(0)=1$.`, `Let $f(x)=x^2$, $x>0$, and $g(x)=x+1$.`)
+    if let some msg := (if ownForm () then none else Compile.valueOrRangeText asWritten) then some (msg, true) else
     -- (`$A$ is not empty and bounded`; `$A$ if and only if $B$, which means that $C$`; `$A$ if $C$, and hence $B$`)
     match ((Natural.unclearNegation (st0.verbs.map (·.1.headD [])) asWritten).orElse fun _ => (Natural.mixedPredicates asWritten).orElse fun _ => explainedIssue.orElse fun _ =>
         (Natural.unclearConsequence settled asWritten).orElse fun _ => (Natural.unclearRelative asWritten).orElse fun _ =>
