@@ -14071,10 +14071,10 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number.
 ! what stands after `and` may go on with the condition before it or be a statement of its own
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ whenever $x\ge0$ and $f(x)=0$ for all $x<0$. Then $f(1)=1$.
-! what stands after `and` may go on with the condition before it or be a statement of its own
+! the range at the end introduces $x$ again
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ whenever $x\ge0$ and $f(y)=0$ for all $y<0$. Then $f(1)=1$.
-! what stands after `and` may go on with the condition before it or be a statement of its own
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=1$ for all $x\ge0$ and $f(x)=0$ for all $x<0$. Then $f(1)=1$.
 
 A set $A$ of real numbers is called \emph{tame} if $x>1$ for some $x\in A$ and $A$ is bounded. Then $[0,2]$ is tame.
 = A set $A$ of real numbers is called \emph{tame} if $x>1$ for some $x\in A$, and $A$ is bounded. Then $[0,2]$ is tame.
@@ -15199,7 +15199,11 @@ Then $a>1$, and $b>1$ if $c>0$, where $a$, $b$ and $c$ are real numbers.
 = Let $a$, $b$ and $c$ be real numbers. Then $a>1$, and $b>1$ if $c>0$.
 
 Then $a_n>0$ for all $n\ge1$ and $a_0=5$, where $(a_n)$ is a sequence of real numbers.
+<<<<<<< HEAD
 ! names no letter of the range before it
+=======
+! the condition after `and` at the end names no letter of the range
+>>>>>>> fix-scope
 
 Then for all $x\in\mathbb{R}$, $x>1$, $x>0$ and $x^2>1$ hold.
 ! write `with` for a condition

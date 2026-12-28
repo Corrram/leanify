@@ -38823,8 +38823,17 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         let made := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2)
         -- (not those of `for all $x<y<z$`, which introduces its three letters)
         let chained := (Compile.chainsOf used).filter fun (ls : List Codes) => ls.all made.contains
-        if let some v := made.find? fun (v : Codes) => phrased.contains v && !chained.any (·.contains v) then
-          fail E.undefined v
+        -- (`Suppose that $f(x)\le g(x)$ whenever $x\ge0$. If $f(x)\ge0$ for all $x\ge0$, …`: the first `x` is a number of the hypothesis alone, which the claim states with it)
+        let names (h : Hyp) (v : Codes) : Bool := (Compile.statedIn 16 h.clause).any fun m => (Compile.freeIds 64 [] m).contains v
+        for v in (made.filter fun (v : Codes) => phrased.contains v && !chained.any (·.contains v)).eraseDups do
+          if !before.envHyps.any (names · v) then fail E.undefined v
+          set { before with envHyps := before.envHyps.filter (!names · v) }
+          let mine ← tryCatch (do
+            discard (Compile.sentence sc used)
+            let now ← get
+            return ((now.numbersMade.take (now.numbersMade.length - before.numbersMade.length)).map (·.2)).contains v) fun _ => pure true
+          set after
+          if mine then fail E.undefined v
         -- (`Suppose that $S$ and $T$ are independent.`, `If $f$ is odd, …`: words that do not say that the letters are numbers)
         let numbers := (after.numbersMade.take (after.numbersMade.length - before.numbersMade.length)).map (·.2) ++ after.lettersMade
         let ownName (v : Codes) : Bool := after.globs.any (fun (g : Glob) => Compile.bareName g.key == v) ||

@@ -8513,20 +8513,71 @@ def placesOf : Nat → List PTok → List PTok
       | p :: r' => if p.tok == .msym 40 && !(symKey t).isEmpty then untilParen 0 r' ++ placesOf f (r'.drop (untilParen 0 r').length) else placesOf f (p :: r')
       | [] => []
 
-/-- Whether a statement about the letters `ks` of a where-clause, below words that bind the letters `vs`, is one about every value of them. It is where they stand on both sides of a
-relation, `$(1+x)^n\ge1+nx$ for all $x\ge-1$, where $n$ is a positive integer`, `$\log(x^p)=p\log x$`: the other side does not say which value they have, as that of `$x=2k$` does. (An
-equation names a bound letter on both sides, too.) So it is with an inequality where they stand in the place of a term that the other side has at another place, `$a_n\le a_{n+k}$`, and
-beside `0` or `1` where they are exponents, `$x^n\ge1$`, or stand there more than once, `$x^2+cx+c^2\ge0$`. `$\lvert f(x)\rvert\le C\lvert x\rvert$`, `$\log x\le Cx$` and `$nx>y$` may say
-that there is such a number. `known`: the letters in force. -/
-def holdsForEach (known vs ks : List Codes) (ts : List PTok) : Bool :=
+/-- What a part of a sentence states with formulas, one by one: the relations of its formulas, and what the words `divides`, `is divisible by` and `is a multiple of` say of two or three
+terms, `$d$ divides $a$ and $b$`. -/
+def factsOf : Nat → Items → List (List PTok × Tok × List PTok)
+  | 0, _ | _, [] => []
+  | f + 1, i :: r => match i with
+    | .mt x =>
+      let terms (r : Items) : List (List PTok) := match r with
+        | .mt y :: a :: .mt z :: _ => if a.key == w!"and" && !isStatement z then [bodyOf y, bodyOf z] else [bodyOf y]
+        | .mt y :: _ => [bodyOf y]
+        | _ => []
+      (if isStatement x then relationsIn x else match after [ph!"divides"] r with
+        | some q => (terms q).map fun y => (bodyOf x, .cmd w!"mid", y)
+        | none => match after [ph!"is divisible by", ph!"is a multiple of"] r with
+          | some q => (terms q).map fun y => (y, .cmd w!"mid", bodyOf x)
+          | none => []) ++ factsOf f r
+    | _ => factsOf f r
+
+/-- The summands of a term, `ma` and `nb` of `ma+nb`. -/
+def summandsOf (ts : List PTok) : List (List PTok) :=
+  let (cur, all) := (withTop 0 ts).foldl (fun (cur, all) (t, top) =>
+    if top && (t.tok == .msym 43 || t.tok == .msym 45) then ([], cur :: all) else (t :: cur, all)) (([], []) : List PTok × List (List PTok))
+  ((cur :: all).filter (!·.isEmpty)).map List.reverse
+
+/-- The condition and the claim of a sentence `If $A$, then $B$`. -/
+def ifParts (main : Items) : Option (Items × Items) := do
+  let r ← after [ph!"if"] ((after [ph!"then", ph!"hence", ph!"moreover", ph!"in particular"] main).getD main)
+  let (p, _, q) ← cut [ph!", then", ph!"then", ph!","] r
+  some (p, q)
+
+/-- Whether a sentence about the letters `ks` of a where-clause, below words that bind the letters `vs`, is one about every value of them. It is where they stand on both sides of a
+relation, `$(1+x)^n\ge1+nx$ for all $x\ge-1$, where $n$ is a positive integer`, `$\log(x^p)=p\log x$`, `$a^k\equiv b^k\pmod n$`: the other side does not say which value they have, as that
+of `$x=2k$` does. (An equation names a bound letter on both sides, too, or another letter.) So it is where they are the modulus and stand in one side, `$a^p\equiv a\pmod p$`, with an
+inequality where they stand in the place of a term that the other side has at another place, `$a_n\le a_{n+k}$`, and beside `0` or `1` where they are exponents, `$x^n\ge1$`, or stand there
+more than once, `$x^2+cx+c^2\ge0$`. And so it is with a divisor or a set of which the condition says the same for a letter of each summand: `If $d\mid a$ and $d\mid b$, then $d\mid ma+nb$`,
+`If $x\in H$, then $x^n\in H$`. `$\lvert f(x)\rvert\le C\lvert x\rvert$`, `$\log x\le Cx$` and `$nx>y$` may say that there is such a number. `known`: the letters in force. -/
+def holdsForEach (known vs ks : List Codes) (main : Items) : Bool :=
   let names (side : List PTok) (ls : List Codes) : Bool := (letters (formulaOf 0 side)).any ls.contains
   let count (side : List PTok) (ls : List Codes) : Nat := (side.filter fun t => ls.contains (symKey t)).length
   let rest (side : List PTok) : List Codes := (letters (formulaOf 0 side)).filter (!ks.contains ·)
   let unit (side : List PTok) : Bool := match side.filter (·.tok != .msym 45) with | [t] => t.tok == .mnum 0 || t.tok == .mnum 1 | _ => false
-  let mine := (relationsIn ts).filter fun (l, _, r) => names l ks || names r ks
-  isStatement ts && !mine.isEmpty && mine.all fun (l, t, r) =>
-    if names l ks && names r ks then orderSign t || (t == .msym 61 && names l vs && names r vs) else
+  let divides : Tok := .cmd w!"mid"
+  let facts := factsOf (main.length + 1) main
+  let mine := facts.filter fun (l, _, r) => names l ks || names r ks
+  let said := match ifParts main with | some (p, _) => factsOf (p.length + 1) p | none => []
+  -- (a term in words, `$a^n-b^n$ is divisible by $a-b$`, is one of a fact)
+  let stated : Bool := main.all fun x => match x with
+    | .mt ts => !(letters ts).any ks.contains || isStatement ts || mine.any fun (l, _, r) => l == bodyOf ts || r == bodyOf ts
+    | _ => true
+  let follows (l : List PTok) (t : Tok) (r : List PTok) : Bool :=
+    let parts (l r : List PTok) : List PTok × List PTok := if t == divides then (l, r) else (r, l)
+    let (whole, object) := parts l r
+    (t == divides || t == .cmd w!"in") && !names whole ks && (summandsOf object).all fun s => said.any fun (l', t', r') =>
+      let (w, o) := parts l' r'
+      t' == t && w.map (·.tok) == whole.map (·.tok) && ((singles (formulaOf 0 o)).getD []).any (letters (formulaOf 0 s)).contains
+  stated && !mine.isEmpty && mine.all fun (l, t, r) =>
+    let modular (t : PTok) : Bool := [Tok.cmd w!"pmod", .cmd w!"bmod", .cmd w!"mod"].contains t.tok
+    let m := r.dropWhile (!modular ·)
+    let r := r.takeWhile (!modular ·)
+    let more := (rest l ++ rest r).eraseDups
+    let bound := more.filter fun v => vs.contains v || !known.contains v
+    let both : Bool := let ls := if bound.isEmpty then more else bound; names l ls && names r ls
+    if names l ks && names r ks then orderSign t || both || (t == divides && !(rest r).isEmpty) else
+    if names m ks then (names l ks || names r ks) && both else
     let (own, other) := if names l ks then (l, r) else (r, l)
+    follows l t r ||
     let free : Bool := (rest own).all (fun v => vs.contains v || !known.contains v) && (count (exponentsOf (own.length + 1) own) ks == count own ks || ks.all fun k => count own [k] != 1)
     let moved : Bool := !(rest other).isEmpty && (rest own).all (rest other).contains && (rest other).all (rest own).contains && count (placesOf (own.length + 1) own) ks == count own ks
     orderSign t && names own vs && count own ks != 0 && ((unit other && free) || moved)
@@ -8576,13 +8627,57 @@ def isOneForAll (real : Bool) (ks : List Codes) (main : Items) : Bool :=
 
 /-- `If $f$ is continuous, then $cf$ is continuous, where $c$ is a real number.`: the claim says of a term with the letters `ks` what the condition says of a letter of this term. -/
 def keepsProperty (ks : List Codes) (main : Items) : Bool := ((do
-  let r ← after [ph!"if"] ((after [ph!"then"] main).getD main)
-  let (p, _, q) ← cut [ph!", then", ph!"then", ph!","] r
-  match p, q with
-  | .mt a :: ws, .mt b :: us =>
-    some (!isStatement a && !isStatement b && !ws.isEmpty && !ws.any (·.isM) && ws.map (·.key) == us.map (·.key) && !(letters a).any ks.contains && !(letters a).isEmpty &&
-      (letters a).all (letters b).contains && ks.all (letters b).contains)
-  | _, _ => none : Option Bool)).getD false
+  let (p, q) ← ifParts main
+  -- (`$a$ and $b$ are even`: the objects, and what is said of them, the same in the plural)
+  let rec objects : Nat → Items → List (List PTok) × Items
+    | 0, r => ([], r)
+    | _, [] => ([], [])
+    | f + 1, r@(i :: rest) => match i with
+      | .mt a => match rest with
+        | x :: rest' => if (x.key == w!"and" || x.key == [44]) && rest'.head?.any (·.isM) then let (os, r) := objects f rest'; (a :: os, r) else ([a], rest)
+        | [] => ([a], [])
+      | _ => ([], r)
+  let said (ws : Items) : List Codes := (ws.filter (!·.isIn [w!"a", w!"an", w!"both"])).map fun w =>
+    if w.key == w!"are" then w!"is" else if w.key.length > 3 && w.key.getLast? == some 115 then w.key.dropLast else w.key
+  let (as, ws) := objects (p.length + 1) p
+  let (bs, us) := objects (q.length + 1) q
+  let ls := as.flatMap letters
+  let ms := bs.flatMap letters
+  some (!(as ++ bs).any isStatement && !ws.isEmpty && !ws.any (·.isM) && said ws == said us && !ls.any ks.contains && !ls.isEmpty && ls.all ms.contains && ks.all ms.contains) : Option Bool)).getD false
+
+/-- Whether all letters `ks` of a where-clause are the sets of phrases, `A` of `there is a real number $c$ such that $x\le c$ for all $x\in A$` and of `for every $x$ there is $y\in A$ with
+$y>x$`: the clause says what is given. Not the ends of an interval, `for all $x\in(0,\delta)$`. -/
+def areSetsOfPhrases (ks : List Codes) (main : Items) : Bool :=
+  let sets := (phraseFormulas main).flatMap fun (ts, _) =>
+    match splitTop (fun t => t == .cmd w!"in" || t == .cmd w!"subseteq" || t == .msym 58 || t == .cmd w!"colon") (bodyOf ts) with
+    | some (_, _, r) => if r.any (·.tok == .msym 44) then [] else letters (formulaOf 0 r)
+    | none => []
+  ks.all sets.contains
+
+/-- The finding for a claim where a letter of the where-clause is only the bound of a range or of a condition, `$a_n>0$ for all $n\ge N$, where $N$ is a positive integer`. -/
+def unclearBoundOnly (k : Codes) : Codes :=
+  let q := w!"$" ++ k ++ w!"$"
+  w!"the words do not say whether this holds for some " ++ q ++ w!" or for every one: write `there is` in front (There is a positive integer $N$ such that $a_n>0$ for all $n\\ge N$), or introduce the letter in a sentence of its own (Let $N$ be a positive integer.)"
+
+/-- Whether the letter `k` stands in a claim only as the bound of the range at its end or of its condition: `$a_n>0$ for all $n\ge k$`, `$f(x)>0$ for all $x\in(0,k)$`, `If $n\ge k$, then
+$a_n>0$`. -/
+def isBoundOnly (k : Codes) (main : Items) : Bool :=
+  let named (is : Items) : Bool := (lettersIn is).contains k
+  let bound (is : Items) : Bool := match is with
+    | [.mt ts] => isStatement ts && (relationsIn ts).all (fun (l, t, r) =>
+        let alone (s : List PTok) : Bool := (singles (formulaOf 0 (s.filter (·.tok != .msym 45)))).any (· == [k])
+        if orderSign t then (!(letters (formulaOf 0 l)).contains k || alone l) && (!(letters (formulaOf 0 r)).contains k || alone r)
+        else t == .cmd w!"in" && r.head?.any (fun t => t.tok == .msym 40 || t.tok == .msym 91) && r.any (·.tok == .msym 44)) && (relsOf ts).length ≤ 2
+    | _ => false
+  let claim := (after [ph!"then", ph!"hence", ph!"moreover", ph!"in particular"] main).getD main
+  match ifParts main with
+  | some (p, q) => !named q && bound p
+  | none => match (List.range claim.length).reverse.find? fun j => (claim[j]?).any (·.key == w!"for") with
+    | some j => !named (claim.take j) && bound (dropWords (claim.drop (j + 1)))
+    | none => false
+where
+  /-- The formula of a range, without the words before it. -/
+  dropWords (is : Items) : Items := is.dropWhile fun x => x.isIn [w!"all", w!"every", w!"each", w!"any", w!"integers", w!"integer", w!"real", w!"numbers", w!"number", w!"positive"]
 
 /-- `If $G$ is cyclic, then $H\cap K$ is normal in $G$, where $H$ and $K$ are normal subgroups of a group $G$.`: the where-clause introduces the object `G` (`owners`) that the condition is
 about, and so its letters come first for both. The claim says something of a term with all letters `ks` of the clause, or has them all on both sides of an equation (`$(ab)^2=a^2b^2$`): it is
@@ -8662,13 +8757,16 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
     if (Grammar.whereBinder toks).isNone || whereAtRange toks k then none else if !main.head?.any (·.isIn [w!"let", w!"fix"]) then return saidTwice k
   if hasWord [w!"arbitrary", w!"given"] then none
   let constant : Bool := hasWord [w!"constant", w!"constants"]
+  -- (`$a_n>0$ for all $n\ge N$, where $N$ is a positive integer`)
+  if let [k] := ks then
+    if !main.head?.any (·.isIn [w!"let", w!"suppose", w!"assume"]) && !hasWord [w!"fixed", w!"any"] && isBoundOnly k main then return unclearBoundOnly k
   -- (`where $c$ is a fixed real number`: it depends on nothing)
   if (constant || hasWord [w!"fixed"]) && main.head?.any (·.isIn [w!"let", w!"suppose", w!"assume"]) then none
   let words : List Codes := match Grammar.whereBinder toks with | some (letP, _) => letP.filterMap Grammar.textWord | none => []
   let owners : List Codes := match Grammar.whereBinder toks with
     | some (letP, _) => (phraseLetters (items letP)).filter fun v => !ks.contains v && !known.contains v
     | none => []
-  if isBoundForAll toks ks main || isOneForAll (sayReal words) ks main || keepsProperty ks main || aboutOwner ks owners main ||
+  if isBoundForAll toks ks main || isOneForAll (sayReal words) ks main || keepsProperty ks main || areSetsOfPhrases ks main || aboutOwner ks owners main ||
       (!words.isEmpty && !constant && boundsExistence known ks words main) then none
   if has [w!"form", w!"written", w!"write", w!"expressed", w!"represented", w!"decomposed", w!"factored", w!"described", w!"called", w!"denote", w!"denotes", w!"denoted"] main then none
   let names' (x : Item) : Bool := match x with | .mt ts => (letters ts).any ks.contains | _ => false
@@ -8692,7 +8790,10 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   let below : Bool := (List.range p).any fun b => (before[b]?).any fun x =>
     let since := before.drop (b + 1)
     -- (`Not every divisor of $n$, where $n$ is a prime, is even.`: also without a verb between them)
-    if x.isIn universal then since.any ends || (!constant && b > 0 && (before[b - 1]?).any (·.key == w!"not"))
+    -- (`Every group whose order is divisible by $p$ has an element of order $p$`: the first verb is one of the words that bind)
+    let said : Bool := since.any (fun y => ends y && !y.isIn verbWords) ||
+      (since.filter (·.isIn verbWords)).length > (if has [w!"whose", w!"that", w!"which"] since then 1 else 0)
+    if x.isIn universal then said || (!constant && b > 0 && (before[b - 1]?).any (·.key == w!"not"))
     -- (`with exactly $n$ elements`: the letter is the number itself)
     else if x.isIn [w!"exactly", w!"precisely"] then !since.isEmpty
     else if x.isIn [w!"some", w!"exists", w!"exist", w!"infinitely", w!"finitely"] then true
@@ -8712,7 +8813,7 @@ def whereBelow (known : List Codes) (toks : List PTok) : Option Codes := do
   -- (`$(1+x)^n\ge1+nx$ for all $x\ge-1$, where $n$ is a positive integer`)
   let vs := (phraseLetters main ++ (lettersIn main).filter fun v => !known.contains v && !ks.contains v && v != w!"e").eraseDups
   let others : List Codes := [w!"let", w!"suppose", w!"assume", w!"some", w!"exists", w!"exist", w!"there", w!"infinitely", w!"finitely", w!"no", w!"not", w!"exactly", w!"precisely", w!"or"]
-  if !sides && !has others main && main.all (fun x => match x with | .mt ts => !(letters ts).any ks.contains || holdsForEach known vs ks ts | _ => true) then none
+  if !has others main && holdsForEach known vs ks main then none
   some w!"the letters of `where $k$ is …` come first, for the whole sentence, and here they may depend on what stands before them (`every $x\\in A$ satisfies $x=2k$, where $k$ is an integer`): write `for some integer $k$`, or introduce the letter in a sentence of its own (Let $k$ be an integer.)"
 
 /-! ### A range behind several adjectives
