@@ -4734,6 +4734,7 @@ def olderInRange (same : Codes → List Codes → Bool) (standing ofText known v
     let since := (is.take k).reverse.takeWhile (·.key != w!"for")
     -- (`for $a<x$ we have …`)
     let bare : Bool := since.isEmpty && k != 0
+    let own : Nat := if since.length < k then 1 else 0
     -- (`Every real number $a<x$ satisfies …`, `Given a real number $a<x$, we have …`)
     let since := if since.length < k then since else match (is.take k).reverse.findIdx? (·.isIn (w!"given" :: quants)) with
       | some j => since.take (j + 1)
@@ -4742,7 +4743,11 @@ def olderInRange (same : Codes → List Codes → Bool) (standing ofText known v
     let noun := (since.takeWhile (!·.isIn quants)).filterMap fun i => match i with | .wd w _ => if w == w!"and" then none else some w | _ => none
     -- (`Given $a<x$, we have …`: a condition)
     if noun.isEmpty && since.getLast?.any (·.key == w!"given") then none
-    let given := ((is.take k).dropWhile (!·.isIn conds)).flatMap fun i => match i with | .mt φ => aloneIn φ | _ => []
+    -- (the statements of the range itself say nothing in front of it: `Suppose that $x\in A$ and $x>b$ for all $a<x$`)
+    let before := is.take (k - since.length - own)
+    let mine := if own == 0 then [] else
+      before.reverse.takeWhile fun i => !i.isIn (conds ++ [w!"then", w!"that", w!"have", w!"has", w!"holds", w!"so", w!"hence", w!"thus", w!"therefore", w!"where"])
+    let given := ((before.take (before.length - mine.length)).dropWhile (!·.isIn conds)).flatMap fun i => match i with | .mt φ => aloneIn φ | _ => []
     let enough (a : Codes) : Bool := same a noun && !given.contains a
     let new (v : Option (List Codes)) : Bool := v.any fun vs => vs.length == 1 && !vs.any fun v => known.contains v || [w!"\\pi", w!"\\infty", w!"e"].contains v
     let p := posOf (is.drop k)
@@ -4780,10 +4785,12 @@ def olderInRange (same : Codes → List Codes → Bool) (standing ofText known v
       | .msym 62 => .msym 60
       | .cmd n => .cmd ((([(w!"le", w!"ge"), (w!"leq", w!"geq"), (w!"leqslant", w!"geqslant")] : List (Codes × Codes)).findSome? fun (u, v) => if n == u then some v else if n == v then some u else none).getD n)
       | t => t
+    -- (`$f(x)\le f(y)$ for all real numbers $x<y$`: the statement names both letters, and the range may introduce both)
+    let both : Bool := !noun.isEmpty && (lettersIn mine).contains a
     let again := if bare || !noun.isEmpty then inFront [e] else flat (is.take k ++ [.mt (formulaOf p (e ++ [{ r with tok := turned }] ++ l))] ++ is.drop (k + 1)) ++ toks.drop body.length
     some (w!"the range introduces " ++ q a ++ w!" anew, for the letter in front is the one of the range, and what an earlier sentence says of " ++ q a ++ w!" would be lost: if the older " ++ q a ++
       w!" is meant, write the new letter in front (For all real numbers " ++ q x ++ w!" with …), and if both letters are new, say so (For all real numbers " ++ q a ++ w!" and " ++ q x ++ w!" with …)",
-      some again)
+      if both then none else some again)
 
 /-- `olderInRange` for every range of a sentence: the first finding, and the sentence with the new letters in front in all of them. -/
 def olderRanges (same : Codes → List Codes → Bool) (standing ofText known valued : List Codes) : Nat → List PTok → Option (Codes × Option (List PTok))

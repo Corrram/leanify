@@ -48669,13 +48669,40 @@ def olderDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (r : CSt
     r'.wasRead && r.st.globs.length == c.st.globs.length && x.2 == y.2 && sameForms x.1 y.1
   if same then none else some msg
 
+/-- The finding about a sentence of several statements, `$A$, and $B$` (`Flex.divided`): each of them, and each part of the sentence that such a place begins or ends, is a sentence of its own, and
+where this one has a finding, so has the sentence. And the sentence says what the statements say one after the other: `$x^2\ge0$` is no part of the condition in
+`$x=0$, $y=0$ or $z=0$ whenever $xyz=5$, and $x^2\ge0$`. So does `$A$ or $B$ if $C$` say what `If $C$, then $A$ or $B$` says (`Flex.conditionMovedUp`). -/
+def divisionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (r : CState) : Option Codes :=
+  let read (c : CState) (ts : List PTok) : CState := compileGrouped envs c { s with toks := ts }
+  let known := (if c.st.curEnv == s.ctx.env then c.st.envBinders.map (·.name) else []) ++ (c.st.fixedAt s.ctx.sec).map (·.name) ++ c.st.globs.map (·.key)
+  let finding (ts : List PTok) : Option Codes := match (read c ts).outcomesRev.head? with
+    | some (.failed e) => if e.isFinding then some e.detail else none
+    | _ => none
+  -- (`$A$ when $n\le0$` about a letter in force: with `if`)
+  let findingOf (ts : List PTok) : Option Codes := (finding ts).bind fun d => match Flex.withIf known ts with | some ts' => (finding ts').map fun _ => d | none => some d
+  let at' : Compile.SentCtx := { ctx := s.ctx, target := 0, idx := c.idx }
+  let line := Flex.punctuationOut s.toks
+  let same (y : CState) : Bool := r.st.globs.length != c.st.globs.length || r.st.values.length != c.st.values.length || y.st.globs.length != r.st.globs.length || Compile.saysSame at' c.st r.st y.st
+  let turned : Option Codes := (Flex.conditionMovedUp line).bind fun ts =>
+    let y := read c ts
+    if !y.wasRead || r.st.claims.length == c.st.claims.length || same y then none else
+    some w!"the condition at the end can be one of the whole statement or of the part behind `or` alone: put it first (If $C$, then $A$ or $B$)"
+  if Flex.satisfiesImplies s.toks then
+    some w!"the words do not say whether `implies` goes on with what is satisfied or joins two statements: write `that` in front of what is satisfied (satisfies the condition that $A$ implies $B$), or put the first statement in front (If every $x$ satisfies $A$, then $B$)"
+  else turned.orElse fun _ => (Flex.divided line).bind fun (statements, parts, whole) =>
+    (parts.findSome? fun ways => (ways.drop 1).foldl (fun (d : Option Codes) ts => d.bind fun d => (findingOf ts).map fun _ => d) (ways.head?.bind findingOf)).orElse fun _ => do
+      if !whole || (r.st.claims.length == c.st.claims.length && r.st.envHyps.length == c.st.envHyps.length) then none
+      let y ← statements.foldl (fun (y : Option CState) ts => y.bind fun y => let y := read y ts; if y.wasRead then some y else none) (some c)
+      if same y then none
+      some w!"the statements of this sentence say something else in sentences of their own: a condition or a range at the end can be one of the last statement or of all of them. Write a sentence for each statement"
+
 /-- `compileGrouped`, and a sentence that says something else than its display is refused (`displayDoubt`), and so is one with a range that introduces a letter in force again (`olderDoubt`), one
 with a condition that says something else than it says in a sentence of its own (`conditionDoubt`), or with `and` for `and that` (`andThatDoubt`), or with `if` for `whenever` (`wheneverDoubt`), or with a statement that has lost the range in front of it (`rangeDoubt`),
 or with a word that a formula writes letter by letter (`Natural.spelledBetween`). -/
 def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let r := compileGrouped envs c s
   if !r.wasRead then r else match (((Natural.spelledBetween s.toks).map (Elab.spelledText true)).orElse fun _ => displayDoubt envs c s r).orElse fun _ =>
-      (((((olderDoubt envs c s r).orElse fun _ => conditionDoubt envs c s).orElse fun _ => andThatDoubt envs c s r).orElse fun _ => wheneverDoubt envs c s r).orElse fun _ => rangeDoubt envs c s r).orElse fun _ => givenDoubt envs c s r with
+      (((((olderDoubt envs c s r).orElse fun _ => conditionDoubt envs c s).orElse fun _ => andThatDoubt envs c s r).orElse fun _ => wheneverDoubt envs c s r).orElse fun _ => rangeDoubt envs c s r).orElse fun _ => (givenDoubt envs c s r).orElse fun _ => divisionDoubt envs c s r with
     | some msg => c.refusing envs s msg
     | none => r
 
