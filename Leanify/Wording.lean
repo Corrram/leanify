@@ -583,6 +583,16 @@ def joinedInline (ts : List PTok) : List PTok :=
 def displaysInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 then (displayAsText s.2).getD s.2 else s.2
 
+/-- Whether a display says the same with its formulas in the line: one formula, alone or with words behind it. Several formulas side by side, or a range without words, are read as a display:
+`\[x>1,\qquad x\in\mathbb{Z}\]` has no word that says what the second formula is. -/
+def wordsKept (seg : List PTok) : Bool := match displaySides seg with
+  | some ([_], .none) | some ([_], .words _) => true
+  | _ => false
+
+/-- `displaysInline`, for the displays that say the same there (`wordsKept`). -/
+def displaysAsLine (ts : List PTok) : List PTok :=
+  (segs ts).flatMap fun s => if s.1 && wordsKept s.2 then (displayAsText s.2).getD s.2 else s.2
+
 /-- The displays of one formula that go on with a range, `$a+b>2$ for all $a>1$ and \[b>1\]`, as formulas of the line: nothing but the place of the formula is
 different in print, and the sentence is read, or refused, as in the line. The label of such a display names no statement. -/
 def rangeDisplaysInline (ts : List PTok) : List PTok :=

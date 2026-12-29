@@ -25404,7 +25404,7 @@ def heldKinds (sc : Scope) (fs : List MT) (b : Bind) (bs : List BindInfo) : M (L
       match ← Elab.heldSort b.name (Math.isBareDomain d0) with
       | none => if Elab.saidReal (← get) b.name then (do if ← Elab.atIndex sc b.name fs then pure (integer b) else pure b) else pure b
       | some true => pure (integer b)
-      | some false => if ← Elab.atIndex sc b.name fs then pure b else pure { b with pred := match b.pred with
+      | some false => if ← Elab.atIndex sc b.name fs then pure (integer b) else pure { b with pred := match b.pred with
           | some (.lam t g (.and i q)) => if i == isInt then some (.lam t g q) else b.pred
           | some (.lam _ _ i) => if i == isInt then none else b.pred
           | p => p }
@@ -31285,15 +31285,15 @@ def statedBehind : Nat → Clause → List (Bool × List Codes × List MT × MT)
 
 /-- The letters that such a condition introduces for its statement alone, whatever the rest of the sentence says of a letter with this name: `x` of `$f(x)\ge0$ for $x\ge0$, and $f(x)<0$ for some
 $x<0$`, `x` and `y` of `If $f'(x)\ge0$ for all $x\in\mathbb{R}$, then $f(x)\le f(y)$ whenever $x\le y$`. The statement names all of its letters. Not a letter that the words of another part give to an
-object (`there is an integer $n$ with $n>5$`): the condition can be about that object. `known`: the letters in force, `always`: those behind `whenever`, `conds`: the conditions in front of the
-clauses `ks`. -/
+object (`there is an integer $n$ with $n>5$`): the condition can be about that object. So it is with a comparison behind `for some`: in `$f(a)=0$ for some real number $a$, and $f(x)>f(a)$ whenever
+$a<x$` the letter `a` can be this number. `known`: the letters in force, `always`: those behind `whenever`, `conds`: the conditions in front of the clauses `ks`. -/
 def ownOfConds (known always : List Codes) (conds : List MT) (ks : List Clause) : List Codes :=
   let objects := conds.flatMap (existsIn 64) ++ ks.flatMap fun k => match k with | .thereIs _ _ => [] | k => existing true 16 k
-  let own (x : Bool × List Codes × List MT × MT) : List Codes :=
+  let own (before : List Codes) (x : Bool × List Codes × List MT × MT) : List Codes :=
     let new := (freeIds 64 [] x.2.2.2).eraseDups.filter fun v => !known.contains v && !x.2.1.contains v && !constName v
     let said := x.2.2.1.flatMap (freeIds 64 [])
-    if new.all said.contains && (x.1 || new.all always.contains) then new else []
-  (((ks.flatMap (statedBehind 16)).flatMap own).eraseDups).filter (!objects.contains ·)
+    if new.all said.contains && (x.1 || new.all always.contains) && !(new.length > 1 && new.any before.contains) then new else []
+  ((ks.zipIdx.flatMap fun (k, i) => (statedBehind 16 k).flatMap (own ((ks.take i).flatMap (existing true 16)))).eraseDups).filter (!objects.contains ·)
 
 /-- The letters of `ownOfConds` that the rest of the sentence names only below phrases of its own. -/
 def ownBehind (known always : List Codes) : Grammar.Sent → List Codes
@@ -48107,9 +48107,10 @@ def displayGroupsText : Codes :=
   w!"the words do not say whether the last statement of the display belongs to the condition in front of it: \"$A$ if $B$, and $C$\" states $C$ by itself, and in a display it may be a condition as $B$ is. Write `and` without a comma between two conditions, and a statement beside them in a sentence of its own"
 
 /-- Whether a finding of the sentence with its formulas in the line is about how the statements group, so that a display can answer it: `Then $a>1$ and \[b>2\quad\text{if }c>3.\]` says of
-which statement the condition is one. A display does not say what a letter means that is introduced again, or whether an object is one for all values. -/
+which statement the condition is one. A display does not say what a letter means that is introduced again, or whether an object is one for all values, and `Then \[A\text{ if and only if }B,\] and $C$
+for all $x>1$.` leaves open whether the range is about both statements. -/
 def answeredByDisplay (msg : Codes) : Bool :=
-  [w!"can be grouped in two ways", w!"alone or of both", w!"alone or about", w!"a later statement of the sentence has a range or a condition of its own",
+  [w!"can be grouped in two ways", w!"alone or of both", w!"a later statement of the sentence has a range or a condition of its own",
     w!"the letter of the condition at the end stands for the arguments of the function"].any fun p => Lex.hasInfix p msg
 
 /-- `compileNoted`, where a sentence with a display states what the same words state with its formulas in the line, `Then $x^2>x$ if $x>1$.` for `Then \[x^2>x\quad\text{if }x>1.\]`: so it is read,
@@ -48118,7 +48119,7 @@ with the punctuation at the end of a formula behind it. The sentence as it stand
 less than the words (`Compile.refusedDisplay`). A finding of the line stands, if it is not one that the display answers (`answeredByDisplay`). `Then \[A,\qquad B.\]` is one claim, `A` and `B`, where the line makes two of it. -/
 def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let toks := Flex.punctuationOut s.toks
-  let line := Flex.punctuationOut (Flex.displaysInline (Flex.rangeDisplaysInline toks))
+  let line := Flex.punctuationOut (Flex.displaysAsLine (Flex.rangeDisplaysInline toks))
   if line == toks then compileNoted envs c { s with toks } else
   let l := { compileNoted envs { c with drawn := groupsDrawn toks line } { s with toks := line } with drawn := [] }
   let displays : List (List PTok) := (Flex.segs toks).filterMap fun x => if x.1 then some x.2 else none
@@ -49289,8 +49290,9 @@ def realNamed : Natural.Items → List Nat
 /-- The sentences of an article, where the results in which `k` stands as a constant and nothing asks for an integer have `$k>0$` as a bound on a real number (`realConstant`). A display with
 words is read as in the line. What the running text says of `k` counts in its section, and a convention (`Throughout, $k$ denotes an integer.`) in the whole article. -/
 def realConstants (ss0 : List Sentence) : List Sentence :=
-  if !ss0.any (fun s => (match s.ctx.kind with | .result n => n != w!"definition" | _ => false) && writesSign s.toks) then ss0 else
-  let ss := ss0.map fun s => if s.ctx.kind != .text && Flex.hasDisplayWords s.toks then { s with toks := Flex.displaysInline (Flex.punctuationOut s.toks) } else s
+  -- (`&` in a row stands between a letter and its sign)
+  if !ss0.any (fun s => (match s.ctx.kind with | .result n => n != w!"definition" | _ => false) && writesSign (s.toks.filter (·.tok != .msym 38))) then ss0 else
+  let ss := ss0.map fun s => if s.ctx.kind != .text && Flex.hasDisplayWords s.toks then { s with toks := Flex.displaysAsLine (Flex.punctuationOut s.toks) } else s
   let marked : List (Nat × Codes × Nat) := ss.flatMap fun s => match s.ctx.kind with
     | .result n => if n == w!"definition" || !writesSign s.toks then [] else ((Natural.items s.toks).filterMap signAlone).eraseDups.map fun v => (s.ctx.env, s.ctx.key, v)
     | _ => []

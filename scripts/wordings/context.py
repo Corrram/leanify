@@ -190,6 +190,9 @@ def test(read, part=slice(None)):
             elif s["read"] and t.startswith(("As usual, ", "Recall that ")):
                 # (a definition that the vocabulary has: the claims name it, or say what it says)
                 yield "skipped", t, []
+            elif not s["read"] and any("has a meaning of its own in this article" in w for _, w in s["why"]):
+                # (a word that the article defines for functions, beside a symbol for a function: it asks for other words)
+                yield "unread", t, []
             else:
                 said = [w for _, w in s["why"]]
                 info = [f"after a {name} in which its letters are {what}:", *said, *s["claims"], "alone:", *r["claims"]]

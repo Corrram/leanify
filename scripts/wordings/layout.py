@@ -133,10 +133,30 @@ def accents(report):
     )
 
 
+def statements(claim):
+    """The claims `A` and `B` of a claim `A \\land B`: a display of two statements is one claim, and the line has one for each."""
+    depth, start, cuts = 0, 0, []
+    for m in re.finditer(r"\\left|\\right|[({\[]|[)}\]]|,\\ |\\land\b|\\lor\b|\\Rightarrow\b|\\Leftrightarrow\b|\\exists\b", claim):
+        t = m.group()
+        if t in "({[":
+            depth += 1
+        elif t in ")}]":
+            depth -= 1
+        elif depth == 0 and t == ",\\ ":
+            start, cuts = m.end(), []
+        elif depth == 0 and t == "\\land":
+            cuts.append(m.span())
+        elif depth == 0 and t in ("\\lor", "\\Rightarrow", "\\Leftrightarrow", "\\exists"):
+            return [claim]
+    ends = [a for a, _ in cuts] + [len(claim)]
+    return [claim[:start] + claim[a:b].strip() for a, b in zip([start] + [b for _, b in cuts], ends)]
+
+
 def same(a, b):
     """Whether two reports say the same. A claim may have a variable in front of it in one layout that it does not name."""
     less = [dict(accents(r), claims=[needed(c) for c in accents(r)["claims"]]) for r in (a, b)]
-    return pairs.same(a, b) or pairs.same(*less)
+    split = [dict(r, claims=[needed(s) for c in r["claims"] for s in statements(c)]) for r in less]
+    return pairs.same(a, b) or pairs.same(*less) or pairs.same(*split)
 
 
 def layouts(text):
