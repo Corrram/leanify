@@ -29899,8 +29899,8 @@ def lettersNamed (sc : Scope) (t : Tm) : Tm :=
   (relocate (sc.map fun x => some (.glob (code x.1 x.2))) t).getD t
 
 /-- A statement in a form that does not depend on the order of its variables and of its conditions, nor on numbers that it only carries (`∀ x y, 0 < x → 0 < y → 1 < y + 1`): the types of its
-variables, its conditions, and what it says under them. -/
-def statementForm (t : Tm) : List Ty × List Tm × Tm :=
+variables with their letters, its conditions, and what it says under them. `vars` are the letters of the first variables of `t`, an empty one is none. -/
+def statementNamed (vars : List Codes) (t : Tm) : List (Ty × Codes) × List Tm × Tm :=
   let rec peel : Nat → List Ty → List (Nat × Tm) → Tm → List Ty × List (Nat × Tm) × Tm
     | 0, ts, hs, t => (ts, hs, t)
     | f + 1, ts, hs, t => match t with
@@ -29927,7 +29927,12 @@ def statementForm (t : Tm) : List Ty × List Tm × Tm :=
   let order := used ++ (List.range n).filter fun i => !used.contains i && !idle i
   let targets := (List.range n).map fun i => (order.findIdx? (· == i)).map Tm.loc
   let placed (t : Tm) : Tm := (relocate targets t).getD t
-  (order.map fun i => (ts[n - 1 - i]?).getD .real, (hs.filter fun h => (names h).all order.contains).map placed, placed q)
+  (order.map fun i => ((ts[n - 1 - i]?).getD .real, (vars[n - 1 - i]?).getD []), (hs.filter fun h => (names h).all order.contains).map placed, placed q)
+
+/-- `statementNamed` without the letters. -/
+def statementForm (t : Tm) : List Ty × List Tm × Tm :=
+  let (ts, hs, q) := statementNamed [] t
+  (ts.map (·.1), hs, q)
 
 /-- What the sentence of `c` has stated, where `old` is the state before it and `now` the one behind it: its claims and its assumptions, without the words that a number is an integer, and the
 number of its assumptions. A letter of the running text says that itself (`for all $n>1$` after `Throughout, $n$ denotes a real number.`). -/
@@ -29975,21 +29980,107 @@ def sameClaims (c : SentCtx) (old x y : St) : Bool :=
   let (xs, ys) := (each x, each y)
   only x && only y && x.envBinders == y.envBinders && !xs.isEmpty && xs.length == ys.length && xs.all (fun a => ys.any (same a)) && ys.all fun b => xs.any (same b)
 
-/-- Whether two readings `x` and `y` of the sentence `c.idx` say the same, each part of a conjunction by itself: they claim and assume the same, define the same, and introduce the same
-letters. -/
-def sameParts (c : SentCtx) (old x y : St) : Bool :=
-  let each (s : St) : List (List Ty × List Tm × Tm) := (statesNow c old s).1.flatMap (eachConclusion 64)
-  let alike (a b : List Tm) : Bool := a.all b.contains && b.all a.contains
-  let same (a b : List Ty × List Tm × Tm) : Bool := a.1 == b.1 && a.2.2 == b.2.2 && alike a.2.1 b.2.1
-  let kind (b : BindInfo) : List Tm := match b.pred with
-    | some (.lam _ d p) => d :: Tm.conjuncts (betaDeep 16 p)
-    | some p => [p]
-    | none => []
-  let letter (a b : BindInfo) : Bool := a.name == b.name && a.ty == b.ty && alike (kind a) (kind b)
-  let (xs, ys) := (each x, each y)
-  let (us, vs) := (x.envBinders, y.envBinders)
-  x.values.drop old.values.length == y.values.drop old.values.length && us.all (fun a => vs.any (letter a)) && vs.all (fun a => us.any (letter a)) &&
-    xs.all (fun a => ys.any (same a)) && ys.all fun b => xs.any (same b)
+/-- The name of a letter as a term for itself, as in `lettersNamed`. The `i`-th variable without a letter is named by its place. -/
+def letterGlob (ty : Ty) (v : Codes) (i : Nat) : Tm :=
+  let v := if v.isEmpty then [63, i] else v
+  .glob ((if ty == .real then v else v ++ [95]).foldl (fun n c => n * 1114112 + c + 1) 1)
+
+/-- The conclusions of a statement (`statementNamed`), each by itself under those of its conditions that speak of its variables, with each letter under its name. -/
+def namedConclusions : Nat → List (Ty × Codes) × List Tm × Tm → List Tm
+  | 0, (_, hs, q) => [hs.foldr Tm.imp q]
+  | f + 1, (ts, hs, q) =>
+    let named (x : List (Ty × Codes) × List Tm × Tm) : Tm :=
+      let t := x.2.1.foldr Tm.imp x.2.2
+      (relocate (x.1.zipIdx.map fun ((ty, v), i) => some (letterGlob ty v i)) t).getD t
+    match q with
+    | .and a b => namedConclusions f (ts, hs, a) ++ namedConclusions f (ts, hs, b)
+    | q =>
+      -- (`.loc 0` is the first of `ts`)
+      let us := ts.reverse
+      match statementNamed (us.map (·.2)) (us.foldr (fun x b => Tm.all x.1 b) (hs.foldr Tm.imp q)) with
+      | (ts, hs, .and a b) => namedConclusions f (ts, hs, a) ++ namedConclusions f (ts, hs, b)
+      | x => [named x]
+
+/-- A statement with each letter under its name: its conditions, and what it says under them. `vars`: the letters of its first variables. -/
+def statementWhole (vars : List Codes) (t : Tm) : List Tm × Tm :=
+  let named (ts : List (Ty × Codes)) (t : Tm) : Tm := (relocate (ts.zipIdx.map fun ((ty, v), i) => some (letterGlob ty v (ts.length - 1 - i))) t).getD t
+  let rec peel : Nat → List (Ty × Codes) → List Codes → List Tm → Tm → List Tm × Tm
+    | 0, ts, _, hs, t => (hs, named ts t)
+    | f + 1, ts, vs, hs, t => match t with
+      | .all ty b => peel f ((ty, vs.head?.getD []) :: ts) (vs.drop 1) hs b
+      | .imp p b => peel f ts vs (hs ++ ((Tm.conjuncts (betaDeep 16 p)).filter (· != .tt)).map (named ts)) b
+      | t => (hs, named ts t)
+  peel 200 [] vars [] t
+
+/-- The statements that `and`, `or`, `not` and the arrows join in `t`. -/
+def truthParts : Tm → List Tm
+  | .and a b | .or a b | .imp a b | .iff a b => truthParts a ++ truthParts b
+  | .not a => truthParts a
+  | .tt => []
+  | t => [t]
+
+/-- `t` with `.loc i` for its part (`truthParts`) at the place `i`. -/
+def placedParts (place : Tm → Nat) : Tm → Tm
+  | .and a b => .and (placedParts place a) (placedParts place b)
+  | .or a b => .or (placedParts place a) (placedParts place b)
+  | .imp a b => .imp (placedParts place a) (placedParts place b)
+  | .iff a b => .iff (placedParts place a) (placedParts place b)
+  | .not a => .not (placedParts place a)
+  | .tt => .tt
+  | t => .loc (place t)
+
+/-- Whether `t` (`placedParts`) holds where its `i`-th part holds if the `i`-th binary digit of `n` is one. -/
+def trueAt (n : Nat) : Tm → Bool
+  | .and a b => trueAt n a && trueAt n b
+  | .or a b => trueAt n a || trueAt n b
+  | .imp a b => !trueAt n a || trueAt n b
+  | .iff a b => trueAt n a == trueAt n b
+  | .not a => !trueAt n a
+  | .loc i => n / 2 ^ i % 2 == 1
+  | _ => true
+
+/-- Whether the statements `xs` say together what the statements `ys` say, whatever the parts say that `and`, `or`, `not` and the arrows join: a truth table. Two quantified parts are one part
+where this holds under their quantifiers. -/
+def sameTruth : Nat → List Tm → List Tm → Bool
+  | 0, xs, ys => xs.all ys.contains && ys.all xs.contains
+  | f + 1, xs, ys =>
+    let (ps, qs) := (xs.filter (!ys.contains ·), ys.filter (!xs.contains ·))
+    let one (a b : Tm) : Bool := a == b || match a, b with
+      | .ex s p, .ex t q | .all s p, .all t q => s == t && sameTruth f [p] [q]
+      | _, _ => false
+    let same (xs ys : List Tm) : Bool :=
+      let parts := ((xs ++ ys).flatMap truthParts).foldl (fun (acc : List Tm) a => if acc.any (one · a) then acc else acc ++ [a]) []
+      let place (t : Tm) : Nat := (parts.findIdx? (one · t)).getD 0
+      let (xs, ys) := (xs.map (placedParts place), ys.map (placedParts place))
+      parts.length ≤ 12 && (List.range (2 ^ parts.length)).all fun n => xs.all (trueAt n) == ys.all (trueAt n)
+    (ps.isEmpty && qs.isEmpty) || same ps qs || (ps.length < xs.length && same xs ys)
+
+/-- What is known of the letters in force behind the sentence `c.idx`, and what it assumes, each letter under its name. Without the words that a number is an integer, and that a function
+is `0` outside its domain. -/
+def knownBehind (c : SentCtx) (now : St) : List Tm :=
+  let letters := now.fixedAt c.ctx.sec ++ now.envBinders
+  let new := (now.envHyps.filter fun h => h.env == c.ctx.env && h.sent == c.idx).map (·.clause)
+  let assumed : List Tm := match ((statedTerms c new).run.run now).1 with
+    | .ok ts => ts
+    | .error _ => []
+  let rec outside : Tm → Bool
+    | .all _ b => outside b
+    | .imp (.not _) (.eq _ (.num 0)) => true
+    | _ => false
+  let (hs, _) := statementWhole (letters.map (·.name)) (withoutInts (wrap letters (assumed.foldr Tm.imp .tt)))
+  -- (`$A(n)$ and $B$ for all $n$` is `$A(n)$ for all $n$` and `$B$`)
+  (hs.filter (!outside ·)).flatMap fun h => namedConclusions 64 (statementNamed [] h)
+
+/-- Whether two readings `x` and `y` of the sentence `c.idx` say the same, by truth tables (`sameTruth`): they define the same, and claim the same; or claim nothing, introduce the same letters and
+know the same of them. A claim says the same without a condition that some numbers satisfy and that is about none of its letters, and with other names of its letters. -/
+def saysSame (c : SentCtx) (old x y : St) : Bool :=
+  let claims (s : St) : List Claim := s.claims.drop old.claims.length
+  let parts (named : Bool) (s : St) : List Tm := (claims s).flatMap fun k => namedConclusions 64 (statementNamed (if named then k.vars else []) (withoutInts k.body))
+  let whole (s : St) : List Tm := (claims s).map fun k => let (hs, q) := statementWhole k.vars (withoutInts k.body); hs.foldr Tm.imp q
+  let letters (s : St) : List (Codes × Ty) := s.envBinders.map fun b => (b.name, b.ty)
+  x.values.drop old.values.length == y.values.drop old.values.length && (claims x).isEmpty == (claims y).isEmpty &&
+    if (claims x).isEmpty then (letters x).all (letters y).contains && (letters y).all (letters x).contains && sameTruth 4 (knownBehind c x) (knownBehind c y)
+    else sameTruth 4 (parts true x) (parts true y) || sameTruth 4 (parts false x) (parts false y) || sameTruth 4 (whole x) (whole y)
 
 /-- Whether the words `b` introduce `v` as a sequence `(v_n)` or as a list, and not as a number beside it. -/
 def introducesList (v : Codes) : Nat → Bind → Bool
@@ -41642,7 +41733,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let ts := match Natural.rangeWithConditions standing true (Natural.items body) with
       | some is => Natural.flat is ++ asWritten.drop body.length
       | none => asWritten
-    (ts, { st0 with pendingFinding := Natural.statementOrCondition standing ts })
+    (ts, { st0 with pendingFinding := (Natural.statementOrCondition standing ts).orElse fun _ => Natural.statementBehindCondition standing ts })
   -- (`Suppose that $f\ge0$ and $g\ge0$ for $x>0$.`)
   let st0 := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"whenever") || !Natural.joinedBeforeRange asWritten then st0 else
     { st0 with turn := { st0.turn with joined := true } }
@@ -48147,18 +48238,35 @@ def Flex.severalStatements (seg : List PTok) : Bool := match Flex.displaySides s
     | _ => true
   | _ => false
 
-/-- The finding about the sentence `s`, where its reading `x` says something else than its display: than the same words with the statements of the display in the line (`Flex.severalStatements`),
-or than the sentence with each display as one formula, `$(A\land B)$` for `\[A\quad\text{and}\quad B\]` (`Flex.linkedDisplay`), also where no form reads this one. -/
+/-- What a reader sees as one statement: a display of several statements as one formula (`Flex.displayAsFormula`). -/
+def Flex.displayTogether (seg : List PTok) : Option (List PTok) := Flex.displayAsFormula (Flex.severalStatements seg) seg
+
+/-- Whether words directly beside a display may divide the statements that it puts together: `$A$ or \[B\quad\text{and}\quad C\]`, `\[A\quad\text{if }B\] and $C$`. -/
+def Flex.linkedDisplay (ts : List PTok) : Bool :=
+  let ss := Flex.segs ts
+  let words (i : Nat) : List Codes := match ss[i]? with
+    | some (false, ws) => ws.filterMap Grammar.textWord
+    | _ => []
+  ss.zipIdx.any fun (s, i) => s.1 && (Flex.displayTogether s.2).isSome &&
+    let behind := words (i + 1)
+    let before := if i == 0 then [] else words (i - 1)
+    -- (`If \[A\text{ or }B,\] then`)
+    let before := if before.getLast? == some w!"if" && behind.head? == some w!"then" then before.dropLast else before
+    (before ++ behind).any fun w => [w!"or", w!"if", w!"iff", w!"only", w!"unless", w!"when", w!"whenever", w!"provided", w!"implies", w!"imply", w!"assuming", w!"once",
+      w!"either", w!"neither", w!"nor", w!"and", w!"but", w!"while", w!"whereas"].contains w
+
+/-- The finding about the sentence `s`, where its reading `x` says something else than its display (`Compile.saysSame`): than the same words with the statements of the display in the line
+(`Flex.severalStatements`), or than the sentence with each display as one formula, `$(A\land B)$` for `\[A\quad\text{and}\quad B\]` (`Flex.linkedDisplay`). -/
 def displayDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (x : CState) : Option Codes :=
   let toks := Flex.punctuationOut s.toks
   let at' : Compile.SentCtx := { ctx := s.ctx, target := 0, idx := c.idx }
   let same (ts : List PTok) : Option Bool :=
     let y := compileNoted envs c { s with toks := Flex.punctuationOut ts }
-    if y.wasRead then some (Compile.sameParts at' c.st x.st y.st) else none
+    if y.wasRead then some (Compile.saysSame at' c.st x.st y.st) else none
   let apart := (Flex.segs toks).flatMap fun q => if q.1 then (Flex.displayAsText q.2 (if Flex.severalStatements q.2 then some false else none)).getD q.2 else q.2
   if (Flex.segs toks).any (fun q => q.1 && Flex.severalStatements q.2) && same apart == some false then some displayApartText else
-  let grouped := (Flex.segs toks).flatMap fun q => if q.1 then ((Flex.displayAsFormula q.2).map (·.2)).getD q.2 else q.2
-  if Flex.linkedDisplay toks && same (Flex.displaysInline grouped) != some true then some displaySplitText else none
+  let grouped := (Flex.segs toks).flatMap fun q => if q.1 then (Flex.displayTogether q.2).getD q.2 else q.2
+  if Flex.linkedDisplay toks && same (Flex.displaysInline grouped) == some false then some displaySplitText else none
 
 /-- `compileNoted`, where a sentence with a display states what the same words state with its formulas in the line, `Then $x^2>x$ if $x>1$.` for `Then \[x^2>x\quad\text{if }x>1.\]`: so it is read,
 with the punctuation at the end of a formula behind it. The sentence as it stands is read where these words are not. A display also groups what stands in it: `Then $f$ is positive if
@@ -48222,7 +48330,6 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
     let (c, _) ← acc
     let r := read c ts
     if r.wasRead then some (r, (r.st.claims.drop c.st.claims.length).map fun k => Compile.statementForm k.body) else none) (some (c, []))
-  let alike (a b : List Tm) : Bool := a.all b.contains && b.all a.contains
   (Flex.heldConditions (Flex.punctuationOut s.toks)).findSome? fun k => do
     if !Flex.mixesLinks (!k.before.isEmpty) k.cond then none
     let (c1, _) ← run c k.before
@@ -48230,15 +48337,15 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
     let c2 := read c1 (Flex.W at' w!"suppose" :: Flex.W at' w!"that" :: k.cond ++ [⟨.punct 46, at', false⟩])
     match c2.outcomesRev.head? with
     | some (.failed e) =>
-      if e.isFinding && [w!"can be grouped", w!"last statement alone", w!"chain of equivalences", w!"one more condition of the range", w!"whether the statement holds in every case"].any
-        (Lex.hasInfix · e.detail) then some e.detail else none
+      if e.isFinding && [w!"can be grouped", w!"last statement alone", w!"chain of equivalences", w!"one more condition of the range", w!"whether the statement holds in every case",
+        w!"may go on with the condition"].any (Lex.hasInfix · e.detail) then some e.detail else none
     | some (.compiled _ _) => do
       let d := Flex.neutralClaim (c1.st.envBinders.map (·.name) ++ (c1.st.fixedAt s.ctx.sec).map (·.name)) k.cond
       if d.isEmpty then none
       let (_, ys) ← run c2 [Flex.W at' w!"then" :: d ++ [⟨.punct 46, at', false⟩]]
       let (_, xs) ← run c (k.whole d)
       -- (`If there is an $x>0$ with …`: such an `x` is a letter of the sentence of its own, and the two are not compared)
-      if xs.length == ys.length && (xs.zip ys).all (fun (a, b) => a.1 == b.1 && a.2.2 == b.2.2) && (xs.zip ys).any (fun (a, b) => !alike a.2.1 b.2.1) then some conditionText else none
+      if xs.length == ys.length && (xs.zip ys).all (fun (a, b) => a.1 == b.1 && a.2.2 == b.2.2) && (xs.zip ys).any (fun (a, b) => !Compile.sameTruth 4 a.2.1 b.2.1) then some conditionText else none
     | _ => none
 
 /-- `compileGrouped`, and a sentence that says something else than its display is refused (`displayDoubt`), and so is one with a condition that says something else than it says in a sentence of

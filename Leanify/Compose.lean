@@ -2614,8 +2614,8 @@ def eval : Nat → Env → Place → List Run → R Got
         if !sameGrouping a.clause b.clause then unclear unclearDisplay
         return { ← eval f e pl line with hard := true }
       | (.ok _, .error .unread) => return { ← eval f e pl line with hard := true }
-      -- (the display does not say what a chain of equivalences means)
-      | (.error (.unclear msg), .ok _) => if msg == unclearChain then unclear msg else return ← eval f e pl (← shown f e rs)
+      -- (the display does not say what a chain of equivalences means, nor whether a range behind the next statement is about its statements too)
+      | (.error (.unclear msg), .ok _) => if msg == unclearChain || msg == unclearRangeBeside then unclear msg else return ← eval f e pl (← shown f e rs)
       | (.error .unread, .ok _) => unclear unclearDisplay
       | (_, .error (.unclear msg)) | (.error (.unclear msg), _) => unclear msg
       | (.error .unread, .error .unread) => unread

@@ -556,9 +556,9 @@ def hasArrow (seg : List PTok) : Bool := match displaySides seg with
   | some (sides, _) => sides.any fun q => (arrowsAsWords q).isSome
   | none => false
 
-/-- What a reader sees as one statement: a display of statements that a word or an arrow joins, as one formula, `\[(A\land B)\]` for `\[A\quad\text{and}\quad B\]`, with whether `and` alone joins
-them. None for a display that says something else, or more than that. -/
-def displayAsFormula (seg : List PTok) : Option (Bool × List PTok) := do
+/-- What a reader sees as one statement: a display of statements that a word or an arrow joins, as one formula, `\[(A\land B)\]` for `\[A\quad\text{and}\quad B\]`, and for `\[A,\qquad B\]` if its
+formulas are statements (`several`). None for a display that says something else, or more than that. -/
+def displayAsFormula (several : Bool) (seg : List PTok) : Option (List PTok) := do
   let (o, _, labels, c) ← displayBody seg
   let (sides, last) ← displaySides seg
   let mk (t : Tok) : PTok := ⟨t, o.pos, true⟩
@@ -567,38 +567,23 @@ def displayAsFormula (seg : List PTok) : Option (Bool × List PTok) := do
   let brackets (q : List PTok) : List PTok := mk (.msym 40) :: bare q ++ [mk (.msym 41)]
   let joined (sign : Codes) (qs : List (List PTok)) : List PTok := ((qs.map brackets).intersperse [mk (.cmd sign)]).flatten
   let closing (q : List PTok) : List PTok := (q.reverse.takeWhile ends).reverse
-  let shown (allAnd : Bool) (inside q : List PTok) : Bool × List PTok := (allAnd, o :: labels ++ brackets inside ++ closing q ++ [c])
+  let shown (inside q : List PTok) : List PTok := o :: labels ++ brackets inside ++ closing q ++ [c]
   match sides, last with
-  | [q], .none => if (arrowsAsWords (bare q)).isSome then some (shown false q q) else none
+  | [q], .none => if (arrowsAsWords (bare q)).isSome then some (shown q q) else none
+  | _ :: _ :: _, .none => if several then some (shown (joined w!"land" sides) (sides.getLast?.getD [])) else none
   | _, .words [(true, ws), (false, q)] =>
     let said := ws.filterMap Grammar.textWord
-    if said == [w!"and"] || said == [w!"and", w!"that"] then some (shown true (joined w!"land" (sides ++ [q])) q) else match sides with
+    if said == [w!"and"] || said == [w!"and", w!"that"] then some (shown (joined w!"land" (sides ++ [q])) q) else match sides with
       | [p] =>
-        if said == [w!"or"] || said == [w!"or", w!"that"] then some (shown false (joined w!"lor" [p, q]) q)
+        if said == [w!"or"] || said == [w!"or", w!"that"] then some (shown (joined w!"lor" [p, q]) q)
         else if [[w!"if", w!"and", w!"only", w!"if"], [w!"iff"], [w!"exactly", w!"if"], [w!"exactly", w!"when"], [w!"precisely", w!"if"], [w!"precisely", w!"when"]].contains said then
-          some (shown false (joined w!"iff" [p, q]) q)
-        else if [[w!"implies"], [w!"implies", w!"that"], [w!"only", w!"if"], [w!"only", w!"when"]].contains said then some (shown false (joined w!"implies" [p, q]) q)
+          some (shown (joined w!"iff" [p, q]) q)
+        else if [[w!"implies"], [w!"implies", w!"that"], [w!"only", w!"if"], [w!"only", w!"when"]].contains said then some (shown (joined w!"implies" [p, q]) q)
         else if [[w!"if"], [w!"when"], [w!"whenever"], [w!"provided"], [w!"provided", w!"that"], [w!"assuming"], [w!"assuming", w!"that"], [w!"once"]].contains said then
-          some (shown false (joined w!"implies" [q, p]) q)
+          some (shown (joined w!"implies" [q, p]) q)
         else none
       | _ => none
   | _, _ => none
-
-/-- Whether words directly beside a display may divide the statements that it puts together: `$A$ or \[B\quad\text{and}\quad C\]`, `\[A\quad\text{if }B\] and $C$`. -/
-def linkedDisplay (ts : List PTok) : Bool :=
-  let ss := segs ts
-  let words (i : Nat) : List Codes := match ss[i]? with
-    | some (false, ws) => ws.filterMap Grammar.textWord
-    | _ => []
-  ss.zipIdx.any fun (s, i) => s.1 && match displayAsFormula s.2 with
-    | none => false
-    | some (allAnd, _) =>
-      let behind := words (i + 1)
-      let before := if i == 0 then [] else words (i - 1)
-      -- (`If \[A\text{ or }B,\] then`)
-      let before := if before.getLast? == some w!"if" && behind.head? == some w!"then" then before.dropLast else before
-      (before ++ behind).any fun w => [w!"or", w!"if", w!"iff", w!"only", w!"unless", w!"when", w!"whenever", w!"provided", w!"implies", w!"imply", w!"assuming", w!"once",
-        w!"either", w!"neither", w!"nor"].contains w || (!allAnd && [w!"and", w!"but", w!"while", w!"whereas"].contains w)
 
 /-- A condition inside a sentence, `with $A$ or $B$`, `, and suppose that $A$ or $B$`, `If $A$ or $B$, then`: sentences that say what stands in front of it, the condition, and the sentences that
 hold it where it stands, in front of the conclusion `d`. -/
@@ -627,45 +612,56 @@ def heldConditions (ts : List PTok) : List HeldCondition :=
   let word (w : Codes) : PTok := W at' w
   let conclusion (d : List PTok) : List PTok := sent (word w!"then" :: d)
   let noComma (xs : List (PTok × Bool)) : List (PTok × Bool) := (xs.reverse.dropWhile fun t => isSign 44 t || is w!"and" t).reverse
-  -- (`such that`, and `with` in front of a formula)
+  -- (`such that`, and `with`, `satisfying` or `, where` in front of a formula)
   let such (xs : List (PTok × Bool)) : Option (List (PTok × Bool) × List (PTok × Bool)) :=
-    (splitAtWords [w!"such", w!"that"] [] xs).orElse fun _ => (splitAtWords [w!"with"] [] xs).filter fun (_, r) => r.head?.any (!·.2)
+    ((splitAtWords [w!"such", w!"that"] [] xs).orElse fun _ => [w!"with", w!"satisfying", w!"where"].findSome? fun w =>
+      (splitAtWords [w] [] xs).filter fun (_, r) => r.head?.any (!·.2)).map fun (np, s) => (noComma np, s)
+  -- (`$x$ and $y$ are real numbers such that $A$ or $B$`)
+  let ofLetters (s : List (PTok × Bool)) (whole : List PTok → List (List PTok)) : Option HeldCondition := do
+    let (letters, r) ← [w!"is", w!"are"].findSome? fun w => (splitAtWords [w] [] s).filter fun (letters, _) => !letters.isEmpty && letters.all fun t => !t.2 || is w!"and" t || isSign 44 t
+    let (np, s) ← such r
+    some ⟨[sent (word w!"let" :: toks letters ++ word w!"be" :: toks np)], toks s, whole⟩
   let ofLet : Option HeldCondition := do
     if !body.head?.any (fun t => [w!"let", w!"fix", w!"take", w!"choose", w!"consider"].any (is · t)) then none
     let (np, s) ← such body
     some ⟨[sent (toks np)], toks s, fun d => [ts, conclusion d]⟩
   let ofSuppose : Option HeldCondition := do
     let (front, s) ← (splitAtWords [w!"suppose", w!"that"] [] body).orElse fun _ => splitAtWords [w!"assume", w!"that"] [] body
-    if front.isEmpty then none
+    if front.isEmpty then ofLetters s (fun d => [ts, conclusion d]) else
     some ⟨[sent (toks (noComma front))], toks s, fun d => [ts, conclusion d]⟩
   let ofIf : Option HeldCondition := do
     if !body.head?.any (is w!"if") then none
     let (s, _) ← splitAtWords [w!"then"] [] (body.drop 1)
     let whole (d : List PTok) : List (List PTok) := [sent (toks (body.take 1 ++ s) ++ word w!"then" :: d)]
     let s := (s.reverse.dropWhile (isSign 44)).reverse
-    -- (`If $x$ and $y$ are real numbers such that $A$ or $B$, then`)
-    let ofLetters : Option HeldCondition := do
-      let (letters, r) ← (splitAtWords [w!"is"] [] s).orElse fun _ => splitAtWords [w!"are"] [] s
-      if letters.any fun t => t.2 && !(is w!"and" t || isSign 44 t) then none
-      let (np, s) ← such r
-      some ⟨[sent (word w!"let" :: toks letters ++ word w!"be" :: toks np)], toks s, whole⟩
-    some (ofLetters.getD ⟨[], toks s, whole⟩)
-  -- (`… for all real numbers $x$ and $y$ with $A$ or $B$`, and in front of the statement)
+    some ((ofLetters s whole).getD ⟨[], toks s, whole⟩)
+  -- (`… for all real numbers $x$ and $y$ with $A$ or $B$`, and in front of the statement; `Given real numbers $x$ and $y$ with $A$ or $B$, we have …`)
   let ofAll : Option HeldCondition := do
-    let (q, front, r) ← [w!"all", w!"every", w!"each", w!"any"].findSome? fun q => (splitAtWords [w!"for", q] [] body).map fun (a, b) => (q, a, b)
-    let (np, s) ← such r
+    let (q, front, r) ← if body.head?.any (is w!"given") then some (w!"all", [], body.drop 1) else
+      [w!"all", w!"every", w!"each", w!"any"].findSome? fun q => (splitAtWords [w!"for", q] [] body).map fun (a, b) => (q, a, b)
+    -- (`For all real numbers $x$ and $y$, if $A$ or $B$, then …`)
+    let inner : Option (List (PTok × Bool) × List (PTok × Bool)) := do
+      if !front.isEmpty then none
+      let (np, s) ← splitAtWords [w!"if"] [] r
+      if !np.getLast?.any (isSign 44) then none
+      let (s, _) ← splitAtWords [w!"then"] [] s
+      some (noComma np, (s.reverse.dropWhile (isSign 44)).reverse)
+    let (np, s) ← inner.orElse fun _ => such r
     let noun := np.takeWhile (·.2)
     let letters := np.dropWhile (·.2)
     if noun.isEmpty || letters.isEmpty then none
     let vowel : Bool := (noun.head?.bind fun t => Grammar.textWord t.1).any fun w => w.head?.any [97, 101, 105, 111, 117].contains
     let article : List PTok := if q == w!"all" then [] else [word (if vowel then w!"an" else w!"a")]
     let first := sent (word w!"let" :: toks letters ++ word w!"be" :: article ++ toks noun)
-    if front.isEmpty then do
+    if inner.isSome then
+      let upTo := body.take (body.length - r.length + np.length + 2 + s.length)
+      some ⟨[first], toks s, fun d => [sent (toks upTo ++ ⟨.punct 44, at', false⟩ :: word w!"then" :: d)]⟩
+    else if front.isEmpty then do
+      -- (behind the condition a comma, or none: `such that $A$ or $B$ we have …`)
       let (s, _) ← splitAtWords [w!"we", w!"have"] [] s
-      if !s.getLast?.any (isSign 44) then none
       let upTo := body.take (body.length - r.length + np.length)
       let link := (r.drop np.length).take (r.length - np.length - (such r |>.map (·.2.length)).getD 0)
-      some ⟨[first], toks s.dropLast, fun d => [sent (toks (upTo ++ link ++ s) ++ word w!"we" :: word w!"have" :: d)]⟩
+      some ⟨[first], toks (s.reverse.dropWhile (isSign 44)).reverse, fun d => [sent (toks (upTo ++ link ++ s) ++ word w!"we" :: word w!"have" :: d)]⟩
     else some ⟨[first], toks s, fun d => [sent (word w!"then" :: d ++ toks (body.drop front.length))]⟩
   [ofLet, ofSuppose, ofIf, ofAll].filterMap id
 

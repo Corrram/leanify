@@ -269,9 +269,19 @@ def listedIn (ts : List PTok) : Option (List Codes) :=
 /-- The letters of a list in a formula (`$x_1,\dots,x_n$`, `$a,b_1$`), without those of the subscripts. -/
 def listed (ts : List PTok) : Option (List Codes) := listedIn (bodyOf ts)
 
-/-- A formula that says something: with a relation, or of several rows. Not `f\colon A\to B`. -/
+/-- Whether a formula is made of statements that a logical sign joins in brackets, `((x>0)\land(y>0))`, `(x>0\iff y>0)`. -/
+def joinsInBrackets (b : List PTok) : Bool :=
+  let sign (p : PTok) : Bool := match p.tok with | .cmd n => (Math.wIff ++ Math.wImp ++ Math.wOr ++ Math.wAnd).contains n | _ => false
+  let rec says : Nat → List PTok → Bool
+    | 0, _ => false
+    | f + 1, b =>
+      let ps := partsTop sign 0 [] (trimSpaces b)
+      if ps.length > 1 then ps.all (says f) else hasTopRel b || (insideParens (trimSpaces b)).any (says f)
+  b.any sign && says 16 b
+
+/-- A formula that says something: with a relation, of several rows, or made of such formulas in brackets (`joinsInBrackets`). Not `f\colon A\to B`. -/
 def isStatement (ts : List PTok) : Bool := (mapName ts).isNone && match openFormula ts with
-  | some (_, b, _) => hasTopRel b
+  | some (_, b, _) => hasTopRel b || joinsInBrackets b
   | none => true
 
 /-- The relations of a formula outside its brackets. -/
@@ -3970,15 +3980,33 @@ def statementOrCondition (known : List Codes) (toks : List PTok) : Option Codes 
     let .mt φ :: r3 := r2 | none
     let v ← takesUp known r.own r.range φ
     -- (`$x$ is positive`)
-    let words : Bool := comma && !last && (single φ).isSome && r3.head?.any (·.key == w!"is")
+    let words : Bool := comma && (single φ).isSome && r3.head?.any (·.key == w!"is") && !(last && has [w!"for", w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided"] r3)
     if !(comma || last) || !(isStatement φ || words) || isSignature φ || isAlso φ || !(introduces { avoid := known ++ r.own } φ).isEmpty then none
     -- (a range, a condition or a verb of its own: `… and $f(x)<1$ for all $x<0$`, `… and $f(x)=0$ otherwise`)
     if !words && !endsBefore r3 then none
     -- (`…, and $f(x)<1$`: a second statement; `…, $x^2<1$` at the end: a condition, `apposedCondition`)
-    if comma && last && !comparesAlone known r.own φ then none
+    if comma && last && !words && !comparesAlone known r.own φ then none
     if comma && !last && !r3.any (·.key == w!"and") then none
     some (w!"the formula behind the range names $" ++ v ++ w!"$, which only this range introduces, so that it can be one more condition on $" ++ v ++
       w!"$ or a second statement: write `for all $x$ with $x>0$ and $x^2<1$`, or put the range in front of both statements (For all $x>0$, …)")
+
+/-- The finding about a statement behind a range with a condition, `$x+y>0$ for all real numbers $x$ and $y$ with $x>1$, and $y>2$`: where it names a letter that only this range introduces, it can
+be one more condition on the letter, or a statement of its own. Not the last one of a list of conditions, `with $x>1$, $y>2$, and $x<y$`. -/
+def statementBehindCondition (known : List Codes) (toks : List PTok) : Option Codes :=
+  let is := items (sentenceBody toks)
+  (rangesBehind known is ++ rangesBehind known is true).findSome? fun r => do
+    let cond ← match r.rest with
+      | i :: j :: rest => if i.isIn [w!"with", w!"satisfying"] then some (j :: rest) else if i.key == w!"such" && j.key == w!"that" then some rest else none
+      | _ => none
+    let (u, _, v) ← cut [ph!", and", ph!", but", ph!", while", ph!", whereas"] cond
+    let own : Items := v.takeWhile (!·.isIn [[44], [59]])
+    let others : List Codes := [w!"for", w!"there", w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"we", w!"it", w!"particular", w!"if", w!"iff", w!"when", w!"whenever", w!"unless",
+      w!"provided", w!"assuming", w!"with", w!"such", w!"some", w!"every", w!"each", w!"all", w!"any", w!"no"]
+    if has [[44], [59]] u || has others own then none
+    let named : List Codes := own.flatMap fun i => match i with | .mt φ => (takesUp known r.own r.range φ).toList | _ => []
+    let v ← named.head?
+    some (w!"the statement behind the condition of the range names $" ++ v ++ w!"$, which only this range introduces, so that it can be one more condition on $" ++ v ++
+      w!"$ or a statement of its own: write a condition without the comma (for all $x$ and $y$ with $x>1$ and $y>2$), or put the range in front of both statements (For all $x$ and $y$ with $x>1$, …)")
 
 /-- The words of which one begins a reason. -/
 def reasonWords : List Codes := [w!"because", w!"since", w!"as", w!"due", w!"owing", w!"thanks", w!"view", w!"virtue", w!"light"]
