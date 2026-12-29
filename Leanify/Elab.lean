@@ -8068,7 +8068,9 @@ def functionBefore (n : Codes) : Codes :=
 
 /-- Whether a name can be the one of a letter: not a command that is none, `\hspace`, `\top` or one that the article has not defined. Marks and fonts name letters, `\hat{x}`, `\mathbf{x}`. -/
 def canBeLetter (n : Codes) : Bool := match n with
+  | [] => false
   | 92 :: w =>
+    if w.reverse.take 2 == [125, 123] then false else
     let cmd := w.takeWhile Lex.isLetter
     cmd.length < (w.takeWhile fun c => c != 95).length || Math.greekNames.contains cmd ||
       [w!"hbar", w!"hslash", w!"imath", w!"jmath", w!"wp", w!"aleph", w!"beth", w!"gimel", w!"daleth", w!"eth", w!"digamma", w!"varkappa"].contains cmd
@@ -8080,6 +8082,11 @@ def spelledText (line : Bool) (word : Codes) : Codes :=
     (if line then w!"write the word as `\\text{ " ++ word ++ w!" }`, or end the formula in front of it" else w!"write the function with its command, `\\" ++ word ++ w!"`") ++
     w!" (for a product, put `\\,` between the factors)"
 
+/-- The finding about the letter `d` of `$\frac{d}{dx}f(x)$` or `$df(x)$` that nothing introduces. -/
+def differentialText (v : Codes) : Codes :=
+  w!"nothing says what $" ++ v ++ w!"$ is, and in front of another letter it can be the sign of a derivative or of a differential, which is not read: write the derivative as `$f'(x)$`, or introduce the number (Let $" ++
+    v ++ w!"$ be a real number.)"
+
 /-- A letter that a condition uses and nothing introduces is a number (`St.makeNumber`). Not a name of several letters, and not a letter that the sentence
 writes only in front of parentheses, `f` in `If $f(2x)=1$, then $f(4x)=2$.`: these are functions, which the text has to introduce. Not a command that names no letter either, `$x>1\foo$`, and
 not the letters of a word, `$x>1 and y>2$`. -/
@@ -8087,7 +8094,7 @@ def newNumber (v : Codes) : M Unit := do
   let base := v.takeWhile fun c => c != 95 && c != 39 && c != 94
   if (← get).headOnly.contains base then fail E.finding (functionBefore v)
   if isWordName v || !canBeLetter v then fail E.undefined v
-  if let some (_, w) := (← get).spelled.find? (·.1 == base) then fail E.finding (spelledText (!Grammar.bareFunctions.contains w) w)
+  if let some (_, w) := (← get).spelled.find? (·.1 == base) then fail E.finding (if w == base then differentialText v else spelledText (!Grammar.bareFunctions.contains w) w)
   modify (·.makeNumber v)
 
 /-- Whether a formula has the letter `v` as an argument (`f(v)`, `f(v+1)`) or as an index (`x_v`), where no quantifier of the formula
@@ -10672,7 +10679,12 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if n == w!"@norm" then do usualMeaning n; normTm f sc pf a none else
       -- `\pi(1-\cos t)`: the number `π` before parentheses is a factor (no function is
       -- named `\pi`)
-      if n == w!"\\pi" && (lookupLocal sc n).isNone && (← lookupGlob n).isNone then do usualMeaning w!"\\pi("; term f sc pf (.mul (.id n) a) else
+      if n == w!"\\pi" && (lookupLocal sc n).isNone && (← lookupGlob n).isNone then do
+        usualMeaning w!"\\pi("
+        -- (`\pi(n)`, `\pi(100)`: nobody puts one number in parentheses for a product, and it can be the number of primes)
+        if !(match a with | .add _ _ | .minus _ _ | .neg _ => true | _ => false) then
+          fail E.finding w!"`$\\pi(x)$` with one number in the parentheses can be the number of primes up to $x$ or the product: write the product without them, `$\\pi x$`, or say what it is (Here $\\pi(x)$ denotes the number of primes up to $x$.)"
+        term f sc pf (.mul (.id n) a) else
       -- `\mathbf 1\{φ\}`: the indicator of a condition, `1` where it holds and `0` elsewhere
       if n == w!"@ind" then do
         let c ← propOf f sc pf a

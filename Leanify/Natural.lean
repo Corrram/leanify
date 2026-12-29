@@ -4004,8 +4004,11 @@ def statementBehindCondition (known : List Codes) (toks : List PTok) : Option Co
     let others : List Codes := [w!"there", w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"we", w!"it", w!"particular", w!"with", w!"such", w!"some", w!"every", w!"each",
       w!"all", w!"any", w!"no"]
     if has [[44], [59]] u || has others own then none
+    -- (`…, and that $f(x)=0$ if $x<0$`, `…, and moreover $f(x)=0$ if $x<0$`: these words begin another statement, and its condition is about every `$x<0$`)
+    let apart : Bool := own.head?.any (·.isIn [w!"that", w!"suppose", w!"assume", w!"moreover", w!"furthermore", w!"also", w!"in"])
     let bound : List Codes := (own.zip (own.drop 1)).flatMap fun (a, b) => match b with
-      | .mt ts => if a.key == w!"as" then (lettersIn [b]).take 1 else if a.isIn [w!"when", w!"whenever"] then lettersIn [b] else if a.key == w!"for" then introduces {} ts else []
+      | .mt ts => if a.key == w!"as" then (lettersIn [b]).take 1 else if a.isIn [w!"when", w!"whenever"] || (apart && a.key == w!"if") then lettersIn [b]
+        else if a.key == w!"for" then introduces {} ts else []
       | _ => []
     let named : List Codes := own.flatMap fun i => match i with
       | .mt φ => if (sequenceLetter φ).isSome then [] else (takesUp known (r.own.filter (!bound.contains ·)) r.range φ).toList
@@ -4050,6 +4053,19 @@ def statementsBehindRange (known : List Codes) (toks : List PTok) : List (List P
     let range : Items := if word == w!"for" then phrase ++ (if opens then say p [[44]] else say p ph!"we have")
       else say p ph!"if" ++ phrase.drop 1 ++ say p [[44]] ++ (if opens then [] else say p ph!"then")
     some (flat front, flat range, flat tail)
+
+/-- The finding about `$A$ and for all $x>4$ we have $B$ if $C$`, without a comma in front of `and`, where `C` names no letter of the range: the condition may be one of the last statement alone
+or of both. -/
+def conditionBehindFront (toks : List PTok) : Option Codes := do
+  let (_, is, _) := leadOf (items (sentenceBody toks))
+  let (a, _, r) ← cutLast [ph!"and for"] is
+  if a.isEmpty || (a.getLast?).any (·.isIn [[44], [59]]) || !startsClause a then none
+  let (range, _, b) ← cut [ph!"we have", ph!"it holds that", ph!"one has"] r
+  let iff' := cut iffWords b
+  let (s, _, c) ← iff'.orElse fun _ => cut (ph!"unless" :: conditionWords) b
+  let own : List Codes := range.flatMap fun i => match i with | .mt ts => headLetters ts | _ => []
+  if own.isEmpty || s.isEmpty || (s.getLast?).any (·.isIn [[44], [59], w!"only", w!"exactly", w!"precisely", w!"even", w!"and", w!"except"]) || (lettersIn c).any own.contains then none
+  some (if iff'.isSome then unclearIff else unclearCond)
 
 /-- The words of which one begins a reason. -/
 def reasonWords : List Codes := [w!"because", w!"since", w!"as", w!"due", w!"owing", w!"thanks", w!"view", w!"virtue", w!"light"]
@@ -13759,6 +13775,46 @@ def spelledLetters (toks : List PTok) : List (Codes × Codes) :=
   let (words, others) := ((letterRuns toks).map wordOfRun).partition fun w => lineWords.contains w || Grammar.bareFunctions.contains w
   (words.flatMap fun w => (w.filter fun c => !others.any (·.contains c)).map fun c => ([c], w)).eraseDups
 
+/-- The letters that a sentence calls functions itself: `$f\colon A\to B$`, `a function $f$`. -/
+def calledFunctions (toks : List PTok) : List Codes :=
+  let named := ((toks.zip (toks.drop 1)).filterMap fun (p, q) => match p.tok with
+    | .mvar c => if q.tok == .cmd w!"colon" || q.tok == .msym 58 then some [c] else none
+    | .cmd n => if isLetterCmd n && (q.tok == .cmd w!"colon" || q.tok == .msym 58) then some (Math.cmdKey n) else none
+    | _ => none)
+  let is := items toks
+  named ++ ((is.zip (is.drop 1)).flatMap fun (i, j) => match j with
+    | .mt ts => if i.isIn [w!"function", w!"functions", w!"map", w!"maps", w!"mapping"] then headLetters ts else []
+    | _ => [])
+
+/-- The letters `d` and `D` where a sentence writes them as the sign of a derivative or of a differential, `$\frac{d}{dx}f(x)$`, `$\frac{dy}{dx}$`, `$dy/dx$`, and in front of a function, `$df(x)$`,
+`$Df=0$`. -/
+def differentials (isFunction : Codes → Bool) (toks : List PTok) : List Codes :=
+  let d (t : PTok) : Bool := t.tok == .mvar 100
+  let letter (t : PTok) : Option Codes := match t.tok with
+    | .mvar c => if Lex.isLetter c then some [c] else none
+    | .cmd n => if isLetterCmd n then some (Math.cmdKey n) else none
+    | _ => none
+  if !toks.any (fun t => d t || t.tok == .mvar 68) then [] else
+  let own := calledFunctions toks
+  ((List.range toks.length).filterMap fun i => do
+    let t ← toks[i]?
+    if !(d t || t.tok == .mvar 68) then none
+    let v : Codes := if d t then [100] else [68]
+    let x ← (toks[i + 1]?).bind letter
+    if isFunction x || own.contains x then some v else
+    if !d t || i == 0 then none else
+    -- (the denominator of a fraction, and what stands above it)
+    let before := (toks.take i).reverse
+    let above ← match (before.map (·.tok) : List Tok) with
+      | .msym 47 :: _ => some ((before.drop 1).takeWhile fun t => match t.tok with
+          | .mvar _ | .mnum _ | .cmd _ | .lbrace | .rbrace => true
+          | .msym c => c == 94
+          | _ => false)
+      | .lbrace :: .rbrace :: _ => some ((before.drop 2).takeWhile fun t => t.tok != .cmd w!"frac" && t.tok != .cmd w!"dfrac" && t.tok != .cmd w!"tfrac" && t.tok != .mopen)
+      | _ => none
+    let above := (above.reverse.filter fun t => t.tok != .lbrace && t.tok != .rbrace)
+    if above.head?.any d || (above.zip (above.drop 1)).any (fun (a, b) => d a && (letter b).isSome) then some v else none).eraseDups
+
 /-- A word that joins statements and that a formula has between two terms, letter by letter with a space on both sides, `$x>1 and y>2$`: no product of numbers of the text is written so. -/
 def spelledBetween (toks : List PTok) : Option Codes :=
   (letterRuns toks).findSome? fun r => do
@@ -13789,7 +13845,7 @@ def onlyApplied (toks : List PTok) : List Codes :=
         | some (g, r) => go f (unbrace g) ++ go f r
         | none => go f rest
       | .cmd n =>
-        if Math.wFonts.contains n || n == w!"text" then (match takeGroup rest with
+        if Math.wFonts.contains n || n == w!"text" || n == w!"hat" then (match takeGroup rest with
           | some (g, r) =>
             let w := ((unbrace g).map symKey).flatten
             here (if [w!"mathrm", w!"operatorname", w!"text"].contains n then w else 92 :: n ++ [123] ++ w ++ [125]) r :: go f r

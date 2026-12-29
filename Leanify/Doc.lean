@@ -22013,7 +22013,7 @@ def countsWith (v : Codes) : Nat → Clause → Bool
 def numberIn (sc : Scope) (hs : List Clause) (v : Codes) : M (List BindInfo) := do
   let st ← get
   if ← realByPlace sc (st.envBinders ++ st.fixed.map (·.2)) hs v then do
-    modify (·.makeNumber v)
+    Elab.newNumber v
     Elab.noteUnsaid [v]
     pure [⟨v, .real, none⟩]
   else
@@ -41771,7 +41771,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let ts := match Natural.rangeWithConditions standing true (Natural.items body) with
       | some is => Natural.flat is ++ asWritten.drop body.length
       | none => asWritten
-    (ts, { st0 with pendingFinding := (Natural.statementOrCondition standing ts).orElse fun _ => Natural.statementBehindCondition standing ts })
+    (ts, { st0 with pendingFinding := ((Natural.statementOrCondition standing ts).orElse fun _ => Natural.statementBehindCondition standing ts).orElse fun _ => Natural.conditionBehindFront ts })
   -- (`Suppose that $f\ge0$ and $g\ge0$ for $x>0$.`)
   let st0 := if made || !(asWritten.any fun t => t.tok == .word w!"for" || t.tok == .word w!"whenever") || !Natural.joinedBeforeRange asWritten then st0 else
     { st0 with turn := { st0.turn with joined := true } }
@@ -41868,7 +41868,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     -- (a letter of an earlier sentence has a finding of its own: `There is a $c>0$ with $c^2=2$. We have $y^2>2$ for all $y>c$.`)
     let earlier : List Codes := (Compile.existingHere st0 s.ctx.env proved s.ctx.sec s.ctx.items (Natural.items asWritten)).map (·.name) ++
       (st0.itemEnds.filter fun (x : ItemState) => x.env == s.ctx.env).flatMap (·.own)
-    match (Natural.idleBounds asWritten).find? fun v => !avoidVars.contains v && !numbers.contains v && !Compile.constName v && !st0.defines v && !st0.unreadName v && !earlier.contains v with
+    -- (`for all $x>e$`: the number `e`)
+    match (Natural.idleBounds asWritten).find? fun v => v != w!"e" && !avoidVars.contains v && !numbers.contains v && !Compile.constName v && !st0.defines v && !st0.unreadName v && !earlier.contains v with
     | some v => { st0 with pendingFinding := some (w!"nothing says what $" ++ v ++ w!"$ is, which this range alone names: introduce it before (Let $" ++ v ++
         w!"$ be a real number.), or say for which one the statement holds (there is a real number $" ++ v ++ w!"$ such that …)") }
     | none => st0
@@ -45783,7 +45784,9 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
   let c := { c with st := { c.st with fixed := here, again := { aside }, dropped := lost ++ c.st.dropped, fixedNow := [], needed := [], together := Flex.joinedDisplays s.toks ++ shown ++ c.drawn,
                                       existsNow := [], madeNew := [],
                                       headOnly := Natural.onlyApplied s.toks,
-                                      spelled := Natural.spelledLetters s.toks,
+                                      spelled := Natural.spelledLetters s.toks ++ (Natural.differentials
+                                        (fun v => (here.map (·.2) ++ c.st.envBinders).any (fun (b : BindInfo) => b.name == v && Compile.isMapTy b.ty) || c.st.globs.any fun g => g.key == v && Compile.isMapTy g.ty) s.toks).map
+                                          fun v => (v, v),
                                       rangesBehind := Compose.rangesBehind asWritten,
                                       wrote := asWritten.map fun (i : Natural.Item) => match i with | .mt ts => Marks.quoteOf ts | _ => i.key,
                                       saidBehind := if !Natural.has [w!"where"] asWritten then [] else
@@ -48403,6 +48406,41 @@ def rangeDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (x : CSt
     if !says (read alone (sent front)) || says (read first (own tail)) || says (read first (own (range ++ tail))) then none
     some behindRangeText
 
+/-- Whether `t` says nothing, `x = x`, as `Flex.neutralClaim` writes it. -/
+def neutralStatement : Tm → Bool
+  | .and p q => neutralStatement p && neutralStatement q
+  | .all _ p | .imp _ p => neutralStatement p
+  | .eq a b => a == b
+  | _ => false
+
+/-- The finding about statements behind the front of a sentence that these words group in another way than `For every …, we have` (`givenDoubt`). -/
+def givenText : Codes :=
+  w!"the statements behind the words in front are joined by `or` and by commas, and they can be grouped in more than one way: write a sentence for what is given (Let $x$ be a real number with $x<0$. Then $A$, $B$, or $C$.)"
+
+/-- The tokens `ts` with the words `we have` for each `it holds that`. -/
+def withWeHave : List PTok → List PTok
+  | a :: b :: c :: ts =>
+    if Grammar.textWord a == some w!"it" && Grammar.textWord b == some w!"holds" && Grammar.textWord c == some w!"that" then Flex.W a.pos w!"we" :: Flex.W b.pos w!"have" :: withWeHave ts
+    else a :: withWeHave (b :: c :: ts)
+  | ts => ts
+
+/-- The finding about `Given a real number $x$ with $x<0$, we have $A$ or $B$, $C$, or $D$.`: it has to say what `For every real number $x$ with $x<0$, we have $A$ or $B$, $C$, or $D$.` says, where this
+sentence is read. So for `For every …, it holds that …`. -/
+def givenDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (r : CState) : Option Codes := do
+  let g :: a :: rest := s.toks | none
+  if !s.toks.any (Grammar.textWord · == some w!"or") then none
+  let word (w : Codes) : PTok := Flex.W g.pos w
+  let front : List PTok := if (Grammar.textWord a).any [w!"a", w!"an"].contains then [word w!"for", word w!"every"] else word w!"for" :: word w!"all" :: [a]
+  let before := rest.takeWhile (Grammar.textWord · != some w!"then")
+  let toks := withWeHave (if Grammar.textWord g != some w!"given" then s.toks else
+    front ++ if before.length < rest.length && before.getLast?.any (·.tok == .punct 44) then before ++ word w!"we" :: word w!"have" :: rest.drop (before.length + 1) else rest)
+  if toks == s.toks then none
+  let r' := compileGrouped envs c { s with toks }
+  if !r'.wasRead then none
+  let forms (r : CState) : List (List Ty × List Tm × Tm) := (r.st.claims.drop c.st.claims.length).map fun k => Compile.statementForm k.body
+  let (xs, ys) := (forms r, forms r')
+  if xs.length != ys.length || (xs.zip ys).any (fun (a, b) => a.1 == b.1 && !(Compile.sameTruth 4 a.2.1 b.2.1 && Compile.sameTruth 4 [a.2.2] [b.2.2])) then some givenText else none
+
 /-- The finding about a condition that says something else inside a sentence than in one of its own (`conditionDoubt`). -/
 def conditionText : Codes :=
   w!"the words of this condition can be read in another way inside this sentence than in a sentence of their own: write such a sentence (Let $x$ and $y$ be real numbers. Suppose that $A$, or $B$ and $C$.), or write what belongs together as one formula, `$(B\\land C)$`"
@@ -48421,18 +48459,31 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
     if !Flex.mixesLinks (!k.before.isEmpty) k.cond then none
     let (c1, _) ← run c k.before
     let at' := (k.cond.head?.map (·.pos)).getD s.start
-    let supposed := Flex.W at' w!"suppose" :: Flex.W at' w!"that" :: k.cond ++ [⟨.punct 46, at', false⟩]
+    let suppose (cond : List PTok) : List PTok := Flex.W at' w!"suppose" :: Flex.W at' w!"that" :: cond ++ [⟨.punct 46, at', false⟩]
+    let known := c1.st.envBinders.map (·.name) ++ (c1.st.fixedAt s.ctx.sec).map (·.name)
+    -- (`$D$ for every real number $x$ with $x>a$ if $a>1$`: as `Suppose that $a>1$. Then $D$ for every real number $x$ with $x>a$.`)
+    if let some (a, cond, alone) := k.apart.filter fun x => !Flex.mixesLinks true x.1 then
+      let d := Flex.neutralClaim known (a ++ cond)
+      if d.isEmpty then none
+      let (c2, _) ← run c [suppose cond]
+      let (_, ys) ← run c2 [alone d]
+      let (_, xs) ← run c (k.whole d)
+      if xs.length == ys.length && (xs.zip ys).all fun (a, b) => a.1 == b.1 && a.2.2 == b.2.2 && Compile.sameTruth 4 a.2.1 b.2.1 then none else some conditionText
+    else
+    let supposed := suppose k.cond
     let c2 := read c1 supposed
     match c2.outcomesRev.head? with
     | some (.failed e) =>
       if e.isFinding && [w!"can be grouped", w!"last statement alone", w!"chain of equivalences", w!"one more condition of the range", w!"whether the statement holds in every case",
         w!"may go on with the condition"].any (Lex.hasInfix · e.detail) then some e.detail else none
     | some (.compiled _ _) => (rangeDoubt envs c1 { s with toks := supposed } c2).orElse fun _ => do
-      let d := Flex.neutralClaim (c1.st.envBinders.map (·.name) ++ (c1.st.fixedAt s.ctx.sec).map (·.name)) k.cond
+      let d := Flex.neutralClaim known k.cond
       if d.isEmpty then none
       let (_, ys) ← run c2 [Flex.W at' w!"then" :: d ++ [⟨.punct 46, at', false⟩]]
       let (_, xs) ← run c (k.whole d)
       if k.atEnd && xs.length > ys.length then some conditionText else
+      -- (`$D$ for all real numbers $x$ such that if $A$, then $B$`, where `$D$ for all $x$ such that $A$` would imply `$B$`)
+      if xs.length == ys.length && (xs.zip ys).any (fun (a, b) => neutralStatement b.2.2 && !neutralStatement a.2.2) then some conditionText else
       -- (`functions $f$ and $g$ with $f(x)>g(x)$ if $x>1$`: in a sentence of its own the condition is about every `x`, and here `x` is one letter in front of the whole sentence)
       let some' : Bool := k.cond.any fun p => match p.tok with
         | .word w => [w!"there", w!"some", w!"exists", w!"exist"].contains (Grammar.lower w)
@@ -48448,7 +48499,7 @@ its own (`conditionDoubt`), or with a statement that has lost the range in front
 def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let r := compileGrouped envs c s
   if !r.wasRead then r else match (((Natural.spelledBetween s.toks).map (Elab.spelledText true)).orElse fun _ => displayDoubt envs c s r).orElse fun _ =>
-      (conditionDoubt envs c s).orElse fun _ => rangeDoubt envs c s r with
+      ((conditionDoubt envs c s).orElse fun _ => rangeDoubt envs c s r).orElse fun _ => givenDoubt envs c s r with
     | some msg => c.refusing envs s msg
     | none => r
 
