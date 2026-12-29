@@ -20074,11 +20074,11 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
       | _ => false
     -- behind it: the further formulas about a letter of the statement or of the list. `$f(x)=2$ for $x=1$ and $f(0)=0$` are two statements.
     let said := (Natural.lettersIn before ++ aboutLetters ts).map (·.takeWhile (· != 95))
-    -- (a term of a sequence or of a family is no object of a range: `$a_n>0$ for all $n\ge0$ and $a_0=5$` are two statements)
+    -- (a term of a sequence or of a family is no object of a range: `$a_n>0$ for all $n\ge0$ and $a_0=5$`, `$a_n=0$ for $n>N$ and $a_N=1$` are two statements)
     let stI ← get
     let term (v : Codes) : Bool :=
       let a := v.takeWhile (· != 95)
-      a.length + 1 < v.length && (v.drop (a.length + 1)).all (fun c => 48 ≤ c && c ≤ 57) && ((Elab.lookupLocal sc a).any (fun _ => stI.infSeqs.any fun (e, k) => k == a && (e == stI.curEnv || stI.curProved == some e)) ||
+      a.length + 1 < v.length && ((Elab.lookupLocal sc a).any (fun _ => stI.infSeqs.any fun (e, k) => k == a && (e == stI.curEnv || stI.curProved == some e)) ||
         ((Elab.lookupLocal sc a).isNone && stI.globs.zipIdx.any fun (g, i) => g.key == a && g.family && Elab.visibleIn stI i))
     let ofTerms : Bool := (aboutLetters ts).any term
     let behind (sep : Natural.Items) (ts : List PTok) (r : Natural.Items) : Bool :=
@@ -20096,6 +20096,11 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
       match j with | .mt us => Natural.headLetters us | _ => []
     let known (v : Codes) : Bool := late.contains v || (Elab.lookupLocal sc v).isSome || stI.globs.zipIdx.any fun (g, i) => g.key == v && !g.family && Elab.visibleIn stI i
     let inForce (v : Codes) : Bool := known v || led.contains v
+    -- (`$x_1>0$` is about `x_1` where the text has introduced this letter, and `$a_1>0$` about the sequence `a`)
+    let aboutLetters (t : List PTok) : List Codes := (aboutLetters t).flatMap fun v => if known v then [v] else
+      match (((Natural.namesOf t).filter fun n => n.1 == v).map Natural.nameKey).filter known with
+      | [] => [v]
+      | ws => ws.eraseDups
     -- a further formula behind `and` that is about no letter alone, or about one that nothing names yet, where the letters are in force. `$x+y<n$ for $x>1$ and $|y|=1$`,
     -- `$x^2+y^2=2$ for $|x|=1$ and $|y|=1$`: a further condition. `$f(x)=2$ for $|x|=1$ and $f(0)=0$`: a second statement of the form of the first one. It could be either in
     -- `$f(x)\ge2$ for $x\ge1$ and $f(0)\ge0$`, in `$x^2>1$ for $x>1$ and $x^2=4$` and in `$|f(x)|\le1$ for $x>a$ and $f(a)=0$`
@@ -20137,9 +20142,7 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
       | some _ => false
       | none => stI.globs.zipIdx.any fun (g, i) => g.key == v && Elab.visibleIn stI i && (match g.ty with | .fn _ .prop => false | .fn _ _ => true | _ => false)
     let first := ((more.getLast?).map (·.2)).getD ts
-    let further : Option Bool := match last with
-      | none => none
-      | some (t, _) =>
+    let condition (t : List PTok) : Option Bool :=
         let equal : Bool := (equationSides t).isSome
         let equalF : Bool := (equationSides first).isSome
         let namedHere : List Codes := (before.flatMap fun j => match j with | .mt s => names s | _ => []) ++ names first
@@ -20173,6 +20176,16 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
         else if ofLetters && varied.all (fun v => namedHere.contains v && !(names first).contains v) then some true
         else if !varied.isEmpty then some false
         else if equal && ofFirst then none else some false
+    let further : Option Bool := last.bind fun (t, _) => condition t
+    -- (`$xy\le1$ for $x>0$, $x+y=1$ and $y>0$`, `$x+y<3$ for $x>0$, $y>0$, and $x+y=1$`: in a list, conditions and statements look the same)
+    let listed : List (List PTok) := if front || opens || !quant.isEmpty then [] else
+      let (l, rest) := formulaList (fun sep t r => Natural.isStatement t && !own r && !Natural.has [w!"for", w!"or"] sep) (after.length + 1) after
+      let closes (x : Natural.Items × List PTok) : Bool := Natural.has [w!"and"] x.1
+      let ended : Bool := rest.head?.all fun j => [[44], [46], [58], [59]].contains j.key || j.isIn [w!"so", w!"hence", w!"thus", w!"but", w!"then", w!"where", w!"because", w!"since"]
+      if !ended || !l.getLast?.any closes || l.dropLast.any closes || more.any closes then [] else
+      if l.length > 1 || (!more.isEmpty && l.head?.any fun x => x.1.length == 2) then l.map (·.2) else []
+    if listed.any fun t => (condition t).isSome || (!(about t).isEmpty && (about t).all fun v => ofText v && !term v) then
+      return .error unclearLast
     let goesOn : Bool := last.any fun (_, rest) => rest.head?.any (·.isIn [w!"and", w!"or"])
     let comma : Bool := !Natural.has [w!"and"] sepL
     -- (with a comma alone, `for $x>1$, $|y|>1$`, as before)
@@ -41432,12 +41445,20 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     match ((Natural.items s.toks)[k]? : Option Natural.Item) with
     | some (.mt ts) =>
       let sides := partsAt Flex.isRelTok (Natural.bodyOf ts)
-      let first : Bool := sides.head?.any fun p => (Natural.letters p).contains v
+      -- (`every $x>\sup_{n\ge1}a_n$`: the `n` is the one of the supremum)
+      let names (p : List PTok) : Bool := (Natural.letters p).contains v &&
+        match (Math.simplify (p.length + 1) p).bind Math.parseDisplay with
+        | some m => (Compile.freeIds 64 [] m).contains v
+        | none => true
+      let first : Bool := sides.head?.any names
+      -- (`for all $1\le k\le n$`, `for all integers $1\le j<k\le n$`: a letter between two others is one of the range)
+      let inner : Bool := (sides.drop 1).dropLast.any names
+      let compared : Bool := !inner && sides.any names
       -- (the letter in front is that of the range: `every $z\in L^2_0$`, `every $\varepsilon>0$ and all integers $N>1/\varepsilon$`)
       let ofSet : Bool := ((Natural.bodyOf ts).find? fun t => Flex.isRelTok t.tok).any fun t =>
         [Tok.cmd w!"in", .cmd w!"subseteq", .cmd w!"subset", .cmd w!"subsetneq"].contains t.tok
       let said : List Codes := if first then Natural.madeNew ((Natural.items s.toks).take k) else []
-      !(first && (ofSet || !headToo)) &&
+      compared && !(first && (ofSet || !headToo)) &&
       let known (w : Codes) : Bool := said.contains w || (st0.envBinders ++ st0.fixedAt s.ctx.sec).any (fun (b : BindInfo) => b.name == w) || st0.globs.zipIdx.any fun (g, i) => g.key == w && Elab.visibleIn st0 i
       sides.any fun p => !(Natural.letters p).contains v && (Natural.letters p).any fun w => !existsNow.contains w && !(first && known w)
     | _ => false
@@ -49084,8 +49105,38 @@ def compileApart (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CSta
     | some (.failed e) => if e.isFinding then c.refusing envs s e.detail else compileWide envs c s
     | _ => compileWide envs c s
 
-/-- `compileApart` with the labels of a definition (`CState.withLabels`). -/
-def compileLabelled (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState := c.withLabels (compileApart envs c s) s
+/-- The letters with a numeral below them that a sentence uses as letters of their own: `x_1` and `x_2`, where it writes `x` with numerals alone, and nothing (`taken`) says that `x` is a sequence,
+a vector or a sign of the vocabulary. Not in a formula with dots, `x_1,\dots,x_5`. -/
+def numberedLetters (taken : Codes → Bool) (ts : List PTok) : List Codes :=
+  let rec go : Nat → List PTok → List (Codes × Option Codes)
+    | 0, _ | _, [] => []
+    | f + 1, t :: r =>
+      if t.tok == .msym 94 || t.tok == .msym 95 then (match r with | x :: r' => if x.tok == .lbrace then go f r else go f r' | [] => []) else
+      match Marks.named (t :: r) with
+      | some (own, k, _, key, rest, r') =>
+        if own.length == 1 && key.any (fun i => (i.drop (k.length + 1)).all fun c => 48 ≤ c && c ≤ 57) then (k, key) :: go f r' else (k, none) :: go f rest
+      | none => go f r
+  let found := go (ts.length + 1) ts
+  let dotted : List Codes := (Notation.mathSegs ts [] false []).flatMap fun m =>
+    if m.any fun t => match t.tok with | .cmd n => Math.wDots.contains n | _ => false then (go (m.length + 1) m).map (·.1) else []
+  (found.filterMap fun (k, key) => if taken k || dotted.contains k || found.any (fun x => x.1 == k && x.2.isNone) then none else key).eraseDups
+
+/-- The sentence with each letter that has a numeral below it as one sign (`Marks.ownNames`): `$x_1$` is a letter like `$x$` for all that looks at the words around it, `If $x_1>0$, then …`,
+`for $x_1<x_2$`, `every $x_1\in A$`, whether the text has introduced it or this sentence does. The separation axioms (`a $T_1$ space`) and the signs of the vocabulary stay. -/
+def withNumbered (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Sentence :=
+  if !s.toks.any fun t => t.math && t.tok == .msym 95 then s else
+  let proved : Option Nat := match s.ctx.kind with | .proof => envs.lookup s.ctx.proves | _ => none
+  let st : St := { c.st with curEnv := s.ctx.env, curProved := proved }
+  let mine : List BindInfo := if st.proofEnv == s.ctx.env then st.envBinders else (proved.bind fun e => st.resultBinders.lookup e).getD []
+  let letters : List (Codes × Ty) := (mine ++ st.fixedAt s.ctx.sec).map fun (b : BindInfo) => (b.name, b.ty)
+  let globs : List Glob := (st.globs.zipIdx.filter fun (_, i) => Elab.visibleIn st i).map (·.1)
+  let taken (k : Codes) : Bool := Compile.constName k || [w!"T", w!"R"].contains k || st.vocab.symbols.any (·.sym == k) ||
+    letters.any (fun b => b.1 == k && b.2 != .real) || globs.any fun g => g.key == k && (g.family || g.ty != .real)
+  let names := numberedLetters taken s.toks
+  if names.isEmpty then s else { s with toks := Marks.ownNames names [] s.toks }
+
+/-- `compileApart` with the labels of a definition (`CState.withLabels`), where a letter with a numeral below it is one sign (`withNumbered`). -/
+def compileLabelled (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState := c.withLabels (compileApart envs c (withNumbered envs c s)) s
 
 /-- Compile a list of sentences, starting from a compiler state. -/
 def compileAll (envs : List (Codes × Nat)) (c : CState) (ss : List Sentence) : CState :=
