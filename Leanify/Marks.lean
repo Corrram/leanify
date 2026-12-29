@@ -1853,7 +1853,10 @@ def tellsBraces (toks : List PTok) : Bool :=
   toks.any (·.tok == .csym 123) && (tellings toks).any fun t =>
     let l := match splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") t.formula with | some (l, _, _) => l | none => t.formula
     let ks : List Tok := l.map (·.tok)
-    match ks with | [.csym 123, .mvar _, .csym 125] => true | _ => false
+    match ks with
+    | [.csym 123, .mvar _, .csym 125] => true
+    | [.csym 123, .cmd n, .csym 125] => isLetterCmd n
+    | _ => false
 
 /-- The words that a sentence defines, or whose objects it makes more general, with what it says of them (`WordTelling`): `An integer is called even if …`,
 `We say that …`, `By a graph we mean …`, `In this article, a composite number is …`, `Here, rings need not have an identity.` `isDef`: the sentence is in a

@@ -4215,6 +4215,8 @@ def satisfiesFormOf (alone : Bool) : Nat → List PTok → List PTok
       let j := ((List.range (k - 1)).reverse.find? fun i => (ts[i]?.map (·.tok)) == some .mopen).getD 0
       let isBare (inner : List PTok) : Bool := inner.all fun t => match t.tok with
         | .mvar _ | .mnum _ => true
+        -- (`$\alpha$`, `$x'$` and `$x_1$` as `$x$`)
+        | .cmd n => Natural.isLetterCmd n
         | .csym c => c == 44 || c == 95
         | .msym c => c == 44 || c == 95
         | _ => false
