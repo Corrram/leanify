@@ -20015,6 +20015,19 @@ def aboutLetters (ts : List PTok) : List Codes :=
     | [] => (match partsAt Flex.isRelTok (Natural.bodyOf ts) with | [l, _] => symbol l | _ => [])
     | vs => vs
 
+/-- How much two terms are alike: 2 if they have one form and begin with the same sign, as `$|x|$` and `$|y|$` or `$f(x)$` and `$f(0)$`; 1 if they have one form, as `$x^2$`
+and `$y^2$`, `$f(0)$` and `$g(0)$` or `$x+y$` and `$x-y$`. -/
+def alike (a b : List PTok) : Nat :=
+  let sign (t : PTok) : Tok := match t.tok with
+    | .mvar _ | .mnum _ => .mvar 0
+    | .cmd n => if Math.greekNames.contains n then .mvar 0 else .cmd []
+    | .msym 45 => .msym 43
+    | t => t
+  -- (a number of several digits is one term)
+  let digit (t : PTok) : Bool := match t.tok with | .mnum _ => true | _ => false
+  let form (l : List PTok) : List Tok := ((l.zip (false :: l.map digit)).filter fun (t, behind) => !(digit t && behind)).map fun (t, _) => sign t
+  if a.isEmpty || form a != form b then 0 else if a.head?.map (·.tok) == b.head?.map (·.tok) then 2 else 1
+
 /-- Whether a sentence defines something by a formula: `Let $f(x)=0$ for $x=0$`, `Set $c=2t$ for $t=1$`. -/
 def definesBy (is : Natural.Items) : Bool :=
   let before : List Natural.Items := (List.range is.length).map fun k => is.take k
@@ -20077,6 +20090,66 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
         cases.length > 1 && (cases.getLast?).any fun (sep, _) => joined sep then
       return ← equationsFrom sc late f (before ++ r.take (quant.length + 2)) r'
     let (more, after) := if front then (moreF, afterF) else formulaList behind (r'.length + 1) r'
+    -- (with the letters of what stands in front of the statement: `For all real numbers $x$ and $y$, we have $x+y>2$ for $x>1$ and $y>1$.`)
+    let led : List Codes := (before.reverse.dropWhile fun j => !(j.key == [44] || j.isIn [[59], w!"we", w!"it", w!"one", w!"there", w!"then", w!"that"])).flatMap fun j =>
+      match j with | .mt us => Natural.headLetters us | _ => []
+    let known (v : Codes) : Bool := late.contains v || (Elab.lookupLocal sc v).isSome || stI.globs.zipIdx.any fun (g, i) => g.key == v && !g.family && Elab.visibleIn stI i
+    let inForce (v : Codes) : Bool := known v || led.contains v
+    -- a further formula behind `and` that is about no letter alone, or about one that nothing names yet, where the letters are in force. `$x+y<n$ for $x>1$ and $|y|=1$`,
+    -- `$x^2+y^2=2$ for $|x|=1$ and $|y|=1$`: a further condition. `$f(x)=2$ for $|x|=1$ and $f(0)=0$`: a second statement of the form of the first one. It could be either in
+    -- `$f(x)\ge2$ for $x\ge1$ and $f(0)\ge0$`, in `$x^2>1$ for $x>1$ and $x^2=4$` and in `$x^2>1$ for $|x|=2$ and $|y|=1$`
+    let sepL := after.takeWhile fun j => j.key == [44] || j.isIn [w!"and"]
+    let last : Option (List PTok × Natural.Items) := if front || opens || !quant.isEmpty || sepL.length != 1 then none else match after.drop 1 with
+      | .mt t :: rest =>
+        let goesOn : Bool := rest.head?.any fun j => j.key == [44] || j.isIn [w!"and", w!"or"]
+        let ended : Bool := rest.head?.all fun j => [[44], [46], [58], [59]].contains j.key || j.isIn [w!"and", w!"or", w!"so", w!"hence", w!"thus", w!"but", w!"then", w!"where", w!"because", w!"since"]
+        if Natural.isStatement t && !own rest && ended && !(goesOn && !Natural.has [w!"and"] sepL) then some (t, rest) else none
+      | _ => none
+    let left (t : List PTok) : List PTok := ((partsAt Flex.isRelTok (Natural.bodyOf t)).head?).getD []
+    let isMap (v : Codes) : Bool := match Elab.lookupLocal sc v with
+      | some (_, .fn _ .prop) => false
+      | some (_, .fn _ _) => true
+      | some _ => false
+      | none => stI.globs.zipIdx.any fun (g, i) => g.key == v && Elab.visibleIn stI i && (match g.ty with | .fn _ .prop => false | .fn _ _ => true | _ => false)
+    let first := ((more.getLast?).map (·.2)).getD ts
+    let further : Option Bool := match last with
+      | none => none
+      | some (t, _) =>
+        let equal : Bool := (equationSides t).isSome
+        let equalF : Bool := (equationSides first).isSome
+        let namedHere : List Codes := Natural.lettersIn before ++ Natural.letters first
+        -- (`$x=1$ for $x+y=3$ and $y=2$`, `$x^2=1$ for $|x|=1$ and $A=\emptyset$`)
+        if !(aboutLetters t).isEmpty then
+          (if (aboutLetters first).isEmpty && (equal || equalF) && (Natural.letters first).all inForce && (aboutLetters t).all (fun v => (Elab.lookupLocal sc v).isSome || led.contains v) then
+            some ((aboutLetters t).all namedHere.contains) else none) else
+        let l := left t
+        let a := alike l (left first)
+        let stated : List (List PTok) := match before.reverse.find? (·.isM) with | some (.mt s) => partsAt Flex.isRelTok (Natural.bodyOf s) | _ => []
+        let b := (stated.map (alike l)).foldl max 0
+        -- (the numbers, sets and points of the text that the term is about, without its functions and the letters that it binds: `$f(0)$` and `$\lim_{x\to\infty}f(x)$` have none)
+        let vary : List Codes := (match (Math.simplify (l.length + 1) l).bind Math.parseDisplay with
+          | some m => freeIds 64 [] m
+          | none => Natural.letters l).filter fun v => inForce v && !isMap v &&
+            !(led.contains v && (l.zip (l.drop 1)).any fun (x, y) => Flex.symKey x == v && y.tok == Tok.msym 40)
+        let said : Bool := vary.any namedHere.contains
+        -- (`$f(x)=0$ for $x>a$ and $f(a)=1$`: another value of the function)
+        let other : Bool := vary.isEmpty || (b == 2 && (l.head?.any fun v => isMap (Flex.symKey v)) && !stated.any fun s => s.map (·.tok) == l.map (·.tok))
+        if !(Natural.letters first).all inForce then (if equal && said && b ≤ a then some false else none)
+        else if !equal && !equalF then (if b == 2 && a < 2 then some false else none)
+        else if a > b || (equal && leftSide t == leftSide first) then some true
+        else if b > a then (if equal && other then none else some false)
+        else if a > 0 then some false
+        else if said then some true
+        else if !vary.isEmpty then some false
+        else if equal then none else some false
+    let goesOn : Bool := last.any fun (_, rest) => rest.head?.any (·.isIn [w!"and", w!"or"])
+    let comma : Bool := !Natural.has [w!"and"] sepL
+    -- (with a comma alone, `for $x>1$, $|y|>1$`, as before)
+    if further == some false || (further == some true && (goesOn || comma)) then
+      return .error w!"the last formula may be a further condition or a further statement: write `whenever` before the conditions, or a sentence of its own for the statement"
+    let (more, after) := match last, further with
+      | some (t, rest), some true => (more ++ [(sepL, t)], rest)
+      | _, _ => (more, after)
     let all : List (Natural.Items × List PTok) := ([], ts) :: more
     let mut eqs : List (Option Equation) := []
     for (_, t) in all do
@@ -20088,12 +20161,6 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
       return .error w!"two equations after `for` with the same left side stand for two cases, and they are read only as values of a number: write `whenever $…$ or $…$`, or one statement for each case"
     -- behind a statement, about letters in force: `$a+b>2$ for $a>1$ and $b>1$` has two conditions, that hold at once. (The grammar would take the
     -- second one for a statement.)
-    let st ← get
-    -- (with the letters of what stands in front of the statement: `For all real numbers $x$ and $y$, we have $x+y>2$ for $x>1$ and $y>1$.`)
-    let led : List Codes := (before.reverse.dropWhile fun j => !(j.key == [44] || j.isIn [[59], w!"we", w!"it", w!"one", w!"there", w!"then", w!"that"])).flatMap fun j =>
-      match j with | .mt us => Natural.headLetters us | _ => []
-    let known (v : Codes) : Bool := late.contains v || (Elab.lookupLocal sc v).isSome || st.globs.zipIdx.any fun (g, i) => g.key == v && !g.family && Elab.visibleIn st i
-    let inForce (v : Codes) : Bool := known v || led.contains v
     let ofForce (t : List PTok) : Bool := !(aboutLetters t).isEmpty && (aboutLetters t).all inForce
     let conditions : Bool := !front && !opens && quant.isEmpty && all.all fun (_, t) => ofForce t
     let bothText := w!"the words do not say whether both conditions hold at once: write `whenever` before one condition, or one statement for each"
@@ -21069,17 +21136,19 @@ def pluralIn (every : Bool) (sc : Scope) (named : Option (List Codes)) (b : Bind
   if names.isEmpty && terms.isEmpty then return ([], b)
   let st ← get
   let loose := onlyLoose st (sc.map (·.1))
+  -- (`There is an integer $N$ with $N>c$. For all integers $n\ge N$ we have …`, `for all integers $n>N+1$`: the object of the sentence before)
+  let older (v : Codes) : Bool := st.unreadHere v || (st.existsNow.contains v && !st.madeNew.contains v)
   let mut known : List Codes := []
   for (v, ts) in names do
     let some m := Math.parseFormula ts | continue
     let new := !(← newLetters sc m).isEmpty
     if !new && !loose v then known := v :: known
-    if new && st.unreadHere v && !(nps.any fun np => (namesOf np).head?.any (·.1 == v)) then fail E.undefined v
+    if new && older v && !(nps.any fun np => (namesOf np).head?.any (·.1 == v)) then fail E.undefined v
   -- (`all integers $n>N+1$`: a number `N` that an earlier claim has introduced)
   for (v, ts) in terms do
     let some m := Math.parseFormula ts | continue
     if (← newLetters sc m).isEmpty || loose v then known := v :: known
-    else if st.unreadHere v then fail E.undefined v
+    else if older v then fail E.undefined v
   -- (`for any two integers $n<x$`: `x` is an integer too)
   let range : Bool := every && !names.any fun x => st.everyOf.contains (w!"@" ++ x.1)
   for np in nps do

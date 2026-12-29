@@ -10884,7 +10884,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if and only if
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if and only if $f(x)\ge0$ for every $x>0$. Therefore $f(1)\ge0$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if and only if for every $x>0$ we have $f(x)\ge0$, and hence $f(x)\ge-1$.
-! the statements of this sentence say something else in sentences of their own
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if and only if for every $x>0$ we have $f(x)\ge0$ and $f(x)\ge-1$.
 
 Let $x$ be a real number. For small values, $x^2\ge0$, and hence $x^2+1>0$.
 ! small values
@@ -12629,7 +12629,7 @@ Then there are infinitely many primes $p$ such that $p>5$, and $p$ is odd.
 = Then there are infinitely many primes $p$ such that $p>5$ and $p$ is odd.
 
 No integer $n$ satisfies $n>5$, and $n<3$.
-! the statements of this sentence say something else in sentences of their own
+= No integer $n$ satisfies $n>5$ and $n<3$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded if and only if there is a real number $c$ such that $c>0$, and $|f(x)|\le c$ whenever $x>0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded if and only if there is a real number $c$ such that $c>0$ and $|f(x)|\le c$ whenever $x>0$.
@@ -12683,7 +12683,7 @@ Then every real number $x$ satisfies $x>1$ unless there is a real number $y$ suc
 ! y is not defined outside the phrase that introduces it
 
 Let $x$ be a real number. Then $x>1$ unless there is a real number $y$ such that $y>x$, and $y<2$.
-! the statements of this sentence say something else in sentences of their own
+= Let $x$ be a real number. Then $x>1$ unless there is a real number $y$ such that $y>x$ and $y<2$.
 
 Let $x$ be a real number. If there is a real number $y$ such that $y>x$, and $y<2$, then $x<2$.
 = Let $x$ be a real number. If there is a real number $y$ such that $y>x$ and $y<2$, then $x<2$.
@@ -12725,10 +12725,10 @@ Let $A$ be a set of real numbers. Then $A$ consists of all real numbers $x$ such
 ! a form reads it up to "Then $…$ consists of", and none reads it with "all real numbers $…$" after that
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is positive if and only if for all $x$ we have $f(x)>0$, and $f(x)\ne-1$.
-! the statements of this sentence say something else in sentences of their own
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is positive if and only if for all $x$ we have $f(x)>0$ and $f(x)\ne-1$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is positive if and only if every real number $x$ satisfies $f(x)>0$, and $f(x)\ne-1$.
-! the statements of this sentence say something else in sentences of their own
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is positive if and only if every real number $x$ satisfies $f(x)>0$ and $f(x)\ne-1$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for all real numbers $x$ with $x>1$, and $x<2$.
 ! the statement behind the condition of the range names $x$, which only this range introduces, so that it can be one more condition
@@ -12746,7 +12746,7 @@ Then there is a unique real number $x$ such that $x>0$, and such that $x^2=2$.
 = Then there is a unique real number $x$ such that $x>0$ and such that $x^2=2$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous if and only if for every $x$ and every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$, and $|f(x)-f(y)|<\varepsilon$ for all $y$ with $|x-y|<\delta$.
-! the statements of this sentence say something else in sentences of their own
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous if and only if for every $x$ and every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$, and for all $y$ with $|x-y|<\delta$ we have $|f(x)-f(y)|<\varepsilon$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$, and $|f(x)-f(0)|<\varepsilon$ for all $x$ with $|x|<\delta$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$ and $|f(x)-f(0)|<\varepsilon$ for all $x$ with $|x|<\delta$.
@@ -12833,7 +12833,7 @@ Let $x$ be a real number. Then for every integer $n\ge1$ there is a rational num
 = Let $x$ be a real number. Then for every integer $n\ge1$ there is a rational number $q$ such that $q<x$ and $x-q<\frac1n$.
 
 Let $c>0$ be a real number. Then there is an integer $N$ such that $N>c$, and $\frac1n<c$ for all integers $n\ge N$.
-! the statements of this sentence say something else in sentences of their own
+= Let $c>0$ be a real number. Then there is an integer $N$ such that $N>c$, and for all integers $n\ge N$ we have $\frac1n<c$.
 
 Let $c>0$ be a real number. Then there is an integer $N\ge1$ such that $N>5$, and $\frac1n<c$ whenever $n\ge N$.
 = Let $c>0$ be a real number. Then there is an integer $N\ge1$ such that $N>5$ and $\frac1n<c$ whenever $n\ge N$.
@@ -12842,7 +12842,7 @@ Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$
 = Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$ such that $N>5$ and $a_n<1$ for all $n\ge N$.
 
 Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$ such that $N>5$, and $a_N<1$ if $a_1<1$.
-! the statements of this sentence say something else in sentences of their own
+= Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$ such that $N>5$, and if $a_1<1$, then $a_N<1$.
 
 Let $(a_n)$ be a bounded sequence. Then there is a real number $c$ such that $c>0$, and $|a_n|\le c$ for all $n$.
 = Let $(a_n)$ be a bounded sequence. Then there is a real number $c$ such that $c>0$ and $|a_n|\le c$ for all $n$.
@@ -12884,7 +12884,7 @@ Let $X$ be a set with at least two elements. Then there are $x,y\in X$ such that
 ! "set" is read, but not the words after it
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a>0$. Then there is a real number $c$ such that $f(c)>0$, and $f(x)>a$ for all real numbers $x>c$.
-! the statements of this sentence say something else in sentences of their own
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a>0$. Then there is a real number $c$ such that $f(c)>0$, and for all real numbers $x>c$ we have $f(x)>a$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $f(c)>0$, and $f(x)>0$ for all $x>c$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $f(c)>0$ and $f(x)>0$ for all $x>c$.
@@ -12902,7 +12902,7 @@ There is no integer $n$ such that $n>5$, and $n<3$.
 ! the statement behind the comma names $n$, which stands for the objects that are counted
 
 There is no integer $n$ such that there is an integer $k$ with $n=k^2$, and $n>5$.
-! the statements of this sentence say something else in sentences of their own
+= There is no integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous if and only if for every $x$ and every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$, and $f(y)<f(x)+\varepsilon$ if $|x-y|<\delta$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous if and only if for every $x$ and every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$ and $f(y)<f(x)+\varepsilon$ if $|x-y|<\delta$.
