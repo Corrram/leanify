@@ -14626,6 +14626,8 @@ These sentences are read, and an author may mean something else:
 | `Every real number greater than $c$ is positive.`, where nothing introduces `c` | for every real number `c` | `Let $c=1$.` in front, or what else `c` is |
 | `Let $A$ be a set of real numbers with $m>1$ and $m\in A$.`, where nothing introduces `m` | about integers `m` | `Let $A$ be a set of real numbers and let $m\in A$ with $m>1$.` |
 | `Let $n$ be an integer with $n>2$. Then $n^2>4$ for all integers $n$.` | about every integer: the range introduces `n` anew | leave the range out if the statement is about the `$n>2$` |
+| `Let $a>3$ be a real number. Then $ax>9$ for all real numbers $0<a<x$.` | about every `a` between `0` and `x`: behind a number the letter is one of the range | `… for all real numbers $x>a$` |
+| `Let $x$, $y>0$ be real numbers.`, `Let $x$ and $y>0$ be real numbers.` | `$y>0$`, and nothing about `x` | `Let $x,y>0$ be real numbers.` |
 | `Suppose that every $y\in A$ satisfies $y<x$ and $x<7$ or $x>8$.` | `$y<x$` for every `$y\in A$`, and besides `$x<7$` or `$x>8$` | a sentence for each condition |
 | `$x<e+1$ for all $x<e<\pi$` | about every `x` and every number `e` between `x` and `$\pi$` | `for all $x<\exp(1)$` |
 | `If $x>0\mathit{ and }x<1$, then …` | the group is one more letter, a factor | `$x>0\text{ and }x<1$` |
@@ -14654,6 +14656,8 @@ These sentences are read, and an author may mean something else:
 | `Then $x\le0$ for every real number $x$ such that for every $\varepsilon>0$ we have $x<\varepsilon$.` | `Let $x$ be a real number such that for every $\varepsilon>0$ we have $x<\varepsilon$. Then $x\le0$.` |
 | `There are no integers $m<k<m+1$.` | `There are no integers $m$ and $k$ with $m<k<m+1$.` |
 | `for all integers $k$ between $n$ and $2n$`, `for all integers $1\le i,j\le n$` | `for all integers $k$ with $n\le k\le2n$`, `for all integers $i$ and $j$ with $1\le i\le n$ and $1\le j\le n$` |
+| `Let $a>1$ be a real number. Let $a<x<y$ be real numbers.` | `Let $a>1$ be a real number. Let $x<y$ be real numbers with $x>a$.` |
+| `$x>0$ for all $x>y>a$`, where nothing says what `y` is; `$x>0$ for some $2a<x$`; `$x>0$ for all $x$ with $a<x<\infty$` | `… for all $x$ and $y$ with $x>y>a$`, `… for some $x>2a$`, `… for all $x>a$` |
 | `Then $x$ is the only real number with $x>0$ and $x^2=4$.` | `There is exactly one real number $x>0$ with $x^2=4$.` |
 | `Then $x^2+a$ has no real zeros for all real numbers $a$ such that $a>0$.` | `Let $a>0$. Then $x^2+a$ has no real zeros.` |
 | `$x+y\le2$ for $\lvert x\rvert\le1$ and $\lvert y\rvert\le1$` | `$x+y\le2$ whenever $\lvert x\rvert\le1$ and $\lvert y\rvert\le1$` |
@@ -14687,6 +14691,8 @@ These sentences are read, and an author may mean something else:
 | `Then $x>0$ if $x>1$.` in one formula: `$x>0\text{ if }x>1$`, `$x>1\text{ and }y>2$`, `$\{x : x>1\text{ or }x<0\}$` | the words between the formulas; `$\{x : x>1,\ x\ne2\}$`, `the set of all real numbers $x$ with $x>1$ or $x<0$`. In a display, these words are read |
 | `Then $f(2)>g(2)$ for all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>g(x)$ for all $x>1$.` | the range in front: `For all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with …, we have $f(2)>g(2)$.` |
 | `$f$ is increasing for $x\ge0$ and decreasing for $x\le0$` | `$f$ is increasing on $[0,\infty)$ and decreasing on $(-\infty,0]$` |
+| `$f(a)$ is positive when $a>0$, negative when $a<0$ and zero when $a=0$` | `If $a>0$, then $f(a)$ is positive. If $a<0$, then $f(a)$ is negative.`, and so on |
+| `$n^2>1$ if and only if $n>1$ for any integer $n$ with $n>0$`: behind such a link `any` can mean `some` | `For every integer $n>0$ we have $n^2>1$ if and only if $n>1$.` |
 | `If $f\colon\mathbb{R}\to\mathbb{R}$ is a function, then $A$ if and only if $B$.`, `If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$ and $f(M)=0$, then …` | a `Let` in front: `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $A$ if and only if $B$.`, `Let $M>0$. If $f(x)\le1$ for all $x\in[0,M]$ and $f(M)=0$, then …` |
 
 ### Openings that are not read
@@ -14736,6 +14742,7 @@ These sentences are read, and an author may mean something else:
 | `We define $(f*g)(x)=\int_0^1f(y)g(x-y)\,dy$.`, `For a function $f$ we write $f^\circ(x)\coloneqq f(-x)$.` | a letter for the new function: `For $x\in\mathbb{R}$ let $h(x)\coloneqq\int_0^1f(y)g(x-y)\,dy$.` |
 | `$\left(\frac ap\right)$` for the Legendre symbol (read as the fraction in brackets) | `the Legendre symbol of $a$ modulo $p$` |
 | `$\frac{d}{dx}f(x)$`, `$\frac{dy}{dx}$`, `$Df$` | `$f'(x)$` |
+| `\tag*{A}` in a display, `\hskip1em plus 1em`, `$f\mathrel{\mathop:}=g$` | `\tag{A}`, `\quad`, `$f\coloneqq g$` |
 | `Let $f\in C(\mathbb{R})$.`, `If $f\in C^1(\mathbb{R})$, …` (`$f\in C([0,1])$` is read) | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.` |
 | `$f=f^+-f^-$`, where the text does not say what `$f^+$` is | `We write $x^+$ for $\max\{x,0\}$ and $x^-$ for $\max\{-x,0\}$.` in front, and `$f(x)=f(x)^+-f(x)^-$ for all $x\in\mathbb{R}$` |
 | `$\int f(x)\,dx$`, `$\int_{\mathbb{R}}f(x)\,dx$` | `$\int_0^1f(x)\,dx$`, `$\int_{-\infty}^\infty f(x)\,dx$` |

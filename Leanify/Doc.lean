@@ -48646,17 +48646,22 @@ def wheneverDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (r : 
     some w!"with `if` in place of `whenever` or `when` the sentence would say something else, so that the condition can be read in two ways: put it first (If $C$, then $A$.)"
 
 /-- The finding about a range whose chain begins with a letter in force or has it in the middle, `for all $a<x$` after `Let $a>0$ be a real number.` (`Natural.olderInRange`): the sentence is read where
-it says the same with the new letters in front, `for all $x$ with $a<x$`, and refused where the range has introduced `a` too. -/
+it says the same with the new letters in front, `for all $x$ with $a<x$`, and refused where the range has introduced `a` too. So is one with such a range in a display,
+`\[x>0\qquad\text{for all }a<x\]`; where the display cannot stand in the line, there is no other sentence, and it is refused. -/
 def olderDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (r : CState) : Option Codes := do
-  let every := Natural.lettersIn (Natural.items s.toks)
-  let _ ← Natural.olderInRange (fun _ _ => false) every [] [] every s.toks
+  let ss := Flex.segs s.toks
+  let shown : Bool := ss.any Flex.isDisplay
+  let pieces := if shown then ss.flatMap fun q => if Flex.isDisplay q then Flex.displayPieces q.2 else q.2 else s.toks
+  let every := Natural.lettersIn (Natural.items pieces)
+  let _ ← Natural.olderInRange (fun _ _ => false) every [] [] every pieces
   -- (the letters in force in front of the sentence, which may be the first one of its result)
   let p := s.start
   let nothing : List PTok := [Flex.W p w!"then", ⟨.mopen, p, true⟩, ⟨.mnum 0, p, true⟩, ⟨.msym 61, p, true⟩, ⟨.mnum 0, p, true⟩, ⟨.mclose, p, true⟩, ⟨.punct 46, p, false⟩]
   let st := (compileGrouped envs c { s with toks := nothing }).st
   let st := if st.curEnv == s.ctx.env then st else { st with envBinders := [] }
   let known := st.envBinders.map (·.name) ++ (st.fixedAt s.ctx.sec).map (·.name) ++ st.globs.map (·.key)
-  let (msg, again) ← Natural.olderRanges (Compile.saysAsMuch st s.ctx.sec) (Compile.standingNumbers st s.ctx.env) (Compile.numbersOfText st s.ctx.sec) known (Compile.valuedNumbers st) 4 s.toks
+  let find := Natural.olderRanges (Compile.saysAsMuch st s.ctx.sec) (Compile.standingNumbers st s.ctx.env) (Compile.numbersOfText st s.ctx.sec) known (Compile.valuedNumbers st) 4
+  let (msg, again) ← (if shown then find (Flex.displaysInline (Flex.punctuationOut s.toks)) else none).orElse fun _ => (find pieces).map fun (msg, again) => (msg, if shown then none else again)
   let at' : Compile.SentCtx := { ctx := s.ctx, target := 0, idx := c.idx }
   let same : Bool := again.any fun ts =>
     let r' := compileGrouped envs c { s with toks := ts }

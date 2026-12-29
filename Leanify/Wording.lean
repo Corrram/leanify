@@ -924,6 +924,29 @@ def joinedInline (ts : List PTok) : List PTok :=
 def displaysInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 then (displayAsText s.2).getD s.2 else s.2
 
+/-- The words and the formulas of a display one after another, whatever its rows and spaces are, and `\forall` as words: to look for a wording in it, and not to read it. -/
+def displayPieces (seg : List PTok) : List PTok :=
+  let close (cur out : List PTok) : List PTok :=
+    let cur := (cur.reverse.dropWhile fun t => [Tok.msym 44, .msym 46, .msym 59, .msym 58].contains t.tok).reverse
+    match cur.head?, cur.getLast? with
+    | some a, some b => out ++ ⟨.mopen, a.pos, true⟩ :: cur ++ [⟨.mclose, b.pos, true⟩]
+    | _, _ => out
+  -- (the first number: 1 behind `\text`, 2 inside its braces)
+  let body := seg.filter fun t => match t.tok with | .begin _ | .finish _ => false | _ => true
+  let r := body.foldl (fun (acc : Nat × List PTok × List PTok) t =>
+    let (box, cur, out) := acc
+    if box == 2 then (if t.tok == .rbrace then (0, [], out) else (2, [], out ++ [match t.tok with | .word _ => { t with math := false } | _ => t]))
+    else if box == 1 && t.tok == .lbrace then (2, [], out)
+    else if isWide t || t.tok == .msym 38 || t.tok == .csym 92 then (0, [], close cur out)
+    else match t.tok with
+      | .word _ => (0, [], close cur out ++ [{ t with math := false }])
+      | .cmd n => if n == w!"text" then (1, [], close cur out) else if n == w!"forall" then (0, [], close cur out ++ [W t.pos w!"for", W t.pos w!"all"]) else (0, cur ++ [t], out)
+      | _ => (0, cur ++ [t], out)) (0, [], [])
+  close r.2.1 r.2.2
+
+/-- Whether a piece of a sentence is a display. -/
+def isDisplay (s : Bool × List PTok) : Bool := s.1 && s.2.head?.any fun o => match o.tok with | .begin _ => true | _ => false
+
 /-- The displays of one formula that go on with a range, `$a+b>2$ for all $a>1$ and \[b>1\]`, as formulas of the line: nothing but the place of the formula is
 different in print, and the sentence is read, or refused, as in the line. The label of such a display names no statement. -/
 def rangeDisplaysInline (ts : List PTok) : List PTok :=
