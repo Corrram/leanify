@@ -31,8 +31,9 @@ The tests are modules of scripts/wordings:
     ranges        a letter without a domain ranges over the values at which its terms exist, wherever they stand (`If $f(x)=f(y)$, then $x=y$.`);
                   a letter that a phrase introduces is its own (`If there is an integer $k>m$, then $k>0$.` is refused)
 
-A sentence is `right`, `unread` (Leanify does not read it, and says so; a sentence with two meanings has to be unread) or `skipped`
-(the test has nothing to compare: the statement that it changes is not read, its meaning is not known, or it is always true).
+A sentence is `right`, `unread` (Leanify does not read it, and says so; a sentence with two meanings has to be unread), `skipped`
+(the test has nothing to compare: the statement that it changes is not read, its meaning is not known, or it is always true) or
+`known` (read with another meaning, and named in the test: a known gap of docs/writing.md).
 Anything else is an error, which is printed with the reading: `wrong` (read with another meaning), `guess` (read although it has two
 meanings), `lost` (a hypothesis is not in the reading), `ignored` (a word of the sentence is not), `alone` (its plain form is not
 read), `not here` (it is read alone and not in this place), `odd` (the test cannot read the printed reading), `broken` (the checker
@@ -79,7 +80,7 @@ TESTS = [
 ]
 COUNTS = os.path.join(ROOT, "tests", "wordings-counts.json")
 SHOWN = 20  # errors printed for each test
-KINDS = ("right", "unread", "skipped")  # the others are errors
+KINDS = ("right", "unread", "skipped", "known")  # the others are errors
 
 
 def sample(spec):

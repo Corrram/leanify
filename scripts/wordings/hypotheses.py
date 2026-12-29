@@ -193,11 +193,11 @@ def bound(letter, sentence):
     phrase = r"\$" + re.escape(letter) + r"\\in\b"
     if re.search(r"\b(?:[Ff]or )?(?:[Ee]very|[Aa]ll|[Ee]ach|[Aa]ny) " + phrase + r"|\bthere (?:is|are|exists?) (?:no )?" + phrase + "[^,]*$", sentence):
         return True
-    # `there is a real number $s$ such that …`, `No real number $s$ satisfies …`, `for all $a>1$ and $b>1$`
+    # `there is a real number $s$ such that …`, `No real number $s$ satisfies …`, `for all $a>1$ and $b>1$`, `for all integers $a>0$ and all integers $b>0$`
     relation = r"\s*(?:[<>]|\\(?:ge|le|geq|leq|ne|neq)(?![a-zA-Z]))"
     alone, start = r"\$" + re.escape(letter) + r"\$", r"\$" + re.escape(letter) + relation + r"[^$]*\$"
     kind = r"(?:an? |no |two )?(?:[a-z]+ )+"
-    ranges = rf"\b[Ff]or (?:every|all|each|any|some) (?:[a-z]+ )*(?:\$[^$]*\$(?:, | and )(?:all )?)*(?:{start}|{alone})"
+    ranges = rf"\b[Ff]or (?:every|all|each|any|some) (?:[a-z]+ )*(?:\$[^$]*\$(?:, | and )(?:(?:every|all|each|any|some) (?:[a-z]+ )*)?)*(?:{start}|{alone})"
     # `For $n=-1$, we have …`, `for all $a>1$ and \[ b>1. \]`
     ranges += rf"|\b[Ff]or \${re.escape(letter)}=-?\d+\$|\bfor all \$[^$]*\$ and \\\[\s*{re.escape(letter)}{relation}"
     # `\[ x^2>1\qquad\forall x>1. \]`, `for all \[ a>1\quad\text{and}\quad b>1. \]`

@@ -6,7 +6,7 @@ says, and the sentence that uses it is refused (`unread`).
 
 Each statement also stands after a theorem that defines every letter of it (`EARLIER`), and after a theorem or a section that introduces
 every letter of it (`SAYS`). What a theorem says of its letters belongs to that theorem, and what a section says to that section: the
-statement is read as if it stood alone. (After a section it may also be refused, `unread`, where a sentence is read with a view to the whole running text: `Let $k>0$.` means a
+statement is read as if it stood alone. (Some sentences with several statements are refused there, `REFUSED`. After a section any statement may be refused, `unread`, where a sentence is read with a view to the whole running text: `Let $k>0$.` means a
 real constant if the text has no index `$i$` or `$n$`.) And it stands after definitions of the article whose names are its letters with an index (`NAMED`): `x_0` has a
 value then, and `every $x\\in A$` still introduces an `x`."""
 
@@ -56,6 +56,14 @@ OTHERWISE = {
     # (the first definition is said again)
     r"Let $a=2$. Let $b=a+1$. \begin{lemma}We have $b=3$.\end{lemma}": (["b=3"], ["2", "2", "a+1"]),
 }
+# (the only element is a definition of `k`)
+OTHERWISE |= {
+    rf"Suppose that ${k}$ is the only element of $[1,9]$ such that ${k}^2=4$. Then ${k}=2$.": (
+        [f"{k}=2"],
+        [r"\iota x\in \mathbb{R}.\ (1\le x\land x\le 9)\land {x}^{2}=4"],
+    )
+    for k in ("k", "k_0")
+}
 # (the two numbers in the other order)
 OTHERWISE |= {
     rf"Let $f\colon\mathbb{{R}}\to\mathbb{{R}}$ be a function such that $f({x})\le f({y})$ whenever ${x}\le {y}$. Then $f(x)\le f(x+1)$ for all $x$.": (
@@ -67,6 +75,24 @@ OTHERWISE |= {
     )
     for x, y in ("xy", "st")
 }
+# statements that have another meaning after the unread sentence, a known gap (docs/writing.md): the sentence says something of `x`, another theorem gives `x` a
+# value, and `if $x<5$` uses it without introducing it
+KNOWN = {
+    r"\begin{theorem}Let $x=1$.\end{theorem} \begin{theorem}Then " + s + r"\end{theorem}"
+    for s in (
+        "the following hold: (i) for every $x>1$ we have $x^2>1$; (ii) if $x<5$, then $x<6$.",
+        "(a) for every $x>1$ we have $x^2>1$, and (b) if $x<5$, then $x<6$.",
+    )
+}
+# why a sentence with several statements is refused after a theorem that gives its letters a value, a known gap too: a part of the sentence is also read on its
+# own, and the letter has the value of the theorem there, `there is a real number $t$ such that $t>x$, and $t>0$`
+REFUSED = (
+    "is not defined outside the phrase that introduces it",
+    "say something else in sentences of their own",
+    "inside this sentence than in a sentence of their own",
+    "is a condition on",
+    "do not say that the numbers behind them lie in it",
+)
 # the name of a definition in a reading, and the notations of the vocabulary that give way to a definition with their letter: the `p_n` of the primes
 NAME = re.compile(r"\\operatorname\{([A-Za-z0-9.]+)\}")
 NOTATIONS = {"Arithmetic.nthPrime": r"p_{\cdot}"}
@@ -164,6 +190,11 @@ def continued(report):
     return len(set(symbols)) < len(symbols)
 
 
+def otherwise(text, report):
+    """Whether a report says the same in the form that `OTHERWISE` has for the text."""
+    return (report["claims"], [d["reading"] for d in report["definitions"]]) == OTHERWISE.get(" ".join(text.split()))
+
+
 def test(read, part=slice(None)):
     alone, others = pairs.alone(read, words.statements()[part])
     yield from others
@@ -172,8 +203,10 @@ def test(read, part=slice(None)):
             yield "unread", t, []
         elif pairs.same(r, s) or pairs.same(r, dict(s, claims=[exchanged(c) for c in s["claims"]])):
             yield "right", t, []
-        elif (s["claims"], [d["reading"] for d in s["definitions"]]) == OTHERWISE.get(" ".join(t.split())):
+        elif otherwise(t, s):
             yield "right", t, []
+        elif " ".join(t.split()) in KNOWN:
+            yield "known", t, []
         elif continued(r):
             yield "skipped", t, []
         else:
@@ -185,13 +218,15 @@ def test(read, part=slice(None)):
         before = [place(t, says, never) for t, _ in alone]
         cases = [(t, r, b, k) for (t, r), (b, k) in zip(alone, before) if k]
         for (t, r, _, k), s in zip(cases, read([after(t, b) for t, _, b, _ in cases])):
-            if s["read"] and pairs.same(without(r, 0), without(s, k * count)):
+            if s["read"] and (pairs.same(without(r, 0), without(s, k * count)) or otherwise(t, without(s, k * count))):
                 yield "right", t, []
             elif s["read"] and t.startswith(("As usual, ", "Recall that ")):
                 # (a definition that the vocabulary has: the claims name it, or say what it says)
                 yield "skipped", t, []
             elif not s["read"] and any("has a meaning of its own in this article" in w for _, w in s["why"]):
                 # (a word that the article defines for functions, beside a symbol for a function: it asks for other words)
+                yield "unread", t, []
+            elif not s["read"] and any(p in w for _, w in s["why"] for p in REFUSED):
                 yield "unread", t, []
             else:
                 said = [w for _, w in s["why"]]

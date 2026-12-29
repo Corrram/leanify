@@ -91,7 +91,9 @@ def ranges():
         for link in OPEN + PARTED:
             if not claims(place, link):
                 continue
-            plain = SAY + RESULT + place.format(first + link + other(second))
+            # (with another letter, `so` is read in a claim, and a condition has to say `so that`)
+            word = ", so that " if link == ", so " and place.startswith("Suppose") else link
+            plain = SAY + RESULT + place.format(first + word + other(second))
             yield SAY + RESULT + place.format(first + link + second), plain if link in PARTED else None
             yield SAY + RESULT + place.format(second + link + first), None
             if place == PLACES[0]:

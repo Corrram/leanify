@@ -14773,6 +14773,8 @@ These sentences are read, and an author may mean something else:
 | `Then $f(x)>c$ if $x>2$, where $c=1$.` | the condition first: `If $x>2$, then $f(x)>c$, where $c=1$.` |
 | `There is an integer $k$ such that $k>n$, and such that $k>2$ if $n>1$.`, `There are integers $k$ and $r$ such that $n=2k+r$, $0\le r<2$, and $r=1$ if and only if $n$ is odd.` | the condition in front of what it is about: `… such that $k>n$, and if $n>1$, then $k>2$.`; the other conditions joined by `and`: `… such that $n=2k+r$ and $0\le r<2$, and $r=1$ if and only if $n$ is odd.` |
 | `Suppose that $p$ is a prime number with $p=a^2+b^2$ for some integers $a$ and $b$ and $p>2$.` | `such that` for `with`, or a sentence for each condition |
+| `There is a real number $t$ such that $t>x$, and $t>0$.`, where an earlier result or proof of the article gives `$t$` a value (`Let $t=2$.`) | without the comma, `… such that $t>x$ and $t>0$.`, or with another letter |
+| `Suppose that $f(x)>0$, so $f(z)>1$ for all $z\in A$.` | `so that` or `and hence`: `Suppose that $f(x)>0$, and hence $f(z)>1$ for all $z\in A$.` |
 | `Suppose that $A$ is bounded if and only if there is an $x\in A$ such that $x>1$, and $x$ is an integer.` | without the comma: `… such that $x>1$ and $x$ is an integer.` |
 | `If $f(x)=e^x$ for all real numbers $x$, then $f(0)=1$.` | `Suppose that $f(x)=e^x$ for all real numbers $x$. Then $f(0)=1$.` |
 | `If $n$ is even, then $n^2$ is even, and conversely.`, `…, but the converse is false.` | `$n$ is even if and only if $n^2$ is even`; a sentence that claims what fails |

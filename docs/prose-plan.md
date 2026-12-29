@@ -519,10 +519,15 @@ read, and all have proofs.
 
 ### Left for a later version
 
-One misreading that the tests have found is left. A sentence of the running text that is not read
-introduces a letter (`Here, $p$ is a fixed exponent.`), a lemma gives this letter a value (`Let
-$p=2$.`), and a later theorem uses the letter without introducing it. The theorem is then read with
-the value of the lemma. It should be refused, as it is without the lemma.
+Two misreadings that the tests have found are left:
+
+* A sentence of the running text that is not read introduces a letter (`Here, $p$ is a fixed
+  exponent.`), a lemma gives this letter a value (`Let $p=2$.`), and a later theorem uses the letter
+  without introducing it. The theorem is then read with the value of the lemma. It should be refused,
+  as it is without the lemma.
+* `By continuity, $f(x)$ is positive, since there is a real number $v$ with $f(v)>1$, provided that
+  $x>2$.` is read as the reason under the condition. The main statement is left out, and the check
+  names its words as words that no claim says.
 
 The guide lists the [known gaps](writing.md#known-gaps), with the wording to write instead. These
 come first, because they are usual wordings with a clear meaning:
@@ -534,6 +539,9 @@ come first, because they are usual wordings with a clear meaning:
   the claim. With the range behind the claim the sentence is read;
 * `Using Lemma~\ref{l}, we get $A$.` and `Lemma~\ref{l} implies that $A$.`: more verbs around a
   citation. `By Lemma~\ref{l}, we get $A$.` and `Lemma~\ref{l} yields $A$.` are read;
+* `Then there is a real number $t$ such that $t>x$, and $t>0$.` behind an earlier result with
+  `Let $t=2$.`: the statement behind the comma is refused there. It is read where no earlier result
+  or proof gives `$t$` a value, and where the comma is missing. Version 0.15.4 read it with the `2`;
 * `$\lim_{\varepsilon\to0}\varepsilon^2=0$`: a Greek letter below `\lim`;
 * `$x^2=0$ if, and only if, $x=0$`: the commas;
 * `$0.5$`, `$\operatorname{gcd}(m,n)$` and `$x_{\min}$`;
