@@ -877,8 +877,11 @@ def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
     named.length < words.length && isWord [w!"and", w!"but"] words.getLast? && sign 44 words.dropLast.getLast? &&
       ((bound.filter isLetter).all own || (bound.any (·.1.tok == .cmd w!"in") && (bound.find? isLetter).any own))
   let tail := (clause.orElse fun _ => tail).getD fs.length
-  -- (a comma of a list stands in front of the place `i`: no `and` or `or` behind it)
-  let inList (i : Nat) : Bool := (List.range i).any fun k => k ≥ lead && sign 44 fs[k]? && !isWord (joins ++ ofAll ++ [w!"we", w!"then", w!"that", w!"which"]) fs[k + 1]? &&
+  -- (a comma of a list stands in front of the place `i`: no `and` or `or` behind it. The comma in front of a reason or of `that is` is none, `$A$, since $B$; $C$`, and none is that behind words
+  -- without a formula, `Moreover, $A$, and $B$`, `$A$, that is, $B$, and $C$`)
+  let noItem : List Codes := [w!"we", w!"then", w!"that", w!"which", w!"since", w!"because", w!"as", w!"although", w!"though", w!"by", w!"in", w!"i", w!"e", w!"namely"]
+  let said (k : Nat) : Bool := (((fs.take k).drop lead).reverse.takeWhile fun t => !sign 44 (some t)).any (!·.2)
+  let inList (i : Nat) : Bool := (List.range i).any fun k => k ≥ lead && sign 44 fs[k]? && said k && !isWord (joins ++ ofAll ++ noItem) fs[k + 1]? &&
     !(List.range i).any fun n => n > k && isWord [w!"and", w!"or"] fs[n]?
   let places := (List.range tail).filter fun i => i > lead && ((sign 44 fs[i]? && isWord joins fs[i + 1]?) || sign 59 fs[i]?) && !isWord [w!"that"] fs[i + 2]? && !inList i
   if places.isEmpty then none
@@ -901,7 +904,7 @@ def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
   let parts : List DividedPart := ((none :: places.map some).zip ends).zipIdx.map fun ((a, j), k) =>
     { ways := ways a j, refers := a.isSome && refers (between a j), front := if few && k != 0 && j != tail then ways none j else [],
       longer := if few && k != 0 then (ends.drop (k + 1)).filterMap fun j => if refers (between a j) then none else some (ways a j) else [] }
-  let either : Bool := places.any fun i => isWord [w!"or"] fs[i + 1]?
+  let either : Bool := places.any fun i => isWord [w!"or"] fs[i + 1]? && !isWord [w!"equivalently"] fs[i + 2]?
   let whole : Bool := !given && !isWord [w!"let", w!"fix", w!"take", w!"choose", w!"consider", w!"define", w!"denote", w!"put", w!"set", w!"write"] fs[start]? && tail == fs.length && !either &&
     !parts.any (·.refers)
   some (parts, whole, either)

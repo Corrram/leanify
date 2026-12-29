@@ -1689,6 +1689,30 @@ def quantified (b : Items) : List Codes := match b with
         | _ => []) ++ quantified rest
     else quantified rest
 
+/-- The parts of a sentence in front of the words that join a further statement, where this one has a condition or a range behind it: `$A$` in `$A$, in particular $B$ if $C$`, `$A$ as well as $B$ if $C$`,
+`$A$ because $B$ for $n>3$`. The condition is one of the statement beside it, and `$A$` is claimed without it (`Compile.frontDoubt`). None with a comma in front of the condition, `$A$, so $B$, if $C$`:
+it is one of both. None where the further statement names what `$A$` binds. `known`: the letters in force. -/
+def linkedFronts (known : List Codes) (ts : List PTok) : List (List PTok) :=
+  let is := items (sentenceBody ts)
+  let conditions : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"once", w!"for", w!"given", w!"long"]
+  let links : List Codes := [w!"in", w!"as", w!"because", w!"since", w!"which", w!"and", w!"but", w!"while", w!"whereas", w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"whence",
+    w!"that", w!"i", w!"or", w!"equivalently", w!"namely", w!"meaning", w!"moreover", w!"furthermore", w!"conversely"]
+  (List.range is.length).filterMap fun i => do
+    let r := is.drop i
+    let mark ← r.head?
+    let r ← if mark.key == [44] then (if (r[1]?).any (·.isIn links) && !starts [[44], w!"or"] r || starts [[44], w!"or", w!"equivalently"] r then some (r.drop 1) else none) else
+      if mark.key == [59] then some (r.drop 1) else after [ph!"because", ph!"since", ph!"as well as"] r
+    if i == 0 || (is[i - 1]?).any (·.isIn [[44], [59]]) then none
+    -- (`$f$ is continuous as well as bounded if $C$`: no further statement)
+    let said := r.takeWhile fun x => !x.isIn conditions
+    if said.length == r.length || !(List.range (min 7 said.length)).any (fun k => (said.take k).all (!·.isM) && startsClause (said.drop k)) then none
+    -- (`, if $C$`, `, where $x>1$`, `, as long as $C$`)
+    let behindComma : Bool := (List.range r.length).any fun k => (r[k]?).any (·.key == [44]) &&
+      ((r[k + 1]?).any (·.isIn (w!"where" :: conditions)) || starts ph!"as long as" (r.drop (k + 1)) || starts ph!"so long as" (r.drop (k + 1)))
+    let a := is.take i
+    if behindComma || (boundIn known a ++ quantified a).any (lettersIn r).contains then none
+    some (flat a ++ [⟨.punct 46, posOf r, false⟩])
+
 /-- Whether the restatement speaks of an object that only the words before it introduce. -/
 def Restated.speaksOfOld (avoid : List Codes) (p : Restated) : Bool :=
   let known := avoid ++ lettersIn p.before

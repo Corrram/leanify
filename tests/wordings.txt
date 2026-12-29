@@ -10849,6 +10849,1759 @@ Let $x$ be a real number. Then $x\ge0$ if $xyz\ge0$ for every $y>0$ and every $z
 Let $x$ be a real number. If $x\le y+z$ for every $y>0$ and every $z>0$ with $z<y$, then $x\le0$.
 ~ Let $x$ be a real number. If $x\le y+z$ for every $y>0$ and every $z>0$, then $x\le0$.
 
+# Labels of the displays of a definition, words of a type or a kind that an unread sentence names, and braces that only colour a sign
+
+Let $\Phi$ be the function given by \begin{equation}\label{eq:Phi}\Phi(r)\coloneqq r^3.\end{equation} \begin{theorem} We have $\Phi(2)=8$. \end{theorem} \begin{proof} By~\eqref{eq:Phi}, $\Phi(2)=8$. \end{proof}
+= Let $\Phi$ be the function given by \begin{equation}\Phi(r)\coloneqq r^3.\end{equation} \begin{theorem} We have $\Phi(2)=8$. \end{theorem} \begin{proof} We have $\Phi(2)=8$. \end{proof}
+
+Define $\Phi\colon[-1,1]\to\mathbb{R}$ by \begin{equation}\label{eq:Phi}\Phi(r)\coloneqq r^3.\end{equation} \begin{theorem} We have $\Phi(1)=1$. \end{theorem} \begin{proof} By~\eqref{eq:Phi}, $\Phi(1)=1$. \end{proof}
+= Define $\Phi\colon[-1,1]\to\mathbb{R}$ by \begin{equation}\Phi(r)\coloneqq r^3.\end{equation} \begin{theorem} We have $\Phi(1)=1$. \end{theorem} \begin{proof} We have $\Phi(1)=1$. \end{proof}
+
+Let \begin{align} f(x)&\coloneqq x^2,\label{eq:f}\\ g(x)&\coloneqq x^3\label{eq:g} \end{align} for $x\in\mathbb{R}$. \begin{theorem} We have $g(2)=8$. \end{theorem} \begin{proof} By~\eqref{eq:g}, $g(2)=8$. \end{proof}
+= Let \begin{align} f(x)&\coloneqq x^2,\\ g(x)&\coloneqq x^3 \end{align} for $x\in\mathbb{R}$. \begin{theorem} We have $g(2)=8$. \end{theorem} \begin{proof} We have $g(2)=8$. \end{proof}
+
+Let $x$ be a real number. Then \[x^2\ge0{,}\] and $x^4\ge0$.
+= Let $x$ be a real number. Then \[x^2\ge0,\] and $x^4\ge0$.
+
+Let $x$ be a real number. Then \[x^2\ge0{.}\]
+= Let $x$ be a real number. Then \[x^2\ge0.\]
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then \[f(x)^2\ge0{\qquad\text{for all }x\in\mathbb{R}}.\]
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then \[f(x)^2\ge0\qquad\text{for all }x\in\mathbb{R}.\]
+
+# Lists and equivalences behind a condition
+
+Let $S$ be a set of real numbers, let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $a$, $b$ and $e$ be real numbers. Then $e>5$ if and only if $a>1$, $b>2$, and $f(x)>6$ for all $x\in S$.
+= Let $S$ be a set of real numbers, let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $a$, $b$ and $e$ be real numbers. Then $e>5$ if and only if $a>1$ and $b>2$ and for all $x\in S$ we have $f(x)>6$.
+
+Let $S$ be a set of real numbers, let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $a$, $b$ and $e$ be real numbers. Then $e>5$ whenever $a>1$, $b>2$, and there is $x\in S$ with $f(x)>6$.
+= Let $S$ be a set of real numbers, let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $a$, $b$ and $e$ be real numbers. If $a>1$, $b>2$, and there is $x\in S$ with $f(x)>6$, then $e>5$.
+
+Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if and only if \[ b>2,\quad\text{if and only if}\quad c>3 \] and $d>4$.
+! a chain of equivalences
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if and only if for every $x>0$ we have $f(x)\ge0$, and therefore $f(1)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if and only if $f(x)\ge0$ for every $x>0$. Therefore $f(1)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ if and only if for every $x>0$ we have $f(x)\ge0$, and hence $f(x)\ge-1$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $x$ be a real number. For small values, $x^2\ge0$, and hence $x^2+1>0$.
+! small values
+
+With high probability, $x^2\ge0$, and hence $x^2+1>0$.
+! the words before the comma may say where this claim holds
+
+# Assumptions and letters
+
+Let $A$ and $B$ be sets of real numbers. Suppose that $1\in A$ and that every element $x$ of $A$ satisfies $x<y$ for every $y\in B$. Then $1\notin B$.
+= Let $A$ and $B$ be sets of real numbers. Suppose that $1\in A$. Suppose that $x<y$ for every $x\in A$ and every $y\in B$. Then $1\notin B$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $k>0$ be such that $f(1)\le k$. Then $f(1)<k+1$.
+! is written for an integer and for a real constant
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $k\ge1$ be such that $f(k)>0$. Then $k>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $k$ be an integer with $k\ge1$ and $f(k)>0$. Then $k>0$.
+
+Let $x$ be a frobnicated gadget. \begin{theorem} For all primes $p\le x$ we have $p\le x+1$. \end{theorem}
+! x
+
+Let $x$ be a frobnicated gadget. \begin{theorem} For all integers $m<x$ and $n<x$ we have $m+n<2x$. \end{theorem}
+! x
+
+Let $x$ be a frobnicated gadget. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0\iff x>0$, and $f(x)<1$ for all $x<1$. \end{theorem}
+! may be about the last statement alone
+
+Let $t$ be a frobnicated gadget. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(t)\ge0$ whenever $t\ge0$ and $f(t)\le1$ whenever $t\le0$, then $f(x)\ge0$ for all $x\ge1$. \end{theorem}
+! t
+
+# Restatements
+
+Let $n$ be an integer with $n>2$. The gadget of $n$ carries no weight either, that is, $n^2>4$.
+= Let $n$ be an integer with $n>2$. The gadget of $n$ carries no weight, that is, $n^2>4$.
+
+Let $n$ be an integer with $n>2$. The gadget of $n$ is frobnicated, and its shadow is tame, that is, $n^2>4$.
+= Let $n$ be an integer with $n>2$. Then $n^2>4$.
+
+Let $n$ be an integer with $n>2$. The inclusions from left to right are gadgets of $n$, that is, $n^2>4$.
+= Let $n$ be an integer with $n>2$. Then $n^2>4$.
+
+Let $n$ be an integer with $n>2$. What is left to show is $n^2>4$, that is, $n^2-4>0$.
+! left to show
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $I$ be a set of real numbers. Then the formulas give $f(u)=1$ for $u\notin I$ and $f(u)=2$ for $u\in I$, that is, we have $f(u)=2$ for every $u\in I$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $I$ be a set of real numbers. Then $f(u)=2$ for every $u\in I$.
+
+# A restatement behind sentences without a claim
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$. Let $a$ be a real number with $a>5$. Put differently, $x^2-1>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.
+
+Let $x$ be a real number. We have $x^2>1$ if $x>1$. Let $a$ and $b$ be real numbers. That is, $x^2-1>0$.
+= Let $x$ be a real number. We have $x^2>1$ if $x>1$. If $x>1$, then $x^2-1>0$.
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$. Let $a$ be a real number with $a>x$. Put differently, $x^2-1>0$.
+! without the condition that $x$ has there
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$. Suppose that $x<5$. That is, $x-5<0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. Suppose that $x<5$. Then $x-5<0$.
+
+# The index of a sequence is an integer
+
+Let $n$ be a real number with $n>2$. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_1=1$ and $a_n>0$ for all $n\ge1$. Then $a_1>0$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_1=1$ and $a_n>0$ for all $n\ge1$. Then $a_1>0$. \end{theorem}
+
+Let $n$ be a real number with $n>2$. \begin{theorem} Let $n\ge3$ and let $x_1,\dots,x_n$ be real numbers. Then $x_1^2+x_2^2\ge0$. \end{theorem}
+= \begin{theorem} Let $n\ge3$ and let $x_1,\dots,x_n$ be real numbers. Then $x_1^2+x_2^2\ge0$. \end{theorem}
+
+# A letter in force that a phrase inside the sentence introduces again
+
+Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then every $x\in A$ is positive, if $f(x)>0$.
+! the words do not say whether
+
+Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then no $x\in A$ is negative, provided that $f(x)>0$.
+! the words do not say whether
+
+Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then there is $x\in A$ with $f(x)>1$ and $x$ is positive.
+! the words do not say whether
+
+Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then there is $y\in A$ with $f(y)>1$ and $x$ is positive.
+= Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then there is $y\in A$ such that $f(y)>1$ and $x>0$.
+
+Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. If there is no $x\in A$ with $f(x)>1$ whenever $f(x)>0$, then $f(x)\in A$.
+! the words do not say whether
+
+# A range behind a display
+
+\begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We have \[ x^2\ge1 \] for every $x\ge1$. If $x>0$, then $x^2>0$. \end{lemma}
+= \begin{lemma} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We have $x^2\ge1$ for every $x\ge1$. If $x>0$, then $x^2>0$. \end{lemma}
+
+We have \[ x^2\ge1 \] for all real numbers $x\ge1$. If $x>0$, then $x^2>0$.
+= We have $x^2\ge1$ for all real numbers $x\ge1$. If $x>0$, then $x^2>0$.
+
+# Numbers with an index in the domain of a function
+
+Let $f\colon[0,9]\to\mathbb{R}$ be a function. Then $f(x_1)=f(x_2)$ for some $x_1<x_2$.
+! is defined on a smaller set than the line
+
+Let $f\colon[0,9]\to\mathbb{R}$ be a function. Then $f(x_1)=f(x_2)$ for some $x_1,x_2\in[0,9]$ with $x_1<x_2$.
+= Let $f\colon[0,9]\to\mathbb{R}$ be a function. Then there are $x,y\in[0,9]$ with $x<y$ and $f(x)=f(y)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x_1)=f(x_2)$ for some $x_1<x_2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there are real numbers $x$ and $y$ with $x<y$ and $f(x)=f(y)$.
+
+# An assumption between a claim and its converse
+
+Let $x$ be a real number. Suppose that $x>1$. Then $x^3>1$. Suppose that $x\ne17$. Conversely, if $x^3>1$, then $x>1$.
+! the words do not say whether the last assumption still holds for this converse
+
+Let $x$ and $k$ be real numbers. Suppose that $x>1$. Then $x^3>1$. Let $k>2$. Conversely, if $x^3>k$, then $x>1$.
+! still holds for this converse
+
+Let $x$ be a real number. Suppose that $x>1$. Then $x^3>1$. Let $k>2$. Conversely, if $x^3>1$, then $x>1$.
+= Let $x$ be a real number. If $x>1$, then $x^3>1$. If $x^3>1$, then $x>1$.
+
+Let $x$ be a real number. If $x>1$, then $x^3>1$. Suppose that $x\ne17$. Conversely, if $x^3>1$, then $x>1$.
+= Let $x$ be a real number. If $x>1$, then $x^3>1$. If $x\ne17$ and $x^3>1$, then $x>1$.
+
+# A bound alone, `for all $x>0$`, about a letter of the text: the letter is what the text has introduced
+
+Let $x$ and $y$ be integers. Then $xy>0$ for all $x>0$ and $y>0$.
+= Let $x$ and $y$ be integers. Then $xy>0$ for all integers $x>0$ and all integers $y>0$.
+
+Let $x$ and $y$ be integers. Then $xy>0$ whenever $x>0$ and $y>0$.
+= Then $xy>0$ for all integers $x>0$ and all integers $y>0$.
+
+Let $m$ and $n$ be real numbers. Then $mn>0$ for all $m>0$ and $n>0$.
+= Then $mn>0$ for all real numbers $m>0$ and all real numbers $n>0$.
+
+Let $x$ be an integer. If $x^2>0$ for all $x>0$, then $2>1$.
+= If $x^2>0$ for all integers $x>0$, then $2>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be an integer. Suppose that $f(x)>0$ for all $x>0$. Then $f(\frac12)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all integers $x>0$. Then $f(\frac12)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Suppose that $f(x)>0$ for all $x>1$. Then $f(2)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all real numbers $x>1$. Then $f(2)>0$.
+
+Let $x$ be an integer. Then there is a real number $c$ such that $c<x$ for all $x>0$.
+= Then there is a real number $c$ such that $c<x$ for all integers $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $p$ be a prime. If $f(p)>0$ for all $p>2$, then $f(3)>0$.
+! say here what $p$ is
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $n$ be an even integer. Suppose that $f(n)>0$ for all $n>1$. Then $f(2)>0$.
+! say here what $n$ is
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x\in[0,1]$. Suppose that $f(x)>0$ for all $x>0$. Then $f(2)>0$.
+! say here all that is meant
+
+Let $x$ be an integer. If $x^2\ge0$ for all $x$, then $2>1$.
+! say here what $x$ is
+
+We have $x^2\ge0$ for every integer $x$. If $f(x)>0$ for all $x>0$, then $f(\frac12)>0$.
+! f is not defined
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We have $x^2\ge0$ for every integer $x$. If $f(x)>0$ for all $x>0$, then $f(\frac12)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We have $x^2\ge0$ for every integer $x$. If $f(x)>0$ for all real numbers $x>0$, then $f(\frac12)>0$.
+
+Let $x$ be an integer. Suppose that $x^2>3$ for some $x>0$. Then $2>1$.
+! would bind it again
+
+Let $y$ be a real number. \begin{theorem} If $x>1$, then $x^2>x$. For every $y>x$ we have $y>1$. \end{theorem}
+= \begin{theorem} If $x>1$, then $x^2>x$. For every real number $y>x$ we have $y>1$. \end{theorem}
+
+Let $y$ be a real number. \begin{theorem} Let $x>1$. For every $y>x$ we have $y>1$. \end{theorem}
+= \begin{theorem} Let $x>1$. For every real number $y>x$ we have $y>1$. \end{theorem}
+
+# A letter of the running text and the letters of the result
+
+Let $n$ be a real number. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_1=1$ and $a_n>0$ for all $n\ge1$. Then $a_1>0$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_1=1$ and $a_n>0$ for all $n\ge1$. Then $a_1>0$. \end{theorem}
+
+Let $n$ be a real number. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge1$ and $a_1=1$. Then $a_1>0$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge1$ and $a_1=1$. Then $a_1>0$. \end{theorem}
+
+Let $n$ be a real number. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_1=1$ and $a_k>0$ for all $k\ge1$. Then $a_1>0$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_1=1$ and $a_k>0$ for all $k\ge1$. Then $a_1>0$. \end{theorem}
+
+Let $n$ be a real number with $n>2$. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n=0$ for all $n\ge5$ and $a_n\le n$ for $n^2\le9$. Then $a_1\le1$. \end{theorem}
+! this sentence binds $n$ itself
+
+Let $x$ be a real number with $x>2$. \begin{theorem} If $f\colon\mathbb{R}\to\mathbb{R}$ is a function such that $f(x)\ge0$ whenever $x\ge0$, then $f(x+1)\ge0$ for all $x\ge0$. \end{theorem}
+! this sentence binds $x$ itself
+
+Let $x$ be a real number. \begin{theorem} Every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(x)\ge0$ whenever $x\ge0$ satisfies $f(x+1)\ge0$ for all $x\ge0$. \end{theorem}
+! this sentence binds $x$ itself
+
+Let $(x_n)$ be a sequence of real numbers. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x>0$, and $f(x)<1$ whenever $x<1$. \end{theorem}
+! this sentence binds $x$ itself
+
+Let $x$ be a real number with $x>2$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x>0$, and $f(x)<1$ whenever $x<1$. \end{theorem}
+! whether the range is about both statements
+
+Let $x$ be a real number. \begin{theorem} Let $A$ be a set of real numbers and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then no $x\in A$ is negative, provided that $f(x)>0$. \end{theorem}
+! whether this is the new one or the one from before
+
+# The kind of a letter that nothing introduces is not changed by a letter beside it
+
+Let $m$ be an integer. If $c\ne0$, then $c^2>0$.
+= Let $c$ be a real number. If $c\ne0$, then $c^2>0$.
+
+Let $x$ be a real number. If $x\ne0$ and $c\ne0$, then $cx\ne0$.
+= Let $x$ be a real number. Let $c$ be a real number. If $x\ne0$ and $c\ne0$, then $cx\ne0$.
+
+# A recursion holds for every integer from a start on
+
+Let $a_0=1$ and $a_n=2a_{n-1}$ for every prime $n\ge1$. Then $a_3=8$.
+! none reads it with "for every prime
+
+Let $a_0=1$ and $a_n=2a_{n-1}$ for every even integer $n\ge1$. Then $a_3=8$.
+! none reads it with "for every even integer"
+
+Let $a_0=1$ and $a_n=2a_{n-1}$ for all real numbers $n\ge1$. Then $a_3=8$.
+! none reads it with "for all real numbers"
+
+Let $a_0=1$ and $a_n=2a_{n-1}$ for every integer $n\ge1$. Then $a_3=8$.
+= Let $a_0=1$ and $a_n=2a_{n-1}$ for all $n\ge1$. Then $a_3=8$.
+
+Let $f(n)=\frac1n$ for all real numbers $n\ge1$ and $f(0)=2$. Then $f(1)=1$.
+! which can be a part of the definition or a claim about it
+
+# A letter that is introduced again is no longer the subject of an older definition
+
+An integer $n$ is \emph{nice} if $n>1$. Let $n$ be a prime. We say that $n$ is \emph{good} if $n>2$. \begin{theorem} The number $3$ is good. \end{theorem}
+= An integer $m$ is \emph{nice} if $m>1$. Let $n$ be a prime. We say that $n$ is \emph{good} if $n>2$. \begin{theorem} The number $3$ is good. \end{theorem}
+
+An integer $n$ is \emph{nice} if $n=4k$ for some integer $k$. Recall that a prime $n$ is nice if $n=4k$ for some integer $k$. \begin{theorem} The number $8$ is nice. \end{theorem}
+! has a meaning in this article already
+
+# What a sentence says beside a convention
+
+We write $\mathbb{N}=\{1,2,\dots\}$, which is not what everyone does. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge0$. \end{theorem}
+! none reads it with "which is not what"
+
+We write $\mathbb{N}=\{1,2,\dots\}$ in Section 2 only. \begin{theorem} Let $n\in\mathbb{N}$. Then $n\ge0$. \end{theorem}
+! none reads it with "in Section 2 only"
+
+We write $\mathbb{N}_0=\mathbb{N}\cup\{0\}$ and not the set of nonnegative integers. \begin{theorem} Let $n\in\mathbb{N}_0$. Then $n\ge0$. \end{theorem}
+! none reads it with "and not the set"
+
+Elsewhere, increasing means strictly increasing and decreasing means strictly decreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a decreasing function. Then $f(0)\ge f(1)$. \end{theorem}
+! a sentence that is not read says what `decreasing` means
+
+Throughout, increasing means strictly blorf and decreasing means strictly decreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be an increasing function. Then $f(0)\le f(1)$. \end{theorem}
+! unknown noun: strictly blorf map
+
+Here, increasing means strictly increasing and decreasing means strictly decreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a decreasing function. Then $f(0)\ge f(1)$. \end{theorem}
+= Here, decreasing means strictly decreasing. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a decreasing function. Then $f(0)\ge f(1)$. \end{theorem}
+
+# The name of a definition does not hide a condition
+
+\begin{definition} The \emph{number} of elements $x$ of a finite set $A$ of rational numbers with $x>1$ is $w(A)=\sum_{x\in A,\,x>1}1$. \end{definition}
+! the definition would lose what the name says of $A$
+
+# The index of a sequence is an integer, also where the text has introduced its letter as a real number
+
+Let $n$ be a real number. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Then $a_n>0$ for all $n\ge1$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Then $a_n>0$ for all $n\ge1$. \end{theorem}
+
+Let $n$ be a real number. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. For all $n\ge1$ we have $a_n>0$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. For all $n\ge1$ we have $a_n>0$. \end{theorem}
+
+Let $n$ be a real number. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Then $a_1=1$ and $a_n>0$ for all $n\ge1$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Then $a_1=1$ and $a_n>0$ for all $n\ge1$. \end{theorem}
+
+Let $n$ be a real number. \begin{theorem} Let $f\colon\mathbb{N}\to\mathbb{R}$ be a function. Then $f(n)>0$ for all $n\ge1$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{N}\to\mathbb{R}$ be a function. Then $f(n)>0$ for all $n\ge1$. \end{theorem}
+
+Let $n$ be a real number. Let $(a_k)$ be a sequence of real numbers. Then $a_n>0$ for all $n\ge1$.
+= Let $(a_k)$ be a sequence of real numbers. Then $a_n>0$ for all $n\ge1$.
+
+Let $n$ be a positive integer. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge5$. Then $a_6>0$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge5$. Then $a_6>0$. \end{theorem}
+
+# A condition that is said again with `that is` is no statement
+
+Let $x$ and $y$ be real numbers. If $x>0$, $y>0$, and $x+y<1$, that is, $x<1-y$, then $x<1$.
+= Let $x$ and $y$ be real numbers. If $x>0$, $y>0$, $x+y<1$, and $x<1-y$, then $x<1$.
+
+Let $x$ and $y$ be real numbers. If $x>0$ and $x+y<1$, that is, $x<1-y$, then $x<1$.
+= Let $x$ and $y$ be real numbers. If $x>0$, $x+y<1$, and $x<1-y$, then $x<1$.
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$, that is, $x^2-1>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.
+
+Let $x$ be a real number. If $x>1$, $x^2>1$, that is, $x^2-1>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$, then $x^2-1>0$.
+
+Let $x$ be a real number. For every $y>1$, $y^2>1$, that is, $y^2-1>0$.
+= Let $x$ be a real number. For every $y>1$ we have $y^2>1$. For every $y>1$ we have $y^2-1>0$.
+
+# Two implications
+
+Let $x$ be a real number. If $x>0$, we have $x^2>0$ and $x^3>0$, and if $x<0$, then $x^3<0$.
+= Let $x$ be a real number. If $x>0$, then $x^2>0$ and $x^3>0$. If $x<0$, then $x^3<0$.
+
+Let $x$ be a real number. If $x>0$, $x^2>0$, and if $x<0$, then $x^3<0$.
+= Let $x$ be a real number. If $x>0$, then $x^2>0$. If $x<0$, then $x^3<0$.
+
+Let $x$ be a real number. If $x>0$, $x^2>0$ and $x^3>0$, and if $x<0$, then $x^3<0$.
+! still holds for it
+
+# A sign alone does not say what `k` and `m` are
+
+If $m>0$ and $k>0$, then $mk>0$.
+! is written for an integer and for a real constant
+
+If $n\ge2$ and $k\ne0$, then $nk\ne0$.
+! is written for an integer and for a real constant
+
+If $m\ge2$ and $k\ge2$, then $mk\ge4$.
+= Let $m$ and $k$ be integers. If $m\ge2$ and $k\ge2$, then $mk\ge4$.
+
+If $k>0$ and $k<x$, then $x>0$.
+= Let $k$ and $x$ be real numbers. If $k>0$ and $k<x$, then $x>0$.
+
+# Words with a meaning for each kind of argument
+
+We write $\delta(P,Q)$ for the distance between $P$ and $Q$. \begin{theorem} Let $P$ and $Q$ be points. Then $\delta(P,Q)\ge0$. \end{theorem}
+! has a meaning for each kind of argument
+
+# A phrase with a letter and the letter alone in one condition
+
+Let $A$ be a set of real numbers and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then every $x\in A$ satisfies $f(x)>1$, if and only if $x\in A$.
+! whether this is the new one or the one from before
+
+# A display is read as its words in the line, and refused where it may group them in another way
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ be a real number. Then $f$ is positive for $x>0$ if \[ b>2,\text{ and }f(0)=0. \]
+! whether the last statement of the display belongs to the condition in front of it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ be a real number. Then $f$ vanishes for $x>0$ if \[ b>2,\text{ but }f(0)=1. \]
+! whether the last statement of the display belongs to the condition in front of it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ be a real number. Then $f$ is positive for $x>0$ if \[ b>2\quad\text{and}\quad f(0)=0. \]
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $b$ be a real number. Then $f$ is positive for $x>0$ if $b>2$ and $f(0)=0$.
+
+Let $(a_n)$ be a sequence of real numbers with \[ a_0=1\text{ and }a_{n+1}\ge a_n\text{ for all }n. \] Then $a_1\ge1$.
+= Let $(a_n)$ be a sequence of real numbers with $a_0=1$ and $a_{n+1}\ge a_n$ for all $n$. Then $a_1\ge1$.
+
+We have $xy\le1$ for $x,y\in\mathbb{R}$ with \[ x>0, \quad\text{$y>0$ and $x+y=1$}. \]
+= We have $xy\le1$ for $x,y\in\mathbb{R}$ with $x>0$, $y>0$ and $x+y=1$.
+
+Let $a$ be a real number. If $a>1$, then $xy\le a$ for all real numbers $x$ and $y$ with \[ x>0,\quad y>0\quad\text{and}\quad x+y=1. \]
+= Let $a$ be a real number. If $a>1$, then $xy\le a$ for all real numbers $x$ and $y$ with $x>0$, $y>0$ and $x+y=1$.
+
+Let $x$ be a real number. If \[ x>1,\text{ then }x^2>1. \] That is, $x^2-1>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. That is, $x^2-1>0$.
+
+Let $x$ be a real number. Then $x^2\ge0$, that is, $x^4\ge0$, and for $x\ne0$, \[ x^2>0\text{ and }x^4>0. \]
+= Let $x$ be a real number. Then $x^2\ge0$, that is, $x^4\ge0$, and for $x\ne0$, \[ x^2>0,\qquad x^4>0. \]
+
+Let $x$ and $y$ be real numbers. Then $x>0$ and \[ y>0 \quad\text{imply $x+y>0$, $xy>0$ and $x+2y>0$}. \]
+= Let $x$ and $y$ be real numbers. Then $x>0$ and $y>0$ imply $x+y>0$, $xy>0$ and $x+2y>0$.
+
+Suppose that \[ k>0\text{ and }x<k. \] Then $\frac xk<1$.
+= Suppose that $k>0$ and $x<k$. Then $\frac xk<1$.
+
+We say that a sequence $(a_n)$ of real numbers is \emph{tame} if \[ a_2<1\quad\text{whenever }a_1<2. \] \begin{theorem} Let $(a_n)$ be a tame sequence of real numbers with $a_1=0$. Then $a_2<1$. \end{theorem}
+= We say that a sequence $(a_n)$ of real numbers is \emph{tame} if $a_2<1$ whenever $a_1<2$. \begin{theorem} Let $(a_n)$ be a tame sequence of real numbers with $a_1=0$. Then $a_2<1$. \end{theorem}
+
+Let $A$ be the set of all real numbers $x$ such that \[ x=n^2\text{ for some }n\in\mathbb{Z}. \] Then $9\in A$.
+= Let $A$ be the set of all real numbers $x$ such that $x=n^2$ for some $n\in\mathbb{Z}$. Then $9\in A$.
+
+\begin{theorem} If $x>1,$ then (a) $x^2>1,$ and (b) for $x<5$ we have $x^2<25$. \end{theorem}
+= \begin{theorem} If $x>1$, then (a) $x^2>1$, and (b) for $x<5$ we have $x^2<25$. \end{theorem}
+
+# The part of a proof has the condition of its part of the result
+
+\begin{lemma} (i) If $x>1$, then $x^2>x$. (ii) If $0<x<1$, then $x^2<x$. \end{lemma} \begin{proof} \begin{enumerate} \item We have $x\cdot x>1\cdot x$. \item We have $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+= \begin{lemma} (i) If $x>1$, then $x^2>x$. (ii) If $0<x<1$, then $x^2<x$. \end{lemma} \begin{proof} \begin{enumerate} \item If $x>1$, then $x\cdot x>1\cdot x$. \item If $0<x<1$, then $x\cdot x<1\cdot x$. \end{enumerate} \end{proof}
+
+# Ranges of several letters, one of which the text has introduced as an integer
+
+Let $x$ be an integer. \begin{theorem} For all $x>0$, $y>0$ and $z>0$ we have $x+y+z>1$. \end{theorem}
+! an earlier sentence says what $x$ is
+
+Let $p$ be a prime number. \begin{theorem} For all $p>0$, $q>0$ and $r>0$ we have $p+q+r>1$. \end{theorem}
+! an earlier sentence says what $p$ is
+
+# Symbols that another result defines, `k` in a section of its own, the last formula of a display
+
+\begin{theorem}Let $x=1$.\end{theorem} \begin{theorem}If $x>1$, then $x^2>1$, and if $x<5$, then $x<6$.\end{theorem}
+! the first `If` binds $x$ with its condition
+
+\begin{theorem}Let $x=1$.\end{theorem} \begin{theorem}Then the following hold: (i) for every $x>1$ we have $x^2>1$; (ii) if $x<5$, then $x<6$.\end{theorem}
+= \begin{theorem}Let $x=1$.\end{theorem} \begin{theorem}Then the following hold: (i) for every $y>1$ we have $y^2>1$; (ii) if $y<5$, then $y<6$.\end{theorem}
+
+\begin{theorem}Let $x=1$.\end{theorem} \begin{theorem}Then (a) for every $x>1$ we have $x^2>1$, and (b) if $x<5$, then $x<6$.\end{theorem}
+= \begin{theorem}Let $x=1$.\end{theorem} \begin{theorem}Then (a) for every $y>1$ we have $y^2>1$, and (b) if $y<5$, then $y<6$.\end{theorem}
+
+\begin{theorem}Let $S=\{1,2\}$. Then $S$ is finite.\end{theorem} \begin{theorem}Then $S$ is countable, and $1\in S$.\end{theorem}
+= \begin{theorem}Let $S=\{1,2\}$. Then $S$ is finite.\end{theorem} \begin{theorem}Then $S$ is countable and $1\in S$.\end{theorem}
+
+\section{A} Let $k$ be an integer. \section{B} \begin{theorem}Suppose that $k>0$ and $x<k$. Then $\frac xk<1$.\end{theorem}
+= \section{A} Let $k$ be an integer. \section{B} \begin{theorem}Suppose that $c>0$ and $x<c$. Then $\frac xc<1$.\end{theorem}
+
+\section{A} Let $k$ be a real number with $k>2$. \section{B} \begin{theorem}Suppose that $k\ne0$ and $x<k$. Then $\frac xk\ne1$.\end{theorem}
+= \section{A} Let $k$ be a real number with $k>2$. \section{B} \begin{theorem}Suppose that $c\ne0$ and $x<c$. Then $\frac xc\ne1$.\end{theorem}
+
+Suppose that \[ k\ne0\quad\text{and}\quad x<k. \] Then $\frac xk\ne1$.
+= Suppose that $k\ne0$ and $x<k$. Then $\frac xk\ne1$.
+
+Let $u\colon\mathbb{R}\to\mathbb{R}$ be a function with $u(x)\le x,\quad x\in\mathbb{R}$. Then $u(1)\le1$.
+! nothing says whether the condition is meant for every $x$ or for one $x$
+
+Let $u\colon\mathbb{R}\to\mathbb{R}$ be a function with \[u(x)\le x,\qquad x\in\mathbb{R}.\] Then $u(1)\le1$.
+= Let $u\colon\mathbb{R}\to\mathbb{R}$ be a function with $u(x)\le x$ for all $x\in\mathbb{R}$. Then $u(1)\le1$.
+
+Let $(a_n)$ be a sequence of real numbers with \[a_n>0,\qquad n\ge1.\] Then $a_1>0$.
+= Let $(a_k)$ be a sequence of real numbers with \[a_n>0,\qquad n\ge1.\] Then $a_1>0$.
+
+Let $(a_n)$ be a sequence of real numbers such that \[a_{n+1}\le a_n,\qquad n\ge1.\] Then $a_2\le a_1$.
+= Let $(a_n)$ be a sequence of real numbers such that \[a_{n+1}\le a_n\quad\text{for all }n\ge1.\] Then $a_2\le a_1$.
+
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers with \[a_n\le b_n,\qquad n\ge1.\] Then $a_1\le b_1$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers with \[a_n\le b_n\quad\text{for all }n\ge1.\] Then $a_1\le b_1$.
+
+For all integers $a<b$ and \begin{equation}\label{eq:q} b<c \end{equation} we have $a<c$.
+= For all integers $a<b$ and $b<c$ we have $a<c$.
+
+Let $x$ be a real number. Then \[x^2\ge0,\qquad x^2+1>0.\]
+= Let $x$ be a real number. Then \[x^2\ge0\quad\text{and}\quad x^2+1>0.\]
+
+Let $f(x)=x$ for every real number $x$. Then \[f(x)>0\iff x>0,\quad\text{and }f(x)<1\text{ for all }x<1.\]
+= Let $f(x)=x$ for every real number $x$. Then $f(x)>0\iff x>0$, and $f(x)<1$ for all $x<1$.
+
+# A display answers how statements group, and no other finding about the words
+
+Let $p_n$ be the $n$-th prime number. Then \[p_n>n\qquad\text{for every integer }n\ge1.\]
+! the sentence introduces $n$ anew
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for some real number $x$ such that \[f(x)\le f(y)\qquad\text{whenever }y>0.\]
+! can mean one object for all values, or an object for each of them
+
+Let $n$ be a positive integer. We have \[m>1\qquad\text{for all integers }n<m.\]
+= Let $n$ be a positive integer. We have \[m>1\qquad\text{for all integers $m$ with }n<m.\]
+
+No real number $x$ satisfies \[x^2=4\qquad\text{unless }x=2\text{ or }x=-2.\]
+! the condition at the end is about the object of `no` or `there is`
+
+There is no real number $x$ such that \[xy=1\qquad\text{for any real number }y.\]
+! can mean `for some $y$` or `for every $y$`
+
+Let $n$ and $k$ be integers. No integer $n$ satisfies \[n=2k+1\quad\text{and}\quad n=2k\qquad\text{for some integer }k.\]
+! the range at the end introduces $k$ again
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that \[f(x)\ge M\qquad\text{for all }x>M.\] Then $f(M+1)\ge M$.
+! nothing says whether $M$ is one number or varies with $x$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all $x\in\mathbb{R}$ with \[x>1,\quad\text{or}\quad f(0)=1.\] Then $f(2)>0$.
+! behind a range with a condition, `or` begins an alternative of the whole statement
+
+Let $x$ be a real number. Then $x^2\ge0$ and hence \[x^2>0\qquad\text{if }x\ne0.\]
+= Let $x$ be a real number. Then $x^2\ge0$, and hence $x^2>0$ if $x\ne0$.
+
+Let $a$ be a real number. If $a>0$, then \[a^3>0,\quad\text{and}\quad a^3<1\qquad\text{if }a<1.\]
+~ Let $a$ be a real number. If $a>0$, then $a^3>0$. If $a<1$, then $a^3<1$.
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ implies \[b>2\qquad\text{if and only if }c>3.\]
+= Let $a$, $b$ and $c$ be real numbers. If $a>1$, then $b>2$ if and only if $c>3$.
+
+Then $1<2$ or \[1<3\quad\text{and}\quad 1<4.\]
+= Then $1<2$, or $1<3$ and $1<4$.
+
+There is a function $f\colon\mathbb{R}\to\mathbb{R}$ such that \[f(x)=0\qquad\text{if }x<0.\]
+= There is a function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)=0$ for every $x<0$.
+
+# A display that puts together what the words divide
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ and \[ b>2,\quad\text{or}\quad c>3. \]
+! the display puts statements together that the words of the sentence group in another way
+
+Let $a$, $b$ and $c$ be real numbers. Then \[ a>1\quad\text{if }b>2 \] and $c>3$.
+! the display puts statements together that the words of the sentence group in another way
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ if \[ b>2,\quad\text{and}\quad c>3. \]
+! the display puts statements together that the words of the sentence group in another way
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ if and only if \[ b>2,\quad\text{and hence}\quad c>3. \]
+! a consequence inside a condition
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ or \[ b>2,\quad\text{if and only if}\quad c>3. \]
+! the display puts statements together that the words of the sentence group in another way
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ if \[ b>2,\quad\text{if }c>3. \]
+! the display puts statements together that the words of the sentence group in another way
+
+# A condition inside a sentence
+
+Let $x$ and $y$ be real numbers with $x=0$, or $x>0$ and $y>0$. Then $xy\ge0$.
+! than in a sentence of their own
+
+Let $x$ and $y$ be real numbers such that $x=0$, or $x>0$ and $y>0$. Then $xy\ge0$.
+! than in a sentence of their own
+
+Then $xy\ge0$ for all real numbers $x$ and $y$ with $x=0$, or $x>0$ and $y>0$.
+! than in a sentence of their own
+
+For all real numbers $x$ and $y$ with $x=0$, or $x>0$ and $y>0$, we have $xy\ge0$.
+! than in a sentence of their own
+
+Let $x$ and $y$ be real numbers. Suppose that $x=0$, or $x>0$ and $y>0$. Then $xy\ge0$.
+= Let $x$ and $y$ be real numbers. Suppose that $x=0\lor(x>0\land y>0)$. Then $xy\ge0$.
+
+If $x$ and $y$ are real numbers such that $x>0$ whenever $y>0$, then $x+y^2\ge0$.
+! than in a sentence of their own
+
+Let $x$ and $y$ be real numbers such that $x>0$ whenever $y>0$. Then $x+y^2\ge0$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>0$ whenever $y>0$. Then $x+y^2\ge0$.
+
+Let $x$ and $y$ be real numbers. If $x>0$ if and only if $y>0$ whenever $x\ne0$, then $xy\ge0$.
+! than in a sentence of their own
+
+Let $a$, $b$ and $c$ be real numbers, and suppose that $a>1$ and $b>2$ or $c>3$. Then $a+b+c>0$.
+! can be grouped in two ways
+
+Let $a$, $b$ and $c$ be real numbers, and suppose that $a>1$ or $b>2$ if and only if $c>3$. Then $a+b+c>0$.
+! may be about the last statement alone
+
+Let $a$, $b$ and $c$ be real numbers. If $a>1$ implies $b>2$ if and only if $c>3$, then $a+b+c>0$.
+! can be grouped in two ways
+
+Let $a$, $b$ and $c$ be real numbers. If $a>1$ if and only if $b>2$ if and only if $c>3$, then $a+b+c>0$.
+! a chain of equivalences
+
+Let $a$, $b$ and $c$ be real numbers such that $a>1$ and $b>2$ whenever $c>3$. Then $a+b+c>0$.
+! may be one of the last statement alone
+
+Let $a$, $b$ and $c$ be real numbers such that $a>1$ for $b>2$ and $c>3$. Then $a+b+c>0$.
+! one more condition of the range
+
+Let $x$ be a real number with $x<0$ or $x>1$. Then $x^2>0$.
+= Let $x$ be a real number. Suppose that $x<0$ or $x>1$. Then $x^2>0$.
+
+Let $x$ and $y$ be real numbers such that $x>0$ if $y>0$. Then $x+y^2\ge0$ or $x\le0$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>0$ if $y>0$. Then $x+y^2\ge0$ or $x\le0$.
+
+Let $x$ and $y$ be real numbers with $x>0$ and $y>0$, or $x<0$ and $y<0$. Then $xy>0$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>0$ and $y>0$, or $x<0$ and $y<0$. Then $xy>0$.
+
+# A statement behind a range with a condition of its own
+
+We have $x^2\ge1$ for all $x\ge1$, and $x^2=1$ if and only if $x=1$.
+! do not say whether it is about the numbers of this range alone
+
+We have $x^2\ge1$ for all $x\ge1$, and $x^2>1$ if $x\ne1$.
+! do not say whether it is about the numbers of this range alone
+
+We have $x+y\ge2$ for all positive real numbers $x$ and $y$ with $xy=1$, and $x+y=2$ if and only if $x=y$.
+! names $x$, which only this range introduces
+
+We have $x^2\ge1$ for $x\ge1$, and $x^2=1$ if and only if $x=1$.
+! do not say whether it is about the numbers of this range alone
+
+We have $x^2\ge1$ for $x\ge1$, and $x^2=4$ implies $x=2$.
+! do not say whether it is about the numbers of this range alone
+
+We have $x^2\ge1$ for all $x\ge1$, and $x^3>0$.
+= For all $x\ge1$ we have $x^2\ge1$ and $x^3>0$.
+
+We have $x^2\ge0$ for every real number $x$, and $x^2=0$ if and only if $x=0$.
+= For every real number $x$ we have $x^2\ge0$, and $x^2=0$ if and only if $x=0$.
+
+We have $x^2\ge1$ for all $x\ge1$, and $x^2>1$ whenever $x\ne1$.
+~ For all $x\ge1$ we have $x^2\ge1$, and $x^2>1$ if $x\ne1$.
+
+For all $x\ge1$ we have $x^2\ge1$, and $x^2=1$ if and only if $x=1$.
+= Let $x\ge1$. Then $x^2\ge1$, and $x^2=1$ if and only if $x=1$.
+
+# A range behind `for` ends with its statement
+
+We have $x^2\ge1$ for $x\ge1$. Moreover, $x^2=1$ if and only if $x=1$.
+! is not defined outside the phrase that introduces it
+
+We have $x^2\ge1$ whenever $x\ge1$. Moreover, $x^2=1$ if and only if $x=1$.
+! is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. We have $f(x)\le1$ for $x\ge1$. If $x\ne2$, then $f(x)<1$.
+! is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. We have $f(x)=1$ for $x\ge1$. If $x<1$, then $f(x)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. We have $f(x)=1$ for all $x\ge1$, and $f(x)=0$ for all $x<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. We have $f(x)=1$ for $x\ge1$. Conversely, if $f(x)=1$, then $x\ge1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. For every real number $x$ we have $f(x)=1$ if $x\ge1$. For every real number $x$, if $f(x)=1$, then $x\ge1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. We have $f(x)\le1$ for $x\ge1$. If $x>2$, then $f(x)<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. We have $f(x)\le1$ for all $x\ge1$, and $f(x)<1$ for all $x>2$.
+
+# Formulas side by side in a display, and a comparison with an object of the statement in front
+
+Let $x$ be a real number. Suppose that \[x>1,\qquad x\in\mathbb{Z}.\] Then $x\ge2$.
+= Let $x$ be a real number. Suppose that $x>1$ and $x\in\mathbb{Z}$. Then $x\ge2$.
+
+Let $A$ be a set of real numbers, and let $x$ be a real number. If \[x>1,\qquad x\in A,\] then $x>0$.
+= Let $A$ be a set of real numbers, and let $x$ be a real number. If $x>1$ and $x\in A$, then $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with \[f(a)=0,\qquad f(x)>a\qquad\text{whenever }a<x.\]
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(a)=0$ and $f(x)>a$ whenever $a<x$.
+
+Every rational number $q$ is of the form $\frac{a}{b}$ with \[a\in\mathbb{Z},\qquad b\in\mathbb{N}.\]
+= Every rational number $q$ is of the form $\frac{a}{b}$ with $a\in\mathbb{Z}$ and $b\in\mathbb{N}$.
+
+Then \[x^2=1\qquad\text{if and only if }x=\pm1,\] and $x^2>1$ for all $x>1$.
+! may be about the last statement alone or about the equivalence
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(a)=0$, $f(x)>a$ whenever $a<x$.
+! is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(a)=0$ for some real number $a$, and $f(x)>f(a)$ whenever $a<x$.
+! is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ whenever $x\le y$, and $f(x)=0$ for some real number $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(s)\le f(t)$ whenever $s\le t$, and there is a real number $x$ with $f(x)=0$.
+
+Suppose that \begin{align*} k&>0&& \text{ and }x<k. \end{align*} Then $\frac xk<1$.
+! is written for an integer and for a real constant
+
+Let $n$ be a real number. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge1$ and $a_n<9$ for all $n\ge2$. Then $a_2>0$. \end{theorem}
+= Let $n$ be a real number. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_k>0$ for all integers $k\ge1$ and $a_k<9$ for all integers $k\ge2$. Then $a_2>0$. \end{theorem}
+
+# A display and the words beside it
+
+Let $a$ and $b$ be integers. Set \[c=a+b,\qquad \gcd(a,b)=1.\] Then $\gcd(a,c)=1$.
+! would define the operation on its left side anew
+
+Let $a$ and $b$ be integers. Let \[c=a+b,\qquad \gcd(a,b)=1.\] Then $\gcd(a,c)=1$.
+= Let $a$ and $b$ be integers. Let $c=a+b$ and $\gcd(a,b)=1$. Then $\gcd(a,c)=1$.
+
+Let $a$ and $b$ be integers and let \[\gcd(a,b)=1,\qquad c=a+b.\] Then $\gcd(a,c)=1$.
+= Let $a$ and $b$ be integers and let $\gcd(a,b)=1$ and $c=a+b$. Then $\gcd(a,c)=1$.
+
+Let \[ f(x)=x^2,\qquad g(x)=x^3. \] Then $f(2)<g(2)$.
+= Let $f(x)=x^2$ and $g(x)=x^3$. Then $f(2)<g(2)$.
+
+Let $a$, $b$ and $c$ be real numbers such that $a>1$ implies \[b>2\qquad\text{if and only if }c>3.\] Then $a+b+c>0$.
+! the words around it can divide them
+
+Let $a$, $b$ and $c$ be real numbers such that \[a>1\quad\text{or}\quad b>2\] if and only if $c>3$. Then $a+b+c>0$.
+! the words around it can divide them
+
+Let $a$, $b$ and $c$ be real numbers, and suppose that \[a>1\qquad\text{if and only if }b>2\] and $c>3$. Then $a+b+c>0$.
+! the words around it can divide them
+
+Let $a$, $b$ and $c$ be real numbers with $a>1$ or \[b>2\quad\text{and}\quad c>3.\] Then $a+b+c>0$.
+! the words around it can divide them
+
+Let $a$, $b$ and $c$ be real numbers, and suppose that $a>1$ if \[b>2,\quad\text{and}\quad c>3.\] Then $a+b+c>0$.
+! the words around it can divide them
+
+Then $a+b+c>0$ for all real numbers $a$, $b$ and $c$ with \[a>1\qquad\text{if }b>2,\] or $c>3$.
+! the words around it can divide them
+
+Let $a$, $b$ and $c$ be real numbers with $a>1$ or $(b>2\land c>3)$. Then $a+b+c>0$.
+~ Let $a$, $b$ and $c$ be real numbers with $(a>1\lor b>2)$ and $c>3$. Then $a+b+c>0$.
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ and \[b>2\quad\text{and}\quad c>3.\]
+= Let $a$, $b$ and $c$ be real numbers. Then $a>1$ and $b>2$ and $c>3$.
+
+Let $x$ be a real number. If \[x>1\quad\text{or}\quad x<-1,\] then $x^2>1$.
+= Let $x$ be a real number. If $x>1$ or $x<-1$, then $x^2>1$.
+
+For all real numbers $a$, $b$ and $c$ we have \[a>1,\qquad b>2\] and $c>3$.
+! can be about the last statement of the display alone
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. Then \[f(x)>0\iff x>0,\qquad f(x)<1\quad\text{for all }x<1.\]
+! can be about the last statement of the display alone
+
+Let $x$ be a real number. Then \[x^2=1\qquad\text{if and only if }x=1,\] and $x^2>1$ for all $x>1$.
+= Let $x$ be a real number. Then $x^2=1$ if and only if $x=1$. For all $x>1$ we have $x^2>1$.
+
+If \[\mathbb{E}X>0,\] then \[0<1.\]
+! X is not defined
+
+# An arrow in front of a statement with a condition
+
+Let $x$ be a real number. Then $x>0\iff x^3>0$, and $x>0$ if $x>1$.
+= Let $x$ be a real number. Then $x>0$ if and only if $x^3>0$, and $x>0$ if $x>1$.
+
+Let $x$ be a real number. Then $x>1\implies x^2>1$, and $x>0$ if $x>2$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>2$, then $x>0$.
+
+Let $x$ be a real number. Then $x>0\iff x^3>0$, but $x^2>x$ whenever $x>1$.
+= Let $x$ be a real number. Then $x>0$ if and only if $x^3>0$, but $x^2>x$ whenever $x>1$.
+
+Let $x$ be a real number. Then $x>0\lor x\le0$, and $x>0$ if $x>1$.
+= Let $x$ be a real number. Then $x>0$ or $x\le0$. If $x>1$, then $x>0$.
+
+Let $x$ be a real number. Then \begin{gather*} x>0\iff x^3>0,\\ x^2\ge x\quad\text{if }x\ge1. \end{gather*}
+! its form is read, and what it says is not
+
+# A display is one statement for the words around it
+
+Then $a+b+c>0$ for all real numbers $a$, $b$ and $c$ with \[a>1,\quad\text{and}\quad b>2\] and $c>3$.
+! the display puts statements together that the words of the sentence group in another way
+
+Then $a+b+c>0$ for all real numbers $a$, $b$ and $c$ such that $a>1$ and \[b>2,\quad\text{and}\quad c>3.\]
+! the statement behind the condition of the range names
+
+For all real numbers $a$, $b$ and $c$ we have \[a>1,\qquad b>2\] implies $c>3$.
+! the words around it can divide them
+
+Suppose that \[a>0,\qquad b>0.\] Then $ab>0$.
+= Suppose that $a>0$ and $b>0$. Then $ab>0$.
+
+Let $A\subseteq\mathbb{R}$ and $x_0\in A$. Then every $x\in A$ satisfies \[x>0,\qquad x_0>0.\]
+= Let $A\subseteq\mathbb{R}$ and $x_0\in A$. For every $x\in A$ we have $x>0\land x_0>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$. Then \[f(x)>0\qquad\text{if }x>0,\] and there is $x<1$ with $f(x)<1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$. Then $f(x)>0$ for all $x>0$. There is $x<1$ with $f(x)<1$.
+
+Then \[x^2>0\qquad\text{if }x>0,\] and $x^3<0$ if $x<0$.
+= If $x>0$, then $x^2>0$. If $x<0$, then $x^3<0$.
+
+Let $x$ be a real number such that \[x>0\quad\text{and}\quad x<1,\] or $x=-2$. Then $x^2<5$.
+= Let $x$ be a real number such that either $0<x<1$ or $x=-2$. Then $x^2<5$.
+
+Let $x$ and $y$ be real numbers. If both \[x>0\quad\text{and}\quad y>0,\] then $xy>0$.
+= Let $x$ and $y$ be real numbers. If $x>0$ and $y>0$, then $xy>0$.
+
+Let $a$ and $b$ be integers. Then $a$ and $b$ are even if \[2\mid a\quad\text{and}\quad 2\mid b.\]
+= Let $a$ and $b$ be integers. If $2\mid a$ and $2\mid b$, then $a$ is even, and $b$ is even.
+
+Let $a$, $b$ and $c$ be real numbers. Then \[a>1\quad\text{or}\quad b>1,\] if and only if $c>1$.
+= Let $a$, $b$ and $c$ be real numbers. Then $(a>1\lor b>1)$ if and only if $c>1$.
+
+Let $a$, $b$ and $c$ be real numbers with \[a>1,\qquad b>2\] and $c>3$. Then $a+b+c>0$.
+= Let $a$, $b$ and $c$ be real numbers with $a>1$, $b>2$, and $c>3$. Then $a+b+c>0$.
+
+# A condition inside a sentence and in a sentence of its own
+
+Let $a$, $b$ and $c$ be real numbers satisfying $a^2>1$, or $b^2>2$ and $c^2>3$. Then $a+b+c\ne0$.
+! can be read in another way inside this sentence
+
+Suppose that $a$, $b$ and $c$ are real numbers such that $a>1$, or $b>2$ and $c>3$. Then $a+b+c\ne0$.
+! can be read in another way inside this sentence
+
+Suppose that $x$ and $y$ are real numbers such that $x>0$ whenever $y>0$. Then $x+y^2\ge x$.
+= Let $x$ and $y$ be real numbers. Suppose that $x>0$ whenever $y>0$. Then $x+y^2\ge x$.
+
+The sum $m+n$ is odd for all integers $m$ and $n$ such that $m$ is even, and $n$ is odd.
+! the statement behind the condition of the range names
+
+We have $x+y>0$ for all real numbers $x$ and $y$ with $x>1$, and $y>2$.
+! the statement behind the condition of the range names
+
+We have $n>1$ for every positive integer $n$ such that $n$ is even, and $n>2$.
+! the statement behind the condition of the range names
+
+We have $a+b+c>0$ for all real numbers $a$, $b$ and $c$ such that $a>1$, $b>2$, and $c>3$.
+= We have $a+b+c>0$ for all real numbers $a$, $b$ and $c$ such that $a>1$ and $b>2$ and $c>3$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ whenever $x>0$ and $x\ne1$, and $f(0)=0$. Then $f(2)>f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>0$ and $x\ne1$. Suppose that $f(0)=0$. Then $f(2)>f(0)$.
+
+# A formula in brackets is one statement
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ or $((b>2)\land(c>3))$.
+~ Let $a$, $b$ and $c$ be real numbers. Then $((a>1)\lor(b>2))$ and $c>3$.
+
+Let $a$, $b$ and $c$ be real numbers. Suppose that $((a>1)\lor(b>2))$ and $c>3$. Then $a+b+c>0$.
+~ Let $a$, $b$ and $c$ be real numbers. Suppose that $a>1$ or $((b>2)\land(c>3))$. Then $a+b+c>0$.
+
+# A condition behind a range inside a Let belongs to the range
+
+Let $f$ be a function with $f(x)>0$ for all real numbers $x$ such that $x>1$. Then $f(2)>0$.
+= Let $f$ be a function. Suppose that $f(x)>0$ for all $x>1$. Then $f(2)>0$.
+
+Let $f$ be a function satisfying $f(x)>0$ for every real number $x$ such that $x>1$. Then $f(2)>0$.
+= Let $f$ be a function. Suppose that $f(x)>0$ for all $x>1$. Then $f(2)>0$.
+
+Let $f$ be a continuous function with $f(x)>0$ for all real numbers $x$ such that $x>1$. Then $f(2)>0$.
+= Let $f$ be a continuous function. Suppose that $f(x)>0$ for all $x>1$. Then $f(2)>0$.
+
+Let $a>0$ with $ax>1$ for all real numbers $x$ such that $x>1$. Then $a\ge1$.
+~ Let $a>0$ with $ax>1$ for all real numbers $x$. Then $a\ge1$.
+
+Let $f$ be a function such that $f(x)>0$ for all real numbers $x$ with $x>1$. Then $f(2)>0$.
+= Let $f$ be a function. Suppose that $f(x)>0$ for all $x>1$. Then $f(2)>0$.
+
+# An implication beside another condition
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ if $b>2$ implies $c>3$.
+! `implies` beside another link of statements can be grouped in two ways
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is an $x>1$ with $f(x)>0$ implies that $f(0)>1$.
+! `implies` beside another link of statements can be grouped in two ways
+
+Let $a$, $b$ and $c$ be real numbers. Then $a>1$ if and only if $b>2$ implies $c>3$.
+= Let $a$, $b$ and $c$ be real numbers. Then $a>1$ if and only if $(b>2\implies c>3)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is a $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all real numbers $x$ and $y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is a $\delta>0$ such that for all real numbers $x$ and $y$ with $|x-y|<\delta$ we have $|f(x)-f(y)|<\varepsilon$.
+
+# Commands and words in a formula that are no factors
+
+If $x>1\foo$, then $x>0$.
+! unknown notation \foo
+
+If $x>1\hspace{1cm}$, then $x>0$.
+= If $x>1$, then $x>0$.
+
+If $x>1\hfill$, then $x>0$.
+= If $x>1$, then $x>0$.
+
+Let $x$ and $y$ be real numbers. If \[x>1\hspace{1cm}\text{and}\hspace{1cm}y>2,\] then $x+y>0$.
+= Let $x$ and $y$ be real numbers. If $x>1$ and $y>2$, then $x+y>0$.
+
+Let $x$ and $y$ be real numbers. If \[x>1\text{\quad and \quad}y>2,\] then $x+y>0$.
+= Let $x$ and $y$ be real numbers. If $x>1$ and $y>2$, then $x+y>0$.
+
+Let $x$ and $y$ be real numbers. If \[x>1\mbox{\hspace{1cm}and\hspace{1cm}}y>2,\] then $x+y>0$.
+= Let $x$ and $y$ be real numbers. If $x>1$ and $y>2$, then $x+y>0$.
+
+\begin{theorem} Suppose that \begin{equation*}x>1\tag*{(5)}.\end{equation*} Then $x>0$. \end{theorem}
+= Suppose that $x>1$. Then $x>0$.
+
+If \begin{align*}x>1\addtocounter{equation}{1}\tag{5},\end{align*} then $x>0$.
+= If $x>1$, then $x>0$.
+
+If $x>1\rule{0pt}{2ex}$, then $x>0$.
+= If $x>1$, then $x>0$.
+
+If $x>1 and y>2$, then $x+y>3$.
+! the letters `and` side by side
+
+If $x>1\ and\ y>2$, then $x+y>3$.
+! the letters `and` side by side
+
+If $x=1 or x=2$, then $x>0$.
+! the letters `or` side by side
+
+Let $a$, $n$ and $d$ be real numbers. If $a>1 and d>n$, then $a>0$.
+! the letters `and` side by side
+
+If $sin x>0$, then $x\ne0$.
+! the letters `sin` side by side
+
+If $log x>0$, then $x>1$.
+! the letters `log` side by side
+
+If $abc=1$, then $a\ne0$.
+= Let $a$, $b$ and $c$ be real numbers with $a\,b\,c=1$. Then $a\ne0$.
+
+# An assumption about all values of a letter of the running text
+
+Throughout, $n$ denotes a positive integer. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge1$. Then $a_n\ge0$ for all $n\ge1$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge1$. Then $a_n\ge0$ for all $n\ge1$. \end{theorem}
+
+Throughout, $n$ denotes a positive integer. \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for every positive integer $n$. Then $a_n\ge0$ for every positive integer $n$. \end{theorem}
+= \begin{theorem} Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for every positive integer $n$. Then $a_n\ge0$ for every positive integer $n$. \end{theorem}
+
+# A condition at the end, the signs of a derivative, and lists of letters
+
+Then $\log x>1$ for all $x>e$.
+= For all $x>e$ we have $\log x>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. If $\frac{d}{dx}f(x)>1$, then $f(x)>7$.
+! can be the sign of a derivative
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $Df(x)=0$ for all $x$, then $f$ is constant.
+! D is not defined
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $d$ and $x$ be real numbers. If $df(x)=0$, then $d=0$ or $f(x)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $d$ and $x$ be real numbers. If $d\cdot f(x)=0$, then $d=0$ or $f(x)=0$.
+
+Let $n$ be a positive integer. Then $\pi(n)\le n$.
+! can be the number of primes
+
+Let $r$ be a real number. Then $\pi(2r)^2=4\pi r^2$.
+= Let $r$ be a real number. Then $\pi\cdot(2r)^2=4\pi r^2$.
+
+Let $a$ and $b$ be real numbers with $a<b$. Then $\pi(b-a)>0$.
+= Let $a$ and $b$ be real numbers with $a<b$. Then $\pi\cdot(b-a)>0$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f(0)=0$ and for all $x>4$ we have $g(x)>3$ if $f(6)>9$.
+! may be one of the last statement alone or of both
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f(0)=0$ and for all $x>4$ we have $g(x)>3$ if $f(x)>9$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f(0)=0$. For all $x>4$ we have $g(x)>3$ if $f(x)>9$.
+
+Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f(0)=0$, and for all $x>4$ we have $g(x)>3$ if $f(6)>9$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f(0)=0$. For all $x>4$ we have $g(x)>3$ if $f(6)>9$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(2)$ for every real number $x$ with $x<2$ if $f$ is increasing.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is increasing, then $f(x)\le f(2)$ for every real number $x$ with $x<2$.
+
+Let $a$ be a real number. Then $x^2>1$ for all real numbers $x$ with $x>a$ if $a>1$.
+= Let $a$ be a real number. If $a>1$, then $x^2>1$ for all real numbers $x$ with $x>a$.
+
+Then $f(2)>g(2)$ for all functions $f$ and $g$ with $f(x)>g(x)$ if $x>1$.
+! can be read in another way inside this sentence
+
+Then $a>0$ for all real numbers $a$ with $a>1$ and $a>2$ implies $a>3$.
+! the implication may be about the last statement alone
+
+There are real numbers $a$, $b$ and $c$ with $a>1$ or $b>2$.
+= There are real numbers $a,b,c$ with $a>1$ or $b>2$.
+
+There are real numbers $a$, $b$ and $c$ such that $a>1$ and $b>2$ and $c>3$.
+= There are real numbers $a,b,c$ such that $a>1$, $b>2$ and $c>3$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $\hat f(1)>1$, then $f(1)>0$.
+! \hat{f} is not defined
+
+Let $x>\half$. Then $x>0$.
+! unknown notation \half
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for all real numbers $x$ with $x>1$, and that $f(x)=0$ if $x<0$. Then $f(2)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ge0$ for all real numbers $x$ with $x>1$. Suppose that $f(x)=0$ for all $x<0$. Then $f(2)\ge0$.
+
+# The label of a display stands for all of it
+
+\begin{theorem} Let $x$ be a real number with \begin{equation}\label{b} x>0\quad\text{and}\quad x<1. \end{equation} Then $x^2<1$. \end{theorem} \begin{theorem} Let $x$ be a real number. If \eqref{b} holds, then $x^2<x$. \end{theorem}
+= \begin{theorem} Let $x$ be a real number with \begin{equation}\label{b} x>0\quad\text{and}\quad x<1. \end{equation} Then $x^2<1$. \end{theorem} \begin{theorem} Let $x$ be a real number. If $x>0$ and $x<1$, then $x^2<x$. \end{theorem}
+
+\begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$. Suppose that \begin{equation}\label{b} f(x)>0\qquad\text{if }x>0. \end{equation} Then $f(1)>0$. \end{theorem} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$. If \eqref{b} holds, then $f(2)>0$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$. Suppose that \begin{equation}\label{b} f(x)>0\qquad\text{if }x>0. \end{equation} Then $f(1)>0$. \end{theorem} \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$. If $f(x)>0$ for all $x>0$, then $f(2)>0$. \end{theorem}
+
+\begin{theorem} Let $x$ be a real number. Suppose that \begin{equation}\label{b} x>1\quad\text{or}\quad x<-1. \end{equation} Then $x^2>1$. \end{theorem} \begin{theorem} Let $x$ be a real number. If \eqref{b} holds, then $x^4>1$. \end{theorem}
+! no form reads its beginning
+
+# A condition at the end of a sentence with a range
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for every real number $x$ with $x>1$ if and only if $f(1)=0$ and $f(2)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x>1$ if and only if $f(1)=0$ and $f(2)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ for all real numbers $x$ and $y$ with $x<y$ if and only if $f(s)<0$ for all $s<0$ and $f(t)>0$ for some $t>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$ if and only if $f(s)<0$ for all $s<0$ and $f(t)>0$ for some $t>0$.
+
+Let $a$ be a real number. Then $x^2>1$ for every real number $x$ with $x>a$ exactly when $a\ge1$ and $a\ne2$.
+= Let $a$ be a real number. Then $x^2>1$ for all $x>a$ if and only if $a\ge1$ and $a\ne2$.
+
+Let $a$ be a real number. Then $x^2>1$ for every real number $x$ with $x>a$ unless $a\le1$.
+= Let $a$ be a real number. Then $x^2>1$ for all $x>a$ unless $a\le1$.
+
+We have $a\ge b$ for all real numbers $a,b$ such that $ax>b$ if $x>1$.
+! can be read in another way inside this sentence
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\ge0$ for all integers $n$ with $n\ge1$ if $a_1=0$, and $a_1=1$ if $a_2=0$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_1=0$, then $a_n\ge0$ for all integers $n$ with $n\ge1$. If $a_2=0$, then $a_1=1$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\ge0$ for all integers $n$ with $n\ge1$, and if $a_2=0$, then $a_1=1$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_n\ge0$ for all integers $n$ with $n\ge1$. If $a_2=0$, then $a_1=1$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n\ge0$ for all integers $n$ with $n\ge1$, but $a_1=1$ if $a_2=0$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_n\ge0$ for all integers $n$ with $n\ge1$. If $a_2=0$, then $a_1=1$.
+
+Then $x+n>0$ for all integers $n$ with $n\ge1$, and all real numbers $x$ with $x>0$.
+= Then $x+n>0$ for all integers $n$ with $n\ge1$ and all real numbers $x$ with $x>0$.
+
+Let $a$ be a real number. Then $x^2>1$ for every real number $x$ with $x>1$, and $a^2>1$ if and only if $a>1$ or $a<-1$.
+= Let $a$ be a real number. Then $x^2>1$ for every real number $x$ with $x>1$. We have $a^2>1$ if and only if $a>1$ or $a<-1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is an $x>1$ with $f(x)>0$, which implies that $f(2)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is an $x>1$ with $f(x)>0$. This implies that $f(2)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is an $x>1$ with $f(x)>0$, and this implies that $f(2)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is an $x>1$ with $f(x)>0$. This implies that $f(2)>0$.
+
+Then $x>0$ for all $x>\half$.
+! unknown notation \half
+
+For every $x>\half$ we have $x>0$.
+! unknown notation \half
+
+There is $x>\half$ with $x<1$.
+! unknown notation \half
+
+# A range with a known letter in front of a new one inside a display
+
+Let $a$ be a positive real number. We have \[x>0\qquad\text{for all }a<x.\]
+! the range introduces $a$ anew
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a positive real number. Suppose that \[f(x)>0\qquad\text{for all }a<x.\] Then $f(2a)>0$.
+! the range introduces $a$ anew
+
+Let $a$ be a positive real number. We have \[x>0\qquad\text{for every real number }a<x.\]
+! the range introduces $a$ anew
+
+Let $a$ be a positive real number. We have \[x>0\qquad\forall a<x.\]
+! the range introduces $a$ anew
+
+Let $a$ be a positive real number. We have \[\text{for all }a<x\text{ we have }x>0.\]
+! the range introduces $a$ anew
+
+Let $a$ be a positive real number. We have \begin{equation}x>0\quad\text{for each }a<x.\end{equation}
+! the range introduces $a$ anew
+
+Let $a$ be a positive real number. We have \begin{align*}x&>0&&\text{for all }a<x,\\ x&>-1&&\text{for all }a<x.\end{align*}
+! the range introduces $a$ anew
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a positive real number. If \[f(x)>0\qquad\text{for all }a<x,\] then $f(2a)>0$.
+! the range introduces $a$ anew
+
+Let $a$ be a real number. We have \[x>a\qquad\text{for all }a<x.\]
+= Let $a$ be a real number. We have $x>a$ for all $a<x$.
+
+Let $a$ be a real number. We have \[x>a\qquad\forall a<x.\]
+= Let $a$ be a real number. We have $x>a$ for all $a<x$.
+
+Let $n$ be a positive integer. We have \[m>1\qquad\text{for all }n<m.\]
+= Let $n$ be a positive integer. We have $m>1$ for all $m>n$.
+
+Let $a$ be a positive real number. We have \[x>0\qquad\text{for all }x>a.\]
+= Let $a$ be a positive real number. We have $x>0$ for all $x>a$.
+
+Let $a$ be a positive real number. We have \[x>0\qquad\text{for all real numbers }a<x.\]
+= Let $a$ be a positive real number. We have $x>0$ for all real numbers $x>a$.
+
+# A chain of a range with a letter in force, in the line, in a display and inside a condition
+
+Let $n$ be a positive integer. Then $k\le2n$ for all integers $n\le k\le2n$.
+= Let $n$ be a positive integer. Then $k\le2n$ for all integers $k$ with $n\le k\le2n$.
+
+Let $a>0$ be a real number. For all real numbers $a<x<2a$ we have $x^2>a^2$.
+= Let $a>0$ be a real number. For all real numbers $x$ with $a<x<2a$ we have $x^2>a^2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $a>0$ be a real number. Suppose that $f(x)>0$ for all real numbers $a<x<2a$. Then $f(3a/2)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $a>0$ be a real number. Suppose that $f(x)>0$ for all real numbers $x$ with $a<x<2a$. Then $f(3a/2)>0$.
+
+Let $n>1$ be an integer. Then there are integers $n<k<m$ with $k+m=5n$.
+= Let $n>1$ be an integer. Then there are integers $k$ and $m$ with $n<k<m$ and $k+m=5n$.
+
+Let $A$ be a nonempty set of real numbers. Then $A\cup B$ is nonempty for all sets of real numbers $A\subseteq B$.
+= Let $A$ be a nonempty set of real numbers. Then $A\cup B$ is nonempty for every set of real numbers $B$ with $A\subseteq B$.
+
+Let $a>1$ be a real number. Every real number $a<x$ satisfies $x>1$.
+! the range introduces $a$ anew, for the letter in front is the one of the range, and what an earlier sentence says of $a$ would be
+
+Let $a>1$ be a real number. Given a real number $a<x$, we have $x>1$.
+! the range introduces $a$ anew, for the letter in front is the one of the range, and what an earlier sentence says of $a$ would be
+
+Let $a>1$ be a real number. All real numbers $a<x$ satisfy $x>1$.
+= Let $a>1$ be a real number. All real numbers $x$ with $a<x$ satisfy $x>1$.
+
+Let $n>1$ be an integer. Then $nk\ne1$ for all integers $n\mid k$.
+= Let $n>1$ be an integer. Then $nk\ne1$ for all integers $k$ with $n\mid k$.
+
+Let $a>1$ be a real number. Given real numbers $a<x<y$, we have $y>1$.
+= Let $a>1$ be a real number. Given real numbers $x$ and $y$ with $a<x<y$, we have $y>1$.
+
+Then $\sin x<0$ for all real numbers $\pi<x<2\pi$.
+= Then $\sin x<0$ for all real numbers $x$ with $\pi<x<2\pi$.
+
+For all real numbers $\pi<x<2\pi$ we have $\sin x<0$.
+= For all real numbers $x$ with $\pi<x<2\pi$ we have $\sin x<0$.
+
+There are real numbers $\pi<x<y$ with $x+y=7$.
+= There are real numbers $x$ and $y$ with $\pi<x<y$ and $x+y=7$.
+
+Let $\pi<x<y$ be real numbers. Then $x+y>6$.
+= Let $x$ and $y$ be real numbers with $\pi<x<y$. Then $x+y>6$.
+
+For $\pi<x$ we have $x>3$.
+= For all real numbers $x$ with $\pi<x$ we have $x>3$.
+
+Suppose that $\pi<x$. Then $x>3$.
+= Let $x$ be a real number with $\pi<x$. Then $x>3$.
+
+Then $\log x>1$ for all real numbers $x>e$.
+= Then $\log x>1$ for all real numbers $x$ with $x>e$.
+
+Then $\log x<1$ for all real numbers $1<x<e$.
+= Then $\log x<1$ for all real numbers $x$ with $1<x<e$.
+
+For all real numbers $x>e$, we have $\log x>1$.
+= For all real numbers $x$ with $x>e$, we have $\log x>1$.
+
+Let $x,y>e$ be real numbers. Then $\log(xy)>2$.
+= Let $x$ and $y$ be real numbers with $x>e$ and $y>e$. Then $\log(xy)>2$.
+
+Then $\log(xy)>2$ for all real numbers $x>y>e$.
+= Then $\log(xy)>2$ for all real numbers $x$ and $y$ with $x>y>e$.
+
+Let $e<x<y$ be real numbers. Then $x^y>y^x$.
+= Let $x$ and $y$ be real numbers with $e<x<y$. Then $x^y>y^x$.
+
+Then $\log x>1$ for all $e<x$.
+= Then $\log x>1$ for all real numbers $x$ with $e<x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>1$ for all real numbers $x>e$. Then $f(3)>1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>1$ for all real numbers $x$ with $x>e$. Then $f(3)>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(1)>0$ if $f(0)>0$ and $f$ is increasing provided that $f$ is continuous.
+! the condition at the end can be one of the statement behind `and` alone or of the whole statement
+
+Let $x$ be a real number. Then $x^2>4$ if $x>2$ and $x<9$ whenever $x\ne5$.
+! the condition at the end can be one of the statement behind `and` alone or of the whole statement
+
+Let $x$ be a real number. Then $x^2>4$ whenever $x>2$ and $x<9$ provided that $x\ne5$.
+! the condition at the end can be one of the statement behind `and` alone or of the whole statement
+
+Let $a$ be a real number. Then $a^2$ is positive when $a>0$ and positive when $a<0$ provided that $a\ne3$.
+! the condition at the end can be one of the statement behind `and` alone or of the whole statement
+
+Let $a$ be a real number. Then $2^a+x^2$ has no real zeros when $a>0$ and no real zeros when $a<0$ provided that $a\ne3$.
+! the condition at the end can be one of the statement behind `and` alone or of the whole statement
+
+Let $x$ be a real number. Then $x$ is the only real number with $x^3=8$ whenever $x=2$.
+! with `if` in place of `whenever` or `when` the sentence would say something else, so that the condition can be read in two ways
+
+Let $a$ and $x$ be real numbers. Then $x$ is the unique real number with $ax=0$ whenever $a\ne0$.
+! with `if` in place of `whenever` or `when` the sentence would say something else, so that the condition can be read in two ways
+
+Let $m$ be a positive integer. Then $m$ is the only positive integer with $m^2=4$ whenever $m=2$.
+! with `if` in place of `whenever` or `when` the sentence would say something else, so that the condition can be read in two ways
+
+Given a real number $x$ with $x\ne5$ and $x^2>4$ if $x>2$, we have $x>0$.
+! the condition at the end may be one of the last statement alone or of both
+
+Given a real number $x$ with $x>0$ and $x>2$ implies $x^2>4$, we have $x>0$.
+! the implication may be about the last statement alone or about both
+
+Given a real number $x$ with $x^2>4$ if $x>2$, or $x<7$, we have $x>0$.
+! what stands after `, or` may go on with the condition before it, or be an alternative of the whole statement
+
+Then $x+1>0$ for all real numbers $x$ such that $x>0$, and that $x^2>4$ if $x>2$.
+! the words `and that` go on with the condition in front of them, and here they can also begin a statement of their own
+
+Then $x+1>0$ for all real numbers $x$ such that $x\ne5$, and that $x^2>4$ if $x>2$.
+! the words `and that` go on with the condition in front of them, and here they can also begin a statement of their own
+
+Let $a$ be a real number. Then $x+1>0$ for all real numbers $x$ such that $x>0$ and that $a>1$.
+! the words `and that` go on with the condition in front of them, and here they can also begin a statement of their own
+
+Let $a$ be a real number. Then $a^2>0$ provided that $a>0$ and that $a<9$.
+! the words `and that` go on with the condition in front of them, and here they can also begin a statement of their own
+
+Let $a$ and $b$ be real numbers. Then $a^2>0$ provided that $a>0$ and that $b<9$.
+! the words `and that` go on with the condition in front of them, and here they can also begin a statement of their own
+
+Let $a$ be a real number. There is no real number $x$ such that $x^2<0$ and that $a>1$.
+! the words `and that` go on with the condition in front of them, and here they can also begin a statement of their own
+
+Then $x+1>0$ for all real numbers $x$ such that $x>0$, $x^2>4$ whenever $x>2$.
+! the statement behind the condition of the range names $x$, which only this range introduces, so that it can be one more condition
+
+Then $x+1>0$ for all real numbers $x$ such that $x>0$ and if $x>2$, then $x^2>4$.
+! the statement behind the condition of the range names $x$, which only this range introduces, so that it can be one more condition
+
+Then $x+1>0$ whenever $x$ is a real number such that $x>0$, and $x$ is irrational.
+! the statement behind the condition names $x$, which only this condition introduces, so that it can be one more condition on $x$
+
+Then $x+1>0$ if $x$ is a real number such that $x>0$, but $x\ne5$.
+! the statement behind the condition names $x$, which only this condition introduces, so that it can be one more condition on $x$
+
+Then $x>0$ whenever $x$ is a real number with $nx>1$ for some positive integer $n$, and $x<3$.
+! the statement behind the condition names $x$, which only this condition introduces, so that it can be one more condition on $x$
+
+Then $x+1>0$ for all real numbers $x$ such that $x=2k$ for some positive integer $k$, $x\ne5$.
+! the statement behind the condition of the range names $x$, which only this range introduces, so that it can be one more condition
+
+Then $x+1>0$ for all real numbers $x$ such that $nx>1$ for some positive integer $n$, $x$ is irrational.
+! the statement behind the condition of the range names $x$, which only this range introduces, so that it can be one more condition
+
+Let $n$ be a positive integer. Then $d\le n$ for every positive integer $d$ such that $n=dk$ for some integer $k$, $d\ne1$.
+! the statement behind the condition of the range names $d$, which only this range introduces, so that it can be one more condition
+
+Let $x$ be a real number, and suppose that $x\ge n$ for all integers $n\le5$ and $x\ne5$. Then $x>5$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $A$ be a set of real numbers and $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number, and suppose that $x>0$ and $f(x)>1$ for all $x\in A$. Then $x>5$.
+! the range at the end introduces $x$ again, and a statement beside it names the $x$ from before
+
+Let $x\in\mathbb{R}$ be such that $x^2>4$ whenever $x>2$ and $x=2k$ for some integer $k$. Then $x>5$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $A$ be a set of real numbers and $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number such that $x$ is not negative, but $f(x)>1$ for all $x\in A$. Then $x>5$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $a$ be a real number such that there is a real number $x$ with $x^2=a$ if and only if $a\ge0$. Then $a^2\ge0$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $x$ be a real number, and suppose that $x>1$ implies $x^3>1$, that is, $x^3-1>0$. Then $x^2\ge0$.
+! the words after two connected statements
+
+Let $x$ be a real number, and suppose that $x>1$ implies $x^2>1$, hence $x+1>2$. Then $x^2\ge0$.
+! the condition may also be one of the consequence
+
+Given a real number $x$ with $x>0$, $x>2$ if and only if $x^3>8$, we have $x+1>0$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+For every real number $a$ with $a>1$ for $a>2$ and $a>3$ we have $a>0$.
+! the last formula may be a further condition or a further statement about $a$
+
+For every real number $x$ with $x\ge n$ for all integers $n\le5$, but $x^2>4$ if $x>2$, we have $x>0$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+For every real number $x$ with $x^2>4$ if $x>2$ and for every $y>0$ we have $x<y+1$, we have $x<7$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $A$ be a set of real numbers and $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for every real number $x$ with $x>2$ if and only if $x^3>8$, or $f(x)>1$ for all $x\in A$.
+! the range at the end introduces $x$ again, and a statement beside it names the $x$ from before
+
+Let $A$ be a set of real numbers and $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for every real number $x$ with $x^2>4$ whenever $x>2$ and $f(x)>1$ for all $x\in A$.
+! the range at the end introduces $x$ again, and a statement beside it names the $x$ from before
+
+If $x$ is a real number such that there is an integer $k$ with $x=2k$, $x<7$ or $x>8$, then $x\ne1$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $x$ be a real number such that there is no integer $k$ with $x=2k$ or $x\ne5$. Then $x=5$.
+! the statement behind `or` does not name the objects that are counted
+
+For all real numbers $x$ such that there is no integer $k$ with $x=2k$ or $x\ne5$ we have $x=5$.
+! the statement behind `or` does not name the objects that are counted
+
+Let $n$ be an integer, where for an integer $k$ we have $n=2k$. Then $n\ne5$.
+! in a condition, `for an integer …` can mean one such object or each of them
+
+Then $n\ne5$ for all integers $n$ with for an integer $k$ we have $n=2k$.
+! in a condition, `for an integer …` can mean one such object or each of them
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, where for a real number $c$ we have $f(c)=0$. Then $f(1)=0$.
+! in a condition, `for a real number …` can mean one such object or each of them
+
+Then $n=2k$ for $k\in\mathbb{Z}$ for every even integer $n$.
+! nothing says whether the equation is meant for every $k$ or for some $k$
+
+Let $n$ be a positive integer. Then $n>1$ whenever $n$ has a divisor $d$ and $d>1$.
+! d is not defined outside the phrase that introduces it
+
+Let $n$ be a positive integer. Then $n>1$ when $n$ has a prime divisor $p$ and $p>2$.
+! p is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(1)>0$ whenever $f$ has a zero $a$ and $a>1$.
+! a is not defined outside the phrase that introduces it
+
+Then $x^2>1$, because $x>0$ whenever $x$ is a real number with $x>1$ and $x<9$.
+! the words do not say of which statement the reason at the end is one
+
+We have $a+4>0$ for some real number $a$ with $a>1$ implies \[a>2,\qquad a>3.\]
+! a is not defined outside the phrase that introduces it
+
+Let $a<b$ be real numbers. Then $x^2\ge0$ for all real numbers $a<x<b$.
+= Let $a<b$ be real numbers. Then $x^2\ge0$ for all real numbers $x$ with $a<x<b$.
+
+Let $a<b$ be real numbers. For all real numbers $a\le x\le b$ we have $x^2\ge0$.
+= Let $a<b$ be real numbers. For all real numbers $x$ with $a\le x\le b$ we have $x^2\ge0$.
+
+Let $m<n$ be integers. Then $k^2\ge0$ for all integers $m<k<n$.
+= Let $m<n$ be integers. Then $k^2\ge0$ for all integers $k$ with $m<k<n$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for every real number $x$ with $x>5$, and $f(1)>0$ if $f(0)>1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for every real number $x$ with $x>5$. If $f(0)>1$, then $f(1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for every real number $x$ with $x>5$, and if $f(0)>1$, then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for every real number $x$ with $x>5$. If $f(0)>1$, then $f(1)>0$.
+
+Let $n$ be a positive integer. Then $d\le n$ for every positive integer $d$ with $d\mid n$, and $n>1$ if $n$ is even.
+= Let $n$ be a positive integer. Then $d\le n$ for every positive integer $d$ with $d\mid n$. If $n$ is even, then $n>1$.
+
+There is a real number $x>e$ with $\log x<2$.
+= There is a real number $x$ with $x>e$ and $\log x<2$.
+
+Then $\log x<2$ for some real numbers $x>e$.
+= There is a real number $x$ with $x>e$ and $\log x<2$.
+
+Let $a$ be a real number. Then $x^2>1$ for every real number $x$ with $x>a$ if $a>1$.
+= Let $a$ be a real number. If $a>1$, then $x^2>1$ for every real number $x$ with $x>a$.
+
+Then $x^2>1$ for all $x>e$.
+= Then $x^2>1$ for all real numbers $x$ with $x>e$.
+
+Then $\log x>1$ for every real number $x>e$.
+= Then $\log x>1$ for every real number $x$ with $x>e$.
+
+Let $n$ be a positive integer. Then $k\ge1$ for all integers $k\ge n$.
+= Let $n$ be a positive integer. Then $k\ge1$ for all integers $k$ with $k\ge n$.
+
+Let $n$ be a positive integer. Then $k\le n$ for all integers $1\le k\le n$.
+= Let $n$ be a positive integer. Then $k\le n$ for all integers $k$ with $1\le k\le n$.
+
+For all integers $m<n$ we have $m\le n$.
+= For all integers $m$ and $n$ with $m<n$ we have $m\le n$.
+
+Let $a<b$ be real numbers. Then $a\le b$.
+= Let $a$ and $b$ be real numbers with $a<b$. Then $a\le b$.
+
+Let $0<a<b<c<d<e$ be real numbers. Then $a<e$.
+= Let $a$, $b$, $c$, $d$ and $e$ be real numbers with $0<a<b<c<d<e$. Then $a<e$.
+
+Throughout this paper, let $a>1$ be a real number.
+\begin{theorem}
+Then $xya\ne11$ for all real numbers $x<a<y$.
+\end{theorem}
+! the range introduces $a$ anew, and what an earlier sentence says of $a$ would be lost
+
+Let $a=5$. Then $xa\ne11$ for all real numbers $a<x<2a$.
+= Let $a=5$. Then $xa\ne11$ for all real numbers $x$ with $a<x<2a$.
+
+Let $a=5$. Then $xa\ne11$ for all real numbers $a<x$.
+! the range introduces $a$ anew
+
+Let $a=5$. Then $xa\ne11$ for every real number $a<x$.
+! the range introduces $a$ anew, for the letter in front is the one of the range, and what an earlier sentence says of $a$ would be
+
+For every real number $a>1$, we have $xa\ne11$ for all real numbers $a<x<2a$.
+= For every real number $a>1$, we have $xa\ne11$ for all real numbers $x$ with $a<x<2a$.
+
+For every real number $a>1$, there are real numbers $a<x<2a$ with $xa\ne11$.
+= For every real number $a>1$, there is a real number $x$ with $a<x<2a$ and $xa\ne11$.
+
+There is a real number $a>1$ such that $xa\ne11$ for all real numbers $a<x<2a$.
+= There is a real number $a>1$ such that $xa\ne11$ for all real numbers $x$ with $a<x<2a$.
+
+Let $a$ be a real number. If $a>1$, then $xa\ne11$ for all real numbers $a<x<2a$.
+= Let $a$ be a real number. If $a>1$, then $xa\ne11$ for all real numbers $x$ with $a<x<2a$.
+
+Let $A$ be a set of real numbers and $a\in A$. Then $x>a-1$ for all elements $a<x<a+1$ of $A$.
+= Let $A$ be a set of real numbers and $a\in A$. Then $x>a-1$ for all elements $x$ of $A$ with $a<x<a+1$.
+
+Let $\varepsilon>0$ be a real number. Then there are real numbers $\varepsilon<\delta<2\varepsilon$ with $\delta<1$.
+= Let $\varepsilon>0$ be a real number. Then there is a real number $\delta$ with $\varepsilon<\delta<2\varepsilon$ and $\delta<1$.
+
+Then $e+1>1$ for all real numbers $e>0$.
+= Then $t+1>1$ for all real numbers $t>0$.
+
+Let $0<e<1$ be a real number. Then $e+1<2$.
+= Let $0<t<1$ be a real number. Then $t+1<2$.
+
+Let $d<e$ be integers. Then $d\ne e$.
+= Let $s<t$ be integers. Then $s\ne t$.
+
+Let $a,b,c,d,e>0$ be real numbers. Then $a+b+c+d+e>0$.
+= Let $a,b,c,d,t>0$ be real numbers. Then $a+b+c+d+t>0$.
+
+Then $d<e+1$ for all real numbers $d<e$.
+= Then $s<t+1$ for all real numbers $s<t$.
+
+Let $e$ be a real number. Then $x>e-1$ for all real numbers $x>e$.
+= Let $t$ be a real number. Then $x>t-1$ for all real numbers $x>t$.
+
+Let $e>1$ be a real number. Then $x>1$ for all real numbers $e<x<2e$.
+= Let $t>1$ be a real number. Then $x>1$ for all real numbers $x$ with $t<x<2t$.
+
+Let $x$ be a real number. If \[x>1\tag*{5}\] then $x>0$.
+! unknown notation \tag*
+
+Let $x$ be a real number. If \[x>1\tag*{A}\] then $x>0$.
+! unknown notation \tag*
+
+Let $x$ be a real number. If \[x>1\tag*{$(\ast)$}\] then $x>0$.
+! unknown notation \tag*
+
+Let $x$ be a real number. If \[x>1\tag*{\textbf{(5)}}\] then $x>0$.
+! unknown notation \tag*
+
+Let $x$ be a real number. If \[x>1\tag*{}\] then $x>0$.
+! unknown notation \tag*
+
+Let $x$ be a real number. If \[x>1\tag*{(5)}\] then $x>0$.
+= Let $x$ be a real number. If $x>1$, then $x>0$.
+
+Let $x$ and $y$ be real numbers with $x>0$. Then $x^2\le y^2$ for all real numbers $x\le y$.
+! $x$ and $y$ are in force, and the plural does not say whether the phrase introduces both of them or $x$ alone
+
+Let $n$ be a positive integer. Then $n$ is prime if and only if $n>1$ and $d\nmid n$ for all integers $d$ with $1<d<n$.
+= Let $n$ be a positive integer. Then $n$ is prime if and only if $n>1$ and $d\not\mid n$ for all integers $d$ with $1<d<n$.
+
+Let $n$ be a positive integer. If $n>1$ and $d\nmid n$ for all integers $d$ with $1<d<n$, then $n>7$.
+= Let $n$ be a positive integer. Suppose that $n>1$ and $d\nmid n$ for all integers $d$ with $1<d<n$. Then $n>7$.
+
+Let $n$ be a positive integer. Then $n>7$ if $n>1$ and $d\nmid n$ for all integers $d$ with $1<d<n$.
+= Let $n$ be a positive integer. Suppose that $n>1$ and $d\nmid n$ for all integers $d$ with $1<d<n$. Then $n>7$.
+
+Let $n$ be a positive integer. Then $n>7$ provided that $d\nmid n$ for all integers $d$ with $1<d<n$.
+= Let $n$ be a positive integer. Suppose that $d\nmid n$ for all integers $d$ with $1<d<n$. Then $n>7$.
+
+Let $n$ be a positive integer. Then $n>7$ if $d\nmid n$ for all integers $d$ with $1<d<n$.
+= Let $n$ be a positive integer. Suppose that $d\nmid n$ for all integers $d$ with $1<d<n$. Then $n>7$.
+
+Let $n$ be a positive integer. Then $n>7$ whenever $d\nmid n$ for all integers $d$ with $1<d<n$.
+= Let $n$ be a positive integer. Suppose that $d\nmid n$ for all integers $d$ with $1<d<n$. Then $n>7$.
+
+Let $a$ be a real number. Then $a>7$ provided that $x\nleq a$ for all real numbers $x$ with $x>5$.
+= Let $a$ be a real number. Suppose that $x\nleq a$ for all real numbers $x$ with $x>5$. Then $a>7$.
+
+Let $a$ be a real number. If $a>1$ and $x\ngeq a$ for all real numbers $x$ with $x>5$, then $a>7$.
+= Let $a$ be a real number. Suppose that $a>1$ and $x\ngeq a$ for all real numbers $x$ with $x>5$. Then $a>7$.
+
+Let $A$ be a set of real numbers and $a$ be a real number. If $a>1$ and $\{x\}\nsubseteq A$ for all real numbers $x$ with $x>a$, then $a>7$.
+= Let $A$ be a set of real numbers and $a$ be a real number. Suppose that $a>1$ and $\{x\}\nsubseteq A$ for all real numbers $x$ with $x>a$. Then $a>7$.
+
+Let $A$ be a set of real numbers and $a$ be a real number. Then $a>7$ if $a>1$ and $\{x\}\subsetneq A$ for all real numbers $x$ with $x>a$.
+= Let $A$ be a set of real numbers and $a$ be a real number. Suppose that $a>1$ and $\{x\}\subsetneq A$ for all real numbers $x$ with $x>a$. Then $a>7$.
+
+Let $n$ be a positive integer. Suppose that $d\nmid n$ for all integers $d$ with $1<d<n$ and $n>1$. Then $n>7$.
+! the condition after `and` at the end names no letter of the range before it
+
+Then $f(1)+f(2)>7$ for every function $f\colon\mathbb{R}\to\mathbb{R}$ with $f(x)\ge0$ for all $x$, $f(0)=0$ and $f(1)=1$.
+! the statement behind the condition of the range names $f$, which only this range introduces, so that it can be one more condition
+
+Then $f(1)+f(2)>7$ for every function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(x)\ge0$ for all real numbers $x$, $f(0)=0$ and $f(1)=1$.
+! the statement behind the condition of the range names $f$, which only this range introduces, so that it can be one more condition
+
+Then $x>5$ for every real number $x$ such that $x=2k$ for some integer $k$, $x\ne7$ and $x\ne8$.
+! the statement behind the condition of the range names $x$, which only this range introduces, so that it can be one more condition
+
+Then $x>5$ for every real number $x$ such that $x=2k$ for some integer $k$, $x\ne7$, and $x\ne8$.
+! the statement behind the condition of the range names $x$, which only this range introduces, so that it can be one more condition
+
+Then $x>5$ for every real number $x$ such that $x=2k$ for some integer $k$, $x>0$ or $x<-1$.
+! the statement behind the condition of the range names $x$, which only this range introduces, so that it can be one more condition
+
+Then $a_1+a_2>7$ for every sequence $(a_n)$ of real numbers with $a_n>0$ whenever $n>5$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Then $a_1+a_2>7$ for every sequence $(a_n)$ of real numbers with $a_n>0$ if $n>5$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Then $a_1+a_2>7$ for every sequence $(a_n)$ of real numbers with $a_n\ne a_m$ whenever $n\ne m$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Then $x>5$ for every real number $x$ with $x>y$ whenever $y<5$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Then $x>5$ for every real number $x$ with $x>n$ whenever $n$ is an integer with $n<5$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=0$ for all $x$ with $|x|\ge2$ and $f(x)>0$ for all $x\in(-2,2)$. Then $f(3)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=0$ for all $x$ with $|x|\ge2$. Suppose that $f(x)>0$ for all $x\in(-2,2)$. Then $f(3)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)=0$ for all $x$ with $|x|\ge2$ and $f(x)>0$ for all $x\in(-2,2)$, then $f(3)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=0$ for all $x$ with $|x|\ge2$. Suppose that $f(x)>0$ for all $x\in(-2,2)$. Then $f(3)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(n)=0$ for all integers $n$ with $n>2$ and $f(n)>0$ for all integers $n$ with $n<2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(n)=0$ for all integers $n>2$. Then $f(n)>0$ for all integers $n<2$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n>0$ for all $n$ with $n>5$ and $a_n<0$ for all $n$ with $n\le5$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_n>0$ for all $n$ with $n>5$. Then $a_n<0$ for all $n$ with $n\le5$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all real numbers $x$ with $x>2$, or $f(x)\le0$ for all real numbers $x$ with $x>2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x>2$, or $f(x)\le0$ for all $x>2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for every $x$ with $x>2$ and $f(x)>0$ for every $x$ with $x<2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for all $x>2$. Then $f(x)>0$ for all $x<2$.
+
+Let $a$ be a real number. If $a>1$, then every real number $a<x$ satisfies $xa\ne11$.
+! the range introduces $a$ anew, for the letter in front is the one of the range, and what an earlier sentence says of $a$ would be
+
+Let $a$ be a real number. If $a>1$, then for all $x<a<y$ we have $xya\ne11$.
+! the range introduces $a$ anew, and what an earlier sentence says of $a$ would be lost
+
+Let $n$ be an integer. If $n>1$, then every $n<k$ satisfies $kn\ne11$.
+! the range introduces $n$ anew, for the letter in front is the one of the range, and what an earlier sentence says of $n$ would be
+
+Throughout this paper, let $a>1$ be a real number. 
+\begin{theorem} Then for all real numbers $a<x$ we have $xa\ne11$. \end{theorem}
+! the range introduces $a$ anew, for the letter in front is the one of the range, and what an earlier sentence says of $a$ would be
+
+Let $n=5$. Then $kn\ne11$ for all $n<k$.
+! the range introduces $n$ anew, for the letter in front is the one of the range, and what an earlier sentence says of $n$ would be
+
+Let $a=5$. Then for $a<x$ we have $xa\ne11$.
+! the range introduces $a$ anew, for the letter in front is the one of the range, and what an earlier sentence says of $a$ would be
+
+Let $a>0$ be a real number. Then $ax\ne5$ for some real numbers $a\ne x$.
+! the range introduces $a$ anew, for the letter in front is the one of the range, and what an earlier sentence says of $a$ would be
+
+Then $km\ne5$ for all integers $\pi<k<m$.
+= Then $km\ne5$ for all integers $k$ and $m$ with $\pi<k<m$.
+
+Let $x>y>\pi$ be real numbers. Then $xy\ne5$.
+= Let $x$ and $y$ be real numbers with $x>y>\pi$. Then $xy\ne5$.
+
+Given real numbers $e<x<e^2$, we have $x\ne5$.
+! no form reads its beginning "Given real numbers $…$ we …"
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all real numbers $x$ with $x>2$ if and only if $f(x)\le0$ for all real numbers $x$ with $x<2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all real numbers $x$ with $x>2$ if and only if $f(y)\le0$ for all real numbers $y$ with $y<2$.
+
+Let $A$ be a set of real numbers. Then $x+y\in A$ for all $x,y\in A$ with $x<y$ if and only if $2x\in A$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $x+y\in A$ for all $x,y\in A$ with $x<y$ if and only if $2z\in A$ for all $z\in A$.
+
+Let $n$ be a positive integer. Then $n\mid ab$ for all integers $a$ and $b$ with $a+b=n$ if and only if $n\mid a^2$ for every integer $a$.
+= Let $n$ be a positive integer. Then $n\mid ab$ for all integers $a$ and $b$ with $a+b=n$ if and only if $n\mid c^2$ for every integer $c$.
+
+# Lists of statements with a range each, and conditions with a range of their own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for all $x$ with $x>2$, $f(x)>0$ for all $x$ with $0<x<2$, and $f(x)<0$ for all $x$ with $x<0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for all $x>2$. Moreover, $f(y)>0$ for all $y$ with $0<y<2$. Moreover, $f(z)<0$ for all $z<0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=0$ for all $x$ with $x>2$, $f(x)>0$ for all $x$ with $0<x<2$, and $f(x)<0$ for all $x$ with $x<0$. Then $f(3)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=0$ for all $x>2$. Suppose that $f(y)>0$ for all $y$ with $0<y<2$. Suppose that $f(z)<0$ for all $z<0$. Then $f(3)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=0$ for all $x$ with $x>2$, $f(x)>0$ for all $x$ with $0<x<2$, and $f(2)=0$. Then $f(3)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)=0$ for all $x>2$. Suppose that $f(y)>0$ for all $y$ with $0<y<2$. Suppose that $f(2)=0$. Then $f(3)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for all $x$ with $x>2$, $f(y)>0$ for all $y$ with $y<2$, and $f(2)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for all $x>2$. Moreover, $f(y)>0$ for all $y<2$. Moreover, $f(2)=0$.
+
+Let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. Then $f(n)=0$ for every integer $n$ with $n>2$, $f(n)>0$ for every integer $n$ with $n<2$, and $f(2)=0$.
+= Let $f\colon\mathbb{Z}\to\mathbb{R}$ be a function. Then $f(n)=0$ for every integer $n>2$. Moreover, $f(n)>0$ for every integer $n<2$. Moreover, $f(2)=0$.
+
+Let $A$ be a set of real numbers. Then $x>0$ for all $x\in A$ with $x<5$ if and only if $y>1$ for all $y\in A$.
+= Let $A$ be a set of real numbers. Then every $x\in A$ with $x<5$ satisfies $x>0$ if and only if every $y\in A$ satisfies $y>1$.
+
+Let $A$ be a set of real numbers. Then $x>0$ for all $x\in A$ with $x<5$ only if $y>1$ for all $y\in A$.
+= Let $A$ be a set of real numbers. If $x>0$ for all $x\in A$ with $x<5$, then $y>1$ for all $y\in A$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for every real number $x$ with $x>2$ if $f(0)=0$ and $f(x)>1$ for all $x<0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=0$ and $f(y)>1$ for all $y<0$, then $f(x)>0$ for every real number $x>2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(1)<c$ for every real number $c$ such that $f(c)=0$ and $f(x)\ne0$ for all $x<c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $c$ be a real number. Suppose that $f(c)=0$. Suppose that $f(x)\ne0$ for all $x<c$. Then $f(1)<c$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(1)<c$ for every real number $c$ such that $f(c)=0$ and $f(x)\ne0$ for all $x\ne c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $c$ be a real number. Suppose that $f(c)=0$. Suppose that $f(x)\ne0$ for all $x\ne c$. Then $f(1)<c$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(1)<c$ for every real number $c$ such that $f(c)=0$ and $f(x)\ne0$ for all $0<x<c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $c$ be a real number. Suppose that $f(c)=0$. Suppose that $f(x)\ne0$ for all $x$ with $0<x<c$. Then $f(1)<c$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(1)<c$ for every real number $c$ such that $f(c)=0$ and $f(x)=0$ for some $x<c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $c$ be a real number. Suppose that $f(c)=0$. Suppose that $f(x)=0$ for some $x<c$. Then $f(1)<c$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(b)\ne0$ for all $a<b$ such that $f(a)=0$ and $f(x)>0$ for all $a<x<b$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $a$ and $b$ be real numbers with $a<b$. Suppose that $f(a)=0$. Suppose that $f(x)>0$ for all $x$ with $a<x<b$. Then $f(b)\ne0$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_m>0$ for all positive integers $m$ such that $a_1<a_m$ and $a_k\le a_m$ for all $k<m$.
+= Let $(a_n)$ be a sequence of real numbers. Let $m$ be a positive integer. Suppose that $a_1<a_m$. Suppose that $a_k\le a_m$ for all $k<m$. Then $a_m>0$.
+
+Let $A$ be a set of real numbers. Then $x>0$ for all $x\in A$ such that $x\ne1$ and $y\in A$ for all $y>x$.
+= Let $A$ be a set of real numbers. Let $x\in A$. Suppose that $x\ne1$. Suppose that $y\in A$ for all $y>x$. Then $x>0$.
+
+Let $(a_n)$ be a sequence of real numbers. Let $A$ be a set of real numbers. Let $c$ be a real number with $c>0$ and $x\le c$ for all $x\in A$. Then $a_1<c$.
+= Let $(a_n)$ be a sequence of real numbers. Let $A$ be a set of real numbers. Let $c$ be a real number. Suppose that $c>0$. Suppose that $x\le c$ for all $x\in A$. Then $a_1<c$.
+
+Let $x>3$ be a real number. We have $s^2<t^2$ for all real numbers $0<s<t$.
+= Let $y>3$ be a real number. We have $x^2<z^2$ for all real numbers $x$ and $z$ with $0<x<z$.
+
+Let $x>3$ be a real number. We have $x^2<y^2$ for all real numbers $0<x<y$.
+= Let $z>3$ be a real number. We have $x^2<y^2$ for all real numbers $x$ and $y$ with $0<x<y$.
+
+Let $n$ be a positive integer. Then $m>1$ for all $n<m$.
+= Let $n$ be a positive integer. Then $m>1$ for all $m>n$.
+
+Let $n$ be a positive integer. Then $mn>0$ for all $n<m$.
+= Let $n$ be a positive integer. Then $mn>0$ for all $m>n$.
+
+Let $a$ be a real number. Then $ak\ne5$ for all integers $a<k$.
+! the range introduces $a$ anew
+
+# Two ranges over one letter in one sentence
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x$ with $x>2$ if and only if $f(x)\le0$ for all $x$ with $x<2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x>2$ if and only if $f(y)\le0$ for all $y<2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=f(y)$ for all $x,y\in\mathbb{R}$ with $x-y\in\mathbb{Z}$ if and only if $f(x+1)=f(x)$ for all $x\in\mathbb{R}$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(s)=f(t)$ for all $s,t\in\mathbb{R}$ with $s-t\in\mathbb{Z}$ if and only if $f(x+1)=f(x)$ for all $x\in\mathbb{R}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x$ with $x>2$ if $f(x)\le0$ for all $x<2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(y)\le0$ for all $y<2$, then $f(x)\ge0$ for all $x>2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x$ with $x>2$ provided that $f(x)\le0$ for all $x<2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(y)\le0$ for all $y<2$, then $f(x)\ge0$ for all $x>2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x$ with $x>2$ only if $f(x)\le0$ for all $x<2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(x)\ge0$ for all $x>2$, then $f(y)\le0$ for all $y<2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $c$ be a real number. Then $f(x)>0$ for all $x$ with $x>c$ and $f(x)<0$ for all $x<c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $c$ be a real number. Then $f(x)>0$ for all $x>c$. Moreover, $f(y)<0$ for all $y<c$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $c$ be a real number. Suppose that $f(x)>0$ for all $x$ with $x>c$ and $f(x)<0$ for all $x<c$. Then $f(c)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $c$ be a real number. Suppose that $f(x)>0$ for all $x>c$. Suppose that $f(y)<0$ for all $y<c$. Then $f(c)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $c$ be a real number. Then $f(x)>0$ for all $x$ with $x>c$, $f(x)<0$ for all $x<c$, and $f(c)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and $c$ be a real number. Then $f(x)>0$ for all $x>c$. Moreover, $f(y)<0$ for all $y<c$. Moreover, $f(c)=0$.
+
+Let $(a_n)$ be a sequence of real numbers and $N$ be a positive integer. Then $a_n>0$ for all integers $n$ with $n\ge N$ and $a_n=0$ for all integers $1\le n<N$.
+= Let $(a_n)$ be a sequence of real numbers and $N$ be a positive integer. Then $a_n>0$ for all integers $n$ with $n\ge N$. Moreover, $a_n=0$ for all integers $n$ with $1\le n<N$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for every real number $x$ with $x>2$ if and only if $f(0)=0$ and $f(x)>1$ for all $x<0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then every real number $x$ with $x>2$ satisfies $f(x)>0$ if and only if $f(0)=0$ and every real number $y<0$ satisfies $f(y)>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for every real number $x$ with $x>2$ if and only if $x^3>8$ and $f(x)>1$ for all $x<0$.
+! introduces $x$ again
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for every real number $x$ with $x>2$ if $x^3>8$ and $f(x)>1$ for all $x<0$.
+! introduces $x$ again
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for every real number $x$ with $x>2$ if and only if $x^3>8$, or $f(x)>1$ for all $x<0$.
+! introduces $x$ again
+
+# Each statement of a sentence is read as a sentence of its own, behind those in front of it
+
+We have $x^2\ne5$ for some $x>1$, and $x^3\ne7$ whenever $x<-2$.
+= We have $x^2\ne5$ for some $x>1$, and $y^3\ne7$ for all $y<-2$.
+
+We have $x^2\ne5$ for some $x>1$, and $x^3\ne7$ for $|x|\ge3$.
+= We have $x^2\ne5$ for some $x>1$, and $y^3\ne7$ for $|y|\ge3$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there is a real number $a$ with $f(a)=0$, and $f(x)>0$ for all $x>a$. Then $f(0)=f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there is a real number $a$ such that $f(a)=0$ and $f(x)>0$ for all $x>a$. Then $f(0)=f(0)$.
+
+Let $n$ be an integer. If there is an integer $k$ with $n=2k$, and $k>5$, then $n>10$.
+= Let $n$ be an integer. If there is an integer $k$ with $n=2k$ and $k>5$, then $n>10$.
+
+It follows that for every integer $n$, if $n>2$, then $n^2>4$, and if $n$ is even, then $n^2$ is even.
+= For every integer $n$, if $n>2$, then $n^2>4$. For every integer $n$, if $n$ is even, then $n^2$ is even.
+
+The interval $[0,1]$ is bounded above, and its supremum is $1$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing, so $f(0)\le f(1)$. Then $f(0)\le f(2)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing. Hence $f(0)\le f(1)$. Then $f(0)\le f(2)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing, and $f(0)=0$, so $f(1)\ge0$. Then $f(2)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is increasing and $f(0)=0$. Hence $f(1)\ge0$. Then $f(2)\ge0$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Assume that $f$ is continuous; in particular, $f$ is bounded. Then $f$ is bounded.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Assume that $f$ is continuous. In particular, $f$ is bounded. Then $f$ is bounded.
+
+Let $x$ and $y$ be real numbers. Then $x^2\ge0$, and $2xy\le x^2+y^2$, with equality if and only if $x=y$.
+= Let $x$ and $y$ be real numbers. Then $x^2\ge0$. Then $2xy\le x^2+y^2$, with equality if and only if $x=y$.
+
+Then $x^2\le y^2$ if $0\le x\le y$, and $2xy\le x^2+y^2$, with equality if and only if $x=y$.
+! the statements of this sentence say something else in sentences of their own
+
+Then $x^2\le y^2$ if $0\le x\le y$, and $2xy\le x^2+y^2$, and equality holds if and only if $x=y$.
+! the statements of this sentence say something else in sentences of their own
+
+Then $x^2\le y^2$ if $0\le x\le y$, and $2xy\le x^2+y^2$, where equality holds if and only if $x=y$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $x$ be a real number. Then $\cos(2k\pi)=1$ for all integers $k$, and $\cos x=1$ if and only if $x=2k\pi$ for $k\in\mathbb{Z}$.
+! nothing says whether the equation is meant for every $k$ or for some $k$
+
+Let $x$ be a real number. Then $\cos(2k\pi)=1$ for all integers $k$, and $\cos x=1$ implies $x=2k\pi$ for $k\in\mathbb{Z}$.
+! nothing says whether the equation is meant for every $k$ or for some $k$
+
+Let $n$ be an integer. Then $4k^2\ge0$ for all integers $k$, and $n$ is even if $n=2k$ for $k\in\mathbb{Z}$.
+! nothing says whether the equation is meant for every $k$ or for some $k$
+
+Let $n$ be an integer. If $n$ has a divisor $d$ and $d>1$, we have $n\ne1$.
+! d is not defined outside the phrase that introduces it
+
+Let $n$ be an integer. If $n$ has a divisor $d$ and $d>1$, then $n\ne1$.
+! d is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Whenever $f$ has a zero $a$ and $a>1$, we have $f(1)>0$.
+! a is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=0$, then $f(1)>0$ if $f$ has a zero $a$ and $a>1$.
+! a is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=0$, then $f(1)>0$ provided that $f$ has a zero $a$ and $a>1$.
+! a is not defined outside the phrase that introduces it
+
+We have $x^2\ne5$ for $|x|\le1$, and $x^3\ne7$ provided that $x<-2$.
+! the statements of this sentence say something else in sentences of their own
+
+We have $x^2\ne5$ provided that $x>1$, and $x^3\ne7$ for $|x|\ge3$.
+! the statements of this sentence say something else in sentences of their own
+
+We have $x^n\to0$ as $n\to\infty$ for $|x|<1$, and $x^n\to\infty$ as $n\to\infty$ for $x>1$.
+! the statements of this sentence say something else in sentences of their own
+
+# Start values behind a recursion, consequences in a supposition, and statements beside a range
+
+Set $b_n=b_{n-1}+n$ for $n\ge1$, and $b_0=0$. \begin{theorem}We have $b_3=6$.\end{theorem}
+= Set $b_0=0$, and $b_n=b_{n-1}+n$ for $n\ge1$. \begin{theorem}We have $b_3=6$.\end{theorem}
+
+Let $b_n=b_{n-1}+n$ for $n\ge1$, and let $b_0=0$. \begin{theorem}We have $b_3=6$.\end{theorem}
+= Let $b_0=0$, and let $b_n=b_{n-1}+n$ for $n\ge1$. \begin{theorem}We have $b_3=6$.\end{theorem}
+
+Define $b_n=2b_{n-1}$ for $n\ge1$, and $b_0=1$. \begin{theorem}We have $b_3=8$.\end{theorem}
+= Define $b_0=1$ and $b_n=2b_{n-1}$ for $n\ge1$. \begin{theorem}We have $b_3=8$.\end{theorem}
+
+Let $a_n=a_{n-1}+a_{n-2}$ for $n\ge2$, and $a_0=0$, $a_1=1$. \begin{theorem}We have $a_3=2$.\end{theorem}
+= Let $a_0=0$, $a_1=1$ and $a_n=a_{n-1}+a_{n-2}$ for $n\ge2$. \begin{theorem}We have $a_3=2$.\end{theorem}
+
+Let $A=\{1,2\}$, and let $B=\{2,3\}$; put $C=A\cap B$. \begin{theorem}We have $2\in C$.\end{theorem}
+= Let $A=\{1,2\}$. Let $B=\{2,3\}$. Put $C=A\cap B$. \begin{theorem}We have $2\in C$.\end{theorem}
+
+Throughout, $n$ denotes a positive integer, and $p$ denotes a prime. \begin{theorem}We have $pn\ge2$.\end{theorem}
+= Throughout, $n$ denotes a positive integer. Throughout, $p$ denotes a prime. \begin{theorem}We have $pn\ge2$.\end{theorem}
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function, and let $g(x)=f(x)+1$ for all $x$. \begin{theorem}We have $g(0)=f(0)+1$.\end{theorem}
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $g(x)=f(x)+1$ for all $x$. \begin{theorem}We have $g(0)=f(0)+1$.\end{theorem}
+
+Let $x$ be a real number. Suppose that $x>1$, hence $x^2>1$. Then $x^3>1$.
+= Let $x$ be a real number. Suppose that $x>1$. Hence $x^2>1$. Then $x^3>1$.
+
+Let $x$ be a real number. Suppose that $x>1$, and therefore $x^2>1$. Then $x^3>1$.
+= Let $x$ be a real number. Suppose that $x>1$. Therefore $x^2>1$. Then $x^3>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there are real numbers $a<b$ such that $f(a)=f(b)$, and $f$ is continuous on $[a,b]$. Then $f(0)=f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there are real numbers $a<b$ such that $f(a)=f(b)$ and $f$ is continuous on $[a,b]$. Then $f(0)=f(0)$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there exist constants $c,C>0$ such that $c\le f(x)$ for all $x>0$, and $f(x)\le C$ for all $x>0$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there exist constants $c,C>0$ such that $c\le f(x)$ for all $x>0$ and $f(x)\le C$ for all $x>0$. Then $f(1)>0$.
+
+Let $x$ and $y$ be real numbers. Then $x^2\ge0$, and $2xy\le x^2+y^2$, and equality holds if and only if $x=y$.
+= Let $x$ and $y$ be real numbers. Then $x^2\ge0$. Then $2xy\le x^2+y^2$, and equality holds if and only if $x=y$.
+
+The interval $[0,1]$ is bounded above, and $5>4$.
+= The interval $[0,1]$ is bounded above. Moreover, $5>4$.
+
+Let $x$ be a real number. Suppose that $\cos(2k\pi)=1$ for all integers $k$, and $x=2k\pi$ for $k\in\mathbb{Z}$. Then $\cos x=1$.
+! nothing says whether the equation is meant for every $k$ or for some $k$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ has a zero $a$ and $a>1$, we have $f(1)>0$.
+! a is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Provided that $f$ has a zero $a$ and $a>1$, we have $f(1)>0$.
+! a is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=0$, then $f(1)>0$ whenever $f$ has a zero $a$ and $a>1$.
+! a is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ has a zero $a$, and $a>1$. Then $f(1)>0$.
+! a is not defined outside the phrase that introduces it
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.

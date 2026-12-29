@@ -48685,6 +48685,21 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
       | none => if !other then none else
         some w!"the statements of this sentence say something else in sentences of their own: a condition or a range at the end can be one of the last statement or of all of them. Write a sentence for each statement"
 
+/-- The finding about a sentence that puts its first statement under the condition of a further one, `$x^2\ge0$, in particular $x^4\ge0$ if $x\ne0$`, `$n^2+n$ is even, as $n+1$ is even if $n$ is odd`: the
+part in front of the joining words is a sentence of its own, and what it claims the sentence claims too (`Natural.linkedFronts`). -/
+def frontDoubt (reader : CState → List PTok → CState) (c : CState) (s : Sentence) (r : CState) : Option Codes :=
+  let claims (y : CState) : List Claim := y.st.claims.drop c.st.claims.length
+  if (claims r).isEmpty then none else
+  let said (named : Bool) (y : CState) : List Tm := (claims y).flatMap fun k =>
+    Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))
+  let kept (y : CState) : Bool := [true, false].any fun named =>
+    let all := said named r
+    (said named y).all fun a => Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [a] [b]
+  let known : List Codes := (if c.st.curEnv == s.ctx.env then c.st.envBinders.map (·.name) else []) ++ (c.st.fixedAt s.ctx.sec).map (·.name) ++ c.st.globs.map (·.key)
+  if (Natural.linkedFronts known (Flex.punctuationOut s.toks)).any fun ts => let y := reader c ts; y.wasRead && !kept y then
+    some w!"the condition or the range at the end can be one of the last statement or of the one in front of it too: put it first, behind the statement that it is not about ($A$. If $C$, then $B$), or write a sentence for each statement"
+  else none
+
 /-- The finding about a condition that says something else inside a sentence than in one of its own (`conditionDoubt`). -/
 def conditionText : Codes :=
   w!"the words of this condition can be read in another way inside this sentence than in a sentence of their own: write such a sentence (Let $x$ and $y$ be real numbers. Suppose that $A$, or $B$ and $C$.), or write what belongs together as one formula, `$(B\\land C)$`"
@@ -48814,10 +48829,11 @@ def compileChecked (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
     | some msg => c.refusing envs s msg
     | none => r
 
-/-- `compileChecked`, and a sentence whose statements say something else in sentences of their own is refused (`divisionDoubt`). -/
+/-- `compileChecked`, and a sentence whose statements say something else in sentences of their own is refused (`divisionDoubt`, `frontDoubt`). -/
 def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let r := compileChecked envs c s
-  if !r.wasRead then r else match divisionDoubt (fun c ts => compileChecked envs c { s with toks := ts }) c s r with
+  let reader (c : CState) (ts : List PTok) : CState := compileChecked envs c { s with toks := ts }
+  if !r.wasRead then r else match (divisionDoubt reader c s r).orElse fun _ => frontDoubt reader c s r with
     | some msg => c.refusing envs s msg
     | none => r
 
