@@ -8070,7 +8070,8 @@ def functionBefore (n : Codes) : Codes :=
 def canBeLetter (n : Codes) : Bool := match n with
   | [] => false
   | 92 :: w =>
-    if w.reverse.take 2 == [125, 123] then false else
+    -- (`\tag*`, of which the lexer leaves the star and the label)
+    if w.reverse.take 2 == [125, 123] || w.getLast? == some 42 then false else
     let cmd := w.takeWhile Lex.isLetter
     cmd.length < (w.takeWhile fun c => c != 95).length || Math.greekNames.contains cmd ||
       [w!"hbar", w!"hslash", w!"imath", w!"jmath", w!"wp", w!"aleph", w!"beth", w!"gimel", w!"daleth", w!"eth", w!"digamma", w!"varkappa"].contains cmd

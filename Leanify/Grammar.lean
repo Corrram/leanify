@@ -532,6 +532,16 @@ def boundOf (m : MT) : Option (List Codes × MT) := do
     | .ne => other xs [b]
     | _ => none
   | .chain v [(r, b)] =>
+    -- (`$\pi<x$`, `$e<x$`: the constant is the bound of the letter)
+    let isPi (m : MT) : Bool := match m with | .id n => n == w!"\\pi" | _ => false
+    let isE (m : MT) : Bool := match m with | .id n => n == w!"e" | _ => false
+    let far (m : MT) : Bool := match m with | .id [c] => 104 ≤ c && c ≤ 122 | .id (c :: _) => c == 92 | _ => false
+    let (v, r, b) := if !((isPi v && !isPi b && (named b).isSome) || (isE v && far b)) then (v, r, b) else match r with
+      | .lt => (b, .gt, v)
+      | .le => (b, .ge, v)
+      | .gt => (b, .lt, v)
+      | .ge => (b, .le, v)
+      | r => (v, r, b)
     let x ← named v
     match r with
     | .gt => some ([x], .ival b inf true true)
