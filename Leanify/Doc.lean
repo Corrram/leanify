@@ -20120,6 +20120,7 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
     let about (t : List PTok) : List Codes := (aboutLetters t).filter fun v =>
       (!v.contains 94 || inForce v) && !(t.zip (t.drop 1)).any fun (x, y) => Flex.symKey x == v && y.tok == Tok.msym 40
     let ofText (v : Codes) : Bool := inForce v || inForce (v.takeWhile (· != 95))
+    let settled (v : Codes) : Bool := ofText v || constName v
     -- the sides of the statement, and how much a term is like one of them
     let stated : List (List PTok) := match before.reverse.find? (·.isM) with | some (.mt s) => partsAt Flex.isRelTok (Natural.bodyOf s) | _ => []
     let ofStatement (l : List PTok) : Nat := (stated.map (alike l)).foldl max 0
@@ -20128,7 +20129,7 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
     if let some (_, t) := more.getLast? then
       let prev := ((more.dropLast.getLast?).map (·.2)).getD ts
       if !front && !opens && quant.isEmpty && (equationSides t).isNone && (about t).isEmpty && ofStatement (left t) == 2 && alike (left t) (left prev) < 2 &&
-          (names ts).all ofText then
+          (names ts).all settled then
         return .error unclearLast
     let isMap (v : Codes) : Bool := match Elab.lookupLocal sc v with
       | some (_, .fn _ .prop) => false
@@ -20144,7 +20145,7 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
         let namedHere : List Codes := (before.flatMap fun j => match j with | .mt s => names s | _ => []) ++ names first
         -- (`$x=1$ for $x+y=3$ and $y=2$`, `$x^2=1$ for $|x|=1$ and $A=\emptyset$`)
         if !(about t).isEmpty then
-          (if (about first).isEmpty && (equal || equalF) && (names first).all ofText && (about t).all (fun v => (Elab.lookupLocal sc v).isSome || led.contains v) then
+          (if (about first).isEmpty && (equal || equalF) && (names first).all settled && (about t).all (fun v => (Elab.lookupLocal sc v).isSome || led.contains v) then
             some ((about t).all namedHere.contains) else none) else
         let l := left t
         let a := alike l (left first)
@@ -20153,7 +20154,7 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
         let applied (t : List PTok) (v : Codes) : Bool := isMap v || isMap (v.takeWhile (· != 95)) ||
           (t.zip (t.drop 1)).any fun (x, y) => Flex.symKey x == v && y.tok == Tok.msym 40
         let vary (t : List PTok) : List Codes := (names t).filter fun v => ofText v && !applied t v
-        let ofFirst : Bool := !(vary first).isEmpty || !(names first).all ofText
+        let ofFirst : Bool := !(vary first).isEmpty || !(names first).all settled
         let varied := vary t
         -- (`$|y|=1$`, `$y^2=4$`: true for some values of the letters. `$f(a)=0$` and `$A\cup\emptyset=A$` may be statements)
         let ofLetters : Bool := !varied.isEmpty && !(Natural.letters t).any (applied t) &&
@@ -20163,8 +20164,8 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
         let other : Bool := ofFirst && (varied.isEmpty || (b == 2 && varied.all namedHere.contains && (l.head?.any fun v => applied t (Flex.symKey v)) &&
           !stated.any fun s => s.map (·.tok) == l.map (·.tok)))
         -- (a range of a new letter: `$f'(x)>0$ for $x>a$ and $f(a)=0$` are two statements)
-        if !(names first).all ofText then
-          (if equal && ((names t).any (fun v => !ofText v && (names first).contains v) || (ofLetters && b ≤ a)) then some false else none)
+        if !(names first).all settled then
+          (if equal && ((names t).any (fun v => !settled v && (names first).contains v) || (ofLetters && b ≤ a)) then some false else none)
         else if !equal && !equalF then (if b == 2 && a < 2 then some false else none)
         else if a > b || (equal && leftSide t == leftSide first) then some true
         else if b > a then (if equal && other then none else some false)
@@ -20197,6 +20198,12 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
     let word := if before.getLast?.any (·.isM) then w!"whenever" else w!"if"
     let commaFor (r : Natural.Items) : Natural.Items := if r.head?.any (·.isIn [w!"and"]) then Natural.say i.pos [[44]] else []
     let orText := w!"`for` before conditions with `or` does not say whether the statement holds in every case or in one of them: write `whenever` for every case (whenever $x=1$ or $x=2$), or one statement for each"
+    -- (`$x^3=x$ for $x=0$ or $|x|=1$`: the last formula is about no letter alone)
+    -- (not `either $f(x)>0$ for $x>0$ or $f(0)=0$`, nor without `either` where the `$x$` is a new letter)
+    if !front && !opens && quant.isEmpty && !Natural.has [w!"either"] before then
+      if let o :: .mt t :: rest := after then
+        if o.isIn [w!"or"] && Natural.isStatement t && !own rest && ((names ts).all settled || (names t).any fun v => !settled v && (names ts).contains v) then
+          return .error orText
     let sides : List Codes := if front then [] else match before.reverse.find? (·.isM) with
       | some (.mt s) => (partsAt Flex.isRelTok (Natural.bodyOf s)).filterMap fun p => ((Math.simplify (p.length + 1) p).bind Math.parseDisplay).bind Elab.symKey
       | _ => []
@@ -41419,16 +41426,22 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     !(ofSequenceAlone { st0 with curEnv := s.ctx.env, curProved := proved } v && writes s.toks v && !writesAlone s.toks v)
   let unreadNow : List Codes := (st0.unreadAt.filter fun (x : Nat × Codes) => x.1 == s.ctx.sec || x.1 == Elab.everySection).map (·.2)
   -- (`There is an integer $N$ with $N>c$. For all integers $n\ge N$ we have …`: the `$N$` of the sentence before, and no new one)
-  let compared (k : Nat) (v : Codes) : Bool := existsNow.contains v &&
+  let comparedBehind (words : List Codes) (headToo : Bool) (k : Nat) (v : Codes) : Bool := existsNow.contains v &&
     (((Natural.items s.toks).take k).reverse.find? (·.isIn [w!"all", w!"any", w!"every", w!"each", w!"let", w!"for", w!"if", w!"some", w!"there", w!"two", w!"three"])).any
-      (·.isIn [w!"all", w!"any", w!"every", w!"each"]) &&
+      (·.isIn words) &&
     match ((Natural.items s.toks)[k]? : Option Natural.Item) with
     | some (.mt ts) =>
       let sides := partsAt Flex.isRelTok (Natural.bodyOf ts)
       let first : Bool := sides.head?.any fun p => (Natural.letters p).contains v
-      let known (w : Codes) : Bool := (st0.envBinders ++ st0.fixedAt s.ctx.sec).any (fun (b : BindInfo) => b.name == w) || st0.globs.zipIdx.any fun (g, i) => g.key == w && Elab.visibleIn st0 i
+      -- (the letter in front is that of the range: `every $z\in L^2_0$`, `every $\varepsilon>0$ and all integers $N>1/\varepsilon$`)
+      let ofSet : Bool := ((Natural.bodyOf ts).find? fun t => Flex.isRelTok t.tok).any fun t =>
+        [Tok.cmd w!"in", .cmd w!"subseteq", .cmd w!"subset", .cmd w!"subsetneq"].contains t.tok
+      let said : List Codes := if first then Natural.madeNew ((Natural.items s.toks).take k) else []
+      !(first && (ofSet || !headToo)) &&
+      let known (w : Codes) : Bool := said.contains w || (st0.envBinders ++ st0.fixedAt s.ctx.sec).any (fun (b : BindInfo) => b.name == w) || st0.globs.zipIdx.any fun (g, i) => g.key == w && Elab.visibleIn st0 i
       sides.any fun p => !(Natural.letters p).contains v && (Natural.letters p).any fun w => !existsNow.contains w && !(first && known w)
     | _ => false
+  let compared := comparedBehind [w!"all", w!"any", w!"every", w!"each"] true
   -- (`There is a real number $x$ with $x^2=2$. Let $x>0$.`)
   let byBounds : List Codes := if existsNow.isEmpty then [] else
     (Natural.madeNew (Natural.items s.toks) true compared).filter fun v => existsNow.contains v && !unreadNow.contains v && !st0.unreadName v
@@ -41451,6 +41464,12 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     st0.opened.any fun o => o.env == s.ctx.env && o.name == v && o.sent < st0.ownFrom
   let st0 : St := match either with
     | some v => { st0 with pendingFinding := some (ofTextOrThere v) }
+    | none => st0
+  -- (`There is an integer $N$ with $N>c$. For all integers $n\ge N+1$ we have $a_n>a_N$.`)
+  let taken : Option Codes := if s.ctx.kind == .text || st0.pendingFinding.isSome then none else existsNow.find? fun v => !st0.madeNew.contains v && !st0.introduced.contains v &&
+    (List.range (Natural.items s.toks).length).any fun k => comparedBehind [w!"all", w!"any", w!"every", w!"each", w!"for"] false k v
+  let st0 : St := match taken with
+    | some v => { st0 with pendingFinding := some (Compile.existingText v) }
     | none => st0
   -- (in the running text, no later sentence adds to what a letter is)
   let st0 : St := match conditions.2 with
