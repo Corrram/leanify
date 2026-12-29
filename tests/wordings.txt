@@ -13667,6 +13667,2092 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded, that is
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For every integer $n\ge1$ and every real number $x$ with $\lvert x\rvert\le n$ we have $f(x)\le n$, and $f(0)=0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For every integer $n\ge1$ and every real number $x$ with $\lvert x\rvert\le n$ we have $f(x)\le n$ and $f(0)=0$.
 
+# Letters with an index, Greek letters and letters with a prime are read as plain letters are
+
+We have $x_1^2+x_2>0$ for all real numbers $x_1$ and $x_2$ with $x_1>0$ and $x_2>0$.
+= We have $x^2+y>0$ for all real numbers $x$ and $y$ with $x>0$ and $y>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=0$ and $f(x_2)>1$ for all $x_2<0$, then $f(x_1)>0$ for every real number $x_1>2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=0$ and $f(y)>1$ for all $y<0$, then $f(x)>0$ for every real number $x>2$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1^2>1$ if $x_1>1$, and $x_2^2>1$, because $x_2>1$.
+= Let $x$ and $y$ be real numbers. Then $x^2>1$ if $x>1$, and $y^2>1$, because $y>1$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1>0$, $x_2>0$ and $x_1<1$ imply $x_1+x_2>0$.
+= Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ and $x<1$ imply $x+y>0$.
+
+Then $x_1^2>0$ if $x_1>0$, $x_1\ne1$ and $x_1\ne2$, and $x_2^2>0$ if $x_2>0$.
+= Then $x^2>0$ if $x>0$, $x\ne1$ and $x\ne2$, and $y^2>0$ if $y>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x_1)\le f(x_2)$ whenever $x_1\le x_2$, and $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ whenever $x\le y$, and $f$ is bounded.
+
+Let $x_1$ and $x_2$ be real numbers. If $x_1>0$, $x_2>0$ and $x_1+x_2=1$, $x_1x_2\le1$.
+= Let $x$ and $y$ be real numbers. If $x>0$, $y>0$ and $x+y=1$, $xy\le1$.
+
+Let $x_1$ and $x_2$ be real numbers. Clearly, $x_1^2\ge0$, and hence $x_1^2+1>0$.
+= Let $x$ and $y$ be real numbers. Clearly, $x^2\ge0$, and hence $x^2+1>0$.
+
+Let $x_1\in[8,9]$. Suppose that $x_1$ and $x_2$ are real numbers. Then $x_1+x_2>x_2+7$.
+= Let $x\in[8,9]$. Suppose that $x$ and $y$ are real numbers. Then $x+y>y+7$.
+
+Let $x_1>0$. Then $x_1^3>0$. Let $x_2<0$. If $x_2\ne-1$, then $x_2^3<0$.
+= Let $x>0$. Then $x^3>0$. Let $y<0$. If $y\ne-1$, then $y^3<0$.
+
+There are real numbers $a$ and $b$ with $ax_1\le b+x_2$ for all $x_1,x_2>0$.
+= There are real numbers $a$ and $b$ with $ax\le b+y$ for all $x,y>0$.
+
+Let $x_1>7$ be a real number. If $x_1$ and $x_2$ are real numbers, then $x_1+x_2>x_2+7$.
+= Let $x>7$ be a real number. If $x$ and $y$ are real numbers, then $x+y>y+7$.
+
+For all $x_1>0$, all $x_2>0$ and all $z>0$ there is a real number $w$ with $w>x_1x_2z$.
+= For all $x>0$, all $y>0$ and all $z>0$ there is a real number $w$ with $w>xyz$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for every $x_1$ there is $x_2$ with $x_2>x_1$ and $f(x_2)>f(x_1)$. Then $f$ is not constant.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for every $x$ there is $y$ with $y>x$ and $f(y)>f(x)$. Then $f$ is not constant.
+
+Let $x_1$ and $x_2$ be real numbers. If $x_1<9$, then $x_1>0$, $x_2>0$ and $x_1<1$ imply $x_1+x_2>0$.
+= Let $x$ and $y$ be real numbers. If $x<9$, then $x>0$, $y>0$ and $x<1$ imply $x+y>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for all $x_2\in\mathbb{R}$ and all $x_1\in[0,x_2]$ we have $f(x_1)\le f(x_2)$. Then $f(1)\ge f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that for all $y\in\mathbb{R}$ and all $x\in[0,y]$ we have $f(x)\le f(y)$. Then $f(1)\ge f(0)$.
+
+Let $x_1,x_2\in\mathbb{R}$ with $x_1<x_2$, where $x_1$ is a rational number. Then $x_1<x_2$.
+= Let $x,y\in\mathbb{R}$ with $x<y$, where $x$ is a rational number. Then $x<y$.
+
+If $x_1$ and $x_2$ satisfy $x_1+x_2=1$ and $x_1>0$, then $x_2<1$.
+= If $x$ and $y$ satisfy $x+y=1$ and $x>0$, then $y<1$.
+
+Any two real numbers $x_1$ and $x_2$ with $x_1>0$, $x_2>0$ satisfy $x_1+x_2>0$.
+= Any two real numbers $x$ and $y$ with $x>0$, $y>0$ satisfy $x+y>0$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1x_2>0$ for all $x_1>0$, $x_2>0$.
+= Let $x$ and $y$ be real numbers. Then $xy>0$ for all $x>0$, $y>0$.
+
+Let $\xi $ and $\eta $ be real numbers. If $\xi \ge0$ and $\eta \ge0$, then $|\xi |\le \xi +\eta ^2$. If $\xi \ge0$ and $\eta \ge0$, then $|\xi |=\xi +\eta ^2$ if and only if $\eta =0$.
+= Let $x$ and $y$ be real numbers. If $x\ge0$ and $y\ge0$, then $|x|\le x+y^2$. If $x\ge0$ and $y\ge0$, then $|x|=x+y^2$ if and only if $y=0$.
+
+If $\eta =e^{\xi }$, then $\eta >0$.
+= If $y=e^x$, then $y>0$.
+
+For all real numbers $\xi $ and $\eta $ with $\xi >0$, $\eta >0$, and $\xi +\eta =1$, $\xi \eta \le1$.
+= For all real numbers $x$ and $y$ with $x>0$, $y>0$, and $x+y=1$, $xy\le1$.
+
+Let $\xi $ be a real number such that $\eta <\xi +1$ for every real number $\eta <\xi $. Then $\xi >0$.
+= Let $x$ be a real number such that $y<x+1$ for every real number $y<x$. Then $x>0$.
+
+Let $\xi $ and $\eta $ be real numbers. Then $\xi >0$, $\eta >0\implies \xi \eta >0$ if $\xi \ne \eta $.
+= Let $x$ and $y$ be real numbers. Then $x>0$, $y>0\implies xy>0$ if $x\ne y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $\xi \in\mathbb{R}$. Then $f(\xi )\ge0$ if and only if $f(\eta )\ge f(\xi )$ whenever $\eta \ge \xi $.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x\in\mathbb{R}$. Then $f(x)\ge0$ if and only if $f(y)\ge f(x)$ whenever $y\ge x$.
+
+Let $\xi $ and $\eta $ be real numbers. Suppose that $\xi <\eta $. Then $\eta -\xi >0$. Let $z$ be a real number. Then $z^2\ge0$.
+= Let $x$ and $y$ be real numbers. Suppose that $x<y$. Then $y-x>0$. Let $z$ be a real number. Then $z^2\ge0$.
+
+Let $\xi $ and $\eta $ be real numbers. Then $\xi ^2\ge0$, and $2\xi \eta \le \xi ^2+\eta ^2$, with equality if and only if $\xi =\eta $.
+= Let $x$ and $y$ be real numbers. Then $x^2\ge0$, and $2xy\le x^2+y^2$, with equality if and only if $x=y$.
+
+Let $\xi $ and $\eta $ be real numbers. Then $\xi ^2+\eta ^2\ge0$. If $\xi =0$ and $\eta =0$, then $\xi ^2+\eta ^2=0$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge0$. If $x=0$ and $y=0$, then $x^2+y^2=0$.
+
+Let $A$ be a set of real numbers and let $\xi $ and $\eta $ be real numbers. If $\xi $ belongs to $A$ and $\eta $ belongs to $A$, then $A$ is nonempty.
+= Let $A$ be a set of real numbers and let $x$ and $y$ be real numbers. If $x$ belongs to $A$ and $y$ belongs to $A$, then $A$ is nonempty.
+
+Let $\xi >0$ and $\eta >0$ be real numbers. Then the following hold: (a) $\xi +\eta >0$; (b) $\xi \eta >0$; (c) $\xi ^2>0$.
+= Let $x>0$ and $y>0$ be real numbers. Then the following hold: (a) $x+y>0$; (b) $xy>0$; (c) $x^2>0$.
+
+Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $\xi \in A$, if $\xi $ and $\eta $ are integers, then $f(\xi )>f(\eta )$.
+= Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $x\in A$, if $x$ and $y$ are integers, then $f(x)>f(y)$.
+
+Let $\xi $ and $\eta $ be real numbers. Then $\xi +\eta $ is positive if $\xi $ and $\eta $ are positive.
+= Let $x$ and $y$ be real numbers. Then $x+y$ is positive if $x$ and $y$ are positive.
+
+Then $\exp(\xi )(\xi +1)(\eta +1)^2\ge0$ for all $\xi ,\eta >0$.
+= Then $\exp(x)(x+1)(y+1)^2\ge0$ for all $x,y>0$.
+
+Every integer $\xi $ satisfies $\xi <\eta $ for infinitely many integers $\eta $.
+= Every integer $x$ satisfies $x<y$ for infinitely many integers $y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(\xi )\ge0$ whenever $\xi \ge0$, or $f(\eta )\le-1$ for some $\eta <0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ whenever $x\ge0$, or $f(y)\le-1$ for some $y<0$.
+
+Let $R$ be a commutative ring and let $\xi ,\eta \in R$. Suppose that $\xi $ is irreducible in $R$ and $\eta $ is irreducible in $R$. Then $\xi \eta \ne0$.
+= Let $R$ be a commutative ring and let $x,y\in R$. Suppose that $x$ is irreducible in $R$ and $y$ is irreducible in $R$. Then $xy\ne0$.
+
+If $\xi >1$, then $\xi ^2>\xi $. If $\eta \in(0,1)$, then $\eta ^2<\eta $.
+= If $x>1$, then $x^2>x$. If $y\in(0,1)$, then $y^2<y$.
+
+Let $\xi $ and $\eta $ be real numbers, and let $d$ be the distance between $\xi $ and $\eta $. Then $d\ge0$.
+= Let $x$ and $y$ be real numbers, and let $d$ be the distance between $x$ and $y$. Then $d\ge0$.
+
+There is no integer $n_1>1$ such that $n_1$ divides $n_2$ and $n_2+1$ for some integer $n_2$.
+= There is no integer $n>1$ such that $n$ divides $m$ and $m+1$ for some integer $m$.
+
+Let $(a_{n_1})$ be a sequence of real numbers. If $a_{n_1}>0$ for all $n_1$, and $a_{n_2}<1$ for some $n_2$, then $a_0>0$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_n>0$ for all $n$, and $a_m<1$ for some $m$, then $a_0>0$.
+
+Let $n_1$ be a positive integer. Then $n_2n_1>0$ for all $n_1<n_2$.
+= Let $n$ be a positive integer. Then $mn>0$ for all $n<m$.
+
+Let $n_1$ be an integer. Then there is an integer $n_3>n_1$ such that $n_3>2$ if $n_1>1$.
+= Let $n$ be an integer. Then there is an integer $k>n$ such that $k>2$ if $n>1$.
+
+If $n_1>2$ is an integer, then $n_1^2>4$. If $n_2$ and $n_1$ are integers and $n_1<9$, then $n_2+n_1<n_2+9$.
+= If $n>2$ is an integer, then $n^2>4$. If $m$ and $n$ are integers and $n<9$, then $m+n<m+9$.
+
+Let $(a_{n_1})$ be a sequence of real numbers. Then $a_{n_3}>0$ for every $n_3\ge1$. Then $(a_{n_1})$ is not positive.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_k>0$ for every $k\ge1$. Then $(a_n)$ is not positive.
+
+Let $n_1$ be a positive integer. Then $\binom{n_1}{n_3}=0$ for $n_3>n_1$ and $\binom {n_1}{n_1}=1$.
+= Let $n$ be a positive integer. Then $\binom{n}{k}=0$ for $k>n$ and $\binom nn=1$.
+
+Let $(a_{n_1})$ and $(b_{n_1})$ be sequences of real numbers. If $0\le a_{n_2}\le b_{n_2}$ for all $n_2$ and $b_{n_1}\to0$, then $a_{n_1}\to0$.
+= Let $(a_n)$ and $(b_n)$ be sequences of real numbers. If $0\le a_m\le b_m$ for all $m$ and $b_n\to0$, then $a_n\to0$.
+
+There is a sequence $(a_{n_1})$ of real numbers such that $a_{n_2}\ge0$ for all $n_2$ and $a_{n_1}\to0$.
+= There is a sequence $(a_n)$ of real numbers such that $a_m\ge0$ for all $m$ and $a_n\to0$.
+
+Let $n_1$ be an integer. Then there is an integer $n_3$ with $n_3>n_1$. For all integers $n_3>n_1$ we have $(n_3-n_1)^2>0$.
+= Let $n$ be an integer. Then there is an integer $k$ with $k>n$. For all integers $k>n$ we have $(k-n)^2>0$.
+
+Let $n_2$ and $n_3$ be integers with $n_2=2n_3$. Then $n_2$ is even.
+= Let $m$ and $k$ be integers with $m=2k$. Then $m$ is even.
+
+Let $n_1\ge2$ be an integer and let $x_1,\dots,x_{n_1}$ be real numbers. Let $y_{n_3}=x_{n_3}^2$ for $n_3\in\{1,2\}$. Then $y_1\ge0$.
+= Let $n\ge2$ be an integer and let $x_1,\dots,x_n$ be real numbers. Let $y_k=x_k^2$ for $k\in\{1,2\}$. Then $y_1\ge0$.
+
+Let $(a_{n_1})$ be a sequence of real numbers. If $a_{n_3}\le a_{n_3+1}$ for all $n_3$, then $a_{n_1}\le a_{n_2}$ whenever $n_1\le n_2$.
+= Let $(a_n)$ be a sequence of real numbers. If $a_k\le a_{k+1}$ for all $k$, then $a_n\le a_m$ whenever $n\le m$.
+
+If there is an integer $n_3$ with $n_1=2n_3$, and $n_3>5$, then $n_1>10$.
+= If there is an integer $k$ with $n=2k$, and $k>5$, then $n>10$.
+
+Let $n_1$ be an integer with $n_1\ge1$. Then there is an integer $n_3$ such that $n_3>5$, and $n_3>n_1$ if $n_1>2$.
+= Let $n$ be an integer with $n\ge1$. Then there is an integer $k$ such that $k>5$, and $k>n$ if $n>2$.
+
+For all integers $n_2$ and $n_1$, where $n_2$ is a divisor of $n_1$, we have $n_2\mid n_1^2$.
+= For all integers $m$ and $n$, where $m$ is a divisor of $n$, we have $m\mid n^2$.
+
+Let $(a_{n_1})$ be a sequence of real numbers with $a_{n_3}=0$ for $n_3\ne1$. Then $a_2=0$.
+= Let $(a_n)$ be a sequence of real numbers with $a_k=0$ for $k\ne1$. Then $a_2=0$.
+
+Let $n_1$ be an integer. Suppose that $n_1^2=4n_3+1$ for some integer $n_3\ge0$. Then $n_1$ is odd.
+= Let $n$ be an integer. Suppose that $n^2=4k+1$ for some integer $k\ge0$. Then $n$ is odd.
+
+Let $f_1$ and $f_2$ be functions on $\mathbb{R}$. Suppose that $f_1=f_2$ for $x>0$ and $x<1$. Then $f_1(\frac12)=f_2(\frac12)$.
+= Let $f$ and $g$ be functions on $\mathbb{R}$. Suppose that $f=g$ for $x>0$ and $x<1$. Then $f(\frac12)=g(\frac12)$.
+
+Let $f_1\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a function $f_2\colon\mathbb{R}\to\mathbb{R}$ such that $f_2(x)\ge f_1(x)$ for all $x$ and $f_2(0)=f_1(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a function $g\colon\mathbb{R}\to\mathbb{R}$ such that $g(x)\ge f(x)$ for all $x$ and $g(0)=f(0)$.
+
+Let $f_1,f_2\colon[0,1]\to\mathbb{R}$ be functions and let $c\in[0,1]$. If $f_2(c)\ne0$, then $(f_1/f_2)(c)\,f_2(c)=f_1(c)$ and $(1-f_1)(c)\le1+|f_1(c)|$.
+= Let $f,g\colon[0,1]\to\mathbb{R}$ be functions and let $c\in[0,1]$. If $g(c)\ne0$, then $(f/g)(c)\,g(c)=f(c)$ and $(1-f)(c)\le1+|f(c)|$.
+
+Let $f_1$ and $f_2$ be functions on $\mathbb{R}$. Suppose that $f_1(x)=f_2(x)$ whenever $x>0$ or $x<-1$. Then $f_1(2)=f_2(2)$.
+= Let $f$ and $g$ be functions on $\mathbb{R}$. Suppose that $f(x)=g(x)$ whenever $x>0$ or $x<-1$. Then $f(2)=g(2)$.
+
+Let $f_1$ and $f_2$ be functions that are differentiable on $(0,1)$ and continuous on $[0,1]$. Then $f_1+f_2$ is continuous on $[0,1]$.
+= Let $f$ and $g$ be functions that are differentiable on $(0,1)$ and continuous on $[0,1]$. Then $f+g$ is continuous on $[0,1]$.
+
+Let $f_1$ and $f_2$ be functions from $\mathbb{R}$ to $\mathbb{R}$ and let $x$ be a real number. Then $f_1(x)=1$ for $|x|=1$ and $f_2(0)=2$.
+= Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$ and let $x$ be a real number. Then $f(x)=1$ for $|x|=1$ and $g(0)=2$.
+
+Let $f_1$ and $f_2$ be functions. If \[ f_1(x)\ge0,\quad f_2(x)\ge0,\qquad x\ge0, \] then $f_1(1)\ge0$.
+= Let $f$ and $g$ be functions. If \[ f(x)\ge0,\quad g(x)\ge0,\qquad x\ge0, \] then $f(1)\ge0$.
+
+Let $f_1,f_2\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f_1(0)=0$ and for all $x>4$ we have $f_2(x)>3$ if $f_1(x)>9$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f(0)=0$ and for all $x>4$ we have $g(x)>3$ if $f(x)>9$.
+
+Let $f_1$ and $f_2$ be functions from $\mathbb{R}$ to $\mathbb{R}$. If $f_1\ge0$, then $f_2\ge0$ for all $x>0$.
+= Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. If $f\ge0$, then $g\ge0$ for all $x>0$.
+
+Let $f_2\colon[0,2]\to\mathbb{R}$ be a function. For every function $f_1\colon[0,1]\to\mathbb{R}$, if $f_1(x)=f_2(y)$, then $x=y$.
+= Let $g\colon[0,2]\to\mathbb{R}$ be a function. For every function $f\colon[0,1]\to\mathbb{R}$, if $f(x)=g(y)$, then $x=y$.
+
+Let $f_1$ and $f_2$ be continuous functions on $[a,b]$, where $a<b$. Then $f_1+f_2$ is continuous.
+= Let $f$ and $g$ be continuous functions on $[a,b]$, where $a<b$. Then $f+g$ is continuous.
+
+Let $f_1$ and $f_2$ be continuous real functions on $[0,1]$. Then $f_1+f_2$ and $f_1f_2$ are continuous, and if $f_2(x)\ne0$ for all $x\in[0,1]$, then $\frac {f_1}{f_2}$ is continuous.
+= Let $f$ and $g$ be continuous real functions on $[0,1]$. Then $f+g$ and $fg$ are continuous, and if $g(x)\ne0$ for all $x\in[0,1]$, then $\frac fg$ is continuous.
+
+Every continuous function $f_1\colon[0,1]\to\mathbb{R}$ is bounded. If $h,f_2\colon\mathbb{R}\to\mathbb{R}$ are differentiable, then $h+f_2$ is differentiable.
+= Every continuous function $f\colon[0,1]\to\mathbb{R}$ is bounded. If $h,g\colon\mathbb{R}\to\mathbb{R}$ are differentiable, then $h+g$ is differentiable.
+
+Let $f_1$ and $f_2$ be functions on $\mathbb{R}$ and let $x$ be a real number. If $f_1(x)-f_2(x)>0$, then $f_1(x)>f_2(x)$.
+= Let $f$ and $g$ be functions on $\mathbb{R}$ and let $x$ be a real number. If $f(x)-g(x)>0$, then $f(x)>g(x)$.
+
+Let $f_1$ and $f_2$ be functions which are continuous on $[0,1]$. Then $f_1+f_2$ is continuous on $[0,1]$.
+= Let $f$ and $g$ be functions which are continuous on $[0,1]$. Then $f+g$ is continuous on $[0,1]$.
+
+Let $f_1,f_2\colon\mathbb{R}\to\mathbb{R}$ with $f_1(0)>f_2(0)$. Then $f_1(0)-f_2(0)>0$.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ with $f(0)>g(0)$. Then $f(0)-g(0)>0$.
+
+Let $f_1,f_2\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $f_1+f_2$ is continuous.
+= Let $f,g\colon\mathbb{R}\to\mathbb{R}$ be continuous. Then $f+g$ is continuous.
+
+Let $A_1$ and $A_2$ be sets of real numbers. Then there is no $x\in A_1$ such that $x>0$, or $A_2$ is empty.
+= Let $A$ and $B$ be sets of real numbers. Then there is no $x\in A$ such that $x>0$, or $B$ is empty.
+
+Let $A_1,A_2\subseteq\mathbb{R}$ with $A_1\subseteq A_2$. For all $x\in A_1$, $x\in A_2$.
+= Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. For all $x\in A$, $x\in B$.
+
+Let $A_1,A_2\subseteq\mathbb{R}$, $A_1\cap A_2=\emptyset$. Then $A_1\setminus A_2=A_1$.
+= Let $A,B\subseteq\mathbb{R}$, $A\cap B=\emptyset$. Then $A\setminus B=A$.
+
+Let $A_1$ and $A_2$ be sets of real numbers. Then every $x\in A_1$ satisfies $x>0$, and $x<9$ or $1\in A_2$.
+= Let $A$ and $B$ be sets of real numbers. Then every $x\in A$ satisfies $x>0$, and $x<9$ or $1\in B$.
+
+Let $A_1$ and $A_2$ be compact and nonempty sets of real numbers. Then $A_1\cup A_2$ is compact.
+= Let $A$ and $B$ be compact and nonempty sets of real numbers. Then $A\cup B$ is compact.
+
+Let $A_1$ and $A_2$ be sets of real numbers. Then there is $x\in A_1$ satisfying $x>0$ if and only if $A_2$ is empty.
+= Let $A$ and $B$ be sets of real numbers. Then there is $x\in A$ satisfying $x>0$ if and only if $B$ is empty.
+
+If two sets $A_1$ and $A_2$ of real numbers are bounded, then $A_1\cup A_2$ is bounded.
+= If two sets $A$ and $B$ of real numbers are bounded, then $A\cup B$ is bounded.
+
+Let $A_1$, $A_2$ and $C$ be pairwise disjoint sets of real numbers. Then $A_1\cap C=\emptyset$.
+= Let $A$, $B$ and $C$ be pairwise disjoint sets of real numbers. Then $A\cap C=\emptyset$.
+
+Let $A_1$ and $A_2$ be sets of real numbers. Then for every $x\in A_1$, if $x>3$, then $x$ is positive. Moreover, $A_2$ is empty.
+= Let $A$ and $B$ be sets of real numbers. Then for every $x\in A$, if $x>3$, then $x$ is positive. Moreover, $B$ is empty.
+
+Let $A_1$ and $A_2$ be sets of real numbers. If $A_1$ and $A_2$ are bounded, then $A_1\cup A_2$ is bounded.
+= Let $A$ and $B$ be sets of real numbers. If $A$ and $B$ are bounded, then $A\cup B$ is bounded.
+
+Let $A_1$ and $A_2$ be sets of real numbers. Then $A_1\subseteq A_2$ if and only if every $x\in A_1$ is in $A_2$, and $A_1=A_2$ if and only if $A_1\subseteq A_2$ and $A_2\subseteq A_1$.
+= Let $A$ and $B$ be sets of real numbers. Then $A\subseteq B$ if and only if every $x\in A$ is in $B$, and $A=B$ if and only if $A\subseteq B$ and $B\subseteq A$.
+
+For every set $A_1$ such that $A_1$ is finite, $A_1$ is bounded. If $A_2$ is a subset of $A_1$, then $A_2$ is finite.
+= For every set $A$ such that $A$ is finite, $A$ is bounded. If $B$ is a subset of $A$, then $B$ is finite.
+
+Let $A_1$ and $A_2$ be sets of real numbers. Then $A_2$ is empty, or for every $x\in A_1$ we have $x>0$.
+= Let $A$ and $B$ be sets of real numbers. Then $B$ is empty, or for every $x\in A$ we have $x>0$.
+
+Let $A_1$ and $A_2$ be sets of real numbers. If every $x\in A_1$ satisfies $x<y$ for some $y\in A_2$, then $A_1$ is empty or $A_2$ is not empty.
+= Let $A$ and $B$ be sets of real numbers. If every $x\in A$ satisfies $x<y$ for some $y\in B$, then $A$ is empty or $B$ is not empty.
+
+Let $X$ be a metric space. If $A_1$ and $A_2$ are closed subsets of $X$, then $A_1\cup A_2$ is closed.
+= Let $X$ be a metric space. If $A$ and $B$ are closed subsets of $X$, then $A\cup B$ is closed.
+
+Let $X$ be a topological space and let $A_1$ and $A_2$ be subsets of $X$. If $A_1$ and $A_2$ are open sets, then $A_1\cup A_2$ is an open set.
+= Let $X$ be a topological space and let $A$ and $B$ be subsets of $X$. If $A$ and $B$ are open sets, then $A\cup B$ is an open set.
+
+Let $A_1$ and $A_2$ be finite sets of real numbers. Then $A_1$ and $A_2$ are bounded.
+= Let $A$ and $B$ be finite sets of real numbers. Then $A$ and $B$ are bounded.
+
+Let $A_1$, $A_2$ and $C$ be sets of real numbers. If $(A_1\cup A_2)\cap C=\emptyset$, then $A_2\cap C=\emptyset$.
+= Let $A$, $B$ and $C$ be sets of real numbers. If $(A\cup B)\cap C=\emptyset$, then $B\cap C=\emptyset$.
+
+Let $A_1$ and $A_2$ be sets of real numbers. If $A_1$ is finite, $A_2$ is finite and $A_1\subseteq A_2$, then $A_1\cup A_2$ is finite.
+= Let $A$ and $B$ be sets of real numbers. If $A$ is finite, $B$ is finite and $A\subseteq B$, then $A\cup B$ is finite.
+
+Let $A_1,A_2\subseteq\mathbb{R}$ with $A_1\subseteq A_2$. Then for every $x\in A_1$, $x\in A_2$.
+= Let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. Then for every $x\in A$, $x\in B$.
+
+Let $A$ be a set of integers. For all $x',y'\in A$ with $x'\ne y'$ we have $(x'-y')^2>0$.
+= Let $A$ be a set of integers. For all $x,y\in A$ with $x\ne y$ we have $(x-y)^2>0$.
+
+Let $x'$ and $y'$ be real numbers. If both $x'$ and $y'$ equal $5$, then $x'+y'=10$.
+= Let $x$ and $y$ be real numbers. If both $x$ and $y$ equal $5$, then $x+y=10$.
+
+Every real number $x'$ satisfies $x'^2\ge0$. For every $\varepsilon>0$ there is a real number $y'$ with $y'^2-0<\varepsilon$.
+= Every real number $x$ satisfies $x^2\ge0$. For every $\varepsilon>0$ there is a real number $y$ with $y^2-0<\varepsilon$.
+
+Let $x'$ be a real number. Then $x'>0$ only if there is a real number $y'$ with $y'>0$, and $x'>y'$.
+= Let $x$ be a real number. Then $x>0$ only if there is a real number $y$ with $y>0$, and $x>y$.
+
+Let $x',y'>e$ be real numbers. Then $\log(x'y')>2$.
+= Let $x,y>e$ be real numbers. Then $\log(xy)>2$.
+
+For all real numbers $x'$ and $y'$, $x'+y'>2$ for $x'>1$ and $y'>1$.
+= For all real numbers $x$ and $y$, $x+y>2$ for $x>1$ and $y>1$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x')^2\ge0$ for all $x'\in[0,1]$. If $y'>\frac12$, then $f(y')^4\ge0$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a function. Then $f(x)^2\ge0$ for all $x\in[0,1]$. If $y>\frac12$, then $f(y)^4\ge0$.
+
+Let $x'$ and $y'$ be real numbers. If $x'=0$ or $y'=0$, then $x'y'=0$.
+= Let $x$ and $y$ be real numbers. If $x=0$ or $y=0$, then $xy=0$.
+
+Then $x'+y'>2$ for $x'>1$ and $y'>1$, where $x'$ and $y'$ are real numbers.
+= Then $x+y>2$ for $x>1$ and $y>1$, where $x$ and $y$ are real numbers.
+
+Let $x'$ and $y'$ be real numbers. Then $x'^2+y'^2\ge2$ for $|x'|=1$ and $|y'|\ge1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ for $|x|=1$ and $|y|\ge1$.
+
+Let $x'$ and $y'$ be real numbers. Then $x'>0$ and $y'>0$ imply $x'+y'>0$, $x'y'>0$ and $x'+2y'>0$.
+= Let $x$ and $y$ be real numbers. Then $x>0$ and $y>0$ imply $x+y>0$, $xy>0$ and $x+2y>0$.
+
+Let $a$ and $b$ be real numbers with $ax'\le b+y'$ for all $x'>0$ and $y'>0$. Then $a\le0$.
+= Let $a$ and $b$ be real numbers with $ax\le b+y$ for all $x>0$ and $y>0$. Then $a\le0$.
+
+For all real numbers $x'$ and $y'$ with $0<x'<y'$ we have $y'>0$. Then $x'>0$.
+= For all real numbers $x$ and $y$ with $0<x<y$ we have $y>0$. Then $x>0$.
+
+Let $x'$ and $y'$ be real numbers with $x'>y'$. Then $x'\ne y'$.
+= Let $x$ and $y$ be real numbers with $x>y$. Then $x\ne y$.
+
+Let $x'$ be a real number. Then $x'>0$ if there is a real number $y'$ with $y'>0$, and $x'>y'$ if $x'>1$.
+= Let $x$ be a real number. Then $x>0$ if there is a real number $y$ with $y>0$, and $x>y$ if $x>1$.
+
+If $x'>1$, then $x'^2>x'$. For every $y'>x'$ we have $y'>1$.
+= If $x>1$, then $x^2>x$. For every $y>x$ we have $y>1$.
+
+Let $x'$ and $y'$ be real numbers. If $x'>0$, $y'>0$, $x'+y'<1$, and $x'<1-y'$, then $x'<1$.
+= Let $x$ and $y$ be real numbers. If $x>0$, $y>0$, $x+y<1$, and $x<1-y$, then $x<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x')<f(y')$ whenever $x'<y'$, and $f(x')+f(y')>0$ for all $x'>0$ and $y'>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<f(y)$ whenever $x<y$, and $f(x)+f(y)>0$ for all $x>0$ and $y>0$.
+
+For every real number $x'$ we have $x'^2\ge0$. For every positive real number $y'$ we have $y'>0$.
+= For every real number $x$ we have $x^2\ge0$. For every positive real number $y$ we have $y>0$.
+
+Let $\alpha <\beta $ and let $I=(\alpha ,\beta )$. Then $I$ is bounded.
+= Let $a<b$ and let $I=(a,b)$. Then $I$ is bounded.
+
+Let $\alpha >0$. Let $\beta >\alpha $. For every $\alpha >1$ we have $\alpha ^2>1$.
+= Let $a>0$. Let $b>a$. For every $a>1$ we have $a^2>1$.
+
+Let $\alpha ,\beta \in\mathbb{R}$ satisfy $\alpha x\le \beta +y$ for all $x>0$ and $y>0$. Then $\alpha \le0$.
+= Let $a,b\in\mathbb{R}$ satisfy $ax\le b+y$ for all $x>0$ and $y>0$. Then $a\le0$.
+
+Let $\alpha $ and $\beta $ be integers with $\beta =\alpha +1$. Then $\alpha +\beta $ is odd.
+= Let $a$ and $b$ be integers with $b=a+1$. Then $a+b$ is odd.
+
+Let $\alpha $ and $\beta $ be real numbers with $\alpha <\beta $. Then there is a rational number $q$ with $q>\alpha $ and $q<\beta $.
+= Let $a$ and $b$ be real numbers with $a<b$. Then there is a rational number $q$ with $q>a$ and $q<b$.
+
+Then $\alpha ^2<\beta ^2+1$ for all real numbers $\alpha $ and $\beta $ with $\alpha <\beta $.
+= Then $a^2<b^2+1$ for all real numbers $a$ and $b$ with $a<b$.
+
+Let $\alpha $, $\beta $ and $\gamma $ be real numbers. Then exactly one of $\alpha <\beta $, $\alpha =\beta $ and $\alpha >\beta $ holds and $\gamma ^2\ge0$.
+= Let $a$, $b$ and $c$ be real numbers. Then exactly one of $a<b$, $a=b$ and $a>b$ holds and $c^2\ge0$.
+
+Let $\alpha $ and $\beta $ be integers with $\alpha \ne \beta $. Suppose that $\beta =\alpha +1$. Then $\alpha <\beta $.
+= Let $a$ and $b$ be integers with $a\ne b$. Suppose that $b=a+1$. Then $a<b$.
+
+Let $\alpha $, $\beta $, $\gamma $ and $d$ be real numbers. If $\alpha >1$, then $\beta >2$. If $\gamma >3$, then $d>4$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $a>1$, then $b>2$. If $c>3$, then $d>4$.
+
+Let $\alpha $ and $\beta $ be real numbers. If $\alpha >5$, then $\alpha >\beta $ implies that $\alpha >\gamma $ for every $\gamma <\beta $.
+= Let $a$ and $b$ be real numbers. If $a>5$, then $a>b$ implies that $a>c$ for every $c<b$.
+
+Let $\beta $ be a real number. Suppose that $\alpha \beta >1$ for all $\alpha >1$, and $\beta >1$. Then $\beta >0$.
+= Let $b$ be a real number. Suppose that $ab>1$ for all $a>1$, and $b>1$. Then $b>0$.
+
+Every complex number $z$ is of the form $\alpha +\beta i$ with $\alpha ,\beta \in\mathbb{R}$.
+= Every complex number $z$ is of the form $a+bi$ with $a,b\in\mathbb{R}$.
+
+Let $\alpha $, $\beta $ and $\gamma $ be real numbers. Then $\gamma >0$ or $\alpha \le \beta $, and $\alpha \ge \beta $.
+= Let $a$, $b$ and $c$ be real numbers. Then $c>0$ or $a\le b$, and $a\ge b$.
+
+Let $\alpha $ and $\beta $ be real numbers. Suppose that $\alpha <\beta $, $\alpha =\beta $ or $\alpha >\beta $ if $\alpha >0$. Then $\alpha ^2\ge0$.
+= Let $a$ and $b$ be real numbers. Suppose that $a<b$, $a=b$ or $a>b$ if $a>0$. Then $a^2\ge0$.
+
+For all integers $\alpha $, $\beta $ and $\gamma $ with $\alpha \mid \beta $ and $\beta \mid \gamma $ we have $\alpha \mid \gamma $.
+= For all integers $a$, $b$ and $c$ with $a\mid b$ and $b\mid c$ we have $a\mid c$.
+
+Suppose that $\alpha \beta \in\mathbb{Z}$. Then $\alpha \in\mathbb{Z}$.
+= Suppose that $ab\in\mathbb{Z}$. Then $a\in\mathbb{Z}$.
+
+Let $m$ be a positive integer. Let $\alpha <\beta $ be multiples of $m$ such that no multiple $\gamma $ of $m$ satisfies $\alpha <\gamma <\beta $. Then $\beta =\alpha +m$.
+= Let $m$ be a positive integer. Let $a<b$ be multiples of $m$ such that no multiple $c$ of $m$ satisfies $a<c<b$. Then $b=a+m$.
+
+Let $\alpha $ and $\beta $ be real numbers. Then $\alpha \beta \le\frac{\alpha ^2+\beta ^2}2$. If $\alpha >0$, then $\alpha \beta =\frac{\alpha ^2+\beta ^2}2$ if and only if $\alpha =\beta $.
+= Let $a$ and $b$ be real numbers. Then $ab\le\frac{a^2+b^2}2$. If $a>0$, then $ab=\frac{a^2+b^2}2$ if and only if $a=b$.
+
+Let $\alpha $, $\beta $, $\gamma $ and $d$ be real numbers. If $\alpha >1$, then $\beta >2$, and $\gamma >3$.
+= Let $a$, $b$, $c$ and $d$ be real numbers. If $a>1$, then $b>2$, and $c>3$.
+
+Let $\alpha $ and $\beta $ be integers. If $\beta =\alpha +1$, then $\alpha +\beta $ is odd. If $\alpha $ and $\beta $ are odd, then $\alpha +\beta $ is even.
+= Let $a$ and $b$ be integers. If $b=a+1$, then $a+b$ is odd. If $a$ and $b$ are odd, then $a+b$ is even.
+
+Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$ such that $N>5$. $a_N<1$ if $a_1<1$.
+! nothing says for which $N$ the statement about $a_N$ holds
+
+Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$ such that $N>5$. If $a_1<1$, then $a_N<1$.
+! nothing says for which $N$ the statement about $a_N$ holds
+
+Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$ such that $N>5$. Moreover, $a_N<1$ if $a_1<1$.
+! nothing says for which $N$ the statement about $a_N$ holds
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $z$ with $f(z)>0$. For every $z\in L^2_0$ we have $\|z\|\ge0$.
+! L_0 is not defined
+
+Let $C$ be a real number. Then there is a real number $\delta>0$ with $\delta<1$. For all $x,y\in\mathbb{R}$ with $|x-y|<\delta$ we have $|x-y|<1$.
+! \delta is not defined outside the phrase that introduces it
+
+Let $C$ be a real number. Then there is a real number $\delta>0$ with $\delta<1$. For all $0<h<\delta$ we have $h<1$.
+! \delta is not defined outside the phrase that introduces it
+
+Let $C$ be a real number. Then there is a real number $\delta>0$ with $\delta<1$. For every $\delta\in(0,1)$ we have $\delta^2<1$.
+= Let $C$ be a real number. Then there is a real number $x>0$ with $x<1$. For every $x\in(0,1)$ we have $x^2<1$.
+
+Let $C$ be a real number. Then there is a real number $\delta>0$ with $\delta<1$. For all $0<\delta<1$ we have $\delta^2<1$.
+= Let $C$ be a real number. Then there is a real number $x>0$ with $x<1$. For all $0<x<1$ we have $x^2<1$.
+
+Let $C$ be a real number. Then there is a real number $\delta>0$ with $\delta<1$. For all $0<\delta<\varepsilon<1$ we have $\delta^2<1$.
+= Let $C$ be a real number. Then there is a real number $x>0$ with $x<1$. For all $0<x<y<1$ we have $x^2<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for $x<0$ and $\int_0^1f(x)\,dx=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for $x<0$. Then $\int_0^1f(x)\,dx=1$.
+
+Let $(a_n)$ be a sequence of real numbers and let $n$ be a positive integer. Then $a_n=1$ for $n>1$ and $a_1=0$.
+= Let $(a_n)$ be a sequence of real numbers and let $n$ be a positive integer. Then $a_n=1$ for $n>1$. Then $a_1=0$.
+
+Let $a_1$ and $a_2$ be real numbers. Then $a_1+a_2=3$ for $a_1=1$ and $a_2=2$.
+= Let $a_1$ and $a_2$ be real numbers. Then $a_1+a_2=3$ whenever $a_1=1$ and $a_2=2$.
+
+Let $a_1$ and $a_2$ be real numbers. Then $a_1^2+a_2^2=2$ for $a_1^2=1$ and $a_2^2=1$.
+= Let $a_1$ and $a_2$ be real numbers. Then $a_1^2+a_2^2=2$ whenever $a_1^2=1$ and $a_2^2=1$.
+
+Let $a_1$ and $a_2$ be real numbers. Then $a_1^2+a_2^2=2$ for $|a_1|=1$ and $|a_2|=1$.
+= Let $a_1$ and $a_2$ be real numbers. Then $a_1^2+a_2^2=2$ whenever $|a_1|=1$ and $|a_2|=1$.
+
+Let $x'$ and $y'$ be real numbers. Then $x'+y'=2$ for $x'=1$ and $y'=1$.
+= Let $x'$ and $y'$ be real numbers. Then $x'+y'=2$ whenever $x'=1$ and $y'=1$.
+
+Let $\alpha$ and $\beta$ be real numbers. Then $\alpha^2+\beta^2=2$ for $\alpha^2=1$ and $\beta^2=1$.
+= Let $\alpha$ and $\beta$ be real numbers. Then $\alpha^2+\beta^2=2$ whenever $\alpha^2=1$ and $\beta^2=1$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $|a_n|=1$ for $n>1$ and $|a_1|=0$.
+= Let $(a_n)$ be a sequence of real numbers. Then $|a_n|=1$ for $n>1$. Then $|a_1|=0$.
+
+Let $(a_n)$ be a sequence of real numbers and let $n$ be a positive integer. Then $|a_n|=1$ for $n>1$ and $|a_1|=0$.
+= Let $(a_n)$ be a sequence of real numbers and let $n$ be a positive integer. Then $|a_n|=1$ for $n>1$. Then $|a_1|=0$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_2=1$ for $a_0=0$ and $a_1=1$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_2=1$ whenever $a_0=0$ and $a_1=1$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_2=1$ for $|a_0|=0$ and $|a_1|=1$.
+= Let $(a_n)$ be a sequence of real numbers. Then $a_2=1$ whenever $|a_0|=0$ and $|a_1|=1$.
+
+Let $a_1$, $a_2$ and $x$ be real numbers. Then $a_1x+a_2>0$ for $|x|=1$ and $|a_2|=1$.
+= Let $a_1$, $a_2$ and $x$ be real numbers. Then $a_1x+a_2>0$ whenever $|x|=1$ and $|a_2|=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for $x\neq0$ and $f'(0)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for $x\neq0$. Then $f'(0)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function and let $a$ be a real number. Suppose that $f'(x)>0$ for $x>a$ and $f(a)=0$. Then $f(a+1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function and let $a$ be a real number. Suppose that $f'(x)>0$ for $x>a$, and $f(a)=0$. Then $f(a+1)>0$.
+
+Let $G$ be a group and let $\varphi\colon G\to G$ be a homomorphism. Then $\varphi(xy)=\varphi(x)\varphi(y)$ for $x,y\in G$ and $\varphi(1)=1$.
+= Let $G$ be a group and let $\varphi\colon G\to G$ be a homomorphism. Then $\varphi(xy)=\varphi(x)\varphi(y)$ for $x,y\in G$. Then $\varphi(1)=1$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2>0$ for $x_1>0$ and $x_2>0$.
+= Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2>0$ whenever $x_1>0$ and $x_2>0$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2=2$ for $x_1=1$ and $x_2=1$.
+= Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2=2$ whenever $x_1=1$ and $x_2=1$.
+
+Let $x_1,\dots,x_n$ be real numbers and let $i$ and $j$ be integers with $1\le i<j\le n$. Then $x_i+x_j=2$ for $x_i=1$ and $x_j=1$.
+= Let $x_1,\dots,x_n$ be real numbers and let $i$ and $j$ be integers with $1\le i<j\le n$. Then $x_i+x_j=2$ whenever $x_i=1$ and $x_j=1$.
+
+Let $(a_n)$ be a sequence of real numbers, and let $n$ be an integer. Then $a_n=1$ for $n>1$ and $a_1=0$.
+= Let $(a_n)$ be a sequence of real numbers. Let $n$ be an integer. Then $a_n=1$ for $n>1$ and $a_1=0$.
+
+Let $x_1,x_2$ be real numbers. Then $x_1x_2>1$ for $x_1>1$ and $x_2>1$.
+= Let $x_1,x_2$ be real numbers. Then $x_1x_2>1$ whenever $x_1>1$ and $x_2>1$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2>0$ for $x_1,x_2>0$.
+= Let $y$ and $z$ be real numbers. Then $y+z>0$ for $y,z>0$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2<2$ for $0<x_1<1$ and $0<x_2<1$.
+= Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2<2$ whenever $0<x_1<1$ and $0<x_2<1$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2>0$ whenever $x_1>0$ and $x_2>0$.
+= Let $y$ and $z$ be real numbers. Then $y+z>0$ whenever $y>0$ and $z>0$.
+
+Let $x_1$ and $x_2$ be real numbers. For $x_1>0$ and $x_2>0$ we have $x_1+x_2>0$.
+= Let $x_1$ and $x_2$ be real numbers. If $x_1>0$ and $x_2>0$, then $x_1+x_2>0$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2>0$ for $x_1>0$ and $|x_2|<1$.
+= Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2>0$ whenever $x_1>0$ and $|x_2|<1$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2>0$ for $x_1>0$ and $x_2=1$.
+= Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2>0$ whenever $x_1>0$ and $x_2=1$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1^2>0$ for $x_1>0$ and $x_2^2\ge0$.
+! the condition after `and` at the end names no letter of the range before it
+
+Let $x'$ and $y'$ be real numbers. Then $x'+y'>0$ for $x'>0$ and $y'>0$.
+= Let $x'$ and $y'$ be real numbers. Then $x'+y'>0$ whenever $x'>0$ and $y'>0$.
+
+Let $x_1$ be a real number. Then $x_1^2>1$ for $x_1>1$.
+= Let $y$ be a real number. Then $y^2>1$ for $y>1$.
+
+Let $x_1$ and $y$ be real numbers. Then $x_1+y>0$ for $x_1>0$ and $y>0$.
+= Let $x_1$ and $y$ be real numbers. Then $x_1+y>0$ whenever $x_1>0$ and $y>0$.
+
+Let $x_1$ and $y$ be real numbers. Then $x_1+y>0$ for $y>0$ and $x_1>0$.
+= Let $x_1$ and $y$ be real numbers. Then $x_1+y>0$ whenever $y>0$ and $x_1>0$.
+
+Let $A$ be a set of real numbers and let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2>0$ for $x_1\in A$ and $x_2\in A$.
+= Let $A$ be a set of real numbers and let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2>0$ whenever $x_1\in A$ and $x_2\in A$.
+
+Let $x_1$ and $x_2$ be real numbers. Suppose that $x_1+x_2>3$ for $x_1>1$ and $x_2>1$. Then $x_1>0$.
+= Let $x_1$ and $x_2$ be real numbers. Suppose that $x_1+x_2>3$ whenever $x_1>1$ and $x_2>1$. Then $x_1>0$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1+x_2\ge2$ for $x_1\ge1$ and $x_2\ge1$, with equality if and only if $x_1=x_2=1$.
+= Let $y$ and $z$ be real numbers. Then $y+z\ge2$ for $y\ge1$ and $z\ge1$, with equality if and only if $y=z=1$.
+
+Let $x_1$, $x_2$ and $x_3$ be real numbers. Then $x_1+x_2+x_3>0$ for $x_1>0$, $x_2>0$ and $x_3>0$.
+= Let $x_1$, $x_2$ and $x_3$ be real numbers. Then $x_1+x_2+x_3>0$ whenever $x_1>0$, $x_2>0$ and $x_3>0$.
+
+Let $x$ be a real number. We write $c_1$ for $x^2$. Then $c_1\ge0$.
+= Let $x$ be a real number. We write $y$ for $x^2$. Then $y\ge0$.
+
+Let $x$ be a real number with $x>1$, and let $c_1:=x^2$. Then $c_1>1$.
+= Let $x$ be a real number with $x>1$. Let $c_1:=x^2$. Then $c_1>1$.
+
+Let $x_0$ be a real number. For every real number $x>x_0$ we have $x-x_0>0$.
+= Let $y$ be a real number. For every real number $x>y$ we have $x-y>0$.
+
+Let $x_0$ be a real number. If $x>x_0$ and $x_0>1$, then $x>1$.
+= Let $y$ be a real number. If $x>y$ and $y>1$, then $x>1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function that is continuous at $x_0$. Then $f+1$ is continuous at $x_0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function that is continuous at $y$. Then $f+1$ is continuous at $y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x_0\in\mathbb{R}$ with $f(x_0)=0$. Then $f(x_0)^2=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $y\in\mathbb{R}$ with $f(y)=0$. Then $f(y)^2=0$.
+
+There are real numbers $x_1<x_2$ with $x_1+x_2=0$.
+= There are real numbers $y<z$ with $y+z=0$.
+
+For all $x_1,x_2\in\mathbb{R}$ with $x_1<x_2$ there is an $x_3\in\mathbb{R}$ with $x_1<x_3<x_2$.
+= For all $y,z\in\mathbb{R}$ with $y<z$ there is an $u\in\mathbb{R}$ with $y<u<z$.
+
+Let $x_1$ and $x_2$ be distinct real numbers. Then $x_1^2+x_2^2>0$.
+= Let $y$ and $z$ be distinct real numbers. Then $y^2+z^2>0$.
+
+If $x_1$ and $x_2$ are positive real numbers, then $x_1x_2>0$.
+= If $y$ and $z$ are positive real numbers, then $yz>0$.
+
+Let $n_1$ and $n_2$ be positive integers. Then $n_1n_2\ge1$.
+= Let $m$ and $k$ be positive integers. Then $mk\ge1$.
+
+Let $n_1,n_2\in\mathbb{N}$. If $n_1$ divides $n_2$ and $n_2>0$, then $n_1\le n_2$.
+= Let $m,k\in\mathbb{N}$. If $m$ divides $k$ and $k>0$, then $m\le k$.
+
+Let $p_1$ and $p_2$ be prime numbers. If $p_1$ divides $p_2$, then $p_1=p_2$.
+= Let $q$ and $r$ be prime numbers. If $q$ divides $r$, then $q=r$.
+
+Let $A_1\subseteq A_2$ be subsets of $\mathbb{R}$. If $A_2$ is bounded, then $A_1$ is bounded.
+= Let $B\subseteq S$ be subsets of $\mathbb{R}$. If $S$ is bounded, then $B$ is bounded.
+
+Let $G$ be a group and let $H_1$ and $H_2$ be subgroups of $G$. Then $H_1\cap H_2$ is a subgroup of $G$.
+= Let $G$ be a group and let $f$ and $g$ be subgroups of $G$. Then $f\cap g$ is a subgroup of $G$.
+
+Let $\lambda_1$ and $\lambda_2$ be real numbers with $\lambda_1<\lambda_2$. Then $\lambda_1-\lambda_2<0$.
+= Let $x$ and $y$ be real numbers with $x<y$. Then $x-y<0$.
+
+Let $\varepsilon_0>0$. Then there is a real number $\varepsilon_1$ with $0<\varepsilon_1<\varepsilon_0$.
+= Let $x>0$. Then there is a real number $y$ with $0<y<x$.
+
+Let $c_1,c_2>0$ be real numbers with $c_1\le c_2$. Then $\frac{c_1}{c_2}\le1$.
+= Let $x,y>0$ be real numbers with $x\le y$. Then $\frac{x}{y}\le1$.
+
+Let $t_0\in[0,1]$ and $t_1\in[0,1]$. Then $t_0t_1\le1$.
+= Let $x\in[0,1]$ and $y\in[0,1]$. Then $xy\le1$.
+
+Let $x_1,x_2\in[0,1]$. Then $|x_1-x_2|\le1$.
+= Let $y,z\in[0,1]$. Then $|y-z|\le1$.
+
+Let $a_0,a_1,a_2$ be real numbers with $a_2\ne0$. Then there is a real number $x$ with $a_2x>a_1$.
+= Let $y,z,u$ be real numbers with $u\ne0$. Then there is a real number $x$ with $ux>z$.
+
+Let $X_1$ and $X_2$ be sets with $X_1\subseteq X_2$. Then $X_1\cap X_2=X_1$.
+= Let $A$ and $B$ be sets with $A\subseteq B$. Then $A\cap B=A$.
+
+Let $X_1$ and $X_2$ be topological spaces. If $X_1$ and $X_2$ are compact, then $X_1\times X_2$ is compact.
+= Let $A$ and $B$ be topological spaces. If $A$ and $B$ are compact, then $A\times B$ is compact.
+
+Let $f_1\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f_1(x)>0$ for all real numbers $x$.
+= Let $g\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $g(x)>0$ for all real numbers $x$.
+
+Let $f_1$ be a function from $\mathbb{R}$ to $\mathbb{R}$. If $f_1(0)=1$, then $f_1(1)>0$.
+= Let $g$ be a function from $\mathbb{R}$ to $\mathbb{R}$. If $g(0)=1$, then $g(1)>0$.
+
+Let $f_1,f_2\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $f_1(x)+f_2(x)>0$ for all real numbers $x$.
+= Let $g,h\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $g(x)+h(x)>0$ for all real numbers $x$.
+
+Let $f_1$ and $f_2$ be real functions on $\mathbb{R}$. If $f_1$ and $f_2$ are continuous, then $f_1+f_2$ is continuous.
+= Let $g$ and $h$ be real functions on $\mathbb{R}$. If $g$ and $h$ are continuous, then $g+h$ is continuous.
+
+Let $f_1$ and $f_2$ be continuous functions on $[0,1]$. Then $f_1+f_2$ is continuous.
+= Let $g$ and $h$ be continuous functions on $[0,1]$. Then $g+h$ is continuous.
+
+Let $A_1$ and $A_2$ be subsets of $\mathbb{R}$. If $A_1$ and $A_2$ are open, then $A_1\cap A_2$ is open.
+= Let $B$ and $S$ be subsets of $\mathbb{R}$. If $B$ and $S$ are open, then $B\cap S$ is open.
+
+Let $G_1$ and $G_2$ be groups. If $G_1$ and $G_2$ are abelian, then $G_1\times G_2$ is abelian.
+= Let $f$ and $g$ be groups. If $f$ and $g$ are abelian, then $f\times g$ is abelian.
+
+Let $x_1,x_2,x_3$ be real numbers. If $x_1<x_2$ and $x_2<x_3$, then $x_1<x_3$.
+= Let $y,z,u$ be real numbers. If $y<z$ and $z<u$, then $y<u$.
+
+Let $x\in\mathbb{R}^2$ with $x_1>0$. Then $x\ne0$.
+! the article does not say what $x_1$ is, a coordinate of the vector $x$ or a number of its own
+
+Let $C_1>0$ be a real number. There is a real number $C_2>C_1$ such that $C_2>1$.
+= Let $A>0$ be a real number. There is a real number $B>A$ such that $B>1$.
+
+Let $X$ be a topological space and let $A'\subseteq X$. Suppose that $A'$ is open. Then $A'$ is an open set.
+= Let $X$ be a topological space and let $B\subseteq X$. Suppose that $B$ is open. Then $B$ is an open set.
+
+Let $R$ be a commutative ring and let $A'$ be a subset of $R$. Then $A'$ contains no unit.
+= Let $R$ be a commutative ring and let $B$ be a subset of $R$. Then $B$ contains no unit.
+
+Let $X$ be a set and let $A'\subseteq X$. Then the complement of $A'$ is nonempty.
+= Let $X$ be a set and let $B\subseteq X$. Then the complement of $B$ is nonempty.
+
+Let $X$ be a topological space and let $A_1\subseteq X$. Suppose that $A_1$ is open. Then $A_1$ is an open set.
+= Let $X$ be a topological space and let $B\subseteq X$. Suppose that $B$ is open. Then $B$ is an open set.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There is an $x_0\in A$ with $x_0>1$. For every $x_0\in A$ we have $x_0^2\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There is an $y\in A$ with $y>1$. For every $y\in A$ we have $y^2\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There is an $x_0\in A$ with $x_0>1$. Then $x_0^2\ge0$ for all $x_0\in A$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There is an $y\in A$ with $y>1$. Then $y^2\ge0$ for all $y\in A$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There is an $x_0\in A$ with $x_0>1$. For all $x_0>0$ we have $x_0^2>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There is an $y\in A$ with $y>1$. For all $y>0$ we have $y^2>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There is an $x_0\in A$ with $x_0>1$. Let $x_0\in A$. Then $x_0^2\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There is an $y\in A$ with $y>1$. Let $y\in A$. Then $y^2\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There is an $x_0\in A$ with $x_0>1$. Let $x_0>0$. Then $x_0^2>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There is an $y\in A$ with $y>1$. Let $y>0$. Then $y^2>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There are $x_1,x_2\in A$ with $x_1<x_2$. For all $x_1,x_2\in A$ we have $x_1x_2\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. There are $y,z\in A$ with $y<z$. For all $y,z\in A$ we have $yz\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. For every $\varepsilon>0$ there is a $\delta_1>0$ such that $|f(x)|<\varepsilon$ for all $x$ with $|x|<\delta_1$. For every $\varepsilon>0$ there is a $\delta_1>0$ such that $|f(x)|<2\varepsilon$ for all $x$ with $|x|<\delta_1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. For every $y>0$ there is a $z>0$ such that $|f(x)|<y$ for all $x$ with $|x|<z$. For every $y>0$ there is a $z>0$ such that $|f(x)|<2y$ for all $x$ with $|x|<z$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Suppose that $f(x_0)>0$ for $x_0>0$ and $f(0)=0$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Suppose that $f(x_0)>0$ whenever $x_0>0$ and $f(0)=0$. Then $f(1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Every real number $x_0>0$ satisfies $x_0^2>0$, and so $x_0\ne0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Every real number $x_0>0$ satisfies $x_0^2>0$ and $x_0\ne0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. All real numbers $x_1$ and $x_2$ satisfy $x_1^2\ge0$, and $x_2^2\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. All real numbers $x_1$ and $x_2$ satisfy $x_1^2\ge0$ and $x_2^2\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Then $f$ has a zero $a_1$, and $f(1)>0$ whenever $a_1>1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Then $f$ has a zero $a_1$. Then $f(1)>0$ whenever $a_1>1$.
+
+Let $x\in\mathbb{R}^2$ with $x_1>0$ and $x_2>0$. Then $x_1+x_2>0$.
+! the article does not say what $x_2$ is, a coordinate of the vector $x$ or a number of its own
+
+Let $G_1$ and $G_2$ be groups. If $G_1$ is abelian and $G_2$ is abelian, then $G_1\times G_2$ is abelian.
+= Let $f$ and $g$ be groups. If $f$ is abelian and $g$ is abelian, then $f\times g$ is abelian.
+
+Let $X$ be a topological space, and let $A_1$ and $A_2$ be open subsets of $X$. Then $A_1\cap A_2$ is open.
+= Let $X$ be a topological space. Let $A_1$ and $A_2$ be open subsets of $X$. Then $A_1\cap A_2$ is open.
+
+Let $X_1$ and $X_2$ be topological spaces, and let $f\colon X_1\to X_2$ be a continuous map. If $X_1$ is compact and $f$ is surjective, then $X_2$ is compact.
+= Let $X_1$ and $X_2$ be topological spaces. Let $f\colon X_1\to X_2$ be a continuous map. If $X_1$ is compact and $f$ is surjective, then $X_2$ is compact.
+
+Let $f_1,f_2\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $f_1+f_2$ is continuous.
+= Let $g,h\colon\mathbb{R}\to\mathbb{R}$ be continuous functions. Then $g+h$ is continuous.
+
+Let $x_1<x_2$ be real numbers and let $f$ be a continuous function on $[x_1,x_2]$. Then $f$ is bounded on $[x_1,x_2]$.
+= Let $y<z$ be real numbers and let $f$ be a continuous function on $[y,z]$. Then $f$ is bounded on $[y,z]$.
+
+Let $p_1$ and $p_2$ be distinct primes. Then $\gcd(p_1,p_2)=1$.
+= Let $q$ and $r$ be distinct primes. Then $\gcd(q,r)=1$.
+
+Let $V$ be a vector space over $\mathbb{R}$ and let $v_1,v_2\in V$. If $v_1+v_2=0$, then $v_2=-v_1$.
+= Let $V$ be a vector space over $\mathbb{R}$ and let $x,y\in V$. If $x+y=0$, then $y=-x$.
+
+Let $C_1$ and $C_2$ be copulas. Then $\frac12C_1+\frac12C_2$ is a copula.
+= Let $A$ and $B$ be copulas. Then $\frac12A+\frac12B$ is a copula.
+
+Let $M_1\subseteq M_2$ be sets of real numbers. If $M_2$ is bounded, then $M_1$ is bounded.
+= Let $x\subseteq y$ be sets of real numbers. If $y$ is bounded, then $x$ is bounded.
+
+If $z_1$ and $z_2$ are complex numbers with $z_1\ne z_2$, then $|z_1-z_2|>0$.
+= If $x$ and $y$ are complex numbers with $x\ne y$, then $|x-y|>0$.
+
+Suppose that $t_0>0$. Then $\sqrt{t_0}>0$.
+= Suppose that $x>0$. Then $\sqrt{x}>0$.
+
+For all $\varepsilon_1,\varepsilon_2>0$ we have $\varepsilon_1\varepsilon_2>0$.
+= For all $x,y>0$ we have $xy>0$.
+
+There are integers $n_0$ and $n_1$ with $n_0<n_1$ and $n_0^2=n_1^2$.
+= There are integers $m$ and $k$ with $m<k$ and $m^2=k^2$.
+
+Let $\lambda_1$ and $\lambda_2$ be positive real numbers with $\lambda_1+\lambda_2=1$. Then $\lambda_1\lambda_2\le\frac14$.
+= Let $x$ and $y$ be positive real numbers with $x+y=1$. Then $xy\le\frac14$.
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then there is a real number $x_0$ such that $f$ is bounded, and $f(x)>0$ for all $x>x_0$.
+= Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then there is a real number $x_0$ such that $f$ is bounded, and for all $x>x_0$ we have $f(x)>0$.
+
+Let $f$ be a function from $\mathbb{R}$ to $\mathbb{R}$. Then $f$ is positive for all $x_1>0$.
+= Let $f$ be a function from $\mathbb{R}$ to $\mathbb{R}$. Then $f$ is positive for all $y>0$.
+
+Let $f$ be a function from $\mathbb{R}$ to $\mathbb{R}$. Then $f$ is continuous for $x_1>0$.
+= Let $f$ be a function from $\mathbb{R}$ to $\mathbb{R}$. Then $f$ is continuous for $y>0$.
+
+Let $c$ be a real number. There is a real number $\delta$ with $\delta>c$. For all $0<\delta_0<\delta$ we have $\delta_0>0$.
+! \delta is not defined outside the phrase that introduces it
+
+Let $c$ be a real number. There is a real number $x_0$ with $x_0>c$. For all $x>x_0$ we have $x>c$.
+! x_0 is not defined outside the phrase that introduces it
+
+Let $c$ be a real number. There is a real number $x$ with $x>c$. For all $x_0\in A$ we have $x_0>c$.
+! A is not defined
+
+Let $c$ be a real number. There is a real number $x$ with $x>c$. For all $x_0>0$ we have $x_0>-1$.
+= Let $c$ be a real number. There is a real number $x$ with $x>c$. For all $y>0$ we have $y>-1$.
+
+Let $c$ be a real number. There is a real number $\delta$ with $\delta>c$. Then $\delta_0>0$ for all $0<\delta_0<\delta$.
+! \delta is not defined outside the phrase that introduces it
+
+Let $c$ be a real number. There is a real number $\delta$ with $\delta>c$. For all $0<\varepsilon<\delta$ we have $\varepsilon>0$.
+! \delta is not defined outside the phrase that introduces it
+
+Let $C$ be a copula. We have $\tau(C)=K_F(C)$ for $F(x_1,x_2)=x_1-x_2$.
+! \tau is not defined
+
+Let $F(x_1,x_2)=x_1-x_2$. Then $F(0,1)=-1$.
+= Let $F(y,z)=y-z$. Then $F(0,1)=-1$.
+
+Let $F(x_1,x_2)\coloneqq x_1-x_2$. Then $F(0,1)=-1$.
+= Let $F(y,z)\coloneqq y-z$. Then $F(0,1)=-1$.
+
+Let $F(x_1,x_2)\coloneqq\int_0^1ux_1x_2\,\mathrm{d}u$. Then $F(1,1)=\frac12$.
+= Let $F(y,z)\coloneqq\int_0^1uyz\,\mathrm{d}u$. Then $F(1,1)=\frac12$.
+
+Let $F(x_1,x_2)=x_1-x_2$. Then $F(x_1,x_2)=-F(x_2,x_1)$ for all real numbers $x_1$ and $x_2$.
+= Let $F(y,z)=y-z$. Then $F(y,z)=-F(z,y)$ for all real numbers $y$ and $z$.
+
+Define $F(x_1,x_2,x_3)=x_1+x_2+x_3$. Then $F(1,1,1)=3$.
+= Define $F(y,z,u)=y+z+u$. Then $F(1,1,1)=3$.
+
+Every real number $x_1>0$ satisfies $x_1+1>1$; $x_1^2>0$.
+= Every real number $y>0$ satisfies $y+1>1$; $y^2>0$.
+
+Every real number $x_1>0$ satisfies $x_1+1>1$; moreover, $x_1^2>0$.
+= Every real number $y>0$ satisfies $y+1>1$; moreover, $y^2>0$.
+
+All real numbers $x_1$ and $x_2$ satisfy $x_1^2+x_2^2\ge2x_1x_2$, and equality holds if and only if $x_1=x_2$.
+= All real numbers $x_1$ and $x_2$ satisfy $x_1^2+x_2^2\ge2x_1x_2$ and equality holds if and only if $x_1=x_2$.
+
+All real numbers $x_1$ and $x_2$ satisfy $x_1^2+x_2^2\ge2x_1x_2$.
+= All real numbers $y$ and $z$ satisfy $y^2+z^2\ge2yz$.
+
+All real numbers $x_1$ and $x_2$ satisfy $x_1^2+x_2^2\ge2x_1x_2$, with equality if and only if $x_1=x_2$.
+= All real numbers $y$ and $z$ satisfy $y^2+z^2\ge2yz$, with equality if and only if $y=z$.
+
+Then $\log x_1>1$ for all $x_1>e$.
+= Then $\log y>1$ for all $y>e$.
+
+Then $\log x_1>1$ for all $e<x_1<5$.
+= Then $\log y>1$ for all $e<y<5$.
+
+The function $f(x_1)=x_1^2$ is convex, and $f(2)=4$.
+= The function $f(x_1)=x_1^2$ is convex and $f(2)=4$.
+
+Suppose that $m_3\ne0$ and $x<m_3$. Then $\frac x{m_3}\ne1$.
+= Suppose that $n\ne0$ and $x<n$. Then $\frac x{n}\ne1$.
+
+Let $n_1\ge1$. Then $n_1^2\ge n_1$.
+= Let $m\ge1$. Then $m^2\ge m$.
+
+Every real number $x_1$ satisfies $x_1^2=1$, where $x_1=1$.
+! $x_1$ is a variable here, and the where-clause would introduce it again
+
+There is a real number $x_1$ such that $x_1\ge0$, where $x_1=1$.
+! $x_1$ is a variable here, and the where-clause would introduce it again
+
+If $f_1$ is odd, then $f_1\ne0$.
+! say what kind of object $f_1$ is, with a noun
+
+Then $f_1^2>0$ if $f_1$ is positive.
+! say what kind of object $f_1$ is, with a noun
+
+Let $p_{n_1}$ be the $n_1$-th prime number. Then $p_{n_1}>n_1$ for every integer $n_1\ge1$.
+! the sentence introduces $n_1$ anew, and $p_n_1$ is one object, named with the earlier $n_1$
+
+Then $f_1(2)>f_2(2)$ for all functions $f_1$ and $f_2$ with $f_1(x)>f_2(x)$ if $x>1$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $A_1$ be a set of real numbers. We say that $A_1$ is \emph{tame} if $x>0$ for all $x\in A_1$ and $A_1$ is finite. Then $\{1,2\}$ is tame.
+= Let $B$ be a set of real numbers. We say that $B$ is \emph{tame} if $x>0$ for all $x\in B$ and $B$ is finite. Then $\{1,2\}$ is tame.
+
+Every real number $\alpha$ satisfies $\alpha^2=1$, where $\alpha=1$.
+! $\alpha$ is a variable here, and the where-clause would introduce it again
+
+There is a real number $\alpha$ such that $\alpha\ge0$, where $\alpha=1$.
+! $\alpha$ is a variable here, and the where-clause would introduce it again
+
+Let $x$ be a real number. If $x_1>0$, then $x_1^2>0$.
+= Let $x$ be a real number. If $y>0$, then $y^2>0$.
+
+Let $x$ be a real number. Then $x_1^2>0$ if $x_1>0$.
+= Let $x$ be a real number. Then $y^2>0$ if $y>0$.
+
+Let $x$ be a real number. Suppose that $x_1>0$. Then $x_1^2>0$.
+= Let $x$ be a real number. Suppose that $y>0$. Then $y^2>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)\ge0$ for $x\ge1$ and $f_1(0)=4$.
+! f_1 is not defined
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $\alpha$ and $\beta$ be real numbers. Suppose that $f(\alpha)<f(\beta)$ for all $\alpha<\beta$. Then $f(1)<f(2)$.
+! $\alpha$ and $\beta$ are in force, and the plural does not say whether the phrase introduces both of them or $\alpha$ alone
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $\lambda$ and $\mu$ be real numbers. Suppose that $f(\lambda)<f(\mu)$ for all $\lambda<\mu$. Then $f(1)<f(2)$.
+! $\lambda$ and $\mu$ are in force, and the plural does not say whether the phrase introduces both of them or $\lambda$ alone
+
+Then either $\alpha>1$ or $\beta>2$ if and only if $\gamma>3$, where $\alpha$, $\beta$ and $\gamma$ are real numbers.
+= Then either $x>1$ or $y>2$ if and only if $z>3$, where $x$, $y$ and $z$ are real numbers.
+
+Then either $a_1>1$ or $a_2>2$ if and only if $a_3>3$, where $a_1$, $a_2$ and $a_3$ are real numbers.
+= Then either $x>1$ or $y>2$ if and only if $z>3$, where $x$, $y$ and $z$ are real numbers.
+
+Then $\alpha>1$ or $\beta>2$ if and only if $\gamma>3$, where $\alpha$, $\beta$ and $\gamma$ are real numbers.
+! the link at the end may be about the last statement alone or about the whole alternative
+
+Then $a_1>1$ or $a_2>2$ if and only if $a_3>3$, where $a_1$, $a_2$ and $a_3$ are real numbers.
+! the link at the end may be about the last statement alone or about the whole alternative
+
+Let $\alpha$, $\beta$ and $\gamma$ be real numbers. Then $\alpha>1$ or $\beta>2$ if and only if $\gamma>3$.
+! the link at the end may be about the last statement alone or about the whole alternative
+
+Let $\alpha$, $\beta$ and $\gamma$ be real numbers. Then either $\alpha>1$ or $\beta>2$ if and only if $\gamma>3$.
+= Let $x$, $y$ and $z$ be real numbers. Then either $x>1$ or $y>2$ if and only if $z>3$.
+
+Let $x_{01}$ and $x_1$ be real numbers with $x_{01}<x_1$. Then $x_1>x_{01}$.
+= Let $y$ and $z$ be real numbers with $y<z$. Then $z>y$.
+
+Let $x_1$ and $x_{01}$ be real numbers with $x_{01}<x_1$. Then $x_1>x_{01}$.
+= Let $y$ and $z$ be real numbers with $z<y$. Then $y>z$.
+
+Let $x_{01}$ and $x_{1}$ be real numbers. Then $x_{01}=x_{1}$.
+= Let $y$ and $z$ be real numbers. Then $y=z$.
+
+Let $a_{00}$, $a_{01}$, $a_{10}$ and $a_{11}$ be real numbers. Then $a_{00}a_{11}-a_{01}a_{10}=a_{11}a_{00}-a_{10}a_{01}$.
+= Let $x$, $y$, $z$ and $u$ be real numbers. Then $xu-yz=ux-zy$.
+
+Let $a_{00},a_{01},a_{10},a_{11}$ be real numbers. Then $a_{00}a_{11}-a_{01}a_{10}=a_{11}a_{00}-a_{10}a_{01}$.
+= Let $x,y,z,u$ be real numbers. Then $xu-yz=ux-zy$.
+
+Let $p_{00},p_{01},p_{10},p_{11}\ge0$ with $p_{00}+p_{01}+p_{10}+p_{11}=1$. Then $p_{01}\le1$.
+= Let $q,r,x,y\ge0$ with $q+r+x+y=1$. Then $r\le1$.
+
+Let $p_{00},p_{01},p_{10},p_{11}\ge0$ be real numbers with $p_{00}+p_{01}+p_{10}+p_{11}=1$. Then $p_{01}+p_{10}\le1$.
+= Let $q,r,x,y\ge0$ be real numbers with $q+r+x+y=1$. Then $r+x\le1$.
+
+Let $p_{01},p_{11}\in[0,1]$. Then $p_{01}+p_{11}\le2$.
+= Let $q,r\in[0,1]$. Then $q+r\le2$.
+
+Suppose that $x_{01}>0$. Then $x_{01}^2>0$.
+= Suppose that $y>0$. Then $y^2>0$.
+
+If $x_{01}>1$, then $x_{01}>0$.
+= If $y>1$, then $y>0$.
+
+For all real numbers $x_{01}$ we have $x_{01}^2\ge0$.
+= For all real numbers $y$ we have $y^2\ge0$.
+
+There is a real number $x_{01}$ with $x_{01}^2=2$.
+= There is a real number $y$ with $y^2=2$.
+
+Let $c_{00}$ be a positive real number. Then $c_{00}+1>1$.
+= Let $x$ be a positive real number. Then $x+1>1$.
+
+Let $c_{00}>0$. Then $c_{00}+1>1$.
+= Let $x>0$. Then $x+1>1$.
+
+Let $c_0$ and $c_{00}$ be real numbers with $c_0<c_{00}$. Then $c_{00}>c_0$.
+= Let $x$ and $y$ be real numbers with $x<y$. Then $y>x$.
+
+Let $x_{001}$ and $x_{01}$ be real numbers. Then $x_{001}=x_{01}$.
+= Let $y$ and $z$ be real numbers. Then $y=z$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x_{01}$ be a real number with $f(x_{01})=0$. Then $f(x_{01})^2=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $y$ be a real number with $f(y)=0$. Then $f(y)^2=0$.
+
+Let $x_{02}$ and $x_{03}$ be real numbers with $x_{02}<x_{03}$. Then $x_{03}>x_{02}$.
+= Let $y$ and $z$ be real numbers with $y<z$. Then $z>y$.
+
+Let $x_{02}$ and $x_2$ be real numbers with $x_{02}<x_2$. Then $x_2>x_{02}$.
+= Let $y$ and $z$ be real numbers with $y<z$. Then $z>y$.
+
+Let $x_{01}$ be a positive real number. Then $x_{01}+1>1$.
+= Let $y$ be a positive real number. Then $y+1>1$.
+
+Let $x_{01}$ be a positive real number and let $y>x_{01}$. Then $y>0$.
+= Let $z$ be a positive real number and let $y>z$. Then $y>0$.
+
+Let $x_{01}$ be a positive real number. If $y>x_{01}$, then $y>0$.
+= Let $z$ be a positive real number. If $y>z$, then $y>0$.
+
+Let $x_{01}$ be a positive real number. If $x_{01}>1$, then $x_{01}^2>1$.
+= Let $y$ be a positive real number. If $y>1$, then $y^2>1$.
+
+Let $n_{01}$ be an integer. If $n_{01}>1$, then $n_{01}\ge2$.
+= Let $m$ be an integer. If $m>1$, then $m\ge2$.
+
+Let $a_{00}$ and $a_{11}$ be positive real numbers. Suppose that $a_{00}a_{11}=1$. Then $a_{11}=1/a_{00}$.
+= Let $x$ and $y$ be positive real numbers. Suppose that $xy=1$. Then $y=1/x$.
+
+Let $p_{00}$, $p_{01}$, $p_{10}$ and $p_{11}$ be nonnegative real numbers with $p_{00}+p_{01}+p_{10}+p_{11}=1$. Then $p_{01}\le1$.
+= Let $q$, $r$, $x$ and $y$ be nonnegative real numbers with $q+r+x+y=1$. Then $r\le1$.
+
+Suppose that $p_{01}=1$ and $p_1=2$. Then $p_{01}<p_1$.
+! p_{01} is not defined p_{01} is not defined
+
+If $p_{01}=1$ and $p_1=2$, then $p_{01}<p_1$.
+= If $q=1$ and $r=2$, then $q<r$.
+
+Suppose that $p_{01}<p_1$. Then $p_1>p_{01}$.
+= Suppose that $q<r$. Then $r>q$.
+
+For all real numbers $p_{01}$ and $p_1$ with $p_{01}<p_1$ we have $p_1>p_{01}$.
+= For all real numbers $q$ and $r$ with $q<r$ we have $r>q$.
+
+For all real numbers $p_1$ and $p_{01}$ we have $p_1+p_{01}=p_{01}+p_1$.
+= For all real numbers $q$ and $r$ we have $q+r=r+q$.
+
+For all real numbers $p_1$ and $p_{01}$ we have $p_1=p_{01}$.
+= For all real numbers $q$ and $r$ we have $q=r$.
+
+There are real numbers $p_1$ and $p_{01}$ with $p_1<p_{01}$.
+= There are real numbers $q$ and $r$ with $q<r$.
+
+Let $p_1\in[0,1]$ and $p_{01}\in[2,3]$. Then $p_1<p_{01}$.
+= Let $q\in[0,1]$ and $r\in[2,3]$. Then $q<r$.
+
+Let $p_1>0$. Then there is $p_{01}>0$ with $p_{01}<p_1$.
+= Let $q>0$. Then there is $r>0$ with $r<q$.
+
+Let $x_1$ be a real number. Then $x_{01}=x_1$ for all real numbers $x_{01}$.
+= Let $y$ be a real number. Then $z=y$ for all real numbers $z$.
+
+Let $x_{1}$ be a real number. Then $x_{01}\ge0$.
+! x_{01} is not defined
+
+Let $A_{01}$ and $A_{1}$ be sets of real numbers. Then $A_{01}=A_{1}$.
+= Let $B$ and $S$ be sets of real numbers. Then $B=S$.
+
+Let $A_{01}\subseteq A_1$ be sets of real numbers. Then $A_1\subseteq A_{01}$.
+= Let $B\subseteq S$ be sets of real numbers. Then $S\subseteq B$.
+
+We write $a_1\wedge a_2$ for the minimum of $a_1$ and $a_2$. Then $2\wedge3=2$.
+! unknown noun
+
+If $x_1>0$, then $x_1^2>0$.
+= If $y>0$, then $y^2>0$.
+
+Let $A$ be a set of real numbers. Then every $x_1\in A$ satisfies $x_1^2\ge0$.
+= Let $A$ be a set of real numbers. Then every $y\in A$ satisfies $y^2\ge0$.
+
+Let $x$ be a real number. Then $x_1^2\ge0$.
+! x_1 is not defined
+
+Let $x$ be a real number. If $x_1>x$, then $x_1-x>0$.
+= Let $x$ be a real number. If $y>x$, then $y-x>0$.
+
+Let $x$ be a real number. Let $x_1$ be a real number with $x_1>x$. Then $x_1-x>0$.
+= Let $x$ be a real number. Let $y$ be a real number with $y>x$. Then $y-x>0$.
+
+Let $f$ be a function on $\mathbb{R}$. Suppose that $x$ is a maximizer of $f$. Then $f(x_1)\le f(x)$ for every real number $x_1$.
+= Let $f$ be a function on $\mathbb{R}$. Suppose that $x$ is a maximizer of $f$. Then $f(y)\le f(x)$ for every real number $y$.
+
+Let $f_1$ and $f_2$ be functions from $\mathbb{R}$ to $\mathbb{R}$ with $f_1(x)\le f_2(x)$ for all real numbers $x$. Then $f_1(0)\le f_2(0)$.
+= Let $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$ with $g(x)\le h(x)$ for all real numbers $x$. Then $g(0)\le h(0)$.
+
+Let $A_1$ and $A_2$ be sets of real numbers. Then $A_1\cap A_2\subseteq A_1$.
+= Let $B$ and $S$ be sets of real numbers. Then $B\cap S\subseteq B$.
+
+If $n_0\ge1$, then $n_0^2\ge n_0$.
+= If $m\ge1$, then $m^2\ge m$.
+
+If $\alpha_1>0$, then $\alpha_1^2>0$.
+= If $x>0$, then $x^2>0$.
+
+If $f_1$ is positive, then $f_1\ne0$.
+! say what kind of object $f_1$ is, with a noun
+
+Let $z_0$ be a complex number. Suppose that $\overline{z_0}=z_0$. Then $z_0$ is real.
+= Let $x$ be a complex number. Suppose that $\overline{x}=x$. Then $x$ is real.
+
+Let $z_1$ be a complex number. If $\overline{z_1}=z_1$, then $z_1$ is real.
+= Let $x$ be a complex number. If $\overline{x}=x$, then $x$ is real.
+
+Let $z_1$ and $z_2$ be complex numbers. Then $\overline{z_1+z_2}=\overline{z_1}+\overline{z_2}$.
+= Let $x$ and $y$ be complex numbers. Then $\overline{x+y}=\overline{x}+\overline{y}$.
+
+Let $z_1$ and $z_2$ be complex numbers. Then $\overline{z_1z_2}=\overline{z_1}\,\overline{z_2}$.
+= Let $x$ and $y$ be complex numbers. Then $\overline{xy}=\overline{x}\,\overline{y}$.
+
+Let $z_1$ be a complex number. Then $z_1\overline{z_1}=\lvert z_1\rvert^2$.
+= Let $x$ be a complex number. Then $x\overline{x}=\lvert x\rvert^2$.
+
+Let $z_1$ be a complex number. Then $z_1\bar{z_1}=\lvert z_1\rvert^2$.
+= Let $x$ be a complex number. Then $x\bar{x}=\lvert x\rvert^2$.
+
+Then $z_1\overline{z_1}=\lvert z_1\rvert^2$ for every complex number $z_1$.
+= Then $x\overline{x}=\lvert x\rvert^2$ for every complex number $x$.
+
+For every complex number $z_1$ we have $\overline{\overline{z_1}}=z_1$.
+= For every complex number $x$ we have $\overline{\overline{x}}=x$.
+
+If $z_1$ is a complex number, then $\overline{\overline{z_1}}=z_1$.
+= If $x$ is a complex number, then $\overline{\overline{x}}=x$.
+
+Let $z'$ be a complex number. If $\overline{z'}=z'$, then $z'$ is real.
+= Let $x$ be a complex number. If $\overline{x}=x$, then $x$ is real.
+
+Let $x_1$ be a real number. If $\sqrt{x_1}=1$, then $x_1=1$.
+= Let $y$ be a real number. If $\sqrt{y}=1$, then $y=1$.
+
+Let $x_1$ be a real number. If $\frac{x_1}{2}=1$, then $x_1=2$.
+= Let $y$ be a real number. If $\frac{y}{2}=1$, then $y=2$.
+
+Let $x_1$ be a real number. If $\lfloor x_1\rfloor=1$, then $x_1\ge1$.
+= Let $y$ be a real number. If $\lfloor y\rfloor=1$, then $y\ge1$.
+
+Let $x_1$ be a real number. If $\widehat{x_1}=1$, then $x_1=2$.
+= Let $y$ be a real number. If $\widehat{y}=1$, then $y=2$.
+
+We write $\widehat{x}$ for $2x$. Let $x_1$ be a real number. If $\widehat{x_1}=2$, then $x_1=1$.
+= We write $\widehat{x}$ for $2x$. Let $y$ be a real number. If $\widehat{y}=2$, then $y=1$.
+
+We write $\hat x$ for $2x$. Let $x_1$ be a real number. If $\hat{x_1}=2$, then $x_1=1$.
+= We write $\hat x$ for $2x$. Let $y$ be a real number. If $\hat{y}=2$, then $y=1$.
+
+Let $z_1$ be a complex number. Then $\lvert\overline{z_1}\rvert=\lvert z_1\rvert$.
+= Let $x$ be a complex number. Then $\lvert\overline{x}\rvert=\lvert x\rvert$.
+
+Let $z_1$ be a complex number. Then $\overline{z_1^2}=\overline{z_1}^2$.
+= Let $x$ be a complex number. Then $\overline{x^2}=\overline{x}^2$.
+
+Let $z_1$ be a complex number. Then $\operatorname{Re}z_1=\frac{z_1+\overline{z_1}}2$.
+= Let $x$ be a complex number. Then $\operatorname{Re}x=\frac{x+\overline{x}}2$.
+
+Let $z_1$ be a complex number. Then $\overline{-z_1}=-\overline{z_1}$.
+= Let $x$ be a complex number. Then $\overline{-x}=-\overline{x}$.
+
+Let $z_1$ be a complex number with $z_1\ne0$. Then $z_1^{-1}=\overline{z_1}/\lvert z_1\rvert^2$.
+= Let $x$ be a complex number with $x\ne0$. Then $x^{-1}=\overline{x}/\lvert x\rvert^2$.
+
+Let $\bar{x_1}$ be a real number. Then $\bar{x_1}^2\ge0$.
+= Let $\bar{y}$ be a real number. Then $\bar{y}^2\ge0$.
+
+Let $w$ and $z_1$ be complex numbers. Then $\overline{w+z_1}=\overline{w}+\overline{z_1}$.
+= Let $w$ and $x$ be complex numbers. Then $\overline{w+x}=\overline{w}+\overline{x}$.
+
+Let $z'$ be a complex number. Then $\lvert\overline{z'}\rvert=\lvert z'\rvert$.
+= Let $x$ be a complex number. Then $\lvert\overline{x}\rvert=\lvert x\rvert$.
+
+Let $c$ be a real number. There is a real number $x_0$ with $x_0>c$. For all $x_1>x_0$ we have $x_1>c$.
+! x_0 is not defined outside the phrase that introduces it
+
+Let $c$ be a real number. There is an integer $n_0$ with $n_0>c$. For all $n\ge n_0$ we have $n>c$.
+! n_0 is not defined outside the phrase that introduces it
+
+Then $\varphi(2)>\psi(2)$ for all functions $\varphi$ and $\psi$ with $\varphi(x)>\psi(x)$ if $x>1$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $x_1$ and $x_2$ be real numbers. Then $x_1^4=1$ for $x_1^2=1$ and $x_2^2=1$.
+= Let $x_1$ and $x_2$ be real numbers. Then $x_1^4=1$ whenever $x_1^2=1$ and $x_2^2=1$.
+
+Let $\xi$ be a real number, and suppose that $\xi\ge n$ for all integers $n\le5$ and $\xi\ne5$. Then $\xi>5$.
+= Let $\xi$ be a real number and suppose that $\xi\ge n$ for all integers $n\le5$ and $\xi\ne5$. Then $\xi>5$.
+
+Suppose that $x_1=1$ and $x_2=2$. Then $x_1<x_2$.
+= Suppose that $y=1$ and $z=2$. Then $y<z$.
+
+Suppose that $\alpha=1$ and $\beta=2$. Then $\alpha<\beta$.
+= Suppose that $x=1$ and $y=2$. Then $x<y$.
+
+Let $G_1$ and $G_2$ be groups. Let $\varphi\colon G_1\to G_2$ be a homomorphism. If $\varphi$ is injective and $G_2$ is abelian, then $G_1$ is abelian.
+= Let $f$ and $g$ be groups. Let $x\colon f\to g$ be a homomorphism. If $x$ is injective and $g$ is abelian, then $f$ is abelian.
+
+Let $G_1$ be a group and let $H_1$ be a subgroup of $G_1$. If $G_1$ is finite, then $H_1$ is finite.
+= Let $f$ be a group and let $g$ be a subgroup of $f$. If $f$ is finite, then $g$ is finite.
+
+Let $G$ be a group and let $H_1$ and $H_2$ be normal subgroups of $G$. If $H_1\subseteq H_2$, then $H_1\cap H_2=H_1$.
+= Let $G$ be a group and let $f$ and $g$ be normal subgroups of $G$. If $f\subseteq g$, then $f\cap g=f$.
+
+Let $R_1$ be a commutative ring and let $I_1$ be an ideal of $R_1$. If $1\in I_1$, then $I_1=R_1$.
+= Let $x$ be a commutative ring and let $y$ be an ideal of $x$. If $1\in y$, then $y=x$.
+
+Let $R$ be a commutative ring and let $I_1$ and $I_2$ be ideals of $R$. Then $I_1\cap I_2$ is an ideal of $R$.
+= Let $R$ be a commutative ring and let $x$ and $y$ be ideals of $R$. Then $x\cap y$ is an ideal of $R$.
+
+Let $V$ be a vector space over a field $K$ and let $U_1$ and $U_2$ be subspaces of $V$. Then $U_1\cap U_2$ is a subspace of $V$.
+= Let $V$ be a vector space over a field $K$ and let $A$ and $B$ be subspaces of $V$. Then $A\cap B$ is a subspace of $V$.
+
+Let $V_1$ be a vector space over a field $K_1$. Then $0\in V_1$.
+= Let $x$ be a vector space over a field $A$. Then $0\in x$.
+
+Let $X_1$ and $X_2$ be topological spaces. Let $f\colon X_1\to X_2$ be a continuous map. If $X_1$ is compact and $f$ is surjective, then $X_2$ is compact.
+= Let $A$ and $B$ be topological spaces. Let $f\colon A\to B$ be a continuous map. If $A$ is compact and $f$ is surjective, then $B$ is compact.
+
+Let $X$ be a topological space and let $A_1$ and $A_2$ be closed subsets of $X$. Then $A_1\cup A_2$ is closed.
+= Let $X$ be a topological space and let $B$ and $S$ be closed subsets of $X$. Then $B\cup S$ is closed.
+
+Let $x_1$ and $x_2$ be elements of a group $G$. Then $(x_1x_2)^{-1}=x_2^{-1}x_1^{-1}$.
+= Let $y$ and $z$ be elements of a group $G$. Then $(yz)^{-1}=z^{-1}y^{-1}$.
+
+Let $G$ be a group and let $g_1,g_2\in G$. Then $(g_1g_2)^{-1}=g_2^{-1}g_1^{-1}$.
+= Let $G$ be a group and let $f,h\in G$. Then $(fh)^{-1}=h^{-1}f^{-1}$.
+
+Let $G$ be a graph and let $v_1$ and $v_2$ be vertices of $G$. If $v_1$ and $v_2$ are adjacent, then $v_1\ne v_2$.
+= Let $G$ be a graph and let $x$ and $y$ be vertices of $G$. If $x$ and $y$ are adjacent, then $x\ne y$.
+
+Let $z_1$ and $z_2$ be complex numbers. Then $\lvert z_1z_2\rvert=\lvert z_1\rvert\lvert z_2\rvert$.
+= Let $x$ and $y$ be complex numbers. Then $\lvert xy\rvert=\lvert x\rvert\lvert y\rvert$.
+
+Let $A_1$ and $A_2$ be $n\times n$ matrices. Then $\det(A_1A_2)=\det(A_1)\det(A_2)$.
+= Let $B$ and $S$ be $n\times n$ matrices. Then $\det(BS)=\det(B)\det(S)$.
+
+Let $f_1$ and $f_2$ be continuous functions on $[0,1]$. Then $f_1+f_2$ is continuous on $[0,1]$.
+= Let $g$ and $h$ be continuous functions on $[0,1]$. Then $g+h$ is continuous on $[0,1]$.
+
+Let $x_1$ and $x_2$ be vectors in $\mathbb{R}^n$. Then $\lVert x_1+x_2\rVert\le\lVert x_1\rVert+\lVert x_2\rVert$.
+= Let $y$ and $z$ be vectors in $\mathbb{R}^n$. Then $\lVert y+z\rVert\le\lVert y\rVert+\lVert z\rVert$.
+
+Let $K_1$ and $K_2$ be compact subsets of $\mathbb{R}$. Then $K_1\cup K_2$ is compact.
+= Let $A$ and $B$ be compact subsets of $\mathbb{R}$. Then $A\cup B$ is compact.
+
+Let $\mu_1$ and $\mu_2$ be measures on $X$. Then $\mu_1(\emptyset)=0$.
+! unknown noun
+
+Let $a_1$ and $a_2$ be positive real numbers. Then $\log(a_1a_2)=\log a_1+\log a_2$.
+= Let $x$ and $y$ be positive real numbers. Then $\log(xy)=\log x+\log y$.
+
+Let $a_1$ be a positive real number. Then $\sqrt{a_1^2}=a_1$.
+= Let $x$ be a positive real number. Then $\sqrt{x^2}=x$.
+
+Let $n_1$ and $n_2$ be positive integers with $n_1\mid n_2$. Then $n_1\le n_2$.
+= Let $m$ and $k$ be positive integers with $m\mid k$. Then $m\le k$.
+
+Let $x_1$ be a real number. Then $\lfloor x_1\rfloor\le x_1$.
+= Let $y$ be a real number. Then $\lfloor y\rfloor\le y$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $\max\{x_1,x_2\}\ge x_1$.
+= Let $y$ and $z$ be real numbers. Then $\max\{y,z\}\ge y$.
+
+Let $x_1$ be a real number. Then $e^{x_1}>0$.
+= Let $y$ be a real number. Then $e^{y}>0$.
+
+Let $x_1$ be a real number with $x_1\ne0$. Then $x_1^{-1}\ne0$.
+= Let $y$ be a real number with $y\ne0$. Then $y^{-1}\ne0$.
+
+Let $f$ be a differentiable function on $\mathbb{R}$ and let $x_1$ be a real number. If $f$ has a local maximum at $x_1$, then $f'(x_1)=0$.
+! unknown noun
+
+Let $f$ be a function on $\mathbb{R}$ and let $x_1$ be a real number. If $f$ is differentiable at $x_1$, then $f$ is continuous at $x_1$.
+= Let $f$ be a function on $\mathbb{R}$ and let $y$ be a real number. If $f$ is differentiable at $y$, then $f$ is continuous at $y$.
+
+Let $f$ be a continuous function on $[a_1,b_1]$. Then $f$ is bounded on $[a_1,b_1]$.
+= Let $f$ be a continuous function on $[x,y]$. Then $f$ is bounded on $[x,y]$.
+
+Let $X_1$ and $X_2$ be independent random variables. Then $\operatorname{Var}(X_1+X_2)=\operatorname{Var}(X_1)+\operatorname{Var}(X_2)$.
+= Let $A$ and $B$ be independent random variables. Then $\operatorname{Var}(A+B)=\operatorname{Var}(A)+\operatorname{Var}(B)$.
+
+Let $X_1$ and $X_2$ be random variables. Then $\mathbb{E}[X_1+X_2]=\mathbb{E}[X_1]+\mathbb{E}[X_2]$.
+= Let $A$ and $B$ be random variables. Then $\mathbb{E}[A+B]=\mathbb{E}[A]+\mathbb{E}[B]$.
+
+Let $x_1$ be a real number. Then $\lvert x_1\rvert\ge0$.
+= Let $y$ be a real number. Then $\lvert y\rvert\ge0$.
+
+Let $x_1$ be a real number. Then $|x_1|\ge0$.
+= Let $y$ be a real number. Then $|y|\ge0$.
+
+Let $x_1$ and $x_2$ be real numbers. Then $\frac{x_1+x_2}2\le\max(x_1,x_2)$.
+= Let $y$ and $z$ be real numbers. Then $\frac{y+z}2\le\max(y,z)$.
+
+Let $x_1$ be a real number. Then $\sin^2x_1+\cos^2x_1=1$.
+= Let $y$ be a real number. Then $\sin^2y+\cos^2y=1$.
+
+Let $x_1$ be a real number. Then $\sin x_1\le1$.
+= Let $y$ be a real number. Then $\sin y\le1$.
+
+Let $f$ be a continuous function on $\mathbb{R}$ and let $x_1$ be a real number. Then $\int_{x_1}^{x_1}f(x)\,dx=0$.
+= Let $f$ be a continuous function on $\mathbb{R}$ and let $y$ be a real number. Then $\int_{y}^{y}f(x)\,dx=0$.
+
+Let $n_1$ be a positive integer. Then $n_1!\ge1$.
+= Let $m$ be a positive integer. Then $m!\ge1$.
+
+Let $n_1$ and $k_1$ be positive integers with $k_1\le n_1$. Then $\binom{n_1}{k_1}\ge1$.
+= Let $m$ and $x$ be positive integers with $x\le m$. Then $\binom{m}{x}\ge1$.
+
+Let $n_1$ be a positive integer. Then $\sum_{k=1}^{n_1}k=\frac{n_1(n_1+1)}2$.
+= Let $m$ be a positive integer. Then $\sum_{k=1}^{m}k=\frac{m(m+1)}2$.
+
+Let $p_1$ be a prime. Then $\varphi(p_1)=p_1-1$.
+! \varphi is not defined
+
+Let $a_1$ and $b_1$ be integers. Then $a_1\equiv b_1\pmod 2$ if and only if $a_1-b_1$ is even.
+= Let $x$ and $y$ be integers. Then $x\equiv y\pmod 2$ if and only if $x-y$ is even.
+
+Let $n_1$ be a positive integer. Then $a^{n_1}\equiv a^{n_1}\pmod{n_1}$ for every integer $a$.
+= Let $m$ be a positive integer. Then $a^{m}\equiv a^{m}\pmod{m}$ for every integer $a$.
+
+Let $x_1$ be a real number. Then $x_1^2+2x_1+1=(x_1+1)^2$.
+= Let $y$ be a real number. Then $y^2+2y+1=(y+1)^2$.
+
+Let $x_1$ be a nonnegative real number. Then $\sqrt{x_1}^2=x_1$.
+= Let $y$ be a nonnegative real number. Then $\sqrt{y}^2=y$.
+
+Let $x_1$ be a real number. Then $e^{-x_1}>0$ and $\exp(x_1)>0$.
+= Let $y$ be a real number. Then $e^{-y}>0$ and $\exp(y)>0$.
+
+Let $A_1$ be a finite set of real numbers. Then $\lvert A_1\rvert\ge0$.
+= Let $B$ be a finite set of real numbers. Then $\lvert B\rvert\ge0$.
+
+Let $A_1$ be a nonempty bounded set of real numbers. Then $\inf A_1\le\sup A_1$.
+= Let $B$ be a nonempty bounded set of real numbers. Then $\inf B\le\sup B$.
+
+Let $f_1\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $(f_1\circ g)(0)=f_1(g(0))$.
+= Let $h\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $(h\circ g)(0)=h(g(0))$.
+
+Let $f_1\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f_1$ is injective, then $f_1(0)\ne f_1(1)$.
+= Let $g\colon\mathbb{R}\to\mathbb{R}$ be a function. If $g$ is injective, then $g(0)\ne g(1)$.
+
+Let $x_1,x_2,x_3$ be real numbers with $x_1\le x_2\le x_3$. Then $x_1\le x_3$.
+= Let $y,z,u$ be real numbers with $y\le z\le u$. Then $y\le u$.
+
+Let $x_1,x_2$ be real numbers. If $x_1<x_2$, then there is a rational number $q$ with $x_1<q<x_2$.
+= Let $y,z$ be real numbers. If $y<z$, then there is a rational number $q$ with $y<q<z$.
+
+Let $x_1$ be an irrational number. Then $x_1+1$ is irrational.
+= Let $y$ be an irrational number. Then $y+1$ is irrational.
+
+Let $c_1>0$ be a real number. Then there is a positive integer $N$ with $1/N<c_1$.
+= Let $x>0$ be a real number. Then there is a positive integer $N$ with $1/N<x$.
+
+Let $A_1$ be an invertible $n\times n$ matrix. Then $\det(A_1)\ne0$.
+= Let $B$ be an invertible $n\times n$ matrix. Then $\det(B)\ne0$.
+
+Let $A_1$ be an $n\times n$ matrix. Then $\det(A_1^\top)=\det(A_1)$.
+= Let $B$ be an $n\times n$ matrix. Then $\det(B^\top)=\det(B)$.
+
+Let $V$ be an inner product space and let $v_1,v_2\in V$. Then $\langle v_1,v_2\rangle=\langle v_2,v_1\rangle$.
+= Let $V$ be an inner product space and let $x,y\in V$. Then $\langle x,y\rangle=\langle y,x\rangle$.
+
+Let $v_1$ and $v_2$ be vectors in $\mathbb{R}^n$. Then $\langle v_1,v_2\rangle\le\lVert v_1\rVert\lVert v_2\rVert$.
+= Let $x$ and $y$ be vectors in $\mathbb{R}^n$. Then $\langle x,y\rangle\le\lVert x\rVert\lVert y\rVert$.
+
+Let $E_1$ and $E_2$ be events. Then $\mathbb{P}(E_1\cup E_2)\le\mathbb{P}(E_1)+\mathbb{P}(E_2)$.
+= Let $A$ and $B$ be events. Then $\mathbb{P}(A\cup B)\le\mathbb{P}(A)+\mathbb{P}(B)$.
+
+Let $X_1$ be a random variable with finite variance. Then $\operatorname{Var}(X_1)\ge0$.
+= Let $A$ be a random variable with finite variance. Then $\operatorname{Var}(A)\ge0$.
+
+Let $(X,d)$ be a metric space and let $x_1,x_2\in X$. Then $d(x_1,x_2)=d(x_2,x_1)$.
+= Let $(X,d)$ be a metric space and let $y,z\in X$. Then $d(y,z)=d(z,y)$.
+
+Let $G$ be a group and let $g_1\in G$. Then $g_1^{-1}g_1=e$.
+! $e$ is Euler's number where nothing says what it is, and this result is about the elements of a structure
+
+Let $S_1\subseteq S_2$ be sets of real numbers. Then $\sup S_1\le\sup S_2$.
+= Let $A\subseteq B$ be sets of real numbers. Then $\sup A\le\sup B$.
+
+Let $u_1$ be a real number. Then $-u_1=(-1)u_1$.
+= Let $x$ be a real number. Then $-x=(-1)x$.
+
+Let $h_1$ be a function from $\mathbb{R}$ to $\mathbb{R}$. Then $h_1$ is even if and only if $h_1(-x)=h_1(x)$ for all real numbers $x$.
+= Let $f$ be a function from $\mathbb{R}$ to $\mathbb{R}$. Then $f$ is even if and only if $f(-x)=f(x)$ for all real numbers $x$.
+
+Let $t_0$ be a real number. Then $\lim_{t\to t_0}t=t_0$.
+= Let $x$ be a real number. Then $\lim_{t\to x}t=x$.
+
+Let $f$ be a function on $\mathbb{R}$ and let $x_0$ be a real number. Then $f$ is continuous at $x_0$ if and only if $\lim_{x\to x_0}f(x)=f(x_0)$.
+= Let $f$ be a function on $\mathbb{R}$ and let $y$ be a real number. Then $f$ is continuous at $y$ if and only if $\lim_{x\to y}f(x)=f(y)$.
+
+Let $z_0$ be a complex number and let $r_0>0$. Then $z_0\in\{z\in\mathbb{C}:\lvert z-z_0\rvert<r_0\}$.
+= Let $x$ be a complex number and let $y>0$. Then $x\in\{z\in\mathbb{C}:\lvert z-x\rvert<y\}$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $\delta>0$ such that $f(x)\ge\delta$ if $|x|\le1$.
+! a condition behind `there is` or `no` on a letter that nothing introduces
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $x_0>0$ such that $f(x)\ge x_0$ for $x\ge x_0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is $y>0$ such that $f(x)\ge y$ for $x\ge y$.
+
+Then $\lim_{n_1\to\infty}(-1)^{2n_1}=1$.
+= Then $\lim_{m\to\infty}(-1)^{2m}=1$.
+
+Then $\lim_{n_1\to\infty}\frac1{n_1}=0$.
+= Then $\lim_{m\to\infty}\frac1{m}=0$.
+
+Then $\frac1{n_1}$ converges to $0$ as $n_1\to\infty$.
+= Then $\frac1{m}$ converges to $0$ as $m\to\infty$.
+
+Then $\{n_1:n_1\ge1\}$ is infinite.
+= Then $\{m:m\ge1\}$ is infinite.
+
+Let $x$ be a real number. Then $n_1>x$ for all sufficiently large $n_1$.
+= Let $x$ be a real number. Then $m>x$ for all sufficiently large $m$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $\lim_{n_1\to\infty}a_{n_1}=0$.
+= Let $(a_n)$ be a sequence of real numbers. Then $\lim_{m\to\infty}a_{m}=0$.
+
+Then $n_1^2\ge n_1$ for all $n_1\ge2$.
+= Then $m^2\ge m$ for all $m\ge2$.
+
+Then $\limsup_{n_1\to\infty}(-1)^{n_1}=1$.
+= Then $\limsup_{m\to\infty}(-1)^{m}=1$.
+
+Then $\{n_1^2:n_1\ge1\}$ is infinite.
+= Then $\{m^2:m\ge1\}$ is infinite.
+
+Then $\{n_1\in\mathbb{Z}:n_1\ge1\}$ is infinite.
+= Then $\{m\in\mathbb{Z}:m\ge1\}$ is infinite.
+
+Then $\sup\{\frac1{n_1}:n_1\ge1\}=1$.
+= Then $\sup\{\frac1{m}:m\ge1\}=1$.
+
+Let $x_1$ be a real number. If $x_1$ satisfies $x_1^2<1$, then $x_1<1$.
+= Let $y$ be a real number. If $y$ satisfies $y^2<1$, then $y<1$.
+
+If $x_1$ satisfies $x_1^2<1$, then $x_1<1$.
+= If $y$ satisfies $y^2<1$, then $y<1$.
+
+If $x'$ satisfies $x'^2<1$, then $x'<1$.
+= If $y$ satisfies $y^2<1$, then $y<1$.
+
+If $\alpha$ satisfies $\alpha^2<1$, then $\alpha<1$.
+= If $x$ satisfies $x^2<1$, then $x<1$.
+
+Suppose that $x_1$ satisfies $x_1^2<1$. Then $x_1<1$.
+= Suppose that $y$ satisfies $y^2<1$. Then $y<1$.
+
+Let $a$ and $b$ be positive integers and set $d_1\coloneqq\gcd(a,b)$. Then the greatest common divisor $d_1$ is at least $1$.
+! `the greatest common divisor`
+
+If $x_1$ and $x_2$ satisfy $x_1+x_2=1$, then $x_1=1-x_2$.
+= If $y$ and $z$ satisfy $y+z=1$, then $y=1-z$.
+
+If $\alpha$ and $\beta$ satisfy $\alpha+\beta=1$, then $\alpha=1-\beta$.
+= If $x$ and $y$ satisfy $x+y=1$, then $x=1-y$.
+
+Suppose that $x_1$ and $x_2$ are such that $x_1+x_2=1$. Then $x_1=1-x_2$.
+= Suppose that $y$ and $z$ are such that $y+z=1$. Then $y=1-z$.
+
+If a real number $x_1$ satisfies $x_1^2<1$, then $x_1<1$.
+= If a real number $y$ satisfies $y^2<1$, then $y<1$.
+
+If a real number $\alpha$ satisfies $\alpha^2<1$, then $\alpha<1$.
+= If a real number $x$ satisfies $x^2<1$, then $x<1$.
+
+Let $x_1$ be a real number that satisfies $x_1^2<1$. Then $x_1<1$.
+= Let $y$ be a real number that satisfies $y^2<1$. Then $y<1$.
+
+For every real number $x_1>0$ that satisfies $x_1<x_2$ for every $x_2\in\{3,4\}$ we have $x_1<5$.
+= For every real number $y>0$ that satisfies $y<z$ for every $z\in\{3,4\}$ we have $y<5$.
+
+A positive integer $n_1$ satisfies $n_1^2>4$ if $n_1>2$.
+= A positive integer $m$ satisfies $m^2>4$ if $m>2$.
+
+A prime $p_1$ satisfies $p_1^2>5$ if $p_1$ is odd.
+= A prime $q$ satisfies $q^2>5$ if $q$ is odd.
+
+Let $A$ be a set of real numbers. An element $x_1$ of $A$ satisfies $x_1^2>4$ if $x_1>2$.
+= Let $A$ be a set of real numbers. An element $y$ of $A$ satisfies $y^2>4$ if $y>2$.
+
+Every element $x_1$ of a finite set $A\subseteq\mathbb{R}$ satisfies $x_1\in A$.
+= Every element $y$ of a finite set $A\subseteq\mathbb{R}$ satisfies $y\in A$.
+
+Let $c$ be a real number. We have $n>c$ for all $n\ge n_0$.
+! n_0 is not defined
+
+Let $c$ be a real number. We have $x>c$ for all $x\ge x_0$.
+! x_0 is not defined
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n>0$ for all $n\ge n_0$.
+! n_0 is not defined
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge n_0$. Then $a_n\ge0$ for all $n\ge n_0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all $n\ge m$. Then $a_n\ge0$ for all $n\ge m$.
+
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all integers $n\ge n_0$. Then $a_n\ge0$ for all integers $n\ge n_0$.
+= Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n>0$ for all integers $n\ge m$. Then $a_n\ge0$ for all integers $n\ge m$.
+
+If $x>0$ and $k_1$ is a real number with $k_1>0$, then $k_1x>0$.
+= If $x>0$ and $n$ is a real number with $n>0$, then $nx>0$.
+
+If $x_1>0$, then $\log x_1/x_1<1$.
+! a function name before a quotient does not say what it applies to
+
+If $x_1>0$, then $\frac{\log x_1}{x_1}<1$.
+= If $y>0$, then $\frac{\log y}{y}<1$.
+
+Let $z_1$ be a complex number. Then $\overline{z_1}z_1=|z_1|^2$.
+= Let $x$ be a complex number. Then $\overline{x}x=|x|^2$.
+
+There is an integer $n_0$ such that $n^2>n$ for all integers $n\ge n_0$.
+= There is an integer $m$ such that $n^2>n$ for all integers $n\ge m$.
+
+If $a<b<c<d_1<e$, then $a<e$.
+= If $a<b<c<x<e$, then $a<e$.
+
+Suppose that $k_1>0$ and $x<k_1$. Then $\frac{x}{k_1}<1$.
+= Suppose that $n>0$ and $x<n$. Then $\frac{x}{n}<1$.
+
+Let $f$ be a function on $\mathbb{R}$. Then $f$ has a zero $a_1$, and $f(1)>0$ whenever $a_1>1$.
+! a_1 is not defined outside the phrase that introduces it
+
+Let $n>1$ be an integer. Then there are primes $p_1,\dots,p_{n_3}$ with $n=p_1\cdots p_{n_3}$, where $n_3$ is a positive integer.
+! $n$ is a variable here, and the where-clause would introduce it again
+
+Every real number $x_1>0$ satisfies $x_1^2>0$; moreover, $1>0$.
+= Every real number $y>0$ satisfies $y^2>0$; moreover, $1>0$.
+
+All real numbers $x_1$ and $x_2$ satisfy $x_1x_2\le\frac{x_1^2+x_2^2}{2}$, and equality holds if and only if $x_1=x_2$.
+= All real numbers $x_1$ and $x_2$ satisfy $x_1x_2\le\frac{x_1^2+x_2^2}{2}$ and equality holds if and only if $x_1=x_2$.
+
+Let $z_1$ and $z_2$ be complex numbers. Then $\overline{z_1}\,\overline{z_2}=\overline{z_1z_2}$.
+= Let $x$ and $y$ be complex numbers. Then $\overline{x}\,\overline{y}=\overline{xy}$.
+
+Then $\log x_1/x_1<1$ for every real number $x_1>0$.
+! a function name before a quotient does not say what it applies to
+
+Then $\frac{\log x_1}{x_1}<1$ for every real number $x_1>0$.
+= Then $\frac{\log y}{y}<1$ for every real number $y>0$.
+
+# Equations and conditions behind `for`, the letters of an earlier `there is`, estimates with one constant, and statements that several links join
+
+Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$ such that $N>5$. We have $a_N<1$.
+! nothing says for which $N$ the statement about $a_N$ holds
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $c>5$. $f(c)<1$ if $f(1)<1$.
+! c is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $c>5$. If $f(1)<1$, then $f(c)<1$.
+! c is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $c>5$. We have $f(c)<1$ if and only if $f(1)<1$.
+! c is not defined outside the phrase that introduces it
+
+Then there is an integer $n$ such that $n>5$. $n^2>25$ if $n>0$.
+! n is not defined outside the phrase that introduces it
+
+Then there is an integer $n$ such that $n>5$. If $n>0$, then $n^2>0$.
+! n is not defined outside the phrase that introduces it
+
+Then there is an integer $n$ such that $n>5$. We have $n^2>0$ for $n>0$.
+! n is not defined outside the phrase that introduces it
+
+Then there is a real number $x$ such that $x>5$. If $x>0$, then $x^2>0$.
+! x is not defined outside the phrase that introduces it
+
+Then there is a real number $x$ such that $x>5$. Hence $x^2>25$ if $x>0$.
+! x is not defined outside the phrase that introduces it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x>M$ we have $f(x)>0$.
+! nothing says what $M$ is, which this range alone names
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We have $f(x)>0$ for all $x>M$.
+! nothing says what $M$ is, which this range alone names
+
+Let $(a_n)$ be a sequence of real numbers. Then for every integer $n\ge N$ we have $a_n>0$.
+! nothing says what $N$ is, which this range alone names
+
+Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that $N>3$. For all $n\ge N$ we have $a_n>0$.
+! N is not defined outside the phrase that introduces it
+
+Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that $N>3$. For all integers $n\ge N$ we have $a_n>0$.
+! N is not defined outside the phrase that introduces it
+
+Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that $N>3$. Then for all integers $n\ge N$ we have $a_n>0$.
+! N is not defined outside the phrase that introduces it
+
+Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that $N>3$. For every integer $n\ge N$ we have $a_n>0$.
+! N is not defined outside the phrase that introduces it
+
+Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that $N>3$. For every $n\ge N$ we have $a_n>0$.
+! N is not defined outside the phrase that introduces it
+
+Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that $N>3$. For $n\ge N$ we have $a_n>0$.
+! N is not defined outside the phrase that introduces it
+
+Let $c$ be a real number. Then there is an integer $N$ such that $N>c$. For every $\varepsilon>0$ and every integer $N>1/\varepsilon$ we have $1/N<\varepsilon$.
+= Let $c$ be a real number. Then there is an integer $N$ such that $N>c$. For every $x>0$ and every integer $N>1/x$ we have $1/N<x$.
+
+Let $c$ be a real number. Then there is an integer $N$ such that $N>c$. For every $\varepsilon>0$ and all integers $N>1/\varepsilon$ we have $1/N<\varepsilon$.
+= Let $c$ be a real number. Then there is an integer $N$ such that $N>c$. For every $x>0$ and all integers $N>1/x$ we have $1/N<x$.
+
+Let $c$ be a real number. Then there is an integer $N$ such that $N>c$. For all $\varepsilon>0$ there is an integer $N$ with $1/N<\varepsilon$.
+= Let $c$ be a real number. Then there is an integer $N$ such that $N>c$. For all $x>0$ there is an integer $N$ with $1/N<x$.
+
+Let $c$ be a real number. Then there is an integer $N$ such that $N>c$. For all $\varepsilon>0$ there is an integer $N$ such that $1/n<\varepsilon$ for all integers $n\ge N$.
+= Let $c$ be a real number. Then there is an integer $N$ such that $N>c$. For all $x>0$ there is an integer $N$ such that $1/n<x$ for all integers $n\ge N$.
+
+Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that $a_n>0$ for all integers $n\ge N$. Moreover, for every $\varepsilon>0$ there is an integer $N$ such that $|a_n|<\varepsilon$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that $a_n>0$ for all integers $n\ge N$. Moreover, for every $x>0$ there is an integer $N$ such that $|a_n|<x$ for all $n\ge N$.
+
+Let $x$ be a real number. There is a real number $y$ with $y>x$, and $z>x$ for all $z>y$.
+= Let $x$ be a real number. There is a real number $y$ with $y>x$, and for all $z>y$ we have $z>x$.
+
+Let $z\in\mathbb{C}$. Then $z^4=1$ for $z=1$ and $z=-1$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $z\in\mathbb{C}$. Then $z^4=1$ for $z=1$, $z=-1$, and $z=\mathrm{i}$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $z\in\mathbb{C}$. For $z=\mathrm{i}$ and $z=-\mathrm{i}$ we have $z^2=-1$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $z\in\mathbb{C}$. Then $z^4=1$ for $z=1$ or $z=-1$.
+! `for` before conditions with `or` does not say whether the statement holds in every case or in one of them
+
+Let $z\in\mathbb{C}$. Then $z^4=1$ for $z=1$ and for $z=-1$.
+! the words do not say whether both conditions hold at once
+
+Let $w$ and $z$ be complex numbers. Then $wz=1$ for $w=1$ and $z=1$.
+= Let $w$ and $z$ be complex numbers. Then $wz=1$ whenever $w=1$ and $z=1$.
+
+Let $S$ be a set of real numbers. Then $|S|=2$ for $S=\{1,2\}$ and $S=\{3,4\}$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $A$ be a set of real numbers. For $A=[0,1]$ and $A=[0,2]$ we have $1\in A$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $x$ be a real number. Then $x^2\ge1$ for $|x|=1$ and $|x|=2$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $x$ be a real number. For $|x|=1$ and $|x|=2$ we have $x^2\ge1$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $x$ be a real number. Then $x^2\ge1$ for $x^2=1$ and $x^2=4$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)^2\ge1$ for $f(x)=1$ and $f(x)=2$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $x$ and $y$ be real numbers. Then $x+y=3$ for $x=1$ and $y=2$.
+= Let $x$ and $y$ be real numbers. Then $x+y=3$ whenever $x=1$ and $y=2$.
+
+Let $A=[0,1]$. For $A=[0,2]$ we have $2\in A$.
+! the text defines $A$, so an equation after `for` cannot give it another value
+
+Let $A=[0,1]$. Then $2\in A$ for $A=[0,2]$.
+! the text defines $A$, so an equation after `for` cannot give it another value
+
+Let $a=1$. Then $a^2=4$ for $a=2$.
+! the text defines $a$, so an equation after `for` cannot give it another value
+
+Let $v\in\mathbb{R}^2$. Then $|v|=1$ for $v=(1,0)$ and $v=(0,1)$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $f(0)=0$ for $f=g$ and $g(0)=0$.
+! the last formula may be a further condition or a further statement
+
+Let $x$ be a real number. Then $x^2>x$ for $x<0$ and $x>1$.
+! the last formula may be a further condition or a further statement about $x$
+
+Let $x$ be a real number. For $x<0$ and $x>1$ we have $x^2>x$.
+! the conditions on $x$ exclude each other
+
+We have $x^2>x$ for $x<0$ and $x>1$.
+! the conditions on a number of this statement exclude each other, with those that hold from the sentences or the `if` before it
+
+We have $x^2>x$ for all real numbers $x<0$ and $x>1$.
+! two phrases introduce $x$, and the statement would be about the second one alone
+
+Let $F\colon\mathbb{R}\to\mathbb{R}$ and $G\colon\mathbb{R}\to\mathbb{R}$ be functions. Then $H(0)=0$ for $H=F$ and $H=G$.
+! F is not defined
+
+Let $f$, $g$ and $h$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $f(0)=0$ for $f=g$ and $f=h$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $n$ be an integer. Then $n^2$ is even for $\gcd(n,4)=2$ and $\gcd(n,4)=4$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $|x|=1$ and $|y|=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ whenever $|x|=1$ and $|y|=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $x^2=1$ and $y^2=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ whenever $x^2=1$ and $y^2=1$.
+
+Let $x$ and $y$ be real numbers. Then $x=2$ for $x+y=3$ and $x-y=1$.
+= Let $x$ and $y$ be real numbers. Then $x=2$ whenever $x+y=3$ and $x-y=1$.
+
+Let $x$ and $y$ be real numbers. Then $x+y=1$ for $x=1$ and $|y|=0$.
+= Let $x$ and $y$ be real numbers. Then $x+y=1$ whenever $x=1$ and $|y|=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)+f(1)=3$ for $f(0)=1$ and $f(1)=2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)+f(1)=3$ whenever $f(0)=1$ and $f(1)=2$.
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $f(0)+g(0)=3$ for $f(0)=1$ and $g(0)=2$.
+= Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $f(0)+g(0)=3$ whenever $f(0)=1$ and $g(0)=2$.
+
+Let $x$, $y$ and $z$ be real numbers. Then $x^2+y^2+z^2=3$ for $|x|=1$, $|y|=1$ and $|z|=1$.
+! the last formula may be a further condition or a further statement
+
+Let $x$, $y$ and $z$ be real numbers. Then $x^2+y^2+z^2=3$ for $|x|=1$, $|y|=1$, and $|z|=1$.
+! the last formula may be a further condition or a further statement
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $|x|=1$, and $|y|=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $|x|=1$. Then $|y|=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ for $|x|=1$ and $|y|\ge1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ whenever $|x|=1$ and $|y|\ge1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ for $|x|\ge1$ and $|y|=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ whenever $|x|\ge1$ and $|y|=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ for $x>1$ and $|y|=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ whenever $x>1$ and $|y|=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ for $|x|\ge1$ and $|y|\ge1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ whenever $|x|\ge1$ and $|y|\ge1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=2$ for $x=1$ and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=2$ for $x=1$. Then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=2$ for $|x|=1$ and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=2$ for $|x|=1$. Then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=2$ for $x>1$ and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=2$ for $x>1$. Then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=2$ for $x^2=1$ and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=2$ for $x^2=1$. Then $f(0)=0$.
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$ and let $x$ be a real number. Then $g(x)=1$ for $|x|=1$ and $f(x)=2$.
+! the last formula may be a further condition or a further statement
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$ and let $x$ be a real number. Then $g(x)=1$ for $f(x)=2$ and $f(0)=1$.
+= Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$ and let $x$ be a real number. Then $g(x)=1$ whenever $f(x)=2$ and $f(0)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=1$ for $f(1)=1$ and $f(2)=1$.
+! the last formula may be a further condition or a further statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)\ge2$ for $|x|\ge1$ and $f(0)\ge0$.
+! the last formula may be a further condition or a further statement
+
+Let $x$ and $y$ be real numbers. We have $x^2+y^2=2$ for $|x|=1$ and $|y|=1$, and $x^2\ge0$.
+= Let $x$ and $y$ be real numbers. We have $x^2+y^2=2$ for $|x|=1$ and $|y|=1$. Then $x^2\ge0$.
+
+Let $x$ and $y$ be real numbers. Suppose that $x^2+y^2=2$ for $|x|=1$ and $|y|=1$. Then $x=1$.
+= Let $x$ and $y$ be real numbers. Suppose that $x^2+y^2=2$ whenever $|x|=1$ and $|y|=1$. Then $x=1$.
+
+Let $m$ and $n$ be integers. Then $m^2+n^2$ is even for $|m|=1$ and $|n|=1$.
+= Let $m$ and $n$ be integers. Then $m^2+n^2$ is even whenever $|m|=1$ and $|n|=1$.
+
+Let $m$ and $n$ be integers. Then $m^2+n^2$ is even for $m\equiv1\pmod2$ and $n\equiv1\pmod2$.
+= Let $m$ and $n$ be integers. Then $m^2+n^2$ is even whenever $m\equiv1\pmod2$ and $n\equiv1\pmod2$.
+
+Let $z\in\mathbb{C}$. Then $z=1+\mathrm{i}$ for $\Re z=1$ and $\Im z=1$.
+= Let $z\in\mathbb{C}$. Then $z=1+\mathrm{i}$ whenever $\Re z=1$ and $\Im z=1$.
+
+Let $A$ and $B$ be finite sets. Then $|A\cup B|\le5$ for $|A|=2$ and $|B|=3$.
+= Let $A$ and $B$ be finite sets. Then $|A\cup B|\le5$ whenever $|A|=2$ and $|B|=3$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)\ge2$ for $x\ge1$ and $f(0)\ge0$.
+! the last formula may be a further condition or a further statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)\ge2$ for $x\ge1$ and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)\ge2$ for $x\ge1$. Then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=2$ for $x=1$ and $f(0)>0$.
+! the last formula may be a further condition or a further statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for $x\ge1$ and $f(0)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for $x\ge1$. Then $f(0)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\ge1$ and $f(0)\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge2$ for all $x\ge1$. Then $f(0)\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for $|x|>1$ and $f(0)<0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for $|x|>1$. Then $f(0)<0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)>0$ for $|x|>1$ and $f(0)<0$.
+! the last formula may be a further condition or a further statement
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$ and let $x$ be a real number. Then $f(x)>0$ for $|x|>1$ and $g(x)>0$.
+! the condition after `and` at the end names no letter of the range before it
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$ and let $x$ be a real number. Then $f(x)>0$ for $x>1$ and $g(x)>0$.
+! the condition after `and` at the end names no letter of the range before it
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$ and let $x$ be a real number. Then $f(x)>0$ for $g(x)>1$ and $f(0)>0$.
+! the last formula may be a further condition or a further statement
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2>2$ for $x>1$ and $|y|>1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2>2$ whenever $x>1$ and $|y|>1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2>2$ for $x>1$ and $y^2>1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2>2$ whenever $x>1$ and $y^2>1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2>1$ for $|x|>1$ and $y^2\ge0$.
+! the condition after `and` at the end names no letter of the range before it
+
+Let $x$ and $y$ be real numbers. Then $x^2>1$ for $x>1$ and $y^2\ge0$.
+! the condition after `and` at the end names no letter of the range before it
+
+Let $x$ be a real number. Then $x^2>1$ for $|x|>1$ and $x^2\ge0$.
+= Let $x$ be a real number. Then $x^2>1$ whenever $|x|>1$ and $x^2\ge0$.
+
+Let $x$ and $y$ be real numbers. Then $x^2>1$ for $|x|>1$ and $|y|\ge0$.
+! the condition after `and` at the end names no letter of the range before it
+
+Let $x$ be a real number. Then $x^4>1$ for $x^2>1$ and $x^2=1$.
+! the last formula may be a further condition or a further statement
+
+Let $x$ and $y$ be real numbers. Suppose that $x+y>2$ for $|x|>1$ and $|y|=1$. Then $x=1$.
+= Let $x$ and $y$ be real numbers. Suppose that $x+y>2$ whenever $|x|>1$ and $|y|=1$. Then $x=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $|x|=1$ and $|y|=1$ and $xy\le1$.
+! the last formula may be a further condition or a further statement
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $f(x)=0$ for $x>a$ and $f(a)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $f(x)=0$ for $x>a$. Then $f(a)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ and $x$ be real numbers. Then $f(x)=0$ for $x>a$ and $f(a)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ and $x$ be real numbers. Then $f(x)=0$ for $x>a$. Then $f(a)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=0$ for $x=0$ and $\lim_{x\to\infty}f(x)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=0$ for $x=0$. Then $\lim_{x\to\infty}f(x)=1$.
+
+Let $x$ and $y$ be real numbers. Then $x=1$ for $x+y=3$ and $y=2$.
+= Let $x$ and $y$ be real numbers. Then $x=1$ whenever $x+y=3$ and $y=2$.
+
+Let $x$ and $y$ be real numbers. Then $x>0$ for $x+y>3$ and $y<2$.
+= Let $x$ and $y$ be real numbers. Then $x>0$ whenever $x+y>3$ and $y<2$.
+
+Let $x$ and $y$ be real numbers. Then $x>0$ for $x+y>3$ and $y=2$.
+! the range and the equation are both about $y$
+
+Let $x$ be a real number and let $A$ be a set of real numbers. Then $x^2=1$ for $|x|=1$ and $A=\emptyset$.
+! the last formula may be a further condition or a further statement
+
+Let $x$ and $y$ be real numbers. Then $x^2=1$ for $|x|=1$ and $|y|=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2=1$ whenever $|x|=1$ and $|y|=1$.
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$ and let $x$ be a real number. Then $f(x)=1$ for $|x|=1$ and $g(0)=2$.
+= Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$ and let $x$ be a real number. Then $f(x)=1$ for $|x|=1$. Then $g(0)=2$.
+
+For all real numbers $x$ and $y$, we have $x^2+y^2=2$ for $|x|=1$ and $|y|=1$.
+= For all real numbers $x$ and $y$, we have $x^2+y^2=2$ whenever $|x|=1$ and $|y|=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=x$ for $x>0$ and $f(0)=1$. Then $f(1)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)=x$ whenever $x>0$ and $f(0)=1$. Then $f(1)=1$.
+
+Let $f(x)=x$ for $x>0$ and $f(0)=1$. Then $f(1)=1$.
+= Let $f(x)=x$ whenever $x>0$ and $f(0)=1$. Then $f(1)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all real numbers $x$, we have $f(x)=2$ for $x=1$ and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all real numbers $x$, we have $f(x)=2$ for $x=1$. Then $f(0)=0$.
+
+Let $m$ and $n$ be integers. Then $mn$ is odd for $m^2=1$ and $n^2=1$.
+= Let $m$ and $n$ be integers. Then $mn$ is odd whenever $m^2=1$ and $n^2=1$.
+
+Let $m$ and $n$ be integers. Then $m+n$ is even for $m\equiv1\pmod2$ and $|n|=1$.
+= Let $m$ and $n$ be integers. Then $m+n$ is even whenever $m\equiv1\pmod2$ and $|n|=1$.
+
+Equality holds for $|x|=1$ and $|y|=1$.
+! the words do not say which inequality they mean, and under which conditions
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2\le 2$ for $|x|\le1$ and $|y|\le1$, with equality for $|x|=1$ and $|y|=1$.
+! the equality may be that of the last inequality alone or of both
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $x^2=1$ and $|y|=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ whenever $x^2=1$ and $|y|=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $|x|=1$ and $y^2=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ whenever $|x|=1$ and $y^2=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ for $x^2\ge1$ and $y^2\ge1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ whenever $x^2\ge1$ and $y^2\ge1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ for $x^2\ge1$ and $y^2=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2\ge2$ whenever $x^2\ge1$ and $y^2=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $x=1$ and $y^2=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ whenever $x=1$ and $y^2=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $x^2=1$ and $y=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ whenever $x^2=1$ and $y=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $x>0$ and $y^2=1$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ whenever $x>0$ and $y^2=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^4>1$ for $x^2>1$ and $y^4\ge0$.
+! the condition after `and` at the end names no letter of the range before it
+
+Let $x$ and $y$ be real numbers. Then $x+y=2$ for $\sqrt{x}=1$ and $\sqrt{y}=1$.
+= Let $x$ and $y$ be real numbers. Then $x+y=2$ whenever $\sqrt{x}=1$ and $\sqrt{y}=1$.
+
+Let $x$ and $y$ be real numbers. Then $x+y=2$ for $2x=2$ and $2y=2$.
+= Let $x$ and $y$ be real numbers. Then $x+y=2$ whenever $2x=2$ and $2y=2$.
+
+Let $x$ and $y$ be real numbers. Then $x+y=0$ for $\frac{x}{2}=1$ and $\frac{y}{2}=-1$.
+= Let $x$ and $y$ be real numbers. Then $x+y=0$ whenever $\frac{x}{2}=1$ and $\frac{y}{2}=-1$.
+
+Let $x$ and $y$ be real numbers. Then $xy=0$ for $\sin x=0$ and $\cos y=0$.
+= Let $x$ and $y$ be real numbers. Then $xy=0$ whenever $\sin x=0$ and $\cos y=0$.
+
+Let $x$ be a real number. Then $x=1$ for $x^2=1$ and $x>0$.
+= Let $x$ be a real number. Then $x=1$ whenever $x^2=1$ and $x>0$.
+
+Let $x$ be a real number. Then $x=1$ for $|x|=1$ and $x>0$.
+= Let $x$ be a real number. Then $x=1$ whenever $|x|=1$ and $x>0$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $1=x^2$ and $1=y^2$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $|x|=1$ and $1=|y|$.
+= Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ whenever $|x|=1$ and $1=|y|$.
+
+Let $\hat x$ and $\hat y$ be real numbers. Then $\hat x+\hat y\le2$ for $|\hat x|=1$ and $|\hat y|=1$.
+= Let $\hat x$ and $\hat y$ be real numbers. Then $\hat x+\hat y\le2$ whenever $|\hat x|=1$ and $|\hat y|=1$.
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $f(1)+g(1)=1$ for $f(0)=0$ and $g(0)=1$.
+= Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then $f(1)+g(1)=1$ whenever $f(0)=0$ and $g(0)=1$.
+
+Let $u$ and $v$ be vectors in $\mathbb{R}^3$. Then $\|u+v\|\le2$ for $\|u\|=1$ and $\|v\|=1$.
+= Let $u$ and $v$ be vectors in $\mathbb{R}^3$. Then $\|u+v\|\le2$ whenever $\|u\|=1$ and $\|v\|=1$.
+
+Let $u$ and $v$ be vectors in $\mathbb{R}^3$. Then $|\langle u,v\rangle|\le1$ for $\|u\|=1$ and $\|v\|\le1$.
+= Let $u$ and $v$ be vectors in $\mathbb{R}^3$. Then $|\langle u,v\rangle|\le1$ whenever $\|u\|=1$ and $\|v\|\le1$.
+
+Let $z$ and $w$ be complex numbers. Then $|zw|=1$ for $|z|=1$ and $|w|=1$.
+= Let $z$ and $w$ be complex numbers. Then $|zw|=1$ whenever $|z|=1$ and $|w|=1$.
+
+Let $z$ and $w$ be complex numbers. Then $|zw|=1$ for $z^2=1$ and $w^2=1$.
+= Let $z$ and $w$ be complex numbers. Then $|zw|=1$ whenever $z^2=1$ and $w^2=1$.
+
+Let $a$ and $b$ be integers. Then $\gcd(a,b)=1$ for $a^2=1$ and $b=1$.
+= Let $a$ and $b$ be integers. Then $\gcd(a,b)=1$ whenever $a^2=1$ and $b=1$.
+
+Let $x$ and $y$ be real numbers. Then $x^2+y^2=2$ for $x^2=y^2$ and $x^2=1$.
+! two equations after `for` with the same left side stand for two cases, and they are read only as values of a number
+
+Let $x$ and $y$ be real numbers. Then $x=y$ for $x^3=y^3$ and $x^2=1$.
+= Let $x$ and $y$ be real numbers. Then $x=y$ whenever $x^3=y^3$ and $x^2=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=0$ for $x\ne0$ and $f(0)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=0$ for $x\ne0$. Then $f(0)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for $x\neq0$ and $f(0)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for $x\neq0$. Then $f(0)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=x^2$ for $x\in[0,1]$ and $f(2)=5$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=x^2$ for $x\in[0,1]$. Then $f(2)=5$.
+
+Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function and let $x$ and $y$ be real numbers. Then $f(x,y)=0$ for $x^2+y^2=1$ and $f(0,0)=1$.
+= Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function and let $x$ and $y$ be real numbers. Then $f(x,y)=0$ for $x^2+y^2=1$. Then $f(0,0)=1$.
+
+Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function and let $x$ and $y$ be real numbers. Then $f(x,y)=0$ for $x^2+y^2=1$ and $f(x,0)=1$.
+= Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function and let $x$ and $y$ be real numbers. Then $f(x,y)=0$ for $x^2+y^2=1$. Then $f(x,0)=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $|f(x)|\le1$ for $x>a$ and $f(a)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a real number. Then $|f(x)|\le1$ for $x>a$. Then $f(a)=0$.
+
+Let $n$ be a positive integer. Then $\binom{n}{k}=0$ for $k>n$ and $\binom nn=1$.
+= Let $n$ be a positive integer. Then $\binom{n}{k}=0$ for $k>n$. Then $\binom nn=1$.
+
+Let $V$ be a vector space and let $T\colon V\to V$ be a linear map. Then $T(x+y)=T(x)+T(y)$ for $x,y\in V$ and $T(0)=0$.
+= Let $V$ be a vector space and let $T\colon V\to V$ be a linear map. Then $T(x+y)=T(x)+T(y)$ for $x,y\in V$. Then $T(0)=0$.
+
+Let $(X,d)$ be a metric space and let $x,y\in X$. Then $d(x,y)>0$ for $x\ne y$ and $d(x,x)=0$.
+= Let $(X,d)$ be a metric space and let $x,y\in X$. Then $d(x,y)>0$ for $x\ne y$. Then $d(x,x)=0$.
+
+Let $x$ and $y$ be real numbers. Then $x+y<3$ for $|x|=1$ and $|y|<2$.
+= Let $x$ and $y$ be real numbers. Then $x+y<3$ whenever $|x|=1$ and $|y|<2$.
+
+Let $x$ and $y$ be real numbers. Then $\sin(x+y)=0$ for $x=0$ and $\sin y=0$.
+= Let $x$ and $y$ be real numbers. Then $\sin(x+y)=0$ whenever $x=0$ and $\sin y=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ and $c$ be real numbers. Then $f(x)=x+c$ for $x>0$ and $f(0)=c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ and $c$ be real numbers. Then $f(x)=x+c$ for $x>0$. Then $f(0)=c$.
+
+Let $A$ and $B$ be real $n\times n$ matrices. Then $AB=BA$ for $A^2=A$ and $B^2=B$.
+= Let $A$ and $B$ be real $n\times n$ matrices. Then $AB=BA$ whenever $A^2=A$ and $B^2=B$.
+
+Let $y$ be a real number. Then $x+y<3$ for all $x<1$ and $|y|=1$.
+= Let $y$ be a real number. Then $x+y<3$ for all $x<1$. Then $|y|=1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $x=1$ for $x^2=1$ and $f(x)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $x=1$ whenever $x^2=1$ and $f(x)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $x\ge1$ for $x>0$ and $f(x)>0$.
+! the condition after `and` at the end names no letter of the range before it
+
+Let $x$ be a real number. Then $x^3=x$ for $x=0$ or $|x|=1$.
+! `for` before conditions with `or` does not say whether the statement holds in every case or in one of them
+
+Let $x$ be a real number. Then $x^3=x$ for $x=0$ or $x^2=1$.
+! `for` before conditions with `or` does not say whether the statement holds in every case or in one of them
+
+Let $x$ and $y$ be real numbers. Then $xy=0$ for $x=0$ or $|y|=0$.
+! `for` before conditions with `or` does not say whether the statement holds in every case or in one of them
+
+Let $x$ be a real number. Then $x^2\ge x$ for $x\le0$ or $|x|=2$.
+! `for` before conditions with `or` does not say whether the statement holds in every case or in one of them
+
+Let $x$ be a real number. Then $x^2\ge x$ for $x\le0$ or $x\ge1$.
+! `for` before conditions with `or` does not say whether the statement holds in every case or in one of them
+
+Let $x$ be a real number. For $x=0$ or $|x|=1$ we have $x^3=x$.
+! `for` before conditions with `or` does not say whether the statement holds in every case or in one of them
+
+Then $x^3=x$ for $x=0$ or $x=1$.
+! `for` before conditions with `or` does not say whether the statement holds in every case or in one of them
+
+Let $a$ be a real number. Then $a^2=1$ for $a=1$ or $a=-1$.
+! `for` before conditions with `or` does not say whether the statement holds in every case or in one of them
+
+Let $(a_n)$ be a sequence of real numbers, and let $N$ and $n$ be integers. Then $a_n=0$ for $n>N$ and $a_N=1$.
+= Let $(a_n)$ be a sequence of real numbers. Let $N$ and $n$ be integers. Then $a_n=0$ for $n>N$ and $a_N=1$.
+
+Let $(a_n)$ be a sequence of real numbers, and let $N$ be an integer. Then $a_n=0$ for $n>N$ and $a_N=1$.
+= Let $(a_n)$ be a sequence of real numbers. Let $N$ be an integer. Then $a_n=0$ for $n>N$ and $a_N=1$.
+
+Let $(a_n)$ be a sequence of real numbers, and let $N$ and $n$ be integers. Then $a_n=0$ for $n>N$ and $a_N>0$.
+= Let $(a_n)$ be a sequence of real numbers. Let $N$ and $n$ be integers. Then $a_n=0$ for $n>N$ and $a_N>0$.
+
+Let $(a_n)$ be a sequence of real numbers, and let $N$ and $n$ be integers. Then $a_n\ge0$ for $n>N$ and $a_N>0$.
+= Let $(a_n)$ be a sequence of real numbers. Let $N$ and $n$ be integers. Then $a_n\ge0$ for $n>N$ and $a_N>0$.
+
+Let $(a_n)$ be a sequence of real numbers, and let $m$ and $n$ be integers. Then $a_n+a_m>0$ for $a_n>0$ and $a_m>0$.
+= Let $(a_n)$ be a sequence of real numbers. Let $m$ and $n$ be integers. Then $a_n+a_m>0$ for $a_n>0$ and $a_m>0$.
+
+Let $(a_n)$ be a sequence of real numbers, and let $m$ and $n$ be integers. Then $a_n+a_m=2$ for $a_n=1$ and $a_m=1$.
+= Let $(a_n)$ be a sequence of real numbers. Let $m$ and $n$ be integers. Then $a_n+a_m=2$ for $a_n=1$ and $a_m=1$.
+
+Let $(a_n)$ be a sequence of real numbers, and let $n$ be an integer. Then $a_{n+1}=1$ for $a_n=1$ and $n>1$.
+= Let $(a_n)$ be a sequence of real numbers. Let $n$ be an integer. Then $a_{n+1}=1$ for $a_n=1$ and $n>1$.
+
+Let $x_i$ and $x_j$ be real numbers. Then $x_i+x_j=2$ for $x_i=1$ and $x_j=1$.
+= Let $x_i$ and $x_j$ be real numbers. Then $x_i+x_j=2$ whenever $x_i=1$ and $x_j=1$.
+
+Let $(a_n)$ be a sequence of real numbers, and let $N$ and $n$ be integers. Suppose that $a_n=0$ for $n>N$ and $a_N=1$. Then $a_{N+1}=0$.
+= Let $(a_n)$ be a sequence of real numbers. Let $N$ and $n$ be integers. Suppose that $a_n=0$ for $n>N$ and $a_N=1$. Then $a_{N+1}=0$.
+
+Let $\hat x$ and $\hat y$ be real numbers. Then $\hat x+\hat y>0$ for $\hat x>0$ and $\hat y>0$.
+= Let $\hat x$ and $\hat y$ be real numbers. Then $\hat x+\hat y>0$ whenever $\hat x>0$ and $\hat y>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Suppose that $f(x)>0$ for $x>0$ and $f(0)=0$. Then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Suppose that $f(x)>0$ whenever $x>0$ and $f(0)=0$. Then $f(1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Every real number $x>0$ satisfies $x^2>0$, and so $x\ne0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Every real number $x>0$ satisfies $x^2>0$ and $x\ne0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. All real numbers $x$ and $y$ satisfy $x^2\ge0$, and $y^2\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. All real numbers $x$ and $y$ satisfy $x^2\ge0$ and $y^2\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. Then $f$ has a zero $a$, and $f(1)>0$ whenever $a>1$.
+! $a$ is a sequence
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function, let $A\subseteq\mathbb{R}$, let $c$ be a real number and let $(a_n)$ be a sequence of real numbers. For $f(x)=x+1$ we have $f(0)=1$.
+! nothing says whether the condition is meant for every $x$ or for one $x$
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then there is a real number $t$ such that $f$ is continuous and $f(x)>0$ for all $x>t$.
+! the range is about $t$, and the statement under it does not name $t$
+
+Let $f$ and $g$ be functions from $\mathbb{R}$ to $\mathbb{R}$. Then there is a real number $y$ such that $f$ is continuous and $f(x)>0$ for all $x>y$.
+! the range is about $y$, and the statement under it does not name $y$
+
+All real numbers $x$ and $y$ satisfy $x^2+y^2\ge2xy$, and equality holds if and only if $x=y$.
+= All real numbers $x$ and $y$ satisfy $x^2+y^2\ge2xy$ and equality holds if and only if $x=y$.
+
+Let $x$ be a real number. Then $x^2\ge0$ for $x\ge1$ and $y^2=4$.
+! y is not defined
+
+Let $x$ and $c$ be real numbers. Then $c^2\ge0$ for $c\ge1$ and $y^2=4$.
+! y is not defined
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)\ge0$ for $x\ge1$ and $g(0)=4$.
+! g is not defined
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $s$ and $t$ be real numbers. Suppose that $f(s)<f(t)$ for all $s<t$. Then $f(1)<f(2)$.
+! $s$ and $t$ are in force, and the plural does not say whether the phrase introduces both of them or $s$ alone
+
+Let $\varepsilon$ be a positive real number. Then $\varepsilon^2>0$, where $\varepsilon$ is a real number.
+! $\varepsilon$ is a variable here, and the where-clause would introduce it again
+
+Let $x$ be a positive real number. Then $x^2>0$, where $x$ is a real number.
+! $x$ is a variable here, and the where-clause would introduce it again
+
+Let $\varepsilon$ be a positive real number. Then $\varepsilon^2>0$, where $\varepsilon=1$.
+! $\varepsilon$ is a variable here, and the where-clause would introduce it again
+
+Let $x$ be a positive real number. Then $x^2>0$, where $x=1$.
+! $x$ is a variable here, and the where-clause would introduce it again
+
+If $f$ is positive, then $f\ne0$.
+! say what kind of object $f$ is, with a noun
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(x)=a$ for $x\ge0$.
+! a range behind `there is` or `no`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(a)\ge x$ for $x\in[0,1]$.
+! a range behind `there is` or `no`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ with $f(x)\le a+x$ for $x\ge0$.
+! a range behind `there is` or `no`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $m$ with $m\le f(x)$ for $x\in[0,1]$.
+! a range behind `there is` or `no`
+
+Let $A$ be a set of real numbers. Then there is a real number $m$ with $m>x$ for $x\in A$.
+! a range behind `there is` or `no`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $x$ with $f(x)\ge y$ for $y\le1$.
+! a range behind `there is` or `no`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $x$ with $x>f(y)$ if $y>0$.
+! a condition behind `there is` or `no` on a letter that nothing introduces
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is no real number $a$ with $f(x)\le a$ for $x\ge0$.
+! a range behind `there is` or `no`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there are infinitely many real numbers $a$ with $f(x)\le a$ for $x\ge0$.
+! a range behind `there is` or `no`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is exactly one real number $a$ with $f(x)\le a$ for $x\ge0$.
+! a range behind `there is` or `no`
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ such that $f(x)\le a$ for $x\ge0$ and $f(0)=a$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ such that $f(x)\le a$ for $x\ge0$, and $f(0)=a$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is an integer $k$ with $f(x)\le k$ for $x\in[0,1]$.
+! a range behind `there is` or `no`
+
+Let $c$ be a real number. We have $n>c$ for all $n\ge N$.
+! nothing says what $N$ is, which this range alone names
+
+Let $c$ be a real number. We have $x>c$ for all real numbers $x\ge y$.
+! nothing says what $y$ is, which this range alone names
+
+Let $(a_n)$ be a sequence of real numbers. Then $a_n>0$ for all $n\ge N$.
+! nothing says what $N$ is, which this range alone names
+
+Let $f$ be a function on $\mathbb{R}$. Then $f(x)>0$ for all $x>M$.
+! nothing says what $M$ is, which this range alone names
+
+Let $f$ be a function on $\mathbb{R}$. Suppose that $f(-x)=f(x)$. Then $f(-1)=f(1)$.
+! nothing says whether the condition is meant for every $x$ or for one $x$
+
+Let $c$ be a real number. We have $n>c$ for all integers $n\ge m$.
+! nothing says what $m$ is, which this range alone names
+
+Let $n$ be an integer and let $x$ be a real number. Then $n$ is even, that is, $x\ge0$ unless $x<0$, and $n^2$ is even.
+= Let $n$ be an integer and let $x$ be a real number. Then $n$ is even, that is, $x\ge0$ unless $x<0$. Then $n^2$ is even.
+
+All real numbers $x$ and $y$ satisfy $xy\le\frac{x^2+y^2}{2}$, and equality holds if and only if $x=y$.
+= All real numbers $x$ and $y$ satisfy $xy\le\frac{x^2+y^2}{2}$ and equality holds if and only if $x=y$.
+
+Let $f$ be a function on $\mathbb{R}$. Then there is a real number $t$ such that $f$ is continuous and $f(x)>0$ for all $x>t$.
+! the range is about $t$, and the statement under it does not name $t$
+
+Then $e^x>1$ for $x>0$, and $e^0=1$.
+= Then $e^x>1$ for $x>0$. Then $e^0=1$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.

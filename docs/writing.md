@@ -12359,8 +12359,9 @@ Reasons and consequences:
 | `Since $x^2>1$, we have $x^2-1>0$.` (`as`, `because`, `in view of`), `$x^2-1>0$, because $x^2>1$.` (`since`, `as`), `From $x^2>1$ we get $x^2-1>0$.`, `It follows from $x^2>1$ that $x^2-1>0$.` | two claims, first the reason, which stands without a range behind the statement: `$a>0$` in `Since $a>0$, we have $x+a>1$ for all $x>1$.` A reason in words (`because squaring keeps the order`, `$\sqrt a=\sqrt b$ if and only if $a=b$, since the square root is injective`) asserts nothing. `As $n\to\infty$, …` and `as $x$ increases` give no reason, and are not read as one |
 | `$x^2>1$ if $x>1$, because $x>0$.` (`whenever`, `provided that`, `unless`; `since`, `as`, `due to`) | `If $x>1$, then $x^2>1$, because $x>0$.`: the reason is no second condition, but a claim under the condition |
 | `$x^2>1$, because $x>1$ or $x<-1$.` (`and`) | `Since $x>1$ or $x<-1$, we have $x^2>1$.`: all of it is the reason. In words, too, it is one reason, which claims nothing (`$n(n+1)$ is even, because $n$ is even or $n+1$ is even.`). Behind a condition (`$x^2>0$ if $x\ne0$, because $x>0$ or $x<0$.`) it is refused: write the reason in a sentence of its own |
-| `$p\ge2$, because $p=2$ if $p$ is even.` | the condition is one of the reason alone. With a comma before `if`, it is one of the claim too |
+| `$p\ge2$, because $p=2$ if $p$ is even.`, `$G$ is abelian, since $xy=yx$ for all $x,y\in G$.` | the condition, or the range, is one of the reason alone. With a comma before `if`, it is one of the claim too |
 | `$x^2\ge0$, in particular $x^4>0$ if $x\ne0$.` (`as well as`, `which gives`, `because`, `so`; also with a range, `… for $x\ne0$`) | the condition at the end is one of the last statement alone. A sentence whose reading would put the first statement under it too is refused: write `Then $x^2\ge0$. If $x\ne0$, then $x^4>0$.` |
+| `There is an integer $k$ such that $k>n$, and $k>2$ if $n>1$.` (`…, and if $n>1$, then $k>2$`) | the condition is one of the last statement about this `$k$`: there is such a `$k$` for every `$n$` |
 | `Since $x>1$, $y>1$ or $z>1$, $x^2+y^2+z^2>1$.` | refused: where does the reason end? Write `we have` behind it: `Since $x>1$, $y>1$ or $z>1$, we have $x^2+y^2+z^2>1$.` |
 | `$x^2>1$ if and only if $x>1$, because $x>0$.`, `$x^2>1$ or $x\le1$, because $x>0$.`, `There is no $y\in A$ with $y>1$, because $x>0$.` | `Since $x>0$, we have …`: the reason is a claim of its own, and changes nothing in what the statement before it claims. Behind `or`, it needs the comma |
 | `$x^2>1$ for $x>1$, because $x>0$.` (`for all $x>1$`), `$x+a>1$ for $x>1$ and $a>0$, because $a>-1$.` (`$x+a>1$, because $a>-1$, for $x>1$ and $a>0$.`) | `For $x>1$ we have $x^2>1$, because $x>0$.`: a reason that names a letter of the range is a claim in this range. Another one (`because $b>0$`) is a claim of its own |
@@ -12761,6 +12762,8 @@ introduces the letter itself, as in `We have $x^2\ge1$ if $x\ge1$.`, the letter 
 | `Then $n^2>n$ if $n$ is odd.`, `Then $\sqrt{n}$ is irrational if $n$ is not a perfect square.` | `If $n$ is odd, then $n^2>n$.`, not with `if and only if`, `only if` or `even if`. After a clause that binds letters of its own (`there exists $\delta>0$ such that …`, `no integer $n$ …`), see [What a range or a condition is about](#what-a-range-or-a-condition-is-about) |
 | `We have $x^2>1$ for all $x>1$.`, `Then $p$ divides $k^p-k$ for $k\ge1$.` | the range introduces `x`, and `k`. A later sentence cannot use this letter |
 | `Then $x+y>2$ for $x>1$ and $y>1$.` | both conditions, where the text, or a phrase in front (`For all real numbers $x$ and $y$, we have …`), has introduced all of these letters |
+| `Then $x^2+y^2=2$ for $\lvert x\rvert=1$ and $\lvert y\rvert=1$.`, `Then $f(0)+f(1)=3$ for $f(0)=1$ and $f(1)=2$.`, `Then $x+y=3$ for $x=1$ and $\lvert y\rvert=2$.` | both conditions: the last formula has the form of the first condition, or it compares a term with a number, and the letter of this term stands in the statement and not in the first condition |
+| `Then $f(x)=2$ for $x=1$ and $f(0)=0$.`, `Then $f(x)=0$ for $x>a$ and $f(a)=1$.` | two statements: the last formula has the form of the statement, for another argument |
 | `Then $x^2>1$ for $x>1$, and $f(0)=0$.`, `Then $x^2>1$ for $x>1$ and $f(0)=0$.`, `We have $f(x)\le f(y)$ if $0\le x\le y$, and $f(x)\ge f(y)$ for all $x\le y\le0$.` | two statements, each with its own condition or with none |
 | `Then $x^2>1$ for all $x>1$, hence $x^3>1$.`, where nothing else introduces `x` | the consequence has the range too: `For all $x>1$ we have $x^2>1$ and $x^3>1$.` |
 | `Then $x^2>1$ whenever $x>1$ and $f(0)=0$.` (`if`) | two conditions |
@@ -12786,8 +12789,10 @@ These are refused:
 | --- | --- | --- |
 | `Then $x^2>1$ and $x^3>1$ for $x>1$.` with the `x` of the text | is the range about both statements? | `If $x>1$, then $x^2>1$ and $x^3>1$.`, or a comma before `and`. If the range introduces `x`, it is about both |
 | `Then $x^2>1$ for $x>1$, so $x^3>1$.` (`if`, `whenever`, `for all $x>1$`; `hence`, `and hence`, `thus`, `in particular`, also behind a semicolon), with the `x` of the text | does the consequence have the condition? | `If $x>1$, then $x^2>1$, and hence $x^3>1$.`, `For all $x>1$ we have $x^2>1$, hence $x^3>1$.` |
-| `Then $x^2\le4$ for $x=1$ or $x=2$.`, `Suppose that $f(x)\ge0$ for $x<0$ or $x>1$.` | in both cases, or in one of them? | `whenever $x=1$ or $x=2$` |
+| `Then $x^2\le4$ for $x=1$ or $x=2$.`, `Then $x^3=x$ for $x=0$ or $\lvert x\rvert=1$.`, `Suppose that $f(x)\ge0$ for $x<0$ or $x>1$.` | in both cases, or in one of them? | `whenever $x=1$ or $x=2$` |
+| `Then $z^4=1$ for $z=1$ and $z=-1$.` about a complex number, `For $A=[0,1]$ and $A=[0,2]$ we have $1\in A$.`, `Then $x^2\ge1$ for $\lvert x\rvert=1$ and $\lvert x\rvert=2$.` | two cases, or two conditions that hold at once? Only the values of a number are read as cases | `whenever $z=1$ or $z=-1$`, or a sentence for each case |
 | `Then $x^2>0$ for $n>1$ and $y>0$.` | is `$y>0$` one more condition, or a second statement? | `If $n>1$ and $y>0$, then …`, or a comma before `and` |
+| `Then $f(x)\ge2$ for $x\ge1$ and $f(0)\ge0$.`, `Then $x^2>1$ for $x>1$ and $x^2=4$.`, `Then $\lvert f(x)\rvert\le1$ for $x>a$ and $f(a)=0$.`, with the `x` of the text | the same: other last formulas may be a condition or a statement | `whenever $x\ge1$ and $f(0)\ge0$`, or a comma before `and` |
 | `Suppose that $f(x)>0$ for $x>0$ and $x^2<1$.` (`and $f(x)<1$`), where the range alone introduces `x` | is `$x^2<1$` one more condition, or a second statement? (`and $x_0>0$` about an `x_0` of the text is a second assumption: `x_0`, `x'` and `\tilde x` are other letters than `x`) | `for all $x$ with $x>0$ and $x^2<1$`, or the range in front of both statements (`For all $x>0$, …`) |
 | `Suppose that $ab>c$ for every real number $a>1$ and $b>1$.` after `Let $a$, $b$ and $c$ be real numbers.`; `for all $a>1$ or $b>1$` | is the last formula a part of the range, or a statement of its own? | `for all real numbers $a>1$ and $b>1$`, a comma before `and`; `whenever $a>1$ or $b>1$` |
 | `Suppose that $ab>1$ for all $a>1$ and $b>1$.` after `Let $b$ be a real number.` (`every`, `some`, `for $a>1$ and $b>1$`; `A real number $b$ is called large if …`), where the range introduces `a` | is `$b>1$` a condition on this `b`, or a part of the range? | another letter in the range (`for all $a>1$ and $c>1$`); a comma before `and`, or the condition on `b` first |
@@ -13316,7 +13321,7 @@ decides it:
 | `Suppose that $f(-x)=f(x)$.`, `If $f(x)=x^2$, then $f$ is convex.`, `Suppose that $f(-x)=0$ or $f(x)=1$.` | refused: nothing says whether the condition is meant for every `x` or for one. Write `for every $x$`, or introduce `x` before |
 | `If $f(y)>f(x)$ for all $y\ne x$, then $x=0$.` | refused: the range introduces `x` for the condition alone, and the statement names it. Introduce it before: `Let $x$ be a real number. If …`, or `For every $x$, if …` |
 | `If $n$ has a prime divisor $p$, then $p\le n$.`, `If there is an integer $k>m$, then $k>0$.`, `If $n$ has a divisor $d$ and $d>1$, then …` | refused: a phrase that says that there is an object introduces its letter for itself alone. Write `If $p$ is a prime divisor of $n$, then $p\le n$.`, `If $n$ has a divisor $d$ with $d>1$, then …` |
-| `There is a real number $c>0$ with $c^2=2$. If $y>c$, then $y^2>2$.`, `Suppose that $a_k\le0$ for some integer $k\ge1$. Then $a_{k+1}\le0$.` | refused, for the same reason: the letter holds in the sentence alone that says that there is an object. Introduce it for the sentences after it: `Let $c>0$ be a real number with $c^2=2$. If $y>c$, then $y^2>2$.` |
+| `There is a real number $c>0$ with $c^2=2$. If $y>c$, then $y^2>2$.`, `There is an integer $N$ with $N>c$. For all integers $n\ge N+1$ we have $n>c$.`, `Suppose that $a_k\le0$ for some integer $k\ge1$. Then $a_{k+1}\le0$.` | refused, for the same reason: the letter holds in the sentence alone that says that there is an object. Introduce it for the sentences after it: `Let $c>0$ be a real number with $c^2=2$. If $y>c$, then $y^2>2$.` |
 | `There is a real number $M$ with $M>5$, and every $x>M$ satisfies $x>5$.`, `If $m>2$ for some $m\in A$, then $x>1$ for every $x>m$.`, `Not every real number $x$ satisfies $x^2>x$. If $y>x$, then $y^2>x$.` | refused, for the same reason: the letter comes back in a bound. In `There is a real number $M$ with $M>5$, and $x>5$ for every $x>M$.` it is the same `M` |
 | `There is a real number $x>M$ with $x<4$.`, `Then $f(x)\le f(y)$ for some $y>x$.` | refused: the object that a claim says to exist does not depend on a letter that nothing introduces. Introduce it before: `Let $M$ be a real number.` |
 | `Let $A$ be the set of all real numbers $x$ with $x=2k$.` | refused: is `k` one number, or are the elements the numbers `2k` for all `k`? Write `with $x=2k$ for some integer $k$` |
@@ -13484,6 +13489,36 @@ positive integers. If $a<b$, then $a^2<b^2$.` is read. After `All variables are 
 the letters that Leanify takes for integers have to be introduced (`$n$`, or `$a$` in
 `$a$ is even`).
 
+### Letters with an index
+
+`$x_1$` and `$x_2$` are two letters, as `$x$` and `$y$` are. So are `$\alpha_1$`, `$f_1$`, `$A_1$`,
+`$n_0$` and `$x'$`. A sentence with such letters says what the same sentence says with plain letters,
+and it is refused where that one is:
+
+| written | read as |
+| --- | --- |
+| `If $x_1>0$, then $x_1^2>0$.`, `Then $x_1+x_2>0$ for $x_1>0$ and $x_2>0$.` after `Let $x_1$ and $x_2$ be real numbers.` | the same with `x` and `y` |
+| `If $n_1>0$, then $n_1\ge1$.` | about integers: the letter decides, without its index |
+| `Let $x$ be a real number. If $x_1>x$, then $x_1-x>0$.` | about two numbers: what the text says of `$x$` says nothing of `$x_1$` |
+| `Let $p_1=2$ and $p_{01}=3$. Then $p_1<p_{01}$.` | about two numbers: an index that begins with a zero belongs to a letter of its own (`$p_{00}$`, `$p_{01}$`, `$p_{10}$` and `$p_{11}$` of a table) |
+
+The text can give the index a meaning, and then `$x_1$` is no letter of its own:
+
+| written | read as |
+| --- | --- |
+| `Let $(x_n)$ be a sequence of real numbers with $x_n>0$ for all $n\ge1$. Then $x_1>0$.`, `Let $x_1,\dots,x_n$ be positive real numbers. Then $x_1>0$.` | the first term |
+| `$F_{10}=20$` after `For $n\ge1$ let $F_n\coloneqq2n$.` | the value of the notation |
+| `Let $x\in\mathbb{R}^2$ with $x_1>0$.` | refused: the text does not say how it writes the coordinates |
+
+These are not read with an index:
+
+| written | write |
+| --- | --- |
+| `$\int_0^1f(x_1)\,dx_1$`, `$\sum_{n_1=1}^5n_1$`, `$\sup_{x_1\in A}x_1$`, `$\max_{x_1\in[0,1]}f(x_1)$` | a plain letter for the variable: `$\int_0^1f(x)\,dx$` |
+| `If $x>0$ and $k_1>0$, then $k_1x>0$.` | `If $x>0$ and $k_1$ is a real number with $k_1>0$, …`: with `k` the words beside it show that it is a real number |
+| `$\log x_1/x_1$`, `$\bar z_1$` | `$\frac{\log x_1}{x_1}$`, `$\overline{z_1}$` |
+| `Let $(X_1,d_1)$ be a metric space.` | a letter for each space: `Let $(X,d)$ and $(Y,e)$ be metric spaces.` |
+
 ### Where a letter holds
 
 | introduced | holds |
@@ -13493,6 +13528,10 @@ the letters that Leanify takes for integers have to be introduced (`$n$`, or `$a
 | in the running text of a section | in the rest of this section, and in its results that use the letter |
 | in the running text of a section, by a sentence that is not read | in the rest of this section: a result there that uses the letter is refused. A result of the next section can introduce the letter again (`Let $x>1$.`, `For all $x>1$ we have …`). `If $x>1$, then …`, which does not say what `x` is, is refused there too |
 | in the running text after `Throughout`, `In this paper`, `From now on` | in the rest of the article, and in its results that use the letter |
+
+A later sentence of the running text that only names such a letter changes nothing about it: after
+`Throughout, $m$ denotes a positive integer. Let $n$ be an integer with $n\ge m$.`, the `m` of the
+results is still positive.
 
 A result is read as if the letters of the other results and of the other sections did not exist.
 After a theorem with `Let $y=1$.`, the sentence `If $f(x)<f(y)$ for all $x<y$, then …` of the next
@@ -14635,6 +14674,9 @@ These sentences are read, and an author may mean something else:
 | `Suppose that $f(n)\le n$ for all $n$ with $1\le n\le3$.`, for `f` on `$x>0$` | about real numbers `n` | `… for all integers $n$ with $1\le n\le3$` |
 | `Suppose that $f(n)\le n$ for $1\le n\le5$.`, for `f` on `$x>2$` | about the integers from 1 to 5, also where `f` has no value | `… for $3\le n\le5$` |
 | `$\sup_{n\ge1}\frac1n$`, `$\{n : n>1\}$` and `$\frac1n\to0$ as $n\to\infty$`, after `Let $n$ be a real number.` or `Throughout, $n$ is a real number.` | over the integers: so it is for every letter that is an [index letter](writing.md#letters-that-nothing-introduces) | another letter: `$\sup_{x\ge1}\frac1x$` |
+| `We have $n^2>n$ for all integers $n\ge n_0$.`, `Then $f(x)>0$ for all real numbers $x>x_0$.`, where nothing introduces `$n_0$` or `$x_0$` | for every `$n_0$`, and for every `$x_0$` | `There is an integer $n_0$ such that $n^2>n$ for all integers $n\ge n_0$.` |
+| `Suppose that $f(-x_1)=f(x_1)$.`, where nothing introduces `$x_1$` | about one number `$x_1$` | `Suppose that $f(-x)=f(x)$ for every real number $x$.` |
+| `Throughout, $c$ denotes a positive constant. Let $y$ be a real number with $y\ge c$.` | in the results, about every real number `c`: a constant that an assumption names is no longer one that only exists | `Throughout, $c$ denotes a positive real number.` |
 | `Then $kx>0$ for all real numbers $x$ with $x>0$ and $k>0$.`, `We have $e^{kx}\ge1$ for all $x\ge0$ and $k\ge0$.`, `Then $m^2\ge0$ for all sets $A$ of real numbers with $m\in A$.`, where nothing introduces `k` or `m` | about integers `k` and `m`: beside a range, the name of the letter decides | `for all real numbers $x$ and $k$ with …`, or `Let $k$ be a real number.` in front |
 | `Every real number greater than $c$ is positive.`, where nothing introduces `c` | for every real number `c` | `Let $c=1$.` in front, or what else `c` is |
 | `Let $A$ be a set of real numbers with $m>1$ and $m\in A$.`, where nothing introduces `m` | about integers `m` | `Let $A$ be a set of real numbers and let $m\in A$ with $m>1$.` |
@@ -14647,6 +14689,9 @@ These sentences are read, and an author may mean something else:
 | `Suppose that \[ k>0, \qquad x<k. \]`, `Suppose that $k>0\land x<k$.`, where nothing introduces `k` | about an integer `k`: beside another condition its name decides | `Let $k$ be a real number.` in front |
 | `The prime $p$ is odd, because $p=2$ if $p$ is even.` | the reason is about every number `p` | `Let $p$ be a prime.` in front |
 | `Then $x^2\ge0$ and $x>1$ implies $x-1>0$, that is, $2x-2>0$.` | `$2x-2>0$` for every `x`, without the condition | `Then $x^2\ge0$. If $x>1$, then $x-1>0$, that is, $2x-2>0$.` |
+| `Then $f(1)<7$ for every real number $c$ with $c>0$ and $f(x)\le c$ for all $x>c$.`: the statement in front of the range does not name `$c$` | two statements, the second one about every `$c$` | the range in front: `Then for every real number $c$ with $c>0$ and $f(x)\le c$ for all $x>c$ we have $f(1)<7$.` |
+| `An integer $n$ is called nice if there is an integer $k$ such that $n=2k$, and $k>3$ if and only if $n>1$.` | `n` is nice if and only if (`n>1` if and only if there is such a `k`) | `… such that $n=2k$ and $(k>3\iff n>1)$` |
+| `Then $x^2=0$ only if $x=0$, as well as $x^4\ge0$.` (`and conversely`) | `$x^4\ge0$` under the condition `$x^2=0$` | `Then $x^2=0$ only if $x=0$, and $x^4\ge0$.` |
 | `Then \[ a>1, \qquad a>2, \] and $a>3$.` | `$a>1$` for every `$a>2$`: in a display, a bound of a letter behind a wide space is a range | `Then $a>1$, $a>2$, and $a>3$.` |
 | `Then $x>0$, $y>0\implies xy>0$ if $x\ne y$.` | `$x>0$` is a claim, and the implication is one with the condition | a sentence for each statement |
 | `Then $f(0)=0$ if and only if $x>2$, and $x^2\ge0$ for all real numbers $x$.`, where nothing introduces `x` | the range is about `$x>2$` and `$x^2\ge0$`, on the second side of the equivalence | the range in front, or an `x` of the text: `Let $x$ be a real number.` |
@@ -14670,6 +14715,7 @@ These sentences are read, and an author may mean something else:
 | `Let $a$ and $b$ be real numbers, $a+b=1$.` | `Let $a$ and $b$ be real numbers with $a+b=1$.` |
 | `If the integers $a$ and $b$ are odd, then …` | `If $a$ and $b$ are odd integers, then …` |
 | `Let $T>0$ be rational.` | `Let $T>0$ be a rational number.` |
+| `Let $c$ be a real number with $a_1>c$.`, after `Let $(a_n)$ be a sequence of real numbers.` | `Let $c$ be a real number such that $a_1>c$.` |
 | `$f(x)=0$ for all $\lvert x\rvert>1$` | `$f(x)=0$ for $\lvert x\rvert>1$` |
 | `Then $x\le0$ for every real number $x$ such that for every $\varepsilon>0$ we have $x<\varepsilon$.` | `Let $x$ be a real number such that for every $\varepsilon>0$ we have $x<\varepsilon$. Then $x\le0$.` |
 | `There are no integers $m<k<m+1$.` | `There are no integers $m$ and $k$ with $m<k<m+1$.` |
@@ -14683,7 +14729,6 @@ These sentences are read, and an author may mean something else:
 | `$m+n\ge3$ for $m\ge1,\ n\ge2$`, `$x+y\ge0$ for $x\ge0$, $y\ge0$` | `$m+n\ge3$ for $m\ge1$ and $n\ge2$` |
 | `$f(x)\le1$ for all $x\in[0,M]$, where $M>0$`, also behind `if` | `Let $M>0$. Then $f(x)\le1$ for all $x\in[0,M]$.` |
 | `For $x\notin[a,b]$ we have $f(x)=0$.`, `$f(x)=0$ for all $x\notin[a,b]$` | `If $x\notin[a,b]$, then $f(x)=0$.`, `For every $x\in\mathbb{R}\setminus[a,b]$ we have $f(x)=0$.` |
-| `There is $B>0$ with $\lvert f(x)\rvert\le B$ for $\lvert x\rvert\le1$.` | `There is $B>0$ with $\lvert f(x)\rvert\le B$ for all $x\in[-1,1]$.` |
 | `For all functions $f,g$ such that $f(x)>g(x)$ if $x>1$, …` | `… such that $f(x)>g(x)$ for all $x>1$, …`, `… whenever $x>1$, …` |
 | `a function with $f(x)>0$ for all real numbers $x$ so that $x>1$` | `a function with $f(x)>0$ for all real numbers $x>1$` |
 | `Given a real number $x$ with $x^2>4$ if $x>2$, we have …` | `Let $x$ be a real number. Suppose that if $x>2$, then $x^2>4$. Then …` |
@@ -14710,6 +14755,10 @@ These sentences are read, and an author may mean something else:
 | `We have $x^2\ge0$ for all $x$; moreover, $x^2=0$ if and only if $x=0$.` (`while`) | two sentences |
 | `Then $f(x)>0$ if $x>2$; moreover, $x\le\lvert x\rvert$.` | `Then $f(x)>0$ if $x>2$, and $x\le\lvert x\rvert$.`, or two sentences |
 | `Then $f(x)>c$ if $x>2$, where $c=1$.` | the condition first: `If $x>2$, then $f(x)>c$, where $c=1$.` |
+| `There is an integer $k$ such that $k>n$, and such that $k>2$ if $n>1$.`, `There are integers $k$ and $r$ such that $n=2k+r$, $0\le r<2$, and $r=1$ if and only if $n$ is odd.` | the condition in front of what it is about: `… such that $k>n$, and if $n>1$, then $k>2$.`; the other conditions joined by `and`: `… such that $n=2k+r$ and $0\le r<2$, and $r=1$ if and only if $n$ is odd.` |
+| `Suppose that $p$ is a prime number with $p=a^2+b^2$ for some integers $a$ and $b$ and $p>2$.` | `such that` for `with`, or a sentence for each condition |
+| `Suppose that $A$ is bounded if and only if there is an $x\in A$ such that $x>1$, and $x$ is an integer.` | without the comma: `… such that $x>1$ and $x$ is an integer.` |
+| `If $f(x)=e^x$ for all real numbers $x$, then $f(0)=1$.` | `Suppose that $f(x)=e^x$ for all real numbers $x$. Then $f(0)=1$.` |
 | `If $n$ is even, then $n^2$ is even, and conversely.`, `…, but the converse is false.` | `$n$ is even if and only if $n^2$ is even`; a sentence that claims what fails |
 | `$x^2>0$ unless $x=0$, because $x>0$ or $x<0$ or $x=0$` | the reason first: `Since $x>0$ or $x<0$ or $x=0$, we have $x^2>0$ unless $x=0$.` |
 | `Then $x>0$ if $x>1$.` in one formula: `$x>0\text{ if }x>1$`, `$x>1\text{ and }y>2$`, `$\{x : x>1\text{ or }x<0\}$` | the words between the formulas; `$\{x : x>1,\ x\ne2\}$`, `the set of all real numbers $x$ with $x>1$ or $x<0$`. In a display, these words are read |
@@ -14761,6 +14810,7 @@ These sentences are read, and an author may mean something else:
 | --- | --- |
 | `For a positive integer $n$ let $D(n)$ be the set of positive divisors of $n$.` | an index (`let $D_n$ be the set of positive divisors of $n$`), or `… let $D(n)$ denote the set of all positive integers $d$ with $d\mid n$.` |
 | `The \emph{triangular number} $T_n$ is defined by $T_n=\frac{n(n+1)}2$.` | `For $n\ge1$ let $T_n\coloneqq\frac{n(n+1)}2$.` |
+| `Let $(u_n)_{n\ge0}$ be the sequence defined by $u_0=1$ and $u_{n+1}=2u_n$.` | the range at the end: `… and $u_{n+1}=2u_n$ for $n\ge0$.` |
 | `Let $a_0=1$ and $a_n=2a_{n-1}$ for every positive integer $n$.` (`for all positive integers $n$`) | `Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.` |
 | `For real numbers $x$ and $y$, we write $\delta(x,y)$ for the distance between $x$ and $y$.` | `For real numbers $x$ and $y$ let $\delta(x,y)\coloneqq\lvert x-y\rvert$.` |
 | `We write $\mathbb{N}=\{1,2,\dots\}$ for the set of natural numbers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$.` | two sentences: `We write $\mathbb{N}=\{1,2,\dots\}$ for the set of positive integers. Let $\mathbb{N}_0=\mathbb{N}\cup\{0\}$.` |

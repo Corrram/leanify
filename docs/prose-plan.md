@@ -398,6 +398,10 @@ sections after it list the forms. The main decisions are:
   the sentence is refused. A formula alone (`Let $p>2$.`) introduces a letter again only if it says
   all that the text has said of it. In `for all real numbers $a<x<b$`, a known letter and the constants
   `\pi` and `e` keep their meaning, and only the new letters are bound.
+* **Letters with an index.** `$x_1$`, `$x_2$`, `$\alpha$`, `$f_1$` and `$x'$` are letters as `$x$` is.
+  A sentence with them is read as the same sentence with plain letters, and refused where that one
+  is. An index has another meaning only where the text gives it one: the terms of a sequence, the
+  values of a notation (`$F_{10}$`).
 * **Displays.** The formulas and the words of a display say what they say in the line, whatever its
   environment and its punctuation are. For the words around it, a display is one statement. Where
   they divide it, the sentence is refused.
@@ -479,6 +483,12 @@ another way, or a part of the finding that it must get. Many of these errors are
 * `Let $f$ be a function with $f(x)>0$ for all real numbers $x$ such that $x>1$.` lost `$x>1$`.
 * In `If $x>1\hfill$, …` and `If $\abs{x}<1$, …`, the command was one more number, about which nothing
   was said. `If $sin x>0$, …` was about a product of the numbers `s`, `i` and `n`.
+* `Then $x+y=3$ for $x=1$ and $y=2$.` claimed `$x+y=3$` for all `x` and `y`, and `$y=2$` for every `y`.
+* `$x_{01}$` and `$x_1$` were one number: `Let $x_{01}>1$ be a real number. Then $x_1>1$.` had a proof.
+* After `Then there is an integer $N$ such that $N>5$.`, the sentence `If $n\ge N$, then $n>5$.` was about
+  every `N`.
+* In `Throughout, $m$ denotes a positive integer. Let $n$ be an integer with $n\ge m$.`, the word
+  `positive` was lost for the results.
 * `Every divisor $d$ of an odd integer $n>1$ is odd.` was claimed for every `$n>1$`. In `Let $H$ be a
   subgroup of a group $G$ and let $N$ be a subgroup of an abelian group $G$.`, the word `abelian`
   was lost.
