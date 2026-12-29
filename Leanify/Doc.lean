@@ -48616,6 +48616,8 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
     some w!"the condition at the end can be one of the whole statement or of the part behind `or` alone: put it first (If $C$, then $A$ or $B$)"
   if Flex.satisfiesImplies s.toks then
     some w!"the words do not say whether `implies` goes on with what is satisfied or joins two statements: write `that` in front of what is satisfied (satisfies the condition that $A$ implies $B$), or put the first statement in front (If every $x$ satisfies $A$, then $B$)"
+  -- (a sentence that neither claims nor assumes, `Set $b_n=b_{n-1}+n$ for $n\ge1$, and $b_0=0$.`)
+  else if (claims r).isEmpty && r.st.envHyps.length == c.st.envHyps.length then none
   else turned.orElse fun _ => do
     let (parts, whole, either) ← Flex.divided line
     let p :: rest := parts | none
@@ -48676,10 +48678,8 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
       let assumes (y : CState) : List Tm := (Compile.knownBehind at' y.st).filter fun a => !(Compile.knownBehind at' c.st).any fun b => Compile.sameTruth 4 [a] [b]
       let apart (y : CState) : Bool := if !(claims y).isEmpty then (forms y).all fun a => a.2.2 == .tt || (forms r).any fun b => sameForms [a] [b] else
         !(assumes y).isEmpty && (assumes y).all fun a => (assumes r).any fun b => Compile.sameTruth 4 [a] [b]
-      -- (a sentence that neither claims nor assumes, `$\mathbb{N}_0=\mathbb{N}\cup\{0\}$, and $\mathbb{N}$ is the set of positive integers`)
-      let defines : Bool := (claims r).isEmpty && r.st.envHyps.length == c.st.envHyps.length
-      let other : Bool := (!either && !defines && x.fronts.any fun (tss, y) => !kept y && (tss.drop 1).all fun ts => let z := read c ts; z.wasRead && !kept z) ||
-        (whole && x.each && !defines && !(x.state.any same))
+      let other : Bool := (!either && x.fronts.any fun (tss, y) => !kept y && (tss.drop 1).all fun ts => let z := read c ts; z.wasRead && !kept z) ||
+        (whole && x.each && !(x.state.any same))
       match x.beyond.filter fun (y, _) => apart y with
       | some (_, d) => some d
       | none => if !other then none else
