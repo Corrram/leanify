@@ -4738,7 +4738,7 @@ def assumedPart (st : St) (n : Codes) : Option Codes :=
       match r with
       | [] => some w!"ideal"
       | .w _ :: .m ts :: _ =>
-        if ((Math.parseFormula ts).bind symKey).any fun k => st.tyVars.any (·.1 == k) then some w!"ideal" else some w!"ideal of a subset"
+        if ((Grammar.readFormula ts).bind symKey).any fun k => st.tyVars.any (·.1 == k) then some w!"ideal" else some w!"ideal of a subset"
       | _ => some w!"ideal of a subset"
     | _ => none
   let rec says : Nat → Clause → Option Codes
@@ -5778,11 +5778,13 @@ def pointFn (ty : Ty) : M (Option (List Ty)) := do
 /-- The sequence letter of the arguments `x_1,x_2` (`x_1,\dots,x_5`) of a kernel: a function of
 the terms of a sequence `x` (the field `unitsquare`). -/
 def kernelPattern (args : List MT) : Option Codes :=
-  let letters := args.filterMap fun a => match a with
+  let term (a : MT) : Option Codes := match a with
     | .sub (.id x) (.num _) => some x
+    -- (written as one sign, `Grammar.asOneSign`)
+    | .id n => if !n.contains 95 then none else (match Math.ownTerm n with | .sub (.id x) (.num _) => some x | _ => none)
     | _ => none
-  let others := args.filter fun a => match a with
-    | .sub (.id _) (.num _) => false
+  let letters := args.filterMap term
+  let others := (args.filter fun a => (term a).isNone).filter fun a => match a with
     | .id d => d != w!"\\dots" && d != w!"\\ldots"
     | _ => true
   match letters with
@@ -6262,7 +6264,7 @@ def clauseParts : Nat → Clause → List Clause
 def partNames (n : Codes) : Clause → Bool
   | .fact m => mentionsLetter n 64 m
   | .isA s np _ => mentionsLetter n 64 s || np.any fun c => match c with
-    | .m ts | .d ts _ => (Math.parseFormula ts).all (mentionsLetter n 64)
+    | .m ts | .d ts _ => (Grammar.readFormula ts).all (mentionsLetter n 64)
     | _ => false
   | .adjectives s as => mentionsLetter n 64 s || as.any fun a => a.2.any (mentionsLetter n 64)
   | .notions s _ _ => mentionsLetter n 64 s
@@ -8695,7 +8697,7 @@ def opTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF →
     | .sup (.id [76]) (.num 2) =>
       if !(← free [76]) then return none
       pure (some (.const (← c iv.memL2), Ty.fn fn1 .prop))
-    | .sub (.sup (.id [76]) (.num 2)) (.num 0) | .sup (.sub (.id [76]) (.num 0)) (.num 2) =>
+    | .sub (.sup (.id [76]) (.num 2)) (.num 0) | .sup (.sub (.id [76]) (.num 0)) (.num 2) | .sup (.id [76, 95, 48]) (.num 2) =>
       if !(← free [76]) then return none
       pure (some (.const (← c iv.memL20), Ty.fn fn1 .prop))
     -- `\sum_{S\subseteq\{1,\dots,m\}} e`
@@ -10840,7 +10842,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             let [.id k] := actual | return none
             let st ← get
             let comp := (st.complements.find? (fun ((e, n, _) : Nat × Codes × List MTok) =>
-                n == k && (e == st.curEnv || st.curProved == some e))).bind fun x => Math.parseFormula x.2.2
+                n == k && (e == st.curEnv || st.curProved == some e))).bind fun x => Grammar.readFormula x.2.2
             -- (or the set of its domain, `A\subseteq X`)
             let some cm := comp.orElse fun _ => (originOf st k).bind (·.inside) | return none
             let ts2 ← (actual ++ [cm]).mapM (term f sc pf)

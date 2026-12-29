@@ -1647,7 +1647,7 @@ def headKeys (formula : List PTok) (what : Items) : List Codes :=
   | _ => heads l
 where
   heads (l : List PTok) : List Codes :=
-    match (Math.simplify (l.length + 1) l).bind Math.parseFormula with
+    match (Math.simplify (l.length + 1) l).bind Grammar.readFormula with
     | none => []
     | some m =>
       let rec go : Nat → MT → List Codes
@@ -2066,7 +2066,7 @@ structure Part where
 def states (i : Item) : Bool := match i with
   | .mt ts => !ts.head?.any (·.tok == .mopen) ||
     let b := bodyOf ts
-    match (Math.simplify (b.length + 1) b).bind Math.parseFormula with
+    match (Math.simplify (b.length + 1) b).bind Grammar.readFormula with
     | some (.chain _ _) | some (.land _ _) | some (.lor _ _) | some (.limp _ _) | some (.liff _ _) | some (.lnot _) | some (.quant ..) => true
     | _ => false
   | _ => false

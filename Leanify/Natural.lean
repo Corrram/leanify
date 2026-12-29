@@ -3932,7 +3932,7 @@ def boundUnder (v : Codes) (ts : List PTok) : Bool :=
   let b := bodyOf ts
   -- (`\sum a_n` binds its index too, `Math.seriesTerms`)
   go ts || (b.any (fun t => t.tok == .cmd w!"int" || t.tok == .cmd w!"sum" || t.tok == .cmd w!"mapsto" || t.tok == .csym 123) &&
-    ((Math.simplify (b.length + 1) b).bind Math.parseFormula).any fun m => !standsFree v 64 m) ||
+    ((Math.simplify (b.length + 1) b).bind Grammar.readFormula).any fun m => !standsFree v 64 m) ||
     (b.any (·.tok == .cmd w!"to") && ((Math.simplify (b.length + 1) b).bind Grammar.seqLimitMT).any fun m => !standsFree v 64 m)
 
 /-- The finding about `A if C, and hence B`, `A for $x>1$, so B`: the consequence may be drawn under the condition or without it. Where `B` has a
@@ -7222,7 +7222,7 @@ def writtenOfForm (own : List Codes) (front r : Items) (cs : List (List PTok)) :
 letters that integers have by custom; in an exponent such a letter is a natural number, unless the bound looks below `0`. -/
 def formUnclear (own : List Codes) (e : List PTok) (cs : List (List PTok)) : Option Codes :=
   let isWords (c : List PTok) : Bool := c.any fun t => match t.tok with | .word _ => true | _ => false
-  let parsed (c : List PTok) : Bool := isWords c || ((Math.simplify (c.length + 1) c).bind Math.parseFormula).isSome
+  let parsed (c : List PTok) : Bool := isWords c || ((Math.simplify (c.length + 1) c).bind Grammar.readFormula).isSome
   if !cs.all fun c => parsed c && c.all fun t => (carried t).isSome then
     some w!"a condition on the letters of the form is not read: write the form as an equation (such that $x=n^2$ for some integer $n>2$)"
   else
@@ -8313,7 +8313,7 @@ def called (is : Items) : List (Codes × List Codes) :=
     | .ot t => t.tok == .punct 45
     | _ => false
   let names (l : Items) : List Codes := l.filterMap fun x => match x with | .wd w _ => some w | _ => none
-  let operator (d : List PTok) : List (List Codes) := (((Math.simplify (4 * d.length + 16) d).bind Math.parseFormula).map Grammar.operatorNames).getD []
+  let operator (d : List PTok) : List (List Codes) := (((Math.simplify (4 * d.length + 16) d).bind Grammar.readFormula).map Grammar.operatorNames).getD []
   -- (`We denote $\gcd(a,b)$ by $d$.`, `Let $d$ denote $\gcd(a,b)$.`: of two formulas one is the name of the other)
   let two : List (Nat × List PTok) := if !is.any (·.isIn [w!"denote", w!"denotes"]) then [] else
     let all := (List.range is.length).filterMap fun j => match (is[j]? : Option Item) with | some (.mt ts) => some (j, ts) | _ => none
@@ -9969,7 +9969,7 @@ def withOwnRanges (known : Codes → Bool) (toks : List PTok) (onReals : Codes �
     let valued : Bool := ((is.take k).reverse.takeWhile fun i => !i.isIn parts).any fun i => match i with
       | .mt us => new.any (argumentsOf ((letters us).filter fun g => !new.contains g && !onInterval g) us).contains
       | _ => false
-    let isIndex : Bool := new.all Math.isIndexLetter && ((Math.simplify (b.length + 1) b).bind Math.parseFormula).isSome
+    let isIndex : Bool := new.all Math.isIndexLetter && ((Math.simplify (b.length + 1) b).bind Grammar.readFormula).isSome
     let listed : Bool := relsOf ts == [.msym 61] && b.head?.any (new.contains <| symKey ·) && (withTop 0 b).any fun (t, top) => top && t.tok == .msym 44
     if listed || (isIndex && new.all (Flex.rangeOf b).1.contains) then return say p ph!"for all" ++ [.mt ts]
     let names ← new.mapM fun v => (b.find? fun t => symKey t == v).map fun t => fm p [t]

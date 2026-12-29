@@ -112,14 +112,81 @@ def mathChunk : List Chunk → Option (List MTok × List Chunk)
   | .m ts :: cs => some (ts, cs)
   | _ => none
 
+/-- The names of a formula that the text writes as one sign with a numeral below it: `x_1` and `x_2` where it has no `x` alone (`Marks.ownNames`). -/
+def oneSignNames (ts : List MTok) : List Codes :=
+  (ts.filterMap fun t => match t with
+    | .id n => if !n.contains 95 then none else (match Math.ownTerm n with | .sub (.id _) (.num _) => some n | _ => none)
+    | _ => none).eraseDups
+
+/-- A formula in which these names are letters: `x_1` is the letter `x_1`, and not the value of `x` at `1`. -/
+def asOneSign (names : List Codes) : Nat → MT → MT
+  | 0, m => m
+  | f + 1, m =>
+    let go := asOneSign names f
+    match m with
+    | .sub (.id b) (.num i) =>
+      let n := b ++ [95] ++ (Nat.toDigits 10 i).map Char.toNat
+      if names.contains n then .id n else m
+    | .id n => .id n
+    | .num n => .num n
+    | .sub b i => .sub (go b) (go i)
+    | .sup b e => .sup (go b) (go e)
+    | .hat x => .hat (go x)
+    | .app h args => .app (go h) (args.map go)
+    | .add x y => .add (go x) (go y)
+    | .minus x y => .minus (go x) (go y)
+    | .mul x y => .mul (go x) (go y)
+    | .div x y => .div (go x) (go y)
+    | .neg x => .neg (go x)
+    | .abs x => .abs (go x)
+    | .frac x y => .frac (go x) (go y)
+    | .minm xs => .minm (xs.map go)
+    | .maxm xs => .maxm (xs.map go)
+    | .int lo hi body w => .int (go lo) (go hi) (go body) w
+    | .tuple xs => .tuple (xs.map go)
+    | .interval a b => .interval (go a) (go b)
+    | .ival a b l r => .ival (go a) (go b) l r
+    | .setOf pat dom conds => .setOf (go pat) (go dom) (conds.map go)
+    | .setCond pat conds => .setCond (go pat) (conds.map go)
+    | .image e w dom => .image (go e) w (go dom)
+    | .mapsto pat body => .mapsto (go pat) (go body)
+    | .chain x rest => .chain (go x) (rest.map fun (r, y) => (r, go y))
+    | .cases rows => .cases (rows.map fun (a, b) => (go a, go b))
+    | .sig n d c => .sig (go n) (go d) (go c)
+    | .conj xs => .conj (xs.map go)
+    | .equiv x y => .equiv (go x) (go y)
+    | .text w => .text w
+    | .extr b st => .extr b (go st)
+    | .bound b st => .bound b (go st)
+    | .bigop b w lo hi body => .bigop b w (go lo) (go hi) (go body)
+    | .lnot x => .lnot (go x)
+    | .land x y => .land (go x) (go y)
+    | .lor x y => .lor (go x) (go y)
+    | .limp x y => .limp (go x) (go y)
+    | .liff x y => .liff (go x) (go y)
+    | .quant b vs dom body => .quant b vs (go dom) (go body)
+    | .finset xs => .finset (xs.map go)
+    | .limit w t body => .limit w (go t) (go body)
+
+/-- What the parser of formulas reads, with the letters of the text that have a numeral below them as letters (`asOneSign`). -/
+def withOneSigns (parse : List MTok → Option MT) (ts : List MTok) : Option MT :=
+  let names := oneSignNames ts
+  if names.isEmpty then parse ts else (parse ts).map (asOneSign names (ts.length + 8))
+
+def readFormula (ts : List MTok) : Option MT := withOneSigns Math.parseFormula ts
+
+def readDisplay (ts : List MTok) : Option MT := withOneSigns Math.parseDisplay ts
+
+def readSig (ts : List MTok) : Option MT := withOneSigns Math.parseSig ts
+
 /-- `a_n\to L`: the limit of the term as its index tends to `∞` (a term with a letter as
 subscript). -/
 def seqLimitMT (ts : List MTok) : Option MT := do
   let j ← ts.findIdx? (· == .cmd w!"to")
-  let a ← Math.parseFormula (ts.take j)
-  let l ← Math.parseFormula (ts.drop (j + 1))
+  let a ← readFormula (ts.take j)
+  let l ← readFormula (ts.drop (j + 1))
   let v ← seqIndex 12 a
-  let c ← Math.parseFormula [.cmd w!"infty"]
+  let c ← readFormula [.cmd w!"infty"]
   some (.app (.id w!"@tendsto") [.limit v c a, l])
 where
   /-- The letter that is the subscript of a term (`n` of `a_n`, `1/a_n`, `f(x_n)`). -/
@@ -143,21 +210,21 @@ def asLimitMT (ts ts2 : List MTok) : Option MT := do
     | [.id v] => some v
     | [.cmd c] => if isLetterName c then some (Math.cmdKey c) else none
     | _ => none
-  let c ← Math.parseFormula (ts2.drop (i + 1))
+  let c ← readFormula (ts2.drop (i + 1))
   -- (the limit exists and is `l`, the marker `@tendsAs`: as a statement it says that the limit
   -- exists, so that as a hypothesis it needs no side condition, as `$a_n\to L$` without `as`)
   let lim (e : MT) (l : MT) : MT := .app (.id w!"@tendsAs") [.limit v c e, l]
   let m ← match ts.findIdx? (· == .cmd w!"to"), ts.findIdx? (· == .cmd w!"sim") with
     | some j, _ => do
-      let a ← Math.parseFormula (ts.take j)
-      let l ← Math.parseFormula (ts.drop (j + 1))
+      let a ← readFormula (ts.take j)
+      let l ← readFormula (ts.drop (j + 1))
       some (lim a l)
     | none, some j => do
-      let a ← Math.parseFormula (ts.take j)
-      let b ← Math.parseFormula (ts.drop (j + 1))
+      let a ← readFormula (ts.take j)
+      let b ← readFormula (ts.drop (j + 1))
       some (lim (.frac a b) (.num 1))
     | none, none => do
-      match ← Math.parseFormula ts with
+      match ← readFormula ts with
       | .chain a [(.eq, .app (.id [111]) [b])] => some (lim (.frac a b) (.num 0))
       | .chain a [(.eq, .app (.id [79]) [b])] => some (.app (.id w!"@bigO") [.limit v c a, b])
       | _ => none
@@ -165,7 +232,7 @@ def asLimitMT (ts ts2 : List MTok) : Option MT := do
 
 def formula (cs : List Chunk) : Option (MT × List Chunk) := do
   let (ts, rest) ← mathChunk cs
-  match Math.parseDisplay ts with
+  match readDisplay ts with
   | some m => some (m, rest)
   | none =>
     let ts := Math.dropAlso ts
@@ -180,7 +247,7 @@ def formula (cs : List Chunk) : Option (MT × List Chunk) := do
     let suffix := last.drop i
     let names := parts.dropLast ++ [last.take i]
     if !names.all (fun n => match n with | [.id _] | [.cmd _] => true | _ => false) then none
-    let ms ← names.mapM fun n => Math.parseFormula (n ++ suffix)
+    let ms ← names.mapM fun n => readFormula (n ++ suffix)
     some (.conj ms, rest)
 
 
@@ -216,7 +283,7 @@ def formulaJoin (cs : List Chunk) : Option (MT × List Chunk) := do
 
 def sig (cs : List Chunk) : Option (MT × List Chunk) := do
   let (ts, rest) ← mathChunk cs
-  let m ← Math.parseSig ts
+  let m ← readSig ts
   some (m, rest)
 
 /-- `\hat x` or `\hat{x}` (or `\widehat`) at the start of `ts`: the name `\hat{x}` and
@@ -238,14 +305,14 @@ def seqVars (ts : List MTok) : Option (Codes × List MTok × MT × MT) := do
   let mid := (parts.drop 1).dropLast
   let dots := match mid.getLast? with | some [t] => Math.isDots t | _ => false
   if !dots then none else
-  let (x, lo) ← match Math.parseFormula first with
+  let (x, lo) ← match readFormula first with
     | some (.sub (.id x) lo) => some (x, lo)
     | _ => none
-  let hi ← match Math.parseFormula last with
+  let hi ← match readFormula last with
     | some (.sub (.id y) hi) => if y == x then some hi else none
     | _ => none
   let consecutive := mid.dropLast.zipIdx.all fun (p, k) =>
-    match Math.parseFormula p, lo with
+    match readFormula p, lo with
     | some (.sub (.id y) (.num m)), .num l => y == x && m == l + k + 1
     | _, _ => false
   if !consecutive then none else
@@ -323,7 +390,7 @@ def consecutiveStep (np : List Chunk) : Option Nat :=
   let bound := said.dropWhile fun c => !among [w!"greater", w!"larger", w!"less", w!"smaller", w!"at", w!"between"] c
   let bounded : Bool := bound.all fun c => among [w!"greater", w!"larger", w!"less", w!"smaller", w!"at", w!"between", w!"than", w!"least", w!"most", w!"or", w!"equal",
     w!"to"] c || (match c with | .m _ => true | _ => false)
-  let whole (ts : List MTok) : Bool := match Math.parseFormula ts with
+  let whole (ts : List MTok) : Bool := match readFormula ts with
     | some (.id n) => n == w!"\\mathbb{Z}" || n == w!"\\mathbb{N}"
     | some (.setOf (.id v) (.id n) _) => v == Math.intervalVar && n == w!"\\mathbb{Z}"
     | _ => false
@@ -335,11 +402,11 @@ def consecutiveStep (np : List Chunk) : Option Nat :=
   | [.w a, .w n] => if [w!"natural", w!"whole"].contains a && [w!"numbers", w!"number"].contains n then some step else none
   | [.w n, .w p, .m ts] =>
     if n == w!"multiples" && p == w!"of" && parity.isEmpty then
-      match Math.parseFormula ts with
+      match readFormula ts with
       | some (.num k) => if k == 0 then none else some k
       | _ => none
     else if [w!"elements", w!"members"].contains n && p == w!"of" && whole ts then some step
-    else if n == w!"integers" && p == w!"in" && (whole ts || (match Math.parseFormula ts with | some (.interval ..) | some (.ival ..) => true | _ => false)) then some step
+    else if n == w!"integers" && p == w!"in" && (whole ts || (match readFormula ts with | some (.interval ..) | some (.ival ..) => true | _ => false)) then some step
     else none
   | _ => none
 
@@ -375,7 +442,7 @@ def collectiveCond (ps : List Codes) (vars : List (List MTok)) (np : List Chunk)
       let (x, _, lo, hi) ← seqVars list
       some (kinds.map fun k => MT.app (.id (k ++ w!"seq")) [.id x, lo, hi])
     | _ => do
-      let ms ← vars.mapM fun v => Math.parseFormula (name v)
+      let ms ← vars.mapM fun v => readFormula (name v)
       some (kinds.map fun k => MT.app (.id k) ms)
   -- (a family with an adjective of sets of the vocabulary, `linearly independent`: its terms
   -- are distinct and their set has it; `linearly dependent`: not so)
@@ -388,7 +455,7 @@ def collectiveCond (ps : List Codes) (vars : List (List MTok)) (np : List Chunk)
         let (x, _, lo, hi) ← seqVars list
         some (MT.app (.id w!"@familyseq") [.id ([64] ++ adj), .id x, lo, hi])
       | _ => do
-        let ms ← vars.mapM fun v => Math.parseFormula (name v)
+        let ms ← vars.mapM fun v => readFormula (name v)
         some (MT.app (.id w!"@family") (.id ([64] ++ adj) :: ms))
     some (if neg then .lnot c else c)
   -- (consecutive numbers: each the one before plus one, in their order; odd or even ones plus two)
@@ -403,7 +470,7 @@ def collectiveCond (ps : List Codes) (vars : List (List MTok)) (np : List Chunk)
       some (.quant true [i] (.setOf (.id i) (.id w!"\\mathbb{Z}") [.chain lo [(.le, .id i), (.lt, hi)]])
         (.chain (.sub (.id x) (.add (.id i) (.num 1))) [(.eq, .add (.sub (.id x) (.id i)) (.num step))]))
     | _ => do
-      let ms ← vars.mapM fun v => Math.parseFormula (name v)
+      let ms ← vars.mapM fun v => readFormula (name v)
       if ms.length < 2 then none
       some (.conj ((ms.zip (ms.drop 1)).map fun (a, b) => MT.chain b [(.eq, .add a (.num step))]))
   let conds ← ps.mapM fun p => do
@@ -411,7 +478,7 @@ def collectiveCond (ps : List Codes) (vars : List (List MTok)) (np : List Chunk)
     if let some c := famCond p then return c
     -- (three points on one line, or not)
     if p == w!"collinear" || p == w!"noncollinear" then
-      let [a, b, c] ← vars.mapM fun v => Math.parseFormula (name v) | none
+      let [a, b, c] ← vars.mapM fun v => readFormula (name v) | none
       let m := MT.app (.id w!"@collinear") [a, b, c]
       return (if p == w!"noncollinear" then .lnot m else m)
     if let some cs := rvConds p then
@@ -428,7 +495,7 @@ def collectiveCond (ps : List Codes) (vars : List (List MTok)) (np : List Chunk)
       some (.quant true [i] (range i) (.quant true [j] (range j)
         (.limp (.chain (.id i) [(.ne, .id j)]) (pairCond p (.sub (.id x) (.id i)) (.sub (.id x) (.id j))))))
     | _ => do
-      let ms ← vars.mapM fun v => Math.parseFormula (name v)
+      let ms ← vars.mapM fun v => readFormula (name v)
       if (p == w!"coprime" || p == w!"disjoint") && ms.length != 2 then none else
       let pairs := ms.zipIdx.flatMap fun (a, k) => (ms.drop (k + 1)).map (a, ·)
       some (.conj (pairs.map fun (a, b) => pairCond p a b))
@@ -441,7 +508,7 @@ def collectiveCond (ps : List Codes) (vars : List (List MTok)) (np : List Chunk)
 `$d_0\ge1$`, binds the same name). -/
 def subNameOf (ts : List MTok) : Option Codes :=
   if ts.any (fun t => (Math.relOf t).isSome || t == .cmd w!"in" || t == .sym 44) then none else
-  match Math.parseFormula ts with
+  match readFormula ts with
   | some (.sub (.id k) (.id i)) => some (k ++ [95] ++ i)
   | some (.sub (.id k) (.num n)) => some (k ++ [95] ++ (Nat.toDigits 10 n).map Char.toNat)
   | _ => none
@@ -456,7 +523,7 @@ def binderIn (ts : List MTok) : Option (List Codes × MT) := do
   let i ← ts.findIdx? (· == .cmd w!"in")
   let pre := ts.take i
   if let some (x, _, lo, hi) := seqVars pre then
-    let dom ← Math.parseFormula (ts.drop (i + 1))
+    let dom ← readFormula (ts.drop (i + 1))
     return ([x], .app (.id w!"@seq") [lo, hi, dom])
   let (pre, square) := match pre with
     | .sym 40 :: r => match r.reverse with
@@ -487,12 +554,12 @@ def binderIn (ts : List MTok) : Option (List Codes × MT) := do
       | _ => none
   -- `0\neq v\in V`, `0<x\in A`: an element of the domain with the relation
   if !square then
-    if let some (.chain c [(r, .id v)]) := Math.parseFormula pre then
+    if let some (.chain c [(r, .id v)]) := readFormula pre then
       if r == .ne || r == .lt || r == .le || r == .gt || r == .ge then
-        if let some dom := Math.parseFormula (ts.drop (i + 1)) then
+        if let some dom := readFormula (ts.drop (i + 1)) then
           return ([v], .setOf (.id v) dom [.chain c [(r, .id v)]])
   let names ← names0 (pre.length + 1) pre
-  let dom ← Math.parseFormula (ts.drop (i + 1))
+  let dom ← readFormula (ts.drop (i + 1))
   let dom ← if square then
       match dom with
       | .sup d (.num k) => if k == names.length then some d else none
@@ -569,7 +636,7 @@ def boundOf (m : MT) : Option (List Codes × MT) := do
 
 /-- `boundOf` for the tokens of a formula. -/
 def boundBinder (ts : List MTok) : Option (List Codes × MT) :=
-  if Math.hasAlso ts then none else (Math.parseFormula ts).bind boundOf
+  if Math.hasAlso ts then none else (readFormula ts).bind boundOf
 
 /-- The same bound on several variables: `a,b>0`, `c_1,c_2\ge1`; on each term of a
 sequence: `a_1,\ldots,a_n>0`. Several values that a variable does not have: `x\ne0,1`. -/
@@ -583,7 +650,7 @@ def boundBinders (ts : List MTok) : Option (List Codes × MT) := do
   if parts.length < 2 then none else
   let values : Option (List Codes × MT) := do
     let p :: rest := parts | none
-    let nums ← rest.mapM fun q => match Math.parseFormula q with
+    let nums ← rest.mapM fun q => match readFormula q with
       | some (.num n) => some (MT.num n)
       | some (.neg (.num n)) => some (MT.neg (.num n))
       | _ => none
@@ -591,7 +658,7 @@ def boundBinders (ts : List MTok) : Option (List Codes × MT) := do
     some (vs, Math.otherThan ((← Math.otherThanOf d) ++ nums))
   if let some r := values then return r
   let (vs, d) ← boundBinder (parts.getLast?.getD [])
-  let names ← (parts.dropLast).mapM fun p => match Math.parseFormula p with
+  let names ← (parts.dropLast).mapM fun p => match readFormula p with
     | some (.id x) => some x
     | some (.sub (.id k) (.id i)) => some (k ++ [95] ++ i)
     | some (.sub (.id k) (.num n)) => some (k ++ [95] ++ (Nat.toDigits 10 n).map Char.toNat)
@@ -610,7 +677,7 @@ def binderSubset (ts : List MTok) : Option (List Codes × MT) := do
   | .id v :: .cmd c :: rest =>
     let proper := isProper c
     if c != w!"subseteq" && !proper then none
-    let dom ← Math.parseFormula rest
+    let dom ← readFormula rest
     some ([v], .app (.id (if proper then w!"@psubsets" else w!"@subsets")) [dom])
   -- several of them, `A,B\subseteq X`
   | _ =>
@@ -621,7 +688,7 @@ def binderSubset (ts : List MTok) : Option (List Codes × MT) := do
     let names ← parts.mapM fun p => match p with
       | [.id x] => some x
       | _ => none
-    let dom ← Math.parseFormula (ts.drop (k + 1))
+    let dom ← readFormula (ts.drop (k + 1))
     some (names, .app (.id (if proper then w!"@psubsets" else w!"@subsets")) [dom])
 
 /-- The variable of a noun phrase with its domain or bound (`an integer $n\ge2$`): `x\in A`, or
@@ -721,12 +788,12 @@ def condParts : List Codes → List (List MTok) → MT → Option MT
     match binderMath p with
     | some (vs, dom) =>
       if vs.any bound.contains then do
-        let c ← Math.parseFormula p
+        let c ← readFormula p
         some (.limp c (← condParts bound ps body))
       else do
         some (.quant true vs dom (← condParts (bound ++ vs) ps body))
     | none => do
-      let c ← Math.parseFormula p
+      let c ← readFormula p
       some (.limp c (← condParts bound ps body))
 
 /-- A display formula with what is written after it: binders and conditions in
@@ -737,7 +804,7 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
   let ts' := match ts.reverse with
     | .sym 44 :: r | .sym 46 :: r | .sym 59 :: r => r.reverse
     | _ => ts
-  let plain : Option (MT × Option (List Chunk)) := (Math.parseDisplay ts).map (·, none)
+  let plain : Option (MT × Option (List Chunk)) := (readDisplay ts).map (·, none)
   -- `φ,\qquad\text{hence}\qquad ψ` (`so`, `thus`, `and`): both formulas
   let hence : Option (MT × Option (List Chunk)) := do
     let rec split : Nat → Int → List MTok → List MTok → Option (List MTok × List MTok)
@@ -759,8 +826,8 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
     let a := match a.reverse with
       | .sym 44 :: r => r.reverse
       | _ => a
-    let ma ← Math.parseDisplay a
-    let mb ← Math.parseDisplay b
+    let ma ← readDisplay a
+    let mb ← readDisplay b
     some (.conj [ma, mb], none)
   if hence.isSome then hence else
   match lastQuad (ts'.length + 1) 0 [] ts' none with
@@ -779,7 +846,7 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
     match parenInside tail with
     | some inner => do
       -- (a formula in parentheses after a display is never a further claim)
-      let body ← Math.parseDisplay head
+      let body ← readDisplay head
       some (← sideOf inner body, none)
     | none =>
       match textWords tail with
@@ -788,7 +855,7 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
         match tail.head?.bind (fun t => match t with | .cmd q => if isLetterName q then none else some q | _ => none) with
         | some q =>
           if q == w!"forall" then (do
-            let body ← Math.parseDisplay head
+            let body ← readDisplay head
             let (vs, dom) ← binderMath (tail.drop 1)
             some (.quant true vs dom body, none)) <|> plain
           else plain
@@ -805,10 +872,10 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
             | .land _ _ | .lor _ _ | .limp _ _ | .liff _ _ | .lnot _ | .quant .. => true
             | _ => false
           let isIn (p : List MTok) : Bool := p.any (· == .cmd w!"in") && (binderMath p).isSome
-          let side : Option MT := (Math.parseDisplay head).bind fun b => if statement b then sideOf tail b else none
+          let side : Option MT := (readDisplay head).bind fun b => if statement b then sideOf tail b else none
           -- (`a>0,\qquad b>0`: the first formula does not name `b`, and the second one is not its range)
           let vs : List Codes := ((binderMath tail).map (·.1)).getD ((parts.filterMap binderMath).flatMap (·.1))
-          let apart : Bool := !vs.isEmpty && !vs.any (·.contains 95) && (Math.parseDisplay head).any fun b => !vs.any fun v => MT.mentions v 64 b
+          let apart : Bool := !vs.isEmpty && !vs.any (·.contains 95) && (readDisplay head).any fun b => !vs.any fun v => MT.mentions v 64 b
           if tail.isEmpty || apart then plain
           -- (a membership after the formula is its binder)
           else if (whole && tail.any (· == .cmd w!"in")) || (!whole && !parts.isEmpty && parts.all isIn) then
@@ -827,15 +894,15 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
         else if w == w!"as" && ws.isEmpty then (asLimitMT head r).map (·, none)
         else if w == w!"if" || w == w!"whenever" || w == w!"when" then do
           if !ws.isEmpty then none else
-          let body ← Math.parseDisplay head
-          let c ← Math.parseFormula r
+          let body ← readDisplay head
+          let c ← readFormula r
           -- (a condition that binds its letter where the letter is not bound: `φ\quad\text{if
           -- }x\in A`)
           match binderMath r with
           | some (vs, dom) => some (.app (.id w!"@either") [.limp c body, .quant true vs dom body], none)
           | none => some (.limp c body, none)
         else if w == w!"for" then do
-          let body ← Math.parseDisplay head
+          let body ← readDisplay head
           let ws ← match ws with
             | q :: rest =>
               if q == w!"every" || q == w!"all" || q == w!"each" || q == w!"any" then some rest
@@ -1079,7 +1146,7 @@ def reasonSpan (cs : List Chunk) : Nat × List Chunk :=
   let part := cs.takeWhile fun c => match c with
     | .w w => ![w!"give", w!"gives", w!"yields"].contains w && !wAbsurd.contains w
     | .p 45 | .p 39 => true
-    | .m ts => match Math.parseFormula ts with
+    | .m ts => match readFormula ts with
       | some (.chain _ _) | some (.land _ _) | some (.lor _ _) | some (.limp _ _) | some (.liff _ _)
       | some (.lnot _) | some (.quant ..) => false
       | _ => true
@@ -1090,7 +1157,7 @@ def reasonSpan (cs : List Chunk) : Nat × List Chunk :=
 states nothing (no relation: `$q_t$`, `$\min\{t,1-t\}$`). -/
 def descChunk : Chunk → Bool
   | .w _ | .p 45 | .p 39 => true
-  | .m ts => match Math.parseFormula ts with
+  | .m ts => match readFormula ts with
     | some (.chain _ _) | some (.land _ _) | some (.lor _ _) | some (.limp _ _) | some (.liff _ _)
     | some (.lnot _) | some (.quant ..) | none => false
     | _ => true
@@ -1303,7 +1370,7 @@ def topicPhrase (cs : List Chunk) : Option (List Chunk) := do
   match r with
   | .m ts :: .p 44 :: r' =>
     -- (a formula that names a symbol: no relation, no membership)
-    match Math.parseFormula ts with
+    match readFormula ts with
     | some (.id _) | some (.sub _ _) | some (.sup _ _) => some r'
     -- `For $t=1$,` before claims that speak of the value itself (`Q_1`), and not of `t`
     | some (.chain (.id v) [(.eq, .num _)]) =>
@@ -1551,7 +1618,7 @@ the variables bound before. -/
 def smallBinder (ts : List MTok) : Option Bind := do
   if Math.hasAlso ts then none
   let inf : MT := .id w!"\\infty"
-  let m ← Math.parseFormula ts
+  let m ← readFormula ts
   let (elems, rels) ← match m with
     | .chain x rs => some (x :: rs.map (·.2), rs.map (·.1))
     | _ => none
@@ -1658,7 +1725,7 @@ def nameKey : MT → Option Codes
 `w_0=w_0(d,\kappa)>0`. The constant (`Q`, with its bound) and the pair of the name and the
 symbol. -/
 def depBinder (ts : List MTok) : Option (List MTok × MT × MT × List (Rel × MT)) := do
-  let m ← Math.parseFormula ts
+  let m ← readFormula ts
   let isName (x : MT) : Bool := match x with
     | .id _ | .sub (.id _) (.num _) | .sub (.id _) (.id _) => true
     | _ => false
@@ -1801,7 +1868,7 @@ def joinedVars (cs : List Chunk) : Option (List MTok × List Chunk) := do
 
 /-- The letters of a chain, `x<y` or `n\ge k\ge0`, and of a congruence `a\equiv b\pmod5`: letters and numbers. -/
 def chainLetters (ts : List MTok) : Option (List Codes) := do
-  let m ← Math.parseFormula ts
+  let m ← readFormula ts
   let .chain (.id x) rest := m | none
   let ys ← rest.mapM fun (_, y) => match y with
     | .id y => some (some y)
@@ -1815,7 +1882,7 @@ def chainLetters (ts : List MTok) : Option (List Codes) := do
 def plainName (ts : List MTok) : Bool := match ts with
   | [.id _] => true
   | [.cmd c] => isLetterName c
-  | _ => !(ts.any fun t => (Math.relOf t).isSome) && match Math.parseFormula ts with | some (.sub (.id _) (.num _)) => true | _ => false
+  | _ => !(ts.any fun t => (Math.relOf t).isSome) && match readFormula ts with | some (.sub (.id _) (.num _)) => true | _ => false
 
 /-- What stands between the relations of a formula. -/
 def betweenRels (ts : List MTok) : List (List MTok) :=
@@ -1887,7 +1954,7 @@ def boundedNames (numbers : Bool) (first : List MTok) (r : List Chunk) : Option 
     if !there.contains n then some (acc ++ [v], conds) else
     if (rels v).isEmpty then (if acc.contains v then none else some (acc, conds)) else
     let new := ((betweenRels v).filter plainName).filter fun x => !there.contains (toksName x)
-    if new.isEmpty then none else some (acc ++ new, conds ++ [← Math.parseFormula v])
+    if new.isEmpty then none else some (acc ++ new, conds ++ [← readFormula v])
   let (vs, conds) ← (vs0 ++ vs).foldl add (some ([], []))
   some (vs, conds, r')
 
@@ -2013,14 +2080,14 @@ def everyOne (r : List Chunk) : Option (Bind × List Chunk) :=
     -- `every integer $n\ge1$`, `every integer $n$ with $n\ge1$`: one variable with a bound
     | some (.w _), some (.m ts) =>
       -- (`every continuous map $f\colon X\to Y$`: a map with its signature)
-      if (Math.parseSig ts).isSome then some (.noun np, r') else
+      if (readSig ts).isSome then some (.noun np, r') else
       match binderMath ts, hatName ts with
       | some ([_], _), _ | _, some (_, []) => some (.noun np, r')
       -- `every integer $n_0$`
       | _, _ =>
         if subName ts then some (.noun np, r') else
         -- `every copula $C$ with maximal correlation $R=R(C)$`
-        match Math.parseFormula ts with
+        match readFormula ts with
         | some (.chain (.id x) [(.eq, .app (.id y) _)]) => if x == y then some (.noun np, r') else none
         -- `every prime $p\equiv1\pmod4$`: the variable, and its congruence
         | some (m@(.chain (.id x) [(.equiv, _)])) =>
@@ -2172,7 +2239,7 @@ def nounBefore (b : Bind) (next : List MTok) : Bool :=
   let ofPhrase (np : List Chunk) : Bool := match np.reverse with
     | .m ts :: .w w :: rest =>
       -- (`all functions $f\colon A\to B$ and $x$`: a map with its signature, and a number)
-      if (Math.parseSig ts).isSome then false else
+      if (readSig ts).isSome then false else
       let real : Bool := w == w!"reals" || ((w == w!"number" || w == w!"numbers") && match rest with | [] => true | .w r :: _ => r == w!"real" | _ => false)
       let number : Bool := [w!"integer", w!"prime", w!"number", w!"divisor", w!"natural", w!"rational"].contains w
       !real && (pluralNounWord w || (ts.any (fun t => (Math.relOf t).isSome) && (number || besideLetters (name ts) (name next))))
@@ -2293,8 +2360,8 @@ def pluralNoun0 (ts : List MTok) (r : List Chunk) : Option (Bind × List Chunk) 
   let bounded : Option (List Chunk × List Bind × List Chunk) := match r1 with
     | .m t :: more => bounds.findSome? fun (p, rel) => do
       if ws.length ≤ p.length || (kw p (ws.drop (ws.length - p.length))).isNone then none
-      let e ← Math.parseFormula t
-      let vs ← vars.mapM fun v => match Math.parseFormula v with | some (.id n) => some (MT.id n) | _ => none
+      let e ← readFormula t
+      let vs ← vars.mapM fun v => match readFormula v with | some (.id n) => some (MT.id n) | _ => none
       some (ws.take (ws.length - p.length), vs.map fun v => .ifCond (.chain v [(rel, e)]), more)
     | _ => none
   let (ws, limits, r1) := bounded.getD (ws, [], r1)
@@ -2384,7 +2451,7 @@ of inclusions, `Let $K\subseteq L\subseteq M$ be fields`: a binder for each vari
 chain as a condition on them. -/
 def pluralNoun (ts : List MTok) (r : List Chunk) : Option (Bind × List Chunk) :=
   pluralNoun0 ts r <|> (do
-    let m ← Math.parseFormula ts
+    let m ← readFormula ts
     let .chain (.id a) rels := m | none
     if rels.isEmpty || !(rels.all fun (rel, _) => rel == .subset) then none
     let names ← rels.mapM fun (_, y) => match y with | .id b => some b | _ => none
@@ -2820,7 +2887,7 @@ def notionSubj (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chun
   | _ => none
   let items ← body.mapM fun (c : Chunk) => match c with
     | .w w => some (MT.text (lower w))
-    | .m ts => Math.parseFormula ts
+    | .m ts => readFormula ts
     | .p p => some (MT.text [p])
     | _ => none
   -- (`the exponential function`, `the derivative of the sine function`: a function of the
@@ -3059,7 +3126,7 @@ def listContinues (cs : List Chunk) : Bool :=
   let verbs := [w!"is", w!"are", w!"has", w!"have", w!"satisfies", w!"satisfy", w!"equals", w!"holds",
     w!"hold", w!"lies", w!"lie", w!"belongs", w!"divides", w!"does", w!"do", w!"can", w!"converges"]
   -- (formulas that state something, `$I_0(u)=1$ and $J(u)=2$`, are claims, not arguments)
-  let term (ts : List MTok) : Bool := match Math.parseFormula ts with
+  let term (ts : List MTok) : Bool := match readFormula ts with
     | some (.chain _ (_ :: _)) => false
     | some _ => true
     | none => false
@@ -3097,7 +3164,7 @@ def untilClauseEnd : Nat → List Chunk → List Chunk → Option (List Chunk ×
         w == w!"and" && (match rest with
           -- (`with coefficients $p$ and $q$ and exponent $n$`: the phrase goes on)
           | .w v :: _ => !phraseGoesOn v
-          | _ => match Math.parseFormula ts with
+          | _ => match readFormula ts with
             | some (.chain _ (_ :: _)) => true
             | some _ => false
             | none => true)
@@ -4451,7 +4518,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
           | .m t :: rest, some (.w p) => if p == w!"at" || p == w!"near" then some (p, t, rest, ws0.dropLast) else none
           | _, _ => none
         if words.isEmpty then none
-        let ms ← vars.mapM Math.parseFormula
+        let ms ← vars.mapM readFormula
         if p == w!"on" || p == w!"over" then
           let (adjs, r4) ← adjectiveList 16 r2 []
           if r4.length > rest.length then none
@@ -4471,7 +4538,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
         if (kw [w!"the"] ws).isSome then none else
         match vars with
         | [v] => (seqEach v ws).map ([·])
-        | _ => vars.mapM fun v => (Math.parseFormula v).map fun m => Clause.isA m ws false
+        | _ => vars.mapM fun v => (readFormula v).map fun m => Clause.isA m ws false
       match each ++ together with
       | [] => none
       | [c] => some (c, r3)
@@ -4484,8 +4551,8 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let r2 ← kw [w!"and"] r1
       let (b, r3) ← mathChunk r2
       let r4 ← kw [w!"are"] r3
-      let ma ← Math.parseFormula a
-      let mb ← Math.parseFormula b
+      let ma ← readFormula a
+      let mb ← readFormula b
       let term (m : MT) : Bool := match m with | .chain _ (_ :: _) => false | _ => true
       if !(term ma && term mb) then none
       let ws0 := r4.takeWhile fun (c : Chunk) => match c with | .w _ | .p 45 => true | _ => false
@@ -4520,7 +4587,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let r0 := (kw [w!"the"] cs).getD cs
       let r1 ← kw [w!"equation"] r0
       let (ts, r2) ← mathChunk r1
-      let e ← Math.parseFormula ts
+      let e ← readFormula ts
       let .chain _ [(.eq, _)] := e | none
       let r3 ← kw [w!"has"] r2
       let stops : List Codes := [w!"and", w!"or", w!"if", w!"for", w!"where", w!"since", w!"which", w!"such", w!"then",
@@ -4558,14 +4625,14 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- `$f$ attains its maximum on $[a,b]$`: a point of the set where no value is larger
   match (do
       let (ts, r) ← mathChunk cs
-      let f ← Math.parseFormula ts
+      let f ← readFormula ts
       let r1 ← kw [w!"attains", w!"its"] r <|> kw [w!"attains", w!"a"] r
       let (isMax, r2) ← (kw [w!"maximum"] r1).map (true, ·) <|> (kw [w!"minimum"] r1).map (false, ·)
       -- (without a set: on the domain of `f`, `Doc.onOwnDomain`)
       let (d, r4) ← (do
         let r3 ← kw [w!"on"] r2 <|> kw [w!"in"] r2
         let (dts, r4) ← mathChunk r3
-        some (← Math.parseFormula dts, r4)) <|>
+        some (← readFormula dts, r4)) <|>
         (if (kw [w!"on"] r2).isSome || (kw [w!"in"] r2).isSome || (kw [w!"at"] r2).isSome then none else some (.id w!"\\@domain", r2))
       let c : Codes := w!"\\attained"
       let x : Codes := w!"\\attaining"
@@ -4581,7 +4648,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- is defined
   match (do
       let (ts, r) ← mathChunk cs
-      let m ← Math.parseFormula ts
+      let m ← readFormula ts
       match kw [w!"exists"] r with
       | some r1 => some (Clause.exists_ m, r1)
       | none =>
@@ -4595,7 +4662,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- `$T$ has at least $2$ leaves`: the modifier `with at least $2$ leaves`
   match (do
       let (ts, r) ← mathChunk cs
-      let s ← Math.parseFormula ts
+      let s ← readFormula ts
       let r1 ← kw [w!"has"] r
       let (q, r1') ← (kw [w!"at", w!"least"] r1).map ([Chunk.w w!"at", Chunk.w w!"least"], ·) <|>
         (kw [w!"at", w!"most"] r1).map ([Chunk.w w!"at", Chunk.w w!"most"], ·) <|>
@@ -4612,7 +4679,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let isA := Clause.isA s ([Chunk.w w!"with"] ++ q ++ [Chunk.m k] ++ ws) false
       -- (else the number of such objects of the subject, `$K$ has exactly two ideals`)
       let count : Option Clause := do
-        let .num n ← Math.parseFormula k | none
+        let .num n ← readFormula k | none
         if n == 0 || n > 6 then none
         let mode := match q with
           | [.w w] => if w == w!"exactly" then 0 else 1
@@ -4640,7 +4707,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- `$G$ has $n-1$ edges`: the modifier `with $n-1$ edges` of the vocabulary
   match (do
       let (ts, r) ← mathChunk cs
-      let s ← Math.parseFormula ts
+      let s ← readFormula ts
       let r1 ← kw [w!"has"] r
       let (k, r2) ← mathChunk r1
       let ws := r2.takeWhile fun (c : Chunk) => match c with
@@ -4655,14 +4722,14 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let (ts, r) ← joinedVars cs
       let (noun, r1) ← (kw [w!"span"] r).map (w!"@spanning set", ·)
       let (xs, r2) ← mathChunk r1
-      let x ← Math.parseFormula xs
+      let x ← readFormula xs
       let fam ← match (seqBound ts).bind (fun (l, b) => if b.isEmpty then some l else none) with
         | some l => do
           let (y, _, lo, hi) ← seqVars l
           some (MT.app (.id w!"@familyofseq") [.id noun, x, .id y, lo, hi])
         | none => do
           let vars ← splitVars ts
-          let ms ← vars.mapM Math.parseFormula
+          let ms ← vars.mapM readFormula
           some (MT.app (.id w!"@familyof") (.id noun :: x :: ms))
       some (Clause.fact fam, r2) : Option (Clause × List Chunk)) with
   | some res => some res
@@ -4683,7 +4750,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- `$G$ has no odd cycle`, `$G$ contains no triangle`: the modifier `without odd cycle`
   match (do
       let (ts, r) ← mathChunk cs
-      let s ← Math.parseFormula ts
+      let s ← readFormula ts
       let r1 ← kw [w!"has", w!"no"] r <|> kw [w!"contains", w!"no"] r <|> kw [w!"have", w!"no"] r <|> kw [w!"contain", w!"no"] r
       let within : List Chunk := if (kw [w!"contains"] r <|> kw [w!"contain"] r).isSome then [.w withinMark] else []
       let ws := r1.takeWhile fun (c : Chunk) => match c with
@@ -4718,7 +4785,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- `$v$ has even degree`: a modifier `with even degree` (words only, without an article)
   match (do
       let (ts, r) ← mathChunk cs
-      let s ← Math.parseFormula ts
+      let s ← readFormula ts
       let r1 ← kw [w!"has"] r <|> kw [w!"have"] r
       let first ← match r1 with | .w w :: _ => some w | _ => none
       if [w!"a", w!"an", w!"no", w!"the", w!"exactly", w!"at", w!"one", w!"two", w!"some", w!"infinitely",
@@ -4744,7 +4811,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- contains a neighbourhood of $x$`): an object contained in the subject
   match (do
       let (ts, r) ← mathChunk cs
-      let _ ← Math.parseFormula ts
+      let _ ← readFormula ts
       let r1 ← kw [w!"contains"] r
       let r2 ← kw [w!"a"] r1 <|> kw [w!"an"] r1
       let np := r2.takeWhile fun (c : Chunk) => match c with
@@ -4769,7 +4836,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- subject (the notion `number of … of $G$`) is even (odd)
   match (do
       let (ts, r) ← mathChunk cs
-      let s ← Math.parseFormula ts
+      let s ← readFormula ts
       let r1 ← kw [w!"has", w!"an"] r
       let (parity, r2) ← (kw [w!"even", w!"number", w!"of"] r1).map (w!"even", ·) <|>
         (kw [w!"odd", w!"number", w!"of"] r1).map (w!"odd", ·)
@@ -4794,7 +4861,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- finite order`, `of order $n$` (as the lexer reads them; here for sentences made from others)
   match (do
       let (ts, r) ← mathChunk cs
-      let s ← Math.parseFormula ts
+      let s ← readFormula ts
       let r1 ← kw [w!"has"] r <|> kw [w!"have"] r
       let quantities := [w!"order", w!"characteristic", w!"dimension", w!"index", w!"degree"]
       let (adj, r2) : List Chunk × List Chunk := match r1 with
@@ -4814,10 +4881,10 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- of the same elements)
   match (do
       let (ts, r) ← mathChunk cs
-      let s ← Math.parseFormula ts
+      let s ← readFormula ts
       let (neg, r1) ← (kw [w!"contains"] r).map (false, ·) <|> (kw [w!"does", w!"not", w!"contain"] r).map (true, ·)
       let (us, r2) ← mathChunk r1
-      let x ← Math.parseFormula us
+      let x ← readFormula us
       -- (a formula, not a condition)
       match x with
       | .chain _ (_ :: _) | .lnot _ | .land _ _ | .lor _ _ | .limp _ _ | .liff _ _ | .quant .. => none
@@ -4831,7 +4898,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- modulus
   match (do
       let (ts, r) ← mathChunk cs
-      let s ← Math.parseFormula ts
+      let s ← readFormula ts
       let r1 ← kw [w!"is", w!"congruent", w!"to"] r
       let .m a :: .w o :: .m b :: .w md :: .m m :: r2 := r1 | none
       if o != w!"or" || md != w!"modulo" then none
@@ -4843,14 +4910,14 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- `$x$ is $0$ or $1$`, `$n$ is either $2$, $3$ or $5$`: equal to one of the values
   match (do
       let (ts, r) ← mathChunk cs
-      let s ← Math.parseFormula ts
+      let s ← readFormula ts
       let r1 ← kw [w!"is"] r
       let r1 := (kw [w!"either"] r1).getD r1
       let value (cs : List Chunk) : Option (MT × List Chunk) := do
         let .m k :: rest := cs | none
         -- (`$2$-colorable`: a word with a formula)
         if (match rest with | .p 45 :: _ => true | _ => false) then none
-        let v ← Math.parseFormula k
+        let v ← readFormula k
         -- (a value, not a condition: `… or $x^2>0$` is another clause)
         match v with
         | .chain _ (_ :: _) | .lnot _ | .land _ _ | .lor _ _ | .limp _ _ | .liff _ _ | .quant .. | .text _ => none
@@ -4880,7 +4947,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   -- (`the determinant of $A$ is $0$`; a notion only, the words are no noun of its objects)
   match (do
       let (ts, r) ← mathChunk cs
-      let s ← Math.parseFormula ts
+      let s ← readFormula ts
       let r1 ← kw [w!"has"] r <|> kw [w!"have"] r
       let ws := r1.takeWhile fun (c : Chunk) => match c with
         | .w w => ![w!"zero", w!"at", w!"less", w!"greater", w!"more", w!"fewer"].contains w
@@ -4905,17 +4972,17 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
           else none
         | _ => none
       if let some (rel, .m k :: r2) := bound then
-        let v ← Math.parseFormula k
+        let v ← readFormula k
         if !clauseEnd r2 then none
         return (Clause.fact (.chain the [(rel, v)]), r2)
       match r1.drop ws.length with
       | .m k :: r2 =>
-        let v ← Math.parseFormula k
+        let v ← readFormula k
         -- (`has determinant $1$ or $-1$`: one of the values)
         match r2 with
         | .w o :: .m k2 :: r3 =>
           if o != w!"or" || !clauseEnd r3 then none
-          let v2 ← Math.parseFormula k2
+          let v2 ← readFormula k2
           some (Clause.fact (.lor (.chain the [(.eq, v)]) (.chain the [(.eq, v2)])), r3)
         | _ =>
           if !clauseEnd r2 then none
@@ -4936,7 +5003,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       -- (`two`, …, after `exactly`, is `$2$` already)
       let (k, r3) ← match r2 with
         | .w nw :: r3 => (smallNumbers.findIdx? (· == nw)).map fun i => (i + 1, r3)
-        | .m kt :: r3 => match Math.parseFormula kt with
+        | .m kt :: r3 => match readFormula kt with
           | some (.num n) => if n == 0 || n > 6 then none else some (n, r3)
           | _ => none
         | _ => none
@@ -4950,7 +5017,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let rest := r3.drop np.length
       let head := nounHead np
       if head.isEmpty || !(head.all fun (c : Chunk) => match c with | .w _ | .p 45 => true | _ => false) then none
-      if (Math.parseFormula ts).isNone then none
+      if (readFormula ts).isNone then none
       some (Clause.countNP (head ++ [Chunk.w w!"of", Chunk.m ts] ++ np.drop head.length) mode k none, rest) :
       Option (Clause × List Chunk)) with
   | some res => some res
@@ -4972,7 +5039,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let head := nounHead np
       if head.isEmpty || !(head.all fun (c : Chunk) => match c with | .w _ | .p 45 => true | _ => false) then none
       -- (`$x$ has a limit`: words about the formula's value, not a noun with a complement)
-      if (Math.parseFormula ts).isNone then none
+      if (readFormula ts).isNone then none
       some (Clause.existsNP (head ++ [Chunk.w w!"of", Chunk.m ts] ++ np.drop head.length) unique none, rest) :
       Option (Clause × List Chunk)) with
   | some res => some res
@@ -5014,7 +5081,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let isTerm : Option (Clause × List Chunk) := match s, r1 with
         | .math (.app (.id t) items), .m ts :: r2 =>
           if t != w!"@the" then none else do
-          let m ← Math.parseFormula ts
+          let m ← readFormula ts
           match m with
           | .chain _ _ => none
           | _ =>
@@ -5101,7 +5168,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
           let definite := match np.head? with | some (.w t) => t == w!"the" | _ => false
           if definite && np.any (fun c => match c with | .w w => [w!"with", w!"such", w!"satisfying"].contains w | _ => false) then
             let onSubject (ts : List MTok) : Bool := match f with
-              | .id v => (Math.parseFormula ts).any fun m => states m && MT.mentions v 64 m
+              | .id v => (readFormula ts).any fun m => states m && MT.mentions v 64 m
               | _ => false
             -- (also `… and $xe=x$ for all $x\in G$`, `everyNPAfter`, and `… and $x>0$ if and only if $x=2$`)
             let ends (r : List Chunk) : Bool := clauseEnd r || (kw [w!"and"] r <|> kw [w!"if", w!"and", w!"only", w!"if"] r <|> kw [w!"iff"] r).isSome ||
@@ -5117,7 +5184,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
           | some i =>
             match np.drop (i + 1) with
             | [.m ts] =>
-              if neg || i == 0 || !((Math.parseFormula ts).any states) then
+              if neg || i == 0 || !((readFormula ts).any states) then
                 (if np.isEmpty then none else some (.isA f np neg, r3))
               else some (.isA f (np.take i) false, [.w w!"and", .m ts] ++ r3)
             | _ => if np.isEmpty then none else some (.isA f np neg, r3)
@@ -5166,7 +5233,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
           -- (and the terms with the letter say where it lies, `valueDom`, also those of a condition: `for every $x$ with $f(x)=0$`)
           let dflt : MT := if nat then .id w!"\\mathbb{N}" else if (v :: vs).any Math.isIndexLetter then Math.alone Math.unstatedReals
             else Math.alone (.id w!"\\mathbb{R}")
-          let says : List MT := f :: ((r : List Chunk).take 16).filterMap fun (c : Chunk) => match c with | .m ts => Math.parseFormula ts | _ => none
+          let says : List MT := f :: ((r : List Chunk).take 16).filterMap fun (c : Chunk) => match c with | .m ts => readFormula ts | _ => none
           some (v :: vs, Math.valueDom dflt (v :: vs) (.conj says))
         | _ => none
       -- `$φ$ for some integer $k$`, `… for some $x\in A$`, `… for some integers $p$ and $q$ with
@@ -5290,7 +5357,7 @@ be read. The object may be every object or some object of a
 noun phrase (`$a$ VERBs every NP`, `$a$ VERBs a NP`), where the verb is not negated. -/
 def verbClauseWith (relClause : List Chunk → Option Clause) (cs : List Chunk) : Option (Clause × List Chunk) := do
   let .m ts :: r := cs | none
-  let s ← Math.parseFormula ts
+  let s ← readFormula ts
   let isTerm (m : MT) : Bool := match m with
     | .chain _ _ | .quant _ _ _ _ | .limp _ _ => false
     | _ => true
@@ -5299,7 +5366,7 @@ def verbClauseWith (relClause : List Chunk → Option Clause) (cs : List Chunk) 
   let (s2, r) : Option MT × List Chunk := match r with
     | .w a :: .m ts2 :: r' =>
       if a != w!"and" then (none, r) else
-      match Math.parseFormula ts2 with
+      match readFormula ts2 with
       | some m => if isTerm m then (some m, r') else (none, r)
       | none => (none, r)
     | _ => (none, r)
@@ -5349,7 +5416,7 @@ def verbClauseWith (relClause : List Chunk → Option Clause) (cs : List Chunk) 
   let neither : Option (Clause × List Chunk) := match r2 with
     | .w n :: .m ys :: .w o :: .m zs :: r3 =>
       if neg || s2.isSome || n != w!"neither" || o != w!"nor" then none else
-      match Math.parseFormula ys, Math.parseFormula zs with
+      match readFormula ys, readFormula zs with
       | some y, some z =>
         if isTerm y && isTerm z then some (.both [.verb s ws (some y) true base, .verb s ws (some z) true base], r3) else none
       | _, _ => none
@@ -5357,7 +5424,7 @@ def verbClauseWith (relClause : List Chunk → Option Clause) (cs : List Chunk) 
   if let some res := neither then return res
   let (o, r3) : Option MT × List Chunk ← match r2 with
     | .m ots :: r3 => do
-      let m ← Math.parseFormula ots
+      let m ← readFormula ots
       if !isTerm m then none
       some (some m, r3)
     | _ => some (none, r2)
@@ -5371,7 +5438,7 @@ def verbClauseWith (relClause : List Chunk → Option Clause) (cs : List Chunk) 
   let (o2, r3) : Option MT × List Chunk := match o, r3 with
     | some _, .w a :: .m ts3 :: r4 =>
       if a != (if neg then w!"or" else w!"and") || !clauseEnd r4 then (none, r3) else
-      match Math.parseFormula ts3 with
+      match readFormula ts3 with
       | some m => if isTerm m then (some m, r4) else (none, r3)
       | none => (none, r3)
     | _, _ => (none, r3)
@@ -5391,8 +5458,8 @@ def verbClauseWith (relClause : List Chunk → Option Clause) (cs : List Chunk) 
 def neitherVerb (cs : List Chunk) : Option (Clause × List Chunk) := do
   let .w n :: .m xs :: .w o :: .m ys :: r := cs | none
   if n != w!"neither" || o != w!"nor" then none
-  let x ← Math.parseFormula xs
-  let y ← Math.parseFormula ys
+  let x ← readFormula xs
+  let y ← readFormula ys
   let isTerm (m : MT) : Bool := match m with
     | .chain _ _ | .quant _ _ _ _ | .limp _ _ => false
     | _ => true
@@ -5400,7 +5467,7 @@ def neitherVerb (cs : List Chunk) : Option (Clause × List Chunk) := do
   let (ws, r2) ← verbWords r
   let (ob, r3) : Option MT × List Chunk ← match r2 with
     | .m ots :: r3 => do
-      let m ← Math.parseFormula ots
+      let m ← readFormula ots
       if !isTerm m then none
       some (some m, r3)
     | _ => some (none, r2)
@@ -5521,7 +5588,7 @@ def nounSubject (cs : List Chunk) : Option (List Clause × List Chunk) := do
   if names.isEmpty || names.length > 4 || (operationNoun names).isSome || (match names with | [w] => valueNouns.contains w | _ => false) then none
   let rest := r.drop ws.length
   let (ts, r1) ← mathChunk rest
-  let m ← Math.parseFormula ts
+  let m ← readFormula ts
   let said := nounClause ws m (saysOfValue r1)
   let integer : Bool := match ws with | [.w w] => w == w!"integer" | _ => false
   let fits : Bool := match m with
@@ -5795,7 +5862,7 @@ def countedOf (cs : List Chunk) : Option (Clause × List Chunk) := do
       .both pairs
     | 3 => .both cs'
     | _ => .both (cs'.map Clause.noneExist)
-  let ns := fs.flatMap fun f => match Math.parseFormula f with
+  let ns := fs.flatMap fun f => match readFormula f with
     | some (.chain _ (_ :: _)) | none => []
     | some m => nounClause names m true
   some (withNouns ns result, rest)
@@ -5912,7 +5979,7 @@ def everyIsSent (cs : List Chunk) : Option (List Chunk) := do
   | some (.m [.cmd v]) => some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.cmd v]] ++ r1)
   -- (`every integer $n\ge2$ is …`: the variable of the condition)
   | some (.m ts) =>
-    match Math.parseFormula ts with
+    match readFormula ts with
     | some (.chain (.id v) (_ :: _)) => some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.id v]] ++ r1)
     | _ =>
       -- (`every prime $p\equiv1\pmod4$ is …`: the variable of the congruence)
@@ -5967,7 +6034,7 @@ def ownStatement (r : List Chunk) : Bool := match r with
   | .m ts :: r' => (match r' with
       | .w w :: .w t :: _ => isVerbBefore w t
       | .w w :: _ => statementVerbs.contains w
-      | _ => false) || (match Math.parseFormula ts with | some (.chain ..) => true | _ => false)
+      | _ => false) || (match readFormula ts with | some (.chain ..) => true | _ => false)
   | _ => false
 
 /-- Where a statement of its own begins after `satisfies $φ$` or `with $φ$` (`cs`: from `φ` on), if one does: after a comma and `and` (`so`, `but`), and also
@@ -5976,7 +6043,7 @@ each `x`; `satisfies $x>0$ and $n>3$` says both of it. Not a statement that name
 def clauseApart (own : List MTok) (cs : List Chunk) : Option Nat :=
   let names (q : List Chunk) : Bool := namesOuter own q
   let states (c : Option Chunk) : Bool := match c with
-    | some (.m ts) | some (.d ts _) => (match Math.parseFormula ts with | some (.chain ..) => true | _ => false)
+    | some (.m ts) | some (.d ts _) => (match readFormula ts with | some (.chain ..) => true | _ => false)
     | _ => false
   if own.isEmpty then none else
   (List.range cs.length).findSome? fun i => do
@@ -6231,7 +6298,7 @@ def countPrefix (cs : List Chunk) : Option (Nat × Nat × List Chunk) := do
     (kw [w!"at", w!"most"] cs).map (2, ·)
   match r1 with
   | .w nw :: r2 => (smallNumbers.findIdx? (· == nw)).map fun i => (mode, i + 1, r2)
-  | .m kt :: r2 => match Math.parseFormula kt with
+  | .m kt :: r2 => match readFormula kt with
     | some (.num n) => if n == 0 || n > 6 then none else some (mode, n, r2)
     | _ => none
   | _ => none
@@ -6546,7 +6613,7 @@ def existenceWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : Lis
       | none => (ts, [])
     let domain (v : Codes) : MT := if named then .id w!"\\mathbb{R}" else bareDomain v
     let b ← (do let (vs, d) ← (if named then nounMath ts else binderMath ts); some (Bind.every vs d)) <|>
-      (match Math.parseFormula ts with
+      (match readFormula ts with
         | some (.id v) => some (Bind.every [v] (domain v))
         | some (.sub (.id k) (.id i)) => some (Bind.every [k ++ [95] ++ i] (domain k))
         | some (.sub (.id k) (.num n)) =>
@@ -6594,7 +6661,7 @@ def existsApart (r : List Chunk) : Option Nat :=
     | .w w => if [w!"with", w!"satisfying", w!"such"].contains w then some w else none
     | _ => none
   let states (c : Option Chunk) : Bool := match c with
-    | some (.m ts) | some (.d ts _) => (match Math.parseFormula ts with | some (.chain ..) => true | _ => false)
+    | some (.m ts) | some (.d ts _) => (match readFormula ts with | some (.chain ..) => true | _ => false)
     | _ => false
   let own := npLetters (r.takeWhile fun c => (word c).isNone)
   if own.isEmpty then none else
@@ -6779,7 +6846,7 @@ no relation), with at least two words. The chunks from the comma on. -/
 def wordsReason (cs : List Chunk) : Option (List Chunk) :=
   let inReason : Chunk → Bool := fun c => match c with
     | .w _ | .p 45 => true
-    | .m ts => match Math.parseFormula ts with
+    | .m ts => match readFormula ts with
       | some (.chain _ _) | some (.land _ _) | some (.lor _ _) | some (.limp _ _) | some (.liff _ _)
       | some (.lnot _) | some (.quant ..) | none => false
       | _ => true
@@ -6981,7 +7048,7 @@ def spaceQualifier (cs : List Chunk) : Option (List Chunk) := do
   let r ← kw [w!"in"] cs
   match r with
   | .m ts :: r' =>
-    match Math.parseFormula ts with
+    match readFormula ts with
     | some (.sup (.id [76]) (.num 2)) => some r'
     | some (.app (.sup (.id [76]) (.num 2)) _) => some r'
     | some (.mul (.sup (.id [76]) (.num 2)) _) => some r'
@@ -7009,7 +7076,7 @@ def openCondition (cs : List Chunk) : Bool := match cs.reverse.findIdx? fun c =>
       | _ => false)
 
 /-- Whether the formula `ts` says something. -/
-def relational (ts : List MTok) : Bool := match Math.parseFormula ts with | some (.chain _ (_ :: _)) => true | _ => false
+def relational (ts : List MTok) : Bool := match readFormula ts with | some (.chain _ (_ :: _)) => true | _ => false
 
 /-- Whether `a` in `a, that is, r` says something in a formula of its own before its last clause, and `r` does not say it again: `$f(2)=4$, so $f$ is
 tame, that is, $f(3)=9$`. The restatement is then one of the last clause, and the formula is a claim beside it. -/
@@ -7307,7 +7374,7 @@ def clauses : Nat → List Chunk → List CClause → (held : Option (Clause →
     let items := segs.dropLast ++ lastParts
     -- (each a statement: not `$p$ is $2$, $3$ or $5$`, values of one subject)
     let bare (it : List Chunk) : Bool := match it with
-      | [.m t] => match Math.parseFormula t with
+      | [.m t] => match readFormula t with
         | some (.chain _ (_ :: _)) | some (.lor _ _) | some (.land _ _) | some (.lnot _) | some (.quant _ _ _ _) => false
         | _ => true
       | _ => false
@@ -7670,9 +7737,9 @@ def namesSig (ts : List MTok) : Option (List MT × MT × MT) := do
   let rec split : List MTok → List MTok → List (List MTok) → List (List MTok)
     | [], cur, acc => (cur.reverse :: acc).reverse
     | t :: rest, cur, acc => if t == .sym 44 then split rest [] (cur.reverse :: acc) else split rest (t :: cur) acc
-  let names ← (split (ts.take i) [] []).mapM Math.parseFormula
-  let dom ← Math.parseFormula ((ts.drop (i + 1)).take (j - i - 1))
-  let cod ← Math.parseFormula (ts.drop (j + 1))
+  let names ← (split (ts.take i) [] []).mapM readFormula
+  let dom ← readFormula ((ts.drop (i + 1)).take (j - i - 1))
+  let cod ← readFormula (ts.drop (j + 1))
   some (names, dom, cod)
 
 /-- Formulas separated by `,`, `, and` or `and` (the values of functions at points). -/
@@ -7691,7 +7758,7 @@ def fixBinder (ts : List MTok) : Option Bind :=
   match binderMath ts with
   | some (vs, d) => some (.every vs d)
   | none =>
-    match Math.parseFormula ts with
+    match readFormula ts with
     -- `Let $\gamma$ be fixed.`: a real number
     | some (.id v) => some (.every [v] (bareDomain v))
     | some (.sub (.id k) (.num n)) => some (.every [k ++ [95] ++ (Nat.toDigits 10 n).map Char.toNat] (bareDomain k))
@@ -7998,7 +8065,7 @@ def seqSubject (cs : List Chunk) : Option (List Chunk × List Chunk) := do
   let plain := (ws ++ [Chunk.m s], r)
   match r with
   | .w p :: .m a :: r' =>
-    let states : Bool := match Math.parseFormula a with | some (.chain ..) | none => true | _ => false
+    let states : Bool := match readFormula a with | some (.chain ..) | none => true | _ => false
     if (p == w!"in" || p == w!"of") && !ws.isEmpty && !states then some (ws ++ [.w p, .m a, .m s], r') else some plain
   | _ => some plain
 
@@ -8031,7 +8098,7 @@ def nounVar (cs : List Chunk) : Option (List Chunk × List Chunk) :=
       -- nothing, `a relation $R$ on $V\times\mathbb{R}$`)
       let object : Bool := match ts with
         | [.id _] => true
-        | _ => match Math.parseFormula ts with
+        | _ => match readFormula ts with
           | some (.chain _ (_ :: _)) | some (.sig ..) | some (.land ..) | some (.lor ..) | some (.limp ..) | some (.liff ..)
           | some (.lnot _) | some (.quant ..) | none => false
           | some _ => p == w!"on" || p == w!"of"
@@ -8045,7 +8112,7 @@ def nounVar (cs : List Chunk) : Option (List Chunk × List Chunk) :=
   | .m ts :: r => match binderMath ts with
     | some ([_], _) => if ws.isEmpty then none else some (ws ++ [.m ts], r)
     -- (`a map $f\colon X\to Y$`: the variable with its signature)
-    | _ => match Math.parseSig ts with
+    | _ => match readSig ts with
       | some (.sig (.id _) _ _) => if ws.isEmpty then none else some (ws ++ [.m ts], r)
       | _ => none
   | _ => none
@@ -8305,7 +8372,7 @@ def condVars (cs : List Chunk) : Option (List (MTok × Option (MT × List MTok))
     | [t@(.id _)] => some (t, none)
     | [t@(.cmd c)] => if isLetterName c then some (t, none) else none
     | _ => do
-      let m ← Math.parseFormula ts
+      let m ← readFormula ts
       let .chain (.id x) [_] := m | none
       if !isCondition m then none
       some (.id x, some (m, ts))
@@ -8325,7 +8392,7 @@ def condVars (cs : List Chunk) : Option (List (MTok × Option (MT × List MTok))
 /-- An object named with its parts, `$G=(V,E)$`: the name and the names of the parts (each a
 letter, or a letter with a subscript), at least two. -/
 def presentedParts (ts : List MTok) : Option (List MTok × List (List MTok)) := do
-  let .chain x [(.eq, .tuple xs)] ← Math.parseFormula ts | none
+  let .chain x [(.eq, .tuple xs)] ← readFormula ts | none
   if xs.length < 2 then none
   let g ← nameToks x
   let ps ← xs.mapM nameToks
@@ -8409,7 +8476,7 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
   -- summable, from whichever index it starts)
   (do
     let (ts, r) ← mathChunk cs
-    let .bigop true n _ (.id inf) (.sub (.id a) (.id n')) ← Math.parseFormula ts | none
+    let .bigop true n _ (.id inf) (.sub (.id a) (.id n')) ← readFormula ts | none
     if inf != w!"\\infty" || n != n' then none
     let r1 ← kw [w!"be", w!"a"] r <|> kw [w!"be", w!"an"] r
     let (adj, r2) ← ((kw [w!"absolutely", w!"convergent", w!"series"] r1).map fun r => ([w!"absolutely", w!"summable"], r)) <|>
@@ -8461,7 +8528,7 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
   -- in a chain of inclusions
   (do
     let (ts, r) ← mathChunk cs
-    let .chain (.id _) rels ← Math.parseFormula ts | none
+    let .chain (.id _) rels ← readFormula ts | none
     if rels.isEmpty || !(rels.all fun (rel, y) => rel == .subset && (match y with | .id _ => true | _ => false)) then none
     let r1 ← kw [w!"be"] r
     -- (the noun's words, before `with` or `such that`)
@@ -8569,7 +8636,7 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
   -- `$u:A\to B$ [be a map|function|field]`: a map of its signature
   (do
     let (ts, r) ← mathChunk cs
-    let _ ← Math.parseSig ts
+    let _ ← readSig ts
     let r' := (kw [w!"be", w!"a", w!"map"] r <|> kw [w!"be", w!"a", w!"function"] r <|>
       kw [w!"be", w!"a", w!"field"] r <|> kw [w!"be", w!"a", w!"vector", w!"field"] r).getD r
     -- `$c:[0,1]^2\to\mathbb{R}$ be a continuous function`: adjectives of the vocabulary
@@ -8637,7 +8704,7 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
   -- `$c>0$`: a condition, assumed like a binder
   (do
     let (ts, r) ← mathChunk cs
-    let m ← Math.parseFormula ts
+    let m ← readFormula ts
     if (kw [w!"be"] r).isSome then none else
     if isCondition m then some (.ifCond m, r) else none) <|>
   -- `$L/K$ be a [finite] field extension`: the field `K`, and `L` an extension of it
@@ -8655,7 +8722,7 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
   (do
     let (ts, r) ← mathChunk cs
     let r1 ← kw [w!"be"] r
-    let m ← Math.parseFormula ts
+    let m ← readFormula ts
     let .chain (.id x) rest := m | none
     -- (`$n\ge k\ge0$ be integers`: numbers in the chain are bounds)
     let ys ← rest.mapM fun (_, y) => match y with
@@ -8944,7 +9011,7 @@ def letBinder (cs : List Chunk) : Option (Bind × List Chunk) :=
     | none =>
       -- `$c\neq0$ be an integer`, `$x\ne a$ be a point of $X$`: the variable, as `$c$ be an
       -- integer`, and the condition (a bound `$c>0$` is a domain, `binderMath`; `\neq` is none)
-      match Math.parseFormula ts, kw [w!"be"] rest with
+      match readFormula ts, kw [w!"be"] rest with
       | some (.chain (.id x) [(.ne, b)]), some _ =>
         match letBinderCore (.m [.id x] :: rest) with
         | some (.noun np, r) => some (.many [.noun np, .ifCond (.chain (.id x) [(.ne, b)])], r)
@@ -9059,8 +9126,8 @@ def itemFormula (it : List Chunk) : Option MT :=
     | .p c :: r => if c == 59 || c == 46 || c == 44 then r.reverse else it
     | _ => it
   match it with
-  | [.m ts] => Math.parseFormula ts
-  | [.d ts _] => Math.parseDisplay ts
+  | [.m ts] => readFormula ts
+  | [.d ts _] => readDisplay ts
   | _ => none
 
 /-- The words that announce a list of equivalent statements: `the following [three] [statements]
@@ -9220,7 +9287,7 @@ def constSyms (ts : List MTok) : Option (List (MT × Nat)) := do
   let parts := (topCommas (ts.length + 1) 0 [] ts []).filter (!·.isEmpty)
   if parts.isEmpty then none
   parts.mapM fun p => do
-    let m ← Math.parseFormula p
+    let m ← readFormula p
     match m with
     | .id _ | .sub (.id _) _ => some (m, sign)
     | _ => none
@@ -9651,7 +9718,7 @@ def supposeSent (cs : List Chunk) : Option Sent := do
   -- map with the adjectives, then the other hypotheses (the binder in `many`, see `supposeIn`)
   let sigForm : Option (Bind × List Chunk) := do
     let (ts, r1) ← mathChunk r
-    let _ ← Math.parseSig ts
+    let _ ← readSig ts
     let r2 ← kw [w!"is"] r1
     let ws := r2.takeWhile (fun (c : Chunk) => match c with
       | .w w => w != w!"and" && w != w!"such" && w != w!"with" | .p 45 => true | _ => false)
@@ -9668,7 +9735,7 @@ def supposeSent (cs : List Chunk) : Option Sent := do
   -- nothing else reads it (of a variable that is bound already it is not read: `supposeIn`).
   -- A map with its signature is a new variable, as in `sigForm`: its binder comes first.
   let sigFirst : Bool := match r with
-    | .m ts :: _ => (Math.parseSig ts).isSome
+    | .m ts :: _ => (readSig ts).isSome
     | _ => false
   let asLet (_ : Unit) : Option Sent := do
     let .m ts :: .w i :: .w a :: r1 := r | none
@@ -9935,7 +10002,7 @@ def sentenceCore (cs : List Chunk) : Option Sent :=
         | none => cs
       let r ← anyKw finds r0
       let (ts, r1) ← mathChunk r
-      let (v, cond) ← match Math.parseFormula ts with
+      let (v, cond) ← match readFormula ts with
         | some (.id v) => some (v, none)
         | some (.chain (.id v) [rel]) => some (v, some (MT.chain (.id v) [rel]))
         | _ => none
@@ -10031,13 +10098,13 @@ def sentenceCore (cs : List Chunk) : Option Sent :=
     -- `Let $c>0$.`: a condition, assumed for the rest of the result or proof
     (do
       let (ts, r1) ← mathChunk r
-      let m ← Math.parseFormula ts
+      let m ← readFormula ts
       if isEnd r1 && isCondition m then some (.assume (.ifCond m)) else none) <|>
     -- `Let $m$ be such that CLAUSE[, and let $X\coloneqq e$, …]`
     (do
       let (ts, r1) ← mathChunk r
       -- (`Let $c>0$ be such that …`: the condition is part of the property)
-      let (v, cond) ← match Math.parseFormula ts with
+      let (v, cond) ← match readFormula ts with
         | some (.id v) => some (v, none)
         | some (.chain (.id v) [rel]) => some (v, some (MT.chain (.id v) [rel]))
         | _ => none
@@ -10397,16 +10464,16 @@ where
               let named := (kw [w!"for", w!"the"] r3 <|> kw [w!"for", w!"its"] r3).isSome &&
                 (r3.getLast? matches some (.p 46)) && r3.dropLast.all (fun c => match c with
                   | .w _ | .p 45 => true
-                  | .m t => (match Math.parseFormula t with | some (.id _) => true | _ => false)
+                  | .m t => (match readFormula t with | some (.id _) => true | _ => false)
                   | _ => false) &&
-                (match Math.parseFormula ts with | some m => isDefeq m | none => false)
+                (match readFormula ts with | some m => isDefeq m | none => false)
               if named then [Chunk.m ts, .p 46] else r2
             | _ => r2
           -- (an operation on the binder's variable keeps its name: `its transpose` is then
           -- read)
           let namedOp : Option Sent := match r2', r2 with
             | .m ts :: r3, [.m _, .p 46] =>
-              match Math.parseFormula ts with
+              match readFormula ts with
               | some m =>
                 let onVar := match m with
                   | .chain (.app h _) _ | .chain h _ => (match h with
@@ -10759,7 +10826,7 @@ def everyHasSent (cs : List Chunk) : Option (List Chunk) := do
 /-- Whether a chunk says something: a verb, or a formula that is a statement. -/
 def saysSomething (c : Chunk) : Bool := match c with
   | .w w => isStatementVerb w
-  | .m ts => match Math.parseFormula ts with
+  | .m ts => match readFormula ts with
     | some (.chain ..) | some (.conj _) | some (.lnot _) | some (.quant ..) | some (.land ..) | some (.lor ..) | some (.limp ..) | some (.liff ..) => true
     | _ => false
   | _ => false
@@ -10930,7 +10997,7 @@ def postForSent (cs : List Chunk) : Option (List Chunk) := do
   let .w fw := body[n - 2]! | none
   if fw != w!"for" then none
   let .m ts := body[n - 1]! | none
-  let c ← Math.parseFormula ts
+  let c ← readFormula ts
   match c with
   | .chain _ rs =>
     if !(rs.all fun (rel, _) => rel == .lt || rel == .le || rel == .gt || rel == .ge || rel == .ne) then none
@@ -10996,7 +11063,7 @@ def pluralSubjSent (cs : List Chunk) : Option (List Chunk) := do
     | f + 1, cs, acc =>
       match cs with
       | Chunk.m ts :: r =>
-        let single := match Math.parseFormula ts with | some (.id _) => true | _ => false
+        let single := match readFormula ts with | some (.id _) => true | _ => false
         if !single then none else
         let acc := ts :: acc
         match r with
@@ -11552,7 +11619,7 @@ def asInSent (cs : List Chunk) : Option Sent := do
   -- the letters: `$x$, $y$, and $z$`, `$x,y,z$`
   let letters (ts : List MTok) : Option (List Codes) :=
     ((Math.commaParts (ts.length + 1) 0 [] ts []).filter (!·.isEmpty)).mapM fun p =>
-      match Math.parseFormula p with
+      match readFormula p with
       | some (.id v) => some v
       | _ => none
   let rec vars : Nat → List Chunk → List Codes → Option (List Codes × List Chunk)
@@ -12262,7 +12329,7 @@ def lastSubject (cs : List Chunk) : List Chunk × List Chunk :=
     let a := a.dropWhile (isWord [w!"hence", w!"thus", w!"so", w!"moreover", w!"therefore", w!"also"])
     -- (`every integer $n>3$ and …`: a noun phrase)
     verb || (!a.head?.any (isWord [w!"every", w!"each", w!"any", w!"all", w!"the", w!"a", w!"an", w!"some", w!"no", w!"both"]) && a.any fun ch => match ch with
-      | .m ts => (match Math.parseFormula ts with | some (.chain ..) => true | _ => false)
+      | .m ts => (match readFormula ts with | some (.chain ..) => true | _ => false)
       -- (a display with a relation)
       | .d ts _ => ts.any fun t => (Math.relOf t).isSome
       | _ => false)
@@ -12486,7 +12553,7 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
     -- `Let $T\colon V\to W$ be a linear map between finite-dimensional vector spaces`: both
     -- letters of the signature objects of the noun (in the singular), then the map
     let between : Option (List Chunk) := do
-      let .sig _ (.id d) (.id c) ← one.bind Math.parseSig | none
+      let .sig _ (.id d) (.id c) ← one.bind readSig | none
       if d == c then none
       let i ← r3.findIdx? fun ch => match ch with | .w w => w == w!"between" | _ => false
       let front := r3.take i
@@ -12499,7 +12566,7 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
         [.w w!"and", .w w!"let", .m (one.getD []), .w w!"be"] ++ det? ++ front ++ after)
     if let some r := between then return r
     let (front, prep, np, v?, after) ← nestSplit r3
-    match one.bind Math.parseSig with
+    match one.bind readSig with
     | some (.sig _ (.id d) (.id c)) =>
       let vts := one.getD []
       if prep == w!"from" then
@@ -12532,10 +12599,10 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
   -- `let`, `… and let $T\colon V\to W$ be a linear map`)
   let sigLet : Option (List Chunk) := do
     let k ← (List.range cs.length).find? fun k => match (cs[k]? : Option Chunk), (cs[k + 1]? : Option Chunk) with
-      | some (.w l), some (.m ts) => l == w!"let" && (Math.parseSig ts).isSome
+      | some (.w l), some (.m ts) => l == w!"let" && (readSig ts).isSome
       | _, _ => false
     let .m vts := (← cs[k + 1]?) | none
-    let .sig _ (.id d) (.id c) ← Math.parseSig vts | none
+    let .sig _ (.id d) (.id c) ← readSig vts | none
     let r2 ← kw [w!"be"] (cs.drop (k + 2))
     let .w det :: r3 := r2 | none
     if !isIndef (.w det) then none
@@ -12708,7 +12775,7 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
           | _ => none
         let bySig : Option (List Chunk × Codes × List MTok) := do
           let some (.m sg) := rest.getLast? | none
-          let some (.sig (.id f) _ _) := Math.parseSig sg | none
+          let some (.sig (.id f) _ _) := readSig sg | none
           let i' ← sg.findIdx? (· == .sym 58) <|> sg.findIdx? (· == .cmd w!"colon")
           let j ← sg.findIdx? (· == .cmd w!"to")
           let d := (sg.drop (i' + 1)).take (j - i' - 1)
@@ -12780,7 +12847,7 @@ def nestedIndef (avoid : List Codes) (generic : Bool) (cs : List Chunk) : Option
       | .m b :: more, some prev =>
         -- (`If SUBJ is less than $a$ or $b$, then …`: the last item goes up to the final point)
         if !(match more with | [] | .p 44 :: _ => true | _ => false) then some (acc ++ [it]) else
-        if (match Math.parseFormula b with | some (.chain ..) => true | _ => false) then none else
+        if (match readFormula b with | some (.chain ..) => true | _ => false) then none else
         match prev.reverse with
         | .m _ :: w :: ws => some (acc ++ [(w :: ws).reverse ++ it])
         | _ => some (acc ++ [it])
@@ -13006,7 +13073,7 @@ def setSuchOf (cs : List Chunk) : List Sent := Id.run do
   let some ([x], d) := binderMath ts | return []
   let .id _ :: .cmd mem :: ats := ts | return []
   if mem != w!"in" || ats.isEmpty then return []
-  let some bm := Math.parseFormula bts | return []
+  let some bm := readFormula bts | return []
   let some r2 := kw [w!"such", w!"that"] r1 <|> kw [w!"with"] r1 <|> kw [w!"for", w!"which"] r1 <|> kw [w!"satisfying"] r1
     | return []
   let some (cl, r3) := suchThatClauses (fun r => thereIs r <|> clause r) r2 | return []
@@ -13112,7 +13179,7 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
     some (.claims tp (.noun ([.w w!"@the"] ++ phrase ++ [.m [.id x]]) :: bs) cls)
   -- `$X$ and $Y$ are isomorphic`: `$X$ is isomorphic to $Y$` (also `with`, `from`), the
   -- relation of the two said of one of them about the other
-  let single (ts : List MTok) : Bool := match Math.parseFormula ts with | some (.id _) => true | _ => false
+  let single (ts : List MTok) : Bool := match readFormula ts with | some (.id _) => true | _ => false
   let stops := [w!"then", w!"and", w!"or", w!"if", w!"iff", w!"for", w!"since", w!"so", w!"but", w!"to", w!"with",
     w!"from", w!"in", w!"of", w!"on", w!"as", w!"than", w!"by", w!"at", w!"distinct", w!"equal", w!"disjoint",
     w!"orthogonal", w!"coprime", w!"independent", w!"pairwise", w!"mutually", w!"both", w!"not"]
@@ -13153,7 +13220,7 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
           | _ => false
         let after := rest.drop ws.length
         -- (two terms, `$A$ and $A^T$`)
-        let termLike (ts : List MTok) : Bool := match Math.parseFormula ts with
+        let termLike (ts : List MTok) : Bool := match readFormula ts with
           | some (.chain _ _) | some (.conj _) | some (.tuple _) | none => false
           | _ => true
         if a == w!"and" && h == w!"have" && t == w!"the" && sm == w!"same" && termLike x && termLike y && !ws.isEmpty then
@@ -13332,8 +13399,8 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
         let (np, z) : List Chunk × Codes := match p.drop (i + 2) with
           | .m [.id y] :: _ => (p.drop 1, y)
           | rest => ((p.drop 1).take (i + 1) ++ [.m [.id w!"\\oneofthem"]] ++ rest, w!"\\oneofthem")
-        let a ← Math.parseFormula x
-        let b ← Math.parseFormula y
+        let a ← readFormula x
+        let b ← readFormula y
         some (.claims tp bs (cls ++ [{ cites := [], clause := .forEveryNP (.fact (.lor (.chain (.id z) [(.eq, a)]) (.chain (.id z) [(.eq, b)]))) np }]))
       else
       (pred :: singularAt (head - 1)).filterMap fun p => sentence (lead ++ mk p)
@@ -13388,7 +13455,7 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
     let .w e :: rest := cs | none
     if !(e == w!"every" || e == w!"each") then none
     -- (a letter, or a map with its signature: `every monotone function $f\colon[a,b]\to\mathbb{R}$`)
-    let sigName (ts : List MTok) : Option Codes := match Math.parseSig ts with
+    let sigName (ts : List MTok) : Option Codes := match readSig ts with
       | some (.sig (.id f) _ _) => some f
       | _ => none
     let vi ← rest.findIdx? fun c => match c with | .m [.id _] => true | .m ts => (sigName ts).isSome | _ => false
@@ -13729,7 +13796,7 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
     let .m v :: .w s1 :: .w t1 :: more := rest.drop ws.length | return []
     if ws.isEmpty || s1 != w!"such" || t1 != w!"that" then return []
     if !(match v with | [.id _] => true | _ => subName v) then return []
-    if (Math.parseFormula subj).isNone then return []
+    if (readFormula subj).isNone then return []
     return (sentence (lead ++ [.w w!"there", .w w!"is", .w a] ++ ws ++ [.m v, .w w!"of", .m subj, .w w!"such", .w w!"that"] ++ more)).toList
   -- `All subgroups of an abelian group are normal.`: as `Every subgroups of …` (`allAreSent`),
   -- and its nested indefinites

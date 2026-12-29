@@ -315,7 +315,7 @@ def boundOnly (ts : List PTok) : List Codes :=
   let ops : List Codes := [w!"int", w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap", w!"mapsto", w!"to"]
   let b := bodyOf ts
   if !b.any (fun t => match t.tok with | .cmd n => ops.contains n | _ => false) then [] else
-  match (Math.simplify (b.length + 1) b).bind fun ts => Math.parseFormula ts <|> Grammar.seqLimitMT ts with
+  match (Math.simplify (b.length + 1) b).bind fun ts => Grammar.readFormula ts <|> Grammar.seqLimitMT ts with
   | some m => let own := bindersOf 64 m; (Natural.letters ts).filter fun v => (v == w!"d" || own.contains v) && !standsFree v 64 m
   | none => []
 
@@ -346,7 +346,7 @@ def Run.leaves (e : Env) (r : Run) (v : Codes) : Bool :=
         | _ => false) || tends rest
   let formula (ts : List PTok) : Option MT :=
     let b := bodyOf ts
-    (Math.simplify (b.length + 1) b).bind fun ts => Math.parseFormula ts <|> Grammar.seqLimitMT ts
+    (Math.simplify (b.length + 1) b).bind fun ts => Grammar.readFormula ts <|> Grammar.seqLimitMT ts
   (r.names e).contains v && (r.done.isSome || r.fronts.any (·.names.contains v) || (!tends r.body && r.body.any fun i => match i with
     | .mt ts => (Natural.letters ts).contains v && (Natural.sequenceLetter ts).isNone && (formula ts).all (standsFree v 64)
     | _ => false))
