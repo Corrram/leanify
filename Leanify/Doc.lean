@@ -26913,11 +26913,19 @@ def conditionParts : Nat → MT → List MT
   | f + 1, .land a b => conditionParts f a ++ conditionParts f b
   | _, m => [m]
 
+/-- Whether a name can be the one of a letter: not a command that is none, `\hspace`, `\top` or one that the article has not defined. Marks and fonts name letters, `\hat{x}`, `\mathbf{x}`. -/
+def canBeLetter (n : Codes) : Bool := match n with
+  | 92 :: w =>
+    let cmd := w.takeWhile Lex.isLetter
+    cmd.length < (w.takeWhile fun c => c != 95).length || Math.greekNames.contains cmd ||
+      [w!"hbar", w!"hslash", w!"imath", w!"jmath", w!"wp", w!"aleph", w!"beth", w!"gimel", w!"daleth", w!"eth", w!"digamma", w!"varkappa"].contains cmd
+  | _ => true
+
 /-- The variables that a condition names, without the constants and the symbols of the article. -/
 def conditionLetters (st : St) (m : MT) : List Codes :=
   let known := st.envBinders.map (·.name)
   let defined (n : Codes) : Bool := st.globs.zipIdx.any fun (g, i) => g.key == n && !g.family && Elab.visibleIn st i
-  let ids := (dropBoundIndices st m (freeIds 64 [] m)).filter fun n => (known.contains n || !defined n) && !constName n && !vocabName st m n
+  let ids := (dropBoundIndices st m (freeIds 64 [] m)).filter fun n => (known.contains n || !defined n) && !constName n && !vocabName st m n && (known.contains n || canBeLetter n)
   (seqFree st [] m ids ++ subBaseVars st [] m).eraseDups
 
 /-- The sort of a formula that is a condition (`formulaSort`), with `6` for one that gives a letter one value without variables: `n=-1`. -/
@@ -48288,7 +48296,8 @@ def Flex.linkedDisplay (ts : List PTok) : Bool :=
       w!"either", w!"neither", w!"nor", w!"and", w!"but", w!"while", w!"whereas"].contains w
 
 /-- The finding about the sentence `s`, where its reading `x` says something else than its display (`Compile.saysSame`): than the same words with the statements of the display in the line
-(`Flex.severalStatements`), or than the sentence with each display as one formula, `$(A\land B)$` for `\[A\quad\text{and}\quad B\]` (`Flex.linkedDisplay`). -/
+(`Flex.severalStatements`), or than the sentence with each display as one formula, `$(A\land B)$` for `\[A\quad\text{and}\quad B\]` (`Flex.linkedDisplay`). In this formula a range behind the display
+would introduce the letters: `\[f(x)>0\qquad\text{if }x>0,\] and $f(x)<1$ for all $x<1$` is read where the two statements say the same in sentences of their own (`Flex.displayInFront`). -/
 def displayDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (x : CState) : Option Codes :=
   -- (also the display in place of its number, `Then \eqref{a} holds, and $C$.`)
   let toks := Flex.punctuationOut (Notation.expandRefs c.st.displays (s.toks.length + 1) s.toks)
@@ -48299,7 +48308,15 @@ def displayDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (x : C
   let apart := (Flex.segs toks).flatMap fun q => if q.1 then (Flex.displayAsText q.2 (if Flex.severalStatements q.2 then some false else none)).getD q.2 else q.2
   if (Flex.segs toks).any (fun q => q.1 && Flex.severalStatements q.2) && same apart == some false then some displayApartText else
   let grouped := (Flex.segs toks).flatMap fun q => if q.1 then (Flex.displayTogether q.2).getD q.2 else q.2
-  if Flex.linkedDisplay toks && same (Flex.displaysInline grouped) == some false then some displaySplitText else none
+  let own : Unit → Bool := fun _ => match Flex.displayInFront toks with
+    | some (first, second) =>
+      let a := compileNoted envs c { s with toks := first }
+      a.wasRead && ((let b := compileNoted envs { a with inLine := false, drawn := [] } { s with toks := second }; b.wasRead && Compile.saysSame at' c.st x.st b.st) ||
+        -- (`\[f(x)<f(y)\qquad\text{if }x<y,\] and $f(x)\le f(y)$ for all $x\le y$`: the second statement by itself)
+        (a.st.claims.length > c.st.claims.length && (let b := compileNoted envs c { s with toks := second }
+          b.wasRead && Compile.saysSame at' c.st x.st { b.st with claims := a.st.claims ++ b.st.claims.drop c.st.claims.length })))
+    | none => false
+  if Flex.linkedDisplay toks && same (Flex.displaysInline grouped) == some false && !own () then some displaySplitText else none
 
 /-- The state `r` behind a sentence whose displays `toks` were read in the line, `$A$ and $B$` for `\[A\quad\text{and}\quad B\]`: a label in a display stands for all of it, and names all claims of the
 sentence if the display has no other label. -/
@@ -48416,6 +48433,7 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
       if d.isEmpty then none
       let (_, ys) ← run c2 [Flex.W at' w!"then" :: d ++ [⟨.punct 46, at', false⟩]]
       let (_, xs) ← run c (k.whole d)
+      if k.atEnd && xs.length > ys.length then some conditionText else
       -- (`If there is an $x>0$ with …`: such an `x` is a letter of the sentence of its own, and the two are not compared)
       if xs.length == ys.length && (xs.zip ys).all (fun (a, b) => a.1 == b.1 && a.2.2 == b.2.2) && (xs.zip ys).any (fun (a, b) => !Compile.sameTruth 4 a.2.1 b.2.1) then some conditionText else none
     | _ => none

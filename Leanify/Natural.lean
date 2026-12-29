@@ -3991,7 +3991,8 @@ def statementOrCondition (known : List Codes) (toks : List PTok) : Option Codes 
       w!"$ or a second statement: write `for all $x$ with $x>0$ and $x^2<1$`, or put the range in front of both statements (For all $x>0$, …)")
 
 /-- The finding about a statement behind a range with a condition, `$x+y>0$ for all real numbers $x$ and $y$ with $x>1$, and $y>2$`: where it names a letter that only this range introduces, it can
-be one more condition on the letter, or a statement of its own. Not the last one of a list of conditions, `with $x>1$, $y>2$, and $x<y$`. -/
+be one more condition on the letter, or a statement of its own. Not the last one of a list of conditions, `with $x>1$, $y>2$, and $x<y$`, and not a statement that binds the letter itself,
+`$a_n\to0$ as $n\to\infty$`, `$f(x)<1$ for $x<0$`, or that is about a sequence, `$(a_n)$ converges`. -/
 def statementBehindCondition (known : List Codes) (toks : List PTok) : Option Codes :=
   let is := items (sentenceBody toks)
   (rangesBehind known is ++ rangesBehind known is true).findSome? fun r => do
@@ -4000,10 +4001,15 @@ def statementBehindCondition (known : List Codes) (toks : List PTok) : Option Co
       | _ => none
     let (u, _, v) ← cut [ph!", and", ph!", but", ph!", while", ph!", whereas"] cond
     let own : Items := v.takeWhile (!·.isIn [[44], [59]])
-    let others : List Codes := [w!"for", w!"there", w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"we", w!"it", w!"particular", w!"if", w!"iff", w!"when", w!"whenever", w!"unless",
-      w!"provided", w!"assuming", w!"with", w!"such", w!"some", w!"every", w!"each", w!"all", w!"any", w!"no"]
+    let others : List Codes := [w!"there", w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"we", w!"it", w!"particular", w!"with", w!"such", w!"some", w!"every", w!"each",
+      w!"all", w!"any", w!"no"]
     if has [[44], [59]] u || has others own then none
-    let named : List Codes := own.flatMap fun i => match i with | .mt φ => (takesUp known r.own r.range φ).toList | _ => []
+    let bound : List Codes := (own.zip (own.drop 1)).flatMap fun (a, b) => match b with
+      | .mt ts => if a.key == w!"as" then (lettersIn [b]).take 1 else if a.isIn [w!"when", w!"whenever"] then lettersIn [b] else if a.key == w!"for" then introduces {} ts else []
+      | _ => []
+    let named : List Codes := own.flatMap fun i => match i with
+      | .mt φ => if (sequenceLetter φ).isSome then [] else (takesUp known (r.own.filter (!bound.contains ·)) r.range φ).toList
+      | _ => []
     let v ← named.head?
     some (w!"the statement behind the condition of the range names $" ++ v ++ w!"$, which only this range introduces, so that it can be one more condition on $" ++ v ++
       w!"$ or a statement of its own: write a condition without the comma (for all $x$ and $y$ with $x>1$ and $y>2$), or put the range in front of both statements (For all $x$ and $y$ with $x>1$, …)")

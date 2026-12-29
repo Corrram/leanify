@@ -803,11 +803,96 @@ def go : Nat → List PTok → St → St
 
 end Segment
 
+namespace Spaces
+
+/-- Commands of a formula that are a wide space, `\quad`. -/
+def wide : List Codes := [w!"quad", w!"qquad", w!"hspace", w!"hfill", w!"hfil"]
+
+/-- Commands of a formula that print nothing, or a thin space. -/
+def nothing : List Codes := [w!"vspace", w!"allowbreak", w!"nobreak", w!"linebreak", w!"nolinebreak", w!"displaybreak", w!"goodbreak", w!"newline", w!"footnotemark", w!"null", w!"relax",
+  w!"enspace", w!"enskip", w!"thinspace", w!"medspace", w!"thickspace", w!"negthinspace", w!"negmedspace", w!"negthickspace", w!"smallskip", w!"medskip", w!"bigskip"]
+
+/-- A group in braces at the head of the tokens, without its braces, and what follows it. -/
+def group (ts : List PTok) : Option (List PTok × List PTok) :=
+  let rec close : Nat → List PTok → List PTok → Option (List PTok × List PTok)
+    | _, _, [] => none
+    | d, acc, u :: us =>
+      if u.tok == .rbrace then (match d with | 0 => some (acc.reverse, us) | d + 1 => close d (u :: acc) us)
+      else close (if u.tok == .lbrace then d + 1 else d) (u :: acc) us
+  match ts with
+  | t :: rest => if t.tok == .lbrace then close 0 [] rest else none
+  | [] => none
+
+/-- What follows the star and the length of `\hspace*{1cm}` (the lexer drops the length of `\hspace{1cm}`), or the number of `\footnotemark[1]`. -/
+def behind (ts : List PTok) : List PTok := match ts with
+  | t :: rest =>
+    if t.tok == .msym 42 then ((group rest).map (·.2)).getD rest
+    else if t.tok == .msym 91 then (match rest.dropWhile (·.tok != .msym 93) with | _ :: r => r | [] => ts) else ts
+  | [] => []
+
+/-- The words of a box that begins or ends with a space, `\text{\quad and \quad}`, which the lexer has read letter by letter: with the spaces in front of them and behind them. None where the box
+has something else. -/
+def words (g : List PTok) : Option (List PTok × List PTok × List PTok) :=
+  let space (p : PTok) : Bool := match p.tok with | .cmd n => wide.contains n | _ => false
+  let front := g.takeWhile space
+  let rest := g.drop front.length
+  let back := rest.reverse.takeWhile space
+  let mid := (rest.take (rest.length - back.length)).filter (!space ·)
+  let letter (p : PTok) : Option Nat := match p.tok with | .mvar c => if Lex.isLetter c then some c else none | _ => none
+  if mid.isEmpty || !mid.all (letter · |>.isSome) then none else
+  -- (letters side by side are one word)
+  let ws : List (Nat × Nat × Codes) := mid.foldr (fun p acc => match letter p, acc with
+    | some c, (at', stop, w) :: rest => if at' == p.pos + 1 then (p.pos, stop, c :: w) :: rest else (p.pos, p.pos, [c]) :: (at', stop, w) :: rest
+    | some c, [] => [(p.pos, p.pos, [c])]
+    | none, acc => acc) []
+  some (front, ws.map fun (at', _, w) => ⟨.word w, at', true⟩, back)
+
+/-- The length of a token in the text. -/
+def length (p : PTok) : Nat := match p.tok with
+  | .cmd n => n.length + 1
+  | .mnum n => (Nat.toDigits 10 n).length
+  | _ => 1
+
+/-- The tokens of a formula with `\quad` for `\hspace{1cm}`, `\hspace*{1cm}` and `\hfill`, without `\vspace{1ex}`, `\allowbreak` and the like, with the words of `\text{\quad and \quad}`, and without
+the number that `\tag*{(5)}` prints, of which the lexer leaves `*{(5)}`. Another `\tag*{…}` becomes a command that nothing reads. -/
+def go : Nat → Option PTok → List PTok → List PTok
+  | 0, _, ts => ts
+  | _, _, [] => []
+  | f + 1, last, p :: ts =>
+    if !p.math then p :: go f none ts else
+    match p.tok with
+    | .cmd n =>
+      if n == w!"hspace" || n == w!"hfill" || n == w!"hfil" then
+        -- (at the end of a formula nothing)
+        if (behind ts).head?.any (·.tok == .mclose) then go f none (behind ts) else ⟨.cmd w!"quad", p.pos, true⟩ :: go f none (behind ts)
+      else if nothing.contains n then go f last (behind ts)
+      else if n == w!"text" || n == w!"mbox" then
+        match (group ts).bind fun (g, r) => (words (go f none g)).map (·, r) with
+        | some ((front, ws, back), r) => front ++ ⟨.cmd w!"text", p.pos, true⟩ :: ⟨.lbrace, p.pos, true⟩ :: ws ++ ⟨.rbrace, p.pos, true⟩ :: back ++ go f none r
+        | none => p :: go f (some p) ts
+      else p :: go f (some p) ts
+    | .msym 42 =>
+      let tag : Option (List PTok × List PTok) := (group ts).filter fun (_, r) =>
+        last.any (fun q => q.pos + length q + 4 ≤ p.pos) && r.head?.all fun t => match t.tok with
+          | .finish _ | .mclose | .csym 92 | .msym 44 | .msym 46 | .msym 59 => true
+          | _ => false
+      match tag with
+      | some (g, r) => if g.head?.any (·.tok == .msym 40) && g.getLast?.any (·.tok == .msym 41) then go f none r else ⟨.cmd w!"tag*", p.pos, true⟩ :: go f none r
+      | none => p :: go f (some p) ts
+    | _ => p :: go f (some p) ts
+
+/-- The tokens of a block with these spaces (`go`). -/
+def plain (ts : List PTok) : List PTok :=
+  if ts.any fun p => p.math && (match p.tok with | .cmd n => n == w!"text" || n == w!"mbox" || n == w!"hspace" || n == w!"hfill" || n == w!"hfil" || nothing.contains n | .msym 42 => true | _ => false)
+  then go (ts.length + 1) none ts else ts
+
+end Spaces
+
 /-- Segment the tokens of one paragraph block (at offset `base`), continuing the
 state of the previous blocks: the sentences completed in the block, and the state
 for the next block (a sentence may continue into it). -/
 def segBlock (base : Nat) (toks : List PTok) (s : Segment.St) : List Sentence × Segment.St :=
-  let toks := toks.map (PTok.shift base)
+  let toks := (Spaces.plain toks).map (PTok.shift base)
   let s' := Segment.go (toks.length + 1) toks { s with out := [] }
   (s'.out.reverse, { s' with out := [] })
 
