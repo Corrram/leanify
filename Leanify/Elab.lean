@@ -5780,8 +5780,6 @@ the terms of a sequence `x` (the field `unitsquare`). -/
 def kernelPattern (args : List MT) : Option Codes :=
   let term (a : MT) : Option Codes := match a with
     | .sub (.id x) (.num _) => some x
-    -- (written as one sign, `Grammar.asOneSign`)
-    | .id n => if !n.contains 95 then none else (match Math.ownTerm n with | .sub (.id x) (.num _) => some x | _ => none)
     | _ => none
   let letters := args.filterMap term
   let others := (args.filter fun a => (term a).isNone).filter fun a => match a with

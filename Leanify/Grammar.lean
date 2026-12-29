@@ -14331,7 +14331,7 @@ def whereLetters (ts : List PTok) : List Codes :=
       match t.tok with
       | .mopen => (true, acc)
       | .mclose => (true, acc)
-      | .cmd n => if n == w!"colon" || n == w!"in" then (false, acc) else (on, acc)
+      | .cmd n => if n == w!"colon" || n == w!"in" then (false, acc) else (on, if on && isLetterName n then acc ++ [Math.cmdKey n] else acc)
       | .msym 58 => (false, acc)
       | .msym 44 => (true, acc)
       | .mvar c => (on, if on then acc ++ [[c]] else acc)
@@ -14351,13 +14351,14 @@ def whereDefLetters (ts : List PTok) : List Codes :=
     let rec go : Nat → List PTok → List Codes
       | 0, _ => []
       | f + 1, t :: v :: n :: rest =>
-        match t.tok, v.tok with
-        | .mopen, .mvar c =>
+        let name : Option Codes := match v.tok with | .mvar c => some [c] | .cmd g => if isLetterName g then some (Math.cmdKey g) else none | _ => none
+        match t.tok, name with
+        | .mopen, some key =>
           let defines := n.tok == .msym 61 || n.tok == .cmd w!"coloneqq" || n.tok == .msym 40
           -- (after the formula, `,` and `and` before the next one)
           let after := (rest.dropWhile (·.tok != .mclose)).drop 1
           let next := after.dropWhile fun w => textWord w == some w!"and" || isTextComma w
-          (if defines then [[c]] else []) ++ (if next.length < after.length then go f next else [])
+          (if defines then [key] else []) ++ (if next.length < after.length then go f next else [])
         | _, _ => []
       | _, _ => []
     go 8 (ts.drop (k + 2))

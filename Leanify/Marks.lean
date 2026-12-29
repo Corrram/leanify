@@ -181,13 +181,13 @@ def atomKeys (own : List PTok) (nm : Codes) : Codes × Codes :=
   (if nm.length == 1 then nm else 92 :: nm,
     (own.findSome? fun t => match t.tok with | .mvar c => some [c] | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none | _ => none).getD [])
 
-/-- The index of a name as its key has it: a number or one letter. -/
+/-- The index of a name as its key has it: a number or one letter (`n_1` too, where it is one sign). -/
 def indexKey (g : List PTok) : Option Codes :=
   let digits := g.filterMap fun t => match t.tok with | .mnum d => some (48 + d) | _ => none
   if !g.isEmpty && digits.length == g.length then some digits else match g with
     | [t] => (match t.tok with
       | .mvar c => some [c]
-      | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none
+      | .cmd n => if Math.greekNames.contains n then some (92 :: n) else if Math.isOwnName n then some (Math.cmdKey n) else none
       | _ => none)
     | _ => none
 
@@ -231,7 +231,9 @@ def ownNames (names heads : List Codes) (ts : List PTok) (beside : List Codes :=
       | none => alone f r
   let bare := (alone (ts.length + 1) ts).eraseDups
   let names := names ++ if bare.isEmpty then [] else
-    (phraseFormulas (items ts)).flatMap fun q => ((introducedNames q.1.length (bodyOf q.1)).filter (bare.contains ·.2)).map (·.1)
+    -- (not of a list: `Let $x_1,\dots,x_n$ be real numbers with $x_i\le x$.`)
+    (phraseFormulas (items ts)).flatMap fun q => if q.1.any fun t => match t.tok with | .cmd n => Math.wDots.contains n | _ => false then [] else
+      ((introducedNames q.1.length (bodyOf q.1)).filter (bare.contains ·.2)).map (·.1)
   let rec go : Nat → List PTok → List PTok
     | 0, ts => ts
     | _, [] => []
@@ -249,6 +251,27 @@ def ownNames (names heads : List Codes) (ts : List PTok) (beside : List Codes :=
         | some (x, r') => t :: x :: go f r'
         | none => t :: go f r
   go (ts.length + 1) ts
+
+/-- The tokens with each name whose index begins with a zero as one token (`Math.isOwnName`): `p_{00}` and `p_{01}` of a table with two rows and two columns. The formula parser would take the index
+`01` for the number `1`, and `p_{01}` for `p_1`. -/
+def zeroIndices (ts : List PTok) : List PTok :=
+  let digit (t : PTok) : Option Nat := match t.tok with | .mnum d => some (48 + d) | _ => none
+  let rec found : List PTok → Bool
+    | u :: o :: z :: d :: r => (u.tok == .msym 95 && o.tok == .lbrace && z.tok == .mnum 0 && (digit d).isSome) || found (o :: z :: d :: r)
+    | _ => false
+  let rec go : Nat → List PTok → List PTok
+    | 0, ts => ts
+    | _, [] => []
+    | f + 1, t :: r => match atom (t :: r) with
+      | some (own, nm, u :: r1) =>
+        let (g, r2) := script r1
+        let digits := g.filterMap digit
+        if u.tok == .msym 95 && g.length > 1 && digits.length == g.length && digits.head? == some 48 then
+          { t with tok := .cmd ([64, 58] ++ (atomKeys own nm).1 ++ [95, 123] ++ digits ++ [125]) } :: go f r2
+        else own ++ go f (u :: r1)
+      | some (own, _, []) => own
+      | none => t :: go f r
+  if found ts then go (ts.length + 1) ts else ts
 
 /-- Whether a sentence has a mark in a formula. -/
 def hasMark : List PTok → Bool
