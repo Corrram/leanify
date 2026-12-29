@@ -3375,6 +3375,20 @@ def rangeParted (e : Env) (is : Items) (grouped : Bool := false) : Bool :=
     | some (a, w, h) => !a.isEmpty && ranged a h && !(grouped && ([ph!"whenever", ph!"when"].contains w || starts ph!"and only if" h))
     | none => false
 
+/-- Whether the range at the end is one of a reason alone, `$G$ is abelian, since $xy=yx$ for all $x,y\in G$`: the statement in front of the reason does not name its letters. The small steps make
+two statements of such a sentence, `$xy=yx$ for all $x,y\in G$` and `$G$ is abelian`. `known`: the letters in force. -/
+def rangedReason (known : List Codes) (is : Items) : Bool :=
+  let opens (k : Nat) : Bool := match is.drop k with
+    | w :: r => w.isIn [w!"since", w!"because"] || (w.key == w!"as" && (is[k - 1]?).any (·.key == [44]) && Natural.asReason r)
+    | [] => false
+  match (List.range is.length).reverse.find? fun k => k > 0 && opens k with
+  | none => false
+  | some k => match cutLast [ph!"for", ph!"whenever", ph!"when", ph!"if"] (is.drop (k + 1)) with
+    | some (b, _, q) =>
+      let new := (Natural.phraseLetters q ++ q.flatMap fun i => match i with | .mt ts => Natural.headLetters ts | _ => []).filter (!known.contains ·)
+      !new.isEmpty && !has [[44]] q && !new.any (lettersIn (is.take k)).contains && new.any (lettersIn b).contains
+    | none => false
+
 /-- The sentence without the commas in front of `for all`, `for every`, `for each` and `for any`: `$A$ if and only if $B$ for all $x>1$`. -/
 def joinRanges (is : Items) : Items :=
   (is.zipIdx.filter fun (x : Item × Nat) => !(x.1.key == [44] && (is[x.2 + 1]?).any (·.key == w!"for") &&
@@ -3463,7 +3477,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let sinceParted : Bool := is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) && rangeParted e is
   -- (where the words do not say what the reason is about, that is the finding: `Natural.reasonOutside`)
   let because : Bool := reasonOfCondition is && (reworded || match Natural.reasonOutside vars toks with | .error _ => false | .ok _ => true)
-  if is.length > 200 || !(joined || sinceParted || has [w!"suppose", w!"assume"] (is.take 4)) || because ||
+  if is.length > 200 || !(joined || sinceParted || has [w!"suppose", w!"assume"] (is.take 4)) || because || rangedReason (vars ++ names) is ||
       is.head?.any (·.isIn [w!"let", w!"define", w!"denote", w!"write", w!"set", w!"put", w!"fix", w!"call"]) ||
       has [w!"called", w!"say", w!"said", w!"call", w!"denote", w!"denotes", w!"means", w!"write", w!"equality", [59]] is ||
       toks.any (·.tok == .cmd w!"coloneqq") || valuesBehindBy is then none else

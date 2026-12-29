@@ -48579,6 +48579,11 @@ def claimsThereIs : Tm → Bool
   | .ex _ _ => true
   | _ => false
 
+/-- What a conclusion says under its conditions. -/
+def aimOf : Tm → Tm
+  | .imp _ q => aimOf q
+  | t => t
+
 /-- What the statements of a sentence have shown so far, read one after the other (`divisionDoubt`). -/
 structure Division where
   /-- The state behind them, if they are read, and whether each of them is read after those in front of it. -/
@@ -48680,14 +48685,18 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
       let assumes (y : CState) : List Tm := (Compile.knownBehind at' y.st).filter fun a => !(Compile.knownBehind at' c.st).any fun b => Compile.sameTruth 4 [a] [b]
       let apart (y : CState) : Bool := if !(claims y).isEmpty then (forms y).all fun a => a.2.2 == .tt || (forms r).any fun b => sameForms [a] [b] else
         !(assumes y).isEmpty && (assumes y).all fun a => (assumes r).any fun b => Compile.sameTruth 4 [a] [b]
-      -- (the last statement behind those in front of it is a claim of the sentence: not `$A$; that is, $B$ if $C_1$, $C_2$, and $C_3$, while $D$` with `$D$` as one more condition)
-      let lost : Bool := match x.ahead, x.state, rest.getLast? with
+      -- (the last statement behind those in front of it is a claim of the sentence, under whatever conditions: not `$A$; that is, $B$ if $C_1$, $C_2$, and $C_3$, while $D$` with `$D$` as one more
+      -- condition. The items of a list are no claims, `The following are equivalent: $A$; $B$; $C$`, nor is what a sentence without a claim assumes, `Let $f$ be a function such that $f(0)=0$, and
+      -- $f(x)>0$ for all $x>1$`)
+      let listed : Bool := (Natural.items line).any (·.isIn [[58], w!"equivalent", w!"following"])
+      let lost : Bool := !listed && !(claims r).isEmpty && match x.ahead, x.state, rest.getLast? with
         | some y, some z, some p =>
-          let new (z : CState) : Bool := let all := said false r ++ said true r
-            (z.st.claims.drop y.st.claims.length).all fun k => [true, false].any fun named =>
-              (Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))).all fun a =>
-                claimsThereIs a || Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [a] [b]
-          !new z && p.ways.all fun ts => let z := read y ts; !z.wasRead || !new z
+          let all := (said false r ++ said true r).map aimOf
+          let new (z : CState) : Bool := (z.st.claims.drop y.st.claims.length).all fun k => [true, false].any fun named =>
+            (Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))).all fun a =>
+              claimsThereIs a || Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [aimOf a] [b]
+          -- (`every $x\in A$ satisfies $B$, and $C$ or $D$`: the words of a choice group in more than one way)
+          !new z && !(p.ways.getLast?.map Natural.items).any (Natural.has [w!"or", w!"either"]) && p.ways.all fun ts => let z := read y ts; !z.wasRead || !new z
         | _, _, _ => false
       let other : Bool := (!either && x.fronts.any fun (tss, y) => !kept y && (tss.drop 1).all fun ts => let z := read c ts; z.wasRead && !kept z) ||
         (whole && x.each && !(x.state.any same)) || (!either && lost)
@@ -48695,6 +48704,19 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
       | some (_, d) => some d
       | none => if !other then none else
         some w!"the statements of this sentence say something else in sentences of their own: a condition or a range at the end can be one of the last statement or of all of them. Write a sentence for each statement"
+
+/-- Whether the statement `b` says what `a` says, under the same conditions, and perhaps more of the objects that there are: `∃ t, A ∧ B` and `∃ t, A ∧ (C → B)` for `∃ t, A`, not `C → ∃ t, A ∧ B`. -/
+def Compile.holdsMore : Nat → Tm → Tm → Bool
+  | 0, a, b => a == b
+  | f + 1, a, b =>
+    let (x, y) := (Compile.statementForm a, Compile.statementForm b)
+    -- (the object of `∃` under a name)
+    let named (t : Tm) : Tm := (Compile.relocate ((List.range ((locsIn 0 t).foldl Nat.max 0 + 1)).map fun i => some (Compile.letterGlob .real [f, i] 0)) t).getD t
+    -- (`there is exactly one`: that there is no other)
+    let unique (t : Tm) : Bool := match t with | .all _ (.imp _ (.eq (.loc 0) (.loc 1))) => true | _ => false
+    x.1 == y.1 && Compile.sameTruth 4 x.2.1 y.2.1 && match x.2.2, y.2.2 with
+      | .ex s p, .ex t q => s == t && p.conjuncts.all fun p => q.conjuncts.any fun q => (unique p && unique q) || Compile.sameTruth 4 [named p] [named q] || Compile.holdsMore f (named p) (named q)
+      | p, q => p.conjuncts.all fun p => q.conjuncts.any fun q => Compile.sameTruth 4 [p] [q]
 
 /-- The finding about a sentence that puts its first statement under the condition of a further one, `$x^2\ge0$, in particular $x^4\ge0$ if $x\ne0$`, `$n^2+n$ is even, as $n+1$ is even if $n$ is odd`: the
 part in front of the joining words is a sentence of its own, and what it claims the sentence claims too (`Natural.linkedFronts`). -/
@@ -48705,11 +48727,14 @@ def frontDoubt (reader : CState → List PTok → CState) (c : CState) (s : Sent
     Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))
   let kept (y : CState) : Bool := [true, false].any fun named =>
     let all := said named r
-    (said named y).all fun a => Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [a] [b]
+    (said named y).all fun a => Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [a] [b] || Compile.holdsMore 8 a b
   let known : List Codes := (if c.st.curEnv == s.ctx.env then c.st.envBinders.map (·.name) else []) ++ (c.st.fixedAt s.ctx.sec).map (·.name) ++ c.st.globs.map (·.key)
-  if (Natural.linkedFronts known (Flex.punctuationOut s.toks)).any fun ts => let y := reader c ts; y.wasRead && !kept y then
+  match (Natural.linkedFronts known (Flex.punctuationOut s.toks)).find? fun (ts, _) => let y := reader c ts; y.wasRead && !kept y with
+  | none => none
+  | some (_, false) =>
     some w!"the condition or the range at the end can be one of the last statement or of the one in front of it too: put it first, behind the statement that it is not about ($A$. If $C$, then $B$), or write a sentence for each statement"
-  else none
+  | some (_, true) =>
+    some w!"the condition can be one of the last statement or of the whole sentence: put it in front of what it is about (there is $t$ such that $A$, and if $C$, then $B$), or in front of the sentence (If $C$, then there is $t$ such that $A$ and $B$)"
 
 /-- The finding about a condition that says something else inside a sentence than in one of its own (`conditionDoubt`). -/
 def conditionText : Codes :=

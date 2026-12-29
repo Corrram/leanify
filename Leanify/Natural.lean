@@ -1691,40 +1691,66 @@ def quantified (b : Items) : List Codes := match b with
 
 /-- The parts of a sentence in front of the words that join a further statement: `$A$` in `$A$, in particular $B$ if $C$`, `$A$ as well as $B$ if $C$`, `$A$ because $B$ for $n>3$`, and `$A$ if $C$` in
 `$A$ if $C$, as well as $B$`. The condition at the end is one of the statement beside it, and `$A$` is claimed without it (`Compile.frontDoubt`). None with a comma in front of this condition, `$A$, so $B$,
-if $C$`: it is one of both. None where the further statement names what `$A$` binds, and none in front of `and`, `so` and a semicolon where no condition stands behind them: there the statements are compared
-one by one (`Flex.divided`). None inside a condition, `If $B_1$, $B_2$, and $B_3$, then $A$`, `$A$ if $B_1$, $B_2$, and $B_3$ for $n>3$`. `known`: the letters in force. -/
-def linkedFronts (known : List Codes) (ts : List PTok) : List (List PTok) :=
+if $C$`: it is one of both. None in front of `and`, `so` and a semicolon where no condition stands behind them: there the statements are compared one by one (`Flex.divided`). None inside a condition,
+`If $B_1$, $B_2$, and $B_3$, then $A$`, `$A$ if $B_1$, $B_2$, and $B_3$ for $n>3$`, or among what `imply` joins. The second value says whether the further statement names what `$A$` binds,
+`there is an integer $k$ such that $k>n$, and such that $k>2$ if $n>1$`: then the sentence says of this `$k$` what `$A$` says, and more (`Compile.holdsMore`). In a list of conditions on it,
+`such that $B_1$, $B_2$, and $B_3$ if $C$`, the part up to the first comma is a front too. `known`: the letters in force. -/
+def linkedFronts (known : List Codes) (ts : List PTok) : List (List PTok × Bool) :=
   let is := items (sentenceBody ts)
   let conditions : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"once", w!"for", w!"given", w!"long"]
   let links : List Codes := [w!"in", w!"as", w!"because", w!"since", w!"which", w!"and", w!"but", w!"while", w!"whereas", w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"whence",
-    w!"that", w!"i", w!"or", w!"equivalently", w!"namely", w!"meaning", w!"moreover", w!"furthermore", w!"conversely"]
+    w!"that", w!"i", w!"or", w!"equivalently", w!"namely", w!"meaning", w!"moreover", w!"furthermore", w!"conversely", w!"where"]
   let key (k : Nat) (ws : List Codes) : Bool := (is[k]?).any (·.isIn ws)
   -- (the words of a condition in front of its statement: from `opening`, at the beginning or behind a comma or a joining word, up to `then` or `we have`)
   let reasons : List Codes := [w!"since", w!"as", w!"because", w!"while", w!"although", w!"under", w!"with"]
   let opening (k : Nat) : Bool := key k (conditions ++ reasons) && (k == 0 || key (k - 1) ([44] :: [59] :: w!"that" :: w!"then" :: w!"also" :: w!"now" :: w!"particular" :: w!"fact" :: links))
   let closing (k : Nat) : Bool := key k [w!"then"] || (key k [w!"we"] && key (k + 1) [w!"have"])
+  -- (`there is $k$ with $B_1$, $B_2$, and $B_3$`: what is said of an object, and no condition)
+  let ofObject (c : Nat) : Bool := key c [w!"with"] && has [w!"there", w!"some"] (is.take c) &&
+    !has [w!"every", w!"all", w!"each", w!"any", w!"for", w!"no"] ((is.take c).reverse.takeWhile fun x => !x.isIn [w!"there", w!"some"])
   let inCondition (i : Nat) : Bool :=
     let open' (c : Nat) : Bool := !(List.range i).any fun k => k > c && closing k
     ((List.range i).any fun c => opening c && open' c) && ((List.range is.length).find? fun k => k > i && (closing k || opening k)).any closing ||
     -- (the `and` of a list)
-    (key (i + 1) [w!"and", w!"or"] && ((List.range i).reverse.find? fun c => key c (conditions ++ reasons)).any fun c => open' c && (List.range i).any fun k => k > c && key k [[44]] &&
+    (key (i + 1) [w!"and", w!"or"] && ((List.range i).reverse.find? fun c => key c (conditions ++ reasons) && !ofObject c).any fun c => open' c && (List.range i).any fun k => k > c && key k [[44]] &&
       !key (k + 1) (links ++ conditions ++ reasons ++ [w!"where", w!"we", w!"then", w!"by"]) && !(List.range i).any fun n => n > k && key n [w!"and", w!"or"])
-  (List.range is.length).filterMap fun i => do
+  let fronts := (List.range is.length).filterMap fun i => do
     let r := is.drop i
     let mark ← r.head?
     let r ← if mark.key == [44] then (if (r[1]?).any (·.isIn links) && !starts [[44], w!"or"] r || starts [[44], w!"or", w!"equivalently"] r then some (r.drop 1) else none) else
-      if mark.key == [59] then some (r.drop 1) else after [ph!"because", ph!"since", ph!"as well as"] r
+      if mark.key == [59] then some (r.drop 1) else after [ph!"because", ph!"since", ph!"as well as", ph!"and such that", ph!"and also such that"] r
     if i == 0 || (is[i - 1]?).any (·.isIn [[44], [59]]) || inCondition i then none
     -- (`$f$ is continuous as well as bounded if $C$`: no further statement)
     let said := r.takeWhile fun x => !x.isIn conditions
-    let divided : Bool := mark.key == [59] || (r.head?).any (·.isIn [w!"and", w!"but", w!"while", w!"whereas", w!"so", w!"hence", w!"thus", w!"therefore"])
+    -- (`$x>0$, $y>0$, and $z>0$ imply $x+y+z>0$`)
+    if has [w!"imply"] said && !has [w!"and"] ((said.drop 1).takeWhile (!·.isIn [w!"imply"])) then none
+    let divided : Bool := mark.isIn [[59], w!"and"] || (r.head?).any (·.isIn [w!"and", w!"but", w!"while", w!"whereas", w!"so", w!"hence", w!"thus", w!"therefore"])
     if (divided && said.length == r.length) || !(List.range (min 7 said.length)).any (fun k => (said.take k).all (!·.isM) && startsClause (said.drop k)) then none
     -- (`, if $C$`, `, where $x>1$`, `, as long as $C$`)
     let behindComma : Bool := (List.range r.length).any fun k => (r[k]?).any (·.key == [44]) &&
       ((r[k + 1]?).any (·.isIn (w!"where" :: conditions)) || starts ph!"as long as" (r.drop (k + 1)) || starts ph!"so long as" (r.drop (k + 1)))
     let a := is.take i
-    if behindComma || (boundIn known a ++ quantified a).any (lettersIn r).contains then none
-    some (flat a ++ [⟨.punct 46, posOf r, false⟩])
+    let named : Bool := (boundIn known a ++ quantified a).any (lettersIn r).contains
+    -- (`there is $t$ with $f(t)=0$ if $x\ne0$, where $t>x$`. Else a where-clause introduces a letter of its own)
+    if behindComma || ((r.head?).any (·.key == w!"where") && !(named && has [w!"there", w!"some"] a && has conditions a)) then none
+    -- (`there is no $k$ such that $B_1$, and such that $B_2$`: nothing is claimed of `$B_1$` alone. With a condition on the letters in force at the end, `if $n>1$`, the sentence is refused)
+    let counted : Bool := (List.range a.length).any fun k => (a[k]?).any (·.isIn [w!"no", w!"most", w!"least", w!"many", w!"few", w!"exactly", w!"precisely", w!"unique"]) &&
+      !(a[k + 1]?).any (·.isIn conditions)
+    let ending := r.drop said.length
+    let ranged : Bool := (ending.head?).any (·.key == w!"for") && (ending[1]?).any (·.isIn [w!"all", w!"every", w!"each", w!"any"])
+    if named && counted && (ending.isEmpty || ranged || (lettersIn ending).any fun v => !known.contains v && !(lettersIn a).contains v) then none
+    -- (`$K_F=1$, and $\lVert F\rVert=1$ for $F(x)=2x-1$`: what `F` is holds for the whole)
+    let defined : Bool := match ending with
+      | w :: .mt ts :: _ => w.key == w!"for" && (splitTop (· == .msym 61) (bodyOf ts)).any fun (l, _, _) => match lettersIn [fm 0 l] with
+        | f :: xs => (lettersIn a).contains f && !xs.isEmpty && !xs.any known.contains
+        | [] => false
+      | _ => false
+    if defined then none
+    some (a, named)
+  fronts.flatMap fun (a, named) =>
+    -- (`such that $B_1$, $B_2$`)
+    let first := ((List.range a.length).find? fun k => (a[k]?).any (·.key == [44]) && has [w!"such", w!"with", w!"satisfying"] (a.take k)).filter fun k => !has [w!"or"] (a.drop k)
+    ((if named then (first.map a.take).toList else []) ++ [a]).map fun a => (flat a ++ [⟨.punct 46, posOf (is.drop a.length), false⟩], named)
 
 /-- Whether the restatement speaks of an object that only the words before it introduce. -/
 def Restated.speaksOfOld (avoid : List Codes) (p : Restated) : Bool :=

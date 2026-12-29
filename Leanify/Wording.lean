@@ -835,7 +835,7 @@ structure DividedPart where
 /-- The statements of the sentence `ts` that a comma or a semicolon divides, `$A$, and $B$`, `$A$, but $B$; $C$`, whether the statements one after the other say what the sentence says, and whether
 an `or` joins some of them. A statement comes in the ways in which it can be a sentence: with the words in front of the first one (`Suppose that`, `If $C$, then`, `Every $x>0$ satisfies`) and
 without them, and with what stands at the end about all of them (`, for all integers $n$`, `, where $a>0$`). There is no place to divide in a list (`$A$, $B$, and $C$`) and in a condition in front
-(`If $A$, and $B$, then $C$`), and none in front of `and that $B$`. -/
+(`If $A$, and $B$, then $C$`), and none in front of `and that $B$` and `and such that $B$`. -/
 def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
   let fs : List (PTok × Bool) := (segs ts).flatMap fun s => s.2.map fun p => (p, !s.1)
   let fs := if fs.getLast?.any fun t => t.2 && t.1.tok == .punct 46 then fs.dropLast else fs
@@ -883,7 +883,9 @@ def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
   let said (k : Nat) : Bool := (((fs.take k).drop lead).reverse.takeWhile fun t => !sign 44 (some t)).any (!·.2)
   let inList (i : Nat) : Bool := (List.range i).any fun k => k ≥ lead && sign 44 fs[k]? && said k && !isWord (joins ++ ofAll ++ noItem) fs[k + 1]? &&
     !(List.range i).any fun n => n > k && isWord [w!"and", w!"or"] fs[n]?
-  let places := (List.range tail).filter fun i => i > lead && ((sign 44 fs[i]? && isWord joins fs[i + 1]?) || sign 59 fs[i]?) && !isWord [w!"that"] fs[i + 2]? && !inList i
+  let suchThat (k : Nat) : Bool := isWord [w!"such"] fs[k]? && isWord [w!"that"] fs[k + 1]?
+  let places := (List.range tail).filter fun i => i > lead && ((sign 44 fs[i]? && isWord joins fs[i + 1]?) || sign 59 fs[i]?) && !isWord [w!"that"] fs[i + 2]? &&
+    !suchThat (i + 2) && !suchThat (i + 3) && !inList i
   if places.isEmpty then none
   -- (the words of the sentence behind the place `a`, or from the beginning, up to the place `j`)
   let between (a : Option Nat) (j : Nat) : List (PTok × Bool) := match a with
