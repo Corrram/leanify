@@ -143,7 +143,7 @@ def sentences():
         if first.startswith("for ") and place in WHOLE:
             continue
         words = fill(first, {**noun(one), "V": V, "W": W, "x": x, "R": R}) + " " + fill(range_, noun(two))
-        inner = fill(PLAIN[last], {**noun(two), "F": R})
+        inner = fill(PLAIN[last], {**noun(two), "F": "we have " + R if last == "all" else R})
         yield put(place, words), put(plainly, fill(PLAIN[kind], {**noun(one), "F": inner}))
     for (place, plainly), (_, two), (words, together), (range_, last) in itertools.product(PLACES, NOUNS, TOGETHER, RANGES):
         plain = fill(PLAIN[last], {**noun(two), "F": together})
