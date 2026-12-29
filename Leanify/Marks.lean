@@ -214,6 +214,11 @@ def introducedNames : Nat → List PTok → List (Codes × Codes)
       | t :: r' => if isRelTok t.tok then nm?.toList else if t.tok == .msym 44 then nm?.toList ++ introducedNames f r' else [])
     | none => []
 
+/-- The letter behind a command for a font that makes no letter of it and has no braces, `N` of `\mathbb N_0`, and what follows it. -/
+def fontArgument (t : PTok) (r : List PTok) : Option (PTok × List PTok) := match t.tok, r with
+  | .cmd n, x :: r' => if Math.wFonts.contains n && (match x.tok with | .mvar _ => true | _ => false) then some (x, r') else none
+  | _, _ => none
+
 /-- The tokens of a sentence with each name of the article that has an index or an accent (`names`) as one token, also with those that a phrase of the
 sentence introduces beside the letter alone (`there is $x_0\in A$ such that every $x\in A$ …`), and so with the letter of each family in front of its index
 (`heads`) where the sentence has the same letter alone. `beside`: the letters of such sequences that are numbers in force, whether the sentence writes the number or not. -/
@@ -239,7 +244,10 @@ def ownNames (names heads : List Codes) (ts : List PTok) (beside : List Codes :=
         if own.length > 1 && names.contains k then { t with tok := .cmd ([64, 58] ++ k) } :: go f rest else
         if ((bare.contains letter && heads.contains k) || beside.contains k) && rest.head?.any (·.tok == .msym 95) then { t with tok := .cmd ([64, 59] ++ k) } :: go f rest
         else own ++ go f rest
-      | none => t :: go f r
+      -- (`\mathbb N_0`: the letter belongs to the font)
+      | none => match fontArgument t r with
+        | some (x, r') => t :: x :: go f r'
+        | none => t :: go f r
   go (ts.length + 1) ts
 
 /-- Whether a sentence has a mark in a formula. -/

@@ -49132,28 +49132,47 @@ def numberedLetters (taken : Codes → Bool) (ts : List PTok) : List Codes :=
       match Marks.named (t :: r) with
       | some (own, k, _, key, rest, r') =>
         if own.length == 1 && key.any (fun i => (i.drop (k.length + 1)).all fun c => 48 ≤ c && c ≤ 57) then (k, key) :: go f r' else (k, none) :: go f rest
-      | none => go f r
+      | none => match Marks.fontArgument t r with
+        | some (_, r') => go f r'
+        | none => go f r
   let found := go (ts.length + 1) ts
   let dotted : List Codes := (Notation.mathSegs ts [] false []).flatMap fun m =>
     if m.any fun t => match t.tok with | .cmd n => Math.wDots.contains n | _ => false then (go (m.length + 1) m).map (·.1) else []
   (found.filterMap fun (k, key) => if taken k || dotted.contains k || found.any (fun x => x.1 == k && x.2.isNone) then none else key).eraseDups
 
 /-- The sentence with each letter that has a numeral below it as one sign (`Marks.ownNames`): `$x_1$` is a letter like `$x$` for all that looks at the words around it, `If $x_1>0$, then …`,
-`for $x_1<x_2$`, `every $x_1\in A$`, whether the text has introduced it or this sentence does. The separation axioms (`a $T_1$ space`) and the signs of the vocabulary stay. -/
+`for $x_1<x_2$`, `every $x_1\in A$`, whether the text has introduced it or this sentence does. The separation axioms (`a $T_1$ space`), the signs of the vocabulary and the letters of a
+notation with an index stay (`$F_{10}=55$` after `We write $F_n$ for the $n$th Fibonacci number.`), and a sentence that declares a notation. -/
 def withNumbered (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Sentence :=
-  if !s.toks.any fun t => t.math && t.tok == .msym 95 then s else
+  if Notation.declares s.toks || !s.toks.any fun t => t.math && t.tok == .msym 95 then s else
   let proved : Option Nat := match s.ctx.kind with | .proof => envs.lookup s.ctx.proves | _ => none
   let st : St := { c.st with curEnv := s.ctx.env, curProved := proved }
   let mine : List BindInfo := if st.proofEnv == s.ctx.env then st.envBinders else (proved.bind fun e => st.resultBinders.lookup e).getD []
   let letters : List (Codes × Ty) := (mine ++ st.fixedAt s.ctx.sec).map fun (b : BindInfo) => (b.name, b.ty)
   let globs : List Glob := (st.globs.zipIdx.filter fun (_, i) => Elab.visibleIn st i).map (·.1)
-  let taken (k : Codes) : Bool := Compile.constName k || [w!"T", w!"R"].contains k || st.vocab.symbols.any (·.sym == k) ||
-    letters.any (fun b => b.1 == k && b.2 != .real) || globs.any fun g => g.key == k && (g.family || g.ty != .real)
+  let notations : List Codes := st.templates.flatMap fun (t : Template) => ((Notation.headLetter t.pat).map (·.1)).toList ++
+    (t.pat.zip (t.pat.drop 1)).filterMap fun (a, b) => match a, b with
+      | .fixed x, .fixed (.msym 95) => some (Flex.symKey ⟨x, 0, true⟩)
+      | _, _ => none
+  -- (`N_\theta` of a text is a family too, `N_0` its value at `0`)
+  let isFamily (g : Glob) (k : Codes) : Bool := g.key.length > k.length + 1 && (k ++ [95]).isPrefixOf g.key && !((g.key.drop (k.length + 1)).all fun c => 48 ≤ c && c ≤ 57)
+  let taken (k : Codes) : Bool := Compile.constName k || [w!"T", w!"R"].contains k || notations.contains k || st.vocab.symbols.any (·.sym == k) ||
+    letters.any (fun b => b.1 == k && b.2 != .real) || globs.any fun g => isFamily g k || (g.key == k && (g.family || g.ty != .real))
   let names := numberedLetters taken s.toks
   if names.isEmpty then s else { s with toks := Marks.ownNames names [] s.toks }
 
-/-- `compileApart` with the labels of a definition (`CState.withLabels`), where a letter with a numeral below it is one sign (`withNumbered`). -/
-def compileLabelled (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState := c.withLabels (compileApart envs c (withNumbered envs c s)) s
+/-- `compileApart` with the labels of a definition (`CState.withLabels`), where a letter with a numeral below it is one sign (`withNumbered`). Where nothing says what such a letter is, it
+may be the value of a symbol with an index, and the sentence is read as it stands. -/
+def compileLabelled (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let s' := withNumbered envs c s
+  let r := compileApart envs c s'
+  let unknown : Bool := match r.outcomesRev.head? with
+    | some (.failed e) => e.code == E.undefined && e.detail.contains 95 && s'.toks != s.toks
+    | _ => false
+  let r := if !unknown then r else
+    let r' := compileApart envs c s
+    if r'.wasRead then r' else r
+  c.withLabels r s
 
 /-- Compile a list of sentences, starting from a compiler state. -/
 def compileAll (envs : List (Codes × Nat)) (c : CState) (ss : List Sentence) : CState :=
