@@ -3681,27 +3681,60 @@ def sidesOf (ts : List PTok) : List (List PTok) :=
   let b := bodyOf ts
   go (b.length + 1) b
 
+/-- Whether the formula `ts` is a bound on a letter alone for which `own` holds, `$p>2$`, `$a<b$`, `$x\in A$`: a condition on it; not `$m^2\ge m$`, which has the letter on both sides. -/
+def boundOnOne (own : Codes → Bool) (ts : List PTok) : Bool :=
+  let alone (side : List PTok) : Bool := match letterAt (side.filter (·.tok != .msym 124)) with
+    | some (v, []) => own v && ((sidesOf ts).filter fun s => (letters (formulaOf 0 s)).contains v).length ≤ 1
+    | _ => false
+  (sidesOf ts).any alone && ((letters ts).all own || relsOf ts == [.cmd w!"in"])
+
+/-- The finding about a statement behind a clause with `where` whose sentence has a condition behind its statement, `$x<c$ if $x\le0$, where $c=1$, and $x\le|x|$`: it may be one more
+condition, or be said beside the others. Not about what goes on with the clause: a bound on a letter that the clause introduces with a noun (`where $c$ is a real number, and $c>0$`), and
+another letter (`where $a=1$, $b=2$, and $c=3$`). `a`: the words in front of the clause, `r`: those behind its `where`. -/
+def whereBehindCondition (known : List Codes) (a r : Items) : Option Unclear := do
+  if has [w!"suppose", w!"assume"] (a.takeWhile (!·.isM)) then none
+  let main := (a.reverse.takeWhile (!·.isIn [w!"then"])).reverse
+  let conditions : List Codes := [w!"if", w!"when", w!"whenever", w!"provided", w!"assuming", w!"unless", w!"once", w!"long", w!"given", w!"case"]
+  let k ← (List.range main.length).find? fun k => (main.take k).any (·.isM) && (main[k]?).any (·.isIn conditions) && !(main[k + 1]?).any (·.isIn [w!"and"]) &&
+    !(main[k - 1]?).any (·.isIn [w!"only"])
+  let inCondition := lettersIn (main.drop k)
+  let verbs : List Codes := [w!"is", w!"are"]
+  let places := (List.range r.length).filter fun i => (r[i]?).any (·.key == [44]) && (r[i + 1]?).any (·.isIn [w!"and", w!"but", w!"while", w!"whereas"])
+  -- (also the letter in front of an equation, `$c=1$`, `$g(x)=x+1$`)
+  let heads (ts : List PTok) : List Codes := headLetters ts ++ (((sidesOf ts).head?.bind letterAt).map (·.1)).toList
+  let goesOn (i : Nat) : Bool :=
+    let named := ((r.take i).takeWhile (!·.isIn verbs)).flatMap fun x => match x with | .mt ts => heads ts | _ => []
+    let part := (r.take ((places.find? (· > i)).getD r.length)).drop (i + 2)
+    let new (v : Codes) : Bool := !known.contains v && !named.contains v
+    (part.findSome? fun x => match x with
+      | .mt ts => some ((heads ts).any fun v => new v && (relsOf ts == [.msym 61] || !inCondition.contains v))
+      | _ => none).getD false ||
+    (has verbs (r.take i) && match part with
+      | [.mt ts] => isStatement ts && !isSignature ts && boundOnOne (fun v => named.contains v || !known.contains v) ts
+      | _ => false)
+  if places.all goesOn then none
+  some ⟨w!"what stands behind the clause with `where` may be one more condition or a statement beside the others: put the condition first (If $B$, then $A$, where $c=1$.), and give the " ++
+    w!"statement behind the clause a sentence of its own", [flat a ++ [period (posOf a)]]⟩
+
 /-- The finding about a statement behind a clause with `where`: in `$A$, where $p$ is a prime number, and $p^2\ge4$.` it may say more of the letter, or be a second statement of the
 sentence. A bound on a letter of the clause, or on one that nothing introduces, is a condition: `…, and $p>2$`, `where $a$ and $b$ are real numbers, and $a<b$`; not `$m^2\ge m$`,
-which has the letter on both sides. `known`: the letters in force. -/
+which has the letter on both sides. Also the finding of `whereBehindCondition`. `known`: the letters in force. -/
 def unclearWhere (known : List Codes) (toks : List PTok) : Option Unclear := do
   let is := items (sentenceBody toks)
   if starts ph!"let" is then none
   let (a, _, r) ← cutLast [ph!", where"] is
   let verbs : List Codes := [w!"is", w!"are"]
-  let i ← (List.range r.length).find? fun i => (r[i]?).any (·.key == [44]) && (r[i + 1]?).any (·.isIn [w!"and", w!"but"])
-  let named := ((r.take i).takeWhile (!·.isIn verbs)).flatMap fun x => match x with | .mt ts => headLetters ts | _ => []
-  let ts ← match r.drop (i + 2) with | [.mt ts] => some ts | _ => none
-  if named.isEmpty || !has verbs (r.take i) || !isStatement ts || isSignature ts then none
-  let own (v : Codes) : Bool := named.contains v || !known.contains v
-  let alone (side : List PTok) : Bool := match letterAt (side.filter (·.tok != .msym 124)) with
-    | some (v, []) => own v && ((sidesOf ts).filter fun s => (letters (formulaOf 0 s)).contains v).length ≤ 1
-    | _ => false
-  if (sidesOf ts).any alone && ((letters ts).all own || relsOf ts == [.cmd w!"in"]) then none
-  let v := w!"$" ++ named.headD [] ++ w!"$"
-  let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
-  some ⟨w!"the formula behind the clause with `where` may be a condition on " ++ v ++ w!" or a statement of its own: write the condition with the words on " ++ v ++
-    w!" (a prime number $p$ with $p>2$), or give the statement a sentence of its own", [sentence a]⟩
+  let formula : Option Unclear := do
+    let i ← (List.range r.length).find? fun i => (r[i]?).any (·.key == [44]) && (r[i + 1]?).any (·.isIn [w!"and", w!"but"])
+    let named := ((r.take i).takeWhile (!·.isIn verbs)).flatMap fun x => match x with | .mt ts => headLetters ts | _ => []
+    let ts ← match r.drop (i + 2) with | [.mt ts] => some ts | _ => none
+    if named.isEmpty || !has verbs (r.take i) || !isStatement ts || isSignature ts then none
+    if boundOnOne (fun v => named.contains v || !known.contains v) ts then none
+    let v := w!"$" ++ named.headD [] ++ w!"$"
+    let sentence (s : Items) : List PTok := flat s ++ [period (posOf s)]
+    some ⟨w!"the formula behind the clause with `where` may be a condition on " ++ v ++ w!" or a statement of its own: write the condition with the words on " ++ v ++
+      w!" (a prime number $p$ with $p>2$), or give the statement a sentence of its own", [sentence a]⟩
+  formula.orElse fun _ => whereBehindCondition known a r
 
 /-- A formula that compares one of the letters `vs` alone, `$x<1$`, `$x\ne0$`, `$0<x<a$`, `$x\in A$`, and has no letter that nothing introduces: a condition on it. -/
 def comparesAlone (known vs : List Codes) (ts : List PTok) : Bool :=

@@ -13157,7 +13157,8 @@ refused, and the finding names the words that settle it.
   `$n^2$ is even for every integer $n$ if $n$ is even, and $n^2$ is odd for every odd integer $n$.`
   And the sentence has to say what its statements say one after the other. If they say something
   else, a condition or a range can be about one of them or about several, and the sentence is refused:
-  write a sentence for each statement.
+  write a sentence for each statement. A sentence that only defines is not divided
+  (`Set $b_n=b_{n-1}+n$ for $n\ge1$, and $b_0=0$.`).
 * What stands between `either` and its `or` is one alternative. A condition or an equivalence after
   `either A or B` or after `both A and B` is about both statements.
 * Behind a reason in front (`Since $x>0$, we have A and B, or C.`, `By continuity, …`,

@@ -4676,7 +4676,7 @@ Let $s>2$. For every real number $s$ there is a real number $t$ such that $t>s$,
 = Let $s>2$. For every real number $r$ there is a real number $t$ such that $t>r$ and $t>0$.
 
 Let $s>2$. We have $s>1$, and for every real number $s$ we have $s^2\ge0$, and $s^2+1>0$.
-= Let $s>2$. We have $s>1$, and for every real number $t$ we have $t^2\ge0$ and $t^2+1>0$.
+! the statements of this sentence say something else in sentences of their own
 
 Let $s$ be a real number with $s>2$.
 \begin{theorem}
@@ -6818,7 +6818,7 @@ Let $a$ be a real number. If $a>1$, then $a^2>1$, and if $a<2$ as well, then $a^
 ~ Let $a$ be a real number. If $a>1$, then $a^2>1$. If $a<2$, then $a^2<4$.
 
 Let $a$ be a real number. Suppose that if $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$. Then $a\le a^2+1$.
-~ Let $a$ be a real number. Suppose that if $a>1$, then $a^2>a$. Suppose that for every integer $n\ge1$ we have $a^n\ge a$. Then $a\le a^2+1$.
+! the statements of this sentence say something else in sentences of their own
 
 For every prime $p$ we have $p\ge2$, and for $p>2$ we have $p\ge3$.
 = For every prime $p$ we have $p\ge2$. For every prime $p>2$ we have $p\ge3$.
@@ -6890,7 +6890,7 @@ Let $n$ be an integer. If $n$ is even, then $n^2$ is even, and $n^2>9$ if $n>3$.
 = Let $n$ be an integer. If $n$ is even, then $n^2$ is even. Suppose that $n$ is even. If $n>3$, then $n^2>9$.
 
 Let $a$ and $b$ be real numbers and let $S$ be a set of real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and for all $x\in S$ we have $x>2$.
-~ Let $a$ and $b$ be real numbers and let $S$ be a set of real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$. Then for all $x\in S$ we have $x>2$.
+! the statements of this sentence say something else in sentences of their own
 
 Let $a$ and $b$ be real numbers. Then there is a real number $y$ such that if $a>1$, then $b>y$, and if $a<0$, then $b<y$.
 = Let $a$ and $b$ be real numbers. Then there is a real number $y$ such that whenever $a>1$, we have $b>y$, and whenever $a<0$, we have $b<y$.
@@ -13993,7 +13993,7 @@ Let $x$ and $y$ be real numbers. Suppose that $x\equiv y\pmod{2\pi}$. Then $\cos
 = \begin{theorem}Let $x$ be a real number. If $x>1$, then $x^2>1$. If $x>1$ and $x<5$, then $x^2<25$.\end{theorem}
 
 \begin{theorem}Let $x$ be a real number. If $x>1$, then (a) for every $x<5$ we have $x^2<25$, and (b) $x^2>1$.\end{theorem}
-= \begin{theorem}Let $x$ be a real number. If $x>1$ and $x<5$, then $x^2<25$. If $x>1$, then $x^2>1$.\end{theorem}
+! the statements of this sentence say something else in sentences of their own
 
 \begin{theorem}Let $x$ be a real number. If $x>1$, then the following hold: (a) $x^2>1$; (b) $x^2<25$ for all $x<5$.\end{theorem}
 ! the condition in front of these statements is about $x$, and one of them has a range of its own for $x$
@@ -16051,7 +16051,7 @@ Let $x$ be a real number. Then $x^2\ge0$ and if $x\ne0$ then $x^2>0$, $x^6>0$ an
 = Let $x$ be a real number. Then $x^2\ge0$, and if $x\ne0$, then $x^2>0$, $x^6>0$ and $x^4>0$.
 
 Let $x$ be a real number. Then $x^2\ge0$ and if $x\ne0$, then $x^2>0$, and $x^4>0$.
-= Let $x$ be a real number. Then $x^2\ge0$, and if $x\ne0$, then $x^2>0$, and $x^4>0$.
+! the statements of this sentence say something else in sentences of their own
 
 Let $x$ be a real number. Then $x^2\ge0$, $x^4\ge0$ and if $x\ne0$, then $x^2>0$ and $x^4>0$.
 = Let $x$ be a real number. Then $x^2\ge0$, $x^4\ge0$, and if $x\ne0$, then $x^2>0$ and $x^4>0$.
@@ -16392,7 +16392,7 @@ Let $a$, $b$, $c$ and $d$ be real numbers. Then $a>1$ if and only if $b>2$, $c>3
 ! a list beside another word can be grouped in more than one way
 
 Then $n^2$ is even if $n$ is even, and $n^2\ge0$.
-= Then for every integer $n$, $n^2$ is even if $n$ is even, and $n^2\ge0$.
+! the statements of this sentence say something else in sentences of their own
 
 Let $n$ be an integer. Then $n^2$ is even if $n$ is even, and odd if $n$ is odd, and $n^2\ge0$.
 = Let $n$ be an integer. If $n$ is even, then $n^2$ is even. If $n$ is odd, then $n^2$ is odd. Moreover, $n^2\ge0$.
