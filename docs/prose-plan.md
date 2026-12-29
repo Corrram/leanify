@@ -422,9 +422,9 @@ sections after it list the forms. The main decisions are:
   have` do not change how the words behind them are grouped, and a statement is refused behind
   `Suppose that` where it is refused behind `Then`.
 * **Reasons.** A reason, an opening such as `A direct computation shows that` and a citation change
-  nothing in what a statement claims and nothing in what is refused. The sentence is read without
-  them too, and the two readings are compared. What a reason says is a claim of its own, in front of
-  the statement.
+  nothing in what a statement claims. The sentence is read without them too, and the two readings are
+  compared. What a reason says is a claim of its own, in front of the statement. A few statements are
+  read alone, but not behind a citation (see [below](#left-for-a-later-version)).
 * **Equations with new letters.** `$n=2k$, where $k$ is an integer` does not say whether it is meant
   for every `k` or for some `k`. It gets a finding.
 * **Fields.** An article that names no field is read with all fields but those about copulas. If
@@ -522,6 +522,10 @@ read, and all have proofs.
 The guide lists the [known gaps](writing.md#known-gaps), with the wording to write instead. These
 come first, because they are usual wordings with a clear meaning:
 
+* `By Lemma~\ref{l}, for every real number $y$ we have $y^2+1\ge1$.`: a range between a citation and
+  the claim. With the range behind the claim the sentence is read;
+* `Using Lemma~\ref{l}, we get $A$.` and `Lemma~\ref{l} implies that $A$.`: more verbs around a
+  citation. `By Lemma~\ref{l}, we get $A$.` and `Lemma~\ref{l} yields $A$.` are read;
 * `$\lim_{\varepsilon\to0}\varepsilon^2=0$`: a Greek letter below `\lim`;
 * `$x^2=0$ if, and only if, $x=0$`: the commas;
 * `$0.5$`, `$\operatorname{gcd}(m,n)$` and `$x_{\min}$`;
