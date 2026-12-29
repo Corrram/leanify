@@ -4961,7 +4961,7 @@ Suppose that $m$ is the only multiple of $3$ such that $10<m<13$. Then $m=12$.
 = Suppose that $m$ is the only multiple of $3$ with $10<m<13$. Then $m=12$.
 
 Suppose that $k_0$ is the only element of $[1,9]$ such that $k_0^2=4$. Then $k_0=2$.
-= Let $k_0$ be the only element $x$ of $[1,9]$ such that $x^2=4$. Then $k_0=2$.
+= Suppose that $k$ is the only element of $[1,9]$ such that $k^2=4$. Then $k=2$.
 
 Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$ with $n>1$. Then $d=1$.
 = Let $n$ be a positive integer. Let $d$ be the smallest positive divisor $k$ of $n$. Suppose that $n>1$. Then $d=1$.
@@ -10982,7 +10982,7 @@ We have \[ x^2\ge1 \] for all real numbers $x\ge1$. If $x>0$, then $x^2>0$.
 # Numbers with an index in the domain of a function
 
 Let $f\colon[0,9]\to\mathbb{R}$ be a function. Then $f(x_1)=f(x_2)$ for some $x_1<x_2$.
-! is defined on a smaller set than the line
+= Let $f\colon[0,9]\to\mathbb{R}$ be a function. Then $f(x)=f(y)$ for some $x<y$.
 
 Let $f\colon[0,9]\to\mathbb{R}$ be a function. Then $f(x_1)=f(x_2)$ for some $x_1,x_2\in[0,9]$ with $x_1<x_2$.
 = Let $f\colon[0,9]\to\mathbb{R}$ be a function. Then there are $x,y\in[0,9]$ with $x<y$ and $f(x)=f(y)$.
@@ -13965,7 +13965,7 @@ Let $x_0\in[0,1]$. \begin{theorem} Let $(x_n)$ be a sequence of real numbers wit
 ! $x_0$ is a term of the sequence $(x_n)$
 
 Let $x_1\in[0,1]$. \begin{theorem} Let $x_1,\dots,x_n$ be real numbers. Then $x_1^2\le1$. \end{theorem}
-! $x_1$ is a term of the list
+! $x_1$ is a letter of the running text, and an earlier sentence introduces it anew
 
 Let $x_0\in[0,1]$. \begin{theorem} Let $(x_n)_{n\ge1}$ be a sequence of real numbers with $x_1=x_0^2$. Then $x_1\le1$. \end{theorem}
 = Let $c\in[0,1]$. \begin{theorem} Let $(x_n)_{n\ge1}$ be a sequence of real numbers with $x_1=c^2$. Then $x_1\le1$. \end{theorem}

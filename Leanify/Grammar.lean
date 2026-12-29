@@ -25,6 +25,12 @@ def lower (c : Codes) : Codes := c.map fun x => if 65 ≤ x && x ≤ 90 then x +
 /-- Whether a command in a formula is a letter: a Greek one, or a letter with a mark, with an index or in a font that is one sign (`x'`, `x_1`, `Math.fusedName`). -/
 def isLetterName (n : Codes) : Bool := Math.greekNames.contains n || Math.isMarked n || Math.isOwnName n || Math.isFontName n
 
+/-- Whether a name is one of an index (`Math.isIndexName`), also with a numeral below it: `n`, `n'`, `n_1`. -/
+def isIndexNamed (v : Codes) : Bool :=
+  let b := v.takeWhile (· != 95)
+  let i := v.drop (b.length + 1)
+  Math.isIndexName v || (!i.isEmpty && i.all (fun c => 48 ≤ c && c ≤ 57) && Math.isIndexName b)
+
 /-- The sign of a name (`Math.keyTok`), also of one with a numeral below it: `x_1`, `\lambda_1` (`Math.isOwnName`). -/
 def nameTok (v : Codes) : Option Tok :=
   let b := v.takeWhile (· != 95)
@@ -1693,7 +1699,7 @@ def sufficientBinder (cs : List Chunk) : Option (Bind × List Chunk) := do
     if v.length != ts.length then none else
     let t := w!"@N" ++ name
     -- (an index name without a noun is an integer, as in `\lim_{n\to\infty}`)
-    let index := match v with | [.id n] => Math.isIndexName n | _ => false
+    let index := match v with | [.id n] => isIndexNamed n | _ => false
     let vb : Bind := if ws.isEmpty then
         (if index then .every [name] (.setOf (.id name) (.id w!"\\mathbb{Z}") [.chain (.id name) [(.ge, .id t)]])
         else .every [name] (.ival (.id t) inf false true))

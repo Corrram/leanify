@@ -1147,6 +1147,12 @@ def symKey : MT → Option Codes
   | .sup (.id k) (.num n) => some (k ++ [94] ++ (Nat.toDigits 10 n).map Char.toNat)
   | _ => none
 
+/-- The accent of a name such as `\overline{z}` and its letter, where the accent is one of `ps`. The letter may be a token of its own (`Math.cmdKey`): `z_1` of `\overline{z_1}`,
+`z'` of `\overline{z'}`. -/
+def accentOf (ps : List Codes) (n : Codes) : Option (Codes × Codes) := ps.findSome? fun p =>
+  if n.take (p.length + 1) == p ++ [123] && n.getLast? == some 125 then
+    some (p, match (n.drop (p.length + 1)).dropLast with | 92 :: m => Math.cmdKey m | v => v) else none
+
 /-- Is `key` a letter with a numeral as superscript (`\Phi^2`)? Then its letter. A symbol
 may have such a name only while the letter alone names nothing: `\Phi^2` is then never a
 square. -/
@@ -5202,7 +5208,7 @@ def rayNamed (st : St) (n : Codes) : Option Bool :=
   | _ => none
 
 /-- An index: one of the index names, or a letter the article declares to be an integer. -/
-def isIndex (st : St) (v : Codes) : Bool := Math.isIndexName v || st.letters.contains v
+def isIndex (st : St) (v : Codes) : Bool := Grammar.isIndexNamed v || st.letters.contains v
 
 /-- `x` is an integer, for a variable named `v` that the article declares to be one
 (otherwise no condition). -/
@@ -5539,7 +5545,7 @@ def dotsTerm : MT → Bool
   | _ => false
 
 /-- The exponent mentions an index. -/
-def indexExp (e : MT) : Bool := (mtIds 32 e).any Math.isIndexName
+def indexExp (e : MT) : Bool := (mtIds 32 e).any Grammar.isIndexNamed
 
 /-- The conjuncts of a statement. -/
 def conjunctsOf : Nat → Tm → List Tm
@@ -6525,8 +6531,8 @@ def wholeLetters (name : Codes) (vs : List (Codes × MT)) (e : MT) (defined : Li
     | some (.id a', _) => a' == a
     | _ => false
   let named (v : Codes) (d : MT) : Bool := match d with
-    | .ival .. => !Math.isIndexName v
-    | .setOf (.id w) _ [.chain ..] => w == v && Math.isIndexName v
+    | .ival .. => !Grammar.isIndexNamed v
+    | .setOf (.id w) _ [.chain ..] => w == v && Grammar.isIndexNamed v
     | _ => false
   let endless : Bool := (vs.head?.bind fun (v, d) => boundsAround v d).any fun (_, _, hi) => match hi with
     | some (_, hi) => isInfty true hi
@@ -10159,18 +10165,18 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
                 return (.lam .real .tt (.app (shift 1 0 h) (.loc 0)), Ty.rfun)
             -- `\overline{z}`, `\bar z` of a variable of a vocabulary's type: its
             -- method for the decoration (the conjugate of a complex number)
-            let decorOf (ps : List Codes) : Option (Codes × Codes) := ps.findSome? fun p =>
-              if n.take (p.length + 1) == p ++ [123] && n.getLast? == some 125 then
-                some (p, (n.drop (p.length + 1)).dropLast) else none
             -- (a decoration that the article defines, `For $x\in X$ let $\bar{x}=…$.`, over a
             -- variable: the defined map at the variable)
-            if let some (p, v) := decorOf (Math.decorations.map fun d => [92] ++ d) then
+            let accent := accentOf (Math.decorations.map fun d => [92] ++ d) n
+            if let some (p, v) := accent then
               if (lookupLocal sc v).isSome && ((lookupLocal sc p).isSome || (← lookupGlob p).isSome) then
                 return ← term f sc pf (.app (.id p) [.id v])
-            let decor : Option (Codes × Codes) := decorOf [w!"\\overline", w!"\\bar"]
+            let decor : Option (Codes × Codes) := accentOf [w!"\\overline", w!"\\bar"] n
+            -- (`\overline{x_1}` in a finding, as the text writes it)
+            let shown : Codes := (accent.map fun (p, v) => p ++ [123] ++ v ++ [125]).getD n
             match decor.bind fun (p, v) => (lookupLocal sc v).map (p, ·) with
             | some (p, i, t) =>
-              if (← ownTy t) then callMethod t (.decor p) [.loc i] else fail E.undefined n
+              if (← ownTy t) then callMethod t (.decor p) [.loc i] else fail E.undefined shown
             | none =>
               -- `e` alone, where nothing names it (as `e^x`): Euler's number `\exp(1)`
               if n == [101] then
@@ -10185,7 +10191,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
                 match (← get).vocab.symbols.find? (·.sym == w!"\\mathrm{i}") with
                 | some { const := some i, ty, .. } => pure (.const i, ty)
                 | _ => fail E.undefined n
-              else fail E.undefined n
+              else fail E.undefined shown
     -- (with an operand of a vocabulary's type, that type's method)
     | .add x y => do
       let a ← term f sc pf x; let b ← term f sc pf y
@@ -13167,7 +13173,7 @@ where
         let st ← get
         let isSeq (k : Codes) : Bool := (lookupLocal sc k).isSome &&
           st.infSeqs.any fun (e, n) => n == k && (e == st.curEnv || st.curProved == some e)
-        if !Math.isIndexName v || seqTermIndex isSeq 40 b != some none then
+        if !Grammar.isIndexNamed v || seqTermIndex isSeq 40 b != some none then
           fail E.finding unnamed
         if (lookupLocal sc v).isSome then fail E.shadow v
         let bt ← asReal (← term f ((v, .real) :: sc) none b)

@@ -588,7 +588,7 @@ def realBound : Clause → Option MT
   | .isA φ np false => match φ with
     | .chain (.id v) _ =>
       let ws : List Codes := np.map fun (c : Chunk) => match c with | .w w => w | _ => []
-      if [[w!"a", w!"real", w!"number"], [w!"a", w!"real"]].contains ws && !Math.isIndexName v then some φ else none
+      if [[w!"a", w!"real", w!"number"], [w!"a", w!"real"]].contains ws && !Grammar.isIndexNamed v then some φ else none
     | _ => none
   | _ => none
 

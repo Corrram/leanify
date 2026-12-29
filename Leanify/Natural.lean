@@ -3135,7 +3135,7 @@ def PhraseRange.within (vs : List Codes) (p q : PhraseRange) : Bool :=
       | _, _ => false
   p.whole && q.alts.all fun b => p.alts.any fun a => a.all fun (v, s) => !vs.contains v || follows a b v s ||
     -- (the letters `i`, `n` alone stand for integers)
-    (match s with | .integer => Math.isIndexName v && b.any (fun (w, t) => v == w && !(t matches .inSet _ | .outside _)) | _ => false)
+    (match s with | .integer => Grammar.isIndexNamed v && b.any (fun (w, t) => v == w && !(t matches .inSet _ | .outside _)) | _ => false)
 
 /-- Whether one of the formulas of a phrase puts the letter `v` in an interval, `$x\in[0,1]$`. -/
 def inInterval (v : Codes) (q : Items) : Bool := q.any fun i => match i with
@@ -9234,9 +9234,14 @@ def phraseHeads (is : Items) : List Codes :=
   (phraseLetters is ++ go false is).eraseDups
 
 /-- Whether a formula is an estimate of a value of a function or a term of a sequence with the letters `vs` by one of the constants `own`, `|f(x)|\le C` and `|a_n|\le Cn` with
-`x` and `n`: a constant for each of the values would say nothing. -/
+`x` and `n`: a constant for each of the values would say nothing. Another letter is such a constant where it is one side of the estimate, `\delta` of `f(x)\ge\delta`, and is none
+for a counted object (`there is a prime $p$ with $p>a_n$ for $n\ge1$`). -/
 def estimateBy (own vs : List Codes) (ts : List PTok) : Bool :=
-  let constant (v : Codes) : Bool := [w!"C", w!"c", w!"K", w!"M", w!"L"].contains (v.takeWhile fun c => c != 95 && c != 39)
+  let body := bodyOf ts
+  let relation (i : Nat) : Bool := (body[i]?).all (isRelTok ·.tok)
+  let constant (v : Codes) : Bool := [w!"C", w!"c", w!"K", w!"M", w!"L"].contains (v.takeWhile fun c => c != 95 && c != 39) ||
+    (!Math.isIndexLetter v && ![w!"p", w!"q"].contains (v.takeWhile fun c => c != 95 && c != 39) &&
+      body.zipIdx.any fun (t, i) => symKey t == v && (i == 0 || relation (i - 1)) && relation (i + 1))
   let ls := letters ts
   let rels := relsOf (bodyOf ts)
   let mine := own.filter ls.contains
