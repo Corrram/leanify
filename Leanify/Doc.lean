@@ -11444,9 +11444,17 @@ def constantOfChain (np : List Chunk) (chain : MT) (v : Codes) : Bool :=
     ([w!"\\pi", w!"\\infty"].contains v || (v == w!"e" && eulerIn chain == 1 &&
       !((plainLetters 32 chain).any fun x => x != v && [w!"c", w!"d", w!"f", w!"g"].contains (Math.markBase x))))
 
+/-- Whether the letter `v` of a chain after a noun is in force and keeps its meaning there. Behind a number and in front of new letters alone it is a letter of the phrase, `x` in
+`for all real numbers $0<x<y$`. -/
+def knownInChain (known : Codes → Bool) (names : List (Codes × List MTok)) (chain : MT) (v : Codes) : Bool :=
+  known v && !(match names, chain with
+    | o :: rest, .chain a _ => o.1 == v && !rest.isEmpty && rest.all (fun x => !known x.1) && !MT.mentions v 64 a
+    | _, _ => false)
+
 /-- What a phrase with a chain after a plural noun introduces. `for all integers $m<n$` and `there are real numbers $x<y$ with $φ$` introduce every letter that is not in force
-(`known`) and no constant (`constantOfChain`), each an object of the noun phrase; the chain is a condition on them. A letter in force keeps its meaning wherever it stands
-(`there is an integer $N$ such that for all integers $n>N$ …`, `for all integers $n\le k\le 2n$`). If all of them are in force, the words do not say what the phrase introduces;
+(`known`) and no constant (`constantOfChain`), each an object of the noun phrase; the chain is a condition on them. A letter in force keeps its meaning
+(`there is an integer $N$ such that for all integers $n>N$ …`, `for all integers $n\le k\le 2n$`), but behind a number and in front of new letters alone it is one of the phrase
+(`for all real numbers $0<x<y$` after `Let $x>3$ be a real number.`). If all of them are in force, the words do not say what the phrase introduces;
 and so for a letter that an earlier claim of the result introduced (`takenUp`).
 In a hypothesis (`named`, the letters that its statement names) a new letter that the statement does not name is one number, as `M` in `for all
 $x>M$`: these are returned apart. `range`: the phrase is one for all objects, and a letter of another kind is bound as behind `every` (`ofTheNoun`); not in
@@ -11459,6 +11467,7 @@ def pluralNouns (known : Codes → Bool) (named : Option (List Codes)) (np : Lis
     let apart : Option (List Bind × List Bind) := do
       let (phrase, names, conds) ← pluralChain np true true [] true
       let .chain _ (_ :: _ :: _) :: _ := conds | none
+      let known := knownInChain known names (conds.headD (.num 0))
       let [first] := names.filter fun o => !known o.1 && !constantOfChain np (conds.headD (.num 0)) o.1 | none
       let (vs, _) ← Grammar.boundOf (conds.headD (.num 0))
       if vs == [first.1] then none else some ([.noun (phrase first.2)], conds.map .ifCond)
@@ -11467,6 +11476,7 @@ def pluralNouns (known : Codes → Bool) (named : Option (List Codes)) (np : Lis
     | none => .ok ([], [.noun (if (chainTerms np).any fun x => !known x.1 && !ofTheNoun np range x.1 then oneNumber np else np)], [])
   | some (phrase, names, conds) =>
     let chain : MT := conds.headD (.num 0)
+    let known := knownInChain known names chain
     let isConst (v : Codes) : Bool := !known v && constantOfChain np chain v
     match names.filter (fun o => !known o.1 && !isConst o.1), names.filter fun o => known o.1 || isConst o.1 with
     | [], [] => .ok ([], [.noun np], [])
@@ -29995,14 +30005,15 @@ def statementForm (t : Tm) : List Ty × List Tm × Tm :=
 def claimForm (k : Claim) : List Ty × List Tm × Tm := statementForm (natsAsInts k.body)
 
 /-- What the sentence of `c` has stated, where `old` is the state before it and `now` the one behind it: its claims and its assumptions, without the words that a number is an integer, and the
-number of its assumptions. A letter of the running text says that itself (`for all $n>1$` after `Throughout, $n$ denotes a real number.`). -/
-def statesNow (c : SentCtx) (old now : St) : List (List Ty × List Tm × Tm) × Nat :=
+number of its assumptions. A letter of the running text says that itself (`for all $n>1$` after `Throughout, $n$ denotes a real number.`). `kinds`: with these words, for `for every integer $a<k$`
+says of a real number `a` in force what it is not. -/
+def statesNow (c : SentCtx) (old now : St) (kinds : Bool := false) : List (List Ty × List Tm × Tm) × Nat :=
   let new := (now.envHyps.filter fun h => h.env == c.ctx.env && h.sent == c.idx).map (·.clause)
   let sc : Scope := scopeOf now.envBinders ++ scopeOf (now.fixedAt c.ctx.sec)
   let assumed : List Tm := match ((statedTerms c new).run.run now).1 with
     | .ok ts => ts.map (lettersNamed sc)
     | .error _ => []
-  (((now.claims.drop old.claims.length).map (·.body) ++ assumed).map fun t => statementForm (withoutInts t), new.length)
+  (((now.claims.drop old.claims.length).map (·.body) ++ assumed).map fun t => statementForm (if kinds then natsAsInts t else withoutInts t), new.length)
 
 /-- Whether two readings of a sentence state the same (`statesNow`). -/
 def sameStated (x y : List (List Ty × List Tm × Tm) × Nat) : Bool :=
@@ -30105,11 +30116,19 @@ def existsAsAll : Tm → Option Tm
   | .all _ _ | .imp _ _ => none
   | p => some p
 
+/-- What stands under `∃ x` and does not name `x`, as a statement beside it: `1 < a ∧ ∃ x, f x = a` for `∃ x, 1 < a ∧ f x = a`. -/
+def outOfExists : Tm → Tm
+  | .ex t p =>
+    let (own, out) := (Tm.conjuncts p).partition (usesLoc 0)
+    if own.isEmpty || out.isEmpty then .ex t p else .and (conjAll (out.map (Tm.subst (.num 0) 0))) (.ex t (conjAll own))
+  | t => t
+
 /-- Whether the statements `xs` say together what the statements `ys` say, whatever the parts say that `and`, `or`, `not` and the arrows join: a truth table. Two quantified parts are one part
 where this holds under their quantifiers, whatever the order of their variables (`$f(x)\le f(y)$ whenever $x\le y$`). -/
 def sameTruth : Nat → List Tm → List Tm → Bool
   | 0, xs, ys => xs.all ys.contains && ys.all xs.contains
   | f + 1, xs, ys =>
+    let (xs, ys) := (xs.map outOfExists, ys.map outOfExists)
     let (ps, qs) := (xs.filter (!ys.contains ·), ys.filter (!xs.contains ·))
     -- (each letter from outside under a name)
     let closed (t : Tm) : Tm := (relocate ((List.range ((locsIn 0 t).foldl Nat.max 0 + 1)).map fun i => some (letterGlob .real [] i)) t).getD t
@@ -48389,8 +48408,11 @@ def displayDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (x : C
   if (Flex.segs toks).any (fun q => q.1 && Flex.joinsBehindComma q.2) && same (Flex.displaysAsLine (Flex.rangeDisplaysInline toks)) == some false then some displayGroupsText else
   let grouped := (Flex.segs toks).flatMap fun q => if q.1 then (Flex.displayTogether q.2).getD q.2 else q.2
   -- (`$a+4>0$ for some real number $a$ with $a>1$ implies \[a>2,\qquad a>3.\]`: the formulas of the display are not about this `a`)
+  let first := (Flex.segs toks).flatMap fun q => if !q.1 then q.2 else match Flex.displaySides q.2 with
+    | some (φ :: _ :: _, _) => Flex.formulaOf ((q.2.head?.map (·.pos)).getD s.start) φ
+    | _ => q.2
   let outside : Option Codes := if !toks.any fun t => (Grammar.textWord t).any [w!"implies", w!"imply"].contains then none else
-    match (compileNoted envs c { s with toks := Flex.punctuationOut (Flex.displaysInline grouped) }).outcomesRev.head? with
+    [grouped, first].findSome? fun ts => match (compileNoted envs c { s with toks := Flex.punctuationOut (Flex.displaysInline ts) }).outcomesRev.head? with
     | some (.failed e) => if e.isFinding && Lex.hasInfix w!"outside the phrase that introduces it" e.detail then some e.detail else none
     | _ => none
   if outside.isSome then outside else
@@ -48494,7 +48516,7 @@ def rangeDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (x : CSt
 def neutralStatement : Tm → Bool
   | .and p q => neutralStatement p && neutralStatement q
   | .all _ p | .imp _ p => neutralStatement p
-  | .eq a b => a == b
+  | .eq a b | .iff a b => a == b
   | _ => false
 
 /-- The finding about statements behind the front of a sentence that these words group in another way than `For every …, we have` (`givenDoubt`). -/
@@ -48583,7 +48605,7 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
         | _ => false
       -- (not in `for all integers $n$ with $n\ge1$, and for all real numbers $x>0$`)
       let outer (xs ys : List (List Ty × List Tm × Tm)) : Bool :=
-        !some' && Flex.mixesLinks (!k.before.isEmpty) k.cond && xs.length == ys.length && (xs.zip ys).any fun (a, b) => b.1.length < a.1.length
+        !some' && Flex.mixesLinks (!k.before.isEmpty) k.cond && xs.length == ys.length && (xs.zip ys).any fun (a, b) => (b.1.filter (· == .real)).length < (a.1.filter (· == .real)).length
       match claims (Flex.neutralClaim known k.cond) with
       | none =>
         -- (`for every sequence $(a_n)$ of real numbers with $a_n>0$ whenever $n>5$`: `$a_1=a_1$`)
@@ -48638,7 +48660,7 @@ def olderDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (r : CSt
   let at' : Compile.SentCtx := { ctx := s.ctx, target := 0, idx := c.idx }
   let same : Bool := again.any fun ts =>
     let r' := compileGrouped envs c { s with toks := ts }
-    let (x, y) := (Compile.statesNow at' c.st r.st, Compile.statesNow at' c.st r'.st)
+    let (x, y) := (Compile.statesNow at' c.st r.st true, Compile.statesNow at' c.st r'.st true)
     r'.wasRead && r.st.globs.length == c.st.globs.length && x.2 == y.2 && sameForms x.1 y.1
   if same then none else some msg
 

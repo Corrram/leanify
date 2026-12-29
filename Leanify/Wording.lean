@@ -668,27 +668,31 @@ def heldConditions (ts : List PTok) : List HeldCondition :=
   -- (the letters of `xs`, without the one of `\mathbb{R}`)
   let named (xs : List (PTok × Bool)) : List Codes := (xs.foldl (fun (acc : Nat × List Codes) t =>
     if t.1.tok == .cmd w!"mathbb" then (2, acc.2) else if acc.1 != 0 && t.1.tok == .lbrace then (1, acc.2) else (0, if acc.1 != 0 then acc.2 else acc.2 ++ (letterOf t).toList)) (0, [])).2
-  -- (the letters that a range introduces: `x` and `y` of `$x,y\in A$`, `f` of `$f\colon A\to B$`)
-  let introduced (xs : List (PTok × Bool)) : List Codes := (xs.foldl (fun (acc : Nat × Bool × List Codes) t =>
-    let (depth, behind, out) := acc
-    let out' := if behind then out else out ++ (letterOf t).toList
-    match t.1.tok with
-    | .mopen | .mclose => (0, false, out)
-    | .msym 40 | .msym 91 | .lbrace => (depth + 1, behind, out)
-    | .msym 41 | .msym 93 | .rbrace => (depth - 1, behind, out)
-    | .msym 44 => (depth, behind && depth != 0, out)
-    | .msym 58 => (depth, true, out)
-    | .cmd n => (depth, behind || [w!"in", w!"colon", w!"subseteq", w!"subset", w!"subsetneq"].contains n, out')
-    | _ => (depth, behind, out')) (0, false, [])).2.2
+  -- (the letters that a range introduces: `x` and `y` of `$x,y\in A$`, `f` of `$f\colon A\to B$`; of a chain, `$x<c$`, only the ones that the letters `older` leave, if there are any)
+  let introduced (older : List Codes) (xs : List (PTok × Bool)) : List Codes :=
+    let ofFormula (chain : Bool) (ls : List Codes) : List Codes := if chain && ls.any (!older.contains ·) then ls.filter (!older.contains ·) else ls
+    let r := xs.foldl (fun (acc : Nat × Bool × Bool × List Codes × List Codes) t =>
+      let (depth, behind, chain, now, out) := acc
+      let now' := if behind then now else now ++ (letterOf t).toList
+      match t.1.tok with
+      | .mopen | .mclose => (0, false, false, [], out ++ ofFormula chain now)
+      | .msym 40 | .msym 91 | .lbrace => (depth + 1, behind, chain, now, out)
+      | .msym 41 | .msym 93 | .rbrace => (depth - 1, behind, chain, now, out)
+      | .msym 44 => (depth, behind && depth != 0, chain, now, out)
+      | .msym 58 => (depth, true, chain, now, out)
+      | .cmd n => (depth, behind || [w!"in", w!"colon", w!"subseteq", w!"subset", w!"subsetneq"].contains n,
+          chain || [w!"le", w!"leq", w!"leqslant", w!"ge", w!"geq", w!"geqslant", w!"lt", w!"gt", w!"ne", w!"neq"].contains n, now', out)
+      | t => (depth, behind, chain || t == .msym 60 || t == .msym 62, now', out)) (0, false, false, [], [])
+    r.2.2.2.2 ++ ofFormula r.2.2.1 r.2.2.2.1
   -- (the letters that a range at the place `j` introduces, `… for all $x<1$`, `… for all $x$ and $y$`)
-  let boundAt (xs : List (PTok × Bool)) (j : Nat) : List Codes :=
+  let boundAt (older : List Codes) (xs : List (PTok × Bool)) (j : Nat) : List Codes :=
     if !xs[j]?.any (is w!"for") || !xs[j + 1]?.any (fun t => [w!"all", w!"every", w!"each", w!"any", w!"some"].any (is · t)) then [] else
     let r := ((xs.drop (j + 2)).dropWhile (·.2)).takeWhile fun t => !t.2 || is w!"and" t || isSign 44 t
-    introduced (r.takeWhile (!·.2)) ++ (r.zip ((r.drop 1).zip (r.drop 2))).filterMap fun (a, b, c) => if a.1.tok == .mopen && c.1.tok == .mclose then letterOf b else none
-  -- (the letters that `xs` names and introduces with no range of its own)
-  let unbound (xs : List (PTok × Bool)) : List Codes :=
-    let bound := (List.range xs.length).flatMap (boundAt xs)
-    (named xs).filter (!bound.contains ·)
+    introduced older (r.takeWhile (!·.2)) ++ (r.zip ((r.drop 1).zip (r.drop 2))).filterMap fun (a, b, c) => if a.1.tok == .mopen && c.1.tok == .mclose then letterOf b else none
+  -- (whether `xs` names one of the letters `own` that it introduces with no range of its own)
+  let names (own : List Codes) (xs : List (PTok × Bool)) : Bool :=
+    let bound := (List.range xs.length).flatMap (boundAt own xs)
+    (named xs).any fun v => own.contains v && !bound.contains v
   let arguments (xs : List (PTok × Bool)) : List Codes := (xs.foldl (fun (acc : List Bool × Bool × Bool × List Codes) t =>
     let (open', letter, index, out) := acc
     let mine := (letterOf t).toList
@@ -705,18 +709,27 @@ def heldConditions (ts : List PTok) : List HeldCondition :=
         if ((s.drop i).take ws.length).length == ws.length && ((s.drop i).zip ws).all (fun (t, w) => is w t) then some (link, ws.length) else none
     let a := noComma (s.take i)
     let c := s.drop (i + n)
-    if a.isEmpty || c.isEmpty || (unbound c).any (own ++ arguments a).contains then none
+    if a.isEmpty || c.isEmpty || names (own ++ arguments a) c then none
     some (a, link, c)
   let joins (t : PTok × Bool) : Bool := [w!"and", w!"but", w!"while", w!"whereas"].any (is · t)
+  -- (no word of a further condition stands in front of the place `i`: not in `… with $x>2$ if and only if $x^3>8$, or $f(x)>1$ for all $x\in A$`)
+  let plain (s : List (PTok × Bool)) (i : Nat) : Bool := !(s.take i).any fun t =>
+    [w!"if", w!"iff", w!"only", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"exactly", w!"precisely"].any (is · t)
   -- (the word in front of a statement with a range of its own for a letter `own`)
   let again (own : List Codes) (s : List (PTok × Bool)) : Option Nat := do
-    let j ← (List.range s.length).find? fun j => (boundAt s j).any own.contains
-    (List.range j).reverse.find? fun i => i != 0 && s[i]?.any fun t => is w!"or" t || joins t
+    let j ← (List.range s.length).find? fun j => (boundAt own s j).any own.contains
+    (List.range j).reverse.find? fun i => i != 0 && s[i]?.any fun t => is w!"or" t || isSign 44 t || joins t
   -- (`… for all integers $n$ with $n\ge1$, and if $a_2=0$, then $a_1=1$`: behind the comma a statement that names no letter of the range, and is no condition of it. Also
-  -- `$f(x)=0$ for all $x$ with $\abs{x}\ge2$ and $f(x)>0$ for all $x\in(-2,2)$`, with a range of its own for this letter)
+  -- `$f(x)=0$ for all $x$ with $\abs{x}\ge2$ and $f(x)>0$ for all $x\in(-2,2)$`, with a range of its own for this letter, and `$f(x)=0$ for all $x$ with $x>2$, $f(y)>0$ for all $y$ with $y<2$,
+  -- and $f(2)=0$`: the first such place. In `… with $x>2$ if $f(0)=0$ and $f(x)>1$ for all $x<0$` the word `and` goes on with the condition behind `if`)
   let ownStatement (own : List Codes) (s : List (PTok × Bool)) : Option (List (PTok × Bool)) :=
-    let behindComma := (List.range s.length).find? fun i => i != 0 && s[i]?.any (isSign 44) && s[i + 1]?.any joins && !(unbound (s.drop i)).any own.contains
-    ((behindComma.orElse fun _ => (again own s).filter fun i => s[i]?.any joins).map fun i => noComma (s.take i)).filter (!·.isEmpty)
+    let comma (i : Nat) : Bool := i != 0 && s[i]?.any (isSign 44) && !names own (s.drop i)
+    let behindComma := (List.range s.length).find? fun i => comma i && s[i + 1]?.any joins
+    let listed := (List.range s.length).find? fun i => comma i &&
+      (let r := (s.drop (i + 1)).takeWhile fun t => !(isSign 44 t || is w!"or" t || joins t)
+       (List.range r.length).any fun j => j != 0 && r[j]?.any (is w!"for") && r[j + 1]?.any fun t => [w!"all", w!"every", w!"each", w!"any", w!"some"].any (is · t))
+    let anew := (again own s).filter fun i => !s[i]?.any (is w!"or") && (plain s i || s[i]?.any (isSign 44) || s[i - 1]?.any (isSign 44))
+    ((([behindComma, listed, anew].filterMap id).foldl (fun (m : Option Nat) i => some (m.elim i (min i))) none).map fun i => noComma (s.take i)).filter (!·.isEmpty)
   -- (`… for all real numbers $x$ and $y$ with $A$ or $B$`, and in front of the statement; `Given real numbers $x$ and $y$ with $A$ or $B$, we have …`)
   let ofRange : Codes × List (PTok × Bool) × List (PTok × Bool) → List HeldCondition := fun (q, front, r) => Option.toList (α := List HeldCondition) (do
     -- (`$B$, that is, for every real number $x$ with $A$ we have …`: the range stands in front of its statement)
@@ -760,13 +773,13 @@ def heldConditions (ts : List PTok) : List HeldCondition :=
       some (ends.map fun s => ⟨[first], toks (s.reverse.dropWhile (isSign 44)).reverse, fun d => [sent (toks (upTo ++ link ++ s) ++ word w!"we" :: word w!"have" :: d)], false, none, false⟩)
     else
       let range := (body.drop front.length).take (body.length - front.length - s.length)
-      let own := introduced letters
+      let own := introduced [] letters
       -- (`If $A$ for all $x$ with $B$, then $C$`, `either $A$ for all $x$ with $B$ or $C$`, and `$A$ for all $x$ with $B$, or $C$` where `C` does not name `x`: the condition ends in front of `C`)
       let either' : Bool := front.foldl (fun (o : Bool) t => if is w!"either" t then true else o && !is w!"or" t) false
       let ends : Option Nat := ((if front.any (is w!"if") then s.findIdx? (is w!"then") else none).orElse fun _ =>
         if either' && (s.filter (is w!"or")).length == 1 then s.findIdx? (is w!"or") else none).orElse fun _ =>
-          ((s.findIdx? (isSign 44)).filter fun i => s[i + 1]?.any (is w!"or") && !(unbound (s.drop (i + 2))).any own.contains).orElse fun _ =>
-            (again own s).filter fun i => s[i]?.any (is w!"or")
+          ((s.findIdx? (isSign 44)).filter fun i => plain s i && s[i + 1]?.any (is w!"or") && !names own (s.drop (i + 2))).orElse fun _ =>
+            (again own s).filter fun i => plain s i && s[i]?.any (is w!"or")
       let s := match ends with | some i => noComma (s.take i) | none => s
       let cond := (ownStatement own s).getD s
       some [{ before := [first], cond := toks cond, whole := fun d => [sent (word w!"then" :: d ++ toks (range ++ s))], more := cond.length < s.length,

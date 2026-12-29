@@ -12859,14 +12859,17 @@ meanings, and the sentence is refused:
 | `We have $x^2>4$ if $x>2$ and $x<9$ whenever $x\ne5$.` (`provided that $x\ne5$`) | is the last condition one of the whole statement? Is `$x<9$` a second statement? | the last condition in front (`If $x\ne5$, then …`), or behind a comma (`, provided that $x\ne5$`) |
 
 A statement that does not name the letter, or binds it itself, is read: `Then $a_n\ge0$ for all
-integers $n$ with $n\ge1$, and if $a_2=0$, then $a_1=1$.`, `…, and $a_n\to0$ as $n\to\infty$.`
+integers $n$ with $n\ge1$, and if $a_2=0$, then $a_1=1$.`, `…, and $a_n\to0$ as $n\to\infty$.`,
+`Then $f(x)=0$ for all $x$ with $\lvert x\rvert\ge2$ and $f(x)>0$ for all $x\in(-2,2)$.`
 
 **A condition inside a sentence.** What stands behind `such that`, `with`, `satisfying`, `where`, `If`
 or `and suppose that` says what it says in a sentence `Suppose that …`. Where it cannot say the same
 there, the sentence is refused: `Let $a$, $b$ and $c$ be real numbers such that $a>1$, or $b>2$ and
-$c>3$.` Write the condition as a sentence of its own. Behind such words, `and that` says what `and`
-says, and it is refused where it could begin a statement of its own (`… provided that $a>0$ and that
-$a<9$`). `whenever` and `when` say what `if` says of letters that are known.
+$c>3$.` Write the condition as a sentence of its own. Behind such words, `and that` goes on with the
+condition: `If $x$ is a real number such that there is no integer $k$ with $x=2k$ and that $x>0$, then
+…` is about an `$x>0$`, which `and` alone would leave open. It is refused where it could begin a
+statement of its own (`… provided that $a>0$ and that $a<9$`). `whenever` and `when` say what `if` says
+of letters that are known.
 
 `Given …, we have …` and `For every …, it holds that …` say what `For every …, we have …` says. With
 `or` and commas behind them (`Given $x>0$, we have $f(x)=1$ or $f(x)=2$, $f(x)=3$, or $f(x)=4$.`), the

@@ -4773,7 +4773,7 @@ Let $x$ be a real number and $A$ be a set of real numbers. If $x>1$ for some $x\
 ! introduces $x$ again
 
 Let $x$ be a real number and $A$ be a set of real numbers. Then there is $x\in A$ with $x>1$, which implies that $x^2>1$.
-! the words `there is` introduce $x$ again
+! none reads it with "which implies that $…$" after that
 
 Let $x$ be a real number and $A$ be a set of real numbers. Then there is $x\in A$ such that $x>1$ and that $x^2<9$.
 ! the words `there is` introduce $x$ again
@@ -15834,7 +15834,7 @@ Let $x$ be a real number. For all real numbers $x$ and $y$ with $x<y$ we have $2
 = For all real numbers $x$ and $y$ with $x<y$ we have $2x<2y$. For every real number $x$ we have $x^2\ge0$.
 
 Let $k$ be an integer. For all integers $1\le k\le n$ we have $k>0$. Then $k\ge1$.
-! an earlier sentence introduces $k$ anew, so that $k$ may be either here
+! an earlier sentence introduces $k$ anew
 
 For all integers $1\le k\le n$ we have $k>0$. Then $k\ge1$.
 = For all integers $k$ and $n$ with $1\le k\le n$ we have $k>0$. For all integers $k$ and $n$ with $1\le k\le n$ we have $k\ge1$.
@@ -18401,10 +18401,10 @@ Let $a$ be a positive real number. For every $a<x$ we have $x>0$.
 ! the range introduces $a$ anew
 
 Let $a$ be a positive real number. For all real numbers $a<x$ we have $x>0$.
-! the range introduces $a$ anew
+= Let $a$ be a positive real number. For all real numbers $x$ with $a<x$ we have $x>0$.
 
 Let $a$ be a positive real number. For all $a\ne x$ we have $(x-a)^2>0$.
-! the range introduces $a$ anew
+! the words that bind $a$ again do not say
 
 Let $a$ be a positive real number. We have $x>0$ for all $a<x$.
 ! the range introduces $a$ anew
@@ -18413,7 +18413,7 @@ Let $n$ be a positive integer. For all $n<m$ we have $m>1$.
 ! the range introduces $n$ anew
 
 Let $n$ be a positive integer. We have $m>1$ for all integers $n<m$.
-! the range introduces $n$ anew
+= Let $n$ be a positive integer. We have $m>1$ for all integers $m$ with $n<m$.
 
 Let $a>0$. For all $a<x$ we have $x>0$.
 ! the range introduces $a$ anew
@@ -18425,7 +18425,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$ be a positive rea
 ! the range introduces $a$ anew
 
 Let $a$ be a positive real number. \begin{theorem} For all $a<x$ we have $x>0$. \end{theorem}
-! the range introduces $a$ anew
+! the words that bind $a$ again do not say
 
 Let $n$ be a positive integer. We have $m>1$ for all $n<m$.
 = Let $n$ be a positive integer. For every integer $m>n$ we have $m>1$.
@@ -18437,7 +18437,7 @@ Throughout, $n$ denotes a positive integer. \begin{theorem} Let $(a_n)$ be a seq
 = Throughout, $m$ denotes a positive integer. \begin{theorem} Let $(b_m)$ be a sequence of real numbers. Suppose that $b_m>0$ for all $m\ge N$. Then $b_m\ge0$ for all $m\ge N$. \end{theorem}
 
 Throughout, $n$ denotes a positive integer. \begin{theorem} For all $n\ge N$ we have $2^n\ge2^N$. \end{theorem}
-= Throughout, $m$ denotes a positive integer. \begin{theorem} For all $m\ge N$ we have $2^m\ge2^N$. \end{theorem}
+! the range introduces $n$ anew
 
 Let $x$ be a positive real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ for all $x>M$. Then $f(M+1)>0$.
 = Let $x$ be a positive real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(t)>0$ for all $t>M$. Then $f(M+1)>0$.

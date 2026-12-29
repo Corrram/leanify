@@ -4757,9 +4757,8 @@ def olderInRange (same : Codes → List Codes → Bool) (standing ofText known v
     let named := sides.map fun s => singles (formulaOf 0 s)
     let middle : Option (Codes × Option (List PTok)) := match named with
       | [x, some [a], y] =>
-        if !(standing ++ ofText).contains a || !(new x || new y) || heads.contains a then none
+        if !(standing ++ ofText).contains a || !(new x || new y) || heads.contains a || enough a then none
         else if x.isNone && new y then some (a, none)
-        else if enough a then none
         else some (a, some (inFront ((sides.zip named).filterMap fun (s, v) => if new v then some s else none)))
       | _ => none
     if let some (a, again) := middle then
@@ -4775,9 +4774,16 @@ def olderInRange (same : Codes → List Codes → Bool) (standing ofText known v
     let said := lettersIn (if front.isEmpty then is.drop (k + 1) else front)
     if !(standing ++ ofText).contains a || (bare && !valued.contains a) || !vs.any said.contains || enough a then none
     if vs.any fun v => known.contains v || heads.contains v || given.contains v || [w!"\\pi", w!"\\infty", w!"e"].contains v then none
+    -- (`for all $n<m$`: `for all $m>n$`)
+    let turned : Tok := match r.tok with
+      | .msym 60 => .msym 62
+      | .msym 62 => .msym 60
+      | .cmd n => .cmd ((([(w!"le", w!"ge"), (w!"leq", w!"geq"), (w!"leqslant", w!"geqslant")] : List (Codes × Codes)).findSome? fun (u, v) => if n == u then some v else if n == v then some u else none).getD n)
+      | t => t
+    let again := if bare || !noun.isEmpty then inFront [e] else flat (is.take k ++ [.mt (formulaOf p (e ++ [{ r with tok := turned }] ++ l))] ++ is.drop (k + 1)) ++ toks.drop body.length
     some (w!"the range introduces " ++ q a ++ w!" anew, for the letter in front is the one of the range, and what an earlier sentence says of " ++ q a ++ w!" would be lost: if the older " ++ q a ++
       w!" is meant, write the new letter in front (For all real numbers " ++ q x ++ w!" with …), and if both letters are new, say so (For all real numbers " ++ q a ++ w!" and " ++ q x ++ w!" with …)",
-      some (inFront [e]))
+      some again)
 
 /-- `olderInRange` for every range of a sentence: the first finding, and the sentence with the new letters in front in all of them. -/
 def olderRanges (same : Codes → List Codes → Bool) (standing ofText known valued : List Codes) : Nat → List PTok → Option (Codes × Option (List PTok))
