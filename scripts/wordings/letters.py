@@ -159,6 +159,21 @@ OTHERWISE = [
     r"Let $a_0=1$ and $a_n=na_{n-1}$ for $n\ge1$. Then $a_n=n!$ for all $n\ge0$.",
     r"Let $c_n=n$ for $n\ge0$. Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{k+1}=2a_k$ for all $k\ge0$. Then $a_1=2a_0$.",
     r"Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n=0$ for all $n\ge5$ and $a_n\le n$ for all $n$ with $n^2\le9$. Then $a_1\le1$.",
+    # (a letter whose kind the statement leaves to its name, and which the text introduces as a real number)
+    r"Let $n\ge2$. For all $x>0$ we have $x+n>0$ if $n$ is even.",
+    r"Let $n\ge2$. Let $x>0$. If $n$ is even, then $x+n>0$.",
+    r"Let $p$ be a prime and let $n\ge1$. Let $G$ be a group of order $p^n$. Then $G$ is finite.",
+    r"Let $n$ be a positive integer and let $x_1,\dots,x_n$ be real numbers. Let $1\le j\le n$. Then $\sum_{1\le i<j}x_i\ge0$.",
+    r"Let $n$ be a positive integer and let $x_1,\dots,x_n$ be real numbers. Let $1\le j\le n$. Then $\sum_{1\le k<j}x_k\ge0$.",
+    r"Every integer $n>2$ satisfies $k+2\le2n$ for all $k<n$.",
+    r"We have $2^n>n$ for all $n\ge0$. We have $2^n\le n^2$ for $2\le n\le4$.",
+    r"Let $N$ be a positive integer. We have $2^n>n$ for all $n\ge0$. We have $n^2\le N^2$ for $1\le n\le N$.",
+    # (`k` beside a real number, and beside an integer)
+    *(KINDS := [
+        r"Suppose that $k>0$ and $x<k$. Then $\frac xk<1$.",
+        r"Suppose that $k\ne0$ and $x<k$. Then $\frac xk\ne1$.",
+        r"If $x>0$ and $k>0$, then $kx>0$.",
+    ]),
 ]
 
 
@@ -287,6 +302,8 @@ def unwritten(read, part):
         elif not read_ones and len(left) > len(xs):
             # (a sentence of the statement is not read any more: `Let $k>0$.` beside an `$m$`)
             yield "unread", t, []
+        elif not read_ones and t in KINDS:
+            yield "skipped", t, []
         else:
             yield "wrong", t, [f"letters that the statement does not write are read after it: {read_ones}", *a["claims"], "alone:", *r["claims"]]
     cases = []

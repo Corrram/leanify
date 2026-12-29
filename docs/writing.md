@@ -12954,6 +12954,7 @@ the words of the line leave two groupings open, it shows which statements belong
 | `Let $x$ be a real number such that $x>0$ and \[ x<1,\text{ or }x=-2. \]` (also in a definition) | refused: in the line, `, or` stands beside `$x>0$ and $x<1$`, and the display puts it with `$x<1$` alone. Put all of the condition into the display, or `\quad\text{or}\quad` between its two parts |
 | `Then $a>1$ if and only if \[ b>2 \quad\text{if }c>3. \]` | refused: in the line, the condition is about the whole equivalence, and the display puts it with `$b>2$`. Write `If $c>3$, then $a>1$ if and only if $b>2$.` |
 | `Then \[ a>1 \quad\text{if }b>2 \] and $c>3$.` | refused: in the line, `$c>3$` is one more condition. Put a comma behind the display, or write two sentences |
+| `Then $a>1$ if \[ b>2,\text{ and }c>3. \]` (`,\quad\text{and}`, `,\text{ but }`, `,\text{ while }`; behind `whenever` and other words of a condition) | refused: in the line, `, and $c>3$` is a statement by itself, and in the display it may be a second condition. Write `\quad\text{and}\quad` without the comma between two conditions, and a statement beside them in a sentence of its own |
 | `Suppose that \[ a>1, \quad\text{and hence}\quad a>0. \]` | an assumption and a claim, as in the line |
 
 **A letter that the text has introduced** keeps its meaning in such a range, as it does in the
@@ -13144,6 +13145,8 @@ A condition or a range in front of statements:
 | `If A, then B and C.`, `If A, then B, and C.` | `B` and `C` both have the hypothesis `A`, also where `C` begins with a phrase of its own: `If $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$.` ([Letters that several sentences share](#letters-that-several-sentences-share)) |
 | `If A, then B, and C if D.` | `C` has both conditions, `A` and `D` |
 | `If A, then B, and if C, then D.`, `A if B and C if D.` | two statements. In the first one, a letter that `A` introduces may not stand in `C`: introduce it before the sentence. With `and if moreover C` (`in addition`, `also`, `further`), `D` has both conditions |
+| `If A, B, and if C, then D.`, `If A, we have B and C, and if D, then E.` | the same two statements without `then` |
+| `If A, B and C, and if D, then E.` | refused: `then` does not say where `A` ends, and `C` could stand without it. Write `If A, then B and C, and if D, then E.` |
 | `Suppose that if A, then B and that C.` | two assumptions: `that` begins the second one |
 | `A and if B, then C and D.` | `A`, and `If B, then C and D.` |
 | `For $x<y$ and $x>0$, A.`, `A for all $x<y$ and $x>0$.` | both formulas are about the same `x` |
@@ -13284,7 +13287,7 @@ real numbers:
 | `Suppose that $m$ is an element of $[1,9]$.`, `Suppose that $m>1$ and $m\in A$.`, `If $m\notin A$, then …` for a set `A` of real numbers | `m` is a real number |
 | `Suppose that $m$ is the supremum of $A$.` (`the maximum of $f$`, `a zero of $f$`, `the square root of $2$`), `Suppose that $m=\max\{a,b\}$.` for real numbers `a` and `b`, `Suppose that $m=f(0)$.` for a real function `f`, `Suppose that $m$ is irrational.`, `… is not an integer.` | `m` is a real number |
 | `If $0<k<1$, then …`, `Suppose that $0\le k<1$.`, `Suppose that $k\ge0$ and $k<1$.` | refused: no integer lies between the two numbers, or none but the end, so `k` is hardly an integer. Write `Let $k$ be a real number with $0\le k<1$.` |
-| `Let $k>0$. Then $k+\frac1k\ge2$.`, `… $x^k$ …`, `… $a_k$ …`, `… $\sum_{i=1}^ki$ …` (also `$k<0$`, `$k\ne0$`, `$k\ne1$`, and the same for `m`) | refused: for `k` and `m`, a sign alone is written for integers and for constants. Write `$k\ge1$` or `Let $k$ be a positive integer.`, or `Let $k>0$ be a real number.` |
+| `Let $k>0$. Then $k+\frac1k\ge2$.`, `… $x^k$ …`, `… $a_k$ …`, `… $\sum_{i=1}^ki$ …` (also `$k<0$`, `$k\ne0$`, `$k\ne1$`, and the same for `m`); `If $m>0$ and $k>0$, then $mk>0$.`, `If $n\ge2$ and $k\ne0$, then $nk\ne0$.` | refused: for `k` and `m`, a sign alone is written for integers and for constants. Write `$k\ge1$` or `Let $k$ be a positive integer.`, or `Let $k>0$ be a real number.` |
 | `If $x>0$ and $k>0$, then $kx>0$.`, `Let $k\ne0$ and let $f(x)=kx^2$.`, `For every $k>0$ we have $\frac{x^2}k\ge0$.` | a real number: `k` stands beside another quantity as a constant, and nothing asks for an integer |
 | `If $k\ne0$, then $|a_k|\ge0$.`, `Suppose that $f(k)=0$ for all $k<0$.`, for a sequence and for a function on the integers | an integer: in the same sentence, `k` is an index or an argument |
 
@@ -13699,6 +13702,8 @@ introduction says more than bounds, the words do not say whether this still hold
 | `Let $n$ be a positive integer.` | `For every $n\ge0$ we have $n+1>0$.` | for every integer `$n\ge0$` |
 | `Let $n$ be a positive integer.` | `For all $n\le9$ we have …`, `For all $n\ne1$ we have …` | refused: is `n` still positive? Write `For every positive integer $n\le9$ we have …` |
 | `Let $n$ be an integer.` | `Suppose that $n^2>9$ for all $n>3$.` | for every integer `$n>3$`: in an assumption and in a condition, too, the range binds the letter again |
+| `Let $n$ be a real number.` | `Let $(a_n)$ be a sequence of real numbers. Then $a_n>0$ for all $n\ge1$.` | for all integers `$n\ge1$`: the index of a sequence is an integer, and no longer the number of the first sentence |
+| `Let $x$ be an integer.` | `If $f(x)>0$ for all $x>0$, then $f(1)>0$.`, `Suppose that …` | for all integers `$x>0$`, also inside a condition. After `Let $p$ be a prime.`, `Let $n$ be an even integer.` or `Let $x\in A$.` it is refused: say all of it again |
 | `Let $x$ and $y$ be integers.` | `Then $xy>0$ for all $x>0$ and $y>0$.` | for all integers `$x>0$` and `$y>0$`: each letter of the range keeps its kind |
 | `Let $x\in A$.`, `Let $n\in\{1,2,3\}$.`, `Let $n>3$ be an odd integer.` | `For every $x>0$ …`, `For every $n>0$ …` | refused: write `For every real number $x>0$ …`, `For every integer $n>0$ …` |
 | `Let $x>1$.` | `For $x>2$ we have …` | without `every`, one more condition |
@@ -13953,8 +13958,9 @@ have different conditions, and none of them holds from the beginning of the proo
 which one it uses: `Suppose first that $x>1$. …. Suppose now that $x<0$. …` In front of any
 assumption, two sentences are refused: one that recalls one of the conditions (`Since $x>1$, …`),
 and one that says without a condition what the result says under it (`We have $x^2>x$.`). Where the
-statements are items of a list, an item of the proof (also behind `Proof of (i).`) has the condition
-of the item in the same place.
+statements are items of a list, or parts with a mark (`(i) If $x>1$, then $x^2>x$.`), a part of the
+proof (an item, `(i) …`, also behind `Proof of (i).`) has the condition of the part in the same
+place.
 
 **Order.** In the Lean statement, the hypotheses of a result stand after its variables. A
 hypothesis stands before a variable where the condition on the variable has a meaning only under

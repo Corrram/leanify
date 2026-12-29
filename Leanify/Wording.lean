@@ -536,6 +536,22 @@ def joinedDisplays (ts : List PTok) : List (Nat × Nat) := (segs ts).filterMap f
     | some o, some c => some (o.pos, c.pos)
     | _, _ => none
 
+/-- Whether a display that has a form in the line (`displayAsText`) may group its statements in another way than these words: one with several formulas, with words, or with an arrow between
+statements. -/
+def mayGroup (seg : List PTok) : Bool := (displayAsText seg).isSome && match displaySides seg with
+  | some ([q], .none) => (arrowsAsWords q).isSome
+  | _ => true
+
+/-- Whether a display joins a statement to those before it behind a comma, `\[b>2,\text{ and }f(0)=0\]`. -/
+def joinsBehindComma (seg : List PTok) : Bool := (displayAsText seg).any fun ts => (ts.zip (ts.drop 1)).any fun (a, b) => a.tok == .punct 44 && match b.tok with
+  | .word w => [w!"and", w!"but", w!"or", w!"while", w!"whereas", w!"yet"].contains (Grammar.lower w)
+  | _ => false
+
+/-- Whether a formula of a display is made of statements with an arrow between them. -/
+def hasArrow (seg : List PTok) : Bool := match displaySides seg with
+  | some (sides, _) => sides.any fun q => (arrowsAsWords q).isSome
+  | none => false
+
 /-- These displays as pieces of the line, `$A$ if $B$`. -/
 def joinedInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 && joinsStatements s.2 then (displayAsText s.2).getD s.2 else s.2
