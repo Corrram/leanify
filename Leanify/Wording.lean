@@ -674,7 +674,7 @@ def onlyEquations (seg : List PTok) : Bool := match displaySides seg with
 /-- Whether the `i`-th piece of a sentence is a display of equations directly behind `let`, `Let \[c=a+b,\qquad \gcd(a,b)=1.\]`: each of them defines a name, or is a condition on letters in
 force where it has an operation on its left side, as it is in the line. -/
 def letEquations (ss : List (Bool × List PTok)) (i : Nat) : Bool :=
-  i > 0 && (ss[i]?).any (fun s => s.1 && onlyEquations s.2) && match ((ss[i - 1]?).bind (·.2.getLast?)).map (·.tok) with
+  i > 0 && (ss[i]?).any (fun s => s.1 && onlyEquations s.2) && match (((ss[i - 1]?).bind fun (s : Bool × List PTok) => s.2.getLast?).map PTok.tok : Option Tok) with
     | some (.word v) => [w!"let", w!"set", w!"put", w!"define", w!"take", w!"fix", w!"choose"].contains (Grammar.lower v)
     | _ => false
 
