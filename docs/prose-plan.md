@@ -396,9 +396,28 @@ sections after it list the forms. The main decisions are:
   without introducing it is read with everything that the text says of it, or not at all. Where a
   phrase introduces a letter again, a comma parts it from the other statement. Without the comma,
   the sentence is refused. A formula alone (`Let $p>2$.`) introduces a letter again only if it says
-  all that the text has said of it.
-* **Displays.** A display is read as the same formulas in the line, whatever its environment and
-  its punctuation are.
+  all that the text has said of it. In `for all real numbers $a<x<b$`, a known letter and the constants
+  `\pi` and `e` keep their meaning, and only the new letters are bound.
+* **Letters with an index.** `$x_1$`, `$x_2$`, `$\alpha$`, `$f_1$` and `$x'$` are letters as `$x$` is.
+  A sentence with them is read as the same sentence with plain letters, and refused where that one
+  is. An index has another meaning only where the text gives it one: the terms of a sequence, the
+  values of a notation (`$F_{10}$`).
+* **Displays.** The formulas and the words of a display say what they say in the line, whatever its
+  environment and its punctuation are. For the words around it, a display is one statement. Where
+  they divide it, the sentence is refused.
+* **Conditions inside a sentence.** What stands behind `such that`, `with`, `If` or a range says what
+  it says in a sentence of its own (`Suppose that …`). The compiler reads this sentence too and
+  compares the two by their truth tables. Where they differ, the sentence is refused. The same check
+  is made of a statement with a condition of its own behind a range at the end. `and that` behind a
+  condition is compared with `and`, and `whenever` with `if`.
+* **Several statements in one sentence.** What a comma or a semicolon divides (`$A$, and $B$`) is
+  read as sentences of their own too, one behind the other. Where one of them has a finding there, or
+  where the sentence says something else, the sentence is refused. A condition at the end is one of
+  the last statement. What stands in front of `in particular`, `because`, `as well as` or `which
+  gives` is claimed without it, or the sentence is refused.
+* **Letters side by side.** They are factors only where they are letters. A word (`$x>1 and y>2$`),
+  the name of a function (`$sin x$`), the sign of a derivative (`\frac{d}{dx}`) and an unknown
+  command (`\foo`) are no factors, and the sentence is refused.
 * **Words in front.** `Then`, `Hence`, `By continuity,`, `Since $a>0$,` and `For every $x\in A$ we
   have` do not change how the words behind them are grouped, and a statement is refused behind
   `Suppose that` where it is refused behind `Then`.
@@ -439,6 +458,9 @@ another way, or a part of the finding that it must get. Many of these errors are
   `$f(0)<0$` and `$f(1)>0$` for every continuous `f`.
 * `Let $x$ and $y$ be real numbers, where $x>y$. Then $x-y>0$.` claimed `$x-y>0$` for all `x` and
   `y`.
+* `Then $n$ is even, that is, $x\ge0$ if $x>0$, and $n^2$ is odd.` claimed the statement in the
+  middle alone.
+* `Then $n^2+n$ is even, since $n+1$ is even for $n>3$.` claimed it only for `$n>3$`.
 * In `Let $I=[0,1]$. Let $f\colon I\to\mathbb{R}$ be continuous.`, `f` was continuous on the whole
   line.
 * In `If $e^x>1$, then $x>0$.`, `e` was any real number.
@@ -455,6 +477,18 @@ another way, or a part of the finding that it must get. Many of these errors are
 * `Then $xy>1$ if and only if $x>0$, $y>0$.` claimed `$y>0$`.
 * `Then either there is no $x$ with $f(x)=0$ or $f(0)=1$.` had the second statement under the
   negation.
+* `We have $x^2\ge1$ for $x\ge1$, and $x^2>1$ if $x\ne1$.` had the second condition on both statements.
+* `Let $a$, $b$ and $c$ be real numbers with $a=0$, or $b>0$ and $c>0$.` was the assumption that
+  `$c>0$` holds in both cases.
+* `Let $f$ be a function with $f(x)>0$ for all real numbers $x$ such that $x>1$.` lost `$x>1$`.
+* In `If $x>1\hfill$, …` and `If $\abs{x}<1$, …`, the command was one more number, about which nothing
+  was said. `If $sin x>0$, …` was about a product of the numbers `s`, `i` and `n`.
+* `Then $x+y=3$ for $x=1$ and $y=2$.` claimed `$x+y=3$` for all `x` and `y`, and `$y=2$` for every `y`.
+* `$x_{01}$` and `$x_1$` were one number: `Let $x_{01}>1$ be a real number. Then $x_1>1$.` had a proof.
+* After `Then there is an integer $N$ such that $N>5$.`, the sentence `If $n\ge N$, then $n>5$.` was about
+  every `N`.
+* In `Throughout, $m$ denotes a positive integer. Let $n$ be an integer with $n\ge m$.`, the word
+  `positive` was lost for the results.
 * `Every divisor $d$ of an odd integer $n>1$ is odd.` was claimed for every `$n>1$`. In `Let $H$ be a
   subgroup of a group $G$ and let $N$ be a subgroup of an abelian group $G$.`, the word `abelian`
   was lost.
@@ -470,7 +504,7 @@ a new finding where it has one of these forms. Compare its readings before and a
 | --- | ---: | ---: |
 | {GENN} generated sentences: right / wrong | {GENOLD} | {GENNEW} |
 | 100 statements in the words of textbooks, written after the grammar was finished | 29 | 49 |
-| 14,846 ordinary sentences and short texts of the last testers: read | 7,624 | {ORDNEW} |
+| 14,454 ordinary sentences and short texts of the last testers: read | 7,546 | {ORDNEW} |
 | results of 48 new articles from arXiv as they are: sentences read | 68 of 4,796 | 67 of 4,650 |
 
 (The texts of the last testers were also used to correct and extend the grammar, so that number does

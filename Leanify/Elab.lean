@@ -559,6 +559,8 @@ structure St where
   /-- The names that the sentence which is read writes only in front of parentheses (`Natural.onlyApplied`): functions, which the text has to introduce
   (`newNumber`). -/
   headOnly : List Codes := []
+  /-- The letters that the sentence which is read writes only in a word that a formula has without `\text{…}`, each with this word (`Natural.spelledLetters`): `s` of `$sin x>0$`, with `sin`. -/
+  spelled : List (Codes × Codes) := []
   /-- The introductions of the definitions read so far (`For a copula $C$,`), latest first, each with its definitions. -/
   forPrefixes : List (List PTok × List Nat) := []
   /-- The introductions of the definitions of an environment or of the text of a section, latest first, each with it: for a later definition there about the same
@@ -1144,6 +1146,12 @@ def symKey : MT → Option Codes
   | .sup (.id k) (.id [42]) => some (k ++ [94, 42])
   | .sup (.id k) (.num n) => some (k ++ [94] ++ (Nat.toDigits 10 n).map Char.toNat)
   | _ => none
+
+/-- The accent of a name such as `\overline{z}` and its letter, where the accent is one of `ps`. The letter may be a token of its own (`Math.cmdKey`): `z_1` of `\overline{z_1}`,
+`z'` of `\overline{z'}`. -/
+def accentOf (ps : List Codes) (n : Codes) : Option (Codes × Codes) := ps.findSome? fun p =>
+  if n.take (p.length + 1) == p ++ [123] && n.getLast? == some 125 then
+    some (p, match (n.drop (p.length + 1)).dropLast with | 92 :: m => Math.cmdKey m | v => v) else none
 
 /-- Is `key` a letter with a numeral as superscript (`\Phi^2`)? Then its letter. A symbol
 may have such a name only while the letter alone names nothing: `\Phi^2` is then never a
@@ -4736,7 +4744,7 @@ def assumedPart (st : St) (n : Codes) : Option Codes :=
       match r with
       | [] => some w!"ideal"
       | .w _ :: .m ts :: _ =>
-        if ((Math.parseFormula ts).bind symKey).any fun k => st.tyVars.any (·.1 == k) then some w!"ideal" else some w!"ideal of a subset"
+        if ((Grammar.readFormula ts).bind symKey).any fun k => st.tyVars.any (·.1 == k) then some w!"ideal" else some w!"ideal of a subset"
       | _ => some w!"ideal of a subset"
     | _ => none
   let rec says : Nat → Clause → Option Codes
@@ -5200,7 +5208,7 @@ def rayNamed (st : St) (n : Codes) : Option Bool :=
   | _ => none
 
 /-- An index: one of the index names, or a letter the article declares to be an integer. -/
-def isIndex (st : St) (v : Codes) : Bool := Math.isIndexName v || st.letters.contains v
+def isIndex (st : St) (v : Codes) : Bool := Grammar.isIndexNamed v || st.letters.contains v
 
 /-- `x` is an integer, for a variable named `v` that the article declares to be one
 (otherwise no condition). -/
@@ -5537,7 +5545,7 @@ def dotsTerm : MT → Bool
   | _ => false
 
 /-- The exponent mentions an index. -/
-def indexExp (e : MT) : Bool := (mtIds 32 e).any Math.isIndexName
+def indexExp (e : MT) : Bool := (mtIds 32 e).any Grammar.isIndexNamed
 
 /-- The conjuncts of a statement. -/
 def conjunctsOf : Nat → Tm → List Tm
@@ -5776,11 +5784,11 @@ def pointFn (ty : Ty) : M (Option (List Ty)) := do
 /-- The sequence letter of the arguments `x_1,x_2` (`x_1,\dots,x_5`) of a kernel: a function of
 the terms of a sequence `x` (the field `unitsquare`). -/
 def kernelPattern (args : List MT) : Option Codes :=
-  let letters := args.filterMap fun a => match a with
+  let term (a : MT) : Option Codes := match a with
     | .sub (.id x) (.num _) => some x
     | _ => none
-  let others := args.filter fun a => match a with
-    | .sub (.id _) (.num _) => false
+  let letters := args.filterMap term
+  let others := (args.filter fun a => (term a).isNone).filter fun a => match a with
     | .id d => d != w!"\\dots" && d != w!"\\ldots"
     | _ => true
   match letters with
@@ -6260,7 +6268,7 @@ def clauseParts : Nat → Clause → List Clause
 def partNames (n : Codes) : Clause → Bool
   | .fact m => mentionsLetter n 64 m
   | .isA s np _ => mentionsLetter n 64 s || np.any fun c => match c with
-    | .m ts | .d ts _ => (Math.parseFormula ts).all (mentionsLetter n 64)
+    | .m ts | .d ts _ => (Grammar.readFormula ts).all (mentionsLetter n 64)
     | _ => false
   | .adjectives s as => mentionsLetter n 64 s || as.any fun a => a.2.any (mentionsLetter n 64)
   | .notions s _ _ => mentionsLetter n 64 s
@@ -6523,8 +6531,8 @@ def wholeLetters (name : Codes) (vs : List (Codes × MT)) (e : MT) (defined : Li
     | some (.id a', _) => a' == a
     | _ => false
   let named (v : Codes) (d : MT) : Bool := match d with
-    | .ival .. => !Math.isIndexName v
-    | .setOf (.id w) _ [.chain ..] => w == v && Math.isIndexName v
+    | .ival .. => !Grammar.isIndexNamed v
+    | .setOf (.id w) _ [.chain ..] => w == v && Grammar.isIndexNamed v
     | _ => false
   let endless : Bool := (vs.head?.bind fun (v, d) => boundsAround v d).any fun (_, _, hi) => match hi with
     | some (_, hi) => isInfty true hi
@@ -8064,12 +8072,36 @@ def functionBefore (n : Codes) : Codes :=
   n ++ w!" is not defined: say before what function it is (Let $" ++ name ++ w!"\\colon\\mathbb{R}\\to\\mathbb{R}$ be a function.)" ++
     (if n.length == 1 then w!", or, where $" ++ n ++ w!"(…)$ is a product, that $" ++ n ++ w!"$ is a number (Let $" ++ n ++ w!"$ be a real number.)" else [])
 
+/-- Whether a name can be the one of a letter: not a command that is none, `\hspace`, `\top` or one that the article has not defined. Marks and fonts name letters, `\hat{x}`, `\mathbf{x}`. -/
+def canBeLetter (n : Codes) : Bool := match n with
+  | [] => false
+  | 92 :: w =>
+    -- (`\tag*`, of which the lexer leaves the star and the label)
+    if w.reverse.take 2 == [125, 123] || w.getLast? == some 42 then false else
+    let cmd := w.takeWhile Lex.isLetter
+    cmd.length < (w.takeWhile fun c => c != 95).length || Math.greekNames.contains cmd ||
+      [w!"hbar", w!"hslash", w!"imath", w!"jmath", w!"wp", w!"aleph", w!"beth", w!"gimel", w!"daleth", w!"eth", w!"digamma", w!"varkappa"].contains cmd
+  | _ => true
+
+/-- The finding about a word that a formula writes letter by letter, `$x>1 and y>2$`, `$sin x>0$`. `line`: a word of the line, and not the name of a function. -/
+def spelledText (line : Bool) (word : Codes) : Codes :=
+  w!"a formula has the letters `" ++ word ++ w!"` side by side, and letters in a formula are factors: " ++
+    (if line then w!"write the word as `\\text{ " ++ word ++ w!" }`, or end the formula in front of it" else w!"write the function with its command, `\\" ++ word ++ w!"`") ++
+    w!" (for a product, put `\\,` between the factors)"
+
+/-- The finding about the letter `d` of `$\frac{d}{dx}f(x)$` or `$df(x)$` that nothing introduces. -/
+def differentialText (v : Codes) : Codes :=
+  w!"nothing says what $" ++ v ++ w!"$ is, and in front of another letter it can be the sign of a derivative or of a differential, which is not read: write the derivative as `$f'(x)$`, or introduce the number (Let $" ++
+    v ++ w!"$ be a real number.)"
+
 /-- A letter that a condition uses and nothing introduces is a number (`St.makeNumber`). Not a name of several letters, and not a letter that the sentence
-writes only in front of parentheses, `f` in `If $f(2x)=1$, then $f(4x)=2$.`: these are functions, which the text has to introduce. -/
+writes only in front of parentheses, `f` in `If $f(2x)=1$, then $f(4x)=2$.`: these are functions, which the text has to introduce. Not a command that names no letter either, `$x>1\foo$`, and
+not the letters of a word, `$x>1 and y>2$`. -/
 def newNumber (v : Codes) : M Unit := do
   let base := v.takeWhile fun c => c != 95 && c != 39 && c != 94
   if (← get).headOnly.contains base then fail E.finding (functionBefore v)
-  if isWordName v then fail E.undefined v
+  if isWordName v || !canBeLetter v then fail E.undefined v
+  if let some (_, w) := (← get).spelled.find? (·.1 == base) then fail E.finding (if w == base then differentialText v else spelledText (!Grammar.bareFunctions.contains w) w)
   modify (·.makeNumber v)
 
 /-- Whether a formula has the letter `v` as an argument (`f(v)`, `f(v+1)`) or as an index (`x_v`), where no quantifier of the formula
@@ -8669,7 +8701,7 @@ def opTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF →
     | .sup (.id [76]) (.num 2) =>
       if !(← free [76]) then return none
       pure (some (.const (← c iv.memL2), Ty.fn fn1 .prop))
-    | .sub (.sup (.id [76]) (.num 2)) (.num 0) | .sup (.sub (.id [76]) (.num 0)) (.num 2) =>
+    | .sub (.sup (.id [76]) (.num 2)) (.num 0) | .sup (.sub (.id [76]) (.num 0)) (.num 2) | .sup (.id [76, 95, 48]) (.num 2) =>
       if !(← free [76]) then return none
       pure (some (.const (← c iv.memL20), Ty.fn fn1 .prop))
     -- `\sum_{S\subseteq\{1,\dots,m\}} e`
@@ -10133,18 +10165,18 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
                 return (.lam .real .tt (.app (shift 1 0 h) (.loc 0)), Ty.rfun)
             -- `\overline{z}`, `\bar z` of a variable of a vocabulary's type: its
             -- method for the decoration (the conjugate of a complex number)
-            let decorOf (ps : List Codes) : Option (Codes × Codes) := ps.findSome? fun p =>
-              if n.take (p.length + 1) == p ++ [123] && n.getLast? == some 125 then
-                some (p, (n.drop (p.length + 1)).dropLast) else none
             -- (a decoration that the article defines, `For $x\in X$ let $\bar{x}=…$.`, over a
             -- variable: the defined map at the variable)
-            if let some (p, v) := decorOf (Math.decorations.map fun d => [92] ++ d) then
+            let accent := accentOf (Math.decorations.map fun d => [92] ++ d) n
+            if let some (p, v) := accent then
               if (lookupLocal sc v).isSome && ((lookupLocal sc p).isSome || (← lookupGlob p).isSome) then
                 return ← term f sc pf (.app (.id p) [.id v])
-            let decor : Option (Codes × Codes) := decorOf [w!"\\overline", w!"\\bar"]
+            let decor : Option (Codes × Codes) := accentOf [w!"\\overline", w!"\\bar"] n
+            -- (`\overline{x_1}` in a finding, as the text writes it)
+            let shown : Codes := (accent.map fun (p, v) => p ++ [123] ++ v ++ [125]).getD n
             match decor.bind fun (p, v) => (lookupLocal sc v).map (p, ·) with
             | some (p, i, t) =>
-              if (← ownTy t) then callMethod t (.decor p) [.loc i] else fail E.undefined n
+              if (← ownTy t) then callMethod t (.decor p) [.loc i] else fail E.undefined shown
             | none =>
               -- `e` alone, where nothing names it (as `e^x`): Euler's number `\exp(1)`
               if n == [101] then
@@ -10159,7 +10191,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
                 match (← get).vocab.symbols.find? (·.sym == w!"\\mathrm{i}") with
                 | some { const := some i, ty, .. } => pure (.const i, ty)
                 | _ => fail E.undefined n
-              else fail E.undefined n
+              else fail E.undefined shown
     -- (with an operand of a vocabulary's type, that type's method)
     | .add x y => do
       let a ← term f sc pf x; let b ← term f sc pf y
@@ -10654,7 +10686,12 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if n == w!"@norm" then do usualMeaning n; normTm f sc pf a none else
       -- `\pi(1-\cos t)`: the number `π` before parentheses is a factor (no function is
       -- named `\pi`)
-      if n == w!"\\pi" && (lookupLocal sc n).isNone && (← lookupGlob n).isNone then do usualMeaning w!"\\pi("; term f sc pf (.mul (.id n) a) else
+      if n == w!"\\pi" && (lookupLocal sc n).isNone && (← lookupGlob n).isNone then do
+        usualMeaning w!"\\pi("
+        -- (`\pi(n)`, `\pi(100)`: nobody puts one number in parentheses for a product, and it can be the number of primes)
+        if !(match a with | .add _ _ | .minus _ _ | .neg _ => true | _ => false) then
+          fail E.finding w!"`$\\pi(x)$` with one number in the parentheses can be the number of primes up to $x$ or the product: write the product without them, `$\\pi x$`, or say what it is (Here $\\pi(x)$ denotes the number of primes up to $x$.)"
+        term f sc pf (.mul (.id n) a) else
       -- `\mathbf 1\{φ\}`: the indicator of a condition, `1` where it holds and `0` elsewhere
       if n == w!"@ind" then do
         let c ← propOf f sc pf a
@@ -10809,7 +10846,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             let [.id k] := actual | return none
             let st ← get
             let comp := (st.complements.find? (fun ((e, n, _) : Nat × Codes × List MTok) =>
-                n == k && (e == st.curEnv || st.curProved == some e))).bind fun x => Math.parseFormula x.2.2
+                n == k && (e == st.curEnv || st.curProved == some e))).bind fun x => Grammar.readFormula x.2.2
             -- (or the set of its domain, `A\subseteq X`)
             let some cm := comp.orElse fun _ => (originOf st k).bind (·.inside) | return none
             let ts2 ← (actual ++ [cm]).mapM (term f sc pf)
@@ -13136,7 +13173,7 @@ where
         let st ← get
         let isSeq (k : Codes) : Bool := (lookupLocal sc k).isSome &&
           st.infSeqs.any fun (e, n) => n == k && (e == st.curEnv || st.curProved == some e)
-        if !Math.isIndexName v || seqTermIndex isSeq 40 b != some none then
+        if !Grammar.isIndexNamed v || seqTermIndex isSeq 40 b != some none then
           fail E.finding unnamed
         if (lookupLocal sc v).isSome then fail E.shadow v
         let bt ← asReal (← term f ((v, .real) :: sc) none b)

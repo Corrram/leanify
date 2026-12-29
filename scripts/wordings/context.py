@@ -39,6 +39,34 @@ SAYS = {
 }
 # a definition of the article with the letter X in its name
 NAMED = "Set $X_0\\coloneqq5$."
+# statements that say the same in another form after the unread sentence: their claims, and the values of their definitions
+OTHERWISE = {
+    # (the only number of that sort is a definition of `m`)
+    r"Suppose that $m$ is the only multiple of $3$ such that $10<m<13$. Then $m=12$.": (
+        ["m=12"],
+        [
+            r"\iota x\in \mathbb{R}.\ (x\in \mathbb{Z}\land 3\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=3\,s))\land 10<x\land x<13"
+        ],
+    ),
+    # (an element of the set is an integer, whatever its letter)
+    r"Suppose that $m\in\{1,2,3\}$ and $m>1$. Then $m\ge2$.": (
+        [r"\forall x\in \mathbb{R}\text{ with }(x=1\lor x=2)\lor x=3,\ 1<x\Rightarrow 2\le x"],
+        [],
+    ),
+    # (the first definition is said again)
+    r"Let $a=2$. Let $b=a+1$. \begin{lemma}We have $b=3$.\end{lemma}": (["b=3"], ["2", "2", "a+1"]),
+}
+# (the two numbers in the other order)
+OTHERWISE |= {
+    rf"Let $f\colon\mathbb{{R}}\to\mathbb{{R}}$ be a function such that $f({x})\le f({y})$ whenever ${x}\le {y}$. Then $f(x)\le f(x+1)$ for all $x$.": (
+        [
+            r"\forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }z\le y,\ x(z)\le x(y)),"
+            r"\ \forall y\in \mathbb{R},\ x(y)\le x(y+1)"
+        ],
+        [],
+    )
+    for x, y in ("xy", "st")
+}
 # the name of a definition in a reading, and the notations of the vocabulary that give way to a definition with their letter: the `p_n` of the primes
 NAME = re.compile(r"\\operatorname\{([A-Za-z0-9.]+)\}")
 NOTATIONS = {"Arithmetic.nthPrime": r"p_{\cdot}"}
@@ -144,6 +172,8 @@ def test(read, part=slice(None)):
             yield "unread", t, []
         elif pairs.same(r, s) or pairs.same(r, dict(s, claims=[exchanged(c) for c in s["claims"]])):
             yield "right", t, []
+        elif (s["claims"], [d["reading"] for d in s["definitions"]]) == OTHERWISE.get(" ".join(t.split())):
+            yield "right", t, []
         elif continued(r):
             yield "skipped", t, []
         else:
@@ -157,9 +187,12 @@ def test(read, part=slice(None)):
         for (t, r, _, k), s in zip(cases, read([after(t, b) for t, _, b, _ in cases])):
             if s["read"] and pairs.same(without(r, 0), without(s, k * count)):
                 yield "right", t, []
-            elif s["read"] and t.startswith("As usual, "):
+            elif s["read"] and t.startswith(("As usual, ", "Recall that ")):
                 # (a definition that the vocabulary has: the claims name it, or say what it says)
                 yield "skipped", t, []
+            elif not s["read"] and any("has a meaning of its own in this article" in w for _, w in s["why"]):
+                # (a word that the article defines for functions, beside a symbol for a function: it asks for other words)
+                yield "unread", t, []
             else:
                 said = [w for _, w in s["why"]]
                 info = [f"after a {name} in which its letters are {what}:", *said, *s["claims"], "alone:", *r["claims"]]

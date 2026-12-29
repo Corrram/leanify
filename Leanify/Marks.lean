@@ -181,13 +181,13 @@ def atomKeys (own : List PTok) (nm : Codes) : Codes × Codes :=
   (if nm.length == 1 then nm else 92 :: nm,
     (own.findSome? fun t => match t.tok with | .mvar c => some [c] | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none | _ => none).getD [])
 
-/-- The index of a name as its key has it: a number or one letter. -/
+/-- The index of a name as its key has it: a number or one letter (`n_1` too, where it is one sign). -/
 def indexKey (g : List PTok) : Option Codes :=
   let digits := g.filterMap fun t => match t.tok with | .mnum d => some (48 + d) | _ => none
   if !g.isEmpty && digits.length == g.length then some digits else match g with
     | [t] => (match t.tok with
       | .mvar c => some [c]
-      | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none
+      | .cmd n => if Math.greekNames.contains n then some (92 :: n) else if Math.isOwnName n then some (Math.cmdKey n) else none
       | _ => none)
     | _ => none
 
@@ -214,6 +214,11 @@ def introducedNames : Nat → List PTok → List (Codes × Codes)
       | t :: r' => if isRelTok t.tok then nm?.toList else if t.tok == .msym 44 then nm?.toList ++ introducedNames f r' else [])
     | none => []
 
+/-- The letter behind a command for a font that makes no letter of it and has no braces, `N` of `\mathbb N_0`, and what follows it. -/
+def fontArgument (t : PTok) (r : List PTok) : Option (PTok × List PTok) := match t.tok, r with
+  | .cmd n, x :: r' => if Math.wFonts.contains n && (match x.tok with | .mvar _ => true | _ => false) then some (x, r') else none
+  | _, _ => none
+
 /-- The tokens of a sentence with each name of the article that has an index or an accent (`names`) as one token, also with those that a phrase of the
 sentence introduces beside the letter alone (`there is $x_0\in A$ such that every $x\in A$ …`), and so with the letter of each family in front of its index
 (`heads`) where the sentence has the same letter alone. `beside`: the letters of such sequences that are numbers in force, whether the sentence writes the number or not. -/
@@ -226,7 +231,9 @@ def ownNames (names heads : List Codes) (ts : List PTok) (beside : List Codes :=
       | none => alone f r
   let bare := (alone (ts.length + 1) ts).eraseDups
   let names := names ++ if bare.isEmpty then [] else
-    (phraseFormulas (items ts)).flatMap fun q => ((introducedNames q.1.length (bodyOf q.1)).filter (bare.contains ·.2)).map (·.1)
+    -- (not of a list: `Let $x_1,\dots,x_n$ be real numbers with $x_i\le x$.`)
+    (phraseFormulas (items ts)).flatMap fun q => if q.1.any fun t => match t.tok with | .cmd n => Math.wDots.contains n | _ => false then [] else
+      ((introducedNames q.1.length (bodyOf q.1)).filter (bare.contains ·.2)).map (·.1)
   let rec go : Nat → List PTok → List PTok
     | 0, ts => ts
     | _, [] => []
@@ -239,8 +246,32 @@ def ownNames (names heads : List Codes) (ts : List PTok) (beside : List Codes :=
         if own.length > 1 && names.contains k then { t with tok := .cmd ([64, 58] ++ k) } :: go f rest else
         if ((bare.contains letter && heads.contains k) || beside.contains k) && rest.head?.any (·.tok == .msym 95) then { t with tok := .cmd ([64, 59] ++ k) } :: go f rest
         else own ++ go f rest
-      | none => t :: go f r
+      -- (`\mathbb N_0`: the letter belongs to the font)
+      | none => match fontArgument t r with
+        | some (x, r') => t :: x :: go f r'
+        | none => t :: go f r
   go (ts.length + 1) ts
+
+/-- The tokens with each name whose index begins with a zero as one token (`Math.isOwnName`): `p_{00}` and `p_{01}` of a table with two rows and two columns. The formula parser would take the index
+`01` for the number `1`, and `p_{01}` for `p_1`. -/
+def zeroIndices (ts : List PTok) : List PTok :=
+  let digit (t : PTok) : Option Nat := match t.tok with | .mnum d => some (48 + d) | _ => none
+  let rec found : List PTok → Bool
+    | u :: o :: z :: d :: r => (u.tok == .msym 95 && o.tok == .lbrace && z.tok == .mnum 0 && (digit d).isSome) || found (o :: z :: d :: r)
+    | _ => false
+  let rec go : Nat → List PTok → List PTok
+    | 0, ts => ts
+    | _, [] => []
+    | f + 1, t :: r => match atom (t :: r) with
+      | some (own, nm, u :: r1) =>
+        let (g, r2) := script r1
+        let digits := g.filterMap digit
+        if u.tok == .msym 95 && g.length > 1 && digits.length == g.length && digits.head? == some 48 then
+          { t with tok := .cmd ([64, 58] ++ (atomKeys own nm).1 ++ [95, 123] ++ digits ++ [125]) } :: go f r2
+        else own ++ go f (u :: r1)
+      | some (own, _, []) => own
+      | none => t :: go f r
+  if found ts then go (ts.length + 1) ts else ts
 
 /-- Whether a sentence has a mark in a formula. -/
 def hasMark : List PTok → Bool
@@ -1647,7 +1678,7 @@ def headKeys (formula : List PTok) (what : Items) : List Codes :=
   | _ => heads l
 where
   heads (l : List PTok) : List Codes :=
-    match (Math.simplify (l.length + 1) l).bind Math.parseFormula with
+    match (Math.simplify (l.length + 1) l).bind Grammar.readFormula with
     | none => []
     | some m =>
       let rec go : Nat → MT → List Codes
@@ -1822,7 +1853,10 @@ def tellsBraces (toks : List PTok) : Bool :=
   toks.any (·.tok == .csym 123) && (tellings toks).any fun t =>
     let l := match splitTop (fun t => t == .msym 61 || t == .cmd w!"coloneqq") t.formula with | some (l, _, _) => l | none => t.formula
     let ks : List Tok := l.map (·.tok)
-    match ks with | [.csym 123, .mvar _, .csym 125] => true | _ => false
+    match ks with
+    | [.csym 123, .mvar _, .csym 125] => true
+    | [.csym 123, .cmd n, .csym 125] => isLetterCmd n
+    | _ => false
 
 /-- The words that a sentence defines, or whose objects it makes more general, with what it says of them (`WordTelling`): `An integer is called even if …`,
 `We say that …`, `By a graph we mean …`, `In this article, a composite number is …`, `Here, rings need not have an identity.` `isDef`: the sentence is in a
@@ -2066,7 +2100,7 @@ structure Part where
 def states (i : Item) : Bool := match i with
   | .mt ts => !ts.head?.any (·.tok == .mopen) ||
     let b := bodyOf ts
-    match (Math.simplify (b.length + 1) b).bind Math.parseFormula with
+    match (Math.simplify (b.length + 1) b).bind Grammar.readFormula with
     | some (.chain _ _) | some (.land _ _) | some (.lor _ _) | some (.limp _ _) | some (.liff _ _) | some (.lnot _) | some (.quant ..) => true
     | _ => false
   | _ => false

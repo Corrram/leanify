@@ -315,7 +315,7 @@ def boundOnly (ts : List PTok) : List Codes :=
   let ops : List Codes := [w!"int", w!"sum", w!"prod", w!"lim", w!"limsup", w!"liminf", w!"sup", w!"inf", w!"max", w!"min", w!"bigcup", w!"bigcap", w!"mapsto", w!"to"]
   let b := bodyOf ts
   if !b.any (fun t => match t.tok with | .cmd n => ops.contains n | _ => false) then [] else
-  match (Math.simplify (b.length + 1) b).bind fun ts => Math.parseFormula ts <|> Grammar.seqLimitMT ts with
+  match (Math.simplify (b.length + 1) b).bind fun ts => Grammar.readFormula ts <|> Grammar.seqLimitMT ts with
   | some m => let own := bindersOf 64 m; (Natural.letters ts).filter fun v => (v == w!"d" || own.contains v) && !standsFree v 64 m
   | none => []
 
@@ -346,7 +346,7 @@ def Run.leaves (e : Env) (r : Run) (v : Codes) : Bool :=
         | _ => false) || tends rest
   let formula (ts : List PTok) : Option MT :=
     let b := bodyOf ts
-    (Math.simplify (b.length + 1) b).bind fun ts => Math.parseFormula ts <|> Grammar.seqLimitMT ts
+    (Math.simplify (b.length + 1) b).bind fun ts => Grammar.readFormula ts <|> Grammar.seqLimitMT ts
   (r.names e).contains v && (r.done.isSome || r.fronts.any (·.names.contains v) || (!tends r.body && r.body.any fun i => match i with
     | .mt ts => (Natural.letters ts).contains v && (Natural.sequenceLetter ts).isNone && (formula ts).all (standsFree v 64)
     | _ => false))
@@ -588,7 +588,7 @@ def realBound : Clause → Option MT
   | .isA φ np false => match φ with
     | .chain (.id v) _ =>
       let ws : List Codes := np.map fun (c : Chunk) => match c with | .w w => w | _ => []
-      if [[w!"a", w!"real", w!"number"], [w!"a", w!"real"]].contains ws && !Math.isIndexName v then some φ else none
+      if [[w!"a", w!"real", w!"number"], [w!"a", w!"real"]].contains ws && !Grammar.isIndexNamed v then some φ else none
     | _ => none
   | _ => none
 
@@ -697,10 +697,11 @@ def connective (e : Env) (closed : Bool) (cur is : Items) : Option (Op × Bool �
     let drawn : Bool := (after drawnWords (dropComma x)).isSome && (Natural.phraseLetters cur).any e.vars.contains
     if closed || drawn || joins e cur (afterLink x) then go (if !comma && r.head?.any (·.key == w!"but") then .but else .and) x else none
   | none =>
-  -- (`$A$ if $B$, so $C$`: `C` follows from all that stands before it. So too `, so that $C$` behind a statement, and not where it says what an object is, `there is $y>0$, so that …`)
+  -- (`$A$ if $B$, so $C$`: `C` follows from all that stands before it. So too `$A$ if and only if $B$, in particular $C$`, and `, so that $C$` behind a statement, and not where it says what an
+  -- object is, `there is $y>0$, so that …`)
   let soThat : Bool := starts ph!"so that" r
   let such : Bool := e.hyp || has [w!"there", w!"exists", w!"exist", w!"some", w!"choose", w!"take", w!"find", w!"let", w!"such"] cur
-  match (if comma && !(soThat && such) then after [ph!"hence", ph!"thus", ph!"therefore", ph!"consequently", ph!"so that", ph!"so"] r else none) with
+  match (if comma && !(soThat && such) then after [ph!"hence", ph!"thus", ph!"therefore", ph!"consequently", ph!"so that", ph!"so", ph!"in particular"] r else none) with
   | some x => if closed || joins e cur (afterLink x) then go .and x else none
   | none =>
   match after [ph!"or"] r with
@@ -1006,7 +1007,10 @@ def existFront (e : Env) (is : Items) : Option (Scope × Items) := do
   if !(starts ph!"there is" is || starts ph!"there are" is || starts ph!"there exists" is || starts ph!"there exist" is) then none
   -- (`there are $x<y$ with …`: both letters)
   let is := (allNamed e.known [] is).getD is
-  let here := is.takeWhile fun i => i.key != [44]
+  -- (up to the first comma, but those between letters, `there are real numbers $a$, $b$ and $c$ with …`)
+  let letter (i : Option Natural.Item) : Bool := match i with | some (.mt ts) => (Natural.headLetters ts).length == 1 && !Natural.isStatement ts | _ => false
+  let between (k : Nat) : Bool := k > 0 && letter is[k - 1]? && (letter is[k + 1]? || ((is[k + 1]?).any (·.key == w!"and") && letter is[k + 2]?))
+  let here := is.take (((List.range is.length).find? fun k => (is[k]?).any (·.key == [44]) && !between k).getD is.length)
   let links : List (List Codes) := [ph!"with", ph!"satisfying", ph!"for which"]
   let (a, w, r) ← (cut [ph!"such that"] here).orElse fun _ =>
     (List.range here.length).findSome? fun i =>
@@ -1050,7 +1054,7 @@ def everyParts (e : Env) (is : Items) : Option (Items × Items × Codes) := do
   let [l] := e.introduced np | none
   -- (`every subset of $X$ is open`: `X` is no name of the object)
   if behindOf l np then none
-  let k ← Math.keyTok l
+  let k ← Grammar.nameTok l
   some (say t.pos ph!"for every" ++ np, if vp.head?.any (·.key == w!"satisfies") && ((vp[1]?).any (·.isM) || ((vp[1]?).any (·.isIn [w!"either", w!"both"]) && (vp[2]?).any (·.isM))) then vp.drop 1 else fm t.pos [⟨k, t.pos, true⟩] :: vp, l)
 
 /-- `every $x\in A$ is positive if and only if $2x$ is positive`: a later statement names the object of the phrase, which then stands in front of
@@ -2070,6 +2074,9 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
     let e' := e.without older
     if let some (s, t) := existFront e' is then
       let rest ← runs f { e'.under s with objects := s.own ++ e.objects, olds := older ++ e.olds } op comma t
+      -- (`there is an $x>1$ with $f(x)>0$ implies that $f(0)>1$`: the existence implies it, or `$f(x)>0$` of one such `$x$`. Behind `such that` it is the second)
+      -- (behind a comma, `, which implies that $f(0)>1$`, `, and this implies that $f(0)>1$`, the whole statement implies it)
+      if s.object && !e.lenient && (rest.zip (rest.drop 1)).any fun (r, u) => (u.op == .implies || u.op == .imply) && !u.comma && !r.body.getLast?.any (·.isIn [w!"which", w!"this"]) then unclear unclearImplies
       if let some (x, op) := (if e.lenient then none else (rest.drop 1).findSome? fun u => (namedAgain e s u).map (·, u.op)) then
         unclear (unclearObject x (op == .and) ++ (if op.isLink then [] else w!", or leave out the comma in front of the statement if it is about this $" ++ x ++ w!"$"))
       return front { s with older } rest
@@ -2614,8 +2621,8 @@ def eval : Nat → Env → Place → List Run → R Got
         if !sameGrouping a.clause b.clause then unclear unclearDisplay
         return { ← eval f e pl line with hard := true }
       | (.ok _, .error .unread) => return { ← eval f e pl line with hard := true }
-      -- (the display does not say what a chain of equivalences means)
-      | (.error (.unclear msg), .ok _) => if msg == unclearChain then unclear msg else return ← eval f e pl (← shown f e rs)
+      -- (the display does not say what a chain of equivalences means, nor whether a range behind the next statement is about its statements too)
+      | (.error (.unclear msg), .ok _) => if msg == unclearChain || msg == unclearRangeBeside then unclear msg else return ← eval f e pl (← shown f e rs)
       | (.error .unread, .ok _) => unclear unclearDisplay
       | (_, .error (.unclear msg)) | (.error (.unclear msg), _) => unclear msg
       | (.error .unread, .error .unread) => unread
@@ -3034,8 +3041,8 @@ def combine : Nat → Env → Place → List Run → R Got
         return { link .cond (← inner (rs.take j)) (← inner (rs.drop j)) with hard := true }
       if j == i + 1 && (at' i).op == .iff && (at' j).op == .iff then unclear unclearChain
       if (at' j).op == .implies || (at' j).op == .imply then
-        -- (`A if and only if B implies C`: the implication is the second side)
-        if i != 1 || (at' i).op == .implies || (at' i).op == .imply then unclear unclearImplies
+        -- (`A if and only if B implies C`: the implication is the second side. Not so in `A if B implies C`, where `A if B` can imply `C`)
+        if i != 1 || (at' i).op != .iff then unclear unclearImplies
         let g := link (at' i).op (← inner (rs.take i)) (← inner (rs.drop i))
         return { g with hard := true }
       if (at' i).op == .implies || (at' i).op == .imply then
@@ -3368,6 +3375,20 @@ def rangeParted (e : Env) (is : Items) (grouped : Bool := false) : Bool :=
     | some (a, w, h) => !a.isEmpty && ranged a h && !(grouped && ([ph!"whenever", ph!"when"].contains w || starts ph!"and only if" h))
     | none => false
 
+/-- Whether the range at the end is one of a reason alone, `$G$ is abelian, since $xy=yx$ for all $x,y\in G$`: the statement in front of the reason does not name its letters. The small steps make
+two statements of such a sentence, `$xy=yx$ for all $x,y\in G$` and `$G$ is abelian`. `known`: the letters in force. -/
+def rangedReason (known : List Codes) (is : Items) : Bool :=
+  let opens (k : Nat) : Bool := match is.drop k with
+    | w :: r => w.isIn [w!"since", w!"because"] || (w.key == w!"as" && (is[k - 1]?).any (·.key == [44]) && Natural.asReason r)
+    | [] => false
+  match (List.range is.length).reverse.find? fun k => k > 0 && opens k with
+  | none => false
+  | some k => match cutLast [ph!"for", ph!"whenever", ph!"when", ph!"if"] (is.drop (k + 1)) with
+    | some (b, _, q) =>
+      let new := (Natural.phraseLetters q ++ q.flatMap fun i => match i with | .mt ts => Natural.headLetters ts | _ => []).filter (!known.contains ·)
+      !new.isEmpty && !has [[44]] q && !new.any (lettersIn (is.take k)).contains && new.any (lettersIn b).contains
+    | none => false
+
 /-- The sentence without the commas in front of `for all`, `for every`, `for each` and `for any`: `$A$ if and only if $B$ for all $x>1$`. -/
 def joinRanges (is : Items) : Items :=
   (is.zipIdx.filter fun (x : Item × Nat) => !(x.1.key == [44] && (is[x.2 + 1]?).any (·.key == w!"for") &&
@@ -3456,7 +3477,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let sinceParted : Bool := is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) && rangeParted e is
   -- (where the words do not say what the reason is about, that is the finding: `Natural.reasonOutside`)
   let because : Bool := reasonOfCondition is && (reworded || match Natural.reasonOutside vars toks with | .error _ => false | .ok _ => true)
-  if is.length > 200 || !(joined || sinceParted || has [w!"suppose", w!"assume"] (is.take 4)) || because ||
+  if is.length > 200 || !(joined || sinceParted || has [w!"suppose", w!"assume"] (is.take 4)) || because || rangedReason (vars ++ names) is ||
       is.head?.any (·.isIn [w!"let", w!"define", w!"denote", w!"write", w!"set", w!"put", w!"fix", w!"call"]) ||
       has [w!"called", w!"say", w!"said", w!"call", w!"denote", w!"denotes", w!"means", w!"write", w!"equality", [59]] is ||
       toks.any (·.tok == .cmd w!"coloneqq") || valuesBehindBy is then none else

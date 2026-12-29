@@ -13,6 +13,10 @@ namespace Leanify
 
 namespace Flex
 
+/-- Signs of relations with a stroke, `$d\nmid n$`, and those that say `not equal` too, `$A\subsetneq B$`. -/
+def strokedSigns : List Codes := [w!"nmid", w!"divides", w!"nleq", w!"ngeq", w!"nless", w!"ngtr", w!"nsubseteq", w!"nsupseteq", w!"subsetneq", w!"subsetneqq", w!"varsubsetneq", w!"varsubsetneqq",
+  w!"supsetneq", w!"supsetneqq", w!"varsupsetneq", w!"varsupsetneqq", w!"subseteqq", w!"supseteqq", w!"nsim", w!"ncong"]
+
 def isW (p : PTok) (w : Codes) : Bool :=
   match p.tok with | .word v => !p.math && Grammar.lower v == w | _ => false
 def isWs (p : PTok) (ws : List Codes) : Bool := ws.any (isW p)
@@ -292,7 +296,7 @@ def displaySides (seg : List PTok) : Option (List (List PTok) × DisplayEnd) := 
 where
   hasTopRelation (ts : List PTok) : Bool := (withTop 0 ts).any fun (p, top) => top && match p.tok with
     | .msym c => [60, 61, 62].contains c
-    | .cmd n => [w!"in", w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant", w!"ne", w!"neq", w!"subset", w!"subseteq", w!"notin"].contains n
+    | .cmd n => [w!"in", w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant", w!"ne", w!"neq", w!"subset", w!"subseteq", w!"notin"].contains n || strokedSigns.contains n
     | _ => false
 
 /-- The words that stand first behind the formulas of a display, in lower case. -/
@@ -314,7 +318,7 @@ def arrowsAsWords (ts : List PTok) : Option (List PTok) := do
     | .msym c => [60, 61, 62].contains c
     | .cmd n => [w!"in", w!"notin", w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant", w!"ne", w!"neq", w!"equiv", w!"sim", w!"simeq", w!"cong",
         w!"approx", w!"subset", w!"subseteq", w!"supset", w!"supseteq", w!"to", w!"mid", w!"ll", w!"gg", w!"prec", w!"succ", w!"preceq", w!"succeq", w!"neg",
-        w!"lnot", w!"forall", w!"exists"].contains n
+        w!"lnot", w!"forall", w!"exists"].contains n || strokedSigns.contains n
     | _ => false
   let sides := partsTop (fun p => (arrowWords p.tok).isSome) 0 [] ts
   if sides.length < 2 || !sides.all says then none
@@ -359,6 +363,10 @@ def displayAsText (seg : List PTok) (bare : Option Bool := none) (every : Bool :
   if sides.isEmpty && !labels.isEmpty then none
   if sides.length > 1 && last.opening.head? == some w!"or" then none
   let posOf (ts : List PTok) : Nat := (ts.head?.map (·.pos)).getD o.pos
+  -- (the place behind a formula: a note about words that are passed over names the text up to it)
+  let endOf (ts : List PTok) : Nat := match ts.getLast? with
+    | some p => ((seg.find? fun q => q.pos > p.pos).map (·.pos)).getD (p.pos + 1)
+    | none => o.pos
   let ps : List (Bool × List PTok) := match last with | .words ps => if tightJoin seg then ps else [] | _ => []
   -- (`and` or `or` at this place in the words, and not between two ranges)
   let joins (k : Nat) : Bool := (ps[k]?).any (fun (w, ws) => w && joinWords ws) &&
@@ -366,7 +374,7 @@ def displayAsText (seg : List PTok) (bare : Option Bool := none) (every : Bool :
   let formula (first : Bool) (ts : List PTok) (arrows : Bool := false) : List PTok :=
     let own := (ts.reverse.dropWhile fun p => p.tok == .msym 44 || p.tok == .msym 59 || isWide p).reverse
     let own := if arrows then (arrowsAsWords own).getD own else own
-    if own.isEmpty then [] else ⟨.mopen, if first then o.pos else posOf own, true⟩ :: own ++ (if first then labels else []) ++ [⟨.mclose, posOf own, true⟩]
+    if own.isEmpty then [] else ⟨.mopen, if first then o.pos else posOf own, true⟩ :: own ++ (if first then labels else []) ++ [⟨.mclose, endOf own, true⟩]
   let signOf (ts : List PTok) : List PTok := match ts.getLast? with
     | some p => (match p.tok with | .msym 44 => [⟨.punct 44, p.pos, false⟩] | .msym 59 => [⟨.punct 59, p.pos, false⟩] | _ => [])
     | none => []
@@ -479,7 +487,7 @@ where
     | .msym c => [60, 61, 62].contains c
     | .cmd n => [w!"in", w!"notin", w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant", w!"ne", w!"neq", w!"equiv", w!"sim", w!"simeq", w!"cong",
         w!"approx", w!"subset", w!"subseteq", w!"supset", w!"supseteq", w!"to", w!"mapsto", w!"iff", w!"implies", w!"Rightarrow", w!"Leftrightarrow",
-        w!"mid", w!"ll", w!"gg", w!"coloneqq"].contains n
+        w!"mid", w!"ll", w!"gg", w!"coloneqq"].contains n || strokedSigns.contains n
     | _ => false
 
 /-- A sentence with its displays in the line (`displayAsText`), each row for itself: for questions about the words, which may stand in a display,
@@ -552,6 +560,480 @@ def hasArrow (seg : List PTok) : Bool := match displaySides seg with
   | some (sides, _) => sides.any fun q => (arrowsAsWords q).isSome
   | none => false
 
+/-- What a reader sees as one statement: a display of statements that a word or an arrow joins, as one formula, `\[(A\land B)\]` for `\[A\quad\text{and}\quad B\]`, and for `\[A,\qquad B\]` if its
+formulas are statements (`several`). None for a display that says something else, or more than that. -/
+def displayAsFormula (several : Bool) (seg : List PTok) : Option (List PTok) := do
+  let (o, _, labels, c) ← displayBody seg
+  let (sides, last) ← displaySides seg
+  let mk (t : Tok) : PTok := ⟨t, o.pos, true⟩
+  let ends (p : PTok) : Bool := isSpacing p || [Tok.msym 44, .msym 46, .msym 59].contains p.tok
+  let bare (q : List PTok) : List PTok := (q.reverse.dropWhile ends).reverse
+  let brackets (q : List PTok) : List PTok := mk (.msym 40) :: bare q ++ [mk (.msym 41)]
+  let joined (sign : Codes) (qs : List (List PTok)) : List PTok := ((qs.map brackets).intersperse [mk (.cmd sign)]).flatten
+  let closing (q : List PTok) : List PTok := (q.reverse.takeWhile ends).reverse
+  let shown (inside q : List PTok) : List PTok := o :: labels ++ brackets inside ++ closing q ++ [c]
+  match sides, last with
+  | [q], .none => if (arrowsAsWords (bare q)).isSome then some (shown q q) else none
+  | _ :: _ :: _, .none => if several then some (shown (joined w!"land" sides) (sides.getLast?.getD [])) else none
+  | _, .words [(true, ws), (false, q)] =>
+    let said := ws.filterMap Grammar.textWord
+    if said == [w!"and"] || said == [w!"and", w!"that"] then some (shown (joined w!"land" (sides ++ [q])) q) else match sides with
+      | [p] =>
+        if said == [w!"or"] || said == [w!"or", w!"that"] then some (shown (joined w!"lor" [p, q]) q)
+        else if [[w!"if", w!"and", w!"only", w!"if"], [w!"iff"], [w!"exactly", w!"if"], [w!"exactly", w!"when"], [w!"precisely", w!"if"], [w!"precisely", w!"when"]].contains said then
+          some (shown (joined w!"iff" [p, q]) q)
+        else if [[w!"implies"], [w!"implies", w!"that"], [w!"only", w!"if"], [w!"only", w!"when"]].contains said then some (shown (joined w!"implies" [p, q]) q)
+        else if [[w!"if"], [w!"when"], [w!"whenever"], [w!"provided"], [w!"provided", w!"that"], [w!"assuming"], [w!"assuming", w!"that"], [w!"once"]].contains said then
+          some (shown (joined w!"implies" [q, p]) q)
+        else none
+      | _ => none
+  | _, _ => none
+
+/-- The condition at the end of `$D$ for every real number $x$ with $A$ if $C$`: `A`, `C`, the letters that both name, the word (`if` for all that say a condition, `unless`, or `iff`, also for `only if`),
+and the sentence without `C`, for a statement `D`. -/
+structure LastCondition where
+  range : List PTok
+  last : List PTok
+  shared : List Codes
+  link : Codes
+  alone : List PTok → List PTok
+
+/-- A condition inside a sentence, `with $A$ or $B$`, `, and suppose that $A$ or $B$`, `If $A$ or $B$, then`: sentences that say what stands in front of it, the condition, and the sentences that
+hold it where it stands, in front of the conclusion `d`. -/
+structure HeldCondition where
+  before : List (List PTok)
+  cond : List PTok
+  whole : List PTok → List (List PTok)
+  /-- It ends the sentence, `$C$ whenever $x$ is a real number with $A$`: what stands behind a comma, `, and $B$ or $D$`, can be a statement of its own. -/
+  atEnd : Bool := false
+  /-- In `$D$ for every real number $x$ with $A$ if $C$` (`unless`, `if and only if`), where `C` names no letter of the range. -/
+  apart : Option LastCondition := none
+  /-- Behind it stands `, and $B$`, where `B` names no letter of the range: a statement of its own. -/
+  more : Bool := false
+
+/-- What stands before and behind the words `ws` in the tokens of a sentence, each with whether it is one of its words and not one of a formula. -/
+def splitAtWords (ws : List Codes) : List (PTok × Bool) → List (PTok × Bool) → Option (List (PTok × Bool) × List (PTok × Bool))
+  | _, [] => none
+  | acc, t :: rest =>
+    let here := ws.zip (t :: rest)
+    if here.length == ws.length && here.all fun (w, p, inWords) => inWords && Grammar.textWord p == some w then some (acc.reverse, (t :: rest).drop ws.length)
+    else splitAtWords ws (t :: acc) rest
+
+/-- The conditions of the sentence `ts` that a reader may also find in a sentence of their own, `Suppose that $A$ or $B$.` `inForce`: the letters that the sentences before it have introduced. -/
+def heldConditions (inForce : List Codes) (ts : List PTok) : List HeldCondition :=
+  let fs : List (PTok × Bool) := (segs ts).flatMap fun s => s.2.map fun p => (p, !s.1)
+  let isSign (c : Nat) (t : PTok × Bool) : Bool := t.2 && t.1.tok == .punct c
+  let body := if fs.getLast?.any (isSign 46) then fs.dropLast else fs
+  let at' := (ts.getLast?.map (·.pos)).getD 0
+  let toks (xs : List (PTok × Bool)) : List PTok := xs.map (·.1)
+  let sent (xs : List PTok) : List PTok := xs ++ [⟨.punct 46, at', false⟩]
+  let is (w : Codes) (t : PTok × Bool) : Bool := t.2 && Grammar.textWord t.1 == some w
+  let word (w : Codes) : PTok := W at' w
+  -- (`Given a real number $x$ with $A$, …` as `For every real number $x$ with $A$, …`)
+  let body := if !body.head?.any (is w!"given") then body else if body[1]?.any fun t => is w!"a" t || is w!"an" t then (word w!"for", true) :: (word w!"every", true) :: body.drop 2
+    else (word w!"for", true) :: (word w!"all", true) :: body.drop 1
+  let conclusion (d : List PTok) : List PTok := sent (word w!"then" :: d)
+  let noComma (xs : List (PTok × Bool)) : List (PTok × Bool) := (xs.reverse.dropWhile fun t => isSign 44 t || is w!"and" t).reverse
+  -- (`such that`, and `with`, `satisfying`, `that satisfies` or `, where` in front of a formula)
+  let such (xs : List (PTok × Bool)) : Option (List (PTok × Bool) × List (PTok × Bool)) :=
+    ((splitAtWords [w!"such", w!"that"] [] xs).orElse fun _ => [[w!"with"], [w!"satisfying"], [w!"where"], [w!"that", w!"satisfies"], [w!"that", w!"satisfy"], [w!"which", w!"satisfies"],
+      [w!"which", w!"satisfy"]].findSome? fun ws => (splitAtWords ws [] xs).filter fun (_, r) => r.head?.any (!·.2)).map fun (np, s) => (noComma np, s)
+  -- (`$x$ and $y$ are real numbers such that $A$ or $B$`)
+  let ofLetters (s : List (PTok × Bool)) (whole : List PTok → List (List PTok)) : Option HeldCondition := do
+    let (letters, r) ← [w!"is", w!"are"].findSome? fun w => (splitAtWords [w] [] s).filter fun (letters, _) => !letters.isEmpty && letters.all fun t => !t.2 || is w!"and" t || isSign 44 t
+    let (np, s) ← such r
+    some ⟨[sent (word w!"let" :: toks letters ++ word w!"be" :: toks np)], toks s, whole, false, none, false⟩
+  let ofLet : Option HeldCondition := do
+    if !body.head?.any (fun t => [w!"let", w!"fix", w!"take", w!"choose", w!"consider"].any (is · t)) then none
+    let (np, s) ← such body
+    -- (`Let $x\in\mathbb{R}$ be such that $A$`)
+    let np := if np.getLast?.any (is w!"be") then np.dropLast else np
+    some ⟨[sent (toks np)], toks s, fun d => [ts, conclusion d], false, none, false⟩
+  let ofSuppose : Option HeldCondition := do
+    let (front, s) ← (splitAtWords [w!"suppose", w!"that"] [] body).orElse fun _ => splitAtWords [w!"assume", w!"that"] [] body
+    if front.isEmpty then ofLetters s (fun d => [ts, conclusion d]) else
+    some ⟨[sent (toks (noComma front))], toks s, fun d => [ts, conclusion d], false, none, false⟩
+  let ofIf : Option HeldCondition := do
+    if !body.head?.any (is w!"if") then none
+    let (s, _) ← splitAtWords [w!"then"] [] (body.drop 1)
+    let whole (d : List PTok) : List (List PTok) := [sent (toks (body.take 1 ++ s) ++ word w!"then" :: d)]
+    let s := (s.reverse.dropWhile (isSign 44)).reverse
+    some ((ofLetters s whole).getD ⟨[], toks s, whole, false, none, false⟩)
+  -- (`… for every real number $x$ with $x>a$ if $a>1$`: a condition of the whole statement, `$x>a$` and `$a>1$`. Not in `for all functions $f$ and $g$ with $f(x)>g(x)$ if $x>1$`, where its
+  -- letter is an argument of what stands in front of it)
+  let letterOf (t : PTok × Bool) : Option Codes := if t.2 then none else match t.1.tok with
+    | .mvar c => some [c]
+    | .cmd n => if Grammar.isLetterName n then some (Math.cmdKey n) else none
+    | _ => none
+  -- (the letters of `xs`, without the one of `\mathbb{R}`)
+  let named (xs : List (PTok × Bool)) : List Codes := (xs.foldl (fun (acc : Nat × List Codes) t =>
+    if t.1.tok == .cmd w!"mathbb" then (2, acc.2) else if acc.1 != 0 && t.1.tok == .lbrace then (1, acc.2) else (0, if acc.1 != 0 then acc.2 else acc.2 ++ (letterOf t).toList)) (0, [])).2
+  -- (the letters that a range introduces: `x` and `y` of `$x,y\in A$`, `f` of `$f\colon A\to B$`; of a chain, `$x<c$`, only the ones that the letters in force and then the letters `older` of
+  -- the range in front leave, if there are any)
+  let introduced (older : List Codes) (xs : List (PTok × Bool)) : List Codes :=
+    let without (vs ls : List Codes) : List Codes := if ls.any (!vs.contains ·) then ls.filter (!vs.contains ·) else ls
+    let ofFormula (chain : Bool) (ls : List Codes) : List Codes := if chain then without older (without (inForce.filter (!older.contains ·)) ls) else ls
+    let r := xs.foldl (fun (acc : Nat × Bool × Bool × List Codes × List Codes) t =>
+      let (depth, behind, chain, now, out) := acc
+      let now' := if behind then now else now ++ (letterOf t).toList
+      match t.1.tok with
+      | .mopen | .mclose => (0, false, false, [], out ++ ofFormula chain now)
+      | .msym 40 | .msym 91 | .lbrace => (depth + 1, behind, chain, now, out)
+      | .msym 41 | .msym 93 | .rbrace => (depth - 1, behind, chain, now, out)
+      | .msym 44 => (depth, behind && depth != 0, chain, now, out)
+      | .msym 58 => (depth, true, chain, now, out)
+      | .cmd n => (depth, behind || [w!"in", w!"colon", w!"subseteq", w!"subset", w!"subsetneq"].contains n,
+          chain || [w!"le", w!"leq", w!"leqslant", w!"ge", w!"geq", w!"geqslant", w!"lt", w!"gt", w!"ne", w!"neq"].contains n, now', out)
+      | t => (depth, behind, chain || t == .msym 60 || t == .msym 62, now', out)) (0, false, false, [], [])
+    r.2.2.2.2 ++ ofFormula r.2.2.1 r.2.2.2.1
+  -- (the letters that a range at the place `j` introduces, `… for all $x<1$`, `… for all $x$ and $y$`)
+  let boundAt (older : List Codes) (xs : List (PTok × Bool)) (j : Nat) : List Codes :=
+    if !xs[j]?.any (is w!"for") || !xs[j + 1]?.any (fun t => [w!"all", w!"every", w!"each", w!"any", w!"some"].any (is · t)) then [] else
+    let r := ((xs.drop (j + 2)).dropWhile (·.2)).takeWhile fun t => !t.2 || is w!"and" t || isSign 44 t
+    introduced older (r.takeWhile (!·.2)) ++ (r.zip ((r.drop 1).zip (r.drop 2))).filterMap fun (a, b, c) => if a.1.tok == .mopen && c.1.tok == .mclose then letterOf b else none
+  -- (where the letters of the range at the place `j` hold: in the statement directly in front of it, `$B$ and $C$ for all $x<0$`, and in its own conditions, `for all $x$ with $x>1$ and $x<5$`; a range
+  -- in front of a statement holds for all that follows)
+  let scopeAt (xs : List (PTok × Bool)) (j : Nat) : Nat × Nat :=
+    let one (k : Nat) : Bool := xs[k]?.any (·.1.tok == .mopen) && xs[k + 1]?.any (fun t => (letterOf t).isSome) && xs[k + 2]?.any (·.1.tok == .mclose)
+    let link (k : Nat) : Bool := xs[k]?.any fun t => is w!"and" t || isSign 44 t
+    let start := (((List.range j).reverse.find? fun i => !xs[i + 1]?.any (is w!"only") && xs[i]?.any fun t =>
+      isSign 44 t || isSign 59 t || [w!"and", w!"or", w!"but", w!"while", w!"whereas"].any (is · t)).map (· + 1)).getD 0
+    let k := j + 2 + ((xs.drop (j + 2)).takeWhile (·.2)).length
+    let k := k + ((xs.drop k).takeWhile (!·.2)).length
+    let k := (List.range 8).foldl (fun k _ => if link k && one (k + 1) then k + 4 else if link k && link (k + 1) && one (k + 2) then k + 5 else k) k
+    (start, if start == j || xs[k]?.any (fun t => [w!"with", w!"such", w!"satisfying", w!"where", w!"that"].any (is · t)) then xs.length else k)
+  -- (whether `xs` names one of the letters `own` where no range of its own introduces it)
+  let names (own : List Codes) (xs : List (PTok × Bool)) : Bool :=
+    let scopes := (List.range xs.length).flatMap fun j => (boundAt own xs j).map fun v => (v, scopeAt xs j)
+    own.eraseDups.any fun v => (named xs).contains v &&
+      (named ((xs.zipIdx.filter fun (_, i) => !scopes.any fun (w, a, b) => w == v && a ≤ i && i < b).map (·.1))).contains v
+  let arguments (xs : List (PTok × Bool)) : List Codes := (xs.foldl (fun (acc : List Bool × Bool × Bool × List Codes) t =>
+    let (open', letter, index, out) := acc
+    let mine := (letterOf t).toList
+    match t.1.tok with
+    | .msym 40 => (letter :: open', false, false, out)
+    | .lbrace => (index :: open', false, false, out)
+    | .msym 41 | .rbrace => (open'.drop 1, !t.2, false, out)
+    | .msym 95 => (open', false, true, out)
+    | _ => (open', !mine.isEmpty, false, if index || open'.any id then mine ++ out else out)) ([], false, false, [])).2.2.2
+  let conditionBehind (own : List Codes) (s : List (PTok × Bool)) : Option (List (PTok × Bool) × Codes × List (PTok × Bool)) := (List.range s.length).findSome? fun i => do
+    let (link, n) ← [(w!"iff", [w!"if", w!"and", w!"only", w!"if"]), (w!"iff", [w!"iff"]), (w!"iff", [w!"exactly", w!"if"]), (w!"iff", [w!"exactly", w!"when"]), (w!"iff", [w!"precisely", w!"if"]),
+      (w!"iff", [w!"precisely", w!"when"]), (w!"iff", [w!"only", w!"if"]), (w!"iff", [w!"only", w!"when"]), (w!"unless", [w!"unless"]), (w!"if", [w!"if"]), (w!"if", [w!"whenever"]), (w!"if", [w!"when"]),
+      (w!"if", [w!"provided", w!"that"]), (w!"if", [w!"provided"]), (w!"if", [w!"assuming", w!"that"]), (w!"if", [w!"assuming"])].findSome? fun (link, ws) =>
+        if ((s.drop i).take ws.length).length == ws.length && ((s.drop i).zip ws).all (fun (t, w) => is w t) then some (link, ws.length) else none
+    let a := noComma (s.take i)
+    let c := s.drop (i + n)
+    if a.isEmpty || c.isEmpty || names (own ++ arguments a) c then none
+    some (a, link, c)
+  let joins (t : PTok × Bool) : Bool := [w!"and", w!"but", w!"while", w!"whereas"].any (is · t)
+  -- (no word of a further condition stands in front of the place `i`: not in `… with $x>2$ if and only if $x^3>8$, or $f(x)>1$ for all $x\in A$`)
+  let plain (s : List (PTok × Bool)) (i : Nat) : Bool := !(s.take i).any fun t =>
+    [w!"if", w!"iff", w!"only", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"exactly", w!"precisely"].any (is · t)
+  -- (the word in front of a statement with a range of its own for a letter `own`)
+  let again (own : List Codes) (s : List (PTok × Bool)) : Option Nat := do
+    let j ← (List.range s.length).find? fun j => (boundAt own s j).any own.contains
+    (List.range j).reverse.find? fun i => i != 0 && !s[i + 1]?.any (is w!"only") && s[i]?.any fun t => is w!"or" t || isSign 44 t || joins t
+  -- (`… for all integers $n$ with $n\ge1$, and if $a_2=0$, then $a_1=1$`: behind the comma a statement that names no letter of the range, and is no condition of it. Also
+  -- `$f(x)=0$ for all $x$ with $\abs{x}\ge2$ and $f(x)>0$ for all $x\in(-2,2)$`, with a range of its own for this letter, and `$f(x)=0$ for all $x$ with $x>2$, $f(y)>0$ for all $y$ with $y<2$,
+  -- and $f(2)=0$`: the first such place. In `… with $x>2$ if $f(0)=0$ and $f(x)>1$ for all $x<0$` the word `and` goes on with the condition behind `if`)
+  let ownStatement (own : List Codes) (s : List (PTok × Bool)) : Option (List (PTok × Bool)) :=
+    let comma (i : Nat) : Bool := i != 0 && s[i]?.any (isSign 44) && !names own (s.drop i)
+    let behindComma := (List.range s.length).find? fun i => comma i && s[i + 1]?.any joins
+    let listed := (List.range s.length).find? fun i => comma i &&
+      (let r := (s.drop (i + 1)).takeWhile fun t => !(isSign 44 t || is w!"or" t || joins t)
+       (List.range r.length).any fun j => j != 0 && r[j]?.any (is w!"for") && r[j + 1]?.any fun t => [w!"all", w!"every", w!"each", w!"any", w!"some"].any (is · t))
+    let anew := (again own s).filter fun i => !s[i]?.any (is w!"or") && (plain s i || s[i]?.any (isSign 44) || s[i - 1]?.any (isSign 44))
+    ((([behindComma, listed, anew].filterMap id).foldl (fun (m : Option Nat) i => some (m.elim i (min i))) none).map fun i => noComma (s.take i)).filter (!·.isEmpty)
+  -- (`… for all real numbers $x$ and $y$ with $A$ or $B$`, and in front of the statement; `Given real numbers $x$ and $y$ with $A$ or $B$, we have …`)
+  let ofRange : Codes × List (PTok × Bool) × List (PTok × Bool) → List HeldCondition := fun (q, front, r) => Option.toList (α := List HeldCondition) (do
+    -- (`$B$, that is, for every real number $x$ with $A$ we have …`: the range stands in front of its statement)
+    let (front, body) := if front.getLast?.any fun t => isSign 44 t || isSign 59 t || [w!"that", w!"then", w!"and", w!"but", w!"so", w!"hence", w!"thus", w!"therefore", w!"while"].any (is · t)
+      then ([], body.drop front.length) else (front, body)
+    -- (`For all real numbers $x$ and $y$, if $A$ or $B$, then …`)
+    let inner : Option (List (PTok × Bool) × List (PTok × Bool)) := do
+      if !front.isEmpty then none
+      let (np, s) ← splitAtWords [w!"if"] [] r
+      if !np.getLast?.any (isSign 44) then none
+      let (s, _) ← splitAtWords [w!"then"] [] s
+      some (noComma np, (s.reverse.dropWhile (isSign 44)).reverse)
+    let (np, s) ← inner.orElse fun _ => such r
+    let noun := np.takeWhile (·.2)
+    let letters := (np.dropWhile (·.2)).takeWhile fun t => !t.2 || is w!"and" t || isSign 44 t
+    -- (`for every element $x$ of $A$ such that …`: `Let $x$ be an element of $A$.`)
+    let more := np.drop (noun.length + letters.length)
+    if letters.isEmpty then none
+    -- (`for every $x$ such that …`, `for all $n$ with …`: `Let $x$ be a real number.`, `Let $n$ be an integer.`; `for every $x>1$ such that …`: `Let $x>1$.`)
+    let bare : Bool := noun.isEmpty && letters.all fun t => t.2 || [.mopen, .mclose, .msym 44].contains t.1.tok || (letterOf t).isSome
+    let nouns : List Codes := if !bare then [] else (if (letters.filterMap letterOf).all Math.indexLetters.contains then [w!"integers"] else [w!"real", w!"numbers"])
+    let noun := noun ++ nouns.map fun w => (word (if q != w!"all" && w == w!"integers" then w!"integer" else if q != w!"all" && w == w!"numbers" then w!"number" else w), true)
+    let vowel : Bool := (noun.head?.bind fun t => Grammar.textWord t.1).any fun w => w.head?.any [97, 101, 105, 111, 117].contains
+    -- (`for all real numbers $x$ with …`, with one letter: `Let $x$ be a real number.`)
+    let one : Bool := q == w!"all" && !letters.any fun t => t.2 || t.1.tok == .msym 44
+    let noun := if !one then noun else noun.dropLast ++ (noun.getLast?.toList.map fun t => ({ t.1 with tok := match t.1.tok with | .word w => .word ((Grammar.DefForm.singular w).getD w) | k => k }, t.2))
+    let article : List PTok := if q == w!"all" && !one then [] else [word (if vowel then w!"an" else w!"a")]
+    let first := if noun.isEmpty then sent (word w!"let" :: toks (letters ++ more)) else sent (word w!"let" :: toks letters ++ word w!"be" :: article ++ toks (noun ++ more))
+    if inner.isSome then
+      let upTo := body.take (body.length - r.length + np.length + 2 + s.length)
+      some [⟨[first], toks s, fun d => [sent (toks upTo ++ ⟨.punct 44, at', false⟩ :: word w!"then" :: d)], false, none, false⟩]
+    else if front.isEmpty then do
+      -- (behind the condition a comma, or none: `such that $A$ or $B$ we have …`, `, it holds that …`, and the one comma of `such that $A$ or $B$, $C$`; the words can also be a part of the
+      -- condition, `with $A$ if $B$ and for every $y>0$ we have $C$, we have …`)
+      let ends : List (List (PTok × Bool)) := (List.range s.length).filterMap fun i =>
+        if [[w!"we", w!"have"], [w!"it", w!"holds"], [w!"one", w!"has"]].any fun ws => ((s.drop i).take 2).length == 2 && ((s.drop i).zip ws).all fun (t, w) => is w t then some (s.take i) else none
+      let ends := if !ends.isEmpty then (ends.take 1 ++ (ends.drop 1).filter fun e => e.getLast?.any (isSign 44)).take 2 else
+        if (s.filter (isSign 44)).length == 1 then [s.takeWhile (!isSign 44 ·) ++ (s.filter (isSign 44))] else []
+      let upTo := body.take (body.length - r.length + np.length)
+      let link := (r.drop np.length).take (r.length - np.length - (such r |>.map (·.2.length)).getD 0)
+      some (ends.map fun s => ⟨[first], toks (s.reverse.dropWhile (isSign 44)).reverse, fun d => [sent (toks (upTo ++ link ++ s) ++ word w!"we" :: word w!"have" :: d)], false, none, false⟩)
+    else
+      let range := (body.drop front.length).take (body.length - front.length - s.length)
+      let own := introduced [] letters
+      -- (`If $A$ for all $x$ with $B$, then $C$`, `either $A$ for all $x$ with $B$ or $C$`, and `$A$ for all $x$ with $B$, or $C$` where `C` does not name `x`: the condition ends in front of `C`)
+      let either' : Bool := front.foldl (fun (o : Bool) t => if is w!"either" t then true else o && !is w!"or" t) false
+      let ends : Option Nat := ((if front.any (is w!"if") then s.findIdx? (is w!"then") else none).orElse fun _ =>
+        if either' && (s.filter (is w!"or")).length == 1 then s.findIdx? (is w!"or") else none).orElse fun _ =>
+          ((s.findIdx? (isSign 44)).filter fun i => plain s i && s[i + 1]?.any (is w!"or") && !names own (s.drop (i + 2))).orElse fun _ =>
+            (again own s).filter fun i => plain s i && s[i]?.any (is w!"or")
+      let s := match ends with | some i => noComma (s.take i) | none => s
+      let cond := (ownStatement own s).getD s
+      some [{ before := [first], cond := toks cond, whole := fun d => [sent (word w!"then" :: d ++ toks (range ++ s))], more := cond.length < s.length,
+              apart := (conditionBehind own cond).map fun (a, link, c) =>
+                { range := toks a, last := toks c, shared := (named c).filter (fun v => (named a).contains v && names [v] c), link, alone := fun d => sent (word w!"then" :: d ++ toks (range ++ a)) } }]) |>.flatten
+  let ranges : List (Codes × List (PTok × Bool) × List (PTok × Bool)) :=
+    body.zipIdx.filterMap fun (t, i) => if !is w!"for" t then none else
+      ([w!"all", w!"every", w!"each", w!"any"].find? fun w => body[i + 1]?.any (is w)).map fun q => (q, body.take i, body.drop (i + 2))
+  -- (`$C$ whenever $x$ is a real number with $A$ or $B$`)
+  let ofEnd : Option HeldCondition := do
+    let (front, r) ← [[w!"whenever"], [w!"if"], [w!"when"], [w!"provided", w!"that"], [w!"assuming", w!"that"]].findSome? fun ws => splitAtWords ws [] body
+    if front.isEmpty then none
+    (ofLetters r fun d => [sent (word w!"then" :: d ++ toks (body.drop front.length))]).map fun k => { k with atEnd := true }
+  [ofLet, ofSuppose, ofIf].filterMap id ++ (ranges.take 4).flatMap ofRange ++ ofEnd.toList
+
+/-- A sentence that begins with a display and goes on behind a comma with one more statement, `Then \[A\], and $B$ for all $x<1$.`, as two sentences. -/
+def displayInFront (ts : List PTok) : Option (List PTok × List PTok) := match segs ts with
+  | (false, front) :: (true, d) :: (false, c :: j :: words') :: more => do
+    if d.head?.any (·.tok == .mopen) then none
+    let rest := words' ++ unsegs more
+    let words := front.filterMap Grammar.textWord
+    let assumed : Bool := words == [w!"suppose", w!"that"] || words == [w!"assume", w!"that"]
+    if words.length != front.length || !(assumed || [[], [w!"then"], [w!"we", w!"have"], [w!"then", w!"we", w!"have"]].contains words) then none
+    if c.tok != .punct 44 || !(Grammar.textWord j).any [w!"and", w!"but", w!"while", w!"whereas"].contains then none
+    let rest := if (rest.head?.bind Grammar.textWord) == some w!"that" then rest.drop 1 else rest
+    some (front ++ d ++ [⟨.punct 46, c.pos, false⟩], if assumed then front ++ rest else rest)
+  | _ => none
+
+/-- A statement of a sentence (`divided`). -/
+structure DividedPart where
+  /-- The sentences that the statement can be, the likeliest one first. -/
+  ways : List (List PTok)
+  /-- The sentences that the part up to the end of the statement can be, and those of each longer part that begins with the statement. -/
+  front : List (List PTok) := []
+  longer : List (List (List PTok)) := []
+  /-- Whether the statement has a word for something in front of it, `it`, `these`. -/
+  refers : Bool := false
+
+/-- The statements of the sentence `ts` that a comma or a semicolon divides, `$A$, and $B$`, `$A$, but $B$; $C$`, whether the statements one after the other say what the sentence says, and whether
+an `or` joins some of them. A statement comes in the ways in which it can be a sentence: with the words in front of the first one (`Suppose that`, `If $C$, then`, `Every $x>0$ satisfies`) and
+without them, and with what stands at the end about all of them (`, for all integers $n$`, `, where $a>0$`). There is no place to divide in a list (`$A$, $B$, and $C$`) and in a condition in front
+(`If $A$, and $B$, then $C$`), and none in front of `and that $B$` and `and such that $B$`. -/
+def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
+  let fs : List (PTok × Bool) := (segs ts).flatMap fun s => s.2.map fun p => (p, !s.1)
+  let fs := if fs.getLast?.any fun t => t.2 && t.1.tok == .punct 46 then fs.dropLast else fs
+  let last ← fs.getLast?
+  let word (t : Option (PTok × Bool)) : Option Codes := t.bind fun t => if t.2 then Grammar.textWord t.1 else none
+  let isWord (ws : List Codes) (t : Option (PTok × Bool)) : Bool := (word t).any ws.contains
+  let sign (c : Nat) (t : Option (PTok × Bool)) : Bool := t.any fun t => t.2 && t.1.tok == .punct c
+  let joins : List Codes := [w!"and", w!"but", w!"while", w!"whereas", w!"so", w!"hence", w!"thus", w!"therefore", w!"yet", w!"or"]
+  let conditions : List Codes := [w!"if", w!"for", w!"given", w!"when", w!"whenever", w!"since", w!"as", w!"because", w!"while", w!"although", w!"unless", w!"assuming", w!"provided", w!"once",
+    w!"under", w!"with"]
+  -- (the words in front of the first statement: `Suppose that`, `If $C$, then`, `For all $x$ we have`, `Every $x>0$ satisfies`)
+  let start := (fs.findIdx? fun t => !isWord [w!"then", w!"hence", w!"thus", w!"so", w!"therefore", w!"moreover", w!"furthermore", w!"also", w!"finally", w!"consequently", w!"now"] (some t) &&
+    !sign 44 (some t)).getD 0
+  let assumed : Bool := isWord [w!"suppose", w!"assume"] fs[start]?
+  -- (`$f$ is bounded, that is, for all $x>0$ we have $A$, and $B$`: the words in front of the statement are those behind `that is`)
+  let restated : Option Nat := if assumed || isWord (conditions ++ [w!"every", w!"each", w!"any", w!"all", w!"let"]) fs[start]? then none else
+    (List.range fs.length).find? fun i => i ≥ start + 3 && isWord [w!"that"] fs[i - 3]? && isWord [w!"is"] fs[i - 2]? && sign 44 fs[i - 1]?
+  -- (what stands behind the last statement and is said of all)
+  let ofAll : List Codes := [w!"where", w!"for", w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"given", w!"with"]
+  -- (a comma of a list stands in front of the place `i`: no `and` or `or` behind it. The comma in front of a reason or of `that is` is none, `$A$, since $B$; $C$`, and none is that behind words
+  -- without a formula, `Moreover, $A$, and $B$`, `$A$, that is, $B$, and $C$`)
+  let noItem : List Codes := [w!"we", w!"then", w!"that", w!"which", w!"since", w!"because", w!"as", w!"although", w!"though", w!"by", w!"in", w!"i", w!"e", w!"namely"]
+  let said (lead k : Nat) : Bool := (((fs.take k).drop lead).reverse.takeWhile fun t => !sign 44 (some t)).any (!·.2)
+  let inList (lead i : Nat) : Bool := (List.range i).any fun k => k ≥ lead && sign 44 fs[k]? && said lead k && !isWord (joins ++ ofAll ++ noItem) fs[k + 1]? &&
+    !(List.range i).any fun n => n > k && isWord [w!"and", w!"or"] fs[n]?
+  let start := (restated.filter fun i => isWord conditions fs[i]? &&
+    !(List.range i).any fun j => (sign 44 fs[j]? && isWord joins fs[j + 1]? && !inList start j) || sign 59 fs[j]?).getD start
+  let behind (is : Nat → Bool) : Option Nat := (List.range fs.length).find? fun i => i > start && is i
+  let verb : Option Nat := if isWord [w!"every", w!"each", w!"any", w!"all"] fs[start]? then behind fun i => isWord [w!"satisfies", w!"satisfy"] fs[i]? else none
+  let given : Bool := isWord conditions fs[start]? || verb.isSome
+  let lead : Nat ← if assumed then some (start + if isWord [w!"that"] fs[start + 1]? then 2 else 1) else if verb.isSome then verb.map (· + 1) else if !given then some 0 else
+    (behind fun i => isWord [w!"then"] fs[i]? || (isWord [w!"we"] fs[i]? && isWord [w!"have"] fs[i + 1]?)).map fun i => if isWord [w!"then"] fs[i]? then i + 1 else i + 2
+  -- (`, with equality if and only if $x=y$`, `, where equality holds if $x=y$` belong to the last statement)
+  let ofLast (i : Nat) : Bool := isWord [w!"with", w!"where"] fs[i + 1]? && [fs[i + 2]?, if isWord [w!"strict"] fs[i + 2]? then fs[i + 3]? else none].any (isWord [w!"equality", w!"inequality"])
+  let tail := ((List.range fs.length).reverse.find? fun i => i > lead && ((sign 44 fs[i]? && isWord (ofAll ++ joins) fs[i + 1]?) || sign 59 fs[i]?)).filter fun i =>
+    sign 44 fs[i]? && isWord ofAll fs[i + 1]? && !ofLast i
+  -- (`$x+c>x$, where $c$ is a positive real number, and $c<1$`: such a clause goes on up to the end with a bound on its letters; a statement behind `where $S=x+1$` is one of its own)
+  let isLetter (t : PTok × Bool) : Bool := !t.2 && match t.1.tok with | .mvar _ => true | .cmd n => Grammar.isLetterName n | _ => false
+  let clause := behind fun i => i > lead && sign 44 fs[i]? && isWord [w!"where"] fs[i + 1]? && !ofLast i &&
+    let inside := fs.drop (i + 2)
+    let named := inside.takeWhile fun t => !isWord [w!"is", w!"are"] (some t)
+    let bound := (inside.reverse.takeWhile (!·.2)).reverse
+    let words := inside.take (inside.length - bound.length)
+    let own (t : PTok × Bool) : Bool := named.any fun n => isLetter n && n.1.tok == t.1.tok
+    named.length < words.length && isWord [w!"and", w!"but"] words.getLast? && sign 44 words.dropLast.getLast? &&
+      ((bound.filter isLetter).all own || (bound.any (·.1.tok == .cmd w!"in") && (bound.find? isLetter).any own))
+  let tail := (clause.orElse fun _ => tail).getD fs.length
+  let suchThat (k : Nat) : Bool := isWord [w!"such"] fs[k]? && isWord [w!"that"] fs[k + 1]?
+  let places := (List.range tail).filter fun i => i > lead && ((sign 44 fs[i]? && isWord joins fs[i + 1]?) || sign 59 fs[i]?) && !isWord [w!"that"] fs[i + 2]? &&
+    !suchThat (i + 2) && !suchThat (i + 3) && !inList lead i
+  if places.isEmpty then none
+  -- (the words of the sentence behind the place `a`, or from the beginning, up to the place `j`)
+  let between (a : Option Nat) (j : Nat) : List (PTok × Bool) := match a with
+    | none => fs.take j
+    | some i =>
+      let xs := (fs.take j).drop (i + 1)
+      if isWord [w!"and", w!"but", w!"while", w!"whereas", w!"yet", w!"or"] xs.head? then xs.drop 1 else xs
+  let ways (a : Option Nat) (j : Nat) : List (List PTok) :=
+    let xs := between a j
+    -- (`Suppose that $n$ is odd, so $n^2$ is odd`: the consequence is a claim, and no assumption)
+    let claimed : Bool := assumed && (isWord [w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"then"] xs.head? || (isWord [w!"in"] xs.head? && isWord [w!"particular"] xs[1]?))
+    let xss := if a.isSome && lead != 0 && !claimed then [fs.take lead ++ xs, xs] else [xs]
+    (xss.flatMap fun x => if tail < fs.length then [x ++ fs.drop tail, x] else [x]).map fun x => x.map (·.1) ++ [⟨.punct 46, last.1.pos, false⟩]
+  let refers (xs : List (PTok × Bool)) : Bool := xs.any fun t => isWord [w!"it", w!"its", w!"they", w!"them", w!"their", w!"this", w!"these", w!"those", w!"former", w!"latter", w!"respectively",
+    w!"same", w!"other", w!"conversely", w!"similarly", w!"otherwise"] (some t)
+  let ends := places ++ [tail]
+  let few : Bool := places.length ≤ 4
+  let parts : List DividedPart := ((none :: places.map some).zip ends).zipIdx.map fun ((a, j), k) =>
+    { ways := ways a j, refers := a.isSome && refers (between a j), front := if few && k != 0 && j != tail then ways none j else [],
+      longer := if few && k != 0 then (ends.drop (k + 1)).filterMap fun j => if refers (between a j) then none else some (ways a j) else [] }
+  -- (`$A$ if and only if $B$, or equivalently, $C$` goes on with the equivalence)
+  let linked (i : Nat) : Bool := (List.range i).any fun k => isWord [w!"iff", w!"equivalent"] fs[k]? || (fs[k]?).any (fun t => (arrowWords t.1.tok).isSome) ||
+    (isWord [w!"if", w!"when"] fs[k + 1]? && isWord [w!"only", w!"exactly", w!"precisely", w!"just"] fs[k]?)
+  let either : Bool := places.any fun i => isWord [w!"or"] fs[i + 1]? && (!isWord [w!"equivalently"] fs[i + 2]? || linked i)
+  let whole : Bool := !given && !isWord [w!"let", w!"fix", w!"take", w!"choose", w!"consider", w!"define", w!"denote", w!"put", w!"set", w!"write"] fs[start]? && tail == fs.length && !either &&
+    !parts.any (·.refers)
+  some (parts, whole, either)
+
+/-- `If $a<2$, then $A$ or $B$` for `$A$ or $B$ if $a<2$`: the sentence `ts` with the condition at its end in front, where its statement has the word `or`. -/
+def conditionMovedUp (ts : List PTok) : Option (List PTok) := do
+  let fs : List (PTok × Bool) := (segs ts).flatMap fun s => s.2.map fun p => (p, !s.1)
+  let fs := if fs.getLast?.any fun t => t.2 && t.1.tok == .punct 46 then fs.dropLast else fs
+  let word (i : Nat) : Option Codes := fs[i]?.bind fun t => if t.2 then Grammar.textWord t.1 else none
+  let (i, n) ← (List.range fs.length).reverse.findSome? fun i => [[w!"provided", w!"that"], [w!"assuming", w!"that"], [w!"if"], [w!"whenever"], [w!"when"], [w!"provided"], [w!"assuming"]].findSome? fun ws =>
+    if i != 0 && (ws.zipIdx.all fun (w, k) => word (i + k) == some w) then some (i, ws.length) else none
+  if (word (i - 1)).any [w!"only", w!"exactly", w!"precisely", w!"and", w!"or", w!"that", w!"called", w!"even"].contains then none
+  let start := (fs.findIdx? fun t => !(t.2 && (Grammar.textWord t.1).any [w!"then", w!"hence", w!"thus", w!"so", w!"therefore", w!"moreover", w!"also"].contains)).getD 0
+  let start := start + if word start == some w!"suppose" || word start == some w!"assume" then (if word (start + 1) == some w!"that" then 2 else 1) else 0
+  let said := (fs.take i).drop start
+  let said := if said.getLast?.any fun t => t.2 && t.1.tok == .punct 44 then said.dropLast else said
+  let cond := fs.drop (i + n)
+  let p := (fs[i]?.map (·.1.pos)).getD 0
+  let has (ws : List Codes) (xs : List (PTok × Bool)) : Bool := xs.any fun t => t.2 && (Grammar.textWord t.1).any ws.contains
+  if cond.isEmpty || !has [w!"or"] said || has [w!"if", w!"then", w!"let", w!"called", w!"say", w!"either"] said || has [w!"then", w!"where"] cond ||
+      (said ++ cond).any (fun t => t.2 && (t.1.tok == .punct 44 || t.1.tok == .punct 59)) then none
+  some ((fs.take start).map (·.1) ++ W p w!"if" :: cond.map (·.1) ++ ⟨.punct 44, p, false⟩ :: W p w!"then" :: said.map (·.1) ++ [⟨.punct 46, p, false⟩])
+
+/-- Whether an assumption says `every $x>1$ satisfies $A$ implies $B$`: `implies` can go on with what every such `x` satisfies, or join two statements. -/
+def satisfiesImplies (ts : List PTok) : Bool :=
+  let ws : List (Option Codes) := ts.map fun p => match p.tok with | .word w => some (Grammar.lower w) | .punct _ => some [] | _ => none
+  (List.range ws.length).any fun i => (ws[i]?.join).any [w!"satisfies", w!"satisfy"].contains &&
+    (ws.take i).any (·.any [w!"suppose", w!"assume", w!"let", w!"such"].contains) &&
+    ((ws.drop (i + 1)).filterMap id).head?.any [w!"implies", w!"imply"].contains
+
+/-- Whether the statements of a condition are joined in more than one way, `$A$ or $B$ and $C$`, `$A$ if $B$, and $C$`, `$A$ for all $n\le5$ and $C$`, so that a reader has to group them; in a noun
+phrase (`inPhrase`), `real numbers $x$ and $y$ such that $x>0$ whenever $y>0$`, also whether one of them stands under a condition. -/
+def mixesLinks (inPhrase : Bool) (cond : List PTok) : Bool :=
+  let conditions : List Codes := [w!"if", w!"unless", w!"when", w!"whenever", w!"provided", w!"assuming", w!"once", w!"long"]
+  -- (also the words of a display)
+  let word (p : PTok) : Option Codes := match p.tok with | .word w => some (Grammar.lower w) | _ => none
+  let links (p : PTok) (next : Option PTok) : Nat × Nat × Nat := match word p with
+    | some w =>
+      if conditions.contains w || (w == w!"for" && next.any fun q => q.tok == .mopen || q.tok == .rbrace) then (1, 1, 1)
+      else if [w!"implies", w!"imply"].contains w then (1, 1, 1)
+      else if [w!"or", w!"iff"].contains w then (0, 1, 1)
+      -- (a range or an object in the condition: does it hold for what stands behind it?)
+      else if w == w!"there" || (w == w!"for" && (next.bind word).any [w!"all", w!"every", w!"each", w!"any", w!"some"].contains) then (0, 1, 1)
+      else if [w!"and", w!"but", w!"while", w!"whereas", w!"hence", w!"so", w!"thus", w!"therefore"].contains w || (w == w!"that" && (next.bind word) == some w!"is") then (0, 0, 1) else (0, 0, 0)
+    | none => if p.tok == .punct 44 && next.any fun q => q.tok == .mopen then (0, 0, 1) else (0, 0, 0)
+  let rec go : Nat → List PTok → Nat × Nat × Nat
+    | 0, _ | _, [] => (0, 0, 0)
+    | f + 1, p :: rest =>
+      -- (`if and only if` is one link)
+      let equiv : Bool := word p == some w!"if" && (rest.take 3).filterMap word == [w!"and", w!"only", w!"if"]
+      let (a, b, c) := if equiv then (0, 1, 1) else links p rest.head?
+      let (a', b', c') := go f (if equiv then rest.drop 3 else rest)
+      (a + a', b + b', c + c')
+  let (under, strong, all) := go (cond.length + 1) cond
+  (strong ≥ 1 && all ≥ 2) || (inPhrase && under ≥ 1)
+
+/-- The sentence with `and` for each `and that` behind the words of a condition, `provided that $A$ and that $B$`, `such that $A$, and that $B$ if $C$`. `none` where there is no such place: behind
+`Suppose that $A$` or `it follows that $A$`, `and that` goes on with these words. -/
+def plainAnd (ts : List PTok) : Option (List PTok) :=
+  -- (`If there is no $k$ with $A$ and that $B$, then $C$`: in front of `then` and `we have` no statement of its own begins)
+  let closed (r : List PTok) : Bool := (r.zip (r.drop 1 ++ r.take 1)).any fun (a, b) => Grammar.textWord a == some w!"then" || (Grammar.textWord a == some w!"we" && Grammar.textWord b == some w!"have")
+  -- (`outer`: whether such words stand in front; `cond`: whether the last words begin a condition; the word before)
+  let rec go : Bool → Bool → Codes → List PTok → List PTok
+    | _, _, _, [] => []
+    | outer, cond, before, t :: r =>
+      let w := (Grammar.textWord t).getD []
+      if w == w!"that" then
+        if before == w!"and" then (if cond && !outer && !closed r then go outer cond w r else t :: go outer cond w r)
+        else if [w!"such", w!"provided", w!"assuming", w!"so"].contains before then t :: go outer true w r
+        else t :: go true cond w r
+      else if [w!"if", w!"when", w!"whenever", w!"unless", w!"iff"].contains w then t :: go outer true w r
+      else if w == w!"then" then t :: go outer false w r
+      else t :: go outer cond w r
+  let ts' := go false false [] ts
+  if ts'.length == ts.length then none else some ts'
+
+/-- The sentence with `if` for `whenever` or `when`, where no other word begins a condition and the letters of the first formula behind it are all `known`: `whenever $x>0$` with a new `x` is a range. -/
+def withIf (known : List Codes) (ts : List PTok) : Option (List PTok) := do
+  let conditions : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"once", w!"suppose", w!"exactly", w!"precisely"]
+  let is (ws : List Codes) (t : PTok) : Bool := (Grammar.textWord t).any ws.contains
+  let [i] := (List.range ts.length).filter fun i => ts[i]?.any (is conditions) | none
+  let t ← ts[i]?
+  if !is [w!"whenever", w!"when"] t then none
+  let φ := ((ts.drop (i + 1)).dropWhile (!·.math)).takeWhile (·.math)
+  let letters := (φ.zip (φ.drop 1)).filterMap fun (p, q) => match p.tok with
+    | .mvar c => if q.tok == .msym 95 then none else some [c]
+    | .cmd n => if Grammar.isLetterName n then some (Math.cmdKey n) else none
+    | _ => none
+  if letters.isEmpty || !letters.all known.contains then none
+  some (ts.take i ++ W t.pos w!"if" :: ts.drop (i + 1))
+
+/-- A conclusion about the letters of a condition that says nothing, `$x=x\land y=y$`, with the letters of `known` alone if it names one. `members`: about a member `$a_1=a_1$` of a sequence of `known`. -/
+def neutralClaim (known : List Codes) (cond : List PTok) (members : Bool := false) : List PTok :=
+  let ms := (segs cond).flatMap fun s => if s.1 then s.2 else []
+  let letters := ((ms.zip (ms.drop 1)).filterMap fun (p, q) =>
+    let isLetter : Bool := match p.tok with | .mvar _ => true | .cmd n => Grammar.isLetterName n | _ => false
+    if isLetter && q.tok != .msym 95 then some p.tok else none).eraseDups
+  let held := letters.filter fun t => known.contains (symKey ⟨t, 0, true⟩)
+  let letters := (if held.isEmpty then letters else held).take 6
+  let at' := (cond.head?.map (·.pos)).getD 0
+  let mk (t : Tok) : PTok := ⟨t, at', true⟩
+  let first : Option Tok := if !members then none else (ms.zip (ms.drop 1)).findSome? fun (p, q) => if q.tok == .msym 95 && known.contains (symKey p) then some p.tok else none
+  if let some t := first then [mk .mopen, mk t, mk (.msym 95), mk (.mnum 1), mk (.msym 61), mk t, mk (.msym 95), mk (.mnum 1), mk .mclose] else
+  if members || letters.isEmpty then [] else mk .mopen :: ((letters.map fun t => [mk t, mk (.msym 61), mk t]).intersperse [mk (.cmd w!"land")]).flatten ++ [mk .mclose]
+
+/-- The parts of a formula of the line that a comma and a wide space divide as formulas of their own, where the last one says over what a letter ranges: `$u(x)\le x$, $x\in A$` for
+`$u(x)\le x,\quad x\in A$`. -/
+def wideApart (ts : List PTok) : List PTok := (segs ts).flatMap fun s =>
+  match s.2.head?, s.2.getLast? with
+  | some o, some c =>
+    if !s.1 || o.tok != .mopen || !s.2.any isWide then s.2 else
+    let ps := ((partsTop isWide 0 [] (inner s.2)).map trimSpaces).filter (!·.isEmpty)
+    if ps.length < 2 || !ps.dropLast.all (fun p => p.getLast?.any (·.tok == .msym 44)) || !ps.getLast?.any (fun p => !(rangeOf p).1.isEmpty) then s.2 else
+    ps.zipIdx.flatMap fun (p, i) =>
+      let pos := (p.head?.map (·.pos)).getD o.pos
+      if i + 1 == ps.length then ⟨.mopen, pos, true⟩ :: p ++ [c] else (if i == 0 then o else ⟨.mopen, pos, true⟩) :: p.dropLast ++ [⟨.mclose, ((p.getLast?.map (·.pos)).getD pos), true⟩, comma ((p.getLast?.map (·.pos)).getD pos)]
+  | _, _ => s.2
+
+/-- Whether a display only sets statements beside each other, with nothing or `and` between them: `\[A,\qquad B\]`, `\[A\quad\text{and}\quad B\]`. -/
+def sideBySide (seg : List PTok) : Bool := (displayAsText seg).any fun ts => ts.all fun p => p.math || match p.tok with
+  | .mopen | .mclose | .punct 44 => true
+  | .word w => [w!"and", w!"that"].contains (Grammar.lower w)
+  | _ => false
+
 /-- These displays as pieces of the line, `$A$ if $B$`. -/
 def joinedInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 && joinsStatements s.2 then (displayAsText s.2).getD s.2 else s.2
@@ -560,8 +1042,31 @@ def joinedInline (ts : List PTok) : List PTok :=
 def displaysInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 then (displayAsText s.2).getD s.2 else s.2
 
+/-- The words and the formulas of a display one after another, whatever its rows and spaces are, and `\forall` as words: to look for a wording in it, and not to read it. -/
+def displayPieces (seg : List PTok) : List PTok :=
+  let close (cur out : List PTok) : List PTok :=
+    let cur := (cur.reverse.dropWhile fun t => [Tok.msym 44, .msym 46, .msym 59, .msym 58].contains t.tok).reverse
+    match cur.head?, cur.getLast? with
+    | some a, some b => out ++ ⟨.mopen, a.pos, true⟩ :: cur ++ [⟨.mclose, b.pos, true⟩]
+    | _, _ => out
+  -- (the first number: 1 behind `\text`, 2 inside its braces)
+  let body := seg.filter fun t => match t.tok with | .begin _ | .finish _ => false | _ => true
+  let r := body.foldl (fun (acc : Nat × List PTok × List PTok) t =>
+    let (box, cur, out) := acc
+    if box == 2 then (if t.tok == .rbrace then (0, [], out) else (2, [], out ++ [match t.tok with | .word _ => { t with math := false } | _ => t]))
+    else if box == 1 && t.tok == .lbrace then (2, [], out)
+    else if isWide t || t.tok == .msym 38 || t.tok == .csym 92 then (0, [], close cur out)
+    else match t.tok with
+      | .word _ => (0, [], close cur out ++ [{ t with math := false }])
+      | .cmd n => if n == w!"text" then (1, [], close cur out) else if n == w!"forall" then (0, [], close cur out ++ [W t.pos w!"for", W t.pos w!"all"]) else (0, cur ++ [t], out)
+      | _ => (0, cur ++ [t], out)) (0, [], [])
+  close r.2.1 r.2.2
+
+/-- Whether a piece of a sentence is a display. -/
+def isDisplay (s : Bool × List PTok) : Bool := s.1 && s.2.head?.any fun o => match o.tok with | .begin _ => true | _ => false
+
 /-- The displays of one formula that go on with a range, `$a+b>2$ for all $a>1$ and \[b>1\]`, as formulas of the line: nothing but the place of the formula is
-different in print, and the sentence is read, or refused, as in the line. -/
+different in print, and the sentence is read, or refused, as in the line. The label of such a display names no statement. -/
 def rangeDisplaysInline (ts : List PTok) : List PTok :=
   let ss := segs ts
   let shown (seg : List PTok) : Bool := seg.head?.any fun o => match o.tok with | .begin _ => true | _ => false
@@ -578,7 +1083,7 @@ def rangeDisplaysInline (ts : List PTok) : List PTok :=
   unsegs (ss.zipIdx.map fun (s, i) =>
     if !s.1 || !shown s.2 || !(ss[i - 1]?).any (fun w => !w.1 && joins w.2) || !single s.2 then s else
     match ((ss.take (i - 1)).reverse.find? fun w => !w.1 && !listed w.2) with
-    | some (_, front) => if ranged front then (true, (displayAsText s.2).getD s.2) else s
+    | some (_, front) => if ranged front then (true, ((displayAsText s.2).map (·.filter fun p => match p.tok with | .ref .label _ => false | _ => true)).getD s.2) else s
     | none => s)
 
 def isRelTok (t : Tok) : Bool := match t with
@@ -587,8 +1092,34 @@ def isRelTok (t : Tok) : Bool := match t with
       w!"ne", w!"neq", w!"equiv", w!"sim", w!"simeq", w!"cong", w!"approx", w!"subset", w!"subseteq",
       w!"supset", w!"supseteq", w!"to", w!"mapsto", w!"ll", w!"gg", w!"lesssim", w!"gtrsim", w!"propto",
       w!"iff", w!"implies", w!"Rightarrow", w!"Leftrightarrow", w!"rightarrow", w!"longrightarrow",
-      w!"longmapsto", w!"mid", w!"asymp", w!"prec", w!"succ"].contains n
+      w!"longmapsto", w!"mid", w!"asymp", w!"prec", w!"succ"].contains n || strokedSigns.contains n
   | _ => false
+
+/-- Whether a display says the same with its formulas in the line: one formula, alone or with words behind it, or a list with `and` before its last formula. Several formulas side by side, or a
+range without words, are read as a display: `\[x>1,\qquad x\in\mathbb{Z}\]` has no word that says what the second formula is. -/
+def wordsKept (seg : List PTok) : Bool := match displaySides seg with
+  | some ([_], .none) | some ([_], .words _) => true
+  | some (_, last) => last.opening.head? == some w!"and"
+  | none => false
+
+/-- Whether a display holds several equations side by side, and nothing else: `\[c=a+b,\qquad \gcd(a,b)=1\]`. -/
+def onlyEquations (seg : List PTok) : Bool := match displaySides seg with
+  | some (sides, .none) => sides.length > 1 && sides.all fun q =>
+    let rels := (withTop 0 q).filterMap fun (p, top) => if top && isRelTok p.tok then some p.tok else none
+    rels == [Tok.msym 61] || rels == [Tok.cmd w!"coloneqq"]
+  | _ => false
+
+/-- Whether the `i`-th piece of a sentence is a display of equations directly behind `let`, `Let \[c=a+b,\qquad \gcd(a,b)=1.\]`: each of them defines a name, or is a condition on letters in
+force where it has an operation on its left side, as it is in the line. -/
+def letEquations (ss : List (Bool × List PTok)) (i : Nat) : Bool :=
+  i > 0 && (ss[i]?).any (fun s => s.1 && onlyEquations s.2) && match (((ss[i - 1]?).bind fun (s : Bool × List PTok) => s.2.getLast?).map PTok.tok : Option Tok) with
+    | some (.word v) => [w!"let", w!"set", w!"put", w!"define", w!"take", w!"fix", w!"choose"].contains (Grammar.lower v)
+    | _ => false
+
+/-- `displaysInline`, for the displays that say the same there (`wordsKept`, `letEquations`). -/
+def displaysAsLine (ts : List PTok) : List PTok :=
+  let ss := segs ts
+  ss.zipIdx.flatMap fun (s, i) => if s.1 && (wordsKept s.2 || letEquations ss i) then (displayAsText s.2).getD s.2 else s.2
 
 /-- A formula in its parts: what opens it (with the labels of a display), its tokens without the
 punctuation at their end, and what closes it. Not a display of several rows. -/
@@ -1755,12 +2286,12 @@ def satisfyForm (body : List PTok) : Option (List PTok) := do
   if (segs objs).any (fun x => !x.1 && x.2.any fun p => isWs p [w!"with", w!"such", w!"that", w!"of", w!"in", w!"on"]) then none
   -- (`All real numbers $x$ satisfy $x>a$ if and only if $a<0$.`: the second side is about no `x`, and so the phrase belongs to the first)
   -- (the letters of the phrase are those in front of the relation, `x` of `all $x\in A$`)
-  let letters (q : List PTok) : List Nat := q.filterMap fun p => match p.tok with | .mvar c => some c | _ => none
+  let letters (q : List PTok) : List Codes := q.filterMap fun p => match p.tok with | .mvar c => some [c] | .cmd n => if Grammar.isLetterName n then some (Math.cmdKey n) else none | _ => none
   let ls := (segs objs).flatMap fun x => if !x.1 then [] else
     let own := letters (x.2.takeWhile (!isRelTok ·.tok))
     if own.isEmpty then letters x.2 else own
   let link := after.dropWhile fun p => !isWs p [w!"iff", w!"only", w!"precisely", w!"exactly", w!"implies", w!"imply"]
-  let about (q : List PTok) : Bool := q.any fun p => match p.tok with | .mvar c => ls.contains c | _ => false
+  let about (q : List PTok) : Bool := (letters q).any ls.contains
   if !link.isEmpty && !about link then none
   -- (`All real numbers $x$ satisfy $x^2\ge0$, and $B$ is not empty.`: nor is the statement after `and`. So of every further statement, but for the
   -- formulas of `satisfy $x>0$ and $x<a$ and $a>1$`, the objects of the verb)
@@ -1793,7 +2324,7 @@ def statementForms (avoid : List Codes) (toks : List PTok) : List (List (List PT
   let body := led.getD body0
   let one (o : Option (List PTok)) : List (List (List PTok)) := (o.map ([·])).toList
   -- (`If $a>0$, then the equation $x^2=a$ has a solution`: the letters of the condition are no unknowns)
-  let after (front : List PTok) : List Codes := avoid ++ front.filterMap fun p => match p.tok with | .mvar c => some [c] | _ => none
+  let after (front : List PTok) : List Codes := avoid ++ front.filterMap fun p => match p.tok with | .mvar c => some [c] | .cmd n => if Grammar.isLetterName n then some (Math.cmdKey n) else none | _ => none
   -- (the forms of a statement that may stand after `If A, then`)
   let inner (avoid : List Codes) (b : List PTok) : List (List (List PTok)) :=
     -- (`$2^a+x^2$ has no real zeros when A and … when B`: each part in the words of `solutionForm`)

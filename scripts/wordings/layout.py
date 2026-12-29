@@ -125,10 +125,51 @@ def theorem(text, new):
     return new if "\\begin{" in text or "\\begin{" not in new else "\\begin{theorem}\n" + new + "\n\\end{theorem}"
 
 
+def accents(report):
+    """A report in which a definition with an accent is the operation: `\\bar x` may be `bar` said of `x`, or the name `\\bar{x}`."""
+    said = lambda text: re.sub(r"\\(bar|hat|tilde)\{\w\}(?=\(|$)", r"\1", text)
+    return dict(
+        report, claims=[said(c) for c in report["claims"]], definitions=[dict(d, name=said(d["symbol"]), symbol=said(d["symbol"])) for d in report["definitions"]]
+    )
+
+
+def statements(claim):
+    """The claims `A` and `B` of a claim `A \\land B`: a display of two statements is one claim, and the line has one for each."""
+    depth, start, cuts = 0, 0, []
+    for m in re.finditer(r"\\left|\\right|[({\[]|[)}\]]|,\\ |\\land\b|\\lor\b|\\Rightarrow\b|\\Leftrightarrow\b|\\exists\b", claim):
+        t = m.group()
+        if t in "({[":
+            depth += 1
+        elif t in ")}]":
+            depth -= 1
+        elif depth == 0 and t == ",\\ ":
+            start, cuts = m.end(), []
+        elif depth == 0 and t == "\\land":
+            cuts.append(m.span())
+        elif depth == 0 and t in ("\\lor", "\\Rightarrow", "\\Leftrightarrow", "\\exists"):
+            return [claim]
+    ends = [a for a, _ in cuts] + [len(claim)]
+    return [claim[:start] + claim[a:b].strip() for a, b in zip([start] + [b for _, b in cuts], ends)]
+
+
+INDICES = re.compile(r"\(\\forall (\w)\\in \\mathbb\{R\}\\text\{ with \}\\neg \(\1\\in \\mathbb\{Z\}\\land \d\\le \1\),\\ \w\(\1\)=0\)")
+
+
+def unindexed(claim):
+    """A claim without the words that the terms of a sequence at other numbers than its indices are 0."""
+    s = INDICES.sub("@", claim)
+    return s.replace("@\\land ", "").replace("\\land @", "").replace("\\text{ with }@", "")
+
+
 def same(a, b):
-    """Whether two reports say the same. A claim may have a variable in front of it in one layout that it does not name."""
-    less = [dict(r, claims=[needed(c) for c in r["claims"]]) for r in (a, b)]
-    return pairs.same(a, b) or pairs.same(*less)
+    """Whether two reports say the same. A claim may have a variable in front of it in one layout that it does not name, and one layout may leave
+    out what a sequence is outside of its indices (`such that $x_0=1$ and $x_{n+1}=x_n$ for all $n\\ge0$`)."""
+    less = [dict(accents(r), claims=[needed(c) for c in accents(r)["claims"]]) for r in (a, b)]
+    split = [dict(r, claims=[needed(s) for c in r["claims"] for s in statements(c)]) for r in less]
+    if pairs.same(a, b) or pairs.same(*less) or pairs.same(*split):
+        return True
+    bare = [dict(r, claims=[unindexed(c) for c in r["claims"]]) for r in (a, b)]
+    return (a["claims"] == bare[0]["claims"]) != (b["claims"] == bare[1]["claims"]) and same(*bare)
 
 
 def layouts(text):
