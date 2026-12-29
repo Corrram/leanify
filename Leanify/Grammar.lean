@@ -22,6 +22,15 @@ namespace Grammar
 
 def lower (c : Codes) : Codes := c.map fun x => if 65 ≤ x && x ≤ 90 then x + 32 else x
 
+/-- Whether a command in a formula is a letter: a Greek one, or a letter with a mark, with an index or in a font that is one sign (`x'`, `x_1`, `Math.fusedName`). -/
+def isLetterName (n : Codes) : Bool := Math.greekNames.contains n || Math.isMarked n || Math.isOwnName n || Math.isFontName n
+
+/-- The sign of a name (`Math.keyTok`), also of one with a numeral below it: `x_1`, `\lambda_1` (`Math.isOwnName`). -/
+def nameTok (v : Codes) : Option Tok :=
+  let b := v.takeWhile (· != 95)
+  let i := v.drop (b.length + 1)
+  if !i.isEmpty && i.all fun c => 48 ≤ c && c ≤ 57 then (Math.keyTok b).map fun _ => .cmd ([64, 58] ++ v) else Math.keyTok v
+
 def isSig : List MTok → Bool := fun ts => ts.contains (.cmd w!"to")
 
 /-- Drop a final period or comma of a display (it belongs to the sentence). -/
@@ -132,7 +141,7 @@ def asLimitMT (ts ts2 : List MTok) : Option MT := do
   let i ← ts2.findIdx? (· == .cmd w!"to")
   let v ← match ts2.take i with
     | [.id v] => some v
-    | [.cmd c] => if Math.greekNames.contains c then some ([92] ++ c) else none
+    | [.cmd c] => if isLetterName c then some (Math.cmdKey c) else none
     | _ => none
   let c ← Math.parseFormula (ts2.drop (i + 1))
   -- (the limit exists and is `l`, the marker `@tendsAs`: as a statement it says that the limit
@@ -467,7 +476,7 @@ def binderIn (ts : List MTok) : Option (List Codes × MT) := do
     | .id n :: r => some (n, r)
     | .cmd n :: r => match hatName (.cmd n :: r) with
       | some x => some x
-      | none => if Math.greekNames.contains n then some ([92] ++ n, r) else none
+      | none => if isLetterName n then some (Math.cmdKey n, r) else none
     | _ => none
   -- (with a comma between two of them: `$xy\in A$` is about the product, and introduces no letter)
   let rec names0 : Nat → List MTok → Option (List Codes)
@@ -630,7 +639,7 @@ def bareDomain (v : Codes) : MT :=
 def lettersAlone (ts : List MTok) : Option (List Codes) :=
   match ((Math.commaParts (ts.length + 1) 0 [] ts []).filter (!·.isEmpty)).mapM (fun (p : List MTok) => match p with
     | [.id v] => some v
-    | [.cmd g] => if Math.greekNames.contains g then some (92 :: g) else none
+    | [.cmd g] => if isLetterName g then some (Math.cmdKey g) else none
     | _ => none) with
   | some [] => none
   | r => r
@@ -776,7 +785,7 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
       match textWords tail with
       | ([], _) =>
         -- `φ,\qquad\forall x\in A`: the binder of the formula
-        match tail.head?.bind (fun t => match t with | .cmd q => if Math.isNameCmd q then none else some q | _ => none) with
+        match tail.head?.bind (fun t => match t with | .cmd q => if isLetterName q then none else some q | _ => none) with
         | some q =>
           if q == w!"forall" then (do
             let body ← Math.parseDisplay head
@@ -1598,7 +1607,7 @@ def sufficientBinder (cs : List Chunk) : Option (Bind × List Chunk) := do
   let (ts, r') ← mathChunk (r.drop ws.length)
   let isName (xs : List MTok) : Bool := !xs.isEmpty && xs.all fun t => match t with
     | .id _ | .digit _ | .sym 95 | .lb | .rb => true
-    | .cmd c => Math.greekNames.contains c
+    | .cmd c => isLetterName c
     | _ => false
   let positive := ws.any fun c => match c with | .w w => w == w!"positive" | _ => false
   -- the variable, and whether `0\le v` (rather than `0<v`) bounds it
@@ -1749,7 +1758,7 @@ def seqParenName (n : List MTok) : Bool :=
   n.head? == some (.sym 40) && n.getLast? == some (.sym 41) && n.length ≥ 5 &&
     (n.drop 1).dropLast.contains (.sym 95) && (n.drop 1).dropLast.all fun t => match t with
       | .id _ | .digit _ | .sym 95 | .lb | .rb => true
-      | .cmd c => Math.greekNames.contains c
+      | .cmd c => isLetterName c
       | _ => false
 
 /-- The variables of `a,b`, `a,b\ge1` or `c_1,c_2>0`, each with the bound written after the
@@ -1764,7 +1773,7 @@ def splitVars (ts : List MTok) : Option (List (List MTok)) := do
   -- (each is the name of one variable: no relation, no operation)
   if names.any (fun n => n.isEmpty || (!seqParenName n && n.any fun t => match t with
       | .id _ | .digit _ | .sym 95 | .lb | .rb => false
-      | .cmd c => !Math.greekNames.contains c
+      | .cmd c => !isLetterName c
       | _ => true)) then none
   else some (names.map (· ++ suffix))
 
@@ -1774,7 +1783,7 @@ def joinedVars (cs : List Chunk) : Option (List MTok × List Chunk) := do
   let (ts, r) ← mathChunk cs
   let isName (n : List MTok) : Bool := seqParenName n || (!n.isEmpty && n.all fun t => match t with
     | .id _ | .digit _ | .sym 95 | .lb | .rb => true
-    | .cmd c => Math.greekNames.contains c
+    | .cmd c => isLetterName c
     | _ => false)
   let rec go : Nat → List MTok → List Chunk → List MTok × List Chunk
     | 0, acc, r => (acc, r)
@@ -1805,7 +1814,7 @@ def chainLetters (ts : List MTok) : Option (List Codes) := do
 /-- The name of one variable: a letter, or a letter with a number below it (`a_1`; `a_n` may be a term). -/
 def plainName (ts : List MTok) : Bool := match ts with
   | [.id _] => true
-  | [.cmd c] => Math.greekNames.contains c
+  | [.cmd c] => isLetterName c
   | _ => !(ts.any fun t => (Math.relOf t).isSome) && match Math.parseFormula ts with | some (.sub (.id _) (.num _)) => true | _ => false
 
 /-- What stands between the relations of a formula. -/
@@ -1938,7 +1947,7 @@ def everyOne (r : List Chunk) : Option (Bind × List Chunk) :=
             -- (`all real numbers $a$, $b$ with $a<b$`: the last name before a condition)
             | .m [b] :: r@(.w w :: _) => if w == w!"with" || w == w!"such" then some (acc ++ [[b]], r) else none
             | _ => none
-        let isName (t : MTok) : Bool := match t with | .id _ => true | .cmd c => Math.greekNames.contains c | _ => false
+        let isName (t : MTok) : Bool := match t with | .id _ => true | .cmd c => isLetterName c | _ => false
         let plural := match ws.getLast? with
           | some (.w w) => w.getLast? == some 115
           | _ => false
@@ -2054,7 +2063,7 @@ def everyOne (r : List Chunk) : Option (Bind × List Chunk) :=
     let ws := np.takeWhile fun c => match c with | .w _ | .p 45 => true | _ => false
     if ws.isEmpty then none
     let .m [x] :: post@(.w p :: _) := np.drop ws.length | none
-    if !(match x with | .id _ => true | .cmd c => Math.greekNames.contains c | _ => false) then none
+    if !(match x with | .id _ => true | .cmd c => isLetterName c | _ => false) then none
     if ![w!"with", w!"without", w!"of", w!"in", w!"on", w!"over", w!"at", w!"from"].contains p then none
     if !(post.all fun c => match c with
         | .w w => w != w!"and" && w != w!"such" && w != w!"that" && w != w!"which"
@@ -3396,7 +3405,7 @@ def rangeAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
         | some (.p 44), some (.w a), _ => quant a
         | some (.w _), some (.m ts), _ => ts.length ≥ 3 && ts.all fun t => match t with
           | .id _ | .sym 44 => true
-          | .cmd c => Math.greekNames.contains c
+          | .cmd c => isLetterName c
           | _ => false
         | _, _, _ => false
       if !(several || commaList || commaInside || contR.isSome) then none
@@ -7095,7 +7104,7 @@ def restatesAll (a r : List Chunk) : Bool :=
   let defining := [w!"called", w!"call", w!"say", w!"said"]
   let binders := [w!"every", w!"each", w!"all", w!"any", w!"some", w!"no", w!"there"]
   let letters (cs : List Chunk) : List MTok := cs.flatMap fun c => match c with
-    | .m ts => ts.filter fun t => match t with | .id _ => true | .cmd n => Math.greekNames.contains n | _ => false
+    | .m ts => ts.filter fun t => match t with | .id _ => true | .cmd n => isLetterName n | _ => false
     | _ => []
   -- (the letters after the first word that binds)
   let bound := letters (a.dropWhile fun c => match c with | .w w => !binders.contains (lower w) | _ => true)
@@ -8005,7 +8014,7 @@ def nounVar (cs : List Chunk) : Option (List Chunk × List Chunk) :=
   -- (a letter, also a Greek one: `a real number $\lambda$`)
   let letter : Option (MTok × List Chunk) := match cs.drop ws.length with
     | .m [.id v] :: r => some (.id v, r)
-    | .m [.cmd c] :: r => if Math.greekNames.contains c then some (.cmd c, r) else none
+    | .m [.cmd c] :: r => if isLetterName c then some (.cmd c, r) else none
     | _ => none
   if let some (v, r) := letter then
     -- (`a subset $A$ of $X$`, `a point $x$ in $X$`, `a relation $\sim$ on $X$`: the complement
@@ -8294,7 +8303,7 @@ def condVars (cs : List Chunk) : Option (List (MTok × Option (MT × List MTok))
   let one (ts : List MTok) : Option (MTok × Option (MT × List MTok)) :=
     match ts with
     | [t@(.id _)] => some (t, none)
-    | [t@(.cmd c)] => if Math.greekNames.contains c then some (t, none) else none
+    | [t@(.cmd c)] => if isLetterName c then some (t, none) else none
     | _ => do
       let m ← Math.parseFormula ts
       let .chain (.id x) [_] := m | none
@@ -8367,7 +8376,7 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
       let ns := ts.filter (· != .sym 44)
       if !ns.isEmpty && ns.length * 2 == ts.length + 1 && (ns.all fun t => match t with
         | .id _ => true
-        | .cmd c => Math.greekNames.contains c
+        | .cmd c => isLetterName c
         | _ => false) then some ns else none
     let rec letters : Nat → List Chunk → List MTok → Option (List MTok × List Chunk)
       | 0, _, _ => none
@@ -8861,7 +8870,7 @@ index, and the formula with the name alone. -/
 def familyVar (ts : List MTok) : Option (Codes × Codes × List MTok) :=
   let name (t : MTok) : Option Codes := match t with
     | .id a => some a
-    | .cmd c => if Math.greekNames.contains c then some (92 :: c) else none
+    | .cmd c => if isLetterName c then some (Math.cmdKey c) else none
     | _ => none
   match ts with
   | t :: .sym 95 :: .lb :: .id n :: .rb :: more => (name t).map (·, n, t :: more)
@@ -9521,7 +9530,7 @@ def description (s : MT) (cs : List Chunk) : Option (DescKind × List Chunk × O
   if np.isEmpty then none else
   let letter (ts : List MTok) : Option Codes := ts.findSome? fun t => match t with
     | .id v => some v
-    | .cmd g => if Math.greekNames.contains g then some (92 :: g) else none
+    | .cmd g => if isLetterName g then some (Math.cmdKey g) else none
     | _ => none
   let rec head : Nat → MT → Option Codes
     | 0, _ => none
@@ -10809,7 +10818,7 @@ def statesBehindIf (b : List Chunk) : Bool :=
 `$f$ is increasing, that is, $f(x)\le f(y)$ for $x\le y$`, and the forms that put the condition first do not read the sentence. -/
 def restatesApart (a b : List Chunk) : Bool :=
   let letters (cs : List Chunk) : List MTok := cs.flatMap fun c => match c with
-    | .m ts | .d ts _ => ts.filter fun t => match t with | .id _ => true | .cmd n => Math.greekNames.contains n | _ => false
+    | .m ts | .d ts _ => ts.filter fun t => match t with | .id _ => true | .cmd n => isLetterName n | _ => false
     | _ => []
   let named := letters b
   (List.range a.length).any fun k => match a.drop k with
@@ -14336,7 +14345,7 @@ def complementLetters : Option Codes → Option Bool → List PTok → List Code
     if t.tok == .mopen then complementLetters last (some (last.any complementWords.contains && !saysOf (ts.takeWhile (·.tok != .mclose)))) ts
     else if t.tok == .mclose then complementLetters none none ts
     else match inside with
-      | some b => (if b then (match t.tok with | .mvar c => [[c]] | .cmd c => if Math.greekNames.contains c then [92 :: c] else [] | _ => []) else []) ++
+      | some b => (if b then (match t.tok with | .mvar c => [[c]] | .cmd c => if isLetterName c then [Math.cmdKey c] else [] | _ => []) else []) ++
           complementLetters last inside ts
       | none => complementLetters (textWord t) none ts
 
@@ -14366,7 +14375,7 @@ def describedLetter (look inside : Bool) (last k : Option Codes) : List PTok →
         describedLetter false true (some []) (match ts with
           | u :: _ => (match u.tok with
             | .mvar c => some [c]
-            | .cmd c => if Math.greekNames.contains c then some (92 :: c) else none
+            | .cmd c => if isLetterName c then some (Math.cmdKey c) else none
             | _ => none)
           | [] => none) ts
       else describedLetter look true (some []) k ts
@@ -14400,7 +14409,7 @@ def restricts (pre cond : List PTok) : Bool := conditionOpen 0 false pre || matc
       (let given := complementLetters none none np
        let own := cond.filterMap fun t => if !t.math then none else match t.tok with
          | .mvar c => some [c]
-         | .cmd c => if Math.greekNames.contains c then some (92 :: c) else none
+         | .cmd c => if isLetterName c then some (Math.cmdKey c) else none
          | _ => none
        own.isEmpty || !own.all given.contains)
   | _ => false
@@ -14415,7 +14424,7 @@ def aboutRange (pre cond : List PTok) : Bool :=
   let is (ws : List Codes) (t : PTok) : Bool := (textWord t).any ws.contains
   let letters (ts : List PTok) : List Codes := ts.filterMap fun t => if !t.math then none else match t.tok with
     | .mvar c => some [c]
-    | .cmd c => if Math.greekNames.contains c then some (92 :: c) else none
+    | .cmd c => if isLetterName c then some (Math.cmdKey c) else none
     | _ => none
   let front := pre.takeWhile fun t => !is [w!"be", w!"with", w!"such", w!"satisfying", w!"for", w!"where", w!"whose"] t
   let ranged := letters ((pre.drop front.length).dropWhile fun t => !is [w!"for", w!"every", w!"each", w!"all", w!"any", w!"some", w!"no", w!"whenever", w!"there"] t)
@@ -14433,7 +14442,7 @@ def describedLetters (pre : List PTok) : List Codes :=
       if last.any complementWords.contains then go n none (ts.drop (body.length + 1)) else
         (body.takeWhile fun u => u.tok != .cmd w!"in" && !saysOf [u]).filterMap fun u => match u.tok with
           | .mvar c => some [c]
-          | .cmd c => if Math.greekNames.contains c then some (92 :: c) else none
+          | .cmd c => if isLetterName c then some (Math.cmdKey c) else none
           | _ => none
   match lastIntroduced false pre none with
   | some (d :: np) =>

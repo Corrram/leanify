@@ -1054,7 +1054,7 @@ def everyParts (e : Env) (is : Items) : Option (Items × Items × Codes) := do
   let [l] := e.introduced np | none
   -- (`every subset of $X$ is open`: `X` is no name of the object)
   if behindOf l np then none
-  let k ← Math.keyTok l
+  let k ← Grammar.nameTok l
   some (say t.pos ph!"for every" ++ np, if vp.head?.any (·.key == w!"satisfies") && ((vp[1]?).any (·.isM) || ((vp[1]?).any (·.isIn [w!"either", w!"both"]) && (vp[2]?).any (·.isM))) then vp.drop 1 else fm t.pos [⟨k, t.pos, true⟩] :: vp, l)
 
 /-- `every $x\in A$ is positive if and only if $2x$ is positive`: a later statement names the object of the phrase, which then stands in front of

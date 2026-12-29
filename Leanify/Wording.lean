@@ -663,7 +663,7 @@ def heldConditions (inForce : List Codes) (ts : List PTok) : List HeldCondition 
   -- letter is an argument of what stands in front of it)
   let letterOf (t : PTok × Bool) : Option Codes := if t.2 then none else match t.1.tok with
     | .mvar c => some [c]
-    | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none
+    | .cmd n => if Grammar.isLetterName n then some (Math.cmdKey n) else none
     | _ => none
   -- (the letters of `xs`, without the one of `\mathbb{R}`)
   let named (xs : List (PTok × Bool)) : List Codes := (xs.foldl (fun (acc : Nat × List Codes) t =>
@@ -873,7 +873,7 @@ def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
   let tail := ((List.range fs.length).reverse.find? fun i => i > lead && ((sign 44 fs[i]? && isWord (ofAll ++ joins) fs[i + 1]?) || sign 59 fs[i]?)).filter fun i =>
     sign 44 fs[i]? && isWord ofAll fs[i + 1]? && !ofLast i
   -- (`$x+c>x$, where $c$ is a positive real number, and $c<1$`: such a clause goes on up to the end with a bound on its letters; a statement behind `where $S=x+1$` is one of its own)
-  let isLetter (t : PTok × Bool) : Bool := !t.2 && match t.1.tok with | .mvar _ => true | .cmd n => Math.greekNames.contains n | _ => false
+  let isLetter (t : PTok × Bool) : Bool := !t.2 && match t.1.tok with | .mvar _ => true | .cmd n => Grammar.isLetterName n | _ => false
   let clause := behind fun i => i > lead && sign 44 fs[i]? && isWord [w!"where"] fs[i + 1]? && !ofLast i &&
     let inside := fs.drop (i + 2)
     let named := inside.takeWhile fun t => !isWord [w!"is", w!"are"] (some t)
@@ -996,7 +996,7 @@ def withIf (known : List Codes) (ts : List PTok) : Option (List PTok) := do
   let φ := ((ts.drop (i + 1)).dropWhile (!·.math)).takeWhile (·.math)
   let letters := (φ.zip (φ.drop 1)).filterMap fun (p, q) => match p.tok with
     | .mvar c => if q.tok == .msym 95 then none else some [c]
-    | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none
+    | .cmd n => if Grammar.isLetterName n then some (Math.cmdKey n) else none
     | _ => none
   if letters.isEmpty || !letters.all known.contains then none
   some (ts.take i ++ W t.pos w!"if" :: ts.drop (i + 1))
@@ -1005,7 +1005,7 @@ def withIf (known : List Codes) (ts : List PTok) : Option (List PTok) := do
 def neutralClaim (known : List Codes) (cond : List PTok) (members : Bool := false) : List PTok :=
   let ms := (segs cond).flatMap fun s => if s.1 then s.2 else []
   let letters := ((ms.zip (ms.drop 1)).filterMap fun (p, q) =>
-    let isLetter : Bool := match p.tok with | .mvar _ => true | .cmd n => Math.greekNames.contains n | _ => false
+    let isLetter : Bool := match p.tok with | .mvar _ => true | .cmd n => Grammar.isLetterName n | _ => false
     if isLetter && q.tok != .msym 95 then some p.tok else none).eraseDups
   let held := letters.filter fun t => known.contains (symKey ⟨t, 0, true⟩)
   let letters := (if held.isEmpty then letters else held).take 6
@@ -2286,12 +2286,12 @@ def satisfyForm (body : List PTok) : Option (List PTok) := do
   if (segs objs).any (fun x => !x.1 && x.2.any fun p => isWs p [w!"with", w!"such", w!"that", w!"of", w!"in", w!"on"]) then none
   -- (`All real numbers $x$ satisfy $x>a$ if and only if $a<0$.`: the second side is about no `x`, and so the phrase belongs to the first)
   -- (the letters of the phrase are those in front of the relation, `x` of `all $x\in A$`)
-  let letters (q : List PTok) : List Nat := q.filterMap fun p => match p.tok with | .mvar c => some c | _ => none
+  let letters (q : List PTok) : List Codes := q.filterMap fun p => match p.tok with | .mvar c => some [c] | .cmd n => if Grammar.isLetterName n then some (Math.cmdKey n) else none | _ => none
   let ls := (segs objs).flatMap fun x => if !x.1 then [] else
     let own := letters (x.2.takeWhile (!isRelTok ·.tok))
     if own.isEmpty then letters x.2 else own
   let link := after.dropWhile fun p => !isWs p [w!"iff", w!"only", w!"precisely", w!"exactly", w!"implies", w!"imply"]
-  let about (q : List PTok) : Bool := q.any fun p => match p.tok with | .mvar c => ls.contains c | _ => false
+  let about (q : List PTok) : Bool := (letters q).any ls.contains
   if !link.isEmpty && !about link then none
   -- (`All real numbers $x$ satisfy $x^2\ge0$, and $B$ is not empty.`: nor is the statement after `and`. So of every further statement, but for the
   -- formulas of `satisfy $x>0$ and $x<a$ and $a>1$`, the objects of the verb)
@@ -2324,7 +2324,7 @@ def statementForms (avoid : List Codes) (toks : List PTok) : List (List (List PT
   let body := led.getD body0
   let one (o : Option (List PTok)) : List (List (List PTok)) := (o.map ([·])).toList
   -- (`If $a>0$, then the equation $x^2=a$ has a solution`: the letters of the condition are no unknowns)
-  let after (front : List PTok) : List Codes := avoid ++ front.filterMap fun p => match p.tok with | .mvar c => some [c] | _ => none
+  let after (front : List PTok) : List Codes := avoid ++ front.filterMap fun p => match p.tok with | .mvar c => some [c] | .cmd n => if Grammar.isLetterName n then some (Math.cmdKey n) else none | _ => none
   -- (the forms of a statement that may stand after `If A, then`)
   let inner (avoid : List Codes) (b : List PTok) : List (List (List PTok)) :=
     -- (`$2^a+x^2$ has no real zeros when A and … when B`: each part in the words of `solutionForm`)

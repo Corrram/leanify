@@ -5490,7 +5490,7 @@ def innerQuantifier (c : Ctx) (pre b : Items) : Step :=
         [[pre ++ say t (ph!"there is" ++ [q]) ++ np ++ say t ph!"such that" ++ r.drop 1]]
       else if (q == w!"every" || q == w!"each") && pre.getLast?.any (·.key == [44]) &&
           (cutLast [ph!"for every", ph!"for all", ph!"for each", ph!"for any"] pre).any (fun (_, _, p) => !has [w!"then"] p) then
-        match Math.keyTok l with
+        match Grammar.nameTok l with
         | some k => [[pre.dropLast ++ say t ph!"and every" ++ np ++ say t ph!"," ++ [fm t [⟨k, t, true⟩]] ++ r]]
         | none => []
       else []
@@ -6570,7 +6570,7 @@ def objectSuch (c : Ctx) (p : Nat) (np vp : Items) : Option Items := do
   if object == true then none
   match ls with
   | [l] =>
-    let k ← Math.keyTok l
+    let k ← Grammar.nameTok l
     -- (`no $x\in S$ with $x>0$ is an integer`: `there is no $x\in S$ such that $x>0$ and $x$ is an integer`)
     let (np, such) : Items × Items := match np.reverse with
       | .mt f :: .wd w t :: r =>
@@ -6623,7 +6623,7 @@ def everyStep (c : Ctx) (pre b : Items) : Step := (do
   if has beyondOne vp then none
   let [l] := subjectLetters c pre (if sized then np.drop 1 else np) | none
   if (afterJoins vp).any fun y => startsClause y && !(lettersIn y).contains l then none
-  let k ← Math.keyTok l
+  let k ← Grammar.nameTok l
   let front := pre ++ say t.pos ph!"for every" ++ np
   if vp.head?.any (·.key == w!"satisfies") && (vp[1]?).any (·.isM) then some [front ++ say t.pos ph!"we have" ++ vp.drop 1] else
   some [front ++ say t.pos ph!"," ++ [fm t.pos [⟨k, t.pos, true⟩]] ++ vp] : Option (List Items)).toList
@@ -6888,7 +6888,7 @@ def listObject (c : Ctx) (o : Items) : Option Items := do
   -- (one formula: `$1\le k\le n$` belongs to `chainObject`)
   if subj.any (fun x => !(x.isM || x.isIn [[44], w!"and"])) || conds.isEmpty ||
     (ms.length == 1 && !conds.any fun ts => newParts c ts > 1 && !(relsOf ts).all isBound) then none
-  let isLetter (t : PTok) : Bool := match t.tok with | .mvar _ => true | .cmd n => Math.greekNames.contains n | _ => false
+  let isLetter (t : PTok) : Bool := match t.tok with | .mvar _ => true | .cmd n => isLetterCmd n | _ => false
   let plain (ts : List PTok) : Bool :=
     let b := bodyOf ts
     b.all (fun t => isLetter t || (match t.tok with
@@ -7450,7 +7450,7 @@ def numeralsOfType (a cond : Items) : Items := Id.run do
         | some (.mnum _) | some (.mvar _) | some .lbrace | some .rbrace => true
         | some (.msym s) => [43, 45, 40, 41, 61, 47, 94, 60, 62].contains s
         | some (.cmd n) => [w!"cdot", w!"times", w!"ne", w!"neq", w!"le", w!"leq", w!"ge", w!"geq"].contains n ||
-            (n == w!"frac" && toks[j + 1]? == some .lbrace) || Math.greekNames.contains n
+            (n == w!"frac" && toks[j + 1]? == some .lbrace) || isLetterCmd n
         | _ => false
       let equation : Bool := (relsOf x).all fun r => [Tok.msym 61, .cmd w!"ne", .cmd w!"neq"].contains r
       if !isStatement x || !plain || ls.contains k then return i
@@ -8154,7 +8154,7 @@ def distinctCondition (is : Items) : Step := (do
   let two := [ph!"for every two distinct", ph!"for any two distinct", ph!"for each two distinct", ph!"for all pairs of distinct",
     ph!"for every pair of distinct", ph!"for any pair of distinct", ph!"for each pair of distinct", ph!"for every two different", ph!"for any two different"]
   let differ (p : Nat) (ls : List Codes) : Option Item := do
-    let toks ← ls.mapM Math.keyTok
+    let toks ← ls.mapM Grammar.nameTok
     let t (k : Tok) : PTok := ⟨k, p, true⟩
     let ne (a b : Tok) : List PTok := [t a, t (.cmd w!"neq"), t b]
     match toks with
@@ -11562,7 +11562,7 @@ def togetherStep (c : Ctx) (is : Items) : Step := (do
   let t (k : Tok) : PTok := ⟨k, p, true⟩
   let whole : Option PTok := match ms with | [ts] => listLetter ts | _ => none
   let ls : List Codes := ms.flatMap fun ts => (singles ts).getD []
-  let toks ← ls.mapM Math.keyTok
+  let toks ← ls.mapM Grammar.nameTok
   if whole.isNone && toks.length < 2 then none
   let objs (np : Items) : Items := say p ph!"let" ++ subj ++ say p ph!"be" ++ np
   let nonzero : Option Items := match whole with
@@ -11866,7 +11866,7 @@ def onStep (c : Ctx) (is : Items) : Step :=
     match (new c φ).filter fun x => isArgument x φ && !Math.isMarked x && !(letters d).contains x && !before.contains x with
     | [] => some (l.take k ++ [fm p ([m (.cmd w!"@on"), m .lbrace] ++ bodyOf φ ++ [m .rbrace, m .lbrace] ++ bodyOf d ++ [m .rbrace])] ++ l.drop (k + 3))
     | [x] => do
-      let t ← Math.keyTok x
+      let t ← Grammar.nameTok x
       some (l.take (k + 1) ++ say p ph!"for all" ++ [fm p ([m t, m (.cmd w!"in")] ++ bodyOf d)] ++ l.drop (k + 3))
     | _ => none
   let out := (List.range is.length).reverse.foldl (fun l k => (merge l k).getD l) is
@@ -13426,7 +13426,7 @@ def writtenDefinition (usual : List PTok → List PTok → List PTok → Bool) (
     if !more.isEmpty then none
     else if !words then if said.all (·.isIn [w!"all", w!"every", w!"each", w!"any", w!"a", w!"an", w!"arbitrary", w!"real", w!"number", w!"numbers"]) then some (bodyOf ts) else none
     else if !reals then none else
-    let names ← vs.mapM fun v => if v.length == 1 || Math.greekNames.contains (v.drop 1) then Math.keyTok v else none
+    let names ← vs.mapM fun v => if v.length == 1 || Math.greekNames.contains (v.drop 1) || v.contains 95 then Grammar.nameTok v else none
     some (((names.map fun t => [at' t]).intersperse [at' (.msym 44)]).flatten ++ [at' (.cmd w!"in"), at' (.cmd w!"mathbb"), at' .lbrace, at' (.mvar 82), at' .rbrace])
   -- (what the words behind an equation say of its letters: the range of `the positive part of a real number $x$`, `some none` for `the positive part of $x$`)
   let toldOf (l : List PTok) (rest : Items) : Option (Option (List PTok)) :=
