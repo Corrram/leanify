@@ -13833,15 +13833,17 @@ refused. Write `For every integer $a$ we have ….`, or leave the condition out.
 `There are integers $m<n$ with …` and `Let $m<n$ be integers.` Behind `all`, letters of one kind
 share the noun (`for all primes $a\ne b$`), and the `x` of `for all primes $p\le x$` is a real
 number. Behind `any two` and `given`, the noun is said of both letters. A letter that a `Let`, a
-`Suppose` or a phrase around the statement has introduced keeps its meaning wherever it stands:
+`Suppose` or a phrase around the statement has introduced keeps its meaning:
 `There is an integer $N$ such that for all integers $n>N$ we have …`, and `for all integers
-$n\le k\le2n$` and `for all real numbers $a<x<b$` introduce `k` and `x` alone where `n`, `a` and `b`
-are known. So do the constants in `for all real numbers $\pi<x<2\pi$`, `$x>e$` and `$1<x<e$`. These
-cases are refused:
+$n\le k\le2n$`, `for all real numbers $a<x$` and `for all real numbers $x<a<y$` introduce only `k`,
+`x`, and `x` and `y`, where `n` and `a` are known. So do the constants in `for all real numbers
+$\pi<x<2\pi$`, `$x>e$` and `$1<x<e$`. Behind a number and in front of a new letter, a known letter is
+one of the phrase: `for all real numbers $0<x<y$` introduces `x` and `y`. These cases are refused:
 
-* The known letter stands in front of a single new one, or in the middle: `For all $a<x$ we have …`
-  and `Every real number $a<x$ satisfies …` after `Let $a$ be a positive real number.`, and `for all
-  $x<a<y$`. Write `for all $x>a$`, and `for all real numbers $x$ and $y$ with $x<a<y$`.
+* The known letter stands in front of a single new one, and no noun in the plural stands there:
+  `For all $a<x$ we have …` and `Every real number $a<x$ satisfies …` after `Let $a$ be a positive real
+  number.` The words may introduce `a` too, and its bound would be lost. Write `for all $x>a$`. (After
+  `Let $a$ be a real number.` nothing is lost, and the sentence is read.)
 * Both letters have a meaning. The plural does not say which of them it introduces. So it is with
   `for all $x<y$` in an assumption or a condition whose statement names both, and with
   `Let $x,y>0$. Then $x^2\le y^2$ for all $x\le y$.` Write `whenever $x\le y$` for the `x` and `y`

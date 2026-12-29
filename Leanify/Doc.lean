@@ -48561,7 +48561,8 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
     let (c, _) ← acc
     let r := read c ts
     if r.wasRead then some (r, (r.st.claims.drop c.st.claims.length).map Compile.claimForm) else none) (some (c, []))
-  (Flex.heldConditions (Flex.punctuationOut s.toks)).findSome? fun k => do
+  let inForce := c.st.envBinders.map (·.name) ++ (c.st.fixedAt s.ctx.sec).map (·.name) ++ c.st.globs.map (·.key)
+  (Flex.heldConditions inForce (Flex.punctuationOut s.toks)).findSome? fun k => do
     if !Flex.mixesLinks (!k.before.isEmpty) k.cond && !k.more then none
     let (c1, _) ← run c k.before
     let at' := (k.cond.head?.map (·.pos)).getD s.start
@@ -48571,7 +48572,6 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
     let mine (xs ys : List (List Ty × List Tm × Tm)) : List (List Ty × List Tm × Tm) := if k.more then xs.take ys.length else xs
     -- (`$D$ for every real number $x$ with $x>a$ if $a>1$`: as `Suppose that $a>1$. Then $D$ for every real number $x$ with $x>a$.` Not with a letter that nothing introduces, and that the
     -- range names too, `for all real numbers $a,b$ such that $ax>b$ if $x>1$`: it can be a condition of the range)
-    let inForce := c.st.envBinders.map (·.name) ++ (c.st.fixedAt s.ctx.sec).map (·.name) ++ c.st.globs.map (·.key)
     if let some e := k.apart.filter fun e => !Flex.mixesLinks true e.range && e.shared.all inForce.contains then
       let d := Flex.neutralClaim known (e.range ++ e.last)
       if d.isEmpty then none
