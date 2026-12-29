@@ -1720,7 +1720,7 @@ def linkedFronts (known : List Codes) (ts : List PTok) : List (List PTok × Bool
     let mark ← r.head?
     let r ← if mark.key == [44] then (if (r[1]?).any (·.isIn links) && !starts [[44], w!"or"] r || starts [[44], w!"or", w!"equivalently"] r then some (r.drop 1) else none) else
       if mark.key == [59] then some (r.drop 1) else after [ph!"because", ph!"since", ph!"as well as", ph!"and such that", ph!"and also such that"] r
-    if i == 0 || (is[i - 1]?).any (·.isIn [[44], [59]]) || inCondition i then none
+    if i == 0 || (is[i - 1]?).any (·.isIn [[44], [59]]) || inCondition i || starts ph!"and that" r then none
     -- (`$f$ is continuous as well as bounded if $C$`: no further statement)
     let said := r.takeWhile fun x => !x.isIn conditions
     -- (`$x>0$, $y>0$, and $z>0$ imply $x+y+z>0$`)
@@ -1732,8 +1732,11 @@ def linkedFronts (known : List Codes) (ts : List PTok) : List (List PTok × Bool
       ((r[k + 1]?).any (·.isIn (w!"where" :: conditions)) || starts ph!"as long as" (r.drop (k + 1)) || starts ph!"so long as" (r.drop (k + 1)))
     let a := is.take i
     let named : Bool := (boundIn known a ++ quantified a).any (lettersIn r).contains
-    -- (`there is $t$ with $f(t)=0$ if $x\ne0$, where $t>x$`. Else a where-clause introduces a letter of its own)
-    if behindComma || ((r.head?).any (·.key == w!"where") && !(named && has [w!"there", w!"some"] a && has conditions a)) then none
+    -- (`there is $t$ with $f(t)=0$ if $x\ne0$, where $t>x$`. Else a where-clause introduces a letter of its own, or it is about one of a range: `there is $y$ with $y\ge x$ for all real numbers $x$,
+    -- where $x$ is negative`)
+    let objects : List Codes := (List.range a.length).flatMap fun k => if (a[k]?).any (·.isIn [w!"there", w!"some"]) then
+      (match (a.drop (k + 1)).find? (·.isM) with | some (.mt ts) => (match introNames ts with | [] => (singles ts).getD [] | ns => ns) | _ => []) else []
+    if behindComma || ((r.head?).any (·.key == w!"where") && !((lettersIn r).any (fun v => objects.contains v && !known.contains v) && has conditions a)) then none
     -- (`there is no $k$ such that $B_1$, and such that $B_2$`: nothing is claimed of `$B_1$` alone. With a condition on the letters in force at the end, `if $n>1$`, the sentence is refused)
     let counted : Bool := (List.range a.length).any fun k => (a[k]?).any (·.isIn [w!"no", w!"most", w!"least", w!"many", w!"few", w!"exactly", w!"precisely", w!"unique"]) &&
       !(a[k + 1]?).any (·.isIn conditions)

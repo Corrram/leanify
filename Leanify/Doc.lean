@@ -30072,9 +30072,9 @@ def namedConclusions : Nat → List (Ty × Codes) × List Tm × Tm → List Tm
       | (ts, hs, .and a b) => namedConclusions f (ts, hs, a) ++ namedConclusions f (ts, hs, b)
       | x => [named x]
 
-/-- A statement with each letter under its name: its conditions, and what it says under them. `vars`: the letters of its first variables. -/
-def statementWhole (vars : List Codes) (t : Tm) : List Tm × Tm :=
-  let named (ts : List (Ty × Codes)) (t : Tm) : Tm := (relocate (ts.zipIdx.map fun ((ty, v), i) => some (letterGlob ty v (ts.length - 1 - i))) t).getD t
+/-- A statement with each letter under its name: its conditions, and what it says under them. `vars`: the letters of its first variables. `alike`: the variables without a letter under one name. -/
+def statementWhole (vars : List Codes) (t : Tm) (alike : Bool := false) : List Tm × Tm :=
+  let named (ts : List (Ty × Codes)) (t : Tm) : Tm := (relocate (ts.zipIdx.map fun ((ty, v), i) => some (letterGlob ty v (if alike then 0 else ts.length - 1 - i))) t).getD t
   let rec peel : Nat → List (Ty × Codes) → List Codes → List Tm → Tm → List Tm × Tm
     | 0, ts, _, hs, t => (hs, named ts t)
     | f + 1, ts, vs, hs, t => match t with
@@ -30155,17 +30155,20 @@ def stateBehind (c : SentCtx) (now : St) : List Codes × Tm :=
     | .error _ => []
   (letters.map (·.name), wrap letters (assumed.foldr Tm.imp .tt))
 
-/-- What is known of the letters in force behind the sentence `c.idx`, and what it assumes, each letter under its name. Without the words that a number is an integer, and that a function
-is `0` outside its domain. -/
-def knownBehind (c : SentCtx) (now : St) : List Tm :=
-  let (names, t) := stateBehind c now
+/-- The conditions of a statement, each letter under its name (`statementWhole`). Without the words that a number is an integer (`kinds`: with them), and that a function is `0` outside its domain. -/
+def namedConditions (vars : List Codes) (t : Tm) (kinds : Bool := false) : List Tm :=
   let rec outside : Tm → Bool
     | .all _ b => outside b
     | .imp (.not _) (.eq _ (.num 0)) => true
     | _ => false
-  let (hs, _) := statementWhole names (withoutInts t)
+  let (hs, _) := statementWhole vars (if kinds then natsAsInts t else withoutInts t) true
   -- (`$A(n)$ and $B$ for all $n$` is `$A(n)$ for all $n$` and `$B$`)
   (hs.filter (!outside ·)).flatMap fun h => namedConclusions 64 (statementNamed [] h)
+
+/-- What is known of the letters in force behind the sentence `c.idx`, and what it assumes, each letter under its name (`namedConditions`). -/
+def knownBehind (c : SentCtx) (now : St) (kinds : Bool := false) : List Tm :=
+  let (names, t) := stateBehind c now
+  namedConditions names t kinds
 
 /-- The letters of a statement, by their names, that are numbers, and those of them of which it says that they are integers or natural numbers. -/
 def integersIn (vars : List Codes) (t : Tm) : List Codes × List Codes :=
@@ -48591,6 +48594,38 @@ def besideExists : Nat → Tm → List Tm
     | .ex _ p => t :: ((p.conjuncts.flatMap (besideExists f)).filter (!Compile.usesLoc 0 ·)).map (Tm.subst (.num 0) 0)
     | t => [t]
 
+/-- Whether the statement `b` says what `a` says, and perhaps more of the objects that `a` binds: `∃ t, A ∧ B` and `∃ t, A ∧ (C → B)` for `∃ t, A`, not `C → ∃ t, A ∧ B`. So on a side of `↔`, in a
+condition and under other quantifiers, and for the number of the objects (`infinitely many $p$ such that $A$, and $B$`). -/
+def Compile.holdsMore : Nat → Tm → Tm → Bool
+  | 0, a, b => a == b
+  | f + 1, a, b =>
+    -- (`there is exactly one`: that there is no other)
+    let unique (t : Tm) : Bool := match t with | .all _ (.imp _ (.eq (.loc 0) (.loc 1))) => true | _ => false
+    Compile.sameTruth 4 [a] [b] || match a, b with
+      | .all s p, .all t q => s == t && Compile.holdsMore f p q
+      | .ex s p, .ex t q => s == t && p.conjuncts.all fun p => q.conjuncts.any fun q => (unique p && unique q) || Compile.holdsMore f p q
+      | .imp p q, .imp p' q' | .iff p q, .iff p' q' | .or p q, .or p' q' => Compile.holdsMore f p p' && Compile.holdsMore f q q'
+      | .not p, .not q => Compile.holdsMore f p q
+      | .app (.app (.prim .cardIs) (.lam s _ p)) n, .app (.app (.prim .cardIs) (.lam t _ q)) m => s == t && n == m && Compile.holdsMore f p q
+      | p, q => p.conjuncts.all fun p => q.conjuncts.any fun q => Compile.sameTruth 4 [p] [q]
+
+/-- Whether the claim `b` says what the claim `a` of a part of its sentence says, and perhaps more of the objects that it binds (`Compile.holdsMore`), under no further condition than those that are
+`known` of the letters in force. -/
+def Compile.claimsMore (known : List Tm) (a b : Claim) : Bool :=
+  let conditions (k : Claim) : List Tm := (Compile.namedConditions k.vars k.body).filter fun h => h != .tt && !known.any fun g => Compile.sameTruth 4 [h] [g]
+  let within (xs ys : List Tm) : Bool := (xs.foldl (fun (left : Option (List Tm)) x => left.bind fun ys => (ys.findIdx? fun y => Compile.holdsMore 8 y x).map ys.eraseIdx) (some ys)).isSome
+  within (conditions b) (conditions a) && [true, false].any fun named =>
+    let aims (k : Claim) : List Tm := (Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))).map aimOf
+    (aims a).all fun p => (aims b).any (Compile.holdsMore 8 p)
+
+/-- The finding about a sentence that gives a symbol in force another value at its end, and says something of the older one too: `$f(0)=1$, and $f(1)=2$ for $f=g$` with the older `$f$` in `$f(0)=1$`. -/
+def newValueDoubt (c r : CState) : Option Codes :=
+  let old := c.st.globs.zipIdx
+  let used := (r.st.claims.drop c.st.claims.length).flatMap (·.body.globs)
+  ((r.st.globs.drop c.st.globs.length).find? fun g => old.any fun (o, i) => o.key == g.key && o.family == g.family && used.contains i).map fun g =>
+    w!"the sentence gives $" ++ g.key ++ w!"$ another value at its end, and a statement in front of it speaks of $" ++ g.key ++ w!"$ too: put the value first (For $" ++ g.key ++
+      w!"=…$ we have $A$, and $B$), or write a sentence for each value"
+
 /-- What the statements of a sentence have shown so far, read one after the other (`divisionDoubt`). -/
 structure Division where
   /-- The state behind them, if they are read, and whether each of them is read after those in front of it. -/
@@ -48598,8 +48633,9 @@ structure Division where
   each : Bool
   /-- The state in front of the last one. -/
   ahead : Option CState := none
-  /-- The parts of the sentence from its beginning on, each in its ways, with the state behind it. -/
-  fronts : List (List (List PTok) × CState)
+  /-- The parts of the sentence from its beginning on, each in its ways, with the state behind it, and the object that the statement behind it names, `t` in `D if and only if there is t such that A`
+  in front of `, and B`. -/
+  fronts : List (List (List PTok) × CState × Option Codes)
   /-- The finding about a statement that names the object of one in front of it, `$f$ has a zero $a$, and $a>1$`, with the state in front of it. -/
   beyond : Option (CState × Codes) := none
   letters : List Codes
@@ -48649,16 +48685,16 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
     let follows (p : Flex.DividedPart) : Bool := (p.ways.getLast?.bind (·.head?)).any fun t => (Grammar.textWord t).any [w!"so", w!"hence", w!"thus", w!"therefore"].contains
     let step (x : Division) (p : Flex.DividedPart) : Except Codes Division := do
       let unknown (y : CState) (d : Codes) : Option Codes := unknownOf (x.letters.filter (!(known y).contains ·)) d
-      let (next, beyond) ← match x.state, p.refers with
+      let (next, beyond, object) ← match x.state, p.refers with
         | some y, false => match firstRead (read y) p.ways with
-          | some (.inl z) => pure (some z, none)
+          | some (.inl z) => pure (some z, none, none)
           | some (.inr d) => match unknown y d with
-            | some v => pure (none, if y.st.existing.any (·.name == v) && !c.st.existing.any (·.name == v) && !binds p v then some (y, d) else none)
+            | some v => pure (none, if y.st.existing.any (·.name == v) && !c.st.existing.any (·.name == v) && !binds p v then some (y, d) else none, if binds p v then none else some v)
             | none => match firstRead (read c) p.ways with
-              | some (.inl z) => pure (if follows p then none else beside y z, none)
+              | some (.inl z) => pure (if follows p then none else beside y z, none, none)
               | _ => throw d
-          | none => pure (none, none)
-        | _, _ => pure (none, none)
+          | none => pure (none, none, none)
+        | _, _ => pure (none, none, none)
       if let some y := x.state then
         for tss in p.longer do
           if let some (.inr d) := firstRead (read y) tss then
@@ -48670,7 +48706,8 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
         | some (.inl z) => pure (some z)
         | some (.inr d) => throw d
         | none => pure none
-      return { state := next.orElse fun _ => front, each := x.each && next.isSome, ahead := x.state, fronts := x.fronts ++ (front.map fun z => (p.front, z)).toList,
+      let fronts := x.fronts.map fun (tss, y, v) => (tss, y, v.orElse fun _ => object.filter fun v => tss.any fun ts => (lettersOf ts).contains v)
+      return { state := next.orElse fun _ => front, each := x.each && next.isSome, ahead := x.state, fronts := fronts ++ (front.map fun z => (p.front, z, none)).toList,
                beyond := x.beyond.orElse fun _ => beyond, letters := x.letters ++ lettersIn p }
     let first : Except Codes (Option CState) := match firstRead (read c) p.ways with
       | some (.inl y) => .ok (some y)
@@ -48678,18 +48715,20 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
       | none => .ok none
     let found : Except Codes Division := do
       let y ← first
-      rest.foldlM step { state := y, each := y.isSome, fronts := (y.map fun y => (p.ways, y)).toList, letters := lettersIn p }
+      rest.foldlM step { state := y, each := y.isSome, fronts := (y.map fun y => (p.ways, y, none)).toList, letters := lettersIn p }
     match found with
     | .error d => some d
     | .ok x =>
       let said (named : Bool) (y : CState) : List Tm := (claims y).flatMap fun k =>
         Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))
-      let kept (y : CState) : Bool := [true, false].any fun named =>
+      -- (`$D$ if and only if there is $t$ such that $A$, and $B$` with `$t$` in `$B$`: the part in front is no sentence of its own, and the sentence says more of `$t$`)
+      let kept (y : CState) (object : Option Codes) : Bool := ([true, false].any fun named =>
         let all := said named r
-        (said named y).all fun a => claimsThereIs a || Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [a] [b]
+        (said named y).all fun a => claimsThereIs a || Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [a] [b]) ||
+        (object.isSome && let known := Compile.knownBehind at' c.st; (claims y).all fun a => (claims r).any (Compile.claimsMore known a))
       let forms (y : CState) : List (List Ty × List Tm × Tm) := (claims y).map Compile.claimForm
       -- (what a sentence without a claim assumes, `Suppose that there is a real number $a$ with $f(a)=0$`)
-      let assumes (y : CState) : List Tm := (Compile.knownBehind at' y.st).filter fun a => !(Compile.knownBehind at' c.st).any fun b => Compile.sameTruth 4 [a] [b]
+      let assumes (y : CState) : List Tm := (Compile.knownBehind at' y.st true).filter fun a => !(Compile.knownBehind at' c.st true).any fun b => Compile.sameTruth 4 [a] [b]
       let apart (y : CState) : Bool := if !(claims y).isEmpty then (forms y).all fun a => a.2.2 == .tt || (forms r).any fun b => sameForms [a] [b] else
         !(assumes y).isEmpty && (assumes y).all fun a => (assumes r).any fun b => Compile.sameTruth 4 [a] [b]
       -- (the last statement behind those in front of it is a claim of the sentence, under whatever conditions: not `$A$; that is, $B$ if $C_1$, $C_2$, and $C_3$, while $D$` with `$D$` as one more
@@ -48705,25 +48744,15 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
           -- (`every $x\in A$ satisfies $B$, and $C$ or $D$`: the words of a choice group in more than one way)
           !new z && !(p.ways.getLast?.map Natural.items).any (Natural.has [w!"or", w!"either"]) && p.ways.all fun ts => let z := read y ts; !z.wasRead || !new z
         | _, _, _ => false
-      let other : Bool := (!either && x.fronts.any fun (tss, y) => !kept y && (tss.drop 1).all fun ts => let z := read c ts; z.wasRead && !kept z) ||
+      -- (`$f(0)=1$, and $f(1)=2$ for $f(x)=x+1$`: what the sentence defines at its end holds for each of its statements, whatever `$f$` was before)
+      let made : List Codes := (r.st.globs.drop c.st.globs.length).map (·.key)
+      let other : Bool := (!either && x.fronts.any fun (tss, y, v) => !(tss.any fun ts => (lettersOf ts).any made.contains) && !kept y v &&
+          (tss.drop 1).all fun ts => let z := read c ts; z.wasRead && !kept z v) ||
         (whole && x.each && !(x.state.any same)) || (!either && lost)
       match x.beyond.filter fun (y, _) => apart y with
       | some (_, d) => some d
       | none => if !other then none else
         some w!"the statements of this sentence say something else in sentences of their own: a condition or a range at the end can be one of the last statement or of all of them. Write a sentence for each statement"
-
-/-- Whether the statement `b` says what `a` says, under the same conditions, and perhaps more of the objects that there are: `∃ t, A ∧ B` and `∃ t, A ∧ (C → B)` for `∃ t, A`, not `C → ∃ t, A ∧ B`. -/
-def Compile.holdsMore : Nat → Tm → Tm → Bool
-  | 0, a, b => a == b
-  | f + 1, a, b =>
-    let (x, y) := (Compile.statementForm a, Compile.statementForm b)
-    -- (the object of `∃` under a name)
-    let named (t : Tm) : Tm := (Compile.relocate ((List.range ((locsIn 0 t).foldl Nat.max 0 + 1)).map fun i => some (Compile.letterGlob .real [f, i] 0)) t).getD t
-    -- (`there is exactly one`: that there is no other)
-    let unique (t : Tm) : Bool := match t with | .all _ (.imp _ (.eq (.loc 0) (.loc 1))) => true | _ => false
-    x.1 == y.1 && Compile.sameTruth 4 x.2.1 y.2.1 && match x.2.2, y.2.2 with
-      | .ex s p, .ex t q => s == t && p.conjuncts.all fun p => q.conjuncts.any fun q => (unique p && unique q) || Compile.sameTruth 4 [named p] [named q] || Compile.holdsMore f (named p) (named q)
-      | p, q => p.conjuncts.all fun p => q.conjuncts.any fun q => Compile.sameTruth 4 [p] [q]
 
 /-- The finding about a sentence that puts its first statement under the condition of a further one, `$x^2\ge0$, in particular $x^4\ge0$ if $x\ne0$`, `$n^2+n$ is even, as $n+1$ is even if $n$ is odd`: the
 part in front of the joining words is a sentence of its own, and what it claims the sentence claims too (`Natural.linkedFronts`). -/
@@ -48732,11 +48761,15 @@ def frontDoubt (reader : CState → List PTok → CState) (c : CState) (s : Sent
   if (claims r).isEmpty then none else
   let said (named : Bool) (y : CState) : List Tm := (claims y).flatMap fun k =>
     Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))
-  let kept (y : CState) : Bool := [true, false].any fun named =>
+  let kept (y : CState) : Bool := ([true, false].any fun named =>
     let all := said named r
-    (said named y).all fun a => Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [a] [b] || Compile.holdsMore 8 a b
+    (said named y).all fun a => Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [a] [b]) ||
+    let known := Compile.knownBehind { ctx := s.ctx, target := 0, idx := c.idx } c.st
+    (claims y).all fun a => (claims r).any (Compile.claimsMore known a)
   let known : List Codes := (if c.st.curEnv == s.ctx.env then c.st.envBinders.map (·.name) else []) ++ (c.st.fixedAt s.ctx.sec).map (·.name) ++ c.st.globs.map (·.key)
-  match (Natural.linkedFronts known (Flex.punctuationOut s.toks)).find? fun (ts, _) => let y := reader c ts; y.wasRead && !kept y with
+  let made : List Codes := (r.st.globs.drop c.st.globs.length).map (·.key)
+  match (Natural.linkedFronts known (Flex.punctuationOut s.toks)).find? fun (ts, _) =>
+      !((Natural.lettersIn (Natural.items ts)).any made.contains) && let y := reader c ts; y.wasRead && !kept y with
   | none => none
   | some (_, false) =>
     some w!"the condition or the range at the end can be one of the last statement or of the one in front of it too: put it first, behind the statement that it is not about ($A$. If $C$, then $B$), or write a sentence for each statement"
@@ -48872,11 +48905,12 @@ def compileChecked (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
     | some msg => c.refusing envs s msg
     | none => r
 
-/-- `compileChecked`, and a sentence whose statements say something else in sentences of their own is refused (`divisionDoubt`, `frontDoubt`). -/
+/-- `compileChecked`, and a sentence whose statements say something else in sentences of their own is refused (`divisionDoubt`, `frontDoubt`), and one with an old and a new value of a symbol
+(`newValueDoubt`). -/
 def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let r := compileChecked envs c s
   let reader (c : CState) (ts : List PTok) : CState := compileChecked envs c { s with toks := ts }
-  if !r.wasRead then r else match (divisionDoubt reader c s r).orElse fun _ => frontDoubt reader c s r with
+  if !r.wasRead then r else match (newValueDoubt c r).orElse fun _ => (divisionDoubt reader c s r).orElse fun _ => frontDoubt reader c s r with
     | some msg => c.refusing envs s msg
     | none => r
 

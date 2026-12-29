@@ -853,15 +853,21 @@ def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
   -- (`$f$ is bounded, that is, for all $x>0$ we have $A$, and $B$`: the words in front of the statement are those behind `that is`)
   let restated : Option Nat := if assumed || isWord (conditions ++ [w!"every", w!"each", w!"any", w!"all", w!"let"]) fs[start]? then none else
     (List.range fs.length).find? fun i => i ≥ start + 3 && isWord [w!"that"] fs[i - 3]? && isWord [w!"is"] fs[i - 2]? && sign 44 fs[i - 1]?
+  -- (what stands behind the last statement and is said of all)
+  let ofAll : List Codes := [w!"where", w!"for", w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"given", w!"with"]
+  -- (a comma of a list stands in front of the place `i`: no `and` or `or` behind it. The comma in front of a reason or of `that is` is none, `$A$, since $B$; $C$`, and none is that behind words
+  -- without a formula, `Moreover, $A$, and $B$`, `$A$, that is, $B$, and $C$`)
+  let noItem : List Codes := [w!"we", w!"then", w!"that", w!"which", w!"since", w!"because", w!"as", w!"although", w!"though", w!"by", w!"in", w!"i", w!"e", w!"namely"]
+  let said (lead k : Nat) : Bool := (((fs.take k).drop lead).reverse.takeWhile fun t => !sign 44 (some t)).any (!·.2)
+  let inList (lead i : Nat) : Bool := (List.range i).any fun k => k ≥ lead && sign 44 fs[k]? && said lead k && !isWord (joins ++ ofAll ++ noItem) fs[k + 1]? &&
+    !(List.range i).any fun n => n > k && isWord [w!"and", w!"or"] fs[n]?
   let start := (restated.filter fun i => isWord conditions fs[i]? &&
-    !(List.range i).any fun j => (sign 44 fs[j]? && isWord joins fs[j + 1]?) || sign 59 fs[j]?).getD start
+    !(List.range i).any fun j => (sign 44 fs[j]? && isWord joins fs[j + 1]? && !inList start j) || sign 59 fs[j]?).getD start
   let behind (is : Nat → Bool) : Option Nat := (List.range fs.length).find? fun i => i > start && is i
   let verb : Option Nat := if isWord [w!"every", w!"each", w!"any", w!"all"] fs[start]? then behind fun i => isWord [w!"satisfies", w!"satisfy"] fs[i]? else none
   let given : Bool := isWord conditions fs[start]? || verb.isSome
   let lead : Nat ← if assumed then some (start + if isWord [w!"that"] fs[start + 1]? then 2 else 1) else if verb.isSome then verb.map (· + 1) else if !given then some 0 else
     (behind fun i => isWord [w!"then"] fs[i]? || (isWord [w!"we"] fs[i]? && isWord [w!"have"] fs[i + 1]?)).map fun i => if isWord [w!"then"] fs[i]? then i + 1 else i + 2
-  -- (what stands behind the last statement and is said of all)
-  let ofAll : List Codes := [w!"where", w!"for", w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"given", w!"with"]
   -- (`, with equality if and only if $x=y$`, `, where equality holds if $x=y$` belong to the last statement)
   let ofLast (i : Nat) : Bool := isWord [w!"with", w!"where"] fs[i + 1]? && [fs[i + 2]?, if isWord [w!"strict"] fs[i + 2]? then fs[i + 3]? else none].any (isWord [w!"equality", w!"inequality"])
   let tail := ((List.range fs.length).reverse.find? fun i => i > lead && ((sign 44 fs[i]? && isWord (ofAll ++ joins) fs[i + 1]?) || sign 59 fs[i]?)).filter fun i =>
@@ -877,15 +883,9 @@ def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
     named.length < words.length && isWord [w!"and", w!"but"] words.getLast? && sign 44 words.dropLast.getLast? &&
       ((bound.filter isLetter).all own || (bound.any (·.1.tok == .cmd w!"in") && (bound.find? isLetter).any own))
   let tail := (clause.orElse fun _ => tail).getD fs.length
-  -- (a comma of a list stands in front of the place `i`: no `and` or `or` behind it. The comma in front of a reason or of `that is` is none, `$A$, since $B$; $C$`, and none is that behind words
-  -- without a formula, `Moreover, $A$, and $B$`, `$A$, that is, $B$, and $C$`)
-  let noItem : List Codes := [w!"we", w!"then", w!"that", w!"which", w!"since", w!"because", w!"as", w!"although", w!"though", w!"by", w!"in", w!"i", w!"e", w!"namely"]
-  let said (k : Nat) : Bool := (((fs.take k).drop lead).reverse.takeWhile fun t => !sign 44 (some t)).any (!·.2)
-  let inList (i : Nat) : Bool := (List.range i).any fun k => k ≥ lead && sign 44 fs[k]? && said k && !isWord (joins ++ ofAll ++ noItem) fs[k + 1]? &&
-    !(List.range i).any fun n => n > k && isWord [w!"and", w!"or"] fs[n]?
   let suchThat (k : Nat) : Bool := isWord [w!"such"] fs[k]? && isWord [w!"that"] fs[k + 1]?
   let places := (List.range tail).filter fun i => i > lead && ((sign 44 fs[i]? && isWord joins fs[i + 1]?) || sign 59 fs[i]?) && !isWord [w!"that"] fs[i + 2]? &&
-    !suchThat (i + 2) && !suchThat (i + 3) && !inList i
+    !suchThat (i + 2) && !suchThat (i + 3) && !inList lead i
   if places.isEmpty then none
   -- (the words of the sentence behind the place `a`, or from the beginning, up to the place `j`)
   let between (a : Option Nat) (j : Nat) : List (PTok × Bool) := match a with
