@@ -583,11 +583,12 @@ def joinedInline (ts : List PTok) : List PTok :=
 def displaysInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 then (displayAsText s.2).getD s.2 else s.2
 
-/-- Whether a display says the same with its formulas in the line: one formula, alone or with words behind it. Several formulas side by side, or a range without words, are read as a display:
-`\[x>1,\qquad x\in\mathbb{Z}\]` has no word that says what the second formula is. -/
+/-- Whether a display says the same with its formulas in the line: one formula, alone or with words behind it, or a list with `and` before its last formula. Several formulas side by side, or a
+range without words, are read as a display: `\[x>1,\qquad x\in\mathbb{Z}\]` has no word that says what the second formula is. -/
 def wordsKept (seg : List PTok) : Bool := match displaySides seg with
   | some ([_], .none) | some ([_], .words _) => true
-  | _ => false
+  | some (_, last) => last.opening.head? == some w!"and"
+  | none => false
 
 /-- `displaysInline`, for the displays that say the same there (`wordsKept`). -/
 def displaysAsLine (ts : List PTok) : List PTok :=
