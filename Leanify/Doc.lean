@@ -20025,7 +20025,8 @@ def alike (a b : List PTok) : Nat :=
     | t => t
   -- (a number of several digits is one term)
   let digit (t : PTok) : Bool := match t.tok with | .mnum _ => true | _ => false
-  let form (l : List PTok) : List Tok := ((l.zip (false :: l.map digit)).filter fun (t, behind) => !(digit t && behind)).map fun (t, _) => sign t
+  let form (l : List PTok) : List Tok :=
+    ((l.zip (false :: l.map digit)).filter fun (t, behind) => !(digit t && behind) && t.tok != .lbrace && t.tok != .rbrace).map fun (t, _) => sign t
   if a.isEmpty || form a != form b then 0 else if a.head?.map (·.tok) == b.head?.map (·.tok) then 2 else 1
 
 /-- Whether a sentence defines something by a formula: `Let $f(x)=0$ for $x=0$`, `Set $c=2t$ for $t=1$`. -/
@@ -20097,7 +20098,7 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
     let inForce (v : Codes) : Bool := known v || led.contains v
     -- a further formula behind `and` that is about no letter alone, or about one that nothing names yet, where the letters are in force. `$x+y<n$ for $x>1$ and $|y|=1$`,
     -- `$x^2+y^2=2$ for $|x|=1$ and $|y|=1$`: a further condition. `$f(x)=2$ for $|x|=1$ and $f(0)=0$`: a second statement of the form of the first one. It could be either in
-    -- `$f(x)\ge2$ for $x\ge1$ and $f(0)\ge0$`, in `$x^2>1$ for $x>1$ and $x^2=4$` and in `$x^2>1$ for $|x|=2$ and $|y|=1$`
+    -- `$f(x)\ge2$ for $x\ge1$ and $f(0)\ge0$`, in `$x^2>1$ for $x>1$ and $x^2=4$` and in `$|f(x)|\le1$ for $x>a$ and $f(a)=0$`
     let sepL := after.takeWhile fun j => j.key == [44] || j.isIn [w!"and"]
     let last : Option (List PTok × Natural.Items) := if front || opens || !quant.isEmpty || sepL.length != 1 then none else match after.drop 1 with
       | .mt t :: rest =>
@@ -20105,7 +20106,30 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
         let ended : Bool := rest.head?.all fun j => [[44], [46], [58], [59]].contains j.key || j.isIn [w!"and", w!"or", w!"so", w!"hence", w!"thus", w!"but", w!"then", w!"where", w!"because", w!"since"]
         if Natural.isStatement t && !own rest && ended && !(goesOn && !Natural.has [w!"and"] sepL) then some (t, rest) else none
       | _ => none
-    let left (t : List PTok) : List PTok := ((partsAt Flex.isRelTok (Natural.bodyOf t)).head?).getD []
+    -- (the side of a formula that says what it is about: `$|y|=1$` and `$1=|y|$`)
+    let left (t : List PTok) : List PTok :=
+      let sides := partsAt Flex.isRelTok (Natural.bodyOf t)
+      ((sides.find? fun s => !(Natural.letters s).isEmpty) <|> sides.head?).getD []
+    -- the letters that a formula names and does not bind, each with its index, and the one that it is about. In `$y^2=1$` and `$a_1^2=1$` it is no letter alone
+    let names (t : List PTok) : List Codes :=
+      let ls := Natural.letters t
+      match (partsAt Flex.isRelTok (Natural.bodyOf t)).mapM fun p => (Math.simplify (p.length + 1) p).bind Math.parseDisplay with
+      | some ms => (ms.flatMap (freeIds 64 [])).filter fun v => inForce v || ls.contains (v.takeWhile (· != 95))
+      | none => ls
+    -- (nor in `$f(0)\ge0$`)
+    let about (t : List PTok) : List Codes := (aboutLetters t).filter fun v =>
+      (!v.contains 94 || inForce v) && !(t.zip (t.drop 1)).any fun (x, y) => Flex.symKey x == v && y.tok == Tok.msym 40
+    let ofText (v : Codes) : Bool := inForce v || inForce (v.takeWhile (· != 95))
+    -- the sides of the statement, and how much a term is like one of them
+    let stated : List (List PTok) := match before.reverse.find? (·.isM) with | some (.mt s) => partsAt Flex.isRelTok (Natural.bodyOf s) | _ => []
+    let ofStatement (l : List PTok) : Nat := (stated.map (alike l)).foldl max 0
+    let unclearLast := w!"the last formula may be a further condition or a further statement: write `whenever` before the conditions, or a sentence of its own for the statement"
+    -- (`$f(x)\ge2$ for $x\ge1$ and $f(0)\ge0$` about the $x$ of the text)
+    if let some (_, t) := more.getLast? then
+      let prev := ((more.dropLast.getLast?).map (·.2)).getD ts
+      if !front && !opens && quant.isEmpty && (equationSides t).isNone && (about t).isEmpty && ofStatement (left t) == 2 && alike (left t) (left prev) < 2 &&
+          (names ts).all ofText then
+        return .error unclearLast
     let isMap (v : Codes) : Bool := match Elab.lookupLocal sc v with
       | some (_, .fn _ .prop) => false
       | some (_, .fn _ _) => true
@@ -20117,36 +20141,42 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
       | some (t, _) =>
         let equal : Bool := (equationSides t).isSome
         let equalF : Bool := (equationSides first).isSome
-        let namedHere : List Codes := Natural.lettersIn before ++ Natural.letters first
+        let namedHere : List Codes := (before.flatMap fun j => match j with | .mt s => names s | _ => []) ++ names first
         -- (`$x=1$ for $x+y=3$ and $y=2$`, `$x^2=1$ for $|x|=1$ and $A=\emptyset$`)
-        if !(aboutLetters t).isEmpty then
-          (if (aboutLetters first).isEmpty && (equal || equalF) && (Natural.letters first).all inForce && (aboutLetters t).all (fun v => (Elab.lookupLocal sc v).isSome || led.contains v) then
-            some ((aboutLetters t).all namedHere.contains) else none) else
+        if !(about t).isEmpty then
+          (if (about first).isEmpty && (equal || equalF) && (names first).all ofText && (about t).all (fun v => (Elab.lookupLocal sc v).isSome || led.contains v) then
+            some ((about t).all namedHere.contains) else none) else
         let l := left t
         let a := alike l (left first)
-        let stated : List (List PTok) := match before.reverse.find? (·.isM) with | some (.mt s) => partsAt Flex.isRelTok (Natural.bodyOf s) | _ => []
-        let b := (stated.map (alike l)).foldl max 0
+        let b := ofStatement l
         -- (the numbers, sets and points of the text that the term is about, without its functions and the letters that it binds: `$f(0)$` and `$\lim_{x\to\infty}f(x)$` have none)
-        let vary : List Codes := (match (Math.simplify (l.length + 1) l).bind Math.parseDisplay with
-          | some m => freeIds 64 [] m
-          | none => Natural.letters l).filter fun v => inForce v && !isMap v &&
-            !(led.contains v && (l.zip (l.drop 1)).any fun (x, y) => Flex.symKey x == v && y.tok == Tok.msym 40)
-        let said : Bool := vary.any namedHere.contains
-        -- (`$f(x)=0$ for $x>a$ and $f(a)=1$`: another value of the function)
-        let other : Bool := vary.isEmpty || (b == 2 && (l.head?.any fun v => isMap (Flex.symKey v)) && !stated.any fun s => s.map (·.tok) == l.map (·.tok))
-        if !(Natural.letters first).all inForce then (if equal && said && b ≤ a then some false else none)
+        let applied (t : List PTok) (v : Codes) : Bool := isMap v || isMap (v.takeWhile (· != 95)) ||
+          (t.zip (t.drop 1)).any fun (x, y) => Flex.symKey x == v && y.tok == Tok.msym 40
+        let vary (t : List PTok) : List Codes := (names t).filter fun v => ofText v && !applied t v
+        let ofFirst : Bool := !(vary first).isEmpty || !(names first).all ofText
+        let varied := vary t
+        -- (`$|y|=1$`, `$y^2=4$`: true for some values of the letters. `$f(a)=0$` and `$A\cup\emptyset=A$` may be statements)
+        let ofLetters : Bool := !varied.isEmpty && !(Natural.letters t).any (applied t) &&
+          (partsAt Flex.isRelTok (Natural.bodyOf t)).any fun s => (Natural.letters s).isEmpty
+        -- (`$f(x)=0$ for $x>a$ and $f(a)=1$`, `$d(x,y)>0$ for $x\ne y$ and $d(x,x)=0$`: another value of the function)
+        -- (and not where the first condition is about functions too: `$f(1)=1$ for $f'(0)=0$ and $f(0)=1$`)
+        let other : Bool := ofFirst && (varied.isEmpty || (b == 2 && varied.all namedHere.contains && (l.head?.any fun v => applied t (Flex.symKey v)) &&
+          !stated.any fun s => s.map (·.tok) == l.map (·.tok)))
+        -- (a range of a new letter: `$f'(x)>0$ for $x>a$ and $f(a)=0$` are two statements)
+        if !(names first).all ofText then
+          (if equal && ((names t).any (fun v => !ofText v && (names first).contains v) || (ofLetters && b ≤ a)) then some false else none)
         else if !equal && !equalF then (if b == 2 && a < 2 then some false else none)
         else if a > b || (equal && leftSide t == leftSide first) then some true
         else if b > a then (if equal && other then none else some false)
         else if a > 0 then some false
-        else if said then some true
-        else if !vary.isEmpty then some false
-        else if equal then none else some false
+        else if ofLetters && varied.all (fun v => namedHere.contains v && !(names first).contains v) then some true
+        else if !varied.isEmpty then some false
+        else if equal && ofFirst then none else some false
     let goesOn : Bool := last.any fun (_, rest) => rest.head?.any (·.isIn [w!"and", w!"or"])
     let comma : Bool := !Natural.has [w!"and"] sepL
     -- (with a comma alone, `for $x>1$, $|y|>1$`, as before)
     if further == some false || (further == some true && (goesOn || comma)) then
-      return .error w!"the last formula may be a further condition or a further statement: write `whenever` before the conditions, or a sentence of its own for the statement"
+      return .error unclearLast
     let (more, after) := match last, further with
       | some (t, rest), some true => (more ++ [(sepL, t)], rest)
       | _, _ => (more, after)
