@@ -408,7 +408,9 @@ sections after it list the forms. The main decisions are:
   condition is compared with `and`, and `whenever` with `if`.
 * **Several statements in one sentence.** What a comma or a semicolon divides (`$A$, and $B$`) is
   read as sentences of their own too, one behind the other. Where one of them has a finding there, or
-  where the sentence says something else, the sentence is refused.
+  where the sentence says something else, the sentence is refused. A condition at the end is one of
+  the last statement. What stands in front of `in particular`, `because`, `as well as` or `which
+  gives` is claimed without it, or the sentence is refused.
 * **Letters side by side.** They are factors only where they are letters. A word (`$x>1 and y>2$`),
   the name of a function (`$sin x$`), the sign of a derivative (`\frac{d}{dx}`) and an unknown
   command (`\foo`) are no factors, and the sentence is refused.
@@ -452,6 +454,9 @@ another way, or a part of the finding that it must get. Many of these errors are
   `$f(0)<0$` and `$f(1)>0$` for every continuous `f`.
 * `Let $x$ and $y$ be real numbers, where $x>y$. Then $x-y>0$.` claimed `$x-y>0$` for all `x` and
   `y`.
+* `Then $n$ is even, that is, $x\ge0$ if $x>0$, and $n^2$ is odd.` claimed the statement in the
+  middle alone.
+* `Then $n^2+n$ is even, since $n+1$ is even for $n>3$.` claimed it only for `$n>3$`.
 * In `Let $I=[0,1]$. Let $f\colon I\to\mathbb{R}$ be continuous.`, `f` was continuous on the whole
   line.
 * In `If $e^x>1$, then $x>0$.`, `e` was any real number.

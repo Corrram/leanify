@@ -904,7 +904,10 @@ def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
   let parts : List DividedPart := ((none :: places.map some).zip ends).zipIdx.map fun ((a, j), k) =>
     { ways := ways a j, refers := a.isSome && refers (between a j), front := if few && k != 0 && j != tail then ways none j else [],
       longer := if few && k != 0 then (ends.drop (k + 1)).filterMap fun j => if refers (between a j) then none else some (ways a j) else [] }
-  let either : Bool := places.any fun i => isWord [w!"or"] fs[i + 1]? && !isWord [w!"equivalently"] fs[i + 2]?
+  -- (`$A$ if and only if $B$, or equivalently, $C$` goes on with the equivalence)
+  let linked (i : Nat) : Bool := (List.range i).any fun k => isWord [w!"iff", w!"equivalent"] fs[k]? || (fs[k]?).any (fun t => (arrowWords t.1.tok).isSome) ||
+    (isWord [w!"if", w!"when"] fs[k + 1]? && isWord [w!"only", w!"exactly", w!"precisely", w!"just"] fs[k]?)
+  let either : Bool := places.any fun i => isWord [w!"or"] fs[i + 1]? && (!isWord [w!"equivalently"] fs[i + 2]? || linked i)
   let whole : Bool := !given && !isWord [w!"let", w!"fix", w!"take", w!"choose", w!"consider", w!"define", w!"denote", w!"put", w!"set", w!"write"] fs[start]? && tail == fs.length && !either &&
     !parts.any (·.refers)
   some (parts, whole, either)

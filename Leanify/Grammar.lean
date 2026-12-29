@@ -10805,8 +10805,20 @@ def statesBehindIf (b : List Chunk) : Bool :=
       | _ => go list rest
   go false b
 
+/-- Whether the statement `a` in front of a condition `b` at the end is `$A$, that is, $B$` or `$A$, in particular $B$`, where `$A$` names no letter of the condition: this is one of `$B$` alone,
+`$f$ is increasing, that is, $f(x)\le f(y)$ for $x\le y$`, and the forms that put the condition first do not read the sentence. -/
+def restatesApart (a b : List Chunk) : Bool :=
+  let letters (cs : List Chunk) : List MTok := cs.flatMap fun c => match c with
+    | .m ts | .d ts _ => ts.filter fun t => match t with | .id _ => true | .cmd n => Math.greekNames.contains n | _ => false
+    | _ => []
+  let named := letters b
+  (List.range a.length).any fun k => match a.drop k with
+    | .p 44 :: .w v :: .w w :: rest => [(w!"that", w!"is"), (w!"in", w!"particular"), (w!"in", w!"other")].contains (lower v, lower w) && !rest.isEmpty &&
+        !(letters (a.take k)).any named.contains
+    | _ => false
+
 /-- `[Then] CLAUSE if CLAUSE'.` as `If CLAUSE', then CLAUSE.`: a condition after the claim
-(not `if and only if`, `only if`, `even if`; not after joined statements without a comma before it, `joinsStatements`, `besideEachOther`). -/
+(not `if and only if`, `only if`, `even if`; not after joined statements without a comma before it, `joinsStatements`, `besideEachOther`, `restatesApart`). -/
 def postIfSent (cs : List Chunk) : Option (List Chunk) := do
   let (cs, stop) : List Chunk × List Chunk := match cs.getLast? with
     | some (.p 46) => (cs.dropLast, [.p 46])
@@ -10823,7 +10835,7 @@ def postIfSent (cs : List Chunk) : Option (List Chunk) := do
     | _ => false
   let a := (body.take i).reverse.dropWhile (fun c => match c with | .p 44 => true | _ => false) |>.reverse
   let b := body.drop (i + 1)
-  if a.isEmpty || b.isEmpty || (a.length == i && (joinsStatements a || besideEachOther a)) then none
+  if a.isEmpty || b.isEmpty || (a.length == i && (joinsStatements a || besideEachOther a || restatesApart a b)) then none
   -- (one condition: no second `if`)
   if b.any (fun c => match c with | .w w => w == w!"if" | _ => false) then none
   -- (`$A$ if $B$, and $C$`)
@@ -10848,7 +10860,7 @@ def postCondSent (cs : List Chunk) : Option (List Chunk) := do
     if isW w!"only" body[i]? then (0, body.drop (i + 2))
     else if isW w!"unless" body[i]? then (1, body.drop (i + 1))
     else (2, (kw [w!"that"] (body.drop (i + 1))).getD (body.drop (i + 1)))
-  if a.isEmpty || b.isEmpty || ((kind == 0 || a.length == i) && (joinsStatements a || besideEachOther a)) then none
+  if a.isEmpty || b.isEmpty || ((kind == 0 || a.length == i) && (joinsStatements a || besideEachOther a || restatesApart a b)) then none
   -- (`A only if B, and C`: `C` is a statement of its own)
   if (kind == 0 && joinsStatements b) || statesBehindIf b then none
   -- (one condition, and no claim that binds variables of its own)
@@ -10915,7 +10927,7 @@ def postForSent (cs : List Chunk) : Option (List Chunk) := do
     if !(rs.all fun (rel, _) => rel == .lt || rel == .le || rel == .gt || rel == .ge || rel == .ne) then none
   | _ => none
   let a := (body.take (n - 2)).reverse.dropWhile (fun c => match c with | .p 44 => true | _ => false) |>.reverse
-  if a.isEmpty || (a.length == n - 2 && joinsStatements a) then none
+  if a.isEmpty || (a.length == n - 2 && (joinsStatements a || restatesApart a [.m ts])) then none
   -- (not a clause that binds variables of its own, which the condition may be about:
   -- `there exists $\delta>0$ such that … for $|x-1|<\delta$`)
   let binding := [w!"there", w!"exists", w!"exist", w!"such", w!"some", w!"every", w!"all", w!"each", w!"any", w!"unique"]

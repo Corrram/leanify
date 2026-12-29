@@ -12360,6 +12360,7 @@ Reasons and consequences:
 | `$x^2>1$ if $x>1$, because $x>0$.` (`whenever`, `provided that`, `unless`; `since`, `as`, `due to`) | `If $x>1$, then $x^2>1$, because $x>0$.`: the reason is no second condition, but a claim under the condition |
 | `$x^2>1$, because $x>1$ or $x<-1$.` (`and`) | `Since $x>1$ or $x<-1$, we have $x^2>1$.`: all of it is the reason. In words, too, it is one reason, which claims nothing (`$n(n+1)$ is even, because $n$ is even or $n+1$ is even.`). Behind a condition (`$x^2>0$ if $x\ne0$, because $x>0$ or $x<0$.`) it is refused: write the reason in a sentence of its own |
 | `$p\ge2$, because $p=2$ if $p$ is even.` | the condition is one of the reason alone. With a comma before `if`, it is one of the claim too |
+| `$x^2\ge0$, in particular $x^4>0$ if $x\ne0$.` (`as well as`, `which gives`, `because`, `so`; also with a range, `… for $x\ne0$`) | the condition at the end is one of the last statement alone. A sentence whose reading would put the first statement under it too is refused: write `Then $x^2\ge0$. If $x\ne0$, then $x^4>0$.` |
 | `Since $x>1$, $y>1$ or $z>1$, $x^2+y^2+z^2>1$.` | refused: where does the reason end? Write `we have` behind it: `Since $x>1$, $y>1$ or $z>1$, we have $x^2+y^2+z^2>1$.` |
 | `$x^2>1$ if and only if $x>1$, because $x>0$.`, `$x^2>1$ or $x\le1$, because $x>0$.`, `There is no $y\in A$ with $y>1$, because $x>0$.` | `Since $x>0$, we have …`: the reason is a claim of its own, and changes nothing in what the statement before it claims. Behind `or`, it needs the comma |
 | `$x^2>1$ for $x>1$, because $x>0$.` (`for all $x>1$`), `$x+a>1$ for $x>1$ and $a>0$, because $a>-1$.` (`$x+a>1$, because $a>-1$, for $x>1$ and $a>0$.`) | `For $x>1$ we have $x^2>1$, because $x>0$.`: a reason that names a letter of the range is a claim in this range. Another one (`because $b>0$`) is a claim of its own |
@@ -14646,6 +14647,7 @@ These sentences are read, and an author may mean something else:
 | `Suppose that \[ k>0, \qquad x<k. \]`, `Suppose that $k>0\land x<k$.`, where nothing introduces `k` | about an integer `k`: beside another condition its name decides | `Let $k$ be a real number.` in front |
 | `The prime $p$ is odd, because $p=2$ if $p$ is even.` | the reason is about every number `p` | `Let $p$ be a prime.` in front |
 | `Then $x^2\ge0$ and $x>1$ implies $x-1>0$, that is, $2x-2>0$.` | `$2x-2>0$` for every `x`, without the condition | `Then $x^2\ge0$. If $x>1$, then $x-1>0$, that is, $2x-2>0$.` |
+| `Then \[ a>1, \qquad a>2, \] and $a>3$.` | `$a>1$` for every `$a>2$`: in a display, a bound of a letter behind a wide space is a range | `Then $a>1$, $a>2$, and $a>3$.` |
 | `Then $x>0$, $y>0\implies xy>0$ if $x\ne y$.` | `$x>0$` is a claim, and the implication is one with the condition | a sentence for each statement |
 | `Then $f(0)=0$ if and only if $x>2$, and $x^2\ge0$ for all real numbers $x$.`, where nothing introduces `x` | the range is about `$x>2$` and `$x^2\ge0$`, on the second side of the equivalence | the range in front, or an `x` of the text: `Let $x$ be a real number.` |
 | `Then $f(1)>0$ whenever $q>1$ and $f(a)=0$ for some real number $a$.`, where nothing introduces `q` | two claims: `$f(1)>0$` if `$q>1$`, and there is such an `a` | `Then $f(1)>0$ whenever $f(a)=0$ for some real number $a$ and $q>1$.`, or a sentence for each statement |
@@ -14683,6 +14685,8 @@ These sentences are read, and an author may mean something else:
 | `For $x\notin[a,b]$ we have $f(x)=0$.`, `$f(x)=0$ for all $x\notin[a,b]$` | `If $x\notin[a,b]$, then $f(x)=0$.`, `For every $x\in\mathbb{R}\setminus[a,b]$ we have $f(x)=0$.` |
 | `There is $B>0$ with $\lvert f(x)\rvert\le B$ for $\lvert x\rvert\le1$.` | `There is $B>0$ with $\lvert f(x)\rvert\le B$ for all $x\in[-1,1]$.` |
 | `For all functions $f,g$ such that $f(x)>g(x)$ if $x>1$, …` | `… such that $f(x)>g(x)$ for all $x>1$, …`, `… whenever $x>1$, …` |
+| `a function with $f(x)>0$ for all real numbers $x$ so that $x>1$` | `a function with $f(x)>0$ for all real numbers $x>1$` |
+| `Given a real number $x$ with $x^2>4$ if $x>2$, we have …` | `Let $x$ be a real number. Suppose that if $x>2$, then $x^2>4$. Then …` |
 | `Let $x$ be a real number that satisfies \eqref{b}.`; `Suppose that \eqref{b} holds.`, where the display has `or` | `Let $x$ be a real number. If \eqref{b} holds, then …` |
 | `Then $f$ has a real zero when $n\le0$.`, after `Let $n$ be an integer. Let $f(x)=x^2+n$.` | `… whenever $n\le0$.`, `… if $n\le0$.` |
 | `There is an integer $x$ with $ax\equiv1\pmod n$ if $a$ and $n$ are coprime positive integers.` | `If $a$ and $n$ are coprime positive integers, then there is an integer $x$ with $ax\equiv1\pmod n$.` |
@@ -14704,6 +14708,9 @@ These sentences are read, and an author may mean something else:
 | `Then \[ f(x)<f(y) \quad\text{whenever }x<y, \] or $f(x)>f(y)$ whenever $x<y$.` | `Then $f(x)<f(y)$ for all $x<y$, or $f(x)>f(y)$ for all $x<y$.` |
 | `For every real number $x$ with $x^2=0$, $x^3=0$, or $x^5=0$, we have $x=0$.` | `Let $x$ be a real number. If $x^2=0$, $x^3=0$, or $x^5=0$, then $x=0$.` |
 | `We have $x^2\ge0$ for all $x$; moreover, $x^2=0$ if and only if $x=0$.` (`while`) | two sentences |
+| `Then $f(x)>0$ if $x>2$; moreover, $x\le\lvert x\rvert$.` | `Then $f(x)>0$ if $x>2$, and $x\le\lvert x\rvert$.`, or two sentences |
+| `Then $f(x)>c$ if $x>2$, where $c=1$.` | the condition first: `If $x>2$, then $f(x)>c$, where $c=1$.` |
+| `If $n$ is even, then $n^2$ is even, and conversely.`, `…, but the converse is false.` | `$n$ is even if and only if $n^2$ is even`; a sentence that claims what fails |
 | `$x^2>0$ unless $x=0$, because $x>0$ or $x<0$ or $x=0$` | the reason first: `Since $x>0$ or $x<0$ or $x=0$, we have $x^2>0$ unless $x=0$.` |
 | `Then $x>0$ if $x>1$.` in one formula: `$x>0\text{ if }x>1$`, `$x>1\text{ and }y>2$`, `$\{x : x>1\text{ or }x<0\}$` | the words between the formulas; `$\{x : x>1,\ x\ne2\}$`, `the set of all real numbers $x$ with $x>1$ or $x<0$`. In a display, these words are read |
 | `Then $f(2)>g(2)$ for all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>g(x)$ for all $x>1$.` | the range in front: `For all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with …, we have $f(2)>g(2)$.` |
@@ -14758,6 +14765,8 @@ These sentences are read, and an author may mean something else:
 | `For real numbers $x$ and $y$, we write $\delta(x,y)$ for the distance between $x$ and $y$.` | `For real numbers $x$ and $y$ let $\delta(x,y)\coloneqq\lvert x-y\rvert$.` |
 | `We write $\mathbb{N}=\{1,2,\dots\}$ for the set of natural numbers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$.` | two sentences: `We write $\mathbb{N}=\{1,2,\dots\}$ for the set of positive integers. Let $\mathbb{N}_0=\mathbb{N}\cup\{0\}$.` |
 | `Throughout, we assume that $x$ and $y$ are positive.` | `Throughout, $x$ and $y$ are positive real numbers.` |
+| `Throughout, $f$ is a continuous function on $[0,1]$, and $f(0)=0$.` | `Throughout, $f$ is a continuous function on $[0,1]$ with $f(0)=0$.` |
+| `We write $\delta(x)=1$ if $x=0$, and $\delta(x)=0$ if $x\ne0$.` | `For a real number $x$ let \[ \delta(x)\coloneqq\begin{cases}1&x=0\\0&x\ne0.\end{cases} \]` |
 | `An integer is even if it is divisible by $2$.`, `A set $A$ of real numbers is closed if its complement is open.`, in the running text | leave the sentence out: the word has this meaning without it |
 | `We define $(f*g)(x)=\int_0^1f(y)g(x-y)\,dy$.`, `For a function $f$ we write $f^\circ(x)\coloneqq f(-x)$.` | a letter for the new function: `For $x\in\mathbb{R}$ let $h(x)\coloneqq\int_0^1f(y)g(x-y)\,dy$.` |
 | `$\left(\frac ap\right)$` for the Legendre symbol (read as the fraction in brackets) | `the Legendre symbol of $a$ modulo $p$` |

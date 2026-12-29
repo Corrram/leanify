@@ -48584,6 +48584,8 @@ structure Division where
   /-- The state behind them, if they are read, and whether each of them is read after those in front of it. -/
   state : Option CState
   each : Bool
+  /-- The state in front of the last one. -/
+  ahead : Option CState := none
   /-- The parts of the sentence from its beginning on, each in its ways, with the state behind it. -/
   fronts : List (List (List PTok) × CState)
   /-- The finding about a statement that names the object of one in front of it, `$f$ has a zero $a$, and $a>1$`, with the state in front of it. -/
@@ -48656,7 +48658,7 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
         | some (.inl z) => pure (some z)
         | some (.inr d) => throw d
         | none => pure none
-      return { state := next.orElse fun _ => front, each := x.each && next.isSome, fronts := x.fronts ++ (front.map fun z => (p.front, z)).toList,
+      return { state := next.orElse fun _ => front, each := x.each && next.isSome, ahead := x.state, fronts := x.fronts ++ (front.map fun z => (p.front, z)).toList,
                beyond := x.beyond.orElse fun _ => beyond, letters := x.letters ++ lettersIn p }
     let first : Except Codes (Option CState) := match firstRead (read c) p.ways with
       | some (.inl y) => .ok (some y)
@@ -48678,8 +48680,17 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
       let assumes (y : CState) : List Tm := (Compile.knownBehind at' y.st).filter fun a => !(Compile.knownBehind at' c.st).any fun b => Compile.sameTruth 4 [a] [b]
       let apart (y : CState) : Bool := if !(claims y).isEmpty then (forms y).all fun a => a.2.2 == .tt || (forms r).any fun b => sameForms [a] [b] else
         !(assumes y).isEmpty && (assumes y).all fun a => (assumes r).any fun b => Compile.sameTruth 4 [a] [b]
+      -- (the last statement behind those in front of it is a claim of the sentence: not `$A$; that is, $B$ if $C_1$, $C_2$, and $C_3$, while $D$` with `$D$` as one more condition)
+      let lost : Bool := match x.ahead, x.state, rest.getLast? with
+        | some y, some z, some p =>
+          let new (z : CState) : Bool := let all := said false r ++ said true r
+            (z.st.claims.drop y.st.claims.length).all fun k => [true, false].any fun named =>
+              (Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))).all fun a =>
+                claimsThereIs a || Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [a] [b]
+          !new z && p.ways.all fun ts => let z := read y ts; !z.wasRead || !new z
+        | _, _, _ => false
       let other : Bool := (!either && x.fronts.any fun (tss, y) => !kept y && (tss.drop 1).all fun ts => let z := read c ts; z.wasRead && !kept z) ||
-        (whole && x.each && !(x.state.any same))
+        (whole && x.each && !(x.state.any same)) || (!either && lost)
       match x.beyond.filter fun (y, _) => apart y with
       | some (_, d) => some d
       | none => if !other then none else

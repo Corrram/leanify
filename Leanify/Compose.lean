@@ -697,10 +697,11 @@ def connective (e : Env) (closed : Bool) (cur is : Items) : Option (Op × Bool �
     let drawn : Bool := (after drawnWords (dropComma x)).isSome && (Natural.phraseLetters cur).any e.vars.contains
     if closed || drawn || joins e cur (afterLink x) then go (if !comma && r.head?.any (·.key == w!"but") then .but else .and) x else none
   | none =>
-  -- (`$A$ if $B$, so $C$`: `C` follows from all that stands before it. So too `, so that $C$` behind a statement, and not where it says what an object is, `there is $y>0$, so that …`)
+  -- (`$A$ if $B$, so $C$`: `C` follows from all that stands before it. So too `$A$ if and only if $B$, in particular $C$`, and `, so that $C$` behind a statement, and not where it says what an
+  -- object is, `there is $y>0$, so that …`)
   let soThat : Bool := starts ph!"so that" r
   let such : Bool := e.hyp || has [w!"there", w!"exists", w!"exist", w!"some", w!"choose", w!"take", w!"find", w!"let", w!"such"] cur
-  match (if comma && !(soThat && such) then after [ph!"hence", ph!"thus", ph!"therefore", ph!"consequently", ph!"so that", ph!"so"] r else none) with
+  match (if comma && !(soThat && such) then after [ph!"hence", ph!"thus", ph!"therefore", ph!"consequently", ph!"so that", ph!"so", ph!"in particular"] r else none) with
   | some x => if closed || joins e cur (afterLink x) then go .and x else none
   | none =>
   match after [ph!"or"] r with
