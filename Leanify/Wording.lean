@@ -857,9 +857,13 @@ def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
     (behind fun i => isWord [w!"then"] fs[i]? || (isWord [w!"we"] fs[i]? && isWord [w!"have"] fs[i + 1]?)).map fun i => if isWord [w!"then"] fs[i]? then i + 1 else i + 2
   -- (what stands behind the last statement and is said of all)
   let ofAll : List Codes := [w!"where", w!"for", w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"given", w!"with"]
+  -- (`, with equality if and only if $x=y$`, `, where equality holds if $x=y$` belong to the last statement)
+  let ofLast (i : Nat) : Bool := isWord [w!"with", w!"where"] fs[i + 1]? && [fs[i + 2]?, if isWord [w!"strict"] fs[i + 2]? then fs[i + 3]? else none].any (isWord [w!"equality", w!"inequality"])
   let tail := ((List.range fs.length).reverse.find? fun i => i > lead && ((sign 44 fs[i]? && isWord (ofAll ++ joins) fs[i + 1]?) || sign 59 fs[i]?)).filter fun i =>
-    sign 44 fs[i]? && isWord ofAll fs[i + 1]?
-  let tail := tail.getD fs.length
+    sign 44 fs[i]? && isWord ofAll fs[i + 1]? && !ofLast i
+  -- (`$x+c>x$, where $c$ is a positive real number, and $c<1$`: such a clause goes on up to the end)
+  let clause := behind fun i => i > lead && sign 44 fs[i]? && isWord [w!"where"] fs[i + 1]? && !ofLast i
+  let tail := (clause.orElse fun _ => tail).getD fs.length
   -- (a comma of a list stands in front of the place `i`: no `and` or `or` behind it)
   let inList (i : Nat) : Bool := (List.range i).any fun k => k ≥ lead && sign 44 fs[k]? && !isWord (joins ++ ofAll ++ [w!"we", w!"then", w!"that", w!"which"]) fs[k + 1]? &&
     !(List.range i).any fun n => n > k && isWord [w!"and", w!"or"] fs[n]?

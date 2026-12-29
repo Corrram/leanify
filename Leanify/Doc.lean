@@ -42745,8 +42745,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
               run f (← get)
         let (d, cl) ← tryCatch (run 3 st1) fun e => do
           set st1
-          -- (`Whenever $f$ has a zero $a$ and $a>1$, we have $f(1)>0$.` is no sentence about another `a`)
-          if e.code == E.stop || (e.isFinal && Lex.hasInfix w!"is not defined outside the phrase that introduces it: say in this phrase" e.detail) then throw e
+          if e.code == E.stop then throw e
           -- (a part that does not compile may itself be made of sentences: `Assume that
           -- $a>0$ and let $n$ be an integer such that $n>a$.`)
           match (Grammar.partsOfAt 0 p).bind fun qs => qs.mapM fun q => (Grammar.parseSentence q).map (q, ·) with
@@ -48567,9 +48566,10 @@ def firstRead (read : List PTok → CState) : List (List PTok) → Option (CStat
       | some (.inr _) => x.finding.map .inr
       | none => if rest.isEmpty then x.finding.map .inr else none
 
-/-- The letter of `vs` of which the finding `d` says that nothing says what it is. -/
+/-- The letter of `vs` of which the finding `d` says that nothing says what it is. (`nothing says whether the equation is meant for every $k$ or for some $k$` is a finding about the range.) -/
 def unknownOf (vs : List Codes) (d : Codes) : Option Codes :=
-  if ![w!"is not introduced", w!"nothing says what", w!"nothing says whether", w!"is not defined", w!"introduces it anew"].any (Lex.hasInfix · d) then none else
+  if ![w!"is not introduced", w!"nothing says what", w!"nothing says whether", w!"is not defined", w!"introduces it anew"].any (Lex.hasInfix · d) ||
+    [w!"whether the equation is meant", w!"whether the statement is meant"].any (Lex.hasInfix · d) then none else
   let first := (d.takeWhile (· != 32)).takeWhile (· != 95)
   vs.find? fun v => first == v || Lex.hasInfix (w!"$" ++ v ++ w!"$") d
 
@@ -48593,7 +48593,7 @@ structure Division where
 /-- The finding about a sentence of several statements, `$A$, and $B$` (`Flex.divided`): each of them is a sentence of its own, read after those in front of it, and where one has a finding, or a
 part of the sentence that begins or ends with one, so has the sentence: `$n^2$ is even for every integer $n$ if $n$ is even, and $5>4$`. Not where the finding is that nothing introduces a letter
 which another statement introduces for itself: `there is a real number $a$ with $f(a)=0$, and $f(x)>0$ for all $x>a$` is one statement about `a`, and only a sentence that claims `there is $a$ with
-$f(a)=0$` by itself has this finding. And the sentence says what the statements say one after the other: `$x^2\ge0$` is no part of the condition in `$x=0$, $y=0$ or $z=0$ whenever $xyz=5$, and
+$f(a)=0$` by itself has this finding; nor where a statement has it only behind the others, for separate sentences go on with the condition of a letter. And the sentence says what the statements say one after the other: `$x^2\ge0$` is no part of the condition in `$x=0$, $y=0$ or $z=0$ whenever $xyz=5$, and
 $x^2\ge0$`. What the part in front of such a place claims, the sentence claims too, whatever stands behind it: not `$A$ provided that $B$ for all $x>0$, and $x+f(x)>1$` with the range about all
 of it. So does `$A$ or $B$ if $C$` say what `If $C$, then $A$ or $B$` says (`Flex.conditionMovedUp`). `reader`: what reads a sentence in the place of `s`. -/
 def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : Sentence) (r : CState) : Option Codes :=
@@ -48620,20 +48620,36 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
     let (parts, whole, either) ← Flex.divided line
     let p :: rest := parts | none
     let lettersIn (p : Flex.DividedPart) : List Codes := (p.ways.getLast?.map lettersOf).getD []
+    -- (`$x^2\ne5$ for some $x>1$, and $x^3\ne7$ whenever $x<-2$`: the statement introduces its own `x`)
+    let binds (p : Flex.DividedPart) (v : Codes) : Bool := (p.ways.getLast?.map Natural.items).any fun is => is.zipIdx.any fun (i, k) => match i with
+      | .mt ts => (Natural.headLetters ts).contains v &&
+        ((is.take k).reverse.takeWhile (!·.isM)).any (·.isIn [w!"for", w!"whenever", w!"when", w!"every", w!"each", w!"any", w!"all", w!"some", w!"no", w!"there"])
+      | _ => false
+    -- (the state `y`, and the claims of a statement that is read in front of the sentence, where it does nothing else)
+    let beside (y z : CState) : Option CState :=
+      if z.st.envHyps.length != c.st.envHyps.length || z.st.globs.length != c.st.globs.length || z.st.values.length != c.st.values.length then none else
+      some { y with st := { y.st with claims := y.st.claims ++ claims z } }
+    -- (`$x>0$ and $y>0$ imply $x+y>0$, so $x+y+1>0$`: a consequence of what stands in front of it)
+    let follows (p : Flex.DividedPart) : Bool := (p.ways.getLast?.bind (·.head?)).any fun t => (Grammar.textWord t).any [w!"so", w!"hence", w!"thus", w!"therefore"].contains
     let step (x : Division) (p : Flex.DividedPart) : Except Codes Division := do
       let unknown (y : CState) (d : Codes) : Option Codes := unknownOf (x.letters.filter (!(known y).contains ·)) d
       let (next, beyond) ← match x.state, p.refers with
         | some y, false => match firstRead (read y) p.ways with
           | some (.inl z) => pure (some z, none)
           | some (.inr d) => match unknown y d with
-            | some v => pure (none, if y.st.existing.any (·.name == v) && !c.st.existing.any (·.name == v) then some (y, d) else none)
-            | none => throw d
+            | some v => pure (none, if y.st.existing.any (·.name == v) && !c.st.existing.any (·.name == v) && !binds p v then some (y, d) else none)
+            | none => match firstRead (read c) p.ways with
+              | some (.inl z) => pure (if follows p then none else beside y z, none)
+              | _ => throw d
           | none => pure (none, none)
         | _, _ => pure (none, none)
       if let some y := x.state then
         for tss in p.longer do
           if let some (.inr d) := firstRead (read y) tss then
-            if (unknown y d).isNone then throw d
+            if (unknown y d).isNone then
+              match firstRead (read c) tss with
+              | some (.inl _) => pure ()
+              | _ => throw d
       let front : Option CState ← match firstRead (read c) p.front with
         | some (.inl z) => pure (some z)
         | some (.inr d) => throw d
@@ -48654,11 +48670,16 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
         Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))
       let kept (y : CState) : Bool := [true, false].any fun named =>
         let all := said named r
-        (said named y).all fun a => claimsThereIs a || all.any fun b => Compile.sameTruth 4 [a] [b]
+        (said named y).all fun a => claimsThereIs a || Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [a] [b]
       let forms (y : CState) : List (List Ty × List Tm × Tm) := (claims y).map Compile.claimForm
-      let apart (y : CState) : Bool := (forms y).all fun a => (forms r).any fun b => sameForms [a] [b]
-      let other : Bool := (!either && x.fronts.any fun (tss, y) => !kept y && (tss.drop 1).all fun ts => let z := read c ts; z.wasRead && !kept z) ||
-        (whole && x.each && !((claims r).isEmpty && r.st.envHyps.length == c.st.envHyps.length) && !(x.state.any same))
+      -- (what a sentence without a claim assumes, `Suppose that there is a real number $a$ with $f(a)=0$`)
+      let assumes (y : CState) : List Tm := (Compile.knownBehind at' y.st).filter fun a => !(Compile.knownBehind at' c.st).any fun b => Compile.sameTruth 4 [a] [b]
+      let apart (y : CState) : Bool := if !(claims y).isEmpty then (forms y).all fun a => a.2.2 == .tt || (forms r).any fun b => sameForms [a] [b] else
+        !(assumes y).isEmpty && (assumes y).all fun a => (assumes r).any fun b => Compile.sameTruth 4 [a] [b]
+      -- (a sentence that neither claims nor assumes, `$\mathbb{N}_0=\mathbb{N}\cup\{0\}$, and $\mathbb{N}$ is the set of positive integers`)
+      let defines : Bool := (claims r).isEmpty && r.st.envHyps.length == c.st.envHyps.length
+      let other : Bool := (!either && !defines && x.fronts.any fun (tss, y) => !kept y && (tss.drop 1).all fun ts => let z := read c ts; z.wasRead && !kept z) ||
+        (whole && x.each && !defines && !(x.state.any same))
       match x.beyond.filter fun (y, _) => apart y with
       | some (_, d) => some d
       | none => if !other then none else

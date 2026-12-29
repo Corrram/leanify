@@ -13151,6 +13151,13 @@ refused, and the finding names the words that settle it.
 * A condition or a phrase in front of a sentence (`If A, then …`, `For every $x\in X$, …`) is about
   all of it, up to a new `if … then …` or a range of its own on the same letter
   ([Letters that several sentences share](#letters-that-several-sentences-share)).
+* Statements that a comma or a semicolon divides (`A, and B`, `A, but B`, `A, so B`, `A; B`) each
+  have to be a sentence that can be read behind those in front of it. Where one of them, or the part
+  of the sentence in front of such a place, would get a finding there, the whole sentence gets it:
+  `$n^2$ is even for every integer $n$ if $n$ is even, and $n^2$ is odd for every odd integer $n$.`
+  And the sentence has to say what its statements say one after the other. If they say something
+  else, a condition or a range can be about one of them or about several, and the sentence is refused:
+  write a sentence for each statement.
 * What stands between `either` and its `or` is one alternative. A condition or an equivalence after
   `either A or B` or after `both A and B` is about both statements.
 * Behind a reason in front (`Since $x>0$, we have A and B, or C.`, `By continuity, …`,
@@ -13198,6 +13205,7 @@ A condition or a range in front of statements:
 | written | read as |
 | --- | --- |
 | `If A, then B and C.`, `If A, then B, and C.` | `B` and `C` both have the hypothesis `A`, also where `C` begins with a phrase of its own: `If $a>1$, then $a^2>a$, and for every integer $n\ge1$ we have $a^n\ge a$.` ([Letters that several sentences share](#letters-that-several-sentences-share)) |
+| `Suppose that if A, then B, and C.` (also `such that if A, then B, and C`), `A, and if B, then C, and D.` | refused: the last statement can stand under the condition or beside it. Write a sentence for each statement |
 | `If A, then B, and C if D.` | `C` has both conditions, `A` and `D` |
 | `If A, then B, and if C, then D.`, `A if B and C if D.` | two statements. In the first one, a letter that `A` introduces may not stand in `C`: introduce it before the sentence. With `and if moreover C` (`in addition`, `also`, `further`), `D` has both conditions |
 | `If A, B, and if C, then D.`, `If A, we have B and C, and if D, then E.` | the same two statements without `then` |
@@ -14633,6 +14641,10 @@ These sentences are read, and an author may mean something else:
 | `If $x>0\mathit{ and }x<1$, then …` | the group is one more letter, a factor | `$x>0\text{ and }x<1$` |
 | `Suppose that \[ k>0, \qquad x<k. \]`, `Suppose that $k>0\land x<k$.`, where nothing introduces `k` | about an integer `k`: beside another condition its name decides | `Let $k$ be a real number.` in front |
 | `The prime $p$ is odd, because $p=2$ if $p$ is even.` | the reason is about every number `p` | `Let $p$ be a prime.` in front |
+| `Then $x^2\ge0$ and $x>1$ implies $x-1>0$, that is, $2x-2>0$.` | `$2x-2>0$` for every `x`, without the condition | `Then $x^2\ge0$. If $x>1$, then $x-1>0$, that is, $2x-2>0$.` |
+| `Then $x>0$, $y>0\implies xy>0$ if $x\ne y$.` | `$x>0$` is a claim, and the implication is one with the condition | a sentence for each statement |
+| `Then $f(0)=0$ if and only if $x>2$, and $x^2\ge0$ for all real numbers $x$.`, where nothing introduces `x` | the range is about `$x>2$` and `$x^2\ge0$`, on the second side of the equivalence | the range in front, or an `x` of the text: `Let $x$ be a real number.` |
+| `Then $f(1)>0$ whenever $q>1$ and $f(a)=0$ for some real number $a$.`, where nothing introduces `q` | two claims: `$f(1)>0$` if `$q>1$`, and there is such an `a` | `Then $f(1)>0$ whenever $f(a)=0$ for some real number $a$ and $q>1$.`, or a sentence for each statement |
 | `Recall that a group $G$ is called abelian if $ab=ba$ for all $a,b\in G$.` | `abelian` is a word that the article defines, with this meaning | leave the sentence out: `abelian` has this meaning without it |
 | `Let $x+y=x\cdot y$ for all real numbers $x$ and $y$.` | not read, and `+` keeps its usual meaning in the results | a sign of its own: `For real numbers $x$ and $y$ let $x\oplus y\coloneqq xy$.` |
 

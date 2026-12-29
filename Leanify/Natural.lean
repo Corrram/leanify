@@ -6284,6 +6284,8 @@ def introductionStep (c : Ctx) (is : Items) : Step :=
       if rest.any fun r => match cutLast [ph!"for"] r with
         | some (_, _, q) => (newLetters { c with avoid := [] } q).any (lets.flatMap lettersIn).contains
         | none => false then [] else
+      -- (`if $n$ has a divisor $d$ and $d>1$, then …`: the words introduce `d`, and not the formula that goes on with it)
+      if rest.any fun r => (introducedLetters r).any (lets.flatMap lettersIn).contains then [] else
       let p := posOf b
       let tail : Items := match rest with
         | [] => more ++ b
