@@ -4008,6 +4008,43 @@ def statementBehindCondition (known : List Codes) (toks : List PTok) : Option Co
     some (w!"the statement behind the condition of the range names $" ++ v ++ w!"$, which only this range introduces, so that it can be one more condition on $" ++ v ++
       w!"$ or a statement of its own: write a condition without the comma (for all $x$ and $y$ with $x>1$ and $y>2$), or put the range in front of both statements (For all $x$ and $y$ with $x>1$, …)")
 
+/-- The places where a sentence goes on behind a range that introduces a letter, `$x^2\ge1$ for all $x\ge1$, and`, with a statement that has a condition of its own and names this letter,
+`$x^2>1$ if $x\ne1$`; behind `whenever $x\ge1$` with an equivalence, `$x^2=1$ if and only if $x=1$`. For each of them: what stands in front of the comma, the range as the words in front of a
+statement (`for all $x\ge1$ we have`), and the statement. `known`: the letters in force. -/
+def statementsBehindRange (known : List Codes) (toks : List PTok) : List (List PTok × List PTok × List PTok) :=
+  let is := items (sentenceBody toks)
+  let conditions : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"once"]
+  let links : List Codes := [[44], [59], w!"and", w!"but", w!"while", w!"whereas", w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"moreover", w!"furthermore", w!"also"]
+  let binding : List Codes := [w!"for", w!"all", w!"every", w!"each", w!"any", w!"some", w!"no", w!"there", w!"exists", w!"exist"]
+  let news (r : Items) : List Codes := (lettersIn r).filter (!known.contains ·)
+  (List.range is.length).filterMap fun k => do
+    let i ← is[k]?
+    let before ← if k == 0 then none else is[k - 1]?
+    if !i.isIn links || before.isIn (w!"if" :: links) then none
+    let front := is.take k
+    let j ← (List.range k).reverse.find? fun j => (is[j]?).any (·.isIn (w!"for" :: conditions))
+    let last ← if j == 0 then none else is[j - 1]?
+    let phrase := front.drop j
+    let word := (phrase.head?.map (·.key)).getD []
+    -- (a range in front of its statement, `If $x>1$, then $A$, and $B$`, and one of an object that there is)
+    if ![w!"for", w!"whenever", w!"when"].contains word || has [w!"then", w!"we", w!"some"] phrase ||
+      last.isIn ([[58], w!"that", w!"then", w!"or", w!"only", w!"exactly", w!"precisely", w!"we", w!"have"] ++ links) then none
+    let tail := is.drop (k + ((is.drop k).takeWhile (·.isIn links)).length)
+    let tail := (after [ph!"we have"] tail).getD tail
+    let equivalence : Bool := has [w!"iff", w!"implies", w!"imply", w!"equivalent"] tail || (tail.any fun i => match i with | .mt ts => ts.any fun t => (linkSign t.tok).isSome | _ => false) ||
+      (tail.zip (tail.drop 1)).any fun (a, b) => a.isIn [w!"only", w!"exactly", w!"precisely"] && b.isIn [w!"if", w!"when"]
+    if !(equivalence || (word == w!"for" && has conditions tail)) then none
+    -- (`for all $x>1$`, `there is $x>1$` in the statement: the letter anew)
+    let anew : List Codes := (List.range tail.length).flatMap fun m => match (tail[m]? : Option Item) with
+      | some (.mt ts) => if has binding ((tail.take m).reverse.takeWhile fun w => match w with | .wd .. => true | _ => false) then introduces { avoid := known } ts else []
+      | _ => []
+    if !(news tail).any fun v => (news phrase).contains v && !anew.contains v then none
+    let p := posOf tail
+    let opens : Bool := tail.head?.any (·.isIn conditions)
+    let range : Items := if word == w!"for" then phrase ++ (if opens then say p [[44]] else say p ph!"we have")
+      else say p ph!"if" ++ phrase.drop 1 ++ say p [[44]] ++ (if opens then [] else say p ph!"then")
+    some (flat front, flat range, flat tail)
+
 /-- The words of which one begins a reason. -/
 def reasonWords : List Codes := [w!"because", w!"since", w!"as", w!"due", w!"owing", w!"thanks", w!"view", w!"virtue", w!"light"]
 

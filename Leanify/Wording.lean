@@ -639,6 +639,9 @@ def heldConditions (ts : List PTok) : List HeldCondition :=
   let ofAll : Option HeldCondition := do
     let (q, front, r) ← if body.head?.any (is w!"given") then some (w!"all", [], body.drop 1) else
       [w!"all", w!"every", w!"each", w!"any"].findSome? fun q => (splitAtWords [w!"for", q] [] body).map fun (a, b) => (q, a, b)
+    -- (`$B$, that is, for every real number $x$ with $A$ we have …`: the range stands in front of its statement)
+    let (front, body) := if front.getLast?.any fun t => isSign 44 t || isSign 59 t || [w!"that", w!"then", w!"and", w!"but", w!"so", w!"hence", w!"thus", w!"therefore", w!"while"].any (is · t)
+      then ([], body.drop front.length) else (front, body)
     -- (`For all real numbers $x$ and $y$, if $A$ or $B$, then …`)
     let inner : Option (List (PTok × Bool) × List (PTok × Bool)) := do
       if !front.isEmpty then none
