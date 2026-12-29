@@ -517,14 +517,42 @@ definitions nor the vocabulary give. `examples/SemiCutting` shows what this mean
 other authors. With seventeen edits, ten of them in its preliminaries, all of its ten results are
 read, and all have proofs.
 
-Still not read, although the meaning is clear:
+### Left for a later version
 
+The guide lists the [known gaps](writing.md#known-gaps), with the wording to write instead. These
+come first, because they are usual wordings with a clear meaning:
+
+* `$\lim_{\varepsilon\to0}\varepsilon^2=0$`: a Greek letter below `\lim`;
+* `$x^2=0$ if, and only if, $x=0$`: the commas;
+* `$0.5$`, `$\operatorname{gcd}(m,n)$` and `$x_{\min}$`;
+* `Let $(u_n)_{n\ge0}$ be the sequence defined by $u_0=1$ and $u_{n+1}=2u_n$.`: the range of the step
+  stands at the sequence alone;
+* `for $n\ge1$ and $p$ prime`, `for even $n$`;
+* two conditions of a definition in one sentence: `… is called tame if $f(x)\ge0$ for all $x$, and
+  $f(x)=0$ if and only if $x=0$.`;
 * three or more objects without letters: `the product of any three consecutive integers`;
 * an addition in words to a formula: `with equality exactly when all the $x_i$ are equal`, `and
   conversely`;
 * a series whose terms nothing introduces: `Assume that $\sum a_n$ converges.`;
 * the claim that a number is the smallest one: `$4$ is the smallest positive integer $k$ with
   $k^2>10$.`
+
+Some findings give a reason that does not help the author:
+
+| Sentence | The finding says | It should ask for |
+| --- | --- | --- |
+| `Let $-1<\beta<1$.` in a result, behind a sentence of the running text about `$\beta$` that is not read | `\beta is not defined` | `Let $\beta$ be a real number with $-1<\beta<1$.` |
+| `Then $xy>0$ if $x>0$, $y>0$, $x+y=1$.` | `its form is read, and what it says is not` | `and` between the last two conditions |
+| `There are $m<n$ with $m^2=n^2$.` | `n is not defined` | `There are integers $m$ and $n$ with …` |
+| `Then $s\ge1$, where $s$ is the supremum of $A$.` | `the text does not say what $A$ is`, though it does | `where $s=\sup A$` |
+| `Suppose that $f(x)\to0$ as $x\to\infty$. Then $f(x)<1$ if $x$ is sufficiently large.` | `variable shadows a definition: x` | `for all sufficiently large $x$` |
+
+Two readings are the maintainer's to decide:
+
+* `natural number` gets a finding in every article that does not say whether `0` is one, while
+  `$\mathbb{N}$` contains `0`. A default would spare the finding.
+* After `Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function.`, the claim `$f(1)\ge0$` is read as
+  `$f(1,y)\ge0$` for every `y`. A finding may help more.
 
 ## Related work
 
