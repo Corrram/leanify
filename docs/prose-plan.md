@@ -522,6 +522,9 @@ read, and all have proofs.
 The guide lists the [known gaps](writing.md#known-gaps), with the wording to write instead. These
 come first, because they are usual wordings with a clear meaning:
 
+* a definition whose conditions stand in a list: `… is called tame if the following conditions hold:
+  \begin{enumerate} … \end{enumerate}`. Of 639 definitions in papers from arXiv, 50 have such a list.
+  The same with `with the following properties:` in a hypothesis, and semicolons between conditions;
 * `By Lemma~\ref{l}, for every real number $y$ we have $y^2+1\ge1$.`: a range between a citation and
   the claim. With the range behind the claim the sentence is read;
 * `Using Lemma~\ref{l}, we get $A$.` and `Lemma~\ref{l} implies that $A$.`: more verbs around a

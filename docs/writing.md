@@ -14752,6 +14752,8 @@ These sentences are read, and an author may mean something else:
 
 | written | write |
 | --- | --- |
+| `Suppose that the following conditions hold: \begin{enumerate} … \end{enumerate}`, `Let $f$ be a function with the following properties: \begin{enumerate} …` (`satisfying the following conditions:`), `If \begin{enumerate} …, then …` | the list directly behind `Suppose that` or `such that`: `Suppose that \begin{enumerate} \item $f(x)\ge1$ for all $x\in\mathbb{R}$; \item $f(1)=2$. \end{enumerate} Then …` |
+| `Suppose that $x>0$; $y>0$; and $z>0$.`, `… such that $f(0)=1$; $f(1)=2$; and $f(2)=3$.`: semicolons between conditions | commas: `Suppose that $x>0$, $y>0$, and $z>0$.` |
 | `If $f(x)>0$ for $x>0$, then there is no $x>0$ with $f(x)=0$.` | another letter behind `there is`: `… then there is no $y>0$ with $f(y)=0$.` |
 | `If $f(0)=0$ and $f(x)\le f(y)$ whenever $x\le y$, then $f(x)\ge0$ for all $x\ge0$.` | `Suppose that $f(0)=0$ and that $f(x)\le f(y)$ whenever $x\le y$. Then $f(x)\ge0$ for all $x\ge0$.` |
 | `$f(x)\ge0$ whenever $x>0$ or $f$ is constant`, `Suppose that $f(x)>0$ whenever $x>0$ and that $f(x)\to0$ as $x\to\infty$.`, `$x^2>1$ if $x>1$ and $x^2\le1$ for $\lvert x\rvert\le1$` | a comma before `or` and `and`: `$f(x)\ge0$ whenever $x>0$, or $f$ is constant` |
@@ -14827,6 +14829,7 @@ These sentences are read, and an author may mean something else:
 
 | written | write |
 | --- | --- |
+| `A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if the following conditions hold: \begin{enumerate} … \end{enumerate}` (`is called tame if \begin{enumerate} …`, `is called tame if (i) …, and (ii) …`) | the conditions in the sentence, with commas: `A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)\ge1$ for all $x\in\mathbb{R}$, $f(1)=2$, and $f(2)=3$.` |
 | `For a positive integer $n$ let $D(n)$ be the set of positive divisors of $n$.` | an index (`let $D_n$ be the set of positive divisors of $n$`), or `… let $D(n)$ denote the set of all positive integers $d$ with $d\mid n$.` |
 | `The \emph{triangular number} $T_n$ is defined by $T_n=\frac{n(n+1)}2$.` | `For $n\ge1$ let $T_n\coloneqq\frac{n(n+1)}2$.` |
 | `Let $(u_n)_{n\ge0}$ be the sequence defined by $u_0=1$ and $u_{n+1}=2u_n$.` | the range at the end: `… and $u_{n+1}=2u_n$ for $n\ge0$.` |
