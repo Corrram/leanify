@@ -175,12 +175,15 @@ def introduced(sentence):
                     break
 
 
-def names(letter, sentence, text=""):
-    """Whether a formula of the sentence has the letter: `$x''$` and `$x^*$` are other names, so is `$x_0$` where the text introduces it, and `$(a_n)$` names no index."""
+def names(letter, sentence, text="", number=False):
+    """Whether a formula of the sentence has the letter: `$x''$` and `$x^*$` are other names, so is `$x_0$` where the text introduces it or `$x$` is a number, and
+    `$(a_n)$` names no index."""
     formulas = " ".join(re.findall(r"\$([^$]*)\$", sentence) + re.findall(r"\\\[(.*?)\\\]", sentence, re.S))
     formulas = re.sub(r"\\text\{[^}]*\}", " ", formulas)
     for other in re.findall(r"\$(" + re.escape(letter) + r"_(?:\w|\{\w+\}))\$", text):
         formulas = formulas.replace(other, " ")
+    if number:
+        formulas = re.sub(re.escape(letter) + r"_(?:\w|\{\w+\})", " ", formulas)
     formulas = re.sub(r"\(([a-zA-Z])_\{?" + re.escape(letter) + r"\}?\)", r"(\1)", formulas)
     if letter.startswith("\\"):
         return re.search(re.escape(letter) + r"(?![a-zA-Z])", formulas) is not None
@@ -202,8 +205,8 @@ def bound(letter, sentence):
     ranges += rf"|\b[Ff]or \${re.escape(letter)}=-?\d+\$|\bfor all \$[^$]*\$ and \\\[\s*{re.escape(letter)}{relation}"
     # `\[ x^2>1\qquad\forall x>1. \]`, `for all \[ a>1\quad\text{and}\quad b>1. \]`
     displays = rf"\\forall\s*{re.escape(letter)}(?![a-zA-Z])|\bfor (?:every|all|each|any) \\\[[^\]]*?(?<![a-zA-Z\\]){re.escape(letter)}{relation}"
-    # `\[ x^2>1\quad\text{{for all }}x>1, \]`, `\sup_{{0<x<y}}f(x)`, `\sum_{{n=1}}^5a_n`
-    displays += rf"|\\text\{{\s*for all\s*\}}\s*{re.escape(letter)}{relation}|\\(?:sup|inf|max|min)_\{{0<{re.escape(letter)}<|\\sum_\{{{re.escape(letter)}="
+    # `\[ x^2>1\quad\text{{for all }}x>1, \]`, `\sup_{{0<x<y}}f(x)`, `\sum_{{n=1}}^5a_n`, `\lim_{{x\to\infty}}f(x)`
+    displays += rf"|\\text\{{\s*for all\s*\}}\s*{re.escape(letter)}{relation}|\\(?:sup|inf|max|min)_\{{0<{re.escape(letter)}<|\\sum_\{{{re.escape(letter)}=|\\lim_\{{{re.escape(letter)}\\to"
     return re.search(rf"\b[Tt]here (?:is|are|exists?) {kind}{alone}|\b(?:No|Every|Each|Some|Any) (?:[a-z]+ )+{alone}|{ranges}|{displays}", sentence) is not None
 
 
@@ -219,7 +222,8 @@ def extended(text):
     for sentence in parts[:-1]:
         if re.match(r"\s*(?:%vocab \S+\n)?(?:Let|Fix)\b", sentence):
             for letter, hypothesis in introduced(sentence.split("\n")[-1]):
-                if letter not in seen and names(letter, last, text) and not bound(letter, last):
+                number = hypothesis.endswith("\\neq 17$")
+                if letter not in seen and names(letter, last, text, number) and not bound(letter, last):
                     seen.add(letter)
                     yield "".join(parts[:-1]).rstrip() + " Suppose that " + hypothesis + ". " + last.strip()
 
