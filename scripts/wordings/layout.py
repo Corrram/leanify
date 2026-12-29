@@ -125,9 +125,17 @@ def theorem(text, new):
     return new if "\\begin{" in text or "\\begin{" not in new else "\\begin{theorem}\n" + new + "\n\\end{theorem}"
 
 
+def accents(report):
+    """A report in which a definition with an accent is the operation: `\\bar x` may be `bar` said of `x`, or the name `\\bar{x}`."""
+    said = lambda text: re.sub(r"\\(bar|hat|tilde)\{\w\}(?=\(|$)", r"\1", text)
+    return dict(
+        report, claims=[said(c) for c in report["claims"]], definitions=[dict(d, name=said(d["symbol"]), symbol=said(d["symbol"])) for d in report["definitions"]]
+    )
+
+
 def same(a, b):
     """Whether two reports say the same. A claim may have a variable in front of it in one layout that it does not name."""
-    less = [dict(r, claims=[needed(c) for c in r["claims"]]) for r in (a, b)]
+    less = [dict(accents(r), claims=[needed(c) for c in accents(r)["claims"]]) for r in (a, b)]
     return pairs.same(a, b) or pairs.same(*less)
 
 

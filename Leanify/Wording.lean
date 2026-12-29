@@ -359,6 +359,10 @@ def displayAsText (seg : List PTok) (bare : Option Bool := none) (every : Bool :
   if sides.isEmpty && !labels.isEmpty then none
   if sides.length > 1 && last.opening.head? == some w!"or" then none
   let posOf (ts : List PTok) : Nat := (ts.head?.map (·.pos)).getD o.pos
+  -- (the place behind a formula: a note about words that are passed over names the text up to it)
+  let endOf (ts : List PTok) : Nat := match ts.getLast? with
+    | some p => ((seg.find? fun q => q.pos > p.pos).map (·.pos)).getD (p.pos + 1)
+    | none => o.pos
   let ps : List (Bool × List PTok) := match last with | .words ps => if tightJoin seg then ps else [] | _ => []
   -- (`and` or `or` at this place in the words, and not between two ranges)
   let joins (k : Nat) : Bool := (ps[k]?).any (fun (w, ws) => w && joinWords ws) &&
@@ -366,7 +370,7 @@ def displayAsText (seg : List PTok) (bare : Option Bool := none) (every : Bool :
   let formula (first : Bool) (ts : List PTok) (arrows : Bool := false) : List PTok :=
     let own := (ts.reverse.dropWhile fun p => p.tok == .msym 44 || p.tok == .msym 59 || isWide p).reverse
     let own := if arrows then (arrowsAsWords own).getD own else own
-    if own.isEmpty then [] else ⟨.mopen, if first then o.pos else posOf own, true⟩ :: own ++ (if first then labels else []) ++ [⟨.mclose, posOf own, true⟩]
+    if own.isEmpty then [] else ⟨.mopen, if first then o.pos else posOf own, true⟩ :: own ++ (if first then labels else []) ++ [⟨.mclose, endOf own, true⟩]
   let signOf (ts : List PTok) : List PTok := match ts.getLast? with
     | some p => (match p.tok with | .msym 44 => [⟨.punct 44, p.pos, false⟩] | .msym 59 => [⟨.punct 59, p.pos, false⟩] | _ => [])
     | none => []
@@ -552,6 +556,25 @@ def hasArrow (seg : List PTok) : Bool := match displaySides seg with
   | some (sides, _) => sides.any fun q => (arrowsAsWords q).isSome
   | none => false
 
+/-- The parts of a formula of the line that a comma and a wide space divide as formulas of their own, where the last one says over what a letter ranges: `$u(x)\le x$, $x\in A$` for
+`$u(x)\le x,\quad x\in A$`. -/
+def wideApart (ts : List PTok) : List PTok := (segs ts).flatMap fun s =>
+  match s.2.head?, s.2.getLast? with
+  | some o, some c =>
+    if !s.1 || o.tok != .mopen || !s.2.any isWide then s.2 else
+    let ps := ((partsTop isWide 0 [] (inner s.2)).map trimSpaces).filter (!·.isEmpty)
+    if ps.length < 2 || !ps.dropLast.all (fun p => p.getLast?.any (·.tok == .msym 44)) || !ps.getLast?.any (fun p => !(rangeOf p).1.isEmpty) then s.2 else
+    ps.zipIdx.flatMap fun (p, i) =>
+      let pos := (p.head?.map (·.pos)).getD o.pos
+      if i + 1 == ps.length then ⟨.mopen, pos, true⟩ :: p ++ [c] else (if i == 0 then o else ⟨.mopen, pos, true⟩) :: p.dropLast ++ [⟨.mclose, ((p.getLast?.map (·.pos)).getD pos), true⟩, comma ((p.getLast?.map (·.pos)).getD pos)]
+  | _, _ => s.2
+
+/-- Whether a display only sets statements beside each other, with nothing or `and` between them: `\[A,\qquad B\]`, `\[A\quad\text{and}\quad B\]`. -/
+def sideBySide (seg : List PTok) : Bool := (displayAsText seg).any fun ts => ts.all fun p => p.math || match p.tok with
+  | .mopen | .mclose | .punct 44 => true
+  | .word w => [w!"and", w!"that"].contains (Grammar.lower w)
+  | _ => false
+
 /-- These displays as pieces of the line, `$A$ if $B$`. -/
 def joinedInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 && joinsStatements s.2 then (displayAsText s.2).getD s.2 else s.2
@@ -561,7 +584,7 @@ def displaysInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 then (displayAsText s.2).getD s.2 else s.2
 
 /-- The displays of one formula that go on with a range, `$a+b>2$ for all $a>1$ and \[b>1\]`, as formulas of the line: nothing but the place of the formula is
-different in print, and the sentence is read, or refused, as in the line. -/
+different in print, and the sentence is read, or refused, as in the line. The label of such a display names no statement. -/
 def rangeDisplaysInline (ts : List PTok) : List PTok :=
   let ss := segs ts
   let shown (seg : List PTok) : Bool := seg.head?.any fun o => match o.tok with | .begin _ => true | _ => false
@@ -578,7 +601,7 @@ def rangeDisplaysInline (ts : List PTok) : List PTok :=
   unsegs (ss.zipIdx.map fun (s, i) =>
     if !s.1 || !shown s.2 || !(ss[i - 1]?).any (fun w => !w.1 && joins w.2) || !single s.2 then s else
     match ((ss.take (i - 1)).reverse.find? fun w => !w.1 && !listed w.2) with
-    | some (_, front) => if ranged front then (true, (displayAsText s.2).getD s.2) else s
+    | some (_, front) => if ranged front then (true, ((displayAsText s.2).map (·.filter fun p => match p.tok with | .ref .label _ => false | _ => true)).getD s.2) else s
     | none => s)
 
 def isRelTok (t : Tok) : Bool := match t with
