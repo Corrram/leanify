@@ -162,6 +162,7 @@ OTHERWISE = [
     # (a letter whose kind the statement leaves to its name, and which the text introduces as a real number)
     r"Let $n\ge2$. For all $x>0$ we have $x+n>0$ if $n$ is even.",
     r"Let $n\ge2$. Let $x>0$. If $n$ is even, then $x+n>0$.",
+    r"Let $m\ge1$. Then $m^2\ge m$.",
     r"Let $p$ be a prime and let $n\ge1$. Let $G$ be a group of order $p^n$. Then $G$ is finite.",
     r"Let $n$ be a positive integer and let $x_1,\dots,x_n$ be real numbers. Let $1\le j\le n$. Then $\sum_{1\le i<j}x_i\ge0$.",
     r"Let $n$ be a positive integer and let $x_1,\dots,x_n$ be real numbers. Let $1\le j\le n$. Then $\sum_{1\le k<j}x_k\ge0$.",
