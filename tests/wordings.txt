@@ -13487,9 +13487,6 @@ Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.
 Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)>0$, but there is a real number $v$ with $f(v)>1$ unless $x\le2$, and hence $5>4$.
 ! what stands behind this reason is made of several statements, and is read only where the reason is a sentence of its own
 
-Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive, since there is a real number $v$ with $f(v)>1$, provided that $x>2$, and hence $5>4$.
-= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive, since there is a real number $v$ with $f(v)>1$, provided that $x>2$. Then $5>4$.
-
 Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x<9$, then there is a real number $u$ with $f(u)>0$, since $f(x)$ is nonnegative for $x>2$; $x\le|x|$.
 ! the words do not say of which statement the reason at the end is one
 
