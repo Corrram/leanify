@@ -4580,7 +4580,7 @@ Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a func
 = Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then $f(x)>0$, and $f(z)>1$ for all $z\in A$.
 
 Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then $f(x)>0$, if $f(x)>1$ for all $x\in A$.
-= Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then $f(x)>0$, if $f(z)>1$ for all $z\in A$.
+! the range at the end introduces $x$ again
 
 Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then $f(x)>0$, if and only if $f(x)>1$ for all $x\in A$.
 = Let $A$ be a set of real numbers. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Let $x$ be a real number. Then $f(x)>0$, if and only if $f(z)>1$ for all $z\in A$.
@@ -7048,7 +7048,7 @@ Let $a$, $b$ and $c$ be real numbers with $a>c$. Then \[ b<a+b-c,\qquad b\neq0. 
 = Let $a$, $b$ and $c$ be real numbers with $a>c$. If $b\neq0$, then $b<a+b-c$.
 
 Let $b$ be a real number, and set $f(x)=x+b$. Then \[ f(1)\ge1,\qquad b\ge0. \]
-= Let $b$ be a real number, and set $f(x)=x+b$. Then $f(1)\ge1$ for $b\ge0$.
+! can be about the last statement of the display alone
 
 Let $x$ be a real number. Then \[ x^2\ge0,\qquad x^4\ge0,\qquad x>0. \]
 ! it may be one more statement or a condition of the first one
@@ -9875,7 +9875,7 @@ Let $n\in\mathbb{Z}$, where $n$ is a positive integer. Then $n\ge1$.
 = Let $n\in\mathbb{Z}$ with $n>0$. Then $n\ge1$.
 
 Let $x,y\in\mathbb{R}$ with $x<y$, where $x$ is a rational number. Then $x<y$.
-~ Let $x,y\in\mathbb{R}$ with $x<y$. Then $x<y$.
+= Let $x,y\in\mathbb{R}$ with $x<y$. Suppose that $x$ is a rational number. Then $x<y$.
 
 # A formula behind a where-clause that has its letter on both sides
 
@@ -12027,7 +12027,7 @@ Let $\alpha$ be an irrational number. Suppose that $x$ is a multiple of $\alpha$
 ! $\alpha$ is introduced as a real number
 
 Let $x$ be a real number. Suppose that $x\equiv1\pmod3$. Then $x$ is an integer.
-= Let $x$ be a real number. Suppose that $x$ is an integer and $x\equiv1\pmod3$. Then $x$ is an integer.
+= Let $x$ be a real number. If $x\equiv1\pmod3$, then $x$ is an integer.
 
 Let $x$ be a real number. Suppose that $3$ divides $x$. Then $x$ is an integer.
 = Let $x$ be a real number. Suppose that $3\mid x$. Then $x$ is an integer.
@@ -18027,7 +18027,7 @@ Then $a\ge0$ for every real number $a$ such that $x+a>0$ if $x>0$.
 ! introduces a letter that the phrase names before it
 
 Then $x^2>1$ for every real number $x$ with $x>a$ if $a>1$.
-= If $a>1$, then $x^2>1$ for every real number $x$ with $x>a$.
+! can be read in another way inside this sentence
 
 # A conclusion behind a statement with a condition: what is read, and what is refused
 
@@ -18567,7 +18567,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ if $x\ge0$, 
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ if $x\ge0$. For all $a<b$ we have $f(a)<f(b)$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x\ge0$, and $f(x)<f(y)$ if $x<y$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all $x\ge0$, and $f(a)<f(b)$ if $a<b$.
+! the statement behind the range names its letter and has a condition of its own
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ if $0\le x\le y$, and $f(x)\ge f(y)$ for all $x\le y\le0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ if $0\le x\le y$, and $f(a)\ge f(b)$ for all $a\le b\le0$.
@@ -18658,7 +18658,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0\iff x>0$, and $
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x$ we have $f(x)>0$ if and only if $x>0$. For all $y<1$ we have $f(y)<1$.
 
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)<1$ for all $x<1$, and $f(x)>0$ if and only if $x>0$.
-= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for all $x<1$ we have $f(x)<1$. For all $x$ we have $f(x)>0$ if and only if $x>0$.
+! the statement behind the range names its letter and has a condition of its own
 
 Then $x^2>1$ if and only if $x>1$, for all $x>0$.
 = For all $x>0$ we have $x^2>1$ if and only if $x>1$.
@@ -20023,7 +20023,7 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that \begin{align*} f(x)
 ! the display has a row that ends with a formula about $x$
 
 We have \begin{align*} \sin x&\le x,&&x\ge0,\\ \cos x&\ge0&&\text{if }|x|\le1. \end{align*}
-= We have $\sin x\le x$ for $x\ge0$, and $\cos x\ge0$ if $|x|\le1$.
+= For all $x\ge0$ we have $\sin x\le x$. For every real number $x$ with $|x|\le1$ we have $\cos x\ge0$.
 
 We have \begin{align*} \sin x&\le x,&&x\ge0,\\ \cos x&\ge0,&&-1\le x\le1. \end{align*}
 = We have $\sin x\le x$ for $x\ge0$, and $\cos x\ge0$ for $-1\le x\le1$.

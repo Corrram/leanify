@@ -585,6 +585,15 @@ def displayAsFormula (several : Bool) (seg : List PTok) : Option (List PTok) := 
       | _ => none
   | _, _ => none
 
+/-- The condition at the end of `$D$ for every real number $x$ with $A$ if $C$`: `A`, `C`, the letters that both name, the word (`if` for all that say a condition, `unless`, or `iff`, also for `only if`),
+and the sentence without `C`, for a statement `D`. -/
+structure LastCondition where
+  range : List PTok
+  last : List PTok
+  shared : List Codes
+  link : Codes
+  alone : List PTok → List PTok
+
 /-- A condition inside a sentence, `with $A$ or $B$`, `, and suppose that $A$ or $B$`, `If $A$ or $B$, then`: sentences that say what stands in front of it, the condition, and the sentences that
 hold it where it stands, in front of the conclusion `d`. -/
 structure HeldCondition where
@@ -593,8 +602,10 @@ structure HeldCondition where
   whole : List PTok → List (List PTok)
   /-- It ends the sentence, `$C$ whenever $x$ is a real number with $A$`: what stands behind a comma, `, and $B$ or $D$`, can be a statement of its own. -/
   atEnd : Bool := false
-  /-- In `$D$ for every real number $x$ with $A$ if $C$`, where `C` names no letter of the range: `A`, `C`, and the sentence without `C`, for a statement `D`. -/
-  apart : Option (List PTok × List PTok × (List PTok → List PTok)) := none
+  /-- In `$D$ for every real number $x$ with $A$ if $C$` (`unless`, `if and only if`), where `C` names no letter of the range. -/
+  apart : Option LastCondition := none
+  /-- Behind it stands `, and $B$`, where `B` names no letter of the range: a statement of its own. -/
+  more : Bool := false
 
 /-- What stands before and behind the words `ws` in the tokens of a sentence, each with whether it is one of its words and not one of a formula. -/
 def splitAtWords (ws : List Codes) : List (PTok × Bool) → List (PTok × Bool) → Option (List (PTok × Bool) × List (PTok × Bool))
@@ -624,21 +635,21 @@ def heldConditions (ts : List PTok) : List HeldCondition :=
   let ofLetters (s : List (PTok × Bool)) (whole : List PTok → List (List PTok)) : Option HeldCondition := do
     let (letters, r) ← [w!"is", w!"are"].findSome? fun w => (splitAtWords [w] [] s).filter fun (letters, _) => !letters.isEmpty && letters.all fun t => !t.2 || is w!"and" t || isSign 44 t
     let (np, s) ← such r
-    some ⟨[sent (word w!"let" :: toks letters ++ word w!"be" :: toks np)], toks s, whole, false, none⟩
+    some ⟨[sent (word w!"let" :: toks letters ++ word w!"be" :: toks np)], toks s, whole, false, none, false⟩
   let ofLet : Option HeldCondition := do
     if !body.head?.any (fun t => [w!"let", w!"fix", w!"take", w!"choose", w!"consider"].any (is · t)) then none
     let (np, s) ← such body
-    some ⟨[sent (toks np)], toks s, fun d => [ts, conclusion d], false, none⟩
+    some ⟨[sent (toks np)], toks s, fun d => [ts, conclusion d], false, none, false⟩
   let ofSuppose : Option HeldCondition := do
     let (front, s) ← (splitAtWords [w!"suppose", w!"that"] [] body).orElse fun _ => splitAtWords [w!"assume", w!"that"] [] body
     if front.isEmpty then ofLetters s (fun d => [ts, conclusion d]) else
-    some ⟨[sent (toks (noComma front))], toks s, fun d => [ts, conclusion d], false, none⟩
+    some ⟨[sent (toks (noComma front))], toks s, fun d => [ts, conclusion d], false, none, false⟩
   let ofIf : Option HeldCondition := do
     if !body.head?.any (is w!"if") then none
     let (s, _) ← splitAtWords [w!"then"] [] (body.drop 1)
     let whole (d : List PTok) : List (List PTok) := [sent (toks (body.take 1 ++ s) ++ word w!"then" :: d)]
     let s := (s.reverse.dropWhile (isSign 44)).reverse
-    some ((ofLetters s whole).getD ⟨[], toks s, whole, false, none⟩)
+    some ((ofLetters s whole).getD ⟨[], toks s, whole, false, none, false⟩)
   -- (`… for every real number $x$ with $x>a$ if $a>1$`: a condition of the whole statement, `$x>a$` and `$a>1$`. Not in `for all functions $f$ and $g$ with $f(x)>g(x)$ if $x>1$`, where its
   -- letter is an argument of what stands in front of it)
   let letterOf (t : PTok × Bool) : Option Codes := if t.2 then none else match t.1.tok with
@@ -654,14 +665,19 @@ def heldConditions (ts : List PTok) : List HeldCondition :=
     | .msym 41 | .rbrace => (open'.drop 1, !t.2, false, out)
     | .msym 95 => (open', false, true, out)
     | _ => (open', !mine.isEmpty, false, if index || open'.any id then mine ++ out else out)) ([], false, false, [])).2.2.2
-  let conditionBehind (own : List Codes) (s : List (PTok × Bool)) : Option (List (PTok × Bool) × List (PTok × Bool)) := (List.range s.length).findSome? fun i => do
-    let t ← s[i]?
+  let conditionBehind (own : List Codes) (s : List (PTok × Bool)) : Option (List (PTok × Bool) × Codes × List (PTok × Bool)) := (List.range s.length).findSome? fun i => do
+    let (link, n) ← [(w!"iff", [w!"if", w!"and", w!"only", w!"if"]), (w!"iff", [w!"iff"]), (w!"iff", [w!"exactly", w!"if"]), (w!"iff", [w!"exactly", w!"when"]), (w!"iff", [w!"precisely", w!"if"]),
+      (w!"iff", [w!"precisely", w!"when"]), (w!"iff", [w!"only", w!"if"]), (w!"iff", [w!"only", w!"when"]), (w!"unless", [w!"unless"]), (w!"if", [w!"if"]), (w!"if", [w!"whenever"]), (w!"if", [w!"when"]),
+      (w!"if", [w!"provided", w!"that"]), (w!"if", [w!"provided"]), (w!"if", [w!"assuming", w!"that"]), (w!"if", [w!"assuming"])].findSome? fun (link, ws) =>
+        if ((s.drop i).take ws.length).length == ws.length && ((s.drop i).zip ws).all (fun (t, w) => is w t) then some (link, ws.length) else none
     let a := noComma (s.take i)
-    let c := s.drop (i + 1)
-    let c := if c.head?.any (is w!"that") then c.drop 1 else c
-    if a.isEmpty || c.isEmpty || ![w!"if", w!"whenever", w!"when", w!"provided", w!"assuming"].any (is · t) || c.head?.any (is w!"and") ||
-      a.getLast?.any (fun t => [w!"only", w!"exactly", w!"precisely"].any (is · t)) || (c.filterMap letterOf).any (own ++ arguments a).contains then none
-    some (a, c)
+    let c := s.drop (i + n)
+    if a.isEmpty || c.isEmpty || (c.filterMap letterOf).any (own ++ arguments a).contains then none
+    some (a, link, c)
+  -- (`… for all integers $n$ with $n\ge1$, and if $a_2=0$, then $a_1=1$`: behind the comma a statement that names no letter of the range, and is no condition of it)
+  let ownStatement (own : List Codes) (s : List (PTok × Bool)) : Option (List (PTok × Bool)) :=
+    ((List.range s.length).find? fun i => i != 0 && s[i]?.any (isSign 44) && s[i + 1]?.any (fun t => [w!"and", w!"but", w!"while", w!"whereas"].any (is · t)) &&
+      !((s.drop i).filterMap letterOf).any own.contains).map fun i => s.take i
   -- (`… for all real numbers $x$ and $y$ with $A$ or $B$`, and in front of the statement; `Given real numbers $x$ and $y$ with $A$ or $B$, we have …`)
   let ofAll : Option HeldCondition := do
     let (q, front, r) ← if body.head?.any (is w!"given") then some (w!"all", [], body.drop 1) else
@@ -692,18 +708,21 @@ def heldConditions (ts : List PTok) : List HeldCondition :=
     let first := if noun.isEmpty then sent (word w!"let" :: toks letters) else sent (word w!"let" :: toks letters ++ word w!"be" :: article ++ toks noun)
     if inner.isSome then
       let upTo := body.take (body.length - r.length + np.length + 2 + s.length)
-      some ⟨[first], toks s, fun d => [sent (toks upTo ++ ⟨.punct 44, at', false⟩ :: word w!"then" :: d)], false, none⟩
+      some ⟨[first], toks s, fun d => [sent (toks upTo ++ ⟨.punct 44, at', false⟩ :: word w!"then" :: d)], false, none, false⟩
     else if front.isEmpty then do
       -- (behind the condition a comma, or none: `such that $A$ or $B$ we have …`, `, it holds that …`, and the one comma of `such that $A$ or $B$, $C$`)
       let (s, _) ← ([[w!"we", w!"have"], [w!"it", w!"holds"], [w!"one", w!"has"]].findSome? fun ws => splitAtWords ws [] s).orElse fun _ =>
         if (s.filter (isSign 44)).length == 1 then some (s.takeWhile (!isSign 44 ·) ++ (s.filter (isSign 44)), []) else none
       let upTo := body.take (body.length - r.length + np.length)
       let link := (r.drop np.length).take (r.length - np.length - (such r |>.map (·.2.length)).getD 0)
-      some ⟨[first], toks (s.reverse.dropWhile (isSign 44)).reverse, fun d => [sent (toks (upTo ++ link ++ s) ++ word w!"we" :: word w!"have" :: d)], false, none⟩
+      some ⟨[first], toks (s.reverse.dropWhile (isSign 44)).reverse, fun d => [sent (toks (upTo ++ link ++ s) ++ word w!"we" :: word w!"have" :: d)], false, none, false⟩
     else
       let range := (body.drop front.length).take (body.length - front.length - s.length)
-      some { before := [first], cond := toks s, whole := fun d => [sent (word w!"then" :: d ++ toks (body.drop front.length))],
-             apart := (conditionBehind (letters.filterMap letterOf) s).map fun (a, c) => (toks a, toks c, fun d => sent (word w!"then" :: d ++ toks (range ++ a))) }
+      let own := letters.filterMap letterOf
+      let cond := (ownStatement own s).getD s
+      some { before := [first], cond := toks cond, whole := fun d => [sent (word w!"then" :: d ++ toks (body.drop front.length))], more := cond.length < s.length,
+             apart := (conditionBehind own cond).map fun (a, link, c) =>
+               { range := toks a, last := toks c, shared := (c.filterMap letterOf).filter (a.filterMap letterOf).contains, link, alone := fun d => sent (word w!"then" :: d ++ toks (range ++ a)) } }
   -- (`$C$ whenever $x$ is a real number with $A$ or $B$`)
   let ofEnd : Option HeldCondition := do
     let (front, r) ← [[w!"whenever"], [w!"if"], [w!"when"], [w!"provided", w!"that"], [w!"assuming", w!"that"]].findSome? fun ws => splitAtWords ws [] body

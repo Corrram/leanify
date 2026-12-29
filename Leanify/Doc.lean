@@ -13669,7 +13669,7 @@ where
           -- (`Let $1\le k\le n$.`, as `Let $1\le k<n$.`)
           | .interval _ (.id h) => if isAlone then some h else none
           | _ => none) | throw e
-      if !(e.code == E.undefined || e.code == E.free) || e.detail != h || sc.any (·.1 == h) then throw e
+      if !(e.code == E.undefined || e.code == E.free) || e.detail != h || sc.any (·.1 == h) || !Elab.canBeLetter h then throw e
       -- (a letter that the result or the text has bound is that letter, `Let $M>5$. … there is $c>0$ such that $f(x)>c$ for all $x>M$`: the
       -- sentence is read again with it, `claimSentenceWith`)
       if st0.boundOutside h || st0.unreadHere h then throw e
@@ -48456,19 +48456,28 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
     let r := read c ts
     if r.wasRead then some (r, (r.st.claims.drop c.st.claims.length).map fun k => Compile.statementForm k.body) else none) (some (c, []))
   (Flex.heldConditions (Flex.punctuationOut s.toks)).findSome? fun k => do
-    if !Flex.mixesLinks (!k.before.isEmpty) k.cond then none
+    if !Flex.mixesLinks (!k.before.isEmpty) k.cond && !k.more then none
     let (c1, _) ← run c k.before
     let at' := (k.cond.head?.map (·.pos)).getD s.start
     let suppose (cond : List PTok) : List PTok := Flex.W at' w!"suppose" :: Flex.W at' w!"that" :: cond ++ [⟨.punct 46, at', false⟩]
     let known := c1.st.envBinders.map (·.name) ++ (c1.st.fixedAt s.ctx.sec).map (·.name)
-    -- (`$D$ for every real number $x$ with $x>a$ if $a>1$`: as `Suppose that $a>1$. Then $D$ for every real number $x$ with $x>a$.`)
-    if let some (a, cond, alone) := k.apart.filter fun x => !Flex.mixesLinks true x.1 then
-      let d := Flex.neutralClaim known (a ++ cond)
+    -- (behind the condition a statement of its own, `… with $n\ge1$, and if $a_2=0$, then $a_1=1$`: the claims in front of it)
+    let mine (xs ys : List (List Ty × List Tm × Tm)) : List (List Ty × List Tm × Tm) := if k.more then xs.take ys.length else xs
+    -- (`$D$ for every real number $x$ with $x>a$ if $a>1$`: as `Suppose that $a>1$. Then $D$ for every real number $x$ with $x>a$.` Not with a letter that nothing introduces, and that the
+    -- range names too, `for all real numbers $a,b$ such that $ax>b$ if $x>1$`: it can be a condition of the range)
+    let inForce := c.st.envBinders.map (·.name) ++ (c.st.fixedAt s.ctx.sec).map (·.name) ++ c.st.globs.map (·.key)
+    if let some e := k.apart.filter fun e => !Flex.mixesLinks true e.range && e.shared.all inForce.contains then
+      let d := Flex.neutralClaim known (e.range ++ e.last)
       if d.isEmpty then none
-      let (c2, _) ← run c [suppose cond]
-      let (_, ys) ← run c2 [alone d]
       let (_, xs) ← run c (k.whole d)
-      if xs.length == ys.length && (xs.zip ys).all fun (a, b) => a.1 == b.1 && a.2.2 == b.2.2 && Compile.sameTruth 4 a.2.1 b.2.1 then none else some conditionText
+      -- (`if and only if`: one side is the statement with its range)
+      if e.link == w!"iff" then if xs.head?.any fun x => x.2.1.any neutralStatement || match x.2.2 with | .iff p q => neutralStatement p || neutralStatement q | _ => false then none else some conditionText else
+      let (c2, _) ← if e.link == w!"unless" then some (c, []) else run c [suppose e.last]
+      let (_, ys) ← run c2 [e.alone d]
+      let xs := mine xs ys
+      -- (`unless $a\le1$`: one condition more than the range has)
+      if xs.length == ys.length && (xs.zip ys).all fun (a, b) => a.1 == b.1 && a.2.2 == b.2.2 &&
+        (if e.link == w!"unless" then b.2.1.all a.2.1.contains && a.2.1.length > b.2.1.length else Compile.sameTruth 4 a.2.1 b.2.1) then none else some conditionText
     else
     let supposed := suppose k.cond
     let c2 := read c1 supposed
@@ -48481,6 +48490,7 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
       if d.isEmpty then none
       let (_, ys) ← run c2 [Flex.W at' w!"then" :: d ++ [⟨.punct 46, at', false⟩]]
       let (_, xs) ← run c (k.whole d)
+      let xs := mine xs ys
       if k.atEnd && xs.length > ys.length then some conditionText else
       -- (`$D$ for all real numbers $x$ such that if $A$, then $B$`, where `$D$ for all $x$ such that $A$` would imply `$B$`)
       if xs.length == ys.length && (xs.zip ys).any (fun (a, b) => neutralStatement b.2.2 && !neutralStatement a.2.2) then some conditionText else
@@ -48489,7 +48499,8 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
         | .word w => [w!"there", w!"some", w!"exists", w!"exist"].contains (Grammar.lower w)
         | .cmd c => c == w!"exists"
         | _ => false
-      if !some' && xs.length == ys.length && (xs.zip ys).any (fun (a, b) => b.1.length < a.1.length) then some conditionText else
+      -- (not in `for all integers $n$ with $n\ge1$, and for all real numbers $x>0$`)
+      if !some' && Flex.mixesLinks (!k.before.isEmpty) k.cond && xs.length == ys.length && (xs.zip ys).any (fun (a, b) => b.1.length < a.1.length) then some conditionText else
       -- (`If there is an $x>0$ with …`: such an `x` is a letter of the sentence of its own, and the two are not compared)
       if xs.length == ys.length && (xs.zip ys).all (fun (a, b) => a.1 == b.1 && a.2.2 == b.2.2) && (xs.zip ys).any (fun (a, b) => !Compile.sameTruth 4 a.2.1 b.2.1) then some conditionText else none
     | _ => none

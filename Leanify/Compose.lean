@@ -2075,7 +2075,7 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
       let rest ← runs f { e'.under s with objects := s.own ++ e.objects, olds := older ++ e.olds } op comma t
       -- (`there is an $x>1$ with $f(x)>0$ implies that $f(0)>1$`: the existence implies it, or `$f(x)>0$` of one such `$x$`. Behind `such that` it is the second)
       -- (behind a comma, `, which implies that $f(0)>1$`, `, and this implies that $f(0)>1$`, the whole statement implies it)
-      if s.object && !e.lenient && (rest.drop 1).any fun u => (u.op == .implies || u.op == .imply) && !u.comma then unclear unclearImplies
+      if s.object && !e.lenient && (rest.zip (rest.drop 1)).any fun (r, u) => (u.op == .implies || u.op == .imply) && !u.comma && !r.body.getLast?.any (·.isIn [w!"which", w!"this"]) then unclear unclearImplies
       if let some (x, op) := (if e.lenient then none else (rest.drop 1).findSome? fun u => (namedAgain e s u).map (·, u.op)) then
         unclear (unclearObject x (op == .and) ++ (if op.isLink then [] else w!", or leave out the comma in front of the statement if it is about this $" ++ x ++ w!"$"))
       return front { s with older } rest
