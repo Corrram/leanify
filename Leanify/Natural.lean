@@ -4021,8 +4021,8 @@ def statementBehindCondition (known : List Codes) (toks : List PTok) : Option Co
     let v ← named.head?
     some (behindConditionText v)
 
-/-- The finding about one more condition on the letter of a range or of a condition that would be read as a statement of its own: `$D$ for all $x$ such that $nx>1$ for some positive integer $n$, $x\ne5$` and
-`such that $x>0$, $x^2>4$ whenever $x>2$`, behind a comma alone; `such that $x>0$ and if $x>2$, then $x^2>4$`; and `$D$ whenever $x$ is a real number with $x>0$, and $x$ is irrational`. Not
+/-- The finding about one more condition on the letter of a range or of a condition that would be read as a statement of its own: `$D$ for all $x$ such that $nx>1$ for some positive integer $n$, $x\ne5$`,
+also `, $x\ne5$ and $x\ne6$`, and `such that $x>0$, $x^2>4$ whenever $x>2$`, behind a comma alone; `such that $x>0$ and if $x>2$, then $x^2>4$`; and `$D$ whenever $x$ is a real number with $x>0$, and $x$ is irrational`. Not
 `whenever $x$ is a real number with $x>0$, and $x^2>0$`, which is a second statement under the condition. -/
 def conditionOnOwn (known : List Codes) (toks : List PTok) : Option Codes :=
   let is := items (sentenceBody toks)
@@ -4038,12 +4038,17 @@ def conditionOnOwn (known : List Codes) (toks : List PTok) : Option Codes :=
       let (u, _, v) ← cut [ph!"and if"] cond
       if u.getLast?.any (·.key == [44]) || !has [w!"then"] v then none
       v.findSome? fun i => match i with | .mt φ => names φ | _ => none
-    let behind : Option Codes := do
-      let (u, _, v) ← cutLast [ph!","] cond
+    -- (each comma behind which such a statement stands. A range in front of its statement, `such that for all $x>0$, $f(x)>0$`, ends with its comma)
+    let front (seg : Items) : Bool := seg.isEmpty || seg.head?.any (·.isIn (w!"for" :: conditions))
+    let ranged (seg : Items) : Bool := !front seg && has [w!"some", w!"there", w!"all", w!"every", w!"each", w!"any"] seg
+    let behind : Option Codes := (List.range cond.length).findSome? fun k => do
+      if !cond[k]?.any (·.key == [44]) then none
+      let before := (cond.take k).reverse.takeWhile (·.key != [44])
+      let v := cond.drop (k + 1)
       let .mt φ :: rest := v | none
       let x ← names φ
       if !(isStatement φ || ((single φ).isSome && rest.head?.any (·.key == w!"is"))) then none
-      if has conditions rest || (has [w!"some", w!"there", w!"all", w!"every", w!"each", w!"any"] u && !has [w!"and", w!"or"] rest) then some x else none
+      if ranged before.reverse || (!front before.reverse && has conditions (rest.takeWhile (·.key != [44]))) then some x else none
     (inner.orElse fun _ => behind).map behindConditionText
   let ofNoun : Option Codes := do
     let (front, _, r) ← cut [ph!"whenever", ph!"if", ph!"when", ph!"provided that", ph!"assuming that"] is

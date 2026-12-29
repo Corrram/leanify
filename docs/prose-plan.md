@@ -396,14 +396,16 @@ sections after it list the forms. The main decisions are:
   without introducing it is read with everything that the text says of it, or not at all. Where a
   phrase introduces a letter again, a comma parts it from the other statement. Without the comma,
   the sentence is refused. A formula alone (`Let $p>2$.`) introduces a letter again only if it says
-  all that the text has said of it.
+  all that the text has said of it. In `for all real numbers $a<x<b$`, a known letter and the constants
+  `\pi` and `e` keep their meaning, and only the new letters are bound.
 * **Displays.** The formulas and the words of a display say what they say in the line, whatever its
   environment and its punctuation are. For the words around it, a display is one statement. Where
   they divide it, the sentence is refused.
 * **Conditions inside a sentence.** What stands behind `such that`, `with`, `If` or a range says what
   it says in a sentence of its own (`Suppose that …`). The compiler reads this sentence too and
   compares the two by their truth tables. Where they differ, the sentence is refused. The same check
-  is made of a statement with a condition of its own behind a range at the end.
+  is made of a statement with a condition of its own behind a range at the end. `and that` behind a
+  condition is compared with `and`, and `whenever` with `if`.
 * **Letters side by side.** They are factors only where they are letters. A word (`$x>1 and y>2$`),
   the name of a function (`$sin x$`), the sign of a derivative (`\frac{d}{dx}`) and an unknown
   command (`\foo`) are no factors, and the sentence is refused.

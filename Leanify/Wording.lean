@@ -13,6 +13,10 @@ namespace Leanify
 
 namespace Flex
 
+/-- Signs of relations with a stroke, `$d\nmid n$`, and those that say `not equal` too, `$A\subsetneq B$`. -/
+def strokedSigns : List Codes := [w!"nmid", w!"divides", w!"nleq", w!"ngeq", w!"nless", w!"ngtr", w!"nsubseteq", w!"nsupseteq", w!"subsetneq", w!"subsetneqq", w!"varsubsetneq", w!"varsubsetneqq",
+  w!"supsetneq", w!"supsetneqq", w!"varsupsetneq", w!"varsupsetneqq", w!"subseteqq", w!"supseteqq", w!"nsim", w!"ncong"]
+
 def isW (p : PTok) (w : Codes) : Bool :=
   match p.tok with | .word v => !p.math && Grammar.lower v == w | _ => false
 def isWs (p : PTok) (ws : List Codes) : Bool := ws.any (isW p)
@@ -292,7 +296,7 @@ def displaySides (seg : List PTok) : Option (List (List PTok) × DisplayEnd) := 
 where
   hasTopRelation (ts : List PTok) : Bool := (withTop 0 ts).any fun (p, top) => top && match p.tok with
     | .msym c => [60, 61, 62].contains c
-    | .cmd n => [w!"in", w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant", w!"ne", w!"neq", w!"subset", w!"subseteq", w!"notin"].contains n
+    | .cmd n => [w!"in", w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant", w!"ne", w!"neq", w!"subset", w!"subseteq", w!"notin"].contains n || strokedSigns.contains n
     | _ => false
 
 /-- The words that stand first behind the formulas of a display, in lower case. -/
@@ -314,7 +318,7 @@ def arrowsAsWords (ts : List PTok) : Option (List PTok) := do
     | .msym c => [60, 61, 62].contains c
     | .cmd n => [w!"in", w!"notin", w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant", w!"ne", w!"neq", w!"equiv", w!"sim", w!"simeq", w!"cong",
         w!"approx", w!"subset", w!"subseteq", w!"supset", w!"supseteq", w!"to", w!"mid", w!"ll", w!"gg", w!"prec", w!"succ", w!"preceq", w!"succeq", w!"neg",
-        w!"lnot", w!"forall", w!"exists"].contains n
+        w!"lnot", w!"forall", w!"exists"].contains n || strokedSigns.contains n
     | _ => false
   let sides := partsTop (fun p => (arrowWords p.tok).isSome) 0 [] ts
   if sides.length < 2 || !sides.all says then none
@@ -483,7 +487,7 @@ where
     | .msym c => [60, 61, 62].contains c
     | .cmd n => [w!"in", w!"notin", w!"le", w!"ge", w!"leq", w!"geq", w!"leqslant", w!"geqslant", w!"ne", w!"neq", w!"equiv", w!"sim", w!"simeq", w!"cong",
         w!"approx", w!"subset", w!"subseteq", w!"supset", w!"supseteq", w!"to", w!"mapsto", w!"iff", w!"implies", w!"Rightarrow", w!"Leftrightarrow",
-        w!"mid", w!"ll", w!"gg", w!"coloneqq"].contains n
+        w!"mid", w!"ll", w!"gg", w!"coloneqq"].contains n || strokedSigns.contains n
     | _ => false
 
 /-- A sentence with its displays in the line (`displayAsText`), each row for itself: for questions about the words, which may stand in a display,
@@ -878,7 +882,7 @@ def isRelTok (t : Tok) : Bool := match t with
       w!"ne", w!"neq", w!"equiv", w!"sim", w!"simeq", w!"cong", w!"approx", w!"subset", w!"subseteq",
       w!"supset", w!"supseteq", w!"to", w!"mapsto", w!"ll", w!"gg", w!"lesssim", w!"gtrsim", w!"propto",
       w!"iff", w!"implies", w!"Rightarrow", w!"Leftrightarrow", w!"rightarrow", w!"longrightarrow",
-      w!"longmapsto", w!"mid", w!"asymp", w!"prec", w!"succ"].contains n
+      w!"longmapsto", w!"mid", w!"asymp", w!"prec", w!"succ"].contains n || strokedSigns.contains n
   | _ => false
 
 /-- Whether a display says the same with its formulas in the line: one formula, alone or with words behind it, or a list with `and` before its last formula. Several formulas side by side, or a

@@ -12853,8 +12853,10 @@ meanings, and the sentence is refused:
 
 | written | why | write |
 | --- | --- | --- |
-| `We have $x^2\ge1$ for all $x\ge1$, and $x^2=1$ if and only if $x=1$.` (`and $x^2>1$ if $x\ne1$`; also without the comma, and behind `for $x\ge1$` and `whenever $x\ge1$`) | is the equivalence one for the numbers `$x\ge1$`, or for all numbers? | the range in front: `For all $x\ge1$ we have $x^2\ge1$, and $x^2=1$ if and only if $x=1$.` After `for all real numbers $x$`, both are the same, and the sentence is read |
-| `We have $x+y>0$ for all real numbers $x$ and $y$ with $x>1$, and $y>2$.` (`such that`; `but`, `while`) | is `$y>2$` one more condition, or a second statement? | the condition without the comma, or the range in front of both statements |
+| `We have $x^2\ge1$ for all $x\ge1$, and $x^2=1$ if and only if $x=1$.` (`and $x^2>1$ if $x\ne1$`; also without the comma and behind `for $x\ge1$`; behind `whenever $x\ge1$` the equivalence) | is the equivalence one for the numbers `$x\ge1$`, or for all numbers? | the range in front: `For all $x\ge1$ we have $x^2\ge1$, and $x^2=1$ if and only if $x=1$.` After `for all real numbers $x$`, both are the same, and the sentence is read |
+| `We have $x+y>0$ for all real numbers $x$ and $y$ with $x>1$, and $y>2$.` (`such that`; `but`, `while`; `whenever $x$ is a real number with $x>1$, and $x\ne2$`) | is `$y>2$` one more condition, or a second statement? | the condition without the comma, or the range in front of both statements |
+| `We have $x+1>0$ for all real numbers $x$ such that $nx>1$ for some positive integer $n$, $x\ne5$.` (`such that $x>0$, $x^2>4$ whenever $x>2$`; `such that $x>0$ and if $x>2$, then $x^2>4$`) | is the last part one more condition, or a second statement? | `and` between the conditions, or the range in front of both statements |
+| `We have $x^2>4$ if $x>2$ and $x<9$ whenever $x\ne5$.` (`provided that $x\ne5$`) | is the last condition one of the whole statement? Is `$x<9$` a second statement? | the last condition in front (`If $x\ne5$, then …`), or behind a comma (`, provided that $x\ne5$`) |
 
 A statement that does not name the letter, or binds it itself, is read: `Then $a_n\ge0$ for all
 integers $n$ with $n\ge1$, and if $a_2=0$, then $a_1=1$.`, `…, and $a_n\to0$ as $n\to\infty$.`
@@ -12862,7 +12864,9 @@ integers $n$ with $n\ge1$, and if $a_2=0$, then $a_1=1$.`, `…, and $a_n\to0$ a
 **A condition inside a sentence.** What stands behind `such that`, `with`, `satisfying`, `where`, `If`
 or `and suppose that` says what it says in a sentence `Suppose that …`. Where it cannot say the same
 there, the sentence is refused: `Let $a$, $b$ and $c$ be real numbers such that $a>1$, or $b>2$ and
-$c>3$.` Write the condition as a sentence of its own.
+$c>3$.` Write the condition as a sentence of its own. Behind such words, `and that` says what `and`
+says, and it is refused where it could begin a statement of its own (`… provided that $a>0$ and that
+$a<9$`). `whenever` and `when` say what `if` says of letters that are known.
 
 `Given …, we have …` and `For every …, it holds that …` say what `For every …, we have …` says. With
 `or` and commas behind them (`Given $x>0$, we have $f(x)=1$ or $f(x)=2$, $f(x)=3$, or $f(x)=4$.`), the
@@ -13826,11 +13830,15 @@ refused. Write `For every integer $a$ we have ….`, or leave the condition out.
 `There are integers $m<n$ with …` and `Let $m<n$ be integers.` Behind `all`, letters of one kind
 share the noun (`for all primes $a\ne b$`), and the `x` of `for all primes $p\le x$` is a real
 number. Behind `any two` and `given`, the noun is said of both letters. A letter that a `Let`, a
-`Suppose` or a phrase around the statement has introduced keeps its meaning: `There is an integer
-$N$ such that for all integers $n>N$ we have …`. These cases are refused:
+`Suppose` or a phrase around the statement has introduced keeps its meaning wherever it stands:
+`There is an integer $N$ such that for all integers $n>N$ we have …`, and `for all integers
+$n\le k\le2n$` and `for all real numbers $a<x<b$` introduce `k` and `x` alone where `n`, `a` and `b`
+are known. So do the constants in `for all real numbers $\pi<x<2\pi$`, `$x>e$` and `$1<x<e$`. These
+cases are refused:
 
-* The known letter stands in front of a new one: `For all $a<x$ we have …` after `Let $a$ be a
-  positive real number.` Write `for all $x>a$`.
+* The known letter stands in front of a single new one, or in the middle: `For all $a<x$ we have …`
+  and `Every real number $a<x$ satisfies …` after `Let $a$ be a positive real number.`, and `for all
+  $x<a<y$`. Write `for all $x>a$`, and `for all real numbers $x$ and $y$ with $x<a<y$`.
 * Both letters have a meaning. The plural does not say which of them it introduces. So it is with
   `for all $x<y$` in an assumption or a condition whose statement names both, and with
   `Let $x,y>0$. Then $x^2\le y^2$ for all $x\le y$.` Write `whenever $x\le y$` for the `x` and `y`
@@ -14611,6 +14619,11 @@ These sentences are read, and an author may mean something else:
 | `$\sup_{n\ge1}\frac1n$`, `$\{n : n>1\}$` and `$\frac1n\to0$ as $n\to\infty$`, after `Let $n$ be a real number.` or `Throughout, $n$ is a real number.` | over the integers: so it is for every letter that is an [index letter](writing.md#letters-that-nothing-introduces) | another letter: `$\sup_{x\ge1}\frac1x$` |
 | `Then $kx>0$ for all real numbers $x$ with $x>0$ and $k>0$.`, `We have $e^{kx}\ge1$ for all $x\ge0$ and $k\ge0$.`, `Then $m^2\ge0$ for all sets $A$ of real numbers with $m\in A$.`, where nothing introduces `k` or `m` | about integers `k` and `m`: beside a range, the name of the letter decides | `for all real numbers $x$ and $k$ with …`, or `Let $k$ be a real number.` in front |
 | `Every real number greater than $c$ is positive.`, where nothing introduces `c` | for every real number `c` | `Let $c=1$.` in front, or what else `c` is |
+| `Let $A$ be a set of real numbers with $m>1$ and $m\in A$.`, where nothing introduces `m` | about integers `m` | `Let $A$ be a set of real numbers and let $m\in A$ with $m>1$.` |
+| `Let $n$ be an integer with $n>2$. Then $n^2>4$ for all integers $n$.` | about every integer: the range introduces `n` anew | leave the range out if the statement is about the `$n>2$` |
+| `Suppose that every $y\in A$ satisfies $y<x$ and $x<7$ or $x>8$.` | `$y<x$` for every `$y\in A$`, and besides `$x<7$` or `$x>8$` | a sentence for each condition |
+| `$x<e+1$ for all $x<e<\pi$` | about every `x` and every number `e` between `x` and `$\pi$` | `for all $x<\exp(1)$` |
+| `If $x>0\mathit{ and }x<1$, then …` | the group is one more letter, a factor | `$x>0\text{ and }x<1$` |
 | `Suppose that \[ k>0, \qquad x<k. \]`, `Suppose that $k>0\land x<k$.`, where nothing introduces `k` | about an integer `k`: beside another condition its name decides | `Let $k$ be a real number.` in front |
 | `The prime $p$ is odd, because $p=2$ if $p$ is even.` | the reason is about every number `p` | `Let $p$ be a prime.` in front |
 | `Recall that a group $G$ is called abelian if $ab=ba$ for all $a,b\in G$.` | `abelian` is a word that the article defines, with this meaning | leave the sentence out: `abelian` has this meaning without it |
@@ -14633,6 +14646,11 @@ These sentences are read, and an author may mean something else:
 | `If the integers $a$ and $b$ are odd, then …` | `If $a$ and $b$ are odd integers, then …` |
 | `Let $T>0$ be rational.` | `Let $T>0$ be a rational number.` |
 | `$f(x)=0$ for all $\lvert x\rvert>1$` | `$f(x)=0$ for $\lvert x\rvert>1$` |
+| `Then $x\le0$ for every real number $x$ such that for every $\varepsilon>0$ we have $x<\varepsilon$.` | `Let $x$ be a real number such that for every $\varepsilon>0$ we have $x<\varepsilon$. Then $x\le0$.` |
+| `There are no integers $m<k<m+1$.` | `There are no integers $m$ and $k$ with $m<k<m+1$.` |
+| `for all integers $k$ between $n$ and $2n$`, `for all integers $1\le i,j\le n$` | `for all integers $k$ with $n\le k\le2n$`, `for all integers $i$ and $j$ with $1\le i\le n$ and $1\le j\le n$` |
+| `Then $x$ is the only real number with $x>0$ and $x^2=4$.` | `There is exactly one real number $x>0$ with $x^2=4$.` |
+| `Then $x^2+a$ has no real zeros for all real numbers $a$ such that $a>0$.` | `Let $a>0$. Then $x^2+a$ has no real zeros.` |
 | `$x+y\le2$ for $\lvert x\rvert\le1$ and $\lvert y\rvert\le1$` | `$x+y\le2$ whenever $\lvert x\rvert\le1$ and $\lvert y\rvert\le1$` |
 | `Suppose that $\int_a^bf(x)\,dx=0$ whenever $a<b$.`, `If $A\cap(a,b)\ne\emptyset$ for all $a<b$, then …` | `… for all real numbers $a<b$` |
 | `$m+n\ge3$ for $m\ge1,\ n\ge2$`, `$x+y\ge0$ for $x\ge0$, $y\ge0$` | `$m+n\ge3$ for $m\ge1$ and $n\ge2$` |
