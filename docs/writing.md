@@ -14669,6 +14669,7 @@ These sentences are read, and an author may mean something else:
 
 | written | read as | for the other meaning, write |
 | --- | --- | --- |
+| `Here, $p$ is a fixed exponent.` in the running text, which is not read, then `Let $p=2$.` in a lemma, and `If $q<p$, then $q<p+1$.` in a later theorem | the theorem is about the `2` of the lemma | `Let $p$ be a real number.` in the theorem, or a wording of the first sentence that is read: `Throughout, $p$ is a real number.` |
 | `Every graph $G$ with $3$ vertices has at most $3$ edges. If $G$ is a tree, then $G$ has $2$ edges.` | about every tree | `If $G$ is a tree with $3$ vertices, then …` |
 | `We have $g(x)\ge2$ for every $x\ge1$. Moreover, $x=1$ whenever $g(x)=2$.`; `Suppose that $f(x)\ge1$ for every $x\ge1$. Suppose that $f(x)=1$ if and only if $x=1$.` | the second sentence is about every `x` for which `g` or `f` is defined | `Moreover, for every $x\ge1$ we have …`, `Suppose that for every $x\ge1$ we have …` |
 | in a proof, `We have $n^2>n$ for every integer $n>1$. If $n$ is even, then $n^2\ge4$.` | about every even integer | `If $n>1$ is an even integer, then …` |

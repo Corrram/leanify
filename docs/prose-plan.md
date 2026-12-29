@@ -519,6 +519,11 @@ read, and all have proofs.
 
 ### Left for a later version
 
+One misreading that the tests have found is left. A sentence of the running text that is not read
+introduces a letter (`Here, $p$ is a fixed exponent.`), a lemma gives this letter a value (`Let
+$p=2$.`), and a later theorem uses the letter without introducing it. The theorem is then read with
+the value of the lemma. It should be refused, as it is without the lemma.
+
 The guide lists the [known gaps](writing.md#known-gaps), with the wording to write instead. These
 come first, because they are usual wordings with a clear meaning:
 
