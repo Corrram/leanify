@@ -823,6 +823,21 @@ def group (ts : List PTok) : Option (List PTok × List PTok) :=
   | t :: rest => if t.tok == .lbrace then close 0 [] rest else none
   | [] => none
 
+/-- Commands for a counter, each with the number of its arguments, as in `\newcommand{\numberthis}{\addtocounter{equation}{1}\tag{\theequation}}`: they print nothing. -/
+def counters : List (Codes × Nat) := [(w!"addtocounter", 2), (w!"setcounter", 2), (w!"stepcounter", 1), (w!"refstepcounter", 1)]
+
+/-- What follows the first groups in braces. -/
+def behindGroups : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | k + 1, ts => match group ts with | some (_, r) => behindGroups k r | none => ts
+
+/-- What follows an invisible rule, `\rule{0pt}{2ex}`, `\rule[-1ex]{0pt}{2ex}`, which only makes a line higher. A rule with a width is printed. -/
+def behindRule (ts : List PTok) : Option (List PTok) :=
+  let ts := if ts.head?.any (·.tok == .msym 91) then (match ts.dropWhile (·.tok != .msym 93) with | _ :: r => r | [] => ts) else ts
+  match ts with
+  | a :: b :: c :: _ => if a.tok == .lbrace && b.tok == .mnum 0 && !(c.tok == .msym 46) then some (behindGroups 2 ts) else none
+  | _ => none
+
 /-- What follows the star and the length of `\hspace*{1cm}` (the lexer drops the length of `\hspace{1cm}`), or the number of `\footnotemark[1]`. -/
 def behind (ts : List PTok) : List PTok := match ts with
   | t :: rest =>
@@ -866,6 +881,8 @@ def go : Nat → Option PTok → List PTok → List PTok
         -- (at the end of a formula nothing)
         if (behind ts).head?.any (·.tok == .mclose) then go f none (behind ts) else ⟨.cmd w!"quad", p.pos, true⟩ :: go f none (behind ts)
       else if nothing.contains n then go f last (behind ts)
+      else if let some k := counters.lookup n then go f last (behindGroups k ts)
+      else if let some r := (if n == w!"rule" then behindRule ts else none) then go f last r
       else if n == w!"text" || n == w!"mbox" then
         match (group ts).bind fun (g, r) => (words (go f none g)).map (·, r) with
         | some ((front, ws, back), r) => front ++ ⟨.cmd w!"text", p.pos, true⟩ :: ⟨.lbrace, p.pos, true⟩ :: ws ++ ⟨.rbrace, p.pos, true⟩ :: back ++ go f none r
@@ -883,7 +900,7 @@ def go : Nat → Option PTok → List PTok → List PTok
 
 /-- The tokens of a block with these spaces (`go`). -/
 def plain (ts : List PTok) : List PTok :=
-  if ts.any fun p => p.math && (match p.tok with | .cmd n => n == w!"text" || n == w!"mbox" || n == w!"hspace" || n == w!"hfill" || n == w!"hfil" || nothing.contains n | .msym 42 => true | _ => false)
+  if ts.any fun p => p.math && (match p.tok with | .cmd n => n == w!"text" || n == w!"mbox" || n == w!"hspace" || n == w!"hfill" || n == w!"hfil" || nothing.contains n || n == w!"rule" || (counters.lookup n).isSome | .msym 42 => true | _ => false)
   then go (ts.length + 1) none ts else ts
 
 end Spaces

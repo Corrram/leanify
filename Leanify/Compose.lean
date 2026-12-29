@@ -2070,6 +2070,8 @@ def runs : Nat → Env → Op → Bool → Items → R (List Run)
     let e' := e.without older
     if let some (s, t) := existFront e' is then
       let rest ← runs f { e'.under s with objects := s.own ++ e.objects, olds := older ++ e.olds } op comma t
+      -- (`there is an $x>1$ with $f(x)>0$ implies that $f(0)>1$`: the existence implies it, or `$f(x)>0$` of one such `$x$`. Behind `such that` it is the second)
+      if s.object && !e.lenient && (rest.drop 1).any fun u => u.op == .implies || u.op == .imply then unclear unclearImplies
       if let some (x, op) := (if e.lenient then none else (rest.drop 1).findSome? fun u => (namedAgain e s u).map (·, u.op)) then
         unclear (unclearObject x (op == .and) ++ (if op.isLink then [] else w!", or leave out the comma in front of the statement if it is about this $" ++ x ++ w!"$"))
       return front { s with older } rest
@@ -3034,8 +3036,8 @@ def combine : Nat → Env → Place → List Run → R Got
         return { link .cond (← inner (rs.take j)) (← inner (rs.drop j)) with hard := true }
       if j == i + 1 && (at' i).op == .iff && (at' j).op == .iff then unclear unclearChain
       if (at' j).op == .implies || (at' j).op == .imply then
-        -- (`A if and only if B implies C`: the implication is the second side)
-        if i != 1 || (at' i).op == .implies || (at' i).op == .imply then unclear unclearImplies
+        -- (`A if and only if B implies C`: the implication is the second side. Not so in `A if B implies C`, where `A if B` can imply `C`)
+        if i != 1 || (at' i).op != .iff then unclear unclearImplies
         let g := link (at' i).op (← inner (rs.take i)) (← inner (rs.drop i))
         return { g with hard := true }
       if (at' i).op == .implies || (at' i).op == .imply then

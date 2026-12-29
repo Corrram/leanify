@@ -13739,6 +13739,43 @@ def behindName : Nat → List PTok → List PTok
     else if t.tok == .msym 39 || [w!"left", w!"bigl", w!"Bigl", w!"biggl", w!"Biggl", w!"big", w!"Big"].any (t.tok == .cmd ·) then behindName f rest
     else t :: rest
 
+/-- Words that join statements, where a formula writes them letter by letter. -/
+def lineWords : List Codes := [w!"and", w!"or", w!"if", w!"iff", w!"for", w!"all", w!"any", w!"with", w!"when", w!"then", w!"such", w!"that", w!"where", w!"while", w!"hence", w!"thus", w!"so",
+  w!"implies", w!"whenever", w!"every", w!"each", w!"some", w!"otherwise", w!"unless", w!"but", w!"not", w!"both", w!"either", w!"provided", w!"because", w!"since", w!"therefore", w!"plus",
+  w!"minus"]
+
+/-- The letters that stand side by side in the formulas of a sentence, run by run. -/
+def letterRuns (toks : List PTok) : List (List PTok) :=
+  toks.foldr (fun p acc => match p.tok, acc with
+    | .mvar c, (q :: r) :: rest => if !Lex.isLetter c then acc else if q.pos == p.pos + 1 then (p :: q :: r) :: rest else [p] :: acc
+    | .mvar c, acc => if Lex.isLetter c then [p] :: acc else acc
+    | _, acc => acc) []
+
+/-- The word that such letters spell. -/
+def wordOfRun (r : List PTok) : Codes := r.filterMap fun p => match p.tok with | .mvar c => some c | _ => none
+
+/-- The letters that the formulas of a sentence have only in words written letter by letter, `$x>1 and y>2$`, `$sin x>0$`, each with this word. -/
+def spelledLetters (toks : List PTok) : List (Codes × Codes) :=
+  let (words, others) := ((letterRuns toks).map wordOfRun).partition fun w => lineWords.contains w || Grammar.bareFunctions.contains w
+  (words.flatMap fun w => (w.filter fun c => !others.any (·.contains c)).map fun c => ([c], w)).eraseDups
+
+/-- A word that joins statements and that a formula has between two terms, letter by letter with a space on both sides, `$x>1 and y>2$`: no product of numbers of the text is written so. -/
+def spelledBetween (toks : List PTok) : Option Codes :=
+  (letterRuns toks).findSome? fun r => do
+    let w := wordOfRun r
+    if !lineWords.contains w then none
+    let a ← r.head?
+    let z ← r.getLast?
+    let before ← (toks.takeWhile (·.pos != a.pos)).getLast?
+    let behind ← ((toks.dropWhile (·.pos != z.pos)).drop 1).head?
+    let term (first : Bool) (t : Tok) : Bool := match t with
+      | .mnum _ | .mvar _ | .msym 124 => true
+      | .rbrace | .msym 41 | .msym 93 => first
+      | .msym 40 => !first
+      | .cmd n => isLetterCmd n || n == w!"infty" || (!first && [w!"frac", w!"tfrac", w!"dfrac", w!"sqrt", w!"left", w!"lvert", w!"sin", w!"cos", w!"log", w!"exp", w!"ln"].contains n)
+      | _ => false
+    if term true before.tok && term false behind.tok && before.pos + Spaces.length before < a.pos && z.pos + 1 < behind.pos then some w else none
+
 /-- The names that a sentence writes only directly in front of parentheses, `f` in `If $f(2x)=1$, then $f(4x)=2$.`, without their indices and marks. -/
 def onlyApplied (toks : List PTok) : List Codes :=
   let base (k : Codes) : Codes := k.takeWhile fun c => c != 95 && c != 39 && c != 94

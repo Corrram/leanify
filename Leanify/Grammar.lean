@@ -14353,6 +14353,22 @@ def restricts (pre cond : List PTok) : Bool := conditionOpen 0 false pre || matc
        own.isEmpty || !own.all given.contains)
   | _ => false
 
+/-- Names of functions, where a formula has them without their backslash, `$sin x>0$`. -/
+def bareFunctions : List Codes := [w!"sin", w!"cos", w!"tan", w!"cot", w!"sec", w!"csc", w!"arcsin", w!"arccos", w!"arctan", w!"sinh", w!"cosh", w!"tanh", w!"log", w!"exp", w!"lim",
+  w!"limsup", w!"liminf", w!"max", w!"min", w!"sup", w!"inf", w!"argmax", w!"argmin", w!"det", w!"dim", w!"ker", w!"deg", w!"gcd", w!"lcm", w!"arg", w!"mod", w!"sgn", w!"sign", w!"rank"]
+
+/-- Whether the condition `cond` behind the words `pre` of a `Let` names a letter that a quantifier inside these words introduces: `$x>1$` behind `Let $f$ be a function with $f(x)>0$ for all
+real numbers $x$ such that`. It says which numbers `$x$` ranges over, and is no assumption of its own about another `$x$`. Not a letter of the object that the sentence introduces. -/
+def aboutRange (pre cond : List PTok) : Bool :=
+  let is (ws : List Codes) (t : PTok) : Bool := (textWord t).any ws.contains
+  let letters (ts : List PTok) : List Codes := ts.filterMap fun t => if !t.math then none else match t.tok with
+    | .mvar c => some [c]
+    | .cmd c => if Math.greekNames.contains c then some (92 :: c) else none
+    | _ => none
+  let front := pre.takeWhile fun t => !is [w!"be", w!"with", w!"such", w!"satisfying", w!"for", w!"where", w!"whose"] t
+  let ranged := letters ((pre.drop front.length).dropWhile fun t => !is [w!"for", w!"every", w!"each", w!"all", w!"any", w!"some", w!"no", w!"whenever", w!"there"] t)
+  (letters cond).any fun v => ranged.contains v && !(letters front).contains v
+
 /-- The letters that the last description of a sentence has for its objects, `x` of `the set of all real numbers $x$ with $x>1$`. Nothing outside of the
 description names them. -/
 def describedLetters (pre : List PTok) : List Codes :=
@@ -14453,7 +14469,7 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
     let pre := (s.toks.take k).reverse.dropWhile isTextComma |>.reverse
     let p1 := pre ++ [⟨.punct 46, pos, false⟩]
     let p2 := [⟨.word w!"suppose", pos, false⟩, ⟨.word w!"that", pos, false⟩] ++ s.toks.drop (k + 2)
-    if !restricts pre (s.toks.drop (k + 2)) && parses p1 && parses p2 then some [p1, p2] else none
+    if !restricts pre (s.toks.drop (k + 2)) && !aboutRange pre (s.toks.drop (k + 2)) && parses p1 && parses p2 then some [p1, p2] else none
   -- `Let $(a_n)$ and $(b_n)$ be sequences of real numbers with $0\le a_n\le b_n$ for all $n$.`:
   -- the binder, then the hypothesis `Suppose that $0\le a_n\le b_n$ for all $n$.` (a
   -- condition of all of them, with its own quantifier)
@@ -14588,7 +14604,7 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
     -- (`Let $H$ be the center of $G$, whose order is $4$.`: a remark about `H`)
     let link : List PTok := if pre.length < k && determinedLast pre then [w w!"hence", ⟨.punct 44, pos, false⟩, w w!"the"] else [w w!"suppose", w w!"that", w w!"the"]
     let p2 : List PTok := link ++ after.take j ++ [⟨.word w!"of", pos, false⟩] ++ v ++ after.drop j
-    if !restricts pre (v ++ after) && parses p1 && parses p2 then some [p1, p2] else none
+    if !restricts pre (v ++ after) && !aboutRange pre v && parses p1 && parses p2 then some [p1, p2] else none
   if let some ps := whose then return ps.map fun ts => { s with toks := ts }
   -- `Let $G$ be a connected graph in which every vertex has even degree.`: the binder,
   -- then `Suppose that every vertex of $G$ has even degree.`
@@ -14671,7 +14687,7 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
     -- (a part without words is a condition alone; with several parts, each has its words)
     if ps.length > 1 && ps.any (fun p => !(p.any fun (u : PTok) => textWord u == some w!"is")) then none
     let pre : List PTok := toks.take k
-    if restricts pre (toks.drop (k + 2)) then none
+    if restricts pre (toks.drop (k + 2)) || aboutRange pre (toks.drop (k + 2)) then none
     let p1 : List PTok := pre ++ [⟨.punct 46, pos, false⟩]
     let p2 : List PTok := [w w!"suppose", w w!"that"] ++ (ps.intersperse [w w!"and"]).flatten ++ [⟨.punct 46, pos, false⟩]
     let a1 ← accept p1

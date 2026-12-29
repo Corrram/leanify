@@ -14943,6 +14943,12 @@ def hypAbout (names : List Codes) (h : Hyp) : List Codes :=
     | .scoped _ _ d _ => d.toList
     | _ => []
   let of (m : MT) : List Codes := freeIds 64 [] m ++ subKeys 64 m
+  -- (`Suppose that $a_n>0$ for all $n\ge1$.` after `Throughout, $n$ denotes a positive integer.`: a letter that the hypothesis binds itself wherever it stands is none of them, as in `clauseFree`)
+  let inner := boundAround 16 h.clause
+  let own := (inner.flatMap (·.1)).eraseDups
+  let names := if !names.any own.contains then names else
+    let outer := (inner.flatMap fun (vs, m) => freeIds 64 vs m) ++ (innerRanges 16 h.clause).flatMap (freeIds 64 [])
+    names.filter fun n => !own.contains n || outer.contains n
   let vs := (((clauseMaths h.clause ++ over h.clause).flatMap of).filter names.contains).eraseDups
   -- (`Suppose that $a_n>c$ for all $n$.` is about the sequence too, and a hypothesis is about what its ranges name)
   if vs.isEmpty then [] else
@@ -26913,19 +26919,11 @@ def conditionParts : Nat → MT → List MT
   | f + 1, .land a b => conditionParts f a ++ conditionParts f b
   | _, m => [m]
 
-/-- Whether a name can be the one of a letter: not a command that is none, `\hspace`, `\top` or one that the article has not defined. Marks and fonts name letters, `\hat{x}`, `\mathbf{x}`. -/
-def canBeLetter (n : Codes) : Bool := match n with
-  | 92 :: w =>
-    let cmd := w.takeWhile Lex.isLetter
-    cmd.length < (w.takeWhile fun c => c != 95).length || Math.greekNames.contains cmd ||
-      [w!"hbar", w!"hslash", w!"imath", w!"jmath", w!"wp", w!"aleph", w!"beth", w!"gimel", w!"daleth", w!"eth", w!"digamma", w!"varkappa"].contains cmd
-  | _ => true
-
 /-- The variables that a condition names, without the constants and the symbols of the article. -/
 def conditionLetters (st : St) (m : MT) : List Codes :=
   let known := st.envBinders.map (·.name)
   let defined (n : Codes) : Bool := st.globs.zipIdx.any fun (g, i) => g.key == n && !g.family && Elab.visibleIn st i
-  let ids := (dropBoundIndices st m (freeIds 64 [] m)).filter fun n => (known.contains n || !defined n) && !constName n && !vocabName st m n && (known.contains n || canBeLetter n)
+  let ids := (dropBoundIndices st m (freeIds 64 [] m)).filter fun n => (known.contains n || !defined n) && !constName n && !vocabName st m n && (known.contains n || Elab.canBeLetter n)
   (seqFree st [] m ids ++ subBaseVars st [] m).eraseDups
 
 /-- The sort of a formula that is a condition (`formulaSort`), with `6` for one that gives a letter one value without variables: `n=-1`. -/
@@ -45785,6 +45783,7 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
   let c := { c with st := { c.st with fixed := here, again := { aside }, dropped := lost ++ c.st.dropped, fixedNow := [], needed := [], together := Flex.joinedDisplays s.toks ++ shown ++ c.drawn,
                                       existsNow := [], madeNew := [],
                                       headOnly := Natural.onlyApplied s.toks,
+                                      spelled := Natural.spelledLetters s.toks,
                                       rangesBehind := Compose.rangesBehind asWritten,
                                       wrote := asWritten.map fun (i : Natural.Item) => match i with | .mt ts => Marks.quoteOf ts | _ => i.key,
                                       saidBehind := if !Natural.has [w!"where"] asWritten then [] else
@@ -46251,7 +46250,7 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
   let r := { r with prev := s.toks, prevEnv := s.ctx.env, prevItems := s.ctx.items, announced := announced, ifs := ifs, saidOfLetters := saidOfLetters,
                     supposed := supposed, list := list,
                     places := if r.st.globs.length > c.st.globs.length then (r.st.globs.length, s.start) :: c.places else c.places,
-                    st := withOwed c.st { r.st with fixed, boundIn, assumedOf, headOnly := [], place := {} } s.ctx.sec s.ctx.env }
+                    st := withOwed c.st { r.st with fixed, boundIn, assumedOf, headOnly := [], spelled := [], place := {} } s.ctx.sec s.ctx.env }
   let ofResult : Bool := match s.ctx.kind with
     | .proof => true
     | .result n => ![w!"definition", w!"remark", w!"example"].contains n
@@ -48434,15 +48433,22 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
       let (_, ys) ← run c2 [Flex.W at' w!"then" :: d ++ [⟨.punct 46, at', false⟩]]
       let (_, xs) ← run c (k.whole d)
       if k.atEnd && xs.length > ys.length then some conditionText else
+      -- (`functions $f$ and $g$ with $f(x)>g(x)$ if $x>1$`: in a sentence of its own the condition is about every `x`, and here `x` is one letter in front of the whole sentence)
+      let some' : Bool := k.cond.any fun p => match p.tok with
+        | .word w => [w!"there", w!"some", w!"exists", w!"exist"].contains (Grammar.lower w)
+        | .cmd c => c == w!"exists"
+        | _ => false
+      if !some' && xs.length == ys.length && (xs.zip ys).any (fun (a, b) => b.1.length < a.1.length) then some conditionText else
       -- (`If there is an $x>0$ with …`: such an `x` is a letter of the sentence of its own, and the two are not compared)
       if xs.length == ys.length && (xs.zip ys).all (fun (a, b) => a.1 == b.1 && a.2.2 == b.2.2) && (xs.zip ys).any (fun (a, b) => !Compile.sameTruth 4 a.2.1 b.2.1) then some conditionText else none
     | _ => none
 
 /-- `compileGrouped`, and a sentence that says something else than its display is refused (`displayDoubt`), and so is one with a condition that says something else than it says in a sentence of
-its own (`conditionDoubt`), or with a statement that has lost the range in front of it (`rangeDoubt`). -/
+its own (`conditionDoubt`), or with a statement that has lost the range in front of it (`rangeDoubt`), or with a word that a formula writes letter by letter (`Natural.spelledBetween`). -/
 def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let r := compileGrouped envs c s
-  if !r.wasRead then r else match ((displayDoubt envs c s r).orElse fun _ => conditionDoubt envs c s).orElse fun _ => rangeDoubt envs c s r with
+  if !r.wasRead then r else match (((Natural.spelledBetween s.toks).map (Elab.spelledText true)).orElse fun _ => displayDoubt envs c s r).orElse fun _ =>
+      (conditionDoubt envs c s).orElse fun _ => rangeDoubt envs c s r with
     | some msg => c.refusing envs s msg
     | none => r
 

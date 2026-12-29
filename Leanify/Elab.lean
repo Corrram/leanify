@@ -559,6 +559,8 @@ structure St where
   /-- The names that the sentence which is read writes only in front of parentheses (`Natural.onlyApplied`): functions, which the text has to introduce
   (`newNumber`). -/
   headOnly : List Codes := []
+  /-- The letters that the sentence which is read writes only in a word that a formula has without `\text{…}`, each with this word (`Natural.spelledLetters`): `s` of `$sin x>0$`, with `sin`. -/
+  spelled : List (Codes × Codes) := []
   /-- The introductions of the definitions read so far (`For a copula $C$,`), latest first, each with its definitions. -/
   forPrefixes : List (List PTok × List Nat) := []
   /-- The introductions of the definitions of an environment or of the text of a section, latest first, each with it: for a later definition there about the same
@@ -8064,12 +8066,28 @@ def functionBefore (n : Codes) : Codes :=
   n ++ w!" is not defined: say before what function it is (Let $" ++ name ++ w!"\\colon\\mathbb{R}\\to\\mathbb{R}$ be a function.)" ++
     (if n.length == 1 then w!", or, where $" ++ n ++ w!"(…)$ is a product, that $" ++ n ++ w!"$ is a number (Let $" ++ n ++ w!"$ be a real number.)" else [])
 
+/-- Whether a name can be the one of a letter: not a command that is none, `\hspace`, `\top` or one that the article has not defined. Marks and fonts name letters, `\hat{x}`, `\mathbf{x}`. -/
+def canBeLetter (n : Codes) : Bool := match n with
+  | 92 :: w =>
+    let cmd := w.takeWhile Lex.isLetter
+    cmd.length < (w.takeWhile fun c => c != 95).length || Math.greekNames.contains cmd ||
+      [w!"hbar", w!"hslash", w!"imath", w!"jmath", w!"wp", w!"aleph", w!"beth", w!"gimel", w!"daleth", w!"eth", w!"digamma", w!"varkappa"].contains cmd
+  | _ => true
+
+/-- The finding about a word that a formula writes letter by letter, `$x>1 and y>2$`, `$sin x>0$`. `line`: a word of the line, and not the name of a function. -/
+def spelledText (line : Bool) (word : Codes) : Codes :=
+  w!"a formula has the letters `" ++ word ++ w!"` side by side, and letters in a formula are factors: " ++
+    (if line then w!"write the word as `\\text{ " ++ word ++ w!" }`, or end the formula in front of it" else w!"write the function with its command, `\\" ++ word ++ w!"`") ++
+    w!" (for a product, put `\\,` between the factors)"
+
 /-- A letter that a condition uses and nothing introduces is a number (`St.makeNumber`). Not a name of several letters, and not a letter that the sentence
-writes only in front of parentheses, `f` in `If $f(2x)=1$, then $f(4x)=2$.`: these are functions, which the text has to introduce. -/
+writes only in front of parentheses, `f` in `If $f(2x)=1$, then $f(4x)=2$.`: these are functions, which the text has to introduce. Not a command that names no letter either, `$x>1\foo$`, and
+not the letters of a word, `$x>1 and y>2$`. -/
 def newNumber (v : Codes) : M Unit := do
   let base := v.takeWhile fun c => c != 95 && c != 39 && c != 94
   if (← get).headOnly.contains base then fail E.finding (functionBefore v)
-  if isWordName v then fail E.undefined v
+  if isWordName v || !canBeLetter v then fail E.undefined v
+  if let some (_, w) := (← get).spelled.find? (·.1 == base) then fail E.finding (spelledText (!Grammar.bareFunctions.contains w) w)
   modify (·.makeNumber v)
 
 /-- Whether a formula has the letter `v` as an argument (`f(v)`, `f(v+1)`) or as an index (`x_v`), where no quantifier of the formula
