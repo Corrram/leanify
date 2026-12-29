@@ -1017,6 +1017,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   lettersMade : List Codes := []
   /-- The letters of the sentence that is read of which no word says what they are, those of an index too (`Elab.noteUnsaid`): `$a$` in `If $a<b$, …`. -/
   unsaid : List Codes := []
+  /-- The arguments of the function that the sentence defines of which no word says what they are, `$P$` and `$Q$` in `Let $\delta(P,Q)$ be the distance between $P$ and $Q$.` The definition
+  takes them for real numbers, and that is no reason to choose among the meanings of its words (`Compile.theMeaningBy`). -/
+  argsOpen : List Codes := []
   /-- Such letters that a set of numerals or a map without a domain gives (`If $x\in\{0,1\}$, …`, `$x\mapsto2x$ is injective`), see `openType`. -/
   lettersOpen : List Codes := []
   /-- In the second reading of a sentence with such letters (`Compile.openLetters`): a type of the article or that of the elements of a structure of the
@@ -5263,12 +5266,12 @@ def otherObjectText (v : Codes) : Codes :=
 from there. -/
 def noteUnsaid (vs : List Codes) : M Unit := modify fun st => { st with unsaid := (vs.filter fun v => !st.letters.contains v).reverse ++ st.unsaid }
 
-/-- Whether the sentence says by the place of the letter `v` that it is an integer: at the index of a sequence or a list of the text, `$a_k=0$`, or as the argument of a function
-on the integers or the natural numbers, `$f(k)=0$` (`Doc.placedLetters`). -/
+/-- Whether the sentence says by the place of the letter `v` that it is an integer: at the index of a sequence or a list of the text, `$a_k=0$`, or of the sentence itself,
+`$x_1,\dots,x_k$`, or as the argument of a function on the integers or the natural numbers, `$f(k)=0$` (`Doc.placedLetters`). -/
 def placedInteger (st : St) (v : Codes) : Bool :=
   let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
   let whole (d : MT) : Bool := match d with | .id r => r == w!"\\mathbb{Z}" || r == w!"\\mathbb{N}" | _ => false
-  st.sentWords.any fun w =>
+  st.sentWords.contains (w!"@whole" ++ v) || st.sentWords.any fun w =>
     let x := (w.drop 6).take 1
     w.drop 7 == v && ((w.take 6 == w!"@index" && (st.seqs.any (·.1 == x) || st.infSeqs.any fun (e, n) => n == x && here e)) ||
       (w.take 6 == w!"@value" && (st.sigDoms.any (fun (e, h, d, _) => h == x && here e && whole d) || st.argDoms.any fun (e, h, d) => h == x && here e && whole d)))
@@ -5287,7 +5290,8 @@ def aloneWhy (st : St) (vs : List Codes) (d : MT) : Option Codes := (Math.aloneI
     else none
   | _, _ => none
 
-/-- Whether the running text says of the index letter `v` that it is a number, and not that it is an integer: `Throughout, $n$ is a real number.` Not where the result has introduced the letter itself. -/
+/-- Whether the running text says of the index letter `v` that it is a number, and not that it is an integer: `Throughout, $n$ is a real number.` Not where the result has introduced the letter itself,
+and not where its place in the sentence says that it is an integer (`$a_n>0$ for all $n\ge1$`). -/
 def saidReal (st : St) (v : Codes) : Bool :=
   -- (`predSaysInt`)
   let rec whole : Nat → Tm → Bool
@@ -5297,7 +5301,7 @@ def saidReal (st : St) (v : Codes) : Bool :=
       | .app (.lam _ _ p) (.loc 0) => whole f p
       | .app (.prim .isInt) (.loc 0) | .app (.prim .isNat) (.loc 0) => true
       | _ => false
-  Math.isIndexLetter v && st.textLetters.contains v && !st.letters.contains v && !(st.opened.any fun o => o.name == v && (o.env == st.curEnv || st.curProved == some o.env)) &&
+  Math.isIndexLetter v && st.textLetters.contains v && !st.letters.contains v && !placedInteger st v && !(st.opened.any fun o => o.name == v && (o.env == st.curEnv || st.curProved == some o.env)) &&
     ((st.fixed.map (·.2)).find? fun b => b.name == v).any fun b => b.ty == .real && match b.pred with
       | some (.lam _ _ p) => !whole 64 p
       | some _ => false
@@ -5311,6 +5315,41 @@ def realAgain (vs : List Codes) (d : MT) : M (Option Bool) := do
     let v := (vs.find? (saidReal st)).getD []
     fail E.final (w!"an earlier sentence says that $" ++ v ++ w!"$ is a real number, $" ++ w ++ w!"$ names an integer, and one bound introduces both: give each its own")
   pure (some true)
+
+/-- The finding about a letter that the words of a range bind again, where an earlier sentence says what it is. -/
+def boundAgainText (v : Codes) : Codes :=
+  let q := w!"$" ++ v ++ w!"$"
+  w!"an earlier sentence says what " ++ q ++ w!" is, and the words that bind " ++ q ++ w!" again do not say whether this holds here too: say here what " ++ q ++
+    w!" is (for every integer " ++ q ++ w!"), or leave the range out if the statement is about the " ++ q ++ w!" from before"
+
+/-- Whether the letter `v`, which a bound alone binds again inside a statement (`for all $x>0$ and $y>0$`, `If $f(x)>0$ for all $x>0$, …`), is an integer by what an earlier sentence says
+of it. The letter is what it was, as in the first range of a claim (`Doc.rangeAnew`). Where that sentence says more of it (`Let $p$ be a prime.`, `Let $x\in A$.`), and where it is one of the
+running text, the bound does not say whether this holds here too. So it is with `for all $x$` without a bound (`bare`). `none`: no earlier sentence introduces the letter as a number. -/
+def heldSort (v : Codes) (bare : Bool) : M (Option Bool) := do
+  let st ← get
+  if st.letters.contains v then return none
+  let isV (b : BindInfo) : Bool := b.name == v && b.ty == .real
+  let own := st.envBinders.reverse.find? isV
+  let ofText := if st.textLetters.contains v && !Math.isIndexLetter v then (st.fixed.map (·.2)).find? isV else none
+  let some b := own.orElse fun _ => ofText | return none
+  -- (`0`: a bound, `1`: an integer, `2`: more)
+  let rec sorts : Nat → Tm → List Nat
+    | 0, _ => [2]
+    | f + 1, t => match t with
+      | .tt => []
+      | .app (.prim .isInt) (.loc 0) | .app (.prim .isNat) (.loc 0) => [1]
+      | .and p q => sorts f p ++ sorts f q
+      | .app (.lam _ _ t) (.loc 0) => sorts f t
+      | .lt p q | .le p q | .eq p q | .not (.eq p q) => if p == .loc 0 || q == .loc 0 then [0] else [2]
+      | _ => [2]
+  let said : List Nat := match b.pred with
+    | some (.lam _ _ t) => sorts 64 t
+    | some _ => [2]
+    | none => []
+  -- (`$a_n>0$ for all $n\ge1$` after `Let $n$ be a real number.`: the index of a sequence is an integer)
+  if placedInteger st v && !said.contains 1 then return none
+  if said.contains 2 || (own.isNone && said.contains 1) || (bare && !said.isEmpty && !Math.isIndexLetter v) then fail E.stop (boundAgainText v)
+  pure (some (said.contains 1))
 
 /-- The domain of the quantified variables `vs` without the mark of a bound alone (`for all
 $n\ge1$`, `Math.alone`), and whether they are integers: index letters are, others are real
@@ -9551,6 +9590,14 @@ def notionWords (p : Phrase) : Option Codes :=
   ((p : List PItem).mapM fun (i : PItem) => match i with | .w w => some w | .v => some w!"$" | _ => (none : Option Codes)).map
     fun (ws : List Codes) => (ws.intersperse [32]).flatten
 
+/-- The finding about words that the vocabulary has for several kinds of arguments, `the distance between $P$ and $Q$` of points, of vertices and of numbers, where a definition does not say what its
+arguments are (`St.argsOpen`): that a letter without a word is taken for a number decides nothing. `cands`: the notions with these words. -/
+def kindNotSaid (st : St) (words : Codes) (cands : List Notion) (args : List MT) : Option Codes :=
+  let several : Bool := cands.any fun n => cands.any fun n' => !(n'.ty == n.ty && n'.value == n.value)
+  let isOpen : Bool := args.any fun a => match a with | .id v => st.argsOpen.contains v && !Math.isIndexLetter v | _ => false
+  if several && isOpen then
+    some ([34] ++ words ++ w!"\" has a meaning for each kind of argument: say the kind of the argument with a noun before its letter (… of a permutation $\\sigma$)") else none
+
 /-- A value in the words of a notion of the vocabulary, with its arguments: `the length of $P$` in a definition is the
 formula `@the length of $(P)` (`Natural.valueInWords`). The notion with these words whose arguments have the types that
 it asks; two such notions are ambiguous. -/
@@ -9574,6 +9621,7 @@ def wordValue (mem : Scope → Tm × Ty → MT → M Tm) (T : Scope → PF → M
     if ok && !fits.any fun n' => n'.ty == n.ty && n'.value == n.value then fits := fits ++ [n]
   match fits, cands with
   | [n], _ =>
+    if let some why := kindNotSaid st (s.drop 5) cands args then fail E.stop why
     match ← valueOnDomain mem (T sc none) sc n (args.zip ts) with
     | some v => pure (some v)
     | none => some <$> applyAll n.value n.ty n.doms ts
@@ -10842,7 +10890,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             | some v => pure v
             | none => applyAll n.value n.ty n.doms ts
           match fits with
-          | [n] => return (← valueOf n)
+          | [n] =>
+            if let some why := kindNotSaid st0 words.flatten cands actual then fail E.stop why
+            return (← valueOf n)
           | [] =>
             if let some r ← inComplement then return r
             fail E.noun words.flatten
@@ -11262,6 +11312,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             noteUnsaid [v]
             return ← term f sc pf (.quant isAll [v] s (if rest.isEmpty then body else .quant isAll rest marked body))
         let (dom, ints) ← aloneDom vs marked
+        -- (`for all $x>0$ and $y>0$` behind a statement, `If $f(x)>0$ for all $x>0$, …` after `Let $x$ and $y$ be integers.`)
+        let held ← if (Math.aloneOf marked).2 && (Math.sharedWith dom).isNone then heldSort v (Math.isBareDomain dom) else pure none
+        let ints := held.getD ints
         -- (`$x_l\ge0$ for all $1\le l\le n$`, `$a_l\ge0$ for all sufficiently large $l$`: a letter at the index of a list is an integer, whatever its name is)
         let large : Bool := match marked with | .ival (.id (64 :: 78 :: _)) .. => true | _ => false
         let ints : Bool ← if ints || !(large || Math.boundAlone marked) || (← get).letters.contains v then pure ints else atIndex sc v [body]
@@ -12335,7 +12388,9 @@ where
         let beside ← besideFamily key
         let own : Option (Nat × Ty) := match lookupLocal sc key with
           | some (j, .fn a b) =>
-            if beside || (a == .real && !hasTerms stF key && !stF.vocab.intervals.any (·.ty == b)) then none else some (j, .fn a b)
+            -- (`$\gamma_n(x)$` for a divided power structure `$(\gamma_n)$`, whose values are maps of a structure: no product)
+            let ofMaps : Bool := match b with | .fn t _ => t != .real | _ => false
+            if beside || (a == .real && !ofMaps && !hasTerms stF key && !stF.vocab.intervals.any (·.ty == b)) then none else some (j, .fn a b)
           | o => o
         match own with
         | some (j, .fn .real b) => do

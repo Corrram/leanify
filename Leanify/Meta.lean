@@ -1007,12 +1007,12 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     defineLiteral (ns ++ nm s!"b{i}") text
     timed s!"joining block {i}" do
       kernelEq (ns ++ nm s!"join{i}") (← `(joinLines $(id (nm s!"l{i}")))) (← `($(id (nm s!"b{i}"))))
-    let some (t, m') := lexBlock ms text mode | throwError "block {i} could not be lexed"
+    let some (t, m') := lexText ms text mode | throwError "block {i} could not be lexed"
     defineLiteral (ns ++ nm s!"t{i}") t
     defineLiteral (ns ++ nm s!"mode{i+1}") m'
     timed s!"lexing block {i}" do
       kernelEq (ns ++ nm s!"lex{i}")
-        (← `(lexBlock $(id `macros) $(id (nm s!"b{i}")) $(id (nm s!"mode{i}"))))
+        (← `(lexText $(id `macros) $(id (nm s!"b{i}")) $(id (nm s!"mode{i}"))))
         (← `(some ($(id (nm s!"t{i}")), $(id (nm s!"mode{i+1}")))))
     let (ss, seg') := segBlock bs[i]!.1 (t ++ blockBreak m') seg
     defineLiteral (ns ++ nm s!"ss{i}") ss

@@ -1414,11 +1414,25 @@ def Vocab.printNames (V : Vocab) : PrintNames :=
     lean := fun i => Codes.toString (leans.getD i [])
     made := V.tycons.zipIdx.filterMap fun (c, k) => if madeTypes.contains (Codes.toString c.lean) then some k else none }
 
+/-- The numbers behind a mark in a reading (`\mathsf{C}_{12}`), each once. -/
+def numbersAfter (mark s : String) : List Nat :=
+  (((s.splitOn mark).drop 1).filterMap fun r => (r.takeWhile Char.isDigit).toString.toNat?).eraseDups
+
+/-- `Vocab.texTypes`, which looks for every type and class of the vocabulary (16,000 with the field `types`), for those alone that the reading names. -/
+def Vocab.namedTypes (V : Vocab) (s : String) : String :=
+  let s := (numbersAfter "\\mathsf{T}_{" s).foldl (fun s k => match V.types[k]? with
+    | some n => s.replace s!"\\mathsf\{T}_\{{k}}" (Codes.toString n)
+    | none => s) s
+  (numbersAfter "\\mathsf{C}_{" s).foldl (fun s k => match V.tycons[k]? with
+    | some c => s.replace s!"\\mathsf\{C}_\{{k}}" ("\\operatorname{" ++
+        (let n := Codes.toString c.lean; if n.startsWith "Leanify.Types." then (n.drop 14).toString else n) ++ "}")
+    | none => s) s
+
 /-- The reading of definition `i` of the article, with the classes that it asks of the types of the text:
 `(x\in G\mapsto …)\text{ with }\operatorname{Group}(G)`. -/
 def Vocab.definitionTex (V : Vocab) (cs gs : PrintNames) (i : Nat) (v : Tm) : String :=
   let needs := (V.globNeeds.lookup i).getD []
-  V.texTypes (v.tex cs gs [] ++ if needs.isEmpty then "" else
+  V.namedTypes (v.tex cs gs [] ++ if needs.isEmpty then "" else
     "\\text{ with }" ++ "\\land ".intercalate (needs.map fun c => (Tm.inst c).tex cs gs []))
 
 /-- A phrase as text: words separated by spaces, hyphens joined (`left-tail`). -/

@@ -536,6 +536,22 @@ def joinedDisplays (ts : List PTok) : List (Nat × Nat) := (segs ts).filterMap f
     | some o, some c => some (o.pos, c.pos)
     | _, _ => none
 
+/-- Whether a display that has a form in the line (`displayAsText`) may group its statements in another way than these words: one with several formulas, with words, or with an arrow between
+statements. -/
+def mayGroup (seg : List PTok) : Bool := (displayAsText seg).isSome && match displaySides seg with
+  | some ([q], .none) => (arrowsAsWords q).isSome
+  | _ => true
+
+/-- Whether a display joins a statement to those before it behind a comma, `\[b>2,\text{ and }f(0)=0\]`. -/
+def joinsBehindComma (seg : List PTok) : Bool := (displayAsText seg).any fun ts => (ts.zip (ts.drop 1)).any fun (a, b) => a.tok == .punct 44 && match b.tok with
+  | .word w => [w!"and", w!"but", w!"or", w!"while", w!"whereas", w!"yet"].contains (Grammar.lower w)
+  | _ => false
+
+/-- Whether a formula of a display is made of statements with an arrow between them. -/
+def hasArrow (seg : List PTok) : Bool := match displaySides seg with
+  | some (sides, _) => sides.any fun q => (arrowsAsWords q).isSome
+  | none => false
+
 /-- These displays as pieces of the line, `$A$ if $B$`. -/
 def joinedInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 && joinsStatements s.2 then (displayAsText s.2).getD s.2 else s.2
@@ -1086,8 +1102,18 @@ def recursionForm (avoid : List Codes) (toks : List PTok) : Option (List (List P
     | [v] => if v == n then some 0 else none
     | [v, .msym 43, .mnum k] => if v == n then some k else none
     | _ => none
+  -- (a step holds for every integer from a start on: not `for every prime $n\ge1$`)
+  let whole (r : DefRange) (start : Nat) : Bool :=
+    let quants : List Codes := [w!"every", w!"each", w!"any", w!"all", w!"a", w!"an", w!"given", w!"fixed", w!"arbitrary"]
+    match plainOf r.words with
+    | none => false
+    | some ws =>
+      let ws := ws.filter (!quants.contains ·)
+      [[], [w!"integer"], [w!"integers"], [w!"nonnegative", w!"integer"], [w!"nonnegative", w!"integers"], [w!"non", [45], w!"negative", w!"integer"],
+        [w!"non", [45], w!"negative", w!"integers"]].contains ws ||
+      (start ≥ 1 && [[w!"positive", w!"integer"], [w!"positive", w!"integers"], [w!"natural", w!"number"], [w!"natural", w!"numbers"]].contains ws)
   let N ← match tail with
-    | [r] => (r.print).bind fun _ => bound (inner r.math)
+    | [r] => (bound (inner r.math)).filter (whole r)
     | [] => if k == 0 then none else range.bind bound
     | _ => none
   let end_ (c : List PTok) : List PTok := if closesDisplay c then [] else [period pos]

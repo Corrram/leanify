@@ -83,7 +83,7 @@ def kw : List Codes → List Chunk → Option (List Chunk)
 
 /-- The words of a noun phrase before its complement or its condition: `ideals` of `ideals of $K$`. -/
 def nounHead (cs : List Chunk) : List Chunk := cs.takeWhile fun c => match c with
-  | .w w => ![w!"of", w!"with", w!"in", w!"on", w!"at", w!"over", w!"to", w!"from", w!"satisfying"].contains w
+  | .w w => ![w!"of", w!"with", w!"in", w!"on", w!"at", w!"over", w!"to", w!"from", w!"against", w!"along", w!"under", w!"satisfying"].contains w
   | .p 45 => true
   | _ => false
 
@@ -1015,9 +1015,10 @@ def withholdsRestated (ws : List Codes) : Bool :=
     | _ => false
   let aims : Bool := toProve || (clause ws).contains w!"whether" || ws.any [w!"suffices", w!"suffice", w!"goal", w!"goals", w!"aim", w!"aims", w!"purpose", w!"objective", w!"want", w!"wants", w!"wish", w!"hope",
       w!"seek", w!"intend"].contains ||
-    pairs.any (fun (a, b) => (b == w!"to" && [w!"enough", w!"sufficient", w!"remains", w!"remain", w!"left", w!"try", w!"tries", w!"plan"].contains a) ||
+    pairs.any (fun (a, b) => (b == w!"to" && [w!"enough", w!"sufficient", w!"remains", w!"remain", w!"try", w!"tries", w!"plan"].contains a) ||
       ([w!"must", w!"should", w!"could", w!"would", w!"might", w!"may"].contains a && proves.contains b)) ||
-    triples.any fun ((a, b), c) => b == w!"to" && [w!"have", w!"has", w!"had", w!"need", w!"needs", w!"ought", w!"able", w!"how"].contains a && proves.contains c
+    -- (`what is left to show`; not `from left to right`)
+    triples.any fun ((a, b), c) => b == w!"to" && [w!"have", w!"has", w!"had", w!"need", w!"needs", w!"ought", w!"able", w!"how", w!"left"].contains a && proves.contains c
   -- (the words of its clause before the last `that` which is not the one of `such that`)
   let front : List Codes := match ((ws.zip (([] : Codes) :: ws)).zipIdx.filter fun ((w, before), _) => w == w!"that" && before != w!"such").getLast? with
     | some (_, i) => clause (ws.take i)
@@ -7321,8 +7322,15 @@ def nameRestricts (own : List Codes) (cs : List Chunk) : Bool :=
   let kinds : List Codes := [w!"integer", w!"integers", w!"prime", w!"primes", w!"natural", w!"rational", w!"irrational", w!"positive", w!"negative",
     w!"nonnegative", w!"nonpositive", w!"nonzero", w!"even", w!"odd", w!"composite"]
   let compared : List Codes := [w!"greater", w!"less", w!"larger", w!"smaller", w!"such", w!"that", w!"which", w!"not"]
+  -- (`of $A$ of rational numbers`: which elements the set has)
+  let ofKind (r : List Chunk) : Bool :=
+    let ws : List Codes := (r.takeWhile fun c => match c with | .w v => !links.contains v && !compared.contains v | _ => false).filterMap fun c => match c with
+      | .w v => some v
+      | _ => none
+    ws != [w!"real", w!"numbers"] && ws != [w!"numbers"] && ws.getLast?.any [w!"numbers", w!"integers", w!"primes", w!"reals", w!"rationals", w!"naturals", w!"sets", w!"functions",
+      w!"points", w!"vectors", w!"matrices", w!"intervals"].contains
   -- (behind the letter: `with $x>1$`, `greater than $1$`, `in $[0,1]$`)
-  let says (w : Codes) (r : List Chunk) : Bool :=
+  let says (w : Codes) (r : List Chunk) : Bool := (w == w!"of" && ofKind r) ||
     [w!"such", w!"satisfying", w!"that", w!"which", w!"whose", w!"where", w!"having", w!"greater", w!"less", w!"larger", w!"smaller", w!"strictly", w!"not",
       w!"other", w!"different", w!"between", w!"without"].contains w || (match r with
         | .w v :: _ => (w == w!"with" && v != w!"respect") || (w == w!"at" && [w!"least", w!"most"].contains v) || (w == w!"for" && v == w!"which")
@@ -7806,7 +7814,9 @@ def rangeWords (cs : List Chunk) : Option ((List Codes × MT) × List Chunk) := 
     if vs.all fun v => Math.isIndexLetter v == index then some (vs, Math.alone d) else none
   let inf : MT := .id w!"\\infty"
   let numbers (ws : List Codes) : Bool := [[w!"real", w!"number"], [w!"real", w!"numbers"], [w!"real"]].contains ws
-  let range ← if ws.isEmpty || numbers ws then binderMath ts else
+  let range ← if ws.isEmpty then binderMath ts else
+    -- (`for all real numbers $n\ge1$`: `withPoints` takes an `n` for an integer)
+    if numbers ws then (binderMath ts).bind fun (vs, d) => if vs.any Math.isIndexLetter then none else some (vs, d) else
     if [[w!"integer"], [w!"integers"]].contains ws then (binderMath ts).bind fun (vs, d) => if vs.all Math.isIndexLetter then some (vs, d) else none else
     match ws with
     | w :: rest =>

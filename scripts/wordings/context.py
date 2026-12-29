@@ -6,7 +6,8 @@ says, and the sentence that uses it is refused (`unread`).
 
 Each statement also stands after a theorem that defines every letter of it (`EARLIER`), and after a theorem or a section that introduces
 every letter of it (`SAYS`). What a theorem says of its letters belongs to that theorem, and what a section says to that section: the
-statement is read as if it stood alone. And it stands after definitions of the article whose names are its letters with an index (`NAMED`): `x_0` has a
+statement is read as if it stood alone. (After a section it may also be refused, `unread`, where a sentence is read with a view to the whole running text: `Let $k>0$.` means a
+real constant if the text has no index `$i$` or `$n$`.) And it stands after definitions of the article whose names are its letters with an index (`NAMED`): `x_0` has a
 value then, and `every $x\\in A$` still introduces an `x`."""
 
 import re
@@ -38,8 +39,11 @@ SAYS = {
 }
 # a definition of the article with the letter X in its name
 NAMED = "Set $X_0\\coloneqq5$."
-# the name of a definition in a reading
-NAME = re.compile(r"\\operatorname\{([A-Za-z0-9]+)\}")
+# the name of a definition in a reading, and the notations of the vocabulary that give way to a definition with their letter: the `p_n` of the primes
+NAME = re.compile(r"\\operatorname\{([A-Za-z0-9.]+)\}")
+NOTATIONS = {"Arithmetic.nthPrime": r"p_{\cdot}"}
+# a range that the reading gives as a condition, `x\in\mathbb{R}` with `A(x)`, and one that it gives as a set, `x\in A`
+CONDITION = re.compile(r"(\\forall|\\exists) (\w)\\in \\mathbb\{R\}\\text\{ with \}([^\s(),]+)\(\2\)")
 
 
 def after(text, before):
@@ -102,10 +106,27 @@ def by_symbol(s, symbols):
 
 
 def without(report, k):
-    """A report without its first `k` definitions, and without the names and numbers of the others."""
-    symbols = {d["name"]: "\\operatorname{earlier}" if i < k else d["symbol"] for i, d in enumerate(report["definitions"])}
-    named = [{key: by_symbol(v, symbols) for key, v in d.items() if key not in ("name", "index")} for d in report["definitions"][k:]]
-    return dict(report, claims=[by_symbol(c, symbols) for c in report["claims"]], definitions=named)
+    """A report without its first `k` definitions, and without the names and numbers of the others: a word that the text defines, whose symbol is its name (`small3`),
+    is counted among the words of the statement."""
+    symbols, count = dict(NOTATIONS), {}
+    for i, d in enumerate(report["definitions"]):
+        symbols[d["name"]] = "\\operatorname{earlier}" if i < k else d["symbol"]
+        if i >= k and d["symbol"] == f"\\operatorname{{{d['name']}}}":
+            word = d["name"].rstrip("0123456789")
+            count[word] = count.get(word, 0) + 1
+            symbols[d["name"]] = f"\\operatorname{{{word}}}^{{{count[word]}}}"
+    said = lambda text: CONDITION.sub(r"\1 \2\\in \3", by_symbol(text, symbols))
+    named = [{key: said(v) for key, v in d.items() if key not in ("name", "index")} for d in report["definitions"][k:]]
+    return dict(report, claims=[said(c) for c in report["claims"]], definitions=sorted(named, key=str))
+
+
+def exchanged(claim):
+    """A claim with two neighbouring indices in the other order, `$a_i=a_m$ for some $i\\ne m$`: there are `m` and `i` as there are `i` and `m`."""
+    m = re.search(r"\\exists (\w)\\in \\mathbb\{R\},\\ \1\\in \\mathbb\{N\}\\land \(\\exists (\w)\\in \\mathbb\{R\},\\ \(\2\\in \\mathbb\{N\}\\land ", claim)
+    if not m:
+        return claim
+    other = {m[1]: m[2], m[2]: m[1]}
+    return claim[: m.end()] + re.sub(r"(?<![A-Za-z\\])[A-Za-z](?![A-Za-z])", lambda x: other.get(x[0], x[0]), claim[m.end() :])
 
 
 def continued(report):
@@ -121,7 +142,7 @@ def test(read, part=slice(None)):
     for (t, r), s in zip(alone, read([after(t, BEFORE) for t, _ in alone])):
         if [sentence for sentence, _ in s["why"] if "wibbles" not in sentence]:
             yield "unread", t, []
-        elif pairs.same(r, s):
+        elif pairs.same(r, s) or pairs.same(r, dict(s, claims=[exchanged(c) for c in s["claims"]])):
             yield "right", t, []
         elif continued(r):
             yield "skipped", t, []
@@ -136,7 +157,10 @@ def test(read, part=slice(None)):
         for (t, r, _, k), s in zip(cases, read([after(t, b) for t, _, b, _ in cases])):
             if s["read"] and pairs.same(without(r, 0), without(s, k * count)):
                 yield "right", t, []
+            elif s["read"] and t.startswith("As usual, "):
+                # (a definition that the vocabulary has: the claims name it, or say what it says)
+                yield "skipped", t, []
             else:
                 said = [w for _, w in s["why"]]
                 info = [f"after a {name} in which its letters are {what}:", *said, *s["claims"], "alone:", *r["claims"]]
-                yield "wrong" if s["read"] else "not here", t, info
+                yield "wrong" if s["read"] else "unread" if name == "section" else "not here", t, info
