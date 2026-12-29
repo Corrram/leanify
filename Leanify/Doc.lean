@@ -48208,10 +48208,44 @@ def compileGrouped (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
       | some msg => c.refusing envs s msg
       | none => l
 
-/-- `compileGrouped`, and a sentence that says something else than its display is refused (`displayDoubt`). -/
+/-- The finding about a condition that says something else inside a sentence than in one of its own (`conditionDoubt`). -/
+def conditionText : Codes :=
+  w!"the words of this condition can be read in another way inside this sentence than in a sentence of their own: write such a sentence (Let $x$ and $y$ be real numbers. Suppose that $A$, or $B$ and $C$.), or write what belongs together as one formula, `$(B\\land C)$`"
+
+/-- The finding about a condition inside the sentence `s`, `Let $x$ and $y$ be real numbers with $A$, or $B$ and $C$.`, whose statements are joined in more than one way (`Flex.mixesLinks`): it has to
+say what `Suppose that $A$, or $B$ and $C$.` says behind `Let $x$ and $y$ be real numbers.`, and it is refused where this sentence does not say how the statements group. The two are compared in
+front of a conclusion that says nothing (`Flex.neutralClaim`). -/
+def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Option Codes :=
+  let read (c : CState) (ts : List PTok) : CState := compileGrouped envs c { s with toks := ts }
+  -- (the state behind the sentences, and the claims of the last one)
+  let run (c : CState) (tss : List (List PTok)) : Option (CState × List (List Ty × List Tm × Tm)) := tss.foldl (fun acc ts => do
+    let (c, _) ← acc
+    let r := read c ts
+    if r.wasRead then some (r, (r.st.claims.drop c.st.claims.length).map fun k => Compile.statementForm k.body) else none) (some (c, []))
+  let alike (a b : List Tm) : Bool := a.all b.contains && b.all a.contains
+  (Flex.heldConditions (Flex.punctuationOut s.toks)).findSome? fun k => do
+    if !Flex.mixesLinks (!k.before.isEmpty) k.cond then none
+    let (c1, _) ← run c k.before
+    let at' := (k.cond.head?.map (·.pos)).getD s.start
+    let c2 := read c1 (Flex.W at' w!"suppose" :: Flex.W at' w!"that" :: k.cond ++ [⟨.punct 46, at', false⟩])
+    match c2.outcomesRev.head? with
+    | some (.failed e) =>
+      if e.isFinding && [w!"can be grouped", w!"last statement alone", w!"chain of equivalences", w!"one more condition of the range", w!"whether the statement holds in every case"].any
+        (Lex.hasInfix · e.detail) then some e.detail else none
+    | some (.compiled _ _) => do
+      let d := Flex.neutralClaim (c1.st.envBinders.map (·.name) ++ (c1.st.fixedAt s.ctx.sec).map (·.name)) k.cond
+      if d.isEmpty then none
+      let (_, ys) ← run c2 [Flex.W at' w!"then" :: d ++ [⟨.punct 46, at', false⟩]]
+      let (_, xs) ← run c (k.whole d)
+      -- (`If there is an $x>0$ with …`: such an `x` is a letter of the sentence of its own, and the two are not compared)
+      if xs.length == ys.length && (xs.zip ys).all (fun (a, b) => a.1 == b.1 && a.2.2 == b.2.2) && (xs.zip ys).any (fun (a, b) => !alike a.2.1 b.2.1) then some conditionText else none
+    | _ => none
+
+/-- `compileGrouped`, and a sentence that says something else than its display is refused (`displayDoubt`), and so is one with a condition that says something else than it says in a sentence of
+its own (`conditionDoubt`). -/
 def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let r := compileGrouped envs c s
-  if !r.wasRead then r else match displayDoubt envs c s r with
+  if !r.wasRead then r else match (displayDoubt envs c s r).orElse fun _ => conditionDoubt envs c s with
     | some msg => c.refusing envs s msg
     | none => r
 
