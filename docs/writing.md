@@ -13852,6 +13852,9 @@ one of the phrase: `for all real numbers $0<x<y$` introduces `x` and `y`. These 
   `For all $a<x$ we have …` and `Every real number $a<x$ satisfies …` after `Let $a$ be a positive real
   number.` The words may introduce `a` too, and its bound would be lost. Write `for all $x>a$`. (After
   `Let $a$ be a real number.` nothing is lost, and the sentence is read.)
+* The statement names the known letter too, and more is known of it: `$f(x)\le f(y)$ for all real
+  numbers $x<y$` after `Let $x$ be a negative real number.` The words may mean two new letters. Write
+  `for all real numbers $y>x$` for the `x` of the text.
 * Both letters have a meaning. The plural does not say which of them it introduces. So it is with
   `for all $x<y$` in an assumption or a condition whose statement names both, and with
   `Let $x,y>0$. Then $x^2\le y^2$ for all $x\le y$.` Write `whenever $x\le y$` for the `x` and `y`
@@ -14680,6 +14683,7 @@ These sentences are read, and an author may mean something else:
 | `There is $B>0$ with $\lvert f(x)\rvert\le B$ for $\lvert x\rvert\le1$.` | `There is $B>0$ with $\lvert f(x)\rvert\le B$ for all $x\in[-1,1]$.` |
 | `For all functions $f,g$ such that $f(x)>g(x)$ if $x>1$, …` | `… such that $f(x)>g(x)$ for all $x>1$, …`, `… whenever $x>1$, …` |
 | `Let $x$ be a real number that satisfies \eqref{b}.`; `Suppose that \eqref{b} holds.`, where the display has `or` | `Let $x$ be a real number. If \eqref{b} holds, then …` |
+| `Then $f$ has a real zero when $n\le0$.`, after `Let $n$ be an integer. Let $f(x)=x^2+n$.` | `… whenever $n\le0$.`, `… if $n\le0$.` |
 | `There is an integer $x$ with $ax\equiv1\pmod n$ if $a$ and $n$ are coprime positive integers.` | `If $a$ and $n$ are coprime positive integers, then there is an integer $x$ with $ax\equiv1\pmod n$.` |
 
 ### Several statements in one sentence
@@ -14702,6 +14706,9 @@ These sentences are read, and an author may mean something else:
 | `$x^2>0$ unless $x=0$, because $x>0$ or $x<0$ or $x=0$` | the reason first: `Since $x>0$ or $x<0$ or $x=0$, we have $x^2>0$ unless $x=0$.` |
 | `Then $x>0$ if $x>1$.` in one formula: `$x>0\text{ if }x>1$`, `$x>1\text{ and }y>2$`, `$\{x : x>1\text{ or }x<0\}$` | the words between the formulas; `$\{x : x>1,\ x\ne2\}$`, `the set of all real numbers $x$ with $x>1$ or $x<0$`. In a display, these words are read |
 | `Then $f(2)>g(2)$ for all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>g(x)$ for all $x>1$.` | the range in front: `For all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with …, we have $f(2)>g(2)$.` |
+| `If $n$ has a divisor $d$ and $d>1$, then …`, `… whenever $f$ has a zero $a$ and $a>1$.` | `If $n$ has a divisor $d>1$, then …`, `… whenever $f$ has a zero $a$ with $a>1$.` |
+| `Then $f(x)\ge0$ for all $x$ with $x>2$ implies $f(x)\le0$ for all $x<2$.` | `If $f(x)\ge0$ for all $x>2$, then $f(x)\le0$ for all $x<2$.` |
+| `Then $x^2\le y^2$ if $0\le x\le y$, and $2xy\le x^2+y^2$, with equality if and only if $x=y$.` | two sentences: `…. Moreover, $2xy\le x^2+y^2$ for all real numbers $x$ and $y$, with equality if and only if $x=y$.` |
 | `$f$ is increasing for $x\ge0$ and decreasing for $x\le0$` | `$f$ is increasing on $[0,\infty)$ and decreasing on $(-\infty,0]$` |
 | `$f(a)$ is positive when $a>0$, negative when $a<0$ and zero when $a=0$` | `If $a>0$, then $f(a)$ is positive. If $a<0$, then $f(a)$ is negative.`, and so on |
 | `$n^2>1$ if and only if $n>1$ for any integer $n$ with $n>0$`: behind such a link `any` can mean `some` | `For every integer $n>0$ we have $n^2>1$ if and only if $n>1$.` |

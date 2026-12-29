@@ -406,6 +406,9 @@ sections after it list the forms. The main decisions are:
   compares the two by their truth tables. Where they differ, the sentence is refused. The same check
   is made of a statement with a condition of its own behind a range at the end. `and that` behind a
   condition is compared with `and`, and `whenever` with `if`.
+* **Several statements in one sentence.** What a comma or a semicolon divides (`$A$, and $B$`) is
+  read as sentences of their own too, one behind the other. Where one of them has a finding there, or
+  where the sentence says something else, the sentence is refused.
 * **Letters side by side.** They are factors only where they are letters. A word (`$x>1 and y>2$`),
   the name of a function (`$sin x$`), the sign of a derivative (`\frac{d}{dx}`) and an unknown
   command (`\foo`) are no factors, and the sentence is refused.

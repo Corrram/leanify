@@ -877,7 +877,9 @@ def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
       if isWord [w!"and", w!"but", w!"while", w!"whereas", w!"yet", w!"or"] xs.head? then xs.drop 1 else xs
   let ways (a : Option Nat) (j : Nat) : List (List PTok) :=
     let xs := between a j
-    let xss := if a.isSome && lead != 0 then [fs.take lead ++ xs, xs] else [xs]
+    -- (`Suppose that $n$ is odd, so $n^2$ is odd`: the consequence is a claim, and no assumption)
+    let claimed : Bool := assumed && (isWord [w!"so", w!"hence", w!"thus", w!"therefore", w!"consequently", w!"then"] xs.head? || (isWord [w!"in"] xs.head? && isWord [w!"particular"] xs[1]?))
+    let xss := if a.isSome && lead != 0 && !claimed then [fs.take lead ++ xs, xs] else [xs]
     (xss.flatMap fun x => if tail < fs.length then [x ++ fs.drop tail, x] else [x]).map fun x => x.map (·.1) ++ [⟨.punct 46, last.1.pos, false⟩]
   let refers (xs : List (PTok × Bool)) : Bool := xs.any fun t => isWord [w!"it", w!"its", w!"they", w!"them", w!"their", w!"this", w!"these", w!"those", w!"former", w!"latter", w!"respectively",
     w!"same", w!"other", w!"conversely", w!"similarly", w!"otherwise"] (some t)
