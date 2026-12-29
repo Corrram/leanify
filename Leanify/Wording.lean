@@ -556,6 +556,50 @@ def hasArrow (seg : List PTok) : Bool := match displaySides seg with
   | some (sides, _) => sides.any fun q => (arrowsAsWords q).isSome
   | none => false
 
+/-- What a reader sees as one statement: a display of statements that a word or an arrow joins, as one formula, `\[(A\land B)\]` for `\[A\quad\text{and}\quad B\]`, with whether `and` alone joins
+them. None for a display that says something else, or more than that. -/
+def displayAsFormula (seg : List PTok) : Option (Bool × List PTok) := do
+  let (o, _, labels, c) ← displayBody seg
+  let (sides, last) ← displaySides seg
+  let mk (t : Tok) : PTok := ⟨t, o.pos, true⟩
+  let ends (p : PTok) : Bool := isSpacing p || [Tok.msym 44, .msym 46, .msym 59].contains p.tok
+  let bare (q : List PTok) : List PTok := (q.reverse.dropWhile ends).reverse
+  let brackets (q : List PTok) : List PTok := mk (.msym 40) :: bare q ++ [mk (.msym 41)]
+  let joined (sign : Codes) (qs : List (List PTok)) : List PTok := ((qs.map brackets).intersperse [mk (.cmd sign)]).flatten
+  let closing (q : List PTok) : List PTok := (q.reverse.takeWhile ends).reverse
+  let shown (allAnd : Bool) (inside q : List PTok) : Bool × List PTok := (allAnd, o :: labels ++ brackets inside ++ closing q ++ [c])
+  match sides, last with
+  | [q], .none => if (arrowsAsWords (bare q)).isSome then some (shown false q q) else none
+  | _, .words [(true, ws), (false, q)] =>
+    let said := ws.filterMap Grammar.textWord
+    if said == [w!"and"] || said == [w!"and", w!"that"] then some (shown true (joined w!"land" (sides ++ [q])) q) else match sides with
+      | [p] =>
+        if said == [w!"or"] || said == [w!"or", w!"that"] then some (shown false (joined w!"lor" [p, q]) q)
+        else if [[w!"if", w!"and", w!"only", w!"if"], [w!"iff"], [w!"exactly", w!"if"], [w!"exactly", w!"when"], [w!"precisely", w!"if"], [w!"precisely", w!"when"]].contains said then
+          some (shown false (joined w!"iff" [p, q]) q)
+        else if [[w!"implies"], [w!"implies", w!"that"], [w!"only", w!"if"], [w!"only", w!"when"]].contains said then some (shown false (joined w!"implies" [p, q]) q)
+        else if [[w!"if"], [w!"when"], [w!"whenever"], [w!"provided"], [w!"provided", w!"that"], [w!"assuming"], [w!"assuming", w!"that"], [w!"once"]].contains said then
+          some (shown false (joined w!"implies" [q, p]) q)
+        else none
+      | _ => none
+  | _, _ => none
+
+/-- Whether words directly beside a display may divide the statements that it puts together: `$A$ or \[B\quad\text{and}\quad C\]`, `\[A\quad\text{if }B\] and $C$`. -/
+def linkedDisplay (ts : List PTok) : Bool :=
+  let ss := segs ts
+  let words (i : Nat) : List Codes := match ss[i]? with
+    | some (false, ws) => ws.filterMap Grammar.textWord
+    | _ => []
+  ss.zipIdx.any fun (s, i) => s.1 && match displayAsFormula s.2 with
+    | none => false
+    | some (allAnd, _) =>
+      let behind := words (i + 1)
+      let before := if i == 0 then [] else words (i - 1)
+      -- (`If \[A\text{ or }B,\] then`)
+      let before := if before.getLast? == some w!"if" && behind.head? == some w!"then" then before.dropLast else before
+      (before ++ behind).any fun w => [w!"or", w!"if", w!"iff", w!"only", w!"unless", w!"when", w!"whenever", w!"provided", w!"implies", w!"imply", w!"assuming", w!"once",
+        w!"either", w!"neither", w!"nor"].contains w || (!allAnd && [w!"and", w!"but", w!"while", w!"whereas"].contains w)
+
 /-- The parts of a formula of the line that a comma and a wide space divide as formulas of their own, where the last one says over what a letter ranges: `$u(x)\le x$, $x\in A$` for
 `$u(x)\le x,\quad x\in A$`. -/
 def wideApart (ts : List PTok) : List PTok := (segs ts).flatMap fun s =>
@@ -582,17 +626,6 @@ def joinedInline (ts : List PTok) : List PTok :=
 /-- The displays of a sentence as pieces of its line (`displayAsText`): `with \[x>1\]` is `with $x>1$`. -/
 def displaysInline (ts : List PTok) : List PTok :=
   (segs ts).flatMap fun s => if s.1 then (displayAsText s.2).getD s.2 else s.2
-
-/-- Whether a display says the same with its formulas in the line: one formula, alone or with words behind it, or a list with `and` before its last formula. Several formulas side by side, or a
-range without words, are read as a display: `\[x>1,\qquad x\in\mathbb{Z}\]` has no word that says what the second formula is. -/
-def wordsKept (seg : List PTok) : Bool := match displaySides seg with
-  | some ([_], .none) | some ([_], .words _) => true
-  | some (_, last) => last.opening.head? == some w!"and"
-  | none => false
-
-/-- `displaysInline`, for the displays that say the same there (`wordsKept`). -/
-def displaysAsLine (ts : List PTok) : List PTok :=
-  (segs ts).flatMap fun s => if s.1 && wordsKept s.2 then (displayAsText s.2).getD s.2 else s.2
 
 /-- The displays of one formula that go on with a range, `$a+b>2$ for all $a>1$ and \[b>1\]`, as formulas of the line: nothing but the place of the formula is
 different in print, and the sentence is read, or refused, as in the line. The label of such a display names no statement. -/
@@ -623,6 +656,32 @@ def isRelTok (t : Tok) : Bool := match t with
       w!"iff", w!"implies", w!"Rightarrow", w!"Leftrightarrow", w!"rightarrow", w!"longrightarrow",
       w!"longmapsto", w!"mid", w!"asymp", w!"prec", w!"succ"].contains n
   | _ => false
+
+/-- Whether a display says the same with its formulas in the line: one formula, alone or with words behind it, or a list with `and` before its last formula. Several formulas side by side, or a
+range without words, are read as a display: `\[x>1,\qquad x\in\mathbb{Z}\]` has no word that says what the second formula is. -/
+def wordsKept (seg : List PTok) : Bool := match displaySides seg with
+  | some ([_], .none) | some ([_], .words _) => true
+  | some (_, last) => last.opening.head? == some w!"and"
+  | none => false
+
+/-- Whether a display holds several equations side by side, and nothing else: `\[c=a+b,\qquad \gcd(a,b)=1\]`. -/
+def onlyEquations (seg : List PTok) : Bool := match displaySides seg with
+  | some (sides, .none) => sides.length > 1 && sides.all fun q =>
+    let rels := (withTop 0 q).filterMap fun (p, top) => if top && isRelTok p.tok then some p.tok else none
+    rels == [Tok.msym 61] || rels == [Tok.cmd w!"coloneqq"]
+  | _ => false
+
+/-- Whether the `i`-th piece of a sentence is a display of equations directly behind `let`, `Let \[c=a+b,\qquad \gcd(a,b)=1.\]`: each of them defines a name, or is a condition on letters in
+force where it has an operation on its left side, as it is in the line. -/
+def letEquations (ss : List (Bool × List PTok)) (i : Nat) : Bool :=
+  i > 0 && (ss[i]?).any (fun s => s.1 && onlyEquations s.2) && match ((ss[i - 1]?).bind (·.2.getLast?)).map (·.tok) with
+    | some (.word v) => [w!"let", w!"set", w!"put", w!"define", w!"take", w!"fix", w!"choose"].contains (Grammar.lower v)
+    | _ => false
+
+/-- `displaysInline`, for the displays that say the same there (`wordsKept`, `letEquations`). -/
+def displaysAsLine (ts : List PTok) : List PTok :=
+  let ss := segs ts
+  ss.zipIdx.flatMap fun (s, i) => if s.1 && (wordsKept s.2 || letEquations ss i) then (displayAsText s.2).getD s.2 else s.2
 
 /-- A formula in its parts: what opens it (with the labels of a display), its tokens without the
 punctuation at their end, and what closes it. Not a display of several rows. -/

@@ -14577,11 +14577,13 @@ These sentences are read, and an author may mean something else:
 | `The prime $p$ is odd for every prime $p>2$.` | `Every prime $p>2$ is odd.` |
 | `Let $f(x)=x^2-2$ and let $a>0$ with $f(a)=0$.` | two sentences: `Let $f(x)=x^2-2$. Let $a>0$ with $f(a)=0$.` |
 | `Let $a$ and $b$ be divisors of an odd integer $n>1$.` | `Let $n>1$ be an odd integer. Let $a$ and $b$ be divisors of $n$.` |
+| `Every sequence $(a_n)$ of real numbers with \[ a_n>0, \qquad n\ge1, \] satisfies $a_2>0$.`, `There is a sequence $(a_n)$ of real numbers with \[ a_n>0, \qquad n\ge1. \]` | the range in words: `… with $a_n>0$ for all $n\ge1$ …`, `\[ a_n>0 \quad\text{for all }n\ge1 \]` |
 | `Let $a$ and $b$ be real numbers, $a+b=1$.` | `Let $a$ and $b$ be real numbers with $a+b=1$.` |
 | `If the integers $a$ and $b$ are odd, then …` | `If $a$ and $b$ are odd integers, then …` |
 | `Let $T>0$ be rational.` | `Let $T>0$ be a rational number.` |
 | `$f(x)=0$ for all $\lvert x\rvert>1$` | `$f(x)=0$ for $\lvert x\rvert>1$` |
 | `$x+y\le2$ for $\lvert x\rvert\le1$ and $\lvert y\rvert\le1$` | `$x+y\le2$ whenever $\lvert x\rvert\le1$ and $\lvert y\rvert\le1$` |
+| `Suppose that $\int_a^bf(x)\,dx=0$ whenever $a<b$.`, `If $A\cap(a,b)\ne\emptyset$ for all $a<b$, then …` | `… for all real numbers $a<b$` |
 | `$m+n\ge3$ for $m\ge1,\ n\ge2$`, `$x+y\ge0$ for $x\ge0$, $y\ge0$` | `$m+n\ge3$ for $m\ge1$ and $n\ge2$` |
 | `$f(x)\le1$ for all $x\in[0,M]$, where $M>0$`, also behind `if` | `Let $M>0$. Then $f(x)\le1$ for all $x\in[0,M]$.` |
 | `For $x\notin[a,b]$ we have $f(x)=0$.`, `$f(x)=0$ for all $x\notin[a,b]$` | `If $x\notin[a,b]$, then $f(x)=0$.`, `For every $x\in\mathbb{R}\setminus[a,b]$ we have $f(x)=0$.` |
@@ -14602,6 +14604,7 @@ These sentences are read, and an author may mean something else:
 | `Let $(a_n)$ be a sequence of real numbers such that there is $n\ge1$ with $a_n=0$, or $a_n>0$ for all $n\ge1$.` | `Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n=0$ for some $n\ge1$, or that $a_n>0$ for all $n\ge1$.` |
 | `If there is $a>0$ such that $a_n\to a$, then …`, for a sequence `$(a_n)$` | another letter than the one of the sequence: `If there is $c>0$ such that $a_n\to c$, then …` |
 | `For $x>1$, $x^2>1$, and for $\lvert x\rvert\le1$, $x^2\le1$.` | `We have $x^2>1$ for $x>1$, and $x^2\le1$ for $\lvert x\rvert\le1$.` |
+| `$x^2>0$ unless $x=0$, because $x>0$ or $x<0$ or $x=0$` | the reason first: `Since $x>0$ or $x<0$ or $x=0$, we have $x^2>0$ unless $x=0$.` |
 | `$f$ is increasing for $x\ge0$ and decreasing for $x\le0$` | `$f$ is increasing on $[0,\infty)$ and decreasing on $(-\infty,0]$` |
 | `If $f\colon\mathbb{R}\to\mathbb{R}$ is a function, then $A$ if and only if $B$.`, `If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$ and $f(M)=0$, then …` | a `Let` in front: `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $A$ if and only if $B$.`, `Let $M>0$. If $f(x)\le1$ for all $x\in[0,M]$ and $f(M)=0$, then …` |
 
@@ -14644,11 +14647,24 @@ These sentences are read, and an author may mean something else:
 | --- | --- |
 | `For a positive integer $n$ let $D(n)$ be the set of positive divisors of $n$.` | an index (`let $D_n$ be the set of positive divisors of $n$`), or `… let $D(n)$ denote the set of all positive integers $d$ with $d\mid n$.` |
 | `The \emph{triangular number} $T_n$ is defined by $T_n=\frac{n(n+1)}2$.` | `For $n\ge1$ let $T_n\coloneqq\frac{n(n+1)}2$.` |
+| `Let $a_0=1$ and $a_n=2a_{n-1}$ for every positive integer $n$.` (`for all positive integers $n$`) | `Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.` |
+| `For real numbers $x$ and $y$, we write $\delta(x,y)$ for the distance between $x$ and $y$.` | `For real numbers $x$ and $y$ let $\delta(x,y)\coloneqq\lvert x-y\rvert$.` |
+| `We write $\mathbb{N}=\{1,2,\dots\}$ for the set of natural numbers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$.` | two sentences: `We write $\mathbb{N}=\{1,2,\dots\}$ for the set of positive integers. Let $\mathbb{N}_0=\mathbb{N}\cup\{0\}$.` |
+| `Throughout, we assume that $x$ and $y$ are positive.` | `Throughout, $x$ and $y$ are positive real numbers.` |
+| `An integer is even if it is divisible by $2$.`, `A set $A$ of real numbers is closed if its complement is open.`, in the running text | leave the sentence out: the word has this meaning without it |
 | `We define $(f*g)(x)=\int_0^1f(y)g(x-y)\,dy$.`, `For a function $f$ we write $f^\circ(x)\coloneqq f(-x)$.` | a letter for the new function: `For $x\in\mathbb{R}$ let $h(x)\coloneqq\int_0^1f(y)g(x-y)\,dy$.` |
 | `$f=f^+-f^-$`, where the text does not say what `$f^+$` is | `We write $x^+$ for $\max\{x,0\}$ and $x^-$ for $\max\{-x,0\}$.` in front, and `$f(x)=f(x)^+-f(x)^-$ for all $x\in\mathbb{R}$` |
 | `$\int f(x)\,dx$`, `$\int_{\mathbb{R}}f(x)\,dx$` | `$\int_0^1f(x)\,dx$`, `$\int_{-\infty}^\infty f(x)\,dx$` |
 | `$n\in\mathbb{Z}_{\ge0}$`, `$n\in\mathbb{Z}_+$`, `$x\in\mathbb{R}_{\ge1}$` | `Let $n\ge0$ be an integer.`, `$x\in[1,\infty)$` |
 | `$\sum_{1\le i,j\le n}a_{ij}$`, `$\sum_{i\ne j}a_{ij}$`, `$(\frac1n)_{n=1}^\infty$`, `$H\le G$` for a subgroup | `$\sum_{i=1}^n\sum_{j=1}^na_{ij}$`, `$\sum_{i=1}^n\sum_{j\in\{1,\dots,n\},\,j\ne i}a_{ij}$`, `$(\frac1n)_{n\ge1}$`, `Let $H$ be a subgroup of $G$.` |
+
+### Sentences of a proof that are not read
+
+| written | write |
+| --- | --- |
+| `We proceed by induction on $n$.`, where the result says `We have $2^n>n$ for every integer $n\ge0$.` | a result that introduces `n`: `Let $n\ge0$ be an integer. Then $2^n>n$.` |
+| `Suppose that the claim holds for some $n\ge0$.` | `Suppose that the claim holds for $n$.` |
+| `(i) We have $x^2>1$. (ii) We have $x^3>1$.`, both in one paragraph | a list (`enumerate`) with an item for each part |
 
 ## Checking while writing
 

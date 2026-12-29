@@ -29975,6 +29975,22 @@ def sameClaims (c : SentCtx) (old x y : St) : Bool :=
   let (xs, ys) := (each x, each y)
   only x && only y && x.envBinders == y.envBinders && !xs.isEmpty && xs.length == ys.length && xs.all (fun a => ys.any (same a)) && ys.all fun b => xs.any (same b)
 
+/-- Whether two readings `x` and `y` of the sentence `c.idx` say the same, each part of a conjunction by itself: they claim and assume the same, define the same, and introduce the same
+letters. -/
+def sameParts (c : SentCtx) (old x y : St) : Bool :=
+  let each (s : St) : List (List Ty × List Tm × Tm) := (statesNow c old s).1.flatMap (eachConclusion 64)
+  let alike (a b : List Tm) : Bool := a.all b.contains && b.all a.contains
+  let same (a b : List Ty × List Tm × Tm) : Bool := a.1 == b.1 && a.2.2 == b.2.2 && alike a.2.1 b.2.1
+  let kind (b : BindInfo) : List Tm := match b.pred with
+    | some (.lam _ d p) => d :: Tm.conjuncts (betaDeep 16 p)
+    | some p => [p]
+    | none => []
+  let letter (a b : BindInfo) : Bool := a.name == b.name && a.ty == b.ty && alike (kind a) (kind b)
+  let (xs, ys) := (each x, each y)
+  let (us, vs) := (x.envBinders, y.envBinders)
+  x.values.drop old.values.length == y.values.drop old.values.length && us.all (fun a => vs.any (letter a)) && vs.all (fun a => us.any (letter a)) &&
+    xs.all (fun a => ys.any (same a)) && ys.all fun b => xs.any (same b)
+
 /-- Whether the words `b` introduce `v` as a sequence `(v_n)` or as a list, and not as a number beside it. -/
 def introducesList (v : Codes) : Nat → Bind → Bool
   | 0, _ => false
@@ -48113,11 +48129,42 @@ def answeredByDisplay (msg : Codes) : Bool :=
   [w!"can be grouped in two ways", w!"alone or of both", w!"a later statement of the sentence has a range or a condition of its own",
     w!"the letter of the condition at the end stands for the arguments of the function"].any fun p => Lex.hasInfix p msg
 
+/-- The finding about a display of several statements, where the words beside it are about another part of them in the line than in the display (`compileShown`). -/
+def displayApartText : Codes :=
+  w!"the words of this sentence can be about the last statement of the display alone or about all of its statements, and a letter that nothing introduces can be another number in the display than in the line: write a sentence for each statement, say what the letters are, or put the range or the condition first (For all $x>1$ we have \\[…\\])"
+
+/-- The finding about a display that puts statements together, where the words around it can put them together otherwise (`compileShown`). -/
+def displaySplitText : Codes :=
+  w!"the display puts its statements together, and the words around it can divide them (\"$A$ or $B$ and $C$\"): write what belongs together as one formula, `$(A\\land B)$`, or in a sentence of its own"
+
+/-- Whether a display holds several statements side by side, so that what stands behind them may be about the last one alone: words, or a range beside an arrow. A last formula that is a
+range of the others is none of them: `\[a_n>0,\qquad n\ge1\]`. -/
+def Flex.severalStatements (seg : List PTok) : Bool := match Flex.displaySides seg with
+  | some (_ :: _ :: _, .words _) => true
+  | some (_ :: _ :: _, .ranges ..) => Flex.hasArrow seg
+  | some (_ :: _ :: _, .none) => match Flex.rowEnd seg with
+    | some (.range vs true, before) => !vs.any (before.flatMap Natural.letters).contains
+    | _ => true
+  | _ => false
+
+/-- The finding about the sentence `s`, where its reading `x` says something else than its display: than the same words with the statements of the display in the line (`Flex.severalStatements`),
+or than the sentence with each display as one formula, `$(A\land B)$` for `\[A\quad\text{and}\quad B\]` (`Flex.linkedDisplay`), also where no form reads this one. -/
+def displayDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (x : CState) : Option Codes :=
+  let toks := Flex.punctuationOut s.toks
+  let at' : Compile.SentCtx := { ctx := s.ctx, target := 0, idx := c.idx }
+  let same (ts : List PTok) : Option Bool :=
+    let y := compileNoted envs c { s with toks := Flex.punctuationOut ts }
+    if y.wasRead then some (Compile.sameParts at' c.st x.st y.st) else none
+  let apart := (Flex.segs toks).flatMap fun q => if q.1 then (Flex.displayAsText q.2 (if Flex.severalStatements q.2 then some false else none)).getD q.2 else q.2
+  if (Flex.segs toks).any (fun q => q.1 && Flex.severalStatements q.2) && same apart == some false then some displayApartText else
+  let grouped := (Flex.segs toks).flatMap fun q => if q.1 then ((Flex.displayAsFormula q.2).map (·.2)).getD q.2 else q.2
+  if Flex.linkedDisplay toks && same (Flex.displaysInline grouped) != some true then some displaySplitText else none
+
 /-- `compileNoted`, where a sentence with a display states what the same words state with its formulas in the line, `Then $x^2>x$ if $x>1$.` for `Then \[x^2>x\quad\text{if }x>1.\]`: so it is read,
 with the punctuation at the end of a formula behind it. The sentence as it stands is read where these words are not. A display also groups what stands in it: `Then $f$ is positive if
 \[b>2,\text{ and }f(0)=0.\]` may name two conditions, and in the line the second one is a statement by itself. Such a sentence is refused (`displayGroupsText`), and so is one with a display that says
 less than the words (`Compile.refusedDisplay`). A finding of the line stands, if it is not one that the display answers (`answeredByDisplay`). `Then \[A,\qquad B.\]` is one claim, `A` and `B`, where the line makes two of it. -/
-def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+def compileGrouped (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let toks := Flex.punctuationOut s.toks
   let line := Flex.punctuationOut (Flex.displaysAsLine (Flex.rangeDisplaysInline toks))
   if line == toks then compileNoted envs c { s with toks } else
@@ -48131,6 +48178,15 @@ def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CSta
   if l.wasRead && !passes l && !displays.any Flex.mayGroup then l else
   let r := { compileNoted envs { c with inLine := true } { s with toks } with inLine := false }
   if !l.wasRead then
+    -- (`Set \[c=a+b,\qquad \gcd(a,b)=1.\]` defines nothing, as in the line; and a letter that the same words do not know is unknown beside a display too)
+    let ss := Flex.segs toks
+    let unknown : Bool := match l.outcomesRev.head? with
+      | some (.failed e) => e.code == E.undefined && displays.all fun d => match Flex.displaySides d with
+        | some ([_], .none) => true
+        | some _ => false
+        | none => d.head?.any (·.tok == .mopen)
+      | _ => false
+    if unknown || (List.range ss.length).any (Flex.letEquations ss) then l else
     let answered : Bool := match l.outcomesRev.head? with
       | some (.failed e) => answeredByDisplay e.detail
       | _ => true
@@ -48151,6 +48207,13 @@ def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CSta
     if found then r else match Compile.refusedDisplay s.ctx.sec r.st toks with
       | some msg => c.refusing envs s msg
       | none => l
+
+/-- `compileGrouped`, and a sentence that says something else than its display is refused (`displayDoubt`). -/
+def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let r := compileGrouped envs c s
+  if !r.wasRead then r else match displayDoubt envs c s r with
+    | some msg => c.refusing envs s msg
+    | none => r
 
 /-- `compileShown`, where a range behind a wide space in a formula of the line, `a function $u$ with $u(x)\le x,\quad x\in A$`, has the finding that it has as a formula of its own,
 `with $u(x)\le x$, $x\in A$`. -/

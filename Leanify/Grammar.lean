@@ -10729,7 +10729,7 @@ def everyHasSent (cs : List Chunk) : Option (List Chunk) := do
 def saysSomething (c : Chunk) : Bool := match c with
   | .w w => isStatementVerb w
   | .m ts => match Math.parseFormula ts with
-    | some (.chain ..) | some (.conj _) | some (.lnot _) | some (.quant ..) => true
+    | some (.chain ..) | some (.conj _) | some (.lnot _) | some (.quant ..) | some (.land ..) | some (.lor ..) | some (.limp ..) | some (.liff ..) => true
     | _ => false
   | _ => false
 
