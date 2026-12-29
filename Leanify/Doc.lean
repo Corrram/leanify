@@ -41042,7 +41042,7 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- (`There is a real number $x$ with $x^2=2$. Let $x>0$.`)
   let byBounds : List Codes := if existsNow.isEmpty then [] else (Natural.madeNew (Natural.items s.toks) true).filter fun v => existsNow.contains v && !unreadNow.contains v && !st0.unreadName v
   -- (`If $(X,Z)$ follows the coupling associated with $C\in\mathcal{C}$, then …`)
-  let ofCoupling : List Codes := match followsCoupling s.toks with
+  let ofCoupling : List Codes := match Flex.followsCoupling s.toks with
     | some (first :: _) => Natural.madeNew (Natural.items first)
     | _ => []
   let st0 := { st0 with existsNow, unreadNow, madeNew := if existsNow.isEmpty && st0.unreadIds.isEmpty && st0.unreadLocal.isEmpty then [] else
