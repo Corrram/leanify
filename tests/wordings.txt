@@ -12602,6 +12602,1071 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f(0)=0$, then $f(1)>0$ w
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ has a zero $a$, and $a>1$. Then $f(1)>0$.
 ! a is not defined outside the phrase that introduces it
 
+# What is said of an object behind a comma: more of the object, not a statement of its own
+
+Let $A$ be a set of real numbers. Then $A$ is bounded if and only if there is a real number $c$ such that $c>0$, and $|x|\le c$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is bounded if and only if there is a real number $c$ such that $c>0$ and $|x|\le c$ for all $x\in A$.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded if there is a real number $c$ such that $c>0$, and $|x|\le c$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is bounded if there is a real number $c$ such that $c>0$ and $|x|\le c$ for all $x\in A$.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded whenever there is a real number $c$ such that $c>0$, and $|x|\le c$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is bounded whenever there is a real number $c$ such that $c>0$ and $|x|\le c$ for all $x\in A$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded if and only if there is a real number $c$ such that $c>0$, and such that $|f(x)|\le c$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded if and only if there is a real number $c$ such that $c>0$ and such that $|f(x)|\le c$ for all $x$.
+
+Let $x$ be a real number. Then $x>0$ if and only if there is a real number $y$ with $y>0$, and $x>y$.
+= Let $x$ be a real number. Then $x>0$ if and only if there is a real number $y$ with $y>0$ and $x>y$.
+
+Let $n$ be an integer. Then $n$ is odd if and only if there is an integer $k$ such that $n=2k+1$, and $k<n$.
+= Let $n$ be an integer. Then $n$ is odd if and only if there is an integer $k$ such that $n=2k+1$ and $k<n$.
+
+Let $n$ be an integer. If $n>5$, then $n$ is odd if and only if there is an integer $k$ such that $n=2k+1$, and $k<n$.
+= Let $n$ be an integer. If $n>5$, then $n$ is odd if and only if there is an integer $k$ such that $n=2k+1$ and $k<n$.
+
+Then there are infinitely many primes $p$ such that $p>5$, and $p$ is odd.
+= Then there are infinitely many primes $p$ such that $p>5$ and $p$ is odd.
+
+No integer $n$ satisfies $n>5$, and $n<3$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded if and only if there is a real number $c$ such that $c>0$, and $|f(x)|\le c$ whenever $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded if and only if there is a real number $c$ such that $c>0$ and $|f(x)|\le c$ whenever $x>0$.
+
+Let $x$ be a real number. Then $x>0$ only if there is a real number $y$ with $y>0$, and $x>y$.
+= Let $x$ be a real number. Then $x>0$ only if there is a real number $y$ with $y>0$ and $x>y$.
+
+Let $x$ be a real number. Then $x>0$ implies that there is a real number $y$ with $y>0$, and $x>y$.
+= Let $x$ be a real number. Then $x>0$ implies that there is a real number $y$ with $y>0$ and $x>y$.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded if and only if there exist real numbers $c$ and $d$ such that $c<d$, and $c\le x\le d$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is bounded if and only if there exist real numbers $c$ and $d$ such that $c<d$ and $c\le x\le d$ for all $x\in A$.
+
+Let $A$ be a set of real numbers. Then $A$ is nonempty, and $A$ is bounded if and only if there is a real number $c$ such that $c>0$, and $|x|\le c$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is nonempty, and $A$ is bounded if and only if there is a real number $c$ such that $c>0$ and $|x|\le c$ for all $x\in A$.
+
+Suppose that $x>0$ if and only if there is a real number $y$ with $y>0$, and $x>y$. Then $x=x$.
+! x is not defined
+
+Let $n\ge1$ be an integer and let $x$ be a real number. Then $x>0$ if and only if there is an integer $k$ such that $k>5$, and $k>n$.
+= Let $n\ge1$ be an integer and let $x$ be a real number. Then $x>0$ if and only if there is an integer $k$ such that $k>5$ and $k>n$.
+
+Then there are exactly two integers $n$ such that $n>0$, and $n<3$.
+! the statement behind the comma names $n$, which stands for the objects that are counted
+
+Then there is exactly one integer $n$ such that $n>0$, and $n<2$.
+! the statement behind the comma names $n$, which stands for the objects that are counted
+
+Then there is at most one integer $n$ such that $n>0$, and $n<2$.
+! the statement behind the comma names $n$, which stands for the objects that are counted
+
+Then there are at least two integers $n$ such that $n>0$, and $n<5$.
+= Then there are at least two integers $n$ such that $n>0$ and $n<5$.
+
+Then there are only finitely many integers $n$ such that $n>0$, and $n<5$.
+! the statement behind the comma names $n$, which stands for the objects that are counted
+
+For every integer $m$ there are exactly two integers $n$ such that $n>m$, and $n<m+3$.
+! the statement behind the comma names $n$, which stands for the objects that are counted
+
+Then there are infinitely many primes $p$ such that $p>5$, and such that $p$ is odd.
+= Then there are infinitely many primes $p$ such that $p>5$ and such that $p$ is odd.
+
+Then there is no integer $n$ such that $n>5$, and $n<3$.
+! the statement behind the comma names $n$, which stands for the objects that are counted
+
+Then there is no integer $n$ such that $n>5$, and such that $n<3$.
+= Then there is no integer $n$ such that $n>5$ and such that $n<3$.
+
+Then every real number $x$ satisfies $x>1$ unless there is a real number $y$ such that $y>x$, and $y<2$.
+! y is not defined outside the phrase that introduces it
+
+Let $x$ be a real number. Then $x>1$ unless there is a real number $y$ such that $y>x$, and $y<2$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $x$ be a real number. If there is a real number $y$ such that $y>x$, and $y<2$, then $x<2$.
+= Let $x$ be a real number. If there is a real number $y$ such that $y>x$ and $y<2$, then $x<2$.
+
+Let $x$ be a real number. If $x>5$ and there is a real number $y$ such that $y>x$, and $y<2$, then $x<2$.
+= Let $x$ be a real number. If $x>5$ and there is a real number $y$ such that $y>x$ and $y<2$, then $x<2$.
+
+Let $x$ be a real number. Suppose that $x<2$ if and only if there is a real number $y$ such that $y>x$, and $y<2$. Then $x=x$.
+= Let $x$ be a real number. Suppose that $x<2$ if and only if there is a real number $y$ such that $y>x$ and $y<2$. Then $x=x$.
+
+Let $x$ be a real number. Suppose that $x<2$ if there is a real number $y$ such that $y>x$, and $y<2$. Then $x=x$.
+= Let $x$ be a real number. Suppose that $x<2$ if there is a real number $y$ such that $y>x$ and $y<2$. Then $x=x$.
+
+Let $x$ and $z$ be real numbers with $z>1$. Then $x>0$ if and only if there is a real number $y$ with $y>0$, and $z>y$.
+= Let $x$ and $z$ be real numbers with $z>1$. Then $x>0$ if and only if there is a real number $y$ with $y>0$ and $z>y$.
+
+Let $x$ be a real number. Then $x>0$ or there is a real number $y$ with $y>x$, and $y<1$.
+= Let $x$ be a real number. Then $x>0$ or there is a real number $y$ with $y>x$ and $y<1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded if and only if there are real numbers $a$ and $b$ such that $f(x)>a$ for all $x$, and $f(x)<b$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded if and only if there are real numbers $a$ and $b$ such that $f(x)>a$ for all $x$ and $f(x)<b$ for all $x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded precisely when there is a real number $c$ such that $c>0$, and $|f(x)|\le c$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded precisely when there is a real number $c$ such that $c>0$ and $|f(x)|\le c$ for all $x$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if there is a real number $c$ such that $c>0$, and $|f(x)|\le c$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We say that $f$ is \emph{tame} if there is a real number $c$ such that $c>0$ and $|f(x)|\le c$ for all $x$.
+
+Let $n$ be an integer. Then the following are equivalent: $n$ is odd; there is an integer $k$ such that $n=2k+1$, and $k<n$.
+= Let $n$ be an integer. Then the following are equivalent: $n$ is odd; there is an integer $k$ such that $n=2k+1$ and $k<n$.
+
+Let $A$ be a set of real numbers. Then $A$ is the set of all real numbers $x$ with $x>0$, and $x<1$.
+! its form is read, and what it says is not
+
+Let $A$ be a set of real numbers. Then $A$ is the set of all real numbers $x$ such that $x>0$, and such that $x<1$.
+! a form reads it up to "$…$ such that $…$", and none reads it with "and such that $…$" after that
+
+Let $A$ be a set of real numbers. Then $A$ consists of all real numbers $x$ such that $x>0$, and $x<1$.
+! a form reads it up to "Then $…$ consists of", and none reads it with "all real numbers $…$" after that
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is positive if and only if for all $x$ we have $f(x)>0$, and $f(x)\ne-1$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is positive if and only if every real number $x$ satisfies $f(x)>0$, and $f(x)\ne-1$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for all real numbers $x$ with $x>1$, and $x<2$.
+! the statement behind the condition of the range names $x$, which only this range introduces, so that it can be one more condition
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for all real numbers $x$ such that $x>1$, and such that $x<2$.
+! a form reads it up to "$…$ such that $…$", and none reads it with "and such that $…$" after that
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for some real number $x$ with $x>1$, and $x<2$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ for some real number $x$ with $x>1$ and $x<2$.
+
+Then there is a unique real number $x$ such that $x>0$, and $x^2=2$.
+! the statement behind the comma names $x$, which stands for the objects that are counted
+
+Then there is a unique real number $x$ such that $x>0$, and such that $x^2=2$.
+= Then there is a unique real number $x$ such that $x>0$ and such that $x^2=2$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous if and only if for every $x$ and every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$, and $|f(x)-f(y)|<\varepsilon$ for all $y$ with $|x-y|<\delta$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$, and $|f(x)-f(0)|<\varepsilon$ for all $x$ with $|x|<\delta$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$ and $|f(x)-f(0)|<\varepsilon$ for all $x$ with $|x|<\delta$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$, and $|f(x)-f(0)|<\varepsilon$ whenever $|x|<\delta$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$ and $|f(x)-f(0)|<\varepsilon$ whenever $|x|<\delta$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a>0$. Then there is a real number $c$ such that $f(c)>0$, and $f(x)>a$ for all $x>c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a>0$. Then there is a real number $c$ such that $f(c)>0$ and $f(x)>a$ for all $x>c$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is bounded if and only if there is a real number $c$ such that $|a_n|\le c$ for all $n$, and $c>0$.
+= Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is bounded if and only if there is a real number $c$ such that $|a_n|\le c$ for all $n$ and $c>0$.
+
+Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is bounded if and only if there are real numbers $b$ and $c$ such that $b\le a_n$ for all $n$, and $a_n\le c$ for all $n$.
+= Let $(a_n)$ be a sequence of real numbers. Then $(a_n)$ is bounded if and only if there are real numbers $b$ and $c$ such that $b\le a_n$ for all $n$ and $a_n\le c$ for all $n$.
+
+Let $n$ be an integer. Then $n$ is even if and only if $n=2k$ for some integer $k$, and $n$ is odd if and only if $n=2k+1$ for some integer $k$.
+= Let $n$ be an integer. Then $n$ is even if and only if $n=2k$ for some integer $k$ and $n$ is odd if and only if $n=2k+1$ for some integer $k$.
+
+Let $n>1$ be an integer. Then $n$ is composite if and only if $n=ab$ for some integers $a$ and $b$ with $a>1$, and $b>1$.
+! b is not defined
+
+Let $a$ and $b$ be integers. Then $a$ divides $b$ if and only if there is an integer $c$ with $b=ac$, and $a$ is even if and only if there is an integer $c$ with $a=2c$.
+= Let $a$ and $b$ be integers. Then $a$ divides $b$ if and only if there is an integer $c$ with $b=ac$ and $a$ is even if and only if there is an integer $c$ with $a=2c$.
+
+Let $x$ be a real number. Then $x\ge0$ whenever there is a real number $y$ with $x=y^2$, and $x>0$ whenever there is a real number $y\ne0$ with $x=y^2$.
+! the condition at the end is about the object of `no` or `there is`
+
+Let $A$ be a nonempty set of real numbers. Then $A$ has a maximum if and only if there is $m\in A$ such that $x\le m$ for all $x\in A$, and $A$ is bounded above in this case.
+! its form is read, and what it says is not
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for every $x$ there is $y$ with $y>x$, and $f(y)>f(x)$. Then $f$ is not constant.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function such that for every $x$ there is $y$ with $y>x$ and $f(y)>f(x)$. Then $f$ is not constant.
+
+Let $G$ be a group. Then $G$ is cyclic if and only if there is $g\in G$ such that $g\ne1$, and every $x\in G$ is a power of $g$.
+! a form reads it up to "$…$ such that $…$", and none reads it with "and every $…$ is" after that
+
+Let $A$ be a set of real numbers. Then $x\in A$ for all real numbers $x$ such that $x>0$, and that $x=2k$ for some integer $k$.
+= Let $A$ be a set of real numbers. Then $x\in A$ for all real numbers $x$ such that $x>0$ and that $x=2k$ for some integer $k$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ such that $f(a)=0$, and either $a>0$ or $f(0)=1$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $a$ such that $f(a)=0$ and either $a>0$ or $f(0)=1$.
+
+Let $A$ and $B$ be sets of real numbers. Then $A\subseteq B$ if and only if every $x\in A$ is in $B$, and $A=B$ if and only if $A\subseteq B$ and $B\subseteq A$.
+= Let $A$ and $B$ be sets of real numbers. Then $A\subseteq B$ if and only if every $x\in A$ is in $B$ and $A=B$ if and only if $A\subseteq B$ and $B\subseteq A$.
+
+Let $A$ be a set of real numbers. Then there is $x\in A$ with $x>0$, and every $y\in A$ with $y>x$ satisfies $y>1$.
+! x is not defined outside the phrase that introduces it
+
+Let $A$ be a set of real numbers. Then there is a smallest $x\in A$ with $x>0$, and $x<1$.
+! its form is read, and what it says is not
+
+Let $(a_n)$ be a sequence of real numbers. Then there is a subsequence $(a_{n_k})$ such that $a_{n_k}>0$ for all $k$, and $a_{n_k}\to0$.
+! a form reads its words, and the formula $a_{n_k}\to0$ is not read
+
+Let $x$ be a real number. Then there is a sequence $(q_n)$ of rational numbers such that $q_n<x$ for all $n$, and $q_n\to x$ as $n\to\infty$.
+= Let $x$ be a real number. Then there is a sequence $(q_n)$ of rational numbers such that $q_n<x$ for all $n$ and $q_n\to x$ as $n\to\infty$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a function $g\colon\mathbb{R}\to\mathbb{R}$ such that $g(x)\ge f(x)$ for all $x$, and $g(0)=f(0)$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a function $g\colon\mathbb{R}\to\mathbb{R}$ such that $g(x)\ge f(x)$ for all $x$ and $g(0)=f(0)$.
+
+Let $G$ be a group and let $g\in G$. Then $g$ has finite order if and only if there is an integer $n$ such that $n\ge1$, and $g^n=1$.
+= Let $G$ be a group and let $g\in G$. Then $g$ has finite order if and only if there is an integer $n$ such that $n\ge1$ and $g^n=1$.
+
+Let $G$ be a group. Suppose that there is an element $g\in G$ such that $g\ne1$, and $g^2=1$. Then $G$ is not trivial.
+= Let $G$ be a group. Suppose that there is an element $g\in G$ such that $g\ne1$ and $g^2=1$. Then $G$ is not trivial.
+
+Let $V$ be a real vector space. Then there are $u,v\in V$ such that $u\ne v$, and $u+v=0$.
+= Let $V$ be a real vector space. Then there are $u,v\in V$ such that $u\ne v$ and $u+v=0$.
+
+Let $a$ and $b$ be integers with $b\ne0$. Then there are integers $q$ and $r$ such that $a=bq+r$, and $0\le r<|b|$.
+= Let $a$ and $b$ be integers with $b\ne0$. Then there are integers $q$ and $r$ such that $a=bq+r$ and $0\le r<|b|$.
+
+Let $a$ and $b$ be integers with $b>0$. Then there are unique integers $q$ and $r$ such that $a=bq+r$, and $0\le r<b$.
+! the statement behind the comma names $r$, which stands for the objects that are counted
+
+Let $p$ be a prime. Then for every integer $a$ there is an integer $b$ such that $0\le b<p$, and $a-b$ is divisible by $p$.
+= Let $p$ be a prime. Then for every integer $a$ there is an integer $b$ such that $0\le b<p$ and $a-b$ is divisible by $p$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is unbounded if and only if for every real number $c$ there is a real number $x$ such that $x>0$, and $|f(x)|>c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is unbounded if and only if for every real number $c$ there is a real number $x$ such that $x>0$ and $|f(x)|>c$.
+
+Let $x$ be a real number. Then for every integer $n\ge1$ there is a rational number $q$ such that $q<x$, and $x-q<\frac1n$.
+= Let $x$ be a real number. Then for every integer $n\ge1$ there is a rational number $q$ such that $q<x$ and $x-q<\frac1n$.
+
+Let $c>0$ be a real number. Then there is an integer $N$ such that $N>c$, and $\frac1n<c$ for all integers $n\ge N$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $c>0$ be a real number. Then there is an integer $N\ge1$ such that $N>5$, and $\frac1n<c$ whenever $n\ge N$.
+= Let $c>0$ be a real number. Then there is an integer $N\ge1$ such that $N>5$ and $\frac1n<c$ whenever $n\ge N$.
+
+Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$ such that $N>5$, and $a_n<1$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$ such that $N>5$ and $a_n<1$ for all $n\ge N$.
+
+Let $(a_n)$ be a sequence of positive real numbers. Then there is an integer $N$ such that $N>5$, and $a_N<1$ if $a_1<1$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $(a_n)$ be a bounded sequence. Then there is a real number $c$ such that $c>0$, and $|a_n|\le c$ for all $n$.
+= Let $(a_n)$ be a bounded sequence. Then there is a real number $c$ such that $c>0$ and $|a_n|\le c$ for all $n$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Then there is a real number $c$ such that $c>0$, and $|f(x)|\le c$ for all $x\in[0,1]$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Then there is a real number $c$ such that $c>0$ and $|f(x)|\le c$ for all $x\in[0,1]$.
+
+Let $G$ be a finite group. Then there is an integer $n$ such that $n\ge1$, and $g^n=1$ for all $g\in G$.
+= Let $G$ be a finite group. Then there is an integer $n$ such that $n\ge1$ and $g^n=1$ for all $g\in G$.
+
+Let $a<b$ be real numbers. Then there is a real number $c$ such that $a<c$, and $c<b$.
+= Let $a<b$ be real numbers. Then there is a real number $c$ such that $a<c$ and $c<b$.
+
+Let $a$ and $b$ be real numbers with $a<b$. Then there is a rational number $q$ with $q>a$, and $q<b$.
+= Let $a$ and $b$ be real numbers with $a<b$. Then there is a rational number $q$ with $q>a$ and $q<b$.
+
+Let $x$ and $y$ be positive real numbers. Then there is an integer $n$ such that $n\ge1$, and $nx>y$.
+= Let $x$ and $y$ be positive real numbers. Then there is an integer $n$ such that $n\ge1$ and $nx>y$.
+
+Let $G$ be a finite group and let $H$ be a subgroup of $G$. Then $|H|$ divides $|G|$, as well as $H=G$ if $|H|=|G|$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $p$ be a prime with $p>2$. Then $p$ is odd, so $p+1$ is even, and $p^2-1$ is divisible by $8$.
+= Let $p$ be a prime with $p>2$. Then $p$ is odd, so $p+1$ is even and $p^2-1$ is divisible by $8$.
+
+Let $x>0$ be a real number. Then $x+\frac1x\ge2$, and $x+\frac1x=2$ if and only if $x=1$.
+= Let $x>0$ be a real number. Then $x+\frac1x\ge2$ and $x+\frac1x=2$ if and only if $x=1$.
+
+Let $x>1$ be a real number. Then $x^2>x$ and $x^3>x^2$, and more generally $x^{n+1}>x^n$ for all integers $n\ge1$.
+! a form reads it up to "Then $…$ and $…$", and none reads it with "and more generally $…$" after that
+
+Let $V$ be a finite-dimensional real vector space. Then $V$ has a basis, and any two bases of $V$ have the same number of elements.
+! a form reads it up to "$…$ has a basis", and none reads it with "and any two bases" after that
+
+Let $A\subseteq\mathbb{R}$ be nonempty and bounded above. Then $x\le\sup A$ for all $x\in A$, and for every $\varepsilon>0$ there is $x\in A$ with $x>\sup A-\varepsilon$.
+= Let $A\subseteq\mathbb{R}$ be nonempty and bounded above. Then $x\le\sup A$ for all $x\in A$ and for every $\varepsilon>0$ there is $x\in A$ with $x>\sup A-\varepsilon$.
+
+Let $X$ be a set with at least two elements. Then there are $x,y\in X$ such that $x\ne y$, and $X\ne\{x\}$.
+! "set" is read, but not the words after it
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a>0$. Then there is a real number $c$ such that $f(c)>0$, and $f(x)>a$ for all real numbers $x>c$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $f(c)>0$, and $f(x)>0$ for all $x>c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $f(c)>0$ and $f(x)>0$ for all $x>c$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $c>0$, and $f(x)>0$ for all $x>c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $c>0$ and $f(x)>0$ for all $x>c$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $c>0$, and $f(x)>0$ for every $x$ with $x>c$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $c>0$ and $f(x)>0$ for every $x$ with $x>c$.
+
+Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that $N>0$, and $a_n>0$ for all $n\ge N$.
+= Let $(a_n)$ be a sequence of real numbers. Then there is an integer $N$ such that $N>0$ and $a_n>0$ for all $n\ge N$.
+
+There is no integer $n$ such that $n>5$, and $n<3$.
+! the statement behind the comma names $n$, which stands for the objects that are counted
+
+There is no integer $n$ such that there is an integer $k$ with $n=k^2$, and $n>5$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous if and only if for every $x$ and every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$, and $f(y)<f(x)+\varepsilon$ if $|x-y|<\delta$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous if and only if for every $x$ and every $\varepsilon>0$ there is $\delta>0$ such that $\delta<1$ and $f(y)<f(x)+\varepsilon$ if $|x-y|<\delta$.
+
+Let $x$ be a real number. Then $x>0$ if and only if there is a real number $y$ with $y>0$, and $x^2\ge0$.
+= Let $x$ be a real number. Then $x>0$ if and only if there is a real number $y$ with $y>0$. Then $x^2\ge0$.
+
+Let $x$ be a real number. Then $x>0$ if and only if there is a real number $y$ with $y>0$, and $x>y$ if $x>1$.
+= Let $x$ be a real number. Then $x>0$ if and only if there is a real number $y$ with $y>0$, and if $x>1$, then $x>y$.
+
+Let $x$ be a real number. Then $x>0$ if there is a real number $y$ with $y>0$, and $x>y$ if $x>1$.
+= Let $x$ be a real number. Then $x>0$ if there is a real number $y$ with $y>0$, and if $x>1$, then $x>y$.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded if and only if there is $c>0$ such that $c>1$, and $|x|\le c$ for all $x\in A$, and $A$ is nonempty.
+= Let $A$ be a set of real numbers. Then $A$ is bounded if and only if there is $c>0$ such that $c>1$, and $|x|\le c$ for all $x\in A$. Then $A$ is nonempty.
+
+Let $n\ge1$ be an integer. Then there is an integer $k$ such that $k>5$, and $k>n$ if $n$ is odd.
+= Let $n\ge1$ be an integer. Then there is an integer $k$ such that $k>5$, and if $n$ is odd, then $k>n$.
+
+Let $n$ be an integer with $n\ge1$. Then there is an integer $k$ such that $k>5$, and $k>n$ if $n>2$.
+= Let $n$ be an integer with $n\ge1$. Then there is an integer $k$ such that $k>5$, and if $n>2$, then $k>n$.
+
+Let $n\ge1$ be an integer. Then there are integers $a$ and $b$ such that $n=a+b$, and $a<n$ if $n>1$.
+= Let $n\ge1$ be an integer. Then there are integers $a$ and $b$ such that $n=a+b$, and if $n>1$, then $a<n$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ has a zero if and only if there is a real number $a$ with $f(a)=0$, and $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ has a zero if and only if there is a real number $a$ with $f(a)=0$. Then $f$ is bounded.
+
+Let $x$ be a real number. Then $x$ is an integer if and only if $x>0$, and $x<1$.
+= Let $x$ be a real number. Then $x$ is an integer if and only if $x>0$. Then $x<1$.
+
+Let $x$ be a real number. Then $x$ is positive if and only if $x>0$ and $x\ne0$, and $x$ is negative if and only if $x<0$.
+= Let $x$ be a real number. Then $x$ is positive if and only if $x>0$ and $x\ne0$. Then $x$ is negative if and only if $x<0$.
+
+Let $x$ be a real number. Then $x\in\{y\in\mathbb{R}: y>0\}$ if and only if $x>0$, and $x\ne-1$.
+= Let $x$ be a real number. Then $x\in\{y\in\mathbb{R}: y>0\}$ if and only if $x>0$. Then $x\ne-1$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a function $g\colon\mathbb{R}\to\mathbb{R}$ such that $g(x)\ge f(x)$ for all $x$, and $g$ is increasing if $f$ is increasing.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a function $g\colon\mathbb{R}\to\mathbb{R}$ such that $g(x)\ge f(x)$ for all $x$, and if $f$ is increasing, then $g$ is increasing.
+
+Let $n\ge2$ be an integer. Then there is a prime $p$ such that $p\mid n$, and $p\le\sqrt n$ if $n$ is not prime.
+= Let $n\ge2$ be an integer. Then there is a prime $p$ such that $p\mid n$, and if $n$ is not prime, then $p\le\sqrt n$.
+
+Let $n\ge2$ be an integer. Then there is a prime $p$ such that $p$ divides $n$, and $p^2\le n$ unless $n$ is prime.
+= Let $n\ge2$ be an integer. Then there is a prime $p$ such that $p$ divides $n$, and unless $n$ is prime, we have $p^2\le n$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then there is $c\in[0,1]$ such that $f(x)\le f(c)$ for all $x\in[0,1]$, and there is $d\in[0,1]$ such that $f(d)\le f(x)$ for all $x\in[0,1]$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then there is $c\in[0,1]$ such that $f(x)\le f(c)$ for all $x\in[0,1]$. Then there is $d\in[0,1]$ such that $f(d)\le f(x)$ for all $x\in[0,1]$.
+
+Let $x$ be a real number and let $n\ge1$ be an integer. Then there is a rational number $q$ such that $q<x$, and $x-q<\frac1n$ if $x$ is irrational.
+= Let $x$ be a real number and let $n\ge1$ be an integer. Then there is a rational number $q$ such that $q<x$, and if $x$ is irrational, then $x-q<\frac1n$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(0)=0$. Then there is a real number $a$ with $a>0$, and $f(a)>0$ if $f$ is increasing.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(0)=0$. Then there is a real number $a$ with $a>0$, and if $f$ is increasing, then $f(a)>0$.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Then there is a real number $c$ such that $c>0$, and $f(0)\le c$ if $f$ is increasing.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Then there is a real number $c$ such that $c>0$, and if $f$ is increasing, then $f(0)\le c$.
+
+Let $G$ be a finite group and let $H$ be a subgroup of $G$. Then there is an integer $k$ such that $k\ge1$, and $|G|=k|H|$ if $H$ is normal in $G$.
+= Let $G$ be a finite group and let $H$ be a subgroup of $G$. Then there is an integer $k$ such that $k\ge1$, and if $H$ is normal in $G$, then $|G|=k|H|$.
+
+Let $A$ be a nonempty set of real numbers. Then there is $x\in A$ such that $x\ge0$, and $x\le1$ if $A\subseteq[0,1]$.
+= Let $A$ be a nonempty set of real numbers. Then there is $x\in A$ such that $x\ge0$, and if $A\subseteq[0,1]$, then $x\le1$.
+
+Let $a<b$ be real numbers. Then there is a real number $c$ such that $a<c$, and $c<b$ if $b>0$.
+= Let $a<b$ be real numbers. Then there is a real number $c$ such that $a<c$, and if $b>0$, then $c<b$.
+
+Let $x$ and $y$ be positive real numbers. Then there is an integer $n$ such that $n\ge1$, and $nx>y$ whenever $x<1$.
+= Let $x$ and $y$ be positive real numbers. Then there is an integer $n$ such that $n\ge1$, and if $x<1$, then $nx>y$.
+
+Let $n\ge1$ be an integer. Then $n^2\ge n$, and in particular $n^2>0$ if $n>0$.
+= Let $n\ge1$ be an integer. Then $n^2\ge n$. Then $n^2>0$ if $n>0$.
+
+Let $a$ and $b$ be positive real numbers. Then $a+b>0$, and hence $\sqrt{a+b}>0$ if $a>b$.
+= Let $a$ and $b$ be positive real numbers. Then $a+b>0$. Then $\sqrt{a+b}>0$ if $a>b$.
+
+Let $(a_n)$ be a bounded sequence. Then $(a_n)$ has a convergent subsequence, and $(a_n)$ converges if $(a_n)$ is monotone.
+= Let $(a_n)$ be a bounded sequence. Then $(a_n)$ has a convergent subsequence. Then $(a_n)$ converges if $(a_n)$ is monotone.
+
+Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Then $f$ is bounded, and $f$ is constant if $f(x)=f(0)$ for all $x\in[0,1]$.
+= Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Then $f$ is bounded. Then $f$ is constant if $f(x)=f(0)$ for all $x\in[0,1]$.
+
+Let $G$ be a finite group. Then $|G|\ge1$, and $G$ is abelian whenever $|G|$ is prime.
+= Let $G$ be a finite group. Then $|G|\ge1$. Then $G$ is abelian whenever $|G|$ is prime.
+
+Let $p$ be a prime and let $a$ be an integer. Then $a^p-a$ is divisible by $p$, and $a^{p-1}-1$ is divisible by $p$ if $p$ does not divide $a$.
+= Let $p$ be a prime and let $a$ be an integer. Then $a^p-a$ is divisible by $p$. Then $a^{p-1}-1$ is divisible by $p$ if $p$ does not divide $a$.
+
+Let $x>0$ be a real number. Then $x^2>0$, whereas $-x^2<0$, and $x>1$ if $x^2>1$.
+= Let $x>0$ be a real number. Then $x^2>0$, whereas $-x^2<0$. Then $x>1$ if $x^2>1$.
+
+Let $A\subseteq\mathbb{R}$ be nonempty and bounded above. Then $\sup A$ exists, and $\sup A\in A$ if $A$ is closed.
+= Let $A\subseteq\mathbb{R}$ be nonempty and bounded above. Then $\sup A$ exists. Then $\sup A\in A$ if $A$ is closed.
+
+# A condition or a range at the end of several statements: one of the last statement
+
+Let $n$ be an integer. Then there is an integer $k$ such that $k>n$, and such that $k>2$ if $n>1$.
+! the condition can be one of the last statement or of the whole sentence
+
+Let $n$ be an integer. Then there is an integer $k$ such that $k>n$, and also such that $k>2$ whenever $n>1$.
+! the condition can be one of the last statement or of the whole sentence
+
+Let $n$ be an integer. Then there are integers $k$ and $r$ such that $n=2k+r$, $0\le r<2$, and $r=1$ if and only if $n$ is odd.
+! the condition can be one of the last statement or of the whole sentence
+
+Let $n$ be an integer. Then there is an integer $k$ such that $k>n$, and $k>2$ if $n>1$.
+= Let $n$ be an integer. Then there is an integer $k$ such that $k>n$, and if $n>1$, then $k>2$.
+
+Let $x$ be a real number. Then we can find a real number $t$ with $t>x$, and $t^4\ge0$ if $x\ne0$.
+= Let $x$ be a real number. Then there is a real number $t$ with $t>x$, and $t^4\ge0$ if $x\ne0$.
+
+Let $x$ be a real number. Then there is a real number $t$ with $t>x$, in particular $t^4\ge0$ if $x\ne0$.
+= Let $x$ be a real number. Then there is a real number $t$ with $t>x$, and $t^4\ge0$ if $x\ne0$.
+
+Let $n$ be an integer. Then for every integer $k>n$ we have $k+1>n$, as well as $k>0$ if $n>0$.
+! the condition can be one of the last statement or of the whole sentence
+
+There is no function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(0)=1$, and such that $f(x)=0$ for all $x$.
+= There is no function $f\colon\mathbb{R}\to\mathbb{R}$ such that $f(0)=1$ and $f(x)=0$ for all $x$.
+
+There are infinitely many primes $p$ such that $p>2$, and such that $p+1$ is even.
+= There are infinitely many primes $p$ such that $p>2$ and $p+1$ is even.
+
+Let $G$ be a group. Then $G$ is abelian, since $xy=yx$ for all $x,y\in G$.
+= Let $G$ be a group. Then $xy=yx$ for all $x,y\in G$. Then $G$ is abelian.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded because $\lvert x\rvert\le1$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $\lvert x\rvert\le1$ for all $x\in A$. Then $A$ is bounded.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, because $f(x)\le f(y)$ for all $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ for all $x\le y$. Then $f$ is increasing.
+
+Let $n$ be an integer. Then $n^2+n$ is even, since $x^2\ge0$ for all real numbers $x>n$.
+= Let $n$ be an integer. Then $x^2\ge0$ for all real numbers $x>n$. Then $n^2+n$ is even.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=0$ if and only if $x=0$, $f(x)>0$ whenever $x>0$, and $f(x)<0$ whenever $x<0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $x$ be a real number. Then $f(x)=0$ if and only if $x=0$. Moreover, $f(x)>0$ whenever $x>0$. Moreover, $f(x)<0$ whenever $x<0$.
+
+Let $x$ be a real number. The following are equivalent: (i) $x>1$; (ii) $x-1>0$; (iii) $2x>2$.
+= Let $x$ be a real number. The following are equivalent: $x>1$; $x-1>0$; $2x>2$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)=0$ if $x=1$, $f(x)>0$ if $x>1$, and there is a real number $a$ with $f(a)<0$.
+! a form reads it up to "$…$ if $…$ $…$", and none reads it with "if $…$ and there" after that
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even. If $n$ is odd, then $x\ge0$. The number $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, i.e., $x\ge0$ provided that $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even. If $n$ is odd, then $x\ge0$. The number $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $n$ is odd and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even. If $n$ is odd and $n^2$ is odd, then $x\ge0$.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $x>0$, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even. If $x>0$, then $x\ge0$. The number $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $x>2$, $x\ne7$, and $x\ne8$, and $n^2$ is odd.
+! the statements of this sentence say something else in sentences of their own
+
+Let $x$ be a real number. Then $x^2\ge0$ as well as $x^4\ge0$ if $x\ne0$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $x$ be a real number. Then $x^2\ge0$, as well as $x^4\ge0$ only if $x=0$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $x$ be a real number. Then $x^2\ge0$, which gives $x^4\ge0$ if $x\ne0$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $x$ be a real number and let $n$ be an integer. Then $x^2\ge0$, and conversely $n^4+n^2$ is even if $x\ne0$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $n$ be an integer. Then $n^2+n$ is even, as $n+1$ is even if $n$ is odd.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $x$ be a real number. Then $x^2\ge0$, because $x^2>0$ for $x\ne0$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $n$ be an integer. Then $n^2+n$ is even, since $n+1$ is even for $n>3$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $n$ be an integer. Then $n^2+n$ is even, because $n^2=4k$ if $n=2k$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $x$ be a real number. Then $x^2\ge0$, and in particular $x^4\ge0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$. If $x\ne0$, then $x^4\ge0$.
+
+Let $x$ be a real number. Then $x^2\ge0$, hence $x^4\ge0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$. If $x\ne0$, then $x^4\ge0$.
+
+Let $x$ be a real number. Then $x^2\ge0$, which implies that $x^4\ge0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$. If $x\ne0$, then $x^4\ge0$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. We have $f(x)>0$, or equivalently, $f(x)\ne3$ if $x>2$, $x\ne7$, and $x\ne8$, and moreover $5>4$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ne3$ if $x>2$, $x\ne7$, and $x\ne8$, and moreover $5>4$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is continuous as well as bounded if $x\ne0$.
+! a form reads it up to "is continuous as well", and none reads it with "as bounded if $…$" after that
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$, so $f(x)\ge0$, if $x>2$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x>2$, then $f(x)>0$ and $f(x)\ge0$.
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, in particular $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$. Moreover, $x^2+1>0$.
+
+Let $x$ be a real number. Then $x^2=1$ if and only if $x=1$ or $x=-1$, in particular $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2=1$ if and only if $x=1$ or $x=-1$. Moreover, $x^2+1>0$.
+
+Let $n$ be an integer. Then $n$ is even if and only if $n^2$ is even, in particular $n^2+n$ is even.
+= Let $n$ be an integer. Then $n$ is even if and only if $n^2$ is even. Moreover, $n^2+n$ is even.
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, in particular, $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$. Moreover, $x^2+1>0$.
+
+Let $x$ be a real number. If $x>1$, then $x^2>1$ if and only if $x^4>1$, in particular $x^2>0$.
+= Let $x$ be a real number. If $x>1$, then $x^2>1$ if and only if $x^4>1$, and $x^2>0$.
+
+Let $x$ be a real number. Then $x^2\ge0$, in particular $x^4>0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$. If $x\ne0$, then $x^4>0$.
+
+Let $x$ be a real number. Then $x^2\ge0$ if $x\ne0$, as well as $x^4\ge0$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $x$ be a real number. Then $x^2\ge0$ if $x\ne0$, which gives $5>4$.
+! the words after two connected statements
+
+Let $x$, $y$ and $z$ be real numbers. If $x>0$, $y>0$, and $z>0$, then $x+y+z>t$ for every real number $t\le0$.
+= Let $x$, $y$ and $z$ be real numbers. If $x>0$ and $y>0$ and $z>0$, then $x+y+z>t$ for every real number $t\le0$.
+
+Let $x$, $y$ and $z$ be real numbers. For $x>0$, $y>0$, and $z>0$ we have $x+y+z>t$ for every real number $t\le0$.
+= Let $x$, $y$ and $z$ be real numbers. If $x>0$ and $y>0$ and $z>0$, then $x+y+z>t$ for every real number $t\le0$.
+
+Let $a$, $b$ and $c$ be real numbers. If $a>0$, $b>0$, and $c>0$, then $abc>0$ if and only if $ab>0$.
+= Let $a$, $b$ and $c$ be real numbers. If $a>0$ and $b>0$ and $c>0$, then $abc>0$ if and only if $ab>0$.
+
+Let $a$, $b$ and $c$ be real numbers. If $a>0$, $b>0$, and $c>0$, then $a+b+c>0$, and $a+b+c>t$ for every real number $t<0$.
+= Let $a$, $b$ and $c$ be real numbers. If $a>0$ and $b>0$ and $c>0$, then $a+b+c>0$, and $a+b+c>t$ for every real number $t<0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f$ is increasing, and $f(0)=0$, then $f(t)\ge0$ for all $t\ge0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous and $f$ is increasing and $f(0)=0$, then $f(t)\ge0$ for all $t\ge0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $f$ is continuous, $f(0)=0$, and $f(t)>0$ for all $t>0$, then $f(1)>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f$ is continuous. Suppose that $f(0)=0$. Suppose that $f(t)>0$ for all $t>0$. Then $f(1)>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing. Moreover, $f(x)\le f(y)$ whenever $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ if $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing. Moreover, $f(x)\le f(y)$ whenever $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ for $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing. Moreover, $f(x)\le f(y)$ whenever $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ whenever $x\le y$, and $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing. Moreover, $f(x)\le f(y)$ whenever $x\le y$. Moreover, $f$ is bounded.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is injective, that is, $f(x)\ne f(y)$ whenever $x\ne y$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is injective. Moreover, $f(x)\ne f(y)$ whenever $x\ne y$. Moreover, $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, i.e., $f(x)\le f(y)$ whenever $x\le y$, but $f$ is not bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing. Moreover, $f(x)\le f(y)$ whenever $x\le y$. Moreover, $f$ is not bounded.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is not constant; that is, there is a real number $v$ with $f(v)>1$ if $x>2$, $x\ne7$, and $x\ne8$, while $5>4$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is not constant, or equivalently, there is a real number $v$ with $f(v)>1$ if $x>2$, $x\ne7$, and $x\ne8$, while $x\le\lvert x\rvert$.
+! a form reads it up to "$…$ $…$ and $…$", and none reads it with "while $…$" after that
+
+# Statements behind joining words, and each of them as a sentence of its own
+
+Let $n$ be an integer. Then there is an integer $k$ such that $k>n$, and if $n>1$, then $k>2$.
+= Let $n$ be an integer. Then there is an integer $k$ such that $k>n$ and if $n>1$, then $k>2$.
+
+Let $n$ be an integer. Then there is an integer $k$ such that $k>n$ and such that $k>2$ if $n>1$.
+! the condition can be one of the last statement or of the whole sentence
+
+Let $n$ be an integer. Then there is an integer $k$ such that $k>n$, and such that $k$ is even if and only if $n$ is even.
+! the condition can be one of the last statement or of the whole sentence
+
+Let $n$ be an integer. Then there is a unique integer $k$ such that $k>n$, and such that $k>2$ if $n>1$.
+! the condition can be one of the last statement or of the whole sentence
+
+Let $n$ be an integer. Then there is a unique integer $k$ such that $k>n$, and $k>2$ if $n>1$.
+! the statement behind the comma names $k$, which stands for the objects that are counted
+
+Let $n$ be an integer. Then there is a unique integer $k$ such that $n<k<n+2$, and $k>2$ if $n>1$.
+! the statement behind the comma names $k$, which stands for the objects that are counted
+
+Let $n$ be an integer. Then there is exactly one integer $k$ such that $n<k<n+2$, and moreover $k>2$ if $n>1$.
+! the statement behind the comma names $k$, which stands for the objects that are counted
+
+Let $n$ be an integer. Then some integer $k$ satisfies $k>n$, and $k>2$ if $n>1$.
+! the condition can be one of the last statement or of the whole sentence
+
+Let $n$ be an integer. Then there is an integer $k$ with $k>n$ if $n>1$, which gives $k+n>1$.
+! the words after two connected statements
+
+Let $n$ be an integer. Then there is an integer $k$ with $k>n$ if $n>1$, where $k+n>1$.
+! its form is read, and what it says is not
+
+Let $n$ be an integer. Then there are integers $k$ and $r$ with $n=2k+r$, where $r=1$ if $n$ is odd.
+! $r$ is a variable here, and the where-clause would introduce it again
+
+Let $n$ be an integer. Then $n=2k+r$ for some integers $k$ and $r$, where $0\le r<2$, and $r=1$ if $n$ is odd.
+! a form reads it up to "where $…$ and $…$", and none reads it with "if $…$ is odd" after that
+
+Let $n$ be an integer. Then $n=2k+r$ for some integers $k$ and $r$, and $r=1$ if $n$ is odd.
+! a form reads it up to "and $…$ and $…$", and none reads it with "if $…$ is odd" after that
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $f(x)\le c$ for all $x>0$, and $f(x)\le2c$ if $x\le0$.
+! a condition behind `there is` or `no` on a letter that nothing introduces
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $f(x)\le c$ for all $x>0$, and such that $c>0$ if $f(1)>0$.
+! the condition can be one of the last statement or of the whole sentence
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $f(x)\le c$ for all $x>0$, and such that $f(x)\ge-c$ for all $x<0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $c$ such that $f(x)\le c$ for all $x>0$ and such that $f(x)\ge-c$ for all $x<0$.
+
+Let $n$ be an integer. Let $k$ be an integer such that $k>n$, and such that $k>2$ if $n>1$. Then $k+n>0$.
+! a form reads it up to "integer such that $…$", and none reads it with "and such that $…$" after that k is not defined
+
+Let $n$ be an integer. Let $k$ be an integer such that $k>n$ and such that $k>2$ if $n>1$. Then $k+n>0$.
+! "integer" is read, but not the words after it
+
+Let $n$ be an integer. Suppose that there is an integer $k$ such that $k>n$, and such that $k>2$ if $n>1$. Then $n>0$.
+! a form reads it up to "and such that $…$", and none reads it with "if $…$" after that
+
+Let $n$ be an integer. Suppose that there is an integer $k$ such that $k>n$, $k<9$, and $k>2$ if $n>1$. Then $n>0$.
+! what stands after a list of statements may be about the last one alone or about all of them
+
+Let $n$ be an integer. Then there is an integer $k$ such that $k>n$, $k<9$, and $k>2$ if $n>1$.
+! what stands after a list of statements may be about the last one alone or about all of them
+
+Let $n$ be an integer. Then there is an integer $k$ with $k>n$, $k<9$, and $k>2$ whenever $n>1$.
+! what stands after a list of statements may be about the last one alone or about all of them
+
+Let $n$ be an integer. Then there is an integer $k$ with $k>n$, $k<9$, and $k>2$ provided that $n>1$.
+! what stands after a list of statements may be about the last one alone or about all of them
+
+Let $n$ be an integer. Then there is an integer $k$ with $k>n$, $k<9$, and $k>2$ only if $n>1$.
+! the condition can be one of the last statement or of the whole sentence
+
+Let $n$ be an integer. Then every integer $k$ with $k>n$, $k<9$, and $k>2$ if $n>1$ is even.
+! a form reads it up to "$…$ $…$ and $…$", and none reads it with "if $…$ is even" after that
+
+Let $A$ be a set of real numbers. Then $A$ is bounded, since $\lvert x\rvert\le1$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $\lvert x\rvert\le1$ for all $x\in A$. Then $A$ is bounded.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded, as $\lvert x\rvert\le1$ whenever $x\in A$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $R$ be a ring. Then $R$ is commutative, since $xy=yx$ for all $x,y\in R$.
+= Let $R$ be a ring. Then $xy=yx$ for all $x,y\in R$. Then $R$ is commutative.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, because $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ whenever $x\le y$. Then $f$ is increasing.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, because $f(x)\le f(y)$ if $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ if $x\le y$. Then $f$ is increasing.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded, since $\lvert f(x)\rvert\le1$ for all $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lvert f(x)\rvert\le1$ for all $x$. Then $f$ is bounded.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded, since $\lvert f(x)\rvert\le1$ for $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\lvert f(x)\rvert\le1$ for $x>0$. Then $f$ is bounded.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is nonnegative, since $f(x)\ge0$ for all real numbers $x$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\ge0$ for all real numbers $x$. Then $f$ is nonnegative.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded, so $\lvert x\rvert\le1$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is bounded. Then $\lvert x\rvert\le1$ for all $x\in A$.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded, and $\lvert x\rvert\le1$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is bounded. Then $\lvert x\rvert\le1$ for all $x\in A$.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded, hence $\lvert x\rvert\le1$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is bounded. Then $\lvert x\rvert\le1$ for all $x\in A$.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded, which implies that $\lvert x\rvert\le1$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is bounded. Then $\lvert x\rvert\le1$ for all $x\in A$.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded, that is, $\lvert x\rvert\le1$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is bounded. Then $\lvert x\rvert\le1$ for all $x\in A$.
+
+Let $A$ be a set of real numbers. Then $A$ is bounded, in particular $\lvert x\rvert\le1$ for all $x\in A$.
+= Let $A$ be a set of real numbers. Then $A$ is bounded. Then $\lvert x\rvert\le1$ for all $x\in A$.
+
+Let $f(x)=x^3$. For all real numbers $x$ and $y$ with $x<y$ we have $f(x)<f(y)$. For all real numbers $x$ and $y$ with $x<y$ we have $f$ is continuous.
+! the range is about $x$, and the statement under it does not name $x$
+
+Let $x$ be a real number. If $x>1$, then (a) $x^2>1$, and (b) for $x<5$ we have $x^2<25$.
+= Let $x$ be a real number. If $x>1$, then (a) $x^2>1$ and (b) for $x<5$ we have $x^2<25$.
+
+Let $x$ be a real number. Then there is a real number $t$ with $t>x$, and $t^4\ge0$ if $x\ne0$.
+= Let $x$ be a real number. Then there is a real number $t$ with $t>x$, and if $x\ne0$, then $t^4\ge0$.
+
+Let $x$ be a real number. Then there is a real number $t$ with $t>x$. $t^4\ge0$ if $x\ne0$.
+! t is not defined outside the phrase that introduces it
+
+Let $x$ be a real number. Then there is a real number $t$ with $t>x$, and $t^4\ge0$ if $t\ne0$.
+! the condition at the end is about the object of `no` or `there is`
+
+Let $x$ be a real number. Then there is a real number $t$ with $t>x$, and $t>s$ for all $s<x$.
+= Let $x$ be a real number. Then there is a real number $t$ with $t>x$, and for all $s<x$ we have $t>s$.
+
+Let $x$ be a real number. Then $x=t^2$ for some real number $t$ with $t>x$, and $t^4\ge0$ if $x\ne0$.
+! a form reads it up to "with $…$ and $…$", and none reads it with "if $…$" after that
+
+Let $n$ be an integer. Then there are integers $k$ and $r$ such that $n=2k+r$, $0\le r<2$, and if $n$ is odd, then $r=1$.
+= Let $n$ be an integer. Then there are integers $k$ and $r$ such that $n=2k+r$, $0\le r<2$ and if $n$ is odd, then $r=1$.
+
+Suppose that $p$ is a prime number with $p=a^2+b^2$ for some integers $a$ and $b$ and $p>2$. Then $p>1$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $x$ be a real number. Then $x^2=0$ only if $x=0$, as well as $x^4\ge0$.
+= Let $x$ be a real number. Then $x^2=0$ only if $x=0$ and $x^4\ge0$.
+
+Let $x$ be a real number. Then $x^2=0$ only if $x=0$, and $x^4\ge0$.
+= Let $x$ be a real number. Then $x^2=0$ only if $x=0$. Then $x^4\ge0$.
+
+Let $n$ be an integer. Let $x$ be a real number. Then $n$ is even, that is, $x\ge0$ unless $x<0$, and $n^2$ is odd.
+= Let $n$ be an integer. Let $x$ be a real number. Then $n$ is even, that is, $x\ge0$ unless $x<0$. Then $n^2$ is odd.
+
+Let $n$ be an integer. Let $x$ be a real number. Then $x^2\ge0$ if $x>0$, where equality holds if and only if $x=0$, and $n^2$ is odd.
+! what stands behind the clause with `where` may be one more condition or a statement beside the others
+
+Let $x$ be a real number. Then $x^2\ge0$, as well as $x^4>0$ if $x\ne0$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $x$ be a real number. Then $x^2\ge0$, which gives $x^4>0$ if $x\ne0$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $x$ be a real number. Then $x^2\ge0$, because $x^4>0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^4>0$ if $x\ne0$. Then $x^2\ge0$.
+
+Let $x$ be a real number. Then $x^2\ge0$, so $x^4>0$ if $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$. Then $x^4>0$ if $x\ne0$.
+
+Let $x$ be a real number. Then $x^2\ge0$, in particular $x^4>0$ for $x\ne0$.
+= Let $x$ be a real number. Then $x^2\ge0$. Then $x^4>0$ for $x\ne0$.
+
+Let $A$ be a set of real numbers. Suppose that $A$ is bounded if and only if there is an $x\in A$ such that $x>1$, and $x$ is an integer. Then $A=A$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $(a_n)$ be a sequence of real numbers. Let $c$ be a real number with $a_1>c$. Then $a_1>c-1$.
+! $a_1$ is a term of the sequence $
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ whenever $x\le y$, and $f(x)>0$ for all $x>0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ whenever $x\le y$. Then $f(x)>0$ for all $x>0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ if $x\le y$, and $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ if $x\le y$. Then $f$ is bounded.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ for all $x\le y$, and $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ for all $x\le y$. Then $f$ is bounded.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ whenever $x\le y$, and $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)\le f(y)$ whenever $x\le y$. Then $f$ is bounded.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, and $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing. Then $f(x)\le f(y)$ whenever $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, so $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing. Then $f(x)\le f(y)$ whenever $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ for all $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing. Then $f(x)\le f(y)$ for all $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$, that is, $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$. Then $f(x)\le f(y)$ whenever $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded, that is, $f(x)\le f(y)$ whenever $x\le y$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded. Then $f(x)\le f(y)$ whenever $x\le y$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ for all real numbers $x\le y$, and $f$ is bounded.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is increasing, that is, $f(x)\le f(y)$ for all real numbers $x\le y$. Then $f$ is bounded.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Hence $f(u)>0$ for all real numbers $u$, meaning that $f(v)>1$ for all real numbers $v$ as long as $x>2$, so $5>4$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Hence $f(u)>0$ for all real numbers $u$, meaning that $f(v)>1$ for all real numbers $v$ as long as $x>2$. Then $5>4$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. It follows that $f$ is not constant; that is, there is a real number $v$ with $f(v)>1$ if $x>2$, $x\ne7$, and $x\ne8$, while $5>4$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. That is, there is a real number $v$ with $f(v)>1$ if $x>2$, $x\ne7$, and $x\ne8$.
+! a form reads it up to "number $…$ with $…$", and none reads it with "if $…$ $…$ and" after that
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $v$ with $f(v)>1$ if $x>2$, $x\ne7$, and $x\ne8$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $v$ with $f(v)>1$ if $x>2$, $x\ne7$ and $x\ne8$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $v$ with $f(v)>1$ if $x>2$, $x\ne7$, and $x\ne8$, while $5>4$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $v$ with $f(v)>1$ if $x>2$ and $x\ne8$, while $5>4$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $v$ with $f(v)>1$ if $x>2$ and $x\ne8$. Then $5>4$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>1$ if $x>2$, $x\ne7$, and $x\ne8$, while $5>4$.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(3)>0$, which implies that $f(v)>1$ for all real numbers $v$ provided that $x>2$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(3)>0$. Then $f(v)>1$ for all real numbers $v$ provided that $x>2$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(3)>0$, and $f(v)>1$ for all real numbers $v$ as long as $x>2$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(3)>0$. Then $f(v)>1$ for all real numbers $v$ as long as $x>2$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(3)>0$, so $f(v)>1$ for all real numbers $v$ as long as $x>2$.
+! "real numbers" is read, but not the words after it
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, $x^2+1>0$.
+! the words do not say whether the list at the end goes on with the condition or with the statement
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, hence $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$. Then $x^2+1>0$.
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, and in particular $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$. Then $x^2+1>0$.
+
+Let $x$ be a real number. Then $x^2=0$ iff $x=0$, in particular $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2=0$ iff $x=0$. Then $x^2+1>0$.
+
+Let $x$ be a real number. Then $x^2\ge0$, $x^4\ge0$, and $x^3\ge0$ if $x\ge0$.
+! what stands after a list of statements may be about the last one alone or about all of them
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, moreover $x^2+1>0$.
+! a form reads it up to "and only if $…$", and none reads it with "moreover $…$" after that
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, in fact $x^2+1>0$.
+! a form reads it up to "and only if $…$", and none reads it with "in fact $…$" after that
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, in addition $x^2+1>0$.
+! a form reads it up to "and only if $…$", and none reads it with "in addition $…$" after that
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, in turn $x^2+1>0$.
+! a form reads it up to "and only if $…$", and none reads it with "in turn $…$" after that
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, clearly $x^2+1>0$.
+! a form reads it up to "and only if $…$", and none reads it with "clearly $…$" after that
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, consequently $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$. Then $x^2+1>0$.
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, furthermore $x^2+1>0$.
+! a form reads it up to "and only if $…$", and none reads it with "furthermore $…$" after that
+
+Let $x$ be a real number. Then $x^2=0$ if and only if $x=0$, also $x^2+1>0$.
+! a form reads it up to "and only if $…$", and none reads it with "also $…$" after that
+
+Let $x$ be a real number. Then $x^2\ge0$ if $x\ne0$, in particular $n^4+n^2$ is even.
+! n is not defined
+
+Let $x$ be a real number. Then $x^2\ge0$ if $x\ne0$, in particular $x^4\ge0$.
+! the condition of the first statement may be one of its consequence too
+
+Let $x$ be a real number. Then $x^2=0$ only if $x=0$, in particular $x^2+1>0$.
+! a form reads it up to "$…$ only if $…$", and none reads it with "in particular $…$" after that
+
+Let $x$ be a real number. Then $x^2>0$ unless $x=0$, in particular $x^2+1>0$.
+= Let $x$ be a real number. Then $x^2>0$ unless $x=0$. Then $x^2+1>0$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive, but there is a real number $v$ with $f(v)>1$ unless $x\le2$, and hence $5>4$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f$ is not constant, which implies that there is a real number $v$ with $f(v)>1$ when $x>2$, but there is a real number $z$ with $z>x$.
+! the condition or the range at the end can be one of the last statement or of the one in front of it too
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive, and $x^2$ is nonnegative.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive. Then $x^2$ is nonnegative.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive, but $x^2$ is nonnegative.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive. Then $x^2$ is nonnegative.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f$ is not constant, but $x^2$ is nonnegative.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f$ is not constant. Then $x^2$ is nonnegative.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive, but $x^2\ge0$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive. Then $x^2\ge0$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive, and there is a real number $v$ with $f(v)>1$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive. There is a real number $v$ with $f(v)>1$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)>0$, but there is a real number $v$ with $f(v)>1$ unless $x\le2$, and hence $5>4$.
+! what stands behind this reason is made of several statements, and is read only where the reason is a sentence of its own
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive, since there is a real number $v$ with $f(v)>1$, provided that $x>2$, and hence $5>4$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. By continuity, $f(x)$ is positive, since there is a real number $v$ with $f(v)>1$, provided that $x>2$. Then $5>4$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x<9$, then there is a real number $u$ with $f(u)>0$, since $f(x)$ is nonnegative for $x>2$; $x\le|x|$.
+! the words do not say of which statement the reason at the end is one
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $u$ with $f(u)>0$, since $f(x)$ is nonnegative for $x>2$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)$ is nonnegative for $x>2$. There is a real number $u$ with $f(u)>0$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Hence $x$ and $f(x)$ are positive, since $f(x)$ is nonnegative, and $x\le|x|$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Hence $x$ and $f(x)$ are positive, since $f(x)$ is nonnegative. Then $x\le|x|$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Hence there is a real number $u$ with $f(u)>0$, which means that $f(v)>1$ for all real numbers $v$ assuming that $x>2$, and there is a real number $z$ with $z>x$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Hence there is a real number $u$ with $f(u)>0$, which means that $f(v)>1$ for all real numbers $v$ assuming that $x>2$. There is a real number $z$ with $z>x$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $u$ with $f(u)>0$, which means that $f(x)>1$ assuming that $x>2$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $u$ with $f(u)>0$. Then $f(x)>1$ assuming that $x>2$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $u$ with $f(u)>0$, which means that $f(x)>1$ if $x>2$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then there is a real number $u$ with $f(u)>0$. Then $f(x)>1$ if $x>2$.
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)$ is positive if $x>2$, $x\ne7$, and $x\ne8$, and $x^2$ is nonnegative.
+! a list beside another word can be grouped in more than one way
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>c$ if $x>2$, where $c=1$.
+! a form reads it up to "Then $…$ if $…$", and none reads it with "where $…$" after that
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>2$; $x\le|x|$.
+! a form reads it up to "Then $…$", and none reads it with "if $…$
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>2$; moreover, $x\le|x|$.
+! a form reads it up to "Then $…$", and none reads it with "if $…$
+
+Given a real number $x$ with $x^2>4$ if $x>2$, we have $x\le|x|$.
+! the words of this condition can be read in another way inside this sentence than in a sentence of their own
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)>0$ for all real numbers $x$ so that $x>1$. Then $f(2)>0$.
+! unknown noun
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges, then $(a_n)$ is bounded, but the converse is false.
+! a form reads it up to "then $…$ is bounded", and none reads it with "but the converse is" after that
+
+Let $(a_n)$ be a sequence of real numbers. If $(a_n)$ converges, then $(a_n)$ is bounded, and conversely.
+! its form is read, and what it says is not
+
+Let $n$ be an integer. If $n$ is even, then $n^2$ is even, and conversely.
+! its form is read, and what it says is not
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>2$, and $x\le\lvert x\rvert$.
+= Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>2$. Then $x\le\lvert x\rvert$.
+
+Let $a$ be a real number. Then $a>1$, $a>2$, and $a>3$.
+= Let $a$ be a real number. Then $a>1$, $a>2$. Then $a>3$.
+
+Let $x$ be a real number and let $n$ be an integer. Then $x\ge0$ if $x>0$, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $x\ge0$ if $x>0$. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, if $x>0$, then $x\ge0$, and $n^2$ is odd.
+! what stands behind a condition between commas may go on with the condition, or be a statement of its own
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $x>0$, and $n>5$.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $x>0$. Then $n>5$.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $x>0$. Moreover, $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even. Then $x\ge0$ if $x>0$. Moreover, $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x$ is positive if $x>0$, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x$ is positive if $x>0$. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is tame, that is, $x\ge0$ if $x>0$, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is tame, that is, $x\ge0$ if $x>0$. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n>5$, that is, $x\ge0$ if $x>0$, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n>5$, that is, $x\ge0$ if $x>0$. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, i.e., $x\ge0$ if $x>0$; $n^2$ is odd.
+! a form reads it up to "even i e $…$", and none reads it with "if $…$
+
+Let $x$ be a real number and let $n$ be an integer. Then $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. We have $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. We have $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Moreover, $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Moreover, $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. It follows that $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. It follows that $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n>5$, that is, $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n>5$, that is, $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $n$ is odd, and $n^2$ is odd, and $5>4$.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $n$ is odd, and $n^2$ is odd. Then $5>4$.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ provided that $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ provided that $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, if $n$ is odd, and $n^2$ is odd, then $x\ge0$.
+! what stands behind a condition between commas may go on with the condition, or be a statement of its own
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $n$ is odd, but $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, that is, $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, which means that $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, which means that $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, so $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, so $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Since $n$ is even, we have $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Since $n$ is even, we have $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, and $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+= Let $x$ be a real number and let $n$ be an integer. Then $n$ is even, and $x\ge0$ if $n$ is odd. Then $n^2$ is odd.
+
+Let $x$ be a real number and let $n$ be an integer. Then $n$ is even; moreover, $x\ge0$ if $n$ is odd, and $n^2$ is odd.
+! a form reads it up to "is even
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>2$, as $x>1$; $x\le|x|$.
+! the statements of this sentence say something else in sentences of their own
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ if $x>2$, as $x>1$; moreover, $x\le|x|$.
+! a form reads it up to "Then $…$ if $…$", and none reads it with "as $…$
+
+Let $x$ be a real number and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Since $x>1$, we have $f(x)>0$ if $x>2$; $x\le|x|$.
+! a form reads it up to "$…$ we have $…$", and none reads it with "if $…$
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For every $x>0$ we have $f(x)>0$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For every $x>0$ we have $f(x)>0$ and $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $x>0$ we have $f(x)>0$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $x>0$ we have $f(x)>0$ and $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x>0$ we have $f(x)>0$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x>0$ we have $f(x)>0$ and $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in(0,1)$ we have $f(x)=x$, and $\int_0^1f(y)\,dy=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in(0,1)$ we have $f(x)=x$ and $\int_0^1f(y)\,dy=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in(0,1)$ and $y\in(0,1)$ we have $f(x)=y$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in(0,1)$ and $y\in(0,1)$ we have $f(x)=y$ and $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in(0,1)$ and $y\in[0,1]\setminus(f(x),1)$ we have $f(x)=y$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $x\in(0,1)$ and $y\in[0,1]\setminus(f(x),1)$ we have $f(x)=y$ and $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $y\in[0,1]\setminus(f(0),1)$ we have $f(y)=y$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For $y\in[0,1]\setminus(f(0),1)$ we have $f(y)=y$ and $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for $x\in(0,1)$ and $y\in(0,x)$, we have $f(x)=y$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for $x\in(0,1)$ and $y\in(0,x)$, we have $f(x)=y$ and $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $x\in(0,1)$, $f(x)>0$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For all $x\in(0,1)$, $f(x)>0$ and $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x>0$, then $f(x)>0$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x>0$, then $f(x)>0$ and $f(0)=0$.
+
+For every real number $x$ we have $x^2\ge0$, and $5>4$.
+= For every real number $x$ we have $x^2\ge0$ and $5>4$.
+
+For every real number $x>1$ we have $x^2\ge0$, and $5>4$.
+= For every real number $x>1$ we have $x^2\ge0$ and $5>4$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Every $x>0$ satisfies $f(x)>0$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Every $x>0$ satisfies $f(x)>0$. Then $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded, that is, for $x\in(0,1)$, we have $f(x)=x$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f$ is bounded, that is, for $x\in(0,1)$, we have $f(x)=x$ and $f(0)=0$.
+
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For every integer $n\ge1$ and every real number $x$ with $\lvert x\rvert\le n$ we have $f(x)\le n$, and $f(0)=0$.
+= Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. For every integer $n\ge1$ and every real number $x$ with $\lvert x\rvert\le n$ we have $f(x)\le n$ and $f(0)=0$.
+
 # An implication behind a list, a range behind the second of two statements, and `with` between two statements
 
 Let $x$ and $y$ be real numbers. Then $x>0$, $y>0$ implies $xy>0$.

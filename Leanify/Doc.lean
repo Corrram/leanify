@@ -19985,10 +19985,12 @@ def equationOf (sc : Scope) (sides : List (List PTok)) : M Equation := do
       return .condition
     let ty ← tryCatch (do pure (some (← Elab.term 100000 sc none rhs).2)) fun (_ : Err) => pure none
     set st
-    -- (`Set $a=1$. Then … for $a=2$.`)
-    let closed : Bool := !new && (Elab.lookupLocal sc v).isNone && (st.globs.zipIdx.any fun (g, i) => g.key == v && g.ty == .real && !g.family && Elab.visibleIn st i)
+    -- (`Set $a=1$. Then … for $a=2$.`, `Let $A=[0,1]$. Then … for $A=[0,2]$.`)
+    let given : Option Ty := if new || (Elab.lookupLocal sc v).isSome then none else
+      (st.globs.zipIdx.find? fun (g, i) => g.key == v && !g.family && Elab.visibleIn st i).map fun (g, _) => g.ty
     let ofNumber : Bool ← match ty with | some t => isNumber t | none => pure false
-    pure (if number && ofNumber then .value v l r else if new then .meaning else if closed && ty == some .real then .known v else .condition)
+    pure (if number && ofNumber then .value v l r else if new then .meaning else
+      if given.isSome && given == ty && (ty == some .real || (freeIds 64 [] rhs).isEmpty) then .known v else .condition)
 
 /-- The formulas of a list after `for`, each with the words before it, and what follows the list. `inList` says whether a formula belongs to it, from the
 words before it and what follows it. -/
@@ -20050,6 +20052,12 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
     -- (at the beginning of a sentence, whatever words follow: `For $x+y=1$, equality holds.`)
     let begins : Bool := opens && moreF.isEmpty && afterF.head?.any (·.key == [44]) && afterF.length > 1 && before.all fun i => !i.isM && !i.isIn Natural.verbWords
     let front := opens && (begins || clauseNext afterF)
+    -- (`$z^4=1$ for $z=1$ and $z=-1$` about a complex number, `$x^2\ge1$ for $|x|=1$ and $|x|=2$`, `for $A=[0,1]$ and $A=[0,2]$`: a value in each of two cases,
+    -- and neither two conditions that hold at once nor a condition and a statement)
+    let leftSide (t : List PTok) : List Tok := match equationSides t with | some (l :: _ :: _) => l.map (·.tok) | _ => []
+    let again : Bool := !(leftSide ts).isEmpty && match r'.dropWhile fun j => j.key == [44] || j.isIn [w!"and"] with
+      | .mt t :: r'' => !own r'' && leftSide t == leftSide ts
+      | _ => false
     -- behind it: the further formulas about a letter of the statement or of the list. `$f(x)=2$ for $x=1$ and $f(0)=0$` are two statements.
     let said := (Natural.lettersIn before ++ aboutLetters ts).map (·.takeWhile (· != 95))
     -- (a term of a sequence or of a family is no object of a range: `$a_n>0$ for all $n\ge0$ and $a_0=5$` are two statements)
@@ -20076,6 +20084,8 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
         | some s => some <$> equationOf sc s
         | none => pure none
       eqs := eqs ++ [e]
+    if again && (more.isEmpty || eqs.any fun e => match e with | some .condition => true | _ => false) then
+      return .error w!"two equations after `for` with the same left side stand for two cases, and they are read only as values of a number: write `whenever $…$ or $…$`, or one statement for each case"
     -- behind a statement, about letters in force: `$a+b>2$ for $a>1$ and $b>1$` has two conditions, that hold at once. (The grammar would take the
     -- second one for a statement.)
     let st ← get
@@ -20131,8 +20141,8 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
     if eqs.all (·.isNone) || (eqs.any isMeaning && values.isEmpty) || (eqs.any isMeaning && eqs.any isCond) then return ← asIs
     if let some v := eqs.findSome? fun e => match e with | some (.known v) => some v | _ => none then
       let q := w!"$" ++ v ++ w!"$"
-      return .error (q ++ w!" is a number that the text defines, so an equation after `for` cannot give it another value: use another letter here, or introduce " ++ q ++
-        w!" as a variable (Let " ++ q ++ w!" be a real number.)")
+      return .error (w!"the text defines " ++ q ++ w!", so an equation after `for` cannot give it another value: use another letter here, or introduce " ++ q ++
+        w!" as a variable (Let " ++ q ++ w!" be …)")
     -- (`For $t=1$, we call $x$ good if …`: a definition that does not name the letter. A statement that is not about it: `withoutIdle`, `withoutValues`)
     if front && more.isEmpty && Natural.has [w!"call", w!"called", w!"say", w!"said", w!"let", w!"define", w!"defined", w!"denote", w!"denoted", w!"write", w!"written"] after then
       if let some (l :: _) := equationSides ts then
@@ -41309,14 +41319,26 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let existsNow : List Codes := (((existingHere st0 place proved s.ctx.sec s.ctx.items (Natural.items s.toks)).map fun (x : Existing) => x.name).eraseDups).filter fun v =>
     !(ofSequenceAlone { st0 with curEnv := s.ctx.env, curProved := proved } v && writes s.toks v && !writesAlone s.toks v)
   let unreadNow : List Codes := (st0.unreadAt.filter fun (x : Nat × Codes) => x.1 == s.ctx.sec || x.1 == Elab.everySection).map (·.2)
+  -- (`There is an integer $N$ with $N>c$. For all integers $n\ge N$ we have …`: the `$N$` of the sentence before, and no new one)
+  let compared (k : Nat) (v : Codes) : Bool := existsNow.contains v &&
+    (((Natural.items s.toks).take k).reverse.find? (·.isIn [w!"all", w!"any", w!"every", w!"each", w!"let", w!"for", w!"if", w!"some", w!"there", w!"two", w!"three"])).any
+      (·.isIn [w!"all", w!"any", w!"every", w!"each"]) &&
+    match ((Natural.items s.toks)[k]? : Option Natural.Item) with
+    | some (.mt ts) =>
+      let sides := partsAt Flex.isRelTok (Natural.bodyOf ts)
+      let first : Bool := sides.head?.any fun p => (Natural.letters p).contains v
+      let known (w : Codes) : Bool := (st0.envBinders ++ st0.fixedAt s.ctx.sec).any (fun (b : BindInfo) => b.name == w) || st0.globs.zipIdx.any fun (g, i) => g.key == w && Elab.visibleIn st0 i
+      sides.any fun p => !(Natural.letters p).contains v && (Natural.letters p).any fun w => !existsNow.contains w && !(first && known w)
+    | _ => false
   -- (`There is a real number $x$ with $x^2=2$. Let $x>0$.`)
-  let byBounds : List Codes := if existsNow.isEmpty then [] else (Natural.madeNew (Natural.items s.toks) true).filter fun v => existsNow.contains v && !unreadNow.contains v && !st0.unreadName v
+  let byBounds : List Codes := if existsNow.isEmpty then [] else
+    (Natural.madeNew (Natural.items s.toks) true compared).filter fun v => existsNow.contains v && !unreadNow.contains v && !st0.unreadName v
   -- (`If $(X,Z)$ follows the coupling associated with $C\in\mathcal{C}$, then …`)
   let ofCoupling : List Codes := match Flex.followsCoupling s.toks with
     | some (first :: _) => Natural.madeNew (Natural.items first)
     | _ => []
   let st0 := { st0 with existsNow, unreadNow, madeNew := if existsNow.isEmpty && st0.unreadIds.isEmpty && st0.unreadLocal.isEmpty then [] else
-    (Natural.madeNew (Natural.items s.toks) (beside := besideNoun (Natural.items s.toks)) ++ byBounds ++ ofCoupling).eraseDups }
+    (Natural.madeNew (Natural.items s.toks) (beside := fun k v => besideNoun (Natural.items s.toks) k v || compared k v) ++ byBounds ++ ofCoupling).eraseDups }
   -- (`For $F\subseteq E$, we write $G\setminus F$ for …`: a letter of this sentence, whatever a sentence that is not read calls so)
   let ofRange : List Codes := if st0.unreadIds.isEmpty && st0.unreadLocal.isEmpty then [] else ((Marks.tellings s.toks).flatMap fun (t : Marks.Telling) =>
     if t.how == .ranged && t.formula.any (fun p => [w!"in", w!"subseteq", w!"subset"].any fun w => p.tok == .cmd w) then t.names.map (·.1) else []).filter st0.unreadName
@@ -41956,12 +41978,14 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let st0 := if made || st0.pendingFinding.isSome || s.ctx.kind == .text || !Natural.restrictingFront asWritten (s.ctx.kind == .proof) then st0 else
     { st0 with pendingFinding := some w!"the words before the comma may say where this claim holds, and they are not read: say it of a letter (Let $f$ be a continuous function., If $f$ is continuous, then …), or leave them out" }
   -- (`Then $f(x)>0$ for all $x>M$.`: nothing says what the `M` is)
-  let st0 := if made || st0.pendingFinding.isSome || !(isResult || ofProof) || !(asWritten.any fun t => t.tok == .word w!"for") then st0 else
+  -- (`For all $x>M$ we have …` is about every `M`)
+  let front : Bool := !(asWritten.any fun t => t.tok == .word w!"for")
+  let st0 := if made || st0.pendingFinding.isSome || !(isResult || ofProof) || !(asWritten.any fun t => Grammar.textWord t == some w!"for") then st0 else
     -- (a letter of an earlier sentence has a finding of its own: `There is a $c>0$ with $c^2=2$. We have $y^2>2$ for all $y>c$.`, also in `for all real numbers $y>c$`)
     let there : List Codes := (Compile.existingHere st0 s.ctx.env proved s.ctx.sec s.ctx.items (Natural.items asWritten)).map (·.name)
     let earlier : List Codes := (st0.itemEnds.filter fun (x : ItemState) => x.env == s.ctx.env).flatMap (·.own)
     -- (`for all $x>e$`: the number `e`)
-    match (Natural.idleBounds asWritten).find? fun v => v != w!"e" && !avoidVars.contains v && !numbers.contains v && !Compile.constName v && !st0.defines v && !st0.unreadName v && !earlier.contains v with
+    match (Natural.idleBounds asWritten).find? fun v => (!front || there.contains v) && v != w!"e" && !avoidVars.contains v && !numbers.contains v && !Compile.constName v && !st0.defines v && !st0.unreadName v && !earlier.contains v with
     | some v => { st0 with pendingFinding := some (if there.contains v then Compile.existingText v else
         w!"nothing says what $" ++ v ++ w!"$ is, which this range alone names: introduce it before (Let $" ++ v ++
         w!"$ be a real number.), or say for which one the statement holds (there is a real number $" ++ v ++ w!"$ such that …)") }
