@@ -111,11 +111,11 @@ FREE = [
     # a formula with `:=` in a sentence of prose defines its left side
     (r"\. $", r"We", r"^ set (\\\[m:=|\$m\\coloneqq)"),
     # a letter that a condition introduces too, `Let $x$ and $y$ be real numbers. If $x$ and $y$ belong to $A$, …`, or that nothing else names
-    (rf"\blet ({FORMULA} and )?$", FORMULA, r"^ be (a real number|real numbers)\. If "),
+    (rf"\blet ({FORMULA} and )?$", FORMULA, r"^ be (a real number|real numbers)\. (If |Then \$f\(x(,y)?\)=0\$ for \$x)"),
     (rf"\. If {FORMULA} (belongs to {FORMULA} )?and $", FORMULA, r"^ belongs? to "),
     (r"\bto the same limit $", FORMULA, r""),
     # a letter in force that a phrase names beside a new one and says nothing new of, `Let $x\in[8,9]$. Suppose that $x$ and $y$ are real numbers.`
-    (r"\bLet \$x\\in\[8,9\]\$\. Suppose that $", r"\$x\$", r"^ and \$y\$ are real numbers\."),
+    (r"\bLet \$x(_1)?\\in\[8,9\]\$\. Suppose that $", r"\$x(_1)?\$", r"^ and \$(y|x_2)\$ are real numbers\."),
     # what is restated (`Suppose that $x$ is very large, that is, $x>100$.`), a reason in words, the heading of a proof
     (r"", r".*", r"^[^.]*(, that is,|, i\.e\.,|; that is,|\(that is,)"),
     (r"\bbecause [^.$]*$", r"[a-z]+", r"^[^$]*(\.$|, we have \$)"),
@@ -183,6 +183,7 @@ FREE = [
     (r"\bLet \$x\$( and \$y\$)? be (a )?$", r"real", r"^ numbers? and \$A\$ be a set of real numbers\."),
     (r"\bbe a function and (\$x\$ be a )?$", r"\$x\$|real", r"^( be a real)? number\."),
     (r"\blet $", r"\$x\$", r"^ and \$x_0\$ be real numbers\."),
+    (r"\blet \$c\$ be a real number and let $", r"\$\(a_n\)\$", r"^ be a sequence of real numbers\. There (is|are) "),
     (r"\bLet \$n\$ be an? $", r"positive|nonzero|negative", r"^ integer\. For every \$n\\ge0\$"),
     (r"^Let \$n\\ge5\$ be an? $", r"integer", r"^\. Let \$\(a_n\)\$"),
     (rf"\bEvery [a-z ]+ $", FORMULA, r"^( of [^.]*)? (is|has) [^.]*\.\s*(If |\\end)"),
@@ -265,11 +266,12 @@ def shorter(text, i):
 
 
 def once(text, part):
-    """Whether a formula is one letter, and the statement has no other formula with it (a statement with an environment is not looked at)."""
-    m = re.fullmatch(r"\$([A-Za-z]|\\[A-Za-z]+)\$", part)
+    """Whether a formula is one letter, `$x$` or `$x_1$`, and the statement has no other formula with it (a statement with an environment is not looked at)."""
+    letter = r"(?:\\[A-Za-z]+|[A-Za-z])(?:_(?:\d|\{\d+\})|'+)?"
+    m = re.fullmatch(rf"\$({letter})\$", part)
     if not m or "\\begin{" in text:
         return False
-    names = [x for p in TOKEN.findall(text) if "$" in p or p.startswith("\\[") for x in re.findall(r"\\[A-Za-z]+|[A-Za-z]", p)]
+    names = [x for p in TOKEN.findall(text) if "$" in p or p.startswith("\\[") for x in re.findall(letter, p)]
     return names.count(m[1]) == 1
 
 
