@@ -691,10 +691,22 @@ def heldConditions (inForce : List Codes) (ts : List PTok) : List HeldCondition 
     if !xs[j]?.any (is w!"for") || !xs[j + 1]?.any (fun t => [w!"all", w!"every", w!"each", w!"any", w!"some"].any (is · t)) then [] else
     let r := ((xs.drop (j + 2)).dropWhile (·.2)).takeWhile fun t => !t.2 || is w!"and" t || isSign 44 t
     introduced older (r.takeWhile (!·.2)) ++ (r.zip ((r.drop 1).zip (r.drop 2))).filterMap fun (a, b, c) => if a.1.tok == .mopen && c.1.tok == .mclose then letterOf b else none
-  -- (whether `xs` names one of the letters `own` that it introduces with no range of its own)
+  -- (where the letters of the range at the place `j` hold: in the statement directly in front of it, `$B$ and $C$ for all $x<0$`, and in its own conditions, `for all $x$ with $x>1$ and $x<5$`; a range
+  -- in front of a statement holds for all that follows)
+  let scopeAt (xs : List (PTok × Bool)) (j : Nat) : Nat × Nat :=
+    let one (k : Nat) : Bool := xs[k]?.any (·.1.tok == .mopen) && xs[k + 1]?.any (fun t => (letterOf t).isSome) && xs[k + 2]?.any (·.1.tok == .mclose)
+    let link (k : Nat) : Bool := xs[k]?.any fun t => is w!"and" t || isSign 44 t
+    let start := (((List.range j).reverse.find? fun i => !xs[i + 1]?.any (is w!"only") && xs[i]?.any fun t =>
+      isSign 44 t || isSign 59 t || [w!"and", w!"or", w!"but", w!"while", w!"whereas"].any (is · t)).map (· + 1)).getD 0
+    let k := j + 2 + ((xs.drop (j + 2)).takeWhile (·.2)).length
+    let k := k + ((xs.drop k).takeWhile (!·.2)).length
+    let k := (List.range 8).foldl (fun k _ => if link k && one (k + 1) then k + 4 else if link k && link (k + 1) && one (k + 2) then k + 5 else k) k
+    (start, if start == j || xs[k]?.any (fun t => [w!"with", w!"such", w!"satisfying", w!"where", w!"that"].any (is · t)) then xs.length else k)
+  -- (whether `xs` names one of the letters `own` where no range of its own introduces it)
   let names (own : List Codes) (xs : List (PTok × Bool)) : Bool :=
-    let bound := (List.range xs.length).flatMap (boundAt own xs)
-    (named xs).any fun v => own.contains v && !bound.contains v
+    let scopes := (List.range xs.length).flatMap fun j => (boundAt own xs j).map fun v => (v, scopeAt xs j)
+    own.eraseDups.any fun v => (named xs).contains v &&
+      (named ((xs.zipIdx.filter fun (_, i) => !scopes.any fun (w, a, b) => w == v && a ≤ i && i < b).map (·.1))).contains v
   let arguments (xs : List (PTok × Bool)) : List Codes := (xs.foldl (fun (acc : List Bool × Bool × Bool × List Codes) t =>
     let (open', letter, index, out) := acc
     let mine := (letterOf t).toList
