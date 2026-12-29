@@ -14715,6 +14715,7 @@ These sentences are read, and an author may mean something else:
 | `We have $x^3>1$ for every real number $x>1$. Conversely, if $x^3>1$, then $x>1$.` | `Conversely, if $x$ is a real number with $x^3>1$, then $x>1$.` More about a letter whose range has ended: [Letters that several sentences share](writing.md#letters-that-several-sentences-share) |
 | `Suppose that $a_n\to a$. Then …. Let $a$ be a real number. Then $a^2\ge0$.`, for a sequence `$(a_n)$` | another letter for the second number: `Let $b$ be a real number. Then $b^2\ge0$.` |
 | `If $n$ is an integer with $n^2$ even, then …` | `If $n$ is an integer such that $n^2$ is even, then …` |
+| `Let $A_1,A_2\subseteq\mathbb{R}$.`, where another result says `Let $A=\{1,2\}$.`; `Let $x'$ and $y'$ be real numbers.`, where another result says `Let $x(t)=t+1$ for every real number $t$.` | `Let $A_1$ and $A_2$ be sets of real numbers.`; other letters for the numbers `$x'$` and `$y'$` |
 | `Every positive integer $n$ can be written as $n=2^km$, where …` | `Every positive integer $n$ is of the form $2^km$, where $k\ge0$ is an integer and $m$ is an odd integer.` |
 | `Let $G=(V,E)$ be a graph with $\lvert E\rvert\ge\lvert V\rvert$.` | `Let $G$ be a graph with $n$ vertices and at least $n$ edges.` |
 | `The prime $p$ is odd for every prime $p>2$.` | `Every prime $p>2$ is odd.` |

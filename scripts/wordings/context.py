@@ -100,6 +100,10 @@ NOTATIONS = {"Arithmetic.nthPrime": r"p_{\cdot}"}
 CONDITION = re.compile(r"(\\forall|\\exists) (\w)\\in \\mathbb\{R\}\\text\{ with \}([^\s(),]+)\(\2\)")
 
 
+# a letter with a number or a prime, `x_1`, `x_{12}`, `x'`
+MARKED = re.compile(r"(?:\\[a-zA-Z]+|[a-zA-Z])(?:_(?:\d|\{\d+\})|'+)")
+
+
 def after(text, before):
     """The article in which the statement stands after `before`."""
     vocab = re.match(r"%vocab \S+\n|", text).group()
@@ -118,8 +122,10 @@ def letters(text):
 
 
 def theorem(text, says, never):
-    """A theorem that defines the letters of the text, and their number."""
-    known = [x for x in letters(text) if x != never]
+    """A theorem that defines the letters of the text, and their number. Not a letter that the text has with a number or a prime alone: `$A_1$` is another letter
+    than the `$A$` of the theorem, and some forms with it are refused then, `Let $A_1,A_2\\subseteq\\mathbb{R}$.` behind `Let $A=\\{1,2\\}$.`"""
+    plain = letters(MARKED.sub(" ", text))
+    known = [x for x in letters(text) if x != never and (x in plain or "X_1" in says)]
     return "\\begin{theorem}\n" + " ".join(says.replace("X", x) for x in known) + "\n\\end{theorem}", len(known)
 
 
