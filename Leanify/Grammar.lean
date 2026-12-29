@@ -2362,6 +2362,14 @@ def pluralNoun0 (ts : List MTok) (r : List Chunk) : Option (Bind × List Chunk) 
   | none => some (.many (nouns ++ together), r1)
 
 
+/-- The constants among the sides of a chain of numbers, `\pi` and `\infty` in `$\pi<x<y$`, and `e` at one of its ends, where it is Euler's number (`Compile.constantOfChain`), and not beside `c`, `d`, `f`
+or `g`. `words`: those of the noun phrase that says what the letters are. A side that is no letter is `none`. -/
+def chainConstants (words : List Codes) (sides : List (Option Codes)) : List Codes :=
+  let vs := sides.filterMap id
+  if !words.any [w!"number", w!"numbers", w!"integer", w!"integers", w!"real", w!"reals", w!"rationals", w!"irrationals", w!"naturals", w!"prime", w!"primes"].contains then [] else
+  vs.filter fun v => [w!"\\pi", w!"\\infty"].contains v ||
+    (v == w!"e" && (sides.head? == some (some v) || sides.getLast? == some (some v)) && !vs.any [w!"c", w!"d", w!"f", w!"g"].contains)
+
 /-- `positive integers` after the variables of `$a,b$ are` (`pluralNoun0`); and after a chain
 of inclusions, `Let $K\subseteq L\subseteq M$ be fields`: a binder for each variable, then the
 chain as a condition on them. -/
@@ -8645,9 +8653,13 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
       | .id y => some (some y)
       | .num _ => some none
       | _ => none
-    let ys := ys.filterMap id
-    if ys.isEmpty then none
-    let joined : List MTok := ((x :: ys).map fun n => [MTok.id n]).intersperse [MTok.sym 44] |>.flatten
+    if (ys.filterMap id).isEmpty then none
+    -- (`$\pi<x<y$ be real numbers`, `$x>y>e$ be real numbers`)
+    let words := (r1.takeWhile fun c => match c with | .w w => w != w!"with" && w != w!"such" | .p 45 => true | _ => false).filterMap fun c => match c with | .w w => some w | _ => none
+    let consts := chainConstants words (some x :: ys)
+    let names := (x :: ys.filterMap id).filter (!consts.contains ·)
+    if names.isEmpty || (names.length < 2 && !consts.isEmpty) then none
+    let joined : List MTok := (names.map fun n => [MTok.id n]).intersperse [MTok.sym 44] |>.flatten
     let (b, r2) ← pluralNoun joined r1
     match b with
     | .many bs => some (.many (bs ++ [.ifCond m]), r2)

@@ -152,11 +152,24 @@ def statements(claim):
     return [claim[:start] + claim[a:b].strip() for a, b in zip([start] + [b for _, b in cuts], ends)]
 
 
+INDICES = re.compile(r"\(\\forall (\w)\\in \\mathbb\{R\}\\text\{ with \}\\neg \(\1\\in \\mathbb\{Z\}\\land \d\\le \1\),\\ \w\(\1\)=0\)")
+
+
+def unindexed(claim):
+    """A claim without the words that the terms of a sequence at other numbers than its indices are 0."""
+    s = INDICES.sub("@", claim)
+    return s.replace("@\\land ", "").replace("\\land @", "").replace("\\text{ with }@", "")
+
+
 def same(a, b):
-    """Whether two reports say the same. A claim may have a variable in front of it in one layout that it does not name."""
+    """Whether two reports say the same. A claim may have a variable in front of it in one layout that it does not name, and one layout may leave
+    out what a sequence is outside of its indices (`such that $x_0=1$ and $x_{n+1}=x_n$ for all $n\\ge0$`)."""
     less = [dict(accents(r), claims=[needed(c) for c in accents(r)["claims"]]) for r in (a, b)]
     split = [dict(r, claims=[needed(s) for c in r["claims"] for s in statements(c)]) for r in less]
-    return pairs.same(a, b) or pairs.same(*less) or pairs.same(*split)
+    if pairs.same(a, b) or pairs.same(*less) or pairs.same(*split):
+        return True
+    bare = [dict(r, claims=[unindexed(c) for c in r["claims"]]) for r in (a, b)]
+    return (a["claims"] == bare[0]["claims"]) != (b["claims"] == bare[1]["claims"]) and same(*bare)
 
 
 def layouts(text):
