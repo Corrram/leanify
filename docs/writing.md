@@ -13514,7 +13514,10 @@ These are not read with an index:
 
 | written | write |
 | --- | --- |
-| `$\int_0^1f(x_1)\,dx_1$`, `$\sum_{n_1=1}^5n_1$`, `$\sup_{x_1\in A}x_1$`, `$\max_{x_1\in[0,1]}f(x_1)$` | a plain letter for the variable: `$\int_0^1f(x)\,dx$` |
+| `$\int_0^1f(x_1)\,dx_1$`, `$\sum_{n_1=1}^5n_1$`, `$\sup_{x_1\in A}x_1$`, `$\max_{x_1\in[0,1]}f(x_1)$`, `The equation $x_1^2=a$ has exactly two real solutions.`, `Let $y$ be a real number of the form $n_1^2$, where $n_1>2$ is an integer.` | a plain letter for the variable: `$\int_0^1f(x)\,dx$` |
+| `We define $x_1\circ x_2\coloneqq x_1+x_2+1$ for all $x_1,x_2\in\mathbb{R}$.`, `We write $[n_1]$ for $\{1,\dots,n_1\}$.`, `We write $\{x_1\}$ for the fractional part of $x_1$.` | plain letters in the definition: `We define $x\circ y\coloneqq x+y+1$ for all $x,y\in\mathbb{R}$.` The results may write `$x_1\circ x_2$` |
+| `Let $k_1,k_2>0$.`, `Let $k_1\ne0$ and let $f(x)=k_1x$.` | `Let $k_1,k_2>0$ be real numbers.`, `Let $k_1\ne0$ be a real number and let $f(x)=k_1x$.` |
+| `There are integers $a_1>0$ and $a_2$ with $a_1+a_2=0$.` | `There are integers $a_1$ and $a_2$ with $a_1>0$ and $a_1+a_2=0$.` |
 | `If $x>0$ and $k_1>0$, then $k_1x>0$.` | `If $x>0$ and $k_1$ is a real number with $k_1>0$, …`: with `k` the words beside it show that it is a real number |
 | `$\log x_1/x_1$`, `$\bar z_1$` | `$\frac{\log x_1}{x_1}$`, `$\overline{z_1}$` |
 | `Let $(X_1,d_1)$ be a metric space.` | a letter for each space: `Let $(X,d)$ and $(Y,e)$ be metric spaces.` |
@@ -14698,6 +14701,10 @@ These sentences are read, and an author may mean something else:
 | `Then $f(1)>0$ whenever $q>1$ and $f(a)=0$ for some real number $a$.`, where nothing introduces `q` | two claims: `$f(1)>0$` if `$q>1$`, and there is such an `a` | `Then $f(1)>0$ whenever $f(a)=0$ for some real number $a$ and $q>1$.`, or a sentence for each statement |
 | `Recall that a group $G$ is called abelian if $ab=ba$ for all $a,b\in G$.` | `abelian` is a word that the article defines, with this meaning | leave the sentence out: `abelian` has this meaning without it |
 | `Let $x+y=x\cdot y$ for all real numbers $x$ and $y$.` | not read, and `+` keeps its usual meaning in the results | a sign of its own: `For real numbers $x$ and $y$ let $x\oplus y\coloneqq xy$.` |
+| `$2\,3$`, `$1\frac12$` | the number 23, as in `$1\,000$`, and the product `$1\cdot\frac12$` | `$2\cdot3$`, `$\frac32$` |
+| `Suppose that $f(k)>1$ for all integers $1\le k<m\le n$.`, where nothing introduces `$m$` | about one number `$m$` | `… for all integers $k$ and $m$ with $1\le k<m\le n$.` |
+| `Then $x^2+y^2=2$ for $\lvert x\rvert=1$ and $\lvert y\rvert=1$ if $x>0$.` | two statements: `$x^2+y^2=2$` for `$\lvert x\rvert=1$`, and `$\lvert y\rvert=1$` if `$x>0$` | `If $x>0$, then $x^2+y^2=2$ whenever $\lvert x\rvert=1$ and $\lvert y\rvert=1$.` |
+| `Then $f$ is bounded, since there is a real number $c$ such that $c>0$ and $c>t$ if $n>1$.` | the condition `$n>1$` is about the whole reason, not about `$c>t$` alone | the reason in a sentence of its own: `There is a real number $c$ such that $c>0$, and if $n>1$, then $c>t$.` |
 
 ### Letters and ranges that are not read
 
@@ -14735,6 +14742,11 @@ These sentences are read, and an author may mean something else:
 | `Let $x$ be a real number that satisfies \eqref{b}.`; `Suppose that \eqref{b} holds.`, where the display has `or` | `Let $x$ be a real number. If \eqref{b} holds, then …` |
 | `Then $f$ has a real zero when $n\le0$.`, after `Let $n$ be an integer. Let $f(x)=x^2+n$.` | `… whenever $n\le0$.`, `… if $n\le0$.` |
 | `There is an integer $x$ with $ax\equiv1\pmod n$ if $a$ and $n$ are coprime positive integers.` | `If $a$ and $n$ are coprime positive integers, then there is an integer $x$ with $ax\equiv1\pmod n$.` |
+| `There is $\alpha>0$ with $a_n\le\alpha n$ for $n\ge1$.` | `… for all integers $n\ge1$.` |
+| `Suppose that $m>1$, and $m\in A$.`, `Then $n^2$ is even if $n$ is even, and $n^2\ge0$.`, where nothing introduces `m` or `n` | `Let $m\in A$ with $m>1$.`, `Let $n$ be an integer.` in front |
+| `$\lim_{\varepsilon\to0}\varepsilon^2=0$`, `The equation $\xi^3=2$ has a unique real solution.`: a Greek letter below `\lim`, or as the unknown of an equation | `$\varepsilon^2\to0$ as $\varepsilon\to0$`, or a Latin letter: `$\lim_{h\to0}h^2=0$`, `The equation $x^3=2$ has a unique real solution.` |
+| `$\xi\eta>0$ for all $\xi>0$, $\eta>0$` | `$\xi\eta>0$ for all $\xi>0$ and $\eta>0$` |
+| `If $\xi$ is a positive real number, then $\xi^3>0$. If $\xi$ is negative, then $\xi^3<0$.` | `… If $\xi$ is a negative real number, then $\xi^3<0$.` |
 
 ### Several statements in one sentence
 
@@ -14760,6 +14772,9 @@ These sentences are read, and an author may mean something else:
 | `Suppose that $A$ is bounded if and only if there is an $x\in A$ such that $x>1$, and $x$ is an integer.` | without the comma: `… such that $x>1$ and $x$ is an integer.` |
 | `If $f(x)=e^x$ for all real numbers $x$, then $f(0)=1$.` | `Suppose that $f(x)=e^x$ for all real numbers $x$. Then $f(0)=1$.` |
 | `If $n$ is even, then $n^2$ is even, and conversely.`, `…, but the converse is false.` | `$n$ is even if and only if $n^2$ is even`; a sentence that claims what fails |
+| `Then $e^x>1$ for $x>0$ and $e^0=1$.` | `Then $e^x>1$ for all $x>0$, and $e^0=1$.` |
+| `Then $A$ is bounded, since $\lvert x\rvert\le1$ whenever $x\in A$.` | `Then $A$ is bounded, since $\lvert x\rvert\le1$ for all $x\in A$.` |
+| `Then $x^2\ge0$, $x>1$ implies $x^3>1$, and $\lvert x\rvert\ge0$.` | a sentence for the implication: `If $x>1$, then $x^3>1$.` |
 | `$x^2>0$ unless $x=0$, because $x>0$ or $x<0$ or $x=0$` | the reason first: `Since $x>0$ or $x<0$ or $x=0$, we have $x^2>0$ unless $x=0$.` |
 | `Then $x>0$ if $x>1$.` in one formula: `$x>0\text{ if }x>1$`, `$x>1\text{ and }y>2$`, `$\{x : x>1\text{ or }x<0\}$` | the words between the formulas; `$\{x : x>1,\ x\ne2\}$`, `the set of all real numbers $x$ with $x>1$ or $x<0$`. In a display, these words are read |
 | `Then $f(2)>g(2)$ for all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>g(x)$ for all $x>1$.` | the range in front: `For all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with …, we have $f(2)>g(2)$.` |
@@ -14790,6 +14805,8 @@ These sentences are read, and an author may mean something else:
 | `$A$ and $B$ have a maximum`, `$x$ is positive, but $y$ is not` | each statement by itself: `$A$ has a maximum and $B$ has a maximum`, `$x$ is positive, but $y$ is not positive` |
 | `neither $x>0$ nor $y>0$`, `one of $x>0$ and $y>0$ holds`, `it is not true that $x>0$`, `$x>0$ does not hold` | `$x\le0$ and $y\le0$`, `$x>0$ or $y>0$`, `$x\le0$` |
 | `$x>0$ or $y>0$, but not both` | `Exactly one of $x>0$ and $y>0$ holds.` |
+| `$x^2=0$ if, and only if, $x=0$` | `$x^2=0$ if and only if $x=0$` |
+| `$x^n>0$ for $x\ne0$ and $n$ even`, `$x^n>0$ for even $n$`, `$p^n\ge2$ for $n\ge1$ and $p$ prime` | `$x^n>0$ whenever $x\ne0$ and $n$ is even`, `$x^n>0$ for every even integer $n$`, `$p^n\ge2$ for every integer $n\ge1$ and every prime $p$` |
 | `Every prime other than $2$ is odd.` (`different from $2$`), `The only even prime is $2$.` | `Every prime $p\ne2$ is odd.`, `If $p$ is an even prime, then $p=2$.` |
 | `$n$ is divisible by $2$ and by $3$` | `$n$ is divisible by $2$ and $n$ is divisible by $3$` |
 | `the smallest prime that divides $n$`, `the largest integer not exceeding $x$` | `the smallest prime divisor of $n$`, `$\lfloor x\rfloor$` |
@@ -14811,10 +14828,15 @@ These sentences are read, and an author may mean something else:
 | `For a positive integer $n$ let $D(n)$ be the set of positive divisors of $n$.` | an index (`let $D_n$ be the set of positive divisors of $n$`), or `… let $D(n)$ denote the set of all positive integers $d$ with $d\mid n$.` |
 | `The \emph{triangular number} $T_n$ is defined by $T_n=\frac{n(n+1)}2$.` | `For $n\ge1$ let $T_n\coloneqq\frac{n(n+1)}2$.` |
 | `Let $(u_n)_{n\ge0}$ be the sequence defined by $u_0=1$ and $u_{n+1}=2u_n$.` | the range at the end: `… and $u_{n+1}=2u_n$ for $n\ge0$.` |
+| `Let $u_0=1$. For $n\ge0$ let $u_{n+1}=2u_n$.`, `… and $u_{n+1}=2u_n$, $n\ge0$.` | `Let $u_0=1$. For $n\ge1$ let $u_n=2u_{n-1}$.`, `… and $u_{n+1}=2u_n$ for $n\ge0$.` |
+| `Let $x_0>0$ and let $x_{n+1}=x_n/2$ for $n\ge0$.` | `Let $(x_n)$ be a sequence of real numbers with $x_0>0$ and $x_{n+1}=x_n/2$ for all $n\ge0$.` |
+| `… such that $a_{n+2}=a_{n+1}+a_n$ for all $n\ge0$, $a_0=0$ and $a_1=1$.` | the values first: `… such that $a_0=0$, $a_1=1$ and $a_{n+2}=a_{n+1}+a_n$ for all $n\ge0$.` |
+| `A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)\ge0$ for all $x$, and $f(x)=0$ if and only if $x=0$.` | the range in front of both conditions: `… is called tame if for all real numbers $x$ we have $f(x)\ge0$, and we have $f(x)=0$ if and only if $x=0$.` |
 | `Let $a_0=1$ and $a_n=2a_{n-1}$ for every positive integer $n$.` (`for all positive integers $n$`) | `Let $a_0=1$ and $a_n=2a_{n-1}$ for $n\ge1$.` |
 | `For real numbers $x$ and $y$, we write $\delta(x,y)$ for the distance between $x$ and $y$.` | `For real numbers $x$ and $y$ let $\delta(x,y)\coloneqq\lvert x-y\rvert$.` |
 | `We write $\mathbb{N}=\{1,2,\dots\}$ for the set of natural numbers, and $\mathbb{N}_0=\mathbb{N}\cup\{0\}$.` | two sentences: `We write $\mathbb{N}=\{1,2,\dots\}$ for the set of positive integers. Let $\mathbb{N}_0=\mathbb{N}\cup\{0\}$.` |
-| `Throughout, we assume that $x$ and $y$ are positive.` | `Throughout, $x$ and $y$ are positive real numbers.` |
+| `Throughout, we assume that $x$ and $y$ are positive.`, `Throughout, we assume that $m$ is a real number with $0<m<1$.` | `Throughout, $x$ and $y$ are positive real numbers.`, `Throughout, let $m$ be a real number with $0<m<1$.` |
+| `The letter $c$ always denotes a positive real number. Let $x\ge c$.`, in the running text | `Throughout, let $c$ be a positive real number. Let $x\ge c$.` |
 | `Throughout, $f$ is a continuous function on $[0,1]$, and $f(0)=0$.` | `Throughout, $f$ is a continuous function on $[0,1]$ with $f(0)=0$.` |
 | `We write $\delta(x)=1$ if $x=0$, and $\delta(x)=0$ if $x\ne0$.` | `For a real number $x$ let \[ \delta(x)\coloneqq\begin{cases}1&x=0\\0&x\ne0.\end{cases} \]` |
 | `An integer is even if it is divisible by $2$.`, `A set $A$ of real numbers is closed if its complement is open.`, in the running text | leave the sentence out: the word has this meaning without it |
@@ -14825,6 +14847,8 @@ These sentences are read, and an author may mean something else:
 | `Let $f\in C(\mathbb{R})$.`, `If $f\in C^1(\mathbb{R})$, …` (`$f\in C([0,1])$` is read) | `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function.` |
 | `$f=f^+-f^-$`, where the text does not say what `$f^+$` is | `We write $x^+$ for $\max\{x,0\}$ and $x^-$ for $\max\{-x,0\}$.` in front, and `$f(x)=f(x)^+-f(x)^-$ for all $x\in\mathbb{R}$` |
 | `$\int f(x)\,dx$`, `$\int_{\mathbb{R}}f(x)\,dx$` | `$\int_0^1f(x)\,dx$`, `$\int_{-\infty}^\infty f(x)\,dx$` |
+| `$0.5$`, `$x_{\min}$`, `$x_{1,2}$`, `$x_{ab}$` | `$\frac12$`, `$x_{\mathrm{min}}$`, `$x_{12}$` or another letter |
+| `$\operatorname{gcd}(m,n)$`, `$m|n$`, `$n\not\equiv1\pmod3$`, `$A\ni x$`, `$\sum^n_{k=1}k$` | `$\gcd(m,n)$`, `$m\mid n$`, `$n$ is not congruent to $1$ modulo $3$`, `$x\in A$`, `$\sum_{k=1}^nk$` |
 | `$n\in\mathbb{Z}_{\ge0}$`, `$n\in\mathbb{Z}_+$`, `$x\in\mathbb{R}_{\ge1}$` | `Let $n\ge0$ be an integer.`, `$x\in[1,\infty)$` |
 | `$\sum_{1\le i,j\le n}a_{ij}$`, `$\sum_{i\ne j}a_{ij}$`, `$(\frac1n)_{n=1}^\infty$`, `$H\le G$` for a subgroup | `$\sum_{i=1}^n\sum_{j=1}^na_{ij}$`, `$\sum_{i=1}^n\sum_{j\in\{1,\dots,n\},\,j\ne i}a_{ij}$`, `$(\frac1n)_{n\ge1}$`, `Let $H$ be a subgroup of $G$.` |
 
