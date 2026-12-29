@@ -48584,6 +48584,13 @@ def aimOf : Tm → Tm
   | .imp _ q => aimOf q
   | t => t
 
+/-- A conclusion, and what it says besides of nothing under its `∃`: `B` in `∃ m, A m ∧ B`. -/
+def besideExists : Nat → Tm → List Tm
+  | 0, t => [t]
+  | f + 1, t => match t with
+    | .ex _ p => t :: ((p.conjuncts.flatMap (besideExists f)).filter (!Compile.usesLoc 0 ·)).map (Tm.subst (.num 0) 0)
+    | t => [t]
+
 /-- What the statements of a sentence have shown so far, read one after the other (`divisionDoubt`). -/
 structure Division where
   /-- The state behind them, if they are read, and whether each of them is read after those in front of it. -/
@@ -48691,7 +48698,7 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
       let listed : Bool := (Natural.items line).any (·.isIn [[58], w!"equivalent", w!"following"])
       let lost : Bool := !listed && !(claims r).isEmpty && match x.ahead, x.state, rest.getLast? with
         | some y, some z, some p =>
-          let all := (said false r ++ said true r).map aimOf
+          let all := (said false r ++ said true r).flatMap fun t => besideExists 8 (aimOf t)
           let new (z : CState) : Bool := (z.st.claims.drop y.st.claims.length).all fun k => [true, false].any fun named =>
             (Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))).all fun a =>
               claimsThereIs a || Compile.sameTruth 4 [a] [] || all.any fun b => Compile.sameTruth 4 [aimOf a] [b]

@@ -1694,7 +1694,8 @@ def quantified (b : Items) : List Codes := match b with
 if $C$`: it is one of both. None in front of `and`, `so` and a semicolon where no condition stands behind them: there the statements are compared one by one (`Flex.divided`). None inside a condition,
 `If $B_1$, $B_2$, and $B_3$, then $A$`, `$A$ if $B_1$, $B_2$, and $B_3$ for $n>3$`, or among what `imply` joins. The second value says whether the further statement names what `$A$` binds,
 `there is an integer $k$ such that $k>n$, and such that $k>2$ if $n>1$`: then the sentence says of this `$k$` what `$A$` says, and more (`Compile.holdsMore`). In a list of conditions on it,
-`such that $B_1$, $B_2$, and $B_3$ if $C$`, the part up to the first comma is a front too. `known`: the letters in force. -/
+`such that $B_1$, $B_2$, and $B_3$ if $C$`, the part up to the first comma is the front, and so it is in a list of statements: `$A_1$` alone in `$A_1$ if and only if $C$, $A_2$ if $D$, and $B$`.
+`known`: the letters in force. -/
 def linkedFronts (known : List Codes) (ts : List PTok) : List (List PTok × Bool) :=
   let is := items (sentenceBody ts)
   let conditions : List Codes := [w!"if", w!"iff", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"once", w!"for", w!"given", w!"long"]
@@ -1747,10 +1748,15 @@ def linkedFronts (known : List Codes) (ts : List PTok) : List (List PTok × Bool
       | _ => false
     if defined then none
     some (a, named)
-  fronts.flatMap fun (a, named) =>
-    -- (`such that $B_1$, $B_2$`)
-    let first := ((List.range a.length).find? fun k => (a[k]?).any (·.key == [44]) && has [w!"such", w!"with", w!"satisfying"] (a.take k)).filter fun k => !has [w!"or"] (a.drop k)
-    ((if named then (first.map a.take).toList else []) ++ [a]).map fun a => (flat a ++ [⟨.punct 46, posOf (is.drop a.length), false⟩], named)
+  let cuts := fronts.flatMap fun (a, named) =>
+    let states (x : Items) : Bool := (List.range (min 7 x.length)).any fun k => (x.take k).all (!·.isM) && startsClause (x.drop k)
+    -- (the first comma of a list, `such that $B_1$, $B_2$`, `$A_1$ if $C$, $A_2$ if $D$`; not the one behind a condition in front)
+    let first := if opening 0 && !(List.range a.length).any closing then none else
+      (List.range a.length).find? fun k => (a[k]?).any (·.key == [44]) && !(a[k + 1]?).any (·.isIn (links ++ conditions ++ reasons ++ [w!"then", w!"we"])) && states (a.take k)
+    let a := match first with | some k => a.take k | none => a
+    if has [w!"either"] a || (first.any fun k => has [w!"or"] (is.drop k |>.takeWhile fun x => !x.isIn [w!"and"])) then [] else
+    [(flat a ++ [⟨.punct 46, posOf (is.drop a.length), false⟩], named)]
+  cuts.foldl (fun acc x => if acc.any (·.1.length == x.1.length) then acc else acc ++ [x]) []
 
 /-- Whether the restatement speaks of an object that only the words before it introduce. -/
 def Restated.speaksOfOld (avoid : List Codes) (p : Restated) : Bool :=
