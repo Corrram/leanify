@@ -153,6 +153,7 @@ FREE = [
     (rf"\$[^$]*(=|\\coloneqq)[^$]*\$ (be|denote|for) (the|its) {NAME}$", r"[A-Za-z]+|\$n\$", r""),
     (r"\bdenote the set of the first \$n\$ $", r"positive", r"^ integers\."),
     (rf"\bWe call \$[^$]*\\coloneqq[^$]*\$ the {NAME}$", r"[a-z]+", r""),
+    (rf"\bWe call \$[^$]*\\coloneqq[^$]*\$ the midpoint of ({FORMULA} and )?$", FORMULA, r""),
     (r"\bbe the ([a-z]+ )*$", r"[a-z]+", r"^( (?!(for|of|with|on|in)\b)[a-z]+)* \$[a-z]\(x\)="),
     # the words around an emphasized name, where the formula says what is defined: `the \emph{energy} at time $t\ge0$`, `the \emph{gap} between two real numbers $x$ and $y$`
     (r"\\emph\{[a-z ]+\}[^.]*$", r"at|time|between|two|from|to|a|circle|radius", r"^[^.]* is "),
@@ -188,10 +189,18 @@ FREE = [
     (r"\bLet \$H\$ be a group and let $", r"\$G\$", r"^ be a group\."),
     (r"\bsubgroup of an abelian group $", r"\$G\$", r"^\. Then \$H\$ is normal"),
     (r"^Throughout, $", r"\$x\$", r"^ denotes a real number and "),
+    (r"^Suppose that $", r"\$x\$", r"^ and \$y\$ are real numbers such that \$x>0\$ whenever "),
+    (r"\bThere is a prime $", FORMULA, r"^ (dividing|that divides) \$2n\$\."),
+    (r"^Throughout, \$n\$ denotes a $", r"positive", r"^ integer\. \\begin\{theorem\} Let \$\(a_n\)\$ "),
+    # the subject of a condition that a formula says, `If $x$ and $y$ satisfy $x+y=1$, …`, and of a definition whose condition has `it`
+    (rf"\b(If|Suppose that) ({FORMULA} and )?$", FORMULA, rf"^( and {FORMULA})? (satisfy|satisfies|(is|are) such that) "),
+    (r"\b[Aa] function $", FORMULA, r"^ is (called \\emph\{)?smooth\}? if it is "),
+    # the words around a display that defines its left side, `Let $\Phi$ be the function given by \begin{equation}\Phi(r)\coloneqq r^3.\end{equation}`
+    (r"^(Let \$\\Phi\$ be the (function )?)?$", r"Let|function|given", r"^[^.]*\\begin\{equation\}(\\label\{[^}]*\})?\\Phi\(r\)\\coloneqq"),
     # a part of a convention that the statement does not use, or that says the usual meaning
     (r"\band by $", r"\$\\mathbb\{R\}\$", r"^ the set of real numbers\."),
     (r"\bintegers and $", r"\$\\mathbb\{N\}_0\$", r"^ the set of nonnegative integers\."),
-    (r"^Throughout, (increasing (means |and decreasing always mean )(strictly )?)?$", r"increasing|strictly", r"^[^.]*\.[^.]* be decreasing\."),
+    (r"^(Throughout|Here), (increasing (means |and decreasing always mean )(strictly )?)?$", r"increasing|strictly", r"^[^.]*\.[^.]* be (a )?decreasing( function)?\."),
     (r"^Throughout, increasing $", r"and", r"^ decreasing always mean "),
     (r"\bfor every $", r"continuous", r"^ function \$f\\colon\[0,1\]\\to\\mathbb\{R\}\$\."),
     # numbers of statements and of cases, and the kind of a result with a label
