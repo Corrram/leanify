@@ -42745,7 +42745,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
               run f (← get)
         let (d, cl) ← tryCatch (run 3 st1) fun e => do
           set st1
-          if e.code == E.stop then throw e
+          -- (`Whenever $f$ has a zero $a$ and $a>1$, we have $f(1)>0$.` is no sentence about another `a`)
+          if e.code == E.stop || (e.isFinal && Lex.hasInfix w!"is not defined outside the phrase that introduces it: say in this phrase" e.detail) then throw e
           -- (a part that does not compile may itself be made of sentences: `Assume that
           -- $a>0$ and let $n$ be an integer such that $n>a$.`)
           match (Grammar.partsOfAt 0 p).bind fun qs => qs.mapM fun q => (Grammar.parseSentence q).map (q, ·) with
@@ -48547,6 +48548,122 @@ def givenDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (r : CSt
   let (xs, ys) := (forms r, forms r')
   if xs.length != ys.length || (xs.zip ys).any (fun (a, b) => a.1 == b.1 && !(Compile.sameTruth 4 a.2.1 b.2.1 && Compile.sameTruth 4 [a.2.2] [b.2.2])) then some givenText else none
 
+/-- Whether two sentences claim the same (`Compile.statementForm`). -/
+def sameForms (xs ys : List (List Ty × List Tm × Tm)) : Bool :=
+  xs.length == ys.length && (xs.zip ys).all fun (a, b) => a.1 == b.1 && Compile.sameTruth 4 a.2.1 b.2.1 && Compile.sameTruth 4 [a.2.2] [b.2.2]
+
+/-- The finding of the last sentence, if it has one. -/
+def CState.finding (r : CState) : Option Codes := match r.outcomesRev.head? with
+  | some (.failed e) => if e.isFinding then some e.detail else none
+  | _ => none
+
+/-- The state behind the first of the sentences `tss` that is read, or the finding of the first one, where each of them has a finding. -/
+def firstRead (read : List PTok → CState) : List (List PTok) → Option (CState ⊕ Codes)
+  | [] => none
+  | ts :: rest =>
+    let x := read ts
+    if x.wasRead then some (.inl x) else match firstRead read rest with
+      | some (.inl y) => some (.inl y)
+      | some (.inr _) => x.finding.map .inr
+      | none => if rest.isEmpty then x.finding.map .inr else none
+
+/-- The letter of `vs` of which the finding `d` says that nothing says what it is. -/
+def unknownOf (vs : List Codes) (d : Codes) : Option Codes :=
+  if ![w!"is not introduced", w!"nothing says what", w!"nothing says whether", w!"is not defined", w!"introduces it anew"].any (Lex.hasInfix · d) then none else
+  let first := (d.takeWhile (· != 32)).takeWhile (· != 95)
+  vs.find? fun v => first == v || Lex.hasInfix (w!"$" ++ v ++ w!"$") d
+
+/-- Whether a conclusion (`Compile.namedConclusions`) says that there is an object. -/
+def claimsThereIs : Tm → Bool
+  | .imp _ q => claimsThereIs q
+  | .ex _ _ => true
+  | _ => false
+
+/-- What the statements of a sentence have shown so far, read one after the other (`divisionDoubt`). -/
+structure Division where
+  /-- The state behind them, if they are read, and whether each of them is read after those in front of it. -/
+  state : Option CState
+  each : Bool
+  /-- The parts of the sentence from its beginning on, each in its ways, with the state behind it. -/
+  fronts : List (List (List PTok) × CState)
+  /-- The finding about a statement that names the object of one in front of it, `$f$ has a zero $a$, and $a>1$`, with the state in front of it. -/
+  beyond : Option (CState × Codes) := none
+  letters : List Codes
+
+/-- The finding about a sentence of several statements, `$A$, and $B$` (`Flex.divided`): each of them is a sentence of its own, read after those in front of it, and where one has a finding, or a
+part of the sentence that begins or ends with one, so has the sentence: `$n^2$ is even for every integer $n$ if $n$ is even, and $5>4$`. Not where the finding is that nothing introduces a letter
+which another statement introduces for itself: `there is a real number $a$ with $f(a)=0$, and $f(x)>0$ for all $x>a$` is one statement about `a`, and only a sentence that claims `there is $a$ with
+$f(a)=0$` by itself has this finding. And the sentence says what the statements say one after the other: `$x^2\ge0$` is no part of the condition in `$x=0$, $y=0$ or $z=0$ whenever $xyz=5$, and
+$x^2\ge0$`. What the part in front of such a place claims, the sentence claims too, whatever stands behind it: not `$A$ provided that $B$ for all $x>0$, and $x+f(x)>1$` with the range about all
+of it. So does `$A$ or $B$ if $C$` say what `If $C$, then $A$ or $B$` says (`Flex.conditionMovedUp`). `reader`: what reads a sentence in the place of `s`. -/
+def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : Sentence) (r : CState) : Option Codes :=
+  let known (y : CState) : List Codes := (if y.st.curEnv == s.ctx.env then y.st.envBinders.map (·.name) else []) ++ (y.st.fixedAt s.ctx.sec).map (·.name) ++ y.st.globs.map (·.key)
+  let lettersOf (ts : List PTok) : List Codes := Natural.lettersIn (Natural.items ts)
+  -- (`$A$ when $n\le0$` about a letter in force: with `if`)
+  let read (y : CState) (ts : List PTok) : CState :=
+    let x := reader y ts
+    if x.wasRead || x.finding.isNone then x else match Flex.withIf (known y) ts with
+      | some ts' => let z := reader y ts'; if z.wasRead then z else x
+      | none => x
+  let at' : Compile.SentCtx := { ctx := s.ctx, target := 0, idx := c.idx }
+  let line := Flex.punctuationOut s.toks
+  let claims (y : CState) : List Claim := y.st.claims.drop c.st.claims.length
+  let same (y : CState) : Bool := r.st.globs.length != c.st.globs.length || r.st.values.length != c.st.values.length || y.st.globs.length != r.st.globs.length || Compile.saysSame at' c.st r.st y.st
+  let turned : Option Codes := (Flex.conditionMovedUp line).bind fun ts =>
+    let y := read c ts
+    if !y.wasRead then y.finding.filter fun d => (unknownOf ((lettersOf line).filter (!(known c).contains ·)) d).isNone else
+    if (claims r).isEmpty || same y then none else
+    some w!"the condition at the end can be one of the whole statement or of the part behind `or` alone: put it first (If $C$, then $A$ or $B$)"
+  if Flex.satisfiesImplies s.toks then
+    some w!"the words do not say whether `implies` goes on with what is satisfied or joins two statements: write `that` in front of what is satisfied (satisfies the condition that $A$ implies $B$), or put the first statement in front (If every $x$ satisfies $A$, then $B$)"
+  else turned.orElse fun _ => do
+    let (parts, whole, either) ← Flex.divided line
+    let p :: rest := parts | none
+    let lettersIn (p : Flex.DividedPart) : List Codes := (p.ways.getLast?.map lettersOf).getD []
+    let step (x : Division) (p : Flex.DividedPart) : Except Codes Division := do
+      let unknown (y : CState) (d : Codes) : Option Codes := unknownOf (x.letters.filter (!(known y).contains ·)) d
+      let (next, beyond) ← match x.state, p.refers with
+        | some y, false => match firstRead (read y) p.ways with
+          | some (.inl z) => pure (some z, none)
+          | some (.inr d) => match unknown y d with
+            | some v => pure (none, if y.st.existing.any (·.name == v) && !c.st.existing.any (·.name == v) then some (y, d) else none)
+            | none => throw d
+          | none => pure (none, none)
+        | _, _ => pure (none, none)
+      if let some y := x.state then
+        for tss in p.longer do
+          if let some (.inr d) := firstRead (read y) tss then
+            if (unknown y d).isNone then throw d
+      let front : Option CState ← match firstRead (read c) p.front with
+        | some (.inl z) => pure (some z)
+        | some (.inr d) => throw d
+        | none => pure none
+      return { state := next.orElse fun _ => front, each := x.each && next.isSome, fronts := x.fronts ++ (front.map fun z => (p.front, z)).toList,
+               beyond := x.beyond.orElse fun _ => beyond, letters := x.letters ++ lettersIn p }
+    let first : Except Codes (Option CState) := match firstRead (read c) p.ways with
+      | some (.inl y) => .ok (some y)
+      | some (.inr d) => .error d
+      | none => .ok none
+    let found : Except Codes Division := do
+      let y ← first
+      rest.foldlM step { state := y, each := y.isSome, fronts := (y.map fun y => (p.ways, y)).toList, letters := lettersIn p }
+    match found with
+    | .error d => some d
+    | .ok x =>
+      let said (named : Bool) (y : CState) : List Tm := (claims y).flatMap fun k =>
+        Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))
+      let kept (y : CState) : Bool := [true, false].any fun named =>
+        let all := said named r
+        (said named y).all fun a => claimsThereIs a || all.any fun b => Compile.sameTruth 4 [a] [b]
+      let forms (y : CState) : List (List Ty × List Tm × Tm) := (claims y).map Compile.claimForm
+      let apart (y : CState) : Bool := (forms y).all fun a => (forms r).any fun b => sameForms [a] [b]
+      let other : Bool := (!either && x.fronts.any fun (tss, y) => !kept y && (tss.drop 1).all fun ts => let z := read c ts; z.wasRead && !kept z) ||
+        (whole && x.each && !((claims r).isEmpty && r.st.envHyps.length == c.st.envHyps.length) && !(x.state.any same))
+      match x.beyond.filter fun (y, _) => apart y with
+      | some (_, d) => some d
+      | none => if !other then none else
+        some w!"the statements of this sentence say something else in sentences of their own: a condition or a range at the end can be one of the last statement or of all of them. Write a sentence for each statement"
+
 /-- The finding about a condition that says something else inside a sentence than in one of its own (`conditionDoubt`). -/
 def conditionText : Codes :=
   w!"the words of this condition can be read in another way inside this sentence than in a sentence of their own: write such a sentence (Let $x$ and $y$ be real numbers. Suppose that $A$, or $B$ and $C$.), or write what belongs together as one formula, `$(B\\land C)$`"
@@ -48592,7 +48709,8 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
       if e.isFinding && [w!"can be grouped", w!"last statement alone", w!"chain of equivalences", w!"one more condition of the range", w!"whether the statement holds in every case",
         w!"may go on with the condition", w!"goes on with the condition", w!"may be a further condition", w!"one of its consequence", w!"one of the consequence", w!"may refer to the last one",
         w!"does not name the objects that are counted", w!"has a range or a condition of its own", w!"$ again, and"].any (Lex.hasInfix · e.detail) then some e.detail else none
-    | some (.compiled _ _) => (rangeDoubt envs c1 { s with toks := supposed } c2).orElse fun _ => do
+    | some (.compiled _ _) => ((rangeDoubt envs c1 { s with toks := supposed } c2).orElse fun _ =>
+        divisionDoubt (fun c ts => compileGrouped envs c { s with toks := ts }) c1 { s with toks := supposed } c2).orElse fun _ => do
       let claims (d : List PTok) : Option (List (List Ty × List Tm × Tm) × List (List Ty × List Tm × Tm)) := do
         if d.isEmpty then none
         let (_, ys) ← run c2 [Flex.W at' w!"then" :: d ++ [⟨.punct 46, at', false⟩]]
@@ -48618,10 +48736,6 @@ def conditionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : Op
       -- (`If there is an $x>0$ with …`: such an `x` is a letter of the sentence of its own, and the two are not compared)
       if xs.length == ys.length && (xs.zip ys).all (fun (a, b) => a.1 == b.1 && a.2.2 == b.2.2) && (xs.zip ys).any (fun (a, b) => !Compile.sameTruth 4 a.2.1 b.2.1) then some conditionText else none
     | _ => none
-
-/-- Whether two sentences claim the same (`Compile.statementForm`). -/
-def sameForms (xs ys : List (List Ty × List Tm × Tm)) : Bool :=
-  xs.length == ys.length && (xs.zip ys).all fun (a, b) => a.1 == b.1 && Compile.sameTruth 4 a.2.1 b.2.1 && Compile.sameTruth 4 [a.2.2] [b.2.2]
 
 /-- The finding about `$D$ provided that $A$ and that $B$`, `… for all $x$ such that $A$, and that $B$ if $C$`: `and that` goes on with the condition, and a sentence that is read has to say the same
 with `and` alone (`Flex.plainAnd`). -/
@@ -48669,40 +48783,20 @@ def olderDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (r : CSt
     r'.wasRead && r.st.globs.length == c.st.globs.length && x.2 == y.2 && sameForms x.1 y.1
   if same then none else some msg
 
-/-- The finding about a sentence of several statements, `$A$, and $B$` (`Flex.divided`): each of them, and each part of the sentence that such a place begins or ends, is a sentence of its own, and
-where this one has a finding, so has the sentence. And the sentence says what the statements say one after the other: `$x^2\ge0$` is no part of the condition in
-`$x=0$, $y=0$ or $z=0$ whenever $xyz=5$, and $x^2\ge0$`. So does `$A$ or $B$ if $C$` say what `If $C$, then $A$ or $B$` says (`Flex.conditionMovedUp`). -/
-def divisionDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (r : CState) : Option Codes :=
-  let read (c : CState) (ts : List PTok) : CState := compileGrouped envs c { s with toks := ts }
-  let known := (if c.st.curEnv == s.ctx.env then c.st.envBinders.map (·.name) else []) ++ (c.st.fixedAt s.ctx.sec).map (·.name) ++ c.st.globs.map (·.key)
-  let finding (ts : List PTok) : Option Codes := match (read c ts).outcomesRev.head? with
-    | some (.failed e) => if e.isFinding then some e.detail else none
-    | _ => none
-  -- (`$A$ when $n\le0$` about a letter in force: with `if`)
-  let findingOf (ts : List PTok) : Option Codes := (finding ts).bind fun d => match Flex.withIf known ts with | some ts' => (finding ts').map fun _ => d | none => some d
-  let at' : Compile.SentCtx := { ctx := s.ctx, target := 0, idx := c.idx }
-  let line := Flex.punctuationOut s.toks
-  let same (y : CState) : Bool := r.st.globs.length != c.st.globs.length || r.st.values.length != c.st.values.length || y.st.globs.length != r.st.globs.length || Compile.saysSame at' c.st r.st y.st
-  let turned : Option Codes := (Flex.conditionMovedUp line).bind fun ts =>
-    let y := read c ts
-    if !y.wasRead || r.st.claims.length == c.st.claims.length || same y then none else
-    some w!"the condition at the end can be one of the whole statement or of the part behind `or` alone: put it first (If $C$, then $A$ or $B$)"
-  if Flex.satisfiesImplies s.toks then
-    some w!"the words do not say whether `implies` goes on with what is satisfied or joins two statements: write `that` in front of what is satisfied (satisfies the condition that $A$ implies $B$), or put the first statement in front (If every $x$ satisfies $A$, then $B$)"
-  else turned.orElse fun _ => (Flex.divided line).bind fun (statements, parts, whole) =>
-    (parts.findSome? fun ways => (ways.drop 1).foldl (fun (d : Option Codes) ts => d.bind fun d => (findingOf ts).map fun _ => d) (ways.head?.bind findingOf)).orElse fun _ => do
-      if !whole || (r.st.claims.length == c.st.claims.length && r.st.envHyps.length == c.st.envHyps.length) then none
-      let y ← statements.foldl (fun (y : Option CState) ts => y.bind fun y => let y := read y ts; if y.wasRead then some y else none) (some c)
-      if same y then none
-      some w!"the statements of this sentence say something else in sentences of their own: a condition or a range at the end can be one of the last statement or of all of them. Write a sentence for each statement"
-
 /-- `compileGrouped`, and a sentence that says something else than its display is refused (`displayDoubt`), and so is one with a range that introduces a letter in force again (`olderDoubt`), one
 with a condition that says something else than it says in a sentence of its own (`conditionDoubt`), or with `and` for `and that` (`andThatDoubt`), or with `if` for `whenever` (`wheneverDoubt`), or with a statement that has lost the range in front of it (`rangeDoubt`),
 or with a word that a formula writes letter by letter (`Natural.spelledBetween`). -/
-def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+def compileChecked (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let r := compileGrouped envs c s
   if !r.wasRead then r else match (((Natural.spelledBetween s.toks).map (Elab.spelledText true)).orElse fun _ => displayDoubt envs c s r).orElse fun _ =>
-      (((((olderDoubt envs c s r).orElse fun _ => conditionDoubt envs c s).orElse fun _ => andThatDoubt envs c s r).orElse fun _ => wheneverDoubt envs c s r).orElse fun _ => rangeDoubt envs c s r).orElse fun _ => (givenDoubt envs c s r).orElse fun _ => divisionDoubt envs c s r with
+      (((((olderDoubt envs c s r).orElse fun _ => conditionDoubt envs c s).orElse fun _ => andThatDoubt envs c s r).orElse fun _ => wheneverDoubt envs c s r).orElse fun _ => rangeDoubt envs c s r).orElse fun _ => givenDoubt envs c s r with
+    | some msg => c.refusing envs s msg
+    | none => r
+
+/-- `compileChecked`, and a sentence whose statements say something else in sentences of their own is refused (`divisionDoubt`). -/
+def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let r := compileChecked envs c s
+  if !r.wasRead then r else match divisionDoubt (fun c ts => compileChecked envs c { s with toks := ts }) c s r with
     | some msg => c.refusing envs s msg
     | none => r
 

@@ -822,11 +822,21 @@ def displayInFront (ts : List PTok) : Option (List PTok × List PTok) := match s
     some (front ++ d ++ [⟨.punct 46, c.pos, false⟩], if assumed then front ++ rest else rest)
   | _ => none
 
-/-- The statements of the sentence `ts` that a comma or a semicolon divides, `$A$, and $B$`, `$A$, but $B$; $C$`: the statements, each as a sentence of its own, every part of the sentence that
-begins and ends at such a place, and whether the statements one after the other say what the sentence says. A part comes in the ways in which it can be a sentence: with the words in front of the
-first statement (`Suppose that`, `If $C$, then`) and without them, and with what stands at the end about all of them (`, for all integers $n$`, `, where $a>0$`). There is no such place in a list
-(`$A$, $B$, and $C$`) and in a condition in front (`If $A$, and $B$, then $C$`), and none in front of `and that $B$`. -/
-def divided (ts : List PTok) : Option (List (List PTok) × List (List (List PTok)) × Bool) := do
+/-- A statement of a sentence (`divided`). -/
+structure DividedPart where
+  /-- The sentences that the statement can be, the likeliest one first. -/
+  ways : List (List PTok)
+  /-- The sentences that the part up to the end of the statement can be, and those of each longer part that begins with the statement. -/
+  front : List (List PTok) := []
+  longer : List (List (List PTok)) := []
+  /-- Whether the statement has a word for something in front of it, `it`, `these`. -/
+  refers : Bool := false
+
+/-- The statements of the sentence `ts` that a comma or a semicolon divides, `$A$, and $B$`, `$A$, but $B$; $C$`, whether the statements one after the other say what the sentence says, and whether
+an `or` joins some of them. A statement comes in the ways in which it can be a sentence: with the words in front of the first one (`Suppose that`, `If $C$, then`, `Every $x>0$ satisfies`) and
+without them, and with what stands at the end about all of them (`, for all integers $n$`, `, where $a>0$`). There is no place to divide in a list (`$A$, $B$, and $C$`) and in a condition in front
+(`If $A$, and $B$, then $C$`), and none in front of `and that $B$`. -/
+def divided (ts : List PTok) : Option (List DividedPart × Bool × Bool) := do
   let fs : List (PTok × Bool) := (segs ts).flatMap fun s => s.2.map fun p => (p, !s.1)
   let fs := if fs.getLast?.any fun t => t.2 && t.1.tok == .punct 46 then fs.dropLast else fs
   let last ← fs.getLast?
@@ -836,13 +846,15 @@ def divided (ts : List PTok) : Option (List (List PTok) × List (List (List PTok
   let joins : List Codes := [w!"and", w!"but", w!"while", w!"whereas", w!"so", w!"hence", w!"thus", w!"therefore", w!"yet", w!"or"]
   let conditions : List Codes := [w!"if", w!"for", w!"given", w!"when", w!"whenever", w!"since", w!"as", w!"because", w!"while", w!"although", w!"unless", w!"assuming", w!"provided", w!"once",
     w!"under", w!"with"]
-  -- (the words in front of the first statement: `Suppose that`, `If $C$, then`, `For all $x$ we have`)
+  -- (the words in front of the first statement: `Suppose that`, `If $C$, then`, `For all $x$ we have`, `Every $x>0$ satisfies`)
   let start := (fs.findIdx? fun t => !isWord [w!"then", w!"hence", w!"thus", w!"so", w!"therefore", w!"moreover", w!"furthermore", w!"also", w!"finally", w!"consequently", w!"now"] (some t) &&
     !sign 44 (some t)).getD 0
+  let behind (is : Nat → Bool) : Option Nat := (List.range fs.length).find? fun i => i > start && is i
   let assumed : Bool := isWord [w!"suppose", w!"assume"] fs[start]?
-  let given : Bool := isWord conditions fs[start]?
-  let lead : Nat ← if assumed then some (start + if isWord [w!"that"] fs[start + 1]? then 2 else 1) else if !given then some 0 else
-    ((List.range fs.length).find? fun i => i > start && (isWord [w!"then"] fs[i]? || (isWord [w!"we"] fs[i]? && isWord [w!"have"] fs[i + 1]?))).map fun i => if isWord [w!"then"] fs[i]? then i + 1 else i + 2
+  let verb : Option Nat := if isWord [w!"every", w!"each", w!"any", w!"all"] fs[start]? then behind fun i => isWord [w!"satisfies", w!"satisfy"] fs[i]? else none
+  let given : Bool := isWord conditions fs[start]? || verb.isSome
+  let lead : Nat ← if assumed then some (start + if isWord [w!"that"] fs[start + 1]? then 2 else 1) else if verb.isSome then verb.map (· + 1) else if !given then some 0 else
+    (behind fun i => isWord [w!"then"] fs[i]? || (isWord [w!"we"] fs[i]? && isWord [w!"have"] fs[i + 1]?)).map fun i => if isWord [w!"then"] fs[i]? then i + 1 else i + 2
   -- (what stands behind the last statement and is said of all)
   let ofAll : List Codes := [w!"where", w!"for", w!"if", w!"when", w!"whenever", w!"unless", w!"provided", w!"assuming", w!"given", w!"with"]
   let tail := ((List.range fs.length).reverse.find? fun i => i > lead && ((sign 44 fs[i]? && isWord (ofAll ++ joins) fs[i + 1]?) || sign 59 fs[i]?)).filter fun i =>
@@ -852,23 +864,28 @@ def divided (ts : List PTok) : Option (List (List PTok) × List (List (List PTok
   let inList (i : Nat) : Bool := (List.range i).any fun k => k ≥ lead && sign 44 fs[k]? && !isWord (joins ++ ofAll ++ [w!"we", w!"then", w!"that", w!"which"]) fs[k + 1]? &&
     !(List.range i).any fun n => n > k && isWord [w!"and", w!"or"] fs[n]?
   let places := (List.range tail).filter fun i => i > lead && ((sign 44 fs[i]? && isWord joins fs[i + 1]?) || sign 59 fs[i]?) && !isWord [w!"that"] fs[i + 2]? && !inList i
-  if places.isEmpty || places.length > 4 then none
-  let sent (xs : List (PTok × Bool)) : List PTok := xs.map (·.1) ++ [⟨.punct 46, last.1.pos, false⟩]
-  -- (the words of the sentence behind the place `i`, up to the place `j`)
-  let between (i j : Nat) : List (PTok × Bool) :=
-    let xs := (fs.take j).drop (i + 1)
-    if isWord [w!"and", w!"but", w!"while", w!"whereas", w!"yet", w!"or"] xs.head? then xs.drop 1 else xs
+  if places.isEmpty then none
+  -- (the words of the sentence behind the place `a`, or from the beginning, up to the place `j`)
+  let between (a : Option Nat) (j : Nat) : List (PTok × Bool) := match a with
+    | none => fs.take j
+    | some i =>
+      let xs := (fs.take j).drop (i + 1)
+      if isWord [w!"and", w!"but", w!"while", w!"whereas", w!"yet", w!"or"] xs.head? then xs.drop 1 else xs
+  let ways (a : Option Nat) (j : Nat) : List (List PTok) :=
+    let xs := between a j
+    let xss := if a.isSome && lead != 0 then [fs.take lead ++ xs, xs] else [xs]
+    (xss.flatMap fun x => if tail < fs.length then [x ++ fs.drop tail, x] else [x]).map fun x => x.map (·.1) ++ [⟨.punct 46, last.1.pos, false⟩]
   let refers (xs : List (PTok × Bool)) : Bool := xs.any fun t => isWord [w!"it", w!"its", w!"they", w!"them", w!"their", w!"this", w!"these", w!"those", w!"former", w!"latter", w!"respectively",
-    w!"same", w!"other", w!"conversely", w!"similarly", w!"otherwise", w!"not"] (some t)
+    w!"same", w!"other", w!"conversely", w!"similarly", w!"otherwise"] (some t)
   let ends := places ++ [tail]
-  let parts : List (List (List PTok)) := ((none :: places.map some).flatMap fun a => ends.filterMap fun j => do
-    let xs := match a with | none => fs.take j | some i => between i j
-    if a.any (j ≤ ·) || (a.isNone && j == tail) || xs.isEmpty || (a.isSome && refers xs) then none
-    let ways := if a.isSome && lead != 0 then [xs, fs.take lead ++ xs] else [xs]
-    some ((ways.flatMap fun x => if tail < fs.length then [x ++ fs.drop tail, x] else [x]).map sent))
-  let statements := fs.take (places.headD 0) :: (places.zip ends.tail).map fun (i, j) => (if assumed then fs.take lead else []) ++ between i j
-  let whole : Bool := (lead == 0 || assumed) && !isWord [w!"let", w!"fix", w!"take", w!"choose", w!"consider", w!"define", w!"denote", w!"put", w!"set", w!"write"] fs[start]? && tail == fs.length && !places.any (fun i => isWord [w!"or"] fs[i + 1]?) && !(statements.drop 1).any refers
-  some (statements.map sent, parts, whole)
+  let few : Bool := places.length ≤ 4
+  let parts : List DividedPart := ((none :: places.map some).zip ends).zipIdx.map fun ((a, j), k) =>
+    { ways := ways a j, refers := a.isSome && refers (between a j), front := if few && k != 0 && j != tail then ways none j else [],
+      longer := if few && k != 0 then (ends.drop (k + 1)).filterMap fun j => if refers (between a j) then none else some (ways a j) else [] }
+  let either : Bool := places.any fun i => isWord [w!"or"] fs[i + 1]?
+  let whole : Bool := !given && !isWord [w!"let", w!"fix", w!"take", w!"choose", w!"consider", w!"define", w!"denote", w!"put", w!"set", w!"write"] fs[start]? && tail == fs.length && !either &&
+    !parts.any (·.refers)
+  some (parts, whole, either)
 
 /-- `If $a<2$, then $A$ or $B$` for `$A$ or $B$ if $a<2$`: the sentence `ts` with the condition at its end in front, where its statement has the word `or`. -/
 def conditionMovedUp (ts : List PTok) : Option (List PTok) := do
