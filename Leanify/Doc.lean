@@ -38317,6 +38317,8 @@ structure CState where
   saidOfLetters : List LettersSaid := []
   /-- The sentence has been read with the formulas of its displays in the line, and is now read with its displays (`compileShown`). -/
   inLine : Bool := false
+  /-- Where the formulas of the displays stand in the line (`compileShown`): the places of the displays, for the words may group the statements in another way. -/
+  drawn : List (Nat × Nat) := []
   deriving Inhabited, Lean.ToExpr
 
 /-- The sentence with `, that is,` turned into `; that is,`: no longer read through its
@@ -45633,7 +45635,7 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
   -- (a definition of the text that was made with such a letter is not about the one of the result, `Elab.notHidden`)
   let aside : List Codes := if s.ctx.kind == .text then [] else
     ((c.st.fixed.filter fun (e : Nat × BindInfo) => inForce e && !here.any fun (h : Nat × BindInfo) => h.2.name == e.2.name).map fun (e : Nat × BindInfo) => e.2.name).eraseDups
-  let c := { c with st := { c.st with fixed := here, again := { aside }, dropped := lost ++ c.st.dropped, fixedNow := [], needed := [], together := Flex.joinedDisplays s.toks ++ shown,
+  let c := { c with st := { c.st with fixed := here, again := { aside }, dropped := lost ++ c.st.dropped, fixedNow := [], needed := [], together := Flex.joinedDisplays s.toks ++ shown ++ c.drawn,
                                       existsNow := [], madeNew := [],
                                       headOnly := Natural.onlyApplied s.toks,
                                       rangesBehind := Compose.rangesBehind asWritten,
@@ -46116,6 +46118,11 @@ def compileOneLine (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (sho
       symMacros := r.st.symMacros.take m0 ++
         (r.st.symMacros.drop m0).map fun (t : SymMacro) => { t with env := some s.ctx.env } } }
 
+/-- The displays of the sentence `toks` that put statements together (`Flex.joinedDisplays`), where a word of its line form leaves room for another grouping. -/
+def groupsDrawn (toks line : List PTok) : List (Nat × Nat) :=
+  if Natural.has [w!"if", w!"iff", w!"only", w!"unless", w!"when", w!"whenever", w!"provided", w!"assuming", w!"once", w!"implies", w!"imply", w!"or"] (Natural.items line)
+  then Flex.joinedDisplays toks else []
+
 /-- `compileOneLine`, for a sentence with a display that is a condition (`Let $x$ be a real number with \[x>y.\]`): first with its formula in the line
 (`Compile.givenInline`), and with the display where no form reads that. Beside `if` and `or`, the display still says what belongs together: `Suppose that $a>1$ if
 \[b>2\quad\text{and}\quad c>3.\]` -/
@@ -46123,9 +46130,7 @@ def compileOneNamed (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : C
   let toks := Flex.punctuationOut s.toks
   let line := Compile.givenInline toks
   if line == toks then compileOneLine envs c s else
-  let links : Bool := Natural.has [w!"if", w!"iff", w!"only", w!"unless", w!"when", w!"whenever", w!"provided", w!"assuming", w!"once", w!"implies", w!"imply", w!"or"]
-    (Natural.items line)
-  let r := compileOneLine envs c { s with toks := line } (if links then Flex.joinedDisplays toks else [])
+  let r := compileOneLine envs c { s with toks := line } (groupsDrawn toks line)
   match r.outcomesRev.head? with
   | some (.compiled _ _) =>
     -- (the label of an `equation` stands for all its formulas)
@@ -48101,15 +48106,21 @@ def compileNoted (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CSta
 def displayGroupsText : Codes :=
   w!"the words do not say whether the last statement of the display belongs to the condition in front of it: \"$A$ if $B$, and $C$\" states $C$ by itself, and in a display it may be a condition as $B$ is. Write `and` without a comma between two conditions, and a statement beside them in a sentence of its own"
 
+/-- Whether a finding of the sentence with its formulas in the line is about how the statements group, so that a display can answer it: `Then $a>1$ and \[b>2\quad\text{if }c>3.\]` says of
+which statement the condition is one. A display does not say what a letter means that is introduced again, or whether an object is one for all values. -/
+def answeredByDisplay (msg : Codes) : Bool :=
+  [w!"can be grouped in two ways", w!"alone or of both", w!"alone or about", w!"a later statement of the sentence has a range or a condition of its own",
+    w!"the letter of the condition at the end stands for the arguments of the function"].any fun p => Lex.hasInfix p msg
+
 /-- `compileNoted`, where a sentence with a display states what the same words state with its formulas in the line, `Then $x^2>x$ if $x>1$.` for `Then \[x^2>x\quad\text{if }x>1.\]`: so it is read,
 with the punctuation at the end of a formula behind it. The sentence as it stands is read where these words are not. A display also groups what stands in it: `Then $f$ is positive if
 \[b>2,\text{ and }f(0)=0.\]` may name two conditions, and in the line the second one is a statement by itself. Such a sentence is refused (`displayGroupsText`), and so is one with a display that says
-less than the words (`Compile.refusedDisplay`). `Then \[A,\qquad B.\]` is one claim, `A` and `B`, where the line makes two of it. -/
+less than the words (`Compile.refusedDisplay`). A finding of the line stands, if it is not one that the display answers (`answeredByDisplay`). `Then \[A,\qquad B.\]` is one claim, `A` and `B`, where the line makes two of it. -/
 def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let toks := Flex.punctuationOut s.toks
   let line := Flex.punctuationOut (Flex.displaysInline (Flex.rangeDisplaysInline toks))
   if line == toks then compileNoted envs c { s with toks } else
-  let l := compileNoted envs c { s with toks := line }
+  let l := { compileNoted envs { c with drawn := groupsDrawn toks line } { s with toks := line } with drawn := [] }
   let displays : List (List PTok) := (Flex.segs toks).filterMap fun x => if x.1 then some x.2 else none
   let passes (x : CState) : Bool := x.passed.length > c.passed.length
   let places (x : CState) : Nat := ((x.passed.drop c.passed.length).flatMap (·.2)).length
@@ -48119,8 +48130,11 @@ def compileShown (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CSta
   if l.wasRead && !passes l && !displays.any Flex.mayGroup then l else
   let r := { compileNoted envs { c with inLine := true } { s with toks } with inLine := false }
   if !l.wasRead then
+    let answered : Bool := match l.outcomesRev.head? with
+      | some (.failed e) => answeredByDisplay e.detail
+      | _ => true
     -- (`\[A\iff B,\quad\text{and }C\text{ for all }x<1\]`: the words do not say how the statements group)
-    if findingOf l && (if r.wasRead then Flex.hasDisplayWords toks && displays.any Flex.hasArrow else !findingOf r) then l else r
+    if findingOf l && (if r.wasRead then !answered || (Flex.hasDisplayWords toks && displays.any Flex.hasArrow) else !findingOf r) then l else r
   else if r.wasRead then
     -- (`$A$, that is, \[B.\]`, where `$A$` is read with the display alone)
     if passes l && !passes r then r else
