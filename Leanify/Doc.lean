@@ -41957,12 +41957,13 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     { st0 with pendingFinding := some w!"the words before the comma may say where this claim holds, and they are not read: say it of a letter (Let $f$ be a continuous function., If $f$ is continuous, then …), or leave them out" }
   -- (`Then $f(x)>0$ for all $x>M$.`: nothing says what the `M` is)
   let st0 := if made || st0.pendingFinding.isSome || !(isResult || ofProof) || !(asWritten.any fun t => t.tok == .word w!"for") then st0 else
-    -- (a letter of an earlier sentence has a finding of its own: `There is a $c>0$ with $c^2=2$. We have $y^2>2$ for all $y>c$.`)
-    let earlier : List Codes := (Compile.existingHere st0 s.ctx.env proved s.ctx.sec s.ctx.items (Natural.items asWritten)).map (·.name) ++
-      (st0.itemEnds.filter fun (x : ItemState) => x.env == s.ctx.env).flatMap (·.own)
+    -- (a letter of an earlier sentence has a finding of its own: `There is a $c>0$ with $c^2=2$. We have $y^2>2$ for all $y>c$.`, also in `for all real numbers $y>c$`)
+    let there : List Codes := (Compile.existingHere st0 s.ctx.env proved s.ctx.sec s.ctx.items (Natural.items asWritten)).map (·.name)
+    let earlier : List Codes := (st0.itemEnds.filter fun (x : ItemState) => x.env == s.ctx.env).flatMap (·.own)
     -- (`for all $x>e$`: the number `e`)
     match (Natural.idleBounds asWritten).find? fun v => v != w!"e" && !avoidVars.contains v && !numbers.contains v && !Compile.constName v && !st0.defines v && !st0.unreadName v && !earlier.contains v with
-    | some v => { st0 with pendingFinding := some (w!"nothing says what $" ++ v ++ w!"$ is, which this range alone names: introduce it before (Let $" ++ v ++
+    | some v => { st0 with pendingFinding := some (if there.contains v then Compile.existingText v else
+        w!"nothing says what $" ++ v ++ w!"$ is, which this range alone names: introduce it before (Let $" ++ v ++
         w!"$ be a real number.), or say for which one the statement holds (there is a real number $" ++ v ++ w!"$ such that …)") }
     | none => st0
   -- (`For $x>2$ we are done, so $x\le2$.`)
@@ -48571,7 +48572,7 @@ def firstRead (read : List PTok → CState) : List (List PTok) → Option (CStat
 
 /-- The letter of `vs` of which the finding `d` says that nothing says what it is. (`nothing says whether the equation is meant for every $k$ or for some $k$` is a finding about the range.) -/
 def unknownOf (vs : List Codes) (d : Codes) : Option Codes :=
-  if ![w!"is not introduced", w!"nothing says what", w!"nothing says whether", w!"is not defined", w!"introduces it anew"].any (Lex.hasInfix · d) ||
+  if ![w!"is not introduced", w!"nothing says what", w!"nothing says whether", w!"nothing says for which", w!"is not defined", w!"introduces it anew"].any (Lex.hasInfix · d) ||
     [w!"whether the equation is meant", w!"whether the statement is meant"].any (Lex.hasInfix · d) then none else
   let first := (d.takeWhile (· != 32)).takeWhile (· != 95)
   vs.find? fun v => first == v || Lex.hasInfix (w!"$" ++ v ++ w!"$") d
@@ -48595,28 +48596,30 @@ def besideExists : Nat → Tm → List Tm
     | t => [t]
 
 /-- Whether the statement `b` says what `a` says, and perhaps more of the objects that `a` binds: `∃ t, A ∧ B` and `∃ t, A ∧ (C → B)` for `∃ t, A`, not `C → ∃ t, A ∧ B`. So on a side of `↔`, in a
-condition and under other quantifiers, and for the number of the objects (`infinitely many $p$ such that $A$, and $B$`). -/
-def Compile.holdsMore : Nat → Tm → Tm → Bool
-  | 0, a, b => a == b
-  | f + 1, a, b =>
+condition and under other quantifiers, and for the number of the objects (`infinitely many $p$ such that $A$, and $B$`). `bound`: what is said of such objects; `$D$ if and only if $A$, and $B$` says
+more on a side of `↔` than `$D$ if and only if $A$`. -/
+def Compile.holdsMore : Nat → (bound : Bool) → Tm → Tm → Bool
+  | 0, _, a, b => a == b
+  | f + 1, bound, a, b =>
     -- (`there is exactly one`: that there is no other)
     let unique (t : Tm) : Bool := match t with | .all _ (.imp _ (.eq (.loc 0) (.loc 1))) => true | _ => false
     Compile.sameTruth 4 [a] [b] || match a, b with
-      | .all s p, .all t q => s == t && Compile.holdsMore f p q
-      | .ex s p, .ex t q => s == t && p.conjuncts.all fun p => q.conjuncts.any fun q => (unique p && unique q) || Compile.holdsMore f p q
-      | .imp p q, .imp p' q' | .iff p q, .iff p' q' | .or p q, .or p' q' => Compile.holdsMore f p p' && Compile.holdsMore f q q'
-      | .not p, .not q => Compile.holdsMore f p q
-      | .app (.app (.prim .cardIs) (.lam s _ p)) n, .app (.app (.prim .cardIs) (.lam t _ q)) m => s == t && n == m && Compile.holdsMore f p q
-      | p, q => p.conjuncts.all fun p => q.conjuncts.any fun q => Compile.sameTruth 4 [p] [q]
+      | .all s p, .all t q => s == t && Compile.holdsMore f true p q
+      | .ex s p, .ex t q => s == t && p.conjuncts.all fun p => q.conjuncts.any fun q => (unique p && unique q) || Compile.holdsMore f false p q
+      | .imp p q, .imp p' q' => Compile.holdsMore f false p p' && Compile.holdsMore f bound q q'
+      | .iff p q, .iff p' q' | .or p q, .or p' q' => Compile.holdsMore f false p p' && Compile.holdsMore f false q q'
+      | .not p, .not q => Compile.holdsMore f false p q
+      | .app (.app (.prim .cardIs) (.lam s _ p)) n, .app (.app (.prim .cardIs) (.lam t _ q)) m => s == t && n == m && Compile.holdsMore f true p q
+      | p, q => bound && p.conjuncts.all fun p => q.conjuncts.any fun q => Compile.holdsMore f false p q
 
 /-- Whether the claim `b` says what the claim `a` of a part of its sentence says, and perhaps more of the objects that it binds (`Compile.holdsMore`), under no further condition than those that are
 `known` of the letters in force. -/
 def Compile.claimsMore (known : List Tm) (a b : Claim) : Bool :=
   let conditions (k : Claim) : List Tm := (Compile.namedConditions k.vars k.body).filter fun h => h != .tt && !known.any fun g => Compile.sameTruth 4 [h] [g]
-  let within (xs ys : List Tm) : Bool := (xs.foldl (fun (left : Option (List Tm)) x => left.bind fun ys => (ys.findIdx? fun y => Compile.holdsMore 8 y x).map ys.eraseIdx) (some ys)).isSome
+  let within (xs ys : List Tm) : Bool := (xs.foldl (fun (left : Option (List Tm)) x => left.bind fun ys => (ys.findIdx? fun y => Compile.holdsMore 8 false y x).map ys.eraseIdx) (some ys)).isSome
   within (conditions b) (conditions a) && [true, false].any fun named =>
     let aims (k : Claim) : List Tm := (Compile.namedConclusions 64 (Compile.statementNamed (if named then k.vars else []) (Compile.withoutInts k.body))).map aimOf
-    (aims a).all fun p => (aims b).any (Compile.holdsMore 8 p)
+    (aims a).all fun p => (aims b).any (Compile.holdsMore 8 false p)
 
 /-- The finding about a sentence that gives a symbol in force another value at its end, and says something of the older one too: `$f(0)=1$, and $f(1)=2$ for $f=g$` with the older `$f$` in `$f(0)=1$`. -/
 def newValueDoubt (c r : CState) : Option Codes :=
@@ -48693,7 +48696,8 @@ def divisionDoubt (reader : CState → List PTok → CState) (c : CState) (s : S
             | none => match firstRead (read c) p.ways with
               | some (.inl z) => pure (if follows p then none else beside y z, none, none)
               | _ => throw d
-          | none => pure (none, none, none)
+          -- (`no integer $n$ satisfies $n>5$, and $n<3$`: the statement `$n<3$` alone has no finding)
+          | none => pure (none, none, (lettersIn p).find? fun v => x.letters.contains v && !(known y).contains v && !binds p v)
         | _, _ => pure (none, none, none)
       if let some y := x.state then
         for tss in p.longer do
