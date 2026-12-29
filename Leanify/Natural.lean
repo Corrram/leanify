@@ -258,7 +258,9 @@ def listedIn (ts : List PTok) : Option (List Codes) :=
       let own : Option (List Codes) := if isDots x then some [] else match x, defHead x with
         | t :: _, some h => if !h.args.isEmpty then none else match Math.fontLetter x with
           | some (k, _) => some [k]
-          | none => if !(symKey t).isEmpty && (Math.greekNames.contains ((symKey t).drop 1) || isFusedKey (symKey t) || (symKey t).length == 1) then some [symKey t] else none
+          | none =>
+            let isLetter : Bool := match t.tok with | .mvar _ => true | .cmd n => isLetterCmd n | _ => false
+            if isLetter then some [symKey t] else none
         | _, _ => none
       match own, r with
       | some k, none => some k
@@ -13929,7 +13931,7 @@ def loosePairs (toks : List PTok) : List LoosePair :=
     let index : Codes := sub.flatMap fun t => match t with
       | .mvar c | .msym c | .csym c => [c]
       | .mnum n => (Nat.toDigits 10 n).map Char.toNat
-      | .cmd n => 92 :: n
+      | .cmd n => Math.cmdKey n
       | _ => [0]
     let shown : Codes := h.key ++ (if sub.isEmpty then [] else if index.length == 1 then 95 :: index else 95 :: 123 :: index ++ [125])
     some { key := h.key, sub, args := l.any fun t => t.tok == .msym 40, name := h.key ++ (if sub.isEmpty then [] else 95 :: index), msg := w!"the value of $" ++ shown ++

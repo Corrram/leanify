@@ -987,7 +987,7 @@ def patternText (pat : List TItem) (slot : Nat → Codes) : Codes :=
     | .fixed t => match t with
       | .mvar c | .msym c => [c]
       | .mnum d => (Nat.toDigits 10 d).map Char.toNat
-      | .cmd n => 92 :: n
+      | .cmd n => Math.cmdKey n
       | .csym c => [92, c]
       | .lbrace => [123]
       | .rbrace => [125]
@@ -1144,7 +1144,7 @@ def valueInScript (numbers functions : List Tok) (pat : List TItem) (ts : List P
   if v.length ≤ a.length || !(ts.drop a.length).head?.any (·.tok == .msym 40) then none
   let hit ← matchItems (pat.length + rest.length + 2) (.fixed s :: more) rest [(k, v)]
   if known then some (.ok hit) else
-  let name : Codes := match t.tok with | .mvar c => [c] | .cmd n => 92 :: n | _ => w!"f"
+  let name : Codes := match t.tok with | .mvar c => [c] | .cmd n => Math.cmdKey n | _ => w!"f"
   let shown (x : Codes) : Codes := patternText pat fun j => if j == k then x else ([w!"a", w!"b", w!"c", w!"d"][j]?).getD w!"e"
   some (.error (w!"the notation $" ++ shown w!"x" ++ w!"$ may be meant of the value $" ++ name ++ w!"(x)$ here or of what stands in the parentheses alone: write $" ++
     shown (w!"(" ++ name ++ w!"(x))") ++ w!"$ or $" ++ name ++ w!"\\cdot" ++ shown w!"(x)" ++ w!"$"))
@@ -1645,7 +1645,7 @@ def slotTys : Nat → Tm → List Ty
   | k + 1, _ => .real :: slotTys k .tt
 
 def tokTex : Tok → Codes
-  | .cmd n => [92] ++ n
+  | .cmd n => Math.cmdKey n
   | .mvar c | .msym c | .csym c => [c]
   | .mnum n => (toString n).toList.map Char.toNat
   | .lbrace => [123]
@@ -11563,8 +11563,9 @@ def newLimits (sc : Scope) (φs : List MT) : M (List Codes) := do
       | .chain (.limit i _ body) [(.eq, .id v)] | .chain (.id v) [(.eq, .limit i _ body)] => some (i, body, v)
       | _ => none
     if let some (i, body, v) := parts then
-      let greek := v == w!"\\ell" || (v.head? == some 92 && Math.greekNames.contains (v.drop 1))
-      let letter := greek || match v with | [c] => (97 ≤ c && c ≤ 122) || (65 ≤ c && c ≤ 90) | _ => false
+      let v0 := v.takeWhile (· != 95)
+      let greek := v0 == w!"\\ell" || (v0.head? == some 92 && Math.greekNames.contains (v0.drop 1))
+      let letter := greek || match v0 with | [c] => (97 ≤ c && c ≤ 122) || (65 ≤ c && c ≤ 90) | _ => false
       if !letter || out.contains v then continue
       if Math.isIndexLetter v || constName v || st.vocab.symbols.any (·.sym == v) then continue
       if numbers.contains v || (Elab.lookupLocalTy (· == .real) sc v).isSome || (← Elab.lookupGlob v).isSome then continue
@@ -11983,7 +11984,7 @@ def wholeInWords (np : List Chunk) (outer : Scope) (v : Codes) (conds : List Tm)
   if st.saidBehind.contains v then return conds
   if st.letters.contains v || conds.any fun t => (Tm.conjuncts t).any fun t => t == int || t == .app (.prim .isNat) (.loc 0) then return conds
   let index : Bool := Math.isIndexLetter v
-  let latin : Bool := match v with | [c] => (97 ≤ c && c ≤ 122) || (65 ≤ c && c ≤ 90) | _ => false
+  let latin : Bool := match v.takeWhile (· != 95) with | [c] => (97 ≤ c && c ≤ 122) || (65 ≤ c && c ≤ 90) | _ => false
   let word (c : Option Chunk) : Codes := match c with | some (.w w) => w | _ => []
   -- (`$2n\times2n$`: two formulas)
   let parts (ts : List MTok) : List (List MTok) := ts.foldr (fun t acc => if t == .cmd w!"times" then [] :: acc else match acc with
@@ -12040,7 +12041,9 @@ def nounBindersImplicitN (np : List Chunk) : Nat → Scope → M (List BindInfo)
       let v0 := e.detail.takeWhile (· != 95)
       -- (a letter with a number below it, `x_0` in `differentiable at $x_0$`, where the letter
       -- alone is nowhere: the name with its number, one variable)
-      let subName := subNameFor (np.filterMap fun c => match c with | .m ts => Math.parseFormula ts | _ => none) v0
+      -- (and where the text writes it as one sign, `Marks.ownNames`)
+      let oneSign : Bool := e.detail.contains 95 && np.any fun c => match c with | .m ts => ts.contains (.id e.detail) | _ => false
+      let subName := if oneSign then some e.detail else subNameFor (np.filterMap fun c => match c with | .m ts => Math.parseFormula ts | _ => none) v0
       let v := subName.getD v0
       -- (a Latin letter or a small Greek one: `with mean $\mu$ and variance $\sigma^2$`)
       let isGreek := v.head? == some 92 && Math.greekNames.contains (v.drop 1) && (v.drop 1).head?.any fun c => 97 ≤ c && c ≤ 122
@@ -20127,7 +20130,7 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
     let names (t : List PTok) : List Codes :=
       let ls := Natural.letters t
       match (partsAt Flex.isRelTok (Natural.bodyOf t)).mapM fun p => (Math.simplify (p.length + 1) p).bind Math.parseDisplay with
-      | some ms => (ms.flatMap (freeIds 64 [])).filter fun v => inForce v || ls.contains (v.takeWhile (· != 95))
+      | some ms => (ms.flatMap (freeIds 64 [])).filter fun v => inForce v || ls.contains v || ls.contains (v.takeWhile (· != 95))
       | none => ls
     -- (nor in `$f(0)\ge0$`)
     let about (t : List PTok) : List Codes := (aboutLetters t).filter fun v =>
@@ -20272,7 +20275,7 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
     if front && more.isEmpty && Natural.has [w!"call", w!"called", w!"say", w!"said", w!"let", w!"define", w!"defined", w!"denote", w!"denoted", w!"write", w!"written"] after then
       if let some (l :: _) := equationSides ts then
         if let some v := ((Math.simplify (l.length + 1) l).bind Math.parseDisplay).bind Elab.symKey then
-          if !(Natural.lettersIn after).contains (v.takeWhile (· != 95)) && (Elab.lookupLocal sc v).isNone then return ← asIs
+          if !(Natural.lettersIn after).contains v && !(Natural.lettersIn after).contains (v.takeWhile (· != 95)) && (Elab.lookupLocal sc v).isNone then return ← asIs
     -- (`Then $y=x^2$ for $x=1$ and $y=1$.`)
     if let some ((_, t), _) := (more.zip (eqs.drop 1)).find? fun ((_, t), e) => e.isSome && (aboutLetters t).any sides.contains then
       return .error (further ((aboutLetters t).headD []))
@@ -20590,7 +20593,8 @@ def walkRanges (definition lets supposes : Bool) (inForce : Codes → List PTok 
           let subject : Option Codes := match partsAt Flex.isRelTok (Natural.bodyOf w.stated) with
             | l :: _ :: _ => Natural.single (Flex.formulaOf 0 l)
             | _ => none
-          let apart := names.all fun v => w.said.contains v || subject == some v || !(Natural.lettersIn [.mt w.stated]).contains (v.takeWhile (· != 95))
+          let apart := names.all fun v => w.said.contains v || subject == some v ||
+            !((Natural.lettersIn [.mt w.stated]).contains v || (Natural.lettersIn [.mt w.stated]).contains (v.takeWhile (· != 95)))
           let clear := if w.every then object && !w.limited else object || apart
           (if clear then .mt (alsoMarked ts0) else i) :: go w.leave
         else i :: go (if names.isEmpty then w.leave else { w with own := w.own ++ names })
@@ -20603,7 +20607,7 @@ def walkRanges (definition lets supposes : Bool) (inForce : Codes → List PTok 
         | some words =>
         let stated := Natural.lettersIn [.mt w.stated]
         let new (own : List Codes) (ts : List PTok) : Bool := Natural.isStatement ts && !(rangeNames ts).isEmpty && (rangeNames ts).all fun v =>
-          !own.contains v && !term v && !w.said.contains v && !inForce v w.stated && stated.contains (v.takeWhile (· != 95))
+          !own.contains v && !term v && !w.said.contains v && !inForce v w.stated && (stated.contains v || stated.contains (v.takeWhile (· != 95)))
         let (further, after) := furtherRanges new (next.length + 1) names next
         let commas := further.any fun x => Natural.has [[44]] x.1
         let closed := further.length ≥ 2 && further.getLast?.any fun x => Natural.has [w!"and"] x.1
@@ -36064,7 +36068,7 @@ def namesListed (ts : List PTok) : Option (List Codes) :=
   let shown (g : List PTok) : Codes := g.flatMap fun t => match t.tok with
     | .mvar c => [c]
     | .mnum k => (Nat.toDigits 10 k).map Char.toNat
-    | .cmd n => 92 :: n
+    | .cmd n => Math.cmdKey n
     | .msym c => [c]
     | _ => []
   let index (v : Codes) (r : List PTok) : Option Codes := match r with
@@ -37142,7 +37146,7 @@ def notationDef (sec : Nat) (toks : List PTok) (kind : Nat) (rhs : List Chunk) :
     -- its argument in parentheses is a symbol of the notation. It is a variable of it only where it may be a map, `$f(A)$`)
     let keep : List Tok := match pat with
       | h :: p :: _ =>
-        let key : Codes := match h.tok with | .mvar c => [c] | .cmd n => 92 :: n | _ => []
+        let key : Codes := match h.tok with | .mvar c => [c] | .cmd n => Math.cmdKey n | _ => []
         let known : Option BindInfo := (st.envBinders ++ st.fixed.map (·.2)).find? fun (b : BindInfo) => b.name == key
         let mapTy (t : Ty) : Bool := match t with | .fn _ .prop => false | .fn _ _ => true | _ => false
         let isMap : Bool := match known with | some b => mapTy b.ty | none => true
@@ -42973,8 +42977,8 @@ def compileAttempt (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           -- (a letter that the sentence itself introduces is not undefined: its introduction is not read)
           -- (in the running text, a sentence that only other words read stays prose where they name what is not defined)
           let says (e' : Err) : Bool := e'.isFinding ||
-            (s.ctx.kind != .text && (e'.code == E.ambiguous || (e'.code == E.undefined && !(Marks.introducedLetters asWritten).contains
-              ((if e'.detail.head? == some 92 then e'.detail.drop 1 else e'.detail).takeWhile (· != 95)))))
+            (s.ctx.kind != .text && (e'.code == E.ambiguous || (e'.code == E.undefined && !(Marks.introducedLetters asWritten).contains e'.detail &&
+              !(Marks.introducedLetters asWritten).contains ((if e'.detail.head? == some 92 then e'.detail.drop 1 else e'.detail).takeWhile (· != 95)))))
           -- (and a finding says more than that a construction is unsupported, or that the noun of `a field with $p=0$` is unknown, or that the words behind
           -- `sequence` in `be the sequence defined by $a_n=2a_{n-1}$ for $n\ge1$` are not read)
           let known : Bool := (e.code == E.noun && (let ws := (e.detail.splitOn 32).filter (!·.isEmpty)
@@ -49175,7 +49179,7 @@ pattern as text (`Notation.placesText`). -/
 def notationNames (st : St) : List (Nat × Codes) :=
   st.templates.filterMap fun t => do
     let .fixed h :: r := t.repl | none
-    let key ← match h with | .mvar c => some [c] | .cmd k => some (92 :: k) | _ => none
+    let key ← match h with | .mvar c => some [c] | .cmd k => some (Math.cmdKey k) | _ => none
     let slots := r.filterMap fun it => match it with | .slot k => some k | .fixed _ => none
     let call : List TItem := if slots.isEmpty then [] else
       [.fixed (.msym 40)] ++ ((slots.map TItem.slot).intersperse (.fixed (.msym 44))) ++ [.fixed (.msym 41)]
@@ -49274,7 +49278,7 @@ def fuse (xs : List Tok) : Nat → List PTok → List PTok
   | _, [] => []
   | f + 1, t :: r => match under w!"widehat" (t :: r) with
     | some (x, r') => if !xs.contains x then t :: fuse xs f r else
-      let name : Codes := match x with | .mvar c => [c] | .cmd n => 92 :: n | _ => []
+      let name : Codes := match x with | .mvar c => [c] | .cmd n => Math.cmdKey n | _ => []
       { t with tok := .cmd (w!"@:\\widehat{" ++ name ++ [125]) } :: fuse xs f r'
     | none => t :: fuse xs f r
 
