@@ -248,7 +248,9 @@ except a notion whose meanings take arguments of different types, which the type
 | copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | coupling | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | a probability measure on `[0,1]²` with uniform marginals: the law of a pair `(X,Z)` of uniform random variables |
 | finite subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a finite set of points of `[0,1]` (Mathlib `Set.Finite`) |
-| borel set | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ in $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
 | sequence $x$ in $[0,1]$ | ℝ → $[0,1]$ | a sequence of points of `[0,1]`: its terms are those at the indices `0, 1, 2, …` |
 | kernel | (ℝ → $[0,1]$) → ℝ | a Borel function of the terms `1, …, m` of a sequence in `[0,1]` for some `m` (a function on `[0,1]^m`), square-integrable for independent uniform terms |
 | statistic | (ℝ → $[0,1]$) → (ℝ → $[0,1]$) → ℝ | a real function of finitely many observations `(U_i,V_i)` of a sample, measurable in them |
@@ -356,7 +358,9 @@ except a notion whose meanings take arguments of different types, which the type
 | copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | coupling | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | a probability measure on `[0,1]²` with uniform marginals: the law of a pair `(X,Z)` of uniform random variables |
 | finite subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a finite set of points of `[0,1]` (Mathlib `Set.Finite`) |
-| borel set | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ in $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
 | sequence $x$ in $[0,1]$ | ℝ → $[0,1]$ | a sequence of points of `[0,1]`: its terms are those at the indices `0, 1, 2, …` |
 | kernel | (ℝ → $[0,1]$) → ℝ | a Borel function of the terms `1, …, m` of a sequence in `[0,1]` for some `m` (a function on `[0,1]^m`), square-integrable for independent uniform terms |
 | statistic | (ℝ → $[0,1]$) → (ℝ → $[0,1]$) → ℝ | a real function of finitely many observations `(U_i,V_i)` of a sample, measurable in them |
@@ -470,7 +474,9 @@ except a notion whose meanings take arguments of different types, which the type
 | copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | coupling | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | a probability measure on `[0,1]²` with uniform marginals: the law of a pair `(X,Z)` of uniform random variables |
 | finite subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a finite set of points of `[0,1]` (Mathlib `Set.Finite`) |
-| borel set | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ in $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
 | sequence $x$ in $[0,1]$ | ℝ → $[0,1]$ | a sequence of points of `[0,1]`: its terms are those at the indices `0, 1, 2, …` |
 | kernel | (ℝ → $[0,1]$) → ℝ | a Borel function of the terms `1, …, m` of a sequence in `[0,1]` for some `m` (a function on `[0,1]^m`), square-integrable for independent uniform terms |
 | statistic | (ℝ → $[0,1]$) → (ℝ → $[0,1]$) → ℝ | a real function of finitely many observations `(U_i,V_i)` of a sample, measurable in them |
@@ -631,6 +637,8 @@ except a notion whose meanings take arguments of different types, which the type
 | least common multiple of $a$ and $b$ | ℝ → ℝ → ℝ | the smallest positive common multiple; defined when both are nonzero (Mathlib `Int.lcm`) |
 | remainder of $a$ modulo $b$ | ℝ → ℝ → ℝ | `a - b⌊a/b⌋` for `b > 0` (Mathlib `Int.emod`) |
 | quotient of $a$ by $b$ | ℝ → ℝ → ℝ | `⌊a/b⌋` for `b > 0` (Mathlib `Int.ediv`) |
+| distance between $a$ and $b$ | ℝ → ℝ → ℝ | `\|x - y\|`, of two real numbers (Mathlib `Real.dist_eq`) |
+| distance from $a$ to $b$ | ℝ → ℝ → ℝ | `\|x - y\|`, of two real numbers (Mathlib `Real.dist_eq`) |
 | integer part of $a$ | ℝ → ℝ | `⌊x⌋` (Mathlib `Int.floor`) |
 | fractional part of $a$ | ℝ → ℝ | `x - ⌊x⌋` (Mathlib `Int.fract`) |
 
@@ -973,6 +981,9 @@ except a notion whose meanings take arguments of different types, which the type
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
+| finite | $\mathrm{Graph}$ | with finitely many vertices, as every graph here (Mathlib `SimpleGraph (Fin n)`) |
+| simple | $\mathrm{Graph}$ | without loops and multiple edges, as every graph here (Mathlib `SimpleGraph (Fin n)`) |
+| undirected | $\mathrm{Graph}$ | whose edges have no direction, as in every graph here (Mathlib `SimpleGraph (Fin n)`) |
 | connected | $\mathrm{Graph}$ | nonempty, and any two vertices are joined by a walk (Mathlib `SimpleGraph.Connected`) |
 | acyclic | $\mathrm{Graph}$ | without cycles (Mathlib `SimpleGraph.IsAcyclic`) |
 | bipartite | $\mathrm{Graph}$ | 2-colorable (Mathlib `SimpleGraph.Colorable 2`) |
@@ -1062,6 +1073,7 @@ except a notion whose meanings take arguments of different types, which the type
 | adjacency relation of $a$ | $\mathrm{Graph}$ → ℝ → ℝ → Prop | `u ∼ v` (Mathlib `SimpleGraph.Adj`) |
 | edge set of $a$ | $\mathrm{Graph}$ → ℝ → ℝ → Prop | the pairs `(u, v)` of adjacent vertices, each edge in both orders (Mathlib `SimpleGraph.Adj`) |
 | distance between $a$ and $b$ in $c$ | ℝ → ℝ → $\mathrm{Graph}$ → ℝ | the length of a shortest walk, between vertices of one component (Mathlib `SimpleGraph.dist`) |
+| distance from $a$ to $b$ in $c$ | ℝ → ℝ → $\mathrm{Graph}$ → ℝ | the length of a shortest walk, between vertices of one component (Mathlib `SimpleGraph.dist`) |
 | minimum degree of $a$ | $\mathrm{Graph}$ → ℝ | of a graph with a vertex (Mathlib `SimpleGraph.minDegree`) |
 | maximum degree of $a$ | $\mathrm{Graph}$ → ℝ | of a graph with a vertex (Mathlib `SimpleGraph.maxDegree`) |
 | chromatic number of $a$ | $\mathrm{Graph}$ → ℝ | (Mathlib `SimpleGraph.chromaticNumber`) |
@@ -1316,6 +1328,7 @@ except a notion whose meanings take arguments of different types, which the type
 | interior of $a$ | (ℝ → Prop) → ℝ → Prop | (Mathlib `interior`) |
 | boundary of $a$ | (ℝ → Prop) → ℝ → Prop | (Mathlib `frontier`) |
 | complement of $a$ | (ℝ → Prop) → ℝ → Prop | `ℝ ∖ S` |
+| complement of $a$ in $b$ | (ℝ → Prop) → (ℝ → Prop) → ℝ → Prop | `B ∖ S`, of a set `S` in the set `B` |
 | set of limit points of $a$ | (ℝ → Prop) → ℝ → Prop | the accumulation points (Mathlib `derivedSet`) |
 | set of accumulation points of $a$ | (ℝ → Prop) → ℝ → Prop | (Mathlib `derivedSet`) |
 | set of isolated points of $a$ | (ℝ → Prop) → ℝ → Prop | the points of `S` that are not limit points of `S` |
@@ -1923,6 +1936,7 @@ except a notion whose meanings take arguments of different types, which the type
 | diagonal of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the pairs `(x, x)` of `X\times X` (Mathlib `Set.diagonal`) |
 | closure of $a$ @in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `the closure of $A$` of a subset `A` of `X`: the points of `X` whose every open neighbourhood meets `A` (Mathlib `closure`) |
 | interior of $a$ @in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `the interior of $A$` of a subset `A` of `X`: the points of `A` with an open neighbourhood in `A` (Mathlib `interior`) |
+| complement of $a$ in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `X ∖ A`, of a subset `A` of `X` |
 | orthogonal complement of $a$ @in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `the orthogonal complement of $U$`, `U^{\perp}` of a subset `U` of an inner product space `V`: the elements of `V` orthogonal to every element of `U` (Mathlib `Submodule.orthogonal`) |
 | orthogonal complement of $a$ in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the elements of the inner product space orthogonal to every element of the subset (Mathlib `Submodule.orthogonal`) |
 | commutator subgroup of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the subgroup generated by the commutators `aba⁻¹b⁻¹` (Mathlib `commutator`) |
@@ -89665,7 +89679,9 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | coupling | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | a probability measure on `[0,1]²` with uniform marginals: the law of a pair `(X,Z)` of uniform random variables |
 | finite subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a finite set of points of `[0,1]` (Mathlib `Set.Finite`) |
-| borel set | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ in $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
 | sequence $x$ in $[0,1]$ | ℝ → $[0,1]$ | a sequence of points of `[0,1]`: its terms are those at the indices `0, 1, 2, …` |
 | kernel | (ℝ → $[0,1]$) → ℝ | a Borel function of the terms `1, …, m` of a sequence in `[0,1]` for some `m` (a function on `[0,1]^m`), square-integrable for independent uniform terms |
 | statistic | (ℝ → $[0,1]$) → (ℝ → $[0,1]$) → ℝ | a real function of finitely many observations `(U_i,V_i)` of a sample, measurable in them |
@@ -91363,7 +91379,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | random variable | $\mathrm{RV}$ | a measurable function of the outcome (Mathlib `Measurable`), on `[0,1]` with Lebesgue measure |
 | real random variable | $\mathrm{RV}$ | (Mathlib `Measurable`) |
 | real-valued random variable | $\mathrm{RV}$ | (Mathlib `Measurable`) |
-| event | ℝ → Prop | a set of outcomes, whose probability is `P(A)` |
+| event | ℝ → Prop | a measurable set of outcomes (Mathlib `MeasurableSet`), whose probability is `P(A)` |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -91372,6 +91388,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | with values in $x$ | $\mathrm{RV}$ | `X ∈ S` almost surely |
 | integrable | $\mathrm{RV}$ | `𝔼\|X\| < ∞` (Mathlib `Integrable`) |
 | square-integrable | $\mathrm{RV}$ | `𝔼[X²] < ∞` (Mathlib `MemLp X 2`) |
+| square integrable | $\mathrm{RV}$ | `𝔼[X²] < ∞` (Mathlib `MemLp X 2`) |
 | bounded | $\mathrm{RV}$ | `\|X\| ≤ c` almost surely, for some `c` |
 | normally distributed | $\mathrm{RV}$ | with a normal distribution |
 | exponentially distributed | $\mathrm{RV}$ | with an exponential distribution |
