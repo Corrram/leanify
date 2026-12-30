@@ -25394,6 +25394,14 @@ Let $a$ be a real number. \begin{theorem} For positive integers $a<b$ we have $a
 Let $a$ be a real number. \begin{theorem} For all integers $a<b<c$ we have $a+2\le c$. \end{theorem}
 = \begin{theorem} For all integers $a<b<c$ we have $a+2\le c$. \end{theorem}
 
+# A letter that the running text fixes for the whole article keeps its meaning
+
+Throughout this paper, let $n$ be a positive integer. \begin{theorem} There are integers $n<k$ with $k=5n$. \end{theorem}
+! n is not defined outside the phrase that introduces it
+
+Throughout this paper, let $n$ be a positive integer. \begin{theorem} There are integers $n<k<m$ with $k+m=5n$. \end{theorem}
+= \begin{theorem} Let $n$ be a positive integer. There are integers $k$ and $m$ with $n<k<m$ and $k+m=5n$. \end{theorem}
+
 # In one result too: where the noun says more of the first letter than is known, the older letter cannot be meant, and else it is
 
 Let $a$ be a real number. For all integers $a<b$ we have $a+1\le b$.

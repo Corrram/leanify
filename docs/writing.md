@@ -13893,8 +13893,8 @@ $\pi<x<2\pi$`, `$x>e$` and `$1<x<e$`. Behind a number and in front of a new lett
 one of the phrase: `for all real numbers $0<x<y$` introduces `x` and `y`. So is one in front of new
 letters of which the noun says more than is known: `Let $a$ be a real number. There are integers
 $a<b$ with $a+b=3$.` is about two integers. In a theorem, `for all integers $a<b$` introduces both
-letters also where the running text has introduced `a`, unless this holds for the whole article
-(`Throughout this paper, let $a>1$ be a real number.`): then the sentence is refused. A noun behind several formulas is said of
+letters also where the running text has introduced `a`. (After `Throughout this paper, let $a>1$ be a
+real number.` it is refused, for the bound would be lost.) A noun behind several formulas is said of
 their new letters and of a known one in front of them: `If $a<b$ and $c>0$ are integers, then …` says
 that `a`, `b` and `c` are integers. These cases are refused:
 

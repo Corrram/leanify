@@ -21191,9 +21191,13 @@ def lettersOfRange (sc : Scope) (own : List Codes) (r s : List MT) (sides : Bool
   let other := ((own ++ vary ++ rest).find? (· != v)).getD []
   fail E.final (numberOrVaries v other)
 
+/-- The numbers of the running text that hold for the whole article: `a` of `Throughout this paper, let $a>1$ be a real number.` -/
+def numbersOfArticle (st : St) : List Codes :=
+  (st.fixed.filter fun e => e.1 == Elab.everySection && e.2.ty == .real).map (·.2.name)
+
 /-- Whether the letter `v` of the scope `names` is one of the running text that the sentence of a result or a proof introduces itself (`St.boundIn`), and nothing in front of it does: `a` in
-`For all integers $a<b$ we have $a+1\le b$.` after `Let $a$ be an integer.` in the text. -/
-def renewsOfText (st : St) (names : List Codes) (v : Codes) : Bool := st.boundIn.contains (st.curEnv, v) && !st.boundOutside v &&
+`For all integers $a<b$ we have $a+1\le b$.` after `Let $a$ be an integer.` in the text. Not a letter that the text fixes for the whole article. -/
+def renewsOfText (st : St) (names : List Codes) (v : Codes) : Bool := st.boundIn.contains (st.curEnv, v) && !st.boundOutside v && !(numbersOfArticle st).contains v &&
   (names.filter (· == v)).length ≤ (st.textLetters.filter (· == v)).length
 
 /-- Whether the words `b` say something of the letter `v` in force that the phrase which has introduced it does not say: `positive integers` of an integer, `integers` of a real
@@ -41186,10 +41190,6 @@ def Compile.standingNumbers (st : St) (env : Nat) : List Codes :=
 /-- The numbers of the running text in the section `sec` that no letter of the result hides. -/
 def Compile.numbersOfText (st : St) (sec : Nat) : List Codes :=
   ((st.fixedAt sec).filter fun b => b.ty == .real && (st.ofText.contains b.name || !st.envBinders.any (·.name == b.name))).map (·.name)
-
-/-- The numbers of the running text that hold for the whole article: `a` of `Throughout this paper, let $a>1$ be a real number.` -/
-def Compile.numbersOfArticle (st : St) : List Codes :=
-  (st.fixed.filter fun e => e.1 == Elab.everySection && e.2.ty == .real).map (·.2.name)
 
 /-- Whether the words `ws` in front of a range (`integers`, or none) say of its letter `v` all that is known of the number `v` in force. -/
 def Compile.saysAsMuch (st : St) (sec : Nat) (v : Codes) (ws : List Codes) : Bool :=
