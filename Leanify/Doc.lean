@@ -21198,7 +21198,7 @@ def renewsOfText (st : St) (names : List Codes) (v : Codes) : Bool := st.boundIn
 
 /-- Whether the words `b` say something of the letter `v` in force that the phrase which has introduced it does not say: `positive integers` of an integer, `integers` of a real
 number. -/
-def saysMoreOf (v : Codes) (b : Bind) : M Bool := do
+def nounSaysMore (v : Codes) (b : Bind) : M Bool := do
   let st ← get
   let some j := st.envBinders.findIdx? (·.name == v) | return false
   let some old := st.envBinders[j]? | return false
@@ -21208,12 +21208,12 @@ def saysMoreOf (v : Codes) (b : Bind) : M Bool := do
   let bs ← tryCatch (binderInfos b (st.envBinders.take j)) fun _ => pure []
   set st
   match bs with
-  | [new] => pure (old.ty != new.ty || !(conds new).all (conds old).contains)
+  | [new] => pure (old.ty != new.ty || !(conds new).all (Elab.impliedBy (conds old)))
   | _ => pure false
 
 /-- Whether the noun phrase `np` in the plural introduces the first letter of its chain anew, though an earlier sentence has introduced it: all other letters of the chain are new, and the noun
-says of the first one what nothing says of it yet (`for all positive integers $a<b$` after `Let $a$ be an integer.`), or there are two such objects (`there are integers $a<b$ with …`). Not a
-letter that the sentence itself has introduced (`for every real number $x$ and all integers $x<n$`). -/
+says of the first one what nothing says of it yet (`for all positive integers $a<b$` after `Let $a$ be an integer.`). Not a letter that the sentence itself has introduced (`for every real number
+$x$ and all integers $x<n$`). Where the noun says nothing new of a letter of the result, `there are integers $a<b$ with …` may be about two numbers, or about one for each `a` (`takenUp`). -/
 def renewsFirst (every : Bool) (sc : Scope) (np : List Chunk) : M (Option Codes) := do
   let some (phrase, (v, ts) :: others, .chain (.id a) rs :: _) := pluralChain np (ne := !every) every | return none
   let st ← get
@@ -21224,7 +21224,8 @@ def renewsFirst (every : Bool) (sc : Scope) (np : List Chunk) : M (Option Codes)
   for (_, us) in others do
     let some m := Grammar.readFormula us | return none
     if (← newLetters sc m).isEmpty then return none
-  if (!every && others.length == 1) || (← saysMoreOf v (.noun (phrase ts))) then return some v
+  if ← nounSaysMore v (.noun (phrase ts)) then return some v
+  if !every && others.length == 1 && st.standing.contains v then fail E.final (takenUp false v)
   return none
 
 /-- `pluralBind` in the scope `sc`: a letter that a sentence introduced which is not read is not defined. A letter that an earlier claim of the result

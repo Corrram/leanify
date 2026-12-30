@@ -25381,3 +25381,49 @@ Let $m$ be an integer. \begin{theorem} For all integers $m<x$ and $n<x$ we have 
 
 Let $a$ be an integer. \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
 = \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
+
+Let $c$ be an integer. \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
+= \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
+
+Let $a$ be an integer. \begin{theorem} For positive integers $a<b$ we have $a^2<b^2$. \end{theorem}
+= \begin{theorem} For all positive integers $a<b$ we have $a^2<b^2$. \end{theorem}
+
+Let $a$ be a real number. \begin{theorem} For positive integers $a<b$ we have $a^2<b^2$. \end{theorem}
+= \begin{theorem} For all positive integers $a<b$ we have $a^2<b^2$. \end{theorem}
+
+Let $a$ be a real number. \begin{theorem} For all integers $a<b<c$ we have $a+2\le c$. \end{theorem}
+= \begin{theorem} For all integers $a<b<c$ we have $a+2\le c$. \end{theorem}
+
+# In one result too: where the noun says more of the first letter than is known, the older letter cannot be meant, and else it is
+
+Let $a$ be a real number. For all integers $a<b$ we have $a+1\le b$.
+! the range introduces $a$ anew
+
+Let $a$ be an integer. For all positive integers $a<b$ we have $a^2<b^2$.
+! the range introduces $a$ anew
+
+Let $n$ be a positive integer. For all integers $n<m$ we have $m-n\ge1$.
+= Let $n$ be a positive integer. For every integer $m>n$ we have $m-n\ge1$.
+
+Let $n\in\mathbb{N}$. For all integers $n<m$ we have $m-n\ge1$.
+= Let $n\in\mathbb{N}$. For every integer $m>n$ we have $m-n\ge1$.
+
+Let $n\ge2$ be an integer. For all positive integers $n<m$ we have $m-n\ge1$.
+= Let $n\ge2$ be an integer. For every positive integer $m>n$ we have $m-n\ge1$.
+
+For every real number $x$ and all integers $x<n$ we have $n+1>x$.
+= For every real number $x$ and every integer $n>x$ we have $n+1>x$.
+
+Let $a$ be a real number. There are integers $a<b$ with $a+b=3$.
+= There are integers $a<b$ with $a+b=3$.
+
+Let $a$ be an integer. There are integers $a<b$ with $a+b=3$.
+! the plural does not say whether this phrase introduces it anew
+
+Let $n$ be a positive integer. There is an integer $m>n$ with $m-n=1$.
+= Let $n$ be a positive integer. There is an integer $m$ with $m>n$ and $m-n=1$.
+
+# A noun behind several bounds says of each new letter what it is
+
+Let $c$ be an integer. If $a<b$ and $c>0$ are integers, then $a+c<b+c$.
+~ Let $c$ be an integer. Let $b$ be a real number. If $a<b$ is an integer and $c>0$, then $a+c<b+c$.
