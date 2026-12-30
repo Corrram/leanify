@@ -21202,9 +21202,7 @@ def nounSaysMore (v : Codes) (b : Bind) : M Bool := do
   let st ← get
   let some j := st.envBinders.findIdx? (·.name == v) | return false
   let some old := st.envBinders[j]? | return false
-  let conds (b : BindInfo) : List Tm := match b.pred with
-    | some p => Tm.conjuncts (Elab.atLetter p)
-    | none => []
+  let conds (b : BindInfo) : List Tm := (b.pred.map fun p => Elab.factsOf (.app p (.loc 0))).getD []
   let bs ← tryCatch (binderInfos b (st.envBinders.take j)) fun _ => pure []
   set st
   match bs with
@@ -41189,6 +41187,10 @@ def Compile.standingNumbers (st : St) (env : Nat) : List Codes :=
 def Compile.numbersOfText (st : St) (sec : Nat) : List Codes :=
   ((st.fixedAt sec).filter fun b => b.ty == .real && (st.ofText.contains b.name || !st.envBinders.any (·.name == b.name))).map (·.name)
 
+/-- The numbers of the running text that hold for the whole article: `a` of `Throughout this paper, let $a>1$ be a real number.` -/
+def Compile.numbersOfArticle (st : St) : List Codes :=
+  (st.fixed.filter fun e => e.1 == Elab.everySection && e.2.ty == .real).map (·.2.name)
+
 /-- Whether the words `ws` in front of a range (`integers`, or none) say of its letter `v` all that is known of the number `v` in force. -/
 def Compile.saysAsMuch (st : St) (sec : Nat) (v : Codes) (ws : List Codes) : Bool :=
   let names := st.envBinders.map (·.name)
@@ -49213,7 +49215,7 @@ def olderDoubt (envs : List (Codes × Nat)) (c : CState) (s : Sentence) (r : CSt
   let st := (compileGrouped envs c { s with toks := nothing }).st
   let st := if st.curEnv == s.ctx.env then st else { st with envBinders := [] }
   let known := st.envBinders.map (·.name) ++ (st.fixedAt s.ctx.sec).map (·.name) ++ st.globs.map (·.key)
-  let find := Natural.olderRanges (Compile.saysAsMuch st s.ctx.sec) (Compile.standingNumbers st s.ctx.env) (Compile.numbersOfText st s.ctx.sec) known (Compile.valuedNumbers st) 4
+  let find := Natural.olderRanges (Compile.saysAsMuch st s.ctx.sec) (Compile.standingNumbers st s.ctx.env ++ Compile.numbersOfArticle st) (Compile.numbersOfText st s.ctx.sec) known (Compile.valuedNumbers st) 4
   let (msg, again) ← (if shown then find (Flex.displaysInline (Flex.punctuationOut s.toks)) else none).orElse fun _ => (find pieces).map fun (msg, again) => (msg, if shown then none else again)
   let at' : Compile.SentCtx := { ctx := s.ctx, target := 0, idx := c.idx }
   let same : Bool := again.any fun ts =>

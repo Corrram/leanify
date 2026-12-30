@@ -3462,10 +3462,9 @@ names of the article; `constants`: the letters among them that are numbers, `\pi
 error is the finding about its grouping, with whether each of its statements is read. `together`: the displays whose words join statements, which stand
 in the line here. `ofResult`: the letters that the result has introduced before; `given`: those that a part of the author's sentence in front of this
 one has introduced; `loose`: `Env.loose`; `ofText`: the letters of the running text that the result has not used; `indices`, `domains`: those of `Env`;
-`strange`: the letters that a sentence introduces which is not read. -/
-def read (parse : List PTok → Option Sent) (vars names constants : List Codes) (toks : List PTok) (reworded : Bool := false) (together : List (Nat × Nat) := [])
-    (ofResult given loose ofText indices : List Codes := []) (domains : List (Codes × MT) := []) (strange : List Codes := []) :
-    Option (Except (Codes × Bool) Reading) :=
+`strange`: the letters that a sentence introduces which is not read. `anewOfText`: a letter of `ofText` that a phrase of the sentence introduces is not in force. -/
+def readWith (anewOfText : Bool) (parse : List PTok → Option Sent) (vars names constants : List Codes) (toks : List PTok) (reworded : Bool) (together : List (Nat × Nat))
+    (ofResult given loose ofText indices : List Codes) (domains : List (Codes × MT)) (strange : List Codes) : Option (Except (Codes × Bool) Reading) :=
   let is := items (sentenceBody (punctuationOut toks))
   let is := match is.getLast? with | some i => if i.key == [44] then is.dropLast else is | none => is
   let pos := posOf is
@@ -3474,7 +3473,7 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let less (ls : List Codes) : List Codes := if anew.isEmpty then ls else ls.filter (!anew.contains ·)
   let ofText := less ofText
   -- (`If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, …` after `Let $x$ be a real number.` in the running text: the range introduces an `x` of its own)
-  let own := ofText.filter (Natural.phraseLetters is).contains
+  let own := if anewOfText then ofText.filter (Natural.phraseLetters is).contains else []
   let e := { envOf parse ((less vars).filter (!own.contains ·)) names constants pos reworded together (less ofResult) given (less loose) with indices := less indices, domains, unread := strange }
   let joined := has (w!"such" :: enders.filter fun w => ![w!"as", w!"so", w!"given", w!"in", w!"just"].contains w) is
   -- (`Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.`)
@@ -3558,6 +3557,17 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
         if rangeParted e x then parted is else none
       | some (.ok r) => if !r.hard && rangeParted e x true then parted is else some (.ok r)
       | r => r
+
+/-- `readWith`: a phrase introduces its letter, whatever the running text calls by it. Where a sentence is not read so, the finding is the one with the letter of the text. -/
+def read (parse : List PTok → Option Sent) (vars names constants : List Codes) (toks : List PTok) (reworded : Bool := false) (together : List (Nat × Nat) := [])
+    (ofResult given loose ofText indices : List Codes := []) (domains : List (Codes × MT) := []) (strange : List Codes := []) :
+    Option (Except (Codes × Bool) Reading) :=
+  let go (anewOfText : Bool) := readWith anewOfText parse vars names constants toks reworded together ofResult given loose ofText indices domains strange
+  match go true with
+  | some (.ok r) => some (.ok r)
+  | r => if !ofText.any (Natural.phraseLetters (items (sentenceBody (punctuationOut toks)))).contains then r else match go false with
+    | some (.ok _) => r
+    | r => r
 
 /-! ### A sentence that says the one before it again
 
