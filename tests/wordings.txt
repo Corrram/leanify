@@ -4690,7 +4690,7 @@ Let $s$ be a real number with $s>2$.
 \begin{theorem}
 Every real number $s\ge1$ is positive, and $s>1$.
 \end{theorem}
-! the subject of a statement introduces $s$ again
+! the statements of this sentence say something else in sentences of their own
 
 Let $a\ge5$ be an integer. If $a$ and $b$ are integers, then $a+b\ge b+5$.
 = Let $a\ge5$ be an integer. For every integer $b$ we have $a+b\ge b+5$.
@@ -11078,7 +11078,7 @@ Let $(x_n)$ be a sequence of real numbers. \begin{theorem} Let $f\colon\mathbb{R
 ! this sentence binds $x$ itself
 
 Let $x$ be a real number with $x>2$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x>0$, and $f(x)<1$ whenever $x<1$. \end{theorem}
-! whether the range is about both statements
+! this sentence binds $x$ itself
 
 Let $x$ be a real number. \begin{theorem} Let $A$ be a set of real numbers and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then no $x\in A$ is negative, provided that $f(x)>0$. \end{theorem}
 ! whether this is the new one or the one from before
