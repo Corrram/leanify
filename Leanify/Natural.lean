@@ -11061,9 +11061,14 @@ def orderStep (c : Ctx) (is : Items) : Step := (do
   some [say p ph!"let" ++ subjectOf p (news.map (·.1)) ++ say p ph!"be real numbers with" ++ [.mt ts]] : Option (List Items)).toList
 
 /-- The clauses of a condition with the subject of each as letters: `$x\in A$ is P` says `$x\in A$` and `$x$ is P`, and `$x\in A$ and $y\in B$ are P`,
-`$x,y\in A$ are P` say it of both. `The integer $a>m$ is P` says `$a>m$` and `the integer $a$ is P`. -/
-def splitSubjects (is : Items) : Option Items :=
+`$x,y\in A$ are P` say it of both. `The integer $a>m$ is P` says `$a>m$` and `the integer $a$ is P`. A new letter at the other end of a bound (not `known`) is one of the numbers too, `b` of
+`$a<b$ and $c>0$ are integers`; whether `$a<b$ and $c>0$ are even` says it of `b`, the words leave open. -/
+def splitSubjects (known : Codes → Bool) (is : Items) : Option Items :=
   let verbs : List Codes := [w!"is", w!"are"]
+  let constants : List Codes := [w!"\\pi", w!"\\infty", w!"e"]
+  let ends (d : List PTok) : List (List PTok) := (chainTerms (d.length + 1) d).filter fun x => (single (formulaOf 0 x)).any fun v => !known v && !constants.contains v
+  let numbers (r : Items) : Bool := (r.takeWhile fun x => match x with | .wd w _ => ![w!"with", w!"such", w!"satisfying", w!"and", w!"or"].contains w | _ => false).getLast?.any
+    (·.isIn [w!"integers", w!"numbers", w!"primes", w!"rationals", w!"naturals", w!"reals", w!"irrationals"])
   let rec go : Nat → Items → Items → Bool → Items × Bool
     | 0, is, acc, ch => (acc.reverse ++ is, ch)
     | _ + 1, [], acc, ch => (acc.reverse, ch)
@@ -11080,6 +11085,9 @@ def splitSubjects (is : Items) : Option Items :=
               subjectStarts (v0 == w!"is") acc.reverse then
             let ns := said.flatMap fun o => match o with | some (ns, _, _) => ns | none => []
             if (v0 == w!"are") != (ns.length ≥ 2) then go f r (i :: acc) ch else
+            let more := v0 == w!"are" && said.any fun o => match o with | some (_, 3, d) => !(ends d).isEmpty | _ => false
+            if more && !numbers (v.drop 1) then go f r (i :: acc) ch else
+            let ns := if !more then ns else said.flatMap fun o => match o with | some (ns, k, d) => ns ++ (if k == 3 then ends d else []) | none => []
             -- (`and` between the conditions)
             let front := (objs.map fun t => [Item.mt t]).intersperse (say i.pos ph!"and")
             -- (`the integer $a>m$ is even`: the noun goes with the letter)
@@ -11096,7 +11104,8 @@ def splitSubjects (is : Items) : Option Items :=
 
 /-- `If $U\subseteq X$ is open and $V\subseteq X$ is open, then …`, `Suppose that $x,y\in G$ are central.`, `$A$ if $x\in B$ is …`: the condition with
 its subjects as letters (`splitSubjects`). -/
-def subjectStep (is : Items) : Step :=
+def subjectStep (c : Ctx) (is : Items) : Step :=
+  let splitSubjects := splitSubjects fun v => c.avoid.contains v || c.given.contains v
   let one (o : Option Items) : Step := match o with | some r => [[r]] | none => []
   match after [ph!"suppose that", ph!"assume that", ph!"we assume that", ph!"suppose", ph!"assume"] is with
   | some r => one ((splitSubjects r).map (say (posOf is) ph!"suppose that" ++ ·))
@@ -13095,7 +13104,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
       if !hyp.isEmpty || starts ph!"suppose" is || starts ph!"assume" is then cleanStep is ++ hyp else
       signatureToLet c is ++ claim is
     | _ => if c.inResult || c.inProof then claim is else []
-  let known := if !refuting.isEmpty then known else (if defines is then [] else ownWhereStep is ++ whereFirst c toks) ++ phraseSteps c is ++ relativeStep is ++ (rangeWithConditions c.avoid false is).toList.map ([·]) ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep is
+  let known := if !refuting.isEmpty then known else (if defines is then [] else ownWhereStep is ++ whereFirst c toks) ++ phraseSteps c is ++ relativeStep is ++ (rangeWithConditions c.avoid false is).toList.map ([·]) ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep c is
   let known := if !refuted.isEmpty then known else match thatIsStep is with
     | [] => if (unclearRestatement (c.defining || !(c.inResult || c.inProof)) toks).isSome then [] else restatedStep c is ++ known ++ restatedAlone c is
     | v => v

@@ -11465,7 +11465,7 @@ def knownInChain (known : Codes → Bool) (names : List (Codes × List MTok)) (c
 /-- What a phrase with a chain after a plural noun introduces. `for all integers $m<n$` and `there are real numbers $x<y$ with $φ$` introduce every letter that is not in force
 (`known`) and no constant (`constantOfChain`), each an object of the noun phrase; the chain is a condition on them. A letter in force keeps its meaning
 (`there is an integer $N$ such that for all integers $n>N$ …`, `for all integers $n\le k\le 2n$`), but behind a number and in front of new letters alone it is one of the phrase
-(`for all real numbers $0<x<y$` after `Let $x>3$ be a real number.`). If all of them are in force, the words do not say what the phrase introduces;
+(`for all real numbers $0<x<y$` after `Let $x>3$ be a real number.`), and so where the noun says of it what nothing says yet (`renewsFirst`). If all of them are in force, the words do not say what the phrase introduces;
 and so for a letter that an earlier claim of the result introduced (`takenUp`).
 In a hypothesis (`named`, the letters that its statement names) a new letter that the statement does not name is one number, as `M` in `for all
 $x>M$`: these are returned apart. `range`: the phrase is one for all objects, and a letter of another kind is bound as behind `every` (`ofTheNoun`); not in
@@ -21196,9 +21196,40 @@ def lettersOfRange (sc : Scope) (own : List Codes) (r s : List MT) (sides : Bool
 def renewsOfText (st : St) (names : List Codes) (v : Codes) : Bool := st.boundIn.contains (st.curEnv, v) && !st.boundOutside v &&
   (names.filter (· == v)).length ≤ (st.textLetters.filter (· == v)).length
 
+/-- Whether the words `b` say something of the letter `v` in force that the phrase which has introduced it does not say: `positive integers` of an integer, `integers` of a real
+number. -/
+def saysMoreOf (v : Codes) (b : Bind) : M Bool := do
+  let st ← get
+  let some j := st.envBinders.findIdx? (·.name == v) | return false
+  let some old := st.envBinders[j]? | return false
+  let conds (b : BindInfo) : List Tm := match b.pred with
+    | some p => Tm.conjuncts (Elab.atLetter p)
+    | none => []
+  let bs ← tryCatch (binderInfos b (st.envBinders.take j)) fun _ => pure []
+  set st
+  match bs with
+  | [new] => pure (old.ty != new.ty || !(conds new).all (conds old).contains)
+  | _ => pure false
+
+/-- Whether the noun phrase `np` in the plural introduces the first letter of its chain anew, though an earlier sentence has introduced it: all other letters of the chain are new, and the noun
+says of the first one what nothing says of it yet (`for all positive integers $a<b$` after `Let $a$ be an integer.`), or there are two such objects (`there are integers $a<b$ with …`). Not a
+letter that the sentence itself has introduced (`for every real number $x$ and all integers $x<n$`). -/
+def renewsFirst (every : Bool) (sc : Scope) (np : List Chunk) : M (Option Codes) := do
+  let some (phrase, (v, ts) :: others, .chain (.id a) rs :: _) := pluralChain np (ne := !every) every | return none
+  let st ← get
+  let times (l : List Codes) : Nat := (l.filter (· == v)).length
+  let earlier : Bool := (st.standing.contains v || st.textLetters.contains v) &&
+    times (sc.map (·.1)) ≤ times (st.envBinders.map (·.name)) + times st.textLetters
+  if a != v || others.isEmpty || !earlier || rs.length != others.length || !rs.all (fun x => x.2 matches .id _) then return none
+  for (_, us) in others do
+    let some m := Grammar.readFormula us | return none
+    if (← newLetters sc m).isEmpty then return none
+  if (!every && others.length == 1) || (← saysMoreOf v (.noun (phrase ts))) then return some v
+  return none
+
 /-- `pluralBind` in the scope `sc`: a letter that a sentence introduced which is not read is not defined. A letter that an earlier claim of the result
 introduced is new in a phrase for every object (`every`), if that makes no difference; else the words do not say it. A letter of the running text that the
-sentence introduces itself is new (`renewsOfText`). -/
+sentence introduces itself is new (`renewsOfText`), and so is a first letter of which the noun says more than is known (`renewsFirst`). -/
 def pluralIn (every : Bool) (sc : Scope) (named : Option (List Codes)) (b : Bind) : M (List Codes × Bind) := do
   let nps : List (List Chunk) := match b with
     | .noun np | .hyp (.noun np) => [np]
@@ -21216,9 +21247,10 @@ def pluralIn (every : Bool) (sc : Scope) (named : Option (List Codes)) (b : Bind
   -- (`There is an integer $N$ with $N>c$. For all integers $n\ge N$ we have …`, `for all integers $n>N+1$`: the object of the sentence before)
   let older (v : Codes) : Bool := st.unreadHere v || (st.existsNow.contains v && !st.madeNew.contains v)
   let mut known : List Codes := []
+  let anew ← nps.filterMapM (renewsFirst every sc)
   for (v, ts) in names do
     let some m := Grammar.readFormula ts | continue
-    let new := renewsOfText st (sc.map (·.1)) v || !(← newLetters sc m).isEmpty
+    let new := anew.contains v || renewsOfText st (sc.map (·.1)) v || !(← newLetters sc m).isEmpty
     if !new && !loose v then known := v :: known
     if new && older v && !(nps.any fun np => (namesOf np).head?.any (·.1 == v)) then fail E.undefined v
   -- (`all integers $n>N+1$`: a number `N` that an earlier claim has introduced)
