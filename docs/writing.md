@@ -14695,7 +14695,6 @@ These sentences are read, and an author may mean something else:
 | `$x<e+1$ for all $x<e<\pi$` | about every `x` and every number `e` between `x` and `$\pi$` | `for all $x<\exp(1)$` |
 | `If $x>0\mathit{ and }x<1$, then …` | the group is one more letter, a factor | `$x>0\text{ and }x<1$` |
 | `Suppose that \[ k>0, \qquad x<k. \]`, `Suppose that $k>0\land x<k$.`, where nothing introduces `k` | about an integer `k`: beside another condition its name decides | `Let $k$ be a real number.` in front |
-| `The prime $p$ is odd, because $p=2$ if $p$ is even.` | the reason is about every number `p` | `Let $p$ be a prime.` in front |
 | `Then $x^2\ge0$ and $x>1$ implies $x-1>0$, that is, $2x-2>0$.` | `$2x-2>0$` for every `x`, without the condition | `Then $x^2\ge0$. If $x>1$, then $x-1>0$, that is, $2x-2>0$.` |
 | `Then $f(1)<7$ for every real number $c$ with $c>0$ and $f(x)\le c$ for all $x>c$.`: the statement in front of the range does not name `$c$` | two statements, the second one about every `$c$` | the range in front: `Then for every real number $c$ with $c>0$ and $f(x)\le c$ for all $x>c$ we have $f(1)<7$.` |
 | `An integer $n$ is called nice if there is an integer $k$ such that $n=2k$, and $k>3$ if and only if $n>1$.` | `n` is nice if and only if (`n>1` if and only if there is such a `k`) | `… such that $n=2k$ and $(k>3\iff n>1)$` |
@@ -14787,6 +14786,7 @@ These sentences are read, and an author may mean something else:
 | `Then $A$ is bounded, since $\lvert x\rvert\le1$ whenever $x\in A$.` | `Then $A$ is bounded, since $\lvert x\rvert\le1$ for all $x\in A$.` |
 | `Then $x^2\ge0$, $x>1$ implies $x^3>1$, and $\lvert x\rvert\ge0$.` | a sentence for the implication: `If $x>1$, then $x^3>1$.` |
 | `$x^2>0$ unless $x=0$, because $x>0$ or $x<0$ or $x=0$` | the reason first: `Since $x>0$ or $x<0$ or $x=0$, we have $x^2>0$ unless $x=0$.` |
+| `The prime $p$ is odd, because $p=2$ if $p$ is even.` | the letter in a sentence of its own: `Let $p$ be a prime. Then $p$ is odd, because $p=2$ if $p$ is even.` |
 | `Then $x>0$ if $x>1$.` in one formula: `$x>0\text{ if }x>1$`, `$x>1\text{ and }y>2$`, `$\{x : x>1\text{ or }x<0\}$` | the words between the formulas; `$\{x : x>1,\ x\ne2\}$`, `the set of all real numbers $x$ with $x>1$ or $x<0$`. In a display, these words are read |
 | `Then $f(2)>g(2)$ for all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>g(x)$ for all $x>1$.` | the range in front: `For all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with …, we have $f(2)>g(2)$.` |
 | `If $n$ has a divisor $d$ and $d>1$, then …`, `… whenever $f$ has a zero $a$ and $a>1$.` | `If $n$ has a divisor $d>1$, then …`, `… whenever $f$ has a zero $a$ with $a>1$.` |
