@@ -1,5 +1,5 @@
-tests/GapModulePrecomposition/article.tex:8:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{ModulePrecompositionFunctor}=\operatorname{ModulePrecompositionImage}
-tests/GapModulePrecomposition/article.tex:12:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{ModulePrecompositionObject}=\operatorname{ModulePrecompositionImage}
+tests/GapModulePrecomposition/article.tex:8:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{PresheafPrecompositionInput}(X),\ \operatorname{ModulePrecompositionFunctor}(y)=\operatorname{ModulePrecompositionImage}(y)
+tests/GapModulePrecomposition/article.tex:12:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{PresheafPrecompositionInput}(X),\ \operatorname{ModulePrecompositionObject}(y)=\operatorname{ModulePrecompositionImage}(y)
 tests/GapModulePrecomposition/article.tex: 0 definitions, 2 claims
   results: 4 compiled, 0 failed, 0 prose (of 4)
   all: 4 compiled, 0 failed, 0 prose (of 4)

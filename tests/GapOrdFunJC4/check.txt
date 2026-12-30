@@ -1,12 +1,12 @@
-tests/GapOrdFunJC4/article.tex:15:1: info: claim 0: \operatorname{FullyFaithful}(\operatorname{ForgetFinPartOrdToPartOrd}(x\mapsto \top)(x\mapsto \top))
-tests/GapOrdFunJC4/article.tex:19:1: info: claim 1: \operatorname{FullyFaithful}(\operatorname{ForgetFinBoolAlgToBoolAlg}(x\mapsto \top)(x\mapsto \top))
-tests/GapOrdFunJC4/article.tex:23:1: info: claim 2: \operatorname{FullyFaithful}(\operatorname{ForgetFinBddDistLatToBddDistLat}(x\mapsto \top)(x\mapsto \top))
-tests/GapOrdFunJC4/article.tex:27:1: info: claim 3: \operatorname{Faithful}(\operatorname{ForgetFrmToLat}(x\mapsto \top)(x\mapsto \top))
-tests/GapOrdFunJC4/article.tex:31:1: info: claim 4: \operatorname{Faithful}(\operatorname{ForgetCompleteLatToBddLat}(x\mapsto \top)(x\mapsto \top))
-tests/GapOrdFunJC4/article.tex:35:1: info: claim 5: \operatorname{Faithful}(\operatorname{ForgetSemilatSupToPartOrd}(x\mapsto \top)(x\mapsto \top))
-tests/GapOrdFunJC4/article.tex:39:1: info: claim 6: \operatorname{Faithful}(\operatorname{ForgetSemilatInfToPartOrd}(x\mapsto \top)(x\mapsto \top))
-tests/GapOrdFunJC4/article.tex:43:1: info: claim 7: \operatorname{Faithful}(\operatorname{ForgetPartOrdEmbToPartOrd}(x\mapsto \top)(x\mapsto \top))
-tests/GapOrdFunJC4/article.tex:47:602: info: claim 8: \forall x\in \operatorname{UFunctorOf}(\operatorname{JCLatOf})(\operatorname{JFSetCatOf}),\ \forall y\in \operatorname{UFunctorOf}(\operatorname{JCPartOrdOf})(\operatorname{JFSetCatOf}),\ \forall z\in \operatorname{UFunctorOf}(\operatorname{JCLatOf})(\operatorname{JCPartOrdOf})\text{ with }z=\operatorname{ForgetLatToPartOrd}(s\mapsto \top)(s\mapsto \top),\ y=\operatorname{ForgetPartOrdToSet}(s\mapsto \top)(s\mapsto \top)\Rightarrow x=\operatorname{ForgetLatToSet}(s\mapsto \top)(s\mapsto \top)\Rightarrow y\circ z=x
+tests/GapOrdFunJC4/article.tex:15:1: info: claim 0: \operatorname{FullyFaithful}(\operatorname{ForgetFinPartOrdToPartOrd}(\operatorname{JCFinPartOrdOf})(\operatorname{JCPartOrdOf}))
+tests/GapOrdFunJC4/article.tex:19:1: info: claim 1: \operatorname{FullyFaithful}(\operatorname{ForgetFinBoolAlgToBoolAlg}(\operatorname{JCFinBoolAlgOf})(\operatorname{JCBoolAlgOf}))
+tests/GapOrdFunJC4/article.tex:23:1: info: claim 2: \operatorname{FullyFaithful}(\operatorname{ForgetFinBddDistLatToBddDistLat}(\operatorname{JCFinBddDistLatOf})(\operatorname{JCBddDistLatOf}))
+tests/GapOrdFunJC4/article.tex:27:1: info: claim 3: \operatorname{Faithful}(\operatorname{ForgetFrmToLat}(\operatorname{JCFrmOf})(\operatorname{JCLatOf}))
+tests/GapOrdFunJC4/article.tex:31:1: info: claim 4: \operatorname{Faithful}(\operatorname{ForgetCompleteLatToBddLat}(\operatorname{JCCompleteLatOf})(\operatorname{JCBddLatOf}))
+tests/GapOrdFunJC4/article.tex:35:1: info: claim 5: \operatorname{Faithful}(\operatorname{ForgetSemilatSupToPartOrd}(\operatorname{JCSemilatSupOf})(\operatorname{JCPartOrdOf}))
+tests/GapOrdFunJC4/article.tex:39:1: info: claim 6: \operatorname{Faithful}(\operatorname{ForgetSemilatInfToPartOrd}(\operatorname{JCSemilatInfOf})(\operatorname{JCPartOrdOf}))
+tests/GapOrdFunJC4/article.tex:43:1: info: claim 7: \operatorname{Faithful}(\operatorname{ForgetPartOrdEmbToPartOrd}(\operatorname{JCPartOrdEmbOf})(\operatorname{JCPartOrdOf}))
+tests/GapOrdFunJC4/article.tex:47:602: info: claim 8: \forall x\in \operatorname{UFunctorOf}(\operatorname{JCLatOf})(\operatorname{JFSetCatOf}),\ \forall y\in \operatorname{UFunctorOf}(\operatorname{JCPartOrdOf})(\operatorname{JFSetCatOf}),\ \forall z\in \operatorname{UFunctorOf}(\operatorname{JCLatOf})(\operatorname{JCPartOrdOf})\text{ with }z=\operatorname{ForgetLatToPartOrd}(\operatorname{JCLatOf})(\operatorname{JCPartOrdOf}),\ y=\operatorname{ForgetPartOrdToSet}(\operatorname{JCPartOrdOf})(\operatorname{JFSetCatOf})\land x=\operatorname{ForgetLatToSet}(\operatorname{JCLatOf})(\operatorname{JFSetCatOf})\Rightarrow y\circ z=x
 tests/GapOrdFunJC4/article.tex:51:1: info: claim 9: \operatorname{CategoryTheory.Limits.HasLimits}(\operatorname{JCOmegaCPOOf})
 tests/GapOrdFunJC4/article.tex: 0 definitions, 10 claims
   results: 16 compiled, 0 failed, 0 prose (of 16)

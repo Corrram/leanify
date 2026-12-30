@@ -1,5 +1,5 @@
-tests/GapAdditiveHomotopyEquivImages/article.tex:8:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{AdditiveHomotopyEquivForward}=\operatorname{AdditiveHomotopyEquivImageForward}
-tests/GapAdditiveHomotopyEquivImages/article.tex:12:94: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{AdditiveHomotopyEquivBackward}=\operatorname{AdditiveHomotopyEquivImageBackward}
+tests/GapAdditiveHomotopyEquivImages/article.tex:8:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \forall y\in \operatorname{AdditiveHomotopyEquivInput}(X),\ \operatorname{AdditiveHomotopyEquivForward}(y)=\operatorname{AdditiveHomotopyEquivImageForward}(y)
+tests/GapAdditiveHomotopyEquivImages/article.tex:12:94: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \forall y\in \operatorname{AdditiveHomotopyEquivInput}(X),\ \operatorname{AdditiveHomotopyEquivBackward}(y)=\operatorname{AdditiveHomotopyEquivImageBackward}(y)
 tests/GapAdditiveHomotopyEquivImages/article.tex: 0 definitions, 2 claims
   results: 6 compiled, 0 failed, 0 prose (of 6)
   all: 6 compiled, 0 failed, 0 prose (of 6)

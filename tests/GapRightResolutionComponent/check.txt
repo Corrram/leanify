@@ -1,4 +1,4 @@
-tests/GapRightResolutionComponent/article.tex:10:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{NewCat3248QMapped}=\operatorname{NewCat3248QImage}
+tests/GapRightResolutionComponent/article.tex:10:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFNewCat3248QInputOf}(X),\ \operatorname{NewCat3248QMapped}(y)=\operatorname{NewCat3248QImage}(y)
 tests/GapRightResolutionComponent/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

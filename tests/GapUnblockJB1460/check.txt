@@ -1,4 +1,4 @@
-tests/GapUnblockJB1460/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \operatorname{compactSequenceMetricPoint}=\operatorname{compactSequenceMetricDifference}
+tests/GapUnblockJB1460/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompactSequenceMetricOf}(X),\ \operatorname{compactSequenceMetricPoint}(y)=\operatorname{compactSequenceMetricDifference}(y)
 tests/GapUnblockJB1460/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompactSequenceMetricOf}(X),\ \operatorname{compactSequenceMetricBound}(y)
 tests/GapUnblockJB1460/article.tex: 0 definitions, 2 claims
   results: 4 compiled, 0 failed, 0 prose (of 4)

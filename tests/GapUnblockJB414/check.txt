@@ -1,6 +1,6 @@
-tests/GapUnblockJB414/article.tex:15:88: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{altPullbackCLM}=\operatorname{alternatingPullback}
-tests/GapUnblockJB414/article.tex:19:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{altConjCLM}=\operatorname{alternatingConjugate}
-tests/GapUnblockJB414/article.tex:23:86: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{altSeparateCLM}=\operatorname{altConjCLM}
+tests/GapUnblockJB414/article.tex:15:88: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAlternatingActionOf}(X),\ \operatorname{altPullbackCLM}(y)=\operatorname{alternatingPullback}(y)
+tests/GapUnblockJB414/article.tex:19:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAlternatingSymmetryOf}(X),\ \operatorname{altConjCLM}(y)=\operatorname{alternatingConjugate}(y)
+tests/GapUnblockJB414/article.tex:23:86: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAlternatingSymmetryOf}(X),\ \operatorname{altSeparateCLM}(y)=\operatorname{altConjCLM}(y)
 tests/GapUnblockJB414/article.tex: 0 definitions, 3 claims
   results: 6 compiled, 0 failed, 0 prose (of 6)
   all: 6 compiled, 0 failed, 0 prose (of 6)

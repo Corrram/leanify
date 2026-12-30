@@ -1,5 +1,5 @@
-tests/GapAlternatingShearMaps/article.tex:8:89: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{ModuleAlternatingDesc}=\operatorname{ModuleAlternatingComposite}
-tests/GapAlternatingShearMaps/article.tex:12:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{ModuleAlternatingComposite}=\operatorname{ModuleAlternatingDirect}
+tests/GapAlternatingShearMaps/article.tex:8:89: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{ModuleAlternatingInput}(X),\ \operatorname{ModuleAlternatingDesc}(y)=\operatorname{ModuleAlternatingComposite}(y)
+tests/GapAlternatingShearMaps/article.tex:12:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{ModuleAlternatingInput}(X),\ \operatorname{ModuleAlternatingComposite}(y)=\operatorname{ModuleAlternatingDirect}(y)
 tests/GapAlternatingShearMaps/article.tex: 0 definitions, 2 claims
   results: 4 compiled, 0 failed, 0 prose (of 4)
   all: 4 compiled, 0 failed, 0 prose (of 4)

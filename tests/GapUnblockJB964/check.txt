@@ -1,4 +1,4 @@
-tests/GapUnblockJB964/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{topDiagramValue}=\operatorname{topDiagramBase}
+tests/GapUnblockJB964/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBTopDiagramOf}(X),\ \operatorname{topDiagramValue}(y)=\operatorname{topDiagramBase}(y)
 tests/GapUnblockJB964/article.tex:19:77: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBTopDiagramOf}(X),\ \operatorname{topDiagramLimit}(y)
 tests/GapUnblockJB964/article.tex:23:77: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBTopDiagramOf}(X),\ \operatorname{topDiagramForgotten}(y)
 tests/GapUnblockJB964/article.tex:27:77: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBTopDiagramOf}(X),\ \operatorname{topDiagramCoinduced}(y)

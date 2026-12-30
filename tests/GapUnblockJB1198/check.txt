@@ -1,4 +1,4 @@
-tests/GapUnblockJB1198/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \operatorname{borelCantorCodingValue}=\operatorname{borelCantorCodingBase}
+tests/GapUnblockJB1198/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBBorelCantorCodingOf}(X),\ \operatorname{borelCantorCodingValue}(y)=\operatorname{borelCantorCodingBase}(y)
 tests/GapUnblockJB1198/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBBorelCantorCodingOf}(X),\ \operatorname{borelCantorCodingForward}(y)
 tests/GapUnblockJB1198/article.tex: 0 definitions, 2 claims
   results: 4 compiled, 0 failed, 0 prose (of 4)

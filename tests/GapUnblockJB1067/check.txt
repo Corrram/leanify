@@ -1,4 +1,4 @@
-tests/GapUnblockJB1067/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \operatorname{snowMetricRule}=\operatorname{snowMetricBase}
+tests/GapUnblockJB1067/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBSnowMetricOf}(X),\ \operatorname{snowMetricRule}(y)=\operatorname{snowMetricBase}(y)
 tests/GapUnblockJB1067/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBSnowMetricOf}(X),\ \operatorname{snowMetricHomeo}(y)
 tests/GapUnblockJB1067/article.tex:23:76: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBSnowMetricOf}(X),\ \operatorname{snowMetricUniform}(y)
 tests/GapUnblockJB1067/article.tex: 0 definitions, 3 claims

@@ -1,4 +1,4 @@
-tests/GapUnblockJB1242/article.tex:15:70: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{symTensorTestValue}=\operatorname{symTensorTestBase}
+tests/GapUnblockJB1242/article.tex:15:70: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBSymTensorTestOf}(X),\ \operatorname{symTensorTestValue}(y)=\operatorname{symTensorTestBase}(y)
 tests/GapUnblockJB1242/article.tex:19:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBSymTensorTestOf}(X),\ \operatorname{symTensorTestPerm}(y)
 tests/GapUnblockJB1242/article.tex:23:70: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBSymTensorTestOf}(X),\ \operatorname{symTensorTestEq}(y)
 tests/GapUnblockJB1242/article.tex: 0 definitions, 3 claims

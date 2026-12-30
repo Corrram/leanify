@@ -1,4 +1,4 @@
-tests/GapUnblockJB1320/article.tex:15:66: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \operatorname{matrixIdealTestValue}=\operatorname{matrixIdealTestBase}
+tests/GapUnblockJB1320/article.tex:15:66: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JBMatrixIdealTestOf}(X),\ \operatorname{matrixIdealTestValue}(y)=\operatorname{matrixIdealTestBase}(y)
 tests/GapUnblockJB1320/article.tex:19:66: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JBMatrixIdealTestOf}(X),\ \operatorname{matrixIdealTestOrder}(y)
 tests/GapUnblockJB1320/article.tex:23:66: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JBMatrixIdealTestOf}(X),\ \operatorname{matrixIdealTestRecover}(y)
 tests/GapUnblockJB1320/article.tex: 0 definitions, 3 claims

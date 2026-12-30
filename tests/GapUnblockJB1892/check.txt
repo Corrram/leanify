@@ -1,4 +1,4 @@
-tests/GapUnblockJB1892/article.tex:15:93: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \operatorname{compactBoundLawFirst}=\operatorname{compactBoundLawSecond}
+tests/GapUnblockJB1892/article.tex:15:93: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompactBoundLawOf}(X),\ \operatorname{compactBoundLawFirst}(y)=\operatorname{compactBoundLawSecond}(y)
 tests/GapUnblockJB1892/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

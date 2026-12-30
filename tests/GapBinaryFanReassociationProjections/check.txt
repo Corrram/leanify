@@ -1,4 +1,4 @@
-tests/GapBinaryFanReassociationProjections/article.tex:10:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{BiFaReasQMapped}=\operatorname{BiFaReasQImage}
+tests/GapBinaryFanReassociationProjections/article.tex:10:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFBiFaReasQInputOf}(X),\ \operatorname{BiFaReasQMapped}(y)=\operatorname{BiFaReasQImage}(y)
 tests/GapBinaryFanReassociationProjections/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

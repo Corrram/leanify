@@ -1,4 +1,4 @@
-tests/GapUnblockJB1856/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{LinearOrder}(X)\Rightarrow \operatorname{lexicalCutLeft}=\operatorname{lexicalCutLeftRel}
+tests/GapUnblockJB1856/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{LinearOrder}(X)\Rightarrow \forall y\in \operatorname{JBLexicalCutOf}(X),\ \operatorname{lexicalCutLeft}(y)=\operatorname{lexicalCutLeftRel}(y)
 tests/GapUnblockJB1856/article.tex:19:77: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{LinearOrder}(X)\Rightarrow \forall y\in \operatorname{JBLexicalCutOf}(X),\ \operatorname{lexicalCutLeftRecover}(y)
 tests/GapUnblockJB1856/article.tex:23:77: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{LinearOrder}(X)\Rightarrow \forall y\in \operatorname{JBLexicalCutOf}(X),\ \operatorname{lexicalCutLeftOrder}(y)
 tests/GapUnblockJB1856/article.tex: 0 definitions, 3 claims

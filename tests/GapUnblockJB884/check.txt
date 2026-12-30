@@ -1,4 +1,4 @@
-tests/GapUnblockJB884/article.tex:15:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{nerveComparisonWeight}=\operatorname{nerveComparisonEdge}
+tests/GapUnblockJB884/article.tex:15:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBNerveComparisonOf}(X),\ \operatorname{nerveComparisonWeight}(y)=\operatorname{nerveComparisonEdge}(y)
 tests/GapUnblockJB884/article.tex:19:74: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBNerveComparisonOf}(X),\ \operatorname{nerveComparisonDescent}(y)
 tests/GapUnblockJB884/article.tex:23:74: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBNerveComparisonOf}(X),\ \operatorname{nerveComparisonLift}(y)
 tests/GapUnblockJB884/article.tex:27:74: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBNerveComparisonOf}(X),\ \operatorname{nerveComparisonSource}(y)

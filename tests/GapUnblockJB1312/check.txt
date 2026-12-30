@@ -1,4 +1,4 @@
-tests/GapUnblockJB1312/article.tex:15:72: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{multilinearImageValue}=\operatorname{multilinearImageBase}
+tests/GapUnblockJB1312/article.tex:15:72: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBMultilinearImageOf}(X),\ \operatorname{multilinearImageValue}(y)=\operatorname{multilinearImageBase}(y)
 tests/GapUnblockJB1312/article.tex:19:72: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBMultilinearImageOf}(X),\ \operatorname{multilinearImageMember}(y)
 tests/GapUnblockJB1312/article.tex:23:72: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBMultilinearImageOf}(X),\ \operatorname{multilinearImageScale}(y)
 tests/GapUnblockJB1312/article.tex: 0 definitions, 3 claims

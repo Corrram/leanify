@@ -1,4 +1,4 @@
-tests/GapUnblockJB944/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{pointGermValue}=\operatorname{pointGermBase}
+tests/GapUnblockJB944/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPointGermOf}(X),\ \operatorname{pointGermValue}(y)=\operatorname{pointGermBase}(y)
 tests/GapUnblockJB944/article.tex:19:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPointGermOf}(X),\ \operatorname{pointGermSum}(y)
 tests/GapUnblockJB944/article.tex:23:80: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPointGermOf}(X),\ \operatorname{pointGermProduct}(y)
 tests/GapUnblockJB944/article.tex:27:80: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBPointGermOf}(X),\ \operatorname{pointGermRing}(y)

@@ -15,7 +15,7 @@ tests/GapDeviceY11/article.tex:67:113: info: claim 13: \forall X\in \mathrm{Type
 tests/GapDeviceY11/article.tex:71:64: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasBinaryCoproducts}(X)\Rightarrow \forall y\in X,\ \operatorname{Epi}(\operatorname{Codiag}(y))
 tests/GapDeviceY11/article.tex:75:78: info: claim 15: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasBinaryCoproducts}(X)\Rightarrow \forall y\in X,\ \forall z\in X\text{ with }\operatorname{Epi}(\operatorname{CoprodFst}(y)(z)),\ \operatorname{Epi}(\operatorname{CoprodFst}(y)(z))
 tests/GapDeviceY11/article.tex:79:64: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.EnoughInjectives}(X)\Rightarrow \forall y\in X,\ \operatorname{Mono}(\operatorname{YInjectiveIotaOf}(y))
-tests/GapDeviceY11/article.tex:83:50: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.HasSubobjectClassifier}(X)\Rightarrow \operatorname{Mono}(\operatorname{SubobjectTruth}(y\mapsto \top))\Rightarrow \operatorname{Mono}(\operatorname{SubobjectTruth}(y\mapsto \top))
+tests/GapDeviceY11/article.tex:83:50: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.HasSubobjectClassifier}(X)\land \operatorname{Mono}(\operatorname{SubobjectTruth}(X))\Rightarrow \operatorname{Mono}(\operatorname{SubobjectTruth}(X))
 tests/GapDeviceY11/article.tex: 0 definitions, 18 claims
   results: 39 compiled, 0 failed, 0 prose (of 39)
   all: 39 compiled, 0 failed, 0 prose (of 39)

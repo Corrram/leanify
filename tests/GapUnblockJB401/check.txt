@@ -1,5 +1,5 @@
-tests/GapUnblockJB401/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{simplicialAugForward}=\operatorname{simplicialAugDual}
-tests/GapUnblockJB401/article.tex:19:104: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{simplicialAugBackward}=\operatorname{simplicialAugRestore}
+tests/GapUnblockJB401/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JEAugmentedSimplicialOf}(X),\ \operatorname{simplicialAugForward}(y)=\operatorname{simplicialAugDual}(y)
+tests/GapUnblockJB401/article.tex:19:104: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBOppAugmentedOf}(X),\ \operatorname{simplicialAugBackward}(y)=\operatorname{simplicialAugRestore}(y)
 tests/GapUnblockJB401/article.tex:23:77: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JEAugmentedSimplicialOf}(X),\ \operatorname{simplicialAugUnit}(y)
 tests/GapUnblockJB401/article.tex:27:104: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBOppAugmentedOf}(X),\ \operatorname{simplicialAugCounit}(y)
 tests/GapUnblockJB401/article.tex:31:104: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBOppAugmentedOf}(X),\ \operatorname{simplicialAugRecovery}(y)

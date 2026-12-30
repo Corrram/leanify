@@ -1,4 +1,4 @@
-tests/GapUnblockJB1843/article.tex:15:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow \operatorname{monotoneIterationGreat}=\operatorname{monotoneIterationGreatest}
+tests/GapUnblockJB1843/article.tex:15:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow \forall y\in \operatorname{JBMonotoneIterationOf}(X),\ \operatorname{monotoneIterationGreat}(y)=\operatorname{monotoneIterationGreatest}(y)
 tests/GapUnblockJB1843/article.tex:19:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow \forall y\in \operatorname{JBMonotoneIterationOf}(X),\ \operatorname{monotoneIterationBound}(y)
 tests/GapUnblockJB1843/article.tex:23:78: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow \forall y\in \operatorname{JBMonotoneIterationOf}(X),\ \operatorname{monotoneIterationIdentity}(y)
 tests/GapUnblockJB1843/article.tex: 0 definitions, 3 claims

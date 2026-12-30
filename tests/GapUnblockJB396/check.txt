@@ -1,6 +1,6 @@
-tests/GapUnblockJB396/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{towerLift}=\operatorname{towerUncurry}
-tests/GapUnblockJB396/article.tex:19:75: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{towerCurry}=\operatorname{towerLCurry}
-tests/GapUnblockJB396/article.tex:23:73: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{towerHomMap}=\operatorname{towerMapPair}
+tests/GapUnblockJB396/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBTowerBilinearOf}(X),\ \operatorname{towerLift}(y)=\operatorname{towerUncurry}(y)
+tests/GapUnblockJB396/article.tex:19:75: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBTowerLinearOf}(X),\ \operatorname{towerCurry}(y)=\operatorname{towerLCurry}(y)
+tests/GapUnblockJB396/article.tex:23:73: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBTowerArrowsOf}(X),\ \operatorname{towerHomMap}(y)=\operatorname{towerMapPair}(y)
 tests/GapUnblockJB396/article.tex: 0 definitions, 3 claims
   results: 6 compiled, 0 failed, 0 prose (of 6)
   all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,4 +1,4 @@
-tests/GapUnblockJB685/article.tex:15:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{splitProjection}=\operatorname{splitResidual}
+tests/GapUnblockJB685/article.tex:15:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBSplitRightOf}(X),\ \operatorname{splitProjection}(y)=\operatorname{splitResidual}(y)
 tests/GapUnblockJB685/article.tex:19:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBTopComplementOf}(X),\ \operatorname{topLeft}(y)
 tests/GapUnblockJB685/article.tex:23:80: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBTopComplementOf}(X),\ \operatorname{topRight}(y)
 tests/GapUnblockJB685/article.tex: 0 definitions, 3 claims

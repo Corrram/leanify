@@ -1,4 +1,4 @@
-tests/GapUnblockJB1128/article.tex:15:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{chartTransitionValue}=\operatorname{chartTransitionBase}
+tests/GapUnblockJB1128/article.tex:15:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBChartTransitionOf}(X),\ \operatorname{chartTransitionValue}(y)=\operatorname{chartTransitionBase}(y)
 tests/GapUnblockJB1128/article.tex:19:81: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBChartTransitionOf}(X),\ \operatorname{chartTransitionRestr}(y)
 tests/GapUnblockJB1128/article.tex:23:81: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBChartTransitionOf}(X),\ \operatorname{chartTransitionCriterion}(y)
 tests/GapUnblockJB1128/article.tex: 0 definitions, 3 claims
