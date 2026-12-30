@@ -98,7 +98,7 @@ compiler; the first check also builds the checker, which takes a few minutes onc
 `lake exe` (which first checks that every module of the project, mathlib's
 included, is built): a compile then costs the check itself, about a second for a
 short article and several seconds for a long one. (`examples/SemiCutting`, a long
-article with the field `types`, takes about a minute.) The executable is used when
+article with the field `types`, takes about forty seconds.) The executable is used when
 it is current (newer than the project's `lake-manifest.json`, or in the Leanify
 repository newer than the compiler's sources); otherwise lake rebuilds and runs it.
 The check writes the same
