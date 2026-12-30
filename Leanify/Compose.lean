@@ -1388,7 +1388,8 @@ def takenAgain (e : Env) (rs : List Run) (across : Bool := false) : Option (Code
 
 /-- A letter of the running text (`vs`) that the range behind a statement introduces again, while another statement or a condition, which no phrase in front binds, names it
 too: `$a>0$, and $a^3>0$ for every $a>0$` after `Let $a>1$.` With a comma, too, the words do not say whether that is the `a` of the text. So it is where the subject of a
-statement introduces the letter, and a later one names it: `every real number $a$ is positive, and $a>0$`. With whether it is the range. -/
+statement introduces the letter, and a later one names it: `every real number $a$ is positive, and $a>0$`. With whether it is the range. Not where the range introduces another letter of the
+other statement, and so is about both: `$|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all real numbers $x$ and $y$` after `Let $x$ be a real number.` -/
 def textTakenAgain (e : Env) (vs : List Codes) (rs : List Run) : Option (Codes × Bool) :=
   let led (r : Run) : List Codes := r.fronts.flatMap (·.own)
   let first := (rs.head?.map led).getD []
@@ -1396,7 +1397,8 @@ def textTakenAgain (e : Env) (vs : List Codes) (rs : List Run) : Option (Codes �
     (s.fronts.any (·.names.contains v) || (!s.ranged.contains v && !(Natural.phraseLetters s.body).contains v &&
       (match s.done with | some g => g.names | none => freeIn e s.body).contains v))
   let again (ls : List Codes) : List Codes := ls.filter fun v => vs.contains v && !first.contains v
-  (rs.findSome? fun r => ((again r.ranged).find? fun v => rs.any (named v)).map (·, true)).orElse fun _ => rs.zipIdx.findSome? fun (r, i) =>
+  let shared (r s : Run) : Bool := r.ranged.any fun w => !vs.contains w && named w s
+  (rs.findSome? fun r => ((again r.ranged).find? fun v => rs.any fun s => named v s && !shared r s).map (·, true)).orElse fun _ => rs.zipIdx.findSome? fun (r, i) =>
     ((again (Natural.phraseLetters r.body)).find? fun v => !r.ranged.contains v && (rs.drop (i + 1)).any (named v)).map (·, false)
 
 def unclearAgain : Codes × Bool → Codes
@@ -3471,7 +3473,9 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let anew := indices.filter (Natural.phraseLetters is).contains
   let less (ls : List Codes) : List Codes := if anew.isEmpty then ls else ls.filter (!anew.contains ·)
   let ofText := less ofText
-  let e := { envOf parse (less vars) names constants pos reworded together (less ofResult) given (less loose) with indices := less indices, domains, unread := strange }
+  -- (`If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, …` after `Let $x$ be a real number.` in the running text: the range introduces an `x` of its own)
+  let own := ofText.filter (Natural.phraseLetters is).contains
+  let e := { envOf parse ((less vars).filter (!own.contains ·)) names constants pos reworded together (less ofResult) given (less loose) with indices := less indices, domains, unread := strange }
   let joined := has (w!"such" :: enders.filter fun w => ![w!"as", w!"so", w!"given", w!"in", w!"just"].contains w) is
   -- (`Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.`)
   let sinceParted : Bool := is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) && rangeParted e is

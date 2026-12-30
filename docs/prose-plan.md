@@ -504,7 +504,7 @@ a new finding where it has one of these forms. Compare its readings before and a
 | --- | ---: | ---: |
 | {GENN} generated sentences: right / wrong | {GENOLD} | {GENNEW} |
 | 100 statements in the words of textbooks, written after the grammar was finished | 29 | 52 |
-| 14,454 ordinary sentences and short texts of the last testers: read | 7,546 | {ORDNEW} |
+| 14,454 ordinary sentences and short texts of the last testers: read | 7,546 | 10,418 |
 | results of 48 new articles from arXiv as they are: sentences read | 68 of 4,796 | 45 of 4,691 |
 
 (The texts of the last testers were also used to correct and extend the grammar, so that number does
@@ -577,6 +577,11 @@ Some findings give a reason that does not help the author:
 | `There are $m<n$ with $m^2=n^2$.` | `n is not defined` | `There are integers $m$ and $n$ with …` |
 | `Then $s\ge1$, where $s$ is the supremum of $A$.` | `the text does not say what $A$ is`, though it does | `where $s=\sup A$` |
 | `Suppose that $f(x)\to0$ as $x\to\infty$. Then $f(x)<1$ if $x$ is sufficiently large.` | `variable shadows a definition: x` | `for all sufficiently large $x$` |
+
+The check has become slower, because the compiler reads a sentence of several statements more than
+once and compares the readings: a short note takes 0.9 s instead of 0.5 s, the author's long articles
+4 to 10 s instead of 1 to 2 s, and `examples/SemiCutting` with the field `types` 54 s instead of
+3.8 s.
 
 Two readings are the maintainer's to decide:
 

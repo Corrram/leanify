@@ -96,10 +96,12 @@ compiler; the first check also builds the checker, which takes a few minutes onc
 
 **Speed.** After the first build the check runs the checker directly, not through
 `lake exe` (which first checks that every module of the project, mathlib's
-included, is built): a compile then costs the check itself, seconds for a short
-article. The executable is used when it is current (newer than the project's
-`lake-manifest.json`, or in the Leanify repository newer than the compiler's
-sources); otherwise lake rebuilds and runs it. The check writes the same
+included, is built): a compile then costs the check itself, about a second for a
+short article and several seconds for a long one. (`examples/SemiCutting`, a long
+article with the field `types`, takes about a minute.) The executable is used when
+it is current (newer than the project's `lake-manifest.json`, or in the Leanify
+repository newer than the compiler's sources); otherwise lake rebuilds and runs it.
+The check writes the same
 records for the same article, so the later passes of `latexmk` change nothing
 and it stops. With `certify`, the article is compiled to Lean again after
 an edit, then its proofs are checked, and nothing is rebuilt while

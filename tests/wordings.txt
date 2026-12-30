@@ -25380,10 +25380,10 @@ Let $m$ be an integer. \begin{theorem} For all integers $m<x$ and $n<x$ we have 
 = \begin{theorem} For all integers $m<x$ and $n<x$ we have $m+n<2x$. \end{theorem}
 
 Let $a$ be an integer. \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
-= \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
+= Let $a$ be an integer. \begin{theorem} If $a<b$ and $c>0$, and if $a$, $b$ and $c$ are integers, then $a+c<b+c$. \end{theorem}
 
 Let $c$ be an integer. \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
-= \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
+= Let $c$ be an integer. \begin{theorem} If $a<b$ and $c>0$, and if $a$, $b$ and $c$ are integers, then $a+c<b+c$. \end{theorem}
 
 Let $a$ be an integer. \begin{theorem} For positive integers $a<b$ we have $a^2<b^2$. \end{theorem}
 = \begin{theorem} For all positive integers $a<b$ we have $a^2<b^2$. \end{theorem}
@@ -25427,3 +25427,32 @@ Let $n$ be a positive integer. There is an integer $m>n$ with $m-n=1$.
 
 Let $c$ be an integer. If $a<b$ and $c>0$ are integers, then $a+c<b+c$.
 ~ Let $c$ be an integer. Let $b$ be a real number. If $a<b$ is an integer and $c>0$, then $a+c<b+c$.
+
+Let $a$ be a real number. If $a<b$ and $c>0$ are integers, then $a+c<b+c$.
+= Let $a$ be a real number. If $a<b$ and $c>0$, and if $a$, $b$ and $c$ are integers, then $a+c<b+c$.
+
+Let $a$ be a real number. If $a<b$ and $c<d$ are integers, then $a+c<b+d$.
+= Let $a$ be a real number. If $a<b$ and $c<d$, and if $a$, $b$, $c$ and $d$ are integers, then $a+c<b+d$.
+
+Let $a$ be a real number. If $b>a$ and $c>0$ are integers, then $a+c<b+c$.
+= Let $a$ be a real number. Let $b$ and $c$ be integers with $b>a$ and $c>0$. Then $a+c<b+c$.
+
+# A range in a theorem introduces its letter, whatever the running text calls by it: what stands beside it is grouped as without the text
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$, then $f(0)\le1$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$, then $f(0)\le1$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a\in\mathbb{R}$. If $f(x_n)\to f(a)$ for every sequence $(x_n)$ of real numbers with $x_n\to a$, then $f$ is continuous at $a$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a\in\mathbb{R}$. If $f(x_n)\to f(a)$ for every sequence $(x_n)$ of real numbers with $x_n\to a$, then $f$ is continuous at $a$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is a $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all real numbers $x$ and $y$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is a $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all real numbers $x$ and $y$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ and for all $x>4$ we have $f(x)>3$ if $x>9$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ and for all $x>4$ we have $f(x)>3$ if $x>9$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x>0$ and $f(x)\ge0$ for all $x\in[0,1]$, then $f(0)\ge0$. \end{theorem}
+! the range at the end introduces $x$ again

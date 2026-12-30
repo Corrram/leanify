@@ -13890,7 +13890,12 @@ number. Behind `any two` and `given`, the noun is said of both letters. A letter
 $n\le k\le2n$`, `for all real numbers $a<x$` and `for all real numbers $x<a<y$` introduce only `k`,
 `x`, and `x` and `y`, where `n` and `a` are known. So do the constants in `for all real numbers
 $\pi<x<2\pi$`, `$x>e$` and `$1<x<e$`. Behind a number and in front of a new letter, a known letter is
-one of the phrase: `for all real numbers $0<x<y$` introduces `x` and `y`. These cases are refused:
+one of the phrase: `for all real numbers $0<x<y$` introduces `x` and `y`. So is one in front of new
+letters of which the noun says more than is known: `Let $a$ be a real number. There are integers
+$a<b$ with $a+b=3$.` is about two integers. In a theorem, `for all integers $a<b$` introduces both
+letters also where the running text has introduced `a`. A noun behind several formulas is said of
+their new letters and of a known one in front of them: `If $a<b$ and $c>0$ are integers, then …` says
+that `a`, `b` and `c` are integers. These cases are refused:
 
 * The known letter stands in front of a single new one, and no noun in the plural stands there:
   `For all $a<x$ we have …` and `Every real number $a<x$ satisfies …` after `Let $a$ be a positive real
@@ -13905,6 +13910,11 @@ one of the phrase: `for all real numbers $0<x<y$` introduces `x` and `y`. These 
   of the text, or `for all $x,y>0$ with $x\le y$`.
 * Only an earlier statement of the result used the letter: `For every integer $n>2$ we have …. For
   all integers $m<n$ we have …`. The plural does not say whether `n` is the same.
+* The noun says more of the known letter than an earlier sentence of the same result: `For all
+  integers $a<b$ we have …` after `Let $a$ be a real number.` Take another letter. `For all integers
+  $n<m$ we have …` after `Let $n$ be a positive integer.` is read about this `n`.
+* `There are integers $a<b$ with …` after `Let $a$ be an integer.` in the same result: there may be
+  two such numbers, or one for each `a`.
 
 Write the singular if the letter keeps its meaning (`for every integer $m<n$`). Name both letters if
 it does not (`for all integers $m$ and $n$ with $m<n$`).

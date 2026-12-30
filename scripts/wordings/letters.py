@@ -169,14 +169,19 @@ OTHERWISE = [
     r"Every integer $n>2$ satisfies $k+2\le2n$ for all $k<n$.",
     r"We have $2^n>n$ for all $n\ge0$. We have $2^n\le n^2$ for $2\le n\le4$.",
     r"Let $N$ be a positive integer. We have $2^n>n$ for all $n\ge0$. We have $n^2\le N^2$ for $1\le n\le N$.",
+    # (the two numbers are bound in the other order)
+    r"Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $x\ne y$. Then $f$ is injective.",
+    r"Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $x\ne y$. Then $f(1)\ne f(2)$.",
     # (`k` beside a real number, and beside an integer)
     *(KINDS := [
         r"Suppose that $k>0$ and $x<k$. Then $\frac xk<1$.",
         r"Suppose that $k\ne0$ and $x<k$. Then $\frac xk\ne1$.",
         r"If $x>0$ and $k>0$, then $kx>0$.",
+        r"If $k>0$ and $k<x$, then $x>0$.",
+        r"Suppose that \[ k>0\text{ and }x<k. \] Then $\frac xk<1$.",
+        r"Suppose that \[ k\ne0\quad\text{and}\quad x<k. \] Then $\frac xk\ne1$.",
     ]),
 ]
-
 
 # `n\\in\\mathbb{Z}` as one of several conditions
 WHOLE = re.compile(r"(?<![A-Za-z\\])[a-z]\\in \\mathbb\{Z\}\\land ")
@@ -317,6 +322,9 @@ def unwritten(read, part):
             yield "unread", new, [w for _, w in a["why"]]
         elif same(a, r):
             yield "right", new, []
+        elif not r["claims"]:
+            # (a definition asks that there is such an object, which changes nothing)
+            yield "skipped", new, []
         else:
             yield "wrong", new, [f"with ${x}$ introduced before the last sentence:", *a["claims"], "alone:", *r["claims"]]
 

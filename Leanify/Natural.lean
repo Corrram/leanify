@@ -6883,6 +6883,14 @@ def newParts (c : Ctx) (ts : List PTok) : Nat :=
     | [] => [[t]]) [[]]
   (parts.filter fun p => !(new c (formulaOf 0 p)).isEmpty).length
 
+/-- Whether a bound has a letter in force in front of a new one: `a<b` after `Let $a$ be a real number.` A noun behind several formulas (`$a<b$ and $c>0$ are integers`) says of `a` too what it
+is. A form that introduces the new letters alone would lose this, and one in the singular (`let $a<b$ be an integer`) would say it of `a` alone. -/
+def oldInFront (c : Ctx) (ts : List PTok) : Bool :=
+  let rs := relsOf ts
+  !rs.isEmpty && rs.all (fun r => isBound r || r == .cmd w!"ne" || r == .cmd w!"neq") && !(new c ts).isEmpty && match splitTop isRelTok (bodyOf ts) with
+    | some ([t], _, _) => c.avoid.contains (symKey t) || c.given.contains (symKey t)
+    | _ => false
+
 /-- `Let $a<b+1$ and $c$ be integers.`: the noun counts for every letter that the list introduces, `Let $a,b,c$ be integers with $a<b+1$.` The relations are
 between terms made of letters and numbers, whose letters are objects of the noun. Also `Let $a\equiv b\pmod5$ be integers.` -/
 def listObject (c : Ctx) (o : Items) : Option Items := do
@@ -6890,7 +6898,9 @@ def listObject (c : Ctx) (o : Items) : Option Items := do
   let ms := subj.filterMap fun x => match x with | .mt ts => some ts | _ => none
   let conds := ms.filter isStatement
   -- (one formula: `$1\le k\le n$` belongs to `chainObject`)
-  if subj.any (fun x => !(x.isM || x.isIn [[44], w!"and"])) || conds.isEmpty ||
+  -- (`Let $a<b$ and $c>0$ be real numbers.`: the noun says nothing of an older number `a`)
+  let real : Bool := np.map (·.key) == ph!"real numbers" || np.map (·.key) == [w!"reals"]
+  if subj.any (fun x => !(x.isM || x.isIn [[44], w!"and"])) || conds.isEmpty || (!real && conds.any (oldInFront c)) ||
     (ms.length == 1 && !conds.any fun ts => newParts c ts > 1 && !(relsOf ts).all isBound) then none
   let isLetter (t : PTok) : Bool := match t.tok with | .mvar _ => true | .cmd n => isLetterCmd n | _ => false
   let plain (ts : List PTok) : Bool :=
@@ -6920,7 +6930,8 @@ def listObject (c : Ctx) (o : Items) : Option Items := do
 def boundedObjects (c : Ctx) (o : Items) : Option (List Items) := do
   let (subj, _, np) ← cut [ph!"be"] o
   let ms := subj.filterMap fun x => match x with | .mt ts => some ts | _ => none
-  if ms.length < 2 || subj.any (fun x => !(x.isM || x.isIn [[44], w!"and"])) || !ms.all (fun ts => isStatement ts && !(introduces c ts).isEmpty && newParts c ts < 2) then none
+  if ms.length < 2 || subj.any (fun x => !(x.isM || x.isIn [[44], w!"and"])) || ms.any (oldInFront c) ||
+    !ms.all (fun ts => isStatement ts && !(introduces c ts).isEmpty && newParts c ts < 2) then none
   let np1 ← singularNP np
   if !eachAdjective np || has [w!"with", w!"such", w!"and"] np then none
   let p := posOf o
