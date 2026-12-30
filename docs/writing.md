@@ -14669,8 +14669,12 @@ These sentences are read, and an author may mean something else:
 
 | written | read as | for the other meaning, write |
 | --- | --- | --- |
+| `Here, $p$ is a fixed exponent.` in the running text, which is not read, then `Let $p=2$.` in a lemma, and `If $q<p$, then $q<p+1$.` in a later theorem | the theorem is about the `2` of the lemma | `Let $p$ be a real number.` in the theorem, or a wording of the first sentence that is read: `Throughout, $p$ is a real number.` |
+| `By continuity, $f(x)$ is positive, since there is a real number $v$ with $f(v)>1$, provided that $x>2$.` | the reason alone, under the condition. The check names the words in front of it as words that no claim says | `If $x>2$, then, by continuity, $f(x)$ is positive, since there is a real number $v$ with $f(v)>1$.` |
+| `Let $\mathbb{N}=\{1,2,4,\dots\}$.` | the positive integers: only the first two numbers of this list are compared, and for `\mathbb{N}` alone | another letter for the set: `Let $A=\{2^k:k\in\mathbb{N}\}$.` |
 | `Every graph $G$ with $3$ vertices has at most $3$ edges. If $G$ is a tree, then $G$ has $2$ edges.` | about every tree | `If $G$ is a tree with $3$ vertices, then …` |
 | `We have $g(x)\ge2$ for every $x\ge1$. Moreover, $x=1$ whenever $g(x)=2$.`; `Suppose that $f(x)\ge1$ for every $x\ge1$. Suppose that $f(x)=1$ if and only if $x=1$.` | the second sentence is about every `x` for which `g` or `f` is defined | `Moreover, for every $x\ge1$ we have …`, `Suppose that for every $x\ge1$ we have …` |
+| `For every real number $x$ we have $x^2\ge0$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>0$.` (`for $x>0$`, `if and only if $x>0$`) | the assumption is about one number, the `$x$` of the claim before it | `… for all $x>0$`, or the assumption before the claim |
 | in a proof, `We have $n^2>n$ for every integer $n>1$. If $n$ is even, then $n^2\ge4$.` | about every even integer | `If $n>1$ is an even integer, then …` |
 | `If $x$ is an integer, then $x^2$ is an integer. For every $x>0$ we have $\log x\le x-1$.` | about every integer `$x>0$`: a bound does not say what `x` is | `For every real number $x>0$ we have …` |
 | `Let $A$ be a nonempty bounded set of real numbers. …. Suppose that $A$ is an infinite set of integers. …` | one more condition on the bounded set `A` | `Let $A$ be an infinite set of integers.` |
@@ -14713,6 +14717,7 @@ These sentences are read, and an author may mean something else:
 | `We have $x^3>1$ for every real number $x>1$. Conversely, if $x^3>1$, then $x>1$.` | `Conversely, if $x$ is a real number with $x^3>1$, then $x>1$.` More about a letter whose range has ended: [Letters that several sentences share](writing.md#letters-that-several-sentences-share) |
 | `Suppose that $a_n\to a$. Then …. Let $a$ be a real number. Then $a^2\ge0$.`, for a sequence `$(a_n)$` | another letter for the second number: `Let $b$ be a real number. Then $b^2\ge0$.` |
 | `If $n$ is an integer with $n^2$ even, then …` | `If $n$ is an integer such that $n^2$ is even, then …` |
+| `Let $A_1,A_2\subseteq\mathbb{R}$.`, where another result says `Let $A=\{1,2\}$.`; `Let $x'$ and $y'$ be real numbers.`, where another result says `Let $x(t)=t+1$ for every real number $t$.` | `Let $A_1$ and $A_2$ be sets of real numbers.`; other letters for the numbers `$x'$` and `$y'$` |
 | `Every positive integer $n$ can be written as $n=2^km$, where …` | `Every positive integer $n$ is of the form $2^km$, where $k\ge0$ is an integer and $m$ is an odd integer.` |
 | `Let $G=(V,E)$ be a graph with $\lvert E\rvert\ge\lvert V\rvert$.` | `Let $G$ be a graph with $n$ vertices and at least $n$ edges.` |
 | `The prime $p$ is odd for every prime $p>2$.` | `Every prime $p>2$ is odd.` |
@@ -14752,6 +14757,8 @@ These sentences are read, and an author may mean something else:
 
 | written | write |
 | --- | --- |
+| `Suppose that the following conditions hold: \begin{enumerate} … \end{enumerate}`, `Let $f$ be a function with the following properties: \begin{enumerate} …` (`satisfying the following conditions:`), `If \begin{enumerate} …, then …` | the list directly behind `Suppose that` or `such that`: `Suppose that \begin{enumerate} \item $f(x)\ge1$ for all $x\in\mathbb{R}$; \item $f(1)=2$. \end{enumerate} Then …` |
+| `Suppose that $x>0$; $y>0$; and $z>0$.`, `… such that $f(0)=1$; $f(1)=2$; and $f(2)=3$.`: semicolons between conditions | commas: `Suppose that $x>0$, $y>0$, and $z>0$.` |
 | `If $f(x)>0$ for $x>0$, then there is no $x>0$ with $f(x)=0$.` | another letter behind `there is`: `… then there is no $y>0$ with $f(y)=0$.` |
 | `If $f(0)=0$ and $f(x)\le f(y)$ whenever $x\le y$, then $f(x)\ge0$ for all $x\ge0$.` | `Suppose that $f(0)=0$ and that $f(x)\le f(y)$ whenever $x\le y$. Then $f(x)\ge0$ for all $x\ge0$.` |
 | `$f(x)\ge0$ whenever $x>0$ or $f$ is constant`, `Suppose that $f(x)>0$ whenever $x>0$ and that $f(x)\to0$ as $x\to\infty$.`, `$x^2>1$ if $x>1$ and $x^2\le1$ for $\lvert x\rvert\le1$` | a comma before `or` and `and`: `$f(x)\ge0$ whenever $x>0$, or $f$ is constant` |
@@ -14765,10 +14772,13 @@ These sentences are read, and an author may mean something else:
 | `Then \[ f(x)<f(y) \quad\text{whenever }x<y, \] or $f(x)>f(y)$ whenever $x<y$.` | `Then $f(x)<f(y)$ for all $x<y$, or $f(x)>f(y)$ for all $x<y$.` |
 | `For every real number $x$ with $x^2=0$, $x^3=0$, or $x^5=0$, we have $x=0$.` | `Let $x$ be a real number. If $x^2=0$, $x^3=0$, or $x^5=0$, then $x=0$.` |
 | `We have $x^2\ge0$ for all $x$; moreover, $x^2=0$ if and only if $x=0$.` (`while`) | two sentences |
+| `Then every real number $x$ with $x>3$ is positive, but there is $y\in B$ with $y<0$.` (`every real number $x>3$` is read) | two sentences |
 | `Then $f(x)>0$ if $x>2$; moreover, $x\le\lvert x\rvert$.` | `Then $f(x)>0$ if $x>2$, and $x\le\lvert x\rvert$.`, or two sentences |
 | `Then $f(x)>c$ if $x>2$, where $c=1$.` | the condition first: `If $x>2$, then $f(x)>c$, where $c=1$.` |
 | `There is an integer $k$ such that $k>n$, and such that $k>2$ if $n>1$.`, `There are integers $k$ and $r$ such that $n=2k+r$, $0\le r<2$, and $r=1$ if and only if $n$ is odd.` | the condition in front of what it is about: `… such that $k>n$, and if $n>1$, then $k>2$.`; the other conditions joined by `and`: `… such that $n=2k+r$ and $0\le r<2$, and $r=1$ if and only if $n$ is odd.` |
 | `Suppose that $p$ is a prime number with $p=a^2+b^2$ for some integers $a$ and $b$ and $p>2$.` | `such that` for `with`, or a sentence for each condition |
+| `There is a real number $t$ such that $t>x$, and $t>0$.`, where an earlier result or proof of the article gives `$t$` a value (`Let $t=2$.`) | without the comma, `… such that $t>x$ and $t>0$.`, or with another letter |
+| `Suppose that $f(x)>0$, so $f(z)>1$ for all $z\in A$.` | `so that` or `and hence`: `Suppose that $f(x)>0$, and hence $f(z)>1$ for all $z\in A$.` |
 | `Suppose that $A$ is bounded if and only if there is an $x\in A$ such that $x>1$, and $x$ is an integer.` | without the comma: `… such that $x>1$ and $x$ is an integer.` |
 | `If $f(x)=e^x$ for all real numbers $x$, then $f(0)=1$.` | `Suppose that $f(x)=e^x$ for all real numbers $x$. Then $f(0)=1$.` |
 | `If $n$ is even, then $n^2$ is even, and conversely.`, `…, but the converse is false.` | `$n$ is even if and only if $n^2$ is even`; a sentence that claims what fails |
@@ -14792,6 +14802,8 @@ These sentences are read, and an author may mean something else:
 | --- | --- |
 | `After some computations, $A$.`, `At this point,`, `As an application,`, `Under these circumstances,`, `It is a standard fact that`, `Summing up,`, `Putting everything together,` | `$A$.`, or one of the openings in [Natural wordings](writing.md#natural-wordings) |
 | `By $a>0$, we have $a^2>0$.`, `Using $a>0$, we get $a^2>0$.` | `Since $a>0$, we have $a^2>0$.` |
+| `By Lemma~\ref{l}, for every real number $y$ we have $y^2+1\ge1$.` (also with `for $y>0$ we have`, `whenever $y>0$, we have`; behind `Hence, by Lemma~\ref{l},`, `By continuity,`, `By Lemma~\ref{l}, it follows that`) | the range behind the claim, or in front of the reason: `By Lemma~\ref{l}, we have $y^2+1\ge1$ for every real number $y$.`, `For every real number $y$, by Lemma~\ref{l}, we have $y^2+1\ge1$.` Also `It follows from Lemma~\ref{l} that for every real number $y$ we have $y^2+1\ge1$.` |
+| `Using Lemma~\ref{l}, we get $A$.`, `Applying Lemma~\ref{l} to $z$, we get $A$.`, `According to Lemma~\ref{l}, $A$.`, `As shown in Lemma~\ref{l}, $A$.`, `By Lemma~\ref{l}, we conclude that $A$.`, `Lemma~\ref{l} implies that $A$.` (`shows that`) | `By Lemma~\ref{l}, we get $A$.` (`we have`, `we obtain`), `Lemma~\ref{l} yields $A$.` (`gives`), `From Lemma~\ref{l} we obtain $A$.`, `It follows from Lemma~\ref{l} that $A$.` |
 | `In this case, $A$.`, `Without loss of generality, $a>0$.`; in a proof, `Suppose not.` | the condition: `If $x>0$, then $A$.`, `Suppose that $a>0$.`, `Suppose, for contradiction, that $x>1$.` |
 | `If $x>0$, then $x^3>0$. Otherwise, $x^3\le0$.` | `If $x>0$, then $x^3>0$. If $x\le0$, then $x^3\le0$.` |
 | `$x^2>0$, in other words, $x\ne0$`; `There is exactly one real number $x$ with $x^3=8$, namely $2$.` | `$x^2>0$, that is, $x\ne0$`; `$x^3=8$ if and only if $x=2$` |
@@ -14825,6 +14837,7 @@ These sentences are read, and an author may mean something else:
 
 | written | write |
 | --- | --- |
+| `A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if the following conditions hold: \begin{enumerate} … \end{enumerate}` (`is called tame if \begin{enumerate} …`, `is called tame if (i) …, and (ii) …`) | the conditions in the sentence, with commas: `A function $f\colon\mathbb{R}\to\mathbb{R}$ is called tame if $f(x)\ge1$ for all $x\in\mathbb{R}$, $f(1)=2$, and $f(2)=3$.` |
 | `For a positive integer $n$ let $D(n)$ be the set of positive divisors of $n$.` | an index (`let $D_n$ be the set of positive divisors of $n$`), or `… let $D(n)$ denote the set of all positive integers $d$ with $d\mid n$.` |
 | `The \emph{triangular number} $T_n$ is defined by $T_n=\frac{n(n+1)}2$.` | `For $n\ge1$ let $T_n\coloneqq\frac{n(n+1)}2$.` |
 | `Let $(u_n)_{n\ge0}$ be the sequence defined by $u_0=1$ and $u_{n+1}=2u_n$.` | the range at the end: `… and $u_{n+1}=2u_n$ for $n\ge0$.` |

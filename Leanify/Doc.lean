@@ -20185,9 +20185,10 @@ def equationsFrom (sc : Scope) (late : List Codes) : Nat → Natural.Items → N
         -- (and not where the first condition is about functions too: `$f(1)=1$ for $f'(0)=0$ and $f(0)=1$`)
         let other : Bool := ofFirst && (varied.isEmpty || (b == 2 && varied.all namedHere.contains && (l.head?.any fun v => applied t (Flex.symKey v)) &&
           !stated.any fun s => s.map (·.tok) == l.map (·.tok)))
-        -- (a range of a new letter: `$f'(x)>0$ for $x>a$ and $f(a)=0$` are two statements)
+        -- (a range of a new letter: `$f'(x)>0$ for $x>a$ and $f(a)=0$` are two statements, also where the sentence introduces the function: `a function $f$ with $f(x)>0$ for $x>0$ and $f(0)=0$`)
         if !(names first).all settled then
-          (if equal && ((names t).any (fun v => !settled v && namedHere.contains v) || (ofLetters && b ≤ a)) then some false else none)
+          let itself (v : Codes) : Bool := applied t v && !(names first).contains v
+          (if equal && ((names t).any (fun v => !settled v && namedHere.contains v && !itself v) || (ofLetters && b ≤ a)) then some false else none)
         else if !equal && !equalF then (if b == 2 && a < 2 then some false else none)
         else if a > b || (equal && leftSide t == leftSide first) then some true
         else if b > a then (if equal && other then none else some false)
@@ -25593,7 +25594,7 @@ def ownNumbers (before : List (Nat × Codes)) (sc : Scope) (h : Clause) : M Unit
 /-- The binders `bs` of the ranges in `b` inside a statement, where an earlier sentence says what kind of number a letter of a bound alone is (`Elab.heldSort`): `If $f(x)>0$ for all $x>0$, …` after
 `Let $x$ be an integer.` is about integers, and `for all $n>1$` after `Let $n$ be a real number.` about real numbers. At the index of a sequence (`$a_n>0$ for all $n\ge1$`) the letter is an
 integer all the same: `fs` are the formulas under the ranges, and `sc` is what holds around them. So it is in an assumption that a claim states later, where `St.sentWords` are the words of
-the claim. -/
+the claim. What such a range is about has been settled where the assumption was made. -/
 def heldKinds (sc : Scope) (fs : List MT) (b : Bind) (bs : List BindInfo) : M (List BindInfo) := do
   let isInt : Tm := .app (.prim .isInt) (.loc 0)
   let integer (b : BindInfo) : BindInfo := if b.pred.any (Elab.predSaysInt false) then b else
@@ -25603,7 +25604,7 @@ def heldKinds (sc : Scope) (fs : List MT) (b : Bind) (bs : List BindInfo) : M (L
     if !isAlone || (Math.sharedWith d0).isSome then return bs
     bs.mapM fun (b : BindInfo) => do
       if !vs.contains b.name || b.ty != .real then return b
-      match ← Elab.heldSort b.name (Math.isBareDomain d0) with
+      match ← Elab.heldSort b.name d0 fs with
       | none => if Elab.saidReal (← get) b.name then (do if ← Elab.atIndex sc b.name fs then pure (integer b) else pure b) else pure b
       | some true => pure (integer b)
       | some false => if ← Elab.atIndex sc b.name fs then pure (integer b) else pure { b with pred := match b.pred with
@@ -34243,19 +34244,21 @@ def letParts (c : SentCtx) (binds : List Bind) : M (List Bind × List Clause) :=
 
 /-- A hypothesis is a statement about the variables of the result or proof: it is read
 once where it is made, so that a hypothesis without a reading fails there and not in
-every sentence after it. -/
+every sentence after it. What its ranges are about is settled here (`St.settled`): `Suppose that $f(x)>0$ for all $x>0$.` is about real numbers, also where `Let $x$ be an integer.` follows. -/
 def checkHyp (c : SentCtx) (h : Clause) : M Unit := do
   let st ← get
   let fixedNames := (st.fixedAt c.ctx.sec).map (·.name)
+  set { st with assuming := true }
   let r ← tryCatch (do
       -- (`Suppose that $x\equiv y\pmod{2\pi}$.`: here, and not at the first claim that needs it)
       if Elab.speaksOfNoInteger (← clauseTm c (scopeOf st.envBinders) none none h) then fail E.stop Elab.noIntegerText
       pure none)
     fun e => pure (some e)
+  let settled := (← get).settled
   set st
   match r with
   | some e => if e.code == E.undefined && fixedNames.contains e.detail then pure () else throw e
-  | none => pure ()
+  | none => modify fun st => { st with settled }
 
 /-- The formulas that a hypothesis states. -/
 def statedFacts : Clause → List MT

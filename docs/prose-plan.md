@@ -422,9 +422,9 @@ sections after it list the forms. The main decisions are:
   have` do not change how the words behind them are grouped, and a statement is refused behind
   `Suppose that` where it is refused behind `Then`.
 * **Reasons.** A reason, an opening such as `A direct computation shows that` and a citation change
-  nothing in what a statement claims and nothing in what is refused. The sentence is read without
-  them too, and the two readings are compared. What a reason says is a claim of its own, in front of
-  the statement.
+  nothing in what a statement claims. The sentence is read without them too, and the two readings are
+  compared. What a reason says is a claim of its own, in front of the statement. A few statements are
+  read alone, but not behind a citation (see [below](#left-for-a-later-version)).
 * **Equations with new letters.** `$n=2k$, where $k$ is an integer` does not say whether it is meant
   for every `k` or for some `k`. It gets a finding.
 * **Fields.** An article that names no field is read with all fields but those about copulas. If
@@ -503,9 +503,9 @@ a new finding where it has one of these forms. Compare its readings before and a
 | Measured on | Before | After |
 | --- | ---: | ---: |
 | {GENN} generated sentences: right / wrong | {GENOLD} | {GENNEW} |
-| 100 statements in the words of textbooks, written after the grammar was finished | 29 | 49 |
+| 100 statements in the words of textbooks, written after the grammar was finished | 29 | 52 |
 | 14,454 ordinary sentences and short texts of the last testers: read | 7,546 | {ORDNEW} |
-| results of 48 new articles from arXiv as they are: sentences read | 68 of 4,796 | 67 of 4,650 |
+| results of 48 new articles from arXiv as they are: sentences read | 68 of 4,796 | 45 of 4,691 |
 
 (The texts of the last testers were also used to correct and extend the grammar, so that number does
 not say how much is read of other texts. The two totals of the last row differ because 0.15.4 counts
@@ -513,18 +513,71 @@ a `Let` of the running text once more in each result that uses it.)
 
 So the new wordings help an author who writes or edits a statement. Of a research article as it
 stands, no more is read than before: its sentences name notions and notations that neither its own
-definitions nor the vocabulary give. `examples/SemiCutting` shows what this means for one article of
-other authors. With seventeen edits, ten of them in its preliminaries, all of its ten results are
-read, and all have proofs.
+definitions nor the vocabulary give. Of the 34 sentences that only 0.15.4 reads, 33 are
+introductions, such as `Let $a>-1$.` and `Let $X$ be a quandle.`, whose letter or noun a sentence
+that is not read may have explained. The other one, a statement about `$E_2(\rho+r)$`, was misread:
+0.15.4 had taken `Let $E_2(\rho)=0$.` for the definition of a function that is zero.
+`examples/SemiCutting` shows what this means for one article of other authors. With seventeen edits,
+ten of them in its preliminaries, all of its ten results are read, and all have proofs.
 
-Still not read, although the meaning is clear:
+### Left for a later version
 
+Three misreadings that the tests have found are left:
+
+* A sentence of the running text that is not read introduces a letter (`Here, $p$ is a fixed
+  exponent.`), a lemma gives this letter a value (`Let $p=2$.`), and a later theorem uses the letter
+  without introducing it. The theorem is then read with the value of the lemma. It should be refused,
+  as it is without the lemma.
+* `By continuity, $f(x)$ is positive, since there is a real number $v$ with $f(v)>1$, provided that
+  $x>2$.` is read as the reason under the condition. The main statement is left out, and the check
+  names its words as words that no claim says.
+* `Let $\mathbb{N}=\{1,2,4,\dots\}$.` is read as the positive integers. Only the first two numbers of
+  the list are compared. For other letters than `\mathbb{N}`, such a list is refused.
+
+The guide lists the [known gaps](writing.md#known-gaps), with the wording to write instead. These
+come first, because they are usual wordings with a clear meaning:
+
+* a definition whose conditions stand in a list: `… is called tame if the following conditions hold:
+  \begin{enumerate} … \end{enumerate}`. Of 639 definitions in papers from arXiv, 50 have such a list.
+  The same with `with the following properties:` in a hypothesis, and semicolons between conditions;
+* `By Lemma~\ref{l}, for every real number $y$ we have $y^2+1\ge1$.`: a range between a citation and
+  the claim. With the range behind the claim the sentence is read;
+* `Using Lemma~\ref{l}, we get $A$.` and `Lemma~\ref{l} implies that $A$.`: more verbs around a
+  citation. `By Lemma~\ref{l}, we get $A$.` and `Lemma~\ref{l} yields $A$.` are read;
+* `Then there is a real number $t$ such that $t>x$, and $t>0$.` behind an earlier result with
+  `Let $t=2$.`: the statement behind the comma is refused there. It is read where no earlier result
+  or proof gives `$t$` a value, and where the comma is missing. Version 0.15.4 read it with the `2`;
+* `$\lim_{\varepsilon\to0}\varepsilon^2=0$`: a Greek letter below `\lim`;
+* `$x^2=0$ if, and only if, $x=0$`: the commas;
+* `$0.5$`, `$\operatorname{gcd}(m,n)$` and `$x_{\min}$`;
+* `Let $(u_n)_{n\ge0}$ be the sequence defined by $u_0=1$ and $u_{n+1}=2u_n$.`: the range of the step
+  stands at the sequence alone;
+* `for $n\ge1$ and $p$ prime`, `for even $n$`;
+* two conditions of a definition in one sentence: `… is called tame if $f(x)\ge0$ for all $x$, and
+  $f(x)=0$ if and only if $x=0$.`;
 * three or more objects without letters: `the product of any three consecutive integers`;
 * an addition in words to a formula: `with equality exactly when all the $x_i$ are equal`, `and
   conversely`;
 * a series whose terms nothing introduces: `Assume that $\sum a_n$ converges.`;
 * the claim that a number is the smallest one: `$4$ is the smallest positive integer $k$ with
   $k^2>10$.`
+
+Some findings give a reason that does not help the author:
+
+| Sentence | The finding says | It should ask for |
+| --- | --- | --- |
+| `Let $-1<\beta<1$.` in a result, behind a sentence of the running text about `$\beta$` that is not read | `\beta is not defined` | `Let $\beta$ be a real number with $-1<\beta<1$.` |
+| `Then $xy>0$ if $x>0$, $y>0$, $x+y=1$.` | `its form is read, and what it says is not` | `and` between the last two conditions |
+| `There are $m<n$ with $m^2=n^2$.` | `n is not defined` | `There are integers $m$ and $n$ with …` |
+| `Then $s\ge1$, where $s$ is the supremum of $A$.` | `the text does not say what $A$ is`, though it does | `where $s=\sup A$` |
+| `Suppose that $f(x)\to0$ as $x\to\infty$. Then $f(x)<1$ if $x$ is sufficiently large.` | `variable shadows a definition: x` | `for all sufficiently large $x$` |
+
+Two readings are the maintainer's to decide:
+
+* `natural number` gets a finding in every article that does not say whether `0` is one, while
+  `$\mathbb{N}$` contains `0`. A default would spare the finding.
+* After `Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function.`, the claim `$f(1)\ge0$` is read as
+  `$f(1,y)\ge0$` for every `y`. A finding may help more.
 
 ## Related work
 

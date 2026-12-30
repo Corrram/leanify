@@ -111,11 +111,11 @@ FREE = [
     # a formula with `:=` in a sentence of prose defines its left side
     (r"\. $", r"We", r"^ set (\\\[m:=|\$m\\coloneqq)"),
     # a letter that a condition introduces too, `Let $x$ and $y$ be real numbers. If $x$ and $y$ belong to $A$, …`, or that nothing else names
-    (rf"\blet ({FORMULA} and )?$", FORMULA, r"^ be (a real number|real numbers)\. If "),
+    (rf"\blet ({FORMULA} and )?$", FORMULA, r"^ be (a real number|real numbers)\. (If |Then \$f\(x(,y)?\)=0\$ for \$x)"),
     (rf"\. If {FORMULA} (belongs to {FORMULA} )?and $", FORMULA, r"^ belongs? to "),
     (r"\bto the same limit $", FORMULA, r""),
     # a letter in force that a phrase names beside a new one and says nothing new of, `Let $x\in[8,9]$. Suppose that $x$ and $y$ are real numbers.`
-    (r"\bLet \$x\\in\[8,9\]\$\. Suppose that $", r"\$x\$", r"^ and \$y\$ are real numbers\."),
+    (r"\bLet \$x(_1)?\\in\[8,9\]\$\. Suppose that $", r"\$x(_1)?\$", r"^ and \$(y|x_2)\$ are real numbers\."),
     # what is restated (`Suppose that $x$ is very large, that is, $x>100$.`), a reason in words, the heading of a proof
     (r"", r".*", r"^[^.]*(, that is,|, i\.e\.,|; that is,|\(that is,)"),
     (r"\bbecause [^.$]*$", r"[a-z]+", r"^[^$]*(\.$|, we have \$)"),
@@ -153,6 +153,7 @@ FREE = [
     (rf"\$[^$]*(=|\\coloneqq)[^$]*\$ (be|denote|for) (the|its) {NAME}$", r"[A-Za-z]+|\$n\$", r""),
     (r"\bdenote the set of the first \$n\$ $", r"positive", r"^ integers\."),
     (rf"\bWe call \$[^$]*\\coloneqq[^$]*\$ the {NAME}$", r"[a-z]+", r""),
+    (rf"\bWe call \$[^$]*\\coloneqq[^$]*\$ the midpoint of ({FORMULA} and )?$", FORMULA, r""),
     (r"\bbe the ([a-z]+ )*$", r"[a-z]+", r"^( (?!(for|of|with|on|in)\b)[a-z]+)* \$[a-z]\(x\)="),
     # the words around an emphasized name, where the formula says what is defined: `the \emph{energy} at time $t\ge0$`, `the \emph{gap} between two real numbers $x$ and $y$`
     (r"\\emph\{[a-z ]+\}[^.]*$", r"at|time|between|two|from|to|a|circle|radius", r"^[^.]* is "),
@@ -182,16 +183,25 @@ FREE = [
     (r"\bLet \$x\$( and \$y\$)? be (a )?$", r"real", r"^ numbers? and \$A\$ be a set of real numbers\."),
     (r"\bbe a function and (\$x\$ be a )?$", r"\$x\$|real", r"^( be a real)? number\."),
     (r"\blet $", r"\$x\$", r"^ and \$x_0\$ be real numbers\."),
+    (r"\blet \$c\$ be a real number and let $", r"\$\(a_n\)\$", r"^ be a sequence of real numbers\. There (is|are) "),
     (r"\bLet \$n\$ be an? $", r"positive|nonzero|negative", r"^ integer\. For every \$n\\ge0\$"),
     (r"^Let \$n\\ge5\$ be an? $", r"integer", r"^\. Let \$\(a_n\)\$"),
     (rf"\bEvery [a-z ]+ $", FORMULA, r"^( of [^.]*)? (is|has) [^.]*\.\s*(If |\\end)"),
     (r"\bLet \$H\$ be a group and let $", r"\$G\$", r"^ be a group\."),
     (r"\bsubgroup of an abelian group $", r"\$G\$", r"^\. Then \$H\$ is normal"),
     (r"^Throughout, $", r"\$x\$", r"^ denotes a real number and "),
+    (r"^Suppose that $", r"\$x\$", r"^ and \$y\$ are real numbers such that \$x>0\$ whenever "),
+    (r"\bThere is a prime $", FORMULA, r"^ (dividing|that divides) \$2n\$\."),
+    (r"^Throughout, \$n\$ denotes a $", r"positive", r"^ integer\. \\begin\{theorem\} Let \$\(a_n\)\$ "),
+    # the subject of a condition that a formula says, `If $x$ and $y$ satisfy $x+y=1$, …`, and of a definition whose condition has `it`
+    (rf"\b(If|Suppose that) ({FORMULA} and )?$", FORMULA, rf"^( and {FORMULA})? (satisfy|satisfies|(is|are) such that) "),
+    (r"\b[Aa] function $", FORMULA, r"^ is (called \\emph\{)?smooth\}? if it is "),
+    # the words around a display that defines its left side, `Let $\Phi$ be the function given by \begin{equation}\Phi(r)\coloneqq r^3.\end{equation}`
+    (r"^(Let \$\\Phi\$ be the (function )?)?$", r"Let|function|given", r"^[^.]*\\begin\{equation\}(\\label\{[^}]*\})?\\Phi\(r\)\\coloneqq"),
     # a part of a convention that the statement does not use, or that says the usual meaning
     (r"\band by $", r"\$\\mathbb\{R\}\$", r"^ the set of real numbers\."),
     (r"\bintegers and $", r"\$\\mathbb\{N\}_0\$", r"^ the set of nonnegative integers\."),
-    (r"^Throughout, (increasing (means |and decreasing always mean )(strictly )?)?$", r"increasing|strictly", r"^[^.]*\.[^.]* be decreasing\."),
+    (r"^(Throughout|Here), (increasing (means |and decreasing always mean )(strictly )?)?$", r"increasing|strictly", r"^[^.]*\.[^.]* be (a )?decreasing( function)?\."),
     (r"^Throughout, increasing $", r"and", r"^ decreasing always mean "),
     (r"\bfor every $", r"continuous", r"^ function \$f\\colon\[0,1\]\\to\\mathbb\{R\}\$\."),
     # numbers of statements and of cases, and the kind of a result with a label
@@ -256,11 +266,12 @@ def shorter(text, i):
 
 
 def once(text, part):
-    """Whether a formula is one letter, and the statement has no other formula with it (a statement with an environment is not looked at)."""
-    m = re.fullmatch(r"\$([A-Za-z]|\\[A-Za-z]+)\$", part)
+    """Whether a formula is one letter, `$x$` or `$x_1$`, and the statement has no other formula with it (a statement with an environment is not looked at)."""
+    letter = r"(?:\\[A-Za-z]+|[A-Za-z])(?:_(?:\d|\{\d+\})|'+)?"
+    m = re.fullmatch(rf"\$({letter})\$", part)
     if not m or "\\begin{" in text:
         return False
-    names = [x for p in TOKEN.findall(text) if "$" in p or p.startswith("\\[") for x in re.findall(r"\\[A-Za-z]+|[A-Za-z]", p)]
+    names = [x for p in TOKEN.findall(text) if "$" in p or p.startswith("\\[") for x in re.findall(letter, p)]
     return names.count(m[1]) == 1
 
 
