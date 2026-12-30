@@ -10,7 +10,11 @@ A single condition in front whose subject has the letter is a statement of its o
 result.
 
 A condition about a letter in force and a new one (`CONDITIONS`): `if $x$ and $y$ are integers` says of `x` that it is an integer, and introduces `y`.
-What the result and the sentence have said of `x` still holds, also where the words say nothing new of it (`real numbers`)."""
+What the result and the sentence have said of `x` still holds, also where the words say nothing new of it (`real numbers`).
+
+An assumption with a range of its own (`ASSUMED`, `$f(x)>0$ for all $x>0$`), and a sentence before or behind it that introduces its letter (`BEHIND`,
+`Let $x$ be a prime number.`) or binds it in a claim (`CLAIMED`, `If $x$ is an integer, then …`): the letter of the range is another one. The plain form has another
+letter in the assumption."""
 
 import itertools
 import re
@@ -73,6 +77,39 @@ CONDITIONS = [
 ]
 STATEMENTS = ["$f(x)>f(y)$", "$x+y\\in A$", "$f(x+y)$ is positive"]
 
+ASSUMED = [
+    "$f(x)>0$ for all $x>0$",
+    "$f(x)\\ge0$ for every $x\\ge2$",
+    "for all $x>0$ we have $f(x)>0$",
+    "$f(x)>0$ whenever $x>0$",
+    "$f(x)>0$ for $x>0$",
+    "$f(x)>0$ if and only if $x>0$",
+    "$f(x)=0$ only if $x=0$",
+    "$f(x)=0$ for some $x>0$",
+    "$f(x)>0$ for all $x$",
+    "$f$ is bounded and $f(x)>0$ for all $x>0$",
+    "there is $c>0$ such that $f(x)>c$ for all $x>0$",
+    "there is $x>0$ with $f(x)=0$",
+    "$f(x)>1$ for all $x\\in A$",
+]
+ASSUMING = ["Let $f\\colon\\mathbb{R}\\to\\mathbb{R}$ be a function. Suppose that ", "Let $f\\colon\\mathbb{R}\\to\\mathbb{R}$ be a function such that "]
+BEHIND = [
+    "Let $x$ be an integer.",
+    "Let $x$ be a positive integer.",
+    "Let $x$ be a prime number.",
+    "Let $x$ be a real number.",
+    "Let $x>1$.",
+    "Let $x\\in A$.",
+    "Let $x$ be a real number with $x^2>1$.",
+]
+CLAIMED = [
+    "If $x$ is an integer with $x>1$, then $x^2>1$.",
+    "If $x>1$, then $x^2>1$.",
+    "If $x^2>1$, then $x\\ne0$.",
+    "For every prime number $x$ we have $x>1$.",
+]
+CLAIMS = ["Then $f(1)>0$.", "Then $f(b)\\ge0$.", "Then $f(x+1)>0$."]
+
 
 def other(s):
     """The statement with another letter for `x`."""
@@ -134,13 +171,28 @@ def conditions():
             yield SAY + front.replace("For every", "Every") + f" satisfies {s} if {cond}.", SAY + head + plain
 
 
+def assumptions():
+    """An assumption that binds a letter, and another sentence that introduces it. (Behind `For every prime number $x$ we have …`, `$f(x)>0$ whenever $x>0$` is about
+    this `x`: docs/writing.md, "Read, perhaps with another meaning".)"""
+    front = "Let $A$ be a set of real numbers. Let $b$ be a real number. "
+    for words, a, claim in itertools.product(ASSUMING, ASSUMED, CLAIMS):
+        for s in BEHIND + CLAIMED:
+            if "x" in claim and s in CLAIMED:
+                continue
+            yield front + words + a + f". {s} {claim}", front + words + other(a) + f". {s} {claim}"
+            old = s.startswith("For every") and not any(w in a for w in ("all", "every", "there is"))
+            if s in CLAIMED and not old and "A" not in a:
+                yield front + s + " " + words + a + f". {claim}", front + s + " " + words + other(a) + f". {claim}"
+
+
 def same(a, b):
-    """Whether two reports say the same. A hypothesis that names no letter of the claim is in a reading or not, depending on the letters it binds."""
+    """Whether two reports say the same. A hypothesis that names no letter of the claim is in a reading or not, depending on the letters it binds, and so is a letter
+    that nothing in the claim names."""
     return pairs.same(a, b) or pairs.same(*[dict(r, claims=[needed(c) for c in r["claims"]]) for r in (a, b)])
 
 
 def test(read, part=slice(None)):
-    cases = [*ranges(), *subjects(), *conditions()][part]
+    cases = [*ranges(), *subjects(), *conditions(), *assumptions()][part]
     texts = sorted({t for c in cases for t in c if t})
     res = dict(zip(texts, read(texts)))
     for text, plain in cases:

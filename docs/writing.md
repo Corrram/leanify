@@ -14674,6 +14674,7 @@ These sentences are read, and an author may mean something else:
 | `Let $\mathbb{N}=\{1,2,4,\dots\}$.` | the positive integers: only the first two numbers of this list are compared, and for `\mathbb{N}` alone | another letter for the set: `Let $A=\{2^k:k\in\mathbb{N}\}$.` |
 | `Every graph $G$ with $3$ vertices has at most $3$ edges. If $G$ is a tree, then $G$ has $2$ edges.` | about every tree | `If $G$ is a tree with $3$ vertices, then …` |
 | `We have $g(x)\ge2$ for every $x\ge1$. Moreover, $x=1$ whenever $g(x)=2$.`; `Suppose that $f(x)\ge1$ for every $x\ge1$. Suppose that $f(x)=1$ if and only if $x=1$.` | the second sentence is about every `x` for which `g` or `f` is defined | `Moreover, for every $x\ge1$ we have …`, `Suppose that for every $x\ge1$ we have …` |
+| `For every real number $x$ we have $x^2\ge0$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>0$.` (`for $x>0$`, `if and only if $x>0$`) | the assumption is about one number, the `$x$` of the claim before it | `… for all $x>0$`, or the assumption before the claim |
 | in a proof, `We have $n^2>n$ for every integer $n>1$. If $n$ is even, then $n^2\ge4$.` | about every even integer | `If $n>1$ is an even integer, then …` |
 | `If $x$ is an integer, then $x^2$ is an integer. For every $x>0$ we have $\log x\le x-1$.` | about every integer `$x>0$`: a bound does not say what `x` is | `For every real number $x>0$ we have …` |
 | `Let $A$ be a nonempty bounded set of real numbers. …. Suppose that $A$ is an infinite set of integers. …` | one more condition on the bounded set `A` | `Let $A$ be an infinite set of integers.` |
@@ -14771,6 +14772,7 @@ These sentences are read, and an author may mean something else:
 | `Then \[ f(x)<f(y) \quad\text{whenever }x<y, \] or $f(x)>f(y)$ whenever $x<y$.` | `Then $f(x)<f(y)$ for all $x<y$, or $f(x)>f(y)$ for all $x<y$.` |
 | `For every real number $x$ with $x^2=0$, $x^3=0$, or $x^5=0$, we have $x=0$.` | `Let $x$ be a real number. If $x^2=0$, $x^3=0$, or $x^5=0$, then $x=0$.` |
 | `We have $x^2\ge0$ for all $x$; moreover, $x^2=0$ if and only if $x=0$.` (`while`) | two sentences |
+| `Then every real number $x$ with $x>3$ is positive, but there is $y\in B$ with $y<0$.` (`every real number $x>3$` is read) | two sentences |
 | `Then $f(x)>0$ if $x>2$; moreover, $x\le\lvert x\rvert$.` | `Then $f(x)>0$ if $x>2$, and $x\le\lvert x\rvert$.`, or two sentences |
 | `Then $f(x)>c$ if $x>2$, where $c=1$.` | the condition first: `If $x>2$, then $f(x)>c$, where $c=1$.` |
 | `There is an integer $k$ such that $k>n$, and such that $k>2$ if $n>1$.`, `There are integers $k$ and $r$ such that $n=2k+r$, $0\le r<2$, and $r=1$ if and only if $n$ is odd.` | the condition in front of what it is about: `… such that $k>n$, and if $n>1$, then $k>2$.`; the other conditions joined by `and`: `… such that $n=2k+r$ and $0\le r<2$, and $r=1$ if and only if $n$ is odd.` |
