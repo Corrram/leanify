@@ -8,6 +8,7 @@ Written by Leanify 0.16.0 for the article with pin `fnv1a64:21a0fe822304b53b`, e
 - **Definitions:** 16, of which 16 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
 - **Sentences:** 49 of 224 are read. Of the 162 sentences of results and proofs, 115 are not read; the other sentences that are not read are running text.
+- **Defined here in sentences that are not read, and read with the meaning of the vocabulary (compare the two):** path, walk.
 
 ## Results
 

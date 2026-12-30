@@ -8,6 +8,7 @@ Written by Leanify 0.16.0 for the article with pin `fnv1a64:29224d17a948361b`, e
 - **Definitions:** 5, of which 5 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
 - **Sentences:** 13 of 21 are read. Of the 13 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Words that no claim says:** 1 sentence has some. They are listed below.
 
 ## Results
 
@@ -24,3 +25,9 @@ Written by Leanify 0.16.0 for the article with pin `fnv1a64:29224d17a948361b`, e
 ## Sentences of results and proofs that are not read
 
 None.
+
+## Words that no claim says
+
+The reading of these sentences passes over some of their words, such as a reason in words or the words before “that is”.
+
+- proof of theorem `thm:means`, line 50: “since the square root is injective”

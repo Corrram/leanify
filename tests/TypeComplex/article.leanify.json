@@ -263,7 +263,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "TypeComplex",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "TypeComplex.Proofs",
  "definitions": [],
  "claims":
@@ -297,7 +297,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{C})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(\\mathbb{C})(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Linear}(z),\\ \\forall s\\in \\mathbb{C},\\ \\forall t\\in X,\\ z(s\\,t)=s\\,z(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{C})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(\\mathbb{C})(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Linear}_{\\mathbb{C}}(z),\\ \\forall s\\in \\mathbb{C},\\ \\forall t\\in X,\\ z(s\\,t)=s\\,z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -363,7 +363,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(y),\\ y(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{\\mathbb{C}}(y),\\ y(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -385,7 +385,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\langle y+z,y\\rangle=\\langle y,y\\rangle+\\langle z,y\\rangle",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\langle y+z,y\\rangle_{\\mathbb{C}}=\\langle y,y\\rangle_{\\mathbb{C}}+\\langle z,y\\rangle_{\\mathbb{C}}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -407,7 +407,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{C},\\ \\langle y,s\\,z\\rangle=s\\,\\langle y,z\\rangle",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{C},\\ \\langle y,s\\,z\\rangle_{\\mathbb{C}}=s\\,\\langle y,z\\rangle_{\\mathbb{C}}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -429,7 +429,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\langle y,z\\rangle=\\overline{\\langle z,y\\rangle}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\langle y,z\\rangle_{\\mathbb{C}}=\\overline{\\langle z,y\\rangle_{\\mathbb{C}}}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -451,7 +451,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\lvert \\langle y,z\\rangle\\rvert\\le \\lVert y\\rVert\\,\\lVert z\\rVert",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\lvert \\langle y,z\\rangle_{\\mathbb{C}}\\rvert\\le \\lVert y\\rVert\\,\\lVert z\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -473,7 +473,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ \\langle y,y\\rangle={\\lVert y\\rVert}^{2}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ \\langle y,y\\rangle_{\\mathbb{C}}={\\lVert y\\rVert}^{2}",
    "rank": 0,
    "premises": [],
    "note": "",

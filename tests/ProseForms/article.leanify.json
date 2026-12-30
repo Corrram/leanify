@@ -587,7 +587,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\exists y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z\\land y\\le z,\\ \\lvert \\begin{cases}{2}^{-z}&z\\in \\mathbb{N}\\\\0&\\text{otherwise}\\end{cases}-0\\rvert<x",
+   "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\exists y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z\\land y\\le z,\\ \\lvert (\\begin{cases}{2}^{-z}&z\\in \\mathbb{N}\\\\0&\\text{otherwise}\\end{cases})-0\\rvert<x",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -787,7 +787,7 @@
    "claims": [29]}],
  "notDefined": [],
  "namespace": "Types",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "Types.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -1124,7 +1124,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(z),\\ \\operatorname{Open}((s\\mapsto y(s)\\land z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(z),\\ \\operatorname{Open}(t\\mapsto y(t)\\land z(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1146,7 +1146,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{Open}(y\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{Open}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1188,7 +1188,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Leftrightarrow \\operatorname{Open}((z\\mapsto \\neg y(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Leftrightarrow \\operatorname{Open}(s\\mapsto \\neg y(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1231,7 +1231,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{CompactSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Closed}(y),\\ \\operatorname{Compact}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Closed}(y),\\ \\operatorname{Compact}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1253,7 +1253,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}_{z}(s),\\ y\\le z\\Rightarrow \\operatorname{Open}_{y}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}_{z}(s),\\ \\operatorname{Finer}(y,z)\\Rightarrow \\operatorname{Open}_{y}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1274,7 +1274,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X)\\text{ with }y\\le z\\land z\\le y,\\ y=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X)\\text{ with }\\operatorname{Finer}(y,z)\\land \\operatorname{Finer}(z,y),\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1380,7 +1380,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X)\\text{ with }(\\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}_{z}(s),\\ \\operatorname{Open}_{y}(s)),\\ y\\le z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X)\\text{ with }(\\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}_{z}(s),\\ \\operatorname{Open}_{y}(s)),\\ \\operatorname{Finer}(y,z)",
    "rank": 0,
    "premises": [],
    "note": "",

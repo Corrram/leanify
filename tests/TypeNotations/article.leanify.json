@@ -679,7 +679,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "TypeNotations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "TypeNotations.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -714,7 +714,7 @@
    "index": 2},
   {"wellDefined": "True",
    "undefined": false,
-   "symbol": "\\tilde",
+   "symbol": "\\tilde{\\cdot}",
    "sentence": 36,
    "name": "tilde",
    "module": "TypeNotations.Proofs",
@@ -731,7 +731,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(y(s,t),a)=y(s,y(t,a))),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(y(y(z,s),t),a)=y(z,y(s,y(t,a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X\\text{ with }(\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ y(y(z,s),t)=y(z,y(s,t))),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(y(y(z,s),t),a)=y(z,y(s,y(t,a)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -776,7 +776,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ y(s,t)=y(t,s)),\\ \\forall z\\in X\\text{ with }(\\forall s\\in X,\\ y(z,s)=s),\\ \\forall s\\in X,\\ y(z,s)=s\\land y(s,z)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X\\text{ with }(\\forall z\\in X,\\ \\forall s\\in X,\\ y(z,s)=y(s,z)),\\ \\forall z\\in X\\text{ with }(\\forall s\\in X,\\ y(z,s)=s),\\ \\forall s\\in X,\\ y(z,s)=s\\land y(s,z)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -820,7 +820,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to X\\to X\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ y(s,t)=t\\,s),\\ \\forall z\\in X,\\ y(1,z)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to X\\to X\\text{ with }(\\forall z\\in X,\\ \\forall s\\in X,\\ y(z,s)=s\\,z),\\ \\forall z\\in X,\\ y(1,z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -865,7 +865,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Equivalence}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Z\\text{ with }\\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\forall b\\in X,\\ \\ker_{\\sim}(s)(a)(b)\\Leftrightarrow y(a,b)),\\ \\forall t\\in Z\\to Z\\to Z\\text{ with }(\\forall b\\in Z,\\ \\forall p\\in Z,\\ t(b,p)=t(p,b)),\\ \\forall a\\in X,\\ \\forall b\\in X,\\ t(s(a),s(b))=t(s(b),s(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Equivalence}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Z\\text{ with }\\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\forall b\\in X,\\ \\ker_{\\sim}(s)(a)(b)\\Leftrightarrow y(a,b)),\\ \\forall t\\in Z\\to Z\\to Z\\text{ with }(\\forall a\\in Z,\\ \\forall b\\in Z,\\ t(a,b)=t(b,a)),\\ \\forall a\\in X,\\ \\forall b\\in X,\\ t(s(a),s(b))=t(s(b),s(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -887,7 +887,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow \\forall s\\in Z\\to Z\\to Z\\text{ with }(\\forall a\\in Z,\\ s(a,a)=a),\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ s((t,a),(t,a))=(t,a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((s\\in X,t\\in Y)\\mapsto (s,t))\\Rightarrow \\forall s\\in Z\\to Z\\to Z\\text{ with }(\\forall t\\in Z,\\ s(t,t)=t),\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ s((t,a),(t,a))=(t,a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -951,7 +951,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\Rightarrow y(t,a)\\Rightarrow y(s,a)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }y(z,s)\\land y(s,t),\\ y(z,t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ y(z,s)\\land y(s,t)\\Rightarrow y(z,t)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }y(z,s)\\land y(s,t),\\ y(z,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1015,7 +1015,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X\\to X,\\ \\tilde(z,y)=z(z(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X\\to X,\\ \\tilde{z}(y)=z(z(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1036,7 +1036,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X))\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z((s,t))=z((s,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((z\\in X,s\\in X)\\mapsto (z,s))\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z((s,t))=z((s,t))",
    "rank": 0,
    "premises": [],
    "note": "",

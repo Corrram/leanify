@@ -146,7 +146,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "JoinCategories",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "JoinCategories.Proofs",
  "definitions": [],
  "claims":
@@ -158,7 +158,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\operatorname{FullyFaithful}(\\operatorname{JDToKar}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\operatorname{FullyFaithful}(\\operatorname{JDToKar}(X)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -180,7 +180,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDKarOf}(Y)(Z)\\land \\operatorname{JDIsKar}(Z,Y)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDToKar}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDKarOf}(Y)(Z)\\land \\operatorname{JDIsKar}(Z,Y)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDToKar}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -225,7 +225,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{RDJoinOf}(X)(Y)(Z)\\land \\operatorname{RDIsJoin}(Z,X,Y)\\Rightarrow \\operatorname{FullyFaithful}(\\operatorname{inclLeft}(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{RDJoinOf}(X)(Y)(Z)\\land \\operatorname{RDIsJoin}(Z,X,Y)\\Rightarrow \\operatorname{FullyFaithful}(\\operatorname{inclLeft}_{X,Y}(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -247,7 +247,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{RDJoinOf}(X)(Y)(Z)\\land \\operatorname{RDIsJoin}(Z,X,Y)\\Rightarrow \\operatorname{FullyFaithful}(\\operatorname{inclRight}(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{RDJoinOf}(X)(Y)(Z)\\land \\operatorname{RDIsJoin}(Z,X,Y)\\Rightarrow \\operatorname{FullyFaithful}(\\operatorname{inclRight}_{X,Y}(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -270,7 +270,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{RDJoinOf}(X)(Y)(Z)\\land \\operatorname{RDIsJoin}(Z,X,Y)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDKarOf}(Z)(S)\\land \\operatorname{JDIsKar}(S,Z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDToKar}(t\\mapsto \\top)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{RDJoinOf}(X)(Y)(Z)\\land \\operatorname{RDIsJoin}(Z,X,Y)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDKarOf}(Z)(S)\\land \\operatorname{JDIsKar}(S,Z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDToKar}(Z)(S))",
    "rank": 0,
    "premises": [],
    "note": "",

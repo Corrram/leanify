@@ -600,7 +600,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{N}\\text{ with }1\\le y,\\ x(y)=\\frac{y\\,(y-1)}{2}),\\ \\lim_{y\\to\\infty,\\ y\\in \\mathbb{N}}\\frac{x(y)}{\\frac{{y}^{2}}{2}}=1",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{N}\\text{ with }1\\le y,\\ x(y)=\\frac{y\\,(y-1)}{2}),\\ \\lim_{y\\to\\infty,\\ y\\in \\mathbb{N},\\ \\neg (2=0)}\\frac{x(y)}{\\frac{{y}^{2}}{2}}=1",
    "rank": 0,
    "premises": [],
    "note": "",

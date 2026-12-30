@@ -1732,7 +1732,7 @@
    "claims": [64]}],
  "notDefined": [],
  "namespace": "TypeKinds",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "TypeKinds.Proofs",
  "definitions": [],
  "claims":
@@ -1809,7 +1809,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{IsDomain}(X)\\Rightarrow \\operatorname{IsReduced}(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\operatorname{IsReduced}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2022,7 +2022,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\operatorname{ValuationRing}(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\operatorname{ValuationRing}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2171,7 +2171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)\\Rightarrow \\operatorname{Group.IsSolvable}(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)\\Rightarrow \\operatorname{Group.IsSolvable}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2278,7 +2278,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{SigmaCompactSpace}(X)\\Rightarrow \\operatorname{LindelofSpace}(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{SigmaCompactSpace}(X)\\Rightarrow \\operatorname{LindelofSpace}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2783,7 +2783,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ [y,z]=0)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ [y,z]=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\land (\\forall y\\in X,\\ \\forall z\\in X,\\ [y,z]=0)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ [y,z]=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2887,7 +2887,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(y),\\ \\operatorname{Measurable}((z\\mapsto \\neg y(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(y),\\ \\operatorname{Measurable}(s\\mapsto \\neg y(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2909,7 +2909,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(z),\\ \\operatorname{Measurable}((s\\mapsto y(s)\\lor z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(z),\\ \\operatorname{Measurable}(t\\mapsto y(t)\\lor z(t))",
    "rank": 0,
    "premises": [],
    "note": "",

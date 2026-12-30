@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.15.4 for the article with pin `fnv1a64:710f4157caa9adce`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.16.0 for the article with pin `fnv1a64:710f4157caa9adce`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
 - **Claims:** 7 read from the article: 7 derived in the text from the claims they cite, 0 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 1, of which 1 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 10 of 36 are read. Of the 9 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 10 of 37 are read. Of the 9 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
