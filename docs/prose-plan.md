@@ -522,7 +522,7 @@ ten of them in its preliminaries, all of its ten results are read, and all have 
 
 ### Left for a later version
 
-Three misreadings that the tests have found are left:
+Five misreadings that the tests have found are left:
 
 * A sentence of the running text that is not read introduces a letter (`Here, $p$ is a fixed
   exponent.`), a lemma gives this letter a value (`Let $p=2$.`), and a later theorem uses the letter
@@ -533,6 +533,12 @@ Three misreadings that the tests have found are left:
   names its words as words that no claim says.
 * `Let $\mathbb{N}=\{1,2,4,\dots\}$.` is read as the positive integers. Only the first two numbers of
   the list are compared. For other letters than `\mathbb{N}`, such a list is refused.
+* `For every real number $x$ we have $x^2\ge0$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.
+  Suppose that $f(x)>0$ whenever $x>0$.` in one result: the assumption is read about the one `$x$` of
+  the claim before it, as in 0.15.4. With `for all $x>0$` it is about every number.
+* `Let $x$ and $y$ be real numbers. Suppose that $x>0$ whenever $y>0$. Let $y$ be a real number with
+  $y^2>1$.`: the letter of the assumption is introduced before it and once more behind it. The
+  assumption is then read as `$x>0$` for every number `$y>0$`.
 
 The guide lists the [known gaps](writing.md#known-gaps), with the wording to write instead. These
 come first, because they are usual wordings with a clear meaning:
