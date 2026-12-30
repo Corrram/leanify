@@ -21191,8 +21191,14 @@ def lettersOfRange (sc : Scope) (own : List Codes) (r s : List MT) (sides : Bool
   let other := ((own ++ vary ++ rest).find? (· != v)).getD []
   fail E.final (numberOrVaries v other)
 
+/-- Whether the letter `v` of the scope `names` is one of the running text that the sentence of a result or a proof introduces itself (`St.boundIn`), and nothing in front of it does: `a` in
+`For all integers $a<b$ we have $a+1\le b$.` after `Let $a$ be an integer.` in the text. -/
+def renewsOfText (st : St) (names : List Codes) (v : Codes) : Bool := st.boundIn.contains (st.curEnv, v) && !st.boundOutside v &&
+  (names.filter (· == v)).length ≤ (st.textLetters.filter (· == v)).length
+
 /-- `pluralBind` in the scope `sc`: a letter that a sentence introduced which is not read is not defined. A letter that an earlier claim of the result
-introduced is new in a phrase for every object (`every`), if that makes no difference; else the words do not say it. -/
+introduced is new in a phrase for every object (`every`), if that makes no difference; else the words do not say it. A letter of the running text that the
+sentence introduces itself is new (`renewsOfText`). -/
 def pluralIn (every : Bool) (sc : Scope) (named : Option (List Codes)) (b : Bind) : M (List Codes × Bind) := do
   let nps : List (List Chunk) := match b with
     | .noun np | .hyp (.noun np) => [np]
@@ -21212,7 +21218,7 @@ def pluralIn (every : Bool) (sc : Scope) (named : Option (List Codes)) (b : Bind
   let mut known : List Codes := []
   for (v, ts) in names do
     let some m := Grammar.readFormula ts | continue
-    let new := !(← newLetters sc m).isEmpty
+    let new := renewsOfText st (sc.map (·.1)) v || !(← newLetters sc m).isEmpty
     if !new && !loose v then known := v :: known
     if new && older v && !(nps.any fun np => (namesOf np).head?.any (·.1 == v)) then fail E.undefined v
   -- (`all integers $n>N+1$`: a number `N` that an earlier claim has introduced)

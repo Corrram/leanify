@@ -4823,7 +4823,7 @@ def bareOn (ls : List Codes) (ts : List PTok) : Bool :=
 /-- The finding about a range whose chain begins with a letter in force, `for all $a<x$` and `Every real number $a<x$ satisfies …` after `Let $a$ be a positive real number.`, or has it in the middle,
 `for all $x<a<y$`: the range may introduce this letter too, and what is known of it would be lost. With the finding the sentence that has the new letters in front, `for all $x$ with $a<x$`: only where
 the two say the same (`Compile.olderDoubt`) the sentence is read. There is none for `for all integers $1\le a\le x$`, which is said of an `a` of its own. Not where the statement of the range does not name
-`x`, which is a bound then (`$a_n>0$ for all $n\ge N$`). `same`: whether the words of the noun say of `a` all that is known of it. `standing`: the letters that hold in every later sentence of the result,
+`x`, which is a bound then (`$a_n>0$ for all $n\ge N$`), nor where a plural says what both letters of the statement are and the older one is of the running text. `same`: whether the words of the noun say of `a` all that is known of it. `standing`: the letters that hold in every later sentence of the result,
 `ofText`: those of the running text; `known`: all letters in force; `valued`: the numbers with a value (`Let $a=5$.`). -/
 def olderInRange (same : Codes → List Codes → Bool) (standing ofText known valued : List Codes) (toks : List PTok) : Option (Codes × Option (List PTok)) :=
   let body := sentenceBody toks
@@ -4884,7 +4884,9 @@ def olderInRange (same : Codes → List Codes → Bool) (standing ofText known v
     -- (the statement of the range, in front of it or behind it)
     let front := ((is.take (k - since.length - 1)).reverse.takeWhile fun i => !i.isIn (links ++ conds)).filter (·.isM)
     let said := lettersIn (if front.isEmpty then is.drop (k + 1) else front)
-    if !(standing ++ ofText).contains a || (bare && !valued.contains a) || !vs.any said.contains || enough a then none
+    -- (`For all integers $n<m$ we have $m-n\ge1$.` after `Let $n$ be a positive integer.` in the running text: the plural says what both letters of the statement are)
+    let pair : Bool := !standing.contains a && said.contains a && noun.head?.any [w!"integers", w!"numbers", w!"primes", w!"rationals", w!"naturals", w!"reals"].contains
+    if !(standing ++ ofText).contains a || (bare && !valued.contains a) || !vs.any said.contains || enough a || pair then none
     if vs.any fun v => known.contains v || heads.contains v || given.contains v || [w!"\\pi", w!"\\infty", w!"e"].contains v then none
     -- (`for all $n<m$`: `for all $m>n$`)
     let turned : Tok := match r.tok with

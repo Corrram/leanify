@@ -25347,3 +25347,37 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for so
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there is $x<0$ with $f(x)<0$. Suppose that $f(x)\ge0$ for all $x\ge0$. Then $f(1)\ge0$.
 
+# A plural in a result says of both letters of its chain what they are, whatever the running text calls by them
+
+Let $a$ be an integer. \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+= \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+
+Let $a$ be a set of real numbers. \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+= \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+
+Let $a$ be a real number. \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+= \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+
+Let $a$ be an integer. \begin{theorem} We have $a+1\le b$ for all integers $a<b$. \end{theorem}
+= \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+
+Let $n$ be a positive integer. \begin{theorem} For all integers $n<m$ we have $n+1\le m$. \end{theorem}
+= \begin{theorem} For all integers $n<m$ we have $n+1\le m$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} For any two integers $x<y$ we have $x+1\le y$. \end{theorem}
+= \begin{theorem} For any two integers $x<y$ we have $x+1\le y$. \end{theorem}
+
+Let $p$ be an integer. \begin{theorem} For all primes $p<q$ we have $p+1\le q$. \end{theorem}
+= \begin{theorem} For all primes $p<q$ we have $p+1\le q$. \end{theorem}
+
+Let $a$ be an integer. \begin{theorem} There are integers $a<b$ with $a+b=3$. \end{theorem}
+= \begin{theorem} There are integers $a<b$ with $a+b=3$. \end{theorem}
+
+Let $a$ be an integer. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(a)\le f(b)$ for all integers $a<b$. Then $f(1)\le f(2)$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(a)\le f(b)$ for all integers $a<b$. Then $f(1)\le f(2)$. \end{theorem}
+
+Let $m$ be an integer. \begin{theorem} For all integers $m<x$ and $n<x$ we have $m+n<2x$. \end{theorem}
+= \begin{theorem} For all integers $m<x$ and $n<x$ we have $m+n<2x$. \end{theorem}
+
+Let $a$ be an integer. \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
+= \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
