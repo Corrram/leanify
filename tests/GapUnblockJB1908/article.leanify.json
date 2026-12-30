@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1908",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1908.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{realDeterminantFirst}=\\operatorname{realDeterminantSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBRealDeterminantOf}(X),\\ \\operatorname{realDeterminantFirst}(y)=\\operatorname{realDeterminantSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

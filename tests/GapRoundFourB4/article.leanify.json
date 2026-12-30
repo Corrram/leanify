@@ -406,7 +406,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapRoundFourB4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRoundFourB4.Proofs",
  "definitions": [],
  "claims":
@@ -463,7 +463,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=E_{x}(z),\\ s=s",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=(E_{x})_{y,z},\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -486,7 +486,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=A_{x}(z),\\ s=s",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=(A_{x})_{y,z},\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -509,7 +509,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=B_{x}(z),\\ s=s",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=(B_{x})_{y,z},\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -532,7 +532,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=C_{x}(z),\\ s=s",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=(C_{x})_{y,z},\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -555,7 +555,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=D_{x}(z),\\ s=s",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=(D_{x})_{y,z},\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -578,7 +578,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=F_4(x)(y),\\ z=z",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=(F_4)_{x,y},\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -601,7 +601,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=G_2(x)(y),\\ z=z",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=(G_2)_{x,y},\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -623,7 +623,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\operatorname{map}=\\operatorname{map}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\forall s\\in \\operatorname{SqMatrix}(Z)(X),\\ \\forall t\\in X\\to Y,\\ \\operatorname{map}(s)(t)=\\operatorname{map}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -645,7 +645,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\operatorname{submatrix}=\\operatorname{submatrix}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\forall s\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall t\\in Z\\to Y,\\ \\operatorname{submatrix}(s)(t)=\\operatorname{submatrix}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

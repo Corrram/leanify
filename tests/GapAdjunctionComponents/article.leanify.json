@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapAdjunctionComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdjunctionComponents.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{JCPConjugate}=\\operatorname{JCPOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFJCPTransformDataOf}(X),\\ \\operatorname{JCPConjugate}(y)=\\operatorname{JCPOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{JCPIsoConjugate}=\\operatorname{JCPIsoForward}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFJCPIsoDataOf}(X),\\ \\operatorname{JCPIsoConjugate}(y)=\\operatorname{JCPIsoForward}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{JCPMate}=\\operatorname{JCPSquareMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFJCPSquareDataOf}(X),\\ \\operatorname{JCPMate}(y)=\\operatorname{JCPSquareMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{JCPCounit}=\\operatorname{JCPStages}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFJCPCompositeDataOf}(X),\\ \\operatorname{JCPCounit}(y)=\\operatorname{JCPStages}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

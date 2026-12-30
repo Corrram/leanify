@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInitialLimitVertexEvaluation",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInitialLimitVertexEvaluation.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{InLiVtQMapped}=\\operatorname{InLiVtQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFInLiVtQInputOf}(X),\\ \\operatorname{InLiVtQMapped}(y)=\\operatorname{InLiVtQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

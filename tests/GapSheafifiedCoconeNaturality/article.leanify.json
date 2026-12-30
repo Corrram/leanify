@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafifiedCoconeNaturality",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSheafifiedCoconeNaturality.Proofs",
  "definitions": [],
  "claims":

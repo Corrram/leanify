@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCircleLiftTranslations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCircleLiftTranslations.Proofs",
  "definitions": [],
  "claims":

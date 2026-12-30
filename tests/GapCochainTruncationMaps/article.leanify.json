@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCochainTruncationMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCochainTruncationMaps.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainTruncationGEExtendedMap}=\\operatorname{CochainTruncationGEExtendedFunctor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainTruncationInput}(X),\\ \\operatorname{CochainTruncationGEExtendedMap}(y)=\\operatorname{CochainTruncationGEExtendedFunctor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainTruncationGERestrictedMap}=\\operatorname{CochainTruncationGERestrictedFunctor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainTruncationInput}(X),\\ \\operatorname{CochainTruncationGERestrictedMap}(y)=\\operatorname{CochainTruncationGERestrictedFunctor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainTruncationLEExtendedMap}=\\operatorname{CochainTruncationLEExtendedFunctor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainTruncationInput}(X),\\ \\operatorname{CochainTruncationLEExtendedMap}(y)=\\operatorname{CochainTruncationLEExtendedFunctor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainTruncationLERestrictedMap}=\\operatorname{CochainTruncationLERestrictedFunctor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainTruncationInput}(X),\\ \\operatorname{CochainTruncationLERestrictedMap}(y)=\\operatorname{CochainTruncationLERestrictedFunctor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

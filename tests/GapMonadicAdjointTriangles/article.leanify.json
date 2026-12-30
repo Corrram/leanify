@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMonadicAdjointTriangles",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonadicAdjointTriangles.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MAdjTQMonadic}=\\operatorname{MAdjTQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMAdjTQMonadicInputOf}(X),\\ \\operatorname{MAdjTQMonadic}(y)=\\operatorname{MAdjTQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MAdjTQComonadic}=\\operatorname{MAdjTQCoidentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMAdjTQComonadicInputOf}(X),\\ \\operatorname{MAdjTQComonadic}(y)=\\operatorname{MAdjTQCoidentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

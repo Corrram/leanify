@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFunctorAdjunctionUnits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFunctorAdjunctionUnits.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FnAdUnQLifted}=\\operatorname{FnAdUnQGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFnAdUnQInputOf}(X),\\ \\operatorname{FnAdUnQLifted}(y)=\\operatorname{FnAdUnQGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

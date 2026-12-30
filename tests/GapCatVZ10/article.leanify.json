@@ -328,7 +328,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapCatVZ10",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatVZ10.Proofs",
  "definitions": [],
  "claims":
@@ -430,7 +430,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{VZFunctorCatOf}(X)(Y)(Z)\\land \\operatorname{IsFunctorCategory}(Z,X,Y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in X,\\ p\\circ b_{q}=p_{q}\\circ b_{q}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{VZFunctorCatOf}(X)(Y)(Z)\\land \\operatorname{IsFunctorCategory}(Z,X,Y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in X,\\ (p\\circ b)_{q}=p_{q}\\circ b_{q}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -475,7 +475,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{VZFunctorCatOf}(Y)(Z)(S)\\land \\operatorname{IsFunctorCategory}(S,Y,Z)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{VZFunctorCatOf}(X)(S)(T)\\land \\operatorname{IsFunctorCategory}(T,X,S)\\Rightarrow \\forall a\\in T,\\ \\forall b\\in X,\\ \\forall p\\in Y,\\ a(b)(\\mathrm{id}(p))=\\mathrm{id}(a(b)(p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{VZFunctorCatOf}(Y)(Z)(S)\\land \\operatorname{IsFunctorCategory}(S,Y,Z)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{VZFunctorCatOf}(X)(S)(T)\\land \\operatorname{IsFunctorCategory}(T,X,S)\\Rightarrow \\forall a\\in T,\\ \\forall b\\in X,\\ \\forall p\\in Y,\\ a(b)_{S}(\\mathrm{id}(p))=\\mathrm{id}(a(b)_{S}(p)_{Z})",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -521,7 +521,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{VZFunctorCatOf}(X)(X)(Y)\\land \\operatorname{IsFunctorCategory}(Y,X,X)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z=\\operatorname{tensoringLeft}(a\\mapsto \\top)\\Rightarrow z(s)(t)=s\\otimes t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{VZFunctorCatOf}(X)(X)(Y)\\land \\operatorname{IsFunctorCategory}(Y,X,X)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z=\\operatorname{tensoringLeft}(X)\\Rightarrow z(s)(t)=s\\otimes t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -544,7 +544,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{VZFunctorCatOf}(X)(X)(Y)\\land \\operatorname{IsFunctorCategory}(Y,X,X)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z=\\operatorname{tensoringRight}(a\\mapsto \\top)\\Rightarrow z(s)(t)=t\\otimes s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{VZFunctorCatOf}(X)(X)(Y)\\land \\operatorname{IsFunctorCategory}(Y,X,X)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z=\\operatorname{tensoringRight}(X)\\Rightarrow z(s)(t)=t\\otimes s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -567,7 +567,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasCoproductsOf}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{VZFunctorCatOf}(X)(Y)(Z)\\land \\operatorname{IsFunctorCategory}(Z,X,Y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in X\\text{ with }s=\\operatorname{evaluationLeftAdjoint}(t)((a\\mapsto \\top)),\\ \\operatorname{IsLeftAdjoint}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasCoproductsOf}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{VZFunctorCatOf}(X)(Y)(Z)\\land \\operatorname{IsFunctorCategory}(Z,X,Y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in X\\text{ with }s=\\operatorname{evaluationLeftAdjoint}(t)(Z),\\ \\operatorname{IsLeftAdjoint}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -590,7 +590,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasProductsOf}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{VZFunctorCatOf}(X)(Y)(Z)\\land \\operatorname{IsFunctorCategory}(Z,X,Y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in X\\text{ with }s=\\operatorname{evaluationRightAdjoint}(t)((a\\mapsto \\top)),\\ \\operatorname{IsRightAdjoint}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasProductsOf}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{VZFunctorCatOf}(X)(Y)(Z)\\land \\operatorname{IsFunctorCategory}(Z,X,Y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in X\\text{ with }s=\\operatorname{evaluationRightAdjoint}(t)(Z),\\ \\operatorname{IsRightAdjoint}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

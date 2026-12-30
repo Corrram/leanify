@@ -341,7 +341,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapSortKS3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortKS3.Proofs",
  "definitions": [],
  "claims":
@@ -374,7 +374,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\le(\\operatorname{encard}(y))(\\operatorname{encard}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\operatorname{encard}(y)\\le \\operatorname{encard}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -436,7 +436,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{N}_\\infty,\\ \\forall y\\in \\mathbb{N}_\\infty\\text{ with }y=\\infty,\\ \\le(x)(y)",
+   "\\forall x\\in \\mathbb{N}_\\infty,\\ \\forall y\\in \\mathbb{N}_\\infty\\text{ with }y=\\infty,\\ x\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -566,7 +566,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\le(\\operatorname{radius}(y))(\\operatorname{eccent}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\operatorname{radius}(y)\\le \\operatorname{eccent}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -587,7 +587,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\le(3)(\\operatorname{egirth}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ 3\\le \\operatorname{egirth}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -608,7 +608,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\le(\\operatorname{trailingDegree}(y))(\\operatorname{trailingDegree}(y\\,z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{trailingDegree}(y)\\le \\operatorname{trailingDegree}(y\\,z)",
    "rank": 0,
    "premises": [],
    "note": "",

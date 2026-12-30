@@ -276,7 +276,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapReaderRD1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReaderRD1.Proofs",
  "definitions":
  [{"wellDefined": "True",

@@ -198,7 +198,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDeviceJE40",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE40.Proofs",
  "definitions": [],
  "claims":
@@ -322,7 +322,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\operatorname{JESimplexCategoryOf},\\ \\forall s\\in \\operatorname{JESimplexCategoryOf},\\ \\forall t\\in \\operatorname{JEGenRelOf},\\ \\forall a\\in \\operatorname{JEGenRelOf},\\ \\forall b\\in \\operatorname{JEGenRelOf},\\ \\forall p\\in \\operatorname{ArrowsOf}(\\operatorname{JEGenRelOf})\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in \\operatorname{ArrowsOf}(\\operatorname{JEGenRelOf})\\text{ with }\\operatorname{source}(q)(a)\\land \\operatorname{target}(q)(b),\\ x\\le y\\Rightarrow p=\\operatorname{GenRelDelta}(y)(x)\\land q=\\operatorname{GenRelSigma}(y)(x)\\Rightarrow \\operatorname{IsIso}(q\\circ p)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\operatorname{JESimplexCategoryOf},\\ \\forall s\\in \\operatorname{JESimplexCategoryOf},\\ \\forall t\\in \\operatorname{JEGenRelOf},\\ \\forall a\\in \\operatorname{JEGenRelOf},\\ \\forall b\\in \\operatorname{JEGenRelOf},\\ \\forall p\\in \\operatorname{ArrowsOf}(\\operatorname{JEGenRelOf})\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in \\operatorname{ArrowsOf}(\\operatorname{JEGenRelOf})\\text{ with }\\operatorname{source}(q)(a)\\land \\operatorname{target}(q)(b),\\ x\\le y\\land p=\\operatorname{GenRelDelta}(y)(x)\\land q=\\operatorname{GenRelSigma}(y)(x)\\Rightarrow \\operatorname{IsIso}(q\\circ p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -346,7 +346,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\operatorname{JESimplexCategoryOf},\\ \\forall s\\in \\operatorname{JESimplexCategoryOf},\\ \\forall t\\in \\operatorname{JEGenRelOf},\\ \\forall a\\in \\operatorname{JEGenRelOf},\\ \\forall b\\in \\operatorname{JEGenRelOf},\\ \\forall p\\in \\operatorname{ArrowsOf}(\\operatorname{JEGenRelOf})\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in \\operatorname{ArrowsOf}(\\operatorname{JEGenRelOf})\\text{ with }\\operatorname{source}(q)(a)\\land \\operatorname{target}(q)(b),\\ \\forall w\\in \\operatorname{ArrowsOf}(\\operatorname{JESimplexCategoryOf})\\text{ with }\\operatorname{source}(w)(z)\\land \\operatorname{target}(w)(s),\\ x\\le y\\Rightarrow p=\\operatorname{GenRelDelta}(y)(x)\\land w=\\operatorname{Coface}(x)(y)\\Rightarrow \\operatorname{GenRelToMap}(p)=w",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\operatorname{JESimplexCategoryOf},\\ \\forall s\\in \\operatorname{JESimplexCategoryOf},\\ \\forall t\\in \\operatorname{JEGenRelOf},\\ \\forall a\\in \\operatorname{JEGenRelOf},\\ \\forall b\\in \\operatorname{JEGenRelOf},\\ \\forall p\\in \\operatorname{ArrowsOf}(\\operatorname{JEGenRelOf})\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in \\operatorname{ArrowsOf}(\\operatorname{JEGenRelOf})\\text{ with }\\operatorname{source}(q)(a)\\land \\operatorname{target}(q)(b),\\ \\forall w\\in \\operatorname{ArrowsOf}(\\operatorname{JESimplexCategoryOf})\\text{ with }\\operatorname{source}(w)(z)\\land \\operatorname{target}(w)(s),\\ x\\le y\\land p=\\operatorname{GenRelDelta}(y)(x)\\land w=\\operatorname{Coface}(x)(y)\\Rightarrow \\operatorname{GenRelToMap}(p)=w",
    "rank": 0,
    "premises": [],
    "note": "",

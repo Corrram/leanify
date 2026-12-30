@@ -133,7 +133,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCoproductWordHeads",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoproductWordHeads.Proofs",
  "definitions": [],
  "claims":
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{RecursiveCopyWordProduct}=\\operatorname{MonoidCopiesProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MonoidWordData}(Y)(X),\\ \\operatorname{RecursiveCopyWordProduct}(z)=\\operatorname{MonoidCopiesProduct}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGroupsRecoveredFromUnits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGroupsRecoveredFromUnits.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GroupWithZero}(X)\\Rightarrow \\operatorname{RecoveredFromUnits}=\\operatorname{RecoveryByCases}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GroupWithZero}(X)\\Rightarrow \\forall y\\in \\operatorname{UnitOrZero}(X),\\ \\operatorname{RecoveredFromUnits}(y)=\\operatorname{RecoveryByCases}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

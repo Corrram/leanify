@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapDeviceZ13",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceZ13.Proofs",
  "definitions": [],
  "claims":
@@ -192,7 +192,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(z),\\ 0\\le \\operatorname{Ideal.ramificationIdxIn}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(z),\\ 0\\le \\operatorname{Ideal.ramificationIdxIn}_{Y}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -214,7 +214,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(z),\\ 0\\le \\operatorname{Ideal.inertiaDegIn}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(z),\\ 0\\le \\operatorname{Ideal.inertiaDegIn}_{Y}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -757,7 +757,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceWZ5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceWZ5.Proofs",
  "definitions": [],
  "claims":
@@ -1060,7 +1060,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Fintype}(S)\\land \\operatorname{DecidableEq}(S)\\Rightarrow \\forall t\\in (S\\to Y)\\to Z\\text{ with }\\operatorname{Alternating}(t),\\ \\operatorname{Multilinear}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Fintype}(S)\\land \\operatorname{DecidableEq}(S)\\Rightarrow \\forall t\\in (S\\to Y)\\to Z\\text{ with }\\operatorname{Alternating}_{X}(t),\\ \\operatorname{Multilinear}_{X}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1082,7 +1082,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Fintype}(S)\\land \\operatorname{DecidableEq}(S)\\Rightarrow \\forall t\\in (S\\to Y)\\to Z\\text{ with }\\operatorname{Multilinear}(t),\\ \\operatorname{Alternating}(\\operatorname{Alternatization}(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Fintype}(S)\\land \\operatorname{DecidableEq}(S)\\Rightarrow \\forall t\\in (S\\to Y)\\to Z\\text{ with }\\operatorname{Multilinear}_{X}(t),\\ \\operatorname{Alternating}_{X}(\\operatorname{Alternatization}_{X}(t))",
    "rank": 0,
    "premises": [],
    "note": "",

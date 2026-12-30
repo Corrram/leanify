@@ -250,7 +250,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJA42",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA42.Proofs",
  "definitions": [],
  "claims":
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall s\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall t\\in Y\\text{ with }z=(p\\in X\\to \\mathrm{Prop}\\,[\\forall q\\in X,\\ p(q)]\\mapsto \\operatorname{JADividedPower}(t)(1))(a\\mapsto \\top)\\land s=(p\\in X\\to \\mathrm{Prop}\\,[\\forall q\\in X,\\ p(q)]\\mapsto \\operatorname{JADividedPower}(t)(2))(a\\mapsto \\top),\\ \\operatorname{JADividedPowerAlgPow}(z)(2)=\\operatorname{JADividedPowerAlgAdd}(s)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall s\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall t\\in Y\\text{ with }z=\\operatorname{JADividedPower}_{X}(t)(1)\\land s=\\operatorname{JADividedPower}_{X}(t)(2),\\ \\operatorname{JADividedPowerAlgPow}(z)(2)=\\operatorname{JADividedPowerAlgAdd}(s)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -287,7 +287,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall s\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in \\mathbb{N},\\ \\forall p\\in \\mathbb{N},\\ p=2\\,b\\Rightarrow a=-t\\Rightarrow z=(k\\in X\\to \\mathrm{Prop}\\,[\\forall m\\in X,\\ k(m)]\\mapsto \\operatorname{JADividedPower}(t)(p))(q\\mapsto \\top)\\land s=(k\\in X\\to \\mathrm{Prop}\\,[\\forall m\\in X,\\ k(m)]\\mapsto \\operatorname{JADividedPower}(a)(p))(q\\mapsto \\top)\\Rightarrow z=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall s\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in \\mathbb{N},\\ \\forall p\\in \\mathbb{N},\\ p=2\\,b\\land a=-t\\land z=\\operatorname{JADividedPower}_{X}(t)(p)\\land s=\\operatorname{JADividedPower}_{X}(a)(p)\\Rightarrow z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -310,7 +310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall t\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall a\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ s=(q\\in X\\to \\mathrm{Prop}\\,[\\forall w\\in X,\\ q(w)]\\mapsto \\operatorname{JADividedPower}(z)(0))(b\\mapsto \\top)\\Rightarrow \\operatorname{JADividedPowerAlgMul}(s)(a)=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall t\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ \\forall a\\in \\operatorname{JADividedPowerAlgOf}(X)(Y),\\ s=\\operatorname{JADividedPower}_{X}(z)(0)\\Rightarrow \\operatorname{JADividedPowerAlgMul}(s)(a)=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -334,7 +334,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\mathbb{N},\\ \\forall b\\in \\operatorname{JADividedPowerAlgOf}(X)(Y)\\text{ with }b=(w\\in X\\to \\mathrm{Prop}\\,[\\forall k\\in X,\\ w(k)]\\mapsto \\operatorname{JADividedPower}(t)(a))(p\\mapsto \\top),\\ \\operatorname{JADividedPowerMap}(b)(s)=(w\\in X\\to \\mathrm{Prop}\\,[\\forall k\\in X,\\ w(k)]\\mapsto \\operatorname{JADividedPower}(s(t))(a))(p\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}_{X}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\mathbb{N},\\ \\forall b\\in \\operatorname{JADividedPowerAlgOf}(X)(Y)\\text{ with }b=\\operatorname{JADividedPower}_{X}(t)(a),\\ \\operatorname{JADividedPowerMap}(b)(s)=\\operatorname{JADividedPower}_{X}(s(t))(a)",
    "rank": 0,
    "premises": [],
    "note": "",

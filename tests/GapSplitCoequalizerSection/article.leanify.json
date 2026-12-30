@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSplitCoequalizerSection",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSplitCoequalizerSection.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3211QMapped}=\\operatorname{NewCat3211QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3211QInputOf}(X),\\ \\operatorname{NewCat3211QMapped}(y)=\\operatorname{NewCat3211QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

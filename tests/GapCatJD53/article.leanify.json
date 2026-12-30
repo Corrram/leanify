@@ -445,7 +445,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapCatJD53",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD53.Proofs",
  "definitions": [],
  "claims":
@@ -480,7 +480,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDMonadOnOf}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{JDChainOf}(X),\\ s=\\operatorname{JDMonadOnF}(y)\\Rightarrow b=\\operatorname{JDMonadOnUnit}(y)(z)\\Rightarrow p=\\operatorname{JDMonadOnMultiplication}(y)(z)\\Rightarrow q=\\operatorname{JDChain2}(s(b))(p)\\Rightarrow \\operatorname{JDChainComp}(q)=\\mathrm{id}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDMonadOnOf}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{JDChainOf}(X),\\ s=\\operatorname{JDMonadOnF}(y)\\land b=\\operatorname{JDMonadOnUnit}(y)(z)\\land p=\\operatorname{JDMonadOnMultiplication}(y)(z)\\land q=\\operatorname{JDChain2}(s(b))(p)\\Rightarrow \\operatorname{JDChainComp}(q)=\\mathrm{id}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -526,7 +526,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in \\operatorname{JDMonadOnOf}(X),\\ \\forall a\\in X,\\ \\operatorname{JDAdjMonadOn}(z)(s)(t)\\Rightarrow \\operatorname{FullyFaithful}(z)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDMonadOnUnit}(t)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in \\operatorname{JDMonadOnOf}(X),\\ \\forall a\\in X,\\ \\operatorname{JDAdjMonadOn}(z)(s)(t)\\land \\operatorname{FullyFaithful}(z)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDMonadOnUnit}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -549,7 +549,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in \\operatorname{JDMonadOnOf}(X),\\ \\forall a\\in X,\\ \\operatorname{JDAdjMonadOn}(z)(s)(t)\\Rightarrow \\operatorname{FullyFaithful}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDMonadOnMultiplication}(t)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in \\operatorname{JDMonadOnOf}(X),\\ \\forall a\\in X,\\ \\operatorname{JDAdjMonadOn}(z)(s)(t)\\land \\operatorname{FullyFaithful}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDMonadOnMultiplication}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -594,7 +594,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(z),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in \\operatorname{JDChainOf}(X),\\ s=\\operatorname{JDComonadOnF}(y)\\Rightarrow b=\\operatorname{JDComonadOnCounit}(y)(z)\\Rightarrow p=\\operatorname{JDComonadOnComultiplication}(y)(z)\\Rightarrow q=\\operatorname{JDChain2}(p)(s(b))\\Rightarrow \\operatorname{JDChainComp}(q)=\\mathrm{id}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(z),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in \\operatorname{JDChainOf}(X),\\ s=\\operatorname{JDComonadOnF}(y)\\land b=\\operatorname{JDComonadOnCounit}(y)(z)\\land p=\\operatorname{JDComonadOnComultiplication}(y)(z)\\land q=\\operatorname{JDChain2}(p)(s(b))\\Rightarrow \\operatorname{JDChainComp}(q)=\\mathrm{id}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -640,7 +640,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in \\operatorname{JDComonadOnOf}(Y),\\ \\forall a\\in Y,\\ \\operatorname{JDAdjComonadOn}(z)(s)(t)\\Rightarrow \\operatorname{FullyFaithful}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDComonadOnCounit}(t)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in \\operatorname{JDComonadOnOf}(Y),\\ \\forall a\\in Y,\\ \\operatorname{JDAdjComonadOn}(z)(s)(t)\\land \\operatorname{FullyFaithful}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDComonadOnCounit}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -663,7 +663,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in \\operatorname{JDComonadOnOf}(Y),\\ \\forall a\\in Y,\\ \\operatorname{JDAdjComonadOn}(z)(s)(t)\\Rightarrow \\operatorname{FullyFaithful}(z)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDComonadOnComultiplication}(t)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in \\operatorname{JDComonadOnOf}(Y),\\ \\forall a\\in Y,\\ \\operatorname{JDAdjComonadOn}(z)(s)(t)\\land \\operatorname{FullyFaithful}(z)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDComonadOnComultiplication}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",

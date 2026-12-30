@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRingObjectYonedaMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRingObjectYonedaMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{RgYoMQAction}=\\operatorname{RgYoMQComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRgYoMQInputOf}(X),\\ \\operatorname{RgYoMQAction}(y)=\\operatorname{RgYoMQComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

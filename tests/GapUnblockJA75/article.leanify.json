@@ -185,7 +185,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJA75",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA75.Proofs",
  "definitions": [],
  "claims":
@@ -197,7 +197,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{N},\\ \\forall y\\in \\mathbb{N},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in \\operatorname{JAFormalGroupOf}(Z)\\text{ with }\\operatorname{JAFormalGroupComm}(s),\\ (b\\in \\mathbb{R}\\,[b\\in \\mathbb{N}]\\mapsto \\operatorname{JAFormalGroupCoeff}(s)(x)(b))(y)=(b\\in \\mathbb{R}\\,[b\\in \\mathbb{N}]\\mapsto \\operatorname{JAFormalGroupCoeff}(s)(y)(b))(x)",
+   "\\forall x\\in \\mathbb{N},\\ \\forall y\\in \\mathbb{N},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in \\operatorname{JAFormalGroupOf}(Z)\\text{ with }\\operatorname{JAFormalGroupComm}(s),\\ \\operatorname{JAFormalGroupCoeff}(s)(x)(y)=\\operatorname{JAFormalGroupCoeff}(s)(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -220,7 +220,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 2\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JAFormalGroupOf}(Y),\\ (a\\in \\mathbb{R}\\,[a\\in \\mathbb{N}]\\mapsto \\operatorname{JAFormalGroupCoeff}(z)(x)(a))(0)=0",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 2\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JAFormalGroupOf}(Y),\\ \\operatorname{JAFormalGroupCoeff}(z)(x)(0)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -243,7 +243,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 2\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JAFormalGroupOf}(Y),\\ (a\\in \\mathbb{R}\\,[a\\in \\mathbb{N}]\\mapsto \\operatorname{JAFormalGroupCoeff}(z)(0)(a))(x)=0",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 2\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JAFormalGroupOf}(Y),\\ \\operatorname{JAFormalGroupCoeff}(z)(0)(x)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -308,7 +308,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JAFormalGroupOf}(X)\\text{ with }y=\\operatorname{JAFormalGroupMul}(X),\\ (t\\in \\mathbb{R}\\,[t\\in \\mathbb{N}]\\mapsto \\operatorname{JAFormalGroupCoeff}(y)(1)(t))(1)=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JAFormalGroupOf}(X)\\text{ with }y=\\operatorname{JAFormalGroupMul}(X),\\ \\operatorname{JAFormalGroupCoeff}(y)(1)(1)=1",
    "rank": 0,
    "premises": [],
    "note": "",

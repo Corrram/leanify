@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1924",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1924.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{realEndpointLawFirst}=\\operatorname{realEndpointLawSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBRealEndpointLawOf}(X),\\ \\operatorname{realEndpointLawFirst}(y)=\\operatorname{realEndpointLawSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

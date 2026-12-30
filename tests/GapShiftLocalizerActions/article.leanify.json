@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapShiftLocalizerActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapShiftLocalizerActions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ShLocAcQAction}=\\operatorname{ShLocAcQShift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFShLocAcQInputOf}(X),\\ \\operatorname{ShLocAcQAction}(y)=\\operatorname{ShLocAcQShift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

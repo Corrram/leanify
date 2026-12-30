@@ -640,7 +640,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSortS3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortS3.Proofs",
  "definitions": [],
  "claims":
@@ -652,7 +652,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{card}(\\operatorname{Multiset.zero}(y\\mapsto \\top))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{card}(\\operatorname{Multiset.zero}(X))=0",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -146,7 +146,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortJF3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF3.Proofs",
  "definitions": [],
  "claims":
@@ -226,7 +226,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X)\\text{ with }\\operatorname{ProjectiveNonsingular}(y)(z)\\land \\operatorname{ProjectiveNonsingular}(y)(s),\\ \\operatorname{ProjectiveNonsingular}(y)((b\\in \\operatorname{JFWeierstrassCurveOf}(X)\\,[\\operatorname{ProjectiveNonsingular}(b)(z)\\land \\operatorname{ProjectiveNonsingular}(b)(s)]\\mapsto \\operatorname{ProjectiveSum}(z)(s)(b))(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X)\\text{ with }\\operatorname{ProjectiveNonsingular}(y)(z)\\land \\operatorname{ProjectiveNonsingular}(y)(s),\\ \\operatorname{ProjectiveNonsingular}(y)(\\operatorname{ProjectiveSum}(z)(s)(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -249,7 +249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X),\\ \\operatorname{ProjectiveNonsingular}(y)(z)\\Rightarrow (b\\in \\operatorname{JFWeierstrassCurveOf}(X)\\,[\\operatorname{ProjectiveNonsingular}(b)(z)\\land \\operatorname{ProjectiveNonsingular}(b)(z)]\\mapsto \\operatorname{ProjectiveSum}(z)(z)(b))(y)=\\operatorname{ProjectiveDblXYZ}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X),\\ \\operatorname{ProjectiveNonsingular}(y)(z)\\Rightarrow \\operatorname{ProjectiveSum}(z)(z)(y)=\\operatorname{ProjectiveDblXYZ}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -273,7 +273,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X),\\ \\operatorname{ProjectiveNonsingular}(y)(z)\\Rightarrow \\operatorname{ProjectiveNonsingular}(y)(s)\\Rightarrow \\neg \\operatorname{ProjectiveEquiv}(s)(z)\\Rightarrow (b\\in \\operatorname{JFWeierstrassCurveOf}(X)\\,[\\operatorname{ProjectiveNonsingular}(b)(z)\\land \\operatorname{ProjectiveNonsingular}(b)(s)]\\mapsto \\operatorname{ProjectiveSum}(z)(s)(b))(y)=(b\\in \\operatorname{JFWeierstrassCurveOf}(X)\\,[\\operatorname{ProjectiveNonsingular}(b)(z)\\land \\operatorname{ProjectiveNonsingular}(b)(s)]\\mapsto \\operatorname{ProjectiveAddXYZ}(z)(s)(b))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X),\\ \\operatorname{ProjectiveNonsingular}(y)(z)\\land \\operatorname{ProjectiveNonsingular}(y)(s)\\land \\neg \\operatorname{ProjectiveEquiv}(s)(z)\\Rightarrow \\operatorname{ProjectiveSum}(z)(s)(y)=\\operatorname{ProjectiveAddXYZ}(z)(s)(y)",
    "rank": 0,
    "premises": [],
    "note": "",

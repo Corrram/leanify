@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCurriedMonoidalActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCurriedMonoidalActions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CurAcQOpposite}=\\operatorname{CurAcQDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCurAcQDataOf}(X),\\ \\operatorname{CurAcQOpposite}(y)=\\operatorname{CurAcQDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJB940",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB940.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{loopElementDataValue}=\\operatorname{loopElementDataBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBLoopElementDataOf}(X),\\ \\operatorname{loopElementDataValue}(y)=\\operatorname{loopElementDataBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

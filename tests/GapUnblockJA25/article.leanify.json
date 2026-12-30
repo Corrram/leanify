@@ -341,7 +341,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJA25",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA25.Proofs",
  "definitions": [],
  "claims":
@@ -354,7 +354,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{TrivSqZeroExt}(X)(Y)\\text{ with }a=\\operatorname{JATrivExtInr}(t),\\ \\operatorname{JATrivExtMap}(a)(s)=\\operatorname{JATrivExtInr}(s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}_{X}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{TrivSqZeroExt}(X)(Y)\\text{ with }a=\\operatorname{JATrivExtInr}_{X}(t),\\ \\operatorname{JATrivExtMap}(a)(s)=\\operatorname{JATrivExtInr}_{X}(s(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -378,7 +378,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{RingHom}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{AddMonoidHom}(t),\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{TrivSqZeroExt}(X)(Y),\\ (\\forall p\\in Y,\\ \\forall q\\in Y,\\ t(p)\\,t(q)=0)\\Rightarrow (\\forall p\\in X,\\ \\forall q\\in Y,\\ t(p\\,q)=s(p)\\,t(q))\\Rightarrow b=\\operatorname{JATrivExtInl}(a)\\Rightarrow (w\\in Y\\to Z\\,[\\operatorname{JAIsTrivExtPair}(s)(w)]\\mapsto \\operatorname{JATrivExtLift}(b)(s)(w))(t)=s(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{RingHom}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{AddMonoidHom}(t),\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{TrivSqZeroExt}(X)(Y),\\ (\\forall p\\in Y,\\ \\forall q\\in Y,\\ t(p)\\,t(q)=0)\\land (\\forall p\\in X,\\ \\forall q\\in Y,\\ t(p\\,q)=s(p)\\,t(q))\\land b=\\operatorname{JATrivExtInl}_{Y}(a)\\Rightarrow \\operatorname{JATrivExtLift}(b)(s)(t)=s(a)",
    "rank": 0,
    "premises": [],
    "note": "",

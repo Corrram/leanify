@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1270",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1270.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{rootPairMetricValue}=\\operatorname{rootPairMetricBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBRootPairMetricOf}(X),\\ \\operatorname{rootPairMetricValue}(y)=\\operatorname{rootPairMetricBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

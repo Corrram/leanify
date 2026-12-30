@@ -432,7 +432,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCuratedQT10",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCuratedQT10.Proofs",
  "definitions": [],
  "claims":
@@ -489,7 +489,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{QTIsTestOf}(y)(s),\\ \\operatorname{QTIsTestOf}(y)((b\\in X\\to \\mathrm{Prop}\\,[\\operatorname{QTTestDerivDomOf}(s)(z)(b)]\\mapsto \\operatorname{QTTestDerivOf}(s)(z)(b))(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{QTIsTestOf}(y)(s),\\ \\operatorname{QTIsTestOf}(y)(\\operatorname{QTTestDerivOf}(s)(z)(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -513,7 +513,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }(\\forall t\\in X,\\ s(t)=0),\\ \\forall t\\in (X\\to \\mathbb{R})\\to \\mathbb{R}\\text{ with }(\\forall a\\in X\\to \\mathbb{R},\\ t(a)=(q\\in X\\to \\mathrm{Prop}\\,[\\operatorname{QTDistOfFunDomOf}(s)(z)(q)]\\mapsto \\operatorname{QTDistOfFunOf}(s)(z)(q))(y)(a)),\\ \\operatorname{QTIsDistributionOf}(y)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }(\\forall t\\in X,\\ s(t)=0),\\ \\forall t\\in (X\\to \\mathbb{R})\\to \\mathbb{R}\\text{ with }(\\forall a\\in X\\to \\mathbb{R},\\ t(a)=\\operatorname{QTDistOfFunOf}(s)(z)(y)(a)),\\ \\operatorname{QTIsDistributionOf}(y)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -559,7 +559,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\land \\operatorname{QTCompletionOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{QTToCompletionOf}(z),\\ \\forall a\\in Y\\text{ with }a=\\operatorname{QTToCompletionOf}(s),\\ \\operatorname{T2Space}(X)\\Rightarrow t=a\\Rightarrow z=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\land \\operatorname{QTCompletionOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{QTToCompletionOf}_{Y}(z),\\ \\forall a\\in Y\\text{ with }a=\\operatorname{QTToCompletionOf}_{Y}(s),\\ \\operatorname{T2Space}(X)\\land t=a\\Rightarrow z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -582,7 +582,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\land \\operatorname{QTCompletionOf}(Y)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in X,\\ \\forall a\\in Y\\to X\\text{ with }(\\forall b\\in Y,\\ a(b)=t),\\ \\forall b\\in Z\\to X\\text{ with }(\\forall p\\in Z,\\ b(p)=\\operatorname{QTExtendCompletionOf}(a)(p)),\\ \\forall p\\in Y,\\ \\forall q\\in Z\\text{ with }q=\\operatorname{QTToCompletionOf}(p),\\ b(q)=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\land \\operatorname{QTCompletionOf}(Y)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in X,\\ \\forall a\\in Y\\to X\\text{ with }(\\forall b\\in Y,\\ a(b)=t),\\ \\forall b\\in Z\\to X\\text{ with }(\\forall p\\in Z,\\ b(p)=\\operatorname{QTExtendCompletionOf}(a)(p)),\\ \\forall p\\in Y,\\ \\forall q\\in Z\\text{ with }q=\\operatorname{QTToCompletionOf}_{Z}(p),\\ b(q)=t",
    "rank": 0,
    "premises": [],
    "note": "",

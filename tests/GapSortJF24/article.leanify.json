@@ -120,7 +120,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortJF24",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF24.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preregular}(X)\\Rightarrow \\operatorname{PreToGrothendieck}(\\operatorname{RegularCoverage}(y\\mapsto \\top))=\\operatorname{RegularTopology}(y\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preregular}(X)\\Rightarrow \\operatorname{PreToGrothendieck}(\\operatorname{RegularCoverage}(X))=\\operatorname{RegularTopology}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preregular}(X)\\Rightarrow \\operatorname{IsCoverage}(\\operatorname{RegularCoverage}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preregular}(X)\\Rightarrow \\operatorname{IsCoverage}(\\operatorname{RegularCoverage}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Precoherent}(X)\\Rightarrow \\operatorname{PreToGrothendieck}(\\operatorname{CoherentCoverage}(y\\mapsto \\top))=\\operatorname{CoherentTopology}(y\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Precoherent}(X)\\Rightarrow \\operatorname{PreToGrothendieck}(\\operatorname{CoherentCoverage}(X))=\\operatorname{CoherentTopology}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -198,7 +198,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Precoherent}(X)\\Rightarrow \\operatorname{IsCoverage}(\\operatorname{CoherentCoverage}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Precoherent}(X)\\Rightarrow \\operatorname{IsCoverage}(\\operatorname{CoherentCoverage}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -220,7 +220,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.FinitaryPreExtensive}(X)\\Rightarrow \\operatorname{PreToGrothendieck}(\\operatorname{ExtensiveCoverage}(y\\mapsto \\top))=\\operatorname{ExtensiveTopology}(y\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.FinitaryPreExtensive}(X)\\Rightarrow \\operatorname{PreToGrothendieck}(\\operatorname{ExtensiveCoverage}(X))=\\operatorname{ExtensiveTopology}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -242,7 +242,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.FinitaryPreExtensive}(X)\\Rightarrow \\operatorname{IsCoverage}(\\operatorname{ExtensiveCoverage}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.FinitaryPreExtensive}(X)\\Rightarrow \\operatorname{IsCoverage}(\\operatorname{ExtensiveCoverage}(X))",
    "rank": 0,
    "premises": [],
    "note": "",

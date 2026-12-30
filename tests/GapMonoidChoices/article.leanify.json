@@ -458,7 +458,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapMonoidChoices",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonoidChoices.Proofs",
  "definitions": [],
  "claims":

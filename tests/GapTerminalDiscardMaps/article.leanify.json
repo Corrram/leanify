@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTerminalDiscardMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTerminalDiscardMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.SemiCartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{TeDsMpQTerminal}=\\operatorname{YToUnitOf}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.SemiCartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{TeDsMpQTerminal}(y)=\\operatorname{YToUnitOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

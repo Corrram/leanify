@@ -120,7 +120,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapDeviceVD5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceVD5.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDPresheafFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\operatorname{idx}(t)=z\\Rightarrow \\operatorname{PresheafRestriction}(t)(\\mathrm{id}(z))=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDPresheafFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\operatorname{idx}_{X}(t)=z\\Rightarrow \\operatorname{PresheafRestriction}(t)(\\mathrm{id}(z))=t",
    "rank": 0,
    "premises": [],
    "note": "",

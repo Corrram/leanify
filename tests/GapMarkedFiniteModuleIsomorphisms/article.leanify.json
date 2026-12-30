@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMarkedFiniteModuleIsomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMarkedFiniteModuleIsomorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{MarkedFiniteLift}=\\operatorname{MarkedFiniteDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedFiniteModuleIso}(X),\\ \\operatorname{MarkedFiniteLift}(y)=\\operatorname{MarkedFiniteDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{MarkedFiniteEquiv}=\\operatorname{MarkedFiniteDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedFiniteModuleIso}(X),\\ \\operatorname{MarkedFiniteEquiv}(y)=\\operatorname{MarkedFiniteDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

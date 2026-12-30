@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCurriedTensorators",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCurriedTensorators.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{CurTsRQCurried}=\\operatorname{CurTsRQPaired}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCurTsRQInputOf}(X),\\ \\operatorname{CurTsRQCurried}(y)=\\operatorname{CurTsRQPaired}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

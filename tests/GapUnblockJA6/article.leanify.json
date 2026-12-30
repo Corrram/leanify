@@ -198,7 +198,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJA6",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA6.Proofs",
  "definitions": [],
  "claims":
@@ -278,7 +278,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{JAUnitTorsion}(X)(y),\\ \\operatorname{JARingOfIntegers}(X)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{JAUnitTorsion}(y),\\ \\operatorname{JARingOfIntegers}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -301,7 +301,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\operatorname{JARingOfIntegers}(X)(y)\\land \\operatorname{JARingOfIntegers}(X)(z),\\ \\operatorname{JARingOfIntegers}(X)(y+z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\operatorname{JARingOfIntegers}(y)\\land \\operatorname{JARingOfIntegers}(z),\\ \\operatorname{JARingOfIntegers}(y+z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -323,7 +323,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{JARingOfIntegers}(X)(y),\\ 0\\le \\operatorname{JAIndexExponent}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{JARingOfIntegers}(y),\\ 0\\le \\operatorname{JAIndexExponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -497,7 +497,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapTail1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTail1.Proofs",
  "definitions": [],
  "claims":
@@ -574,7 +574,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{rank}(X),\\ y=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{addrank}(X),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -686,7 +686,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Bijective}(z),\\ \\operatorname{tr}(P(z))=\\operatorname{tr}(P(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Bijective}(z),\\ \\operatorname{tr}(P_{X}(z))=\\operatorname{tr}(P_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",

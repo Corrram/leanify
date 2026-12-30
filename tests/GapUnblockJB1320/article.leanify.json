@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1320",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1320.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{matrixIdealTestValue}=\\operatorname{matrixIdealTestBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBMatrixIdealTestOf}(X),\\ \\operatorname{matrixIdealTestValue}(y)=\\operatorname{matrixIdealTestBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

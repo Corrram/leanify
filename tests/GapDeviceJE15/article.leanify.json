@@ -393,7 +393,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapDeviceJE15",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE15.Proofs",
  "definitions": [],
  "claims":
@@ -406,7 +406,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{PretriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Z)(Y)\\text{ with }\\operatorname{HomologicalFunctor}(s),\\ \\forall t\\in \\operatorname{JETriangleOf}(Z)\\text{ with }\\operatorname{Distinguished}(t),\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }a=\\operatorname{TriangleObj2}(t)\\land \\operatorname{IsIsomorphic}(\\operatorname{ObjShift}(a)(x))(b)\\land \\operatorname{IsZero}(s(b)),\\ \\operatorname{Mono}((w\\in \\mathbb{R}\\,[w\\in \\mathbb{Z}]\\mapsto \\operatorname{HomologyDelta}(s)(t)(w))(x))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{PretriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Z)(Y)\\text{ with }\\operatorname{HomologicalFunctor}(s),\\ \\forall t\\in \\operatorname{JETriangleOf}(Z)\\text{ with }\\operatorname{Distinguished}(t),\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }a=\\operatorname{TriangleObj2}(t)\\land \\operatorname{IsIsomorphic}(\\operatorname{ObjShift}(a)(x))(b)\\land \\operatorname{IsZero}(s(b)),\\ \\operatorname{Mono}(\\operatorname{HomologyDelta}(s)(t)(x))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -430,7 +430,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{PretriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Z)(Y)\\text{ with }\\operatorname{HomologicalFunctor}(s),\\ \\forall t\\in \\operatorname{JETriangleOf}(Z)\\text{ with }\\operatorname{Distinguished}(t),\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }a=\\operatorname{TriangleObj2}(t)\\land \\operatorname{IsIsomorphic}(\\operatorname{ObjShift}(a)(x+1))(b)\\land \\operatorname{IsZero}(s(b)),\\ \\operatorname{Epi}((w\\in \\mathbb{R}\\,[w\\in \\mathbb{Z}]\\mapsto \\operatorname{HomologyDelta}(s)(t)(w))(x))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{PretriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Z)(Y)\\text{ with }\\operatorname{HomologicalFunctor}(s),\\ \\forall t\\in \\operatorname{JETriangleOf}(Z)\\text{ with }\\operatorname{Distinguished}(t),\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }a=\\operatorname{TriangleObj2}(t)\\land \\operatorname{IsIsomorphic}(\\operatorname{ObjShift}(a)(x+1))(b)\\land \\operatorname{IsZero}(s(b)),\\ \\operatorname{Epi}(\\operatorname{HomologyDelta}(s)(t)(x))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -454,7 +454,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{PretriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Z)(Y)\\text{ with }\\operatorname{HomologicalFunctor}(s),\\ \\forall t\\in \\operatorname{JETriangleOf}(Z)\\text{ with }\\operatorname{Distinguished}(t),\\ \\operatorname{YIsSplitMonoOf}(\\operatorname{TriangleMor1}(t))\\Rightarrow \\operatorname{IsZeroMorphism}((p\\in \\mathbb{R}\\,[p\\in \\mathbb{Z}]\\mapsto \\operatorname{HomologyDelta}(s)(t)(p))(x))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{PretriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Z)(Y)\\text{ with }\\operatorname{HomologicalFunctor}(s),\\ \\forall t\\in \\operatorname{JETriangleOf}(Z)\\text{ with }\\operatorname{Distinguished}(t),\\ \\operatorname{YIsSplitMonoOf}(\\operatorname{TriangleMor1}(t))\\Rightarrow \\operatorname{IsZeroMorphism}(\\operatorname{HomologyDelta}(s)(t)(x))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -478,7 +478,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{CategoryTheory.Abelian}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{PretriangulatedCat}(S)\\land \\operatorname{CategoryTheory.Preadditive}(S)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Z)\\text{ with }\\operatorname{HomologicalFunctor}(t),\\ \\forall a\\in \\operatorname{JETrSpectralObjectOf}(Y)(S),\\ \\forall b\\in \\operatorname{JESpectralObjectOf}(Z)(Y),\\ \\forall p\\in Y,\\ \\forall q\\in Y,\\ \\forall w\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(w)(p)\\land \\operatorname{target}(w)(q),\\ \\forall k\\in S,\\ \\forall m\\in S\\text{ with }b=\\operatorname{TrSpectralHomological}(a)(t)\\land k=\\operatorname{TrSpectralObj}(a)(w)\\land \\operatorname{IsIsomorphic}(\\operatorname{ObjShift}(k)(x))(m),\\ \\operatorname{IsIsomorphic}((v_{3}\\in \\mathbb{R}\\,[v_{3}\\in \\mathbb{Z}]\\mapsto \\operatorname{SpectralH}(b)(w)(v_{3}))(x))(t(m))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{CategoryTheory.Abelian}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{PretriangulatedCat}(S)\\land \\operatorname{CategoryTheory.Preadditive}(S)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Z)\\text{ with }\\operatorname{HomologicalFunctor}(t),\\ \\forall a\\in \\operatorname{JETrSpectralObjectOf}(Y)(S),\\ \\forall b\\in \\operatorname{JESpectralObjectOf}(Z)(Y),\\ \\forall p\\in Y,\\ \\forall q\\in Y,\\ \\forall w\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(w)(p)\\land \\operatorname{target}(w)(q),\\ \\forall k\\in S,\\ \\forall m\\in S\\text{ with }b=\\operatorname{TrSpectralHomological}(a)(t)\\land k=\\operatorname{TrSpectralObj}(a)(w)\\land \\operatorname{IsIsomorphic}(\\operatorname{ObjShift}(k)(x))(m),\\ \\operatorname{IsIsomorphic}(\\operatorname{SpectralH}(b)(w)(x))(t(m))",
    "rank": 0,
    "premises": [],
    "note": "",

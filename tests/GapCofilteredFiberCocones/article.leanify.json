@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCofilteredFiberCocones",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCofilteredFiberCocones.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CfFbCcQLeg}=\\operatorname{CfFbCcQMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCfFbCcQInputOf}(X),\\ \\operatorname{CfFbCcQLeg}(y)=\\operatorname{CfFbCcQMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

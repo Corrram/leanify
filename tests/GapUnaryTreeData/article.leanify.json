@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnaryTreeData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnaryTreeData.Proofs",
  "definitions": [],
  "claims":
@@ -55,7 +55,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UnaryNumeralTree},\\ \\forall y\\in \\operatorname{UnaryNumeralTree},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ y=\\operatorname{UnaryNext}(x)\\Rightarrow z=\\operatorname{UnaryHeight}(x)\\land s=\\operatorname{UnaryHeight}(y)\\Rightarrow s=z+1",
+   "\\forall x\\in \\operatorname{UnaryNumeralTree},\\ \\forall y\\in \\operatorname{UnaryNumeralTree},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ y=\\operatorname{UnaryNext}(x)\\land z=\\operatorname{UnaryHeight}(x)\\land s=\\operatorname{UnaryHeight}(y)\\Rightarrow s=z+1",
    "rank": 0,
    "premises": [],
    "note": "",

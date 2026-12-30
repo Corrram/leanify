@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapComonoidalDiagramArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapComonoidalDiagramArrows.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ComonObjArrQMapped}=\\operatorname{ComonObjArrQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFComonObjArrQInputOf}(X),\\ \\operatorname{ComonObjArrQMapped}(y)=\\operatorname{ComonObjArrQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSkeletalEquivalenceMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSkeletalEquivalenceMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{SkEqMpQHom}=\\operatorname{SkEqMpQEquiv}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSkEqMpQInputOf}(X),\\ \\operatorname{SkEqMpQHom}(y)=\\operatorname{SkEqMpQEquiv}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

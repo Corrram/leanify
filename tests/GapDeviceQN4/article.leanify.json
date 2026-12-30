@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceQN4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceQN4.Proofs",
  "definitions": [],
  "claims":
@@ -673,7 +673,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{completeIntegralClosure}(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{completeIntegralClosure}_{X}(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -695,7 +695,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{algebraicClosure}(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{algebraicClosure}_{X}(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -739,7 +739,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{primaryComponent}(y)(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{addprimaryComponent}(y)(0)",
    "rank": 0,
    "premises": [],
    "note": "",

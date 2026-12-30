@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSquareConstructorComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSquareConstructorComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SqCtCpQSquare}=\\operatorname{SqCtCpQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSqCtCpQInputOf}(X),\\ \\operatorname{SqCtCpQSquare}(y)=\\operatorname{SqCtCpQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

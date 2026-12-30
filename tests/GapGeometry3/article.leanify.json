@@ -523,7 +523,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapGeometry3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGeometry3.Proofs",
  "definitions": [],
  "claims":
@@ -557,7 +557,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Cospherical}((z\\mapsto z=y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Cospherical}(s\\mapsto s=y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -623,7 +623,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Concyclic}((z\\mapsto z=y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Concyclic}(s\\mapsto s=y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -777,7 +777,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ (a\\mapsto \\operatorname{inversion}(y)(a)(y))(z)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ \\operatorname{inversion}(y)(z)(y)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -799,7 +799,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ (a\\mapsto \\operatorname{inversion}(y)(a)(z))(0)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{inversion}(y)(0)(z)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -821,7 +821,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{tangentCone}(z\\mapsto \\top)(y)=(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{tangentCone}(X)(y)=X",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -843,7 +843,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{posTangentCone}(z\\mapsto \\top)(y)=(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{posTangentCone}(X)(y)=X",
    "rank": 0,
    "premises": [],
    "note": "",

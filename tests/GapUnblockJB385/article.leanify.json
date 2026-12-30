@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJB385",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB385.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{fsScalarLeft}=\\operatorname{fsScaled}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFsActionOf}(X),\\ \\operatorname{fsScalarLeft}(y)=\\operatorname{fsScaled}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{fsScalarRight}=\\operatorname{fsScaled}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFsActionOf}(X),\\ \\operatorname{fsScalarRight}(y)=\\operatorname{fsScaled}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{fsLid}=\\operatorname{fsScaled}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFsActionOf}(X),\\ \\operatorname{fsLid}(y)=\\operatorname{fsScaled}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{fsRid}=\\operatorname{fsScaled}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFsActionOf}(X),\\ \\operatorname{fsRid}(y)=\\operatorname{fsScaled}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

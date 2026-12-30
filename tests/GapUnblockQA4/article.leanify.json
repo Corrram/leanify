@@ -510,7 +510,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapUnblockQA4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockQA4.Proofs",
  "definitions": [],
  "claims":
@@ -522,7 +522,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in Y,\\ \\operatorname{QAIsRepresentation}(s)\\Rightarrow s(t\\,a,b)=s(t,s(a,b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in Y,\\ \\operatorname{QAIsRepresentation}_{X}(s)\\Rightarrow s(t\\,a,b)=s(t,s(a,b))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -545,7 +545,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Y,\\ \\operatorname{QAIsRepresentation}(s)\\Rightarrow \\operatorname{QARepTrivial}(s)\\Rightarrow s(t,a)=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Y,\\ \\operatorname{QAIsRepresentation}_{X}(s)\\land \\operatorname{QARepTrivial}_{X}(s)\\Rightarrow s(t,a)=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -567,7 +567,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y\\text{ with }\\operatorname{QAIsRepresentation}(s),\\ s=\\operatorname{QATrivialRep}(Z,Y,X)\\Rightarrow \\operatorname{QARepTrivial}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y\\text{ with }\\operatorname{QAIsRepresentation}_{X}(s),\\ s=\\operatorname{QATrivialRep}(Z,Y,X)\\Rightarrow \\operatorname{QARepTrivial}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -590,7 +590,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y\\text{ with }\\operatorname{QAIsRepresentation}(s)\\land \\operatorname{QARepIrreducible}(s),\\ \\operatorname{Nontrivial}(Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y\\text{ with }\\operatorname{QAIsRepresentation}_{X}(s)\\land \\operatorname{QARepIrreducible}_{X}(s),\\ \\operatorname{Nontrivial}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -612,7 +612,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y\\text{ with }\\operatorname{QAIsRepresentation}(s)\\land \\operatorname{QARepIrreducible}(s),\\ \\operatorname{QARepSemisimple}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y\\text{ with }\\operatorname{QAIsRepresentation}_{X}(s)\\land \\operatorname{QARepIrreducible}_{X}(s),\\ \\operatorname{QARepSemisimple}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -635,7 +635,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in Z,\\ \\operatorname{QAIsRepresentation}(s)\\Rightarrow \\operatorname{QARepInvariants}(s)(t)\\Rightarrow s(a,t)=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in Z,\\ \\operatorname{QAIsRepresentation}_{X}(s)\\land \\operatorname{QARepInvariants}_{X}(s)(t)\\Rightarrow s(a,t)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -657,7 +657,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y\\text{ with }\\operatorname{QAIsRepresentation}(s),\\ \\operatorname{QARepCoinvariantsKer}(s)(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y\\text{ with }\\operatorname{QAIsRepresentation}_{X}(s),\\ \\operatorname{QARepCoinvariantsKer}_{X}(s)(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -679,7 +679,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Y,\\ \\operatorname{QAIsRepresentation}(s)\\Rightarrow s(t,a)=a\\Rightarrow \\operatorname{QARepStabilizer}(s)(a)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Y,\\ \\operatorname{QAIsRepresentation}_{X}(s)\\land s(t,a)=a\\Rightarrow \\operatorname{QARepStabilizer}_{X}(s)(a)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -702,7 +702,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y\\text{ with }\\operatorname{QAIsRepresentation}(s),\\ \\operatorname{QARepInvariantSub}(s)(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y\\text{ with }\\operatorname{QAIsRepresentation}_{X}(s),\\ \\operatorname{QARepInvariantSub}_{X}(s)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -724,7 +724,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Y\\to X\\text{ with }\\operatorname{QAIsLinearForm}(t),\\ \\forall a\\in Z,\\ \\operatorname{QAIsRepresentation}(s)\\Rightarrow \\operatorname{QARepDual}(s)(a)(t)=\\operatorname{QARepDual}(s)(a)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Y\\to X\\text{ with }\\operatorname{QAIsLinearForm}(t),\\ \\forall a\\in Z,\\ \\operatorname{QAIsRepresentation}_{X}(s)\\Rightarrow \\operatorname{QARepDual}(s)(a)(t)=\\operatorname{QARepDual}(s)(a)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

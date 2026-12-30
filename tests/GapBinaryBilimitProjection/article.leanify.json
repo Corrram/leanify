@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBinaryBilimitProjection",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBinaryBilimitProjection.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3203QMapped}=\\operatorname{NewCat3203QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3203QInputOf}(X),\\ \\operatorname{NewCat3203QMapped}(y)=\\operatorname{NewCat3203QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

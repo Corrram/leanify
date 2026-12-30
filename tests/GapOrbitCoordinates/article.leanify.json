@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapOrbitCoordinates",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrbitCoordinates.Proofs",
  "definitions": [],
  "claims":
@@ -249,7 +249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{FaithfulSMul}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{MulOrbitPoint}(\\operatorname{MulOrbitCoordinate}(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{FaithfulSMul}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{MulOrbitPoint}(\\operatorname{MulOrbitCoordinate}_{X}(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{FaithfulSMul}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MulStabilizerCoordinate}(X)(Y),\\ \\operatorname{MulOrbitCoordinate}(\\operatorname{MulOrbitPoint}(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{FaithfulSMul}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MulStabilizerCoordinate}(X)(Y),\\ \\operatorname{MulOrbitCoordinate}_{X}(\\operatorname{MulOrbitPoint}(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -294,7 +294,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{FaithfulSMul}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MulStabilizerCoordinate}(X)(Y)\\text{ with }\\operatorname{MulOrbitAtBase}(z),\\ \\operatorname{MulOrbitCoordinate}(\\operatorname{MulOrbitBase}(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{FaithfulSMul}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MulStabilizerCoordinate}(X)(Y)\\text{ with }\\operatorname{MulOrbitAtBase}(z),\\ \\operatorname{MulOrbitCoordinate}_{X}(\\operatorname{MulOrbitBase}(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -316,7 +316,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{AddOrbitPoint}(\\operatorname{AddOrbitCoordinate}(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{AddOrbitPoint}(\\operatorname{AddOrbitCoordinate}_{X}(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -338,7 +338,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{AddStabilizerCoordinate}(X)(Y),\\ \\operatorname{AddOrbitCoordinate}(\\operatorname{AddOrbitPoint}(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{AddStabilizerCoordinate}(X)(Y),\\ \\operatorname{AddOrbitCoordinate}_{X}(\\operatorname{AddOrbitPoint}(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -361,7 +361,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{AddStabilizerCoordinate}(X)(Y)\\text{ with }\\operatorname{AddOrbitAtBase}(z),\\ \\operatorname{AddOrbitCoordinate}(\\operatorname{AddOrbitBase}(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{AddStabilizerCoordinate}(X)(Y)\\text{ with }\\operatorname{AddOrbitAtBase}(z),\\ \\operatorname{AddOrbitCoordinate}_{X}(\\operatorname{AddOrbitBase}(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -376,7 +376,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{JAMonAlg}(Y)(X),\\ \\forall a\\in \\operatorname{JAMonAlg}(Y)(X)\\text{ with }t=\\operatorname{JAMonAlgOf}(z)\\land a=\\operatorname{JAMonAlgOf}(s),\\ \\operatorname{JAMonAlgMul}(t)(a)=\\operatorname{JAMonAlgOf}(z\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{JAMonAlg}(Y)(X),\\ \\forall a\\in \\operatorname{JAMonAlg}(Y)(X)\\text{ with }t=\\operatorname{JAMonAlgOf}_{X}(z)\\land a=\\operatorname{JAMonAlgOf}_{X}(s),\\ \\operatorname{JAMonAlgMul}(t)(a)=\\operatorname{JAMonAlgOf}_{X}(z\\,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -445,7 +445,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{JAMonAlg}(Y)(X)\\text{ with }s=\\operatorname{JAMonAlgOf}(z),\\ \\operatorname{JAMonAlgSupported}(t\\mapsto t=z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{JAMonAlg}(Y)(X)\\text{ with }s=\\operatorname{JAMonAlgOf}_{X}(z),\\ \\operatorname{JAMonAlgSupported}(t\\mapsto t=z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -490,7 +490,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{MonoidHom}(s),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{JAMonAlg}(Z)(X)\\text{ with }a=\\operatorname{JAMonAlgOf}(t),\\ \\operatorname{JAMonAlgLift}(a)(s)=s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{MonoidHom}(s),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{JAMonAlg}(Z)(X)\\text{ with }a=\\operatorname{JAMonAlgOf}_{X}(t),\\ \\operatorname{JAMonAlgLift}(a)(s)=s(t)",
    "rank": 0,
    "premises": [],
    "note": "",

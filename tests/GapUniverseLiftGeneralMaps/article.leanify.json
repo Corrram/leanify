@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUniverseLiftGeneralMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUniverseLiftGeneralMaps.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{UniverseLiftGeneralTransport}=\\operatorname{UniverseLiftGeneralOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{UniverseLiftGeneralMap}(X),\\ \\operatorname{UniverseLiftGeneralTransport}(y)=\\operatorname{UniverseLiftGeneralOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{UniverseLiftFiniteTransport}=\\operatorname{UniverseLiftFiniteOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{UniverseLiftFiniteMap}(X),\\ \\operatorname{UniverseLiftFiniteTransport}(y)=\\operatorname{UniverseLiftFiniteOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

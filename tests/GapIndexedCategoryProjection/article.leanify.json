@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIndexedCategoryProjection",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIndexedCategoryProjection.Proofs",
  "definitions": [],
  "claims":

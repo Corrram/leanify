@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapZeroKernelComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapZeroKernelComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ZeroKernelLeft}=\\operatorname{ZeroKernelInclusion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ZeroKernelChoice}(X),\\ \\operatorname{ZeroKernelLeft}(y)=\\operatorname{ZeroKernelInclusion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ZeroKernelRight}=\\operatorname{ZeroKernelInclusion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ZeroKernelChoice}(X),\\ \\operatorname{ZeroKernelRight}(y)=\\operatorname{ZeroKernelInclusion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

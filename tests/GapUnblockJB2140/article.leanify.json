@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB2140",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB2140.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\operatorname{sequenceEncodingFirst}=\\operatorname{sequenceEncodingSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSequenceEncodingOf}(X),\\ \\operatorname{sequenceEncodingFirst}(y)=\\operatorname{sequenceEncodingSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

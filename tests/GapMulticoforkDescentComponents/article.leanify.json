@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMulticoforkDescentComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulticoforkDescentComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MuCfDsCQMapped}=\\operatorname{MuCfDsCQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMuCfDsCQInputOf}(X),\\ \\operatorname{MuCfDsCQMapped}(y)=\\operatorname{MuCfDsCQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

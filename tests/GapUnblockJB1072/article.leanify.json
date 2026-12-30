@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1072",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1072.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\operatorname{ballSelectionPoint}=\\operatorname{ballSelectionImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBBallSelectionOf}(X),\\ \\operatorname{ballSelectionPoint}(y)=\\operatorname{ballSelectionImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMulCoproductWords",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulCoproductWords.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulCoproductWordLift}=\\operatorname{MulCoproductWordEval}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulCoproductWord}(X),\\ \\operatorname{MulCoproductWordLift}(y)=\\operatorname{MulCoproductWordEval}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulCoproductWordDesc}=\\operatorname{MulCoproductWordEval}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulCoproductWord}(X),\\ \\operatorname{MulCoproductWordDesc}(y)=\\operatorname{MulCoproductWordEval}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

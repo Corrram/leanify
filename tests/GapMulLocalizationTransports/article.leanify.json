@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMulLocalizationTransports",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulLocalizationTransports.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\operatorname{MulLocalizationTransportDirect}=\\operatorname{MulLocalizationTransportQuot}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulLocalizationTransport}(X)(Y),\\ \\operatorname{MulLocalizationTransportDirect}(z)=\\operatorname{MulLocalizationTransportQuot}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\operatorname{MulLocalizationTransportDirect}=\\operatorname{MulLocalizationTransportMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulLocalizationTransport}(X)(Y),\\ \\operatorname{MulLocalizationTransportDirect}(z)=\\operatorname{MulLocalizationTransportMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

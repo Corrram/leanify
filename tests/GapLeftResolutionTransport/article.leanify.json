@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapLeftResolutionTransport",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftResolutionTransport.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{TransportResolutionEquivInduced}=\\operatorname{TransportResolutionEquivDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{TransportResolutionEquiv}(X),\\ \\operatorname{TransportResolutionEquivInduced}(y)=\\operatorname{TransportResolutionEquivDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{TransportResolutionCompInduced}=\\operatorname{TransportResolutionCompDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{TransportResolutionComp}(X),\\ \\operatorname{TransportResolutionCompInduced}(y)=\\operatorname{TransportResolutionCompDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

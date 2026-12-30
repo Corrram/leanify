@@ -107,7 +107,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCatJD47",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD47.Proofs",
  "definitions": [],
  "claims":
@@ -120,7 +120,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\Rightarrow w=a\\circ p\\Rightarrow \\operatorname{JDCatPull}(m\\mapsto \\top)(t)(a)(b)(p)(k)\\Rightarrow \\operatorname{EssSurj}(a)\\Rightarrow \\operatorname{EssSurj}(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\land w=a\\circ p\\land \\operatorname{JDCatPull}(X)(t)(a)(b)(p)(k)\\land \\operatorname{EssSurj}(a)\\Rightarrow \\operatorname{EssSurj}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -143,7 +143,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\Rightarrow w=a\\circ p\\Rightarrow \\operatorname{JDCatPull}(m\\mapsto \\top)(t)(a)(b)(p)(k)\\Rightarrow \\operatorname{Faithful}(a)\\Rightarrow \\operatorname{Faithful}(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\land w=a\\circ p\\land \\operatorname{JDCatPull}(X)(t)(a)(b)(p)(k)\\land \\operatorname{Faithful}(a)\\Rightarrow \\operatorname{Faithful}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -166,7 +166,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\Rightarrow w=a\\circ p\\Rightarrow \\operatorname{JDCatPull}(m\\mapsto \\top)(t)(a)(b)(p)(k)\\Rightarrow \\operatorname{Full}(a)\\Rightarrow \\operatorname{Full}(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\land w=a\\circ p\\land \\operatorname{JDCatPull}(X)(t)(a)(b)(p)(k)\\land \\operatorname{Full}(a)\\Rightarrow \\operatorname{Full}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\Rightarrow w=a\\circ p\\Rightarrow \\operatorname{JDCatPull}(m\\mapsto \\top)(t)(a)(b)(p)(k)\\Rightarrow \\operatorname{IsEquivalence}(a)\\Rightarrow \\operatorname{IsEquivalence}(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\land w=a\\circ p\\land \\operatorname{JDCatPull}(X)(t)(a)(b)(p)(k)\\land \\operatorname{IsEquivalence}(a)\\Rightarrow \\operatorname{IsEquivalence}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -212,7 +212,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\Rightarrow w=a\\circ p\\Rightarrow \\operatorname{JDCatPull}(m\\mapsto \\top)(t)(a)(b)(p)(k)\\Rightarrow \\operatorname{IsIso}(k)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\land w=a\\circ p\\land \\operatorname{JDCatPull}(X)(t)(a)(b)(p)(k)\\Rightarrow \\operatorname{IsIso}(k)",
    "rank": 0,
    "premises": [],
    "note": "",

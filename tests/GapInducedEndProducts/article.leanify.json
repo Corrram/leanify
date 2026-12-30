@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInducedEndProducts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInducedEndProducts.Proofs",
  "definitions": [],
  "claims":

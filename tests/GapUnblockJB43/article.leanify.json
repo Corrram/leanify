@@ -55,7 +55,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB43",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB43.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsSection}(z),\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=\\operatorname{bundleProjection}(z(s)),\\ t=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsSection}(z),\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=\\operatorname{bundleProjection}_{X}(z(s)),\\ t=s",
    "rank": 0,
    "premises": [],
    "note": "",

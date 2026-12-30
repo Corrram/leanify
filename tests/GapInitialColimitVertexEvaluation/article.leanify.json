@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInitialColimitVertexEvaluation",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInitialColimitVertexEvaluation.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TeLiVtQMapped}=\\operatorname{TeLiVtQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTeLiVtQInputOf}(X),\\ \\operatorname{TeLiVtQMapped}(y)=\\operatorname{TeLiVtQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

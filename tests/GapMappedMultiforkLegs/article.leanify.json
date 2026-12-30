@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMappedMultiforkLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMappedMultiforkLegs.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MaMfLgQMapped}=\\operatorname{MaMfLgQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMaMfLgQInputOf}(X),\\ \\operatorname{MaMfLgQMapped}(y)=\\operatorname{MaMfLgQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

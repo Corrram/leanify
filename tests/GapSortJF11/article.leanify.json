@@ -146,7 +146,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapSortJF11",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF11.Proofs",
  "definitions": [],
  "claims":
@@ -228,7 +228,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasWeakSheafify}(p\\mapsto \\top)(z)\\Rightarrow \\operatorname{PresheafIsSheaf}(z)(\\operatorname{Sheafify}(t)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasWeakSheafify}(Y)(z)\\Rightarrow \\operatorname{PresheafIsSheaf}(z)(\\operatorname{Sheafify}(t)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -252,7 +252,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasWeakSheafify}(p\\mapsto \\top)(z)\\land \\operatorname{PresheafIsSheaf}(z)(t)\\Rightarrow \\operatorname{IsIso}(\\operatorname{ToSheafify}(t)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasWeakSheafify}(Y)(z)\\land \\operatorname{PresheafIsSheaf}(z)(t)\\Rightarrow \\operatorname{IsIso}(\\operatorname{ToSheafify}(t)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -275,7 +275,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasWeakSheafify}(p\\mapsto \\top)(z)\\Rightarrow \\operatorname{InvertedBySheafification}(\\operatorname{ToSheafify}(t)(z))(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasWeakSheafify}(Y)(z)\\Rightarrow \\operatorname{InvertedBySheafification}(\\operatorname{ToSheafify}(t)(z))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -299,7 +299,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasSheafify}(p\\mapsto \\top)(z)\\Rightarrow \\operatorname{HasWeakSheafify}(p\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasSheafify}(Y)(z)\\Rightarrow \\operatorname{HasWeakSheafify}(Y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -322,7 +322,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasGlobalSections}(p\\mapsto \\top)(z)\\Rightarrow \\operatorname{HasWeakSheafify}(p\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasGlobalSections}(Y)(z)\\Rightarrow \\operatorname{HasWeakSheafify}(Y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

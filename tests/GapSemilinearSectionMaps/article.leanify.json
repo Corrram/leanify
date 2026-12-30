@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSemilinearSectionMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSemilinearSectionMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SemilinearSystemBundled}=\\operatorname{SemilinearSystemPointwise}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{SemilinearSystemInput}(X),\\ \\operatorname{SemilinearSystemBundled}(y)=\\operatorname{SemilinearSystemPointwise}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

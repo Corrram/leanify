@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCartesianComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCartesianComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CPCPullbackLeg}=\\operatorname{CPCPullbackEdge}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCPCPullbackOf}(X),\\ \\operatorname{CPCPullbackLeg}(y)=\\operatorname{CPCPullbackEdge}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -140,7 +140,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CPCPushoutLeg}=\\operatorname{CPCPushoutEdge}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCPCPushoutOf}(X),\\ \\operatorname{CPCPushoutLeg}(y)=\\operatorname{CPCPushoutEdge}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -161,7 +161,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\operatorname{CPCPullbackIdentification}=\\operatorname{CPCPullbackMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCPCPullbackOf}(X),\\ \\operatorname{CPCPullbackIdentification}(y)=\\operatorname{CPCPullbackMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -183,7 +183,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow \\operatorname{CPCPushoutIdentification}=\\operatorname{CPCPushoutMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCPCPushoutOf}(X),\\ \\operatorname{CPCPushoutIdentification}(y)=\\operatorname{CPCPushoutMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

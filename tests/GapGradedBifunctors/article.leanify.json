@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapGradedBifunctors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGradedBifunctors.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\operatorname{GBFValue}=\\operatorname{GBFRegroup}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGBFInputOf}(X),\\ \\operatorname{GBFValue}(y)=\\operatorname{GBFRegroup}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\operatorname{GBFValue}=\\operatorname{GBFImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGBFInputOf}(X),\\ \\operatorname{GBFValue}(y)=\\operatorname{GBFImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\operatorname{GBFLeg}=\\operatorname{GBFInclusion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGBFInputOf}(X),\\ \\operatorname{GBFLeg}(y)=\\operatorname{GBFInclusion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\operatorname{GBFDesc}=\\operatorname{GBFDescend}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGBFCoconeOf}(X),\\ \\operatorname{GBFDesc}(y)=\\operatorname{GBFDescend}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -233,7 +233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\operatorname{GBFRestrict}=\\operatorname{GBFEntry}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGBFCoconeOf}(X),\\ \\operatorname{GBFRestrict}(y)=\\operatorname{GBFEntry}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

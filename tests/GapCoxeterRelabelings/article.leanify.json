@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCoxeterRelabelings",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoxeterRelabelings.Proofs",
  "definitions": [],
  "claims":
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MarkedCoxeterSimple}=\\operatorname{MarkedCoxeterTransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MarkedCoxeterRelabel}(X),\\ \\operatorname{MarkedCoxeterSimple}(y)=\\operatorname{MarkedCoxeterTransport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MarkedCoxeterMapped}=\\operatorname{MarkedCoxeterTransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MarkedCoxeterRelabel}(X),\\ \\operatorname{MarkedCoxeterMapped}(y)=\\operatorname{MarkedCoxeterTransport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

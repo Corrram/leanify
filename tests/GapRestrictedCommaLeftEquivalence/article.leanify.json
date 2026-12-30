@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRestrictedCommaLeftEquivalence",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRestrictedCommaLeftEquivalence.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CmLfIsQImage}=\\operatorname{CmLfIsQDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCmLfIsQInputOf}(X),\\ \\operatorname{CmLfIsQImage}(y)=\\operatorname{CmLfIsQDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

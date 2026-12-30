@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1228",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1228.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{metricFiberValue}=\\operatorname{metricFiberBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBMetricFiberOf}(X),\\ \\operatorname{metricFiberValue}(y)=\\operatorname{metricFiberBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

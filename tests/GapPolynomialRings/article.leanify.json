@@ -575,7 +575,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapPolynomialRings",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPolynomialRings.Proofs",
  "definitions": [],
  "claims":
@@ -783,7 +783,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{Finite}(\\operatorname{rootSet}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{Finite}(\\operatorname{rootSet}_{Y}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -805,7 +805,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{ann}(z)=\\mu(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{ann}_{X}(z)=\\operatorname{minpoly}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -913,7 +913,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land y<z,\\ \\deg((a\\mapsto \\operatorname{bernstein}(y)(z))(s\\mapsto \\top))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land y<z,\\ \\deg(\\operatorname{bernstein}_{X}(y)(z))=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -935,7 +935,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{C}(1)=\\operatorname{S}(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{C}_{X}(1)=\\operatorname{S}_{X}(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -957,7 +957,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\operatorname{dickson}(1)(z)(y)=\\operatorname{S}(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\operatorname{dickson}(1)(z)(y)=\\operatorname{S}_{X}(1)",
    "rank": 0,
    "premises": [],
    "note": "",

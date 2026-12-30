@@ -380,7 +380,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapAlgebraData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAlgebraData.Proofs",
  "definitions": [],
  "claims":
@@ -505,7 +505,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{PowerBasisData}(X)(Y),\\ \\operatorname{Integral}(\\operatorname{PowerBasisGenerator}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{PowerBasisData}(X)(Y),\\ \\operatorname{Integral}_{X}(\\operatorname{PowerBasisGenerator}(z))",
    "rank": 0,
    "premises": [],
    "note": "",

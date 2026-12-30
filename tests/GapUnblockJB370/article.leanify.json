@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJB370",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB370.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{selfUnderlyingAdd}=\\operatorname{selfUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBSelfAlternatingOf}(X),\\ \\operatorname{selfUnderlyingAdd}(y)=\\operatorname{selfUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{selfUnderlyingLinear}=\\operatorname{selfUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBSelfAlternatingOf}(X),\\ \\operatorname{selfUnderlyingLinear}(y)=\\operatorname{selfUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{selfUnderlyingIso}=\\operatorname{selfUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBSelfAlternatingOf}(X),\\ \\operatorname{selfUnderlyingIso}(y)=\\operatorname{selfUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

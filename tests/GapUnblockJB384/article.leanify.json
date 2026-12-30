@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJB384",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB384.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{fsLeft}=\\operatorname{fsPure}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFsTensorOf}(X),\\ \\operatorname{fsLeft}(y)=\\operatorname{fsPure}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{fsRight}=\\operatorname{fsPure}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFsTensorOf}(X),\\ \\operatorname{fsRight}(y)=\\operatorname{fsPure}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{fsBoth}=\\operatorname{fsPure}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFsTensorOf}(X),\\ \\operatorname{fsBoth}(y)=\\operatorname{fsPure}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{fsProductEntry}=\\operatorname{fsEntryProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFsProductOf}(X),\\ \\operatorname{fsProductEntry}(y)=\\operatorname{fsEntryProduct}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

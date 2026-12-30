@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapTopologicalUniversalMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTopologicalUniversalMaps.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\operatorname{TopologicalKernelLiftComposite}=\\operatorname{TopologicalIncomingArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{TopologicalVanishingPair}(X),\\ \\operatorname{TopologicalKernelLiftComposite}(y)=\\operatorname{TopologicalIncomingArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\operatorname{TopologicalCokernelDescentComposite}=\\operatorname{TopologicalOutgoingArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{TopologicalVanishingPair}(X),\\ \\operatorname{TopologicalCokernelDescentComposite}(y)=\\operatorname{TopologicalOutgoingArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAssociatedModuleMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAssociatedModuleMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AssociatedMapFunctor}=\\operatorname{AssociatedMapInduced}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{AssociatedMapInput}(X),\\ \\operatorname{AssociatedMapFunctor}(y)=\\operatorname{AssociatedMapInduced}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

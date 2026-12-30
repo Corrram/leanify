@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightExtensionPostcomposition",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRightExtensionPostcomposition.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RtEtPsQTransport}=\\operatorname{RtEtPsQDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRtEtPsQInputOf}(X),\\ \\operatorname{RtEtPsQTransport}(y)=\\operatorname{RtEtPsQDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

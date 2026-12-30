@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCartesianLifts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCartesianLifts.Proofs",
  "definitions": [],
  "claims":
@@ -259,7 +259,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FCLCartesianFac}=\\operatorname{FCLCartesianOther}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFCLCartesianPairOf}(X),\\ \\operatorname{FCLCartesianFac}(y)=\\operatorname{FCLCartesianOther}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -281,7 +281,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FCLCocartesianFac}=\\operatorname{FCLCocartesianOther}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFCLCocartesianPairOf}(X),\\ \\operatorname{FCLCocartesianFac}(y)=\\operatorname{FCLCocartesianOther}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafCoveringFamilyRestrictions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSheafCoveringFamilyRestrictions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ShCvFaRQMapped}=\\operatorname{ShCvFaRQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFShCvFaRQInputOf}(X),\\ \\operatorname{ShCvFaRQMapped}(y)=\\operatorname{ShCvFaRQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

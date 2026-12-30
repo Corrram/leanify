@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapKanFunctorValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapKanFunctorValues.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{KFVLeftChosen}=\\operatorname{KFVLeftValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFKFVLeftPointOf}(X),\\ \\operatorname{KFVLeftChosen}(y)=\\operatorname{KFVLeftValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{KFVLeftComponent}=\\operatorname{KFVLeftFamily}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFKFVLeftPointOf}(X),\\ \\operatorname{KFVLeftComponent}(y)=\\operatorname{KFVLeftFamily}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{KFVLeftAdjunction}=\\operatorname{KFVLeftFamily}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFKFVLeftPointOf}(X),\\ \\operatorname{KFVLeftAdjunction}(y)=\\operatorname{KFVLeftFamily}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{KFVRightChosen}=\\operatorname{KFVRightValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFKFVRightPointOf}(X),\\ \\operatorname{KFVRightChosen}(y)=\\operatorname{KFVRightValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -259,7 +259,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{KFVRightComponent}=\\operatorname{KFVRightFamily}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFKFVRightPointOf}(X),\\ \\operatorname{KFVRightComponent}(y)=\\operatorname{KFVRightFamily}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -281,7 +281,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{KFVRightAdjunction}=\\operatorname{KFVRightFamily}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFKFVRightPointOf}(X),\\ \\operatorname{KFVRightAdjunction}(y)=\\operatorname{KFVRightFamily}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

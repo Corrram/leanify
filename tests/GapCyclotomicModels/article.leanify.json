@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCyclotomicModels",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCyclotomicModels.Proofs",
  "definitions": [],
  "claims":

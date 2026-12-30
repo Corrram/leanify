@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJB785",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB785.Proofs",
  "definitions": [],
  "claims":
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{homotopyCast}=\\operatorname{homotopyTrans}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBHomotopyChainOf}(X),\\ \\operatorname{homotopyCast}(y)=\\operatorname{homotopyTrans}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

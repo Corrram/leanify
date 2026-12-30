@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSortJF69",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF69.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{PreservesColimits}(\\operatorname{FreeAlgFunctor}(y\\mapsto \\top)(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{PreservesColimits}(\\operatorname{FreeAlgFunctor}(\\operatorname{JFSetCatOf})(\\operatorname{JFAlgCatOf}(X)))",
    "rank": 0,
    "premises": [],
    "note": "",

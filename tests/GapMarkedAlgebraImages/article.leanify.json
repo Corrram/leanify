@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMarkedAlgebraImages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMarkedAlgebraImages.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{MarkedCommAlgebraSymmetryRing}=\\operatorname{MarkedCommAlgebraSymmetryDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MarkedCommAlgebraSymmetry}(X)(Y),\\ \\operatorname{MarkedCommAlgebraSymmetryRing}(z)=\\operatorname{MarkedCommAlgebraSymmetryDirect}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{MarkedCommAlgebraSymmetryUnder}=\\operatorname{MarkedCommAlgebraSymmetryDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MarkedCommAlgebraSymmetry}(X)(Y),\\ \\operatorname{MarkedCommAlgebraSymmetryUnder}(z)=\\operatorname{MarkedCommAlgebraSymmetryDirect}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

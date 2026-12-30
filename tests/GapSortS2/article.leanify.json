@@ -588,7 +588,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSortS2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortS2.Proofs",
  "definitions": [],
  "claims":
@@ -838,7 +838,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{List}(X)\\text{ with }\\operatorname{RingTheory.Sequence.IsRegular}(s\\mapsto \\top)(z),\\ \\operatorname{RingTheory.Sequence.IsWeaklyRegular}(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{List}(X)\\text{ with }\\operatorname{RingTheory.Sequence.IsRegular}(Y)(z),\\ \\operatorname{RingTheory.Sequence.IsWeaklyRegular}(Y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

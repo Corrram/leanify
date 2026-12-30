@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapRationalFunctionInverses",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRationalFunctionInverses.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{InvertibleRationalOne}=\\operatorname{InvertibleRationalInv}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{InvertibleRationalFunction}(X),\\ \\operatorname{InvertibleRationalOne}(y)=\\operatorname{InvertibleRationalInv}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{InvertibleRationalSub}=\\operatorname{InvertibleRationalNeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{InvertibleRationalFunction}(X),\\ \\operatorname{InvertibleRationalSub}(y)=\\operatorname{InvertibleRationalNeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

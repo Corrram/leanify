@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapBasisFractionalParts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBasisFractionalParts.Proofs",
  "definitions": [],
  "claims":
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\operatorname{ComappedBasisElement}=\\operatorname{MarkedBasisPreimage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedIntegralBasisTransport}(X),\\ \\operatorname{ComappedBasisElement}(y)=\\operatorname{MarkedBasisPreimage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

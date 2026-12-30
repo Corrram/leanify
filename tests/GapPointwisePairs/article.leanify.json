@@ -185,7 +185,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapPointwisePairs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPointwisePairs.Proofs",
  "definitions": [],
  "claims":
@@ -197,7 +197,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PPQProduct}=\\operatorname{PPQProductVertex}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFREPzCorepSetOf}(X),\\ \\operatorname{PPQProduct}(y)=\\operatorname{PPQProductVertex}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -219,7 +219,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PPQCoproduct}=\\operatorname{PPQCoproductVertex}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFREPzCorepSetOf}(X),\\ \\operatorname{PPQCoproduct}(y)=\\operatorname{PPQCoproductVertex}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

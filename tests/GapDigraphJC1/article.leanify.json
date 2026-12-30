@@ -276,7 +276,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDigraphJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDigraphJC1.Proofs",
  "definitions": [],
  "claims":
@@ -355,7 +355,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCDigraphOf}(X),\\ \\forall z\\in \\operatorname{JCDigraphOf}(X),\\ y=\\operatorname{DigraphComplete}(s\\mapsto \\top)\\Rightarrow \\operatorname{DigraphSub}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCDigraphOf}(X),\\ \\forall z\\in \\operatorname{JCDigraphOf}(X),\\ y=\\operatorname{DigraphComplete}(X)\\Rightarrow \\operatorname{DigraphSub}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -376,7 +376,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCDigraphOf}(X),\\ \\forall z\\in X,\\ y=\\operatorname{DigraphComplete}(s\\mapsto \\top)\\Rightarrow \\operatorname{DigraphAdj}(y)(z)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCDigraphOf}(X),\\ \\forall z\\in X,\\ y=\\operatorname{DigraphComplete}(X)\\Rightarrow \\operatorname{DigraphAdj}(y)(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -397,7 +397,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCDigraphOf}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y=\\operatorname{DigraphEmpty}(t\\mapsto \\top)\\Rightarrow \\neg \\operatorname{DigraphAdj}(y)(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCDigraphOf}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y=\\operatorname{DigraphEmpty}(X)\\Rightarrow \\neg \\operatorname{DigraphAdj}(y)(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

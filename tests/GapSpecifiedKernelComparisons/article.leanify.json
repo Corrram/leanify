@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSpecifiedKernelComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSpecifiedKernelComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{FourTermComparisonExact}=\\operatorname{FourTermComparisonComplex}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{FourTermComparisonInput}(X),\\ \\operatorname{FourTermComparisonExact}(y)=\\operatorname{FourTermComparisonComplex}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{FourTermComparisonIso}=\\operatorname{FourTermComparisonComplex}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{FourTermComparisonInput}(X),\\ \\operatorname{FourTermComparisonIso}(y)=\\operatorname{FourTermComparisonComplex}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

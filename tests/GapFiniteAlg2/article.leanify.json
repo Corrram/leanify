@@ -1082,7 +1082,7 @@
    "claims": [23]}],
  "notDefined": [],
  "namespace": "GapFiniteAlg2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFiniteAlg2.Proofs",
  "definitions": [],
  "claims":
@@ -1365,7 +1365,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y\\text{ with }\\operatorname{NonTorsionWeight}(s),\\ \\operatorname{NonTorsionWeight}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y\\text{ with }\\operatorname{NonTorsionWeight}_{X}(s),\\ \\operatorname{NonTorsionWeight}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1543,7 +1543,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\operatorname{IsIntegralClosure}(Z,Y,X)\\Rightarrow \\operatorname{IsIntegralClosure}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\land \\operatorname{Algebra}(X)(Z)\\land \\operatorname{IsIntegralClosure}(Z,Y,X)\\Rightarrow \\operatorname{IsIntegralClosure}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1565,7 +1565,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Field}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\operatorname{IsNormalClosure}(Z,Y,X)\\Rightarrow \\operatorname{IsNormalClosure}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Field}(Z)\\land \\operatorname{Algebra}(X)(Z)\\land \\operatorname{IsNormalClosure}(Z,Y,X)\\Rightarrow \\operatorname{IsNormalClosure}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1587,7 +1587,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Z)\\land \\operatorname{AddAction}(Y)(Z)\\Rightarrow \\operatorname{VAddCommClass}(Z,X,Y)\\Rightarrow \\operatorname{VAddCommClass}(Z,X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Z)\\land \\operatorname{AddAction}(Y)(Z)\\land \\operatorname{VAddCommClass}(Z,X,Y)\\Rightarrow \\operatorname{VAddCommClass}(Z,X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1609,7 +1609,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\land \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddAction}(Y)(Z)\\land \\operatorname{AddAction}(X)(Z)\\Rightarrow \\operatorname{VAddAssocClass}(Z,Y,X)\\Rightarrow \\operatorname{VAddAssocClass}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\land \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddAction}(Y)(Z)\\land \\operatorname{AddAction}(X)(Z)\\land \\operatorname{VAddAssocClass}(Z,Y,X)\\Rightarrow \\operatorname{VAddAssocClass}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",

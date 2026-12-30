@@ -263,7 +263,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCatU4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatU4.Proofs",
  "definitions": [],
  "claims":
@@ -275,7 +275,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(Y))\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(Y))\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in X,\\ b\\circ a_{p}=b_{p}\\circ a_{p}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(Y))\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(Y))\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in X,\\ (b\\circ a)_{p}=b_{p}\\circ a_{p}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -408,7 +408,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{UOppositeOf}(Y)(T)\\land \\operatorname{Opposite}(T,Y)\\Rightarrow \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(z^{\\mathrm{op}})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{UOppositeOf}(Y)(T)\\land \\operatorname{Opposite}(T,Y)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(z^{\\mathrm{op}})",
    "rank": 0,
    "premises": [],
    "note": "",

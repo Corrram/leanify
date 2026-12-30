@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPointedGaloisArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPointedGaloisArrows.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PtGaArQIncluded}=\\operatorname{PtGaArQUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPtGaArQInputOf}(X),\\ \\operatorname{PtGaArQIncluded}(y)=\\operatorname{PtGaArQUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

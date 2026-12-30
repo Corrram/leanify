@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapBifunctorSubstitution",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBifunctorSubstitution.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BFSLeftValue}=\\operatorname{BFSLeftFunctor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBFSLeftPointOf}(X),\\ \\operatorname{BFSLeftValue}(y)=\\operatorname{BFSLeftFunctor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BFSLeftComponent}=\\operatorname{BFSLeftMapFunctor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBFSLeftMapOf}(X),\\ \\operatorname{BFSLeftComponent}(y)=\\operatorname{BFSLeftMapFunctor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BFSRightValue}=\\operatorname{BFSRightFunctor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBFSRightPointOf}(X),\\ \\operatorname{BFSRightValue}(y)=\\operatorname{BFSRightFunctor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BFSRightComponent}=\\operatorname{BFSRightMapFunctor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBFSRightMapOf}(X),\\ \\operatorname{BFSRightComponent}(y)=\\operatorname{BFSRightMapFunctor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSequenceShifts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSequenceShifts.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SHSZero}=\\operatorname{SHSZeroField}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSHSPointOf}(X),\\ \\operatorname{SHSZero}(y)=\\operatorname{SHSZeroField}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SHSSum}=\\operatorname{SHSSumField}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSHSAdditionOf}(X),\\ \\operatorname{SHSSum}(y)=\\operatorname{SHSSumField}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SHSMap}=\\operatorname{SHSComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSHSArrowOf}(X),\\ \\operatorname{SHSMap}(y)=\\operatorname{SHSComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

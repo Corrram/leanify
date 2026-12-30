@@ -549,7 +549,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceY9",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceY9.Proofs",
  "definitions": [],
  "claims":
@@ -716,7 +716,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{Countable}(X)\\land \\operatorname{MeasurableSingletonClass}(X)\\Rightarrow \\operatorname{YSigmaFiniteOf}(\\operatorname{YCountOf}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{Countable}(X)\\land \\operatorname{MeasurableSingletonClass}(X)\\Rightarrow \\operatorname{YSigmaFiniteOf}(\\operatorname{YCountOf}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -852,7 +852,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }\\operatorname{YSFiniteOf}(\\operatorname{YHausdorffMeasureOf}(y)(z\\mapsto \\top)),\\ \\operatorname{YSFiniteOf}(\\operatorname{YHausdorffMeasureOf}(y)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }\\operatorname{YSFiniteOf}(\\operatorname{YHausdorffMeasureOf}(y)(X)),\\ \\operatorname{YSFiniteOf}(\\operatorname{YHausdorffMeasureOf}(y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",

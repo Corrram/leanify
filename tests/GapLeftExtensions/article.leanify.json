@@ -94,7 +94,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftExtensions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftExtensions.Proofs",
  "definitions": [],
  "claims":
@@ -107,7 +107,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{JFLeftExtOf}(X)(Y)(Z)\\text{ with }\\operatorname{LeftExtOfFunctor}(s)(a)\\land \\operatorname{LeftExtAlong}(t)(a),\\ \\forall b\\in \\operatorname{JFLeftExtOf}(X)(Y)(Z)\\text{ with }\\operatorname{LeftExtOfFunctor}(s)(b)\\land \\operatorname{LeftExtAlong}(t)(b),\\ \\forall p\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(Y)(Z),\\ p=\\operatorname{LeftExtFun}(a)\\Rightarrow q=\\operatorname{LeftExtFun}(b)\\Rightarrow \\operatorname{LeftExtUniversal}(a)\\land \\operatorname{LeftExtUniversal}(b)\\Rightarrow \\operatorname{NatIso}(p)(q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{JFLeftExtOf}(X)(Y)(Z)\\text{ with }\\operatorname{LeftExtOfFunctor}(s)(a)\\land \\operatorname{LeftExtAlong}(t)(a),\\ \\forall b\\in \\operatorname{JFLeftExtOf}(X)(Y)(Z)\\text{ with }\\operatorname{LeftExtOfFunctor}(s)(b)\\land \\operatorname{LeftExtAlong}(t)(b),\\ \\forall p\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(Y)(Z),\\ p=\\operatorname{LeftExtFun}(a)\\land q=\\operatorname{LeftExtFun}(b)\\land \\operatorname{LeftExtUniversal}(a)\\land \\operatorname{LeftExtUniversal}(b)\\Rightarrow \\operatorname{NatIso}(p)(q)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -640,7 +640,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapStructured2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStructured2.Proofs",
  "definitions": [],
  "claims":
@@ -985,7 +985,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ \\forall b\\in X,\\ t(a,b)\\Leftrightarrow \\operatorname{antidiag}(y)(z)(s)(a)(b)),\\ \\forall a\\in X,\\ y(a)\\Leftrightarrow y(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ \\forall b\\in X,\\ t(a,b)\\Leftrightarrow \\operatorname{mulantidiag}(y)(z)(s)(a)(b)),\\ \\forall a\\in X,\\ y(a)\\Leftrightarrow y(a)",
    "rank": 0,
    "premises": [],
    "note": "",

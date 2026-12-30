@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPreservedParallelPairs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPreservedParallelPairs.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PaEQEqualizerIso}=\\operatorname{PaEQEqualizerMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPaEQEqualizerDataOf}(X),\\ \\operatorname{PaEQEqualizerIso}(y)=\\operatorname{PaEQEqualizerMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PaEQCoequalizerIso}=\\operatorname{PaEQCoequalizerMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPaEQCoequalizerDataOf}(X),\\ \\operatorname{PaEQCoequalizerIso}(y)=\\operatorname{PaEQCoequalizerMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

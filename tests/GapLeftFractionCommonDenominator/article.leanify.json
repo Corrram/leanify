@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftFractionCommonDenominator",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftFractionCommonDenominator.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3208QMapped}=\\operatorname{NewCat3208QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3208QInputOf}(X),\\ \\operatorname{NewCat3208QMapped}(y)=\\operatorname{NewCat3208QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

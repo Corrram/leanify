@@ -640,7 +640,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapUnblockJB11",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB11.Proofs",
  "definitions": [],
  "claims":
@@ -698,7 +698,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBExtTangentSpheresOf}(s)(z),\\ \\operatorname{JBExtTangentSpheresOf}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBExtTangentSpheresOf}_{X}(s)(z),\\ \\operatorname{JBExtTangentSpheresOf}_{X}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -721,7 +721,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIntTangentSpheresVOf}(z)(y),\\ \\neg ((s\\mapsto y(s)\\land z(s))=(s\\mapsto \\bot))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIntTangentSpheresVOf}(z)(y),\\ \\neg ((s\\mapsto y(s)\\land z(s))=(s\\in X\\mapsto \\bot))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -768,7 +768,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsFlatAVOf}(z)\\land \\operatorname{JBTangentHyperplaneToVOf}(y)(z),\\ \\neg ((s\\mapsto y(s)\\land z(s))=(s\\mapsto \\bot))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsFlatAVOf}(z)\\land \\operatorname{JBTangentHyperplaneToVOf}(y)(z),\\ \\neg ((s\\mapsto y(s)\\land z(s))=(s\\in X\\mapsto \\bot))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -882,7 +882,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }\\neg (z=0),\\ \\forall s\\in X\\text{ with }\\neg (s=y),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{JBOrthRadiusVOf}(s)(y)(a)),\\ (p\\in \\mathbb{R}\\,[\\operatorname{JBSpherePoleDomVOf}(t)(y)(p)]\\mapsto \\operatorname{JBSpherePoleVOf}(t)(y)(p))(z)=(p\\mapsto \\operatorname{inversion}(y)(p)(s))(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }\\neg (z=0),\\ \\forall s\\in X\\text{ with }\\neg (s=y),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{JBOrthRadiusVOf}(s)(y)(a)),\\ \\operatorname{JBSpherePoleVOf}(t)(y)(z)=\\operatorname{inversion}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

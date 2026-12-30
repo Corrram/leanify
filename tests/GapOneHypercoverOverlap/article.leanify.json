@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOneHypercoverOverlap",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOneHypercoverOverlap.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3254QMapped}=\\operatorname{NewCat3254QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3254QInputOf}(X),\\ \\operatorname{NewCat3254QMapped}(y)=\\operatorname{NewCat3254QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

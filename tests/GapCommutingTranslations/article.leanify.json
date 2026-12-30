@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCommutingTranslations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCommutingTranslations.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{LeftShiftAsEnd}=\\operatorname{LeftShiftThenRight}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedTranslationPair}(X),\\ \\operatorname{LeftShiftAsEnd}(y)=\\operatorname{LeftShiftThenRight}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

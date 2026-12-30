@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1868",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1868.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\operatorname{assembledUniformValue}=\\operatorname{assembledUniformUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBAssembledUniformOf}(X),\\ \\operatorname{assembledUniformValue}(y)=\\operatorname{assembledUniformUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

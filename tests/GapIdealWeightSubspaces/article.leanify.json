@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIdealWeightSubspaces",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIdealWeightSubspaces.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{LiftedIdealWeightSpace}=\\operatorname{OriginalIdealWeightSpace}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\forall y\\in \\operatorname{IdealWeightChoice}(X),\\ \\operatorname{LiftedIdealWeightSpace}(y)=\\operatorname{OriginalIdealWeightSpace}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

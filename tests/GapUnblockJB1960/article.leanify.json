@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1960",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1960.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\operatorname{dilationAssemblyFirst}=\\operatorname{dilationAssemblySecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBDilationAssemblyOf}(X),\\ \\operatorname{dilationAssemblyFirst}(y)=\\operatorname{dilationAssemblySecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

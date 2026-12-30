@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapConeDiagramComposition",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConeDiagramComposition.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3245QMapped}=\\operatorname{NewCat3245QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3245QInputOf}(X),\\ \\operatorname{NewCat3245QMapped}(y)=\\operatorname{NewCat3245QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

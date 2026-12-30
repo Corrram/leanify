@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImageSubobjectSquares",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapImageSubobjectSquares.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ImSSqXTop}=\\operatorname{ImSSqXBottom}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFImSSqXInputOf}(X),\\ \\operatorname{ImSSqXTop}(y)=\\operatorname{ImSSqXBottom}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

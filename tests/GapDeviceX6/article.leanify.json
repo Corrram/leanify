@@ -419,7 +419,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\land \\operatorname{Infinite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{Ideal.absNorm}(y),\\ z=1\\Rightarrow y(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\land \\operatorname{Infinite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{Ideal.absNorm}(y),\\ z=1\\Rightarrow y(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -509,7 +509,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsIntegral}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{Algebra.normalizedTrace}(z),\\ \\forall a\\in X\\text{ with }a=\\operatorname{Algebra.normalizedTrace}(s),\\ \\forall b\\in X\\text{ with }b=\\operatorname{Algebra.normalizedTrace}(z+s),\\ b=t+a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsIntegral}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{Algebra.normalizedTrace}_{X}(z),\\ \\forall a\\in X\\text{ with }a=\\operatorname{Algebra.normalizedTrace}_{X}(s),\\ \\forall b\\in X\\text{ with }b=\\operatorname{Algebra.normalizedTrace}_{X}(z+s),\\ b=t+a",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapMulFreeWordCounts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulFreeWordCounts.Proofs",
  "definitions": [],
  "claims":
@@ -166,7 +166,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MulFreeWordLetters}=\\operatorname{MulFreeWordSupport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MulFreeWord}(X),\\ \\operatorname{MulFreeWordLetters}(y)=\\operatorname{MulFreeWordSupport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -198,7 +198,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCochainShiftTransport",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCochainShiftTransport.Proofs",
  "definitions": [],
  "claims":
@@ -210,7 +210,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ComplexLeftShift}=\\operatorname{ComplexLeftTransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShiftedComplexCochain}(X),\\ \\operatorname{ComplexLeftShift}(y)=\\operatorname{ComplexLeftTransport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -232,7 +232,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ComplexLeftUnshift}=\\operatorname{ComplexOriginalCochain}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShiftedComplexCochain}(X),\\ \\operatorname{ComplexLeftUnshift}(y)=\\operatorname{ComplexOriginalCochain}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -254,7 +254,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ComplexRightShift}=\\operatorname{ComplexRightTransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShiftedComplexCochain}(X),\\ \\operatorname{ComplexRightShift}(y)=\\operatorname{ComplexRightTransport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -276,7 +276,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ComplexRightUnshift}=\\operatorname{ComplexOriginalCochain}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShiftedComplexCochain}(X),\\ \\operatorname{ComplexRightUnshift}(y)=\\operatorname{ComplexOriginalCochain}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -298,7 +298,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ComplexBothShift}=\\operatorname{ComplexBothTransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShiftedComplexCochain}(X),\\ \\operatorname{ComplexBothShift}(y)=\\operatorname{ComplexBothTransport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

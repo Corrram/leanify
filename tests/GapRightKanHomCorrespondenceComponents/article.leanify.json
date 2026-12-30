@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightKanHomCorrespondenceComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRightKanHomCorrespondenceComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RiKaHoCrCpQMapped}=\\operatorname{RiKaHoCrCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRiKaHoCrCpQInputOf}(X),\\ \\operatorname{RiKaHoCrCpQMapped}(y)=\\operatorname{RiKaHoCrCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

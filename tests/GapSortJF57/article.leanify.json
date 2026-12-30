@@ -224,7 +224,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapSortJF57",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF57.Proofs",
  "definitions": [],
  "claims":
@@ -327,7 +327,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(x)(s),\\ \\forall t\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(x)(t),\\ \\forall a\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(y)(a),\\ \\forall b\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(y)(b),\\ \\operatorname{QuasiCompact}(z)\\Rightarrow b=\\operatorname{IdealSheafPush}(s)(z)\\land t=\\operatorname{IdealSheafPullback}(a)(z)\\Rightarrow (\\operatorname{IdealSheafLe}(b)(a)\\Leftrightarrow \\operatorname{IdealSheafLe}(s)(t))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(x)(s),\\ \\forall t\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(x)(t),\\ \\forall a\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(y)(a),\\ \\forall b\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(y)(b),\\ \\operatorname{QuasiCompact}(z)\\land b=\\operatorname{IdealSheafPush}(s)(z)\\land t=\\operatorname{IdealSheafPullback}(a)(z)\\Rightarrow (\\operatorname{IdealSheafLe}(b)(a)\\Leftrightarrow \\operatorname{IdealSheafLe}(s)(t))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -328,7 +328,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapOverTypes",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOverTypes.Proofs",
  "definitions": [],
  "claims":
@@ -428,7 +428,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\land \\operatorname{GradeOrder}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }z<s,\\ \\forall t\\in X\\text{ with }t=\\operatorname{grade}(z),\\ \\forall a\\in X\\text{ with }a=\\operatorname{grade}(s),\\ t<a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\land \\operatorname{GradeOrder}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }z<s,\\ \\forall t\\in X\\text{ with }t=\\operatorname{grade}_{X}(z),\\ \\forall a\\in X\\text{ with }a=\\operatorname{grade}_{X}(s),\\ t<a",
    "rank": 0,
    "premises": [],
    "note": "",

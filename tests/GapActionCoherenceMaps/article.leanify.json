@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapActionCoherenceMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapActionCoherenceMaps.Proofs",
  "definitions": [],
  "claims":
@@ -172,7 +172,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalLeftAction}(X)(Y)\\Rightarrow \\operatorname{ACMLeftUnit}=\\operatorname{ACMLeftUnitNatural}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalLeftAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{ACMLeftUnit}_{X}(z)=\\operatorname{ACMLeftUnitNatural}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -194,7 +194,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalLeftAction}(X)(Y)\\Rightarrow \\operatorname{ACMLeftAssoc}=\\operatorname{ACMLeftAssocNatural}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalLeftAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\operatorname{ACMLeftAssoc}(z)(s)(t)=\\operatorname{ACMLeftAssocNatural}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -217,7 +217,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalRightAction}(X)(Y)\\Rightarrow \\operatorname{ACMRightUnit}=\\operatorname{ACMRightUnitNatural}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalRightAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{ACMRightUnit}_{X}(z)=\\operatorname{ACMRightUnitNatural}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -239,7 +239,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalRightAction}(X)(Y)\\Rightarrow \\operatorname{ACMRightAssoc}=\\operatorname{ACMRightAssocNatural}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalRightAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\operatorname{ACMRightAssoc}(z)(s)(t)=\\operatorname{ACMRightAssocNatural}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

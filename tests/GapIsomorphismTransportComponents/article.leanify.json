@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIsomorphismTransportComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIsomorphismTransportComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsTrCoCpQMapped}=\\operatorname{IsTrCoCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFIsTrCoCpQInputOf}(X),\\ \\operatorname{IsTrCoCpQMapped}(y)=\\operatorname{IsTrCoCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

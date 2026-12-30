@@ -211,7 +211,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB8",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB8.Proofs",
  "definitions": [],
  "claims":
@@ -224,7 +224,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{JBOnePointOf}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(S)\\land \\operatorname{JBOnePointOf}(X)(S)\\Rightarrow \\forall t\\in Y\\to X,\\ \\forall a\\in Z\\to S,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{JBInfinityOf}(Z,Y),\\ \\forall p\\in S\\text{ with }p=\\operatorname{JBInfinityOf}(S,X),\\ a=(k\\mapsto \\operatorname{JBOnePointMapOf}(t))(q\\mapsto \\top)\\Rightarrow a(b)=p",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{JBOnePointOf}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(S)\\land \\operatorname{JBOnePointOf}(X)(S)\\Rightarrow \\forall t\\in Y\\to X,\\ \\forall a\\in Z\\to S,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{JBInfinityOf}(Z,Y),\\ \\forall p\\in S\\text{ with }p=\\operatorname{JBInfinityOf}(S,X),\\ a=\\operatorname{JBOnePointMapOf}_{Z,S}(t)\\Rightarrow a(b)=p",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -247,7 +247,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{JBKolmogorovOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{JBKolmogorovMkOf}(z),\\ \\forall a\\in Y\\text{ with }a=\\operatorname{JBKolmogorovMkOf}(s),\\ \\forall b\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(b)\\land b(z),\\ t=a\\Rightarrow b(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{JBKolmogorovOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{JBKolmogorovMkOf}_{Y}(z),\\ \\forall a\\in Y\\text{ with }a=\\operatorname{JBKolmogorovMkOf}_{Y}(s),\\ \\forall b\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(b)\\land b(z),\\ t=a\\Rightarrow b(s)",
    "rank": 0,
    "premises": [],
    "note": "",

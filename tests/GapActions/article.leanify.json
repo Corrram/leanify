@@ -914,7 +914,7 @@
    "claims": [26]}],
  "notDefined": [],
  "namespace": "GapActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapActions.Proofs",
  "definitions": [],
  "claims":
@@ -949,7 +949,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Rack}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\triangleleft y\\triangleleft^{-1} z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Rack}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\triangleleft (y\\triangleleft^{-1} z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -991,7 +991,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Rack}(X)\\land \\operatorname{Involutory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\triangleleft y\\triangleleft z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Rack}(X)\\land \\operatorname{Involutory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\triangleleft (y\\triangleleft z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1469,7 +1469,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in Z^{+},\\ \\operatorname{C}^{+}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\text{ with }Z^{+}(s),\\ \\operatorname{C}^{+}(y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCospanAssociatorComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCospanAssociatorComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CsAsCpQComponent}=\\operatorname{CsAsCpQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCsAsCpQInputOf}(X),\\ \\operatorname{CsAsCpQComponent}(y)=\\operatorname{CsAsCpQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

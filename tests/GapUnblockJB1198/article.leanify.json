@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1198",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1198.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\operatorname{borelCantorCodingValue}=\\operatorname{borelCantorCodingBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBBorelCantorCodingOf}(X),\\ \\operatorname{borelCantorCodingValue}(y)=\\operatorname{borelCantorCodingBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

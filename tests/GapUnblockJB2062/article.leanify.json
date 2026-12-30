@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB2062",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB2062.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{schwartzDifferentiationFirst}=\\operatorname{schwartzDifferentiationSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSchwartzDifferentiationOf}(X),\\ \\operatorname{schwartzDifferentiationFirst}(y)=\\operatorname{schwartzDifferentiationSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

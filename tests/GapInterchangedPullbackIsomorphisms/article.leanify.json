@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInterchangedPullbackIsomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInterchangedPullbackIsomorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IcPbIsQMapped}=\\operatorname{IcPbIsQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFIcPbIsQInputOf}(X),\\ \\operatorname{IcPbIsQMapped}(y)=\\operatorname{IcPbIsQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

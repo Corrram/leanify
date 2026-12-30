@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapBicategoryCompositions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBicategoryCompositions.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\operatorname{BCVPre}=\\operatorname{BCVPost}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBCVPairOf}(X),\\ \\operatorname{BCVPre}(y)=\\operatorname{BCVPost}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\operatorname{BCVLeftYoneda}=\\operatorname{BCVLeftCell}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBKCellOf}(X),\\ \\operatorname{BCVLeftYoneda}(y)=\\operatorname{BCVLeftCell}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\operatorname{BCVRightYoneda}=\\operatorname{BCVRightCell}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBKCellOf}(X),\\ \\operatorname{BCVRightYoneda}(y)=\\operatorname{BCVRightCell}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

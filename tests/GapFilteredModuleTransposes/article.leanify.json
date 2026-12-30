@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFilteredModuleTransposes",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFilteredModuleTransposes.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FilteredModuleAdjoint}=\\operatorname{FilteredModuleDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{FilteredModuleMapInput}(X),\\ \\operatorname{FilteredModuleAdjoint}(y)=\\operatorname{FilteredModuleDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FilteredModuleAdditive}=\\operatorname{FilteredModuleDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{FilteredModuleMapInput}(X),\\ \\operatorname{FilteredModuleAdditive}(y)=\\operatorname{FilteredModuleDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

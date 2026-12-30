@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1370",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1370.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{ringNormProjectionsAdd}=\\operatorname{ringNormProjectionsBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBRingNormProjectionsOf}(X),\\ \\operatorname{ringNormProjectionsAdd}(y)=\\operatorname{ringNormProjectionsBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

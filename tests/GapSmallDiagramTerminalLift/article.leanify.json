@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSmallDiagramTerminalLift",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSmallDiagramTerminalLift.Proofs",
  "definitions": [],
  "claims":

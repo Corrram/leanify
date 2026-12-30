@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapReplacedEquivalenceFunctors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReplacedEquivalenceFunctors.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{EqRfZQReplacedForward}=\\operatorname{EqRfZQForward}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEqRfZQForwardChangeOf}(X),\\ \\operatorname{EqRfZQReplacedForward}(y)=\\operatorname{EqRfZQForward}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{EqRfZQReplacedInverse}=\\operatorname{EqRfZQInverse}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEqRfZQInverseChangeOf}(X),\\ \\operatorname{EqRfZQReplacedInverse}(y)=\\operatorname{EqRfZQInverse}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

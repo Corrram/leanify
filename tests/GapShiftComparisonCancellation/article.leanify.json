@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapShiftComparisonCancellation",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapShiftComparisonCancellation.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3303QMapped}=\\operatorname{NewCat3303QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3303QInputOf}(X),\\ \\operatorname{NewCat3303QMapped}(y)=\\operatorname{NewCat3303QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

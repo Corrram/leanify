@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCaUniverseLiftComparisonValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCaUniverseLiftComparisonValues.Proofs",
  "definitions": [],
  "claims":

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1470",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1470.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{extremeProductFiltersRestricted}=\\operatorname{extremeProductFiltersBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBExtremeProductFiltersOf}(X),\\ \\operatorname{extremeProductFiltersRestricted}(y)=\\operatorname{extremeProductFiltersBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

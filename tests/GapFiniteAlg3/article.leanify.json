@@ -965,7 +965,7 @@
    "claims": [21]}],
  "notDefined": [],
  "namespace": "GapFiniteAlg3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFiniteAlg3.Proofs",
  "definitions": [],
  "claims":
@@ -978,7 +978,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{extend}(t)(s)(a),\\ b=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{denseExtend}(t)(s)(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1136,7 +1136,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{dedekindZeta_residue}(X),\\ y=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{dedekindZetaResidue}(X),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1242,7 +1242,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{lieBracket}(z)(s)(t),\\ a=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{lieBracket}_{X}(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1264,7 +1264,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\forall b\\in Y\\text{ with }b=\\operatorname{lieBracketWithin}(z)(s)(a)(t),\\ b=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\forall b\\in Y\\text{ with }b=\\operatorname{lieBracketWithin}_{X}(z)(s)(a)(t),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1287,7 +1287,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }b=(w\\mapsto \\operatorname{pullback}(s)(t)(w))(a),\\ b=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }b=\\operatorname{pullback}_{X}(s)(t)(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1310,7 +1310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\to \\mathrm{Prop},\\ \\forall p\\in Y\\text{ with }p=((k,m)\\mapsto \\operatorname{pullbackWithin}(s)(t)(k)(m))(b)(a),\\ p=p",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\to \\mathrm{Prop},\\ \\forall p\\in Y\\text{ with }p=\\operatorname{pullbackWithin}_{X}(s)(t)(b)(a),\\ p=p",
    "rank": 0,
    "premises": [],
    "note": "",

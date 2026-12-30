@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFunctorWhiskering",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFunctorWhiskering.Proofs",
  "definitions": [],
  "claims":
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FWHLeft}=\\operatorname{FWHRight}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFWHChainOf}(X),\\ \\operatorname{FWHLeft}(y)=\\operatorname{FWHRight}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FWHEval}=\\operatorname{FWHUncurried}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFWHChainOf}(X),\\ \\operatorname{FWHEval}(y)=\\operatorname{FWHUncurried}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FWHDiagonal}=\\operatorname{FWHPointwise}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFWHRestrictionOf}(X),\\ \\operatorname{FWHDiagonal}(y)=\\operatorname{FWHPointwise}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

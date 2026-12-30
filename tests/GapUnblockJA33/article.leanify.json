@@ -341,7 +341,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapUnblockJA33",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA33.Proofs",
  "definitions": [],
  "claims":
@@ -398,7 +398,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JARingHomClassOf},\\ \\forall y\\in \\operatorname{JARingHomClassOf},\\ \\operatorname{JARingHomClassFlat}(x)\\Rightarrow \\operatorname{JARingHomClassFaithfullyFlat}(y)\\Rightarrow \\operatorname{JARHCodescendsAlong}(y)(x)",
+   "\\forall x\\in \\operatorname{JARingHomClassOf},\\ \\forall y\\in \\operatorname{JARingHomClassOf},\\ \\operatorname{JARingHomClassFlat}(x)\\land \\operatorname{JARingHomClassFaithfullyFlat}(y)\\Rightarrow \\operatorname{JARHCodescendsAlong}(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",

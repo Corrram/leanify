@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPresentationAssignments",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPresentationAssignments.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{PresentationLiftValue}=\\operatorname{PresentationGivenValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedPresentationAssignment}(X),\\ \\operatorname{PresentationLiftValue}(y)=\\operatorname{PresentationGivenValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

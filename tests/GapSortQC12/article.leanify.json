@@ -146,7 +146,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSortQC12",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortQC12.Proofs",
  "definitions": [],
  "claims":
@@ -158,7 +158,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{Adj}(y)(z)(s),\\ \\operatorname{SubgraphConnected}((b\\in X\\,[\\operatorname{GraphAdjDom}(y)(z)(b)]\\mapsto \\operatorname{SubgraphOfAdj}(y)(z)(b))(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{Adj}(y)(z)(s),\\ \\operatorname{SubgraphConnected}(\\operatorname{SubgraphOfAdj}(y)(z)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -246,7 +246,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall t\\in \\operatorname{QCSubgraphOf}(X)\\text{ with }\\operatorname{SubgraphIn}(z)(t),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\forall b\\in X\\to Y\\text{ with }\\operatorname{GraphMapHom}(z)(s)(b),\\ a=\\operatorname{SubgraphVerts}(t)\\Rightarrow \\operatorname{SubgraphVerts}((w\\in \\operatorname{SimpleGraph}(Y)\\,[\\operatorname{GraphHomDom}(t)(b)(w)]\\mapsto \\operatorname{SubgraphMap}(t)(b)(w))(s))=b(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall t\\in \\operatorname{QCSubgraphOf}(X)\\text{ with }\\operatorname{SubgraphIn}(z)(t),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\forall b\\in X\\to Y\\text{ with }\\operatorname{GraphMapHom}(z)(s)(b),\\ a=\\operatorname{SubgraphVerts}(t)\\Rightarrow \\operatorname{SubgraphVerts}(\\operatorname{SubgraphMap}(t)(b)(s))=b(a)",
    "rank": 0,
    "premises": [],
    "note": "",

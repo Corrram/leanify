@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTransfiniteEndpointMap",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTransfiniteEndpointMap.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3351QMapped}=\\operatorname{NewCat3351QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3351QInputOf}(X),\\ \\operatorname{NewCat3351QMapped}(y)=\\operatorname{NewCat3351QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

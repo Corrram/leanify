@@ -549,7 +549,7 @@
    "claims": [20]}],
  "notDefined": [],
  "namespace": "GapCategoryClasses5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCategoryClasses5.Proofs",
  "definitions": [],
  "claims":

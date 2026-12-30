@@ -315,7 +315,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapMatrixAlgebra",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMatrixAlgebra.Proofs",
  "definitions": [],
  "claims":
@@ -438,7 +438,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X)\\text{ with }\\operatorname{Primitive}(z),\\ \\operatorname{Irreducible}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X)\\text{ with }\\operatorname{PrimitiveMatrix}(z),\\ \\operatorname{IrreducibleMatrix}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -504,7 +504,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ (p\\mapsto \\operatorname{swap}(s)(t))(a\\mapsto \\top)=(p\\mapsto \\operatorname{swap}(t)(s))(a\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\operatorname{swap}_{X}(s)(t)=\\operatorname{swap}_{X}(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -526,7 +526,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }\\neg (s=t),\\ \\forall a\\in X,\\ \\det(T_{st}(a))=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y,\\ \\forall a\\in Y\\text{ with }\\neg (s=a),\\ \\forall b\\in X,\\ \\det(T_{sa}(b))=1",
    "rank": 0,
    "premises": [],
    "note": "",

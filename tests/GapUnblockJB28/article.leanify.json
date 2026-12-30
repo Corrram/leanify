@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB28",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB28.Proofs",
  "definitions": [],
  "claims":
@@ -94,7 +94,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{JBBoundedSetsMapOf}(s)\\land \\operatorname{JBBoundedSetsMapOf}(t),\\ \\operatorname{JBBoundedSetsMapOf}((a\\mapsto t(s(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{JBBoundedSetsMapOf}(s)\\land \\operatorname{JBBoundedSetsMapOf}(t),\\ \\operatorname{JBBoundedSetsMapOf}(b\\mapsto t(s(b)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -117,7 +117,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{JBPseudoEpiOf}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{JBPseudoEpiOf}(t),\\ \\operatorname{JBPseudoEpiOf}((a\\mapsto t(s(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{JBPseudoEpiOf}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{JBPseudoEpiOf}(t),\\ \\operatorname{JBPseudoEpiOf}(b\\mapsto t(s(b)))",
    "rank": 0,
    "premises": [],
    "note": "",

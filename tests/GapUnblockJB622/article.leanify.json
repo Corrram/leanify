@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB622",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB622.Proofs",
  "definitions": [],
  "claims":
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{dilaTestValue}=\\operatorname{dilaTestPrediction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBDilaTestOf}(X),\\ \\operatorname{dilaTestValue}(y)=\\operatorname{dilaTestPrediction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

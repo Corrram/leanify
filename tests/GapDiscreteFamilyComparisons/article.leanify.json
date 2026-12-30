@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDiscreteFamilyComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDiscreteFamilyComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DiFmCpQProduct}=\\operatorname{DiFmCpQProductIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDiFmCpQProductInputOf}(X),\\ \\operatorname{DiFmCpQProduct}(y)=\\operatorname{DiFmCpQProductIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DiFmCpQCoproduct}=\\operatorname{DiFmCpQCoproductIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDiFmCpQCoproductInputOf}(X),\\ \\operatorname{DiFmCpQCoproduct}(y)=\\operatorname{DiFmCpQCoproductIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

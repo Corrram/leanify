@@ -185,7 +185,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapSortQC4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortQC4.Proofs",
  "definitions": [],
  "claims":
@@ -262,7 +262,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{QCCardinalOf}(\\mathbb{R}),\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\operatorname{CatCardinalLocallyPresentable}(x)(z\\mapsto \\top)\\Rightarrow \\operatorname{CatCardinalAccessible}(x)(z\\mapsto \\top)",
+   "\\forall x\\in \\operatorname{QCCardinalOf}(\\mathbb{R}),\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CatCardinalLocallyPresentable}(x)(Y)\\Rightarrow \\operatorname{CatCardinalAccessible}(x)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",

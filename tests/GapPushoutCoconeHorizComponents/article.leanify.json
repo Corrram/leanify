@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPushoutCoconeHorizComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPushoutCoconeHorizComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PushHorizCpQMapped}=\\operatorname{PushHorizCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPushHorizCpQInputOf}(X),\\ \\operatorname{PushHorizCpQMapped}(y)=\\operatorname{PushHorizCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

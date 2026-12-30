@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalAdditiveMonoidUnitMap",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInternalAdditiveMonoidUnitMap.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3272QMapped}=\\operatorname{NewCat3272QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3272QInputOf}(X),\\ \\operatorname{NewCat3272QMapped}(y)=\\operatorname{NewCat3272QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

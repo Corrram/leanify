@@ -900,7 +900,7 @@
    "claims": [22]}],
  "notDefined": [],
  "namespace": "GapWalkJC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWalkJC2.Proofs",
  "definitions": [],
  "claims":
@@ -937,7 +937,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(y)(a)\\land \\operatorname{WalkFromTo}(z)(s)(a),\\ \\forall b\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(y)(b),\\ \\operatorname{Adj}(y)(s)(t)\\Rightarrow b=(w\\in X\\,[\\operatorname{GraphAdjacent}(y)(s)(w)]\\mapsto \\operatorname{WalkOfAdj}(y)(s)(w))(t)\\Rightarrow \\operatorname{WalkConcat}(a)(t)=\\operatorname{WalkAppend}(a)(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(y)(a)\\land \\operatorname{WalkFromTo}(z)(s)(a),\\ \\forall b\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(y)(b),\\ \\operatorname{Adj}(y)(s)(t)\\land b=\\operatorname{WalkOfAdj}(y)(s)(t)\\Rightarrow \\operatorname{WalkConcat}(a)(t)=\\operatorname{WalkAppend}(a)(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1030,7 +1030,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(y)(a)\\land \\operatorname{WalkFromTo}(z)(s)(a),\\ \\forall b\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(y)(b),\\ \\forall p\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(y)(p),\\ \\operatorname{WalkVertexSet}(a)(t)\\Rightarrow b=\\operatorname{WalkTakeUntil}(a)(t)\\land p=\\operatorname{WalkDropUntil}(a)(t)\\Rightarrow a=\\operatorname{WalkAppend}(b)(p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(y)(a)\\land \\operatorname{WalkFromTo}(z)(s)(a),\\ \\forall b\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(y)(b),\\ \\forall p\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(y)(p),\\ \\operatorname{WalkVertexSet}(a)(t)\\land b=\\operatorname{WalkTakeUntil}(a)(t)\\land p=\\operatorname{WalkDropUntil}(a)(t)\\Rightarrow a=\\operatorname{WalkAppend}(b)(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1144,7 +1144,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall t\\in X\\to Y,\\ \\forall a\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(z)(a),\\ z=\\operatorname{comap}(t)(s)\\Rightarrow \\operatorname{WalkIn}(s)((q\\in X\\to Y\\,[\\operatorname{WalkMappable}(a)(s)(q)]\\mapsto \\operatorname{WalkMap}(a)(s)(q))(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall t\\in X\\to Y,\\ \\forall a\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(z)(a),\\ z=\\operatorname{comap}(t)(s)\\Rightarrow \\operatorname{WalkIn}(s)(\\operatorname{WalkMap}(a)(s)(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1167,7 +1167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall t\\in X\\to Y,\\ \\forall a\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(z)(a),\\ z=\\operatorname{comap}(t)(s)\\Rightarrow \\operatorname{WalkLength}((q\\in X\\to Y\\,[\\operatorname{WalkMappable}(a)(s)(q)]\\mapsto \\operatorname{WalkMap}(a)(s)(q))(t))=\\operatorname{WalkLength}(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall t\\in X\\to Y,\\ \\forall a\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIn}(z)(a),\\ z=\\operatorname{comap}(t)(s)\\Rightarrow \\operatorname{WalkLength}(\\operatorname{WalkMap}(a)(s)(t))=\\operatorname{WalkLength}(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1369,7 +1369,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{GraphIsComponent}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{GraphIsComponent}(y)(s),\\ \\neg (z=s)\\Rightarrow (t\\mapsto z(t)\\land s(t))=(t\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{GraphIsComponent}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{GraphIsComponent}(y)(s),\\ \\neg (z=s)\\Rightarrow (t\\mapsto z(t)\\land s(t))=(t\\in X\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",

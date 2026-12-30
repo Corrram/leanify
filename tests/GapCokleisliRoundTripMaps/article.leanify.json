@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCokleisliRoundTripMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCokleisliRoundTripMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CokleisliRtMaQMapped}=\\operatorname{CokleisliRtMaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCokleisliRtMaQInputOf}(X),\\ \\operatorname{CokleisliRtMaQMapped}(y)=\\operatorname{CokleisliRtMaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

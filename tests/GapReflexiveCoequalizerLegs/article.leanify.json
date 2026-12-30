@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapReflexiveCoequalizerLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReflexiveCoequalizerLegs.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RfCoeLZForward}=\\operatorname{RfCoeLZQuotient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRfCoeLZInputOf}(X),\\ \\operatorname{RfCoeLZForward}(y)=\\operatorname{RfCoeLZQuotient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RfCoeLZInverse}=\\operatorname{RfCoeLZLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRfCoeLZInputOf}(X),\\ \\operatorname{RfCoeLZInverse}(y)=\\operatorname{RfCoeLZLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

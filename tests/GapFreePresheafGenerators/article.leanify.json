@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFreePresheafGenerators",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreePresheafGenerators.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FreePresheafTranspose}=\\operatorname{FreePresheafUnitValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{FreePresheafInput}(X),\\ \\operatorname{FreePresheafTranspose}(y)=\\operatorname{FreePresheafUnitValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -523,7 +523,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapOrder3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrder3.Proofs",
  "definitions": [],
  "claims":
@@ -648,7 +648,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow y\\barwedge z(t)),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow z\\barwedge y(a)),\\ \\forall a\\in X,\\ s(a)\\Leftrightarrow t(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow (y\\barwedge z)(t)),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow (z\\barwedge y)(a)),\\ \\forall a\\in X,\\ s(a)\\Leftrightarrow t(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -670,7 +670,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\text{ with }y(s),\\ \\forall t\\in X\\text{ with }z(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow y\\veebar z(b)),\\ a(s\\vee t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\text{ with }y(s),\\ \\forall t\\in X\\text{ with }z(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow (y\\veebar z)(b)),\\ a(s\\vee t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -737,7 +737,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{JordanHolderLattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\neg (y=z)\\Rightarrow \\operatorname{IsMaximal}(y)(s)\\land \\operatorname{IsMaximal}(z)(s)\\Rightarrow y\\vee z=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{JordanHolderLattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\neg (y=z)\\land \\operatorname{IsMaximal}(y)(s)\\land \\operatorname{IsMaximal}(z)(s)\\Rightarrow y\\vee z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -759,7 +759,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\land \\operatorname{WellFoundedLT}(X)\\Rightarrow \\operatorname{IsEmpty}(X)\\Rightarrow \\operatorname{IsRegularCardinalOrder}(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\land \\operatorname{WellFoundedLT}(X)\\land \\operatorname{IsEmpty}(X)\\Rightarrow \\operatorname{IsRegularCardinalOrder}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -908,7 +908,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GeneralizedBooleanAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ (a\\mapsto \\operatorname{compress}(y)(a)(z))(y)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GeneralizedBooleanAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{compress}(y)(y)(z)=z",
    "rank": 0,
    "premises": [],
    "note": "",

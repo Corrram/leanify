@@ -354,7 +354,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapDeviceJE28",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE28.Proofs",
  "definitions": [],
  "claims":
@@ -413,7 +413,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(Y)\\Rightarrow \\forall z\\in \\operatorname{JESplitOf}(Y),\\ \\forall s\\in \\operatorname{JESimplicialObjectOf}(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\forall p\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(q)(a)\\land \\operatorname{target}(q)(b),\\ s=\\operatorname{SplitX}(z)\\land p=(m\\in \\mathbb{R}\\,[m\\in \\mathbb{N}\\land m\\le x]\\mapsto \\operatorname{SimplicialDegeneracy}(m)(s)(x))(0)\\land q=\\operatorname{SplitPi}(z)(x+1)\\Rightarrow \\operatorname{IsZeroMorphism}(q\\circ p)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(Y)\\Rightarrow \\forall z\\in \\operatorname{JESplitOf}(Y),\\ \\forall s\\in \\operatorname{JESimplicialObjectOf}(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\forall p\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(q)(a)\\land \\operatorname{target}(q)(b),\\ s=\\operatorname{SplitX}(z)\\land p=\\operatorname{SimplicialDegeneracy}(0)(s)(x)\\land q=\\operatorname{SplitPi}(z)(x+1)\\Rightarrow \\operatorname{IsZeroMorphism}(q\\circ p)",
    "rank": 0,
    "premises": [],
    "note": "",

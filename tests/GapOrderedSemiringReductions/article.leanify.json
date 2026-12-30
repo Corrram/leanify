@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapOrderedSemiringReductions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrderedSemiringReductions.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Semiring}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedRing}(Y)\\Rightarrow \\operatorname{OrderedSemiringAdd}=\\operatorname{OrderedSemiringMul}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Semiring}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{OrderedSemiringEquivalence}(X)(Y),\\ \\operatorname{OrderedSemiringAdd}(z)=\\operatorname{OrderedSemiringMul}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Semiring}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedRing}(Y)\\Rightarrow \\operatorname{OrderedSemiringZero}=\\operatorname{OrderedSemiringMorphism}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Semiring}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{OrderedSemiringEquivalence}(X)(Y),\\ \\operatorname{OrderedSemiringZero}(z)=\\operatorname{OrderedSemiringMorphism}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Semiring}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedRing}(Y)\\Rightarrow \\operatorname{OrderedSemiringId}=\\operatorname{OrderedSemiringForget}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Semiring}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{OrderedSemiringEquivalence}(X)(Y),\\ \\operatorname{OrderedSemiringId}(z)=\\operatorname{OrderedSemiringForget}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExtendedCofanSuccessors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExtendedCofanSuccessors.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ExCfSuccQMapped}=\\operatorname{ExCfSuccQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFExCfSuccQInputOf}(X),\\ \\operatorname{ExCfSuccQMapped}(y)=\\operatorname{ExCfSuccQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

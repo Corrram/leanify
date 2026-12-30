@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapInvariantLieMapValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInvariantLieMapValues.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{InvariantLieIntertwinerValue}=\\operatorname{InvariantLieMapValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MarkedInvariantLieMap}(X)(Y),\\ \\operatorname{InvariantLieIntertwinerValue}(z)=\\operatorname{InvariantLieMapValue}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{MarkedCentralRestriction}=\\operatorname{MarkedCentralImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MarkedCentralSymmetry}(X)(Y),\\ \\operatorname{MarkedCentralRestriction}(z)=\\operatorname{MarkedCentralImage}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{MarkedCentralEquiv}=\\operatorname{MarkedCentralImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MarkedCentralSymmetry}(X)(Y),\\ \\operatorname{MarkedCentralEquiv}(z)=\\operatorname{MarkedCentralImage}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

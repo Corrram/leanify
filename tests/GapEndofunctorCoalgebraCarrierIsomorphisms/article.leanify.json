@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEndofunctorCoalgebraCarrierIsomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEndofunctorCoalgebraCarrierIsomorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CoIsCaQMapped}=\\operatorname{CoIsCaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCoIsCaQInputOf}(X),\\ \\operatorname{CoIsCaQMapped}(y)=\\operatorname{CoIsCaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

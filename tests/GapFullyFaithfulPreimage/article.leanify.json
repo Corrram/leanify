@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFullyFaithfulPreimage",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFullyFaithfulPreimage.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3212QMapped}=\\operatorname{NewCat3212QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3212QInputOf}(X),\\ \\operatorname{NewCat3212QMapped}(y)=\\operatorname{NewCat3212QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

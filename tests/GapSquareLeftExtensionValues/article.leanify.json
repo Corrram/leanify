@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSquareLeftExtensionValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSquareLeftExtensionValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SqLfExQChanged}=\\operatorname{SqLfExQComposed}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSqLfExQInputOf}(X),\\ \\operatorname{SqLfExQChanged}(y)=\\operatorname{SqLfExQComposed}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

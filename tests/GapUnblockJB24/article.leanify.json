@@ -887,7 +887,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapUnblockJB24",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB24.Proofs",
  "definitions": [],
  "claims":
@@ -1073,7 +1073,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JBHyperrealOf},\\ \\forall y\\in \\operatorname{JBHyperrealOf},\\ \\forall z\\in \\operatorname{JBHyperrealOf}\\text{ with }z=x+y,\\ \\operatorname{JBHyperBoundedOf}(x)\\Rightarrow \\operatorname{JBHyperInfinitesimalOf}(y)\\Rightarrow \\operatorname{JBHyperStdPartOf}(z)=\\operatorname{JBHyperStdPartOf}(x)",
+   "\\forall x\\in \\operatorname{JBHyperrealOf},\\ \\forall y\\in \\operatorname{JBHyperrealOf},\\ \\forall z\\in \\operatorname{JBHyperrealOf}\\text{ with }z=x+y,\\ \\operatorname{JBHyperBoundedOf}(x)\\land \\operatorname{JBHyperInfinitesimalOf}(y)\\Rightarrow \\operatorname{JBHyperStdPartOf}(z)=\\operatorname{JBHyperStdPartOf}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1141,7 +1141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{Nonempty}(Y)\\land \\operatorname{CompactSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Isometry}(z)\\land \\operatorname{Surjective}(z),\\ \\operatorname{JBToGHSpaceOf}(s\\mapsto \\top)=\\operatorname{JBToGHSpaceOf}(s\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{Nonempty}(Y)\\land \\operatorname{CompactSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Isometry}(z)\\land \\operatorname{Surjective}(z),\\ \\operatorname{JBToGHSpaceOf}(X)=\\operatorname{JBToGHSpaceOf}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1163,7 +1163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X,\\ y(z)\\Leftrightarrow \\top),\\ \\operatorname{JBCompactToGHSpaceOf}(y)=\\operatorname{JBToGHSpaceOf}(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X,\\ y(z)\\Leftrightarrow \\top),\\ \\operatorname{JBCompactToGHSpaceOf}(y)=\\operatorname{JBToGHSpaceOf}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1187,7 +1187,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{Nonempty}(Y)\\land \\operatorname{CompactSpace}(Y)\\Rightarrow \\operatorname{JBToGHSpaceOf}(z\\mapsto \\top)=\\operatorname{JBToGHSpaceOf}(z\\mapsto \\top)\\Rightarrow \\operatorname{Finite}(X)\\Rightarrow \\operatorname{Finite}(Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{Nonempty}(Y)\\land \\operatorname{CompactSpace}(Y)\\land \\operatorname{JBToGHSpaceOf}(X)=\\operatorname{JBToGHSpaceOf}(Y)\\land \\operatorname{Finite}(X)\\Rightarrow \\operatorname{Finite}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1256,7 +1256,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{JBCWStructureOf}(X)\\text{ with }\\operatorname{JBCWOnOf}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBOpenCellOf}(z)(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBOpenCellOf}(z)(t),\\ \\neg ((a\\mapsto s(a)\\land t(a))=(a\\mapsto \\bot))\\Rightarrow \\forall a\\in X,\\ s(a)\\Leftrightarrow t(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{JBCWStructureOf}(X)\\text{ with }\\operatorname{JBCWOnOf}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBOpenCellOf}(z)(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBOpenCellOf}(z)(t),\\ \\neg ((a\\mapsto s(a)\\land t(a))=(a\\in X\\mapsto \\bot))\\Rightarrow \\forall a\\in X,\\ s(a)\\Leftrightarrow t(a)",
    "rank": 0,
    "premises": [],
    "note": "",

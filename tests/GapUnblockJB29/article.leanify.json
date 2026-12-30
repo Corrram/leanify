@@ -224,7 +224,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJB29",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB29.Proofs",
  "definitions": [],
  "claims":
@@ -323,7 +323,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{GroupHom}(z),\\ \\forall s\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{JBGroupSeminormOf}(s),\\ \\operatorname{JBGroupSeminormOf}((t\\mapsto s(z(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{GroupHom}(z),\\ \\forall s\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{JBGroupSeminormOf}(s),\\ \\operatorname{JBGroupSeminormOf}(b\\mapsto s(z(b)))",
    "rank": 0,
    "premises": [],
    "note": "",

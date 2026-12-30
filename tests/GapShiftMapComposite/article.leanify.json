@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapShiftMapComposite",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapShiftMapComposite.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3305QMapped}=\\operatorname{NewCat3305QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3305QInputOf}(X),\\ \\operatorname{NewCat3305QMapped}(y)=\\operatorname{NewCat3305QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

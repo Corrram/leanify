@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPairRecursionLaws",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPairRecursionLaws.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUniversalHomologyArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUniversalHomologyArrows.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{LeftUniversalHomologyComposite}=\\operatorname{LeftUniversalHomologyMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{LeftUniversalHomology}(X),\\ \\operatorname{LeftUniversalHomologyComposite}(y)=\\operatorname{LeftUniversalHomologyMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{RightUniversalHomologyComposite}=\\operatorname{RightUniversalHomologyMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{RightUniversalHomology}(X),\\ \\operatorname{RightUniversalHomologyComposite}(y)=\\operatorname{RightUniversalHomologyMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -250,7 +250,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDeviceJE37",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE37.Proofs",
  "definitions": [],
  "claims":
@@ -378,7 +378,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEShortComplexOf}(X),\\ \\forall z\\in \\operatorname{JEShortComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JEShortComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{Epi}(\\operatorname{ShortTau1}(s))\\Rightarrow \\operatorname{IsIso}(\\operatorname{ShortTau2}(s))\\Rightarrow \\operatorname{Mono}(\\operatorname{ShortTau3}(s))\\Rightarrow \\operatorname{IsIso}(\\operatorname{ShortHomologyMap}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEShortComplexOf}(X),\\ \\forall z\\in \\operatorname{JEShortComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JEShortComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{Epi}(\\operatorname{ShortTau1}(s))\\land \\operatorname{IsIso}(\\operatorname{ShortTau2}(s))\\land \\operatorname{Mono}(\\operatorname{ShortTau3}(s))\\Rightarrow \\operatorname{IsIso}(\\operatorname{ShortHomologyMap}(s))",
    "rank": 0,
    "premises": [],
    "note": "",

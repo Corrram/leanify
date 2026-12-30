@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFilterGermHomomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFilterGermHomomorphisms.Proofs",
  "definitions": [],
  "claims":

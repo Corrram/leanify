@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapParallelStarEndomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapParallelStarEndomorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\operatorname{ParallelStarPullback}=\\operatorname{ParallelStarIntersection}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ParallelStarInputs}(X)(Y),\\ \\operatorname{ParallelStarPullback}(z)=\\operatorname{ParallelStarIntersection}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\operatorname{ParallelStarRestricted}=\\operatorname{ParallelStarEqualizer}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{RestrictedStarPair}(X)(Y),\\ \\operatorname{ParallelStarRestricted}(z)=\\operatorname{ParallelStarEqualizer}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

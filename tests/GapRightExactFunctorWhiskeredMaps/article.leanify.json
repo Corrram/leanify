@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightExactFunctorWhiskeredMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRightExactFunctorWhiskeredMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RiExWhQMapped}=\\operatorname{RiExWhQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRiExWhQInputOf}(X),\\ \\operatorname{RiExWhQMapped}(y)=\\operatorname{RiExWhQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

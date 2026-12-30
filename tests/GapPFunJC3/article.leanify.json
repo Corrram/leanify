@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPFunJC3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPFunJC3.Proofs",
  "definitions": [],
  "claims":
@@ -106,7 +106,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\text{ with }a=(b\\mapsto t(s(b))),\\ \\forall b\\in \\operatorname{JCPFunOf}(X)(Y),\\ \\forall p\\in \\operatorname{JCPFunOf}(Y)(Z),\\ b=\\operatorname{PFunLift}(s)\\Rightarrow p=\\operatorname{PFunLift}(t)\\Rightarrow \\operatorname{PFunComp}(p)(b)=\\operatorname{PFunLift}(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\text{ with }a=(b\\mapsto t(s(b))),\\ \\forall b\\in \\operatorname{JCPFunOf}(X)(Y),\\ \\forall p\\in \\operatorname{JCPFunOf}(Y)(Z),\\ b=\\operatorname{PFunLift}(s)\\land p=\\operatorname{PFunLift}(t)\\Rightarrow \\operatorname{PFunComp}(p)(b)=\\operatorname{PFunLift}(a)",
    "rank": 0,
    "premises": [],
    "note": "",

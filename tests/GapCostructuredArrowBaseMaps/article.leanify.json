@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCostructuredArrowBaseMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCostructuredArrowBaseMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CsArBcQImage}=\\operatorname{CsArBcQDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCsArBcQInputOf}(X),\\ \\operatorname{CsArBcQImage}(y)=\\operatorname{CsArBcQDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

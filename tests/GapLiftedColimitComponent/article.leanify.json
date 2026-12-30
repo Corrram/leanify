@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLiftedColimitComponent",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLiftedColimitComponent.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3244QMapped}=\\operatorname{NewCat3244QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3244QInputOf}(X),\\ \\operatorname{NewCat3244QMapped}(y)=\\operatorname{NewCat3244QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

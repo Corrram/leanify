@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCochainBifunctorValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCochainBifunctorValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ChBVQApply}=\\operatorname{ChBVQTotal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JFChBVQEvaluationOf}(X),\\ \\operatorname{ChBVQApply}(y)=\\operatorname{ChBVQTotal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

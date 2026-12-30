@@ -120,7 +120,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSortJF46",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF46.Proofs",
  "definitions": [],
  "claims":
@@ -155,7 +155,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{HopfAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in \\operatorname{JFHopfAlgCatOf}(X),\\ \\forall t\\in \\operatorname{JFHopfAlgCatOf}(X),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFHopfAlgCatOf}(X))\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{HopfAlgCatInduced}(z)(a)\\Rightarrow s=\\operatorname{HopfAlgCatMk}(b\\mapsto \\top)(b\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{HopfAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in \\operatorname{JFHopfAlgCatOf}(X),\\ \\forall t\\in \\operatorname{JFHopfAlgCatOf}(X),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFHopfAlgCatOf}(X))\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{HopfAlgCatInduced}(z)(a)\\Rightarrow s=\\operatorname{HopfAlgCatMk}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -200,7 +200,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{HopfAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in \\operatorname{JFHopfAlgCatOf}(X),\\ \\forall t\\in \\operatorname{JFHopfAlgCatOf}(X),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFHopfAlgCatOf}(X))\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{JFCommHopfAlgCatOf}(X),\\ \\forall p\\in \\operatorname{JFCommHopfAlgCatOf}(X),\\ \\forall q\\in \\operatorname{ArrowsOf}(\\operatorname{JFCommHopfAlgCatOf}(X))\\text{ with }\\operatorname{source}(q)(b)\\land \\operatorname{target}(q)(p),\\ \\operatorname{CommHopfAlgCatInduced}(z)(q)\\Rightarrow b=\\operatorname{CommHopfAlgCatMk}(w\\mapsto \\top)(w\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{HopfAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in \\operatorname{JFHopfAlgCatOf}(X),\\ \\forall t\\in \\operatorname{JFHopfAlgCatOf}(X),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFHopfAlgCatOf}(X))\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{JFCommHopfAlgCatOf}(X),\\ \\forall p\\in \\operatorname{JFCommHopfAlgCatOf}(X),\\ \\forall q\\in \\operatorname{ArrowsOf}(\\operatorname{JFCommHopfAlgCatOf}(X))\\text{ with }\\operatorname{source}(q)(b)\\land \\operatorname{target}(q)(p),\\ \\operatorname{CommHopfAlgCatInduced}(z)(q)\\Rightarrow b=\\operatorname{CommHopfAlgCatMk}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",

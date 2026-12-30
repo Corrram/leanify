@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapWhiskeredAdjunctionUnits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWhiskeredAdjunctionUnits.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{WhUnAQPostUnit}=\\operatorname{WhUnAQUnit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWhUnAQUnitMarkOf}(X),\\ \\operatorname{WhUnAQPostUnit}(y)=\\operatorname{WhUnAQUnit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{WhUnAQPostCounit}=\\operatorname{WhUnAQCounit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWhUnAQCounitMarkOf}(X),\\ \\operatorname{WhUnAQPostCounit}(y)=\\operatorname{WhUnAQCounit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

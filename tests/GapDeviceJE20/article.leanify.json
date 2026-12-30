@@ -172,7 +172,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDeviceJE20",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE20.Proofs",
  "definitions": [],
  "claims":
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEPreradicalOf}(X),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ z=\\operatorname{PreradicalFunctor}(y)\\Rightarrow s=\\operatorname{PreradicalQuotient}(y)\\Rightarrow \\operatorname{PreradicalIdempotent}(y)\\land a=z(t)\\Rightarrow \\operatorname{IsIso}(\\operatorname{PreradicalIota}(y)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEPreradicalOf}(X),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ z=\\operatorname{PreradicalFunctor}(y)\\land s=\\operatorname{PreradicalQuotient}(y)\\land \\operatorname{PreradicalIdempotent}(y)\\land a=z(t)\\Rightarrow \\operatorname{IsIso}(\\operatorname{PreradicalIota}(y)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -208,7 +208,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEPreradicalOf}(X),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ z=\\operatorname{PreradicalFunctor}(y)\\Rightarrow s=\\operatorname{PreradicalQuotient}(y)\\Rightarrow \\operatorname{PreradicalRadical}(y)\\land a=s(t)\\Rightarrow \\operatorname{IsZero}(z(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEPreradicalOf}(X),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ z=\\operatorname{PreradicalFunctor}(y)\\land s=\\operatorname{PreradicalQuotient}(y)\\land \\operatorname{PreradicalRadical}(y)\\land a=s(t)\\Rightarrow \\operatorname{IsZero}(z(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -230,7 +230,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEPreradicalOf}(X),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ z=\\operatorname{PreradicalFunctor}(y)\\Rightarrow s=\\operatorname{PreradicalQuotient}(y)\\Rightarrow \\operatorname{PreradicalRadical}(y)\\land a=s(t)\\Rightarrow \\operatorname{IsIso}(\\operatorname{PreradicalPi}(y)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEPreradicalOf}(X),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ z=\\operatorname{PreradicalFunctor}(y)\\land s=\\operatorname{PreradicalQuotient}(y)\\land \\operatorname{PreradicalRadical}(y)\\land a=s(t)\\Rightarrow \\operatorname{IsIso}(\\operatorname{PreradicalPi}(y)(a))",
    "rank": 0,
    "premises": [],
    "note": "",

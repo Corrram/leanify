@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapColimitModuleMorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapColimitModuleMorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ColimitMorphismAfter}=\\operatorname{ColimitMorphismBefore}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{ColimitMorphInput}(X),\\ \\operatorname{ColimitMorphismAfter}(y)=\\operatorname{ColimitMorphismBefore}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

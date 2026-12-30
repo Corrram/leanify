@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCatOX1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatOX1.Proofs",
  "definitions": [],
  "claims":
@@ -483,7 +483,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{ArrowLeft}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{ArrowLeft}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -505,7 +505,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{ArrowRight}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{ArrowRight}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -528,7 +528,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }\\operatorname{IsIsomorphic}(\\operatorname{PushoutProduct}(z)(s))(t),\\ \\operatorname{IsIsomorphic}(\\operatorname{PushoutProduct}(s)(z))(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }\\operatorname{IsIsomorphic}(\\operatorname{PushoutProduct}_{X}(z)(s))(t),\\ \\operatorname{IsIsomorphic}(\\operatorname{PushoutProduct}_{X}(s)(z))(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -550,7 +550,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Z)\\land \\operatorname{OXSubobjectOf}(X)(Z)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\forall s\\in Z,\\ \\operatorname{Mono}(\\operatorname{SubobjectArrow}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Z)\\land \\operatorname{OXSubobjectOf}(X)(Z)\\land \\operatorname{Subobjects}_{Z}(y)\\Rightarrow \\forall s\\in Z,\\ \\operatorname{Mono}(\\operatorname{SubobjectArrow}_{X}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -573,7 +573,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(y),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(A)\\land \\operatorname{OXSubobjectOf}(X)(A)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\operatorname{Mono}(t)\\land \\operatorname{IsIsomorphic}(z)(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}(\\operatorname{SubMk}(t)((b\\mapsto \\top))))(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(y),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(A)\\land \\operatorname{OXSubobjectOf}(X)(A)\\land \\operatorname{Subobjects}_{A}(y)\\land \\operatorname{Mono}(t)\\land \\operatorname{IsIsomorphic}(z)(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(\\operatorname{SubMk}(t)(A)))(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -597,7 +597,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(A)\\land \\operatorname{OXSubobjectOf}(X)(A)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{YKernelObjOf}(t))(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}(\\operatorname{KernelSub}(t)((b\\mapsto \\top))))(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(A)\\land \\operatorname{OXSubobjectOf}(X)(A)\\land \\operatorname{Subobjects}_{A}(y)\\land \\operatorname{IsIsomorphic}(\\operatorname{YKernelObjOf}(t))(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(\\operatorname{KernelSub}(t)(A)))(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -621,7 +621,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(A)\\land \\operatorname{OXSubobjectOf}(X)(A)\\land \\operatorname{Subobjects}(z)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{YImageObjOf}(t))(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}(\\operatorname{ImageSub}(t)((b\\mapsto \\top))))(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(A)\\land \\operatorname{OXSubobjectOf}(X)(A)\\land \\operatorname{Subobjects}_{A}(z)\\land \\operatorname{IsIsomorphic}(\\operatorname{YImageObjOf}(t))(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(\\operatorname{ImageSub}(t)(A)))(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -645,7 +645,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(A)\\land \\operatorname{OXSubobjectOf}(X)(A)\\land \\operatorname{Subobjects}(z)\\Rightarrow \\operatorname{Mono}(t)\\land \\operatorname{IsIsomorphic}(y)(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}(\\operatorname{ImageSub}(t)((b\\mapsto \\top))))(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(A)\\land \\operatorname{OXSubobjectOf}(X)(A)\\land \\operatorname{Subobjects}_{A}(z)\\land \\operatorname{Mono}(t)\\land \\operatorname{IsIsomorphic}(y)(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(\\operatorname{ImageSub}(t)(A)))(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -669,7 +669,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasEqualizers}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(B)\\land \\operatorname{OXSubobjectOf}(X)(B)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{YEqualizerObjOf}(t)(a))(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}((w\\in B\\to \\mathrm{Prop}\\,[\\operatorname{EqualizerSubDom}(t)(a)(w)]\\mapsto \\operatorname{EqualizerSub}(t)(a)(w))(p\\mapsto \\top)))(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasEqualizers}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(B)\\land \\operatorname{OXSubobjectOf}(X)(B)\\land \\operatorname{Subobjects}_{B}(y)\\land \\operatorname{IsIsomorphic}(\\operatorname{YEqualizerObjOf}(t)(a))(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(\\operatorname{EqualizerSub}(t)(a)(B)))(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -693,7 +693,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\land \\operatorname{OXSubobjectOf}(X)(S)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(y),\\ \\operatorname{SubobjectFactors}(b)(t)\\land t\\le a\\Rightarrow \\operatorname{SubobjectFactors}(b)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\land \\operatorname{OXSubobjectOf}(X)(S)\\land \\operatorname{Subobjects}_{S}(y)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(y),\\ \\operatorname{SubobjectFactors}(b)(t)\\land t\\le a\\Rightarrow \\operatorname{SubobjectFactors}(b)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -716,7 +716,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\land \\operatorname{OXSubobjectOf}(X)(S)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(y),\\ \\operatorname{SubobjectFactors}(a)(t)\\land \\operatorname{Mono}(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectFactorThru}(a)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\land \\operatorname{OXSubobjectOf}(X)(S)\\land \\operatorname{Subobjects}_{S}(y)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(y),\\ \\operatorname{SubobjectFactors}(a)(t)\\land \\operatorname{Mono}(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectFactorThru}(a)(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -739,7 +739,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Z)\\land \\operatorname{OXSubobjectOf}(X)(Z)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\text{ with }s\\le t,\\ \\operatorname{Mono}(\\operatorname{SubobjectOfLE}(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Z)\\land \\operatorname{OXSubobjectOf}(X)(Z)\\land \\operatorname{Subobjects}_{Z}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\text{ with }s\\le t,\\ \\operatorname{Mono}(\\operatorname{SubobjectOfLE}_{X}(s)(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -763,7 +763,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Z)\\land \\operatorname{OXSubobjectOf}(X)(Z)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\operatorname{SubobjectInf}(s)(t)\\le s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Z)\\land \\operatorname{OXSubobjectOf}(X)(Z)\\land \\operatorname{Subobjects}_{Z}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\operatorname{SubobjectInf}_{X}(s)(t)\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -786,7 +786,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\land \\operatorname{OXSubobjectOf}(X)(S)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\forall t\\in S\\text{ with }\\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}(t))(z),\\ \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}((p\\in S\\to \\mathrm{Prop}\\,[\\operatorname{SubPullbackDom}(t)(\\mathrm{id}(y))(p)]\\mapsto \\operatorname{SubPullback}(t)(\\mathrm{id}(y))(p))(a\\mapsto \\top)))(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\land \\operatorname{OXSubobjectOf}(X)(S)\\land \\operatorname{Subobjects}_{S}(y)\\Rightarrow \\forall t\\in S\\text{ with }\\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(t))(z),\\ \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(\\operatorname{SubPullback}(t)(\\mathrm{id}(y))(S)))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -810,7 +810,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\land \\operatorname{OXSubobjectOf}(X)(T)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\forall a\\in T,\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(B)\\land \\operatorname{OXSubobjectOf}(X)(B)\\land \\operatorname{Subobjects}(z)\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectArrow}((w\\in B\\to \\mathrm{Prop}\\,[\\operatorname{SubExistsDom}(a)(s)(w)]\\mapsto \\operatorname{SubExists}(a)(s)(w))(p\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\land \\operatorname{OXSubobjectOf}(X)(T)\\land \\operatorname{Subobjects}_{T}(y)\\Rightarrow \\forall a\\in T,\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(B)\\land \\operatorname{OXSubobjectOf}(X)(B)\\land \\operatorname{Subobjects}_{B}(z)\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectArrow}_{X}(\\operatorname{SubExists}(a)(s)(B)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -834,7 +834,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\land \\operatorname{OXSubobjectOf}(X)(T)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\forall a\\in T,\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(B)\\land \\operatorname{OXSubobjectOf}(X)(B)\\land \\operatorname{Subobjects}(z)\\Rightarrow \\operatorname{Mono}(s)\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectArrow}((w\\in B\\to \\mathrm{Prop}\\,[\\operatorname{SubMapDom}(a)(s)(w)]\\mapsto \\operatorname{SubMap}(a)(s)(w))(p\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\land \\operatorname{OXSubobjectOf}(X)(T)\\land \\operatorname{Subobjects}_{T}(y)\\Rightarrow \\forall a\\in T,\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(B)\\land \\operatorname{OXSubobjectOf}(X)(B)\\land \\operatorname{Subobjects}_{B}(z)\\land \\operatorname{Mono}(s)\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectArrow}_{X}(\\operatorname{SubMap}(a)(s)(B)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -858,7 +858,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\land \\operatorname{CategoryTheory.Limits.HasEqualizers}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall P\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(P)\\land \\operatorname{OXSubobjectOf}(X)(P)\\land \\operatorname{Subobjects}(z)\\Rightarrow \\forall Q\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Q)\\land \\operatorname{OXSubobjectOf}(X)(Q)\\land \\operatorname{Subobjects}(s)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}(\\operatorname{ImageSub}(a)((w\\mapsto \\top))))(t)\\land \\operatorname{IsIso}(b)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}(\\operatorname{ImageSub}(b\\circ a)((w\\mapsto \\top))))(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\land \\operatorname{CategoryTheory.Limits.HasEqualizers}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall P\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(P)\\land \\operatorname{OXSubobjectOf}(X)(P)\\land \\operatorname{Subobjects}_{P}(z)\\Rightarrow \\forall Q\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Q)\\land \\operatorname{OXSubobjectOf}(X)(Q)\\land \\operatorname{Subobjects}_{Q}(s)\\land \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(\\operatorname{ImageSub}(a)(P)))(t)\\land \\operatorname{IsIso}(b)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(\\operatorname{ImageSub}(b\\circ a)(Q)))(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -882,7 +882,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall P\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(P)\\land \\operatorname{OXSubobjectOf}(X)(P)\\land \\operatorname{Subobjects}(z)\\Rightarrow \\forall Q\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Q)\\land \\operatorname{OXSubobjectOf}(X)(Q)\\land \\operatorname{Subobjects}(y)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}(\\operatorname{KernelSub}(b)((w\\mapsto \\top))))(t)\\land \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}(\\operatorname{KernelSub}(b\\circ a)((w\\mapsto \\top))))(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall P\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(P)\\land \\operatorname{OXSubobjectOf}(X)(P)\\land \\operatorname{Subobjects}_{P}(z)\\Rightarrow \\forall Q\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Q)\\land \\operatorname{OXSubobjectOf}(X)(Q)\\land \\operatorname{Subobjects}_{Q}(y)\\land \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(\\operatorname{KernelSub}(b)(P)))(t)\\land \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{SubobjectUnderlying}_{X}(\\operatorname{KernelSub}(b\\circ a)(Q)))(t)",
    "rank": 0,
    "premises": [],
    "note": "",

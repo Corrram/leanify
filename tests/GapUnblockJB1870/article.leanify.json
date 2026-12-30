@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1870",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1870.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\operatorname{assembledMeasValue}=\\operatorname{assembledMeasUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBAssembledMeasOf}(X),\\ \\operatorname{assembledMeasValue}(y)=\\operatorname{assembledMeasUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

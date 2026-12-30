@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFilteredMapStage",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFilteredMapStage.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3287QMapped}=\\operatorname{NewCat3287QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3287QInputOf}(X),\\ \\operatorname{NewCat3287QMapped}(y)=\\operatorname{NewCat3287QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

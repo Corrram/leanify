@@ -172,7 +172,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJB19",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB19.Proofs",
  "definitions": [],
  "claims":
@@ -251,7 +251,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CompactSpace}(X)\\land \\operatorname{T2Space}(X)\\land \\operatorname{TotallyDisconnectedSpace}(X)\\Rightarrow \\operatorname{Finite}(X)\\Rightarrow \\operatorname{JBProfiniteFiniteOf}(\\operatorname{JBProfiniteMkOf}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CompactSpace}(X)\\land \\operatorname{T2Space}(X)\\land \\operatorname{TotallyDisconnectedSpace}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\operatorname{JBProfiniteFiniteOf}(\\operatorname{JBProfiniteMkOf}(X))",
    "rank": 0,
    "premises": [],
    "note": "",

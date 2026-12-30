@@ -224,7 +224,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapResidueBases",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapResidueBases.Proofs",
  "definitions": [],
  "claims":
@@ -236,7 +236,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{MonicPolynomialResidueGenerator}=\\operatorname{MonicPolynomialResidueRoot}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{MonicPolynomialResidue}(X),\\ \\operatorname{MonicPolynomialResidueGenerator}(y)=\\operatorname{MonicPolynomialResidueRoot}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -302,7 +302,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{NonzeroPolynomialResidueGenerator}=\\operatorname{NonzeroPolynomialResidueRoot}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{NonzeroPolynomialResidue}(X),\\ \\operatorname{NonzeroPolynomialResidueGenerator}(y)=\\operatorname{NonzeroPolynomialResidueRoot}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

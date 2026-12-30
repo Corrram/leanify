@@ -120,7 +120,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSortJF31C",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF31C.Proofs",
  "definitions": [],
  "claims":
@@ -156,7 +156,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFSemiRingCatOf},\\ \\forall y\\in \\operatorname{JFSemiRingCatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFSemiRingCatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(T)\\Rightarrow x=\\operatorname{SemiRingCatMk}(a\\mapsto \\top)\\land y=\\operatorname{SemiRingCatMk}(a\\mapsto \\top)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
+   "\\forall x\\in \\operatorname{JFSemiRingCatOf},\\ \\forall y\\in \\operatorname{JFSemiRingCatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFSemiRingCatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(T)\\land x=\\operatorname{SemiRingCatMk}(T)\\land y=\\operatorname{SemiRingCatMk}(S)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -202,7 +202,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFCommSemiRingCatOf},\\ \\forall y\\in \\operatorname{JFCommSemiRingCatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFCommSemiRingCatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(T)\\Rightarrow x=\\operatorname{CommSemiRingCatMk}(a\\mapsto \\top)\\land y=\\operatorname{CommSemiRingCatMk}(a\\mapsto \\top)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
+   "\\forall x\\in \\operatorname{JFCommSemiRingCatOf},\\ \\forall y\\in \\operatorname{JFCommSemiRingCatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFCommSemiRingCatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(T)\\land x=\\operatorname{CommSemiRingCatMk}(T)\\land y=\\operatorname{CommSemiRingCatMk}(S)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
    "rank": 0,
    "premises": [],
    "note": "",

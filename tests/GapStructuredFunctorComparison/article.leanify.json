@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStructuredFunctorComparison",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStructuredFunctorComparison.Proofs",
  "definitions": [],
  "claims":

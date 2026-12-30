@@ -198,7 +198,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapCatJD37",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD37.Proofs",
  "definitions": [],
  "claims":
@@ -210,7 +210,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDInjOf}(X)(Y)\\land \\operatorname{JDIsInj}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Injective}(\\operatorname{JDUnderInj}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDInjOf}(X)(Y)\\land \\operatorname{JDIsInj}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Injective}(\\operatorname{JDUnderInj}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -232,7 +232,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDInjOf}(X)(Y)\\land \\operatorname{JDIsInj}(Y,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDInjIncl}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDInjOf}(X)(Y)\\land \\operatorname{JDIsInj}(Y,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDInjIncl}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -254,7 +254,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDInjOf}(X)(Y)\\land \\operatorname{JDIsInj}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDInjIncl}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDInjOf}(X)(Y)\\land \\operatorname{JDIsInj}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDInjIncl}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -298,7 +298,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSubTermOf}(X)(Y)\\land \\operatorname{JDIsSubTerm}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsSubterminal}(\\operatorname{JDUnderSubTerm}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSubTermOf}(X)(Y)\\land \\operatorname{JDIsSubTerm}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsSubterminal}(\\operatorname{JDUnderSubTerm}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -320,7 +320,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSubTermOf}(X)(Y)\\land \\operatorname{JDIsSubTerm}(Y,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDSubTermIncl}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSubTermOf}(X)(Y)\\land \\operatorname{JDIsSubTerm}(Y,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDSubTermIncl}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -342,7 +342,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSubTermOf}(X)(Y)\\land \\operatorname{JDIsSubTerm}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDSubTermIncl}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSubTermOf}(X)(Y)\\land \\operatorname{JDIsSubTerm}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDSubTermIncl}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -364,7 +364,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(X))\\text{ with }\\operatorname{source}(z)(y)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(y),\\ y=\\mathbf{1}_{t\\mapsto \\top}\\Rightarrow z\\circ s=s\\circ z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(X))\\text{ with }\\operatorname{source}(z)(y)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(y),\\ y=\\mathbf{1}_{X}\\Rightarrow z\\circ s=s\\circ z",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRestrictedCostructuredArrowRecovery",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRestrictedCostructuredArrowRecovery.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ResCoArRecQMapped}=\\operatorname{ResCoArRecQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFResCoArRecQInputOf}(X),\\ \\operatorname{ResCoArRecQMapped}(y)=\\operatorname{ResCoArRecQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

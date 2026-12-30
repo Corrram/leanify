@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapHomologyFactorizationMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHomologyFactorizationMaps.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologyFactorLeft}=\\operatorname{HomologyFactorMiddle}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologyFactorInput}(X),\\ \\operatorname{HomologyFactorLeft}(y)=\\operatorname{HomologyFactorMiddle}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologyFactorRight}=\\operatorname{HomologyFactorMiddle}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologyFactorInput}(X),\\ \\operatorname{HomologyFactorRight}(y)=\\operatorname{HomologyFactorMiddle}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologyFactorProjection}=\\operatorname{HomologyFactorCycles}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologyFactorInput}(X),\\ \\operatorname{HomologyFactorProjection}(y)=\\operatorname{HomologyFactorCycles}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologyFactorInclusion}=\\operatorname{HomologyFactorOpcycles}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologyFactorInput}(X),\\ \\operatorname{HomologyFactorInclusion}(y)=\\operatorname{HomologyFactorOpcycles}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

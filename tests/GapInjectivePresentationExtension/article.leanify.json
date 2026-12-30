@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInjectivePresentationExtension",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInjectivePresentationExtension.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3228QMapped}=\\operatorname{NewCat3228QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3228QInputOf}(X),\\ \\operatorname{NewCat3228QMapped}(y)=\\operatorname{NewCat3228QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

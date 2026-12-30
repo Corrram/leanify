@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapOrderUnitReconstruction",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrderUnitReconstruction.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(X)\\Rightarrow \\operatorname{OrderUnitAugmentationValue}=\\operatorname{OrderUnitAugmentationDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(X)\\Rightarrow \\forall y\\in \\operatorname{OrderedUnitAugmentation}(X),\\ \\operatorname{OrderUnitAugmentationValue}(y)=\\operatorname{OrderUnitAugmentationDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{MulLeftMono}(X)\\Rightarrow \\operatorname{OrderAugmentedUnitValue}=\\operatorname{OrderAugmentedUnitDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{MulLeftMono}(X)\\Rightarrow \\forall y\\in \\operatorname{OrderedAugmentedUnit}(X),\\ \\operatorname{OrderAugmentedUnitValue}(y)=\\operatorname{OrderAugmentedUnitDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

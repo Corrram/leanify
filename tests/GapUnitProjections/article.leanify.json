@@ -172,7 +172,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnitProjections",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnitProjections.Proofs",
  "definitions": [],
  "claims":

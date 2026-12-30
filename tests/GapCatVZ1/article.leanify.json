@@ -536,7 +536,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCatVZ1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatVZ1.Proofs",
  "definitions": [],
  "claims":
@@ -776,7 +776,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YWeakEquivalenceOf}(s)\\Rightarrow \\operatorname{WeakEquivalences}(t\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YWeakEquivalenceOf}(s)\\Rightarrow \\operatorname{WeakEquivalences}(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -798,7 +798,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YFibrationOf}(s)\\Rightarrow \\operatorname{Fibrations}(t\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YFibrationOf}(s)\\Rightarrow \\operatorname{Fibrations}(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -820,7 +820,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YCofibrationOf}(s)\\Rightarrow \\operatorname{Cofibrations}(t\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YCofibrationOf}(s)\\Rightarrow \\operatorname{Cofibrations}(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -843,7 +843,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YFibrationOf}(s)\\land \\operatorname{YWeakEquivalenceOf}(s)\\Rightarrow \\operatorname{TrivialFibrations}(t\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YFibrationOf}(s)\\land \\operatorname{YWeakEquivalenceOf}(s)\\Rightarrow \\operatorname{TrivialFibrations}(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -866,7 +866,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YCofibrationOf}(s)\\land \\operatorname{YWeakEquivalenceOf}(s)\\Rightarrow \\operatorname{TrivialCofibrations}(t\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YCofibrationOf}(s)\\land \\operatorname{YWeakEquivalenceOf}(s)\\Rightarrow \\operatorname{TrivialCofibrations}(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -888,7 +888,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{IsCofibrant}(y),\\ \\operatorname{CofibrantObjects}(z\\mapsto \\top)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{IsCofibrant}(y),\\ \\operatorname{CofibrantObjects}(X)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -910,7 +910,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{IsFibrant}(y),\\ \\operatorname{FibrantObjects}(z\\mapsto \\top)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{IsFibrant}(y),\\ \\operatorname{FibrantObjects}(X)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -933,7 +933,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{IsCofibrant}(y)\\land \\operatorname{IsFibrant}(y),\\ \\operatorname{BifibrantObjects}(z\\mapsto \\top)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{IsCofibrant}(y)\\land \\operatorname{IsFibrant}(y),\\ \\operatorname{BifibrantObjects}(X)(y)",
    "rank": 0,
    "premises": [],
    "note": "",

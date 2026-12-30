@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPresheafChangeValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPresheafChangeValues.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PsChVZMapped}=\\operatorname{PsChVZValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPsChVZInputOf}(X),\\ \\operatorname{PsChVZMapped}(y)=\\operatorname{PsChVZValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PsChVZFunctor}=\\operatorname{PsChVZSheafified}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPsChVZSiteOf}(X),\\ \\operatorname{PsChVZFunctor}(y)=\\operatorname{PsChVZSheafified}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -94,7 +94,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRestrictedComma",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRestrictedComma.Proofs",
  "definitions": [],
  "claims":
@@ -107,7 +107,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\to \\mathrm{Prop},\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall p\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop},\\ \\forall Q\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Q)\\land \\operatorname{RDCommaOf}(X)(Y)(Z)(Q)\\land \\operatorname{RDIsComma}(s)(t)\\Rightarrow \\forall w\\in Q,\\ \\forall k\\in Q,\\ \\forall m\\in Q,\\ \\forall v_{1}\\in \\operatorname{ArrowsOf}(Q)\\text{ with }\\operatorname{source}(v_{1})(w)\\land \\operatorname{target}(v_{1})(k),\\ \\forall v_{2}\\in \\operatorname{ArrowsOf}(Q)\\text{ with }\\operatorname{source}(v_{2})(k)\\land \\operatorname{target}(v_{2})(m),\\ \\operatorname{ResComma}(a)(b)(p)(v_{1})\\Rightarrow \\operatorname{ResComma}(a)(b)(p)(v_{2})\\Rightarrow \\operatorname{ResComma}(a)(b)(p)(v_{2}\\circ v_{1})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\to \\mathrm{Prop},\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall p\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop},\\ \\forall Q\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Q)\\land \\operatorname{RDCommaOf}(X)(Y)(Z)(Q)\\land \\operatorname{RDIsComma}_{Q}(s)(t)\\Rightarrow \\forall w\\in Q,\\ \\forall k\\in Q,\\ \\forall m\\in Q,\\ \\forall v_{1}\\in \\operatorname{ArrowsOf}(Q)\\text{ with }\\operatorname{source}(v_{1})(w)\\land \\operatorname{target}(v_{1})(k),\\ \\forall v_{2}\\in \\operatorname{ArrowsOf}(Q)\\text{ with }\\operatorname{source}(v_{2})(k)\\land \\operatorname{target}(v_{2})(m),\\ \\operatorname{ResComma}(a)(b)(p)(v_{1})\\land \\operatorname{ResComma}(a)(b)(p)(v_{2})\\Rightarrow \\operatorname{ResComma}(a)(b)(p)(v_{2}\\circ v_{1})",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapReflexivePairDiagramGeneratorValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReflexivePairDiagramGeneratorValues.Proofs",
  "definitions": [],
  "claims":

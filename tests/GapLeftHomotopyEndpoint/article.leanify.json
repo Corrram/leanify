@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftHomotopyEndpoint",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftHomotopyEndpoint.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3218QMapped}=\\operatorname{NewCat3218QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3218QInputOf}(X),\\ \\operatorname{NewCat3218QMapped}(y)=\\operatorname{NewCat3218QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

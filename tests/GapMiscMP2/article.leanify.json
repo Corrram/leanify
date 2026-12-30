@@ -549,7 +549,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapMiscMP2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMiscMP2.Proofs",
  "definitions": [],
  "claims":
@@ -561,7 +561,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }a=\\operatorname{X}(t)(b\\mapsto \\top),\\ \\operatorname{MvPolynomial.rename}(a)(s)=\\operatorname{X}(s(t))(b\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }a=\\operatorname{X}(t)(X),\\ \\operatorname{MvPolynomial.rename}(a)(s)=\\operatorname{X}(s(t))(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -606,7 +606,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X)\\text{ with }a=\\operatorname{X}(t)(b\\mapsto \\top),\\ \\operatorname{MvPolynomial.aeval}(a)(s)=s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X)\\text{ with }a=\\operatorname{X}(t)(X),\\ \\operatorname{MvPolynomial.aeval}(a)(s)=s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -628,7 +628,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{MvPolynomial}(S)(X)\\text{ with }a=\\operatorname{C}(t)(b\\mapsto \\top),\\ \\operatorname{MvPolynomial.map}(a)(z)=\\operatorname{C}(z(t))(b\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{MvPolynomial}(S)(X)\\text{ with }a=\\operatorname{C}(t)(S),\\ \\operatorname{MvPolynomial.map}(a)(z)=\\operatorname{C}(z(t))(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -651,7 +651,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in S\\to Y,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{MvPolynomial}(S)(X)\\text{ with }b=\\operatorname{X}(a)(p\\mapsto \\top),\\ (w\\mapsto \\operatorname{MvPolynomial.eval₂}(b)(z)(w))(t)=t(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in S\\to Y,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{MvPolynomial}(S)(X)\\text{ with }b=\\operatorname{X}(a)(X),\\ \\operatorname{MvPolynomial.eval₂}(b)(z)(t)=t(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -696,7 +696,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X)\\text{ with }\\operatorname{MvPolynomial.IsWeightedHomogeneous}(t)(s)(a),\\ \\operatorname{MvPolynomial.weightedHomogeneousSubmodule}(t)(s)((b\\mapsto \\top))(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X)\\text{ with }\\operatorname{MvPolynomial.IsWeightedHomogeneous}(t)(s)(a),\\ \\operatorname{MvPolynomial.weightedHomogeneousSubmodule}(t)(s)(X)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -719,7 +719,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{Z},\\ \\operatorname{meromorphicOrderAt}(t)(s)(z)\\Rightarrow \\operatorname{meromorphicOrderAt}(z)(s)=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{Z},\\ \\operatorname{MeromorphicOfOrder}_{t}(z)(s)\\Rightarrow \\operatorname{meromorphicOrderAt}(z)(s)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -742,7 +742,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\text{ with }\\operatorname{meromorphicOrderAt}(s)(z),\\ \\operatorname{MeromorphicAt}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\text{ with }\\operatorname{MeromorphicOfOrder}_{\\infty}(z)(s),\\ \\operatorname{MeromorphicAt}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -852,7 +852,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\Rightarrow x\\le \\operatorname{polarCoord}(x)(y)",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\Rightarrow x\\le \\operatorname{polarRadius}(x)(y)",
    "rank": 0,
    "premises": [],
    "note": "",

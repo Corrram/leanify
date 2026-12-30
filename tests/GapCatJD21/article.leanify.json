@@ -133,7 +133,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCatJD21",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD21.Proofs",
  "definitions": [],
  "claims":
@@ -188,7 +188,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDDiscOf}(X)(S)\\land \\operatorname{JDIsDisc}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDDiscOf}(Y)(T)\\land \\operatorname{JDIsDisc}(T,Y)\\Rightarrow \\operatorname{Bijective}(z)\\Rightarrow \\operatorname{IsEquivalence}((p\\mapsto \\operatorname{JDDiscMap}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDDiscOf}(X)(S)\\land \\operatorname{JDIsDisc}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDDiscOf}(Y)(T)\\land \\operatorname{JDIsDisc}(T,Y)\\land \\operatorname{Bijective}(z)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDDiscMap}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDDiscOf}(X)(S)\\land \\operatorname{JDIsDisc}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDDiscOf}(Y)(T)\\land \\operatorname{JDIsDisc}(T,Y)\\Rightarrow \\operatorname{EssSurj}((p\\mapsto \\operatorname{JDDiscMap}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))\\Rightarrow \\operatorname{Surjective}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDDiscOf}(X)(S)\\land \\operatorname{JDIsDisc}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDDiscOf}(Y)(T)\\land \\operatorname{JDIsDisc}(T,Y)\\land \\operatorname{EssSurj}(\\operatorname{JDDiscMap}(z)(S)(T))\\Rightarrow \\operatorname{Surjective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -234,7 +234,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDDiscOf}(X)(S)\\land \\operatorname{JDIsDisc}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDDiscOf}(Y)(T)\\land \\operatorname{JDIsDisc}(T,Y)\\Rightarrow \\operatorname{Injective}(z)\\Rightarrow \\operatorname{Full}((p\\mapsto \\operatorname{JDDiscMap}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDDiscOf}(X)(S)\\land \\operatorname{JDIsDisc}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDDiscOf}(Y)(T)\\land \\operatorname{JDIsDisc}(T,Y)\\land \\operatorname{Injective}(z)\\Rightarrow \\operatorname{Full}(\\operatorname{JDDiscMap}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -256,7 +256,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDDiscOf}(Y)(S)\\land \\operatorname{JDIsDisc}(S,Y)\\Rightarrow \\operatorname{Surjective}(z)\\Rightarrow \\operatorname{EssSurj}((b\\mapsto \\operatorname{JDDiscFun}(z)((t\\mapsto \\top))(b))(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDDiscOf}(Y)(S)\\land \\operatorname{JDIsDisc}(S,Y)\\land \\operatorname{Surjective}(z)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDDiscFun}(z)(S)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -278,7 +278,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDDiscOf}(Y)(S)\\land \\operatorname{JDIsDisc}(S,Y)\\Rightarrow \\operatorname{Faithful}((b\\mapsto \\operatorname{JDDiscFun}(z)((t\\mapsto \\top))(b))(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDDiscOf}(Y)(S)\\land \\operatorname{JDIsDisc}(S,Y)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDDiscFun}(z)(S)(X))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -198,7 +198,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapEchelonCompletions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEchelonCompletions.Proofs",
  "definitions": [],
  "claims":
@@ -299,7 +299,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{t\\mapsto \\top}(z)\\land (\\exists t\\in X,\\ z(t)\\land \\neg (t=0)),\\ \\forall s\\in \\operatorname{PrimeCompletionData}(X)(Y)\\text{ with }\\operatorname{PrimeCompletionParameter}(z)(s),\\ \\operatorname{PrimeCompletionWrap}(\\operatorname{PrimeCompletionForget}(s))=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(z)\\land (\\exists t\\in X,\\ z(t)\\land \\neg (t=0)),\\ \\forall s\\in \\operatorname{PrimeCompletionData}(X)(Y)\\text{ with }\\operatorname{PrimeCompletionParameter}(z)(s),\\ \\operatorname{PrimeCompletionWrap}(\\operatorname{PrimeCompletionForget}(s))=s",
    "rank": 0,
    "premises": [],
    "note": "",

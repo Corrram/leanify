@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCellAttachmentComponent",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCellAttachmentComponent.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3350QMapped}=\\operatorname{NewCat3350QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3350QInputOf}(X),\\ \\operatorname{NewCat3350QMapped}(y)=\\operatorname{NewCat3350QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

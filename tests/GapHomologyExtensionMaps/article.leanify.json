@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapHomologyExtensionMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHomologyExtensionMaps.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologyExtensionSource}=\\operatorname{HomologyExtensionTarget}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologyExtensionDatum}(X),\\ \\operatorname{HomologyExtensionSource}(y)=\\operatorname{HomologyExtensionTarget}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologyExtensionInclusion}=\\operatorname{HomologyExtensionOpcycles}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologyExtensionDatum}(X),\\ \\operatorname{HomologyExtensionInclusion}(y)=\\operatorname{HomologyExtensionOpcycles}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologyExtensionRight}=\\operatorname{HomologyExtensionPaired}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologyExtensionDatum}(X),\\ \\operatorname{HomologyExtensionRight}(y)=\\operatorname{HomologyExtensionPaired}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

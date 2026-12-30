@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAddCongruencePullbacks",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddCongruencePullbacks.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\operatorname{AddMarkedPullbackSurj}=\\operatorname{AddMarkedPullbackCong}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddMarkedPullback}(X)(Y),\\ \\operatorname{AddMarkedPullbackSurj}(z)=\\operatorname{AddMarkedPullbackCong}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\operatorname{AddMarkedPullbackRange}=\\operatorname{AddMarkedPullbackCong}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddMarkedPullback}(X)(Y),\\ \\operatorname{AddMarkedPullbackRange}(z)=\\operatorname{AddMarkedPullbackCong}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\operatorname{AddMarkedPullbackKernel}=\\operatorname{AddMarkedPullbackCong}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddMarkedPullback}(X)(Y),\\ \\operatorname{AddMarkedPullbackKernel}(z)=\\operatorname{AddMarkedPullbackCong}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

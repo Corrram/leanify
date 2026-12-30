@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapNaturalHomologyMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNaturalHomologyMaps.Proofs",
  "definitions": [],
  "claims":

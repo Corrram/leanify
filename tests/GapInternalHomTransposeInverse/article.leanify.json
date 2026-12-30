@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalHomTransposeInverse",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInternalHomTransposeInverse.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3378QMapped}=\\operatorname{NewCat3378QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3378QInputOf}(X),\\ \\operatorname{NewCat3378QMapped}(y)=\\operatorname{NewCat3378QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

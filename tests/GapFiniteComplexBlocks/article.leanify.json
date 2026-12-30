@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFiniteComplexBlocks",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFiniteComplexBlocks.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{FiniteComplexComparisonMap}=\\operatorname{FiniteComplexComparisonTriple}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{FiniteComplexComparisonInput}(X),\\ \\operatorname{FiniteComplexComparisonMap}(y)=\\operatorname{FiniteComplexComparisonTriple}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{FiniteComplexSourceShort}=\\operatorname{FiniteComplexSourceTriple}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{FiniteComplexComparisonInput}(X),\\ \\operatorname{FiniteComplexSourceShort}(y)=\\operatorname{FiniteComplexSourceTriple}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

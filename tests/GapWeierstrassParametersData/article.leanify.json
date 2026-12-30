@@ -224,7 +224,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapWeierstrassParametersData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWeierstrassParametersData.Proofs",
  "definitions": [],
  "claims":
@@ -236,7 +236,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFVariableChangeOf}(X),\\ \\operatorname{Unit}_{s\\mapsto \\top}(\\operatorname{WeierstrassParameterU}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFVariableChangeOf}(X),\\ \\operatorname{Unit}_{X}(\\operatorname{WeierstrassParameterU}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -258,7 +258,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JFVariableChangeOf}(X),\\ \\operatorname{Unit}_{p\\mapsto \\top}(y)\\Rightarrow a=\\operatorname{VCMk}(y)(z)(s)(t)\\Rightarrow \\operatorname{WeierstrassParameterR}(a)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JFVariableChangeOf}(X),\\ \\operatorname{Unit}_{X}(y)\\land a=\\operatorname{VCMk}(y)(z)(s)(t)\\Rightarrow \\operatorname{WeierstrassParameterR}(a)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -281,7 +281,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JFVariableChangeOf}(X),\\ \\operatorname{Unit}_{p\\mapsto \\top}(y)\\Rightarrow a=\\operatorname{VCMk}(y)(z)(s)(t)\\Rightarrow \\operatorname{WeierstrassParameterS}(a)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JFVariableChangeOf}(X),\\ \\operatorname{Unit}_{X}(y)\\land a=\\operatorname{VCMk}(y)(z)(s)(t)\\Rightarrow \\operatorname{WeierstrassParameterS}(a)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -304,7 +304,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JFVariableChangeOf}(X),\\ \\operatorname{Unit}_{p\\mapsto \\top}(y)\\Rightarrow a=\\operatorname{VCMk}(y)(z)(s)(t)\\Rightarrow \\operatorname{WeierstrassParameterT}(a)=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JFVariableChangeOf}(X),\\ \\operatorname{Unit}_{X}(y)\\land a=\\operatorname{VCMk}(y)(z)(s)(t)\\Rightarrow \\operatorname{WeierstrassParameterT}(a)=t",
    "rank": 0,
    "premises": [],
    "note": "",

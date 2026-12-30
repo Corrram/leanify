@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapMonoidCoefficientIsomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonoidCoefficientIsomorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -249,7 +249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulSeriesCoeffLinear}=\\operatorname{MulSeriesCoeffFamily}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesOnSubset}(X)(Y),\\ \\operatorname{MulSeriesCoeffLinear}(z)=\\operatorname{MulSeriesCoeffFamily}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulSeriesCoeffAdd}=\\operatorname{MulSeriesCoeffFamily}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesOnSubset}(X)(Y),\\ \\operatorname{MulSeriesCoeffAdd}(z)=\\operatorname{MulSeriesCoeffFamily}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddSeriesCoeffLinear}=\\operatorname{AddSeriesCoeffFamily}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesOnSubset}(X)(Y),\\ \\operatorname{AddSeriesCoeffLinear}(z)=\\operatorname{AddSeriesCoeffFamily}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -337,7 +337,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddSeriesCoeffAdd}=\\operatorname{AddSeriesCoeffFamily}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesOnSubset}(X)(Y),\\ \\operatorname{AddSeriesCoeffAdd}(z)=\\operatorname{AddSeriesCoeffFamily}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

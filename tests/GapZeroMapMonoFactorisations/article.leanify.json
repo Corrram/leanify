@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapZeroMapMonoFactorisations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapZeroMapMonoFactorisations.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ZeMoFaQMapped}=\\operatorname{ZeMoFaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFZeMoFaQInputOf}(X),\\ \\operatorname{ZeMoFaQMapped}(y)=\\operatorname{ZeMoFaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

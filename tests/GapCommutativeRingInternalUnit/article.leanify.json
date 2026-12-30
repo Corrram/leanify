@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCommutativeRingInternalUnit",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCommutativeRingInternalUnit.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3312QMapped}=\\operatorname{NewCat3312QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3312QInputOf}(X),\\ \\operatorname{NewCat3312QMapped}(y)=\\operatorname{NewCat3312QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB948",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB948.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\Rightarrow \\operatorname{openDiagramPoint}=\\operatorname{openDiagramBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{JBOpenDiagramOf}(X),\\ \\operatorname{openDiagramPoint}(y)=\\operatorname{openDiagramBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

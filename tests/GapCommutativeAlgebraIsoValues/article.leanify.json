@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCommutativeAlgebraIsoValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCommutativeAlgebraIsoValues.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{CommAlgebraIsoReturn}=\\operatorname{CommAlgebraIsoForward}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{CommAlgebraEquivalenceAt}(X),\\ \\operatorname{CommAlgebraIsoReturn}(y)=\\operatorname{CommAlgebraIsoForward}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{CommAlgebraIsoCorrespondence}=\\operatorname{CommAlgebraIsoForward}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{CommAlgebraEquivalenceAt}(X),\\ \\operatorname{CommAlgebraIsoCorrespondence}(y)=\\operatorname{CommAlgebraIsoForward}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{CommAlgebraIsoRing}=\\operatorname{CommAlgebraIsoForward}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{CommAlgebraEquivalenceAt}(X),\\ \\operatorname{CommAlgebraIsoRing}(y)=\\operatorname{CommAlgebraIsoForward}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

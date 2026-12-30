@@ -263,7 +263,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDeviceJE8",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE8.Proofs",
  "definitions": [],
  "claims":
@@ -276,7 +276,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{CategoryTheory.Abelian}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{JEDerivedOf}(Y),\\ \\forall b\\in \\operatorname{JEDerivedOf}(Z),\\ \\operatorname{ExactFunctor}(s)\\Rightarrow a=\\operatorname{DerivedSingle}(t)(x)\\land b=\\operatorname{DerivedSingle}(s(t))(x)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{DerivedMap}(a)(s))(b)",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{CategoryTheory.Abelian}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{JEDerivedOf}(Y),\\ \\forall b\\in \\operatorname{JEDerivedOf}(Z),\\ \\operatorname{ExactFunctor}(s)\\land a=\\operatorname{DerivedSingle}(t)(x)\\land b=\\operatorname{DerivedSingle}(s(t))(x)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{DerivedMap}(a)(s))(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -300,7 +300,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y)\\text{ with }\\operatorname{Additive}(z),\\ \\forall s\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(Y),\\ \\forall a\\in \\operatorname{JEDerivedOf}(X),\\ \\forall b\\in \\operatorname{JEDerivedOf}(Y),\\ \\operatorname{ExactFunctor}(z)\\Rightarrow t=\\operatorname{mapHomologicalComplex}(s)(z)\\land a=\\operatorname{DerivedQ}(s)\\land b=\\operatorname{DerivedQ}(t)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{DerivedMap}(a)(z))(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y)\\text{ with }\\operatorname{Additive}(z),\\ \\forall s\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(Y),\\ \\forall a\\in \\operatorname{JEDerivedOf}(X),\\ \\forall b\\in \\operatorname{JEDerivedOf}(Y),\\ \\operatorname{ExactFunctor}(z)\\land t=\\operatorname{mapHomologicalComplex}(s)(z)\\land a=\\operatorname{DerivedQ}(s)\\land b=\\operatorname{DerivedQ}(t)\\Rightarrow \\operatorname{IsIsomorphic}(\\operatorname{DerivedMap}(a)(z))(b)",
    "rank": 0,
    "premises": [],
    "note": "",

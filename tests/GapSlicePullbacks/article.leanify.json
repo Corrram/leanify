@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSlicePullbacks",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSlicePullbacks.Proofs",
  "definitions": [],
  "claims":
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SLPBase}=\\operatorname{SLPVertex}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSLPCospanOf}(X),\\ \\operatorname{SLPBase}(y)=\\operatorname{SLPVertex}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SLPFirst}=\\operatorname{SLPCounit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSLPCospanOf}(X),\\ \\operatorname{SLPFirst}(y)=\\operatorname{SLPCounit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SLPSecond}=\\operatorname{SLPArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSLPCospanOf}(X),\\ \\operatorname{SLPSecond}(y)=\\operatorname{SLPArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -315,7 +315,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapOptOP1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOptOP1.Proofs",
  "definitions": [],
  "claims":
@@ -327,7 +327,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Encodable}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{encode}(y),\\ \\operatorname{decode}(z)((s\\mapsto \\top))=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Encodable}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{encode}(y),\\ \\operatorname{decode}(z)(X)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -350,7 +350,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Encodable}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{encode}(y),\\ \\operatorname{decode₂}(z)((s\\mapsto \\top))=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Encodable}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{encode}(y),\\ \\operatorname{decode₂}(z)(X)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -511,7 +511,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{Multiset}(X)\\text{ with }t=\\operatorname{Multiset.zero}(a\\mapsto \\top),\\ \\operatorname{Multiset.filterMap}(t)(z)(s)=\\operatorname{Multiset.zero}(a\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{Multiset}(X)\\text{ with }t=\\operatorname{Multiset.zero}(X),\\ \\operatorname{Multiset.filterMap}(t)(z)(s)=\\operatorname{Multiset.zero}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -554,7 +554,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{Option}(X)\\text{ with }s=\\operatorname{Option.none}(t\\mapsto \\top),\\ \\operatorname{Option.map}(s)(z)=\\operatorname{Option.none}(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{Option}(X)\\text{ with }s=\\operatorname{Option.none}(X),\\ \\operatorname{Option.map}(s)(z)=\\operatorname{Option.none}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",

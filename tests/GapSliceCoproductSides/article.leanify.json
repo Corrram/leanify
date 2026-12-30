@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSliceCoproductSides",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSliceCoproductSides.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlCpSiQFirstMap}=\\operatorname{SlCpSiQFirst}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlCpSiQInputOf}(X),\\ \\operatorname{SlCpSiQFirstMap}(y)=\\operatorname{SlCpSiQFirst}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlCpSiQSecondMap}=\\operatorname{SlCpSiQSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlCpSiQInputOf}(X),\\ \\operatorname{SlCpSiQSecondMap}(y)=\\operatorname{SlCpSiQSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

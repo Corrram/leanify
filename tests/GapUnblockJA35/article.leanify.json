@@ -510,7 +510,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapUnblockJA35",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA35.Proofs",
  "definitions": [],
  "claims":
@@ -638,7 +638,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }s=((b,p)\\mapsto \\operatorname{JACubicDiscr}(1)(0)(b)(p))(y)(z),\\ s=-(4\\,{y}^{3})-27\\,{z}^{2}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }s=\\operatorname{JACubicDiscr}(1)(0)(y)(z),\\ s=-(4\\,{y}^{3})-27\\,{z}^{2}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -660,7 +660,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{Polynomial}(X)\\text{ with }b=((w,k)\\mapsto \\operatorname{JACubicPoly}(y)(z)(w)(k))(s)(t),\\ \\operatorname{ev}(b)(a)=y\\,{a}^{3}+z\\,{a}^{2}+s\\,a+t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{Polynomial}(X)\\text{ with }b=\\operatorname{JACubicPoly}(y)(z)(s)(t),\\ \\operatorname{ev}(b)(a)=y\\,{a}^{3}+z\\,{a}^{2}+s\\,a+t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -683,7 +683,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=((p,q)\\mapsto \\operatorname{JACubicDiscr}(1)(-(y+z+s))(p)(q))(y\\,z+y\\,s+z\\,s)(-(y\\,z\\,s)),\\ t=((y-z)\\,(y-s)\\,(z-s))^{2}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=\\operatorname{JACubicDiscr}(1)(-(y+z+s))(y\\,z+y\\,s+z\\,s)(-(y\\,z\\,s)),\\ t=((y-z)\\,(y-s)\\,(z-s))^{2}",
    "rank": 0,
    "premises": [],
    "note": "",

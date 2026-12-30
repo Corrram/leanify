@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapShortHomotopyScalarMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapShortHomotopyScalarMaps.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ShortHomotopyScalarFirst}=\\operatorname{ShortHomotopyComponentFirst}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShortHomotopyScalarInput}(X),\\ \\operatorname{ShortHomotopyScalarFirst}(y)=\\operatorname{ShortHomotopyComponentFirst}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ShortHomotopyScalarSecond}=\\operatorname{ShortHomotopyComponentSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShortHomotopyScalarInput}(X),\\ \\operatorname{ShortHomotopyScalarSecond}(y)=\\operatorname{ShortHomotopyComponentSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

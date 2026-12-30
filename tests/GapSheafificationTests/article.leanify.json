@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSheafificationTests",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSheafificationTests.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PSTCompare}=\\operatorname{PSTUnit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPSTDataOf}(X),\\ \\operatorname{PSTCompare}(y)=\\operatorname{PSTUnit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

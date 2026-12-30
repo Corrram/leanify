@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFreeTopologicalAdjunction",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeTopologicalAdjunction.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\operatorname{TopologicalAdjunctionGenerator}=\\operatorname{TopologicalSingletonGenerator}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PointedFreeTopology}(X),\\ \\operatorname{TopologicalAdjunctionGenerator}(y)=\\operatorname{TopologicalSingletonGenerator}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\operatorname{TopologicalEndBundled}=\\operatorname{TopologicalEndOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{TopologicalModuleEnd}(X),\\ \\operatorname{TopologicalEndBundled}(y)=\\operatorname{TopologicalEndOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -811,7 +811,7 @@
    "claims": [27]}],
  "notDefined": [],
  "namespace": "GapElements",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapElements.Proofs",
  "definitions": [],
  "claims":
@@ -1342,7 +1342,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{FloorSemiring}(X)\\Rightarrow \\forall y\\in X,\\ 0\\le \\lfloor y\\rfloor",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{FloorSemiring}(X)\\Rightarrow \\forall y\\in X,\\ 0\\le \\lfloor y\\rfloor_{+}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1364,7 +1364,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{FloorSemiring}(X)\\Rightarrow \\forall y\\in X,\\ 0\\le \\lceil y\\rceil",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{FloorSemiring}(X)\\Rightarrow \\forall y\\in X,\\ 0\\le \\lceil y\\rceil_{+}",
    "rank": 0,
    "premises": [],
    "note": "",

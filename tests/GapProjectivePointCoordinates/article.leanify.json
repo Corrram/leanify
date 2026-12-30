@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapProjectivePointCoordinates",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProjectivePointCoordinates.Proofs",
  "definitions": [],
  "claims":

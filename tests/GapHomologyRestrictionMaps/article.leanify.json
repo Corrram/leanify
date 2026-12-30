@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapHomologyRestrictionMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHomologyRestrictionMaps.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologyRestrictionSource}=\\operatorname{HomologyRestrictionTarget}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologyRestrictionDatum}(X),\\ \\operatorname{HomologyRestrictionSource}(y)=\\operatorname{HomologyRestrictionTarget}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologyRestrictionInclusion}=\\operatorname{HomologyRestrictionOpcycles}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologyRestrictionDatum}(X),\\ \\operatorname{HomologyRestrictionInclusion}(y)=\\operatorname{HomologyRestrictionOpcycles}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

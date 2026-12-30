@@ -68,7 +68,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFullObjects",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFullObjects.Proofs",
  "definitions": [],
  "claims":
@@ -81,7 +81,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{JFFullObjOf}(X)\\text{ with }\\operatorname{FullObjOn}(y)(z),\\ \\forall s\\in \\operatorname{JFFullObjOf}(X)\\text{ with }\\operatorname{FullObjOn}(y)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ t=\\operatorname{FullObjUnderlying}(z)\\Rightarrow a=\\operatorname{FullObjUnderlying}(s)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)\\Rightarrow \\operatorname{FullObjIso}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{JFFullObjOf}(X)\\text{ with }\\operatorname{FullObjOn}(y)(z),\\ \\forall s\\in \\operatorname{JFFullObjOf}(X)\\text{ with }\\operatorname{FullObjOn}(y)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ t=\\operatorname{FullObjUnderlying}(z)\\land a=\\operatorname{FullObjUnderlying}(s)\\land \\operatorname{IsIsomorphic}(t)(a)\\Rightarrow \\operatorname{FullObjIso}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

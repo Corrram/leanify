@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1538",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1538.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{raisedTopologicalArrowPoint}=\\operatorname{raisedTopologicalArrowBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBRaisedTopologicalArrowOf}(X),\\ \\operatorname{raisedTopologicalArrowPoint}(y)=\\operatorname{raisedTopologicalArrowBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

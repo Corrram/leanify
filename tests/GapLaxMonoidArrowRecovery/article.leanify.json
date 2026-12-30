@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapLaxMonoidArrowRecovery",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLaxMonoidArrowRecovery.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{LxMoArQMonRestored}=\\operatorname{LxMoArQMonGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLxMoArQMonOf}(X),\\ \\operatorname{LxMoArQMonRestored}(y)=\\operatorname{LxMoArQMonGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{LxMoArQAddMonRestored}=\\operatorname{LxMoArQAddMonGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLxMoArQAddMonOf}(X),\\ \\operatorname{LxMoArQAddMonRestored}(y)=\\operatorname{LxMoArQAddMonGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

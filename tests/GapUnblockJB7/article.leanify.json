@@ -393,7 +393,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJB7",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB7.Proofs",
  "definitions": [],
  "claims":
@@ -497,7 +497,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{JBOnePointOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }z=\\operatorname{JBInfinityOf}(Y,X),\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{JBOfSpaceOf}(s),\\ \\neg (t=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{JBOnePointOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }z=\\operatorname{JBInfinityOf}(Y,X),\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{JBOfSpaceOf}_{Y}(s),\\ \\neg (t=z)",
    "rank": 0,
    "premises": [],
    "note": "",

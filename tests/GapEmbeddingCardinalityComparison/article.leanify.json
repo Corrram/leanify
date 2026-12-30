@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEmbeddingCardinalityComparison",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEmbeddingCardinalityComparison.Proofs",
  "definitions": [],
  "claims":

@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStalkQuotientObjects",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStalkQuotientObjects.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{StalkObjectQuotient}=\\operatorname{StalkObjectImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{StalkObjectDegree}(X),\\ \\operatorname{StalkObjectQuotient}(y)=\\operatorname{StalkObjectImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

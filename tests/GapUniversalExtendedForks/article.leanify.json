@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUniversalExtendedForks",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUniversalExtendedForks.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ExtendedForkKernelComparison}=\\operatorname{ExtendedForkKernelIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ExtendedForkInput}(X),\\ \\operatorname{ExtendedForkKernelComparison}(y)=\\operatorname{ExtendedForkKernelIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ExtendedForkCokernelComparison}=\\operatorname{ExtendedForkCokernelIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ExtendedForkInput}(X),\\ \\operatorname{ExtendedForkCokernelComparison}(y)=\\operatorname{ExtendedForkCokernelIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

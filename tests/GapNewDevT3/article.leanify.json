@@ -289,7 +289,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapNewDevT3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNewDevT3.Proofs",
  "definitions": [],
  "claims":
@@ -301,7 +301,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y\\text{ with }\\operatorname{Basis}(s),\\ \\operatorname{LinearIndependent}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y\\text{ with }\\operatorname{Basis}_{X}(s),\\ \\operatorname{LinearIndependent}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -324,7 +324,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in X\\text{ with }a=\\operatorname{Basis.repr}(s(t))(t)(s),\\ \\operatorname{Basis}(s)\\Rightarrow a=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in X\\text{ with }a=\\operatorname{Basis.repr}_{X}(s(t))(t)(s),\\ \\operatorname{Basis}_{X}(s)\\Rightarrow a=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -347,7 +347,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in X\\text{ with }a=\\operatorname{Basis.sumCoords}(s(t))(s),\\ \\operatorname{Basis}(s)\\Rightarrow a=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in X\\text{ with }a=\\operatorname{Basis.sumCoords}_{X}(s(t))(s),\\ \\operatorname{Basis}_{X}(s)\\Rightarrow a=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -370,7 +370,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{Basis.det}(s)(s),\\ \\operatorname{Basis}(s)\\Rightarrow t=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{Basis.det}_{X}(s)(s),\\ \\operatorname{Basis}_{X}(s)\\Rightarrow t=1",
    "rank": 0,
    "premises": [],
    "note": "",

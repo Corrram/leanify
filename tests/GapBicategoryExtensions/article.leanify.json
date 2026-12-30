@@ -237,7 +237,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapBicategoryExtensions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBicategoryExtensions.Proofs",
  "definitions": [],
  "claims":
@@ -250,7 +250,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBKCellOf}(X),\\ \\forall z\\in \\operatorname{JFBKCellOf}(X),\\ \\forall s\\in \\operatorname{JFBKLeftExtensionOf}(X)\\text{ with }\\operatorname{BKLeftExtensionFor}(z)(s)\\land \\operatorname{BKLeftExtensionRelative}(y)(s),\\ \\forall t\\in \\operatorname{JFBKLeftExtensionOf}(X)\\text{ with }\\operatorname{BKLeftExtensionFor}(z)(t)\\land \\operatorname{BKLeftExtensionRelative}(y)(t),\\ \\forall a\\in \\operatorname{JFBKCellOf}(X),\\ \\forall b\\in \\operatorname{JFBKCellOf}(X),\\ a=\\operatorname{BKLeftExtensionCell}(s)\\Rightarrow b=\\operatorname{BKLeftExtensionCell}(t)\\Rightarrow \\operatorname{BKLeftExtensionKan}(s)\\land \\operatorname{BKLeftExtensionKan}(t)\\Rightarrow \\operatorname{BKCellIso}(b)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBKCellOf}(X),\\ \\forall z\\in \\operatorname{JFBKCellOf}(X),\\ \\forall s\\in \\operatorname{JFBKLeftExtensionOf}(X)\\text{ with }\\operatorname{BKLeftExtensionFor}(z)(s)\\land \\operatorname{BKLeftExtensionRelative}(y)(s),\\ \\forall t\\in \\operatorname{JFBKLeftExtensionOf}(X)\\text{ with }\\operatorname{BKLeftExtensionFor}(z)(t)\\land \\operatorname{BKLeftExtensionRelative}(y)(t),\\ \\forall a\\in \\operatorname{JFBKCellOf}(X),\\ \\forall b\\in \\operatorname{JFBKCellOf}(X),\\ a=\\operatorname{BKLeftExtensionCell}(s)\\land b=\\operatorname{BKLeftExtensionCell}(t)\\land \\operatorname{BKLeftExtensionKan}(s)\\land \\operatorname{BKLeftExtensionKan}(t)\\Rightarrow \\operatorname{BKCellIso}(b)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -296,7 +296,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBKCellOf}(X),\\ \\forall z\\in \\operatorname{JFBKCellOf}(X),\\ \\forall s\\in \\operatorname{JFBKRightExtensionOf}(X)\\text{ with }\\operatorname{BKRightExtensionFor}(z)(s)\\land \\operatorname{BKRightExtensionRelative}(y)(s),\\ \\forall t\\in \\operatorname{JFBKRightExtensionOf}(X)\\text{ with }\\operatorname{BKRightExtensionFor}(z)(t)\\land \\operatorname{BKRightExtensionRelative}(y)(t),\\ \\forall a\\in \\operatorname{JFBKCellOf}(X),\\ \\forall b\\in \\operatorname{JFBKCellOf}(X),\\ a=\\operatorname{BKRightExtensionCell}(s)\\Rightarrow b=\\operatorname{BKRightExtensionCell}(t)\\Rightarrow \\operatorname{BKRightExtensionKan}(s)\\land \\operatorname{BKRightExtensionKan}(t)\\Rightarrow \\operatorname{BKCellIso}(b)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBKCellOf}(X),\\ \\forall z\\in \\operatorname{JFBKCellOf}(X),\\ \\forall s\\in \\operatorname{JFBKRightExtensionOf}(X)\\text{ with }\\operatorname{BKRightExtensionFor}(z)(s)\\land \\operatorname{BKRightExtensionRelative}(y)(s),\\ \\forall t\\in \\operatorname{JFBKRightExtensionOf}(X)\\text{ with }\\operatorname{BKRightExtensionFor}(z)(t)\\land \\operatorname{BKRightExtensionRelative}(y)(t),\\ \\forall a\\in \\operatorname{JFBKCellOf}(X),\\ \\forall b\\in \\operatorname{JFBKCellOf}(X),\\ a=\\operatorname{BKRightExtensionCell}(s)\\land b=\\operatorname{BKRightExtensionCell}(t)\\land \\operatorname{BKRightExtensionKan}(s)\\land \\operatorname{BKRightExtensionKan}(t)\\Rightarrow \\operatorname{BKCellIso}(b)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

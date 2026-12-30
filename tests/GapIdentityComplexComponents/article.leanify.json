@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIdentityComplexComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIdentityComplexComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{IdCxQComponent}=\\operatorname{IdCxQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFIdCxQEvaluationOf}(X),\\ \\operatorname{IdCxQComponent}(y)=\\operatorname{IdCxQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

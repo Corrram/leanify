@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAbelianCoconeValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAbelianCoconeValues.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AbelianCoconeQuotient}=\\operatorname{AbelianCoconeImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{AbelianMarkedCocone}(X),\\ \\operatorname{AbelianCoconeQuotient}(y)=\\operatorname{AbelianCoconeImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AbelianCoconeRebuilt}=\\operatorname{AbelianCoconeImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{AbelianMarkedCocone}(X),\\ \\operatorname{AbelianCoconeRebuilt}(y)=\\operatorname{AbelianCoconeImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AbelianCoconeUniversal}=\\operatorname{AbelianCoconeImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{AbelianMarkedCocone}(X),\\ \\operatorname{AbelianCoconeUniversal}(y)=\\operatorname{AbelianCoconeImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

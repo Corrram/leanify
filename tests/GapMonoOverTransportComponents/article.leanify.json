@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMonoOverTransportComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonoOverTransportComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MoOvTsQMapped}=\\operatorname{MoOvTsQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMoOvTsQInputOf}(X),\\ \\operatorname{MoOvTsQMapped}(y)=\\operatorname{MoOvTsQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

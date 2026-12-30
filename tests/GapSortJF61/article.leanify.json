@@ -562,7 +562,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapSortJF61",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF61.Proofs",
  "definitions": [],
  "claims":
@@ -621,7 +621,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(z)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{JFMorFamilyOf}(X)\\text{ with }\\operatorname{MorFamilyInto}(y)(t),\\ \\forall a\\in \\operatorname{JFMorFamilyOf}(X)\\text{ with }\\operatorname{MorFamilyInto}(z)(a),\\ \\forall b\\in \\operatorname{JFSieveOf}(X)\\text{ with }\\operatorname{SieveOn}(y)(b),\\ \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow a=\\operatorname{MorFamilyPullback}(t)(s)\\land b=\\operatorname{MorFamilySieve}(t)\\Rightarrow \\operatorname{MorFamilySieve}(a)=\\operatorname{SievePullback}(b)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(z)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{JFMorFamilyOf}(X)\\text{ with }\\operatorname{MorFamilyInto}(y)(t),\\ \\forall a\\in \\operatorname{JFMorFamilyOf}(X)\\text{ with }\\operatorname{MorFamilyInto}(z)(a),\\ \\forall b\\in \\operatorname{JFSieveOf}(X)\\text{ with }\\operatorname{SieveOn}(y)(b),\\ \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\land a=\\operatorname{MorFamilyPullback}(t)(s)\\land b=\\operatorname{MorFamilySieve}(t)\\Rightarrow \\operatorname{MorFamilySieve}(a)=\\operatorname{SievePullback}(b)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -762,7 +762,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{JFMorFamilyOf}(X)\\text{ with }\\operatorname{MorFamilyInto}(y)(z),\\ \\forall s\\in \\operatorname{JFMorFamilyOf}(X)\\text{ with }\\operatorname{MorFamilyInto}(y)(s),\\ \\forall t\\in \\operatorname{JFMorFamilyOf}(X)\\text{ with }\\operatorname{MorFamilyInto}(y)(t),\\ \\forall a\\in \\operatorname{JFSieveOf}(X)\\text{ with }\\operatorname{SieveOn}(y)(a),\\ \\forall b\\in \\operatorname{JFPresieveOf}(X)\\text{ with }\\operatorname{PresieveOn}(y)(b),\\ \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow t=\\operatorname{MorFamilyInter}(z)(s)\\land a=\\operatorname{MorFamilySieve}(z)\\Rightarrow \\operatorname{SieveLe}(a)(\\operatorname{MorFamilySieve}(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{JFMorFamilyOf}(X)\\text{ with }\\operatorname{MorFamilyInto}(y)(z),\\ \\forall s\\in \\operatorname{JFMorFamilyOf}(X)\\text{ with }\\operatorname{MorFamilyInto}(y)(s),\\ \\forall t\\in \\operatorname{JFMorFamilyOf}(X)\\text{ with }\\operatorname{MorFamilyInto}(y)(t),\\ \\forall a\\in \\operatorname{JFSieveOf}(X)\\text{ with }\\operatorname{SieveOn}(y)(a),\\ \\forall b\\in \\operatorname{JFPresieveOf}(X)\\text{ with }\\operatorname{PresieveOn}(y)(b),\\ \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\land t=\\operatorname{MorFamilyInter}(z)(s)\\land a=\\operatorname{MorFamilySieve}(z)\\Rightarrow \\operatorname{SieveLe}(a)(\\operatorname{MorFamilySieve}(t))",
    "rank": 0,
    "premises": [],
    "note": "",

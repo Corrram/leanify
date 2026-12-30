@@ -575,7 +575,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapTail3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTail3.Proofs",
  "definitions": [],
  "claims":
@@ -700,7 +700,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\star(z)(s)(t),\\ a=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=(z\\star s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -723,7 +723,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\star(z)(s)(t),\\ a=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=(z\\star_{+}s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -812,7 +812,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{TopologicalSpace.SeparableSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in X\\text{ with }z=\\operatorname{denseSeq}(y),\\ z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{TopologicalSpace.SeparableSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in X\\text{ with }z=\\operatorname{denseSeq}_{X}(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",

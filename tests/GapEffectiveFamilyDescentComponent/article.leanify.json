@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEffectiveFamilyDescentComponent",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEffectiveFamilyDescentComponent.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3341QMapped}=\\operatorname{NewCat3341QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3341QInputOf}(X),\\ \\operatorname{NewCat3341QMapped}(y)=\\operatorname{NewCat3341QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

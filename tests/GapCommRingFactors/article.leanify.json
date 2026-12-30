@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCommRingFactors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCommRingFactors.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RingProductByCone}=\\operatorname{RingProductByCoordinate}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{CommRingProductIndex}(X),\\ \\operatorname{RingProductByCone}(y)=\\operatorname{RingProductByCoordinate}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RingProductViaLimit}=\\operatorname{RingProductByCoordinate}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{CommRingProductIndex}(X),\\ \\operatorname{RingProductViaLimit}(y)=\\operatorname{RingProductByCoordinate}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

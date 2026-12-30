@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEquivalentSiteSheafValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEquivalentSiteSheafValues.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{EqStShVlQCoherentLifted}=\\operatorname{EqStShVlQCoherentGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEqStShVlQCoherentOf}(X),\\ \\operatorname{EqStShVlQCoherentLifted}(y)=\\operatorname{EqStShVlQCoherentGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{EqStShVlQRegularLifted}=\\operatorname{EqStShVlQRegularGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEqStShVlQRegularOf}(X),\\ \\operatorname{EqStShVlQRegularLifted}(y)=\\operatorname{EqStShVlQRegularGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

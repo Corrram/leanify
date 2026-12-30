@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProjectiveAdditionScaleValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProjectiveAdditionScaleValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{ProjectiveAdScVlQFirst}=\\operatorname{ProjectiveAdScVlQSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFProjectiveAdScVlQInputOf}(X),\\ \\operatorname{ProjectiveAdScVlQFirst}(y)=\\operatorname{ProjectiveAdScVlQSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

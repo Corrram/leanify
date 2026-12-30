@@ -237,7 +237,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDeviceJE14",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE14.Proofs",
  "definitions": [],
  "claims":
@@ -296,7 +296,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETrSpectralObjectOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\operatorname{Distinguished}((k\\mapsto \\operatorname{TrSpectralTriangle}(z)(b)(k))(p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETrSpectralObjectOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\operatorname{Distinguished}(\\operatorname{TrSpectralTriangle}(z)(b)(p))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -318,7 +318,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETrSpectralObjectOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\operatorname{TriangleMor3}((k\\mapsto \\operatorname{TrSpectralTriangle}(z)(b)(k))(p))=(k\\mapsto \\operatorname{TrSpectralDelta}(z)(b)(k))(p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETrSpectralObjectOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(t)\\land \\operatorname{target}(p)(a),\\ \\operatorname{TriangleMor3}(\\operatorname{TrSpectralTriangle}(z)(b)(p))=\\operatorname{TrSpectralDelta}(z)(b)(p)",
    "rank": 0,
    "premises": [],
    "note": "",

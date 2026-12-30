@@ -42,7 +42,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSortJF64",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF64.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{PreservesColimits}(\\operatorname{FreeAddCommMonFunctor}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{PreservesColimits}(\\operatorname{FreeAddCommMonFunctor}(\\operatorname{JFSetCatOf})(\\operatorname{JFAddCommMonCatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -75,7 +75,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{PreservesColimits}(\\operatorname{FreeAbFunctor}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{PreservesColimits}(\\operatorname{FreeAbFunctor}(\\operatorname{JFSetCatOf})(\\operatorname{LZAddCommGrpCatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -96,7 +96,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{PreservesColimits}(\\operatorname{FreeCommRingFunctor}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{PreservesColimits}(\\operatorname{FreeCommRingFunctor}(\\operatorname{JFSetCatOf})(\\operatorname{LZCommRingCatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",

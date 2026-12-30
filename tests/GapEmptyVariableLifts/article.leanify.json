@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapEmptyVariableLifts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEmptyVariableLifts.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{ScalarPresentationLift}=\\operatorname{ScalarGeneratorLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{ScalarPresentationLift}(y)=\\operatorname{ScalarGeneratorLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{ScalarSubmersiveLift}=\\operatorname{ScalarPresentationLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{ScalarSubmersiveLift}(y)=\\operatorname{ScalarPresentationLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

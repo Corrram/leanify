@@ -302,7 +302,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapCatJD59",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD59.Proofs",
  "definitions": [],
  "claims":
@@ -454,7 +454,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JDChainOf}(X),\\ \\forall a\\in \\operatorname{JDChainOf}(X),\\ z=\\operatorname{JDChainFirst}(t)\\Rightarrow a=\\operatorname{JDChainCons}(t)(s)\\Rightarrow \\operatorname{JDChainTail}(a)=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JDChainOf}(X),\\ \\forall a\\in \\operatorname{JDChainOf}(X),\\ z=\\operatorname{JDChainFirst}(t)\\land a=\\operatorname{JDChainCons}(t)(s)\\Rightarrow \\operatorname{JDChainTail}(a)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -477,7 +477,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{N},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{JDChainOf}(Y),\\ \\forall b\\in \\operatorname{JDChainOf}(Y),\\ s=\\operatorname{JDChainFirst}(a)\\Rightarrow \\operatorname{JDChainHasLength}(x)(a)\\Rightarrow \\operatorname{JDChainComp}(a)=(w\\in \\mathbb{R}\\,[w\\in \\mathbb{N}\\land 0\\le w\\land w\\le \\operatorname{JDChainLength}(a)]\\mapsto \\operatorname{JDChainMap}(a)(0)(w))(x)",
+   "\\forall x\\in \\mathbb{N},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{JDChainOf}(Y),\\ \\forall b\\in \\operatorname{JDChainOf}(Y),\\ s=\\operatorname{JDChainFirst}(a)\\land \\operatorname{JDChainHasLength}(x)(a)\\Rightarrow \\operatorname{JDChainComp}(a)=\\operatorname{JDChainMap}(a)(0)(x)",
    "rank": 0,
    "premises": [],
    "note": "",

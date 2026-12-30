@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDinaturalFactorizations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDinaturalFactorizations.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DiNaFQEndComposite}=\\operatorname{DiNaFQEndLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDiNaFQEndInputOf}(X),\\ \\operatorname{DiNaFQEndComposite}(y)=\\operatorname{DiNaFQEndLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DiNaFQCoendComposite}=\\operatorname{DiNaFQCoendLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDiNaFQCoendInputOf}(X),\\ \\operatorname{DiNaFQCoendComposite}(y)=\\operatorname{DiNaFQCoendLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

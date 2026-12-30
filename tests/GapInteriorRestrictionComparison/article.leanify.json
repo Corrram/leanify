@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInteriorRestrictionComparison",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInteriorRestrictionComparison.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{RestrictionShortMiddle}=\\operatorname{RestrictionSingleMiddle}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{RestrictionDegreeTriple}(X),\\ \\operatorname{RestrictionShortMiddle}(y)=\\operatorname{RestrictionSingleMiddle}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

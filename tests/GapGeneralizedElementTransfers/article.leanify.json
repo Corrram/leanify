@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapGeneralizedElementTransfers",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGeneralizedElementTransfers.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{GnElTfQMulTransfer}=\\operatorname{GnElTfQMulPost}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGnElTfQMulInputOf}(X),\\ \\operatorname{GnElTfQMulTransfer}(y)=\\operatorname{GnElTfQMulPost}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{GnElTfQAddTransfer}=\\operatorname{GnElTfQAddPost}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGnElTfQAddInputOf}(X),\\ \\operatorname{GnElTfQAddTransfer}(y)=\\operatorname{GnElTfQAddPost}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

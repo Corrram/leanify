@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSpectralQuadrantEntries",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSpectralQuadrantEntries.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{SpQEnQFirst}=\\operatorname{SpQEnQFirstInteger}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSpQEnQFirstDiagramOf}(X),\\ \\operatorname{SpQEnQFirst}(y)=\\operatorname{SpQEnQFirstInteger}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{SpQEnQThird}=\\operatorname{SpQEnQThirdInteger}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSpQEnQThirdDiagramOf}(X),\\ \\operatorname{SpQEnQThird}(y)=\\operatorname{SpQEnQThirdInteger}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

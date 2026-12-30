@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapComplexTransformationComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapComplexTransformationComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{HtQvComponent}=\\operatorname{HtQvDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFHtQvProblemOf}(X),\\ \\operatorname{HtQvComponent}(y)=\\operatorname{HtQvDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

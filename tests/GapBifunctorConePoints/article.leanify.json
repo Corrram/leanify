@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBifunctorConePoints",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBifunctorConePoints.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BiCoPtQConePoint}=\\operatorname{BiCoPtQConeImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBiCoPtQConeDiagramOf}(X),\\ \\operatorname{BiCoPtQConePoint}(y)=\\operatorname{BiCoPtQConeImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BiCoPtQCoconePoint}=\\operatorname{BiCoPtQCoconeImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBiCoPtQCoconeDiagramOf}(X),\\ \\operatorname{BiCoPtQCoconePoint}(y)=\\operatorname{BiCoPtQCoconeImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

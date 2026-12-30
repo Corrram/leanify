@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftLiftWhiskerKanTransportValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftLiftWhiskerKanTransportValues.Proofs",
  "definitions": [],
  "claims":

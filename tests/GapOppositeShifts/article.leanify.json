@@ -185,7 +185,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapOppositeShifts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOppositeShifts.Proofs",
  "definitions": [],
  "claims":
@@ -197,7 +197,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OSHShift}=\\operatorname{OSHNegative}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOSHInputOf}(X),\\ \\operatorname{OSHShift}(y)=\\operatorname{OSHNegative}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -241,7 +241,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OSHDualFirst}=\\operatorname{OSHSideFirst}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOSHTriangleOf}(X),\\ \\operatorname{OSHDualFirst}(y)=\\operatorname{OSHSideFirst}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OSHReverseFirst}=\\operatorname{OSHSideFirst}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOSHTriangleOf}(X),\\ \\operatorname{OSHReverseFirst}(y)=\\operatorname{OSHSideFirst}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -285,7 +285,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OSHDualSecond}=\\operatorname{OSHSideSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOSHTriangleOf}(X),\\ \\operatorname{OSHDualSecond}(y)=\\operatorname{OSHSideSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -307,7 +307,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OSHReverseSecond}=\\operatorname{OSHSideSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOSHTriangleOf}(X),\\ \\operatorname{OSHReverseSecond}(y)=\\operatorname{OSHSideSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -329,7 +329,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OSHUnit}=\\operatorname{OSHCounit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOSHTriangleOf}(X),\\ \\operatorname{OSHUnit}(y)=\\operatorname{OSHCounit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

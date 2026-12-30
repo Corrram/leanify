@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCommGrpCatFilteredCocones",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCommGrpCatFilteredCocones.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\operatorname{CommGrpCatFilteredViaLeg}=\\operatorname{CommGrpCatFilteredDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\forall y\\in \\operatorname{CommGrpCatFilteredCoconeDatum}(X),\\ \\operatorname{CommGrpCatFilteredViaLeg}(y)=\\operatorname{CommGrpCatFilteredDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\operatorname{CommGrpCatFilteredViaForget}=\\operatorname{CommGrpCatFilteredDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\forall y\\in \\operatorname{CommGrpCatFilteredCoconeDatum}(X),\\ \\operatorname{CommGrpCatFilteredViaForget}(y)=\\operatorname{CommGrpCatFilteredDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\operatorname{AddCommGrpCatFilteredViaLeg}=\\operatorname{AddCommGrpCatFilteredDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\forall y\\in \\operatorname{AddCommGrpCatFilteredCoconeDatum}(X),\\ \\operatorname{AddCommGrpCatFilteredViaLeg}(y)=\\operatorname{AddCommGrpCatFilteredDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\operatorname{AddCommGrpCatFilteredViaForget}=\\operatorname{AddCommGrpCatFilteredDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\forall y\\in \\operatorname{AddCommGrpCatFilteredCoconeDatum}(X),\\ \\operatorname{AddCommGrpCatFilteredViaForget}(y)=\\operatorname{AddCommGrpCatFilteredDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

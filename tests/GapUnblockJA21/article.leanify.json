@@ -107,7 +107,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJA21",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA21.Proofs",
  "definitions": [],
  "claims":
@@ -120,7 +120,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{RingHom}(s),\\ \\forall t\\in Z\\to Y,\\ \\forall a\\in Z,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{JAMonAlg}(Z)(X)\\text{ with }p=\\operatorname{JAMonAlgSingle}(a)(b),\\ (k\\mapsto \\operatorname{JAMonAlgLiftNC}(p)(s)(k))(t)=s(b)\\,t(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{RingHom}(s),\\ \\forall t\\in Z\\to Y,\\ \\forall a\\in Z,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{JAMonAlg}(Z)(X)\\text{ with }p=\\operatorname{JAMonAlgSingle}(a)(b),\\ \\operatorname{JAMonAlgLiftNC}(p)(s)(t)=s(b)\\,t(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -144,7 +144,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{RingHom}(s),\\ \\forall t\\in Z\\to Y,\\ \\forall a\\in Z,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{JAAddMonAlg}(Z)(X)\\text{ with }p=\\operatorname{JAAddMonAlgSingle}(a)(b),\\ (k\\mapsto \\operatorname{JAAddMonAlgLiftNC}(p)(s)(k))(t)=s(b)\\,t(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{RingHom}(s),\\ \\forall t\\in Z\\to Y,\\ \\forall a\\in Z,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{JAAddMonAlg}(Z)(X)\\text{ with }p=\\operatorname{JAAddMonAlgSingle}(a)(b),\\ \\operatorname{JAAddMonAlgLiftNC}(p)(s)(t)=s(b)\\,t(a)",
    "rank": 0,
    "premises": [],
    "note": "",

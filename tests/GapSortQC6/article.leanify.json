@@ -341,7 +341,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapSortQC6",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortQC6.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -537,7 +537,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{QCOrdinalOf}(\\mathbb{R}),\\ \\operatorname{IsWellOrderRel}(y)\\Rightarrow s=\\operatorname{AccRank}(z)(y)\\Rightarrow \\operatorname{AccRank}(z)(y)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{QCOrdinalOf}(\\mathbb{R}),\\ \\operatorname{IsWellOrderRel}(y)\\land s=\\operatorname{AccRank}(z)(y)\\Rightarrow \\operatorname{AccRank}(z)(y)=s",
    "rank": 0,
    "premises": [],
    "note": "",

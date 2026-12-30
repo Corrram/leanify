@@ -458,7 +458,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJA26",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA26.Proofs",
  "definitions": [],
  "claims":
@@ -471,7 +471,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{PowerSeries}(Y),\\ \\forall s\\in \\operatorname{JAHahn}(X)(Y)\\text{ with }s=\\operatorname{JAHahnOfPowerSeries}(z),\\ \\operatorname{JAHahnCoeff}(s)(0)=\\operatorname{PowerSeries.constantCoeff}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{PowerSeries}(Y),\\ \\forall s\\in \\operatorname{JAHahn}(X)(Y)\\text{ with }s=\\operatorname{JAHahnOfPowerSeries}_{X}(z),\\ \\operatorname{JAHahnCoeff}(s)(0)=\\operatorname{PowerSeries.constantCoeff}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -494,7 +494,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{PowerSeries}(Y),\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{JAHahn}(X)(Y)\\text{ with }t=\\operatorname{JAHahnOfPowerSeries}(z)\\land s<0,\\ \\operatorname{JAHahnCoeff}(t)(s)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{PowerSeries}(Y),\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{JAHahn}(X)(Y)\\text{ with }t=\\operatorname{JAHahnOfPowerSeries}_{X}(z)\\land s<0,\\ \\operatorname{JAHahnCoeff}(t)(s)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -517,7 +517,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{LinearOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{PowerSeries}(X),\\ \\forall s\\in \\operatorname{PowerSeries}(X),\\ \\forall t\\in \\operatorname{JAHahn}(Y)(X),\\ \\forall a\\in \\operatorname{JAHahn}(Y)(X),\\ \\forall b\\in \\operatorname{JAHahn}(Y)(X),\\ (\\forall p\\in Y\\text{ with }p\\le 0,\\ \\operatorname{JAHahnCoeff}(t)(p)=0)\\Rightarrow a=\\operatorname{JAHahnEval}(z)(t)\\land b=\\operatorname{JAHahnEval}(s)(t)\\Rightarrow \\operatorname{JAHahnEval}(z\\,s)(t)=\\operatorname{JAHahnMul}(a)(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{LinearOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{PowerSeries}(X),\\ \\forall s\\in \\operatorname{PowerSeries}(X),\\ \\forall t\\in \\operatorname{JAHahn}(Y)(X),\\ \\forall a\\in \\operatorname{JAHahn}(Y)(X),\\ \\forall b\\in \\operatorname{JAHahn}(Y)(X),\\ (\\forall p\\in Y\\text{ with }p\\le 0,\\ \\operatorname{JAHahnCoeff}(t)(p)=0)\\land a=\\operatorname{JAHahnEval}(z)(t)\\land b=\\operatorname{JAHahnEval}(s)(t)\\Rightarrow \\operatorname{JAHahnEval}(z\\,s)(t)=\\operatorname{JAHahnMul}(a)(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -564,7 +564,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall s\\in \\operatorname{LaurentPolynomial}(X),\\ \\forall t\\in \\mathbb{N},\\ \\forall a\\in Y\\text{ with }\\operatorname{Unit}(a),\\ s=\\operatorname{JALaurentT}(t)\\Rightarrow (q\\in X\\to Y\\,[\\operatorname{JALaurentHom}(q)]\\mapsto \\operatorname{JALaurentEvalTwo}(s)(a)(q))(z)={a}^{t}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall s\\in \\operatorname{LaurentPolynomial}(X),\\ \\forall t\\in \\mathbb{N},\\ \\forall a\\in Y\\text{ with }\\operatorname{Unit}(a),\\ s=\\operatorname{JALaurentT}_{X}(t)\\Rightarrow \\operatorname{JALaurentEvalTwo}(s)(a)(z)={a}^{t}",
    "rank": 0,
    "premises": [],
    "note": "",

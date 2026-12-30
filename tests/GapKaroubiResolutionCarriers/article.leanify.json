@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapKaroubiResolutionCarriers",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapKaroubiResolutionCarriers.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{KaroubiResolutionExtended}=\\operatorname{KaroubiResolutionInitial}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{KaroubiResolutionInput}(X),\\ \\operatorname{KaroubiResolutionExtended}(y)=\\operatorname{KaroubiResolutionInitial}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{KaroubiResolutionBundled}=\\operatorname{KaroubiResolutionInitial}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{KaroubiResolutionInput}(X),\\ \\operatorname{KaroubiResolutionBundled}(y)=\\operatorname{KaroubiResolutionInitial}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{KaroubiResolutionTarget}=\\operatorname{KaroubiResolutionSource}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{KaroubiResolutionInput}(X),\\ \\operatorname{KaroubiResolutionTarget}(y)=\\operatorname{KaroubiResolutionSource}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

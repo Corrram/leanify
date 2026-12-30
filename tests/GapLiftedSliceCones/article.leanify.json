@@ -211,7 +211,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapLiftedSliceCones",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLiftedSliceCones.Proofs",
  "definitions": [],
  "claims":
@@ -223,7 +223,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LSQOverValue}=\\operatorname{LSQOverBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLSQOverDataOf}(X),\\ \\operatorname{LSQOverValue}(y)=\\operatorname{LSQOverBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -245,7 +245,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LSQOverLeg}=\\operatorname{LSQOverMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLSQOverDataOf}(X),\\ \\operatorname{LSQOverLeg}(y)=\\operatorname{LSQOverMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -312,7 +312,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LSQUnderValue}=\\operatorname{LSQUnderBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLSQUnderDataOf}(X),\\ \\operatorname{LSQUnderValue}(y)=\\operatorname{LSQUnderBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -334,7 +334,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LSQUnderLeg}=\\operatorname{LSQUnderMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLSQUnderDataOf}(X),\\ \\operatorname{LSQUnderLeg}(y)=\\operatorname{LSQUnderMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

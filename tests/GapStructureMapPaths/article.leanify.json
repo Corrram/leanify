@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapStructureMapPaths",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStructureMapPaths.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StrMpPtQComposite}=\\operatorname{StrMpPtQSource}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFStrMpPtQInputOf}(X),\\ \\operatorname{StrMpPtQComposite}(y)=\\operatorname{StrMpPtQSource}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StrMpPtQSlice}=\\operatorname{StrMpPtQMarked}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFStrMpPtQInputOf}(X),\\ \\operatorname{StrMpPtQSlice}(y)=\\operatorname{StrMpPtQMarked}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

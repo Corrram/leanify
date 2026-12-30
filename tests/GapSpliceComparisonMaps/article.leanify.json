@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSpliceComparisonMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSpliceComparisonMaps.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{SpliceComparisonNegativeFull}=\\operatorname{SpliceComparisonNegativeDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{SpliceComparisonInput}(X),\\ \\operatorname{SpliceComparisonNegativeFull}(y)=\\operatorname{SpliceComparisonNegativeDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{SpliceComparisonNonnegativeFull}=\\operatorname{SpliceComparisonNonnegativeDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{SpliceComparisonInput}(X),\\ \\operatorname{SpliceComparisonNonnegativeFull}(y)=\\operatorname{SpliceComparisonNonnegativeDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

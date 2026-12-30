@@ -471,7 +471,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapDeviceJE1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE1.Proofs",
  "definitions": [],
  "claims":
@@ -507,7 +507,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall t\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall a\\in Z,\\ \\forall b\\in Z,\\ \\forall p\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(b),\\ y\\le x\\land (k\\in \\mathbb{R}\\,[k\\in \\mathbb{N}\\land k\\le x+1]\\mapsto \\operatorname{SimplicialFace}(k)(s)(x))(y)=p\\Rightarrow \\operatorname{Epi}(p)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall t\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall a\\in Z,\\ \\forall b\\in Z,\\ \\forall p\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(b),\\ y\\le x\\land \\operatorname{SimplicialFace}(y)(s)(x)=p\\Rightarrow \\operatorname{Epi}(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -531,7 +531,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall t\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall a\\in Z,\\ \\forall b\\in Z,\\ \\forall p\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(b),\\ y\\le x\\land (k\\in \\mathbb{R}\\,[k\\in \\mathbb{N}\\land k\\le x]\\mapsto \\operatorname{SimplicialDegeneracy}(k)(s)(x))(y)=p\\Rightarrow \\operatorname{Mono}(p)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall t\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall a\\in Z,\\ \\forall b\\in Z,\\ \\forall p\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(b),\\ y\\le x\\land \\operatorname{SimplicialDegeneracy}(y)(s)(x)=p\\Rightarrow \\operatorname{Mono}(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -602,7 +602,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\forall p\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(t),\\ y\\le x\\land (k\\in \\mathbb{R}\\,[k\\in \\mathbb{N}\\land k\\le x]\\mapsto \\operatorname{SimplicialDegeneracy}(k)(s)(x))(y)=b\\land (k\\in \\mathbb{R}\\,[k\\in \\mathbb{N}\\land k\\le x+1]\\mapsto \\operatorname{SimplicialFace}(k)(s)(x))(y)=p\\Rightarrow p\\circ b=\\mathrm{id}(t)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\forall p\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(t),\\ y\\le x\\land \\operatorname{SimplicialDegeneracy}(y)(s)(x)=b\\land \\operatorname{SimplicialFace}(y)(s)(x)=p\\Rightarrow p\\circ b=\\mathrm{id}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -649,7 +649,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JECosimplicialObjectOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ y\\le x\\land (w\\in \\mathbb{R}\\,[w\\in \\mathbb{N}\\land w\\le x+1]\\mapsto \\operatorname{CosimplicialCoface}(w)(s)(x))(y)=b\\Rightarrow \\operatorname{Mono}(b)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JECosimplicialObjectOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ y\\le x\\land \\operatorname{CosimplicialCoface}(y)(s)(x)=b\\Rightarrow \\operatorname{Mono}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -673,7 +673,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JECosimplicialObjectOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ y\\le x\\land (w\\in \\mathbb{R}\\,[w\\in \\mathbb{N}\\land w\\le x]\\mapsto \\operatorname{CosimplicialCodegeneracy}(w)(s)(x))(y)=b\\Rightarrow \\operatorname{Epi}(b)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JECosimplicialObjectOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ y\\le x\\land \\operatorname{CosimplicialCodegeneracy}(y)(s)(x)=b\\Rightarrow \\operatorname{Epi}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -697,7 +697,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JECosimplicialObjectOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ y\\le x+1\\land s=\\operatorname{ConstCosimplicial}(t)\\land (w\\in \\mathbb{R}\\,[w\\in \\mathbb{N}\\land w\\le x+1]\\mapsto \\operatorname{CosimplicialCoface}(w)(s)(x))(y)=b\\Rightarrow \\operatorname{IsIso}(b)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JECosimplicialObjectOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ y\\le x+1\\land s=\\operatorname{ConstCosimplicial}(t)\\land \\operatorname{CosimplicialCoface}(y)(s)(x)=b\\Rightarrow \\operatorname{IsIso}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -721,7 +721,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ y\\le x+1\\land s=\\operatorname{ConstSimplicial}(t)\\land (w\\in \\mathbb{R}\\,[w\\in \\mathbb{N}\\land w\\le x+1]\\mapsto \\operatorname{SimplicialFace}(w)(s)(x))(y)=b\\Rightarrow \\operatorname{IsIso}(b)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ y\\le x+1\\land s=\\operatorname{ConstSimplicial}(t)\\land \\operatorname{SimplicialFace}(y)(s)(x)=b\\Rightarrow \\operatorname{IsIso}(b)",
    "rank": 0,
    "premises": [],
    "note": "",

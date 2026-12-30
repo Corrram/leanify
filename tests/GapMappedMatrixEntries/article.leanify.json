@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMappedMatrixEntries",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMappedMatrixEntries.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{MpMtEnQMatrix}=\\operatorname{MpMtEnQEntry}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMpMtEnQInputOf}(X),\\ \\operatorname{MpMtEnQMatrix}(y)=\\operatorname{MpMtEnQEntry}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

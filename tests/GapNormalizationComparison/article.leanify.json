@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapNormalizationComparison",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNormalizationComparison.Proofs",
  "definitions": [],
  "claims":
@@ -212,7 +212,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TNfAppComponent}=\\operatorname{TNfApp}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JFTNfWordOf}(X),\\ \\operatorname{TNfAppComponent}(y)=\\operatorname{TNfApp}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

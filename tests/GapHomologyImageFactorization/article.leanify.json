@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapHomologyImageFactorization",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHomologyImageFactorization.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CycleImageFactorImage}=\\operatorname{CycleImageFactorInclusion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CycleImageFactorInput}(X),\\ \\operatorname{CycleImageFactorImage}(y)=\\operatorname{CycleImageFactorInclusion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

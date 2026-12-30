@@ -536,7 +536,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapMatrices",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMatrices.Proofs",
  "definitions": [],
  "claims":
@@ -702,7 +702,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in \\operatorname{SqMatrix}(Y)(X),\\ \\odot(z)(s)=\\odot(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in \\operatorname{SqMatrix}(Y)(X),\\ z\\odot s=s\\odot z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -769,7 +769,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\lvert (s\\mapsto \\top)\\rvert=y\\Rightarrow \\forall s\\in \\operatorname{SqMatrix}(Z)(X),\\ \\det(s^{\\top})=\\det(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\lvert Z\\rvert=y\\Rightarrow \\forall s\\in \\operatorname{SqMatrix}(Z)(X),\\ \\det(s^{\\top})=\\det(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -791,7 +791,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\lvert (s\\mapsto \\top)\\rvert=y\\Rightarrow \\forall s\\in \\operatorname{SqMatrix}(Z)(X),\\ \\forall t\\in \\operatorname{SqMatrix}(Z)(X),\\ \\operatorname{tr}(s\\,t)=\\operatorname{tr}(t\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\lvert Z\\rvert=y\\Rightarrow \\forall s\\in \\operatorname{SqMatrix}(Z)(X),\\ \\forall t\\in \\operatorname{SqMatrix}(Z)(X),\\ \\operatorname{tr}(s\\,t)=\\operatorname{tr}(t\\,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -924,7 +924,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\lvert (s\\mapsto \\top)\\rvert=y\\Rightarrow \\forall s\\in \\operatorname{SqMatrix}(Z)(X),\\ \\deg(\\chi(s))=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\lvert Z\\rvert=y\\Rightarrow \\forall s\\in \\operatorname{SqMatrix}(Z)(X),\\ \\deg(\\chi(s))=y",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -484,7 +484,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJB37",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB37.Proofs",
  "definitions": [],
  "claims":
@@ -497,7 +497,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }1\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\land \\operatorname{ProperSpace}(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{JBDivisorOnOf}(s\\mapsto \\top)(z),\\ \\forall s\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall t\\in \\mathbb{R},\\ s(t)=\\operatorname{JBLogCountingOf}(z)(t)),\\ (\\forall t\\in Y,\\ 0\\le z(t))\\Rightarrow 0\\le s(x)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }1\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\land \\operatorname{ProperSpace}(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{JBDivisorOnOf}(Y)(z),\\ \\forall s\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall t\\in \\mathbb{R},\\ s(t)=\\operatorname{JBLogCountingOf}(z)(t)),\\ (\\forall t\\in Y,\\ 0\\le z(t))\\Rightarrow 0\\le s(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -544,7 +544,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall y\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsBoxOf}(y),\\ \\forall z\\in ((X\\to \\mathbb{R})\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsPrepartitionOf}(y)(z),\\ \\forall s\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }z(s),\\ \\forall t\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }z(t),\\ \\neg (s=t)\\Rightarrow (a\\mapsto s(a)\\land t(a))=(a\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall y\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsBoxOf}(y),\\ \\forall z\\in ((X\\to \\mathbb{R})\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsPrepartitionOf}(y)(z),\\ \\forall s\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }z(s),\\ \\forall t\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }z(t),\\ \\neg (s=t)\\Rightarrow (a\\mapsto s(a)\\land t(a))=((a\\in X\\to \\mathbb{R})\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -612,7 +612,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{JBSmoothMapOf}(z),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ (p\\mapsto (q\\in X\\,[\\operatorname{JBIterDerivDomOf}(0)(z)(p)(q)]\\mapsto \\operatorname{JBIterDerivOf}(0)(z)(p)(q)))(s)(t)=z(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{JBSmoothMapOf}(z),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{JBIterDerivOf}(0)(z)(s)(t)=z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -636,7 +636,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{JBSmoothMapOf}(s),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in \\mathbb{N},\\ \\forall p\\in Z\\text{ with }p=(k\\mapsto (m\\in Y\\,[\\operatorname{JBIterDerivDomOf}(b)(s)(k)(m)]\\mapsto \\operatorname{JBIterDerivOf}(b)(s)(k)(m)))(t)(a),\\ (k\\mapsto (m\\in Y\\,[\\operatorname{JBIterDerivDomOf}(b)(s)(k)(m)]\\mapsto \\operatorname{JBIterDerivOf}(b)(s)(k)(m)))(t)(x\\,a)={x}^{b}\\,p",
+   "\\forall x\\in \\mathbb{R},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{JBSmoothMapOf}(s),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in \\mathbb{N},\\ \\forall p\\in Z\\text{ with }p=\\operatorname{JBIterDerivOf}(b)(s)(t)(a),\\ \\operatorname{JBIterDerivOf}(b)(s)(t)(x\\,a)={x}^{b}\\,p",
    "rank": 0,
    "premises": [],
    "note": "",

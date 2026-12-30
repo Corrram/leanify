@@ -510,7 +510,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceY11",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceY11.Proofs",
  "definitions": [],
  "claims":
@@ -906,7 +906,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSubobjectClassifier}(X)\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectTruth}(y\\mapsto \\top))\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectTruth}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSubobjectClassifier}(X)\\land \\operatorname{Mono}(\\operatorname{SubobjectTruth}(X))\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectTruth}(X))",
    "rank": 0,
    "premises": [],
    "note": "",

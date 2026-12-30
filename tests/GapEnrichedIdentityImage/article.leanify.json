@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEnrichedIdentityImage",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEnrichedIdentityImage.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3306QMapped}=\\operatorname{NewCat3306QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3306QInputOf}(X),\\ \\operatorname{NewCat3306QMapped}(y)=\\operatorname{NewCat3306QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -393,7 +393,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapCategories",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCategories.Proofs",
  "definitions": [],
  "claims":
@@ -405,7 +405,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ p\\circ b\\circ a=p\\circ b\\circ a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ p\\circ (b\\circ a)=(p\\circ b)\\circ a",
    "rank": 0,
    "premises": [],
    "note": "",

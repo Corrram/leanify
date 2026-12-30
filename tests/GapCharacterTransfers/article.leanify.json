@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCharacterTransfers",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCharacterTransfers.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafCokernelPresentations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSheafCokernelPresentations.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FreeCokernelExplicit}=\\operatorname{FreeCokernelPresentation}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{FreeCokernelInput}(X),\\ \\operatorname{FreeCokernelExplicit}(y)=\\operatorname{FreeCokernelPresentation}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

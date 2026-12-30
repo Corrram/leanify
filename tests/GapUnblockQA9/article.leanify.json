@@ -211,7 +211,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockQA9",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockQA9.Proofs",
  "definitions": [],
  "claims":
@@ -223,7 +223,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QASmoothLocus}(z),\\ \\operatorname{QAPrimeSpec}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QASmoothLocus}_{X}(z),\\ \\operatorname{QAPrimeSpec}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -245,7 +245,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAEtaleLocus}(z),\\ \\operatorname{QAPrimeSpec}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAEtaleLocus}_{X}(z),\\ \\operatorname{QAPrimeSpec}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -267,7 +267,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAUnramifiedLocus}(z),\\ \\operatorname{QAPrimeSpec}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAUnramifiedLocus}_{X}(z),\\ \\operatorname{QAPrimeSpec}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -289,7 +289,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(y),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y(s),\\ (b\\in X\\to \\mathrm{Prop}\\,[\\operatorname{QALocalDenominator}(s)(b)]\\mapsto \\operatorname{QALocalizedMk}(z\\,s)(s)(b))(y)=\\operatorname{QALocalizedOne}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(y),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y(s),\\ \\operatorname{QALocalizedMk}(z\\,s)(s)(y)=\\operatorname{QALocalizedOne}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",

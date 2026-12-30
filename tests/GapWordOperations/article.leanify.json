@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapWordOperations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWordOperations.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ZipWordLetter}=\\operatorname{ZipWordValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{ZipAtVector}(X),\\ \\operatorname{ZipWordLetter}(y)=\\operatorname{ZipWordValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MapWordLetter}=\\operatorname{MapWordValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MapAtVector}(X),\\ \\operatorname{MapWordLetter}(y)=\\operatorname{MapWordValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RepeatWordLetter}=\\operatorname{RepeatWordValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{ConstantAtVector}(X),\\ \\operatorname{RepeatWordLetter}(y)=\\operatorname{RepeatWordValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -328,7 +328,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapSortJF56",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF56.Proofs",
  "definitions": [],
  "claims":
@@ -480,7 +480,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(y)(s),\\ \\forall t\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(x)(t),\\ \\forall a\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(x)(a),\\ \\operatorname{IsOpenImmersion}(z)\\Rightarrow a=\\operatorname{OpenPreimage}(s)(z)\\land \\operatorname{OpenSubschemeLe}(a)(t)\\Rightarrow \\operatorname{IsOpenImmersion}((q\\in \\operatorname{JFOpenSubschemeOf}\\,[\\operatorname{OpenPreimageDom}(t)(q)(z)]\\mapsto \\operatorname{RestrictFromTo}(z)(t)(q))(s))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(y)(s),\\ \\forall t\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(x)(t),\\ \\forall a\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(x)(a),\\ \\operatorname{IsOpenImmersion}(z)\\land a=\\operatorname{OpenPreimage}(s)(z)\\land \\operatorname{OpenSubschemeLe}(a)(t)\\Rightarrow \\operatorname{IsOpenImmersion}(\\operatorname{RestrictFromTo}(z)(t)(s))",
    "rank": 0,
    "premises": [],
    "note": "",

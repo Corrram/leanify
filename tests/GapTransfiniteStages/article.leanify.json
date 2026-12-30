@@ -94,7 +94,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTransfiniteStages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTransfiniteStages.Proofs",
  "definitions": [],
  "claims":
@@ -128,7 +128,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PDnZero}=\\operatorname{PDnStart}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPDnIterOf}(X),\\ \\operatorname{PDnZero}(y)=\\operatorname{PDnStart}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

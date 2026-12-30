@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEquivalenceCancellation",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEquivalenceCancellation.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{EZQcUnitCancel}=\\operatorname{EZQcUnitMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEZQcUnitOf}(X),\\ \\operatorname{EZQcUnitCancel}(y)=\\operatorname{EZQcUnitMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{EZQcCounitCancel}=\\operatorname{EZQcCounitMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEZQcCounitOf}(X),\\ \\operatorname{EZQcCounitCancel}(y)=\\operatorname{EZQcCounitMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

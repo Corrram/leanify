@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfIdempotentAssembly",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapImagesOfIdempotentAssembly.Proofs",
  "definitions": [],
  "claims":

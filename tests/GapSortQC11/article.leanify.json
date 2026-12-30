@@ -185,7 +185,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortQC11",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortQC11.Proofs",
  "definitions": [],
  "claims":
@@ -220,7 +220,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{QCSubgraphOf}(X)\\text{ with }\\operatorname{SubgraphIn}(y)(z),\\ \\sqsubseteq(\\operatorname{SubgraphSpanningCoe}(z))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{QCSubgraphOf}(X)\\text{ with }\\operatorname{SubgraphIn}(y)(z),\\ \\operatorname{SubgraphSpanningCoe}(z)\\sqsubseteq y",
    "rank": 0,
    "premises": [],
    "note": "",

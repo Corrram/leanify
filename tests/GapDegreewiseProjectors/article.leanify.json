@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDegreewiseProjectors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDegreewiseProjectors.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{DegPChainCompleted}=\\operatorname{DegPChainDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDegPChainDataOf}(X),\\ \\operatorname{DegPChainCompleted}(y)=\\operatorname{DegPChainDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{DegPCochainCompleted}=\\operatorname{DegPCochainDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDegPCochainDataOf}(X),\\ \\operatorname{DegPCochainCompleted}(y)=\\operatorname{DegPCochainDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -380,7 +380,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapCatVY3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatVY3.Proofs",
  "definitions": [],
  "claims":
@@ -590,7 +590,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{VYLeftDualStructuresOf}(X)\\text{ with }\\operatorname{HasLeftDual}(z)(y),\\ \\operatorname{IsIso}((a\\mapsto \\operatorname{leftAdjointMate}(\\mathrm{id}(y))(z)(a))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{VYLeftDualStructuresOf}(X)\\text{ with }\\operatorname{HasLeftDual}(z)(y),\\ \\operatorname{IsIso}(\\operatorname{leftAdjointMate}(\\mathrm{id}(y))(z)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -612,7 +612,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{VYRightDualStructuresOf}(X)\\text{ with }\\operatorname{HasRightDual}(z)(y),\\ \\operatorname{IsIso}((a\\mapsto \\operatorname{rightAdjointMate}(\\mathrm{id}(y))(z)(a))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{VYRightDualStructuresOf}(X)\\text{ with }\\operatorname{HasRightDual}(z)(y),\\ \\operatorname{IsIso}(\\operatorname{rightAdjointMate}(\\mathrm{id}(y))(z)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -657,7 +657,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{VYStructureMorphismsOf}(X)\\text{ with }\\operatorname{OverClassOf}(t)(y)\\land \\operatorname{OverClassOver}(t)(s),\\ \\forall a\\in \\operatorname{VYStructureMorphismsOf}(X)\\text{ with }\\operatorname{OverClassOf}(a)(z)\\land \\operatorname{OverClassOver}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(y)\\land \\operatorname{target}(b)(z),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(s),\\ \\operatorname{HomIsOver}(t)(a)(b)\\Rightarrow p=\\operatorname{over}(t)\\Rightarrow q=\\operatorname{over}(a)\\Rightarrow q\\circ b=p",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{VYStructureMorphismsOf}(X)\\text{ with }\\operatorname{OverClassOf}(t)(y)\\land \\operatorname{OverClassOver}(t)(s),\\ \\forall a\\in \\operatorname{VYStructureMorphismsOf}(X)\\text{ with }\\operatorname{OverClassOf}(a)(z)\\land \\operatorname{OverClassOver}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(y)\\land \\operatorname{target}(b)(z),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(s),\\ \\operatorname{HomIsOver}(t)(a)(b)\\land p=\\operatorname{over}(t)\\land q=\\operatorname{over}(a)\\Rightarrow q\\circ b=p",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDirectedHahnSystems",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDirectedHahnSystems.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\operatorname{HahnDirectedDomain}=\\operatorname{HahnDirectedMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{HahnDirectedSystem}(X),\\ \\operatorname{HahnDirectedDomain}(y)=\\operatorname{HahnDirectedMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\operatorname{HahnKnownOrder}=\\operatorname{HahnKnownLinear}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{HahnKnownPoint}(X),\\ \\operatorname{HahnKnownOrder}(y)=\\operatorname{HahnKnownLinear}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

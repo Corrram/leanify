@@ -393,7 +393,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJA13",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA13.Proofs",
  "definitions": [],
  "claims":
@@ -406,7 +406,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{TrivSqZeroExt}(X)(Y),\\ \\forall s\\in \\operatorname{TrivSqZeroExt}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }z=\\operatorname{JATrivExtInr}(t)\\land s=\\operatorname{JATrivExtInr}(a),\\ \\operatorname{JATrivExtSnd}(\\operatorname{JATrivExtMul}(z)(s))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{TrivSqZeroExt}(X)(Y),\\ \\forall s\\in \\operatorname{TrivSqZeroExt}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }z=\\operatorname{JATrivExtInr}_{X}(t)\\land s=\\operatorname{JATrivExtInr}_{X}(a),\\ \\operatorname{JATrivExtSnd}(\\operatorname{JATrivExtMul}(z)(s))=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -451,7 +451,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{TrivSqZeroExt}(X)(Y),\\ \\forall s\\in \\operatorname{TrivSqZeroExt}(X)(Y),\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }z=\\operatorname{JATrivExtInl}(t)\\land s=\\operatorname{JATrivExtInr}(a),\\ \\operatorname{JATrivExtSnd}(\\operatorname{JATrivExtMul}(z)(s))=t\\,a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{TrivSqZeroExt}(X)(Y),\\ \\forall s\\in \\operatorname{TrivSqZeroExt}(X)(Y),\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }z=\\operatorname{JATrivExtInl}_{Y}(t)\\land s=\\operatorname{JATrivExtInr}_{X}(a),\\ \\operatorname{JATrivExtSnd}(\\operatorname{JATrivExtMul}(z)(s))=t\\,a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -474,7 +474,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{KaehlerDifferential}(X)(Y),\\ \\forall a\\in \\operatorname{KaehlerDifferential}(X)(Y)\\text{ with }t=\\operatorname{JAUnivDeriv}(z)\\land a=\\operatorname{JAUnivDeriv}(s),\\ \\operatorname{JARelDiffAdd}(t)(a)=\\operatorname{JAUnivDeriv}(z+s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{KaehlerDifferential}(X)(Y),\\ \\forall a\\in \\operatorname{KaehlerDifferential}(X)(Y)\\text{ with }t=\\operatorname{JAUnivDeriv}_{X}(z)\\land a=\\operatorname{JAUnivDeriv}_{X}(s),\\ \\operatorname{JARelDiffAdd}(t)(a)=\\operatorname{JAUnivDeriv}_{X}(z+s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -496,7 +496,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{KaehlerDifferential}(X)(Y)\\text{ with }s=\\operatorname{JAUnivDeriv}(z),\\ \\operatorname{JARelDiffNeg}(s)=\\operatorname{JAUnivDeriv}(-z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{KaehlerDifferential}(X)(Y)\\text{ with }s=\\operatorname{JAUnivDeriv}_{X}(z),\\ \\operatorname{JARelDiffNeg}(s)=\\operatorname{JAUnivDeriv}_{X}(-z)",
    "rank": 0,
    "premises": [],
    "note": "",

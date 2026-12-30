@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapEquivariantLieTensors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEquivariantLieTensors.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{EquivariantLieTensorLinear}=\\operatorname{EquivariantLieTensorDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{EquivariantLieTensor}(X)(Y),\\ \\operatorname{EquivariantLieTensorLinear}(z)=\\operatorname{EquivariantLieTensorDirect}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{EquivariantLieTensorLie}=\\operatorname{EquivariantLieTensorDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{EquivariantLieTensor}(X)(Y),\\ \\operatorname{EquivariantLieTensorLie}(z)=\\operatorname{EquivariantLieTensorDirect}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{IdealTensorEvaluationMap}=\\operatorname{IdealTensorEvaluationFactors}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{IdealTensorEvaluation}(X)(Y),\\ \\operatorname{IdealTensorEvaluationMap}(z)=\\operatorname{IdealTensorEvaluationFactors}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

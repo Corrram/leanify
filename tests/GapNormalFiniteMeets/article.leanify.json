@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapNormalFiniteMeets",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNormalFiniteMeets.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{PairedFiniteIndexNormalSubgroupIntersection}=\\operatorname{PairedFiniteIndexNormalSubgroupMeet}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{PairedFiniteIndexNormalSubgroup}(X),\\ \\operatorname{PairedFiniteIndexNormalSubgroupIntersection}(y)=\\operatorname{PairedFiniteIndexNormalSubgroupMeet}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{PairedFiniteIndexNormalAddSubgroupIntersection}=\\operatorname{PairedFiniteIndexNormalAddSubgroupMeet}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{PairedFiniteIndexNormalAddSubgroup}(X),\\ \\operatorname{PairedFiniteIndexNormalAddSubgroupIntersection}(y)=\\operatorname{PairedFiniteIndexNormalAddSubgroupMeet}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

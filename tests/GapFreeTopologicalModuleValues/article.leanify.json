@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFreeTopologicalModuleValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeTopologicalModuleValues.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\operatorname{FreeTopologicalFunctor}=\\operatorname{FreeTopologicalMorphism}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{FreeTopologicalInput}(X),\\ \\operatorname{FreeTopologicalFunctor}(y)=\\operatorname{FreeTopologicalMorphism}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\operatorname{FreeTopologicalFinsupp}=\\operatorname{FreeTopologicalMorphism}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{FreeTopologicalInput}(X),\\ \\operatorname{FreeTopologicalFinsupp}(y)=\\operatorname{FreeTopologicalMorphism}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

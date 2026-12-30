@@ -211,7 +211,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapSortJF2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF2.Proofs",
  "definitions": [],
  "claims":
@@ -336,7 +336,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFAffinePointOf}(X),\\ \\forall s\\in \\operatorname{JFAffinePointOf}(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in X,\\ \\forall q\\in X,\\ \\operatorname{AffineEquation}(y)(z)\\Rightarrow \\operatorname{AffineEquation}(y)(s)\\Rightarrow z=\\operatorname{AffinePointMk}(a)(b)\\Rightarrow s=\\operatorname{AffinePointMk}(p)(q)\\Rightarrow \\neg (a=p)\\land t=(m\\in \\operatorname{JFWeierstrassCurveOf}(X)\\,[\\operatorname{AffineSlopeDom}(z)(s)(m)]\\mapsto \\operatorname{AffineSlope}(z)(s)(m))(y)\\Rightarrow t\\,(a-p)=b-q",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFAffinePointOf}(X),\\ \\forall s\\in \\operatorname{JFAffinePointOf}(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in X,\\ \\forall q\\in X,\\ \\operatorname{AffineEquation}(y)(z)\\land \\operatorname{AffineEquation}(y)(s)\\land z=\\operatorname{AffinePointMk}(a)(b)\\land s=\\operatorname{AffinePointMk}(p)(q)\\land \\neg (a=p)\\land t=\\operatorname{AffineSlope}(z)(s)(y)\\Rightarrow t\\,(a-p)=b-q",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -360,7 +360,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFAffinePointOf}(X),\\ \\forall s\\in \\operatorname{JFAffinePointOf}(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\operatorname{AffineNonsingular}(y)(z)\\Rightarrow \\operatorname{AffineNonsingular}(y)(s)\\Rightarrow t=\\operatorname{AffineX}(z)\\Rightarrow a=\\operatorname{AffineX}(s)\\Rightarrow \\neg (t=a)\\Rightarrow \\operatorname{AffineNonsingular}(y)((q\\in \\operatorname{JFWeierstrassCurveOf}(X)\\,[\\operatorname{AffineSlopeDom}(z)(s)(q)]\\mapsto \\operatorname{AffineSum}(z)(s)(q))(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFAffinePointOf}(X),\\ \\forall s\\in \\operatorname{JFAffinePointOf}(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\operatorname{AffineNonsingular}(y)(z)\\land \\operatorname{AffineNonsingular}(y)(s)\\land t=\\operatorname{AffineX}(z)\\land a=\\operatorname{AffineX}(s)\\land \\neg (t=a)\\Rightarrow \\operatorname{AffineNonsingular}(y)(\\operatorname{AffineSum}(z)(s)(y))",
    "rank": 0,
    "premises": [],
    "note": "",

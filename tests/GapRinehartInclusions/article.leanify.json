@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapRinehartInclusions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRinehartInclusions.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{RinehartPointAnchor}=\\operatorname{RinehartPointDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{RinehartPoint}(X),\\ \\operatorname{RinehartPointAnchor}(y)=\\operatorname{RinehartPointDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{RinehartPointLinear}=\\operatorname{RinehartPointDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{RinehartPoint}(X),\\ \\operatorname{RinehartPointLinear}(y)=\\operatorname{RinehartPointDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{RinehartPointComposite}=\\operatorname{RinehartPointDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{RinehartPoint}(X),\\ \\operatorname{RinehartPointComposite}(y)=\\operatorname{RinehartPointDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{RinehartPointLie}=\\operatorname{RinehartPointDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{RinehartPoint}(X),\\ \\operatorname{RinehartPointLie}(y)=\\operatorname{RinehartPointDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

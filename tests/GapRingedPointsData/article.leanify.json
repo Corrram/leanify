@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapRingedPointsData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRingedPointsData.Proofs",
  "definitions": [],
  "claims":

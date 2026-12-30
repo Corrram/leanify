@@ -263,7 +263,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSortJF82",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF82.Proofs",
  "definitions": [],
  "claims":
@@ -298,7 +298,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCurveFunctionOf}(X)\\text{ with }\\operatorname{CurveFunctionOn}(y)(z),\\ \\forall s\\in \\operatorname{Polynomial}(\\operatorname{Polynomial}(X)),\\ \\forall t\\in \\operatorname{JFCurveIdealOf}(X)\\text{ with }\\operatorname{CurveIdealOn}(y)(t),\\ s=\\operatorname{AffinePolynomial}(y)\\Rightarrow z=\\operatorname{CurveFunctionMk}(s)(y)\\Rightarrow \\operatorname{CurveFunctionMem}(t)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCurveFunctionOf}(X)\\text{ with }\\operatorname{CurveFunctionOn}(y)(z),\\ \\forall s\\in \\operatorname{Polynomial}(\\operatorname{Polynomial}(X)),\\ \\forall t\\in \\operatorname{JFCurveIdealOf}(X)\\text{ with }\\operatorname{CurveIdealOn}(y)(t),\\ s=\\operatorname{AffinePolynomial}(y)\\land z=\\operatorname{CurveFunctionMk}(s)(y)\\Rightarrow \\operatorname{CurveFunctionMem}(t)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

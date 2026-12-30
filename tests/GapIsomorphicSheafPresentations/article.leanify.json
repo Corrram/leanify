@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIsomorphicSheafPresentations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIsomorphicSheafPresentations.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsomorphicGeneratorFromPresentation}=\\operatorname{IsomorphicGeneratorByEquiv}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{IsomorphicGeneratorData}(X),\\ \\operatorname{IsomorphicGeneratorFromPresentation}(y)=\\operatorname{IsomorphicGeneratorByEquiv}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

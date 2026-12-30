@@ -211,7 +211,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB16",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB16.Proofs",
  "definitions": [],
  "claims":
@@ -224,7 +224,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{JBKolmogorovOf}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(S)\\land \\operatorname{JBKolmogorovOf}(Y)(S)\\Rightarrow \\forall t\\in X\\to Y\\text{ with }\\operatorname{Continuous}(t),\\ \\forall a\\text{ with }a=(q\\in S\\to \\mathrm{Prop}\\,[\\operatorname{JBKolmogorovMapDomOf}(t)]\\mapsto \\operatorname{JBKolmogorovMapOf}(t))(b\\mapsto \\top),\\ \\operatorname{Continuous}(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{JBKolmogorovOf}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(S)\\land \\operatorname{JBKolmogorovOf}(Y)(S)\\Rightarrow \\forall t\\in X\\to Y\\text{ with }\\operatorname{Continuous}(t),\\ \\forall a\\text{ with }a=\\operatorname{JBKolmogorovMapOf}_{Z,S}(t),\\ \\operatorname{Continuous}(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -248,7 +248,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{JBOnePointOf}(Y)(Z)\\Rightarrow \\forall s\\in X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to Z,\\ \\forall b\\in Z\\to X,\\ \\forall p\\in Z\\text{ with }p=\\operatorname{JBInfinityOf}(Z,Y),\\ b=(k\\mapsto \\operatorname{JBOnePointExtendOf}(t)(k))(s)\\Rightarrow b(p)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{JBOnePointOf}(Y)(Z)\\Rightarrow \\forall s\\in X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to Z,\\ \\forall b\\in Z\\to X,\\ \\forall p\\in Z\\text{ with }p=\\operatorname{JBInfinityOf}(Z,Y),\\ b=\\operatorname{JBOnePointExtendOf}_{Z}(t)(s)\\Rightarrow b(p)=s",
    "rank": 0,
    "premises": [],
    "note": "",

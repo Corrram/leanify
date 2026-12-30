@@ -224,7 +224,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapDeviceJE17",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE17.Proofs",
  "definitions": [],
  "claims":
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETStructureOf}(Y),\\ \\forall s\\in Y,\\ (b\\mapsto \\operatorname{TStrGE}(b)(x)(z))((b\\mapsto \\operatorname{TruncGE}(s)(x)(b))(z))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETStructureOf}(Y),\\ \\forall s\\in Y,\\ \\operatorname{TStrGE}(\\operatorname{TruncGE}(s)(x)(z))(x)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -260,7 +260,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETStructureOf}(Y),\\ \\forall s\\in Y,\\ (b\\mapsto \\operatorname{TStrLE}(b)(x)(z))((b\\mapsto \\operatorname{TruncLT}(s)(x+1)(b))(z))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETStructureOf}(Y),\\ \\forall s\\in Y,\\ \\operatorname{TStrLE}(\\operatorname{TruncLT}(s)(x+1)(z))(x)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -284,7 +284,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETStructureOf}(Y),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }t=(p\\mapsto \\operatorname{TruncGT}(s)(x)(p))(z),\\ \\operatorname{IsIsomorphic}((p\\mapsto \\operatorname{TruncGE}(s)(x+1)(p))(z))(t)",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETStructureOf}(Y),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{TruncGT}(s)(x)(z),\\ \\operatorname{IsIsomorphic}(\\operatorname{TruncGE}(s)(x+1)(z))(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -308,7 +308,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETStructureOf}(Y),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }t=(p\\mapsto \\operatorname{TruncLE}(s)(x)(p))(z),\\ \\operatorname{IsIsomorphic}((p\\mapsto \\operatorname{TruncLT}(s)(x+1)(p))(z))(t)",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETStructureOf}(Y),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{TruncLE}(s)(x)(z),\\ \\operatorname{IsIsomorphic}(\\operatorname{TruncLT}(s)(x+1)(z))(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -332,7 +332,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETStructureOf}(Y),\\ \\forall s\\in Y\\text{ with }(b\\mapsto \\operatorname{TStrLE}(b)(x)(z))(s),\\ \\operatorname{IsZero}((b\\mapsto \\operatorname{TruncGE}(s)(x+1)(b))(z))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETStructureOf}(Y),\\ \\forall s\\in Y\\text{ with }\\operatorname{TStrLE}(s)(x)(z),\\ \\operatorname{IsZero}(\\operatorname{TruncGE}(s)(x+1)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -356,7 +356,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{PretriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{JETStructureOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }a=(w\\mapsto \\operatorname{TruncLE}(t)(y)(w))(s)\\land b=(w\\mapsto \\operatorname{TruncGE}(a)(x)(w))(s),\\ \\operatorname{IsIsomorphic}(\\operatorname{TruncGELE}(t)(x)(y)(s))(b)",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{PretriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{JETStructureOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }a=\\operatorname{TruncLE}(t)(y)(s)\\land b=\\operatorname{TruncGE}(a)(x)(s),\\ \\operatorname{IsIsomorphic}(\\operatorname{TruncGELE}(t)(x)(y)(s))(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -403,7 +403,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{TriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{JETStructureOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }a=(w\\mapsto \\operatorname{TruncGE}(t)(x)(w))(s)\\land b=(w\\mapsto \\operatorname{TruncLE}(a)(y)(w))(s),\\ \\operatorname{IsIsomorphic}(\\operatorname{TruncGELE}(t)(x)(y)(s))(b)",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{TriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{JETStructureOf}(Z),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }a=\\operatorname{TruncGE}(t)(x)(s)\\land b=\\operatorname{TruncLE}(a)(y)(s),\\ \\operatorname{IsIsomorphic}(\\operatorname{TruncGELE}(t)(x)(y)(s))(b)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -406,7 +406,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapNewDevT4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNewDevT4.Proofs",
  "definitions": [],
  "claims":
@@ -596,7 +596,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{chartAt.source}(z)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{chartAt.source}_{X}(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -618,7 +618,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\to X\\text{ with }(\\forall t\\in Y,\\ s(t)=\\operatorname{chartAt}(z)(t)),\\ \\operatorname{chartAt.target}(z)(s(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\to X\\text{ with }(\\forall t\\in Y,\\ s(t)=\\operatorname{chartAt}_{X}(z)(t)),\\ \\operatorname{chartAt.target}(z)(s(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -641,7 +641,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\to X\\text{ with }(\\forall t\\in Y,\\ s(t)=\\operatorname{chartAt}(z)(t)),\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{chartAt.source}(z)(a)),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{chartAt.target}(z)(b)),\\ \\operatorname{OpenPartialHomeomorph}(t)(a)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\to X\\text{ with }(\\forall t\\in Y,\\ s(t)=\\operatorname{chartAt}_{X}(z)(t)),\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{chartAt.source}_{X}(z)(a)),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{chartAt.target}(z)(b)),\\ \\operatorname{OpenPartialHomeomorph}(t)(a)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -663,7 +663,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\to X\\text{ with }(\\forall t\\in Y,\\ s(t)=\\operatorname{chartAt}(z)(t)),\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{chartAt.source}(z)(a)),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{chartAt.target}(z)(b)),\\ \\operatorname{atlas}(t)(a)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\to X\\text{ with }(\\forall t\\in Y,\\ s(t)=\\operatorname{chartAt}_{X}(z)(t)),\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{chartAt.source}_{X}(z)(a)),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{chartAt.target}(z)(b)),\\ \\operatorname{atlas}(t)(a)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

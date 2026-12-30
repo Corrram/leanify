@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapMonColimitFactorizations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonColimitFactorizations.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MonDiagramFactor}=\\operatorname{MonDiagramLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{MonDiagramCoconeTerm}(X),\\ \\operatorname{MonDiagramFactor}(y)=\\operatorname{MonDiagramLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MonDiagramDesc}=\\operatorname{MonDiagramLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{MonDiagramCoconeTerm}(X),\\ \\operatorname{MonDiagramDesc}(y)=\\operatorname{MonDiagramLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MonDiagramUniversal}=\\operatorname{MonDiagramLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{MonDiagramCoconeTerm}(X),\\ \\operatorname{MonDiagramUniversal}(y)=\\operatorname{MonDiagramLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MonDiagramByHom}=\\operatorname{MonDiagramByFunction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{MonDiagramSection}(X),\\ \\operatorname{MonDiagramByHom}(y)=\\operatorname{MonDiagramByFunction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -233,7 +233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MonDiagramByLeg}=\\operatorname{MonDiagramByFunction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{MonDiagramSection}(X),\\ \\operatorname{MonDiagramByLeg}(y)=\\operatorname{MonDiagramByFunction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

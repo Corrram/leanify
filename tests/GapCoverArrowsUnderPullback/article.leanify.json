@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoverArrowsUnderPullback",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoverArrowsUnderPullback.Proofs",
  "definitions": [],
  "claims":

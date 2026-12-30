@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAddFractionDescent",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddFractionDescent.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\operatorname{AddFractionEvaluationPair}=\\operatorname{AddFractionEvaluationRaw}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddFractionEvaluation}(X),\\ \\operatorname{AddFractionEvaluationPair}(y)=\\operatorname{AddFractionEvaluationRaw}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\operatorname{AddFractionEvaluationLeft}=\\operatorname{AddFractionEvaluationRaw}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddFractionEvaluation}(X),\\ \\operatorname{AddFractionEvaluationLeft}(y)=\\operatorname{AddFractionEvaluationRaw}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

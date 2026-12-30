@@ -120,7 +120,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapCatJD13",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD13.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommMonOf}(X)(Y)\\land \\operatorname{JDIsCommMon}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDForgetCommMon}(t\\mapsto \\top)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommMonOf}(X)(Y)\\land \\operatorname{JDIsCommMon}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDForgetCommMon}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDForgetCommGrp}(t\\mapsto \\top)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDForgetCommGrp}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -177,7 +177,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommMonOf}(X)(Y)\\land \\operatorname{JDIsCommMon}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(X)(T)\\land \\operatorname{JDIsMon}(T,X)\\Rightarrow \\forall a\\in T,\\ \\operatorname{Full}(\\operatorname{JDForgetCommMonMon}(b\\mapsto \\top)(b\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommMonOf}(X)(Y)\\land \\operatorname{JDIsCommMon}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(X)(T)\\land \\operatorname{JDIsMon}(T,X)\\Rightarrow \\forall a\\in T,\\ \\operatorname{Full}(\\operatorname{JDForgetCommMonMon}_{X}(Y)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -200,7 +200,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDGrpOf}(X)(T)\\land \\operatorname{JDIsGrp}(T,X)\\Rightarrow \\forall a\\in T,\\ \\operatorname{Full}(\\operatorname{JDForgetCommGrpGrp}(b\\mapsto \\top)(b\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDGrpOf}(X)(T)\\land \\operatorname{JDIsGrp}(T,X)\\Rightarrow \\forall a\\in T,\\ \\operatorname{Full}(\\operatorname{JDForgetCommGrpGrp}_{X}(Y)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -223,7 +223,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDCommMonOf}(X)(T)\\land \\operatorname{JDIsCommMon}(T,X)\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T,\\ \\operatorname{Full}(\\operatorname{JDForgetCommGrpCommMon}(p\\mapsto \\top)(p\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDCommMonOf}(X)(T)\\land \\operatorname{JDIsCommMon}(T,X)\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T,\\ \\operatorname{Full}(\\operatorname{JDForgetCommGrpCommMon}_{X}(Y)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -246,7 +246,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommMonOf}(X)(Y)\\land \\operatorname{JDIsCommMon}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(X)(T)\\land \\operatorname{JDIsMon}(T,X)\\Rightarrow \\forall a\\in T\\text{ with }a=\\operatorname{JDUnderCommMonMon}(z)((b\\mapsto \\top))\\land \\operatorname{IsIsomorphic}(\\operatorname{JDUnderCommMonMon}(s)((b\\mapsto \\top)))(a),\\ \\operatorname{IsIsomorphic}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommMonOf}(X)(Y)\\land \\operatorname{JDIsCommMon}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(X)(T)\\land \\operatorname{JDIsMon}(T,X)\\Rightarrow \\forall a\\in T\\text{ with }a=\\operatorname{JDUnderCommMonMon}_{X}(z)(T)\\land \\operatorname{IsIsomorphic}(\\operatorname{JDUnderCommMonMon}_{X}(s)(T))(a),\\ \\operatorname{IsIsomorphic}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -269,7 +269,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDGrpOf}(X)(T)\\land \\operatorname{JDIsGrp}(T,X)\\Rightarrow \\forall a\\in T\\text{ with }a=\\operatorname{JDUnderCommGrpGrp}(z)((b\\mapsto \\top))\\land \\operatorname{IsIsomorphic}(\\operatorname{JDUnderCommGrpGrp}(s)((b\\mapsto \\top)))(a),\\ \\operatorname{IsIsomorphic}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDGrpOf}(X)(T)\\land \\operatorname{JDIsGrp}(T,X)\\Rightarrow \\forall a\\in T\\text{ with }a=\\operatorname{JDUnderCommGrpGrp}_{X}(z)(T)\\land \\operatorname{IsIsomorphic}(\\operatorname{JDUnderCommGrpGrp}_{X}(s)(T))(a),\\ \\operatorname{IsIsomorphic}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -292,7 +292,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDCommMonOf}(X)(T)\\land \\operatorname{JDIsCommMon}(T,X)\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T,\\ a=\\operatorname{JDUnderCommGrpCommMon}(z)((p\\mapsto \\top))\\land \\operatorname{IsIsomorphic}(\\operatorname{JDUnderCommGrpCommMon}(s)((p\\mapsto \\top)))(a)\\Rightarrow \\operatorname{IsIsomorphic}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDCommMonOf}(X)(T)\\land \\operatorname{JDIsCommMon}(T,X)\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T,\\ a=\\operatorname{JDUnderCommGrpCommMon}_{X}(z)(T)\\land \\operatorname{IsIsomorphic}(\\operatorname{JDUnderCommGrpCommMon}_{X}(s)(T))(a)\\Rightarrow \\operatorname{IsIsomorphic}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

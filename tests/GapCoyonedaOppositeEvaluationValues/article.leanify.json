@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoyonedaOppositeEvaluationValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoyonedaOppositeEvaluationValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CyOpEvVQMapped}=\\operatorname{CyOpEvVQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCyOpEvVQInputOf}(X),\\ \\operatorname{CyOpEvVQMapped}(y)=\\operatorname{CyOpEvVQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

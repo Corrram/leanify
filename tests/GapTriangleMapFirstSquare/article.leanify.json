@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTriangleMapFirstSquare",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTriangleMapFirstSquare.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3292QMapped}=\\operatorname{NewCat3292QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3292QInputOf}(X),\\ \\operatorname{NewCat3292QMapped}(y)=\\operatorname{NewCat3292QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

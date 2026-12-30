@@ -68,7 +68,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSortJF48",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF48.Proofs",
  "definitions": [],
  "claims":
@@ -80,7 +80,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{PreservesColimits}(\\operatorname{FreeMonFunctor}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{PreservesColimits}(\\operatorname{FreeMonFunctor}(\\operatorname{JFSetCatOf})(\\operatorname{JFMonCatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -101,7 +101,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{LZGrpCatOf})(\\operatorname{JFSetCatOf})\\text{ with }x=\\operatorname{ForgetGrpSet}(y\\mapsto \\top)(y\\mapsto \\top),\\ \\operatorname{Adjunction}(\\operatorname{FreeGrpFunctor}(y\\mapsto \\top)(y\\mapsto \\top))(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{LZGrpCatOf})(\\operatorname{JFSetCatOf})\\text{ with }x=\\operatorname{ForgetGrpSet}(\\operatorname{LZGrpCatOf})(\\operatorname{JFSetCatOf}),\\ \\operatorname{Adjunction}(\\operatorname{FreeGrpFunctor}(\\operatorname{JFSetCatOf})(\\operatorname{LZGrpCatOf}))(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -123,7 +123,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFMonCatOf})(\\operatorname{LZGrpCatOf})\\text{ with }x=\\operatorname{UnitsMonFunctor}(y\\mapsto \\top)(y\\mapsto \\top),\\ \\operatorname{Adjunction}(\\operatorname{ForgetGrpMon}(y\\mapsto \\top)(y\\mapsto \\top))(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFMonCatOf})(\\operatorname{LZGrpCatOf})\\text{ with }x=\\operatorname{UnitsMonFunctor}(\\operatorname{JFMonCatOf})(\\operatorname{LZGrpCatOf}),\\ \\operatorname{Adjunction}(\\operatorname{ForgetGrpMon}(\\operatorname{LZGrpCatOf})(\\operatorname{JFMonCatOf}))(x)",
    "rank": 0,
    "premises": [],
    "note": "",

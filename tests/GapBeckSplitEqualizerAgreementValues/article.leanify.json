@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBeckSplitEqualizerAgreementValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBeckSplitEqualizerAgreementValues.Proofs",
  "definitions": [],
  "claims":

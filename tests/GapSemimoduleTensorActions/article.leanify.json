@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSemimoduleTensorActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSemimoduleTensorActions.Proofs",
  "definitions": [],
  "claims":
@@ -249,7 +249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{SemimoduleTensorSet}=\\operatorname{SemimoduleTensorImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{SemimoduleTensorInput}(X)(Y),\\ \\operatorname{SemimoduleTensorSet}(z)=\\operatorname{SemimoduleTensorImage}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{SemimoduleTensorAdd}=\\operatorname{SemimoduleTensorImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{SemimoduleTensorInput}(X)(Y),\\ \\operatorname{SemimoduleTensorAdd}(z)=\\operatorname{SemimoduleTensorImage}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -293,7 +293,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{SemimoduleTensorLinear}=\\operatorname{SemimoduleTensorImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{SemimoduleTensorInput}(X)(Y),\\ \\operatorname{SemimoduleTensorLinear}(z)=\\operatorname{SemimoduleTensorImage}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{SemimoduleTensorLeft}=\\operatorname{SemimoduleTensorImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{SemimoduleTensorInput}(X)(Y),\\ \\operatorname{SemimoduleTensorLeft}(z)=\\operatorname{SemimoduleTensorImage}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -337,7 +337,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{SemimoduleTensorRight}=\\operatorname{SemimoduleTensorImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{SemimoduleTensorInput}(X)(Y),\\ \\operatorname{SemimoduleTensorRight}(z)=\\operatorname{SemimoduleTensorImage}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -359,7 +359,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{SemimoduleTensorSwap}=\\operatorname{SemimoduleTensorImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{SemimoduleTensorInput}(X)(Y),\\ \\operatorname{SemimoduleTensorSwap}(z)=\\operatorname{SemimoduleTensorImage}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

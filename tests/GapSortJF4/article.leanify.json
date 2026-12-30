@@ -133,7 +133,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortJF4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF4.Proofs",
  "definitions": [],
  "claims":
@@ -213,7 +213,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X)\\text{ with }\\operatorname{JacobianNonsingular}(y)(z)\\land \\operatorname{JacobianNonsingular}(y)(s),\\ \\operatorname{JacobianNonsingular}(y)((b\\in \\operatorname{JFWeierstrassCurveOf}(X)\\,[\\operatorname{JacobianNonsingular}(b)(z)\\land \\operatorname{JacobianNonsingular}(b)(s)]\\mapsto \\operatorname{JacobianSum}(z)(s)(b))(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X)\\text{ with }\\operatorname{JacobianNonsingular}(y)(z)\\land \\operatorname{JacobianNonsingular}(y)(s),\\ \\operatorname{JacobianNonsingular}(y)(\\operatorname{JacobianSum}(z)(s)(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -236,7 +236,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X),\\ \\operatorname{JacobianNonsingular}(y)(z)\\Rightarrow (b\\in \\operatorname{JFWeierstrassCurveOf}(X)\\,[\\operatorname{JacobianNonsingular}(b)(z)\\land \\operatorname{JacobianNonsingular}(b)(z)]\\mapsto \\operatorname{JacobianSum}(z)(z)(b))(y)=\\operatorname{JacobianDblXYZ}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X),\\ \\operatorname{JacobianNonsingular}(y)(z)\\Rightarrow \\operatorname{JacobianSum}(z)(z)(y)=\\operatorname{JacobianDblXYZ}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -259,7 +259,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X),\\ \\operatorname{JacobianNonsingular}(y)(z)\\Rightarrow \\operatorname{TripleZ}((b\\in \\operatorname{JFWeierstrassCurveOf}(X)\\,[\\operatorname{JacobianNonsingular}(b)(z)\\land \\operatorname{JacobianNonsingular}(b)(z)]\\mapsto \\operatorname{JacobianAddXYZ}(z)(z)(b))(y))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFCoordTripleOf}(X),\\ \\forall s\\in \\operatorname{JFCoordTripleOf}(X),\\ \\operatorname{JacobianNonsingular}(y)(z)\\Rightarrow \\operatorname{TripleZ}(\\operatorname{JacobianAddXYZ}(z)(z)(y))=0",
    "rank": 0,
    "premises": [],
    "note": "",

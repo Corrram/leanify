@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCharacteristicAutomorphismValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCharacteristicAutomorphismValues.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{MulRestrictedConjugate}=\\operatorname{MulConjugatedAmbient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MulCharacteristicMark}(X),\\ \\operatorname{MulRestrictedConjugate}(y)=\\operatorname{MulConjugatedAmbient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{MulConjugatedRestrictions}=\\operatorname{MulConjugatedAmbient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MulCharacteristicMark}(X),\\ \\operatorname{MulConjugatedRestrictions}(y)=\\operatorname{MulConjugatedAmbient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{AddRestrictedConjugate}=\\operatorname{AddConjugatedAmbient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddCharacteristicMark}(X),\\ \\operatorname{AddRestrictedConjugate}(y)=\\operatorname{AddConjugatedAmbient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{AddConjugatedRestrictions}=\\operatorname{AddConjugatedAmbient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddCharacteristicMark}(X),\\ \\operatorname{AddConjugatedRestrictions}(y)=\\operatorname{AddConjugatedAmbient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

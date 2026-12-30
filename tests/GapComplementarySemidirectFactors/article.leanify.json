@@ -133,7 +133,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapComplementarySemidirectFactors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapComplementarySemidirectFactors.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{ComplementaryElementViaHom}=\\operatorname{ComplementaryElementViaLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{ComplementaryGroupElement}(X),\\ \\operatorname{ComplementaryElementViaHom}(y)=\\operatorname{ComplementaryElementViaLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{ComplementaryElementViaEquiv}=\\operatorname{ComplementaryElementViaHom}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{ComplementaryGroupElement}(X),\\ \\operatorname{ComplementaryElementViaEquiv}(y)=\\operatorname{ComplementaryElementViaHom}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

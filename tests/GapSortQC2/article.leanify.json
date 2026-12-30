@@ -224,7 +224,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapSortQC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortQC2.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -352,7 +352,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{QCCardinalOf}(\\mathbb{R}),\\ \\forall s\\in \\operatorname{QCCardinalOf}(\\mathbb{R})\\text{ with }z=\\operatorname{Trdeg}((t\\mapsto \\top))((t\\mapsto \\top))\\land s=\\operatorname{CardMk}(t\\mapsto \\top),\\ \\operatorname{CardLe}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{QCCardinalOf}(\\mathbb{R}),\\ \\forall s\\in \\operatorname{QCCardinalOf}(\\mathbb{R})\\text{ with }z=\\operatorname{Trdeg}(Y)(X)\\land s=\\operatorname{CardMk}(Y),\\ \\operatorname{CardLe}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -376,7 +376,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{QCCardinalOf}(\\mathbb{R}),\\ \\forall s\\in \\operatorname{QCCardinalOf}(\\mathbb{R})\\text{ with }z=\\operatorname{SepDegree}((t\\mapsto \\top))((t\\mapsto \\top))\\land s=\\operatorname{InsepDegree}((t\\mapsto \\top))((t\\mapsto \\top)),\\ \\operatorname{CardMul}(z)(s)=\\operatorname{CardMul}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{QCCardinalOf}(\\mathbb{R}),\\ \\forall s\\in \\operatorname{QCCardinalOf}(\\mathbb{R})\\text{ with }z=\\operatorname{SepDegree}(Y)(X)\\land s=\\operatorname{InsepDegree}(Y)(X),\\ \\operatorname{CardMul}(z)(s)=\\operatorname{CardMul}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

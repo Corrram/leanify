@@ -81,7 +81,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCatJD4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD4.Proofs",
  "definitions": [],
  "claims":
@@ -94,7 +94,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDFreeGpdOf}(X)(S)\\land \\operatorname{JDIsFreeGpd}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDFreeGpdOf}(Y)(T)\\land \\operatorname{JDIsFreeGpd}(T,Y)\\Rightarrow \\operatorname{EssSurj}(z)\\Rightarrow \\operatorname{EssSurj}((p\\mapsto \\operatorname{JDMapFreeGpd}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDFreeGpdOf}(X)(S)\\land \\operatorname{JDIsFreeGpd}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDFreeGpdOf}(Y)(T)\\land \\operatorname{JDIsFreeGpd}(T,Y)\\land \\operatorname{EssSurj}(z)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDMapFreeGpd}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -116,7 +116,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDPathOf}(X)(A)\\land \\operatorname{JDIsPath}(A,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDPathComp}(b\\mapsto \\top)(b\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDPathOf}(X)(A)\\land \\operatorname{JDIsPath}(A,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDPathComp}(A)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -138,7 +138,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDPathOf}(X)(A)\\land \\operatorname{JDIsPath}(A,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDPathComp}(b\\mapsto \\top)(b\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDPathOf}(X)(A)\\land \\operatorname{JDIsPath}(A,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDPathComp}(A)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -161,7 +161,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDPathOf}(X)(A)\\land \\operatorname{JDIsPath}(A,X)\\Rightarrow \\operatorname{JDOneStep}(s)((b\\mapsto \\top))=\\operatorname{JDOneStep}(t)((b\\mapsto \\top))\\Rightarrow s=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDPathOf}(X)(A)\\land \\operatorname{JDIsPath}(A,X)\\land \\operatorname{JDOneStep}(s)(A)=\\operatorname{JDOneStep}(t)(A)\\Rightarrow s=t",
    "rank": 0,
    "premises": [],
    "note": "",

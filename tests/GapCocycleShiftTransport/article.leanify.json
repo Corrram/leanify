@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCocycleShiftTransport",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCocycleShiftTransport.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CocycleLeftShift}=\\operatorname{CocycleLeftTransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShiftedComplexCocycle}(X),\\ \\operatorname{CocycleLeftShift}(y)=\\operatorname{CocycleLeftTransport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CocycleLeftUnshift}=\\operatorname{ComplexOriginalCocycle}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShiftedComplexCocycle}(X),\\ \\operatorname{CocycleLeftUnshift}(y)=\\operatorname{ComplexOriginalCocycle}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CocycleRightShift}=\\operatorname{CocycleRightTransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShiftedComplexCocycle}(X),\\ \\operatorname{CocycleRightShift}(y)=\\operatorname{CocycleRightTransport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CocycleRightUnshift}=\\operatorname{ComplexOriginalCocycle}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ShiftedComplexCocycle}(X),\\ \\operatorname{CocycleRightUnshift}(y)=\\operatorname{ComplexOriginalCocycle}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

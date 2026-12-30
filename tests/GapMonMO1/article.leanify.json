@@ -315,7 +315,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapMonMO1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonMO1.Proofs",
  "definitions": [],
  "claims":
@@ -482,7 +482,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)((y\\otimes z)\\otimes s)\\land \\operatorname{target}(t)(y\\otimes (z\\otimes s)),\\ t=(p\\mapsto \\alpha_{y,z,p})(s)\\Rightarrow \\operatorname{IsIso}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)((y\\otimes z)\\otimes s)\\land \\operatorname{target}(t)(y\\otimes (z\\otimes s)),\\ t=\\alpha_{y,z,s}\\Rightarrow \\operatorname{IsIso}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -505,7 +505,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{VZFunctorCatOf}(X)(X)(Y)\\land \\operatorname{IsFunctorCategory}(Y,X,X)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z=\\operatorname{curriedTensor}(a\\mapsto \\top)\\Rightarrow z(s)(t)=s\\otimes t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{VZFunctorCatOf}(X)(X)(Y)\\land \\operatorname{IsFunctorCategory}(Y,X,X)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z=\\operatorname{curriedTensor}(X)\\Rightarrow z(s)(t)=s\\otimes t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -528,7 +528,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X)))\\land \\operatorname{SmallCategory}(Y))\\land \\operatorname{VZProdCatOf}(X)(X)(Y))\\land \\operatorname{IsProductCategory}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z=\\operatorname{tensor}(a\\mapsto \\top)\\Rightarrow z((s,t))=s\\otimes t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((z\\in X,s\\in X)\\mapsto (z,s)))\\land \\operatorname{SmallCategory}(Y))\\land \\operatorname{VZProdCatOf}(X)(X)(Y))\\land \\operatorname{IsProductCategory}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z=\\operatorname{tensor}(Y)\\Rightarrow z((s,t))=s\\otimes t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -550,7 +550,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{IsIso}(((p,q)\\mapsto \\operatorname{MOTensorMuOf}(y)(z)(p)(q))(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{IsIso}(\\operatorname{MOTensorMuOf}(y)(z)(s)(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -572,7 +572,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{IsIso}(((p,q)\\mapsto \\operatorname{MOTensorDeltaOf}(y)(z)(p)(q))(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{IsIso}(\\operatorname{MOTensorDeltaOf}(y)(z)(s)(t))",
    "rank": 0,
    "premises": [],
    "note": "",

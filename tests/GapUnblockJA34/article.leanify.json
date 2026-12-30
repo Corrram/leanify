@@ -146,7 +146,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJA34",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA34.Proofs",
  "definitions": [],
  "claims":
@@ -159,7 +159,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JARingHomClassOf},\\ \\forall y\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\to \\mathrm{Prop},\\ \\operatorname{JARHSchemeProperty}(x)(y)\\Rightarrow \\operatorname{JARHSchemeProperty}(x)(z)\\Rightarrow \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf}),\\ y(s)\\Leftrightarrow z(s)",
+   "\\forall x\\in \\operatorname{JARingHomClassOf},\\ \\forall y\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\to \\mathrm{Prop},\\ \\operatorname{JARHSchemeProperty}(x)(y)\\land \\operatorname{JARHSchemeProperty}(x)(z)\\Rightarrow \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf}),\\ y(s)\\Leftrightarrow z(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapOrdCatJC5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrdCatJC5.Proofs",
  "definitions": [],
  "claims":
@@ -273,7 +273,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCFinPartOrdOf},\\ \\forall y\\in \\operatorname{JCFinPartOrdOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCFinPartOrdOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\land \\operatorname{Finite}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\land \\operatorname{Finite}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{FinPartOrdInduced}(a)(z),\\ x=\\operatorname{FinPartOrdMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCFinPartOrdOf},\\ \\forall y\\in \\operatorname{JCFinPartOrdOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCFinPartOrdOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\land \\operatorname{Finite}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\land \\operatorname{Finite}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{FinPartOrdInduced}(a)(z),\\ x=\\operatorname{FinPartOrdMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -318,7 +318,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCFinBddDistLatOf},\\ \\forall y\\in \\operatorname{JCFinBddDistLatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCFinBddDistLatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{DistribLattice}(S)\\land \\operatorname{Finite}(S)\\land \\operatorname{BoundedOrder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{DistribLattice}(T)\\land \\operatorname{Finite}(T)\\land \\operatorname{BoundedOrder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{FinBddDistLatInduced}(a)(z),\\ x=\\operatorname{FinBddDistLatMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCFinBddDistLatOf},\\ \\forall y\\in \\operatorname{JCFinBddDistLatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCFinBddDistLatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{DistribLattice}(S)\\land \\operatorname{Finite}(S)\\land \\operatorname{BoundedOrder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{DistribLattice}(T)\\land \\operatorname{Finite}(T)\\land \\operatorname{BoundedOrder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{FinBddDistLatInduced}(a)(z),\\ x=\\operatorname{FinBddDistLatMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -363,7 +363,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCFinLinOrdOf},\\ \\forall y\\in \\operatorname{JCFinLinOrdOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCFinLinOrdOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(S)\\land \\operatorname{Nonempty}(S)\\land \\operatorname{Finite}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(T)\\land \\operatorname{Nonempty}(T)\\land \\operatorname{Finite}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{FinLinOrdInduced}(a)(z),\\ x=\\operatorname{FinLinOrdMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCFinLinOrdOf},\\ \\forall y\\in \\operatorname{JCFinLinOrdOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCFinLinOrdOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(S)\\land \\operatorname{Nonempty}(S)\\land \\operatorname{Finite}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(T)\\land \\operatorname{Nonempty}(T)\\land \\operatorname{Finite}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{FinLinOrdInduced}(a)(z),\\ x=\\operatorname{FinLinOrdMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",

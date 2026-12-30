@@ -185,7 +185,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJA81",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA81.Proofs",
  "definitions": [],
  "claims":
@@ -291,7 +291,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JAGroupGenerating}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ (p\\in X\\to \\mathrm{Prop}\\,[\\operatorname{JAGroupGenerating}(p)]\\mapsto \\operatorname{JAWordDistance}(t\\,z)(t\\,s)(p))(y)=(p\\in X\\to \\mathrm{Prop}\\,[\\operatorname{JAGroupGenerating}(p)]\\mapsto \\operatorname{JAWordDistance}(z)(s)(p))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JAGroupGenerating}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{JAWordDistance}(t\\,z)(t\\,s)(y)=\\operatorname{JAWordDistance}(z)(s)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -314,7 +314,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JAGroupGenerating}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ (b\\in X\\to \\mathrm{Prop}\\,[\\operatorname{JAGroupGenerating}(b)]\\mapsto \\operatorname{JAWordDistance}(z)(s)(b))(y)=(b\\in X\\to \\mathrm{Prop}\\,[\\operatorname{JAGroupGenerating}(b)]\\mapsto \\operatorname{JAWordDistance}(s)(z)(b))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JAGroupGenerating}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{JAWordDistance}(z)(s)(y)=\\operatorname{JAWordDistance}(s)(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",

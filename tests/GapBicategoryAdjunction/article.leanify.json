@@ -55,7 +55,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBicategoryAdjunction",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBicategoryAdjunction.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBKAdjOf}(X),\\ \\forall z\\in \\operatorname{JFBKCellOf}(X),\\ \\forall s\\in \\operatorname{JFBKCellOf}(X),\\ z=\\operatorname{BKLeft}(y)\\Rightarrow s=\\operatorname{BKRight}(y)\\Rightarrow \\operatorname{BKAdjoint}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBKAdjOf}(X),\\ \\forall z\\in \\operatorname{JFBKCellOf}(X),\\ \\forall s\\in \\operatorname{JFBKCellOf}(X),\\ z=\\operatorname{BKLeft}(y)\\land s=\\operatorname{BKRight}(y)\\Rightarrow \\operatorname{BKAdjoint}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

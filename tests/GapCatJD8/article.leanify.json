@@ -120,7 +120,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCatJD8",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD8.Proofs",
  "definitions": [],
  "claims":
@@ -133,7 +133,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Mono}(\\operatorname{JDSqTop}(z))\\land \\operatorname{Mono}(\\operatorname{JDSqRight}(z)),\\ \\operatorname{Mono}(\\operatorname{JDSqLeft}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Mono}(\\operatorname{JDSqTop}_{X}(z))\\land \\operatorname{Mono}(\\operatorname{JDSqRight}_{X}(z)),\\ \\operatorname{Mono}(\\operatorname{JDSqLeft}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -156,7 +156,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Epi}(\\operatorname{JDSqLeft}(z))\\land \\operatorname{Epi}(\\operatorname{JDSqBottom}(z)),\\ \\operatorname{Epi}(\\operatorname{JDSqRight}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Epi}(\\operatorname{JDSqLeft}_{X}(z))\\land \\operatorname{Epi}(\\operatorname{JDSqBottom}_{X}(z)),\\ \\operatorname{Epi}(\\operatorname{JDSqRight}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -178,7 +178,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{JDSqFlip}(\\operatorname{JDSqFlip}(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{JDSqFlip}_{X}(\\operatorname{JDSqFlip}_{X}(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -201,7 +201,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Mono}(\\operatorname{JDSqRight}(z))\\land \\operatorname{JDSqPull}(z),\\ \\operatorname{Mono}(\\operatorname{JDSqLeft}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Mono}(\\operatorname{JDSqRight}_{X}(z))\\land \\operatorname{JDSqPull}_{X}(z),\\ \\operatorname{Mono}(\\operatorname{JDSqLeft}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -224,7 +224,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Epi}(\\operatorname{JDSqLeft}(z))\\land \\operatorname{JDSqPush}(z),\\ \\operatorname{Epi}(\\operatorname{JDSqRight}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Epi}(\\operatorname{JDSqLeft}_{X}(z))\\land \\operatorname{JDSqPush}_{X}(z),\\ \\operatorname{Epi}(\\operatorname{JDSqRight}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -246,7 +246,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{JDSqPull}(z),\\ \\operatorname{JDSqPull}(\\operatorname{JDSqFlip}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{JDSqPull}_{X}(z),\\ \\operatorname{JDSqPull}_{X}(\\operatorname{JDSqFlip}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -269,7 +269,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSqOf}(X)(S)\\land \\operatorname{JDIsSq}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDSqOf}(Y)(T)\\land \\operatorname{JDIsSq}(T,Y)\\Rightarrow \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}((p\\mapsto \\operatorname{JDMapSq}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSqOf}(X)(S)\\land \\operatorname{JDIsSq}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDSqOf}(Y)(T)\\land \\operatorname{JDIsSq}(T,Y)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDMapSq}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",

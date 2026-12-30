@@ -536,7 +536,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapSortKT1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortKT1.Proofs",
  "definitions": [],
  "claims":
@@ -594,7 +594,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in [0,\\infty],\\ \\forall t\\in X\\to Z,\\ \\neg (s=0)\\Rightarrow \\operatorname{Lp}(s)(y)(t)\\Rightarrow 0\\le (p\\in \\operatorname{MeasureTheory.Measure}(X)\\,[s(t)(p)]\\mapsto \\operatorname{lpNorm}(s)(t)(p))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in [0,\\infty],\\ \\forall t\\in X\\to Z,\\ \\neg (s=0)\\land \\operatorname{Lp}(s)(y)(t)\\Rightarrow 0\\le \\operatorname{lpNorm}(s)(t)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -617,7 +617,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in [0,\\infty],\\ \\forall t\\in X\\to Z,\\ \\neg (s=0)\\Rightarrow \\le(\\operatorname{eLpNorm}(s)(t)(y))(\\infty)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in [0,\\infty],\\ \\forall t\\in X\\to Z,\\ \\neg (s=0)\\Rightarrow \\operatorname{eLpNorm}(s)(t)(y)\\le \\infty",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -708,7 +708,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\le(\\operatorname{egauge}(y)(0))(\\infty)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{egauge}(y)(0)\\le \\infty",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -730,7 +730,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(Y)\\land \\operatorname{NormedAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\le(\\operatorname{spectralRadius}(z)(s\\mapsto \\top))(\\infty)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(Y)\\land \\operatorname{NormedAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{spectralRadius}(z)(X)\\le \\infty",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -752,7 +752,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in [0,\\infty]\\text{ with }<(x)(\\infty),\\ 0\\le \\operatorname{toNNReal}(x)",
+   "\\forall x\\in [0,\\infty]\\text{ with }x<\\infty,\\ 0\\le \\operatorname{toNNReal}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -772,8 +772,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading":
-   "\\forall x\\in [0,\\infty],\\ \\le(\\operatorname{floor}(x))(\\operatorname{ceil}(x))",
+   "reading": "\\forall x\\in [0,\\infty],\\ \\operatorname{floor}(x)\\le \\operatorname{ceil}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -839,7 +838,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ 0<y\\Rightarrow <((a\\mapsto \\operatorname{gaussianPDF}(x)(y)(a))(z))(\\infty)",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ 0<y\\Rightarrow \\operatorname{gaussianPDF}(x)(y)(z)<\\infty",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -969,7 +968,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in [0,\\infty],\\ \\forall y\\in [0,\\infty],\\ <(x)(\\infty)\\Rightarrow 0\\le \\operatorname{truncateToReal}(x)(y)",
+   "\\forall x\\in [0,\\infty],\\ \\forall y\\in [0,\\infty],\\ x<\\infty\\Rightarrow 0\\le \\operatorname{truncateToReal}(x)(y)",
    "rank": 0,
    "premises": [],
    "note": "",

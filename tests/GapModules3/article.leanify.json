@@ -523,7 +523,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapModules3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapModules3.Proofs",
  "definitions": [],
  "claims":
@@ -867,7 +867,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\operatorname{IsotypicOfType}(Y,Z,X)\\Rightarrow \\operatorname{IsIsotypicModule}(X)(Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{IsotypicOfType}(Y,Z,X)\\Rightarrow \\operatorname{IsIsotypicModule}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -911,7 +911,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsPurelyInseparable}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ 0\\le \\operatorname{elemExponent}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsPurelyInseparable}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ 0\\le \\operatorname{elemExponent}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

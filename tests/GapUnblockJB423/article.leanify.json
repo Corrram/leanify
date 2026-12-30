@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJB423",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB423.Proofs",
  "definitions": [],
  "claims":
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{vAlgMulImage}=\\operatorname{vAlgDirectMul}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBVAlgPureTensorOf}(X),\\ \\operatorname{vAlgMulImage}(y)=\\operatorname{vAlgDirectMul}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -233,7 +233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{vAlgToRange}=\\operatorname{vLinToRange}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBVAlgTensorOf}(X),\\ \\operatorname{vAlgToRange}(y)=\\operatorname{vLinToRange}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

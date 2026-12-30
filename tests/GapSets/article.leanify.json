@@ -692,7 +692,7 @@
    "claims": [23]}],
  "notDefined": [],
  "namespace": "GapSets",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSets.Proofs",
  "definitions": [],
  "claims":
@@ -830,7 +830,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\operatorname{ReflTransGen}(y)(s,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\operatorname{ReflTransGen}(y)(s)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -851,7 +851,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\operatorname{ReflTransGen}(y)(s,t)\\Rightarrow \\operatorname{ReflTransGen}(y)(t,a)\\Rightarrow \\operatorname{ReflTransGen}(y)(s,a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\operatorname{ReflTransGen}(y)(s)(t)\\land \\operatorname{ReflTransGen}(y)(t)(a)\\Rightarrow \\operatorname{ReflTransGen}(y)(s)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -873,7 +873,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\operatorname{ReflGen}(y)(s,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\operatorname{ReflGen}(y)(s)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -915,7 +915,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{SymmGen}(y)(s,t),\\ \\operatorname{SymmGen}(y)(t,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{SymmGen}(y)(s)(t),\\ \\operatorname{SymmGen}(y)(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -937,7 +937,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{AntisymmRel}(y)(s,t),\\ \\operatorname{AntisymmRel}(y)(t,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{AntisymmRel}(y)(s)(t),\\ \\operatorname{AntisymmRel}(y)(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -958,7 +958,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{IncompRel}(y)(s,t),\\ \\operatorname{IncompRel}(y)(t,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{IncompRel}(y)(s)(t),\\ \\operatorname{IncompRel}(y)(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1000,7 +1000,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{StrictTotalOrder}(y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\Rightarrow y(t,a)\\Rightarrow y(s,a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{StrictTotalOrder}(y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\land y(t,a)\\Rightarrow y(s,a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1022,7 +1022,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{StrictWeakOrder}(y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\Rightarrow y(t,a)\\Rightarrow y(s,a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{StrictWeakOrder}(y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\land y(t,a)\\Rightarrow y(s,a)",
    "rank": 0,
    "premises": [],
    "note": "",

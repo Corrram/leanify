@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapComputabilityData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapComputabilityData.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{OracleDegree},\\ \\forall y\\in \\operatorname{OracleDegree},\\ \\forall z\\in \\operatorname{JCNatPFunOf},\\ \\forall s\\in \\operatorname{JCNatPFunOf},\\ x=\\operatorname{OracleClass}(z)\\Rightarrow y=\\operatorname{OracleClass}(s)\\Rightarrow \\operatorname{TuringReducible}(s)(z)\\Rightarrow \\operatorname{OracleDegreeLe}(y)(x)",
+   "\\forall x\\in \\operatorname{OracleDegree},\\ \\forall y\\in \\operatorname{OracleDegree},\\ \\forall z\\in \\operatorname{JCNatPFunOf},\\ \\forall s\\in \\operatorname{JCNatPFunOf},\\ x=\\operatorname{OracleClass}(z)\\land y=\\operatorname{OracleClass}(s)\\land \\operatorname{TuringReducible}(s)(z)\\Rightarrow \\operatorname{OracleDegreeLe}(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",

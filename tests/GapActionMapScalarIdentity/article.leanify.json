@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapActionMapScalarIdentity",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapActionMapScalarIdentity.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulActionRetagValue}=\\operatorname{MulActionRetagBundled}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MulActionRetagMark}(X)(Y),\\ \\operatorname{MulActionRetagValue}(z)=\\operatorname{MulActionRetagBundled}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddActionRetagValue}=\\operatorname{AddActionRetagBundled}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{AddActionRetagMark}(X)(Y),\\ \\operatorname{AddActionRetagValue}(z)=\\operatorname{AddActionRetagBundled}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

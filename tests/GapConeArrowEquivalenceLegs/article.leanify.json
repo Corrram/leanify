@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapConeArrowEquivalenceLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConeArrowEquivalenceLegs.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ConeArEqLegQMapped}=\\operatorname{ConeArEqLegQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFConeArEqLegQInputOf}(X),\\ \\operatorname{ConeArEqLegQMapped}(y)=\\operatorname{ConeArEqLegQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

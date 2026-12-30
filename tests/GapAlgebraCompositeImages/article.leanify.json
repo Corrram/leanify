@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapAlgebraCompositeImages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAlgebraCompositeImages.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{AlgCatMarkedCompositeDirect}=\\operatorname{AlgCatMarkedCompositeSequential}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{AlgCatMarkedComposite}(X),\\ \\operatorname{AlgCatMarkedCompositeDirect}(y)=\\operatorname{AlgCatMarkedCompositeSequential}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{CommAlgCatMarkedCompositeDirect}=\\operatorname{CommAlgCatMarkedCompositeSequential}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{CommAlgCatMarkedComposite}(X),\\ \\operatorname{CommAlgCatMarkedCompositeDirect}(y)=\\operatorname{CommAlgCatMarkedCompositeSequential}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{CommBialgCatMarkedCompositeDirect}=\\operatorname{CommBialgCatMarkedCompositeSequential}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{CommBialgCatMarkedComposite}(X),\\ \\operatorname{CommBialgCatMarkedCompositeDirect}(y)=\\operatorname{CommBialgCatMarkedCompositeSequential}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{SemimoduleCatMarkedCompositeDirect}=\\operatorname{SemimoduleCatMarkedCompositeSequential}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{SemimoduleCatMarkedComposite}(X),\\ \\operatorname{SemimoduleCatMarkedCompositeDirect}(y)=\\operatorname{SemimoduleCatMarkedCompositeSequential}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

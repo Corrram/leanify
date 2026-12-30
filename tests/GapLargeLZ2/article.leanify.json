@@ -497,7 +497,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapLargeLZ2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLargeLZ2.Proofs",
  "definitions": [],
  "claims":
@@ -772,7 +772,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{IsAffine}(\\operatorname{Spec}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{IsAffine}(\\operatorname{Spec}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -794,7 +794,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\operatorname{IsIntegral}(\\operatorname{Spec}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\operatorname{IsIntegral}(\\operatorname{Spec}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -904,7 +904,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsNoetherianRing}(X)\\Rightarrow \\operatorname{IsNoetherian}(\\operatorname{Spec}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsNoetherianRing}(X)\\Rightarrow \\operatorname{IsNoetherian}(\\operatorname{Spec}(X))",
    "rank": 0,
    "premises": [],
    "note": "",

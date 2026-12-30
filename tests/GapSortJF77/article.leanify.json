@@ -302,7 +302,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortJF77",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF77.Proofs",
  "definitions": [],
  "claims":
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(x)(a),\\ \\operatorname{IsAffine}(y)\\land \\operatorname{IsAffine}(z)\\land \\operatorname{OpenCoverAffine}(a)\\Rightarrow \\operatorname{OpenCoverAffine}((q\\in \\operatorname{JFOpenCoverOf}\\,[\\operatorname{CoverOfFirstDom}(s)(t)(q)]\\mapsto \\operatorname{PullbackCoverFirst}(s)(t)(q))(a))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(x)(a),\\ \\operatorname{IsAffine}(y)\\land \\operatorname{IsAffine}(z)\\land \\operatorname{OpenCoverAffine}(a)\\Rightarrow \\operatorname{OpenCoverAffine}(\\operatorname{PullbackCoverFirst}(s)(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -339,7 +339,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(y)(a),\\ \\operatorname{IsAffine}(x)\\land \\operatorname{IsAffine}(z)\\land \\operatorname{OpenCoverAffine}(a)\\Rightarrow \\operatorname{OpenCoverAffine}((q\\in \\operatorname{JFOpenCoverOf}\\,[\\operatorname{CoverOfSecondDom}(s)(t)(q)]\\mapsto \\operatorname{PullbackCoverSecond}(s)(t)(q))(a))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(y)(a),\\ \\operatorname{IsAffine}(x)\\land \\operatorname{IsAffine}(z)\\land \\operatorname{OpenCoverAffine}(a)\\Rightarrow \\operatorname{OpenCoverAffine}(\\operatorname{PullbackCoverSecond}(s)(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -363,7 +363,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(z)(a),\\ \\operatorname{OpenCoverAffine}(a)\\land \\operatorname{IsAffineHom}(s)\\land \\operatorname{IsAffineHom}(t)\\Rightarrow \\operatorname{OpenCoverAffine}((q\\in \\operatorname{JFOpenCoverOf}\\,[\\operatorname{CoverOfBaseDom}(s)(t)(q)]\\mapsto \\operatorname{PullbackCoverBase}(s)(t)(q))(a))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(z)(a),\\ \\operatorname{OpenCoverAffine}(a)\\land \\operatorname{IsAffineHom}(s)\\land \\operatorname{IsAffineHom}(t)\\Rightarrow \\operatorname{OpenCoverAffine}(\\operatorname{PullbackCoverBase}(s)(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -386,7 +386,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(z)(a),\\ \\operatorname{OpenCoverFinite}(a)\\Rightarrow \\operatorname{OpenCoverFinite}((q\\in \\operatorname{JFOpenCoverOf}\\,[\\operatorname{CoverOfBaseDom}(s)(t)(q)]\\mapsto \\operatorname{PullbackCoverBase}(s)(t)(q))(a))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(z)(a),\\ \\operatorname{OpenCoverFinite}(a)\\Rightarrow \\operatorname{OpenCoverFinite}(\\operatorname{PullbackCoverBase}(s)(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -410,7 +410,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(x)(a),\\ \\forall b\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(y)(b),\\ \\operatorname{IsAffine}(z)\\land \\operatorname{OpenCoverAffine}(a)\\land \\operatorname{OpenCoverAffine}(b)\\Rightarrow \\operatorname{OpenCoverAffine}((w\\mapsto (k\\in \\operatorname{JFOpenCoverOf}\\,[\\operatorname{CoverOfBothDom}(s)(t)(w)(k)]\\mapsto \\operatorname{PullbackCoverBoth}(s)(t)(w)(k)))(a)(b))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(x)(a),\\ \\forall b\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(y)(b),\\ \\operatorname{IsAffine}(z)\\land \\operatorname{OpenCoverAffine}(a)\\land \\operatorname{OpenCoverAffine}(b)\\Rightarrow \\operatorname{OpenCoverAffine}(\\operatorname{PullbackCoverBoth}(s)(t)(a)(b))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -433,7 +433,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(x)(a),\\ \\forall b\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(y)(b),\\ \\operatorname{OpenCoverFinite}(a)\\land \\operatorname{OpenCoverFinite}(b)\\Rightarrow \\operatorname{OpenCoverFinite}((w\\mapsto (k\\in \\operatorname{JFOpenCoverOf}\\,[\\operatorname{CoverOfBothDom}(s)(t)(w)(k)]\\mapsto \\operatorname{PullbackCoverBoth}(s)(t)(w)(k)))(a)(b))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(x)(a),\\ \\forall b\\in \\operatorname{JFOpenCoverOf}\\text{ with }\\operatorname{OpenCoverOn}(y)(b),\\ \\operatorname{OpenCoverFinite}(a)\\land \\operatorname{OpenCoverFinite}(b)\\Rightarrow \\operatorname{OpenCoverFinite}(\\operatorname{PullbackCoverBoth}(s)(t)(a)(b))",
    "rank": 0,
    "premises": [],
    "note": "",

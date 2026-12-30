@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapShiftFamilyCompositionEvaluationValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapShiftFamilyCompositionEvaluationValues.Proofs",
  "definitions": [],
  "claims":

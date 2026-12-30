@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapOppositeContractibleComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOppositeContractibleComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\operatorname{OpCnTrQFirst}=\\operatorname{OpCnTrQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{OpCnTrQFirst}(y)=\\operatorname{OpCnTrQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -90,7 +90,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\operatorname{OpCnTrQSecond}=\\operatorname{OpCnTrQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{OpCnTrQSecond}(y)=\\operatorname{OpCnTrQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

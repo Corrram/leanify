@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSplitDiagrams",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSplitDiagrams.Proofs",
  "definitions": [],
  "claims":
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SCLeft}=\\operatorname{SCRight}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSCReflexiveOf}(X),\\ \\operatorname{SCLeft}(y)=\\operatorname{SCRight}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

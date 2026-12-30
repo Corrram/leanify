@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapArrowSequenceSuccessorMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapArrowSequenceSuccessorMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ArSeSuMaQMapped}=\\operatorname{ArSeSuMaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFArSeSuMaQInputOf}(X),\\ \\operatorname{ArSeSuMaQMapped}(y)=\\operatorname{ArSeSuMaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapKernelSubobjectLifts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapKernelSubobjectLifts.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{KrSbLfQComposite}=\\operatorname{KrSbLfQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFKrSbLfQInputOf}(X),\\ \\operatorname{KrSbLfQComposite}(y)=\\operatorname{KrSbLfQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{KrSbLfQTransport}=\\operatorname{KrSbLfQLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFKrSbLfQInputOf}(X),\\ \\operatorname{KrSbLfQTransport}(y)=\\operatorname{KrSbLfQLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

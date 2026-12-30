@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDiscreteFunctorLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDiscreteFunctorLegs.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DscrFnQProductLeg}=\\operatorname{DscrFnQProductDiagram}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDscrFnQProductInputOf}(X),\\ \\operatorname{DscrFnQProductLeg}(y)=\\operatorname{DscrFnQProductDiagram}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DscrFnQCoproductLeg}=\\operatorname{DscrFnQCoproductDiagram}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDscrFnQCoproductInputOf}(X),\\ \\operatorname{DscrFnQCoproductLeg}(y)=\\operatorname{DscrFnQCoproductDiagram}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

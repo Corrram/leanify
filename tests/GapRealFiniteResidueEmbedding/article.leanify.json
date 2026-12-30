@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRealFiniteResidueEmbedding",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRealFiniteResidueEmbedding.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\operatorname{RealResidueEmbedding}=\\operatorname{RealResidueDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall y\\in \\operatorname{RealOrderedEmbeddingPoint}(X),\\ \\operatorname{RealResidueEmbedding}(y)=\\operatorname{RealResidueDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

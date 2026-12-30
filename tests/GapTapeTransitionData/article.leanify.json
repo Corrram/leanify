@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTapeTransitionData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTapeTransitionData.Proofs",
  "definitions": [],
  "claims":

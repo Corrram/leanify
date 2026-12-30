@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapBinaryBiconeForkLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBinaryBiconeForkLegs.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{BiBiFoQFirst}=\\operatorname{DPrRight}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDPrBiOf}(X),\\ \\operatorname{BiBiFoQFirst}(y)=\\operatorname{DPrRight}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{BiBiFoQSecond}=\\operatorname{DPrLeft}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDPrBiOf}(X),\\ \\operatorname{BiBiFoQSecond}(y)=\\operatorname{DPrLeft}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{BiBiFoQLeft}=\\operatorname{DPrSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDPrBiOf}(X),\\ \\operatorname{BiBiFoQLeft}(y)=\\operatorname{DPrSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{BiBiFoQRight}=\\operatorname{DPrFirst}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDPrBiOf}(X),\\ \\operatorname{BiBiFoQRight}(y)=\\operatorname{DPrFirst}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

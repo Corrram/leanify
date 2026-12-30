@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSymmetricBraidingCancellation",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSymmetricBraidingCancellation.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3295QMapped}=\\operatorname{NewCat3295QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3295QInputOf}(X),\\ \\operatorname{NewCat3295QMapped}(y)=\\operatorname{NewCat3295QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

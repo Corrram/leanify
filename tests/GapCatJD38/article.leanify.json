@@ -146,7 +146,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCatJD38",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD38.Proofs",
  "definitions": [],
  "claims":
@@ -158,7 +158,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{JDCatComponent}(y)((t\\mapsto \\top))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{JDCatComponent}(y)(X)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -180,7 +180,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{JDCatComponent}(y)((t\\mapsto \\top))=\\operatorname{JDCatComponent}(z)((t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{JDCatComponent}(y)(X)=\\operatorname{JDCatComponent}(z)(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -202,7 +202,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{IsTerminalObject}(z)\\Rightarrow \\operatorname{JDCatComponent}(z)((t\\mapsto \\top))=(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{IsTerminalObject}(z)\\Rightarrow \\operatorname{JDCatComponent}(z)(X)=X",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -225,7 +225,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{JDCatComponent}(s)((a\\mapsto \\top))(t),\\ \\operatorname{JDCatComponent}(z(s))((a\\mapsto \\top))(z(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{JDCatComponent}(s)(X)(t),\\ \\operatorname{JDCatComponent}(z(s))(Y)(z(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -247,7 +247,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDDecOf}(X)(Y)\\land \\operatorname{JDIsDec}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDDecTo}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDDecOf}(X)(Y)\\land \\operatorname{JDIsDec}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDDecTo}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -291,7 +291,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCodiscOf}(X)(Y)\\land \\operatorname{JDIsCodisc}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{JDCodiscElt}(z)=\\operatorname{JDCodiscElt}(s),\\ z=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCodiscOf}(X)(Y)\\land \\operatorname{JDIsCodisc}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{JDCodiscElt}_{X}(z)=\\operatorname{JDCodiscElt}_{X}(s),\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",

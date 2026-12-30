@@ -523,7 +523,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapMeasure3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMeasure3.Proofs",
  "definitions": [],
  "claims":
@@ -710,7 +710,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(s\\mapsto y(s)\\land z(s))=(s\\mapsto \\bot),\\ \\operatorname{MeasurablySeparable}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(s\\mapsto y(s)\\land z(s))=(s\\in X\\mapsto \\bot),\\ \\operatorname{MeasurablySeparable}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

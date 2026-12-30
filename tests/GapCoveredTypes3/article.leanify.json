@@ -523,7 +523,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapCoveredTypes3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoveredTypes3.Proofs",
  "definitions": [],
  "claims":
@@ -535,7 +535,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(t),\\ \\forall a\\in X\\to Y\\text{ with }(\\forall b\\in X,\\ a(b)=(w\\mapsto \\operatorname{piecewise}(t)(z)(w))(s)(b)),\\ a=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(t),\\ \\forall a\\in X\\to Y\\text{ with }(\\forall b\\in X,\\ a(b)=\\operatorname{piecewise}(t)(z)(s)(b)),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -557,7 +557,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(z),\\ (\\exists t\\in X,\\ (s\\mapsto y(s)\\lor z(s))(t))\\Rightarrow (\\exists t\\in X,\\ (s\\mapsto y(s)\\lor z(s))(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(z),\\ (\\exists t\\in X,\\ y(t)\\lor z(t))\\Rightarrow (\\exists t\\in X,\\ y(t)\\lor z(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -579,7 +579,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(s),\\ \\operatorname{Finite}((t\\mapsto \\exists a\\in Y,\\ s(a)\\land z(a,t)))\\Rightarrow \\operatorname{Finite}((t\\mapsto \\exists a\\in Y,\\ s(a)\\land z(a,t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(s),\\ \\operatorname{Finite}(a\\mapsto \\exists b\\in Y,\\ s(b)\\land z(b,a))\\Rightarrow \\operatorname{Finite}(a\\mapsto \\exists b\\in Y,\\ s(b)\\land z(b,a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -669,7 +669,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ \\forall b\\in X,\\ t(a,b)\\Leftrightarrow \\operatorname{antidiag}(y)(z)(s)(a)(b)),\\ \\forall a\\in X,\\ y(a)\\Leftrightarrow y(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ \\forall b\\in X,\\ t(a,b)\\Leftrightarrow \\operatorname{mulantidiag}(y)(z)(s)(a)(b)),\\ \\forall a\\in X,\\ y(a)\\Leftrightarrow y(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -691,7 +691,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\text{ with }\\operatorname{Finite}(z\\mapsto z=y),\\ \\operatorname{Finite}((z\\mapsto z=y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\text{ with }\\operatorname{Finite}(z\\mapsto z=y),\\ \\operatorname{Finite}(s\\mapsto s=y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -712,7 +712,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }\\operatorname{Finite}(s\\mapsto s=z\\lor y(s)),\\ \\operatorname{Finite}((s\\mapsto s=z\\lor y(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }\\operatorname{Finite}(s\\mapsto s=z\\lor y(s)),\\ \\operatorname{Finite}(t\\mapsto t=z\\lor y(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -734,7 +734,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ y=(z\\mapsto \\bot)\\Rightarrow y=(z\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ y=(z\\in X\\mapsto \\bot)\\Rightarrow y=(z\\in X\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -627,7 +627,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapCategoryClasses61",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCategoryClasses61.Proofs",
  "definitions": [],
  "claims":
@@ -751,7 +751,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{SmallConcreteCategory}(Y)\\Rightarrow \\operatorname{HasForget_2}(X,Y)\\Rightarrow \\operatorname{HasForget_2}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{SmallConcreteCategory}(Y)\\land \\operatorname{HasForget_2}(X,Y)\\Rightarrow \\operatorname{HasForget_2}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -950,7 +950,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CategoryTheory.EnrichedCategory}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\underline{\\operatorname{Hom}}(z)(s),\\ t=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CategoryTheory.EnrichedCategory}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\underline{\\operatorname{Hom}}_{X}(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1016,7 +1016,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\operatorname{HasExactColimitsOfShape}(X,Y)\\Rightarrow \\operatorname{HasColimitsOfShape}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasExactColimitsOfShape}(X,Y)\\Rightarrow \\operatorname{HasColimitsOfShape}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1038,7 +1038,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\operatorname{HasExactLimitsOfShape}(X,Y)\\Rightarrow \\operatorname{HasLimitsOfShape}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasExactLimitsOfShape}(X,Y)\\Rightarrow \\operatorname{HasLimitsOfShape}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",

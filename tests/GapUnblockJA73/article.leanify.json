@@ -146,7 +146,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJA73",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA73.Proofs",
  "definitions": [],
  "claims":
@@ -207,7 +207,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 2\\le x,\\ \\forall y\\in \\mathbb{R}\\to \\mathbb{C}\\text{ with }\\operatorname{JADirichletPrimitive}(y)(x),\\ \\forall z\\in \\mathbb{C}\\to \\mathbb{C}\\text{ with }(\\forall s\\in \\mathbb{C},\\ z(s)=\\operatorname{JADirichletCompletedL}(y)(x)(s)),\\ \\forall s\\in \\mathbb{C}\\to \\mathbb{C}\\text{ with }(\\forall t\\in \\mathbb{C},\\ s(t)=\\operatorname{JADirichletL}(y)(x)(t)),\\ \\forall t\\in \\mathbb{C}\\text{ with }0<\\operatorname{Re}(t),\\ \\forall a\\in \\mathbb{C}\\text{ with }a=(q\\in \\mathbb{C}\\,[\\operatorname{JADirichletGammaDom}(y)(x)(q)]\\mapsto \\operatorname{JADirichletGamma}(y)(x)(q))(t),\\ z(t)=s(t)\\,a",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 2\\le x,\\ \\forall y\\in \\mathbb{R}\\to \\mathbb{C}\\text{ with }\\operatorname{JADirichletPrimitive}(y)(x),\\ \\forall z\\in \\mathbb{C}\\to \\mathbb{C}\\text{ with }(\\forall s\\in \\mathbb{C},\\ z(s)=\\operatorname{JADirichletCompletedL}(y)(x)(s)),\\ \\forall s\\in \\mathbb{C}\\to \\mathbb{C}\\text{ with }(\\forall t\\in \\mathbb{C},\\ s(t)=\\operatorname{JADirichletL}(y)(x)(t)),\\ \\forall t\\in \\mathbb{C}\\text{ with }0<\\operatorname{Re}(t),\\ \\forall a\\in \\mathbb{C}\\text{ with }a=\\operatorname{JADirichletGamma}(y)(x)(t),\\ z(t)=s(t)\\,a",
    "rank": 0,
    "premises": [],
    "note": "",

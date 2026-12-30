@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapBooleanConversions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBooleanConversions.Proofs",
  "definitions": [],
  "claims":
@@ -192,7 +192,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{BooleanRing}(X)\\Rightarrow \\operatorname{PassToBooleanAlgebraAfter}=\\operatorname{PassToBooleanAlgebraBefore}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{BooleanRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{PassToBooleanAlgebraAfter}(y)=\\operatorname{PassToBooleanAlgebraBefore}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -235,7 +235,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{BooleanAlgebra}(X)\\Rightarrow \\operatorname{PassToBooleanRingAfter}=\\operatorname{PassToBooleanRingBefore}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{BooleanAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{PassToBooleanRingAfter}(y)=\\operatorname{PassToBooleanRingBefore}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -497,7 +497,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapSortKN3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortKN3.Proofs",
  "definitions": [],
  "claims":
@@ -776,7 +776,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{Finsupp}(X)(Y),\\ \\operatorname{FiniteSupport}(z)\\Rightarrow s=\\operatorname{ofSupportFinite}(z)\\Rightarrow \\forall t\\in X,\\ s(t)=z(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{Finsupp}(X)(Y),\\ \\operatorname{FiniteSupport}(z)\\land s=\\operatorname{ofSupportFinite}(z)\\Rightarrow \\forall t\\in X,\\ s(t)=z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -863,7 +863,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{X}(z)(t\\mapsto \\top),\\ \\forall t\\in Y\\to X,\\ \\operatorname{eval}(s)(t)=t(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{X}(z)(X),\\ \\forall t\\in Y\\to X,\\ \\operatorname{eval}(s)(t)=t(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -885,7 +885,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{C}(z)(t\\mapsto \\top),\\ \\operatorname{totalDegree}(s)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{C}(z)(Y),\\ \\operatorname{totalDegree}(s)=0",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB956",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB956.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\operatorname{cauchyExtensionValue}=\\operatorname{cauchyExtensionBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBCauchyExtensionOf}(X),\\ \\operatorname{cauchyExtensionValue}(y)=\\operatorname{cauchyExtensionBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

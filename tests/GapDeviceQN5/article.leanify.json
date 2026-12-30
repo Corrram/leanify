@@ -315,7 +315,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapDeviceQN5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceQN5.Proofs",
  "definitions": [],
  "claims":
@@ -371,7 +371,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\operatorname{Pure}(y)\\Rightarrow (\\exists s\\in X,\\ y(s)\\land z=z\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\operatorname{Pure}(y)\\Rightarrow (\\exists s\\in X,\\ y(s)\\land z=z\\,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -437,7 +437,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\operatorname{HenselianRing}(y)\\Rightarrow \\operatorname{Unit}_{t\\mapsto \\top}(1+z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\operatorname{HenselianRing}(y)\\Rightarrow \\operatorname{Unit}_{X}(1+z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -460,7 +460,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subalgebra}(z),\\ \\forall s\\in Y\\text{ with }z(s),\\ \\operatorname{IsAlgebraic}(z)\\Rightarrow \\operatorname{algebraicClosure}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subalgebra}_{X}(z),\\ \\forall s\\in Y\\text{ with }z(s),\\ \\operatorname{IsAlgebraic}_{X}(z)\\Rightarrow \\operatorname{algebraicClosure}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -482,7 +482,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\operatorname{PowerSeries}(X)\\text{ with }\\operatorname{IsWeierstrassDivisorAt}(z)(y),\\ \\operatorname{IsWeierstrassDivisorAt}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in \\operatorname{PowerSeries}(X)\\text{ with }\\operatorname{IsWeierstrassDivisorAt}(z)(y),\\ \\operatorname{IsWeierstrassDivisorAt}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -504,7 +504,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\operatorname{PowerSeries}(X),\\ \\forall s\\in \\operatorname{PowerSeries}(X),\\ \\forall t\\in \\operatorname{PowerSeries}(X),\\ \\forall a\\in \\operatorname{Polynomial}(X)\\text{ with }\\operatorname{IsWeierstrassDivisionAt}(z)(y)(s)(t)(a),\\ \\operatorname{IsWeierstrassDivisionAt}(z)(y)(s)(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in \\operatorname{PowerSeries}(X),\\ \\forall s\\in \\operatorname{PowerSeries}(X),\\ \\forall t\\in \\operatorname{PowerSeries}(X),\\ \\forall a\\in \\operatorname{Polynomial}(X)\\text{ with }\\operatorname{IsWeierstrassDivisionAt}(z)(y)(s)(t)(a),\\ \\operatorname{IsWeierstrassDivisionAt}(z)(y)(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -548,7 +548,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\operatorname{PowerSeries}(X),\\ \\forall s\\in \\operatorname{PowerSeries}(X),\\ \\forall t\\in \\operatorname{Polynomial}(X)\\text{ with }\\operatorname{IsWeierstrassFactorizationAt}(z)(y)(t)(s),\\ \\operatorname{IsWeierstrassFactorizationAt}(z)(y)(t)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in \\operatorname{PowerSeries}(X),\\ \\forall s\\in \\operatorname{PowerSeries}(X),\\ \\forall t\\in \\operatorname{Polynomial}(X)\\text{ with }\\operatorname{IsWeierstrassFactorizationAt}(z)(y)(t)(s),\\ \\operatorname{IsWeierstrassFactorizationAt}(z)(y)(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

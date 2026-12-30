@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapGoursatFactors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGoursatFactors.Proofs",
  "definitions": [],
  "claims":
@@ -172,7 +172,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulProductSubgroup}(X)(Y)\\text{ with }\\operatorname{MulSubdirect}(z),\\ \\operatorname{MulGoursatFirst}(z)\\trianglelefteq (t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulProductSubgroup}(X)(Y)\\text{ with }\\operatorname{MulSubdirect}(z),\\ \\operatorname{MulGoursatFirst}(z)\\trianglelefteq X",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -194,7 +194,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulProductSubgroup}(X)(Y)\\text{ with }\\operatorname{MulSubdirect}(z),\\ \\operatorname{MulGoursatSecond}(z)\\trianglelefteq (t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulProductSubgroup}(X)(Y)\\text{ with }\\operatorname{MulSubdirect}(z),\\ \\operatorname{MulGoursatSecond}(z)\\trianglelefteq Y",
    "rank": 0,
    "premises": [],
    "note": "",

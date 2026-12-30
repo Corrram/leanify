@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapLadderComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLadderComponents.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LdCpDrQTwoAssembled}=\\operatorname{LdCpDrQTwoGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLdCpDrQTwoOf}(X),\\ \\operatorname{LdCpDrQTwoAssembled}(y)=\\operatorname{LdCpDrQTwoGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LdCpDrQThreeAssembled}=\\operatorname{LdCpDrQThreeGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLdCpDrQThreeOf}(X),\\ \\operatorname{LdCpDrQThreeAssembled}(y)=\\operatorname{LdCpDrQThreeGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LdCpDrQFourAssembled}=\\operatorname{LdCpDrQFourGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLdCpDrQFourOf}(X),\\ \\operatorname{LdCpDrQFourAssembled}(y)=\\operatorname{LdCpDrQFourGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LdCpDrQFiveAssembled}=\\operatorname{LdCpDrQFiveGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLdCpDrQFiveOf}(X),\\ \\operatorname{LdCpDrQFiveAssembled}(y)=\\operatorname{LdCpDrQFiveGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

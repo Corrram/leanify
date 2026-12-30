@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBeckCoforkStructureMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBeckCoforkStructureMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BeCofStQMapped}=\\operatorname{BeCofStQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBeCofStQInputOf}(X),\\ \\operatorname{BeCofStQMapped}(y)=\\operatorname{BeCofStQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

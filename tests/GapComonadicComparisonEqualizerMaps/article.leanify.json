@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapComonadicComparisonEqualizerMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapComonadicComparisonEqualizerMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CmCpEqMaQMapped}=\\operatorname{CmCpEqMaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCmCpEqMaQInputOf}(X),\\ \\operatorname{CmCpEqMaQMapped}(y)=\\operatorname{CmCpEqMaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

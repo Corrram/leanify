@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDerivedPlusStalks",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDerivedPlusStalks.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{DerivedStalkComparison}=\\operatorname{DerivedStalkIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{DerivedStalkDatum}(X),\\ \\operatorname{DerivedStalkComparison}(y)=\\operatorname{DerivedStalkIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{DerivedPlusComparison}=\\operatorname{DerivedPlusIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{BoundedBelowHomotopyObject}(X),\\ \\operatorname{DerivedPlusComparison}(y)=\\operatorname{DerivedPlusIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -107,7 +107,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCondensedAlgebra",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCondensedAlgebra.Proofs",
  "definitions": [],
  "claims":
@@ -164,7 +164,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFCondensedAbOf},\\ \\forall y\\in \\operatorname{JFCondensedAbOf},\\ \\forall z\\in \\operatorname{JFCondensedSetOf},\\ \\forall s\\in \\operatorname{JFCondensedSetOf},\\ x=\\operatorname{CondensedFreeAb}(z)\\Rightarrow y=\\operatorname{CondensedFreeAb}(s)\\Rightarrow \\operatorname{CondensedSetIso}(s)(z)\\Rightarrow \\operatorname{CondensedAbIso}(y)(x)",
+   "\\forall x\\in \\operatorname{JFCondensedAbOf},\\ \\forall y\\in \\operatorname{JFCondensedAbOf},\\ \\forall z\\in \\operatorname{JFCondensedSetOf},\\ \\forall s\\in \\operatorname{JFCondensedSetOf},\\ x=\\operatorname{CondensedFreeAb}(z)\\land y=\\operatorname{CondensedFreeAb}(s)\\land \\operatorname{CondensedSetIso}(s)(z)\\Rightarrow \\operatorname{CondensedAbIso}(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",

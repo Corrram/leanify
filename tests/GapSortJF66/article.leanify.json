@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSortJF66",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF66.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFCommMonCatOf})(\\operatorname{JFCommGrpCatOf})\\text{ with }x=\\operatorname{UnitsCommMonFunctor}(y\\mapsto \\top)(y\\mapsto \\top),\\ \\operatorname{Adjunction}(\\operatorname{ForgetCommGrpCommMon}(y\\mapsto \\top)(y\\mapsto \\top))(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFCommMonCatOf})(\\operatorname{JFCommGrpCatOf})\\text{ with }x=\\operatorname{UnitsCommMonFunctor}(\\operatorname{JFCommMonCatOf})(\\operatorname{JFCommGrpCatOf}),\\ \\operatorname{Adjunction}(\\operatorname{ForgetCommGrpCommMon}(\\operatorname{JFCommGrpCatOf})(\\operatorname{JFCommMonCatOf}))(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFCommGrpCatOf})(\\operatorname{LZGrpCatOf})\\text{ with }x=\\operatorname{ForgetCommGrpGrp}(y\\mapsto \\top)(y\\mapsto \\top),\\ \\operatorname{Adjunction}(\\operatorname{AbelianizeFunctor}(y\\mapsto \\top)(y\\mapsto \\top))(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFCommGrpCatOf})(\\operatorname{LZGrpCatOf})\\text{ with }x=\\operatorname{ForgetCommGrpGrp}(\\operatorname{JFCommGrpCatOf})(\\operatorname{LZGrpCatOf}),\\ \\operatorname{Adjunction}(\\operatorname{AbelianizeFunctor}(\\operatorname{LZGrpCatOf})(\\operatorname{JFCommGrpCatOf}))(x)",
    "rank": 0,
    "premises": [],
    "note": "",

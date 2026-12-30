@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB425",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB425.Proofs",
  "definitions": [],
  "claims":
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{vSLMarkedValue}=\\operatorname{vSLDiagValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JBVSLMarkedOf}(X),\\ \\operatorname{vSLMarkedValue}(y)=\\operatorname{vSLDiagValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

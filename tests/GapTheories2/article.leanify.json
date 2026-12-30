@@ -484,7 +484,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapTheories2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTheories2.Proofs",
  "definitions": [],
  "claims":
@@ -496,7 +496,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ 0\\le (q\\mapsto \\operatorname{chainBotCoeff}(q)(t)(a))(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ 0\\le \\operatorname{chainBotCoeff}_{X}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -519,7 +519,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }b=(w\\mapsto \\operatorname{chainTopIdx}(w)(t)(a))(s),\\ b=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{chainTopIdx}_{X}(s)(t)(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -542,7 +542,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }b=(w\\mapsto \\operatorname{chainBotIdx}(w)(t)(a))(s),\\ b=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{chainBotIdx}_{X}(s)(t)(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -630,7 +630,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{QWithZeroOver}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\operatorname{unzero}(\\operatorname{coe}(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{QWithZeroOver}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\operatorname{unzero}_{X}({\\operatorname{coe}_0}_{Y}(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -652,7 +652,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{QWithOneOver}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\operatorname{unone}(\\operatorname{coe}(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{QWithOneOver}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\operatorname{unone}_{X}({\\operatorname{coe}_1}_{Y}(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -674,7 +674,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{OrthocentricSystem}(z),\\ \\operatorname{Cospherical}(z)\\lor \\neg \\operatorname{Cospherical}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{OrthocentricSystem}_{X}(z),\\ \\operatorname{Cospherical}(z)\\lor \\neg \\operatorname{Cospherical}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -697,7 +697,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{LinearOrder}(Y)\\land \\operatorname{IsStrictOrderedRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Convexity.ConvexSpace}(X)(Z)\\land \\operatorname{Convexity.ConvexSpace}(Y)(Z)\\Rightarrow \\operatorname{IsConvexCombComm}(Z,Y,X)\\Rightarrow \\operatorname{IsConvexCombComm}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{LinearOrder}(Y)\\land \\operatorname{IsStrictOrderedRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Convexity.ConvexSpace}(X)(Z)\\land \\operatorname{Convexity.ConvexSpace}(Y)(Z)\\land \\operatorname{IsConvexCombComm}(Z,Y,X)\\Rightarrow \\operatorname{IsConvexCombComm}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -720,7 +720,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\land \\operatorname{Convexity.ConvexSpace}(X)(Z)\\Rightarrow \\operatorname{IsAffineConvexSpace}(Z,Y,X)\\Rightarrow \\operatorname{IsAffineConvexSpace}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\land \\operatorname{Convexity.ConvexSpace}(X)(Z)\\land \\operatorname{IsAffineConvexSpace}(Z,Y,X)\\Rightarrow \\operatorname{IsAffineConvexSpace}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",

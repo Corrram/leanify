@@ -55,7 +55,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCatJD31",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD31.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ \\operatorname{JDNaturalAction}(b\\mapsto \\top)(s)\\Rightarrow s(1,t)=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ \\operatorname{JDNaturalAction}(X)(s)\\Rightarrow s(1,t)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -91,7 +91,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ \\forall b\\in Z,\\ \\forall p\\in Z,\\ \\operatorname{JDNaturalAction}(q\\mapsto \\top)(s)\\Rightarrow s(b\\,p,t)=s(b,s(p,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ \\forall b\\in Z,\\ \\forall p\\in Z,\\ \\operatorname{JDNaturalAction}(X)(s)\\Rightarrow s(b\\,p,t)=s(b,s(p,t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -114,7 +114,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ \\forall b\\in Z,\\ \\operatorname{JDNaturalAction}(p\\mapsto \\top)(s)\\land \\operatorname{fibre}(p\\mapsto \\top)(a)(t)\\Rightarrow \\operatorname{fibre}(p\\mapsto \\top)(a)(s(b,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ \\forall b\\in Z,\\ \\operatorname{JDNaturalAction}(X)(s)\\land \\operatorname{fibre}(Y)(a)(t)\\Rightarrow \\operatorname{fibre}(Y)(a)(s(b,t))",
    "rank": 0,
    "premises": [],
    "note": "",

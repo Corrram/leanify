@@ -510,7 +510,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapUntried",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUntried.Proofs",
  "definitions": [],
  "claims":
@@ -786,7 +786,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{per}(z)(s),\\ 0\\le t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{addper}(z)(s),\\ 0\\le t",
    "rank": 0,
    "premises": [],
    "note": "",

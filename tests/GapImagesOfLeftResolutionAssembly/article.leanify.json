@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfLeftResolutionAssembly",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapImagesOfLeftResolutionAssembly.Proofs",
  "definitions": [],
  "claims":

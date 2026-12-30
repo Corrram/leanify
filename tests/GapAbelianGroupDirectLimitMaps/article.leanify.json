@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAbelianGroupDirectLimitMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAbelianGroupDirectLimitMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\operatorname{GroupCoconeLift}=\\operatorname{GroupCoconeValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{GroupCoconeInput}(X),\\ \\operatorname{GroupCoconeLift}(y)=\\operatorname{GroupCoconeValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

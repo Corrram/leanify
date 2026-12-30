@@ -172,7 +172,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCopiesData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCopiesData.Proofs",
  "definitions": [],
  "claims":

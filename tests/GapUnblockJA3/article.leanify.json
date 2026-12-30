@@ -380,7 +380,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapUnblockJA3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA3.Proofs",
  "definitions": [],
  "claims":
@@ -530,7 +530,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{JAHahn}(X)(Y),\\ \\forall a\\in \\operatorname{JAHahn}(X)(Y)\\text{ with }t=\\operatorname{JAHahnC}(z)\\land a=\\operatorname{JAHahnC}(s),\\ \\operatorname{JAHahnMul}(t)(a)=\\operatorname{JAHahnC}(z\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{JAHahn}(X)(Y),\\ \\forall a\\in \\operatorname{JAHahn}(X)(Y)\\text{ with }t=\\operatorname{JAHahnC}_{X}(z)\\land a=\\operatorname{JAHahnC}_{X}(s),\\ \\operatorname{JAHahnMul}(t)(a)=\\operatorname{JAHahnC}_{X}(z\\,s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapHomologyDualArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHomologyDualArrows.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{LeftHomologyDualityRecovered}=\\operatorname{LeftHomologyDualityOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{LeftHomologyDualityInput}(X),\\ \\operatorname{LeftHomologyDualityRecovered}(y)=\\operatorname{LeftHomologyDualityOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{RightHomologyDualityRecovered}=\\operatorname{RightHomologyDualityOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{RightHomologyDualityInput}(X),\\ \\operatorname{RightHomologyDualityRecovered}(y)=\\operatorname{RightHomologyDualityOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

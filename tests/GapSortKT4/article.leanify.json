@@ -431,7 +431,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in [-\\infty,\\infty],\\ \\forall y\\in [-\\infty,\\infty]\\text{ with }\\le(x)(y)\\land \\le(y)(x),\\ x=y",
+   "\\forall x\\in [-\\infty,\\infty],\\ \\forall y\\in [-\\infty,\\infty]\\text{ with }x\\le y\\land y\\le x,\\ x=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -580,7 +580,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in [-\\infty,\\infty],\\ \\forall y\\in [-\\infty,\\infty]\\text{ with }\\le(x)(y),\\ \\le(\\exp(x))(\\exp(y))",
+   "\\forall x\\in [-\\infty,\\infty],\\ \\forall y\\in [-\\infty,\\infty]\\text{ with }x\\le y,\\ \\exp(x)\\le \\exp(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -620,7 +620,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in [0,\\infty],\\ \\le(0)(\\operatorname{toEReal}(x))",
+   "reading": "\\forall x\\in [0,\\infty],\\ 0\\le \\operatorname{toEReal}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -641,7 +641,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in [-\\infty,\\infty]\\text{ with }\\le(0)(x),\\ \\operatorname{toEReal}(\\operatorname{toENNReal}(x))=x",
+   "\\forall x\\in [-\\infty,\\infty]\\text{ with }0\\le x,\\ \\operatorname{toEReal}(\\operatorname{toENNReal}(x))=x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -682,7 +682,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to [0,\\infty],\\ \\le(\\operatorname{expGrowthInf}(x))(\\operatorname{expGrowthSup}(x))",
+   "\\forall x\\in \\mathbb{R}\\to [0,\\infty],\\ \\operatorname{expGrowthInf}(x)\\le \\operatorname{expGrowthSup}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -704,7 +704,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to [-\\infty,\\infty],\\ \\le(\\operatorname{linearGrowthInf}(x))(\\operatorname{linearGrowthSup}(x))",
+   "\\forall x\\in \\mathbb{R}\\to [-\\infty,\\infty],\\ \\operatorname{linearGrowthInf}(x)\\le \\operatorname{linearGrowthSup}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -726,7 +726,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall y\\in X\\to X,\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\le(\\operatorname{coverEntropyInf}(y)(z))(\\operatorname{coverEntropy}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall y\\in X\\to X,\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{coverEntropyInf}(y)(z)\\le \\operatorname{coverEntropy}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

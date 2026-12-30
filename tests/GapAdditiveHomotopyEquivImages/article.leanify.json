@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAdditiveHomotopyEquivImages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdditiveHomotopyEquivImages.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{AdditiveHomotopyEquivForward}=\\operatorname{AdditiveHomotopyEquivImageForward}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{AdditiveHomotopyEquivInput}(X),\\ \\operatorname{AdditiveHomotopyEquivForward}(y)=\\operatorname{AdditiveHomotopyEquivImageForward}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{AdditiveHomotopyEquivBackward}=\\operatorname{AdditiveHomotopyEquivImageBackward}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{AdditiveHomotopyEquivInput}(X),\\ \\operatorname{AdditiveHomotopyEquivBackward}(y)=\\operatorname{AdditiveHomotopyEquivImageBackward}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

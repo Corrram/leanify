@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftArrowHomotopyDifference",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftArrowHomotopyDifference.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3266QMapped}=\\operatorname{NewCat3266QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3266QInputOf}(X),\\ \\operatorname{NewCat3266QMapped}(y)=\\operatorname{NewCat3266QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

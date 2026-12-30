@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapExtendedLieActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExtendedLieActions.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{LieScalarImage}=\\operatorname{LieFactorImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{LieScalarMapData}(X)(Y),\\ \\operatorname{LieScalarImage}(z)=\\operatorname{LieFactorImage}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

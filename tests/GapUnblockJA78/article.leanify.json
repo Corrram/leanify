@@ -211,7 +211,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJA78",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA78.Proofs",
  "definitions": [],
  "claims":
@@ -224,7 +224,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{IsFinitePlace}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{JAFinitePlacePrime}(y)(s)),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{JARingOfIntegers}(X)(t)),\\ \\forall t\\in X\\text{ with }s(t),\\ z(t)\\Leftrightarrow y(t)<1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{IsFinitePlace}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{JAFinitePlacePrime}(y)(s)),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{JARingOfIntegers}(t)),\\ \\forall t\\in X\\text{ with }s(t),\\ z(t)\\Leftrightarrow y(t)<1",
    "rank": 0,
    "premises": [],
    "note": "",

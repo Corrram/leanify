@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapDeviceQB2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceQB2.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(s),\\ \\operatorname{kernMap}(z)(s)(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(s),\\ \\operatorname{kernMap}(z)(s)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\exists s\\in X,\\ y(s)),\\ \\operatorname{powCardSubgroup}(y)(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\exists z\\in X,\\ y(z)),\\ \\operatorname{powCardSubgroup}(y)(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\exists s\\in X,\\ y(s)),\\ \\operatorname{smulCardAddSubgroup}(y)(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\exists z\\in X,\\ y(z)),\\ \\operatorname{smulCardAddSubgroup}(y)(0)",
    "rank": 0,
    "premises": [],
    "note": "",

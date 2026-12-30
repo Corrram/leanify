@@ -55,7 +55,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJA44",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA44.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JAFreeNonAssocOf}(Y)(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Ring}(S)\\land \\operatorname{Algebra}(Y)(S)\\Rightarrow \\forall t\\in X\\to S,\\ \\forall a\\in X\\text{ with }z=\\operatorname{JAFreeNonAssocOfGen}(a),\\ \\operatorname{JAFreeNonAssocLift}(\\operatorname{JAFreeNonAssocSub}(\\operatorname{JAFreeNonAssocMul}(z)(z))(z))(t)=t(a)\\,t(a)-t(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JAFreeNonAssocOf}(Y)(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Ring}(S)\\land \\operatorname{Algebra}(Y)(S)\\Rightarrow \\forall t\\in X\\to S,\\ \\forall a\\in X\\text{ with }z=\\operatorname{JAFreeNonAssocOfGen}_{Y}(a),\\ \\operatorname{JAFreeNonAssocLift}(\\operatorname{JAFreeNonAssocSub}(\\operatorname{JAFreeNonAssocMul}(z)(z))(z))(t)=t(a)\\,t(a)-t(a)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAddCongruencePairings",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddCongruencePairings.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddCongPairActionProduct}=\\operatorname{AddCongPairActionJoint}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddCongPairAction}(X),\\ \\operatorname{AddCongPairActionProduct}(y)=\\operatorname{AddCongPairActionJoint}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddCongPairActionDouble}=\\operatorname{AddCongPairActionJoint}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddCongPairAction}(X),\\ \\operatorname{AddCongPairActionDouble}(y)=\\operatorname{AddCongPairActionJoint}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

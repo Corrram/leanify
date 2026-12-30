@@ -640,7 +640,7 @@
    "claims": [22]}],
  "notDefined": [],
  "namespace": "GapConvex",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConvex.Proofs",
  "definitions": [],
  "claims":
@@ -1003,7 +1003,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X,\\ y(z)\\Leftrightarrow \\operatorname{GenericPoint}(z)(t\\mapsto \\top)),\\ \\forall z\\in X\\text{ with }y(z),\\ y(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X,\\ y(z)\\Leftrightarrow \\operatorname{GenericPoint}(z)(X)),\\ \\forall z\\in X\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1090,7 +1090,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Balanced}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Balanced}(z),\\ \\operatorname{Balanced}((s\\mapsto y(s)\\land z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Balanced}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Balanced}(z),\\ \\operatorname{Balanced}(t\\mapsto y(t)\\land z(t))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -380,7 +380,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJA87",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA87.Proofs",
  "definitions": [],
  "claims":
@@ -393,7 +393,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\forall t\\in Y,\\ \\operatorname{JAAlgGenerators}(s)\\Rightarrow (\\exists a\\in \\operatorname{MvPolynomial}(Z)(X),\\ \\operatorname{MvPolynomial.aeval}(a)(s)=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\forall t\\in Y,\\ \\operatorname{JAAlgGenerators}_{X}(s)\\Rightarrow (\\exists a\\in \\operatorname{MvPolynomial}(Z)(X),\\ \\operatorname{MvPolynomial.aeval}(a)(s)=t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -462,7 +462,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommRing}(S)\\land \\operatorname{Algebra}(Z)(S)\\land \\operatorname{Algebra}(Y)(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(T)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(A)\\Rightarrow \\forall b\\in X\\to Z,\\ \\forall p\\in T\\to S,\\ \\forall q\\in A\\to S,\\ \\forall w\\in X\\to A,\\ \\forall k\\in T\\to A,\\ \\operatorname{IsScalarTower}(S,Z,Y)\\Rightarrow \\operatorname{JAAlgGenerators}(b)\\Rightarrow \\operatorname{JAAlgGenerators}(p)\\Rightarrow (\\forall m\\in X,\\ \\forall v_{1}\\in S,\\ q(w(m))\\,v_{1}=b(m)\\,v_{1})\\Rightarrow (\\forall m\\in T,\\ q(k(m))=p(m))\\Rightarrow \\operatorname{JAAlgGenerators}(q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommRing}(S)\\land \\operatorname{Algebra}(Z)(S)\\land \\operatorname{Algebra}(Y)(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(T)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(A)\\Rightarrow \\forall b\\in X\\to Z,\\ \\forall p\\in T\\to S,\\ \\forall q\\in A\\to S,\\ \\forall w\\in X\\to A,\\ \\forall k\\in T\\to A,\\ \\operatorname{IsScalarTower}(S,Z,Y)\\land \\operatorname{JAAlgGenerators}_{Y}(b)\\land \\operatorname{JAAlgGenerators}_{Z}(p)\\land (\\forall m\\in X,\\ \\forall v_{1}\\in S,\\ q(w(m))\\,v_{1}=b(m)\\,v_{1})\\land (\\forall m\\in T,\\ q(k(m))=p(m))\\Rightarrow \\operatorname{JAAlgGenerators}_{Y}(q)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -484,7 +484,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }(\\forall s\\in Y,\\ z(s)=s),\\ \\operatorname{JAAlgGenerators}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }(\\forall s\\in Y,\\ z(s)=s),\\ \\operatorname{JAAlgGenerators}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -507,7 +507,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\forall t\\in X\\text{ with }\\operatorname{Away}(t),\\ (\\forall a\\in Z,\\ t\\,s(a)=1)\\Rightarrow \\operatorname{JAAlgGenerators}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\forall t\\in X\\text{ with }\\operatorname{Away}_{Y}(t),\\ (\\forall a\\in Z,\\ t\\,s(a)=1)\\Rightarrow \\operatorname{JAAlgGenerators}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

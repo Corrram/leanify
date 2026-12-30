@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapYonedaExtensionLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapYonedaExtensionLegs.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{YExtLQExtended}=\\operatorname{YExtLQLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFYExtLQInputOf}(X),\\ \\operatorname{YExtLQExtended}(y)=\\operatorname{YExtLQLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

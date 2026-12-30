@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLaxMonoidalIsomorphismComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLaxMonoidalIsomorphismComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LxMonIsoCpQMapped}=\\operatorname{LxMonIsoCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLxMonIsoCpQInputOf}(X),\\ \\operatorname{LxMonIsoCpQMapped}(y)=\\operatorname{LxMonIsoCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

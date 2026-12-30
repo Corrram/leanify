@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMonadicAdjointValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonadicAdjointValues.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MnAdVQMonadicObject}=\\operatorname{MnAdVQMonadicValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMAdjTQMonadicInputOf}(X),\\ \\operatorname{MnAdVQMonadicObject}(y)=\\operatorname{MnAdVQMonadicValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MnAdVQComonadicObject}=\\operatorname{MnAdVQComonadicValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMAdjTQComonadicInputOf}(X),\\ \\operatorname{MnAdVQComonadicObject}(y)=\\operatorname{MnAdVQComonadicValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

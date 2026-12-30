@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEvaluatedPushouts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEvaluatedPushouts.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow \\operatorname{POEvQFirst}=\\operatorname{POEvQEvaluatedFirst}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPOEvQDiagramOf}(X),\\ \\operatorname{POEvQFirst}(y)=\\operatorname{POEvQEvaluatedFirst}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow \\operatorname{POEvQSecond}=\\operatorname{POEvQEvaluatedSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPOEvQDiagramOf}(X),\\ \\operatorname{POEvQSecond}(y)=\\operatorname{POEvQEvaluatedSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

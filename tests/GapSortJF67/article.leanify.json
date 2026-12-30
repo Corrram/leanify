@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSortJF67",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF67.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{LZTopCatOf})(\\operatorname{JFSetCatOf})\\text{ with }x=\\operatorname{ForgetTopSet}(y\\mapsto \\top)(y\\mapsto \\top),\\ \\operatorname{Adjunction}(\\operatorname{DiscreteFunctor}(y\\mapsto \\top)(y\\mapsto \\top))(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{LZTopCatOf})(\\operatorname{JFSetCatOf})\\text{ with }x=\\operatorname{ForgetTopSet}(\\operatorname{LZTopCatOf})(\\operatorname{JFSetCatOf}),\\ \\operatorname{Adjunction}(\\operatorname{DiscreteFunctor}(\\operatorname{JFSetCatOf})(\\operatorname{LZTopCatOf}))(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFSetCatOf})(\\operatorname{LZTopCatOf})\\text{ with }x=\\operatorname{IndiscreteFunctor}(y\\mapsto \\top)(y\\mapsto \\top),\\ \\operatorname{Adjunction}(\\operatorname{ForgetTopSet}(y\\mapsto \\top)(y\\mapsto \\top))(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFSetCatOf})(\\operatorname{LZTopCatOf})\\text{ with }x=\\operatorname{IndiscreteFunctor}(\\operatorname{JFSetCatOf})(\\operatorname{LZTopCatOf}),\\ \\operatorname{Adjunction}(\\operatorname{ForgetTopSet}(\\operatorname{LZTopCatOf})(\\operatorname{JFSetCatOf}))(x)",
    "rank": 0,
    "premises": [],
    "note": "",

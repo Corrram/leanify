@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDenseRestrictionExtension",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDenseRestrictionExtension.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DRxQExtend}=\\operatorname{DRxQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDRxQDiagramOf}(X),\\ \\operatorname{DRxQExtend}(y)=\\operatorname{DRxQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

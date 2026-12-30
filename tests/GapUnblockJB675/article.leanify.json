@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB675",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB675.Proofs",
  "definitions": [],
  "claims":
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\operatorname{recoveredUnitary}=\\operatorname{littleUnitaryValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\forall y\\in \\operatorname{JBLittleUnitaryOf}(X),\\ \\operatorname{recoveredUnitary}(y)=\\operatorname{littleUnitaryValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

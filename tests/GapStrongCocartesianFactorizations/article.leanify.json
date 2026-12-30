@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStrongCocartesianFactorizations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStrongCocartesianFactorizations.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SCFacQComposite}=\\operatorname{SCFacQLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSCFacQDiagramOf}(X),\\ \\operatorname{SCFacQComposite}(y)=\\operatorname{SCFacQLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

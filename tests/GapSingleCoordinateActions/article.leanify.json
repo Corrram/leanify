@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSingleCoordinateActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSingleCoordinateActions.Proofs",
  "definitions": [],
  "claims":

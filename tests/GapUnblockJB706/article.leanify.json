@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB706",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB706.Proofs",
  "definitions": [],
  "claims":
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{skewSecond}=\\operatorname{skewTotal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSkewScalarOf}(X),\\ \\operatorname{skewSecond}(y)=\\operatorname{skewTotal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

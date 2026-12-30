@@ -250,7 +250,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapCatJD30",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD30.Proofs",
  "definitions": [],
  "claims":
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(t\\mapsto \\top)(s),\\ \\operatorname{JDNormalSubgroupoid}(t\\mapsto \\top)(\\operatorname{JDSubKer}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(Y)(s),\\ \\operatorname{JDNormalSubgroupoid}(X)(\\operatorname{JDSubKer}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -286,7 +286,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(t\\mapsto \\top)(s),\\ \\operatorname{JDNormalSubgroupoid}(t\\mapsto \\top)(s)\\Rightarrow \\operatorname{JDNormalSubgroupoid}(t\\mapsto \\top)(\\operatorname{JDSubComap}(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(Y)(s),\\ \\operatorname{JDNormalSubgroupoid}(Y)(s)\\Rightarrow \\operatorname{JDNormalSubgroupoid}(X)(\\operatorname{JDSubComap}(s)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -310,7 +310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(t\\mapsto \\top)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{JDSubKer}(z)(b)\\Rightarrow z(t)=z(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(Y)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{JDSubKer}(z)(b)\\Rightarrow z(t)=z(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -333,7 +333,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(t\\mapsto \\top)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ s(z(b))\\Leftrightarrow \\operatorname{JDSubComap}(s)(z)(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(Y)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ s(z(b))\\Leftrightarrow \\operatorname{JDSubComap}(s)(z)(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -357,7 +357,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y)\\text{ with }\\operatorname{JDInjObj}(z),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(t\\mapsto \\top)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ s(b)\\Rightarrow \\operatorname{JDSubMap}(s)(z)(z(b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y)\\text{ with }\\operatorname{JDInjObj}(z),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ s(b)\\Rightarrow \\operatorname{JDSubMap}(s)(z)(z(b))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -381,7 +381,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y)\\text{ with }\\operatorname{JDInjObj}(z),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(t\\mapsto \\top)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{JDSubIm}(z)(z(b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y)\\text{ with }\\operatorname{JDInjObj}(z),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{JDSubIm}(z)(z(b))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -405,7 +405,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\operatorname{JDNormalSubgroupoid}(s\\mapsto \\top)(\\operatorname{JDSubGenNormal}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\operatorname{JDNormalSubgroupoid}(X)(\\operatorname{JDSubGenNormal}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -427,7 +427,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\operatorname{JDNormalSubgroupoid}(z\\mapsto \\top)(\\operatorname{JDSubDiscrete}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\operatorname{JDNormalSubgroupoid}(X)(\\operatorname{JDSubDiscrete}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -449,7 +449,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\operatorname{JDSubTotDisc}(\\operatorname{JDSubDisconnect}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\operatorname{JDSubTotDisc}(\\operatorname{JDSubDisconnect}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -473,7 +473,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ z(a)\\Rightarrow \\operatorname{JDSubGen}(z)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ z(a)\\Rightarrow \\operatorname{JDSubGen}(z)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -496,7 +496,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ (\\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }z(p),\\ y(p))\\land \\operatorname{JDSubGen}(z)(a)\\Rightarrow y(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ (\\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }z(p),\\ y(p))\\land \\operatorname{JDSubGen}(z)(a)\\Rightarrow y(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -519,7 +519,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{JDSubDiscrete}(p\\mapsto \\top)(a)\\Rightarrow s=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{JDSubDiscrete}(X)(a)\\Rightarrow s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -542,7 +542,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{JDSubTotDisc}(y)\\land y(a)\\Rightarrow s=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{JDSubTotDisc}(y)\\land y(a)\\Rightarrow s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -565,7 +565,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{JDSubThin}(y)\\land y(a)\\land y(b)\\Rightarrow a=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{JDSubThin}(y)\\land y(a)\\land y(b)\\Rightarrow a=b",
    "rank": 0,
    "premises": [],
    "note": "",

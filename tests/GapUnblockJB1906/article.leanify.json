@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1906",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1906.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{restrictedComplexOperatorFirst}=\\operatorname{restrictedComplexOperatorSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBRestrictedComplexOperatorOf}(X),\\ \\operatorname{restrictedComplexOperatorFirst}(y)=\\operatorname{restrictedComplexOperatorSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

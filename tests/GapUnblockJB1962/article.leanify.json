@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1962",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1962.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{observedAlgebraIsoFirst}=\\operatorname{observedAlgebraIsoSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBObservedAlgebraIsoOf}(X),\\ \\operatorname{observedAlgebraIsoFirst}(y)=\\operatorname{observedAlgebraIsoSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

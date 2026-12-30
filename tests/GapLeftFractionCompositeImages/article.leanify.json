@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftFractionCompositeImages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftFractionCompositeImages.Proofs",
  "definitions": [],
  "claims":

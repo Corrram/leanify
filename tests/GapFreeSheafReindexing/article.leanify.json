@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFreeSheafReindexing",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeSheafReindexing.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FreeModuleIndexImage}=\\operatorname{FreeModuleIndexDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{FreeModuleReindex}(X),\\ \\operatorname{FreeModuleIndexImage}(y)=\\operatorname{FreeModuleIndexDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FreeModuleIndexFunctor}=\\operatorname{FreeModuleIndexInduced}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{FreeModuleReindex}(X),\\ \\operatorname{FreeModuleIndexFunctor}(y)=\\operatorname{FreeModuleIndexInduced}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

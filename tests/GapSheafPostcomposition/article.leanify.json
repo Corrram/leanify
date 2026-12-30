@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSheafPostcomposition",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSheafPostcomposition.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SHPImage}=\\operatorname{SHPValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSHPEvaluationOf}(X),\\ \\operatorname{SHPImage}(y)=\\operatorname{SHPValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SHPNatural}=\\operatorname{SHPComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSHPTransformationOf}(X),\\ \\operatorname{SHPNatural}(y)=\\operatorname{SHPComponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

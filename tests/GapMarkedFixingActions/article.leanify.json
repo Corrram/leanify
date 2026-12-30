@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMarkedFixingActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMarkedFixingActions.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{MulPuncturedFixingInsert}=\\operatorname{MulPuncturedFixingInclude}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MulPuncturedFixing}(X),\\ \\operatorname{MulPuncturedFixingInsert}(y)=\\operatorname{MulPuncturedFixingInclude}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{AddPuncturedFixingInsert}=\\operatorname{AddPuncturedFixingInclude}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddPuncturedFixing}(X),\\ \\operatorname{AddPuncturedFixingInsert}(y)=\\operatorname{AddPuncturedFixingInclude}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

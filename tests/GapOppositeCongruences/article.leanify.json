@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapOppositeCongruences",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOppositeCongruences.Proofs",
  "definitions": [],
  "claims":
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulCongIso}=\\operatorname{MulCongOpposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ChosenMultiplicativeCongruence}(X),\\ \\operatorname{MulCongIso}(y)=\\operatorname{MulCongOpposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddCongIso}=\\operatorname{AddCongOpposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ChosenAdditiveCongruence}(X),\\ \\operatorname{AddCongIso}(y)=\\operatorname{AddCongOpposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

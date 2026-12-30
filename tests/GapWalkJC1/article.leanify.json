@@ -822,7 +822,7 @@
    "claims": [23]}],
  "notDefined": [],
  "namespace": "GapWalkJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWalkJC1.Proofs",
  "definitions": [],
  "claims":
@@ -946,7 +946,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIsHamiltonian}(z)\\land \\operatorname{WalkIn}(y)(z)\\land \\operatorname{WalkIsHamiltonian}(z),\\ \\operatorname{WalkVertexSet}(z)=(s\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIsHamiltonian}(z)\\land \\operatorname{WalkIn}(y)(z)\\land \\operatorname{WalkIsHamiltonian}(z),\\ \\operatorname{WalkVertexSet}(z)=X",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -991,7 +991,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIsHamiltonianCycle}(z)\\land \\operatorname{WalkIn}(y)(z)\\land \\operatorname{WalkIsHamiltonianCycle}(z),\\ \\operatorname{WalkVertexSet}(z)=(s\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{JCWalkOf}(X)\\text{ with }\\operatorname{WalkIsHamiltonianCycle}(z)\\land \\operatorname{WalkIn}(y)(z)\\land \\operatorname{WalkIsHamiltonianCycle}(z),\\ \\operatorname{WalkVertexSet}(z)=X",
    "rank": 0,
    "premises": [],
    "note": "",

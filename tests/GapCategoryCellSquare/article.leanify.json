@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCategoryCellSquare",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCategoryCellSquare.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3336QMapped}=\\operatorname{NewCat3336QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3336QInputOf}(X),\\ \\operatorname{NewCat3336QMapped}(y)=\\operatorname{NewCat3336QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

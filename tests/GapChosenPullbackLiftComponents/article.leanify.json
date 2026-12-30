@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapChosenPullbackLiftComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapChosenPullbackLiftComponents.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ChPLqZFirst}=\\operatorname{ChPLqZFirstLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFChPLqZConeOf}(X),\\ \\operatorname{ChPLqZFirst}(y)=\\operatorname{ChPLqZFirstLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ChPLqZSecond}=\\operatorname{ChPLqZSecondLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFChPLqZConeOf}(X),\\ \\operatorname{ChPLqZSecond}(y)=\\operatorname{ChPLqZSecondLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

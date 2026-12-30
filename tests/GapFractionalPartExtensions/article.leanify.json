@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFractionalPartExtensions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFractionalPartExtensions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{FractionalExtensionValue}=\\operatorname{FractionalExtensionFormula}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{FractionalExtensionPoint}(X),\\ \\operatorname{FractionalExtensionValue}(y)=\\operatorname{FractionalExtensionFormula}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

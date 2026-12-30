@@ -601,7 +601,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapCatU1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatU1.Proofs",
  "definitions": [],
  "claims":
@@ -680,7 +680,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{Full}(\\mathbf{1}_{y\\mapsto \\top})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{Full}(\\mathbf{1}_{X})",
    "rank": 0,
    "premises": [],
    "note": "",

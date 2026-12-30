@@ -813,7 +813,7 @@
    "claims": [29]}],
  "notDefined": [],
  "namespace": "GapLattices",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLattices.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBifunctorPullbackLeg",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBifunctorPullbackLeg.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3299QMapped}=\\operatorname{NewCat3299QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3299QInputOf}(X),\\ \\operatorname{NewCat3299QMapped}(y)=\\operatorname{NewCat3299QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapElementaryDiagramRealizations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapElementaryDiagramRealizations.Proofs",
  "definitions": [],
  "claims":

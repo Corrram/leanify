@@ -328,7 +328,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapMapSets",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMapSets.Proofs",
  "definitions": [],
  "claims":
@@ -340,7 +340,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsBlockSystem}(z),\\ \\operatorname{IsBlockSystem}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsBlockSystem}_{X}(z),\\ \\operatorname{IsBlockSystem}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

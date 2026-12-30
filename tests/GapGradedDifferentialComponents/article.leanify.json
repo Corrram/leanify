@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGradedDifferentialComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGradedDifferentialComponents.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{GradedDifferentialIndexComplex}=\\operatorname{GradedDifferentialIndexDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{GradedDifferentialIndex}(X),\\ \\operatorname{GradedDifferentialIndexComplex}(y)=\\operatorname{GradedDifferentialIndexDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCoconeStageMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoconeStageMaps.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StCqTransition}=\\operatorname{StCqFactored}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFStCqInputOf}(X),\\ \\operatorname{StCqTransition}(y)=\\operatorname{StCqFactored}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

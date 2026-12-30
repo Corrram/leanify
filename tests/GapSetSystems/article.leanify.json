@@ -562,7 +562,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapSetSystems",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSetSystems.Proofs",
  "definitions": [],
  "claims":
@@ -878,7 +878,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{irreducibleComponents}(s\\mapsto \\top)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{irreducibleComponents}(X)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -901,7 +901,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{constructibleTopologySubbasis}(s\\mapsto \\top)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{constructibleTopologySubbasis}(X)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",

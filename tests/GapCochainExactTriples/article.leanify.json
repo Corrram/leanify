@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCochainExactTriples",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCochainExactTriples.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologySequenceFirst}=\\operatorname{HomologySequenceFirstTerm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologySequenceDegree}(X),\\ \\operatorname{HomologySequenceFirst}(y)=\\operatorname{HomologySequenceFirstTerm}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologySequenceMiddle}=\\operatorname{HomologySequenceMiddleTerm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologySequenceDegree}(X),\\ \\operatorname{HomologySequenceMiddle}(y)=\\operatorname{HomologySequenceMiddleTerm}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{HomologySequenceLast}=\\operatorname{HomologySequenceLastTerm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{HomologySequenceDegree}(X),\\ \\operatorname{HomologySequenceLast}(y)=\\operatorname{HomologySequenceLastTerm}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

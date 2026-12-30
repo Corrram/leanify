@@ -185,7 +185,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJA67",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA67.Proofs",
  "definitions": [],
  "claims":
@@ -197,7 +197,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\mathbb{R}\\to X\\to X\\text{ with }\\operatorname{JADividedPowers}(y)(z),\\ \\forall s\\in X\\text{ with }y(s),\\ z(1,s)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in \\mathbb{R}\\to X\\to X\\text{ with }\\operatorname{JADividedPowers}(y)(z),\\ \\forall s\\in X\\text{ with }y(s),\\ z(1,s)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -219,7 +219,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\mathbb{R}\\to X\\to X\\text{ with }\\operatorname{JADividedPowers}(y)(z),\\ \\forall s\\in X\\text{ with }y(s),\\ \\forall t\\in X,\\ \\forall a\\in \\mathbb{N},\\ z(a,t\\,s)={t}^{a}\\,z(a,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in \\mathbb{R}\\to X\\to X\\text{ with }\\operatorname{JADividedPowers}(y)(z),\\ \\forall s\\in X\\text{ with }y(s),\\ \\forall t\\in X,\\ \\forall a\\in \\mathbb{N},\\ z(a,t\\,s)={t}^{a}\\,z(a,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -243,7 +243,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\mathbb{R}\\to X\\to X\\text{ with }\\operatorname{JADividedPowers}(y)(z),\\ \\forall s\\in X\\text{ with }y(s),\\ \\forall t\\in \\mathbb{R}\\text{ with }t\\in \\mathbb{Z}\\land 1\\le t,\\ y(z(t,s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in \\mathbb{R}\\to X\\to X\\text{ with }\\operatorname{JADividedPowers}(y)(z),\\ \\forall s\\in X\\text{ with }y(s),\\ \\forall t\\in \\mathbb{R}\\text{ with }t\\in \\mathbb{Z}\\land 1\\le t,\\ y(z(t,s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -266,7 +266,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\mathbb{R}\\to X\\to X\\text{ with }\\operatorname{JADividedPowers}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JASubDividedIdeal}(z)(y)(s),\\ \\forall t\\in X\\text{ with }s(t),\\ s(z(2,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in \\mathbb{R}\\to X\\to X\\text{ with }\\operatorname{JADividedPowers}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JASubDividedIdeal}(z)(y)(s),\\ \\forall t\\in X\\text{ with }s(t),\\ s(z(2,t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -289,7 +289,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{t\\mapsto \\top}(s),\\ \\forall t\\in \\mathbb{R}\\to X\\to X\\text{ with }\\operatorname{JADividedPowers}(z)(t),\\ \\forall a\\in \\mathbb{R}\\to Y\\to Y\\text{ with }\\operatorname{JADividedPowers}(s)(a),\\ \\forall b\\in X\\to Y,\\ \\forall p\\in X\\text{ with }z(p),\\ \\forall q\\in \\mathbb{N},\\ \\operatorname{JADividedMorphism}(t)(z)(a)(s)(b)\\Rightarrow a(q,b(p))=b(t(q,p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{Y}(s),\\ \\forall t\\in \\mathbb{R}\\to X\\to X\\text{ with }\\operatorname{JADividedPowers}(z)(t),\\ \\forall a\\in \\mathbb{R}\\to Y\\to Y\\text{ with }\\operatorname{JADividedPowers}(s)(a),\\ \\forall b\\in X\\to Y,\\ \\forall p\\in X\\text{ with }z(p),\\ \\forall q\\in \\mathbb{N},\\ \\operatorname{JADividedMorphism}(t)(z)(a)(s)(b)\\Rightarrow a(q,b(p))=b(t(q,p))",
    "rank": 0,
    "premises": [],
    "note": "",

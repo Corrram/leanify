@@ -588,7 +588,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapUnblockJA2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA2.Proofs",
  "definitions": [],
  "claims":
@@ -623,7 +623,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{JAAddMonAlg}(Y)(X),\\ \\forall a\\in \\operatorname{JAAddMonAlg}(Y)(X)\\text{ with }t=\\operatorname{JAAddMonAlgOf}(z)\\land a=\\operatorname{JAAddMonAlgOf}(s),\\ \\operatorname{JAAddMonAlgMul}(t)(a)=\\operatorname{JAAddMonAlgOf}(z+s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{JAAddMonAlg}(Y)(X),\\ \\forall a\\in \\operatorname{JAAddMonAlg}(Y)(X)\\text{ with }t=\\operatorname{JAAddMonAlgOf}_{X}(z)\\land a=\\operatorname{JAAddMonAlgOf}_{X}(s),\\ \\operatorname{JAAddMonAlgMul}(t)(a)=\\operatorname{JAAddMonAlgOf}_{X}(z+s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -670,7 +670,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{AddMonoidHom}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{JAAddMonAlg}(Y)(X)\\text{ with }a=\\operatorname{JAAddMonAlgOf}(t),\\ \\operatorname{JAAddMonAlgMapDomain}(a)(s)=\\operatorname{JAAddMonAlgOf}(s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{AddMonoidHom}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{JAAddMonAlg}(Y)(X)\\text{ with }a=\\operatorname{JAAddMonAlgOf}_{X}(t),\\ \\operatorname{JAAddMonAlgMapDomain}(a)(s)=\\operatorname{JAAddMonAlgOf}_{X}(s(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -714,7 +714,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{JAAddMonAlg}(Y)(X)\\text{ with }s=\\operatorname{JAAddMonAlgOf}(z),\\ \\operatorname{JAAddMonAlgGrade}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{JAAddMonAlg}(Y)(X)\\text{ with }s=\\operatorname{JAAddMonAlgOf}_{X}(z),\\ \\operatorname{JAAddMonAlgGrade}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafSectionRestrictionValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSheafSectionRestrictionValues.Proofs",
  "definitions": [],
  "claims":

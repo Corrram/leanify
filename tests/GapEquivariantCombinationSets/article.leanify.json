@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEquivariantCombinationSets",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEquivariantCombinationSets.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\operatorname{ArrangementCombination}=\\operatorname{ArrangementSupport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\operatorname{FiniteGroupArrangement}(X),\\ \\operatorname{ArrangementCombination}(y)=\\operatorname{ArrangementSupport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\operatorname{ArrangementOpposite}=\\operatorname{ArrangementExcluded}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\operatorname{FiniteGroupArrangement}(X),\\ \\operatorname{ArrangementOpposite}(y)=\\operatorname{ArrangementExcluded}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

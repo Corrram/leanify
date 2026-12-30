@@ -146,7 +146,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapStarAlgebraGenerators",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStarAlgebraGenerators.Proofs",
  "definitions": [],
  "claims":
@@ -158,7 +158,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{UnitalStarGenerated}(z)=\\operatorname{UnitalStarClosure}(\\operatorname{UnitalGeneratedSubalgebra}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{UnitalStarGenerated}_{X}(z)=\\operatorname{UnitalStarClosure}(\\operatorname{UnitalGeneratedSubalgebra}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -202,7 +202,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\text{ with }z(s),\\ \\operatorname{NonunitalGeneratedElements}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\text{ with }z(s),\\ \\operatorname{NonunitalGeneratedElements}_{X}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -562,7 +562,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapCatU5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatU5.Proofs",
  "definitions": [],
  "claims":
@@ -574,7 +574,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsMultiplicative}(\\operatorname{monomorphisms}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsMultiplicative}(\\operatorname{monomorphisms}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -596,7 +596,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsMultiplicative}(\\operatorname{epimorphisms}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsMultiplicative}(\\operatorname{epimorphisms}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -618,7 +618,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsStableUnderRetracts}(\\operatorname{isomorphisms}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsStableUnderRetracts}(\\operatorname{isomorphisms}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -640,7 +640,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsStableUnderBaseChange}(\\operatorname{isomorphisms}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsStableUnderBaseChange}(\\operatorname{isomorphisms}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -662,7 +662,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsStableUnderCobaseChange}(\\operatorname{isomorphisms}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IsStableUnderCobaseChange}(\\operatorname{isomorphisms}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -684,7 +684,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RespectsIso}(\\operatorname{isomorphisms}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RespectsIso}(\\operatorname{isomorphisms}(X))",
    "rank": 0,
    "premises": [],
    "note": "",

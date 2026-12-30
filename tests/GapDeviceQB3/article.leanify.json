@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceQB3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceQB3.Proofs",
  "definitions": [],
  "claims":
@@ -483,7 +483,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{maxNilpotentIdeal}(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{maxNilpotentIdeal}_{X}(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -549,7 +549,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\text{ with }\\operatorname{HasGaussNorm}(y)(z)(s),\\ (b\\in \\mathbb{R}\\,[\\operatorname{QBGaussBoundedOf}(y)(z)(b)]\\mapsto \\operatorname{gaussNorm}(y)(z)(b))(s)=(b\\in \\mathbb{R}\\,[\\operatorname{QBGaussBoundedOf}(y)(z)(b)]\\mapsto \\operatorname{gaussNorm}(y)(z)(b))(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\text{ with }\\operatorname{HasGaussNorm}(y)(z)(s),\\ \\operatorname{gaussNorm}(y)(z)(s)=\\operatorname{gaussNorm}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -572,7 +572,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{Unit}_{s\\mapsto \\top}(z),\\ \\operatorname{invOfUnit}(y)(z)=\\operatorname{invOfUnit}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{Unit}_{X}(z),\\ \\operatorname{invOfUnit}(y)(z)=\\operatorname{invOfUnit}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -595,7 +595,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Unit}_{z\\mapsto \\top}(y),\\ \\operatorname{invUnitsSub}(y)=\\operatorname{invUnitsSub}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Unit}_{X}(y),\\ \\operatorname{invUnitsSub}(y)=\\operatorname{invUnitsSub}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -617,7 +617,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{bernoulliPowerSeries}(y\\mapsto \\top))=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{bernoulliPowerSeries}(X))=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -639,7 +639,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{bernoulli'PowerSeries}(y\\mapsto \\top))=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{bernoulli'PowerSeries}(X))=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -730,7 +730,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{IsDomain}(Y)\\land \\operatorname{IsDedekindDomain}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{primesOverFinset}(z)(s),\\ \\operatorname{primesOverFinset}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{IsDomain}(Y)\\land \\operatorname{IsDedekindDomain}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{primesOverFinset}(z)(s),\\ \\operatorname{primesOverFinset}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -775,7 +775,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{absorbing}(z)(s\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{absorbing}_{X}(z)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -842,7 +842,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\operatorname{primaryComponent}(z)(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\operatorname{primaryComponent}(z)(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -864,7 +864,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{isotypicComponents}(z),\\ \\operatorname{isotypicComponents}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{isotypicComponents}_{X}(z),\\ \\operatorname{isotypicComponents}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

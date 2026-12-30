@@ -133,7 +133,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMultiforks",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMultiforks.Proofs",
  "definitions": [],
  "claims":
@@ -146,7 +146,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMulticospanDiagramOf}(X),\\ \\forall z\\in \\operatorname{JFMultiforkOf}(X)\\text{ with }\\operatorname{MultiforkOver}(y)(z),\\ \\forall s\\in \\operatorname{JFMultiforkOf}(X)\\text{ with }\\operatorname{MultiforkOver}(y)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ t=\\operatorname{MultiforkPt}(z)\\Rightarrow a=\\operatorname{MultiforkPt}(s)\\Rightarrow \\operatorname{MultiforkUniversal}(z)\\land \\operatorname{MultiforkUniversal}(s)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMulticospanDiagramOf}(X),\\ \\forall z\\in \\operatorname{JFMultiforkOf}(X)\\text{ with }\\operatorname{MultiforkOver}(y)(z),\\ \\forall s\\in \\operatorname{JFMultiforkOf}(X)\\text{ with }\\operatorname{MultiforkOver}(y)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ t=\\operatorname{MultiforkPt}(z)\\land a=\\operatorname{MultiforkPt}(s)\\land \\operatorname{MultiforkUniversal}(z)\\land \\operatorname{MultiforkUniversal}(s)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -169,7 +169,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMultispanDiagramOf}(X),\\ \\forall z\\in \\operatorname{JFMulticoforkOf}(X)\\text{ with }\\operatorname{MulticoforkOver}(y)(z),\\ \\forall s\\in \\operatorname{JFMulticoforkOf}(X)\\text{ with }\\operatorname{MulticoforkOver}(y)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ t=\\operatorname{MulticoforkPt}(z)\\Rightarrow a=\\operatorname{MulticoforkPt}(s)\\Rightarrow \\operatorname{MulticoforkUniversal}(z)\\land \\operatorname{MulticoforkUniversal}(s)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMultispanDiagramOf}(X),\\ \\forall z\\in \\operatorname{JFMulticoforkOf}(X)\\text{ with }\\operatorname{MulticoforkOver}(y)(z),\\ \\forall s\\in \\operatorname{JFMulticoforkOf}(X)\\text{ with }\\operatorname{MulticoforkOver}(y)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ t=\\operatorname{MulticoforkPt}(z)\\land a=\\operatorname{MulticoforkPt}(s)\\land \\operatorname{MulticoforkUniversal}(z)\\land \\operatorname{MulticoforkUniversal}(s)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

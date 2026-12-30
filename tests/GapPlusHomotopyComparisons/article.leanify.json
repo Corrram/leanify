@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPlusHomotopyComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPlusHomotopyComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{PlusHomotopyMapInclusion}=\\operatorname{PlusHomotopyMapQuotient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{PlusHomotopyQuotientDatum}(X),\\ \\operatorname{PlusHomotopyMapInclusion}(y)=\\operatorname{PlusHomotopyMapQuotient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

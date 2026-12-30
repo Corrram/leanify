@@ -107,7 +107,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSpanningCoverData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSpanningCoverData.Proofs",
  "definitions": [],
  "claims":
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{JBSpanningSequenceOf}(X)\\text{ with }\\operatorname{spanningMeasure}(y)(s)\\land \\operatorname{spanningClass}(z)(s),\\ \\operatorname{SpanningUnion}(s)=(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{JBSpanningSequenceOf}(X)\\text{ with }\\operatorname{spanningMeasure}(y)(s)\\land \\operatorname{spanningClass}(z)(s),\\ \\operatorname{SpanningUnion}(s)=X",
    "rank": 0,
    "premises": [],
    "note": "",

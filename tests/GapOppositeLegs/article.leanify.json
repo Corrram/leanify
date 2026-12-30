@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapOppositeLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOppositeLegs.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OPLConeDual}=\\operatorname{OPLConeComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOPLConeOf}(X),\\ \\operatorname{OPLConeDual}(y)=\\operatorname{OPLConeComponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OPLConeRestored}=\\operatorname{OPLConeLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOPLConeOf}(X),\\ \\operatorname{OPLConeRestored}(y)=\\operatorname{OPLConeLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OPLCoconeDual}=\\operatorname{OPLCoconeComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOPLCoconeOf}(X),\\ \\operatorname{OPLCoconeDual}(y)=\\operatorname{OPLCoconeComponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OPLCoconeRestored}=\\operatorname{OPLCoconeLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOPLCoconeOf}(X),\\ \\operatorname{OPLCoconeRestored}(y)=\\operatorname{OPLCoconeLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInvertibleFactorTransport",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInvertibleFactorTransport.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{InvertibleFactorPairLeft}=\\operatorname{InvertibleFactorPairRight}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{InvertibleFactorPair}(X),\\ \\operatorname{InvertibleFactorPairLeft}(y)=\\operatorname{InvertibleFactorPairRight}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

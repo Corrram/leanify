@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMulMagmaSubstitutions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulMagmaSubstitutions.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\operatorname{MulMagmaBefore}=\\operatorname{MulMagmaAfter}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulMagmaSubstitution}(X),\\ \\operatorname{MulMagmaBefore}(y)=\\operatorname{MulMagmaAfter}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\operatorname{MulMagmaBefore}=\\operatorname{MulMagmaQuot}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulMagmaSubstitution}(X),\\ \\operatorname{MulMagmaBefore}(y)=\\operatorname{MulMagmaQuot}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\operatorname{MulMagmaLift}=\\operatorname{MulMagmaValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulMagmaSubstitution}(X),\\ \\operatorname{MulMagmaLift}(y)=\\operatorname{MulMagmaValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

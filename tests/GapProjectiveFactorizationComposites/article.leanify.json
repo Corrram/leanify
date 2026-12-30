@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProjectiveFactorizationComposites",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProjectiveFactorizationComposites.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PrFcCoQMapped}=\\operatorname{PrFcCoQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPrFcCoQInputOf}(X),\\ \\operatorname{PrFcCoQMapped}(y)=\\operatorname{PrFcCoQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapIndexedProductReversals",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIndexedProductReversals.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IxPrRvQProductMap}=\\operatorname{IxPrRvQProductLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFIxPrRvQProductInputOf}(X),\\ \\operatorname{IxPrRvQProductMap}(y)=\\operatorname{IxPrRvQProductLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IxPrRvQCoproductMap}=\\operatorname{IxPrRvQCoproductLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFIxPrRvQCoproductInputOf}(X),\\ \\operatorname{IxPrRvQCoproductMap}(y)=\\operatorname{IxPrRvQCoproductLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

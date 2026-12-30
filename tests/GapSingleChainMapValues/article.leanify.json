@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSingleChainMapValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSingleChainMapValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SgChMapVlQMapped}=\\operatorname{SgChMapVlQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSgChMapVlQInputOf}(X),\\ \\operatorname{SgChMapVlQMapped}(y)=\\operatorname{SgChMapVlQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

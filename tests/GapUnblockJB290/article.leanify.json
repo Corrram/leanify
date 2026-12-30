@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB290",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB290.Proofs",
  "definitions": [],
  "claims":
@@ -80,7 +80,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\operatorname{markedAmbient}=\\operatorname{markedOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBMarkedRealizationOf}(X),\\ \\operatorname{markedAmbient}(y)=\\operatorname{markedOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

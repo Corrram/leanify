@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRestrictedSliceIsoRecovery",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRestrictedSliceIsoRecovery.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ResSlIsoRecQMapped}=\\operatorname{ResSlIsoRecQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFResSlIsoRecQInputOf}(X),\\ \\operatorname{ResSlIsoRecQMapped}(y)=\\operatorname{ResSlIsoRecQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

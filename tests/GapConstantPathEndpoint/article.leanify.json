@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapConstantPathEndpoint",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConstantPathEndpoint.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3221QMapped}=\\operatorname{NewCat3221QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3221QInputOf}(X),\\ \\operatorname{NewCat3221QMapped}(y)=\\operatorname{NewCat3221QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

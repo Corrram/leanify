@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapEnrichedHomLimits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEnrichedHomLimits.Proofs",
  "definitions": [],
  "claims":
@@ -142,7 +142,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{EHPObject}=\\operatorname{EHPVertex}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEHPConeOf}(X),\\ \\operatorname{EHPObject}(y)=\\operatorname{EHPVertex}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -164,7 +164,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{EHPValue}=\\operatorname{EHPUnder}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEHPConeOf}(X),\\ \\operatorname{EHPValue}(y)=\\operatorname{EHPUnder}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -186,7 +186,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{EHPLift}=\\operatorname{EHPFactor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEHPConeOf}(X),\\ \\operatorname{EHPLift}(y)=\\operatorname{EHPFactor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

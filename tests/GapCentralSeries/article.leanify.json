@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCentralSeries",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCentralSeries.Proofs",
  "definitions": [],
  "claims":
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MulSubgroupSequence}(X)\\text{ with }\\operatorname{MulDescendingSeries}(y),\\ \\operatorname{MulSeriesInitial}(y)=(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MulSubgroupSequence}(X)\\text{ with }\\operatorname{MulDescendingSeries}(y),\\ \\operatorname{MulSeriesInitial}(y)=X",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -281,7 +281,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddSubgroupSequence}(X)\\text{ with }\\operatorname{AddDescendingSeries}(y),\\ \\operatorname{AddSeriesInitial}(y)=(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddSubgroupSequence}(X)\\text{ with }\\operatorname{AddDescendingSeries}(y),\\ \\operatorname{AddSeriesInitial}(y)=X",
    "rank": 0,
    "premises": [],
    "note": "",

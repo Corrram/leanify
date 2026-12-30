@@ -211,7 +211,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockQA3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockQA3.Proofs",
  "definitions": [],
  "claims":
@@ -223,7 +223,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }\\operatorname{QAPerpBisector}(z)(s)(t),\\ d(t,z)=d(t,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }\\operatorname{QAPerpBisector}_{X}(z)(s)(t),\\ d(t,z)=d(t,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -267,7 +267,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\operatorname{QAEuclideanProjection}(s)((t\\mapsto t=z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\operatorname{QAEuclideanProjection}_{X}(s)(t\\mapsto t=z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -290,7 +290,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{QAEuclideanProjectionV}(z)((s\\mapsto s=y))=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{QAEuclideanProjectionV}(z)(s\\mapsto s=y)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -313,7 +313,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{QAEuclideanReflection}(z)((s\\mapsto s=z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{QAEuclideanReflection}_{X}(z)(s\\mapsto s=z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -336,7 +336,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{QAEuclideanReflectionV}(y)((z\\mapsto z=y))=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{QAEuclideanReflectionV}(y)(z\\mapsto z=y)=y",
    "rank": 0,
    "premises": [],
    "note": "",

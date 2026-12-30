@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCartesianPairingEquivalences",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCartesianPairingEquivalences.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{CtPrEqQPair}=\\operatorname{CtPrEqQLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCtPrEqQInputOf}(X),\\ \\operatorname{CtPrEqQPair}(y)=\\operatorname{CtPrEqQLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

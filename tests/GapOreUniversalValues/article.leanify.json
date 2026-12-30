@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapOreUniversalValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOreUniversalValues.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulUniversalOreValue}=\\operatorname{MulDirectOreValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulMarkedOreMap}(X),\\ \\operatorname{MulUniversalOreValue}(y)=\\operatorname{MulDirectOreValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddUniversalOreValue}=\\operatorname{AddDirectOreValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddMarkedOreMap}(X),\\ \\operatorname{AddUniversalOreValue}(y)=\\operatorname{AddDirectOreValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

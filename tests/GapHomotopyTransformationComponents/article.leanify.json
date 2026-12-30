@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapHomotopyTransformationComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHomotopyTransformationComponents.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{HomotopyTransformationComponent}=\\operatorname{HomotopyTransformationQuotient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{HomotopyTransformationInput}(X),\\ \\operatorname{HomotopyTransformationComponent}(y)=\\operatorname{HomotopyTransformationQuotient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

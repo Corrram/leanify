@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCochainBifunctorSquares",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCochainBifunctorSquares.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CochainBifunctorHorizontal}=\\operatorname{CochainBifunctorHorizontalImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainBifunctorDegree}(X),\\ \\operatorname{CochainBifunctorHorizontal}(y)=\\operatorname{CochainBifunctorHorizontalImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CochainBifunctorVertical}=\\operatorname{CochainBifunctorVerticalImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainBifunctorDegree}(X),\\ \\operatorname{CochainBifunctorVertical}(y)=\\operatorname{CochainBifunctorVerticalImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

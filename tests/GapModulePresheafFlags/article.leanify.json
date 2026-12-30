@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapModulePresheafFlags",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapModulePresheafFlags.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ModulePresheafCompositeInclusion}=\\operatorname{ModulePresheafSmallerInclusion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{ModulePresheafFlag}(X),\\ \\operatorname{ModulePresheafCompositeInclusion}(y)=\\operatorname{ModulePresheafSmallerInclusion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ModulePresheafSubfunctorValue}=\\operatorname{ModulePresheafSubset}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{ModulePresheafAtObject}(X),\\ \\operatorname{ModulePresheafSubfunctorValue}(y)=\\operatorname{ModulePresheafSubset}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

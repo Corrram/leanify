@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAdjacentFaceComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdjacentFaceComponents.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AdFaCpQFirstFace}=\\operatorname{AdFaCpQFirstMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFAdFaCpQInputOf}(X),\\ \\operatorname{AdFaCpQFirstFace}(y)=\\operatorname{AdFaCpQFirstMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AdFaCpQSecondFace}=\\operatorname{AdFaCpQSecondMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFAdFaCpQInputOf}(X),\\ \\operatorname{AdFaCpQSecondFace}(y)=\\operatorname{AdFaCpQSecondMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AdFaCpQThirdFace}=\\operatorname{AdFaCpQThirdMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFAdFaCpQInputOf}(X),\\ \\operatorname{AdFaCpQThirdFace}(y)=\\operatorname{AdFaCpQThirdMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

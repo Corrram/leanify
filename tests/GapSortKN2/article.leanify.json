@@ -445,7 +445,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapSortKN2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortKN2.Proofs",
  "definitions": [],
  "claims":
@@ -584,7 +584,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{WithTop.some}(y)<\\operatorname{WithTop.top}(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{WithTop.some}(y)<\\operatorname{WithTop.top}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -626,7 +626,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in \\operatorname{WithBot}(X),\\ \\operatorname{WithBot.bottom}(z\\mapsto \\top)\\le y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in \\operatorname{WithBot}(X),\\ \\operatorname{WithBot.bottom}(X)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -668,7 +668,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in \\operatorname{WithBot}(X)\\text{ with }z=\\operatorname{WithBot.bottom}(s\\mapsto \\top),\\ \\operatorname{WithBot.unbotD}(z)(y)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in \\operatorname{WithBot}(X)\\text{ with }z=\\operatorname{WithBot.bottom}(X),\\ \\operatorname{WithBot.unbotD}(z)(y)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -710,7 +710,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{WithBot}(X)\\text{ with }s=\\operatorname{WithBot.bottom}(t\\mapsto \\top),\\ \\operatorname{WithBot.map}(s)(z)=\\operatorname{WithBot.bottom}(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{WithBot}(X)\\text{ with }s=\\operatorname{WithBot.bottom}(X),\\ \\operatorname{WithBot.map}(s)(z)=\\operatorname{WithBot.bottom}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",

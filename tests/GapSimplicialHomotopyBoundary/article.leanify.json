@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSimplicialHomotopyBoundary",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSimplicialHomotopyBoundary.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3354QMapped}=\\operatorname{NewCat3354QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3354QInputOf}(X),\\ \\operatorname{NewCat3354QMapped}(y)=\\operatorname{NewCat3354QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

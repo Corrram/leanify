@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapLowerInteriorComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLowerInteriorComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{LowerInteriorRoundTrip}=\\operatorname{LowerInteriorIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{LowerInteriorInput}(X),\\ \\operatorname{LowerInteriorRoundTrip}(y)=\\operatorname{LowerInteriorIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{UpperInteriorRoundTrip}=\\operatorname{UpperInteriorIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{UpperInteriorInput}(X),\\ \\operatorname{UpperInteriorRoundTrip}(y)=\\operatorname{UpperInteriorIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

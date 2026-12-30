@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSortJF74",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF74.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{ModSemimodFunctor}(y\\mapsto \\top)(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{ModSemimodFunctor}(\\operatorname{JFModuleCatOf}(X))(\\operatorname{JFSemimoduleCatOf}(X)))",
    "rank": 0,
    "premises": [],
    "note": "",

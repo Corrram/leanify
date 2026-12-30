@@ -640,7 +640,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapRoundFourA1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRoundFourA1.Proofs",
  "definitions": [],
  "claims":
@@ -877,7 +877,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Z)\\land \\operatorname{IsMultiplyPretransitive}(y)\\Rightarrow \\forall s\\in Z,\\ s=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Z)\\land \\operatorname{IsMultiplyPretransitive}_{X,Z}(y)\\Rightarrow \\forall s\\in Z,\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -900,7 +900,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Z)\\land \\operatorname{IsMultiplyPreprimitive}(y)\\Rightarrow \\forall s\\in Z,\\ s=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Z)\\land \\operatorname{IsMultiplyPreprimitive}_{X,Z}(y)\\Rightarrow \\forall s\\in Z,\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -923,7 +923,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Z)\\land \\operatorname{IsMultiplyPreprimitive}(y)\\Rightarrow \\forall s\\in Z,\\ s=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Z)\\land \\operatorname{IsAddMultiplyPreprimitive}_{X,Z}(y)\\Rightarrow \\forall s\\in Z,\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",

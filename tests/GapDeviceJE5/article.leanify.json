@@ -419,7 +419,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapDeviceJE5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE5.Proofs",
  "definitions": [],
  "claims":
@@ -660,7 +660,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(t)\\land \\operatorname{target}(q)(a),\\ \\operatorname{TriangleMor1}(y)=b\\Rightarrow \\operatorname{TriangleMor2}(y)=p\\Rightarrow \\operatorname{TriangleMor3}(y)=q\\Rightarrow (m\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{TriangleLegs}(b)(p)(m)]\\mapsto \\operatorname{TriangleMk}(b)(p)(m))(q)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(t)\\land \\operatorname{target}(q)(a),\\ \\operatorname{TriangleMor1}(y)=b\\land \\operatorname{TriangleMor2}(y)=p\\land \\operatorname{TriangleMor3}(y)=q\\Rightarrow \\operatorname{TriangleMk}(b)(p)(q)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -684,7 +684,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(y),\\ \\forall z\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(z),\\ \\forall s\\in \\operatorname{JETriangleMorphismOf}(X)\\text{ with }\\operatorname{TriangleMorphismFrom}(y)(s)\\land \\operatorname{TriangleMorphismTo}(z)(s),\\ \\operatorname{IsIso}(\\operatorname{TriangleComp1}(s))\\Rightarrow \\operatorname{IsIso}(\\operatorname{TriangleComp2}(s))\\Rightarrow \\operatorname{IsIso}(\\operatorname{TriangleComp3}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(y),\\ \\forall z\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(z),\\ \\forall s\\in \\operatorname{JETriangleMorphismOf}(X)\\text{ with }\\operatorname{TriangleMorphismFrom}(y)(s)\\land \\operatorname{TriangleMorphismTo}(z)(s),\\ \\operatorname{IsIso}(\\operatorname{TriangleComp1}(s))\\land \\operatorname{IsIso}(\\operatorname{TriangleComp2}(s))\\Rightarrow \\operatorname{IsIso}(\\operatorname{TriangleComp3}(s))",
    "rank": 0,
    "premises": [],
    "note": "",

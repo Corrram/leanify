@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapLocalArrowFactorizations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLocalArrowFactorizations.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LcArFcQLocalComposite}=\\operatorname{LcArFcQLocalArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLcArFcQLocalInputOf}(X),\\ \\operatorname{LcArFcQLocalComposite}(y)=\\operatorname{LcArFcQLocalArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LcArFcQColocalComposite}=\\operatorname{LcArFcQColocalArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLcArFcQColocalInputOf}(X),\\ \\operatorname{LcArFcQColocalComposite}(y)=\\operatorname{LcArFcQColocalArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDeviceVD4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceVD4.Proofs",
  "definitions": [],
  "claims":
@@ -157,7 +157,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to Y\\text{ with }\\operatorname{FunctorSection}(a),\\ \\forall b\\in Y\\text{ with }\\operatorname{EventualRange}(p\\mapsto \\top)(z)(b),\\ \\operatorname{idx}(b)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to Y\\text{ with }\\operatorname{FunctorSection}(a),\\ \\forall b\\in Y\\text{ with }\\operatorname{EventualRange}(Y)(z)(b),\\ \\operatorname{idx}_{X}(b)=z",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -276,7 +276,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapDeviceJE16",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE16.Proofs",
  "definitions": [],
  "claims":
@@ -360,7 +360,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(y),\\ \\forall z\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(z),\\ \\forall s\\in \\operatorname{JETriangleMorphismOf}(X)\\text{ with }\\operatorname{TriangleMorphismFrom}(y)(s)\\land \\operatorname{TriangleMorphismTo}(z)(s),\\ \\operatorname{IsIso}(\\operatorname{TriangleComp1}(s))\\Rightarrow \\operatorname{IsIso}(\\operatorname{TriangleComp2}(s))\\Rightarrow \\operatorname{TriangleIso}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(y),\\ \\forall z\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(z),\\ \\forall s\\in \\operatorname{JETriangleMorphismOf}(X)\\text{ with }\\operatorname{TriangleMorphismFrom}(y)(s)\\land \\operatorname{TriangleMorphismTo}(z)(s),\\ \\operatorname{IsIso}(\\operatorname{TriangleComp1}(s))\\land \\operatorname{IsIso}(\\operatorname{TriangleComp2}(s))\\Rightarrow \\operatorname{TriangleIso}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -383,7 +383,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(y),\\ \\forall z\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(z),\\ \\forall s\\in \\operatorname{JETriangleMorphismOf}(X)\\text{ with }\\operatorname{TriangleMorphismFrom}(y)(s)\\land \\operatorname{TriangleMorphismTo}(z)(s),\\ \\operatorname{IsIso}(\\operatorname{TriangleComp1}(s))\\Rightarrow \\operatorname{IsIso}(\\operatorname{TriangleComp3}(s))\\Rightarrow \\operatorname{TriangleIso}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(y),\\ \\forall z\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(z),\\ \\forall s\\in \\operatorname{JETriangleMorphismOf}(X)\\text{ with }\\operatorname{TriangleMorphismFrom}(y)(s)\\land \\operatorname{TriangleMorphismTo}(z)(s),\\ \\operatorname{IsIso}(\\operatorname{TriangleComp1}(s))\\land \\operatorname{IsIso}(\\operatorname{TriangleComp3}(s))\\Rightarrow \\operatorname{TriangleIso}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -406,7 +406,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETriangulatedFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JETriangleOf}(X),\\ \\forall t\\in \\operatorname{JETriangleOf}(X),\\ \\forall a\\in \\operatorname{JETriangleOf}(Y),\\ \\forall b\\in \\operatorname{JETriangleOf}(Y),\\ a=\\operatorname{TriangleImage}(s)(z)\\Rightarrow t=\\operatorname{Rotation}(s)\\land b=\\operatorname{Rotation}(a)\\Rightarrow \\operatorname{TriangleIso}(\\operatorname{TriangleImage}(t)(z))(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETriangulatedFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JETriangleOf}(X),\\ \\forall t\\in \\operatorname{JETriangleOf}(X),\\ \\forall a\\in \\operatorname{JETriangleOf}(Y),\\ \\forall b\\in \\operatorname{JETriangleOf}(Y),\\ a=\\operatorname{TriangleImage}(s)(z)\\land t=\\operatorname{Rotation}(s)\\land b=\\operatorname{Rotation}(a)\\Rightarrow \\operatorname{TriangleIso}(\\operatorname{TriangleImage}(t)(z))(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -429,7 +429,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETriangulatedFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JETriangleOf}(X),\\ \\forall t\\in \\operatorname{JETriangleOf}(X),\\ \\forall a\\in \\operatorname{JETriangleOf}(Y),\\ \\forall b\\in \\operatorname{JETriangleOf}(Y),\\ a=\\operatorname{TriangleImage}(s)(z)\\Rightarrow t=\\operatorname{InvRotation}(s)\\land b=\\operatorname{InvRotation}(a)\\Rightarrow \\operatorname{TriangleIso}(\\operatorname{TriangleImage}(t)(z))(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall z\\in \\operatorname{JETriangulatedFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JETriangleOf}(X),\\ \\forall t\\in \\operatorname{JETriangleOf}(X),\\ \\forall a\\in \\operatorname{JETriangleOf}(Y),\\ \\forall b\\in \\operatorname{JETriangleOf}(Y),\\ a=\\operatorname{TriangleImage}(s)(z)\\land t=\\operatorname{InvRotation}(s)\\land b=\\operatorname{InvRotation}(a)\\Rightarrow \\operatorname{TriangleIso}(\\operatorname{TriangleImage}(t)(z))(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -452,7 +452,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{PretriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{JETriangulatedFunctorOf}(Y)(Z),\\ \\forall t\\in \\operatorname{JETriangleOf}(Y),\\ \\forall a\\in \\operatorname{JETriangleOf}(Y),\\ \\forall b\\in \\operatorname{JETriangleOf}(Z),\\ \\forall p\\in \\operatorname{JETriangleOf}(Z),\\ b=\\operatorname{TriangleImage}(t)(s)\\Rightarrow \\operatorname{TriangleIso}(\\operatorname{TriangleShift}(t)(x))(a)\\land \\operatorname{TriangleIso}(\\operatorname{TriangleShift}(b)(x))(p)\\Rightarrow \\operatorname{TriangleIso}(\\operatorname{TriangleImage}(a)(s))(p)",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{PretriangulatedCat}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{PretriangulatedCat}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(Z)\\Rightarrow \\forall s\\in \\operatorname{JETriangulatedFunctorOf}(Y)(Z),\\ \\forall t\\in \\operatorname{JETriangleOf}(Y),\\ \\forall a\\in \\operatorname{JETriangleOf}(Y),\\ \\forall b\\in \\operatorname{JETriangleOf}(Z),\\ \\forall p\\in \\operatorname{JETriangleOf}(Z),\\ b=\\operatorname{TriangleImage}(t)(s)\\land \\operatorname{TriangleIso}(\\operatorname{TriangleShift}(t)(x))(a)\\land \\operatorname{TriangleIso}(\\operatorname{TriangleShift}(b)(x))(p)\\Rightarrow \\operatorname{TriangleIso}(\\operatorname{TriangleImage}(a)(s))(p)",
    "rank": 0,
    "premises": [],
    "note": "",

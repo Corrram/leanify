@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAdjointShiftComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdjointShiftComponents.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AdShCpQLeftIso}=\\operatorname{AdShCpQLeftShift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFAdShCpQLeftInputOf}(X),\\ \\operatorname{AdShCpQLeftIso}(y)=\\operatorname{AdShCpQLeftShift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AdShCpQRightIso}=\\operatorname{AdShCpQRightShift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFAdShCpQRightInputOf}(X),\\ \\operatorname{AdShCpQRightIso}(y)=\\operatorname{AdShCpQRightShift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

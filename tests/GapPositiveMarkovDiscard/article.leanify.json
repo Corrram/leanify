@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPositiveMarkovDiscard",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPositiveMarkovDiscard.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3380QMapped}=\\operatorname{NewCat3380QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3380QInputOf}(X),\\ \\operatorname{NewCat3380QMapped}(y)=\\operatorname{NewCat3380QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

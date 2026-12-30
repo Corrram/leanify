@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapYonedaElementArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapYonedaElementArrows.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{YnElArQBasic}=\\operatorname{YnElArQUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFYnElArQInputOf}(X),\\ \\operatorname{YnElArQBasic}(y)=\\operatorname{YnElArQUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{YnElArQLifted}=\\operatorname{YnElArQUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFYnElArQInputOf}(X),\\ \\operatorname{YnElArQLifted}(y)=\\operatorname{YnElArQUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

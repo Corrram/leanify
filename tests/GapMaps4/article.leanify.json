@@ -510,7 +510,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapMaps4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMaps4.Proofs",
  "definitions": [],
  "claims":
@@ -654,7 +654,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\neg s(t),\\ \\operatorname{derivWithin}(z)(a\\mapsto \\bot)(t)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\neg s(t),\\ \\operatorname{derivWithin}(z)(a\\in X\\mapsto \\bot)(t)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -698,7 +698,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{DiffContOnCl}(s)(t),\\ \\operatorname{DifferentiableOn}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{DiffContOnCl}_{X}(s)(t),\\ \\operatorname{DifferentiableOn}_{X}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -720,7 +720,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{LinearIndependent}(s),\\ \\forall t\\in X,\\ \\neg (s(t)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{LinearIndependent}_{Y}(s),\\ \\forall t\\in X,\\ \\neg (s(t)=0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -742,7 +742,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{LinearIndependent}(s)\\Rightarrow \\operatorname{LinearIndepOn}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{LinearIndependent}_{Y}(s)\\Rightarrow \\operatorname{LinearIndepOn}_{Y}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

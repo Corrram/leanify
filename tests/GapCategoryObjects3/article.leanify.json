@@ -640,7 +640,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCategoryObjects3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCategoryObjects3.Proofs",
  "definitions": [],
  "claims":
@@ -855,7 +855,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSeparator}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{separator}(z\\mapsto \\top),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSeparator}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{separator}(X),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -878,7 +878,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasCoseparator}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{coseparator}(z\\mapsto \\top),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasCoseparator}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{coseparator}(X),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -901,7 +901,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasDetector}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{detector}(z\\mapsto \\top),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasDetector}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{detector}(X),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -924,7 +924,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasCodetector}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{codetector}(z\\mapsto \\top),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasCodetector}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{codetector}(X),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -947,7 +947,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSubobjectClassifier}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{omega}(z\\mapsto \\top),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSubobjectClassifier}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{omega}(X),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -970,7 +970,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSubobjectClassifier}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{omega0}(z\\mapsto \\top),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSubobjectClassifier}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{omega0}(X),\\ \\mathrm{id}(y)\\circ \\mathrm{id}(y)=\\mathrm{id}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

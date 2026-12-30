@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCoverShapeProjections",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoverShapeProjections.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CvShPrQCoverFirst}=\\operatorname{CvShPrQCoverSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSiSCoverRelOf}(X),\\ \\operatorname{CvShPrQCoverFirst}(y)=\\operatorname{CvShPrQCoverSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CvShPrQHyperFirst}=\\operatorname{CvShPrQHyperSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCvShPrQInputOf}(X),\\ \\operatorname{CvShPrQHyperFirst}(y)=\\operatorname{CvShPrQHyperSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

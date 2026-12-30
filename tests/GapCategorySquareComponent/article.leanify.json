@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCategorySquareComponent",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCategorySquareComponent.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3437QMapped}=\\operatorname{NewCat3437QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3437QInputOf}(X),\\ \\operatorname{NewCat3437QMapped}(y)=\\operatorname{NewCat3437QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

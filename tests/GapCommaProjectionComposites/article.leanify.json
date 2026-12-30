@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCommaProjectionComposites",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCommaProjectionComposites.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CmPrCmQMapped}=\\operatorname{CmPrCmQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCmPrCmQInputOf}(X),\\ \\operatorname{CmPrCmQMapped}(y)=\\operatorname{CmPrCmQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

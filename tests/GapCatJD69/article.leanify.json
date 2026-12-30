@@ -146,7 +146,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCatJD69",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD69.Proofs",
  "definitions": [],
  "claims":
@@ -159,7 +159,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(B)\\land \\operatorname{RDIsCostructuredArrow}(z)(s)\\Rightarrow \\forall P\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(P)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(P)\\land \\operatorname{RDIsCostructuredArrow}(z)(t)\\Rightarrow \\forall q\\in \\operatorname{UFunctorOf}(B)(P)\\text{ with }\\operatorname{JDCAMap}(a)(q),\\ \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsEquivalence}(q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(B)\\land \\operatorname{RDIsCostructuredArrow}_{B}(z)(s)\\Rightarrow \\forall P\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(P)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(P)\\land \\operatorname{RDIsCostructuredArrow}_{P}(z)(t)\\Rightarrow \\forall q\\in \\operatorname{UFunctorOf}(B)(P)\\text{ with }\\operatorname{JDCAMap}_{Y}(a)(q),\\ \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsEquivalence}(q)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -182,7 +182,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(B)\\land \\operatorname{RDIsCostructuredArrow}(z)(s)\\Rightarrow \\forall P\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(P)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(P)\\land \\operatorname{RDIsCostructuredArrow}(z)(t)\\Rightarrow \\forall q\\in \\operatorname{UFunctorOf}(B)(P)\\text{ with }\\operatorname{JDCAMap}(a)(q),\\ \\operatorname{Faithful}(q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(B)\\land \\operatorname{RDIsCostructuredArrow}_{B}(z)(s)\\Rightarrow \\forall P\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(P)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(P)\\land \\operatorname{RDIsCostructuredArrow}_{P}(z)(t)\\Rightarrow \\forall q\\in \\operatorname{UFunctorOf}(B)(P)\\text{ with }\\operatorname{JDCAMap}_{Y}(a)(q),\\ \\operatorname{Faithful}(q)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -205,7 +205,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(B)\\land \\operatorname{RDIsCostructuredArrow}(z)(s)\\Rightarrow \\forall P\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(P)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(P)\\land \\operatorname{RDIsCostructuredArrow}(z)(t)\\Rightarrow \\forall q\\in \\operatorname{UFunctorOf}(B)(P)\\text{ with }\\operatorname{JDCAMap}(a)(q),\\ \\operatorname{Mono}(a)\\Rightarrow \\operatorname{Full}(q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(B)\\land \\operatorname{RDIsCostructuredArrow}_{B}(z)(s)\\Rightarrow \\forall P\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(P)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(P)\\land \\operatorname{RDIsCostructuredArrow}_{P}(z)(t)\\Rightarrow \\forall q\\in \\operatorname{UFunctorOf}(B)(P)\\text{ with }\\operatorname{JDCAMap}_{Y}(a)(q),\\ \\operatorname{Mono}(a)\\Rightarrow \\operatorname{Full}(q)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -228,7 +228,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(B)\\land \\operatorname{RDIsCostructuredArrow}(z)(s)\\Rightarrow \\forall P\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(P)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(P)\\land \\operatorname{RDIsCostructuredArrow}(z)(t)\\Rightarrow \\forall q\\in \\operatorname{UFunctorOf}(B)(P),\\ \\forall w\\in B,\\ \\forall k\\in X,\\ \\forall m\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(m)(k)\\land \\operatorname{target}(m)(s),\\ \\operatorname{JDCAMap}(a)(q)\\Rightarrow m=\\operatorname{JDCAHom}(w)\\Rightarrow a\\circ m=\\operatorname{JDCAHom}(q(w))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(B)\\land \\operatorname{RDIsCostructuredArrow}_{B}(z)(s)\\Rightarrow \\forall P\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(P)\\land \\operatorname{RDCostructuredArrowOf}(Y)(X)(P)\\land \\operatorname{RDIsCostructuredArrow}_{P}(z)(t)\\Rightarrow \\forall q\\in \\operatorname{UFunctorOf}(B)(P),\\ \\forall w\\in B,\\ \\forall k\\in X,\\ \\forall m\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(m)(k)\\land \\operatorname{target}(m)(s),\\ \\operatorname{JDCAMap}_{Y}(a)(q)\\land m=\\operatorname{JDCAHom}_{Y,X}(w)\\Rightarrow a\\circ m=\\operatorname{JDCAHom}_{Y,X}(q(w))",
    "rank": 0,
    "premises": [],
    "note": "",

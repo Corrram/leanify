@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMonadIdentityAlgebraComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonadIdentityAlgebraComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MonIdentityAlgCpQMapped}=\\operatorname{MonIdentityAlgCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMonIdentityAlgCpQInputOf}(X),\\ \\operatorname{MonIdentityAlgCpQMapped}(y)=\\operatorname{MonIdentityAlgCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

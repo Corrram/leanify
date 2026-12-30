@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIndexedBinaryBiconeValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIndexedBinaryBiconeValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IxBiBcQMapped}=\\operatorname{IxBiBcQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFIxBiBcQInputOf}(X),\\ \\operatorname{IxBiBcQMapped}(y)=\\operatorname{IxBiBcQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

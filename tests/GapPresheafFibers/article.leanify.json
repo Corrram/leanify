@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapPresheafFibers",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPresheafFibers.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\operatorname{PFRLeg}=\\operatorname{PFRCocone}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPFRPointOf}(X),\\ \\operatorname{PFRLeg}(y)=\\operatorname{PFRCocone}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\operatorname{PFRLeg}=\\operatorname{PFRNat}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPFRPointOf}(X),\\ \\operatorname{PFRLeg}(y)=\\operatorname{PFRNat}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\operatorname{PFRSheafFiber}=\\operatorname{PFRFiber}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPFRSheafOf}(X),\\ \\operatorname{PFRSheafFiber}(y)=\\operatorname{PFRFiber}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

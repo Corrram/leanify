@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInjectiveResolutionMapComponent",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInjectiveResolutionMapComponent.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3294QMapped}=\\operatorname{NewCat3294QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3294QInputOf}(X),\\ \\operatorname{NewCat3294QMapped}(y)=\\operatorname{NewCat3294QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

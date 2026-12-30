@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCostructuredArrowDoubleTransport",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCostructuredArrowDoubleTransport.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CsArIsQImage}=\\operatorname{CsArIsQDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCsArIsQInputOf}(X),\\ \\operatorname{CsArIsQImage}(y)=\\operatorname{CsArIsQDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGradingChangeComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGradingChangeComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{GrChCpQMapped}=\\operatorname{GrChCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGrChCpQInputOf}(X),\\ \\operatorname{GrChCpQMapped}(y)=\\operatorname{GrChCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

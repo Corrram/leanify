@@ -107,7 +107,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCatJD2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD2.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCoreOf}(X)(S)\\land \\operatorname{JDIsCore}(S,X)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{ArrowsOf}(S)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{Faithful}(\\operatorname{JDInclCore}(p\\mapsto \\top)(p\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCoreOf}(X)(S)\\land \\operatorname{JDIsCore}(S,X)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{ArrowsOf}(S)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{Faithful}(\\operatorname{JDInclCore}(S)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCoreOf}(X)(S)\\land \\operatorname{JDIsCore}(S,X)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{ArrowsOf}(S)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{EssSurj}(\\operatorname{JDInclCore}(p\\mapsto \\top)(p\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCoreOf}(X)(S)\\land \\operatorname{JDIsCore}(S,X)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{ArrowsOf}(S)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{EssSurj}(\\operatorname{JDInclCore}(S)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -186,7 +186,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCoreOf}(X)(S)\\land \\operatorname{JDIsCore}(S,X)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{ArrowsOf}(S)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\forall P\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(P)\\land \\operatorname{JDCoreOf}(Y)(P)\\land \\operatorname{JDIsCore}(P,Y)\\Rightarrow \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}((k\\mapsto \\operatorname{JDMapCore}(z)((q\\mapsto \\top))(k))(q\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCoreOf}(X)(S)\\land \\operatorname{JDIsCore}(S,X)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{ArrowsOf}(S)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\forall P\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(P)\\land \\operatorname{JDCoreOf}(Y)(P)\\land \\operatorname{JDIsCore}(P,Y)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDMapCore}(z)(S)(P))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -208,7 +208,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRevOf}(X)(Y)\\land \\operatorname{JDIsRev}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDToRev}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRevOf}(X)(Y)\\land \\operatorname{JDIsRev}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDToRev}(X)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -230,7 +230,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRevOf}(X)(Y)\\land \\operatorname{JDIsRev}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDOfRev}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRevOf}(X)(Y)\\land \\operatorname{JDIsRev}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDOfRev}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -107,7 +107,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSortJF59",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF59.Proofs",
  "definitions": [],
  "claims":
@@ -143,7 +143,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZAddCommGrpCatOf},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(Y)(S)\\land \\operatorname{Opposite}(S,Y)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(\\operatorname{LZAddCommGrpCatOf}),\\ \\forall a\\in Y\\text{ with }\\operatorname{IsTerminalObject}(a),\\ \\operatorname{HasWeakSheafify}(b\\mapsto \\top)(z)\\Rightarrow \\operatorname{PresheafIsSheaf}(z)(t)\\land x=t(a^{\\mathrm{op}})\\Rightarrow \\operatorname{GlobalSectionsObj}(x)(z)(t)",
+   "\\forall x\\in \\operatorname{LZAddCommGrpCatOf},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(Y)(S)\\land \\operatorname{Opposite}(S,Y)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(\\operatorname{LZAddCommGrpCatOf}),\\ \\forall a\\in Y\\text{ with }\\operatorname{IsTerminalObject}(a),\\ \\operatorname{HasWeakSheafify}(\\operatorname{LZAddCommGrpCatOf})(z)\\land \\operatorname{PresheafIsSheaf}(z)(t)\\land x=t(a^{\\mathrm{op}})\\Rightarrow \\operatorname{GlobalSectionsObj}(x)(z)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -341,7 +341,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapDeviceX4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceX4.Proofs",
  "definitions": [],
  "claims":
@@ -354,7 +354,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}(s),\\ \\operatorname{HasNoetherianRange}(s)\\Rightarrow \\operatorname{HasFiniteRange}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}_{X}(s),\\ \\operatorname{HasNoetherianRange}_{X}(s)\\Rightarrow \\operatorname{HasFiniteRange}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -377,7 +377,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Y\\text{ with }\\operatorname{IsQuasiInverse}(s)(t),\\ \\operatorname{IsQuasiInverse}(t)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Y\\text{ with }\\operatorname{IsQuasiInverse}_{X}(s)(t),\\ \\operatorname{IsQuasiInverse}_{X}(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -400,7 +400,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Y\\text{ with }\\operatorname{IsLeftQuasiInverse}(s)(t),\\ \\operatorname{IsRightQuasiInverse}(t)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Y\\text{ with }\\operatorname{IsLeftQuasiInverse}_{X}(s)(t),\\ \\operatorname{IsRightQuasiInverse}_{X}(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -422,7 +422,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{IsInvertible}(s),\\ \\operatorname{IsFredholm}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{IsInvertible}_{X}(s),\\ \\operatorname{IsFredholm}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -468,7 +468,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Z)\\land \\operatorname{LieAlgebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{LieHom}(s),\\ \\operatorname{Surjective}(s)\\Rightarrow \\operatorname{IsIdealMorphism}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Z)\\land \\operatorname{LieAlgebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{LieHom}_{X}(s),\\ \\operatorname{Surjective}(s)\\Rightarrow \\operatorname{IsIdealMorphism}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

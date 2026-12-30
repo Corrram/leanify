@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSortJF32B",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF32B.Proofs",
  "definitions": [],
  "claims":
@@ -117,7 +117,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFAddSemigrpOf},\\ \\forall y\\in \\operatorname{JFAddSemigrpOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFAddSemigrpOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(T)\\Rightarrow \\forall a\\in T\\to S,\\ x=\\operatorname{AddSemigrpMk}(b\\mapsto \\top)\\land y=\\operatorname{AddSemigrpMk}(b\\mapsto \\top)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
+   "\\forall x\\in \\operatorname{JFAddSemigrpOf},\\ \\forall y\\in \\operatorname{JFAddSemigrpOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFAddSemigrpOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(T)\\Rightarrow \\forall a\\in T\\to S,\\ x=\\operatorname{AddSemigrpMk}(T)\\land y=\\operatorname{AddSemigrpMk}(S)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
    "rank": 0,
    "premises": [],
    "note": "",

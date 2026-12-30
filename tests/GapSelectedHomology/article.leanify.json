@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSelectedHomology",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSelectedHomology.Proofs",
  "definitions": [],
  "claims":
@@ -249,7 +249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{KernelSelectedLeft}=\\operatorname{KernelSelectedChosen}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{KernelSelectedHomology}(X),\\ \\operatorname{KernelSelectedLeft}(y)=\\operatorname{KernelSelectedChosen}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{KernelSelectedRight}=\\operatorname{KernelSelectedChosen}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{KernelSelectedHomology}(X),\\ \\operatorname{KernelSelectedRight}(y)=\\operatorname{KernelSelectedChosen}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -293,7 +293,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{KernelSelectedBoth}=\\operatorname{KernelSelectedChosen}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{KernelSelectedHomology}(X),\\ \\operatorname{KernelSelectedBoth}(y)=\\operatorname{KernelSelectedChosen}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CokernelSelectedLeft}=\\operatorname{CokernelSelectedChosen}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{CokernelSelectedHomology}(X),\\ \\operatorname{CokernelSelectedLeft}(y)=\\operatorname{CokernelSelectedChosen}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -337,7 +337,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CokernelSelectedRight}=\\operatorname{CokernelSelectedChosen}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{CokernelSelectedHomology}(X),\\ \\operatorname{CokernelSelectedRight}(y)=\\operatorname{CokernelSelectedChosen}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -359,7 +359,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CokernelSelectedBoth}=\\operatorname{CokernelSelectedChosen}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{CokernelSelectedHomology}(X),\\ \\operatorname{CokernelSelectedBoth}(y)=\\operatorname{CokernelSelectedChosen}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

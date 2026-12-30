@@ -133,7 +133,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapWeierstrassDivision",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWeierstrassDivision.Proofs",
  "definitions": [],
  "claims":
@@ -168,7 +168,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{WeierstrassProblem}(X),\\ \\forall z\\in \\operatorname{PowerSeries}(X),\\ \\forall s\\in \\operatorname{PowerSeries}(X),\\ \\forall t\\in \\operatorname{PowerSeries}(X),\\ z=\\operatorname{WeierstrassDivisorSeries}(y)\\Rightarrow s=\\operatorname{WeierstrassQuotient}(y)\\Rightarrow t=\\operatorname{WeierstrassRemainderSeries}(y)\\Rightarrow \\operatorname{WeierstrassDividend}(y)=z\\,s+t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{WeierstrassProblem}(X),\\ \\forall z\\in \\operatorname{PowerSeries}(X),\\ \\forall s\\in \\operatorname{PowerSeries}(X),\\ \\forall t\\in \\operatorname{PowerSeries}(X),\\ z=\\operatorname{WeierstrassDivisorSeries}(y)\\land s=\\operatorname{WeierstrassQuotient}(y)\\land t=\\operatorname{WeierstrassRemainderSeries}(y)\\Rightarrow \\operatorname{WeierstrassDividend}(y)=z\\,s+t",
    "rank": 0,
    "premises": [],
    "note": "",

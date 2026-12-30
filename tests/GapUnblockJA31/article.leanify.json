@@ -211,7 +211,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJA31",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA31.Proofs",
  "definitions": [],
  "claims":
@@ -224,7 +224,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{JAAddMonAlg}(Z)(X),\\ s(0)=1\\Rightarrow (\\forall b\\in Z,\\ \\forall p\\in Z,\\ s(b+p)=s(b)\\,s(p))\\Rightarrow a=\\operatorname{JAAddMonAlgOf}(t)\\Rightarrow \\operatorname{JAAddMonAlgLift}(a)(s)=s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{JAAddMonAlg}(Z)(X),\\ s(0)=1\\land (\\forall b\\in Z,\\ \\forall p\\in Z,\\ s(b+p)=s(b)\\,s(p))\\land a=\\operatorname{JAAddMonAlgOf}_{X}(t)\\Rightarrow \\operatorname{JAAddMonAlgLift}(a)(s)=s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -248,7 +248,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Y,\\ \\forall b\\in \\operatorname{JAMonAlg}(Z)(X),\\ \\operatorname{QAIsRepresentation}(s)\\Rightarrow b=\\operatorname{JAMonAlgOf}(t)\\Rightarrow (w\\in Z\\to Y\\to Y\\,[\\operatorname{JAIsRepFamily}(w)]\\mapsto \\operatorname{JARepAlgebraAction}(b)(a)(w))(s)=s(t,a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Y,\\ \\forall b\\in \\operatorname{JAMonAlg}(Z)(X),\\ \\operatorname{QAIsRepresentation}_{X}(s)\\land b=\\operatorname{JAMonAlgOf}_{X}(t)\\Rightarrow \\operatorname{JARepAlgebraAction}(b)(a)(s)=s(t,a)",
    "rank": 0,
    "premises": [],
    "note": "",

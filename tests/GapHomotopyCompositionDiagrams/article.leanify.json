@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapHomotopyCompositionDiagrams",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHomotopyCompositionDiagrams.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{HomotopyCompositionLeftAdjusted}=\\operatorname{HomotopyCompositionLeftRaw}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{HomotopyCompositionInput}(X),\\ \\operatorname{HomotopyCompositionLeftAdjusted}(y)=\\operatorname{HomotopyCompositionLeftRaw}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{HomotopyCompositionRightAdjusted}=\\operatorname{HomotopyCompositionRightRaw}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{HomotopyCompositionInput}(X),\\ \\operatorname{HomotopyCompositionRightAdjusted}(y)=\\operatorname{HomotopyCompositionRightRaw}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

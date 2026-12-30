@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSliceProductProjections",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSliceProductProjections.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlPrPjQFirst}=\\operatorname{SlPrPjQUnderlyingFirst}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlPrPjQDiagramOf}(X),\\ \\operatorname{SlPrPjQFirst}(y)=\\operatorname{SlPrPjQUnderlyingFirst}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlPrPjQSecond}=\\operatorname{SlPrPjQUnderlyingSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlPrPjQDiagramOf}(X),\\ \\operatorname{SlPrPjQSecond}(y)=\\operatorname{SlPrPjQUnderlyingSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

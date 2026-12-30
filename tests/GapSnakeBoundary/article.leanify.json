@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSnakeBoundary",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSnakeBoundary.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{CanonicalSnakeBoundary}=\\operatorname{ExplicitSnakeBoundary}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedSnakeDiagram}(X),\\ \\operatorname{CanonicalSnakeBoundary}(y)=\\operatorname{ExplicitSnakeBoundary}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

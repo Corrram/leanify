@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJA8",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA8.Proofs",
  "definitions": [],
  "claims":
@@ -170,7 +170,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(z),\\ \\operatorname{JAPlaceRamified}(z)\\Rightarrow \\operatorname{JAComplexPlace}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(z),\\ \\operatorname{JAPlaceRamified}_{X}(z)\\Rightarrow \\operatorname{JAComplexPlace}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{JARealPlace}(z),\\ \\operatorname{JAPlaceUnramified}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{JARealPlace}(z),\\ \\operatorname{JAPlaceUnramified}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

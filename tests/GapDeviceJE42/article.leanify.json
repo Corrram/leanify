@@ -172,7 +172,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDeviceJE42",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE42.Proofs",
  "definitions": [],
  "claims":
@@ -231,7 +231,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(y),\\ \\forall z\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(z),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(a)\\land \\operatorname{target}(q)(b),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(s)\\land \\operatorname{target}(w)(a),\\ \\forall k\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(k)(t)\\land \\operatorname{target}(k)(b),\\ p=\\operatorname{TriangleMor1}(y)\\Rightarrow q=\\operatorname{TriangleMor1}(z)\\Rightarrow k\\circ p=q\\circ w\\Rightarrow (\\exists m\\in \\operatorname{JETriangleMorphismOf}(X),\\ (\\operatorname{TriangleMorphismFrom}(y)(m)\\land \\operatorname{TriangleMorphismTo}(z)(m))\\land \\operatorname{TriangleComp1}(m)=w\\land \\operatorname{TriangleComp2}(m)=k)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(y),\\ \\forall z\\in \\operatorname{JETriangleOf}(X)\\text{ with }\\operatorname{Distinguished}(z),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(a)\\land \\operatorname{target}(q)(b),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(s)\\land \\operatorname{target}(w)(a),\\ \\forall k\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(k)(t)\\land \\operatorname{target}(k)(b),\\ p=\\operatorname{TriangleMor1}(y)\\land q=\\operatorname{TriangleMor1}(z)\\land k\\circ p=q\\circ w\\Rightarrow (\\exists m\\in \\operatorname{JETriangleMorphismOf}(X),\\ (\\operatorname{TriangleMorphismFrom}(y)(m)\\land \\operatorname{TriangleMorphismTo}(z)(m))\\land \\operatorname{TriangleComp1}(m)=w\\land \\operatorname{TriangleComp2}(m)=k)",
    "rank": 0,
    "premises": [],
    "note": "",

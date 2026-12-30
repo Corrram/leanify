@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAdjunctionTriangleComponent",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdjunctionTriangleComponent.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3233QMapped}=\\operatorname{NewCat3233QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3233QInputOf}(X),\\ \\operatorname{NewCat3233QMapped}(y)=\\operatorname{NewCat3233QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

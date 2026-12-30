@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapJoinEdgeImages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapJoinEdgeImages.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{JnEgImQImage}=\\operatorname{JnEgImQComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFJnEgImQInputOf}(X),\\ \\operatorname{JnEgImQImage}(y)=\\operatorname{JnEgImQComponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

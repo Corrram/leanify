@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapConeMorphismValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConeMorphismValues.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ConeConstructorDescDirect}=\\operatorname{ConeConstructorDescUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ConeConstructorDesc}(X),\\ \\operatorname{ConeConstructorDescDirect}(y)=\\operatorname{ConeConstructorDescUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ConeConstructorLiftDirect}=\\operatorname{ConeConstructorLiftUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ConeConstructorLift}(X),\\ \\operatorname{ConeConstructorLiftDirect}(y)=\\operatorname{ConeConstructorLiftUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

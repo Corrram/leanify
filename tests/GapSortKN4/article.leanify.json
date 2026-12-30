@@ -276,7 +276,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapSortKN4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortKN4.Proofs",
  "definitions": [],
  "claims":
@@ -375,7 +375,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{X}(z)(t\\mapsto \\top),\\ \\operatorname{IsHomogeneous}(1)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{X}(z)(X),\\ \\operatorname{IsHomogeneous}(1)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -441,7 +441,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall a\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall b\\in \\operatorname{MvPolynomial}(Y)(X),\\ a=\\operatorname{C}(z)(p\\mapsto \\top)\\Rightarrow b=\\operatorname{pderiv}(s)(a)\\Rightarrow \\operatorname{coeff}(b)(t)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall a\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall b\\in \\operatorname{MvPolynomial}(Y)(X),\\ a=\\operatorname{C}(z)(Y)\\land b=\\operatorname{pderiv}(s)(a)\\Rightarrow \\operatorname{coeff}(b)(t)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -463,7 +463,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{C}(z)(t\\mapsto \\top),\\ \\operatorname{IsSymmetric}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{C}(z)(Y),\\ \\operatorname{IsSymmetric}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -485,7 +485,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{C}(z)(t\\mapsto \\top),\\ \\operatorname{card}(\\operatorname{degrees}(s))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{C}(z)(Y),\\ \\operatorname{card}(\\operatorname{degrees}(s))=0",
    "rank": 0,
    "premises": [],
    "note": "",

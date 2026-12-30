@@ -68,7 +68,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnitaryFunctors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnitaryFunctors.Proofs",
  "definitions": [],
  "claims":
@@ -81,7 +81,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{JFFnStrictlyUnitaryPseudofunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JFFnStrictlyUnitaryLaxFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{JFBiPseudofunctorOf}(X)(Y),\\ s=\\operatorname{FnStrictToLax}(z)\\Rightarrow t=\\operatorname{FnStrictlyUnitaryPseudofunctorBase}(z)\\Rightarrow \\operatorname{FnStrictlyUnitaryLaxFunctorBase}(s)=\\operatorname{BiToLaxFunctor}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{JFFnStrictlyUnitaryPseudofunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JFFnStrictlyUnitaryLaxFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{JFBiPseudofunctorOf}(X)(Y),\\ s=\\operatorname{FnStrictToLax}(z)\\land t=\\operatorname{FnStrictlyUnitaryPseudofunctorBase}(z)\\Rightarrow \\operatorname{FnStrictlyUnitaryLaxFunctorBase}(s)=\\operatorname{BiToLaxFunctor}(t)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapGraphJC5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGraphJC5.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{GraphLoopless}(\\operatorname{GraphNoEdge}(z)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{GraphLoopless}(\\operatorname{GraphNoEdge}(z)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -88,7 +88,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(a\\mapsto \\top)(s)\\land \\operatorname{GraphEdgesIn}(a\\mapsto \\top)(s),\\ \\forall t\\in X\\to Z,\\ \\operatorname{GraphVertices}(\\operatorname{GraphMap}(s)(t))=\\operatorname{range}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(s)\\land \\operatorname{GraphEdgesIn}(Y)(s),\\ \\forall t\\in X\\to Z,\\ \\operatorname{GraphVertices}(\\operatorname{GraphMap}(s)(t))=\\operatorname{range}(t)",
    "rank": 0,
    "premises": [],
    "note": "",

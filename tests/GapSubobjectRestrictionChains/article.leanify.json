@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSubobjectRestrictionChains",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSubobjectRestrictionChains.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\operatorname{SbRsChQComposite}=\\operatorname{SbRsChQSuccessive}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSbRsChQInputOf}(X),\\ \\operatorname{SbRsChQComposite}(y)=\\operatorname{SbRsChQSuccessive}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

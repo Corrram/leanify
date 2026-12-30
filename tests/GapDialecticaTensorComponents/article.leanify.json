@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDialecticaTensorComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDialecticaTensorComponents.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasFiniteProducts}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\operatorname{DiTsCpQSource}=\\operatorname{DiTsCpQSourceProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasFiniteProducts}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDiTsCpQInputOf}(X),\\ \\operatorname{DiTsCpQSource}(y)=\\operatorname{DiTsCpQSourceProduct}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -90,7 +90,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasFiniteProducts}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\operatorname{DiTsCpQTarget}=\\operatorname{DiTsCpQTargetProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasFiniteProducts}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDiTsCpQInputOf}(X),\\ \\operatorname{DiTsCpQTarget}(y)=\\operatorname{DiTsCpQTargetProduct}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

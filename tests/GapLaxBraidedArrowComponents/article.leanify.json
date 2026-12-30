@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLaxBraidedArrowComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLaxBraidedArrowComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LxBraidedArCpQMapped}=\\operatorname{LxBraidedArCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLxBraidedArCpQInputOf}(X),\\ \\operatorname{LxBraidedArCpQMapped}(y)=\\operatorname{LxBraidedArCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

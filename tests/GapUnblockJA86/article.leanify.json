@@ -419,7 +419,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJA86",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA86.Proofs",
  "definitions": [],
  "claims":
@@ -432,7 +432,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Group}(Y)\\land \\operatorname{IsTopologicalGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{T2Space}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to Z\\text{ with }\\operatorname{JARepContinuous}(s),\\ \\operatorname{Closed}(\\operatorname{QARepInvariants}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Group}(Y)\\land \\operatorname{IsTopologicalGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{T2Space}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to Z\\text{ with }\\operatorname{JARepContinuous}_{X}(s),\\ \\operatorname{Closed}(\\operatorname{QARepInvariants}_{X}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -456,7 +456,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Group}(Y)\\land \\operatorname{IsTopologicalGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{T2Space}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to Z,\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{Continuous}(t),\\ \\forall a\\in Y,\\ \\operatorname{JARepContinuous}(s)\\Rightarrow \\operatorname{Continuous}((q\\in Y\\to Z\\to Z\\,[\\operatorname{JARepContinuousDom}(q)]\\mapsto \\operatorname{JARepTranslate}(t)(a)(q))(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Group}(Y)\\land \\operatorname{IsTopologicalGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{T2Space}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to Z,\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{Continuous}(t),\\ \\forall a\\in Y,\\ \\operatorname{JARepContinuous}_{X}(s)\\Rightarrow \\operatorname{Continuous}(\\operatorname{JARepTranslate}_{X}(t)(a)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -475,20 +475,20 @@
    "status": "companion",
    "sentence": 13,
    "satisfiable":
-   "∃ K inst G inst_1 inst_2,\n  ∃ (_ : IsTopologicalGroup G),\n    ∃ V inst_4,\n      ∃ (_ : T2Space V),\n        ∃ inst_6 inst_7 s t a b p q,\n          ((∃ φ, (fun g v => (φ g) v) = s) ∧ ∀ (g : G), Continuous (s g)) ∧\n            ∀ (w : G), (∀ (k : G), p k = s b (t (b⁻¹ * k))) ∧ q w = s (a * b) (t ((a * b)⁻¹ * w))",
+   "∃ K inst G inst_1 inst_2,\n  ∃ (_ : IsTopologicalGroup G),\n    ∃ V inst_4,\n      ∃ (_ : T2Space V),\n        ∃ inst_6 inst_7 s t a b p q,\n          ((∃ φ, (fun g v => (φ g) v) = s) ∧ ∀ (g : G), Continuous (s g)) ∧\n            (∀ (w : G), p w = s b (t (b⁻¹ * w))) ∧ ∀ (w : G), q w = s (a * b) (t ((a * b)⁻¹ * w))",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Group}(Y)\\land \\operatorname{IsTopologicalGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{T2Space}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\forall p\\in Y\\to Z,\\ \\forall q\\in Y\\to Z,\\ \\operatorname{JARepContinuous}(s)\\Rightarrow (\\forall w\\in Y,\\ (\\forall k\\in Y,\\ p(k)=s(b,t(b^{-1}\\,k)))\\land q(w)=s(a\\,b,t((a\\,b)^{-1}\\,w)))\\Rightarrow (m\\in Y\\to Z\\to Z\\,[\\operatorname{JARepContinuousDom}(m)]\\mapsto \\operatorname{JARepTranslate}(p)(a)(m))(s)=q",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Group}(Y)\\land \\operatorname{IsTopologicalGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{T2Space}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\forall p\\in Y\\to Z,\\ \\forall q\\in Y\\to Z,\\ \\operatorname{JARepContinuous}_{X}(s)\\land (\\forall w\\in Y,\\ p(w)=s(b,t(b^{-1}\\,w)))\\land (\\forall w\\in Y,\\ q(w)=s(a\\,b,t((a\\,b)^{-1}\\,w)))\\Rightarrow \\operatorname{JARepTranslate}_{X}(p)(a)(s)=q",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapUnblockJA86.Proofs",
    "meaningful":
-   "∀ (K : Type) [inst : CommRing K] (G : Type) [inst_1 : TopologicalSpace G] [inst_2 : Group G] [IsTopologicalGroup G]\n  (V : Type) [inst_4 : TopologicalSpace V] [T2Space V] [inst_6 : AddCommGroup V] [inst_7 : Module K V] (s : G → V → V)\n  (t : G → V) (a b : G) (p q : G → V),\n  ((∃ φ, (fun g v => (φ g) v) = s) ∧ ∀ (g : G), Continuous (s g)) →\n    (∀ (w : G), (∀ (k : G), p k = s b (t (b⁻¹ * k))) ∧ q w = s (a * b) (t ((a * b)⁻¹ * w))) →\n      (∃ φ, (fun g v => (φ g) v) = s) ∧ ∀ (g : G), Continuous (s g)",
+   "∀ (K : Type) [inst : CommRing K] (G : Type) [inst_1 : TopologicalSpace G] [inst_2 : Group G] [IsTopologicalGroup G]\n  (V : Type) [inst_4 : TopologicalSpace V] [T2Space V] [inst_6 : AddCommGroup V] [inst_7 : Module K V] (s : G → V → V)\n  (t : G → V) (a b : G) (p q : G → V),\n  ((∃ φ, (fun g v => (φ g) v) = s) ∧ ∀ (g : G), Continuous (s g)) →\n    (∀ (w : G), p w = s b (t (b⁻¹ * w))) →\n      (∀ (w : G), q w = s (a * b) (t ((a * b)⁻¹ * w))) → (∃ φ, (fun g v => (φ g) v) = s) ∧ ∀ (g : G), Continuous (s g)",
    "lean":
-   "∀ (K : Type) [inst : CommRing K] (G : Type) [inst_1 : TopologicalSpace G] [inst_2 : Group G] [IsTopologicalGroup G]\n  (V : Type) [inst_4 : TopologicalSpace V] [T2Space V] [inst_6 : AddCommGroup V] [inst_7 : Module K V] (r : G → V → V)\n  (f : G → V) (g h : G) (u w : G → V),\n  ((∃ φ, (fun g v => (φ g) v) = r) ∧ ∀ (g : G), Continuous (r g)) →\n    (∀ (m : G), (∀ (v11 : G), u v11 = r h (f (h⁻¹ * v11))) ∧ w m = r (g * h) (f ((g * h)⁻¹ * m))) →\n      (fun x => r g (u (g⁻¹ * x))) = w",
+   "∀ (K : Type) [inst : CommRing K] (G : Type) [inst_1 : TopologicalSpace G] [inst_2 : Group G] [IsTopologicalGroup G]\n  (V : Type) [inst_4 : TopologicalSpace V] [T2Space V] [inst_6 : AddCommGroup V] [inst_7 : Module K V] (r : G → V → V)\n  (f : G → V) (g h : G) (u w : G → V),\n  ((∃ φ, (fun g v => (φ g) v) = r) ∧ ∀ (g : G), Continuous (r g)) →\n    (∀ (m : G), u m = r h (f (h⁻¹ * m))) →\n      (∀ (m : G), w m = r (g * h) (f ((g * h)⁻¹ * m))) → (fun x => r g (u (g⁻¹ * x))) = w",
    "justification": "GapUnblockJA86.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -504,7 +504,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Group}(Y)\\land \\operatorname{IsTopologicalGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{T2Space}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to Z,\\ \\forall t\\in Z,\\ \\forall a\\in Y\\to Z\\text{ with }(\\forall b\\in Y,\\ a(b)=s(b,t)),\\ \\forall b\\in Y,\\ \\operatorname{JARepContinuous}(s)\\Rightarrow (w\\in Y\\to Z\\to Z\\,[\\operatorname{JARepContinuousDom}(w)]\\mapsto \\operatorname{JARepTranslate}(a)(b)(w))(s)=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Group}(Y)\\land \\operatorname{IsTopologicalGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{T2Space}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to Z,\\ \\forall t\\in Z,\\ \\forall a\\in Y\\to Z\\text{ with }(\\forall b\\in Y,\\ a(b)=s(b,t)),\\ \\forall b\\in Y,\\ \\operatorname{JARepContinuous}_{X}(s)\\Rightarrow \\operatorname{JARepTranslate}_{X}(a)(b)(s)=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -528,7 +528,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(S)\\land \\operatorname{AddCommGroup}(S)\\land \\operatorname{Module}(X)(S)\\Rightarrow \\forall t\\in Y\\to S\\to S,\\ \\forall a\\in Z\\to Y\\text{ with }\\operatorname{GroupHom}(a),\\ \\forall b\\in Z\\to S\\to S,\\ \\operatorname{JARepContinuous}(t)\\Rightarrow (\\forall p\\in Z,\\ b(p)=t(a(p)))\\Rightarrow \\operatorname{JARepContinuous}(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(S)\\land \\operatorname{AddCommGroup}(S)\\land \\operatorname{Module}(X)(S)\\Rightarrow \\forall t\\in Y\\to S\\to S,\\ \\forall a\\in Z\\to Y\\text{ with }\\operatorname{GroupHom}(a),\\ \\forall b\\in Z\\to S\\to S,\\ \\operatorname{JARepContinuous}_{X}(t)\\land (\\forall p\\in Z,\\ b(p)=t(a(p)))\\Rightarrow \\operatorname{JARepContinuous}_{X}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -551,7 +551,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land \\operatorname{LieAlgebra.IsKilling}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Linear}(z),\\ (\\forall s\\in Y,\\ \\forall t\\in Y,\\ z([s,t])=[z(s),t]+[s,z(t)])\\Rightarrow \\operatorname{JAInnerLieDerivation}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land \\operatorname{LieAlgebra.IsKilling}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Linear}_{X}(z),\\ (\\forall s\\in Y,\\ \\forall t\\in Y,\\ z([s,t])=[z(s),t]+[s,z(t)])\\Rightarrow \\operatorname{JAInnerLieDerivation}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

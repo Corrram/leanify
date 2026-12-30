@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSubmersiveModels",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSubmersiveModels.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{UnderlyingSubmersiveModel}=\\operatorname{DirectPresubmersiveModel}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{SubmersiveData}(X)(Y),\\ \\operatorname{UnderlyingSubmersiveModel}(z)=\\operatorname{DirectPresubmersiveModel}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

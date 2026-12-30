@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCatJD48",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD48.Proofs",
  "definitions": [],
  "claims":
@@ -120,7 +120,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Group}(Z)\\land \\operatorname{IsTopologicalGroup}(Z)\\land \\operatorname{CompactSpace}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in X\\text{ with }\\operatorname{PreGaloisIsConnected}(t),\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{JDFundGroup}(p\\mapsto \\top)(p\\mapsto \\top)(s)\\Rightarrow \\operatorname{CategoryTheory.GaloisCategory}(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Group}(Z)\\land \\operatorname{IsTopologicalGroup}(Z)\\land \\operatorname{CompactSpace}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in X\\text{ with }\\operatorname{PreGaloisIsConnected}(t),\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{JDFundGroup}(Z)(X)(s)\\Rightarrow \\operatorname{CategoryTheory.GaloisCategory}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -142,7 +142,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Group}(Z)\\land \\operatorname{IsTopologicalGroup}(Z)\\land \\operatorname{CompactSpace}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in X\\text{ with }\\operatorname{PreGaloisIsConnected}(t),\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{JDFundGroup}(p\\mapsto \\top)(p\\mapsto \\top)(s)\\Rightarrow \\operatorname{JDNaturalAction}(p\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Group}(Z)\\land \\operatorname{IsTopologicalGroup}(Z)\\land \\operatorname{CompactSpace}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in X\\text{ with }\\operatorname{PreGaloisIsConnected}(t),\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{JDFundGroup}(Z)(X)(s)\\Rightarrow \\operatorname{JDNaturalAction}(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -165,7 +165,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Group}(Z)\\land \\operatorname{IsTopologicalGroup}(Z)\\land \\operatorname{CompactSpace}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in X\\text{ with }\\operatorname{PreGaloisIsConnected}(t),\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{JDFundGroup}(p\\mapsto \\top)(p\\mapsto \\top)(s)\\Rightarrow \\operatorname{fibre}(p\\mapsto \\top)(t)(a)\\land \\operatorname{fibre}(p\\mapsto \\top)(t)(b)\\Rightarrow (\\exists p\\in Z,\\ s(p,a)=b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Group}(Z)\\land \\operatorname{IsTopologicalGroup}(Z)\\land \\operatorname{CompactSpace}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in X\\text{ with }\\operatorname{PreGaloisIsConnected}(t),\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{JDFundGroup}(Z)(X)(s)\\land \\operatorname{fibre}(Y)(t)(a)\\land \\operatorname{fibre}(Y)(t)(b)\\Rightarrow (\\exists p\\in Z,\\ s(p,a)=b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -188,7 +188,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Group}(Z)\\land \\operatorname{IsTopologicalGroup}(Z)\\land \\operatorname{CompactSpace}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z,\\ \\operatorname{JDFundGroup}(a\\mapsto \\top)(a\\mapsto \\top)(s)\\Rightarrow (\\forall a\\in Y,\\ s(t,a)=a)\\Rightarrow t=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Group}(Z)\\land \\operatorname{IsTopologicalGroup}(Z)\\land \\operatorname{CompactSpace}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z,\\ \\operatorname{JDFundGroup}(Z)(X)(s)\\land (\\forall a\\in Y,\\ s(t,a)=a)\\Rightarrow t=1",
    "rank": 0,
    "premises": [],
    "note": "",

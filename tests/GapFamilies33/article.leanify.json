@@ -731,7 +731,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapFamilies33",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFamilies33.Proofs",
  "definitions": [],
  "claims":
@@ -831,7 +831,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsBlockSystem}(z),\\ \\operatorname{IsBlockSystem}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsAddBlockSystem}_{X}(z),\\ \\operatorname{IsAddBlockSystem}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -918,7 +918,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{SecondCountableTopology}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{countableBasis}(s\\mapsto \\top)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{SecondCountableTopology}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{countableBasis}(X)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -941,7 +941,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSpace.CountablyGenerated}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{countableGeneratingSet}(s\\mapsto \\top)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSpace.CountablyGenerated}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{countableGeneratingSet}(X)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -964,7 +964,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSpace.CountablyGenerated}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{natGeneratingSequence}(t\\mapsto \\top)(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSpace.CountablyGenerated}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{natGeneratingSequence}(X)(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -987,7 +987,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSpace.CountablyGenerated}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\to \\mathrm{Prop},\\ z(s)\\Leftrightarrow \\operatorname{countablePartition}(t\\mapsto \\top)(y)(s)),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }z(s),\\ z(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSpace.CountablyGenerated}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\to \\mathrm{Prop},\\ z(s)\\Leftrightarrow \\operatorname{countablePartition}(X)(y)(s)),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }z(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1033,7 +1033,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSpace.CountablyGenerated}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{countablyGeneratedAtom}(t\\mapsto \\top)(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSpace.CountablyGenerated}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{countablyGeneratedAtom}(X)(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1056,7 +1056,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{upperBasis}(s\\mapsto \\top)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{upperBasis}(X)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1079,7 +1079,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{lowerBasis}(s\\mapsto \\top)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{lowerBasis}(X)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1102,7 +1102,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{lawsonBasis}(s\\mapsto \\top)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{lawsonBasis}(X)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",

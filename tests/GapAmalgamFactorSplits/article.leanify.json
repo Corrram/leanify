@@ -198,7 +198,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapAmalgamFactorSplits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAmalgamFactorSplits.Proofs",
  "definitions": [],
  "claims":
@@ -255,7 +255,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{EmptyAmalgamNormalLetters}=\\operatorname{EmptyAmalgamLetters}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{AmalgamData}(X),\\ \\operatorname{EmptyAmalgamNormalLetters}(y)=\\operatorname{EmptyAmalgamLetters}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

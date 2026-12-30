@@ -445,7 +445,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapDeviceJE4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE4.Proofs",
  "definitions": [],
  "claims":
@@ -572,7 +572,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{JESimplexCategoryOf},\\ \\forall z\\in \\operatorname{JESimplexCategoryOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JESimplexCategoryOf})\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{JESimplexCategoryOf})\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(z),\\ x\\le \\operatorname{SimplexDim}(z)\\land t=(p\\in \\mathbb{R}\\,[p\\in \\mathbb{N}\\land p\\le \\operatorname{SimplexDim}(z)]\\mapsto \\operatorname{SimplexConst}(z)(z)(p))(x)\\Rightarrow t\\circ s=(p\\in \\mathbb{R}\\,[p\\in \\mathbb{N}\\land p\\le \\operatorname{SimplexDim}(z)]\\mapsto \\operatorname{SimplexConst}(y)(z)(p))(x)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{JESimplexCategoryOf},\\ \\forall z\\in \\operatorname{JESimplexCategoryOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JESimplexCategoryOf})\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{JESimplexCategoryOf})\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(z),\\ x\\le \\operatorname{SimplexDim}(z)\\land t=\\operatorname{SimplexConst}(z)(z)(x)\\Rightarrow t\\circ s=\\operatorname{SimplexConst}(y)(z)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -729,7 +729,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZSSetOf},\\ \\forall z\\in \\operatorname{LZSSetOf},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{CategoryTheory.Abelian}(S)\\land \\operatorname{HasCoproductsOf}(S)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }(\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z))\\land \\operatorname{Mono}(a),\\ \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsZero}((q\\in S\\,[\\operatorname{SSetMono}(a)]\\mapsto \\operatorname{RelativeHomology}(a)(x)(q))(t))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZSSetOf},\\ \\forall z\\in \\operatorname{LZSSetOf},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{CategoryTheory.Abelian}(S)\\land \\operatorname{HasCoproductsOf}(S)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }(\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z))\\land \\operatorname{Mono}(a),\\ \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsZero}(\\operatorname{RelativeHomology}(a)(x)(t))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -302,7 +302,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapProperties",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProperties.Proofs",
  "definitions": [],
  "claims":
@@ -314,7 +314,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{Monic}(\\operatorname{cyclotomic}'(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{Monic}(\\operatorname{cyclotomic}'_{X}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -336,7 +336,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{IsDomain}(X)\\Rightarrow \\operatorname{Monic}(\\operatorname{cyclotomic}'(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{IsDomain}(X)\\Rightarrow \\operatorname{Monic}(\\operatorname{cyclotomic}'_{X}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

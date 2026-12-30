@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRestrictedUnderCompositionComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRestrictedUnderCompositionComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ResUnderCompositionCpQMapped}=\\operatorname{ResUnderCompositionCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFResUnderCompositionCpQInputOf}(X),\\ \\operatorname{ResUnderCompositionCpQMapped}(y)=\\operatorname{ResUnderCompositionCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

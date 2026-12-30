@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapHahnBaseCoefficients",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHahnBaseCoefficients.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\operatorname{HahnBaseSeries}=\\operatorname{HahnBaseDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{HahnBaseCoordinate}(X),\\ \\operatorname{HahnBaseSeries}(y)=\\operatorname{HahnBaseDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\operatorname{HahnBaseStratum}=\\operatorname{HahnBaseDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{HahnBaseCoordinate}(X),\\ \\operatorname{HahnBaseStratum}(y)=\\operatorname{HahnBaseDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapClosedArrowNames",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapClosedArrowNames.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{ClArNmQName}=\\operatorname{ClArNmQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFClArNmQInputOf}(X),\\ \\operatorname{ClArNmQName}(y)=\\operatorname{ClArNmQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB694",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB694.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\operatorname{ultraValuation}=\\operatorname{ultraNorm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall y\\in \\operatorname{JBUltrametricPointOf}(X),\\ \\operatorname{ultraValuation}(y)=\\operatorname{ultraNorm}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

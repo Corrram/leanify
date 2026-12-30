@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapStructuredArrowPrecomposition",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStructuredArrowPrecomposition.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StArPrQRight}=\\operatorname{StArPrQRightMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFStArPrQRightInputOf}(X),\\ \\operatorname{StArPrQRight}(y)=\\operatorname{StArPrQRightMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StArPrQLeft}=\\operatorname{StArPrQLeftMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFStArPrQLeftInputOf}(X),\\ \\operatorname{StArPrQLeft}(y)=\\operatorname{StArPrQLeftMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

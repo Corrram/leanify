@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAddLocalizationTransports",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddLocalizationTransports.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\operatorname{AddLocalizationTransportDirect}=\\operatorname{AddLocalizationTransportQuot}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddLocalizationTransport}(X)(Y),\\ \\operatorname{AddLocalizationTransportDirect}(z)=\\operatorname{AddLocalizationTransportQuot}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\operatorname{AddLocalizationTransportDirect}=\\operatorname{AddLocalizationTransportMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddLocalizationTransport}(X)(Y),\\ \\operatorname{AddLocalizationTransportDirect}(z)=\\operatorname{AddLocalizationTransportMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEndMapComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEndMapComponents.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{EcMpQEndMap}=\\operatorname{EcMpQEndLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEcMpQEndInputOf}(X),\\ \\operatorname{EcMpQEndMap}(y)=\\operatorname{EcMpQEndLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{EcMpQCoendMap}=\\operatorname{EcMpQCoendLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEcMpQCoendInputOf}(X),\\ \\operatorname{EcMpQCoendMap}(y)=\\operatorname{EcMpQCoendLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

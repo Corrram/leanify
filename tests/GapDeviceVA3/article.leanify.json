@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDeviceVA3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceVA3.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ \\operatorname{IsEquivariant}(s)\\Rightarrow s(t\\,a)=t\\,s(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ \\operatorname{IsEquivariant}_{X}(s)\\Rightarrow s(t\\,a)=t\\,s(a)",
    "rank": 0,
    "premises": [],
    "note": "",

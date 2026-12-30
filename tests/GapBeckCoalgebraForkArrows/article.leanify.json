@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBeckCoalgebraForkArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBeckCoalgebraForkArrows.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BeCoFoArQMapped}=\\operatorname{BeCoFoArQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBeFoSmQInputOf}(X),\\ \\operatorname{BeCoFoArQMapped}(y)=\\operatorname{BeCoFoArQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -237,7 +237,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJA66",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA66.Proofs",
  "definitions": [],
  "claims":
@@ -343,7 +343,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z}\\text{ with }0<y,\\ \\forall z\\in \\mathbb{R}\\to \\mathbb{C}\\text{ with }\\operatorname{JADirichletCharacter}(z)(y),\\ \\forall s\\in \\mathbb{R}\\text{ with }(s\\in \\mathbb{Z}\\land 0<s)\\land y\\in \\mathbb{Z}\\land s\\in \\mathbb{Z}\\land (\\exists a\\in \\mathbb{R},\\ a\\in \\mathbb{Z}\\land s=y\\,a),\\ \\forall t\\in \\mathbb{R}\\to \\mathbb{C}\\text{ with }(\\forall a\\in \\mathbb{R},\\ t(a)=(q\\in \\mathbb{R}\\,[\\operatorname{JADirichletLevel}(s)(z)(q)]\\mapsto \\operatorname{JADirichletInduced}(s)(z)(q))(y)(a)),\\ \\neg (t(x)=0)\\Rightarrow t(x)=z(x)",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z}\\text{ with }0<y,\\ \\forall z\\in \\mathbb{R}\\to \\mathbb{C}\\text{ with }\\operatorname{JADirichletCharacter}(z)(y),\\ \\forall s\\in \\mathbb{R}\\text{ with }(s\\in \\mathbb{Z}\\land 0<s)\\land y\\in \\mathbb{Z}\\land s\\in \\mathbb{Z}\\land (\\exists a\\in \\mathbb{R},\\ a\\in \\mathbb{Z}\\land s=y\\,a),\\ \\forall t\\in \\mathbb{R}\\to \\mathbb{C}\\text{ with }(\\forall a\\in \\mathbb{R},\\ t(a)=\\operatorname{JADirichletInduced}(s)(z)(y)(a)),\\ \\neg (t(x)=0)\\Rightarrow t(x)=z(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -367,7 +367,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\forall y\\in \\mathbb{R}\\to \\mathbb{C}\\text{ with }\\operatorname{JADirichletCharacter}(y)(x),\\ \\forall z\\in \\mathbb{R}\\text{ with }(z\\in \\mathbb{Z}\\land 0<z)\\land x\\in \\mathbb{Z}\\land z\\in \\mathbb{Z}\\land (\\exists t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\land z=x\\,t),\\ \\forall s\\in \\mathbb{R}\\to \\mathbb{C}\\text{ with }(\\forall t\\in \\mathbb{R},\\ s(t)=(p\\in \\mathbb{R}\\,[\\operatorname{JADirichletLevel}(z)(y)(p)]\\mapsto \\operatorname{JADirichletInduced}(z)(y)(p))(x)(t)),\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{JADirichletConductor}(y)(x),\\ \\operatorname{JADirichletConductor}(s)(z)=t",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\forall y\\in \\mathbb{R}\\to \\mathbb{C}\\text{ with }\\operatorname{JADirichletCharacter}(y)(x),\\ \\forall z\\in \\mathbb{R}\\text{ with }(z\\in \\mathbb{Z}\\land 0<z)\\land x\\in \\mathbb{Z}\\land z\\in \\mathbb{Z}\\land (\\exists t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\land z=x\\,t),\\ \\forall s\\in \\mathbb{R}\\to \\mathbb{C}\\text{ with }(\\forall t\\in \\mathbb{R},\\ s(t)=\\operatorname{JADirichletInduced}(z)(y)(x)(t)),\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{JADirichletConductor}(y)(x),\\ \\operatorname{JADirichletConductor}(s)(z)=t",
    "rank": 0,
    "premises": [],
    "note": "",

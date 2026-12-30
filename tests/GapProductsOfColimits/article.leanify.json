@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProductsOfColimits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProductsOfColimits.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PCQComparison}=\\operatorname{PCQFactor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPCQProblemOf}(X),\\ \\operatorname{PCQComparison}(y)=\\operatorname{PCQFactor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

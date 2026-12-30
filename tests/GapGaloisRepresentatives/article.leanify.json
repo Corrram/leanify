@@ -276,7 +276,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapGaloisRepresentatives",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGaloisRepresentatives.Proofs",
  "definitions": [],
  "claims":

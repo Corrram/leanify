@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInducedAddMonTransformationComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInducedAddMonTransformationComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AdMoTrCaQMapped}=\\operatorname{AdMoTrCaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFAdMoTrCaQInputOf}(X),\\ \\operatorname{AdMoTrCaQMapped}(y)=\\operatorname{AdMoTrCaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

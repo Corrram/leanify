@@ -185,7 +185,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapMonoidalComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonoidalComponents.Proofs",
  "definitions": [],
  "claims":

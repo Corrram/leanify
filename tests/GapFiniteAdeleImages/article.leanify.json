@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFiniteAdeleImages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFiniteAdeleImages.Proofs",
  "definitions": [],
  "claims":

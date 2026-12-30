@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFilteredTriangleChoices",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFilteredTriangleChoices.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FiTrCQUpperLeg}=\\operatorname{FiTrCQUpperPath}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFiTrCQUpperInputOf}(X),\\ \\operatorname{FiTrCQUpperLeg}(y)=\\operatorname{FiTrCQUpperPath}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FiTrCQLowerLeg}=\\operatorname{FiTrCQLowerPath}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFiTrCQLowerInputOf}(X),\\ \\operatorname{FiTrCQLowerLeg}(y)=\\operatorname{FiTrCQLowerPath}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

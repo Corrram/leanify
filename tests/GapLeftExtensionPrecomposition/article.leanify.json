@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftExtensionPrecomposition",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftExtensionPrecomposition.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LfKnPcQPrecomposed}=\\operatorname{LfKnPcQGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLfKnPcQInputOf}(X),\\ \\operatorname{LfKnPcQPrecomposed}(y)=\\operatorname{LfKnPcQGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

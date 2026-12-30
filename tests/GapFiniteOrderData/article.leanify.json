@@ -224,7 +224,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapFiniteOrderData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFiniteOrderData.Proofs",
  "definitions": [],
  "claims":

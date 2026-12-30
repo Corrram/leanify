@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFubiniCoconesComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFubiniCoconesComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FuCoCoQMapped}=\\operatorname{FuCoCoQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFuCoCoQInputOf}(X),\\ \\operatorname{FuCoCoQMapped}(y)=\\operatorname{FuCoCoQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

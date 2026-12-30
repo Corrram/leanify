@@ -796,7 +796,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapRelFam2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRelFam2.Proofs",
  "definitions": [],
  "claims":
@@ -809,7 +809,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Bijective}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{supp}(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Bijective}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{supp}_{\\mathrm{perm}}(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",

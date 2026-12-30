@@ -562,7 +562,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapNumbersAnalysis2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNumbersAnalysis2.Proofs",
  "definitions": [],
  "claims":
@@ -690,7 +690,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{Finite}(X)\\land \\operatorname{BoundedOrder}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\chi(z\\mapsto \\top),\\ y=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{Finite}(X)\\land \\operatorname{BoundedOrder}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\chi(X),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -734,7 +734,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(\\operatorname{Polynomial}(X)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=(p\\mapsto \\operatorname{evalEval}(z)(p)(y))(s),\\ t=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(\\operatorname{Polynomial}(X)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=\\operatorname{evalEval}(z)(s)(y),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -756,7 +756,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(\\operatorname{Polynomial}(X)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }y=\\operatorname{CC}(t),\\ (p\\mapsto \\operatorname{evalEval}(z)(p)(y))(s)=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(\\operatorname{Polynomial}(X)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }y=\\operatorname{CC}(t),\\ \\operatorname{evalEval}(z)(s)(y)=t",
    "rank": 0,
    "premises": [],
    "note": "",

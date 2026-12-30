@@ -471,7 +471,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapTailB4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTailB4.Proofs",
  "definitions": [],
  "claims":
@@ -552,7 +552,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\to \\mathrm{Prop},\\ z(s)\\Leftrightarrow \\operatorname{powersetCard}(y)(t\\mapsto \\top)(s)),\\ \\forall s\\in X,\\ \\top\\Leftrightarrow \\top",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\to \\mathrm{Prop},\\ z(s)\\Leftrightarrow \\operatorname{Set.powersetCard}(y)(X)(s)),\\ \\forall s\\in X,\\ \\top\\Leftrightarrow \\top",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -574,7 +574,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{Nontrivial}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\operatorname{toGraph}=\\operatorname{toGraph}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{Nontrivial}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\operatorname{toGraph}(z)=\\operatorname{toGraph}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -731,7 +731,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y,\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\forall b\\in X\\text{ with }b=((w,k)\\mapsto \\operatorname{birkhoffAverage}(z)(s)(w)(k))(a)(t),\\ b=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y,\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\forall b\\in X\\text{ with }b=\\operatorname{birkhoffAverage}(z)(s)(a)(t),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",

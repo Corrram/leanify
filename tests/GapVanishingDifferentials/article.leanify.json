@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapVanishingDifferentials",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapVanishingDifferentials.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{KernelHomologyModel}=\\operatorname{KernelHomologyOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{KernelHomologyComplex}(X),\\ \\operatorname{KernelHomologyModel}(y)=\\operatorname{KernelHomologyOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CokernelHomologyModel}=\\operatorname{CokernelHomologyOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CokernelHomologyComplex}(X),\\ \\operatorname{CokernelHomologyModel}(y)=\\operatorname{CokernelHomologyOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

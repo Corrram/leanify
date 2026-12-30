@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapQuotientStrictLocalizationLiftValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapQuotientStrictLocalizationLiftValues.Proofs",
  "definitions": [],
  "claims":

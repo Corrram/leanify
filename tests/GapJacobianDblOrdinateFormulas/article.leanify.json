@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapJacobianDblOrdinateFormulas",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapJacobianDblOrdinateFormulas.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{JacobianDblOrdFoQFirst}=\\operatorname{JacobianDblOrdFoQSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFJacobianDblOrdFoQInputOf}(X),\\ \\operatorname{JacobianDblOrdFoQFirst}(y)=\\operatorname{JacobianDblOrdFoQSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

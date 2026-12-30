@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGeneratorProductComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGeneratorProductComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{GePrCpQMapped}=\\operatorname{GePrCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGePrCpQInputOf}(X),\\ \\operatorname{GePrCpQMapped}(y)=\\operatorname{GePrCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

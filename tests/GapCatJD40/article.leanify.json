@@ -94,7 +94,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCatJD40",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD40.Proofs",
  "definitions": [],
  "claims":
@@ -106,7 +106,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRingOf}(X)(Y)\\land \\operatorname{JDIsRing}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDRingForget}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRingOf}(X)(Y)\\land \\operatorname{JDIsRing}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDRingForget}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -129,7 +129,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRingOf}(X)(Y)\\land \\operatorname{JDIsRing}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDMonOf}(X)(Z)\\land \\operatorname{JDIsMon}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetRingMon}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRingOf}(X)(Y)\\land \\operatorname{JDIsRing}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDMonOf}(X)(Z)\\land \\operatorname{JDIsMon}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetRingMon}_{X}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -152,7 +152,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRingOf}(X)(Y)\\land \\operatorname{JDIsRing}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDAddMonOf}(X)(Z)\\land \\operatorname{JDIsAddMon}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetRingAddMon}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRingOf}(X)(Y)\\land \\operatorname{JDIsRing}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDAddMonOf}(X)(Z)\\land \\operatorname{JDIsAddMon}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetRingAddMon}_{X}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -174,7 +174,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommRingOf}(X)(Y)\\land \\operatorname{JDIsCommRing}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDCommRingForget}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommRingOf}(X)(Y)\\land \\operatorname{JDIsCommRing}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDCommRingForget}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -197,7 +197,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRingOf}(X)(Y)\\land \\operatorname{JDIsRing}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCommRingOf}(X)(Z)\\land \\operatorname{JDIsCommRing}(Z,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDForgetCommRingRing}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRingOf}(X)(Y)\\land \\operatorname{JDIsRing}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCommRingOf}(X)(Z)\\land \\operatorname{JDIsCommRing}(Z,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDForgetCommRingRing}_{X}(Z)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -219,7 +219,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRingOf}(X)(Y)\\land \\operatorname{JDIsRing}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCommRingOf}(X)(Z)\\land \\operatorname{JDIsCommRing}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetCommRingRing}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDRingOf}(X)(Y)\\land \\operatorname{JDIsRing}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCommRingOf}(X)(Z)\\land \\operatorname{JDIsCommRing}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetCommRingRing}_{X}(Z)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",

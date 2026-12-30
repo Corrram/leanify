@@ -198,7 +198,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSortJF85",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF85.Proofs",
  "definitions": [],
  "claims":
@@ -279,7 +279,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }z=\\operatorname{TrivialTopology}(s\\mapsto \\top),\\ \\operatorname{SitePointOn}(z)(\\operatorname{RepresentablePoint}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }z=\\operatorname{TrivialTopology}(X),\\ \\operatorname{SitePointOn}(z)(\\operatorname{RepresentablePoint}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

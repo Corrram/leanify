@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCommRingColimitFactorizations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCommRingColimitFactorizations.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CommRingDiagramFactor}=\\operatorname{CommRingDiagramLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{CommRingDiagramCoconeTerm}(X),\\ \\operatorname{CommRingDiagramFactor}(y)=\\operatorname{CommRingDiagramLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CommRingDiagramDesc}=\\operatorname{CommRingDiagramLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{CommRingDiagramCoconeTerm}(X),\\ \\operatorname{CommRingDiagramDesc}(y)=\\operatorname{CommRingDiagramLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CommRingDiagramUniversal}=\\operatorname{CommRingDiagramLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{CommRingDiagramCoconeTerm}(X),\\ \\operatorname{CommRingDiagramUniversal}(y)=\\operatorname{CommRingDiagramLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CommRingDiagramByHom}=\\operatorname{CommRingDiagramByFunction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{CommRingDiagramSection}(X),\\ \\operatorname{CommRingDiagramByHom}(y)=\\operatorname{CommRingDiagramByFunction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -233,7 +233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CommRingDiagramByLeg}=\\operatorname{CommRingDiagramByFunction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{CommRingDiagramSection}(X),\\ \\operatorname{CommRingDiagramByLeg}(y)=\\operatorname{CommRingDiagramByFunction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

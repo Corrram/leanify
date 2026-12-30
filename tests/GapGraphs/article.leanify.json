@@ -601,7 +601,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapGraphs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGraphs.Proofs",
  "definitions": [],
  "claims":
@@ -699,7 +699,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{Cover}(y)(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{Cover}(y)(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -802,7 +802,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }(p\\mapsto \\operatorname{CN}(p)(s)(t))(y)(z),\\ \\operatorname{Adj}(y)(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{CN}(y)(s)(t)(z),\\ \\operatorname{Adj}(y)(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -909,7 +909,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\sqsubseteq(y)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ y\\sqsubseteq y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -930,7 +930,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X)\\text{ with }\\operatorname{Free}(z)(y),\\ \\neg \\sqsubseteq(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X)\\text{ with }\\operatorname{Free}(z)(y),\\ \\neg z\\sqsubseteq y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -951,7 +951,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{Symm}(A(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{Symm}(A_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -973,7 +973,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{tr}(A(z))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{tr}(A_{X}(z))=0",
    "rank": 0,
    "premises": [],
    "note": "",

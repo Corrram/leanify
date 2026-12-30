@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapPFunJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPFunJC1.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\operatorname{PFunDom}(\\operatorname{PFunLift}(z))=(s\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\operatorname{PFunDom}(\\operatorname{PFunLift}(z))=X",
    "rank": 0,
    "premises": [],
    "note": "",

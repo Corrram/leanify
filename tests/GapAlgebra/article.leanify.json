@@ -921,7 +921,7 @@
    "claims": [33]}],
  "notDefined": [],
  "namespace": "GapAlgebra",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAlgebra.Proofs",
  "definitions": [],
  "claims":
@@ -1042,7 +1042,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsCompl}(y)(z),\\ (s\\mapsto y(s)\\land z(s))=(s\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsCompl}(y)(z),\\ (s\\mapsto y(s)\\land z(s))=(s\\in X\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1301,7 +1301,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Ideal}_{z\\mapsto \\top}((y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Ideal}_{X}((y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1406,7 +1406,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ (z\\mapsto y(z)\\land y^{c}(z))=(z\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ (z\\mapsto y(z)\\land y^{c}(z))=(z\\in X\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1556,7 +1556,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Orb}(z)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Orb}_{X}(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1578,7 +1578,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\operatorname{Orb}(s)(z\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\operatorname{Orb}_{X}(s)(z\\,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1622,7 +1622,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{vsub}(s)(t),\\ \\operatorname{vadd}(a)(t)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{vsub}_{Y}(s)(t),\\ \\operatorname{vadd}(a)(t)=s",
    "rank": 0,
    "premises": [],
    "note": "",

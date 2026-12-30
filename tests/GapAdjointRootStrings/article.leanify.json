@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAdjointRootStrings",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdjointRootStrings.Proofs",
  "definitions": [],
  "claims":
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{MarkedRootPairing}=\\operatorname{MarkedRootBalance}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MarkedRootString}(X)(Y),\\ \\operatorname{MarkedRootPairing}(z)=\\operatorname{MarkedRootBalance}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

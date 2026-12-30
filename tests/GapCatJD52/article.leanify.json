@@ -406,7 +406,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCatJD52",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD52.Proofs",
  "definitions": [],
  "claims":
@@ -419,7 +419,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{RDCommaOf}(Y)(Y)(X)(A)\\land \\operatorname{RDIsComma}(z)(s)\\Rightarrow \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{RDCommaOf}(Y)(Y)(X)(B)\\land \\operatorname{RDIsComma}(t)(s)\\Rightarrow \\operatorname{NatIso}(z)(t)\\Rightarrow \\operatorname{Equivalent}(A,B)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{RDCommaOf}(Y)(Y)(X)(A)\\land \\operatorname{RDIsComma}_{A}(z)(s)\\Rightarrow \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{RDCommaOf}(Y)(Y)(X)(B)\\land \\operatorname{RDIsComma}_{B}(t)(s)\\land \\operatorname{NatIso}(z)(t)\\Rightarrow \\operatorname{Equivalent}(A,B)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -442,7 +442,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in X,\\ \\forall p\\in X,\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(b)\\land \\operatorname{target}(q)(p),\\ \\forall W\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(W)\\land \\operatorname{RDCommaOf}(Y)(Y)(X)(W)\\land \\operatorname{RDIsComma}(z)(s)\\Rightarrow b=z(t)\\land p=s(a)\\Rightarrow (\\exists k\\in W,\\ \\operatorname{left}(k)=t\\land \\operatorname{right}(k)=a\\land \\operatorname{JDCommaHom}(k)=q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in X,\\ \\forall p\\in X,\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(b)\\land \\operatorname{target}(q)(p),\\ \\forall W\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(W)\\land \\operatorname{RDCommaOf}(Y)(Y)(X)(W)\\land \\operatorname{RDIsComma}_{W}(z)(s)\\land b=z(t)\\land p=s(a)\\Rightarrow (\\exists k\\in W,\\ \\operatorname{left}_{Y,Y,X}(k)=t\\land \\operatorname{right}_{Y,Y,X}(k)=a\\land \\operatorname{JDCommaHom}_{Y,Y,X}(k)=q)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -465,7 +465,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{RDCommaOf}(Y)(Y)(X)(T)\\land \\operatorname{RDIsComma}(z)(s)\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T,\\ \\forall p\\in \\operatorname{ArrowsOf}(T)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(b),\\ \\forall q\\in \\operatorname{UFunctorOf}(T)(Y),\\ \\forall w\\in \\operatorname{UFunctorOf}(T)(Y),\\ q=\\operatorname{CommaFst}(k\\mapsto \\top)\\Rightarrow w=\\operatorname{CommaSnd}(k\\mapsto \\top)\\Rightarrow \\operatorname{IsIso}(q(p))\\land \\operatorname{IsIso}(w(p))\\Rightarrow \\operatorname{IsIso}(p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{RDCommaOf}(Y)(Y)(X)(T)\\land \\operatorname{RDIsComma}_{T}(z)(s)\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T,\\ \\forall p\\in \\operatorname{ArrowsOf}(T)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(b),\\ \\forall q\\in \\operatorname{UFunctorOf}(T)(Y),\\ \\forall w\\in \\operatorname{UFunctorOf}(T)(Y),\\ q=\\operatorname{CommaFst}_{Y,Y,X}(T)\\land w=\\operatorname{CommaSnd}_{Y,Y,X}(T)\\land \\operatorname{IsIso}(q(p))\\land \\operatorname{IsIso}(w(p))\\Rightarrow \\operatorname{IsIso}(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -488,7 +488,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{RDJoinOf}(Y)(X)(T)\\land \\operatorname{RDIsJoin}(T,Y,X)\\Rightarrow \\forall a\\in \\operatorname{UFunctorOf}(Y)(T),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(T),\\ \\forall p\\in T,\\ \\forall q\\in T,\\ \\forall w\\in \\operatorname{ArrowsOf}(T)\\text{ with }\\operatorname{source}(w)(p)\\land \\operatorname{target}(w)(q),\\ a=\\operatorname{inclLeft}(k\\mapsto \\top)\\Rightarrow b=\\operatorname{inclRight}(k\\mapsto \\top)\\Rightarrow p=a(z)\\land q=b(s)\\Rightarrow w=(v_{1}\\in T\\to \\mathrm{Prop}\\,[\\forall v_{2}\\in T,\\ v_{1}(v_{2})]\\mapsto \\operatorname{JDJoinEdge}(z)(s)(v_{1}))(k\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{RDJoinOf}(Y)(X)(T)\\land \\operatorname{RDIsJoin}(T,Y,X)\\Rightarrow \\forall a\\in \\operatorname{UFunctorOf}(Y)(T),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(T),\\ \\forall p\\in T,\\ \\forall q\\in T,\\ \\forall w\\in \\operatorname{ArrowsOf}(T)\\text{ with }\\operatorname{source}(w)(p)\\land \\operatorname{target}(w)(q),\\ a=\\operatorname{inclLeft}_{Y,X}(T)\\land b=\\operatorname{inclRight}_{Y,X}(T)\\land p=a(z)\\land q=b(s)\\Rightarrow w=\\operatorname{JDJoinEdge}(z)(s)(T)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -511,7 +511,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{RDJoinOf}(Y)(X)(T)\\land \\operatorname{RDIsJoin}(T,Y,X)\\Rightarrow \\forall a\\in \\operatorname{UFunctorOf}(Y)(T),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(T),\\ \\forall p\\in T,\\ \\forall q\\in T,\\ \\forall w\\in \\operatorname{ArrowsOf}(T)\\text{ with }\\operatorname{source}(w)(p)\\land \\operatorname{target}(w)(q),\\ a=\\operatorname{inclLeft}(k\\mapsto \\top)\\Rightarrow b=\\operatorname{inclRight}(k\\mapsto \\top)\\Rightarrow \\neg (p=b(s))\\lor \\neg (q=a(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{RDJoinOf}(Y)(X)(T)\\land \\operatorname{RDIsJoin}(T,Y,X)\\Rightarrow \\forall a\\in \\operatorname{UFunctorOf}(Y)(T),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(T),\\ \\forall p\\in T,\\ \\forall q\\in T,\\ \\forall w\\in \\operatorname{ArrowsOf}(T)\\text{ with }\\operatorname{source}(w)(p)\\land \\operatorname{target}(w)(q),\\ a=\\operatorname{inclLeft}_{Y,X}(T)\\land b=\\operatorname{inclRight}_{Y,X}(T)\\Rightarrow \\neg (p=b(s))\\lor \\neg (q=a(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -534,7 +534,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{RDJoinOf}(Y)(X)(Z)\\land \\operatorname{RDIsJoin}(Z,Y,X)\\Rightarrow (\\exists s\\in Y,\\ \\operatorname{IsInitialObject}(s))\\Rightarrow (\\exists s\\in Z,\\ \\operatorname{IsInitialObject}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{RDJoinOf}(Y)(X)(Z)\\land \\operatorname{RDIsJoin}(Z,Y,X)\\land (\\exists s\\in Y,\\ \\operatorname{IsInitialObject}(s))\\Rightarrow (\\exists s\\in Z,\\ \\operatorname{IsInitialObject}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -557,7 +557,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{RDJoinOf}(Y)(X)(Z)\\land \\operatorname{RDIsJoin}(Z,Y,X)\\Rightarrow (\\exists s\\in X,\\ \\operatorname{IsTerminalObject}(s))\\Rightarrow (\\exists s\\in Z,\\ \\operatorname{IsTerminalObject}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{RDJoinOf}(Y)(X)(Z)\\land \\operatorname{RDIsJoin}(Z,Y,X)\\land (\\exists s\\in X,\\ \\operatorname{IsTerminalObject}(s))\\Rightarrow (\\exists s\\in Z,\\ \\operatorname{IsTerminalObject}(s))",
    "rank": 0,
    "premises": [],
    "note": "",

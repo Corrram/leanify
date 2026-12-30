@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAddArchimedeanUpperSets",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddArchimedeanUpperSets.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\operatorname{AddArchSemigroup}=\\operatorname{AddArchGroup}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddNonemptyArchUpper}(X),\\ \\operatorname{AddArchSemigroup}(y)=\\operatorname{AddArchGroup}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\operatorname{AddArchFinite}=\\operatorname{AddArchExtend}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddFiniteArchUpper}(X),\\ \\operatorname{AddArchFinite}(y)=\\operatorname{AddArchExtend}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

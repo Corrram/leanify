@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapModulePairingComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapModulePairingComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{ModuleCategoricalPair}=\\operatorname{ModuleDirectPair}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedModuleSpan}(X),\\ \\operatorname{ModuleCategoricalPair}(y)=\\operatorname{ModuleDirectPair}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

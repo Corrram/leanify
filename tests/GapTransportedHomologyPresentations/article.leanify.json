@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapTransportedHomologyPresentations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTransportedHomologyPresentations.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{LeftTransportMap}=\\operatorname{LeftTransportComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{LeftHomologyTransportInput}(X),\\ \\operatorname{LeftTransportMap}(y)=\\operatorname{LeftTransportComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{RightTransportMap}=\\operatorname{RightTransportComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{RightHomologyTransportInput}(X),\\ \\operatorname{RightTransportMap}(y)=\\operatorname{RightTransportComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

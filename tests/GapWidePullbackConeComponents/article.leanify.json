@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapWidePullbackConeComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWidePullbackConeComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{WiPlCoCpQMapped}=\\operatorname{WiPlCoCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWiPlCoCpQInputOf}(X),\\ \\operatorname{WiPlCoCpQMapped}(y)=\\operatorname{WiPlCoCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

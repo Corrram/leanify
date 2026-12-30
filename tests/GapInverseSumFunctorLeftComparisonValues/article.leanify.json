@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInverseSumFunctorLeftComparisonValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInverseSumFunctorLeftComparisonValues.Proofs",
  "definitions": [],
  "claims":

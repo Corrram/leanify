@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapLocalizedFunctors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLocalizedFunctors.Proofs",
  "definitions": [],
  "claims":
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LFCInduced}=\\operatorname{LFCComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLFCNatOf}(X),\\ \\operatorname{LFCInduced}(y)=\\operatorname{LFCComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapIncidJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIncidJC1.Proofs",
  "definitions": [],
  "claims":
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }s\\le t\\land z=\\operatorname{IncidenceZeta}(a\\mapsto \\top)(a\\mapsto \\top),\\ \\operatorname{IncidenceValue}(z)(s)(t)=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }s\\le t\\land z=\\operatorname{IncidenceZeta}(X)(Y),\\ \\operatorname{IncidenceValue}(z)(s)(t)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -293,7 +293,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }s=t\\land z=\\operatorname{IncidenceLambda}(a\\mapsto \\top)(a\\mapsto \\top),\\ \\operatorname{IncidenceValue}(z)(s)(t)=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }s=t\\land z=\\operatorname{IncidenceLambda}(X)(Y),\\ \\operatorname{IncidenceValue}(z)(s)(t)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{LocallyFiniteOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall s\\in X,\\ z=\\operatorname{IncidenceMu}(t\\mapsto \\top)(t\\mapsto \\top)\\Rightarrow \\operatorname{IncidenceValue}(z)(s)(s)=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{LocallyFiniteOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall s\\in X,\\ z=\\operatorname{IncidenceMu}(X)(Y)\\Rightarrow \\operatorname{IncidenceValue}(z)(s)(s)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -338,7 +338,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{LocallyFiniteOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall s\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall t\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall a\\in X,\\ \\forall b\\in X\\text{ with }\\neg (a=b),\\ z=\\operatorname{IncidenceMu}(p\\mapsto \\top)(p\\mapsto \\top)\\land s=\\operatorname{IncidenceZeta}(p\\mapsto \\top)(p\\mapsto \\top)\\land t=\\operatorname{IncidenceMul}(z)(s)\\Rightarrow \\operatorname{IncidenceValue}(t)(a)(b)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{LocallyFiniteOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall s\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall t\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall a\\in X,\\ \\forall b\\in X\\text{ with }\\neg (a=b),\\ z=\\operatorname{IncidenceMu}(X)(Y)\\land s=\\operatorname{IncidenceZeta}(X)(Y)\\land t=\\operatorname{IncidenceMul}(z)(s)\\Rightarrow \\operatorname{IncidenceValue}(t)(a)(b)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -361,7 +361,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{LocallyFiniteOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall s\\in \\operatorname{JCIncidenceOf}(Y)(X)\\text{ with }z=\\operatorname{IncidenceMu}(t\\mapsto \\top)(t\\mapsto \\top)\\land s=\\operatorname{IncidenceZeta}(t\\mapsto \\top)(t\\mapsto \\top),\\ \\operatorname{IncidenceMul}(z)(s)=\\operatorname{IncidenceMul}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{LocallyFiniteOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in \\operatorname{JCIncidenceOf}(Y)(X),\\ \\forall s\\in \\operatorname{JCIncidenceOf}(Y)(X)\\text{ with }z=\\operatorname{IncidenceMu}(X)(Y)\\land s=\\operatorname{IncidenceZeta}(X)(Y),\\ \\operatorname{IncidenceMul}(z)(s)=\\operatorname{IncidenceMul}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

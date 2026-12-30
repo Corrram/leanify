@@ -302,7 +302,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapDeviceWZ4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceWZ4.Proofs",
  "definitions": [],
  "claims":
@@ -360,7 +360,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{RingSeminorm}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{PowMul}(y)\\land \\neg (y(z)=0)\\Rightarrow (b\\in X\\,[\\operatorname{RingSeminorm}(y)\\land \\operatorname{PowMul}(y)\\land \\neg (y(z)=0)]\\mapsto \\operatorname{NormFromConst}(y)(z)(b))(s)=(b\\in X\\,[\\operatorname{RingSeminorm}(y)\\land \\operatorname{PowMul}(y)\\land \\neg (y(z)=0)]\\mapsto \\operatorname{NormFromConst}(y)(z)(b))(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{RingSeminorm}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{PowMul}(y)\\land \\neg (y(z)=0)\\Rightarrow \\operatorname{NormFromConst}(y)(z)(s)=\\operatorname{NormFromConst}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

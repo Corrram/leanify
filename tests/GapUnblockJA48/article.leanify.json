@@ -237,7 +237,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJA48",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA48.Proofs",
  "definitions": [],
  "claims":
@@ -249,7 +249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{JAConjugatesOver}(z)(s),\\ \\mu(z)=\\mu(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{JAConjugatesOver}_{X}(z)(s),\\ \\operatorname{minpoly}_{X}(z)=\\operatorname{minpoly}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{JAConjugatesOver}(z)(s),\\ \\operatorname{JAConjugatesOver}(-z)(-s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{JAConjugatesOver}_{X}(z)(s),\\ \\operatorname{JAConjugatesOver}_{X}(-z)(-s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -318,7 +318,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{Nonempty}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X)\\text{ with }\\operatorname{IsUnit}(z),\\ \\forall s\\in \\operatorname{SqMatrix}(Y)(X)\\text{ with }\\operatorname{IsUnit}(s),\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JAPGLOf}(Y)(X),\\ \\operatorname{scalar}(t)=s\\Rightarrow a=\\operatorname{JAPGLOfMatrix}(z)\\Rightarrow a=\\operatorname{JAPGLOfMatrix}(s\\,z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{Nonempty}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X)\\text{ with }\\operatorname{IsUnit}(z),\\ \\forall s\\in \\operatorname{SqMatrix}(Y)(X)\\text{ with }\\operatorname{IsUnit}(s),\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{JAPGLOf}(Y)(X),\\ \\operatorname{scalar}_{Y}(t)=s\\land a=\\operatorname{JAPGLOfMatrix}(z)\\Rightarrow a=\\operatorname{JAPGLOfMatrix}(s\\,z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -263,7 +263,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapGradedData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGradedData.Proofs",
  "definitions": [],
  "claims":
@@ -341,7 +341,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{MaximalPointData}(X),\\ \\operatorname{MaximalIdeal}_{z\\mapsto \\top}(\\operatorname{MaximalPointIdeal}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{MaximalPointData}(X),\\ \\operatorname{MaximalIdeal}_{X}(\\operatorname{MaximalPointIdeal}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

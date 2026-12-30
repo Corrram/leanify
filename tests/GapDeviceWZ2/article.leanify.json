@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapDeviceWZ2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceWZ2.Proofs",
  "definitions": [],
  "claims":
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{C}\\text{ with }\\operatorname{RingHom}(z),\\ \\operatorname{ComplexEmbeddingIsMixed}(s\\mapsto \\top)(z)\\Rightarrow \\operatorname{ComplexEmbeddingIsMixed}(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{C}\\text{ with }\\operatorname{RingHom}(z),\\ \\operatorname{ComplexEmbeddingIsMixed}(X)(z)\\Rightarrow \\operatorname{ComplexEmbeddingIsMixed}(X)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -238,7 +238,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{C}\\text{ with }\\operatorname{RingHom}(z),\\ \\operatorname{ComplexEmbeddingIsUnmixed}(s\\mapsto \\top)(z)\\Rightarrow \\operatorname{ComplexEmbeddingIsUnmixed}(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{C}\\text{ with }\\operatorname{RingHom}(z),\\ \\operatorname{ComplexEmbeddingIsUnmixed}(X)(z)\\Rightarrow \\operatorname{ComplexEmbeddingIsUnmixed}(X)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

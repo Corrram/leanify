@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapImagesOfAlternatingFamilies",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapImagesOfAlternatingFamilies.Proofs",
  "definitions": [],
  "claims":

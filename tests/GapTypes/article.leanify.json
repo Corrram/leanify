@@ -1112,7 +1112,7 @@
    "claims": [42]}],
  "notDefined": [],
  "namespace": "GapTypes",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTypes.Proofs",
  "definitions": [],
  "claims":
@@ -1895,7 +1895,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{IsNoetherian}(X)(Y)\\Rightarrow \\operatorname{IsNoetherian}(X)(Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsNoetherian}(X)(Y)\\Rightarrow \\operatorname{IsNoetherian}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1917,7 +1917,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{IsArtinian}(X)(Y)\\Rightarrow \\operatorname{IsArtinian}(X)(Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsArtinian}(X)(Y)\\Rightarrow \\operatorname{IsArtinian}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFunctorialArrowFactorization",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFunctorialArrowFactorization.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3364QMapped}=\\operatorname{NewCat3364QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3364QInputOf}(X),\\ \\operatorname{NewCat3364QMapped}(y)=\\operatorname{NewCat3364QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

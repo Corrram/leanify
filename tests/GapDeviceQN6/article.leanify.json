@@ -237,7 +237,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDeviceQN6",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceQN6.Proofs",
  "definitions": [],
  "claims":
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{NonzeroModMax}(\\operatorname{weierstrassDiv}(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\land \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{NonzeroModMax}(\\operatorname{weierstrassDiv}(y)(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -338,7 +338,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{Polynomial.IsWeaklyEisensteinAt}(\\operatorname{weierstrassMod}(y)(y))(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\land \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{Polynomial.IsWeaklyEisensteinAt}(\\operatorname{weierstrassMod}(y)(y))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -361,7 +361,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{Polynomial.IsDistinguishedAt}(\\operatorname{weierstrassDistinguished}(y))(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\land \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{Polynomial.IsDistinguishedAt}(\\operatorname{weierstrassDistinguished}(y))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -384,7 +384,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{NonzeroModMax}(\\operatorname{weierstrassUnit}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\land \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{NonzeroModMax}(\\operatorname{weierstrassUnit}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapOrderedGroupMapDescriptions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrderedGroupMapDescriptions.Proofs",
  "definitions": [],
  "claims":

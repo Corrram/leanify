@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCatJD11",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD11.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDMonOf}(X)(S)\\land \\operatorname{JDIsMon}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(Y)(T)\\land \\operatorname{JDIsMon}(T,Y)\\Rightarrow \\operatorname{FunctorMonoidal}(z)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}((p\\in T\\to \\mathrm{Prop}\\,[\\operatorname{JDMapMonDom}(z)((a\\mapsto \\top))(p)]\\mapsto \\operatorname{JDMapMon}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDMonOf}(X)(S)\\land \\operatorname{JDIsMon}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(Y)(T)\\land \\operatorname{JDIsMon}(T,Y)\\land \\operatorname{FunctorMonoidal}(z)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDMapMon}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -92,7 +92,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDGrpOf}(X)(S)\\land \\operatorname{JDIsGrp}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDGrpOf}(Y)(T)\\land \\operatorname{JDIsGrp}(T,Y)\\Rightarrow \\operatorname{FunctorMonoidal}(z)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}((p\\in T\\to \\mathrm{Prop}\\,[\\operatorname{JDMapGrpDom}(z)((a\\mapsto \\top))(p)]\\mapsto \\operatorname{JDMapGrp}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDGrpOf}(X)(S)\\land \\operatorname{JDIsGrp}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDGrpOf}(Y)(T)\\land \\operatorname{JDIsGrp}(T,Y)\\land \\operatorname{FunctorMonoidal}(z)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDMapGrp}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",

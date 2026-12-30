@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1862",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1862.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\operatorname{sumSubsetPoint}=\\operatorname{sumSubsetBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSumSubsetOf}(X),\\ \\operatorname{sumSubsetPoint}(y)=\\operatorname{sumSubsetBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\operatorname{sumSubsetRight}=\\operatorname{sumSubsetInclusion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSumSubsetOf}(X),\\ \\operatorname{sumSubsetRight}(y)=\\operatorname{sumSubsetInclusion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

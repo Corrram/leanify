@@ -146,7 +146,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFractionFieldMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFractionFieldMaps.Proofs",
  "definitions": [],
  "claims":
@@ -158,7 +158,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\operatorname{EmbeddedFractionImage}=\\operatorname{LiftFractionMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall y\\in \\operatorname{DomainEmbedding}(X),\\ \\operatorname{EmbeddedFractionImage}(y)=\\operatorname{LiftFractionMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -180,7 +180,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\operatorname{SemilinearFractionImage}=\\operatorname{IsoFractionMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall y\\in \\operatorname{DomainComparison}(X),\\ \\operatorname{SemilinearFractionImage}(y)=\\operatorname{IsoFractionMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

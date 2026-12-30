@@ -536,7 +536,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapTailB1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTailB1.Proofs",
  "definitions": [],
  "claims":
@@ -548,7 +548,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{FieldFGOf}(X)\\Rightarrow \\operatorname{FieldFGOf}(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{FieldFGOf}(X)\\Rightarrow \\operatorname{FieldFGOf}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -723,7 +723,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{RingActionOf}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Monic}(\\operatorname{prodXSubSMul}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{RingActionOf}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Monic}(\\operatorname{prodXSubSMul}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -788,7 +788,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{pointCount}(z),\\ 0\\le s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{pointCount}_{X}(z),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -810,7 +810,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{lineCount}(z)(t\\mapsto \\top),\\ 0\\le s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{lineCount}(z)(Y),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -833,7 +833,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\land \\operatorname{Configuration.ProjectivePlane}(X)(Y)\\land \\operatorname{Nonempty}(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{mkLine}(z)(s),\\ t=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\land \\operatorname{Configuration.ProjectivePlane}(X)(Y)\\land \\operatorname{Nonempty}(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{mkLine}_{Y}(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",

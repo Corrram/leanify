@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFunctorParameterRestriction",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFunctorParameterRestriction.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PrReQRestriction}=\\operatorname{PrReQDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPrReQDataOf}(X),\\ \\operatorname{PrReQRestriction}(y)=\\operatorname{PrReQDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

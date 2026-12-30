@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDinaturalHexagon",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDinaturalHexagon.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3288QMapped}=\\operatorname{NewCat3288QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3288QInputOf}(X),\\ \\operatorname{NewCat3288QMapped}(y)=\\operatorname{NewCat3288QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

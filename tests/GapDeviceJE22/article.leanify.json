@@ -471,7 +471,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapDeviceJE22",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE22.Proofs",
  "definitions": [],
  "claims":
@@ -577,7 +577,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JESimplicialObjectOf}(X),\\ \\forall z\\in \\operatorname{JEAugmentedSimplicialOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{IsAugmentation}(y)(a)\\Rightarrow z=\\operatorname{AugmentBy}(y)(a)\\Rightarrow \\operatorname{AugPoint}(z)=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JESimplicialObjectOf}(X),\\ \\forall z\\in \\operatorname{JEAugmentedSimplicialOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{IsAugmentation}(y)(a)\\land z=\\operatorname{AugmentBy}(y)(a)\\Rightarrow \\operatorname{AugPoint}(z)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -600,7 +600,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JESimplicialObjectOf}(X),\\ \\forall z\\in \\operatorname{JEAugmentedSimplicialOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{IsAugmentation}(y)(a)\\Rightarrow z=\\operatorname{AugmentBy}(y)(a)\\Rightarrow \\operatorname{AugDrop}(z)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JESimplicialObjectOf}(X),\\ \\forall z\\in \\operatorname{JEAugmentedSimplicialOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{IsAugmentation}(y)(a)\\land z=\\operatorname{AugmentBy}(y)(a)\\Rightarrow \\operatorname{AugDrop}(z)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -647,7 +647,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JECosimplicialObjectOf}(X),\\ \\forall z\\in \\operatorname{JEAugmentedCosimplicialOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{IsCoaugmentation}(y)(a)\\Rightarrow z=\\operatorname{CoaugmentBy}(y)(a)\\Rightarrow \\operatorname{CoaugPoint}(z)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JECosimplicialObjectOf}(X),\\ \\forall z\\in \\operatorname{JEAugmentedCosimplicialOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{IsCoaugmentation}(y)(a)\\land z=\\operatorname{CoaugmentBy}(y)(a)\\Rightarrow \\operatorname{CoaugPoint}(z)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -670,7 +670,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JECosimplicialObjectOf}(X),\\ \\forall z\\in \\operatorname{JEAugmentedCosimplicialOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{IsCoaugmentation}(y)(a)\\Rightarrow z=\\operatorname{CoaugmentBy}(y)(a)\\Rightarrow \\operatorname{CoaugDrop}(z)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JECosimplicialObjectOf}(X),\\ \\forall z\\in \\operatorname{JEAugmentedCosimplicialOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{IsCoaugmentation}(y)(a)\\land z=\\operatorname{CoaugmentBy}(y)(a)\\Rightarrow \\operatorname{CoaugDrop}(z)=y",
    "rank": 0,
    "premises": [],
    "note": "",

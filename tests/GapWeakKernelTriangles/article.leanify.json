@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapWeakKernelTriangles",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWeakKernelTriangles.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{WkKrTrQLift}=\\operatorname{WkKrTrQMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWkKrTrQInputOf}(X),\\ \\operatorname{WkKrTrQLift}(y)=\\operatorname{WkKrTrQMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSliceDiagramLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSliceDiagramLegs.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlDLQOver}=\\operatorname{SlDLQCocone}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlDLQMarkedCoconeOf}(X),\\ \\operatorname{SlDLQOver}(y)=\\operatorname{SlDLQCocone}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlDLQUnder}=\\operatorname{SlDLQCone}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlDLQMarkedConeOf}(X),\\ \\operatorname{SlDLQUnder}(y)=\\operatorname{SlDLQCone}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

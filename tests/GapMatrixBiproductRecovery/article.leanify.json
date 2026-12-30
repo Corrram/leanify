@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMatrixBiproductRecovery",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMatrixBiproductRecovery.Proofs",
  "definitions": [],
  "claims":

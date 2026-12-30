@@ -302,7 +302,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapUnblockJA59",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA59.Proofs",
  "definitions": [],
  "claims":
@@ -474,7 +474,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JACoxeterGenerators}(y),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{List}(X),\\ \\forall t\\in \\operatorname{List}(X),\\ \\operatorname{JACoxeterReduced}(y)(s)\\land \\operatorname{JAListProduct}(z)(s)\\Rightarrow t=\\operatorname{JACoxeterLeftInv}(s)(y)\\Rightarrow \\operatorname{JAListProd}(t)=z^{-1}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JACoxeterGenerators}(y),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{List}(X),\\ \\forall t\\in \\operatorname{List}(X),\\ (\\operatorname{JACoxeterReduced}(y)(s)\\land \\operatorname{JAListProduct}(z)(s))\\land t=\\operatorname{JACoxeterLeftInv}(s)(y)\\Rightarrow \\operatorname{JAListProd}(t)=z^{-1}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -498,7 +498,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JACoxeterGenerators}(y),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{List}(X),\\ \\forall t\\in \\operatorname{List}(X),\\ \\operatorname{JACoxeterReduced}(y)(s)\\land \\operatorname{JAListProduct}(z)(s)\\Rightarrow t=\\operatorname{JACoxeterRightInv}(s)(y)\\Rightarrow \\operatorname{length}(t)=\\operatorname{length}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JACoxeterGenerators}(y),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{List}(X),\\ \\forall t\\in \\operatorname{List}(X),\\ (\\operatorname{JACoxeterReduced}(y)(s)\\land \\operatorname{JAListProduct}(z)(s))\\land t=\\operatorname{JACoxeterRightInv}(s)(y)\\Rightarrow \\operatorname{length}(t)=\\operatorname{length}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

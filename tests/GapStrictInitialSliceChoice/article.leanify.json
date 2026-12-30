@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStrictInitialSliceChoice",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStrictInitialSliceChoice.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StrInitialSlChQMapped}=\\operatorname{StrInitialSlChQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFStrInitialSlChQInputOf}(X),\\ \\operatorname{StrInitialSlChQMapped}(y)=\\operatorname{StrInitialSlChQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

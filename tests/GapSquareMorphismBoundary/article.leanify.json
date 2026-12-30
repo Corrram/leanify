@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSquareMorphismBoundary",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSquareMorphismBoundary.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3230QMapped}=\\operatorname{NewCat3230QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3230QInputOf}(X),\\ \\operatorname{NewCat3230QMapped}(y)=\\operatorname{NewCat3230QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

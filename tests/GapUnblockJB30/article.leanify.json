@@ -549,7 +549,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapUnblockJB30",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB30.Proofs",
  "definitions": [],
  "claims":
@@ -780,7 +780,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JBLocaleOf},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Order.Frame}(Y)\\Rightarrow x=\\operatorname{JBLocaleMkOf}(z\\mapsto \\top)\\Rightarrow \\operatorname{Mono}(\\operatorname{JBLocaleCounitOf}(x))",
+   "\\forall x\\in \\operatorname{JBLocaleOf},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Order.Frame}(Y)\\land x=\\operatorname{JBLocaleMkOf}(Y)\\Rightarrow \\operatorname{Mono}(\\operatorname{JBLocaleCounitOf}(x))",
    "rank": 0,
    "premises": [],
    "note": "",

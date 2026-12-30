@@ -315,7 +315,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapHyperJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHyperJC1.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -402,7 +402,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCHypergraphOf}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{HyperEdgeAdj}(s)(y)(z),\\ \\exists a\\in X,\\ (t\\mapsto z(t)\\land s(t))(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCHypergraphOf}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{HyperEdgeAdj}(s)(y)(z),\\ \\exists a\\in X,\\ z(a)\\land s(a)",
    "rank": 0,
    "premises": [],
    "note": "",

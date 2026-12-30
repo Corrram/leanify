@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapHypercoverIntersectionProjectionMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHypercoverIntersectionProjectionMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{HyInPrMQMapped}=\\operatorname{HyInPrMQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFHyInPrMQInputOf}(X),\\ \\operatorname{HyInPrMQMapped}(y)=\\operatorname{HyInPrMQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

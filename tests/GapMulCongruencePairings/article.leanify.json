@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMulCongruencePairings",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulCongruencePairings.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulCongPairActionProduct}=\\operatorname{MulCongPairActionJoint}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulCongPairAction}(X),\\ \\operatorname{MulCongPairActionProduct}(y)=\\operatorname{MulCongPairActionJoint}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulCongPairActionDouble}=\\operatorname{MulCongPairActionJoint}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulCongPairAction}(X),\\ \\operatorname{MulCongPairActionDouble}(y)=\\operatorname{MulCongPairActionJoint}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

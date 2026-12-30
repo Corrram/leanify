@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMaximalModuleExtensions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMaximalModuleExtensions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{MaximalExtensionValue}=\\operatorname{InitialExtensionValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{MaximalExtensionPoint}(X),\\ \\operatorname{MaximalExtensionValue}(y)=\\operatorname{InitialExtensionValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

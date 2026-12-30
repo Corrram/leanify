@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFormalCoproducts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFormalCoproducts.Proofs",
  "definitions": [],
  "claims":
@@ -107,7 +107,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{JFFormalSumOf}(X),\\ \\forall t\\in \\operatorname{JFFormalSumOf}(X),\\ s=\\operatorname{FormalSingleton}(y)\\Rightarrow t=\\operatorname{FormalSingleton}(z)\\Rightarrow \\operatorname{IsIsomorphic}(y)(z)\\Rightarrow \\operatorname{FormalIso}(t)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{JFFormalSumOf}(X),\\ \\forall t\\in \\operatorname{JFFormalSumOf}(X),\\ s=\\operatorname{FormalSingleton}(y)\\land t=\\operatorname{FormalSingleton}(z)\\land \\operatorname{IsIsomorphic}(y)(z)\\Rightarrow \\operatorname{FormalIso}(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPredicateTransportData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPredicateTransportData.Proofs",
  "definitions": [],
  "claims":
@@ -88,7 +88,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TransferredPredicateValue}=\\operatorname{OriginalPredicatePoint}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{PredicateTransport}(X),\\ \\operatorname{TransferredPredicateValue}(y)=\\operatorname{OriginalPredicatePoint}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

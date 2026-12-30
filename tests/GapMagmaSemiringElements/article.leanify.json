@@ -185,7 +185,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapMagmaSemiringElements",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMagmaSemiringElements.Proofs",
  "definitions": [],
  "claims":

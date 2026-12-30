@@ -120,7 +120,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSortJF18",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF18.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFCommAlgCatOf}(X)\\text{ with }z=\\operatorname{CommAlgCatMk}(s\\mapsto \\top)(s\\mapsto \\top)\\land \\operatorname{CommAlgFiniteEtale}(z),\\ \\operatorname{Algebra.Etale}(X)(Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFCommAlgCatOf}(X)\\text{ with }z=\\operatorname{CommAlgCatMk}(X)(Y)\\land \\operatorname{CommAlgFiniteEtale}(z),\\ \\operatorname{Algebra.Etale}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFSemimoduleCatOf}(X),\\ \\forall s\\in \\operatorname{JFSemimoduleCatOf}(X)\\text{ with }z=\\operatorname{SemimoduleCatMk}(t\\mapsto \\top)(t\\mapsto \\top)\\land s=\\operatorname{SemimoduleCatMk}(t\\mapsto \\top)(t\\mapsto \\top),\\ \\operatorname{IsIsomorphic}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFSemimoduleCatOf}(X),\\ \\forall s\\in \\operatorname{JFSemimoduleCatOf}(X)\\text{ with }z=\\operatorname{SemimoduleCatMk}(X)(Y)\\land s=\\operatorname{SemimoduleCatMk}(X)(Y),\\ \\operatorname{IsIsomorphic}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

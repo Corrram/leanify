@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCardinalFilteredColimitLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCardinalFilteredColimitLegs.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CaFiCoLQMapped}=\\operatorname{CaFiCoLQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCaFiCoLQInputOf}(X),\\ \\operatorname{CaFiCoLQMapped}(y)=\\operatorname{CaFiCoLQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

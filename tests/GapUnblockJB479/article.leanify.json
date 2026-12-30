@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJB479",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB479.Proofs",
  "definitions": [],
  "claims":
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{splitByEquiv}=\\operatorname{splitFromJoint}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JBJointMultiOf}(X),\\ \\operatorname{splitByEquiv}(y)=\\operatorname{splitFromJoint}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBinaryFanInverseAssociations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBinaryFanInverseAssociations.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BnFnInvAQMapped}=\\operatorname{BnFnInvAQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBnFnInvAQInputOf}(X),\\ \\operatorname{BnFnInvAQMapped}(y)=\\operatorname{BnFnInvAQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

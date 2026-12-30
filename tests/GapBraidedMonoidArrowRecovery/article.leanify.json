@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBraidedMonoidArrowRecovery",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBraidedMonoidArrowRecovery.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{BrMoArQRestored}=\\operatorname{BrMoArQGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBrMoArQInputOf}(X),\\ \\operatorname{BrMoArQRestored}(y)=\\operatorname{BrMoArQGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB950",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB950.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\Rightarrow \\operatorname{addOpenDiagramPoint}=\\operatorname{addOpenDiagramBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{JBAddOpenDiagramOf}(X),\\ \\operatorname{addOpenDiagramPoint}(y)=\\operatorname{addOpenDiagramBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

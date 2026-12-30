@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB592",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB592.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\operatorname{submodulePairingValue}=\\operatorname{ambientPairingValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSubmodulePairingOf}(X),\\ \\operatorname{submodulePairingValue}(y)=\\operatorname{ambientPairingValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\operatorname{reversedPairingValue}=\\operatorname{ambientPairingValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSubmodulePairingOf}(X),\\ \\operatorname{reversedPairingValue}(y)=\\operatorname{ambientPairingValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\operatorname{reversedCurriedValue}=\\operatorname{reversedPairingValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSubmodulePairingOf}(X),\\ \\operatorname{reversedCurriedValue}(y)=\\operatorname{reversedPairingValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

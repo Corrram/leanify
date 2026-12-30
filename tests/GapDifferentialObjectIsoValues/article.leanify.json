@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDifferentialObjectIsoValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDifferentialObjectIsoValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DfObIsQMapped}=\\operatorname{DfObIsQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDfObIsQInputOf}(X),\\ \\operatorname{DfObIsQMapped}(y)=\\operatorname{DfObIsQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

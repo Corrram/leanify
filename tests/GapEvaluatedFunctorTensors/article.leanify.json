@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEvaluatedFunctorTensors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEvaluatedFunctorTensors.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{EvFnTQEvaluated}=\\operatorname{EvFnTQSource}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEvFnTQDiagramOf}(X),\\ \\operatorname{EvFnTQEvaluated}(y)=\\operatorname{EvFnTQSource}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{EvFnTQTensor}=\\operatorname{EvFnTQPointwise}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEvFnTQDiagramOf}(X),\\ \\operatorname{EvFnTQTensor}(y)=\\operatorname{EvFnTQPointwise}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

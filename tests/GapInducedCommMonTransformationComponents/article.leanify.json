@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInducedCommMonTransformationComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInducedCommMonTransformationComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CmMoTrCaQMapped}=\\operatorname{CmMoTrCaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCmMoTrCaQInputOf}(X),\\ \\operatorname{CmMoTrCaQMapped}(y)=\\operatorname{CmMoTrCaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

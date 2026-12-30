@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapProductDiagrams",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProductDiagrams.Proofs",
  "definitions": [],
  "claims":
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PDIAssociate}=\\operatorname{PDITransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPDILeftOf}(X),\\ \\operatorname{PDIAssociate}(y)=\\operatorname{PDITransport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -233,7 +233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PDIJoint}=\\operatorname{PDISeparate}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPDIInputOf}(X),\\ \\operatorname{PDIJoint}(y)=\\operatorname{PDISeparate}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

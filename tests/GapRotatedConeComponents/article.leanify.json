@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapRotatedConeComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRotatedConeComponents.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{RotatedConeCocycle}=\\operatorname{RotatedConeNeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{RotatedConeDegree}(X),\\ \\operatorname{RotatedConeCocycle}(y)=\\operatorname{RotatedConeNeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{RotatedConeComposite}=\\operatorname{RotatedConeShift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{RotatedConeDegree}(X),\\ \\operatorname{RotatedConeComposite}(y)=\\operatorname{RotatedConeShift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

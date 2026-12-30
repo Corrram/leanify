@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDayConvolutionSquares",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDayConvolutionSquares.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{DCQUpper}=\\operatorname{DCQLower}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDCQSquareOf}(X),\\ \\operatorname{DCQUpper}(y)=\\operatorname{DCQLower}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

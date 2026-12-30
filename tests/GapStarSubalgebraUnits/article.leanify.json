@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapStarSubalgebraUnits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStarSubalgebraUnits.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\operatorname{StarSubalgebraRestore}=\\operatorname{StarSubalgebraUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{StarSubalgebraAtOne}(X)(Y),\\ \\operatorname{StarSubalgebraRestore}(z)=\\operatorname{StarSubalgebraUnderlying}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\operatorname{StarSubalgebraClosure}=\\operatorname{StarSubalgebraUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{StarSubalgebraAtOne}(X)(Y),\\ \\operatorname{StarSubalgebraClosure}(z)=\\operatorname{StarSubalgebraUnderlying}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\operatorname{StarSubalgebraConvert}=\\operatorname{StarSubalgebraInner}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{StarSubalgebraAtOne}(X)(Y),\\ \\operatorname{StarSubalgebraConvert}(z)=\\operatorname{StarSubalgebraInner}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

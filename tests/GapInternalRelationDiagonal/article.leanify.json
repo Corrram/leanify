@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalRelationDiagonal",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInternalRelationDiagonal.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3264QMapped}=\\operatorname{NewCat3264QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3264QInputOf}(X),\\ \\operatorname{NewCat3264QMapped}(y)=\\operatorname{NewCat3264QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

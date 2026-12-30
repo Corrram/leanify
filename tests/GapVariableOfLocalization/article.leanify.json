@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapVariableOfLocalization",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapVariableOfLocalization.Proofs",
  "definitions": [],
  "claims":
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{LocalizationJacobianValue}=\\operatorname{LocalizationParameterValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{LocalizationJacobianValue}(y)=\\operatorname{LocalizationParameterValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

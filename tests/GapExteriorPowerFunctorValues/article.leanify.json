@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapExteriorPowerFunctorValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExteriorPowerFunctorValues.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{ExteriorPowerFunctorValue}=\\operatorname{ExteriorPowerMapValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{CategoricalWedgeInput}(X),\\ \\operatorname{ExteriorPowerFunctorValue}(y)=\\operatorname{ExteriorPowerMapValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{ExteriorPowerMapValue}=\\operatorname{ExteriorPowerTupleValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{CategoricalWedgeInput}(X),\\ \\operatorname{ExteriorPowerMapValue}(y)=\\operatorname{ExteriorPowerTupleValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

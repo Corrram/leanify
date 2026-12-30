@@ -445,7 +445,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapDeviceZ16",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceZ16.Proofs",
  "definitions": [],
  "claims":
@@ -546,7 +546,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasShiftBy}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\operatorname{Faithful}(\\operatorname{shiftFunctor}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasShiftBy}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\operatorname{Faithful}(\\operatorname{shiftFunctor}_{Y}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -795,7 +795,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasShiftBy}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{HasShiftBy}(X)(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z)\\text{ with }\\operatorname{FunctorCommShift}(t\\mapsto \\top)(s),\\ \\operatorname{FunctorCommShift}(t\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasShiftBy}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{HasShiftBy}(X)(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z)\\text{ with }\\operatorname{FunctorCommShift}(X)(s),\\ \\operatorname{FunctorCommShift}(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -818,7 +818,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Linear}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Linear}(X)(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z)\\text{ with }\\operatorname{FunctorLinear}(t\\mapsto \\top)(s),\\ \\operatorname{Additive}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\land \\operatorname{CategoryTheory.Linear}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{CategoryTheory.Preadditive}(Z)\\land \\operatorname{CategoryTheory.Linear}(X)(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z)\\text{ with }\\operatorname{FunctorLinear}(X)(s),\\ \\operatorname{Additive}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

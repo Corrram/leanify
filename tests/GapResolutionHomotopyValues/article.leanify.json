@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapResolutionHomotopyValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapResolutionHomotopyValues.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{RsHmVlQProjective}=\\operatorname{RsHmVlQProjectiveQuotient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRsHmVlQProjectiveInputOf}(X),\\ \\operatorname{RsHmVlQProjective}(y)=\\operatorname{RsHmVlQProjectiveQuotient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{RsHmVlQInjective}=\\operatorname{RsHmVlQInjectiveQuotient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRsHmVlQInjectiveInputOf}(X),\\ \\operatorname{RsHmVlQInjective}(y)=\\operatorname{RsHmVlQInjectiveQuotient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

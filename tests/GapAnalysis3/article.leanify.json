@@ -1055,7 +1055,7 @@
    "claims": [37]}],
  "notDefined": [],
  "namespace": "GapAnalysis3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAnalysis3.Proofs",
  "definitions": [],
  "claims":
@@ -1418,7 +1418,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ample}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ample}(z),\\ \\operatorname{Ample}((s\\mapsto y(s)\\lor z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ample}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ample}(z),\\ \\operatorname{Ample}(t\\mapsto y(t)\\lor z(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1704,7 +1704,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Absorbent}(y)\\land \\operatorname{VonNBounded}(y),\\ \\forall z\\in X,\\ (a\\mapsto \\operatorname{gaugeRescale}(y)(a)(z))(y)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Absorbent}(y)\\land \\operatorname{VonNBounded}(y),\\ \\forall z\\in X,\\ \\operatorname{gaugeRescale}(y)(y)(z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1726,7 +1726,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{normalize}(y),\\ \\operatorname{normalize}(z)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{normalizeVec}(y),\\ \\operatorname{normalizeVec}(z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1748,7 +1748,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\text{ with }y=0,\\ \\operatorname{normalize}(y)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\text{ with }y=0,\\ \\operatorname{normalizeVec}(y)=0",
    "rank": 0,
    "premises": [],
    "note": "",

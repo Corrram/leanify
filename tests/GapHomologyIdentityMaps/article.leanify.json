@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapHomologyIdentityMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHomologyIdentityMaps.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{LeftHomologyChosenIdentity}=\\operatorname{LeftHomologyChosenId}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{LeftHomologyObjects}(X),\\ \\operatorname{LeftHomologyChosenIdentity}(y)=\\operatorname{LeftHomologyChosenId}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{LeftHomologyChosenZero}=\\operatorname{LeftHomologyChosenNull}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{LeftHomologyObjects}(X),\\ \\operatorname{LeftHomologyChosenZero}(y)=\\operatorname{LeftHomologyChosenNull}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{RightHomologyChosenIdentity}=\\operatorname{RightHomologyChosenId}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{RightHomologyObjects}(X),\\ \\operatorname{RightHomologyChosenIdentity}(y)=\\operatorname{RightHomologyChosenId}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{RightHomologyChosenZero}=\\operatorname{RightHomologyChosenNull}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{RightHomologyObjects}(X),\\ \\operatorname{RightHomologyChosenZero}(y)=\\operatorname{RightHomologyChosenNull}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

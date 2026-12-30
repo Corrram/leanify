@@ -614,7 +614,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapUnblockJB36",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB36.Proofs",
  "definitions": [],
  "claims":
@@ -627,7 +627,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\forall y\\in \\mathbb{R}\\text{ with }0<y\\land x<y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\land \\operatorname{ProperSpace}(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\to \\mathbb{R}\\text{ with }(\\forall a\\in Z,\\ t(a)=(q\\in \\mathbb{R}\\,[\\operatorname{JBBumpDomOf}(s)(x)(q)]\\mapsto \\operatorname{JBBumpOf}(s)(x)(q))(y)(a)),\\ \\forall a\\in Z,\\ t(a)=0\\Leftrightarrow y\\le \\lVert a-s\\rVert",
+   "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\forall y\\in \\mathbb{R}\\text{ with }0<y\\land x<y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\land \\operatorname{ProperSpace}(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\to \\mathbb{R}\\text{ with }(\\forall a\\in Z,\\ t(a)=\\operatorname{JBBumpOf}(s)(x)(y)(a)),\\ \\forall a\\in Z,\\ t(a)=0\\Leftrightarrow y\\le \\lVert a-s\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -651,7 +651,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\forall y\\in \\mathbb{R}\\text{ with }0<y\\land x<y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\land \\operatorname{ProperSpace}(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\to \\mathbb{R}\\text{ with }(\\forall a\\in Z,\\ t(a)=(q\\in \\mathbb{R}\\,[\\operatorname{JBBumpDomOf}(s)(x)(q)]\\mapsto \\operatorname{JBBumpOf}(s)(x)(q))(y)(a)),\\ \\forall a\\in Z\\text{ with }\\lVert a-s\\rVert\\le x,\\ t(a)=1",
+   "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\forall y\\in \\mathbb{R}\\text{ with }0<y\\land x<y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\land \\operatorname{ProperSpace}(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\to \\mathbb{R}\\text{ with }(\\forall a\\in Z,\\ t(a)=\\operatorname{JBBumpOf}(s)(x)(y)(a)),\\ \\forall a\\in Z\\text{ with }\\lVert a-s\\rVert\\le x,\\ t(a)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -674,7 +674,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\forall y\\in \\mathbb{R}\\text{ with }0<y\\land x<y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\land \\operatorname{ProperSpace}(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\to \\mathbb{R}\\text{ with }(\\forall a\\in Z,\\ t(a)=(q\\in \\mathbb{R}\\,[\\operatorname{JBBumpDomOf}(s)(x)(q)]\\mapsto \\operatorname{JBBumpOf}(s)(x)(q))(y)(a)),\\ \\operatorname{JBSmoothRealMapOf}(t)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\forall y\\in \\mathbb{R}\\text{ with }0<y\\land x<y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\land \\operatorname{ProperSpace}(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\to \\mathbb{R}\\text{ with }(\\forall a\\in Z,\\ t(a)=\\operatorname{JBBumpOf}(s)(x)(y)(a)),\\ \\operatorname{JBSmoothRealMapOf}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -698,7 +698,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y\\to \\mathbb{R},\\ \\forall t\\in Y,\\ \\operatorname{JBBumpCoveringOf}(s)\\Rightarrow (\\forall a\\in X,\\ \\forall b\\in Y,\\ z(a,b)\\Leftrightarrow s(a,b)=1)\\Rightarrow (\\exists a\\in X,\\ z(a,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y\\to \\mathbb{R},\\ \\forall t\\in Y,\\ \\operatorname{JBBumpCoveringOf}(s)\\land (\\forall a\\in X,\\ \\forall b\\in Y,\\ z(a,b)\\Leftrightarrow s(a,b)=1)\\Rightarrow (\\exists a\\in X,\\ z(a,t))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -510,7 +510,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapReopenedA2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReopenedA2.Proofs",
  "definitions": [],
  "claims":
@@ -788,7 +788,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\text{ with }\\operatorname{IsTorsion}(z)(s\\mapsto \\top),\\ \\operatorname{IsTorsion}(z)(s\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\text{ with }\\operatorname{IsTorsion}(z)(Y),\\ \\operatorname{IsTorsion}(z)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",

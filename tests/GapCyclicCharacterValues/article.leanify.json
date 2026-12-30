@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCyclicCharacterValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCyclicCharacterValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\operatorname{CyclicCharacterSpan}=\\operatorname{CyclicCharacterInteger}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{CyclicCharacterSpan}(y)=\\operatorname{CyclicCharacterInteger}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

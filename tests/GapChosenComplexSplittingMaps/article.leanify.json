@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapChosenComplexSplittingMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapChosenComplexSplittingMaps.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ChosenComplexSplittingComparison}=\\operatorname{ChosenComplexSplittingZero}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ChosenComplexSplitting}(X),\\ \\operatorname{ChosenComplexSplittingComparison}(y)=\\operatorname{ChosenComplexSplittingZero}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ChosenComplexSplittingBiprod}=\\operatorname{ChosenComplexSplittingLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ChosenComplexSplitting}(X),\\ \\operatorname{ChosenComplexSplittingBiprod}(y)=\\operatorname{ChosenComplexSplittingLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ChosenComplexSplittingDual}=\\operatorname{ChosenComplexSplittingRetract}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ChosenComplexSplitting}(X),\\ \\operatorname{ChosenComplexSplittingDual}(y)=\\operatorname{ChosenComplexSplittingRetract}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAddMonLaxCarrierRecovery",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddMonLaxCarrierRecovery.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{AdMnLxRcQRestored}=\\operatorname{AdMnLxRcQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFAdMnLxRcQInputOf}(X),\\ \\operatorname{AdMnLxRcQRestored}(y)=\\operatorname{AdMnLxRcQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

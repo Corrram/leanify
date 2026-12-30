@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEndpointHomotopyValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEndpointHomotopyValues.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainEndpointCylinderFirst}=\\operatorname{CochainEndpointPathFirst}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainEndpoints}(X),\\ \\operatorname{CochainEndpointCylinderFirst}(y)=\\operatorname{CochainEndpointPathFirst}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainEndpointCylinderSecond}=\\operatorname{CochainEndpointPathSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainEndpoints}(X),\\ \\operatorname{CochainEndpointCylinderSecond}(y)=\\operatorname{CochainEndpointPathSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

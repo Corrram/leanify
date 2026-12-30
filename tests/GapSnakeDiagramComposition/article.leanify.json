@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSnakeDiagramComposition",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSnakeDiagramComposition.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{SnakeDiagramFirstComposite}=\\operatorname{SnakeDiagramFirstFactors}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{SnakeDiagramChain}(X),\\ \\operatorname{SnakeDiagramFirstComposite}(y)=\\operatorname{SnakeDiagramFirstFactors}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{SnakeDiagramLastComposite}=\\operatorname{SnakeDiagramLastFactors}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{SnakeDiagramChain}(X),\\ \\operatorname{SnakeDiagramLastComposite}(y)=\\operatorname{SnakeDiagramLastFactors}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{SnakeDiagramIdentity}=\\operatorname{SnakeDiagramSourceIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JESnakeInputOf}(X),\\ \\operatorname{SnakeDiagramIdentity}(y)=\\operatorname{SnakeDiagramSourceIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

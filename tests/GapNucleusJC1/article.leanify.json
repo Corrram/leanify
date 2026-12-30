@@ -328,7 +328,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapNucleusJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNucleusJC1.Proofs",
  "definitions": [],
  "claims":
@@ -428,7 +428,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\operatorname{GaloisConnection}(s)(z)\\Rightarrow z(s(t))=t\\Rightarrow \\operatorname{AdjointClosed}(s)(z)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\operatorname{GaloisConnection}(s)(z)\\land z(s(t))=t\\Rightarrow \\operatorname{AdjointClosed}(s)(z)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

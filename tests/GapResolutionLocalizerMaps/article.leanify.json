@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapResolutionLocalizerMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapResolutionLocalizerMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RsLcMpQInverse}=\\operatorname{RsLcMpQResolution}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRsLcMpQInputOf}(X),\\ \\operatorname{RsLcMpQInverse}(y)=\\operatorname{RsLcMpQResolution}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

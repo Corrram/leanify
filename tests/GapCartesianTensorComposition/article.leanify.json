@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCartesianTensorComposition",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCartesianTensorComposition.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{CtTsCoQComparison}=\\operatorname{CtTsCoQObject}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCtTsCoQInputOf}(X),\\ \\operatorname{CtTsCoQComparison}(y)=\\operatorname{CtTsCoQObject}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

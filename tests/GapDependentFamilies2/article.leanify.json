@@ -354,7 +354,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapDependentFamilies2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDependentFamilies2.Proofs",
  "definitions": [],
  "claims":
@@ -366,7 +366,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Z)\\land \\operatorname{GSemiringOf}(X)(Z)\\Rightarrow \\operatorname{GAlgebra}(Z,Y,X)\\Rightarrow \\operatorname{GAlgebra}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Z)\\land \\operatorname{GSemiringOf}(X)(Z)\\land \\operatorname{GAlgebra}(Z,Y,X)\\Rightarrow \\operatorname{GAlgebra}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -388,7 +388,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{TopFamilyOf}(X)(Z)\\Rightarrow \\operatorname{FiberBundle}(Z,Y,X)\\Rightarrow \\operatorname{FiberBundle}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{TopFamilyOf}(X)(Z)\\land \\operatorname{FiberBundle}(Z,Y,X)\\Rightarrow \\operatorname{FiberBundle}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -410,7 +410,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{TopFamilyOf}(X)(Z)\\land \\operatorname{AddCommGroupFamilyOf}(X)(Z)\\land \\operatorname{RealModuleFamilyOf}(X)(Z)\\Rightarrow \\operatorname{VectorBundle}(Z,Y,X)\\Rightarrow \\operatorname{FiberBundle}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{TopFamilyOf}(X)(Z)\\land \\operatorname{AddCommGroupFamilyOf}(X)(Z)\\land \\operatorname{RealModuleFamilyOf}(X)(Z)\\land \\operatorname{VectorBundle}(Z,Y,X)\\Rightarrow \\operatorname{FiberBundle}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -432,7 +432,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(Y)(Z)\\land \\operatorname{TopFamilyOf}(Y)(Z)\\Rightarrow \\operatorname{IsGeneratedBy}(Z,X,Y)\\Rightarrow \\operatorname{IsGeneratedBy}(Z,X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(Y)(Z)\\land \\operatorname{TopFamilyOf}(Y)(Z)\\land \\operatorname{IsGeneratedBy}(Z,X,Y)\\Rightarrow \\operatorname{IsGeneratedBy}(Z,X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -454,7 +454,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{GMonoidOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Z)\\Rightarrow \\operatorname{GdistribMulAction}(Z,Y,X)\\Rightarrow \\operatorname{GMulAction}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{GMonoidOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Z)\\land \\operatorname{GdistribMulAction}(Z,Y,X)\\Rightarrow \\operatorname{GMulAction}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -476,7 +476,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\land \\operatorname{GSemiringOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Z)\\Rightarrow \\operatorname{Gmodule}(Z,Y,X)\\Rightarrow \\operatorname{GdistribMulAction}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\land \\operatorname{GSemiringOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Z)\\land \\operatorname{Gmodule}(Z,Y,X)\\Rightarrow \\operatorname{GdistribMulAction}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -521,7 +521,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{TopFamilyOf}(X)(Y)\\land \\operatorname{AddCommGroupFamilyOf}(X)(Y)\\land \\operatorname{RealModuleFamilyOf}(X)(Y)\\land \\operatorname{RiemannianBundleOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(t\\mapsto \\top)(z)(s),\\ \\operatorname{fibre}(t\\mapsto \\top)(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{TopFamilyOf}(X)(Y)\\land \\operatorname{AddCommGroupFamilyOf}(X)(Y)\\land \\operatorname{RealModuleFamilyOf}(X)(Y)\\land \\operatorname{RiemannianBundleOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(Y)(z)(s),\\ \\operatorname{fibre}(Y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -543,7 +543,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{InnerProductFamilyOf}(X)(Z)\\Rightarrow \\operatorname{IsContinuousRiemannianBundle}(Z,Y,X)\\Rightarrow \\operatorname{IsContinuousRiemannianBundle}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{TypeFamilyOf}(X)(Z)\\land \\operatorname{InnerProductFamilyOf}(X)(Z)\\land \\operatorname{IsContinuousRiemannianBundle}(Z,Y,X)\\Rightarrow \\operatorname{IsContinuousRiemannianBundle}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -566,7 +566,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsSection}(z),\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=\\operatorname{idx}(z(s)),\\ t=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsSection}(z),\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=\\operatorname{idx}_{X}(z(s)),\\ t=s",
    "rank": 0,
    "premises": [],
    "note": "",

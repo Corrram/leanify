@@ -55,7 +55,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMatrixCategory",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMatrixCategory.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{JFMatrixObjOf}(X),\\ \\forall t\\in \\operatorname{JFMatrixObjOf}(X),\\ s=\\operatorname{MatrixSingleton}(y)\\Rightarrow t=\\operatorname{MatrixSingleton}(z)\\Rightarrow \\operatorname{IsIsomorphic}(y)(z)\\Rightarrow \\operatorname{MatrixObjectIso}(t)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{JFMatrixObjOf}(X),\\ \\forall t\\in \\operatorname{JFMatrixObjOf}(X),\\ s=\\operatorname{MatrixSingleton}(y)\\land t=\\operatorname{MatrixSingleton}(z)\\land \\operatorname{IsIsomorphic}(y)(z)\\Rightarrow \\operatorname{MatrixObjectIso}(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

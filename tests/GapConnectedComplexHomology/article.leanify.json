@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapConnectedComplexHomology",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConnectedComplexHomology.Proofs",
  "definitions": [],
  "claims":

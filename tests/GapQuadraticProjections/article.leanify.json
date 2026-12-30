@@ -341,7 +341,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapQuadraticProjections",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapQuadraticProjections.Proofs",
  "definitions": [],
  "claims":
@@ -465,7 +465,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{StandardPresentationData}(X)(Y),\\ \\operatorname{Integral}(\\operatorname{StandardEtaleGenerator}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{StandardPresentationData}(X)(Y),\\ \\operatorname{Integral}_{X}(\\operatorname{StandardEtaleGenerator}(z))",
    "rank": 0,
    "premises": [],
    "note": "",

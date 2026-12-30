@@ -926,7 +926,7 @@
    "claims": [23]}],
  "notDefined": [],
  "namespace": "GapFiniteAlg1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFiniteAlg1.Proofs",
  "definitions": [],
  "claims":
@@ -985,7 +985,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\land \\operatorname{WellFoundedLT}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }z=\\operatorname{min}(y),\\ z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\land \\operatorname{WellFoundedLT}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }z=\\operatorname{min}_{\\mathrm{wf}}(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1071,20 +1071,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 21,
-   "satisfiable":
-   "∃ X,\n  ∃ (inst : Finite X) (inst_1 : Nonempty X),\n    ∃ y z, z = if h : ∃! a, a ∈ y then Fintype.choose (fun x => x ∈ y) h else Classical.arbitrary X",
+   "satisfiable": "∃ X, ∃ (_ : Finite X) (_ : Nonempty X), ∃ y, ∃ z ∈ y, ∀ s ∈ y, s = z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }z=\\operatorname{choose}(y),\\ z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }y(z)\\land (\\forall s\\in X\\text{ with }y(s),\\ s=z),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFiniteAlg1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : Finite X] [inst_1 : Nonempty X] (A : Set X) (y : X),\n  (y = if h : ∃! a, a ∈ A then Fintype.choose (fun x => x ∈ A) h else Classical.arbitrary X) → y = y",
+   "∀ (X : Type) [Finite X] [Nonempty X] (A : Set X) (y : X), (y ∈ A ∧ ∀ t ∈ A, t = y) → y = y",
    "justification": "GapFiniteAlg1.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 6,
@@ -1256,7 +1255,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GeneralizedBooleanAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow (q\\mapsto \\operatorname{compression}(y)(q)(s))(z)(a)),\\ \\forall a\\in X\\text{ with }t(a),\\ t(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GeneralizedBooleanAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{compression}(y)(z)(s)(a)),\\ \\forall a\\in X\\text{ with }t(a),\\ t(a)",
    "rank": 0,
    "premises": [],
    "note": "",

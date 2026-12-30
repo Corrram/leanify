@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEffectiveFamilyFactors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEffectiveFamilyFactors.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{EffFaFactQMapped}=\\operatorname{EffFaFactQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEffFaFactQInputOf}(X),\\ \\operatorname{EffFaFactQMapped}(y)=\\operatorname{EffFaFactQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

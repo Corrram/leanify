@@ -55,7 +55,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCatJD16",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD16.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDBimonOf}(X)(Y)\\land \\operatorname{JDIsBimon}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetBimon}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDBimonOf}(X)(Y)\\land \\operatorname{JDIsBimon}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetBimon}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -90,7 +90,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDBimonOf}(X)(Y)\\land \\operatorname{JDIsBimon}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDMonOf}(X)(Z)\\land \\operatorname{JDIsMon}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetBimonMon}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDBimonOf}(X)(Y)\\land \\operatorname{JDIsBimon}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDMonOf}(X)(Z)\\land \\operatorname{JDIsMon}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetBimonMon}_{X}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -113,7 +113,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDBimonOf}(X)(Y)\\land \\operatorname{JDIsBimon}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDComonOf}(X)(Z)\\land \\operatorname{JDIsComon}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetBimonComon}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDBimonOf}(X)(Y)\\land \\operatorname{JDIsBimon}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDComonOf}(X)(Z)\\land \\operatorname{JDIsComon}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetBimonComon}_{X}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",

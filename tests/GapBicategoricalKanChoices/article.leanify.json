@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapBicategoricalKanChoices",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBicategoricalKanChoices.Proofs",
  "definitions": [],
  "claims":

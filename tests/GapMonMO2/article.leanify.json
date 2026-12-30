@@ -289,7 +289,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapMonMO2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonMO2.Proofs",
  "definitions": [],
  "claims":
@@ -390,7 +390,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalClosed}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ (b\\mapsto \\operatorname{MOInternalCompOf}(y)(z)(b))(s)=(b\\mapsto \\operatorname{MOInternalCompOf}(y)(z)(b))(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalClosed}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{MOInternalCompOf}(y)(z)(s)=\\operatorname{MOInternalCompOf}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -456,7 +456,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalClosed}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{IsIso}((b\\mapsto \\operatorname{MOIhomCurryOf}(y)(z)(b))(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalClosed}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{IsIso}(\\operatorname{MOIhomCurryOf}(y)(z)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -478,7 +478,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalClosed}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{IsIso}((b\\mapsto \\operatorname{MOIhomUncurryOf}(y)(z)(b))(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalClosed}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{IsIso}(\\operatorname{MOIhomUncurryOf}(y)(z)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -500,7 +500,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y=\\mathbf{1}_{t\\mapsto \\top}\\Rightarrow \\operatorname{IsIso}((b\\mapsto \\operatorname{MOProdComparisonOf}(b)(z)(s))(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y=\\mathbf{1}_{X}\\Rightarrow \\operatorname{IsIso}(\\operatorname{MOProdComparisonOf}(y)(z)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -522,7 +522,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(X)\\text{ with }y=\\mathbf{1}_{z\\mapsto \\top},\\ \\operatorname{IsIso}(\\operatorname{MOTerminalComparisonOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(X)\\text{ with }y=\\mathbf{1}_{X},\\ \\operatorname{IsIso}(\\operatorname{MOTerminalComparisonOf}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

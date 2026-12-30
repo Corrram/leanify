@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnderAlgebraReconstruction",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnderAlgebraReconstruction.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{UnderRcQMapped}=\\operatorname{UnderRcQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFUnderRcQInputOf}(X),\\ \\operatorname{UnderRcQMapped}(y)=\\operatorname{UnderRcQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -575,7 +575,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapRingStructures",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRingStructures.Proofs",
  "definitions": [],
  "claims":
@@ -675,7 +675,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{GroupLikeData}(X)(Y),\\ \\forall s\\in Y\\text{ with }s=\\operatorname{GroupLikeUnderlying}(z),\\ \\operatorname{counit}(s)=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{GroupLikeData}(X)(Y),\\ \\forall s\\in Y\\text{ with }s=\\operatorname{GroupLikeUnderlying}(z),\\ \\operatorname{counit}_{X}(s)=1",
    "rank": 0,
    "premises": [],
    "note": "",

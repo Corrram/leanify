@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1110",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1110.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalCStarAlgebra}(X)\\Rightarrow \\operatorname{multiplierTrialPoint}=\\operatorname{multiplierTrialImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalCStarAlgebra}(X)\\Rightarrow \\forall y\\in \\operatorname{JBMultiplierTrialOf}(X),\\ \\operatorname{multiplierTrialPoint}(y)=\\operatorname{multiplierTrialImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

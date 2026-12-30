@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAddCoproductWords",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddCoproductWords.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddCoproductWordLift}=\\operatorname{AddCoproductWordEval}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddCoproductWord}(X),\\ \\operatorname{AddCoproductWordLift}(y)=\\operatorname{AddCoproductWordEval}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddCoproductWordDesc}=\\operatorname{AddCoproductWordEval}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddCoproductWord}(X),\\ \\operatorname{AddCoproductWordDesc}(y)=\\operatorname{AddCoproductWordEval}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

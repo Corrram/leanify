@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSplicedComplexes",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSplicedComplexes.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{SplicedChainDirect}=\\operatorname{SplicedChainGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{SplicedChainData}(X),\\ \\operatorname{SplicedChainDirect}(y)=\\operatorname{SplicedChainGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{SplicedChainFull}=\\operatorname{SplicedChainGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{SplicedChainData}(X),\\ \\operatorname{SplicedChainFull}(y)=\\operatorname{SplicedChainGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

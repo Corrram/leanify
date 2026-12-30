@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSemimoduleIsoEvaluation",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSemimoduleIsoEvaluation.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\operatorname{SemimoduleIsoUnderlying}=\\operatorname{SemimoduleIsoEvaluation}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\forall y\\in \\operatorname{SemimoduleIsoPoint}(X),\\ \\operatorname{SemimoduleIsoUnderlying}(y)=\\operatorname{SemimoduleIsoEvaluation}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

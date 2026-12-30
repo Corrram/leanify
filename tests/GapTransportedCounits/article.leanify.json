@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapTransportedCounits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTransportedCounits.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{BialgCatCounitTransportHom}=\\operatorname{BialgCatCounitTransportEquiv}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{BialgCatCounitTransport}(X),\\ \\operatorname{BialgCatCounitTransportHom}(y)=\\operatorname{BialgCatCounitTransportEquiv}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{HopfAlgCatCounitTransportHom}=\\operatorname{HopfAlgCatCounitTransportEquiv}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{HopfAlgCatCounitTransport}(X),\\ \\operatorname{HopfAlgCatCounitTransportHom}(y)=\\operatorname{HopfAlgCatCounitTransportEquiv}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

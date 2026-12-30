@@ -471,7 +471,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapCuratedQT9",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCuratedQT9.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -494,7 +494,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }(\\forall s\\in Y,\\ z(s)=0),\\ \\forall s\\in Y\\to X\\text{ with }(\\forall t\\in Y,\\ s(t)=\\operatorname{QTExtendOf}(z)(t)),\\ \\operatorname{QTIsFunctionalOf}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }(\\forall s\\in Y,\\ z(s)=0),\\ \\forall s\\in Y\\to X\\text{ with }(\\forall t\\in Y,\\ s(t)=\\operatorname{QTExtendOf}_{X}(z)(t)),\\ \\operatorname{QTIsFunctionalOf}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -627,7 +627,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R}\\text{ with }0<z,\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R}\\to X\\text{ with }(\\forall a\\in \\mathbb{R},\\ t(a)=(q\\in \\mathbb{R}\\,[\\operatorname{QTPeriodicIocDomOf}(y)(z)(q)]\\mapsto \\operatorname{QTPeriodicIocOf}(y)(z)(q))(s)(a)),\\ t(s+z)=y(s+z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R}\\text{ with }0<z,\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R}\\to X\\text{ with }(\\forall a\\in \\mathbb{R},\\ t(a)=\\operatorname{QTPeriodicIocOf}(y)(z)(s)(a)),\\ t(s+z)=y(s+z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -650,7 +650,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R}\\text{ with }0<z,\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R}\\to X\\text{ with }(\\forall a\\in \\mathbb{R},\\ t(a)=(q\\in \\mathbb{R}\\,[\\operatorname{QTPeriodicIcoDomOf}(y)(z)(q)]\\mapsto \\operatorname{QTPeriodicIcoOf}(y)(z)(q))(s)(a)),\\ t(s)=y(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R}\\text{ with }0<z,\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R}\\to X\\text{ with }(\\forall a\\in \\mathbb{R},\\ t(a)=\\operatorname{QTPeriodicIcoOf}(y)(z)(s)(a)),\\ t(s)=y(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -672,7 +672,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(X)(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y\\text{ with }\\operatorname{QTIsHilbertBasisOf}(s),\\ \\operatorname{Injective}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(X)(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y\\text{ with }\\operatorname{QTIsHilbertBasisOf}_{X}(s),\\ \\operatorname{Injective}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

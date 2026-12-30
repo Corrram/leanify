@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPrecompositionLimitComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPrecompositionLimitComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PrLcZQLimitMap}=\\operatorname{PrLcZQLimitLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPrLcZQLimitInputOf}(X),\\ \\operatorname{PrLcZQLimitMap}(y)=\\operatorname{PrLcZQLimitLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PrLcZQColimitMap}=\\operatorname{PrLcZQColimitLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPrLcZQColimitInputOf}(X),\\ \\operatorname{PrLcZQColimitMap}(y)=\\operatorname{PrLcZQColimitLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

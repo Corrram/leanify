@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapBicategorySectionProjections",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBicategorySectionProjections.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\operatorname{BiSePrQLeft}=\\operatorname{BiSePrQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBiSePrQInputOf}(X),\\ \\operatorname{BiSePrQLeft}(y)=\\operatorname{BiSePrQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\operatorname{BiSePrQRight}=\\operatorname{BiSePrQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBiSePrQInputOf}(X),\\ \\operatorname{BiSePrQRight}(y)=\\operatorname{BiSePrQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\operatorname{BiSePrQSwap}=\\operatorname{BiSePrQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBiSePrQInputOf}(X),\\ \\operatorname{BiSePrQSwap}(y)=\\operatorname{BiSePrQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

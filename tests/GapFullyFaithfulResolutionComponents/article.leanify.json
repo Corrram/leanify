@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFullyFaithfulResolutionComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFullyFaithfulResolutionComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FuFaReCQMapped}=\\operatorname{FuFaReCQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFuFaReCQInputOf}(X),\\ \\operatorname{FuFaReCQMapped}(y)=\\operatorname{FuFaReCQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

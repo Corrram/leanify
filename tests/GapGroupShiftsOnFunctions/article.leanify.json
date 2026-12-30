@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapGroupShiftsOnFunctions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGroupShiftsOnFunctions.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\operatorname{FunctionShiftAutomorphism}=\\operatorname{FunctionShiftFormula}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{FunctionShiftMark}(X)(Y),\\ \\operatorname{FunctionShiftAutomorphism}(z)=\\operatorname{FunctionShiftFormula}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\operatorname{FunctionShiftAction}=\\operatorname{FunctionShiftFormula}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{FunctionShiftMark}(X)(Y),\\ \\operatorname{FunctionShiftAction}(z)=\\operatorname{FunctionShiftFormula}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\operatorname{FunctionShiftEndomorphism}=\\operatorname{FunctionShiftFormula}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{FunctionShiftMark}(X)(Y),\\ \\operatorname{FunctionShiftEndomorphism}(z)=\\operatorname{FunctionShiftFormula}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

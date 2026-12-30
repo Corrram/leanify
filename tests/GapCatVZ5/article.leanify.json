@@ -497,7 +497,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCatVZ5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatVZ5.Proofs",
  "definitions": [],
  "claims":
@@ -553,7 +553,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSubobjectClassifier}(X)\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectTruth}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSubobjectClassifier}(X)\\Rightarrow \\operatorname{Mono}(\\operatorname{SubobjectTruth}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -707,7 +707,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalClosed}(X)\\Rightarrow \\operatorname{ObjMonoidalClosed}(y\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalClosed}(X)\\Rightarrow \\operatorname{ObjMonoidalClosed}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -774,7 +774,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{InheritedFromSource}(y)(z)\\Rightarrow y(a)\\land z(s)\\Rightarrow z(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{InheritedFromSource}(y)(z)\\land y(a)\\land z(s)\\Rightarrow z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -797,7 +797,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{InheritedFromTarget}(y)(z)\\Rightarrow y(a)\\land z(t)\\Rightarrow z(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{InheritedFromTarget}(y)(z)\\land y(a)\\land z(t)\\Rightarrow z(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMarkedGradedDifferentials",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMarkedGradedDifferentials.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{GradedDifferentialGraded}=\\operatorname{GradedDifferentialOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{GradedDifferentialMark}(X),\\ \\operatorname{GradedDifferentialGraded}(y)=\\operatorname{GradedDifferentialOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{GradedDifferentialRebuilt}=\\operatorname{GradedDifferentialOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{GradedDifferentialMark}(X),\\ \\operatorname{GradedDifferentialRebuilt}(y)=\\operatorname{GradedDifferentialOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

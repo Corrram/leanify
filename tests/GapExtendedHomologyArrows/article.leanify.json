@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapExtendedHomologyArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExtendedHomologyArrows.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{WindowExtendedCycles}=\\operatorname{WindowExtendedForkCycles}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ExtensionWindow}(X),\\ \\operatorname{WindowExtendedCycles}(y)=\\operatorname{WindowExtendedForkCycles}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{WindowExtendedOpcycles}=\\operatorname{WindowExtendedForkOpcycles}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ExtensionWindow}(X),\\ \\operatorname{WindowExtendedOpcycles}(y)=\\operatorname{WindowExtendedForkOpcycles}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

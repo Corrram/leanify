@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafPushforwardComposition",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSheafPushforwardComposition.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PushforwardComposeImage}=\\operatorname{PushforwardComposeOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{PushforwardComposition}(X),\\ \\operatorname{PushforwardComposeImage}(y)=\\operatorname{PushforwardComposeOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

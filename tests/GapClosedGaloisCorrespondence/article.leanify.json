@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapClosedGaloisCorrespondence",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapClosedGaloisCorrespondence.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\operatorname{ClosedCorrespondenceField}=\\operatorname{ClosedFixedCoinsertion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ClosedGaloisSubgroup}(X)(Y),\\ \\operatorname{ClosedCorrespondenceField}(z)=\\operatorname{ClosedFixedCoinsertion}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\operatorname{ClosedCorrespondenceSubgroup}=\\operatorname{ClosedFixingInsertion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ChoiceOfIntermediateField}(X)(Y),\\ \\operatorname{ClosedCorrespondenceSubgroup}(z)=\\operatorname{ClosedFixingInsertion}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

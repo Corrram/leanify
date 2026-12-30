@@ -224,7 +224,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapSortJF31",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF31.Proofs",
  "definitions": [],
  "claims":
@@ -305,7 +305,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFMagmaCatOf},\\ \\forall y\\in \\operatorname{JFMagmaCatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFMagmaCatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommRing}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{CommRing}(T)\\Rightarrow x=\\operatorname{MagmaCatMk}(a\\mapsto \\top)\\land y=\\operatorname{MagmaCatMk}(a\\mapsto \\top)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
+   "\\forall x\\in \\operatorname{JFMagmaCatOf},\\ \\forall y\\in \\operatorname{JFMagmaCatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFMagmaCatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommRing}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{CommRing}(T)\\land x=\\operatorname{MagmaCatMk}(T)\\land y=\\operatorname{MagmaCatMk}(S)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -350,7 +350,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFSemigrpOf},\\ \\forall y\\in \\operatorname{JFSemigrpOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFSemigrpOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommRing}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{CommRing}(T)\\Rightarrow x=\\operatorname{SemigrpMk}(a\\mapsto \\top)\\land y=\\operatorname{SemigrpMk}(a\\mapsto \\top)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
+   "\\forall x\\in \\operatorname{JFSemigrpOf},\\ \\forall y\\in \\operatorname{JFSemigrpOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFSemigrpOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommRing}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{CommRing}(T)\\land x=\\operatorname{SemigrpMk}(T)\\land y=\\operatorname{SemigrpMk}(S)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
    "rank": 0,
    "premises": [],
    "note": "",

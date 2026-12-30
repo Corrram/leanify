@@ -770,7 +770,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapOrdFunJC3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrdFunJC3.Proofs",
  "definitions": [],
  "claims":
@@ -782,7 +782,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCPartialFunOf})(\\operatorname{JCPointedOf})\\text{ with }x=\\operatorname{PartialFunToPointed}(y\\mapsto \\top)(y\\mapsto \\top),\\ \\operatorname{EssSurj}(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCPartialFunOf})(\\operatorname{JCPointedOf})\\text{ with }x=\\operatorname{PartialFunToPointed}(\\operatorname{JCPartialFunOf})(\\operatorname{JCPointedOf}),\\ \\operatorname{EssSurj}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -804,7 +804,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFSetCatOf})(\\operatorname{JCRelCatOf})\\text{ with }x=\\operatorname{SetToRelCat}(y\\mapsto \\top)(y\\mapsto \\top),\\ \\operatorname{Faithful}(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFSetCatOf})(\\operatorname{JCRelCatOf})\\text{ with }x=\\operatorname{SetToRelCat}(\\operatorname{JFSetCatOf})(\\operatorname{JCRelCatOf}),\\ \\operatorname{Faithful}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -826,7 +826,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBipointedOf})(\\operatorname{JCPointedOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCPointedOf})(\\operatorname{JCBipointedOf})\\text{ with }y=\\operatorname{PointedFst}(z\\mapsto \\top)(z\\mapsto \\top),\\ x=\\operatorname{BipointedFst}(z\\mapsto \\top)(z\\mapsto \\top)\\Rightarrow \\operatorname{Adjunction}(y)(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBipointedOf})(\\operatorname{JCPointedOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCPointedOf})(\\operatorname{JCBipointedOf})\\text{ with }y=\\operatorname{PointedFst}(\\operatorname{JCPointedOf})(\\operatorname{JCBipointedOf}),\\ x=\\operatorname{BipointedFst}(\\operatorname{JCBipointedOf})(\\operatorname{JCPointedOf})\\Rightarrow \\operatorname{Adjunction}(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -848,7 +848,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBipointedOf})(\\operatorname{JCPointedOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCPointedOf})(\\operatorname{JCBipointedOf})\\text{ with }y=\\operatorname{PointedSnd}(z\\mapsto \\top)(z\\mapsto \\top),\\ x=\\operatorname{BipointedSnd}(z\\mapsto \\top)(z\\mapsto \\top)\\Rightarrow \\operatorname{Adjunction}(y)(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBipointedOf})(\\operatorname{JCPointedOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCPointedOf})(\\operatorname{JCBipointedOf})\\text{ with }y=\\operatorname{PointedSnd}(\\operatorname{JCPointedOf})(\\operatorname{JCBipointedOf}),\\ x=\\operatorname{BipointedSnd}(\\operatorname{JCBipointedOf})(\\operatorname{JCPointedOf})\\Rightarrow \\operatorname{Adjunction}(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -870,7 +870,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JBLocaleOf})(\\operatorname{LZTopCatOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{LZTopCatOf})(\\operatorname{JBLocaleOf})\\text{ with }y=\\operatorname{TopToLocale}(z\\mapsto \\top)(z\\mapsto \\top),\\ x=\\operatorname{LocalePt}(z\\mapsto \\top)(z\\mapsto \\top)\\Rightarrow \\operatorname{Adjunction}(y)(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JBLocaleOf})(\\operatorname{LZTopCatOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{LZTopCatOf})(\\operatorname{JBLocaleOf})\\text{ with }y=\\operatorname{TopToLocale}(\\operatorname{LZTopCatOf})(\\operatorname{JBLocaleOf}),\\ x=\\operatorname{LocalePt}(\\operatorname{JBLocaleOf})(\\operatorname{LZTopCatOf})\\Rightarrow \\operatorname{Adjunction}(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -892,7 +892,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{LZTopCatOf})(\\operatorname{JCPreordOf})\\text{ with }x=\\operatorname{TopToPreord}(y\\mapsto \\top)(y\\mapsto \\top),\\ \\operatorname{Faithful}(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{LZTopCatOf})(\\operatorname{JCPreordOf})\\text{ with }x=\\operatorname{TopToPreord}(\\operatorname{LZTopCatOf})(\\operatorname{JCPreordOf}),\\ \\operatorname{Faithful}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -915,7 +915,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBoolAlgOf})(\\operatorname{JFBoolRingOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JFBoolRingOf})(\\operatorname{JCBoolAlgOf})\\text{ with }y=\\operatorname{ForgetBoolRingToBoolAlg}(z\\mapsto \\top)(z\\mapsto \\top),\\ x=\\operatorname{ForgetBoolAlgToBoolRing}(z\\mapsto \\top)(z\\mapsto \\top)\\Rightarrow \\operatorname{Adjunction}(y)(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBoolAlgOf})(\\operatorname{JFBoolRingOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JFBoolRingOf})(\\operatorname{JCBoolAlgOf})\\text{ with }y=\\operatorname{ForgetBoolRingToBoolAlg}(\\operatorname{JFBoolRingOf})(\\operatorname{JCBoolAlgOf}),\\ x=\\operatorname{ForgetBoolAlgToBoolRing}(\\operatorname{JCBoolAlgOf})(\\operatorname{JFBoolRingOf})\\Rightarrow \\operatorname{Adjunction}(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -937,7 +937,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFBoolRingOf})(\\operatorname{JCBoolAlgOf})\\text{ with }x=\\operatorname{ForgetBoolRingToBoolAlg}(y\\mapsto \\top)(y\\mapsto \\top),\\ \\operatorname{FullyFaithful}(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JFBoolRingOf})(\\operatorname{JCBoolAlgOf})\\text{ with }x=\\operatorname{ForgetBoolRingToBoolAlg}(\\operatorname{JFBoolRingOf})(\\operatorname{JCBoolAlgOf}),\\ \\operatorname{FullyFaithful}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -960,7 +960,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBoolAlgOf})(\\operatorname{JCBddDistLatOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCHeytAlgOf})(\\operatorname{JCBddDistLatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(\\operatorname{JCBoolAlgOf})(\\operatorname{JCHeytAlgOf})\\text{ with }z=\\operatorname{ForgetBoolAlgToHeytAlg}(s\\mapsto \\top)(s\\mapsto \\top),\\ y=\\operatorname{ForgetHeytAlgToBddDistLat}(s\\mapsto \\top)(s\\mapsto \\top)\\Rightarrow x=\\operatorname{ForgetBoolAlgToBddDistLat}(s\\mapsto \\top)(s\\mapsto \\top)\\Rightarrow y\\circ z=x",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBoolAlgOf})(\\operatorname{JCBddDistLatOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCHeytAlgOf})(\\operatorname{JCBddDistLatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(\\operatorname{JCBoolAlgOf})(\\operatorname{JCHeytAlgOf})\\text{ with }z=\\operatorname{ForgetBoolAlgToHeytAlg}(\\operatorname{JCBoolAlgOf})(\\operatorname{JCHeytAlgOf}),\\ y=\\operatorname{ForgetHeytAlgToBddDistLat}(\\operatorname{JCHeytAlgOf})(\\operatorname{JCBddDistLatOf})\\land x=\\operatorname{ForgetBoolAlgToBddDistLat}(\\operatorname{JCBoolAlgOf})(\\operatorname{JCBddDistLatOf})\\Rightarrow y\\circ z=x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -983,7 +983,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddOrdOf})(\\operatorname{JCPartOrdOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddLatOf})(\\operatorname{JCBddOrdOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(\\operatorname{JCLatOf})(\\operatorname{JCPartOrdOf}),\\ \\forall s\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddLatOf})(\\operatorname{JCLatOf})\\text{ with }s=\\operatorname{ForgetBddLatToLat}(t\\mapsto \\top)(t\\mapsto \\top),\\ z=\\operatorname{ForgetLatToPartOrd}(t\\mapsto \\top)(t\\mapsto \\top)\\Rightarrow y=\\operatorname{ForgetBddLatToBddOrd}(t\\mapsto \\top)(t\\mapsto \\top)\\Rightarrow x=\\operatorname{ForgetBddOrdToPartOrd}(t\\mapsto \\top)(t\\mapsto \\top)\\Rightarrow z\\circ s=x\\circ y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddOrdOf})(\\operatorname{JCPartOrdOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddLatOf})(\\operatorname{JCBddOrdOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(\\operatorname{JCLatOf})(\\operatorname{JCPartOrdOf}),\\ \\forall s\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddLatOf})(\\operatorname{JCLatOf})\\text{ with }s=\\operatorname{ForgetBddLatToLat}(\\operatorname{JCBddLatOf})(\\operatorname{JCLatOf}),\\ z=\\operatorname{ForgetLatToPartOrd}(\\operatorname{JCLatOf})(\\operatorname{JCPartOrdOf})\\land y=\\operatorname{ForgetBddLatToBddOrd}(\\operatorname{JCBddLatOf})(\\operatorname{JCBddOrdOf})\\land x=\\operatorname{ForgetBddOrdToPartOrd}(\\operatorname{JCBddOrdOf})(\\operatorname{JCPartOrdOf})\\Rightarrow z\\circ s=x\\circ y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1006,7 +1006,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCDistLatOf})(\\operatorname{JCLatOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddDistLatOf})(\\operatorname{JCDistLatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddLatOf})(\\operatorname{JCLatOf}),\\ \\forall s\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddDistLatOf})(\\operatorname{JCBddLatOf})\\text{ with }s=\\operatorname{ForgetBddDistLatToBddLat}(t\\mapsto \\top)(t\\mapsto \\top),\\ z=\\operatorname{ForgetBddLatToLat}(t\\mapsto \\top)(t\\mapsto \\top)\\Rightarrow y=\\operatorname{ForgetBddDistLatToDistLat}(t\\mapsto \\top)(t\\mapsto \\top)\\Rightarrow x=\\operatorname{ForgetDistLatToLat}(t\\mapsto \\top)(t\\mapsto \\top)\\Rightarrow z\\circ s=x\\circ y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCDistLatOf})(\\operatorname{JCLatOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddDistLatOf})(\\operatorname{JCDistLatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddLatOf})(\\operatorname{JCLatOf}),\\ \\forall s\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddDistLatOf})(\\operatorname{JCBddLatOf})\\text{ with }s=\\operatorname{ForgetBddDistLatToBddLat}(\\operatorname{JCBddDistLatOf})(\\operatorname{JCBddLatOf}),\\ z=\\operatorname{ForgetBddLatToLat}(\\operatorname{JCBddLatOf})(\\operatorname{JCLatOf})\\land y=\\operatorname{ForgetBddDistLatToDistLat}(\\operatorname{JCBddDistLatOf})(\\operatorname{JCDistLatOf})\\land x=\\operatorname{ForgetDistLatToLat}(\\operatorname{JCDistLatOf})(\\operatorname{JCLatOf})\\Rightarrow z\\circ s=x\\circ y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1029,7 +1029,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCFinLinOrdOf})(\\operatorname{JCLinOrdOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCLinOrdOf})(\\operatorname{JCLatOf})\\text{ with }y=\\operatorname{ForgetLinOrdToLat}(z\\mapsto \\top)(z\\mapsto \\top),\\ x=\\operatorname{ForgetFinLinOrdToLinOrd}(z\\mapsto \\top)(z\\mapsto \\top)\\Rightarrow \\operatorname{FullyFaithful}(y)\\land \\operatorname{FullyFaithful}(x)",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCFinLinOrdOf})(\\operatorname{JCLinOrdOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCLinOrdOf})(\\operatorname{JCLatOf})\\text{ with }y=\\operatorname{ForgetLinOrdToLat}(\\operatorname{JCLinOrdOf})(\\operatorname{JCLatOf}),\\ x=\\operatorname{ForgetFinLinOrdToLinOrd}(\\operatorname{JCFinLinOrdOf})(\\operatorname{JCLinOrdOf})\\Rightarrow \\operatorname{FullyFaithful}(y)\\land \\operatorname{FullyFaithful}(x)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapColimitPresentationTransports",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapColimitPresentationTransports.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CoPrTsQMapped}=\\operatorname{CoPrTsQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCoPrTsQInputOf}(X),\\ \\operatorname{CoPrTsQMapped}(y)=\\operatorname{CoPrTsQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTensorAlgebraRefinements",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTensorAlgebraRefinements.Proofs",
  "definitions": [],
  "claims":

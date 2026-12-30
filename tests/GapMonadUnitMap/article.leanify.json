@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMonadUnitMap",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonadUnitMap.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3215QMapped}=\\operatorname{NewCat3215QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3215QInputOf}(X),\\ \\operatorname{NewCat3215QMapped}(y)=\\operatorname{NewCat3215QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

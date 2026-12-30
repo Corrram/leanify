@@ -562,7 +562,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJB10",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB10.Proofs",
  "definitions": [],
  "claims":
@@ -575,7 +575,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{T2Space}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{JBKolmogorovOf}(Y)(Z)\\Rightarrow \\forall s\\in Y\\to X\\text{ with }\\operatorname{Continuous}(s),\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Z\\to X,\\ \\forall b\\in Y,\\ \\forall p\\in Z\\text{ with }p=\\operatorname{JBKolmogorovMkOf}(b),\\ a=\\operatorname{JBKolmogorovLiftOf}(s)\\Rightarrow a(p)=s(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{T2Space}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{JBKolmogorovOf}(Y)(Z)\\Rightarrow \\forall s\\in Y\\to X\\text{ with }\\operatorname{Continuous}(s),\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Z\\to X,\\ \\forall b\\in Y,\\ \\forall p\\in Z\\text{ with }p=\\operatorname{JBKolmogorovMkOf}_{Z}(b),\\ a=\\operatorname{JBKolmogorovLiftOf}_{Z}(s)\\Rightarrow a(p)=s(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -694,7 +694,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsBoxOf}(y),\\ \\forall z\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsBoxOf}(z)\\land (\\forall t\\in X\\to \\mathbb{R}\\text{ with }z(t),\\ y(t)),\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }z(s),\\ \\forall t\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X\\to \\mathbb{R},\\ t(a)\\Leftrightarrow \\operatorname{JBBoxIccOf}(y)(a)),\\ \\forall a\\in \\operatorname{QTTaggedOf}(X),\\ t(s)\\Rightarrow (q\\in X\\to \\mathbb{R}\\,[\\operatorname{JBSingleTaggedDomOf}(y)(z)(q)]\\mapsto \\operatorname{JBSingleTaggedOf}(y)(z)(q))(s)=a\\Rightarrow \\forall b\\in X\\to \\mathbb{R},\\ \\operatorname{QTTaggedUnionOf}(a)(b)\\Leftrightarrow z(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsBoxOf}(y),\\ \\forall z\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsBoxOf}(z)\\land (\\forall t\\in X\\to \\mathbb{R}\\text{ with }z(t),\\ y(t)),\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }z(s),\\ \\forall t\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X\\to \\mathbb{R},\\ t(a)\\Leftrightarrow \\operatorname{JBBoxIccOf}(y)(a)),\\ \\forall a\\in \\operatorname{QTTaggedOf}(X),\\ t(s)\\land \\operatorname{JBSingleTaggedOf}(y)(z)(s)=a\\Rightarrow \\forall b\\in X\\to \\mathbb{R},\\ \\operatorname{QTTaggedUnionOf}(a)(b)\\Leftrightarrow z(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -718,7 +718,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsBoxOf}(y),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X\\to \\mathbb{R},\\ t(a)\\Leftrightarrow (q\\in X\\,[\\operatorname{JBBoxBelowDomOf}(y)(s)(q)]\\mapsto \\operatorname{JBBoxBelowOf}(y)(s)(q))(z)(a)),\\ \\forall a\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X\\to \\mathbb{R},\\ a(b)\\Leftrightarrow (w\\in X\\,[\\operatorname{JBBoxAboveDomOf}(y)(s)(w)]\\mapsto \\operatorname{JBBoxAboveOf}(y)(s)(w))(z)(b)),\\ \\forall b\\in X\\to \\mathbb{R},\\ t(b)\\lor a(b)\\Leftrightarrow y(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsBoxOf}(y),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X\\to \\mathbb{R},\\ t(a)\\Leftrightarrow \\operatorname{JBBoxBelowOf}(y)(s)(z)(a)),\\ \\forall a\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X\\to \\mathbb{R},\\ a(b)\\Leftrightarrow \\operatorname{JBBoxAboveOf}(y)(s)(z)(b)),\\ \\forall b\\in X\\to \\mathbb{R},\\ t(b)\\lor a(b)\\Leftrightarrow y(b)",
    "rank": 0,
    "premises": [],
    "note": "",

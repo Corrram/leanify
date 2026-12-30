@@ -614,7 +614,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapMonoids3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonoids3.Proofs",
  "definitions": [],
  "claims":
@@ -996,7 +996,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{pointReflection}(z)(z)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{pointReflection}_{X}(z)(z)=z",
    "rank": 0,
    "premises": [],
    "note": "",

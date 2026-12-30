@@ -94,7 +94,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCatJD7",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD7.Proofs",
  "definitions": [],
  "claims":
@@ -106,7 +106,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDThinOf}(X)(S)\\land \\operatorname{JDIsThin}(S,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDToThin}(t\\mapsto \\top)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDThinOf}(X)(S)\\land \\operatorname{JDIsThin}(S,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDToThin}(X)(S))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -128,7 +128,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDThinOf}(X)(S)\\land \\operatorname{JDIsThin}(S,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDToThin}(t\\mapsto \\top)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDThinOf}(X)(S)\\land \\operatorname{JDIsThin}(S,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDToThin}(X)(S))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -151,7 +151,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDThinOf}(X)(S)\\land \\operatorname{JDIsThin}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDThinOf}(Y)(T)\\land \\operatorname{JDIsThin}(T,Y)\\Rightarrow \\operatorname{Full}(z)\\Rightarrow \\operatorname{Full}((p\\mapsto \\operatorname{JDMapThin}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDThinOf}(X)(S)\\land \\operatorname{JDIsThin}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDThinOf}(Y)(T)\\land \\operatorname{JDIsThin}(T,Y)\\land \\operatorname{Full}(z)\\Rightarrow \\operatorname{Full}(\\operatorname{JDMapThin}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -174,7 +174,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDThinOf}(X)(S)\\land \\operatorname{JDIsThin}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDThinOf}(Y)(T)\\land \\operatorname{JDIsThin}(T,Y)\\Rightarrow \\operatorname{EssSurj}(z)\\Rightarrow \\operatorname{EssSurj}((p\\mapsto \\operatorname{JDMapThin}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDThinOf}(X)(S)\\land \\operatorname{JDIsThin}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDThinOf}(Y)(T)\\land \\operatorname{JDIsThin}(T,Y)\\land \\operatorname{EssSurj}(z)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDMapThin}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",

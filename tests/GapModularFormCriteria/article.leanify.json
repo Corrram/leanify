@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapModularFormCriteria",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapModularFormCriteria.Proofs",
  "definitions": [],
  "claims":

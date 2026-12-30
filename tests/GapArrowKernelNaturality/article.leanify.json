@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapArrowKernelNaturality",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapArrowKernelNaturality.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow \\operatorname{ArKerNQKernelMap}=\\operatorname{ArKerNQKernelOther}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow \\forall y\\in \\operatorname{JFArKerNQDiagramOf}(X),\\ \\operatorname{ArKerNQKernelMap}(y)=\\operatorname{ArKerNQKernelOther}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasCokernels}(X)\\Rightarrow \\operatorname{ArKerNQCokernelMap}=\\operatorname{ArKerNQCokernelOther}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasCokernels}(X)\\Rightarrow \\forall y\\in \\operatorname{JFArKerNQDiagramOf}(X),\\ \\operatorname{ArKerNQCokernelMap}(y)=\\operatorname{ArKerNQCokernelOther}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

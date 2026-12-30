@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSubsemigroupTransportLattices",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSubsemigroupTransportLattices.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\operatorname{MulSubsemigroupTransportJoin}=\\operatorname{MulSubsemigroupExplicitJoin}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulSubsemigroupTransport}(X),\\ \\operatorname{MulSubsemigroupTransportJoin}(y)=\\operatorname{MulSubsemigroupExplicitJoin}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\operatorname{MulSubsemigroupTransportMeet}=\\operatorname{MulSubsemigroupExplicitMeet}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulSubsemigroupTransport}(X),\\ \\operatorname{MulSubsemigroupTransportMeet}(y)=\\operatorname{MulSubsemigroupExplicitMeet}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\Rightarrow \\operatorname{AddSubsemigroupTransportJoin}=\\operatorname{AddSubsemigroupExplicitJoin}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddSubsemigroupTransport}(X),\\ \\operatorname{AddSubsemigroupTransportJoin}(y)=\\operatorname{AddSubsemigroupExplicitJoin}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\Rightarrow \\operatorname{AddSubsemigroupTransportMeet}=\\operatorname{AddSubsemigroupExplicitMeet}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddSubsemigroupTransport}(X),\\ \\operatorname{AddSubsemigroupTransportMeet}(y)=\\operatorname{AddSubsemigroupExplicitMeet}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

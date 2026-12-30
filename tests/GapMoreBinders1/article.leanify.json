@@ -692,7 +692,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapMoreBinders1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMoreBinders1.Proofs",
  "definitions": [],
  "claims":
@@ -819,7 +819,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(S)\\land \\operatorname{Module}(Y)(S)\\Rightarrow \\forall t\\in X\\to Z,\\ \\forall a\\in X\\to S\\text{ with }\\operatorname{VanishesTrivially}(t)(a),\\ \\operatorname{VanishesTrivially}(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(S)\\land \\operatorname{Module}(Y)(S)\\Rightarrow \\forall t\\in X\\to Z,\\ \\forall a\\in X\\to S\\text{ with }\\operatorname{VanishesTrivially}_{Y}(t)(a),\\ \\operatorname{VanishesTrivially}_{Y}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -841,7 +841,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(S)\\land \\operatorname{Module}(X)(S)\\Rightarrow \\forall t\\in Y\\to Z\\to S\\text{ with }\\operatorname{IsBilinearMap}(t),\\ \\operatorname{IsBilinearMap}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(S)\\land \\operatorname{Module}(X)(S)\\Rightarrow \\forall t\\in Y\\to Z\\to S\\text{ with }\\operatorname{IsBilinearMap}_{X}(t),\\ \\operatorname{IsBilinearMap}_{X}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -908,7 +908,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Z)\\land \\operatorname{SlashAction}(Y)(X)(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Y,\\ (p\\mapsto \\operatorname{slash}(p)(1)(s))(t)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Z)\\land \\operatorname{SlashAction}(Y)(X)(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Y,\\ \\operatorname{slash}(t)(1)(s)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -931,7 +931,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(T)\\land \\operatorname{Product}(\\pi_1(T,X,Y))(\\pi_2(T,X,Y))((#1,#2)(T,X,Y))\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T\\text{ with }\\operatorname{boxProd}(z)(s)(a)(b),\\ \\operatorname{boxProd}(z)(s)(b)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(T)\\land \\operatorname{Product}(\\pi_1(T,X,Y))(\\pi_2(T,X,Y))((a\\in X,b\\in Y)\\mapsto (a,b))\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T\\text{ with }\\operatorname{boxProd}(z)(s)(a)(b),\\ \\operatorname{boxProd}(z)(s)(b)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -954,7 +954,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to Y\\to \\mathrm{Prop},\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(T)\\land \\operatorname{Product}(\\pi_1(T,X,Y))(\\pi_2(T,X,Y))((#1,#2)(T,X,Y))\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T,\\ \\forall p\\in T\\to T\\to \\mathrm{Prop}\\text{ with }(\\forall q\\in T,\\ \\forall w\\in T,\\ p(q,w)\\Leftrightarrow \\operatorname{GameAdd}(z)(s)(q)(w)),\\ p(a,b)\\Rightarrow p(a,b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to Y\\to \\mathrm{Prop},\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(T)\\land \\operatorname{Product}(\\pi_1(T,X,Y))(\\pi_2(T,X,Y))((a\\in X,b\\in Y)\\mapsto (a,b))\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T,\\ \\forall p\\in T\\to T\\to \\mathrm{Prop}\\text{ with }(\\forall q\\in T,\\ \\forall w\\in T,\\ p(q,w)\\Leftrightarrow \\operatorname{GameAdd}(z)(s)(q)(w)),\\ p(a,b)\\Rightarrow p(a,b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -977,7 +977,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{JordanHolderLattice}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X))\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{Iso}(z)(s),\\ \\operatorname{Iso}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{JordanHolderLattice}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((z\\in X,s\\in X)\\mapsto (z,s))\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{Iso}(z)(s),\\ \\operatorname{Iso}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1000,7 +1000,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(X)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))((#1,#2)(Z,X,X)))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\pi_1(Z,X,X)))\\land \\operatorname{GroupHom}(\\pi_2(Z,X,X))\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{IsCocycle_2}(s),\\ \\operatorname{IsCocycle_2}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(X)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))((s\\in X,t\\in X)\\mapsto (s,t)))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\pi_1(Z,X,X)))\\land \\operatorname{GroupHom}(\\pi_2(Z,X,X))\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{IsCocycle_2}(s),\\ \\operatorname{IsCocycle_2}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

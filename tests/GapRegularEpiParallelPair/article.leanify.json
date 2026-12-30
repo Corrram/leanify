@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRegularEpiParallelPair",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRegularEpiParallelPair.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3205QMapped}=\\operatorname{NewCat3205QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3205QInputOf}(X),\\ \\operatorname{NewCat3205QMapped}(y)=\\operatorname{NewCat3205QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
