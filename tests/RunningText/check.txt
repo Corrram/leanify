@@ -11,7 +11,7 @@ tests/RunningText/article.tex:58:1: info: claim 9: \forall X\in \mathrm{Type},\ 
 tests/RunningText/article.tex:62:1: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ d(y,z)=d(z,y)
 tests/RunningText/article.tex:66:1: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\,z=z\,y
 tests/RunningText/article.tex:70:1: info: claim 12: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{2}
-tests/RunningText/article.tex:74:1: info: claim 13: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in X\to X\text{ with }\operatorname{Continuous}(y),\ \operatorname{Continuous}((z\mapsto y(y(z))))
+tests/RunningText/article.tex:74:1: info: claim 13: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in X\to X\text{ with }\operatorname{Continuous}(y),\ \operatorname{Continuous}(s\mapsto y(y(s)))
 tests/RunningText/article.tex:80:1: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \forall z\in Y,\ \forall s\in X,\ s\,(z+z)=s\,z+s\,z
 tests/RunningText/article.tex:86:1: info: claim 15: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in Y,\ \forall s\in X,\ z+0=z
 tests/RunningText/article.tex:86:1: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in Y,\ \forall s\in X,\ s+0=s

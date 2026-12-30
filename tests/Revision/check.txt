@@ -6,14 +6,14 @@ tests/Revision/article.tex:19:1: info: claim 0: \operatorname{DistFn}_{[0,1]^2}(
 tests/Revision/article.tex:19:1: info: claim 1: \operatorname{DistFn}_{[0,1]^2}(W)\land \operatorname{UnifMarg}(W)
 tests/Revision/article.tex:19:1: info: claim 2: \operatorname{DistFn}_{[0,1]^2}(\Pi)\land \operatorname{UnifMarg}(\Pi)
 tests/Revision/article.tex:20:1: info: defines \rho (rho)
-tests/Revision/article.tex:20:1: info: \rho is well defined if: \forall x\in \mathcal{C},\ \operatorname{Int}(y\in [0,1]\,[\operatorname{Int}(z\mapsto x(z,y))]\mapsto \int_0^1 x(z,y)\,dz)\land \text{for almost every }y\in \mathbb{R},\ 0\le y\land y\le 1\Rightarrow \operatorname{Int}(s\mapsto x(s,\langle y\rangle_{[0,1]}))
-tests/Revision/article.tex:26:1: info: defines ^\top (transpose)
-tests/Revision/article.tex:27:26: info: defines \widehat (survival)
-tests/Revision/article.tex:27:26: info: \widehat is well defined if: \forall x\in \mathcal{C},\ \forall y\in [0,1],\ \forall z\in [0,1],\ (0\le 1-y\land 1-y\le 1)\land 0\le 1-z\land 1-z\le 1
-tests/Revision/article.tex:28:21: info: defines ^*_1 (reflections)
-tests/Revision/article.tex:28:21: info: ^*_1 is well defined if: \forall x\in \mathcal{C},\ \forall y\in [0,1],\ \forall z\in [0,1],\ 0\le 1-y\land 1-y\le 1
-tests/Revision/article.tex:28:21: info: defines ^*_2 (Star2)
-tests/Revision/article.tex:28:21: info: ^*_2 is well defined if: \forall x\in \mathcal{C},\ \forall y\in [0,1],\ \forall z\in [0,1],\ 0\le 1-z\land 1-z\le 1
+tests/Revision/article.tex:20:1: info: \rho is well defined if: \forall x\in \mathcal{C},\ \operatorname{Int}(y\in [0,1]\,[\operatorname{Int}(z\mapsto x(z,y))]\mapsto \int_0^1 x(z,y)\,dz)\land (\text{for almost every }y\in \mathbb{R},\ 0\le y\land y\le 1\Rightarrow \operatorname{Int}(s\mapsto x(s,\langle y\rangle_{[0,1]})))
+tests/Revision/article.tex:26:1: info: defines {\cdot}^\top (transpose)
+tests/Revision/article.tex:27:26: info: defines \widehat{\cdot} (survival)
+tests/Revision/article.tex:27:26: info: \widehat{\cdot} is well defined if: \forall x\in \mathcal{C},\ \forall y\in [0,1],\ \forall z\in [0,1],\ (0\le 1-y\land 1-y\le 1)\land 0\le 1-z\land 1-z\le 1
+tests/Revision/article.tex:28:21: info: defines {\cdot}^*_1 (reflections)
+tests/Revision/article.tex:28:21: info: {\cdot}^*_1 is well defined if: \forall x\in \mathcal{C},\ \forall y\in [0,1],\ \forall z\in [0,1],\ 0\le 1-y\land 1-y\le 1
+tests/Revision/article.tex:28:21: info: defines {\cdot}^*_2 (Star2)
+tests/Revision/article.tex:28:21: info: {\cdot}^*_2 is well defined if: \forall x\in \mathcal{C},\ \forall y\in [0,1],\ \forall z\in [0,1],\ 0\le 1-z\land 1-z\le 1
 tests/Revision/article.tex:36:26: info: defines \Phi (Phi)
 tests/Revision/article.tex:36:26: info: \Phi is well defined if: \forall x\in \mathbb{R}\text{ with }-1\le x\land x\le 1,\ (-1\le x\land x\le 0\Rightarrow (\neg (4=0)\land 0\le 1+x\land \neg (3=0))\land (0\le x\land x\le 1\Rightarrow (\neg (4=0)\land 0\le 1-x\land \neg (3=0))\land 1-\frac{3}{4}\,{(1-x)}^{\frac{4}{3}}=2\,x+1-\frac{3}{4}\,{(1+x)}^{\frac{4}{3}}))\land (\neg (-1\le x\land x\le 0)\Rightarrow (0\le x\land x\le 1\Rightarrow \neg (4=0)\land 0\le 1-x\land \neg (3=0))\land (\neg (0\le x\land x\le 1)\Rightarrow \bot))
 tests/Revision/article.tex:36:26: info: claim 3: \forall x\in \mathbb{R}\text{ with }-1\le x\land x\le 1,\ -1\le \Phi(x)\land \Phi(x)\le 1

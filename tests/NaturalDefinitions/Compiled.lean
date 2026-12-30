@@ -20,4 +20,4 @@ set_option maxHeartbeats 0
 def NaturalDefinitions.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "series", "realsets", "realfunctions", "polynomials"]
 
-#leanify_article NaturalDefinitions "article.tex" "fnv1a64:a3b42c1d0667fc4a" with NaturalDefinitions.vocabulary
+#leanify_article NaturalDefinitions "article.tex" "fnv1a64:64f6ef89bd6394f9" with NaturalDefinitions.vocabulary

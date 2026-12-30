@@ -182,27 +182,27 @@ tests/NaturalProofs/article.tex:454:1: info: claim 160: \forall x\in \mathbb{R}\
 tests/NaturalProofs/article.tex:459:64: info: claim 161: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0<x\land 0<y\Rightarrow 0<x\,y
 tests/NaturalProofs/article.tex:459:77: warning: the words do not say whether the last assumption still holds for this converse: write it with an assumption of its own (Conversely, suppose that …. Then …), or leave out `Conversely` where the assumption holds: sentence not checked
 tests/NaturalProofs/article.tex:463:29: info: claim 162: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z),\ \exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z
-tests/NaturalProofs/article.tex:463:49: warning: an earlier sentence introduces $n$ with a condition, and the words do not say whether it still holds for this converse: write it with an object of its own (Conversely, let $n$ be a … with …. Then …), or leave out `Conversely` where the condition holds: sentence not checked
-tests/NaturalProofs/article.tex:468:50: info: claim 163: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
+tests/NaturalProofs/article.tex:463:49: info: claim 163: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)
+tests/NaturalProofs/article.tex:468:50: info: claim 164: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
 tests/NaturalProofs/article.tex:468:98: warning: this statement repeats a condition that still holds here, so that it says nothing: for the converse of the statements before it, write `Conversely, suppose that …. Then …`, which ends the assumption before it: sentence not checked
-tests/NaturalProofs/article.tex:474:34: info: claim 164: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<x\land 0<y,\ {(x\,y)}^{\frac{1}{2}}\le \frac{x+y}{2}
-tests/NaturalProofs/article.tex:474:88: info: claim 165: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<x\land 0<y,\ {(x\,y)}^{\frac{1}{2}}=\frac{x+y}{2}\Leftrightarrow x=y
-tests/NaturalProofs/article.tex:478:34: info: claim 166: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 2\,x\,y\le {x}^{2}+{y}^{2}
-tests/NaturalProofs/article.tex:478:57: info: claim 167: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 2\,x\,y={x}^{2}+{y}^{2}\Leftrightarrow x=y
-tests/NaturalProofs/article.tex:483:34: info: claim 168: \forall x\in \mathbb{R},\ x\le \lvert x\rvert
+tests/NaturalProofs/article.tex:474:34: info: claim 165: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<x\land 0<y,\ {(x\,y)}^{\frac{1}{2}}\le \frac{x+y}{2}
+tests/NaturalProofs/article.tex:474:88: info: claim 166: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<x\land 0<y,\ {(x\,y)}^{\frac{1}{2}}=\frac{x+y}{2}\Leftrightarrow x=y
+tests/NaturalProofs/article.tex:478:34: info: claim 167: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 2\,x\,y\le {x}^{2}+{y}^{2}
+tests/NaturalProofs/article.tex:478:57: info: claim 168: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 2\,x\,y={x}^{2}+{y}^{2}\Leftrightarrow x=y
 tests/NaturalProofs/article.tex:483:34: info: claim 169: \forall x\in \mathbb{R},\ x\le \lvert x\rvert
+tests/NaturalProofs/article.tex:483:34: info: claim 170: \forall x\in \mathbb{R},\ x\le \lvert x\rvert
 tests/NaturalProofs/article.tex:483:64: warning: the last statement has several inequalities, and the words do not say in which of them equality holds: write the statement out (We have $a=b$ if and only if …): sentence not checked
-tests/NaturalProofs/article.tex:487:34: info: claim 170: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x+y=y+x
+tests/NaturalProofs/article.tex:487:34: info: claim 171: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x+y=y+x
 tests/NaturalProofs/article.tex:487:50: warning: the words do not say which inequality they mean, and under which conditions: write the statement out (We have $a=b$ if and only if …): sentence not checked
-tests/NaturalProofs/article.tex:493:32: info: claim 171: \forall x\in \mathbb{Z}\text{ with }0<x,\ x\le {x}^{2}
-tests/NaturalProofs/article.tex:498:1: info: claim 172: \forall x\in \mathbb{Z}\text{ with }0<x,\ (\forall y\in \mathbb{Z}\text{ with }y<x,\ y\in \mathbb{Z}\land 0<y\Rightarrow y\le {y}^{2})\Rightarrow x\le {x}^{2}
-tests/NaturalProofs/article.tex:503:72: info: claim 173: \forall x\in \mathbb{Z}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }y<x,\ y<x+1
+tests/NaturalProofs/article.tex:493:32: info: claim 172: \forall x\in \mathbb{Z}\text{ with }0<x,\ x\le {x}^{2}
+tests/NaturalProofs/article.tex:498:1: info: claim 173: \forall x\in \mathbb{Z}\text{ with }0<x,\ (\forall y\in \mathbb{Z}\text{ with }y<x,\ y\in \mathbb{Z}\land 0<y\Rightarrow y\le {y}^{2})\Rightarrow x\le {x}^{2}
+tests/NaturalProofs/article.tex:503:72: info: claim 174: \forall x\in \mathbb{Z}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }y<x,\ y<x+1
 tests/NaturalProofs/article.tex:507:1: warning: another variable of the result depends on the variable of the induction, so that the words do not say what the statement for another value of it is: write the hypothesis out (Assume that $…$ for every …): sentence not checked
 tests/NaturalProofs/article.tex:508:1: warning: another variable of the result depends on the variable of the induction, so that the words do not say what the statement for another value of it is: write the hypothesis out (Assume that $…$ for every …): sentence not checked
-tests/NaturalProofs/article.tex: 0 definitions, 174 claims
+tests/NaturalProofs/article.tex: 0 definitions, 175 claims
   text: 0 compiled, 0 failed, 2 prose (of 2)
-  results: 148 compiled, 9 failed, 0 prose (of 157)
+  results: 149 compiled, 8 failed, 0 prose (of 157)
   proofs: 136 compiled, 8 failed, 13 prose (of 157)
-  all: 284 compiled, 17 failed, 15 prose (of 316)
+  all: 285 compiled, 16 failed, 15 prose (of 316)
   complete proofs: 28 of 37 (a result is derived from a proof that is read completely)
-tests/NaturalProofs/article.tex: 8 of the 174 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)
+tests/NaturalProofs/article.tex: 8 of the 175 claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)

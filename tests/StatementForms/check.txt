@@ -2,7 +2,7 @@ tests/StatementForms/article.tex:15:23: info: claim 0: \forall x\in \mathbb{R}\t
 tests/StatementForms/article.tex:19:23: info: claim 1: \forall x\in \mathbb{R}\text{ with }1\le x,\ x\le {x}^{2}
 tests/StatementForms/article.tex:25:42: info: claim 2: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 24\le x\Rightarrow y\le x+y
 tests/StatementForms/article.tex:29:52: info: claim 3: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x\le y,\ 0\le y-x
-tests/StatementForms/article.tex:35:55: info: claim 4: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 24\le x\Rightarrow 0\le y\Rightarrow y\le x+y
+tests/StatementForms/article.tex:35:55: info: claim 4: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 24\le x\land 0\le y\Rightarrow y\le x+y
 tests/StatementForms/article.tex:41:25: info: claim 5: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }1\le x\land 1\le y,\ 1\le x\,y
 tests/StatementForms/article.tex:45:25: info: claim 6: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }(1\le x\land 1\le y)\land x\le y,\ 1\le x\,y
 tests/StatementForms/article.tex:51:25: info: claim 7: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x\le y\land y\le x,\ x=y

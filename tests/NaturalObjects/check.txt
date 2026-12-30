@@ -18,7 +18,7 @@ tests/NaturalObjects/article.tex:80:1: info: definition of f: (x\in \mathbb{R}\m
 tests/NaturalObjects/article.tex:80:51: info: claim 15: f(-2)=4
 tests/NaturalObjects/article.tex:84:1: info: claim 16: \forall x\in \mathbb{R}\text{ with }(0\le x\land x\le 1)\land \neg (x=0),\ 0<x
 tests/NaturalObjects/article.tex:95:27: info: claim 17: \forall x\in \mathbb{R},\ 0\le \lvert x\rvert
-tests/NaturalObjects/article.tex:99:1: info: claim 18: \iota z\in \mathbb{R}.\ (z\in \mathbb{Z}\land 0<z)\land ((\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land 4=z\,s)\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land 6=z\,s))\land (\forall s\in \mathbb{Z},\ (\exists t\in \mathbb{R},\ t\in \mathbb{Z}\land 4=s\,t)\land (\exists t\in \mathbb{R},\ t\in \mathbb{Z}\land 6=s\,t)\Rightarrow s\le z)=2
+tests/NaturalObjects/article.tex:99:1: info: claim 18: (\iota x\in \mathbb{R}.\ (x\in \mathbb{Z}\land 0<x)\land ((\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land 4=x\,y)\land (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land 6=x\,y))\land (\forall y\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land 4=y\,z)\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land 6=y\,z)\Rightarrow y\le x))=2
 tests/NaturalObjects/article.tex:105:12: info: claim 19: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{3}
 tests/NaturalObjects/article.tex:111:12: info: claim 20: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
 tests/NaturalObjects/article.tex:115:1: info: claim 21: \forall x\in \mathbb{R}\text{ with }1<x,\ {x}^{2}-1=(x-1)\,(x+1)\land 0<(x-1)\,(x+1)
@@ -33,8 +33,8 @@ tests/NaturalObjects/article.tex:148:42: info: claim 29: \forall x\in \mathbb{R}
 tests/NaturalObjects/article.tex:148:42: info: claim 30: \forall x\in \mathbb{R}\to \mathrm{Prop},\ x(1)
 tests/NaturalObjects/article.tex:152:64: info: claim 31: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R},\ (\forall z\in \mathbb{R}\text{ with }x(z),\ 0<z)\Leftrightarrow 3<y
 tests/NaturalObjects/article.tex: 1 definitions, 32 claims
-  text: 1 compiled, 0 failed, 9 prose (of 10)
+  text: 2 compiled, 0 failed, 8 prose (of 10)
   results: 48 compiled, 0 failed, 0 prose (of 48)
   proofs: 3 compiled, 0 failed, 0 prose (of 3)
-  all: 52 compiled, 0 failed, 9 prose (of 61)
+  all: 53 compiled, 0 failed, 8 prose (of 61)
   complete proofs: 2 of 2 (a result is derived from a proof that is read completely)

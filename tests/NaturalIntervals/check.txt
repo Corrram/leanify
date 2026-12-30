@@ -10,7 +10,7 @@ tests/NaturalIntervals/article.tex:18:1: info: defines I_{\cdot} (I)
 tests/NaturalIntervals/article.tex:18:1: info: definition of I_{\cdot}: (x\in \mathbb{R}\,[0<x\land x<1]\mapsto (y\in \mathbb{R}\mapsto -x<y\land y<x))
 tests/NaturalIntervals/article.tex:19:1: info: defines J (J)
 tests/NaturalIntervals/article.tex:19:1: info: definition of J: (x\in \mathbb{R}\mapsto 1<x\land x<3)
-tests/NaturalIntervals/article.tex:20:1: warning: the value of $P$ can be a pair or the open interval with these ends, and no sentence says which: for the interval, write the words (Let $I$ be the open interval $(a,b)$.): sentence not checked; P is then undefined at line 33
+tests/NaturalIntervals/article.tex:20:1: warning: the value of $P$ can be a pair or the open interval with these ends, and no sentence says which. A pair as a value is not read: give its two numbers names of their own. For the interval, write the words (Let $I$ be the open interval $(a,b)$.): sentence not checked; P is then undefined at line 33
 tests/NaturalIntervals/article.tex:23:33: info: claim 0: \forall x\in \mathbb{R}\text{ with }0<x\land x<1,\ \forall y\in \mathbb{R}\text{ with }I_{x}(y),\ {y}^{2}<1
 tests/NaturalIntervals/article.tex:27:1: info: claim 1: \operatorname{strictly\ increasing}(x\in \mathbb{R}\,[J(x)]\mapsto {x}^{2})(J)
 tests/NaturalIntervals/article.tex:39:1: info: defines K (K)
@@ -21,7 +21,7 @@ tests/NaturalIntervals/article.tex:47:1: info: defines L (L)
 tests/NaturalIntervals/article.tex:47:1: info: definition of L: (x\in \mathbb{R}\,[0<x]\mapsto (y\in \mathbb{R}\mapsto 0<y\land y<x))
 tests/NaturalIntervals/article.tex:47:24: info: claim 4: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }L(x,y),\ {y}^{2}<{x}^{2}
 tests/NaturalIntervals/article.tex:47:63: info: claim 5: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{2}
-tests/NaturalIntervals/article.tex:53:1: warning: the value of $D$ can be a pair or the open interval with these ends, and no sentence says which: for the interval, write the words (Let $I$ be the open interval $(a,b)$.): sentence not checked; b is then undefined at line 53
+tests/NaturalIntervals/article.tex:53:1: warning: the value of $D$ can be a pair or the open interval with these ends, and no sentence says which. A pair as a value is not read: give its two numbers names of their own. For the interval, write the words (Let $I$ be the open interval $(a,b)$.): sentence not checked; b is then undefined at line 53
 tests/NaturalIntervals/article.tex:57:59: info: claim 6: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }\operatorname{Finite}(x),\ \forall y\in \mathbb{R}\text{ with }x(y),\ 0\le {y}^{2}
 tests/NaturalIntervals/article.tex:65:1: info: defines S (S)
 tests/NaturalIntervals/article.tex:65:1: info: definition of S: (x\in \mathbb{R}\mapsto (y\in \mathbb{R}\mapsto \exists z\in \mathbb{R},\ \exists s\in \mathbb{R},\ ((0\le s\land s\le 1)\land -s\le z\land z\le s)\land x=z\land y={s}^{2}))
@@ -57,6 +57,7 @@ tests/NaturalIntervals/article.tex:135:1: warning: no claim of the result uses $
 tests/NaturalIntervals/article.tex:135:19: info: claim 20: -1<0
 tests/NaturalIntervals/article.tex:141:18: info: claim 21: \forall x\in [0,1]\text{ with }x=0\lor x=1,\ {x}^{2}=x
 tests/NaturalIntervals/article.tex:145:18: info: claim 22: 1<2
+tests/NaturalIntervals/article.tex:145:18: info: passed over, no claim says it: "For $t=1$"
 tests/NaturalIntervals/article.tex:153:12: info: claim 23: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{2}
 tests/NaturalIntervals/article.tex:157:32: info: claim 24: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0\le x,\ 0<x+1
 tests/NaturalIntervals/article.tex:163:18: info: claim 25: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{4}
@@ -67,13 +68,16 @@ tests/NaturalIntervals/article.tex:183:1: info: claim 28: \forall x\in \mathbb{Z
 tests/NaturalIntervals/article.tex:183:20: info: claim 29: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0\le x,\ 0<x+1
 tests/NaturalIntervals/article.tex:187:1: info: claim 30: \forall x\in \mathbb{R}\text{ with }1<x,\ 2<x+1
 tests/NaturalIntervals/article.tex:191:1: info: claim 31: \forall x\in \mathbb{R}\text{ with }0<x,\ 1<x+1
-tests/NaturalIntervals/article.tex:191:35: info: claim 32: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<x+1
+tests/NaturalIntervals/article.tex:191:35: warning: the statement before this one has a range for $a$, and these words draw a consequence from it, so that it may hold here too: say it here (In particular, if …, then …), or begin with `moreover` where the consequence holds without it: sentence not checked
 tests/NaturalIntervals/article.tex:197:1: warning: the range at the end introduces $a$ again, and a statement beside it names the $a$ from before: the words do not say whether the range is about both statements. Put the range in front (For all $a$ …, we have …), or give it another letter: sentence not checked
 tests/NaturalIntervals/article.tex:206:1: info: defines f (f)
 tests/NaturalIntervals/article.tex:206:1: info: definition of f: (x\in \mathbb{R}\mapsto {x}^{3})
-tests/NaturalIntervals/article.tex:206:52: info: claim 33: f(1)=1
-tests/NaturalIntervals/article.tex:210:1: info: claim 34: \forall x\in \mathbb{R},\ f(x)\,f(-x)\le 0
+tests/NaturalIntervals/article.tex:206:52: info: claim 32: f(1)=1
+tests/NaturalIntervals/article.tex:210:1: info: claim 33: \forall x\in \mathbb{R},\ f(x)\,f(-x)\le 0
+tests/NaturalIntervals/article.tex:210:1: info: passed over, no claim says it: "For fixed $x>1$, the value is large, and for fixed $x<0$, it is negative, so the function is tame"
+tests/NaturalIntervals/article.tex:211:1: info: claim 34: \forall x\in \mathbb{R}\text{ with }0<x,\ \exists y\in \mathbb{R},\ 0<y\land (\forall z\in \mathbb{R}\text{ with }\lvert z-0\rvert<y,\ \lvert f(z)-f(0)\rvert<x)
 tests/NaturalIntervals/article.tex:211:1: info: claim 35: f(0)=0
+tests/NaturalIntervals/article.tex:211:1: info: passed over, no claim says it: "its value there is $0$"
 tests/NaturalIntervals/article.tex:218:1: info: defines d_{\cdot} (d)
 tests/NaturalIntervals/article.tex:218:1: info: definition of d_{\cdot}: (x\in \mathbb{R}\,[0<x]\mapsto (y\in \mathbb{R}\mapsto x\,y))
 tests/NaturalIntervals/article.tex:219:1: info: defines \nu_{\cdot} (nu)
@@ -91,8 +95,9 @@ tests/NaturalIntervals/article.tex:286:1: info: claim 42: \forall x\in ([0,1]\to
 tests/NaturalIntervals/article.tex:290:33: info: claim 43: \forall x\in \mathbb{R},\ 0\le {x}^{2}
 tests/NaturalIntervals/article.tex: 18 definitions, 44 claims
   results: 62 compiled, 10 failed, 0 prose (of 72)
-  text: 12 compiled, 2 failed, 32 prose (of 46)
-  proofs: 7 compiled, 0 failed, 0 prose (of 7)
-  all: 81 compiled, 12 failed, 32 prose (of 125)
-  complete proofs: 3 of 3 (a result is derived from a proof that is read completely)
+  text: 14 compiled, 2 failed, 32 prose (of 48)
+  proofs: 6 compiled, 1 failed, 0 prose (of 7)
+  all: 82 compiled, 13 failed, 32 prose (of 127)
+  complete proofs: 2 of 3 (a result is derived from a proof that is read completely)
+tests/NaturalIntervals/article.tex: 3 sentences have words that no claim says (named above)
 tests/NaturalIntervals/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): tame real number

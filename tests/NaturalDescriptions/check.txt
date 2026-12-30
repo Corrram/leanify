@@ -2,61 +2,67 @@ tests/NaturalDescriptions/article.tex:18:1: info: defines m (m)
 tests/NaturalDescriptions/article.tex:18:1: info: definition of m: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 3<x\land \neg ({x}^{2}=16))\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 3<y\land \neg ({y}^{2}=16),\ x\le y)
 tests/NaturalDescriptions/article.tex:18:82: info: claim 0: m=5
 tests/NaturalDescriptions/article.tex:22:1: info: defines m (m1)
-tests/NaturalDescriptions/article.tex:22:1: info: definition of m: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 10<{x}^{2}\land \neg ({x}^{2}=16))\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 10<{y}^{2}\land \neg ({y}^{2}=16),\ x\le y)
-tests/NaturalDescriptions/article.tex:22:1: info: claim 1: m=5
+tests/NaturalDescriptions/article.tex:22:1: info: definition of \operatorname{m1}: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 10<{x}^{2}\land \neg ({x}^{2}=16))\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 10<{y}^{2}\land \neg ({y}^{2}=16),\ x\le y)
+tests/NaturalDescriptions/article.tex:22:1: info: claim 1: \operatorname{m1}=5
 tests/NaturalDescriptions/article.tex:26:1: info: defines N (N)
 tests/NaturalDescriptions/article.tex:26:1: info: definition of N: \#\{y : (y\in \mathbb{Z}\land 2\le y\land (\forall t\in \mathbb{R},\ \forall a\in \mathbb{R}\text{ with }(t\in \mathbb{N}\land a\in \mathbb{N})\land t\,a=y,\ t=1\lor a=1))\land y<10\land 3<y\}
 tests/NaturalDescriptions/article.tex:26:1: info: claim 2: N=2
 tests/NaturalDescriptions/article.tex:30:24: info: defines m (m3)
-tests/NaturalDescriptions/article.tex:30:24: info: definition of m: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 3<x)\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 3<y,\ x\le y)
-tests/NaturalDescriptions/article.tex:30:100: info: claim 3: \forall x\in \mathbb{Z},\ 4<x\Rightarrow m<x
+tests/NaturalDescriptions/article.tex:30:24: info: definition of \operatorname{m3}: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 3<x)\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 3<y,\ x\le y)
+tests/NaturalDescriptions/article.tex:30:100: info: claim 3: \forall x\in \mathbb{Z},\ 4<x\Rightarrow \operatorname{m3}<x
 tests/NaturalDescriptions/article.tex:34:1: info: defines m (m4)
-tests/NaturalDescriptions/article.tex:34:1: info: definition of m: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 3<x)\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 3<y,\ x\le y)
+tests/NaturalDescriptions/article.tex:34:1: info: definition of \operatorname{m4}: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 3<x)\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 3<y,\ x\le y)
 tests/NaturalDescriptions/article.tex:34:1: info: defines r (r)
 tests/NaturalDescriptions/article.tex:34:1: info: definition of r: \iota x\in \mathbb{R}.\ (x\in \mathbb{Z}\land x<5)\land (\forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land y<5,\ y\le x)
-tests/NaturalDescriptions/article.tex:34:113: info: claim 4: m=r
+tests/NaturalDescriptions/article.tex:34:113: info: claim 4: \operatorname{m4}=r
 tests/NaturalDescriptions/article.tex:38:1: info: defines m (m6)
-tests/NaturalDescriptions/article.tex:38:1: info: definition of m: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 3<x)\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 3<y,\ x\le y)
-tests/NaturalDescriptions/article.tex:38:89: info: claim 5: (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land m=2\,y)\Rightarrow m=4
-tests/NaturalDescriptions/article.tex:44:1: info: defines r (r7)
-tests/NaturalDescriptions/article.tex:44:1: info: definition of r: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land (\exists y\in \mathbb{R},\ (y\in \mathbb{Z}\land 2\le y\land (\forall s\in \mathbb{R},\ \forall t\in \mathbb{R}\text{ with }(s\in \mathbb{N}\land t\in \mathbb{N})\land s\,t=y,\ s=1\lor t=1))\land 5<y\land y<x))\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land (\exists z\in \mathbb{R},\ (z\in \mathbb{Z}\land 2\le z\land (\forall t\in \mathbb{R},\ \forall a\in \mathbb{R}\text{ with }(t\in \mathbb{N}\land a\in \mathbb{N})\land t\,a=z,\ t=1\lor a=1))\land 5<z\land z<y),\ x\le y)
-tests/NaturalDescriptions/article.tex:44:118: info: claim 6: r=8
-tests/NaturalDescriptions/article.tex:52:1: info: defines m (m8)
-tests/NaturalDescriptions/article.tex:52:1: info: definition of m: \iota x\in \mathbb{R}.\ (x\in \mathbb{Z}\land 3\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=3\,s))\land 10<x\land x<13
-tests/NaturalDescriptions/article.tex:52:67: info: claim 7: m=12
-tests/NaturalDescriptions/article.tex:56:1: info: defines m (m9)
-tests/NaturalDescriptions/article.tex:56:1: info: definition of m: (x\in \mathbb{R}\to \mathrm{Prop}\,[\operatorname{Finite}(x)\land x(0)]\mapsto \iota y\in \mathbb{R}.\ x(y)\land (\forall z\in \mathbb{R}\text{ with }x(z),\ y\le z))
-tests/NaturalDescriptions/article.tex:56:99: info: claim 8: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }\operatorname{Finite}(x)\land x(0),\ m(x)\le 0
-tests/NaturalDescriptions/article.tex:62:1: info: defines d (d)
-tests/NaturalDescriptions/article.tex:62:1: info: definition of d: (x\in \mathbb{R}\,[x\in \mathbb{Z}\land 0<x]\mapsto \iota y\in \mathbb{R}.\ ((y\in \mathbb{Z}\land 0<y)\land x\in \mathbb{Z}\land (\exists t\in \mathbb{R},\ t\in \mathbb{Z}\land x=y\,t))\land (\forall z\in \mathbb{R}\text{ with }(z\in \mathbb{Z}\land 0<z)\land x\in \mathbb{Z}\land (\exists t\in \mathbb{R},\ t\in \mathbb{Z}\land x=z\,t),\ y\le z))
-tests/NaturalDescriptions/article.tex:62:100: info: claim 9: \forall x\in \mathbb{Z}\text{ with }0<x,\ 1<x\Rightarrow d(x)=1
-tests/NaturalDescriptions/article.tex:68:1: info: defines S (S)
-tests/NaturalDescriptions/article.tex:68:1: info: definition of S: (x\in \mathbb{R}\mapsto x\in \mathbb{Z}\land 10<{x}^{2})
-tests/NaturalDescriptions/article.tex:68:61: info: claim 10: S(4)
-tests/NaturalDescriptions/article.tex:72:1: info: defines S (S12)
-tests/NaturalDescriptions/article.tex:72:1: info: definition of S: (x\in \mathbb{R}\mapsto x\in \mathbb{Z}\land 10<{x}^{2})
-tests/NaturalDescriptions/article.tex:72:1: info: claim 11: S(4)
-tests/NaturalDescriptions/article.tex:76:1: info: defines m (m13)
-tests/NaturalDescriptions/article.tex:76:1: info: definition of m: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 10<{x}^{2})\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 10<{y}^{2},\ x\le y)
-tests/NaturalDescriptions/article.tex:76:1: info: claim 12: m=4
-tests/NaturalDescriptions/article.tex:80:1: info: defines N (N14)
-tests/NaturalDescriptions/article.tex:80:1: info: definition of N: \#\{y : (y\in \mathbb{Z}\land 2\le y\land (\forall t\in \mathbb{R},\ \forall a\in \mathbb{R}\text{ with }(t\in \mathbb{N}\land a\in \mathbb{N})\land t\,a=y,\ t=1\lor a=1))\land y<10\}
-tests/NaturalDescriptions/article.tex:80:54: info: claim 13: N=4
-tests/NaturalDescriptions/article.tex:84:1: info: defines N (N15)
-tests/NaturalDescriptions/article.tex:84:1: info: definition of N: \#\{y : y\in \mathbb{Z}\land 0<y\land y<5\}
-tests/NaturalDescriptions/article.tex:84:61: info: claim 14: N=4
-tests/NaturalDescriptions/article.tex:88:1: info: defines m_{\cdot} (mFamily)
-tests/NaturalDescriptions/article.tex:88:1: info: definition of m_{\cdot}: (x\in \mathbb{R}\,[x\in \mathbb{Z}\land 1\le x]\mapsto \iota y\in \mathbb{R}.\ ((y\in \mathbb{Z}\land 0<y)\land x<y)\land (\forall z\in \mathbb{R}\text{ with }(z\in \mathbb{Z}\land 0<z)\land x<z,\ y\le z))
-tests/NaturalDescriptions/article.tex:88:86: info: claim 15: m_{1}=2
-tests/NaturalDescriptions/article.tex:97:44: info: claim 16: \forall x\in \mathbb{R}\text{ with }1\le x\land x\le 9,\ 1\le {x}^{2}
-tests/NaturalDescriptions/article.tex:101:68: info: claim 17: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ 1<x\Rightarrow y(x)\Rightarrow 1<{x}^{2}
-tests/NaturalDescriptions/article.tex:105:49: info: claim 18: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\to \mathrm{Prop}\text{ with }y(0),\ \neg y(x)\Rightarrow 0<{x}^{2}
-tests/NaturalDescriptions/article.tex:109:33: info: claim 19: \forall x\in \mathbb{R}\text{ with }\neg (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land \neg (z=0)\land x=\frac{y}{z})),\ 0<{x}^{2}
-tests/NaturalDescriptions/article.tex:113:64: info: claim 20: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }x=\max\{y,z\},\ y\le x
-tests/NaturalDescriptions/article.tex:117:37: info: claim 21: \forall x\in \mathbb{R}\text{ with }\neg x\in \mathbb{Z},\ \neg (x=0)
-tests/NaturalDescriptions/article.tex:121:57: info: claim 22: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall z\in \mathbb{R}\text{ with }y(z),\ z\in \mathbb{Z}),\ \neg y(x)\Rightarrow 0\le x\lor x\le 0
-tests/NaturalDescriptions/article.tex:125:23: info: claim 23: \forall x\in \mathbb{Z}\text{ with }1<x,\ 2\le x
-tests/NaturalDescriptions/article.tex: 17 definitions, 24 claims
-  text: 0 compiled, 0 failed, 9 prose (of 9)
-  results: 48 compiled, 0 failed, 0 prose (of 48)
-  all: 48 compiled, 0 failed, 9 prose (of 57)
+tests/NaturalDescriptions/article.tex:38:1: info: definition of \operatorname{m6}: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 3<x)\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 3<y,\ x\le y)
+tests/NaturalDescriptions/article.tex:38:89: info: claim 5: (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land \operatorname{m6}=2\,y)\Rightarrow \operatorname{m6}=4
+tests/NaturalDescriptions/article.tex:45:1: info: defines m (m7)
+tests/NaturalDescriptions/article.tex:45:1: info: definition of \operatorname{m7}: \iota x\in \mathbb{R}.\ (x\in \mathbb{Z}\land (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x={y}^{2})\land 5<x)\land (\forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land y={z}^{2})\land 5<y,\ x\le y)
+tests/NaturalDescriptions/article.tex:45:87: info: claim 6: \operatorname{m7}=9
+tests/NaturalDescriptions/article.tex:51:1: info: defines r (r8)
+tests/NaturalDescriptions/article.tex:51:1: info: definition of \operatorname{r8}: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land (\exists y\in \mathbb{R},\ (y\in \mathbb{Z}\land 2\le y\land (\forall s\in \mathbb{R},\ \forall t\in \mathbb{R}\text{ with }(s\in \mathbb{N}\land t\in \mathbb{N})\land s\,t=y,\ s=1\lor t=1))\land 5<y\land y<x))\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land (\exists z\in \mathbb{R},\ (z\in \mathbb{Z}\land 2\le z\land (\forall t\in \mathbb{R},\ \forall a\in \mathbb{R}\text{ with }(t\in \mathbb{N}\land a\in \mathbb{N})\land t\,a=z,\ t=1\lor a=1))\land 5<z\land z<y),\ x\le y)
+tests/NaturalDescriptions/article.tex:51:118: info: claim 7: \operatorname{r8}=8
+tests/NaturalDescriptions/article.tex:59:67: info: claim 8: \forall x\in \mathbb{Z},\ (x\in \mathbb{Z}\land 3\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=3\,s))\land 10<x\land x<13\land (\forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land (3\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land y=3\,s))\land 10<y\land y<13,\ y=x)\Rightarrow x=12
+tests/NaturalDescriptions/article.tex:63:1: info: defines m (m9)
+tests/NaturalDescriptions/article.tex:63:1: info: definition of \operatorname{m9}: (x\in \mathbb{R}\to \mathrm{Prop}\,[\operatorname{Finite}(x)\land x(0)]\mapsto \iota y\in \mathbb{R}.\ x(y)\land (\forall z\in \mathbb{R}\text{ with }x(z),\ y\le z))
+tests/NaturalDescriptions/article.tex:63:99: info: claim 9: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }\operatorname{Finite}(x)\land x(0),\ \operatorname{m9}(x)\le 0
+tests/NaturalDescriptions/article.tex:69:1: info: defines d (d)
+tests/NaturalDescriptions/article.tex:69:1: info: definition of d: (x\in \mathbb{R}\,[x\in \mathbb{Z}\land 0<x]\mapsto \iota y\in \mathbb{R}.\ ((y\in \mathbb{Z}\land 0<y)\land x\in \mathbb{Z}\land (\exists t\in \mathbb{R},\ t\in \mathbb{Z}\land x=y\,t))\land (\forall z\in \mathbb{R}\text{ with }(z\in \mathbb{Z}\land 0<z)\land x\in \mathbb{Z}\land (\exists t\in \mathbb{R},\ t\in \mathbb{Z}\land x=z\,t),\ y\le z))
+tests/NaturalDescriptions/article.tex:69:100: info: claim 10: \forall x\in \mathbb{Z}\text{ with }0<x,\ 1<x\Rightarrow d(x)=1
+tests/NaturalDescriptions/article.tex:78:56: info: claim 11: \forall x\in \mathbb{R}\text{ with }(\exists y\in \mathbb{R},\ (y\in \mathbb{Z}\land 2<y)\land x={y}^{2}),\ 4<x
+tests/NaturalDescriptions/article.tex:82:61: info: claim 12: \forall x\in \mathbb{R}\text{ with }(\exists y\in \mathbb{R},\ (0\le y\land y\le 1)\land x=2\,y),\ x\le 2
+tests/NaturalDescriptions/article.tex:86:108: info: claim 13: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall y\in \mathbb{R},\ x(y)\Leftrightarrow (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land (\exists t\in \mathbb{R},\ (t\in \mathbb{Z}\land 0<t)\land y=s+t\,{2}^{\frac{1}{2}}))),\ x({2}^{\frac{1}{2}})
+tests/NaturalDescriptions/article.tex:90:1: info: claim 14: \forall x\in \mathbb{Z},\ (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x=2\,y)\lor (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x=2\,y+1)
+tests/NaturalDescriptions/article.tex:96:1: info: claim 15: \forall x\in \mathbb{Z}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land (x\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=y\,s))\land y<x,\ y\le \frac{x}{2}
+tests/NaturalDescriptions/article.tex:100:12: info: claim 16: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<x\Rightarrow \neg (\exists y\in \mathbb{R},\ {y}^{2}=-x)
+tests/NaturalDescriptions/article.tex:104:47: info: claim 17: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0<x\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z+1),\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 0<y\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land y=2\,s+1),\ \exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x\,y=2\,s+1
+tests/NaturalDescriptions/article.tex:108:1: info: defines S (S)
+tests/NaturalDescriptions/article.tex:108:1: info: definition of S: (x\in \mathbb{R}\mapsto x\in \mathbb{Z}\land 10<{x}^{2})
+tests/NaturalDescriptions/article.tex:108:61: info: claim 18: S(4)
+tests/NaturalDescriptions/article.tex:112:1: info: claim 19: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall y\in \mathbb{R},\ x(y)\Leftrightarrow y\in \mathbb{Z}\land 10<{y}^{2}),\ x(4)
+tests/NaturalDescriptions/article.tex:116:1: info: defines m (m12)
+tests/NaturalDescriptions/article.tex:116:1: info: definition of \operatorname{m12}: \iota x\in \mathbb{R}.\ ((x\in \mathbb{Z}\land 0<x)\land 10<{x}^{2})\land (\forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land 10<{y}^{2},\ x\le y)
+tests/NaturalDescriptions/article.tex:116:1: info: claim 20: \operatorname{m12}=4
+tests/NaturalDescriptions/article.tex:120:1: info: defines N (N13)
+tests/NaturalDescriptions/article.tex:120:1: info: definition of \operatorname{N13}: \#\{y : (y\in \mathbb{Z}\land 2\le y\land (\forall t\in \mathbb{R},\ \forall a\in \mathbb{R}\text{ with }(t\in \mathbb{N}\land a\in \mathbb{N})\land t\,a=y,\ t=1\lor a=1))\land y<10\}
+tests/NaturalDescriptions/article.tex:120:54: info: claim 21: \operatorname{N13}=4
+tests/NaturalDescriptions/article.tex:124:1: info: defines N (N14)
+tests/NaturalDescriptions/article.tex:124:1: info: definition of \operatorname{N14}: \#\{y : y\in \mathbb{Z}\land 0<y\land y<5\}
+tests/NaturalDescriptions/article.tex:124:61: info: claim 22: \operatorname{N14}=4
+tests/NaturalDescriptions/article.tex:128:1: info: defines m_{\cdot} (mFamily)
+tests/NaturalDescriptions/article.tex:128:1: info: definition of m_{\cdot}: (x\in \mathbb{R}\,[x\in \mathbb{Z}\land 1\le x]\mapsto \iota y\in \mathbb{R}.\ ((y\in \mathbb{Z}\land 0<y)\land x<y)\land (\forall z\in \mathbb{R}\text{ with }(z\in \mathbb{Z}\land 0<z)\land x<z,\ y\le z))
+tests/NaturalDescriptions/article.tex:128:86: info: claim 23: m_{1}=2
+tests/NaturalDescriptions/article.tex:137:44: info: claim 24: \forall x\in \mathbb{R}\text{ with }1\le x\land x\le 9,\ 1\le {x}^{2}
+tests/NaturalDescriptions/article.tex:141:68: info: claim 25: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ 1<x\land y(x)\Rightarrow 1<{x}^{2}
+tests/NaturalDescriptions/article.tex:145:49: info: claim 26: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\to \mathrm{Prop}\text{ with }y(0),\ \neg y(x)\Rightarrow 0<{x}^{2}
+tests/NaturalDescriptions/article.tex:149:33: info: claim 27: \forall x\in \mathbb{R}\text{ with }\neg (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land \neg (z=0)\land x=\frac{y}{z})),\ 0<{x}^{2}
+tests/NaturalDescriptions/article.tex:153:64: info: claim 28: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }x=\max\{y,z\},\ y\le x
+tests/NaturalDescriptions/article.tex:157:37: info: claim 29: \forall x\in \mathbb{R}\text{ with }\neg x\in \mathbb{Z},\ \neg (x=0)
+tests/NaturalDescriptions/article.tex:161:57: info: claim 30: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall z\in \mathbb{R}\text{ with }y(z),\ z\in \mathbb{Z}),\ \neg y(x)\Rightarrow 0\le x\lor x\le 0
+tests/NaturalDescriptions/article.tex:165:23: info: claim 31: \forall x\in \mathbb{Z}\text{ with }1<x,\ 2\le x
+tests/NaturalDescriptions/article.tex: 16 definitions, 32 claims
+  text: 0 compiled, 0 failed, 12 prose (of 12)
+  results: 62 compiled, 0 failed, 0 prose (of 62)
+  all: 62 compiled, 0 failed, 12 prose (of 74)

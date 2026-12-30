@@ -1,28 +1,28 @@
-tests/Traffic/article.tex:9:1: info: defines \@n0 (n0)
-tests/Traffic/article.tex:9:1: info: \@n0 is well defined if: \forall x\in \mathbb{R}\text{ with }0\le x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z\land x\le z,\ \neg (z=0)
-tests/Traffic/article.tex:10:1: info: defines \@n1 (n1)
-tests/Traffic/article.tex:10:1: info: \@n1 is well defined if: \forall x\in \mathbb{R}\text{ with }0\le x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z\land x\le z,\ \neg (z=0)
-tests/Traffic/article.tex:11:1: info: defines \@n2 (n2)
-tests/Traffic/article.tex:11:1: info: \@n2 is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \neg (4=0)
-tests/Traffic/article.tex:12:1: info: defines \@n3 (n3)
-tests/Traffic/article.tex:12:1: info: \@n3 is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (2=0)
-tests/Traffic/article.tex:13:1: info: defines \@n4 (n4)
-tests/Traffic/article.tex:13:1: info: \@n4 is well defined if: \forall x\in \mathbb{R}\text{ with }0\le x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z\land x\le z,\ \neg (2=0)\land \neg (z=0)\land \neg (2=0)
-tests/Traffic/article.tex:14:1: info: defines \@n5 (n5)
-tests/Traffic/article.tex:14:1: info: \@n5 is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (x=0)
-tests/Traffic/article.tex:15:1: info: defines \@n6 (n6)
-tests/Traffic/article.tex:15:1: info: \@n6 is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (x=0)
-tests/Traffic/article.tex:20:43: info: claim 0: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \@n1(\@n3(y),x,y)=\@n2(x,y)
-tests/Traffic/article.tex:20:43: info: claim 0 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ ((0<y\Rightarrow 0<y)\land (0<y\land \@n3(y)\le y)\land 0<x\land 0<y\land 0\le \@n3(y))\land 0<y\land 0<x
-tests/Traffic/article.tex:20:43: info: claim 1: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \@n4(0,x,\@n2(x,y))=x
-tests/Traffic/article.tex:20:43: info: claim 1 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ (0<y\land 0<x)\land (0<\@n2(x,y)\land 0\le \@n2(x,y))\land (0<x\land 0\le 0)\land 0<y\land 0<x
-tests/Traffic/article.tex:24:88: info: claim 2: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0\le z\land z\le y,\ \@n1(z,x,y)=z\,\@n0(z,x,y)
+tests/Traffic/article.tex:9:1: info: defines v (n0)
+tests/Traffic/article.tex:9:1: info: v is well defined if: \forall x\in \mathbb{R}\text{ with }0\le x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z\land x\le z,\ \neg (z=0)
+tests/Traffic/article.tex:10:1: info: defines q (n1)
+tests/Traffic/article.tex:10:1: info: q is well defined if: \forall x\in \mathbb{R}\text{ with }0\le x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z\land x\le z,\ \neg (z=0)
+tests/Traffic/article.tex:11:1: info: defines C (n2)
+tests/Traffic/article.tex:11:1: info: C is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \neg (4=0)
+tests/Traffic/article.tex:12:1: info: defines K (n3)
+tests/Traffic/article.tex:12:1: info: K is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (2=0)
+tests/Traffic/article.tex:13:1: info: defines U (n4)
+tests/Traffic/article.tex:13:1: info: U is well defined if: \forall x\in \mathbb{R}\text{ with }0\le x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z\land x\le z,\ \neg (2=0)\land \neg (z=0)\land \neg (2=0)
+tests/Traffic/article.tex:14:1: info: defines h (n5)
+tests/Traffic/article.tex:14:1: info: h is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (x=0)
+tests/Traffic/article.tex:15:1: info: defines s (n6)
+tests/Traffic/article.tex:15:1: info: s is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (x=0)
+tests/Traffic/article.tex:20:43: info: claim 0: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ q(K(y),x,y)=C(x,y)
+tests/Traffic/article.tex:20:43: info: claim 0 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ ((0<y\Rightarrow 0<y)\land (0<y\land K(y)\le y)\land 0<x\land 0<y\land 0\le K(y))\land 0<y\land 0<x
+tests/Traffic/article.tex:20:43: info: claim 1: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ U(0,x,C(x,y))=x
+tests/Traffic/article.tex:20:43: info: claim 1 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ (0<y\land 0<x)\land (0<C(x,y)\land 0\le C(x,y))\land (0<x\land 0\le 0)\land 0<y\land 0<x
+tests/Traffic/article.tex:24:88: info: claim 2: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0\le z\land z\le y,\ q(z,x,y)=z\,v(z,x,y)
 tests/Traffic/article.tex:24:88: info: claim 2 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0\le z\land z\le y,\ ((0<y\land z\le y)\land 0<x\land 0\le z)\land (0<y\land z\le y)\land 0<x\land 0\le z
-tests/Traffic/article.tex:28:1: info: claim 3: \@n5(\frac{1}{2})=2
+tests/Traffic/article.tex:28:1: info: claim 3: h(\frac{1}{2})=2
 tests/Traffic/article.tex:28:1: info: claim 3 is meaningful if: \neg (2=0)\land 0<\frac{1}{2}
-tests/Traffic/article.tex:28:1: info: claim 4: \@n6(4)=\frac{1}{4}
+tests/Traffic/article.tex:28:1: info: claim 4: s(4)=\frac{1}{4}
 tests/Traffic/article.tex:28:1: info: claim 4 is meaningful if: 0<4\land \neg (4=0)
-tests/Traffic/article.tex:28:1: info: claim 5: \@n0(0,100,200)=100
+tests/Traffic/article.tex:28:1: info: claim 5: v(0,100,200)=100
 tests/Traffic/article.tex:28:1: info: claim 5 is meaningful if: (0<200\land 0\le 200)\land 0<100\land 0\le 0
 tests/Traffic/article.tex: 7 definitions, 6 claims
   text: 7 compiled, 0 failed, 0 prose (of 7)

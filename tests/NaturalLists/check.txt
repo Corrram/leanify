@@ -36,9 +36,9 @@ tests/NaturalLists/article.tex:89:12: info: claim 34: \forall x\in \mathbb{R}\te
 tests/NaturalLists/article.tex:89:12: info: claim 35: \forall x\in \mathbb{R}\text{ with }9<x,\ 7<x
 tests/NaturalLists/article.tex:89:12: info: claim 36: \forall x\in \mathbb{R}\text{ with }9<x,\ 8<x
 tests/NaturalLists/article.tex:94:1: info: defines p_{\cdot} (n0)
-tests/NaturalLists/article.tex:94:1: info: definition of p_{\cdot}: \operatorname{p}
+tests/NaturalLists/article.tex:94:1: info: definition of p_{\cdot}: \operatorname{Arithmetic.nthPrime}
 tests/NaturalLists/article.tex:97:1: info: claim 37: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ x<p_{x}
-tests/NaturalLists/article.tex:101:39: info: claim 38: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }y=\operatorname{p}(x),\ 1\le x\Rightarrow x<y
+tests/NaturalLists/article.tex:101:39: info: claim 38: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }y=\operatorname{Arithmetic.nthPrime}(x),\ 1\le x\Rightarrow x<y
 tests/NaturalLists/article.tex: 1 definitions, 39 claims
   text: 1 compiled, 0 failed, 6 prose (of 7)
   results: 35 compiled, 0 failed, 0 prose (of 35)
