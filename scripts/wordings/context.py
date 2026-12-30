@@ -198,7 +198,7 @@ def continued(report):
 
 def otherwise(text, report):
     """Whether a report says the same in the form that `OTHERWISE` has for the text."""
-    return (report["claims"], [d["reading"] for d in report["definitions"]]) == OTHERWISE.get(" ".join(text.split()))
+    return (report["claims"], [d.get("reading") for d in report["definitions"]]) == OTHERWISE.get(" ".join(text.split()))
 
 
 def test(read, part=slice(None)):

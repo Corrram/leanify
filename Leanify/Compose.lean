@@ -1388,7 +1388,8 @@ def takenAgain (e : Env) (rs : List Run) (across : Bool := false) : Option (Code
 
 /-- A letter of the running text (`vs`) that the range behind a statement introduces again, while another statement or a condition, which no phrase in front binds, names it
 too: `$a>0$, and $a^3>0$ for every $a>0$` after `Let $a>1$.` With a comma, too, the words do not say whether that is the `a` of the text. So it is where the subject of a
-statement introduces the letter, and a later one names it: `every real number $a$ is positive, and $a>0$`. With whether it is the range. -/
+statement introduces the letter, and a later one names it: `every real number $a$ is positive, and $a>0$`. With whether it is the range. Not where the range introduces another letter of the
+other statement, and so is about both: `$|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all real numbers $x$ and $y$` after `Let $x$ be a real number.` -/
 def textTakenAgain (e : Env) (vs : List Codes) (rs : List Run) : Option (Codes × Bool) :=
   let led (r : Run) : List Codes := r.fronts.flatMap (·.own)
   let first := (rs.head?.map led).getD []
@@ -1396,7 +1397,8 @@ def textTakenAgain (e : Env) (vs : List Codes) (rs : List Run) : Option (Codes �
     (s.fronts.any (·.names.contains v) || (!s.ranged.contains v && !(Natural.phraseLetters s.body).contains v &&
       (match s.done with | some g => g.names | none => freeIn e s.body).contains v))
   let again (ls : List Codes) : List Codes := ls.filter fun v => vs.contains v && !first.contains v
-  (rs.findSome? fun r => ((again r.ranged).find? fun v => rs.any (named v)).map (·, true)).orElse fun _ => rs.zipIdx.findSome? fun (r, i) =>
+  let shared (r s : Run) : Bool := r.ranged.any fun w => !vs.contains w && named w s
+  (rs.findSome? fun r => ((again r.ranged).find? fun v => rs.any fun s => named v s && !shared r s).map (·, true)).orElse fun _ => rs.zipIdx.findSome? fun (r, i) =>
     ((again (Natural.phraseLetters r.body)).find? fun v => !r.ranged.contains v && (rs.drop (i + 1)).any (named v)).map (·, false)
 
 def unclearAgain : Codes × Bool → Codes
@@ -3460,10 +3462,9 @@ names of the article; `constants`: the letters among them that are numbers, `\pi
 error is the finding about its grouping, with whether each of its statements is read. `together`: the displays whose words join statements, which stand
 in the line here. `ofResult`: the letters that the result has introduced before; `given`: those that a part of the author's sentence in front of this
 one has introduced; `loose`: `Env.loose`; `ofText`: the letters of the running text that the result has not used; `indices`, `domains`: those of `Env`;
-`strange`: the letters that a sentence introduces which is not read. -/
-def read (parse : List PTok → Option Sent) (vars names constants : List Codes) (toks : List PTok) (reworded : Bool := false) (together : List (Nat × Nat) := [])
-    (ofResult given loose ofText indices : List Codes := []) (domains : List (Codes × MT) := []) (strange : List Codes := []) :
-    Option (Except (Codes × Bool) Reading) :=
+`strange`: the letters that a sentence introduces which is not read. `anewOfText`: a letter of `ofText` that a phrase of the sentence introduces is not in force. -/
+def readWith (anewOfText : Bool) (parse : List PTok → Option Sent) (vars names constants : List Codes) (toks : List PTok) (reworded : Bool) (together : List (Nat × Nat))
+    (ofResult given loose ofText indices : List Codes) (domains : List (Codes × MT)) (strange : List Codes) : Option (Except (Codes × Bool) Reading) :=
   let is := items (sentenceBody (punctuationOut toks))
   let is := match is.getLast? with | some i => if i.key == [44] then is.dropLast else is | none => is
   let pos := posOf is
@@ -3471,7 +3472,9 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
   let anew := indices.filter (Natural.phraseLetters is).contains
   let less (ls : List Codes) : List Codes := if anew.isEmpty then ls else ls.filter (!anew.contains ·)
   let ofText := less ofText
-  let e := { envOf parse (less vars) names constants pos reworded together (less ofResult) given (less loose) with indices := less indices, domains, unread := strange }
+  -- (`If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, …` after `Let $x$ be a real number.` in the running text: the range introduces an `x` of its own)
+  let own := if anewOfText then ofText.filter (Natural.phraseLetters is).contains else []
+  let e := { envOf parse ((less vars).filter (!own.contains ·)) names constants pos reworded together (less ofResult) given (less loose) with indices := less indices, domains, unread := strange }
   let joined := has (w!"such" :: enders.filter fun w => ![w!"as", w!"so", w!"given", w!"in", w!"just"].contains w) is
   -- (`Since $f(x)>0$, for all $x>1$, we have $f(2)>0$.`)
   let sinceParted : Bool := is.head?.any (·.isIn [w!"since", w!"because", w!"as"]) && rangeParted e is
@@ -3554,6 +3557,17 @@ def read (parse : List PTok → Option Sent) (vars names constants : List Codes)
         if rangeParted e x then parted is else none
       | some (.ok r) => if !r.hard && rangeParted e x true then parted is else some (.ok r)
       | r => r
+
+/-- `readWith`: a phrase introduces its letter, whatever the running text calls by it. Where a sentence is not read so, the finding is the one with the letter of the text. -/
+def read (parse : List PTok → Option Sent) (vars names constants : List Codes) (toks : List PTok) (reworded : Bool := false) (together : List (Nat × Nat) := [])
+    (ofResult given loose ofText indices : List Codes := []) (domains : List (Codes × MT) := []) (strange : List Codes := []) :
+    Option (Except (Codes × Bool) Reading) :=
+  let go (anewOfText : Bool) := readWith anewOfText parse vars names constants toks reworded together ofResult given loose ofText indices domains strange
+  match go true with
+  | some (.ok r) => some (.ok r)
+  | r => if !ofText.any (Natural.phraseLetters (items (sentenceBody (punctuationOut toks)))).contains then r else match go false with
+    | some (.ok _) => r
+    | r => r
 
 /-! ### A sentence that says the one before it again
 

@@ -92,10 +92,11 @@ the ones it computed. Run it before you submit, and in CI.
 
 How long it takes depends first on the vocabulary: before the kernel reads a sentence, it
 checks the lists of every field that the article uses. An article that names no field uses
-all of them. So a note that names the two or three fields it needs is much faster than the
-same note without them ({AUDITTIMES}), and [`leanify fields`](reference.md#leanify-fields)
-finds these fields. After that the time grows with the sentences, and with the types that
-they bind. `set_option leanify.chunk n` sets the number of sentences in one kernel check,
+all of them. So a note that names the two or three fields it needs is faster than the same
+note without them: the note of the tutorial takes 3 minutes and 9 GB of memory with two
+fields, and 9 minutes and 13 GB with all of them. [`leanify fields`](reference.md#leanify-fields)
+finds the fields that an article needs. After that the time grows with the sentences, by about
+4 seconds for each sentence of that note, and with the types that they bind. `set_option leanify.chunk n` sets the number of sentences in one kernel check,
 and `set_option leanify.timing "file"` records the time of every stage.
 
 ## Definedness

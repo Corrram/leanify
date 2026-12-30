@@ -4823,7 +4823,7 @@ def bareOn (ls : List Codes) (ts : List PTok) : Bool :=
 /-- The finding about a range whose chain begins with a letter in force, `for all $a<x$` and `Every real number $a<x$ satisfies …` after `Let $a$ be a positive real number.`, or has it in the middle,
 `for all $x<a<y$`: the range may introduce this letter too, and what is known of it would be lost. With the finding the sentence that has the new letters in front, `for all $x$ with $a<x$`: only where
 the two say the same (`Compile.olderDoubt`) the sentence is read. There is none for `for all integers $1\le a\le x$`, which is said of an `a` of its own. Not where the statement of the range does not name
-`x`, which is a bound then (`$a_n>0$ for all $n\ge N$`). `same`: whether the words of the noun say of `a` all that is known of it. `standing`: the letters that hold in every later sentence of the result,
+`x`, which is a bound then (`$a_n>0$ for all $n\ge N$`), nor where a plural says what both letters of the statement are and the older one is of the running text. `same`: whether the words of the noun say of `a` all that is known of it. `standing`: the letters that hold in every later sentence of the result,
 `ofText`: those of the running text; `known`: all letters in force; `valued`: the numbers with a value (`Let $a=5$.`). -/
 def olderInRange (same : Codes → List Codes → Bool) (standing ofText known valued : List Codes) (toks : List PTok) : Option (Codes × Option (List PTok)) :=
   let body := sentenceBody toks
@@ -4884,7 +4884,9 @@ def olderInRange (same : Codes → List Codes → Bool) (standing ofText known v
     -- (the statement of the range, in front of it or behind it)
     let front := ((is.take (k - since.length - 1)).reverse.takeWhile fun i => !i.isIn (links ++ conds)).filter (·.isM)
     let said := lettersIn (if front.isEmpty then is.drop (k + 1) else front)
-    if !(standing ++ ofText).contains a || (bare && !valued.contains a) || !vs.any said.contains || enough a then none
+    -- (`For all integers $n<m$ we have $m-n\ge1$.` after `Let $n$ be a positive integer.` in the running text: the plural says what both letters of the statement are)
+    let pair : Bool := !standing.contains a && said.contains a && noun.head?.any [w!"integers", w!"numbers", w!"primes", w!"rationals", w!"naturals", w!"reals"].contains
+    if !(standing ++ ofText).contains a || (bare && !valued.contains a) || !vs.any said.contains || enough a || pair then none
     if vs.any fun v => known.contains v || heads.contains v || given.contains v || [w!"\\pi", w!"\\infty", w!"e"].contains v then none
     -- (`for all $n<m$`: `for all $m>n$`)
     let turned : Tok := match r.tok with
@@ -6881,6 +6883,14 @@ def newParts (c : Ctx) (ts : List PTok) : Nat :=
     | [] => [[t]]) [[]]
   (parts.filter fun p => !(new c (formulaOf 0 p)).isEmpty).length
 
+/-- Whether a bound has a letter in force in front of a new one: `a<b` after `Let $a$ be a real number.` A noun behind several formulas (`$a<b$ and $c>0$ are integers`) says of `a` too what it
+is. A form that introduces the new letters alone would lose this, and one in the singular (`let $a<b$ be an integer`) would say it of `a` alone. -/
+def oldInFront (c : Ctx) (ts : List PTok) : Bool :=
+  let rs := relsOf ts
+  !rs.isEmpty && rs.all (fun r => isBound r || r == .cmd w!"ne" || r == .cmd w!"neq") && !(new c ts).isEmpty && match splitTop isRelTok (bodyOf ts) with
+    | some ([t], _, _) => c.avoid.contains (symKey t) || c.given.contains (symKey t)
+    | _ => false
+
 /-- `Let $a<b+1$ and $c$ be integers.`: the noun counts for every letter that the list introduces, `Let $a,b,c$ be integers with $a<b+1$.` The relations are
 between terms made of letters and numbers, whose letters are objects of the noun. Also `Let $a\equiv b\pmod5$ be integers.` -/
 def listObject (c : Ctx) (o : Items) : Option Items := do
@@ -6888,7 +6898,9 @@ def listObject (c : Ctx) (o : Items) : Option Items := do
   let ms := subj.filterMap fun x => match x with | .mt ts => some ts | _ => none
   let conds := ms.filter isStatement
   -- (one formula: `$1\le k\le n$` belongs to `chainObject`)
-  if subj.any (fun x => !(x.isM || x.isIn [[44], w!"and"])) || conds.isEmpty ||
+  -- (`Let $a<b$ and $c>0$ be real numbers.`: the noun says nothing of an older number `a`)
+  let real : Bool := np.map (·.key) == ph!"real numbers" || np.map (·.key) == [w!"reals"]
+  if subj.any (fun x => !(x.isM || x.isIn [[44], w!"and"])) || conds.isEmpty || (!real && conds.any (oldInFront c)) ||
     (ms.length == 1 && !conds.any fun ts => newParts c ts > 1 && !(relsOf ts).all isBound) then none
   let isLetter (t : PTok) : Bool := match t.tok with | .mvar _ => true | .cmd n => isLetterCmd n | _ => false
   let plain (ts : List PTok) : Bool :=
@@ -6918,7 +6930,8 @@ def listObject (c : Ctx) (o : Items) : Option Items := do
 def boundedObjects (c : Ctx) (o : Items) : Option (List Items) := do
   let (subj, _, np) ← cut [ph!"be"] o
   let ms := subj.filterMap fun x => match x with | .mt ts => some ts | _ => none
-  if ms.length < 2 || subj.any (fun x => !(x.isM || x.isIn [[44], w!"and"])) || !ms.all (fun ts => isStatement ts && !(introduces c ts).isEmpty && newParts c ts < 2) then none
+  if ms.length < 2 || subj.any (fun x => !(x.isM || x.isIn [[44], w!"and"])) || ms.any (oldInFront c) ||
+    !ms.all (fun ts => isStatement ts && !(introduces c ts).isEmpty && newParts c ts < 2) then none
   let np1 ← singularNP np
   if !eachAdjective np || has [w!"with", w!"such", w!"and"] np then none
   let p := posOf o
@@ -11059,9 +11072,14 @@ def orderStep (c : Ctx) (is : Items) : Step := (do
   some [say p ph!"let" ++ subjectOf p (news.map (·.1)) ++ say p ph!"be real numbers with" ++ [.mt ts]] : Option (List Items)).toList
 
 /-- The clauses of a condition with the subject of each as letters: `$x\in A$ is P` says `$x\in A$` and `$x$ is P`, and `$x\in A$ and $y\in B$ are P`,
-`$x,y\in A$ are P` say it of both. `The integer $a>m$ is P` says `$a>m$` and `the integer $a$ is P`. -/
-def splitSubjects (is : Items) : Option Items :=
+`$x,y\in A$ are P` say it of both. `The integer $a>m$ is P` says `$a>m$` and `the integer $a$ is P`. A new letter at the other end of a bound (not `known`) is one of the numbers too, `b` of
+`$a<b$ and $c>0$ are integers`; whether `$a<b$ and $c>0$ are even` says it of `b`, the words leave open. -/
+def splitSubjects (known : Codes → Bool) (is : Items) : Option Items :=
   let verbs : List Codes := [w!"is", w!"are"]
+  let constants : List Codes := [w!"\\pi", w!"\\infty", w!"e"]
+  let ends (d : List PTok) : List (List PTok) := (chainTerms (d.length + 1) d).filter fun x => (single (formulaOf 0 x)).any fun v => !known v && !constants.contains v
+  let numbers (r : Items) : Bool := (r.takeWhile fun x => match x with | .wd w _ => ![w!"with", w!"such", w!"satisfying", w!"and", w!"or"].contains w | _ => false).getLast?.any
+    (·.isIn [w!"integers", w!"numbers", w!"primes", w!"rationals", w!"naturals", w!"reals", w!"irrationals"])
   let rec go : Nat → Items → Items → Bool → Items × Bool
     | 0, is, acc, ch => (acc.reverse ++ is, ch)
     | _ + 1, [], acc, ch => (acc.reverse, ch)
@@ -11078,6 +11096,9 @@ def splitSubjects (is : Items) : Option Items :=
               subjectStarts (v0 == w!"is") acc.reverse then
             let ns := said.flatMap fun o => match o with | some (ns, _, _) => ns | none => []
             if (v0 == w!"are") != (ns.length ≥ 2) then go f r (i :: acc) ch else
+            let more := v0 == w!"are" && said.any fun o => match o with | some (_, 3, d) => !(ends d).isEmpty | _ => false
+            if more && !numbers (v.drop 1) then go f r (i :: acc) ch else
+            let ns := if !more then ns else said.flatMap fun o => match o with | some (ns, k, d) => ns ++ (if k == 3 then ends d else []) | none => []
             -- (`and` between the conditions)
             let front := (objs.map fun t => [Item.mt t]).intersperse (say i.pos ph!"and")
             -- (`the integer $a>m$ is even`: the noun goes with the letter)
@@ -11094,7 +11115,8 @@ def splitSubjects (is : Items) : Option Items :=
 
 /-- `If $U\subseteq X$ is open and $V\subseteq X$ is open, then …`, `Suppose that $x,y\in G$ are central.`, `$A$ if $x\in B$ is …`: the condition with
 its subjects as letters (`splitSubjects`). -/
-def subjectStep (is : Items) : Step :=
+def subjectStep (c : Ctx) (is : Items) : Step :=
+  let splitSubjects := splitSubjects fun v => c.avoid.contains v || c.given.contains v
   let one (o : Option Items) : Step := match o with | some r => [[r]] | none => []
   match after [ph!"suppose that", ph!"assume that", ph!"we assume that", ph!"suppose", ph!"assume"] is with
   | some r => one ((splitSubjects r).map (say (posOf is) ph!"suppose that" ++ ·))
@@ -13093,7 +13115,7 @@ def steps (c : Ctx) (toks : List PTok) : List (List (List PTok)) :=
       if !hyp.isEmpty || starts ph!"suppose" is || starts ph!"assume" is then cleanStep is ++ hyp else
       signatureToLet c is ++ claim is
     | _ => if c.inResult || c.inProof then claim is else []
-  let known := if !refuting.isEmpty then known else (if defines is then [] else ownWhereStep is ++ whereFirst c toks) ++ phraseSteps c is ++ relativeStep is ++ (rangeWithConditions c.avoid false is).toList.map ([·]) ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep is
+  let known := if !refuting.isEmpty then known else (if defines is then [] else ownWhereStep is ++ whereFirst c toks) ++ phraseSteps c is ++ relativeStep is ++ (rangeWithConditions c.avoid false is).toList.map ([·]) ++ apposedCondition c is ++ conditionList is ++ letterArticle is ++ (if defines is then [] else bareFront is) ++ known ++ subjectStep c is
   let known := if !refuted.isEmpty then known else match thatIsStep is with
     | [] => if (unclearRestatement (c.defining || !(c.inResult || c.inProof)) toks).isSome then [] else restatedStep c is ++ known ++ restatedAlone c is
     | v => v

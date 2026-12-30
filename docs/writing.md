@@ -13890,7 +13890,13 @@ number. Behind `any two` and `given`, the noun is said of both letters. A letter
 $n\le k\le2n$`, `for all real numbers $a<x$` and `for all real numbers $x<a<y$` introduce only `k`,
 `x`, and `x` and `y`, where `n` and `a` are known. So do the constants in `for all real numbers
 $\pi<x<2\pi$`, `$x>e$` and `$1<x<e$`. Behind a number and in front of a new letter, a known letter is
-one of the phrase: `for all real numbers $0<x<y$` introduces `x` and `y`. These cases are refused:
+one of the phrase: `for all real numbers $0<x<y$` introduces `x` and `y`. So is one in front of new
+letters of which the noun says more than is known: `Let $a$ be a real number. There are integers
+$a<b$ with $a+b=3$.` is about two integers. In a theorem, `for all integers $a<b$` introduces both
+letters also where the running text has introduced `a`. (After `Throughout this paper, let $a>1$ be a
+real number.` it is refused, for the bound would be lost.) A noun behind several formulas is said of
+their new letters and of a known one in front of them: `If $a<b$ and $c>0$ are integers, then …` says
+that `a`, `b` and `c` are integers. These cases are refused:
 
 * The known letter stands in front of a single new one, and no noun in the plural stands there:
   `For all $a<x$ we have …` and `Every real number $a<x$ satisfies …` after `Let $a$ be a positive real
@@ -13905,6 +13911,11 @@ one of the phrase: `for all real numbers $0<x<y$` introduces `x` and `y`. These 
   of the text, or `for all $x,y>0$ with $x\le y$`.
 * Only an earlier statement of the result used the letter: `For every integer $n>2$ we have …. For
   all integers $m<n$ we have …`. The plural does not say whether `n` is the same.
+* The noun says more of the known letter than an earlier sentence of the same result: `For all
+  integers $a<b$ we have …` after `Let $a$ be a real number.` Take another letter. `For all integers
+  $n<m$ we have …` after `Let $n$ be a positive integer.` is read about this `n`.
+* `There are integers $a<b$ with …` after `Let $a$ be an integer.` in the same result: there may be
+  two such numbers, or one for each `a`.
 
 Write the singular if the letter keeps its meaning (`for every integer $m<n$`). Name both letters if
 it does not (`for all integers $m$ and $n$ with $m<n$`).
@@ -14675,6 +14686,7 @@ These sentences are read, and an author may mean something else:
 | `Every graph $G$ with $3$ vertices has at most $3$ edges. If $G$ is a tree, then $G$ has $2$ edges.` | about every tree | `If $G$ is a tree with $3$ vertices, then …` |
 | `We have $g(x)\ge2$ for every $x\ge1$. Moreover, $x=1$ whenever $g(x)=2$.`; `Suppose that $f(x)\ge1$ for every $x\ge1$. Suppose that $f(x)=1$ if and only if $x=1$.` | the second sentence is about every `x` for which `g` or `f` is defined | `Moreover, for every $x\ge1$ we have …`, `Suppose that for every $x\ge1$ we have …` |
 | `For every real number $x$ we have $x^2\ge0$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)>0$ whenever $x>0$.` (`for $x>0$`, `if and only if $x>0$`) | the assumption is about one number, the `$x$` of the claim before it | `… for all $x>0$`, or the assumption before the claim |
+| `Let $x$ and $y$ be real numbers. Suppose that $x>0$ whenever $y>0$. Let $y$ be a real number with $y^2>1$.`: the assumption stands between two introductions of its letter | the assumption says `$x>0$` for every number `$y>0$` | say all of `$y$` in one sentence, in front of the assumption: `Let $x$ and $y$ be real numbers with $y^2>1$. Suppose that $x>0$ whenever $y>0$.` |
 | in a proof, `We have $n^2>n$ for every integer $n>1$. If $n$ is even, then $n^2\ge4$.` | about every even integer | `If $n>1$ is an even integer, then …` |
 | `If $x$ is an integer, then $x^2$ is an integer. For every $x>0$ we have $\log x\le x-1$.` | about every integer `$x>0$`: a bound does not say what `x` is | `For every real number $x>0$ we have …` |
 | `Let $A$ be a nonempty bounded set of real numbers. …. Suppose that $A$ is an infinite set of integers. …` | one more condition on the bounded set `A` | `Let $A$ be an infinite set of integers.` |
@@ -14694,7 +14706,6 @@ These sentences are read, and an author may mean something else:
 | `$x<e+1$ for all $x<e<\pi$` | about every `x` and every number `e` between `x` and `$\pi$` | `for all $x<\exp(1)$` |
 | `If $x>0\mathit{ and }x<1$, then …` | the group is one more letter, a factor | `$x>0\text{ and }x<1$` |
 | `Suppose that \[ k>0, \qquad x<k. \]`, `Suppose that $k>0\land x<k$.`, where nothing introduces `k` | about an integer `k`: beside another condition its name decides | `Let $k$ be a real number.` in front |
-| `The prime $p$ is odd, because $p=2$ if $p$ is even.` | the reason is about every number `p` | `Let $p$ be a prime.` in front |
 | `Then $x^2\ge0$ and $x>1$ implies $x-1>0$, that is, $2x-2>0$.` | `$2x-2>0$` for every `x`, without the condition | `Then $x^2\ge0$. If $x>1$, then $x-1>0$, that is, $2x-2>0$.` |
 | `Then $f(1)<7$ for every real number $c$ with $c>0$ and $f(x)\le c$ for all $x>c$.`: the statement in front of the range does not name `$c$` | two statements, the second one about every `$c$` | the range in front: `Then for every real number $c$ with $c>0$ and $f(x)\le c$ for all $x>c$ we have $f(1)<7$.` |
 | `An integer $n$ is called nice if there is an integer $k$ such that $n=2k$, and $k>3$ if and only if $n>1$.` | `n` is nice if and only if (`n>1` if and only if there is such a `k`) | `… such that $n=2k$ and $(k>3\iff n>1)$` |
@@ -14786,6 +14797,7 @@ These sentences are read, and an author may mean something else:
 | `Then $A$ is bounded, since $\lvert x\rvert\le1$ whenever $x\in A$.` | `Then $A$ is bounded, since $\lvert x\rvert\le1$ for all $x\in A$.` |
 | `Then $x^2\ge0$, $x>1$ implies $x^3>1$, and $\lvert x\rvert\ge0$.` | a sentence for the implication: `If $x>1$, then $x^3>1$.` |
 | `$x^2>0$ unless $x=0$, because $x>0$ or $x<0$ or $x=0$` | the reason first: `Since $x>0$ or $x<0$ or $x=0$, we have $x^2>0$ unless $x=0$.` |
+| `The prime $p$ is odd, because $p=2$ if $p$ is even.` | the letter in a sentence of its own: `Let $p$ be a prime. Then $p$ is odd, because $p=2$ if $p$ is even.` |
 | `Then $x>0$ if $x>1$.` in one formula: `$x>0\text{ if }x>1$`, `$x>1\text{ and }y>2$`, `$\{x : x>1\text{ or }x<0\}$` | the words between the formulas; `$\{x : x>1,\ x\ne2\}$`, `the set of all real numbers $x$ with $x>1$ or $x<0$`. In a display, these words are read |
 | `Then $f(2)>g(2)$ for all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with $f(x)>g(x)$ for all $x>1$.` | the range in front: `For all functions $f,g\colon\mathbb{R}\to\mathbb{R}$ with …, we have $f(2)>g(2)$.` |
 | `If $n$ has a divisor $d$ and $d>1$, then …`, `… whenever $f$ has a zero $a$ and $a>1$.` | `If $n$ has a divisor $d>1$, then …`, `… whenever $f$ has a zero $a$ with $a>1$.` |

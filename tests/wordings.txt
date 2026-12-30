@@ -4690,7 +4690,7 @@ Let $s$ be a real number with $s>2$.
 \begin{theorem}
 Every real number $s\ge1$ is positive, and $s>1$.
 \end{theorem}
-! the subject of a statement introduces $s$ again
+! the statements of this sentence say something else in sentences of their own
 
 Let $a\ge5$ be an integer. If $a$ and $b$ are integers, then $a+b\ge b+5$.
 = Let $a\ge5$ be an integer. For every integer $b$ we have $a+b\ge b+5$.
@@ -11078,7 +11078,7 @@ Let $(x_n)$ be a sequence of real numbers. \begin{theorem} Let $f\colon\mathbb{R
 ! this sentence binds $x$ itself
 
 Let $x$ be a real number with $x>2$. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(x)>0$ for all $x>0$, and $f(x)<1$ whenever $x<1$. \end{theorem}
-! whether the range is about both statements
+! this sentence binds $x$ itself
 
 Let $x$ be a real number. \begin{theorem} Let $A$ be a set of real numbers and let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then no $x\in A$ is negative, provided that $f(x)>0$. \end{theorem}
 ! whether this is the new one or the one from before
@@ -25347,3 +25347,120 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for so
 Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)<0$ for some $x<0$, and that $f(x)\ge0$ for $x\ge0$. Then $f(1)\ge0$.
 = Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that there is $x<0$ with $f(x)<0$. Suppose that $f(x)\ge0$ for all $x\ge0$. Then $f(1)\ge0$.
 
+# A plural in a result says of both letters of its chain what they are, whatever the running text calls by them
+
+Let $a$ be an integer. \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+= \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+
+Let $a$ be a set of real numbers. \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+= \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+
+Let $a$ be a real number. \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+= \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+
+Let $a$ be an integer. \begin{theorem} We have $a+1\le b$ for all integers $a<b$. \end{theorem}
+= \begin{theorem} For all integers $a<b$ we have $a+1\le b$. \end{theorem}
+
+Let $n$ be a positive integer. \begin{theorem} For all integers $n<m$ we have $n+1\le m$. \end{theorem}
+= \begin{theorem} For all integers $n<m$ we have $n+1\le m$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} For any two integers $x<y$ we have $x+1\le y$. \end{theorem}
+= \begin{theorem} For any two integers $x<y$ we have $x+1\le y$. \end{theorem}
+
+Let $p$ be an integer. \begin{theorem} For all primes $p<q$ we have $p+1\le q$. \end{theorem}
+= \begin{theorem} For all primes $p<q$ we have $p+1\le q$. \end{theorem}
+
+Let $a$ be an integer. \begin{theorem} There are integers $a<b$ with $a+b=3$. \end{theorem}
+= \begin{theorem} There are integers $a<b$ with $a+b=3$. \end{theorem}
+
+Let $a$ be an integer. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(a)\le f(b)$ for all integers $a<b$. Then $f(1)\le f(2)$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(a)\le f(b)$ for all integers $a<b$. Then $f(1)\le f(2)$. \end{theorem}
+
+Let $m$ be an integer. \begin{theorem} For all integers $m<x$ and $n<x$ we have $m+n<2x$. \end{theorem}
+= \begin{theorem} For all integers $m<x$ and $n<x$ we have $m+n<2x$. \end{theorem}
+
+Let $a$ be an integer. \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
+= Let $a$ be an integer. \begin{theorem} If $a<b$ and $c>0$, and if $a$, $b$ and $c$ are integers, then $a+c<b+c$. \end{theorem}
+
+Let $c$ be an integer. \begin{theorem} If $a<b$ and $c>0$ are integers, then $a+c<b+c$. \end{theorem}
+= Let $c$ be an integer. \begin{theorem} If $a<b$ and $c>0$, and if $a$, $b$ and $c$ are integers, then $a+c<b+c$. \end{theorem}
+
+Let $a$ be an integer. \begin{theorem} For positive integers $a<b$ we have $a^2<b^2$. \end{theorem}
+= \begin{theorem} For all positive integers $a<b$ we have $a^2<b^2$. \end{theorem}
+
+Let $a$ be a real number. \begin{theorem} For positive integers $a<b$ we have $a^2<b^2$. \end{theorem}
+= \begin{theorem} For all positive integers $a<b$ we have $a^2<b^2$. \end{theorem}
+
+Let $a$ be a real number. \begin{theorem} For all integers $a<b<c$ we have $a+2\le c$. \end{theorem}
+= \begin{theorem} For all integers $a<b<c$ we have $a+2\le c$. \end{theorem}
+
+# A letter that the running text fixes for the whole article keeps its meaning
+
+Throughout this paper, let $n$ be a positive integer. \begin{theorem} There are integers $n<k$ with $k=5n$. \end{theorem}
+! n is not defined outside the phrase that introduces it
+
+Throughout this paper, let $n$ be a positive integer. \begin{theorem} There are integers $n<k<m$ with $k+m=5n$. \end{theorem}
+= \begin{theorem} Let $n$ be a positive integer. There are integers $k$ and $m$ with $n<k<m$ and $k+m=5n$. \end{theorem}
+
+# In one result too: where the noun says more of the first letter than is known, the older letter cannot be meant, and else it is
+
+Let $a$ be a real number. For all integers $a<b$ we have $a+1\le b$.
+! the range introduces $a$ anew
+
+Let $a$ be an integer. For all positive integers $a<b$ we have $a^2<b^2$.
+! the range introduces $a$ anew
+
+Let $n$ be a positive integer. For all integers $n<m$ we have $m-n\ge1$.
+= Let $n$ be a positive integer. For every integer $m>n$ we have $m-n\ge1$.
+
+Let $n\in\mathbb{N}$. For all integers $n<m$ we have $m-n\ge1$.
+= Let $n\in\mathbb{N}$. For every integer $m>n$ we have $m-n\ge1$.
+
+Let $n\ge2$ be an integer. For all positive integers $n<m$ we have $m-n\ge1$.
+= Let $n\ge2$ be an integer. For every positive integer $m>n$ we have $m-n\ge1$.
+
+For every real number $x$ and all integers $x<n$ we have $n+1>x$.
+= For every real number $x$ and every integer $n>x$ we have $n+1>x$.
+
+Let $a$ be a real number. There are integers $a<b$ with $a+b=3$.
+= There are integers $a<b$ with $a+b=3$.
+
+Let $a$ be an integer. There are integers $a<b$ with $a+b=3$.
+! the plural does not say whether this phrase introduces it anew
+
+Let $n$ be a positive integer. There is an integer $m>n$ with $m-n=1$.
+= Let $n$ be a positive integer. There is an integer $m$ with $m>n$ and $m-n=1$.
+
+# A noun behind several bounds says of each new letter what it is
+
+Let $c$ be an integer. If $a<b$ and $c>0$ are integers, then $a+c<b+c$.
+~ Let $c$ be an integer. Let $b$ be a real number. If $a<b$ is an integer and $c>0$, then $a+c<b+c$.
+
+Let $a$ be a real number. If $a<b$ and $c>0$ are integers, then $a+c<b+c$.
+= Let $a$ be a real number. If $a<b$ and $c>0$, and if $a$, $b$ and $c$ are integers, then $a+c<b+c$.
+
+Let $a$ be a real number. If $a<b$ and $c<d$ are integers, then $a+c<b+d$.
+= Let $a$ be a real number. If $a<b$ and $c<d$, and if $a$, $b$, $c$ and $d$ are integers, then $a+c<b+d$.
+
+Let $a$ be a real number. If $b>a$ and $c>0$ are integers, then $a+c<b+c$.
+= Let $a$ be a real number. Let $b$ and $c$ be integers with $b>a$ and $c>0$. Then $a+c<b+c$.
+
+# A range in a theorem introduces its letter, whatever the running text calls by it: what stands beside it is grouped as without the text
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $a<b$ and $f(x)\ge0$ for all $x\in[a,b]$, then $f(a)\ge0$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$, then $f(0)\le1$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $M>0$ and $f(x)\le1$ for all $x\in[0,M]$, then $f(0)\le1$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a\in\mathbb{R}$. If $f(x_n)\to f(a)$ for every sequence $(x_n)$ of real numbers with $x_n\to a$, then $f$ is continuous at $a$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a\in\mathbb{R}$. If $f(x_n)\to f(a)$ for every sequence $(x_n)$ of real numbers with $x_n\to a$, then $f$ is continuous at $a$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is a $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all real numbers $x$ and $y$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then for every $\varepsilon>0$ there is a $\delta>0$ such that $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all real numbers $x$ and $y$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ and for all $x>4$ we have $f(x)>3$ if $x>9$. \end{theorem}
+= \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $f(0)=0$ and for all $x>4$ we have $f(x)>3$ if $x>9$. \end{theorem}
+
+Let $x$ be a real number. \begin{theorem} Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. If $x>0$ and $f(x)\ge0$ for all $x\in[0,1]$, then $f(0)\ge0$. \end{theorem}
+! the range at the end introduces $x$ again

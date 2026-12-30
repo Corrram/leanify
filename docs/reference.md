@@ -12,7 +12,8 @@
 lake exe leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--claims] [--definitions] [--defined] [--entries] [--prose] [--json]
 ```
 
-Compiles the article natively, in seconds, and prints findings in the
+Compiles the article natively, in seconds (a long article with the field `types`
+can take a minute), and prints findings in the
 `file:line:column: severity: message` format of editors. It certifies nothing.
 The article is read with the `.tex` files it inputs (`\input`, `\include`,
 `\subfile`) and with its own packages (a `.sty` file next to the article that it

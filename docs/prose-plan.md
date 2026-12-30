@@ -504,7 +504,7 @@ a new finding where it has one of these forms. Compare its readings before and a
 | --- | ---: | ---: |
 | {GENN} generated sentences: right / wrong | {GENOLD} | {GENNEW} |
 | 100 statements in the words of textbooks, written after the grammar was finished | 29 | 52 |
-| 14,454 ordinary sentences and short texts of the last testers: read | 7,546 | {ORDNEW} |
+| 14,454 ordinary sentences and short texts of the last testers: read | 7,546 | 10,418 |
 | results of 48 new articles from arXiv as they are: sentences read | 68 of 4,796 | 45 of 4,691 |
 
 (The texts of the last testers were also used to correct and extend the grammar, so that number does
@@ -522,7 +522,7 @@ ten of them in its preliminaries, all of its ten results are read, and all have 
 
 ### Left for a later version
 
-Three misreadings that the tests have found are left:
+Five misreadings that the tests have found are left:
 
 * A sentence of the running text that is not read introduces a letter (`Here, $p$ is a fixed
   exponent.`), a lemma gives this letter a value (`Let $p=2$.`), and a later theorem uses the letter
@@ -533,6 +533,12 @@ Three misreadings that the tests have found are left:
   names its words as words that no claim says.
 * `Let $\mathbb{N}=\{1,2,4,\dots\}$.` is read as the positive integers. Only the first two numbers of
   the list are compared. For other letters than `\mathbb{N}`, such a list is refused.
+* `For every real number $x$ we have $x^2\ge0$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.
+  Suppose that $f(x)>0$ whenever $x>0$.` in one result: the assumption is read about the one `$x$` of
+  the claim before it, as in 0.15.4. With `for all $x>0$` it is about every number.
+* `Let $x$ and $y$ be real numbers. Suppose that $x>0$ whenever $y>0$. Let $y$ be a real number with
+  $y^2>1$.`: the letter of the assumption is introduced before it and once more behind it. The
+  assumption is then read as `$x>0$` for every number `$y>0$`.
 
 The guide lists the [known gaps](writing.md#known-gaps), with the wording to write instead. These
 come first, because they are usual wordings with a clear meaning:
@@ -571,6 +577,11 @@ Some findings give a reason that does not help the author:
 | `There are $m<n$ with $m^2=n^2$.` | `n is not defined` | `There are integers $m$ and $n$ with …` |
 | `Then $s\ge1$, where $s$ is the supremum of $A$.` | `the text does not say what $A$ is`, though it does | `where $s=\sup A$` |
 | `Suppose that $f(x)\to0$ as $x\to\infty$. Then $f(x)<1$ if $x$ is sufficiently large.` | `variable shadows a definition: x` | `for all sufficiently large $x$` |
+
+The check has become slower, because the compiler reads a sentence of several statements more than
+once and compares the readings: a short note takes 0.9 s instead of 0.5 s, the author's long articles
+4 to 10 s instead of 1 to 2 s, and `examples/SemiCutting` with the field `types` 54 s instead of
+3.8 s.
 
 Two readings are the maintainer's to decide:
 
