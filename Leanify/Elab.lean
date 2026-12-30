@@ -303,6 +303,16 @@ structure Hyp where
   clause : Clause
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- A range of a bound alone in an assumption (`Suppose that $f(x)>0$ for all $x>0$.`): the result, the letter, the bound, the formulas under it, and whether an earlier sentence says that the
+letter is an integer (`Elab.heldSort`), which is settled where the assumption is made. -/
+structure Settled where
+  env : Nat
+  name : Codes
+  bound : MT
+  under : List MT
+  int : Option Bool
+  deriving Inhabited, Repr, Lean.ToExpr
+
 /-- How a sentence introduced a letter: by a condition (`If $x>0$, …`), by a range (`For every $x>0$, …`), or for the sentences after it
 (`Let $x>0$.`). -/
 inductive Introduced where
@@ -1039,6 +1049,10 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   ofForms : List (Nat × Codes) := []
   /-- The statements of the sentence that is read (`Compile.notForItself`). -/
   saidParts : List SaidPart := []
+  /-- What the ranges in the assumptions so far are about, the latest first: a later sentence that gives such a letter another meaning (`Let $x$ be an integer.`) does not change it. -/
+  settled : List Settled := []
+  /-- Whether an assumption is read for the first time (`Compile.checkHyp`). -/
+  assuming : Bool := false
   deriving Inhabited, Lean.ToExpr
 
 /-- The number of the first term of the sequence `x`: `1` after `Let $(x_n)_{n\ge1}$ be a sequence`, `0` where the text does not say it. -/
@@ -5332,32 +5346,50 @@ def boundAgainText (v : Codes) : Codes :=
 
 /-- Whether the letter `v`, which a bound alone binds again inside a statement (`for all $x>0$ and $y>0$`, `If $f(x)>0$ for all $x>0$, …`), is an integer by what an earlier sentence says
 of it. The letter is what it was, as in the first range of a claim (`Doc.rangeAnew`). Where that sentence says more of it (`Let $p$ be a prime.`, `Let $x\in A$.`), and where it is one of the
-running text, the bound does not say whether this holds here too. So it is with `for all $x$` without a bound (`bare`). `none`: no earlier sentence introduces the letter as a number. -/
-def heldSort (v : Codes) (bare : Bool) : M (Option Bool) := do
+running text, the bound does not say whether this holds here too. So it is with `for all $x$` without a bound. `none`: no earlier sentence introduces the letter as a number; one that a claim
+has bound ends with it (`If $x$ is an integer, then …`). `d` is the bound and `fs` are the formulas under it: every claim reads the assumptions before it again, and there the answer is the one that
+was given where the assumption was made (`St.settled`), whatever the letter means now. Where the same bound has got the other answer in an assumption, the two are not told apart. -/
+def heldSort (v : Codes) (d : MT) (fs : List MT) : M (Option Bool) := do
   let st ← get
   if st.letters.contains v then return none
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  let sameAll (xs ys : List MT) : Bool := xs.length == ys.length && (xs.zip ys).all fun (x, y) => Math.sameTerm 64 x y
+  let before := st.settled.filter fun x => here x.env && x.name == v && Math.sameTerm 64 x.bound d
+  if !st.assuming then if let some x := before.find? fun x => sameAll x.under fs then return x.int
   let isV (b : BindInfo) : Bool := b.name == v && b.ty == .real
-  let own := st.envBinders.reverse.find? isV
+  let ofClaim (b : BindInfo) : Bool := match st.opened.find? fun o => here o.env && o.name == v with
+    | some o => o.how != .byLet
+    | none => st.openBinders.contains b
+  let own := (st.envBinders.reverse.find? isV).filter (!ofClaim ·)
   let ofText := if st.textLetters.contains v && !Math.isIndexLetter v then (st.fixed.map (·.2)).find? isV else none
-  let some b := own.orElse fun _ => ofText | return none
-  -- (`0`: a bound, `1`: an integer, `2`: more)
-  let rec sorts : Nat → Tm → List Nat
-    | 0, _ => [2]
-    | f + 1, t => match t with
+  -- (`0`: a bound, `1`: an integer, `2`: more; the letter is `.loc 0` to `.loc k`: the argument of the condition, and the variable that has it)
+  let rec sorts : Nat → Nat → Tm → List Nat
+    | 0, _, _ => [2]
+    | f + 1, k, t =>
+      let isIt (p : Tm) : Bool := match p with | .loc j => decide (j ≤ k) | _ => false
+      match t with
       | .tt => []
-      | .app (.prim .isInt) (.loc 0) | .app (.prim .isNat) (.loc 0) => [1]
-      | .and p q => sorts f p ++ sorts f q
-      | .app (.lam _ _ t) (.loc 0) => sorts f t
-      | .lt p q | .le p q | .eq p q | .not (.eq p q) => if p == .loc 0 || q == .loc 0 then [0] else [2]
+      | .app (.prim .isInt) p | .app (.prim .isNat) p => if isIt p then [1] else [2]
+      | .and p q => sorts f k p ++ sorts f k q
+      | .app (.lam _ _ t) p => if isIt p then sorts f (k + 1) t else [2]
+      | .lt p q | .le p q | .eq p q | .not (.eq p q) => if isIt p || isIt q then [0] else [2]
       | _ => [2]
-  let said : List Nat := match b.pred with
-    | some (.lam _ _ t) => sorts 64 t
-    | some _ => [2]
-    | none => []
-  -- (`$a_n>0$ for all $n\ge1$` after `Let $n$ be a real number.`: the index of a sequence is an integer)
-  if placedInteger st v && !said.contains 1 then return none
-  if said.contains 2 || (own.isNone && said.contains 1) || (bare && !said.isEmpty && !Math.isIndexLetter v) then fail E.stop (boundAgainText v)
-  pure (some (said.contains 1))
+  -- (`none`: the bound does not say it)
+  let answer : Option (Option Bool) := match own.orElse fun _ => ofText with
+    | none => some none
+    | some b =>
+      let said : List Nat := match b.pred with
+        | some (.lam _ _ t) => sorts 64 1 t
+        | some _ => [2]
+        | none => []
+      -- (`$a_n>0$ for all $n\ge1$` after `Let $n$ be a real number.`: the index of a sequence is an integer)
+      if placedInteger st v && !said.contains 1 then some none else
+      if said.contains 2 || (own.isNone && said.contains 1) || (Math.isBareDomain d && !said.isEmpty && !Math.isIndexLetter v) then none else some (some (said.contains 1))
+  let some int := answer | fail E.stop (boundAgainText v)
+  let whole (k : Option Bool) : Bool := k.getD (Math.isIndexLetter v)
+  if before.any fun x => whole x.int != whole int then fail E.stop (boundAgainText v)
+  if st.assuming then modify fun st => { st with settled := { env := st.curEnv, name := v, bound := d, under := fs, int } :: st.settled }
+  pure int
 
 /-- The domain of the quantified variables `vs` without the mark of a bound alone (`for all
 $n\ge1$`, `Math.alone`), and whether they are integers: index letters are, others are real
@@ -11350,7 +11382,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             return ← term f sc pf (.quant isAll [v] s (if rest.isEmpty then body else .quant isAll rest marked body))
         let (dom, ints) ← aloneDom vs marked
         -- (`for all $x>0$ and $y>0$` behind a statement, `If $f(x)>0$ for all $x>0$, …` after `Let $x$ and $y$ be integers.`)
-        let held ← if (Math.aloneOf marked).2 && (Math.sharedWith dom).isNone then heldSort v (Math.isBareDomain dom) else pure none
+        let held ← if (Math.aloneOf marked).2 && (Math.sharedWith dom).isNone then heldSort v dom [body] else pure none
         let ints := held.getD ints
         -- (`$x_l\ge0$ for all $1\le l\le n$`, `$a_l\ge0$ for all sufficiently large $l$`: a letter at the index of a list is an integer, whatever its name is)
         let large : Bool := match marked with | .ival (.id (64 :: 78 :: _)) .. => true | _ => false

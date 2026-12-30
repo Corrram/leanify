@@ -414,7 +414,7 @@ comparisons() {
   endgroup
 
   # Every 25th sentence, and in each of the six jobs of CI (`READING_SHARD=K/6`) from another one on. WORDING_SAMPLE=1 takes
-  # all of them, in about ten minutes with 28 checkers side by side. `update` records the numbers of all six samples.
+  # all of them, in two to three hours with 28 checkers side by side. `update` records the numbers of all six samples.
   group "Generated sentences are read as their words say"
   local every="${WORDING_SAMPLE:-25}" parts="${READING_SHARD:-1/1}" part
   parts="${parts%/*}"
