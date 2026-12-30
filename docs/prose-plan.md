@@ -502,7 +502,7 @@ a new finding where it has one of these forms. Compare its readings before and a
 
 | Measured on | Before | After |
 | --- | ---: | ---: |
-| {GENN} generated sentences: right / wrong | {GENOLD} | {GENNEW} |
+| 1,307,801 generated sentences: right / wrong | 645,383 / 33,152 | 1,155,049 / 2 |
 | 100 statements in the words of textbooks, written after the grammar was finished | 29 | 52 |
 | 14,454 ordinary sentences and short texts of the last testers: read | 7,546 | 10,418 |
 | results of 48 new articles from arXiv as they are: sentences read | 68 of 4,796 | 45 of 4,691 |
@@ -580,8 +580,8 @@ Some findings give a reason that does not help the author:
 
 The check has become slower, because the compiler reads a sentence of several statements more than
 once and compares the readings: a short note takes 0.9 s instead of 0.5 s, the author's long articles
-4 to 10 s instead of 1 to 2 s, and `examples/SemiCutting` with the field `types` 54 s instead of
-3.8 s.
+3 to 8 s instead of 1 to 2 s, and `examples/SemiCutting` with the field `types` 37 s instead of
+3.6 s.
 
 Two readings are the maintainer's to decide:
 

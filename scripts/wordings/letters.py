@@ -168,6 +168,8 @@ OTHERWISE = [
     r"Let $n$ be a positive integer and let $x_1,\dots,x_n$ be real numbers. Let $1\le j\le n$. Then $\sum_{1\le k<j}x_k\ge0$.",
     r"Every integer $n>2$ satisfies $k+2\le2n$ for all $k<n$.",
     r"We have $2^n>n$ for all $n\ge0$. We have $2^n\le n^2$ for $2\le n\le4$.",
+    r"We have $2^n>n$ for all $n\ge0$, and $2^n\le n^2$ for $2\le n\le4$.",
+    r"We have $2^n\le n^2$ for $2\le n\le4$ and $2^n>n$ for all $n\ge0$.",
     r"Let $N$ be a positive integer. We have $2^n>n$ for all $n\ge0$. We have $n^2\le N^2$ for $1\le n\le N$.",
     # (the two numbers are bound in the other order)
     r"Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\ne f(y)$ for all real numbers $x\ne y$. Then $f$ is injective.",
