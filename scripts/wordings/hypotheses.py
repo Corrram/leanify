@@ -190,9 +190,13 @@ def names(letter, sentence, text="", number=False):
     return re.search(re.escape(letter) + r"(?!'|\^\*|\^\+)", re.sub(r"\\[a-zA-Z]+", " ", formulas)) is not None
 
 
-def bound(letter, sentence):
-    """Whether the sentence introduces the letter itself: an earlier hypothesis is not about this one. In a range, `$x^2\\neq7$ for every
-    $x\\in\\{3\\}$`, or in `there is $x\\in A$ such that $f(x)>1$ and $f(x)<4$`, where no comma parts a statement about the earlier letter."""
+def bound(letter, sentence, earlier):
+    """Whether the sentence introduces the letter itself: a hypothesis about the letter of the earlier sentence is not about this one. In a range,
+    `$x^2\\neq7$ for every $x\\in\\{3\\}$`, or in `there is $x\\in A$ such that $f(x)>1$ and $f(x)<4$`, where no comma parts a statement about the
+    earlier letter."""
+    # `There are integers $a<b$ …` after `Let $a$ be a real number.`: the noun says more than the earlier one, so this is another `$a$`
+    if "integer" not in earlier and re.search(r"\b[Tt]here are integers \$" + re.escape(letter) + r"\s*<", sentence):
+        return True
     phrase = r"\$" + re.escape(letter) + r"\\in\b"
     if re.search(r"\b(?:[Ff]or )?(?:[Ee]very|[Aa]ll|[Ee]ach|[Aa]ny) " + phrase + r"|\bthere (?:is|are|exists?) (?:no )?" + phrase + "[^,]*$", sentence):
         return True
@@ -223,7 +227,7 @@ def extended(text):
         if re.match(r"\s*(?:%vocab \S+\n)?(?:Let|Fix)\b", sentence):
             for letter, hypothesis in introduced(sentence.split("\n")[-1]):
                 number = hypothesis.endswith("\\neq 17$")
-                if letter not in seen and names(letter, last, text, number) and not bound(letter, last):
+                if letter not in seen and names(letter, last, text, number) and not bound(letter, last, sentence):
                     seen.add(letter)
                     yield "".join(parts[:-1]).rstrip() + " Suppose that " + hypothesis + ". " + last.strip()
 

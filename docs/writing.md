@@ -14742,6 +14742,7 @@ These sentences are read, and an author may mean something else:
 | `$f(x)=0$ for all $\lvert x\rvert>1$` | `$f(x)=0$ for $\lvert x\rvert>1$` |
 | `Then $x\le0$ for every real number $x$ such that for every $\varepsilon>0$ we have $x<\varepsilon$.` | `Let $x$ be a real number such that for every $\varepsilon>0$ we have $x<\varepsilon$. Then $x\le0$.` |
 | `There are no integers $m<k<m+1$.` | `There are no integers $m$ and $k$ with $m<k<m+1$.` |
+| `Let $a<b$ and $c>0$ be integers.` and `If $a<b$ and $c$ are integers, then …` after `Let $a$ be a real number.` | `Let $b>a$ and $c>0$ be integers.` for the older `$a$`; else another letter, or `Let $a$, $b$ and $c$ be integers with $a<b$ and $c>0$.` in place of both sentences |
 | `for all integers $k$ between $n$ and $2n$`, `for all integers $1\le i,j\le n$` | `for all integers $k$ with $n\le k\le2n$`, `for all integers $i$ and $j$ with $1\le i\le n$ and $1\le j\le n$` |
 | `Let $a>1$ be a real number. Let $a<x<y$ be real numbers.` | `Let $a>1$ be a real number. Let $x<y$ be real numbers with $x>a$.` |
 | `$x>0$ for all $x>y>a$`, where nothing says what `y` is; `$x>0$ for some $2a<x$`; `$x>0$ for all $x$ with $a<x<\infty$` | `… for all $x$ and $y$ with $x>y>a$`, `… for some $x>2a$`, `… for all $x>a$` |
