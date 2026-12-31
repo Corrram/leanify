@@ -258,7 +258,7 @@ checks the glossary and author workflow. The kernel checks the shared vocabulary
 in a separate job (`bash scripts/ci.sh audit-prepare`). Nine audit jobs reuse it after
 Lake checks its dependencies (`SHARD=K/9 bash scripts/ci.sh audit`). They need only
 the native compiler and the compiled articles. Pull requests sample the ledger
-(`BUILD_SAMPLE=10`, `AUDIT_SAMPLE=10`) and include directly edited articles, subject
+(`BUILD_SAMPLE=10`, `AUDIT_SAMPLE=100`) and include directly edited articles, subject
 to the audit memory budget. A change confined to ledger fixtures skips unrelated
 ledger fixtures. Main and on-demand runs use the full lists, and the nightly run
 covers the audit. CI keeps the build of the checker across runs, and two small records: the

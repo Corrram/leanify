@@ -27,6 +27,25 @@ def classify(paths):
     return local, changed
 
 
+# What Leanify writes itself. A change of the compiler can rewrite these files in thousands of
+# fixtures whose sources stay as they are.
+GENERATED = {"article.leanify.json", "article.leanify.md", "article.leanify.tex", "check.txt"}
+REGENERATED_LIMIT = 50
+
+
+def without_regenerated(local, changed, paths):
+    """Leave a ledger that was written again to the ordinary sample.
+
+    With a shared change every saved reading is compared anyway, so fixtures without an edited
+    source need no build and audit of their own when there are more than REGENERATED_LIMIT.
+    """
+    if local:
+        return changed
+    edited = {p.split("/")[1] for p in paths
+              if p.startswith("tests/Gap") and p.split("/", 2)[-1] not in GENERATED}
+    return changed if len(changed - edited) <= REGENERATED_LIMIT else changed & edited
+
+
 def selected(name, local, changed):
     return not local or not name.startswith("Gap") or name in changed
 
@@ -87,7 +106,9 @@ def affected_paths(base, head="HEAD"):
 
 
 def main():
-    local, changed = classify(affected_paths(sys.argv[1]))
+    paths = affected_paths(sys.argv[1])
+    local, changed = classify(paths)
+    changed = without_regenerated(local, changed, paths)
     print("local" if local else "shared")
     for name in sorted(changed):
         print(name)

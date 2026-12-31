@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts.check_certificates import build_proofs, compare, fixture, generate
-from scripts.ci_scope import classify, selected, version_only_reports
+from scripts.ci_scope import classify, selected, version_only_reports, without_regenerated
 
 
 @unittest.skipUnless(sys.platform.startswith("linux"), "the workflow runs on Linux")
@@ -92,6 +92,16 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue(selected("Graphs", local, names))
         self.assertTrue(selected("GapB", local, names))
         self.assertFalse(selected("GapC", local, names))
+
+    def test_a_regenerated_ledger_is_left_to_the_sample(self):
+        reports = {f"tests/Gap{i}/{f}" for i in range(60) for f in ("check.txt", "article.leanify.json")}
+        paths = reports | {"Leanify/Doc.lean", "tests/Gap3/Proofs.lean", "tests/GapNew/article.tex"}
+        local, changed = classify(paths)
+        self.assertEqual(without_regenerated(local, changed, paths), {"Gap3", "GapNew"})
+        few = {"Leanify/Doc.lean", "tests/Gap1/check.txt"}
+        self.assertEqual(without_regenerated(*classify(few), few), {"Gap1"})
+        # (without a shared change the readings are narrowed to these fixtures, so all stay)
+        self.assertEqual(len(without_regenerated(*classify(reports), reports)), 60)
 
     def test_shared_or_unknown_changes_keep_broad_suite(self):
         for other in ("Leanify/Vocab.lean", "lakefile.toml", "tests/GapA/shared.tex",
