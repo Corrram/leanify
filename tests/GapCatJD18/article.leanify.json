@@ -185,7 +185,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapCatJD18",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD18.Proofs",
  "definitions": [],
  "claims":
@@ -243,7 +243,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall a\\in Y,\\ \\operatorname{source}(t(a))(z)\\land \\operatorname{target}(t(a))(z)),\\ \\forall a\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in Y,\\ \\operatorname{source}(a(b))(s)\\land \\operatorname{target}(a(b))(s)),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ t=\\operatorname{JDTrivAction}(q\\mapsto \\top)(z)\\Rightarrow \\operatorname{JDActionOn}(z)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall a\\in Y,\\ \\operatorname{source}(t(a))(z)\\land \\operatorname{target}(t(a))(z)),\\ \\forall a\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in Y,\\ \\operatorname{source}(a(b))(s)\\land \\operatorname{target}(a(b))(s)),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ t=\\operatorname{JDTrivAction}(Y)(z)\\Rightarrow \\operatorname{JDActionOn}(z)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -289,7 +289,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ y(t)\\Rightarrow \\operatorname{JDSubgroupoidObjs}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ y(t)\\Rightarrow \\operatorname{JDSubgroupoidObjs}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -312,7 +312,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\operatorname{JDNormalSubgroupoid}(b\\mapsto \\top)(y)\\Rightarrow \\operatorname{JDWideSubgroupoid}(b\\mapsto \\top)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\operatorname{JDNormalSubgroupoid}(X)(y)\\Rightarrow \\operatorname{JDWideSubgroupoid}(X)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -335,7 +335,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\operatorname{JDWideSubgroupoid}(b\\mapsto \\top)(y)\\Rightarrow y(\\mathrm{id}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\operatorname{JDWideSubgroupoid}(X)(y)\\Rightarrow y(\\mathrm{id}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -358,7 +358,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\operatorname{JDSubgroupoid}(b\\mapsto \\top)(\\operatorname{JDFullSubgroupoid}(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\operatorname{JDSubgroupoid}(X)(\\operatorname{JDFullSubgroupoid}(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -381,7 +381,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(z\\mapsto \\top)(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in \\operatorname{ArrowsOf}(X),\\ y(b)\\Leftrightarrow \\operatorname{JDFullSubgroupoid}(a)(b)),\\ \\operatorname{JDSubgroupoidObjs}(y)=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(X)\\Rightarrow \\forall y\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{JDSubgroupoid}(X)(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in \\operatorname{ArrowsOf}(X),\\ y(b)\\Leftrightarrow \\operatorname{JDFullSubgroupoid}(a)(b)),\\ \\operatorname{JDSubgroupoidObjs}(y)=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -404,7 +404,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\operatorname{Finite}(\\operatorname{fibre}(s\\mapsto \\top)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\operatorname{Finite}(\\operatorname{fibre}(Y)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -427,7 +427,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall z\\in X\\text{ with }\\operatorname{IsInitialObject}(z),\\ \\operatorname{fibre}(s\\mapsto \\top)(z)=(s\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.PreGaloisCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\land \\operatorname{JDFiberFunctorOf}(X)(Y)\\Rightarrow \\forall z\\in X\\text{ with }\\operatorname{IsInitialObject}(z),\\ \\operatorname{fibre}(Y)(z)=(s\\in Y\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",

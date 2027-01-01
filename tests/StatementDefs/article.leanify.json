@@ -484,7 +484,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "StatementDefs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "StatementDefs.Proofs",
  "definitions":
  [{"wellDefined": "∀ (x : ℝ), 0 < x → ∀ (x : ℝ), 0 < x → ¬2 = 0",
@@ -883,7 +883,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ 1<y(x)",
+   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ 1<\\operatorname{y9}(x)",
    "rank": 0,
    "premises": [],
    "note": "",

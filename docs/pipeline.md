@@ -15,14 +15,19 @@ argument still needs work.
 
 | Stage | Command | What it gives |
 | --- | --- | --- |
-| compile | `#leanify_article Foo "article.tex" "fnv1a64:…" with V` | `Foo.source` and `Foo.doc`: the article and its compilation by `compileArticle V`, run by Lean's evaluator in about a second. The audit has the kernel evaluate the compiler too. |
+| compile | `#leanify_article Foo "article.tex" "fnv1a64:…" with V` | `Foo.source` and `Foo.doc`: the article and its compilation by `compileArticle V`, run by Lean's evaluator in seconds. The audit has the kernel evaluate the compiler too. |
 | state | `#leanify_semantics Foo "article.tex"` | Every definition as a Lean constant (`Foo.nu`, `Foo.D`, …), every claim as a proposition (`Foo.claimK`) with its definedness condition (`Foo.meaningfulK`), each tied to the compiled document by an `rfl` theorem that the kernel checks (`Foo.env`, `Foo.holdsK`, `Foo.welldefI`). It also states the proof obligations `Foo.obligationK`, and `Foo.satisfiableK` for the hypotheses of the claims. |
 | justify | your Lean proofs `J.proofK : Foo.obligationK`, `J.definedI : Foo.wellDefinedI`, `J.satisfiedK : Foo.satisfiableK` | Ordinary Lean proofs. |
-| certify | `#leanify_certify Foo "article.tex" using J` | `Foo.certificate`, checked by the kernel: every justified claim holds, premises are verified and acyclic, every definition is well defined, and claims derived in the text pass the citation audit. Exports `Foo.verifiedK : Foo.meaningfulK ∧ Foo.claimK` and writes the reports. |
+| certify | `#leanify_certify Foo "article.tex" using J` | `Foo.certificate`, checked by the kernel: every justified claim holds, premises are verified and acyclic, every definition is well defined or named as assumed to be, and claims derived in the text pass the citation audit. Exports `Foo.verifiedK : Foo.meaningfulK ∧ Foo.claimK` and writes the reports. |
 
 `compileArticle` is an ordinary, total Lean function of the file's contents, so
 the readable statements depend on nothing but the text (and the vocabulary, see
 [vocabularies](vocabularies.md)).
+
+A sentence is read as a whole or not at all. Some of its words may state nothing that a claim can
+say, such as a reason in words. Where such words can stand, the compiler reads the sentence once
+more without them. If this gives the same claims, `Foo.doc` keeps the place of the words, and every
+report lists them ([Words that no claim says](writing.md#words-that-no-claim-says)).
 
 The pin `"fnv1a64:…"` is the hash of the article. Lake does not track the
 `.tex` file, so an edited article must change the Lean file to be recompiled.
@@ -60,7 +65,7 @@ holds, and whether its reading is what its source proves, is for the reader to c
 
 That `Foo.doc` is the compilation of the article is, by default, the result of
 running the compiler: `#leanify_article` evaluates `compileArticle` like any
-program. This is what makes a compile take a second. It trusts Lean's evaluator
+program. This is what makes a compile take only seconds. It trusts Lean's evaluator
 for that one computation, and it trusts the grammar, as every reading does: the
 grammar is what says what a sentence means, and the readings it gives are
 printed for you to read (`--claims`, `\leanifyreadings`, the reports).
@@ -83,10 +88,16 @@ theorem Note.Audit.built : compileArticle Note.vocab Note.source = some Note.doc
 ```
 
 which the kernel accepts only if the source and the document of your build are
-the ones it computed. It takes from half a minute for a note to a few minutes
-for a long article (`set_option leanify.chunk n` sets the number of sentences
-in one kernel check, `set_option leanify.timing "file"` records the time of every
-stage). Run it before you submit, and in CI.
+the ones it computed. Run it before you submit, and in CI.
+
+How long it takes depends first on the vocabulary: before the kernel reads a sentence, it
+checks the lists of every field that the article uses. An article that names no field uses
+all of them. So a note that names the two or three fields it needs is faster than the same
+note without them: the note of the tutorial takes 3 minutes and 9 GB of memory with two
+fields, and 9 minutes and 13 GB with all of them. [`leanify fields`](reference.md#leanify-fields)
+finds the fields that an article needs. After that the time grows with the sentences, by about
+4 seconds for each sentence of that note, and with the types that they bind. `set_option leanify.chunk n` sets the number of sentences in one kernel check,
+and `set_option leanify.timing "file"` records the time of every stage.
 
 ## Definedness
 
@@ -107,14 +118,16 @@ TCCs. A claim means `defined ∧ claim`. The condition includes:
 * exactly one solution of a definite description ("the $b$ with $e_b=e$").
 
 So `1/0 = 0` cannot make a claim true for a conventional reason. `leanify check
---defined` prints the condition of every claim and definition. A condition is asked
+--defined` prints the condition of every claim and definition, `--claims` and `--definitions`
+their readings. A condition is asked
 once: a guard about an argument already asks that the argument is defined.
 
 ## Justifications and the citation audit
 
 `obligationK` is `P_{j₁} → … → P_{jₙ} → meaningfulK ∧ claimK`, where the `jᵢ`
 are the premises the text gives claim `K`: the citations of its sentence, and
-for a proof sentence the earlier sentences of the proof. Two tactics help:
+for a proof sentence the earlier sentences of the proof and the results that they
+cite. Two tactics help:
 
 * `intro_premises` introduces each premise `J` as `mJ`/`cJ`;
 * `definedness [facts]` proves definedness conditions.
@@ -125,8 +138,8 @@ justification. Every constant it uses must come from Lean or mathlib, from
 Leanify, from the compiled article, or from helper declarations in the
 justification modules, which are audited recursively. It may not be the
 justification of another claim (`J.proofN`, `J.refuteN`) that is not among the
-claim's premises. A proof sentence therefore cannot be justified by a result it
-does not cite. The audit does not bound the length of the Lean argument
+claim's premises. A proof sentence therefore cannot be justified by a result that
+neither it nor an earlier sentence of its proof cites. The audit does not bound the length of the Lean argument
 for a step: a step that the text makes in one line may need a long Lean proof,
 with helper lemmas of its own. So the certificate measures it: it tries one
 fixed tactic, `leanify_step`, on every claim derived in the text, and reports
@@ -136,12 +149,15 @@ otherwise. A result with an argument among its steps is *argued*, not
 out more than routine steps. A claim that follows a sentence of its result or
 proof which is not read is verified *as read*: its reading has the hypotheses of
 the sentences that are read, and the reports name it and count it apart
-([What a verified claim does not say](reference.md#what-a-verified-claim-does-not-say)).
+([What a verified claim does not say](certificates.md#what-a-verified-claim-does-not-say)).
 Claims without a
 compiled proof (cited theorems, displayed formulas) may use any Lean proof:
 typically a companion development, connected by proved bridge theorems. The
 certificate permits only the axioms `propext`, `Classical.choice` and
-`Quot.sound`.
+`Quot.sound`, one axiom `Foo.Quoted.claimK` for each result that the article quotes from
+the literature, and one axiom `Foo.Assumed.wellDefinedI` for each definition without a proof
+that it is well defined ([Definitions that are assumed to be well
+defined](certificates.md#definitions-that-are-assumed-to-be-well-defined)).
 
 Not every claim needs a justification. A claim without one, or whose proof
 still uses `sorry`, is *unverified*, and so is every claim that rests on an
@@ -164,7 +180,7 @@ for the certificate, and it is reported for every statement.
 
 * `article.leanify.json`: every sentence (position, environment, outcome),
   definition and claim (formal reading, Lean statement, premises, status
-  `text`, `companion`, `unverified` or `refuted`, justification, why an
+  `text`, `companion`, `quoted`, `unverified` or `refuted`, justification, why an
   unverified claim is not verified, whether a derived claim is a standard step,
   and whether the hypotheses of a statement are shown to hold together). Read by the web reader and by
   `scripts/leanify_diagnostics.py`.
@@ -211,6 +227,6 @@ compilation. Outside the proof are: the fixed readings of the grammar's
 constructions (documented in `Leanify/Grammar.lean` and `Leanify/Doc.lean`; they
 are the readings of a version of Leanify, which the reports and
 `\leanifyreadings` name),
-the vocabulary and its model (large: review the entries that the article uses, which its
-report names), and the presentation
+the vocabulary and its model (large: review the entries that the article uses, which
+`leanify check --entries` lists with their Lean names), and the presentation
 (the PDF, KaTeX typesetting of formal readings and the HTML reader).

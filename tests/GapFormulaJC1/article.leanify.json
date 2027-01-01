@@ -497,7 +497,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapFormulaJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFormulaJC1.Proofs",
  "definitions": [],
  "claims":
@@ -620,7 +620,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{QCTheoryOf},\\ \\forall z\\in \\operatorname{QCFormulaOf}(X),\\ \\forall s\\in \\operatorname{QCFormulaOf}(X),\\ \\operatorname{FormulaLang}(z)=\\operatorname{TheoryLang}(y)\\Rightarrow s=\\operatorname{FormulaToPrenex}(z)\\Rightarrow \\operatorname{FormulaEquivalentModulo}(s)(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{QCTheoryOf},\\ \\forall z\\in \\operatorname{QCFormulaOf}(X),\\ \\forall s\\in \\operatorname{QCFormulaOf}(X),\\ \\operatorname{FormulaLang}(z)=\\operatorname{TheoryLang}(y)\\land s=\\operatorname{FormulaToPrenex}(z)\\Rightarrow \\operatorname{FormulaEquivalentModulo}(s)(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -733,7 +733,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{QFirstOrderStructure}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\text{ with }a=(b\\mapsto t(s(b))),\\ \\forall b\\in \\operatorname{JCTermOf}(X),\\ \\forall p\\in \\operatorname{JCTermOf}(Y),\\ \\forall q\\in Z,\\ p=\\operatorname{TermRelabel}(b)(s)\\Rightarrow \\operatorname{TermHasValue}(q)(a)(b)\\Rightarrow \\operatorname{TermHasValue}(q)(t)(p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{QFirstOrderStructure}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\text{ with }a=(b\\mapsto t(s(b))),\\ \\forall b\\in \\operatorname{JCTermOf}(X),\\ \\forall p\\in \\operatorname{JCTermOf}(Y),\\ \\forall q\\in Z,\\ p=\\operatorname{TermRelabel}(b)(s)\\land \\operatorname{TermHasValue}(q)(a)(b)\\Rightarrow \\operatorname{TermHasValue}(q)(t)(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -756,7 +756,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{QFirstOrderStructure}(X)\\Rightarrow \\forall y\\in \\operatorname{QCTheoryOf},\\ \\forall z\\in \\operatorname{JCSentenceOf}\\text{ with }y=\\operatorname{CompleteTheory}((s\\mapsto \\top))\\land \\operatorname{SentenceIn}(y)(z),\\ \\operatorname{SentenceTrue}(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{QFirstOrderStructure}(X)\\Rightarrow \\forall y\\in \\operatorname{QCTheoryOf},\\ \\forall z\\in \\operatorname{JCSentenceOf}\\text{ with }y=\\operatorname{CompleteTheory}(X)\\land \\operatorname{SentenceIn}(y)(z),\\ \\operatorname{SentenceTrue}(X)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -779,7 +779,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{QFirstOrderStructure}(X)\\Rightarrow \\forall y\\in \\operatorname{JCSentenceOf}\\text{ with }\\operatorname{SentenceTrue}(z\\mapsto \\top)(y),\\ \\neg \\operatorname{SentenceTrue}(z\\mapsto \\top)(\\operatorname{SentenceNot}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{QFirstOrderStructure}(X)\\Rightarrow \\forall y\\in \\operatorname{JCSentenceOf}\\text{ with }\\operatorname{SentenceTrue}(X)(y),\\ \\neg \\operatorname{SentenceTrue}(X)(\\operatorname{SentenceNot}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -801,7 +801,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{QFirstOrderStructure}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{QCFormulaOf}(X)\\text{ with }\\operatorname{FormulaRealize}(z)(s),\\ \\operatorname{SentenceTrue}(t\\mapsto \\top)(\\operatorname{SentenceExClosure}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{QFirstOrderStructure}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{QCFormulaOf}(X)\\text{ with }\\operatorname{FormulaRealize}(z)(s),\\ \\operatorname{SentenceTrue}(Y)(\\operatorname{SentenceExClosure}(s))",
    "rank": 0,
    "premises": [],
    "note": "",

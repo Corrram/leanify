@@ -30,7 +30,8 @@ in turn. It may not use the justification (`J.proofN`, `J.refuteN`) of a claim
 that is not among its premises, directly or through a helper: its premises are
 the hypotheses of its obligation, and another result has to be cited in the
 text. The certificate and every refutation may use only the axioms
-`propext`, `Classical.choice` and `Quot.sound`.
+`propext`, `Classical.choice` and `Quot.sound`, and the axioms for what the article assumes:
+`NS.Quoted.claimK` for a result that it quotes, and `NS.Assumed.wellDefinedI` as below.
 
 ### Definitions that are assumed to be well defined
 
@@ -41,13 +42,13 @@ So a definition without a proof `J.definedI` (or with `sorry` in it) does not st
 certificate: the axiom `NS.Assumed.wellDefinedI` stands for the proof, as
 `NS.Quoted.claimK` stands for a quoted result. The certificate then holds *given* that
 these definitions are well defined. The build names them (`3 definitions are assumed to
-be well defined: 6 (R), …`), the summary counts them apart (`33 definitions well
+be well defined: 6 (R), …`), the summary and the reports count them apart (`33 definitions well
 defined, 3 assumed to be`), and in `article.leanify.json` their `justification` is the
 axiom. An article is fully certified when no definition is assumed.
 
 ### What a verified claim does not say
 
-Three things are reported next to the status of a claim, because a proof without
+Four things are reported next to the status of a claim, because a proof without
 `sorry` does not show them.
 
 **The claim is the claim of the text.** A claim is read with the variables and
@@ -65,6 +66,21 @@ names their lines, and the summaries count a verified claim of this kind apart,
 as *verified as read*. The result itself is not affected where its mark is
 already cautious: a statement with an unread sentence is *partly checked*, and a
 result is *derived* only from a proof that is read completely.
+
+The list does not have the unread sentences of the running text. Where such a sentence
+introduces a letter (`Let $M$ be the wibble of $G$.`), a result that uses `M` is refused, and
+not read about a new `M` ([Letters that nothing
+introduces](writing.md#letters-that-nothing-introduces)). Any other condition that only an
+unread sentence of the running text states is not in the claims. The common ones are findings: a
+convention about all objects of a kind (`Throughout, all groups are finite.`), at each result that
+introduces such an object without the words, one about all letters (`All variables are positive.`),
+at each result that does not say what its letters are, and an assumption about a letter that the
+text has introduced (`Assume that $c$ is a wibble.`). State them in each result.
+
+**No words are passed over.** A claim is made without the words that state nothing a claim can say, such
+as a reason in words or an informal statement before `that is`. The report lists them at the
+result, and the summary has their number
+([Words that no claim says](writing.md#words-that-no-claim-says)).
 
 **The hypotheses can hold.** A statement `for every x with P(x), Q(x)` is true
 if no `x` has `P`: a mistyped hypothesis (`$0<x<0$`) makes every conclusion
@@ -100,7 +116,7 @@ reservation that the report names.
 | Tactic | Does |
 | --- | --- |
 | `intro_premises` | Unfolds `obligationK` and introduces every premise `J` as `mJ : meaningfulJ` and `cJ : claimJ`. |
-| `definedness [h₁, …]` | Proves a definedness condition (`meaningfulK`, `wellDefinedI`): divisions by nonzero terms, arguments in their domains. Its leaves are hypotheses, numeric side conditions, bounds of points of an interval, products and powers that are not zero, a strict case or its endpoint (from the weak inequality), a witness that a hypothesis gives, a value of a definition of the article in each of its cases, and the facts of the vocabulary (`leanify_facts`). Give it the facts it cannot find. |
+| `definedness [h₁, …]` | Proves a definedness condition (`meaningfulK`, `wellDefinedI`): divisions by nonzero terms, arguments in their domains. Its leaves are hypotheses, numeric side conditions, bounds of points of an interval, products and powers that are not zero, a strict case or its endpoint (from the weak inequality), a witness that a hypothesis gives, a value of a definition of the article in each of its cases, and the facts of the vocabulary (`leanify_facts`). It also proves `∃ (_ : Finite V), φ` (a type that the result asks to be finite) from a hypothesis or an instance, and finds an object that several hypotheses speak of. Give it the facts it cannot find. |
 | `leanify_part` | Closes a goal that is a side of a hypothesis: of the conjunction that the hypothesis is once its definitions are unfolded (that `C` is a distribution function, from the hypothesis that `C` is a copula of the article). `definedness` uses it. |
 | `leanify_facts` | Closes a leaf of a definedness condition with a fact of the model of the vocabulary. A library gives its rules with `macro_rules`; `definedness` uses it. For the unit square: an integral against a distribution function `F` of an expression in `F` and the coordinates that `fun_prop` finds measurable and `nlinarith` bounds by `4`, and the probability of a comparison of two expressions in the terms of a sample (`leanify_sample_event`). Also for the unit square: a continuous function on `[0,1]` is integrable, a continuous function on the square is integrable for a coupling, `Y Z` and `Y F_Y(Y)` are integrable for a joint law with an integrable `Y`, a graph `{x : (x, T(x)) ∈ A}` of a Borel map is a Borel set, and a function given by cases on comparisons with continuous cases is interval integrable (`leanify_piecewise`). An article adds its own rules the same way (that its named copulas are copulas, say). |
 | `leanify_points`, `leanify_pinch`, `leanify_neq`, `leanify_unfold`, `leanify_arith` | The steps of `definedness` for arithmetic leaves: the bounds `0 ≤ x ≤ 1` of the points of an interval with `linarith`; two cases that meet in a point (`x ≤ c` and `c ≤ x` give `x = c`, then computation); an excluded point that the bounds force; the definitions of the article unfolded one level; and `linarith`, `positivity`, or `nlinarith` with the quotients cleared. |

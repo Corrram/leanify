@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAlgebraicBasisFiltration",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAlgebraicBasisFiltration.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{AlgebraicFiltrationBefore}=\\operatorname{AlgebraicFiltrationInitial}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{AlgebraicFiltrationStage}(X)(Y),\\ \\operatorname{AlgebraicFiltrationBefore}(z)=\\operatorname{AlgebraicFiltrationInitial}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{AlgebraicFiltrationSuccessor}=\\operatorname{AlgebraicFiltrationAdjoined}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{AlgebraicFiltrationStage}(X)(Y),\\ \\operatorname{AlgebraicFiltrationSuccessor}(z)=\\operatorname{AlgebraicFiltrationAdjoined}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

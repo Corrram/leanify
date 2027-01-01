@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSplitShortHomology",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSplitShortHomology.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{SplitShortComplexCycles}=\\operatorname{SplitShortComplexFirst}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{SplitShortComplexChoice}(X),\\ \\operatorname{SplitShortComplexCycles}(y)=\\operatorname{SplitShortComplexFirst}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{SplitShortComplexOpcycles}=\\operatorname{SplitShortComplexLast}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{SplitShortComplexChoice}(X),\\ \\operatorname{SplitShortComplexOpcycles}(y)=\\operatorname{SplitShortComplexLast}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{SplitShortComplexLeft}=\\operatorname{SplitShortComplexRight}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{SplitShortComplexChoice}(X),\\ \\operatorname{SplitShortComplexLeft}(y)=\\operatorname{SplitShortComplexRight}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

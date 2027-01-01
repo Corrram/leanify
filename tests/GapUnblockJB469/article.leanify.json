@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJB469",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB469.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\operatorname{spectralImage}=\\operatorname{spectralLinear}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSpectralInputOf}(X),\\ \\operatorname{spectralImage}(y)=\\operatorname{spectralLinear}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\operatorname{spectralId}=\\operatorname{spectralBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSpectralEnclosureOf}(X),\\ \\operatorname{spectralId}(y)=\\operatorname{spectralBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\operatorname{spectralUnitValue}=\\operatorname{spectralDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSpectralUnitOf}(X),\\ \\operatorname{spectralUnitValue}(y)=\\operatorname{spectralDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

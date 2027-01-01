@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB2150",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB2150.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\operatorname{metricGluingInclusionFirst}=\\operatorname{metricGluingInclusionSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBMetricGluingInclusionOf}(X),\\ \\operatorname{metricGluingInclusionFirst}(y)=\\operatorname{metricGluingInclusionSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

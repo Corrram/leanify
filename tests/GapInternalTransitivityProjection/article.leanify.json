@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalTransitivityProjection",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInternalTransitivityProjection.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3263QMapped}=\\operatorname{NewCat3263QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3263QInputOf}(X),\\ \\operatorname{NewCat3263QMapped}(y)=\\operatorname{NewCat3263QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

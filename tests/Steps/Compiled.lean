@@ -13,4 +13,4 @@ and then `lake build`. -/
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-#leanify_article Steps "article.tex" "fnv1a64:2c5e073f0e2ba4b6"
+#leanify_article Steps "article.tex" "fnv1a64:59a181416aecfdc9"

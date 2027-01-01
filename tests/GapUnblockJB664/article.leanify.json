@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB664",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB664.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{matrixAutoValue}=\\operatorname{matrixLinearValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JBUnitMatrixOf}(X),\\ \\operatorname{matrixAutoValue}(y)=\\operatorname{matrixLinearValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{matrixPermutation}=\\operatorname{columnPermutation}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JBPermutedColumnOf}(X),\\ \\operatorname{matrixPermutation}(y)=\\operatorname{columnPermutation}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

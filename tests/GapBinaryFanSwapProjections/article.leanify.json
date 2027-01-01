@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBinaryFanSwapProjections",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBinaryFanSwapProjections.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BiFaSwpQMapped}=\\operatorname{BiFaSwpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBiFaSwpQInputOf}(X),\\ \\operatorname{BiFaSwpQMapped}(y)=\\operatorname{BiFaSwpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

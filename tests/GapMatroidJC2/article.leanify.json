@@ -159,7 +159,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapMatroidJC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMatroidJC2.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MatroidCircuit}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\text{ with }z(t),\\ s(t)),\\ \\operatorname{MatroidDep}(y)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MatroidCircuit}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\text{ with }z(t),\\ s(t)),\\ \\operatorname{MatroidDep}(y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MatroidBase}(y)(z),\\ \\operatorname{MatroidSpanning}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MatroidBase}(y)(z),\\ \\operatorname{MatroidSpanning}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MatroidBase}(y)(z),\\ \\operatorname{MatroidCoindep}(y)(s\\mapsto \\neg z(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MatroidBase}(y)(z),\\ \\operatorname{MatroidCoindep}(y)(s\\mapsto \\neg z(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(z),\\ \\operatorname{MatroidRkFinite}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(z),\\ \\operatorname{MatroidRkFinite}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -259,7 +259,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(s\\mapsto \\top)(z),\\ \\forall s\\in X,\\ z=\\operatorname{MatroidDual}(y)\\Rightarrow (\\operatorname{MatroidColoop}(z)(s)\\Leftrightarrow \\operatorname{MatroidLoop}(y)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(z),\\ \\forall s\\in X,\\ z=\\operatorname{MatroidDual}(y)\\Rightarrow (\\operatorname{MatroidColoop}(z)(s)\\Leftrightarrow \\operatorname{MatroidLoop}(y)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -281,7 +281,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MatroidFlat}(y)(z),\\ \\forall s\\in X\\text{ with }\\operatorname{MatroidLoops}(y)(s),\\ z(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MatroidFlat}(y)(z),\\ \\forall s\\in X\\text{ with }\\operatorname{MatroidLoops}(y)(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -303,7 +303,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\operatorname{MatroidColoops}(\\operatorname{MatroidDual}(y))=\\operatorname{MatroidLoops}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\operatorname{MatroidColoops}(\\operatorname{MatroidDual}(y))=\\operatorname{MatroidLoops}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

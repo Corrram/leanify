@@ -484,7 +484,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapAlgebraColimits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAlgebraColimits.Proofs",
  "definitions": [],
  "claims":
@@ -675,7 +675,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\operatorname{CartanRealisationPair}=\\operatorname{CartanRealisationEntry}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{CartanRealisationData}(X)(Y),\\ \\operatorname{CartanRealisationPair}(z)=\\operatorname{CartanRealisationEntry}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJB978",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB978.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{simplicialIndexFamilyValue}=\\operatorname{simplicialIndexFamilyBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSimplicialIndexFamilyOf}(X),\\ \\operatorname{simplicialIndexFamilyValue}(y)=\\operatorname{simplicialIndexFamilyBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

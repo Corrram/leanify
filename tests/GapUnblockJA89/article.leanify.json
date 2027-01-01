@@ -250,7 +250,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJA89",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA89.Proofs",
  "definitions": [],
  "claims":
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{ROrientedOf}(Y)(X)(Z)\\land \\operatorname{Module.Finite}(X)(Z)\\Rightarrow \\forall s\\in Z\\to Z\\text{ with }\\operatorname{Linear}(s),\\ \\forall t\\in X\\text{ with }t=\\operatorname{det}(s),\\ \\lvert (a\\mapsto \\top)\\rvert=\\dim(a\\mapsto \\top)\\Rightarrow (\\operatorname{JAOrientationPreserving}(s)\\Leftrightarrow 0<t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{ROrientedOf}(Y)(X)(Z)\\land \\operatorname{Module.Finite}(X)(Z)\\Rightarrow \\forall s\\in Z\\to Z\\text{ with }\\operatorname{Linear}_{X}(s),\\ \\forall t\\in X\\text{ with }t=\\operatorname{det}_{X}(s),\\ \\lvert Y\\rvert=\\dim_{X}(Z)\\Rightarrow (\\operatorname{JAOrientationPreserving}_{X,Y}(s)\\Leftrightarrow 0<t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -287,7 +287,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{ROrientedOf}(Y)(X)(Z)\\land \\operatorname{Module.Finite}(X)(Z)\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in Z\\to Z\\text{ with }\\operatorname{JAOrientationPreserving}(s)\\land \\operatorname{JAOrientationPreserving}(t),\\ \\operatorname{JAOrientationPreserving}((a\\mapsto t(s(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{ROrientedOf}(Y)(X)(Z)\\land \\operatorname{Module.Finite}(X)(Z)\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in Z\\to Z\\text{ with }\\operatorname{JAOrientationPreserving}_{X,Y}(s)\\land \\operatorname{JAOrientationPreserving}_{X,Y}(t),\\ \\operatorname{JAOrientationPreserving}_{X,Y}(b\\mapsto t(s(b)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -310,7 +310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(Y)\\land \\operatorname{JAOrientedSpaceOf}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(Z)\\land \\operatorname{Finite}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\operatorname{JARealDimension}(Y)=\\lvert (t\\mapsto \\top)\\rvert\\Rightarrow x=\\operatorname{JAVolume}(s)\\Rightarrow \\lvert x\\rvert\\le \\prod_{t\\in Z}\\lVert s(t)\\rVert",
+   "\\forall x\\in \\mathbb{R},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(Y)\\land \\operatorname{JAOrientedSpaceOf}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(Z)\\land \\operatorname{Finite}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\operatorname{JARealDimension}(Y)=\\lvert Z\\rvert\\land x=\\operatorname{JAVolume}(s)\\Rightarrow \\lvert x\\rvert\\le \\prod_{t\\in Z}\\lVert s(t)\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -334,7 +334,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(Y)\\land \\operatorname{JAOrientedSpaceOf}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(Z)\\land \\operatorname{Finite}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\operatorname{JARealDimension}(Y)=\\lvert (t\\mapsto \\top)\\rvert\\Rightarrow (\\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }\\neg (t=a),\\ \\langle s(t),s(a)\\rangle=0)\\Rightarrow x=\\operatorname{JAVolume}(s)\\Rightarrow \\lvert x\\rvert=\\prod_{t\\in Z}\\lVert s(t)\\rVert",
+   "\\forall x\\in \\mathbb{R},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(Y)\\land \\operatorname{JAOrientedSpaceOf}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(Z)\\land \\operatorname{Finite}(Z)\\Rightarrow \\forall s\\in Z\\to Y,\\ \\operatorname{JARealDimension}(Y)=\\lvert Z\\rvert\\land (\\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }\\neg (t=a),\\ \\langle s(t),s(a)\\rangle=0)\\land x=\\operatorname{JAVolume}(s)\\Rightarrow \\lvert x\\rvert=\\prod_{t\\in Z}\\lVert s(t)\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",

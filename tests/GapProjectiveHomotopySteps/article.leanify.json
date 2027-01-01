@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapProjectiveHomotopySteps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProjectiveHomotopySteps.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{PrjHtSQInitialBoundary}=\\operatorname{PrjHtSQInitialDifference}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPrjHtSQInitialInputOf}(X),\\ \\operatorname{PrjHtSQInitialBoundary}(y)=\\operatorname{PrjHtSQInitialDifference}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{PrjHtSQStepBoundary}=\\operatorname{PrjHtSQStepDifference}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPrjHtSQStepInputOf}(X),\\ \\operatorname{PrjHtSQStepBoundary}(y)=\\operatorname{PrjHtSQStepDifference}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProjectiveLiftComposite",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProjectiveLiftComposite.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3227QMapped}=\\operatorname{NewCat3227QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3227QInputOf}(X),\\ \\operatorname{NewCat3227QMapped}(y)=\\operatorname{NewCat3227QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

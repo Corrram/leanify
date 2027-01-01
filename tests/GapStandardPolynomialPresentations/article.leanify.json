@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapStandardPolynomialPresentations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStandardPolynomialPresentations.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{PreFreePolynomialPresentation}=\\operatorname{CanonicalFreePolynomialPresentation}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{PreFreePolynomialPresentation}(y)=\\operatorname{CanonicalFreePolynomialPresentation}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{SubFreePolynomialPresentation}=\\operatorname{CanonicalFreePolynomialPresentation}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{SubFreePolynomialPresentation}(y)=\\operatorname{CanonicalFreePolynomialPresentation}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

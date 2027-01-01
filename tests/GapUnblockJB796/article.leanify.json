@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJB796",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB796.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{multiTensorLift}=\\operatorname{multiTensorDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBMultiTensorOf}(X),\\ \\operatorname{multiTensorLift}(y)=\\operatorname{multiTensorDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

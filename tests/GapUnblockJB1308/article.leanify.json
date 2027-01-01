@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1308",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1308.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{finiteTensorValue}=\\operatorname{finiteTensorBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFiniteTensorOf}(X),\\ \\operatorname{finiteTensorValue}(y)=\\operatorname{finiteTensorBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

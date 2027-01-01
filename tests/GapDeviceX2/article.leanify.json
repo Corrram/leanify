@@ -627,7 +627,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceX2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceX2.Proofs",
  "definitions": [],
  "claims":
@@ -639,7 +639,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{IsInvertible}(s),\\ \\operatorname{Bijective}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{IsInvertible}_{X}(s),\\ \\operatorname{Bijective}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -751,7 +751,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall s\\in \\operatorname{Polynomial}(X),\\ \\forall t\\in \\operatorname{Polynomial}(X),\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }b=(w\\mapsto \\operatorname{eval₂}(s)(w)(a))(z),\\ \\forall p\\in Y\\text{ with }p=(k\\mapsto \\operatorname{eval₂}(t)(k)(a))(z),\\ \\forall q\\in Y\\text{ with }q=(m\\mapsto \\operatorname{eval₂}(s+t)(m)(a))(z),\\ q=b+p",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall s\\in \\operatorname{Polynomial}(X),\\ \\forall t\\in \\operatorname{Polynomial}(X),\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }b=\\operatorname{eval₂}(s)(z)(a),\\ \\forall p\\in Y\\text{ with }p=\\operatorname{eval₂}(t)(z)(a),\\ \\forall q\\in Y\\text{ with }q=\\operatorname{eval₂}(s+t)(z)(a),\\ q=b+p",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -774,7 +774,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\land \\operatorname{Module.Free}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{Algebra.norm}(z),\\ z=1\\Rightarrow s=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\land \\operatorname{Module.Free}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{Algebra.norm}_{X}(z),\\ z=1\\Rightarrow s=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -798,7 +798,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\land \\operatorname{Module.Free}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{Algebra.trace}(z),\\ z=0\\Rightarrow s=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\land \\operatorname{Module.Free}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{Algebra.trace}_{X}(z),\\ z=0\\Rightarrow s=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -821,7 +821,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{counit}(z),\\ z=0\\Rightarrow s=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{counit}_{X}(z),\\ z=0\\Rightarrow s=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -843,7 +843,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{HopfAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }s=\\operatorname{antipode}(z),\\ z=0\\Rightarrow s=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{HopfAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }s=\\operatorname{antipode}_{X}(z),\\ z=0\\Rightarrow s=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -865,7 +865,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Linear}(z),\\ \\operatorname{Monic}(\\operatorname{charpoly}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Linear}_{X}(z),\\ \\operatorname{Monic}(\\operatorname{charpoly}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -888,7 +888,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\text{ with }t=\\operatorname{inverse}(s),\\ \\operatorname{IsInvertible}(s)\\Rightarrow \\forall a\\in Y,\\ t(s(a))=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Y\\text{ with }(\\forall a\\in Z,\\ t(a)=\\operatorname{inverse}_{X}(s)(a)),\\ \\operatorname{IsInvertible}_{X}(s)\\Rightarrow \\forall a\\in Y,\\ t(s(a))=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -934,7 +934,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(s),\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{projection}(t)(z)(s),\\ a=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{X}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{X}(s),\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{projection}_{X}(t)(z)(s),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",

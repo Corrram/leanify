@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSumCofanLeftComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSumCofanLeftComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SuCfLeCQMapped}=\\operatorname{SuCfLeCQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSuCfLeCQInputOf}(X),\\ \\operatorname{SuCfLeCQMapped}(y)=\\operatorname{SuCfLeCQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

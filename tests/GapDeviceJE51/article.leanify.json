@@ -146,7 +146,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDeviceJE51",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE51.Proofs",
  "definitions": [],
  "claims":
@@ -159,7 +159,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall a\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall b\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall p\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall q\\in \\operatorname{JEHomCochainOf}(X),\\ \\operatorname{HasHomotopyCofiber}(s)\\Rightarrow t=\\operatorname{ConeInl}(s)\\Rightarrow a=\\operatorname{ConeFst}(s)\\Rightarrow b=\\operatorname{ConeSnd}(s)\\Rightarrow \\operatorname{HomCochainComp}(t)(a)=\\operatorname{HomCochainOfHom}(\\mathrm{id}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall a\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall b\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall p\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall q\\in \\operatorname{JEHomCochainOf}(X),\\ \\operatorname{HasHomotopyCofiber}(s)\\land t=\\operatorname{ConeInl}(s)\\land a=\\operatorname{ConeFst}(s)\\land b=\\operatorname{ConeSnd}(s)\\Rightarrow \\operatorname{HomCochainComp}(t)(a)=\\operatorname{HomCochainOfHom}(\\mathrm{id}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -182,7 +182,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall a\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall b\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall p\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall q\\in \\operatorname{JEHomCochainOf}(X),\\ \\operatorname{HasHomotopyCofiber}(s)\\Rightarrow t=\\operatorname{ConeInl}(s)\\Rightarrow a=\\operatorname{ConeFst}(s)\\Rightarrow b=\\operatorname{ConeSnd}(s)\\Rightarrow \\operatorname{HomCocycle}(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall a\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall b\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall p\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall q\\in \\operatorname{JEHomCochainOf}(X),\\ \\operatorname{HasHomotopyCofiber}(s)\\land t=\\operatorname{ConeInl}(s)\\land a=\\operatorname{ConeFst}(s)\\land b=\\operatorname{ConeSnd}(s)\\Rightarrow \\operatorname{HomCocycle}(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -206,7 +206,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall a\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall b\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall p\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall q\\in \\operatorname{JEHomCochainOf}(X),\\ \\operatorname{HasHomotopyCofiber}(s)\\Rightarrow t=\\operatorname{ConeInl}(s)\\Rightarrow a=\\operatorname{ConeFst}(s)\\Rightarrow b=\\operatorname{ConeSnd}(s)\\Rightarrow p=\\operatorname{HomCochainOfHom}(s)\\land q=\\operatorname{HomCochainComp}(a)(p)\\Rightarrow \\operatorname{HomCochainD}(b)=\\operatorname{HomCochainNeg}(q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall a\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall b\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall p\\in \\operatorname{JEHomCochainOf}(X),\\ \\forall q\\in \\operatorname{JEHomCochainOf}(X),\\ \\operatorname{HasHomotopyCofiber}(s)\\land t=\\operatorname{ConeInl}(s)\\land a=\\operatorname{ConeFst}(s)\\land b=\\operatorname{ConeSnd}(s)\\land p=\\operatorname{HomCochainOfHom}(s)\\land q=\\operatorname{HomCochainComp}(a)(p)\\Rightarrow \\operatorname{HomCochainD}(b)=\\operatorname{HomCochainNeg}(q)",
    "rank": 0,
    "premises": [],
    "note": "",

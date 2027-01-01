@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTriangleFunctorComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTriangleFunctorComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TrFvZQIdentity}=\\operatorname{TrFvZQMiddle}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOSHTriangleOf}(X),\\ \\operatorname{TrFvZQIdentity}(y)=\\operatorname{TrFvZQMiddle}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TrFvZQComposition}=\\operatorname{TrFvZQComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTrFvZQCompOf}(X),\\ \\operatorname{TrFvZQComposition}(y)=\\operatorname{TrFvZQComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TrFvZQIsoMap}=\\operatorname{TrFvZQComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTrFvZQIsoOf}(X),\\ \\operatorname{TrFvZQIsoMap}(y)=\\operatorname{TrFvZQComponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

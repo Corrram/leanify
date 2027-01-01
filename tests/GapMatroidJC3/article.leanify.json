@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapMatroidJC3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMatroidJC3.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\in X,\\ \\operatorname{MatroidNonloop}(y)(z)\\Leftrightarrow \\neg \\operatorname{MatroidLoop}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\in X,\\ \\operatorname{MatroidNonloop}(y)(z)\\Leftrightarrow \\neg \\operatorname{MatroidLoop}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidRestriction}(y)(z),\\ \\operatorname{MatroidMinor}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidRestriction}(y)(z),\\ \\operatorname{MatroidMinor}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidStrictRestriction}(y)(z),\\ \\operatorname{MatroidStrictMinor}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidStrictRestriction}(y)(z),\\ \\operatorname{MatroidStrictMinor}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MatroidIndep}(y)(z),\\ \\operatorname{MatroidRankFinite}(y)\\Rightarrow \\operatorname{Finite}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MatroidIndep}(y)(z),\\ \\operatorname{MatroidRankFinite}(y)\\Rightarrow \\operatorname{Finite}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -259,7 +259,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\operatorname{MatroidFinite}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\operatorname{MatroidFinite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -280,7 +280,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\operatorname{MatroidRankFinite}(y)\\Rightarrow \\operatorname{MatroidFinitary}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\operatorname{MatroidRankFinite}(y)\\Rightarrow \\operatorname{MatroidFinitary}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

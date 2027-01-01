@@ -120,7 +120,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDeviceVA5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceVA5.Proofs",
  "definitions": [],
  "claims":
@@ -133,7 +133,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(S)\\land \\operatorname{Module}(X)(S)\\land \\operatorname{LieRingModule}(Y)(S)\\Rightarrow \\forall t\\in Z\\to S\\text{ with }\\operatorname{IsLieModuleHom}(t),\\ t(0)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(S)\\land \\operatorname{Module}(X)(S)\\land \\operatorname{LieRingModule}(Y)(S)\\Rightarrow \\forall t\\in Z\\to S\\text{ with }\\operatorname{IsLieModuleHom}_{X,Y}(t),\\ t(0)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -199,7 +199,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall t\\in X\\to Y,\\ \\forall a\\in X\\to X\\to \\mathrm{Prop},\\ \\forall b\\in Y\\to Y\\to \\mathrm{Prop},\\ \\forall p\\in X,\\ \\forall q\\in X,\\ \\operatorname{IsRelHom}(t)(a)(b)\\Rightarrow a(p,q)\\Rightarrow b(t(p),t(q))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall t\\in X\\to Y,\\ \\forall a\\in X\\to X\\to \\mathrm{Prop},\\ \\forall b\\in Y\\to Y\\to \\mathrm{Prop},\\ \\forall p\\in X,\\ \\forall q\\in X,\\ \\operatorname{IsRelHom}(t)(a)(b)\\land a(p,q)\\Rightarrow b(t(p),t(q))",
    "rank": 0,
    "premises": [],
    "note": "",

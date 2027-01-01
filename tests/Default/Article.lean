@@ -54,7 +54,7 @@ import Leanify.Library.CongruencesModel
 
 /-! # The definitions and claims of `article.tex` as Lean
 
-The article names no field and so draws on all of them (`math`), whose constants are interpreted in Mathlib by the
+The article names no field and so draws on all of them (`general`), whose constants are interpreted in Mathlib by the
 declarations that the vocabulary names. For every definition, a Lean definition with the
 symbol's name, and for every claim `K`: `claimK` (what the sentence says), `meaningfulK`
 (every term in it is defined) and `obligationK` (its premises imply both). Each is tied to

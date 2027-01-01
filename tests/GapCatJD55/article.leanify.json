@@ -198,7 +198,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCatJD55",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD55.Proofs",
  "definitions": [],
  "claims":
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCoEMOf}(X)(Z)\\land \\operatorname{JDIsCoEM}(y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(Z)(X),\\ s=\\operatorname{JDFreeCoEM}((a\\mapsto \\top))((a\\mapsto \\top))\\Rightarrow t=\\operatorname{JDForgetCoEM}((a\\mapsto \\top))((a\\mapsto \\top))\\Rightarrow \\operatorname{Adjunction}(t)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCoEMOf}(X)(Z)\\land \\operatorname{JDIsCoEM}_{Z}(y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(Z)(X),\\ s=\\operatorname{JDFreeCoEM}(X)(Z)\\land t=\\operatorname{JDForgetCoEM}(Z)(X)\\Rightarrow \\operatorname{Adjunction}(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -233,7 +233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCoEMOf}(X)(Z)\\land \\operatorname{JDIsCoEM}(y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(Z)(X),\\ s=\\operatorname{JDFreeCoEM}((a\\mapsto \\top))((a\\mapsto \\top))\\Rightarrow t=\\operatorname{JDForgetCoEM}((a\\mapsto \\top))((a\\mapsto \\top))\\Rightarrow \\operatorname{JDComonadOnF}(y)=t\\circ s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCoEMOf}(X)(Z)\\land \\operatorname{JDIsCoEM}_{Z}(y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(Z)(X),\\ s=\\operatorname{JDFreeCoEM}(X)(Z)\\land t=\\operatorname{JDForgetCoEM}(Z)(X)\\Rightarrow \\operatorname{JDComonadOnF}(y)=t\\circ s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -255,7 +255,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCoEMOf}(X)(Z)\\land \\operatorname{JDIsCoEM}(y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(Z)(X),\\ s=\\operatorname{JDFreeCoEM}((a\\mapsto \\top))((a\\mapsto \\top))\\Rightarrow t=\\operatorname{JDForgetCoEM}((a\\mapsto \\top))((a\\mapsto \\top))\\Rightarrow \\operatorname{JDAdjComonadOn}(t)(s)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCoEMOf}(X)(Z)\\land \\operatorname{JDIsCoEM}_{Z}(y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(Z)(X),\\ s=\\operatorname{JDFreeCoEM}(X)(Z)\\land t=\\operatorname{JDForgetCoEM}(Z)(X)\\Rightarrow \\operatorname{JDAdjComonadOn}(t)(s)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -277,7 +277,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCoEMOf}(X)(Z)\\land \\operatorname{JDIsCoEM}(y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(Z)(X),\\ s=\\operatorname{JDFreeCoEM}((a\\mapsto \\top))((a\\mapsto \\top))\\Rightarrow t=\\operatorname{JDForgetCoEM}((a\\mapsto \\top))((a\\mapsto \\top))\\Rightarrow \\operatorname{Faithful}(t)\\land \\operatorname{ReflectsIsomorphisms}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCoEMOf}(X)(Z)\\land \\operatorname{JDIsCoEM}_{Z}(y)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(Z)(X),\\ s=\\operatorname{JDFreeCoEM}(X)(Z)\\land t=\\operatorname{JDForgetCoEM}(Z)(X)\\Rightarrow \\operatorname{Faithful}(t)\\land \\operatorname{ReflectsIsomorphisms}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -300,7 +300,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCoEMOf}(X)(Z)\\land \\operatorname{JDIsCoEM}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(t),\\ b=\\operatorname{JDCoEMStr}(s)\\Rightarrow p=\\operatorname{JDComonadOnCounit}(y)(t)\\Rightarrow p\\circ b=\\mathrm{id}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JDComonadOnOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDCoEMOf}(X)(Z)\\land \\operatorname{JDIsCoEM}_{Z}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(t),\\ b=\\operatorname{JDCoEMStr}_{X}(s)\\land p=\\operatorname{JDComonadOnCounit}(y)(t)\\Rightarrow p\\circ b=\\mathrm{id}(t)",
    "rank": 0,
    "premises": [],
    "note": "",

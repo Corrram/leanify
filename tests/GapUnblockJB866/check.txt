@@ -1,4 +1,4 @@
-tests/GapUnblockJB866/article.tex:15:66: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{nervePathWeight}=\operatorname{nervePathEdge}
+tests/GapUnblockJB866/article.tex:15:66: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBNervePathOf}(X),\ \operatorname{nervePathWeight}(y)=\operatorname{nervePathEdge}(y)
 tests/GapUnblockJB866/article.tex:19:66: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBNervePathOf}(X),\ \operatorname{nervePathPath}(y)
 tests/GapUnblockJB866/article.tex:23:66: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBNervePathOf}(X),\ \operatorname{nervePathSimplex}(y)
 tests/GapUnblockJB866/article.tex:27:66: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBNervePathOf}(X),\ \operatorname{nervePathMapped}(y)

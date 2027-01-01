@@ -250,7 +250,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCatJD57",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD57.Proofs",
  "definitions": [],
  "claims":
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDElOf}(X)(Z)\\land \\operatorname{JDIsEl}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{UFunctorOf}(Z)(X)\\text{ with }b=\\operatorname{JDElProj}((p\\mapsto \\top))((p\\mapsto \\top)),\\ \\operatorname{IsIso}(b(a))\\Rightarrow \\operatorname{IsIso}(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDElOf}(X)(Z)\\land \\operatorname{JDIsEl}_{Z}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{UFunctorOf}(Z)(X)\\text{ with }b=\\operatorname{JDElProj}(Z)(X),\\ \\operatorname{IsIso}(b(a))\\Rightarrow \\operatorname{IsIso}(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -286,7 +286,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDElOf}(X)(Z)\\land \\operatorname{JDIsEl}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{UFunctorOf}(Z)(X)\\text{ with }b=\\operatorname{JDElProj}((p\\mapsto \\top))((p\\mapsto \\top)),\\ b(s)=\\operatorname{JDElUnder}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDElOf}(X)(Z)\\land \\operatorname{JDIsEl}_{Z}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{UFunctorOf}(Z)(X)\\text{ with }b=\\operatorname{JDElProj}(Z)(X),\\ b(s)=\\operatorname{JDElUnder}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -308,7 +308,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDElOf}(X)(Z)\\land \\operatorname{JDIsEl}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{UFunctorOf}(Z)(X)\\text{ with }b=\\operatorname{JDElProj}((p\\mapsto \\top))((p\\mapsto \\top)),\\ \\operatorname{Faithful}(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDElOf}(X)(Z)\\land \\operatorname{JDIsEl}_{Z}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{UFunctorOf}(Z)(X)\\text{ with }b=\\operatorname{JDElProj}(Z)(X),\\ \\operatorname{Faithful}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -331,7 +331,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDElOf}(X)(Z)\\land \\operatorname{JDIsEl}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\forall p\\in \\operatorname{UFunctorOf}(Z)(X)\\text{ with }p=\\operatorname{JDElProj}((q\\mapsto \\top))((q\\mapsto \\top)),\\ t=\\operatorname{JDElUnder}(s)\\Rightarrow (\\exists q\\in Z,\\ \\exists w\\in \\operatorname{ArrowsOf}(Z),\\ (\\operatorname{source}(w)(s)\\land \\operatorname{target}(w)(q))\\land p(w)=b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDElOf}(X)(Z)\\land \\operatorname{JDIsEl}_{Z}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\forall p\\in \\operatorname{UFunctorOf}(Z)(X)\\text{ with }p=\\operatorname{JDElProj}(Z)(X),\\ t=\\operatorname{JDElUnder}_{X}(s)\\Rightarrow (\\exists q\\in Z,\\ \\exists w\\in \\operatorname{ArrowsOf}(Z),\\ (\\operatorname{source}(w)(s)\\land \\operatorname{target}(w)(q))\\land p(w)=b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -354,7 +354,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasFiniteLimits}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDElOf}(X)(Z)\\land \\operatorname{JDIsEl}(y)\\Rightarrow \\operatorname{PreservesFiniteLimits}(y)\\Rightarrow \\operatorname{CategoryTheory.IsCofiltered}(Z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasFiniteLimits}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDElOf}(X)(Z)\\land \\operatorname{JDIsEl}_{Z}(y)\\land \\operatorname{PreservesFiniteLimits}(y)\\Rightarrow \\operatorname{CategoryTheory.IsCofiltered}(Z)",
    "rank": 0,
    "premises": [],
    "note": "",

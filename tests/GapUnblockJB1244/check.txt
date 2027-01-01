@@ -1,4 +1,4 @@
-tests/GapUnblockJB1244/article.tex:15:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{tensorDualDistribValue}=\operatorname{tensorDualDistribBase}
+tests/GapUnblockJB1244/article.tex:15:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBTensorDualDistribOf}(X),\ \operatorname{tensorDualDistribValue}(y)=\operatorname{tensorDualDistribBase}(y)
 tests/GapUnblockJB1244/article.tex:19:69: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBTensorDualDistribOf}(X),\ \operatorname{tensorDualDistribForward}(y)
 tests/GapUnblockJB1244/article.tex:23:69: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBTensorDualDistribOf}(X),\ \operatorname{tensorDualDistribCanonical}(y)
 tests/GapUnblockJB1244/article.tex: 0 definitions, 3 claims

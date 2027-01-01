@@ -1,4 +1,4 @@
-tests/GapUnblockJB1304/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{dualProductsValue}=\operatorname{dualProductsBase}
+tests/GapUnblockJB1304/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBDualProductsOf}(X),\ \operatorname{dualProductsValue}(y)=\operatorname{dualProductsBase}(y)
 tests/GapUnblockJB1304/article.tex:19:77: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBDualProductsOf}(X),\ \operatorname{dualProductsVector}(y)
 tests/GapUnblockJB1304/article.tex: 0 definitions, 2 claims
   results: 4 compiled, 0 failed, 0 prose (of 4)

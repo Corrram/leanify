@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJA27",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA27.Proofs",
  "definitions": [],
  "claims":
@@ -361,7 +361,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{GenContFract}(X)\\text{ with }\\operatorname{JASimpContFrac}(y),\\ \\forall z\\in X,\\ \\neg \\operatorname{JAContFracTerminated}(0)(y)\\Rightarrow z=\\operatorname{JAContFracPartDen}(y)(0)\\Rightarrow \\operatorname{JAContFracDen}(y)(1)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{GenContFract}(X)\\text{ with }\\operatorname{JASimpContFrac}(y),\\ \\forall z\\in X,\\ \\neg \\operatorname{JAContFracTerminated}(0)(y)\\land z=\\operatorname{JAContFracPartDen}(y)(0)\\Rightarrow \\operatorname{JAContFracDen}(y)(1)=z",
    "rank": 0,
    "premises": [],
    "note": "",

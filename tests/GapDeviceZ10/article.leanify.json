@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceZ10",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceZ10.Proofs",
  "definitions": [],
  "claims":
@@ -729,7 +729,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{IsHausdorff}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\operatorname{IsAdicComplete}_{Y}(z)\\Rightarrow \\operatorname{IsHausdorff}_{Y}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -751,7 +751,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{IsPrecomplete}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\operatorname{IsAdicComplete}_{Y}(z)\\Rightarrow \\operatorname{IsPrecomplete}_{Y}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -774,7 +774,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{t\\mapsto \\top}(z)\\land \\operatorname{IsLocalization.AtPrime}(z),\\ z(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(z)\\land \\operatorname{IsLocalization.AtPrime}_{Y}(z),\\ z(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -796,7 +796,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\operatorname{IsAssociatedPrime}(z)\\Rightarrow \\operatorname{IdealIsPrimeAs}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\operatorname{IsAssociatedPrime}_{Y}(z)\\Rightarrow \\operatorname{IdealIsPrimeAs}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -818,7 +818,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{z\\mapsto \\top}(y),\\ \\operatorname{IdealIsPrimeAs}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(y),\\ \\operatorname{IdealIsPrimeAs}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

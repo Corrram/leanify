@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSylowConjugations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSylowConjugations.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\operatorname{SylowPush}=\\operatorname{SylowConjugate}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\operatorname{SylowConjugator}(X),\\ \\operatorname{SylowPush}(y)=\\operatorname{SylowConjugate}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\operatorname{SylowMemberImage}=\\operatorname{SylowMemberConjugate}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedSylowConjugator}(X),\\ \\operatorname{SylowMemberImage}(y)=\\operatorname{SylowMemberConjugate}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

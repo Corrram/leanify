@@ -94,7 +94,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCatJD3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD3.Proofs",
  "definitions": [],
  "claims":
@@ -107,7 +107,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCoreOf}(X)(S)\\land \\operatorname{JDIsCore}(S,X)\\Rightarrow \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDCoreLift}(z)((t\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCoreOf}(X)(S)\\land \\operatorname{JDIsCore}(S,X)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDCoreLift}(z)(S))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -130,7 +130,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCoreOf}(X)(S)\\land \\operatorname{JDIsCore}(S,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDCoreLift}(z)((t\\mapsto \\top)))\\Rightarrow \\operatorname{EssSurj}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCoreOf}(X)(S)\\land \\operatorname{JDIsCore}(S,X)\\land \\operatorname{EssSurj}(\\operatorname{JDCoreLift}(z)(S))\\Rightarrow \\operatorname{EssSurj}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -152,7 +152,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDFreeGpdOf}(X)(S)\\land \\operatorname{JDIsFreeGpd}(S,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDToFreeGpd}(t\\mapsto \\top)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDFreeGpdOf}(X)(S)\\land \\operatorname{JDIsFreeGpd}(S,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDToFreeGpd}(X)(S))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -175,7 +175,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDFreeGpdOf}(X)(S)\\land \\operatorname{JDIsFreeGpd}(S,X)\\Rightarrow \\operatorname{EssSurj}(z)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDFreeGpdLift}(z)((t\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDFreeGpdOf}(X)(S)\\land \\operatorname{JDIsFreeGpd}(S,X)\\land \\operatorname{EssSurj}(z)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDFreeGpdLift}(z)(S))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -198,7 +198,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDFreeGpdOf}(X)(S)\\land \\operatorname{JDIsFreeGpd}(S,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDFreeGpdLift}(z)((t\\mapsto \\top)))\\land \\operatorname{Faithful}(\\operatorname{JDToFreeGpd}(t\\mapsto \\top)(t\\mapsto \\top))\\Rightarrow \\operatorname{Faithful}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallGroupoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDFreeGpdOf}(X)(S)\\land \\operatorname{JDIsFreeGpd}(S,X)\\land \\operatorname{Faithful}(\\operatorname{JDFreeGpdLift}(z)(S))\\land \\operatorname{Faithful}(\\operatorname{JDToFreeGpd}(X)(S))\\Rightarrow \\operatorname{Faithful}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -1,4 +1,4 @@
-tests/GapUnderRingBaseChange/article.tex:8:98: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{UnderExtensionExplicit}=\operatorname{UnderExtensionTensor}
+tests/GapUnderRingBaseChange/article.tex:8:98: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{UnderExtension}(X),\ \operatorname{UnderExtensionExplicit}(y)=\operatorname{UnderExtensionTensor}(y)
 tests/GapUnderRingBaseChange/article.tex:12:98: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{UnderExtension}(X),\ \operatorname{UnderExtensionSource}(\operatorname{UnderExtensionIso}(y))=\operatorname{UnderExtensionTensor}(y)
 tests/GapUnderRingBaseChange/article.tex:16:98: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{UnderExtension}(X),\ \operatorname{UnderExtensionTarget}(\operatorname{UnderExtensionIso}(y))=\operatorname{UnderExtensionPushout}(y)
 tests/GapUnderRingBaseChange/article.tex: 0 definitions, 3 claims

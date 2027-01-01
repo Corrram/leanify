@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJB830",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB830.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{orderedBlocksComposite}=\\operatorname{orderedBlocksOuter}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBOrderedBlocksOf}(X),\\ \\operatorname{orderedBlocksComposite}(y)=\\operatorname{orderedBlocksOuter}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

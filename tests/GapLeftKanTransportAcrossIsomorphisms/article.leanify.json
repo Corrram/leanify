@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftKanTransportAcrossIsomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftKanTransportAcrossIsomorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LeKaTrAcQMapped}=\\operatorname{LeKaTrAcQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLeKaTrAcQInputOf}(X),\\ \\operatorname{LeKaTrAcQMapped}(y)=\\operatorname{LeKaTrAcQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

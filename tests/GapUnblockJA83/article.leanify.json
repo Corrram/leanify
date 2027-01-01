@@ -211,7 +211,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJA83",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA83.Proofs",
  "definitions": [],
  "claims":
@@ -296,7 +296,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Ring}(S)\\land \\operatorname{Algebra}(X)(S)\\Rightarrow \\operatorname{JABrauerEquivalent}(Y,Z,X)\\Rightarrow \\operatorname{JABrauerEquivalent}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Ring}(S)\\land \\operatorname{Algebra}(X)(S)\\land \\operatorname{JABrauerEquivalent}(Y,Z,X)\\Rightarrow \\operatorname{JABrauerEquivalent}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -319,7 +319,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Ring}(S)\\land \\operatorname{Algebra}(X)(S)\\Rightarrow \\operatorname{JABrauerEquivalent}(Y,Z,X)\\Rightarrow \\operatorname{JABrauerEquivalent}(Z,S,X)\\Rightarrow \\operatorname{JABrauerEquivalent}(S,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Ring}(S)\\land \\operatorname{Algebra}(X)(S)\\land \\operatorname{JABrauerEquivalent}(Y,Z,X)\\land \\operatorname{JABrauerEquivalent}(Z,S,X)\\Rightarrow \\operatorname{JABrauerEquivalent}(S,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",

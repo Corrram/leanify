@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFreeSheafCoproductLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeSheafCoproductLegs.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LeftFreeCoproductLeg}=\\operatorname{LeftFreeSummandIndexMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{FreeSheafSummands}(X),\\ \\operatorname{LeftFreeCoproductLeg}(y)=\\operatorname{LeftFreeSummandIndexMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RightFreeCoproductLeg}=\\operatorname{RightFreeSummandIndexMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{FreeSheafSummands}(X),\\ \\operatorname{RightFreeCoproductLeg}(y)=\\operatorname{RightFreeSummandIndexMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB2206",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB2206.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{uniquePathRootFirst}=\\operatorname{uniquePathRootSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBUniquePathRootOf}(X),\\ \\operatorname{uniquePathRootFirst}(y)=\\operatorname{uniquePathRootSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

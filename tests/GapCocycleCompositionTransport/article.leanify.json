@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCocycleCompositionTransport",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCocycleCompositionTransport.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CocyclePreCocycle}=\\operatorname{CocyclePreArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{CocyclePrePair}(X),\\ \\operatorname{CocyclePreCocycle}(y)=\\operatorname{CocyclePreArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{CocyclePostCocycle}=\\operatorname{CocyclePostArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{CocyclePostPair}(X),\\ \\operatorname{CocyclePostCocycle}(y)=\\operatorname{CocyclePostArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

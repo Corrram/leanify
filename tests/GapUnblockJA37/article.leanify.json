@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJA37",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA37.Proofs",
  "definitions": [],
  "claims":
@@ -172,7 +172,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\land \\operatorname{FloorRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ 0<y\\land y<1\\Rightarrow z=\\operatorname{JACFRemainder}(y)(1)\\Rightarrow 0\\le z\\land z<1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\land \\operatorname{FloorRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ 0<y\\land y<1\\land z=\\operatorname{JACFRemainder}(y)(1)\\Rightarrow 0\\le z\\land z<1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -196,7 +196,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\land \\operatorname{FloorRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ 0\\le y\\land y<1\\Rightarrow z=\\operatorname{JACFRemainder}(y)(0)\\Rightarrow z=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\land \\operatorname{FloorRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ 0\\le y\\land y<1\\land z=\\operatorname{JACFRemainder}(y)(0)\\Rightarrow z=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -220,7 +220,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\operatorname{JAGaussianInteger}(x)\\Rightarrow \\operatorname{JAGaussianInteger}(y)\\Rightarrow x\\,y=1\\Rightarrow \\lvert x\\rvert=1",
+   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\operatorname{JAGaussianInteger}(x)\\land \\operatorname{JAGaussianInteger}(y)\\land x\\,y=1\\Rightarrow \\lvert x\\rvert=1",
    "rank": 0,
    "premises": [],
    "note": "",

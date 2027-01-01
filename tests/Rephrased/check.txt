@@ -1,5 +1,5 @@
 tests/Rephrased/article.tex:16:1: info: defines Q_{\cdot,\cdot} (Q)
-tests/Rephrased/article.tex:16:1: info: Q_{\cdot,\cdot} is well defined if: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }\neg (z=0)\lor 0\le x,\ x\in \mathbb{Z}\land (\neg (z=0)\lor 0\le x)
+tests/Rephrased/article.tex:16:1: info: Q_{\cdot,\cdot} is well defined if: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R},\ x\in \mathbb{Z}\land (\neg (z=0)\lor 0\le x)
 tests/Rephrased/article.tex:21:1: info: defines f_{\cdot} (f)
 tests/Rephrased/article.tex:23:1: info: defines h (h)
 tests/Rephrased/article.tex:25:1: info: defines k (k)
@@ -8,7 +8,7 @@ tests/Rephrased/article.tex:29:1: info: defines c (c)
 tests/Rephrased/article.tex:29:1: info: c is well defined if: 0\le 2\land \neg (2=0)
 tests/Rephrased/article.tex:31:1: info: defines T (T)
 tests/Rephrased/article.tex:34:53: info: claim 0: \forall x\in \mathbb{R}\text{ with }0<x\land x<1,\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 1\le y,\ Q_{y,x}(1)=x+1
-tests/Rephrased/article.tex:34:53: info: claim 0 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x\land x<1,\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 1\le y,\ (\neg (1=0)\lor 0\le y)\land 0<x\land y\in \mathbb{Z}\land 1\le y
+tests/Rephrased/article.tex:34:53: info: claim 0 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x\land x<1,\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 1\le y,\ 0<x\land y\in \mathbb{Z}\land 1\le y
 tests/Rephrased/article.tex:38:1: info: claim 1: \forall x\in \mathbb{R}\text{ with }0<x,\ f_{x}(1)=x
 tests/Rephrased/article.tex:42:1: info: claim 2: h(0)=1
 tests/Rephrased/article.tex:42:1: info: claim 3: k(1)=1
@@ -20,12 +20,12 @@ tests/Rephrased/article.tex:47:1: info: defines S_{\cdot} (S)
 tests/Rephrased/article.tex:47:1: info: S_{\cdot} is well defined if: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ 1\in \mathbb{Z}\land x\in \mathbb{Z}
 tests/Rephrased/article.tex:49:1: info: defines b_1 (b1)
 tests/Rephrased/article.tex:49:1: info: defines b_{\cdot} (bDef)
-tests/Rephrased/article.tex:49:1: info: b_{\cdot} is well defined if: \forall x\in \mathbb{R}\text{ with }x=1\lor x\in \mathbb{Z}\land 2\le x,\ (\forall y\in \mathbb{R}\to \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }(z=1\Rightarrow y(z)=b_1),\ z\in \mathbb{Z}\land 2\le z\Rightarrow z-1=1\lor z-1\in \mathbb{Z}\land 2\le z-1)\land (\exists y\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ (z=1\Rightarrow y(z)=b_1)\land (z\in \mathbb{Z}\land 2\le z\Rightarrow y(z)=2\,y(z-1))\land (\neg (z=1\lor z\in \mathbb{Z}\land 2\le z)\Rightarrow y(z)=0))\land (\forall z\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall s\in \mathbb{R},\ (s=1\Rightarrow z(s)=b_1)\land (s\in \mathbb{Z}\land 2\le s\Rightarrow z(s)=2\,z(s-1))\land (\neg (s=1\lor s\in \mathbb{Z}\land 2\le s)\Rightarrow z(s)=0)),\ z=y))
+tests/Rephrased/article.tex:49:1: info: b_{\cdot} is well defined if: \forall x\in \mathbb{R}\text{ with }x=1\lor (x\in \mathbb{Z}\land 2\le x),\ (\forall y\in \mathbb{R}\to \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }(z=1\Rightarrow y(z)=b_1),\ z\in \mathbb{Z}\land 2\le z\Rightarrow z-1=1\lor (z-1\in \mathbb{Z}\land 2\le z-1))\land (\exists y\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ (z=1\Rightarrow y(z)=b_1)\land (z\in \mathbb{Z}\land 2\le z\Rightarrow y(z)=2\,y(z-1))\land (\neg (z=1\lor (z\in \mathbb{Z}\land 2\le z))\Rightarrow y(z)=0))\land (\forall z\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall s\in \mathbb{R},\ (s=1\Rightarrow z(s)=b_1)\land (s\in \mathbb{Z}\land 2\le s\Rightarrow z(s)=2\,z(s-1))\land (\neg (s=1\lor (s\in \mathbb{Z}\land 2\le s))\Rightarrow z(s)=0)),\ z=y))
 tests/Rephrased/article.tex:51:1: info: defines A (A)
 tests/Rephrased/article.tex:54:1: info: claim 7: S_{2}=3
 tests/Rephrased/article.tex:54:1: info: claim 7 is meaningful if: 2\in \mathbb{Z}\land 1\le 2
 tests/Rephrased/article.tex:54:1: info: claim 8: b_{2}=2
-tests/Rephrased/article.tex:54:1: info: claim 8 is meaningful if: 2=1\lor 2\in \mathbb{Z}\land 2\le 2
+tests/Rephrased/article.tex:54:1: info: claim 8 is meaningful if: 2=1\lor (2\in \mathbb{Z}\land 2\le 2)
 tests/Rephrased/article.tex:54:1: info: claim 9: A(2)
 tests/Rephrased/article.tex:58:24: info: claim 10: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
 tests/Rephrased/article.tex:58:24: info: claim 11: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z+1)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z+1)
@@ -34,7 +34,7 @@ tests/Rephrased/article.tex:68:1: info: claim 13: \forall x\in \mathbb{R}\text{ 
 tests/Rephrased/article.tex:72:1: info: claim 14: \neg (\exists x\in \mathbb{R},\ {x}^{2}=-1)
 tests/Rephrased/article.tex:76:1: info: claim 15: \exists x\in \mathbb{R},\ {x}^{3}-x=0
 tests/Rephrased/article.tex:80:1: info: defines g (g)
-tests/Rephrased/article.tex:80:1: info: claim 16: \operatorname{convex}(g)\text{ on }\{x:\top\}
+tests/Rephrased/article.tex:80:1: info: claim 16: \operatorname{convex}(g)\text{ on }\mathbb{R}
 tests/Rephrased/article.tex:84:1: info: claim 17: \lim_{x\to\infty,\ x\in \mathbb{N}}\frac{1}{x}=0
 tests/Rephrased/article.tex:84:1: info: claim 17 is meaningful if: \lim_{x\to\infty,\ x\in \mathbb{N}}\frac{1}{x}\text{ exists}
 tests/Rephrased/article.tex:88:27: info: claim 18: \forall x\in \mathbb{R},\ (\exists y\in \mathbb{R},\ {y}^{2}=x)\Leftrightarrow 0\le x

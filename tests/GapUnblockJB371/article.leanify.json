@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJB371",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB371.Proofs",
  "definitions": [],
  "claims":
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{alternatingSlotMap}=\\operatorname{multilinearSlotMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBAlternatingSlotOf}(X),\\ \\operatorname{alternatingSlotMap}(y)=\\operatorname{multilinearSlotMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{alternatingConjugate}=\\operatorname{alternatingTransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBAlternatingSymmetryOf}(X),\\ \\operatorname{alternatingConjugate}(y)=\\operatorname{alternatingTransport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

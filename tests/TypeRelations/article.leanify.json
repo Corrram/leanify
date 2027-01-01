@@ -380,7 +380,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "TypeRelations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "TypeRelations.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -444,7 +444,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ y(s,s))\\land (\\forall s\\in X,\\ \\forall t\\in X\\text{ with }y(s,t),\\ y(t,s))\\land (\\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\Rightarrow y(t,a)\\Rightarrow y(s,a)),\\ \\operatorname{Equivalence}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ y(s,s))\\land (\\forall s\\in X,\\ \\forall t\\in X\\text{ with }y(s,t),\\ y(t,s))\\land (\\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\land y(t,a)\\Rightarrow y(s,a)),\\ \\operatorname{Equivalence}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

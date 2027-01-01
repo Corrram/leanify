@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapYonedaFunctorArrowImages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapYonedaFunctorArrowImages.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{YoFnArImQMapped}=\\operatorname{YoFnArImQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFYoFnArImQInputOf}(X),\\ \\operatorname{YoFnArImQMapped}(y)=\\operatorname{YoFnArImQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

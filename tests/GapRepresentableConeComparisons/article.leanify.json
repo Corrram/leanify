@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapRepresentableConeComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRepresentableConeComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RpCnCmQConeNatural}=\\operatorname{RpCnCmQConeIndividual}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRpCnCmQInputOf}(X),\\ \\operatorname{RpCnCmQConeNatural}(y)=\\operatorname{RpCnCmQConeIndividual}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RpCnCmQCoconeNatural}=\\operatorname{RpCnCmQCoconeIndividual}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRpCnCmQInputOf}(X),\\ \\operatorname{RpCnCmQCoconeNatural}(y)=\\operatorname{RpCnCmQCoconeIndividual}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

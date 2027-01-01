@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDividedPowerGeneratorExtensions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDividedPowerGeneratorExtensions.Proofs",
  "definitions": [],
  "claims":

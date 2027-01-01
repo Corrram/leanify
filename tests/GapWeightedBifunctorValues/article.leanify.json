@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapWeightedBifunctorValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWeightedBifunctorValues.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{WbValQBifunctor}=\\operatorname{WbValQFlipped}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWbValQInputOf}(X),\\ \\operatorname{WbValQBifunctor}(y)=\\operatorname{WbValQFlipped}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{WbValQBifunctor}=\\operatorname{WbValQFixed}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWbValQInputOf}(X),\\ \\operatorname{WbValQBifunctor}(y)=\\operatorname{WbValQFixed}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

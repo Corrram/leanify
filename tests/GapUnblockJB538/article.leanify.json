@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJB538",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB538.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{quadAssoc}=\\operatorname{quadOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBQuadTripleOf}(X),\\ \\operatorname{quadAssoc}(y)=\\operatorname{quadOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{quadLeft}=\\operatorname{quadPoint}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBQuadFormOf}(X),\\ \\operatorname{quadLeft}(y)=\\operatorname{quadPoint}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\operatorname{quadRight}=\\operatorname{quadPoint}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBQuadFormOf}(X),\\ \\operatorname{quadRight}(y)=\\operatorname{quadPoint}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

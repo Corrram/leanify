@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapTaggedAutomorphismActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTaggedAutomorphismActions.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{MulTaggedAutoValue}=\\operatorname{MulTaggedAutoPerm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MulGroupAutoMark}(X),\\ \\operatorname{MulTaggedAutoValue}(y)=\\operatorname{MulTaggedAutoPerm}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{MulTaggedAutoEnd}=\\operatorname{MulTaggedAutoPerm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MulGroupAutoMark}(X),\\ \\operatorname{MulTaggedAutoEnd}(y)=\\operatorname{MulTaggedAutoPerm}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{AddTaggedAutoValue}=\\operatorname{AddTaggedAutoPerm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddGroupAutoMark}(X),\\ \\operatorname{AddTaggedAutoValue}(y)=\\operatorname{AddTaggedAutoPerm}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{AddTaggedAutoEnd}=\\operatorname{AddTaggedAutoPerm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddGroupAutoMark}(X),\\ \\operatorname{AddTaggedAutoEnd}(y)=\\operatorname{AddTaggedAutoPerm}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

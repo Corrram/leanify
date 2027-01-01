@@ -107,7 +107,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSortJF39",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF39.Proofs",
  "definitions": [],
  "claims":
@@ -120,7 +120,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\to Z,\\ \\forall t\\in \\operatorname{JFModuleCatOf}(Y),\\ \\forall a\\in \\operatorname{JFModuleCatOf}(Y),\\ \\operatorname{QAIsRepresentation}(s)\\Rightarrow t=\\operatorname{GroupCohomology}(s)(0)\\land a=\\operatorname{InvariantsObj}(s)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\to Z,\\ \\forall t\\in \\operatorname{JFModuleCatOf}(Y),\\ \\forall a\\in \\operatorname{JFModuleCatOf}(Y),\\ \\operatorname{QAIsRepresentation}_{Y}(s)\\land t=\\operatorname{GroupCohomology}_{Y}(s)(0)\\land a=\\operatorname{InvariantsObj}_{Y}(s)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -144,7 +144,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\to Z,\\ \\forall t\\in \\operatorname{JFModuleCatOf}(Y),\\ \\forall a\\in \\operatorname{JFModuleCatOf}(Y),\\ \\operatorname{QAIsRepresentation}(s)\\Rightarrow t=\\operatorname{GroupHomology}(s)(0)\\land a=\\operatorname{CoinvariantsObj}(s)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\to Z,\\ \\forall t\\in \\operatorname{JFModuleCatOf}(Y),\\ \\forall a\\in \\operatorname{JFModuleCatOf}(Y),\\ \\operatorname{QAIsRepresentation}_{Y}(s)\\land t=\\operatorname{GroupHomology}_{Y}(s)(0)\\land a=\\operatorname{CoinvariantsObj}_{Y}(s)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

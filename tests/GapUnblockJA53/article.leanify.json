@@ -120,7 +120,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJA53",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA53.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JAPicOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in \\operatorname{JAPicOf}(Z)\\text{ with }s=\\operatorname{JAPicardExtend}(y),\\ \\operatorname{JAPicardClassMul}(s)(s)=\\operatorname{JAPicardExtend}(\\operatorname{JAPicardClassMul}(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JAPicOf}(X),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in \\operatorname{JAPicOf}(Z)\\text{ with }s=\\operatorname{JAPicardExtend}_{Z}(y),\\ \\operatorname{JAPicardClassMul}(s)(s)=\\operatorname{JAPicardExtend}_{Z}(\\operatorname{JAPicardClassMul}(y)(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -155,7 +155,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JAPicOf}(X),\\ \\forall z\\in \\operatorname{JAPicOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommRing}(S)\\land \\operatorname{Algebra}(X)(S)\\Rightarrow \\forall t\\in \\operatorname{JAPicOf}(S),\\ \\operatorname{JAPicardTrivialOver}(y)\\Rightarrow \\operatorname{JAPicardTrivialOver}(z)\\Rightarrow \\operatorname{JAPicardTrivialOver}(\\operatorname{JAPicardClassMul}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JAPicOf}(X),\\ \\forall z\\in \\operatorname{JAPicOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CommRing}(S)\\land \\operatorname{Algebra}(X)(S)\\Rightarrow \\forall t\\in \\operatorname{JAPicOf}(S),\\ \\operatorname{JAPicardTrivialOver}_{S}(y)\\land \\operatorname{JAPicardTrivialOver}_{S}(z)\\Rightarrow \\operatorname{JAPicardTrivialOver}_{S}(\\operatorname{JAPicardClassMul}(y)(z))",
    "rank": 0,
    "premises": [],
    "note": "",

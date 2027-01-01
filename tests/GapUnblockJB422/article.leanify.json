@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJB422",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB422.Proofs",
  "definitions": [],
  "claims":
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{vSubMulImage}=\\operatorname{vSubDirectMul}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBVSubPureTensorOf}(X),\\ \\operatorname{vSubMulImage}(y)=\\operatorname{vSubDirectMul}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

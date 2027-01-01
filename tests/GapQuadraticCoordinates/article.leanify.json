@@ -211,7 +211,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapQuadraticCoordinates",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapQuadraticCoordinates.Proofs",
  "definitions": [],
  "claims":
@@ -223,7 +223,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{QuadraticBasisSecond}=\\operatorname{QuadraticDistinguishedGenerator}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{QuadraticBasisSecond}(y)=\\operatorname{QuadraticDistinguishedGenerator}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapLocalModuleIsomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLocalModuleIsomorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LocalModuleIsoRing}=\\operatorname{LocalModuleIsoDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LocalModuleIsoInput}(X),\\ \\operatorname{LocalModuleIsoRing}(y)=\\operatorname{LocalModuleIsoDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LocalModuleIsoComm}=\\operatorname{LocalModuleIsoDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LocalModuleIsoInput}(X),\\ \\operatorname{LocalModuleIsoComm}(y)=\\operatorname{LocalModuleIsoDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

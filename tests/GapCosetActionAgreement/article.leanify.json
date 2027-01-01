@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCosetActionAgreement",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCosetActionAgreement.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\operatorname{GroupCosetArrowRange}=\\operatorname{GroupCosetArrowAgreement}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in \\operatorname{GroupCosetArrow}(X)(Y),\\ \\operatorname{GroupCosetArrowRange}(z)=\\operatorname{GroupCosetArrowAgreement}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

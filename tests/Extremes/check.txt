@@ -1,27 +1,27 @@
-tests/Extremes/article.tex:9:1: info: defines \@n0 (n0)
-tests/Extremes/article.tex:9:1: info: \@n0 is well defined if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }0<z,\ \forall s\in \mathbb{R},\ (x=0\Rightarrow \neg (z=0)\land (0<1+x\,(\frac{s-y}{z})\Rightarrow (\neg (z=0)\land \neg (x=0))\land \exp(-{(1+x\,(\frac{s-y}{z}))}^{-(\frac{1}{x})})=\exp(-\exp(-(\frac{s-y}{z}))))\land (0<x\Rightarrow 0=\exp(-\exp(-(\frac{s-y}{z})))))\land (\neg (x=0)\Rightarrow \neg (z=0)\land (0<1+x\,(\frac{s-y}{z})\Rightarrow (\neg (z=0)\land \neg (x=0))\land (0<x\Rightarrow 0=\exp(-{(1+x\,(\frac{s-y}{z}))}^{-(\frac{1}{x})}))))
+tests/Extremes/article.tex:9:1: info: defines G_{\cdot,\cdot,\cdot} (n0)
+tests/Extremes/article.tex:9:1: info: G_{\cdot,\cdot,\cdot} is well defined if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }0<z,\ \forall s\in \mathbb{R},\ (x=0\Rightarrow \neg (z=0)\land (0<1+x\,(\frac{s-y}{z})\Rightarrow (\neg (z=0)\land \neg (x=0))\land \exp(-{(1+x\,(\frac{s-y}{z}))}^{-(\frac{1}{x})})=\exp(-\exp(-(\frac{s-y}{z}))))\land (0<x\Rightarrow 0=\exp(-\exp(-(\frac{s-y}{z})))))\land (\neg (x=0)\Rightarrow \neg (z=0)\land (0<1+x\,(\frac{s-y}{z})\Rightarrow (\neg (z=0)\land \neg (x=0))\land (0<x\Rightarrow 0=\exp(-{(1+x\,(\frac{s-y}{z}))}^{-(\frac{1}{x})}))))
 tests/Extremes/article.tex:10:1: info: defines \Lambda (Lambda)
-tests/Extremes/article.tex:11:1: info: defines \Phi (Phi)
-tests/Extremes/article.tex:12:1: info: defines \@n3 (n3)
-tests/Extremes/article.tex:12:1: info: \@n3 is well defined if: \forall x\in \mathbb{R}\text{ with }1<x,\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }0<s,\ (y=0\Rightarrow \neg (x=0))\land (\neg (y=0)\Rightarrow \neg (y=0)\land \neg (x=0))
-tests/Extremes/article.tex:13:1: info: defines \@n4 (n4)
-tests/Extremes/article.tex:13:1: info: \@n4 is well defined if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R},\ (z<0\Rightarrow (x=0\Rightarrow \neg (y=0)\land 1-\exp(-(\frac{z}{y}))=0)\land (0<1+x\,(\frac{z}{y})\Rightarrow (\neg (y=0)\land \neg (x=0))\land 1-{(1+x\,(\frac{z}{y}))}^{-(\frac{1}{x})}=0))\land (\neg (z<0)\Rightarrow (x=0\Rightarrow \neg (y=0)\land (0<1+x\,(\frac{z}{y})\Rightarrow (\neg (y=0)\land \neg (x=0))\land 1-{(1+x\,(\frac{z}{y}))}^{-(\frac{1}{x})}=1-\exp(-(\frac{z}{y}))))\land (\neg (x=0)\Rightarrow \neg (y=0)\land (0<1+x\,(\frac{z}{y})\Rightarrow \neg (y=0)\land \neg (x=0))))
-tests/Extremes/article.tex:14:1: info: defines \@n5 (n5)
-tests/Extremes/article.tex:14:1: info: \@n5 is well defined if: \forall x\in \mathbb{R}\text{ with }x<1,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \neg (1-x=0)
+tests/Extremes/article.tex:11:1: info: defines \Phi_{\cdot} (Phi)
+tests/Extremes/article.tex:12:1: info: defines z_{\cdot} (n3)
+tests/Extremes/article.tex:12:1: info: z_{\cdot} is well defined if: \forall x\in \mathbb{R}\text{ with }1<x,\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }0<s,\ (y=0\Rightarrow \neg (x=0))\land (\neg (y=0)\Rightarrow \neg (y=0)\land \neg (x=0))
+tests/Extremes/article.tex:13:1: info: defines H_{\cdot,\cdot} (n4)
+tests/Extremes/article.tex:13:1: info: H_{\cdot,\cdot} is well defined if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R},\ (z<0\Rightarrow (x=0\Rightarrow \neg (y=0)\land 1-\exp(-(\frac{z}{y}))=0)\land (0<1+x\,(\frac{z}{y})\Rightarrow (\neg (y=0)\land \neg (x=0))\land 1-{(1+x\,(\frac{z}{y}))}^{-(\frac{1}{x})}=0))\land (\neg (z<0)\Rightarrow (x=0\Rightarrow \neg (y=0)\land (0<1+x\,(\frac{z}{y})\Rightarrow (\neg (y=0)\land \neg (x=0))\land 1-{(1+x\,(\frac{z}{y}))}^{-(\frac{1}{x})}=1-\exp(-(\frac{z}{y}))))\land (\neg (x=0)\Rightarrow \neg (y=0)\land (0<1+x\,(\frac{z}{y})\Rightarrow \neg (y=0)\land \neg (x=0))))
+tests/Extremes/article.tex:14:1: info: defines e (n5)
+tests/Extremes/article.tex:14:1: info: e is well defined if: \forall x\in \mathbb{R}\text{ with }x<1,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \neg (1-x=0)
 tests/Extremes/article.tex:15:1: info: defines E (E)
-tests/Extremes/article.tex:20:27: info: claim 0: \@n0(0,0,1)=\Lambda
+tests/Extremes/article.tex:20:27: info: claim 0: G_{0,0,1}=\Lambda
 tests/Extremes/article.tex:20:27: info: claim 0 is meaningful if: \forall x\in \mathbb{R},\ 0<1
 tests/Extremes/article.tex:20:27: info: claim 1: \Lambda(0)=\exp(-1)
-tests/Extremes/article.tex:20:27: info: claim 2: \Phi(1,1)=\exp(-1)
+tests/Extremes/article.tex:20:27: info: claim 2: \Phi_{1}(1)=\exp(-1)
 tests/Extremes/article.tex:20:27: info: claim 2 is meaningful if: 0<1
 tests/Extremes/article.tex:24:1: info: claim 3: \exists y\in \mathbb{R}\to \mathbb{R},\ \exists z\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{Z}\text{ with }1\le s,\ 0<y(s))\land (\forall s\in \mathbb{R},\ \forall t\in \mathbb{R}\text{ with }0<t,\ \exists a\in \mathbb{R},\ \forall b\in \mathbb{Z}\text{ with }1\le b\land a\le b,\ \lvert {E(y(b)\,s+z(b))}^{b}-\exp(-\exp(-s))\rvert<t)
-tests/Extremes/article.tex:28:67: info: claim 4: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y,\ (\forall t\in \mathbb{R},\ x(t)<1)\land (\forall t\in \mathbb{R}\text{ with }0<t,\ \forall a\in \mathbb{R}\text{ with }0<a,\ \exists b\in \mathbb{R},\ \forall p\in \mathbb{R}\text{ with }b\le p,\ \lvert \frac{1-x(p\,t)}{1-x(p)}-{t}^{-y}\rvert<a)\Rightarrow (\exists t\in \mathbb{R}\to \mathbb{R},\ \exists a\in \mathbb{R}\to \mathbb{R},\ (\forall b\in \mathbb{Z}\text{ with }1\le b,\ 0<t(b))\land (\forall b\in \mathbb{R},\ \forall p\in \mathbb{R}\text{ with }0<p,\ \exists q\in \mathbb{R},\ \forall w\in \mathbb{Z}\text{ with }1\le w\land q\le w,\ \lvert {x(t(w)\,b+a(w))}^{w}-\begin{cases}\exp(-{b}^{-y})&0<b\\0&\text{otherwise}\end{cases}\rvert<p))
+tests/Extremes/article.tex:28:67: info: claim 4: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y,\ (\forall z\in \mathbb{R},\ x(z)<1)\land (\forall z\in \mathbb{R}\text{ with }0<z,\ \forall s\in \mathbb{R}\text{ with }0<s,\ \exists t\in \mathbb{R},\ \forall a\in \mathbb{R}\text{ with }t\le a,\ \lvert \frac{1-x(a\,z)}{1-x(a)}-{z}^{-y}\rvert<s)\Rightarrow (\exists z\in \mathbb{R}\to \mathbb{R},\ \exists s\in \mathbb{R}\to \mathbb{R},\ (\forall t\in \mathbb{Z}\text{ with }1\le t,\ 0<z(t))\land (\forall t\in \mathbb{R},\ \forall a\in \mathbb{R}\text{ with }0<a,\ \exists b\in \mathbb{R},\ \forall p\in \mathbb{Z}\text{ with }1\le p\land b\le p,\ \lvert {x(z(p)\,t+s(p))}^{p}-(\begin{cases}\exp(-{t}^{-y})&0<t\\0&\text{otherwise}\end{cases})\rvert<a))
 tests/Extremes/article.tex:28:67: info: claim 4 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ \forall s\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall t\in \mathbb{R},\ s(t)<1),\ \forall t\in \mathbb{R}\text{ with }0<t,\ \forall a\in \mathbb{R}\text{ with }0<a,\ \forall b\in \mathbb{R},\ \forall p\in \mathbb{R}\text{ with }b\le p,\ \neg (1-s(p)=0)
-tests/Extremes/article.tex:34:31: info: claim 5: \forall x\in \mathbb{R}\text{ with }0\le x,\ \@n4(0,1,x)=E(x)
+tests/Extremes/article.tex:34:31: info: claim 5: \forall x\in \mathbb{R}\text{ with }0\le x,\ H_{0,1}(x)=E(x)
 tests/Extremes/article.tex:34:31: info: claim 5 is meaningful if: \forall x\in \mathbb{R}\text{ with }0\le x,\ 0<1
-tests/Extremes/article.tex:34:31: info: claim 6: \@n5(\frac{1}{2},1)=2
+tests/Extremes/article.tex:34:31: info: claim 6: e(\frac{1}{2},1)=2
 tests/Extremes/article.tex:34:31: info: claim 6 is meaningful if: 0<1\land \neg (2=0)\land \frac{1}{2}<1
-tests/Extremes/article.tex:38:1: info: claim 7: \@n3(2,0,0,1)=-\log(\log(2))
+tests/Extremes/article.tex:38:1: info: claim 7: z_{2}(0,0,1)=-\log(\log(2))
 tests/Extremes/article.tex:38:1: info: claim 7 is meaningful if: (0<1\land 1<2)\land 0<2\land 0<\log(2)
 tests/Extremes/article.tex: 7 definitions, 8 claims
   text: 7 compiled, 0 failed, 0 prose (of 7)

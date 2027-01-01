@@ -640,7 +640,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapValuedAlgebras",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapValuedAlgebras.Proofs",
  "definitions": [],
  "claims":
@@ -698,7 +698,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{NaturalGradingData}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(z),\\ \\forall s\\in \\operatorname{GradedPrimeData}(X)\\text{ with }\\operatorname{GradedPrimeGrading}(y)(s)\\land \\operatorname{GradedPrimeDenominators}(z)(s),\\ \\operatorname{GradedPrimeUnit}(s)\\Rightarrow \\operatorname{GradedPrimeUnit}(\\operatorname{GradedPrimeNeg}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{NaturalGradingData}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(z),\\ \\forall s\\in \\operatorname{GradedPrimeData}(X)\\text{ with }\\operatorname{GradedPrimeGrading}(y)(s)\\land \\operatorname{GradedPrimeDenominators}(z)(s),\\ \\operatorname{GradedPrimeUnit}(s)\\Rightarrow \\operatorname{GradedPrimeUnit}(\\operatorname{GradedPrimeNeg}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -833,7 +833,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{t\\mapsto \\top}(z)\\land (\\exists t\\in X,\\ z(t)\\land \\neg (t=0)),\\ \\forall s\\in \\operatorname{PrimeCompletionData}(X)(Y)\\text{ with }\\operatorname{PrimeCompletionParameter}(z)(s),\\ \\forall t\\in Y\\text{ with }\\operatorname{PrimeCompletionRepresentative}(t)(s),\\ \\operatorname{PrimeCompletionRepresentative}(-t)(\\operatorname{PrimeCompletionNeg}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(z)\\land (\\exists t\\in X,\\ z(t)\\land \\neg (t=0)),\\ \\forall s\\in \\operatorname{PrimeCompletionData}(X)(Y)\\text{ with }\\operatorname{PrimeCompletionParameter}(z)(s),\\ \\forall t\\in Y\\text{ with }\\operatorname{PrimeCompletionRepresentative}(t)(s),\\ \\operatorname{PrimeCompletionRepresentative}(-t)(\\operatorname{PrimeCompletionNeg}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -856,7 +856,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\forall s\\in \\operatorname{AdicSequenceData}(X)(Y)\\text{ with }\\operatorname{AdicSequenceParameter}(z)(s),\\ \\forall t\\in \\operatorname{AdicSequenceData}(X)(Y)\\text{ with }\\operatorname{AdicSequenceParameter}(z)(t),\\ \\forall a\\in Y\\text{ with }t=\\operatorname{AdicSequenceNeg}(s)\\land a=\\operatorname{AdicSequenceInitial}(s),\\ \\operatorname{AdicSequenceInitial}(t)=-a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\forall s\\in \\operatorname{AdicSequenceData}(X)(Y)\\text{ with }\\operatorname{AdicSequenceParameter}(z)(s),\\ \\forall t\\in \\operatorname{AdicSequenceData}(X)(Y)\\text{ with }\\operatorname{AdicSequenceParameter}(z)(t),\\ \\forall a\\in Y\\text{ with }t=\\operatorname{AdicSequenceNeg}(s)\\land a=\\operatorname{AdicSequenceInitial}(s),\\ \\operatorname{AdicSequenceInitial}(t)=-a",
    "rank": 0,
    "premises": [],
    "note": "",

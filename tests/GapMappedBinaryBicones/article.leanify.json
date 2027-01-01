@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMappedBinaryBicones",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMappedBinaryBicones.Proofs",
  "definitions": [],
  "claims":

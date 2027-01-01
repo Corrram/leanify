@@ -313,7 +313,7 @@
    "claims": [16, 17]}],
  "notDefined": [],
  "namespace": "SentenceEnds",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "SentenceEnds.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -457,7 +457,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }\\operatorname{continuous}(x)\\text{ on }\\{y:\\top\\},\\ \\forall y\\in \\mathbb{R},\\ 0\\le {x(y)}^{2}",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }\\operatorname{continuous}(x)\\text{ on }\\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0\\le {x(y)}^{2}",
    "rank": 0,
    "premises": [],
    "note": "",

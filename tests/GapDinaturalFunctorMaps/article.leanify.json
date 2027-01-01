@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDinaturalFunctorMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDinaturalFunctorMaps.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DinFnMQEndFunctor}=\\operatorname{DinFnMQEndMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDinFnMQEndInputOf}(X),\\ \\operatorname{DinFnMQEndFunctor}(y)=\\operatorname{DinFnMQEndMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DinFnMQCoendFunctor}=\\operatorname{DinFnMQCoendMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDinFnMQCoendInputOf}(X),\\ \\operatorname{DinFnMQCoendFunctor}(y)=\\operatorname{DinFnMQCoendMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DinFnMQChosenEndFunctor}=\\operatorname{DinFnMQChosenEndMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDinFnMQChosenEndInputOf}(X),\\ \\operatorname{DinFnMQChosenEndFunctor}(y)=\\operatorname{DinFnMQChosenEndMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DinFnMQChosenCoendFunctor}=\\operatorname{DinFnMQChosenCoendMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDinFnMQChosenCoendInputOf}(X),\\ \\operatorname{DinFnMQChosenCoendFunctor}(y)=\\operatorname{DinFnMQChosenCoendMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

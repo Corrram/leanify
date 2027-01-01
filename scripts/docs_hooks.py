@@ -169,6 +169,7 @@ def prepare_docs(files, config):
         ("definitions", "Writing definitions", "## Definitions"),
         ("claims", "Claims and assumptions", "## Claims"),
         ("proofs", "Proofs and citations", "## Proofs"),
+        ("gaps", "Known gaps", "## Known gaps"),
         ("checking", "Checking a draft", "## Checking while writing"),
     ]
     leads = {
@@ -177,6 +178,7 @@ def prepare_docs(files, config):
         "definitions": r"Name the object and give its full domain. For a reciprocal, `$x\in(0,\infty)$` excludes division by zero.",
         "claims": "Make the quantifier clear. In `For every positive integer $n$, …` the domain and the scope of $n$ are explicit.",
         "proofs": "State each inference and cite the results it uses. Inspect any step Leanify cannot read before relying on the proof.",
+        "gaps": "Look here when a usual sentence is not read, or read with another meaning than yours.",
         "checking": "Run `leanify check article.tex --claims --prose`. Compare the readings before and after each edit.",
     }
     positions = [guide.index("\n" + h + "\n") for _, _, h in chapters] + [len(guide)]

@@ -224,7 +224,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapDeviceJE36",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE36.Proofs",
  "definitions": [],
  "claims":
@@ -329,7 +329,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JEHoOf}(X)(A)\\land \\operatorname{JEIsHo}(A,X)\\Rightarrow \\operatorname{YWeakEquivalenceOf}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{HoLocalizationMap}(s)((b\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JEHoOf}(X)(A)\\land \\operatorname{JEIsHo}(A,X)\\land \\operatorname{YWeakEquivalenceOf}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{HoLocalizationMap}(s)(A))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -352,7 +352,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JEHoOf}(X)(A)\\land \\operatorname{JEIsHo}(A,X)\\Rightarrow \\operatorname{LeftHomotopyRel}(t)(s)\\Rightarrow \\operatorname{HoLocalizationMap}(s)((b\\mapsto \\top))=\\operatorname{HoLocalizationMap}(t)((b\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JEHoOf}(X)(A)\\land \\operatorname{JEIsHo}(A,X)\\land \\operatorname{LeftHomotopyRel}(t)(s)\\Rightarrow \\operatorname{HoLocalizationMap}(s)(A)=\\operatorname{HoLocalizationMap}(t)(A)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -375,7 +375,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JEHoOf}(X)(Y)\\land \\operatorname{JEIsHo}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JEHoCofOf}(X)(Z)\\land \\operatorname{JEIsHoCof}(Z,X)\\Rightarrow \\operatorname{Full}(\\operatorname{HoIncl}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JEHoOf}(X)(Y)\\land \\operatorname{JEIsHo}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JEHoCofOf}(X)(Z)\\land \\operatorname{JEIsHoCof}(Z,X)\\Rightarrow \\operatorname{Full}(\\operatorname{HoIncl}_{X}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -397,7 +397,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JEHoOf}(X)(Y)\\land \\operatorname{JEIsHo}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JEHoCofOf}(X)(Z)\\land \\operatorname{JEIsHoCof}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{HoIncl}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JEHoOf}(X)(Y)\\land \\operatorname{JEIsHo}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JEHoCofOf}(X)(Z)\\land \\operatorname{JEIsHoCof}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{HoIncl}_{X}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -419,7 +419,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JEHoOf}(X)(Y)\\land \\operatorname{JEIsHo}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JEHoCofOf}(X)(Z)\\land \\operatorname{JEIsHoCof}(Z,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{HoResolution}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JEHoOf}(X)(Y)\\land \\operatorname{JEIsHo}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JEHoCofOf}(X)(Z)\\land \\operatorname{JEIsHoCof}(Z,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{HoResolution}_{X}(Z)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -441,7 +441,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JEHoOf}(X)(Y)\\land \\operatorname{JEIsHo}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JEHoCofOf}(X)(Z)\\land \\operatorname{JEIsHoCof}(Z,X)\\Rightarrow \\operatorname{IsLeftAdjoint}(\\operatorname{HoResolution}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HomotopicalAlgebra.ModelCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JEHoOf}(X)(Y)\\land \\operatorname{JEIsHo}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JEHoCofOf}(X)(Z)\\land \\operatorname{JEIsHoCof}(Z,X)\\Rightarrow \\operatorname{IsLeftAdjoint}(\\operatorname{HoResolution}_{X}(Z)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",

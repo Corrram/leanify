@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFilterEnumerationChanges",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFilterEnumerationChanges.Proofs",
  "definitions": [],
  "claims":

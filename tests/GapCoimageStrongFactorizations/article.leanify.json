@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoimageStrongFactorizations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoimageStrongFactorizations.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CoStFaQMapped}=\\operatorname{CoStFaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCoStFaQInputOf}(X),\\ \\operatorname{CoStFaQMapped}(y)=\\operatorname{CoStFaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

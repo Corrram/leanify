@@ -29,10 +29,17 @@ does not prove: an assumption, the axiom `Foo.Quoted.claimK`), `unverified` or
 `after` lists the sentences before the claim, in its result or proof, that are
 not read: its reading may lack a hypothesis of one of them, or keep one that it
 ends.
+A sentence with `passedOver` has words that no claim says, and `passedOverHeadings` are the
+headings before it with a condition in them
+([Writing for Leanify](writing.md#words-that-no-claim-says)).
+A sentence with `standing` belongs to the running text (`Throughout, let $G$ be a
+group.`) and is stated again in front of a result, or of a definition, that uses its
+letters. For counting, skip these: the sentence itself is in the list too.
 `notDefined` lists what the article uses without defining it
 ([Writing for Leanify](writing.md#notions-that-the-article-does-not-define)),
 `takenAsGiven` the notions that it defines in sentences that are not read
 ([Writing for Leanify](writing.md#notions-that-the-article-defines-in-words-that-are-not-read)),
+`readFromVocabulary` those of them that are read with the meaning of the vocabulary,
 and a definition that is such a quantity has `undefined`. `axioms` are the standard
 three and the quoted claims. A claim of status `text` has a `step`,
 `standard` or `argument`, and a claim with hypotheses has `hypotheses`,
@@ -191,7 +198,7 @@ python .lake/packages/leanify/scripts/leanify_status.py ARTICLE.tex [--all] [--l
 Where the article stands, in the words of its author, not of Lean:
 
 ```
-article.tex: read by Leanify 0.15.4
+article.tex: read by Leanify 0.16.0
 
 What Leanify reads
   50 sentences: 10 read as mathematics, 0 with a finding, 40 running text

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEvaluatingUnitizationLifts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEvaluatingUnitizationLifts.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{UnitizationInputSum}=\\operatorname{UnitizationInputLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{AlgebraUnitizationTest}(X)(Y),\\ \\operatorname{UnitizationInputSum}(z)=\\operatorname{UnitizationInputLift}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{UnitizationInputUniversal}=\\operatorname{UnitizationInputLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{AlgebraUnitizationTest}(X)(Y),\\ \\operatorname{UnitizationInputUniversal}(z)=\\operatorname{UnitizationInputLift}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

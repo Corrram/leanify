@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMulLocalizationFactors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulLocalizationFactors.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\operatorname{MulLocalizationFactorsInverse}=\\operatorname{MulLocalizationFactorsTransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulLocalizationFactors}(X)(Y),\\ \\operatorname{MulLocalizationFactorsInverse}(z)=\\operatorname{MulLocalizationFactorsTransport}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\operatorname{MulLocalizationFactorsLift}=\\operatorname{MulLocalizationFactorsSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulLocalizationFactors}(X)(Y),\\ \\operatorname{MulLocalizationFactorsLift}(z)=\\operatorname{MulLocalizationFactorsSecond}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\operatorname{MulLocalizationFactorsSuccessive}=\\operatorname{MulLocalizationFactorsSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulLocalizationFactors}(X)(Y),\\ \\operatorname{MulLocalizationFactorsSuccessive}(z)=\\operatorname{MulLocalizationFactorsSecond}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

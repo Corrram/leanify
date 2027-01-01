@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapGeneratingSquareFamilies",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGeneratingSquareFamilies.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{GnSqFmQSource}=\\operatorname{GnSqFmQSelectedSource}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPDnSquareOf}(X),\\ \\operatorname{GnSqFmQSource}(y)=\\operatorname{GnSqFmQSelectedSource}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{GnSqFmQTarget}=\\operatorname{GnSqFmQSelectedTarget}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPDnSquareOf}(X),\\ \\operatorname{GnSqFmQTarget}(y)=\\operatorname{GnSqFmQSelectedTarget}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{GnSqFmQLeft}=\\operatorname{GnSqFmQMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPDnSquareOf}(X),\\ \\operatorname{GnSqFmQLeft}(y)=\\operatorname{GnSqFmQMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

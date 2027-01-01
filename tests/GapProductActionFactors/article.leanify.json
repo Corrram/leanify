@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapProductActionFactors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProductActionFactors.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulFactorActionValue}=\\operatorname{MulFactorActionRestriction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MulProductActionMark}(X)(Y),\\ \\operatorname{MulFactorActionValue}(z)=\\operatorname{MulFactorActionRestriction}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddFactorActionValue}=\\operatorname{AddFactorActionRestriction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{AddProductActionMark}(X)(Y),\\ \\operatorname{AddFactorActionValue}(z)=\\operatorname{AddFactorActionRestriction}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\operatorname{DistFactorActionValue}=\\operatorname{DistFactorActionRestriction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{DistProductActionMark}(X)(Y),\\ \\operatorname{DistFactorActionValue}(z)=\\operatorname{DistFactorActionRestriction}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

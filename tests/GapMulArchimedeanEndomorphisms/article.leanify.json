@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMulArchimedeanEndomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulArchimedeanEndomorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\operatorname{MulArchInduced}=\\operatorname{MulArchImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in \\operatorname{MulMarkedArchEndomorphism}(X),\\ \\operatorname{MulArchInduced}(y)=\\operatorname{MulArchImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\operatorname{MulArchOrdered}=\\operatorname{MulArchImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in \\operatorname{MulMarkedArchEndomorphism}(X),\\ \\operatorname{MulArchOrdered}(y)=\\operatorname{MulArchImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\operatorname{MulArchTop}=\\operatorname{MulArchImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in \\operatorname{MulMarkedArchEndomorphism}(X),\\ \\operatorname{MulArchTop}(y)=\\operatorname{MulArchImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

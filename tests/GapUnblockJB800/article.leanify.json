@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJB800",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB800.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{restrictedRingRing}=\\operatorname{restrictedRingMonoid}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBRestrictedRingOf}(X),\\ \\operatorname{restrictedRingRing}(y)=\\operatorname{restrictedRingMonoid}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{restrictedRingAdd}=\\operatorname{restrictedRingRing}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBRestrictedRingOf}(X),\\ \\operatorname{restrictedRingAdd}(y)=\\operatorname{restrictedRingRing}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

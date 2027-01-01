@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapHomologyParallelMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHomologyParallelMaps.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{LeftHomologyParallelSum}=\\operatorname{LeftHomologyParallelAddition}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{LeftHomologyParallelInput}(X),\\ \\operatorname{LeftHomologyParallelSum}(y)=\\operatorname{LeftHomologyParallelAddition}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{LeftHomologyParallelDifference}=\\operatorname{LeftHomologyParallelSubtraction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{LeftHomologyParallelInput}(X),\\ \\operatorname{LeftHomologyParallelDifference}(y)=\\operatorname{LeftHomologyParallelSubtraction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{RightHomologyParallelSum}=\\operatorname{RightHomologyParallelAddition}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{RightHomologyParallelInput}(X),\\ \\operatorname{RightHomologyParallelSum}(y)=\\operatorname{RightHomologyParallelAddition}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{RightHomologyParallelDifference}=\\operatorname{RightHomologyParallelSubtraction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{RightHomologyParallelInput}(X),\\ \\operatorname{RightHomologyParallelDifference}(y)=\\operatorname{RightHomologyParallelSubtraction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

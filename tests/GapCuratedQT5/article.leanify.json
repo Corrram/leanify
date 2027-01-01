@@ -1056,7 +1056,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapCuratedQT5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCuratedQT5.Proofs",
  "definitions": [],
  "claims":
@@ -1092,7 +1092,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\text{ with }x\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Z)\\land \\operatorname{QTManifoldOf}(Z)\\land \\operatorname{QTBoundarylessModelOf}(Z)\\land \\operatorname{QTSmoothManifoldOf}(Z)\\land \\operatorname{QTRiemannianMetricOf}(Z)\\land \\operatorname{QTRiemannianManifoldOf}(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in \\mathbb{R}\\to Z\\text{ with }(\\forall a\\in \\mathbb{R},\\ t(a)=s),\\ \\forall a\\in [0,\\infty]\\text{ with }a=(q\\in \\mathbb{R}\\,[\\operatorname{QTPathLengthDomOf}(t)(x)(q)]\\mapsto \\operatorname{QTPathLengthOf}(t)(x)(q))(y),\\ a=0",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\text{ with }x\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Z)\\land \\operatorname{QTManifoldOf}(Z)\\land \\operatorname{QTBoundarylessModelOf}(Z)\\land \\operatorname{QTSmoothManifoldOf}(Z)\\land \\operatorname{QTRiemannianMetricOf}(Z)\\land \\operatorname{QTRiemannianManifoldOf}(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in \\mathbb{R}\\to Z\\text{ with }(\\forall a\\in \\mathbb{R},\\ t(a)=s),\\ \\forall a\\in [0,\\infty]\\text{ with }a=\\operatorname{QTPathLengthOf}(t)(x)(y),\\ a=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1115,7 +1115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsSigmaAlgebraOf}(y),\\ y(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsSigmaAlgebraOf}(y),\\ y(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1182,7 +1182,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in Y\\to (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsFiltrationOf}(z),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall t\\in Y,\\ \\operatorname{QTSigmaFiniteFiltrationOf}(s)(z)\\Rightarrow z(t,(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in Y\\to (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsFiltrationOf}(z),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall t\\in Y,\\ \\operatorname{QTSigmaFiniteFiltrationOf}(s)(z)\\Rightarrow z(t,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1365,7 +1365,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsSubSigmaAlgebraOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(z),\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{Integrable}(s)(z),\\ \\operatorname{Integrable}((b\\in \\operatorname{MeasureTheory.Measure}(X)\\,[\\operatorname{QTCondExpDomOf}(s)(y)(b)]\\mapsto \\operatorname{QTCondExpOf}(s)(y)(b))(z))(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsSubSigmaAlgebraOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(z),\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{Integrable}(s)(z),\\ \\operatorname{Integrable}(\\operatorname{QTCondExpOf}(s)(y)(z))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1389,7 +1389,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsSubSigmaAlgebraOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(z),\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }(\\forall t\\in X,\\ s(t)=0),\\ \\forall t\\in X\\to \\mathbb{R}\\text{ with }(\\forall a\\in X,\\ t(a)=(q\\in \\operatorname{MeasureTheory.Measure}(X)\\,[\\operatorname{QTCondVarDomOf}(s)(y)(q)]\\mapsto \\operatorname{QTCondVarOf}(s)(y)(q))(z)(a)),\\ \\operatorname{Integrable}(t)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTIsSubSigmaAlgebraOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(z),\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }(\\forall t\\in X,\\ s(t)=0),\\ \\forall t\\in X\\to \\mathbb{R}\\text{ with }(\\forall a\\in X,\\ t(a)=\\operatorname{QTCondVarOf}(s)(y)(z)(a)),\\ \\operatorname{Integrable}(t)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

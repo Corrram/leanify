@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPresieveImageFactorization",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPresieveImageFactorization.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3257QMapped}=\\operatorname{NewCat3257QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3257QInputOf}(X),\\ \\operatorname{NewCat3257QMapped}(y)=\\operatorname{NewCat3257QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

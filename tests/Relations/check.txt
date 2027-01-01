@@ -14,7 +14,7 @@ tests/Relations/article.tex:58:1: info: claim 8: \operatorname{smooth}(4,2)
 tests/Relations/article.tex:58:1: info: claim 9: \neg \operatorname{smooth}(5,2)
 tests/Relations/article.tex:62:32: info: claim 10: \forall x\in \mathbb{Z}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land \operatorname{smooth}(y,x),\ \operatorname{smooth}(y,x+1)
 tests/Relations/article.tex:66:43: info: claim 11: \forall x\in \mathbb{R}\text{ with }(x\in \mathbb{Z}\land 0<x)\land \operatorname{smooth}(x,3),\ x\le 9
-tests/Relations/article.tex:70:32: info: claim 12: \forall x\in \mathbb{Z}\text{ with }0<x,\ \exists y\in \mathbb{R},\ ((y\in \mathbb{Z}\land 0<y)\land \operatorname{smooth}(y,x))\land \top
+tests/Relations/article.tex:70:32: info: claim 12: \forall x\in \mathbb{Z}\text{ with }0<x,\ \exists y\in \mathbb{R},\ (y\in \mathbb{Z}\land 0<y)\land \operatorname{smooth}(y,x)
 tests/Relations/article.tex:76:34: info: defines \operatorname{near} (near)
 tests/Relations/article.tex:80:1: info: claim 13: \operatorname{near}(1,2)
 tests/Relations/article.tex:80:21: info: claim 14: \forall x\in \mathbb{R}\text{ with }\operatorname{close}(x,0),\ \operatorname{near}(x,0)

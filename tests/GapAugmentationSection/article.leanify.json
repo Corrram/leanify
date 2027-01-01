@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAugmentationSection",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAugmentationSection.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3353QMapped}=\\operatorname{NewCat3353QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3353QInputOf}(X),\\ \\operatorname{NewCat3353QMapped}(y)=\\operatorname{NewCat3353QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

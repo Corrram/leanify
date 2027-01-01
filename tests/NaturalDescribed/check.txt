@@ -1,0 +1,52 @@
+tests/NaturalDescribed/article.tex:16:36: info: claim 0: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 2\,x=4,\ (x\in \mathbb{Z}\land 2\,x=4)\land (\forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 2\,y=4,\ y=x)
+tests/NaturalDescribed/article.tex:20:50: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in X\text{ with }y\,y=y,\ (\forall z\in X,\ y\,z=z)\land (\forall z\in X\text{ with }(\forall s\in X,\ z\,s=s),\ z=y)
+tests/NaturalDescribed/article.tex:24:85: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{Subgroup}(y),\ \forall z\in X\to \mathrm{Prop}\text{ with }\operatorname{Subgroup}(z)\land \lvert z\rvert=2,\ (\operatorname{Subgroup}(y)\land \lvert y\rvert=2)\land (\forall s\in X\to \mathrm{Prop}\text{ with }\operatorname{Subgroup}(s)\land \lvert s\rvert=2,\ s=y)\Rightarrow \forall s\in X,\ y(s)\Leftrightarrow z(s)
+tests/NaturalDescribed/article.tex:28:1: info: claim 3: (2\in \mathbb{Z}\land 2\le 2\land (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }(z\in \mathbb{N}\land s\in \mathbb{N})\land z\,s=2,\ z=1\lor s=1))\land 2<5
+tests/NaturalDescribed/article.tex:28:1: info: claim 4: (3\in \mathbb{Z}\land 2\le 3\land (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }(z\in \mathbb{N}\land s\in \mathbb{N})\land z\,s=3,\ z=1\lor s=1))\land 3<5
+tests/NaturalDescribed/article.tex:28:1: info: claim 5: \forall x\in \mathbb{R}\text{ with }(x\in \mathbb{Z}\land 2\le x\land (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R}\text{ with }(z\in \mathbb{N}\land s\in \mathbb{N})\land z\,s=x,\ z=1\lor s=1))\land x<5,\ x=2\lor x=3
+tests/NaturalDescribed/article.tex:32:32: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow 0\cdot 0=0
+tests/NaturalDescribed/article.tex:32:32: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow 1\cdot 1=1
+tests/NaturalDescribed/article.tex:32:32: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow \forall y\in X\text{ with }y\,y=y,\ y=0\lor y=1
+tests/NaturalDescribed/article.tex:36:31: info: claim 9: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall y\in \mathbb{R}\text{ with }x(y),\ y\in \mathbb{Z}),\ (\forall z\in \mathbb{R},\ x(z)\Leftrightarrow z\in \mathbb{Z}\land 0<z)\Rightarrow x(1)
+tests/NaturalDescribed/article.tex:40:31: info: claim 10: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall y\in \mathbb{R}\text{ with }x(y),\ y\in \mathbb{Z}),\ (\forall z\in \mathbb{R}\text{ with }x(z),\ z\in \mathbb{Z}\land 0<z)\Rightarrow \neg x(0)
+tests/NaturalDescribed/article.tex:44:63: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{CommGroup}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{Subgroup}(y),\ (\forall s\in X,\ y(s)\Leftrightarrow Z(X)(s))\Rightarrow \forall s\in X,\ y(s)\Leftrightarrow \top
+tests/NaturalDescribed/article.tex:48:55: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in X\to X\text{ with }\operatorname{GroupHom}(y)\land (\forall z\in X,\ y(z)=z),\ \operatorname{Injective}(y)
+tests/NaturalDescribed/article.tex:54:39: info: defines y (y)
+tests/NaturalDescribed/article.tex:54:39: info: definition of y: (x\in \mathbb{R}\,[x<-1]\mapsto x+1)
+tests/NaturalDescribed/article.tex:54:39: info: claim 13: \forall x\in \mathbb{R}\text{ with }x<-1,\ y(x)<0
+tests/NaturalDescribed/article.tex:54:80: info: claim 14: \forall x\in \mathbb{R}\text{ with }x<-1,\ 0<{y(x)}^{2}
+tests/NaturalDescribed/article.tex:58:1: info: claim 15: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall y\in \mathbb{R},\ x(y)\Leftrightarrow y\in \mathbb{Z}\land 1<y),\ \neg \operatorname{Finite}(x)
+tests/NaturalDescribed/article.tex:58:71: info: claim 16: \forall x\in \mathbb{R}\to \mathrm{Prop}\text{ with }(\forall y\in \mathbb{R},\ x(y)\Leftrightarrow y\in \mathbb{Z}\land 1<y),\ x(2)
+tests/NaturalDescribed/article.tex:62:27: info: defines u (u)
+tests/NaturalDescribed/article.tex:62:27: info: definition of u: (x\in \mathbb{R}\mapsto x+1)
+tests/NaturalDescribed/article.tex:62:81: info: claim 17: \forall x\in \mathbb{R}\text{ with }u(x)<0,\ x<0
+tests/NaturalDescribed/article.tex:66:39: info: claim 18: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
+tests/NaturalDescribed/article.tex:71:1: info: defines \mathcal{E} (integers)
+tests/NaturalDescribed/article.tex:71:1: info: definition of \mathcal{E}: (x\in \mathbb{R}\mapsto x\in \mathbb{Z}\land (x\in \mathbb{Z}\land 2\in \mathbb{Z})\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z))
+tests/NaturalDescribed/article.tex:71:1: info: claim 19: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=2\,s)\Leftrightarrow x\in \mathbb{Z}\land (x\in \mathbb{Z}\land 2\in \mathbb{Z})\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=2\,s)
+tests/NaturalDescribed/article.tex:72:1: info: defines \mathcal{T} (integers3)
+tests/NaturalDescribed/article.tex:72:1: info: definition of \mathcal{T}: (x\in \mathbb{R}\mapsto x\in \mathbb{Z}\land {x}^{2}<5)
+tests/NaturalDescribed/article.tex:73:1: info: defines \mathcal{O} (integers4)
+tests/NaturalDescribed/article.tex:73:1: info: definition of \mathcal{O}: (x\in \mathbb{R}\mapsto x\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z+1))
+tests/NaturalDescribed/article.tex:73:1: info: claim 20: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=2\,s+1)\Leftrightarrow x\in \mathbb{Z}\land 2\in \mathbb{Z}\land x\in \mathbb{Z}\land \neg (2\in \mathbb{Z}\land x\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=2\,s))
+tests/NaturalDescribed/article.tex:76:1: info: claim 21: \mathcal{E}(2)
+tests/NaturalDescribed/article.tex:76:1: info: claim 22: \mathcal{T}(2)
+tests/NaturalDescribed/article.tex:76:1: info: claim 23: \mathcal{O}(3)
+tests/NaturalDescribed/article.tex:82:69: info: claim 24: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{Ideal}_{X}(y),\ \forall z\in X\to \mathrm{Prop}\text{ with }\operatorname{Ideal}_{X}(z),\ \forall s\in X\text{ with }((y)\cdot(z))(s),\ y(s)\land z(s)
+tests/NaturalDescribed/article.tex:82:97: info: claim 25: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{Ideal}_{X}(y),\ \forall z\in X\to \mathrm{Prop}\text{ with }\operatorname{Ideal}_{X}(z),\ (\forall s\in X,\ (y+z)(s)\Leftrightarrow \top)\Rightarrow \forall s\in X,\ ((y)\cdot(z))(s)\Leftrightarrow y(s)\land z(s)
+tests/NaturalDescribed/article.tex:86:61: info: claim 26: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{Subgroup}(y),\ \forall z\in X\to \mathrm{Prop}\text{ with }\operatorname{Subgroup}(z),\ z\trianglelefteq X\Rightarrow \operatorname{Subgroup}(y\,z)
+tests/NaturalDescribed/article.tex:90:41: info: claim 27: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{Finite}(X)\land 1+1=0\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land \lvert X\rvert=2\,z)
+tests/NaturalDescribed/article.tex:94:20: info: claim 28: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land 1=0\Rightarrow \forall y\in X,\ \forall z\in X,\ y=z
+tests/NaturalDescribed/article.tex:98:21: info: claim 29: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \neg (1=0)
+tests/NaturalDescribed/article.tex:102:44: info: claim 30: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \neg (1=0)\Rightarrow (\exists y\in X,\ \neg (y=0))
+tests/NaturalDescribed/article.tex:108:1: warning: in a definition, `is the …` can say that the object is one of these, or that it is the only one: write `is a …`, or `is the only …`: sentence not checked
+tests/NaturalDescribed/article.tex:112:24: warning: `is the …` with a noun alone (`the integer`, `the subspace of $V$`) names an object that the text has introduced before: write its letter; if there is only one such object, write `is the only …`; and `is a …` if it is one of them: sentence not checked
+tests/NaturalDescribed/article.tex:116:1: warning: the clause behind the comma may be about the object that the sentence introduces, or about the last one in its description: give it a sentence of its own, with the letter ($H$ is …): sentence not checked; Z is then undefined at line 116
+tests/NaturalDescribed/article.tex:120:27: warning: these numerals can be elements of $R$ and of $S$: write of which they are elements as a subscript of one of them ($1_{R}\ne0$): sentence not checked
+tests/NaturalDescribed/article.tex:124:91: warning: the product of an ideal or of a subring and of another set can be the set of the products or what these generate: write which is meant ($\{ab : a\in I,\ b\in J\}$ is the set of the products of an element of $I$ and one of $J$; `the ideal generated by …`): sentence not checked
+tests/NaturalDescribed/article.tex:128:1: warning: this formula is one about numbers, and it can be meant in $K$ (a number stands there for a sum of ones): say it with the characteristic (`of characteristic $p$`, `the characteristic of $K$ divides $n$`); a formula about numbers is a sentence of its own, before $K$ is introduced: sentence not checked; K is then undefined at line 128
+tests/NaturalDescribed/article.tex: 5 definitions, 31 claims
+  text: 3 compiled, 0 failed, 2 prose (of 5)
+  results: 44 compiled, 8 failed, 0 prose (of 52)
+  all: 47 compiled, 8 failed, 2 prose (of 57)
+tests/NaturalDescribed/article.tex: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): neat integer

@@ -224,7 +224,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapSortJF5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF5.Proofs",
  "definitions": [],
  "claims":
@@ -352,7 +352,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y)\\text{ with }\\operatorname{WGoodReduction}(s\\mapsto \\top)(z),\\ \\operatorname{WIsMinimal}(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y)\\text{ with }\\operatorname{WGoodReduction}(X)(z),\\ \\operatorname{WIsMinimal}(X)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -375,7 +375,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y)\\text{ with }\\operatorname{WIsMinimal}(s\\mapsto \\top)(z),\\ \\operatorname{WIsIntegral}(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y)\\text{ with }\\operatorname{WIsMinimal}(X)(z),\\ \\operatorname{WIsIntegral}(X)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -398,7 +398,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y)\\text{ with }\\operatorname{WMultReduction}(s\\mapsto \\top)(z),\\ \\neg \\operatorname{WAddReduction}(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y)\\text{ with }\\operatorname{WMultReduction}(X)(z),\\ \\neg \\operatorname{WAddReduction}(X)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -421,7 +421,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y)\\text{ with }\\operatorname{WAddReduction}(s\\mapsto \\top)(z),\\ \\neg \\operatorname{WGoodReduction}(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y)\\text{ with }\\operatorname{WAddReduction}(X)(z),\\ \\neg \\operatorname{WGoodReduction}(X)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -444,7 +444,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y),\\ \\forall s\\in \\operatorname{JFWeierstrassCurveOf}(X)\\text{ with }\\operatorname{WIsIntegral}(t\\mapsto \\top)(z)\\land s=\\operatorname{WIntegralModel}(z)((t\\mapsto \\top)),\\ \\operatorname{WBaseChange}(s)(t\\mapsto \\top)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y),\\ \\forall s\\in \\operatorname{JFWeierstrassCurveOf}(X)\\text{ with }\\operatorname{WIsIntegral}(X)(z)\\land s=\\operatorname{WIntegralModel}(z)(X),\\ \\operatorname{WBaseChange}(s)(Y)=z",
    "rank": 0,
    "premises": [],
    "note": "",

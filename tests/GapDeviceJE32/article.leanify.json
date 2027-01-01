@@ -276,7 +276,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapDeviceJE32",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE32.Proofs",
  "definitions": [],
  "claims":
@@ -405,7 +405,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZSSetOf},\\ \\forall z\\in \\operatorname{LZSSetOf},\\ \\forall s\\in \\operatorname{LZSSetOf},\\ \\forall t\\in \\operatorname{LZSSetOf},\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{CategoryTheory.Abelian}(A)\\land \\operatorname{HasCoproductsOf}(A)\\Rightarrow \\forall b\\in A,\\ \\forall p\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s),\\ \\forall q\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t),\\ \\forall w\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(w)(y)\\land \\operatorname{target}(w)(z),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(k)(s)\\land \\operatorname{target}(k)(t),\\ \\operatorname{Mono}(p)\\land \\operatorname{Mono}(q)\\Rightarrow q\\circ w=k\\circ p\\Rightarrow \\operatorname{IsIso}(w)\\land \\operatorname{IsIso}(k)\\Rightarrow \\operatorname{IsIso}(((v_{2},v_{3})\\mapsto (v_{4}\\in \\mathbb{R}\\,[v_{4}\\in \\mathbb{N}]\\mapsto (v_{5}\\in A\\,[\\operatorname{PairSquare}(p)(q)(v_{2})(v_{3})]\\mapsto \\operatorname{RelativeHomologyMap}(p)(q)(v_{2})(v_{3})(v_{4})(v_{5}))))(w)(k)(x)(b))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZSSetOf},\\ \\forall z\\in \\operatorname{LZSSetOf},\\ \\forall s\\in \\operatorname{LZSSetOf},\\ \\forall t\\in \\operatorname{LZSSetOf},\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{CategoryTheory.Abelian}(A)\\land \\operatorname{HasCoproductsOf}(A)\\Rightarrow \\forall b\\in A,\\ \\forall p\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s),\\ \\forall q\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t),\\ \\forall w\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(w)(y)\\land \\operatorname{target}(w)(z),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(k)(s)\\land \\operatorname{target}(k)(t),\\ \\operatorname{Mono}(p)\\land \\operatorname{Mono}(q)\\land q\\circ w=k\\circ p\\land \\operatorname{IsIso}(w)\\land \\operatorname{IsIso}(k)\\Rightarrow \\operatorname{IsIso}(\\operatorname{RelativeHomologyMap}(p)(q)(w)(k)(x)(b))",
    "rank": 0,
    "premises": [],
    "note": "",

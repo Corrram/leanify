@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAlgebraIsoEvaluation",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAlgebraIsoEvaluation.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{AlgebraIsoUnderlying}=\\operatorname{AlgebraIsoEvaluation}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{AlgebraIsoPoint}(X),\\ \\operatorname{AlgebraIsoUnderlying}(y)=\\operatorname{AlgebraIsoEvaluation}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

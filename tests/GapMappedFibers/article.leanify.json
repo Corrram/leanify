@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMappedFibers",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMappedFibers.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\operatorname{MFPLeg}=\\operatorname{MFPCocone}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMFPDataOf}(X),\\ \\operatorname{MFPLeg}(y)=\\operatorname{MFPCocone}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\operatorname{MFPCompare}=\\operatorname{MFPNat}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMFPDataOf}(X),\\ \\operatorname{MFPCompare}(y)=\\operatorname{MFPNat}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\operatorname{MFPTransport}=\\operatorname{MFPRestricted}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMFPDataOf}(X),\\ \\operatorname{MFPTransport}(y)=\\operatorname{MFPRestricted}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

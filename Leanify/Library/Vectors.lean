@@ -42,7 +42,7 @@ def table : List (Ty × Codes × Codes) := [
   (V ⟶ .real, w!"\\lVert #\\rVert", w!"Leanify.Vectors.norm"),                       -- 8
   (V ⟶ V ⟶ .real, w!"\\langle #1,#2\\rangle", w!"Leanify.Vectors.inner"),            -- 9
   (.real ⟶ V ⟶ .real, w!"#2_{#1}", w!"Leanify.Vectors.coord"),                       -- 10
-  (V ⟶ V ⟶ V, w!"\\times", w!"Leanify.Vectors.cross"),                               -- 11
+  (V ⟶ V ⟶ V, w!"#1\\times #2", w!"Leanify.Vectors.cross"),                               -- 11
   (.real ⟶ V, w!"0_{#}", w!"Leanify.Vectors.zero"),                                  -- 12
   (.real ⟶ .real ⟶ V, w!"e_{#1}^{(#2)}", w!"Leanify.Vectors.basis"),                 -- 13
   (V ⟶ V ⟶ .real, w!"\\angle(#1,#2)", w!"Leanify.Vectors.angle"),                    -- 14
@@ -135,6 +135,9 @@ def vocab : Vocab where
         guard (and (eq (dimOf x) (num 3)) (eq (dimOf y) (num 3))) (app2 (const 11) x y) },
     { name := phrase!"zero vector of dimension $v$", value := .const 12, ty := .real ⟶ V, doms := [natDom], doc := "`0 ∈ ℝⁿ`" },
     { name := phrase!"zero vector in $\\mathbb{R}^v$", value := .const 12, ty := .real ⟶ V, doms := [natDom], doc := "`0 ∈ ℝⁿ`" },
+    -- (what `0` is beside a vector, `Elab.zeroLike`)
+    { name := phrase!"zero vector of the dimension of $v$", value := close <| lamT V (fun _ => tt) fun x => app (const 12) (dimOf x),
+      ty := V ⟶ V, doc := "the `0` beside a vector `x`: `$x=0$`, `$x\\ne0$`" },
     { name := phrase!"$v$th standard basis vector of dimension $v$", ty := .real ⟶ .real ⟶ V, doc := "`eᵢ ∈ ℝⁿ`, for `1 ≤ i ≤ n`",
       value := close <| lamR fun i => lamR fun n =>
         guard (and (and (isInt i) (isInt n)) (and (le (num 1) i) (le i n))) (app2 (const 13) i n) },

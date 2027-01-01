@@ -1,5 +1,5 @@
-tests/GapBifunctorConePoints/article.tex:10:68: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{BiCoPtQConePoint}=\operatorname{BiCoPtQConeImage}
-tests/GapBifunctorConePoints/article.tex:14:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{BiCoPtQCoconePoint}=\operatorname{BiCoPtQCoconeImage}
+tests/GapBifunctorConePoints/article.tex:10:68: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFBiCoPtQConeDiagramOf}(X),\ \operatorname{BiCoPtQConePoint}(y)=\operatorname{BiCoPtQConeImage}(y)
+tests/GapBifunctorConePoints/article.tex:14:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFBiCoPtQCoconeDiagramOf}(X),\ \operatorname{BiCoPtQCoconePoint}(y)=\operatorname{BiCoPtQCoconeImage}(y)
 tests/GapBifunctorConePoints/article.tex: 0 definitions, 2 claims
   results: 4 compiled, 0 failed, 0 prose (of 4)
   all: 4 compiled, 0 failed, 0 prose (of 4)

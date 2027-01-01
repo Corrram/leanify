@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSortJF27",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF27.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasWeakSheafify}(p\\mapsto \\top)(z)\\land \\operatorname{InvertedBySheafification}(b)(z)\\Rightarrow \\operatorname{IsIso}(\\operatorname{SheafifyMap}(b)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{UOppositeOf}(X)(S)\\land \\operatorname{Opposite}(S,X)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(S)(Y),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(S)(Y))\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{HasWeakSheafify}(Y)(z)\\land \\operatorname{InvertedBySheafification}(b)(z)\\Rightarrow \\operatorname{IsIso}(\\operatorname{SheafifyMap}(b)(z))",
    "rank": 0,
    "premises": [],
    "note": "",

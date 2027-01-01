@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSkewMonoidEvaluations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSkewMonoidEvaluations.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{SkewEvaluationSum}=\\operatorname{SkewEvaluationCharacter}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{SkewEvaluationData}(X)(Y),\\ \\operatorname{SkewEvaluationSum}(z)=\\operatorname{SkewEvaluationCharacter}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{SkewEvaluationRing}=\\operatorname{SkewEvaluationCharacter}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{SkewEvaluationData}(X)(Y),\\ \\operatorname{SkewEvaluationRing}(z)=\\operatorname{SkewEvaluationCharacter}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{SkewEvaluationAlgebra}=\\operatorname{SkewEvaluationCharacter}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{SkewEvaluationData}(X)(Y),\\ \\operatorname{SkewEvaluationAlgebra}(z)=\\operatorname{SkewEvaluationCharacter}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

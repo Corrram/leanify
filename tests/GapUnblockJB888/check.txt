@@ -1,4 +1,4 @@
-tests/GapUnblockJB888/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{sLCoordinateFrameValue}=\operatorname{sLCoordinateFrameBase}
+tests/GapUnblockJB888/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBSLCoordinateFrameOf}(X),\ \operatorname{sLCoordinateFrameValue}(y)=\operatorname{sLCoordinateFrameBase}(y)
 tests/GapUnblockJB888/article.tex:19:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBSLCoordinateFrameOf}(X),\ \operatorname{sLCoordinateFrameGeneral}(y)
 tests/GapUnblockJB888/article.tex:23:80: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBSLCoordinateFrameOf}(X),\ \operatorname{sLCoordinateFrameInverse}(y)
 tests/GapUnblockJB888/article.tex:27:80: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBSLCoordinateFrameOf}(X),\ \operatorname{sLCoordinateFrameMatrix}(y)

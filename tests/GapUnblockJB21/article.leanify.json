@@ -757,7 +757,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapUnblockJB21",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB21.Proofs",
  "definitions": [],
  "claims":
@@ -881,7 +881,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JBSemiNormedGrpOf},\\ \\forall y\\in \\operatorname{JBSemiNormedGrpOf},\\ \\forall z\\in \\operatorname{JBSemiNormedGrpOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JBSemiNormedGrpOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{JBSemiNormedGrpOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\operatorname{JBSemiNormedGrpZeroOf}(t\\circ s)\\Rightarrow \\operatorname{JBSemiNormedGrpSurjectiveOf}(t)\\Rightarrow \\operatorname{JBSemiNormedGrpSurjectiveOf}(\\operatorname{JBSemiNormedCokernelDescOf}(t)(s))",
+   "\\forall x\\in \\operatorname{JBSemiNormedGrpOf},\\ \\forall y\\in \\operatorname{JBSemiNormedGrpOf},\\ \\forall z\\in \\operatorname{JBSemiNormedGrpOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JBSemiNormedGrpOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{JBSemiNormedGrpOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\operatorname{JBSemiNormedGrpZeroOf}(t\\circ s)\\land \\operatorname{JBSemiNormedGrpSurjectiveOf}(t)\\Rightarrow \\operatorname{JBSemiNormedGrpSurjectiveOf}(\\operatorname{JBSemiNormedCokernelDescOf}(t)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1013,7 +1013,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JBSemiNormedGrpOf},\\ \\forall y\\in \\operatorname{JBSemiNormedGrpOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JBSemiNormedGrpOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\operatorname{JBSemiNormedGrpCompleteOf}(y)\\Rightarrow \\operatorname{JBSemiNormedGrpSeparatedOf}(y)\\Rightarrow \\operatorname{JBSemiNormedGrpSurjectiveOf}(z)\\Rightarrow \\operatorname{JBSemiNormedGrpSurjectiveOf}(\\operatorname{JBSemiNormedCompletionLiftOf}(z))",
+   "\\forall x\\in \\operatorname{JBSemiNormedGrpOf},\\ \\forall y\\in \\operatorname{JBSemiNormedGrpOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JBSemiNormedGrpOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\operatorname{JBSemiNormedGrpCompleteOf}(y)\\land \\operatorname{JBSemiNormedGrpSeparatedOf}(y)\\land \\operatorname{JBSemiNormedGrpSurjectiveOf}(z)\\Rightarrow \\operatorname{JBSemiNormedGrpSurjectiveOf}(\\operatorname{JBSemiNormedCompletionLiftOf}(z))",
    "rank": 0,
    "premises": [],
    "note": "",

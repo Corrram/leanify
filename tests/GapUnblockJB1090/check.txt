@@ -1,4 +1,4 @@
-tests/GapUnblockJB1090/article.tex:15:75: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{openSitePoint}=\operatorname{openSiteImage}
+tests/GapUnblockJB1090/article.tex:15:75: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBOpenSiteOf}(X),\ \operatorname{openSitePoint}(y)=\operatorname{openSiteImage}(y)
 tests/GapUnblockJB1090/article.tex:19:75: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBOpenSiteOf}(X),\ \operatorname{openSiteUnion}(y)
 tests/GapUnblockJB1090/article.tex:23:75: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBOpenSiteOf}(X),\ \operatorname{openSiteSquare}(y)
 tests/GapUnblockJB1090/article.tex: 0 definitions, 3 claims

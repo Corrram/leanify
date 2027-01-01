@@ -211,7 +211,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapDeviceJE41",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE41.Proofs",
  "definitions": [],
  "claims":
@@ -224,7 +224,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(Y)\\Rightarrow \\forall z\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall s\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{ChainAugmentation}(z)(b)\\Rightarrow s=\\operatorname{ChainAugment}(z)(b)\\Rightarrow \\operatorname{X}(s)(0)=a",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(Y)\\Rightarrow \\forall z\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall s\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{ChainAugmentation}(z)(b)\\land s=\\operatorname{ChainAugment}(z)(b)\\Rightarrow \\operatorname{X}(s)(0)=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -248,7 +248,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(Y)\\Rightarrow \\forall z\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall s\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{ChainAugmentation}(z)(b)\\Rightarrow s=\\operatorname{ChainAugment}(z)(b)\\Rightarrow t=\\operatorname{X}(z)(x)\\Rightarrow \\operatorname{X}(s)(x+1)=t",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(Y)\\Rightarrow \\forall z\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall s\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{ChainAugmentation}(z)(b)\\land s=\\operatorname{ChainAugment}(z)(b)\\land t=\\operatorname{X}(z)(x)\\Rightarrow \\operatorname{X}(s)(x+1)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(Y)\\Rightarrow \\forall z\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall s\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{ChainAugmentation}(z)(b)\\Rightarrow s=\\operatorname{ChainAugment}(z)(b)\\Rightarrow \\operatorname{IsoChain}(z)(\\operatorname{ChainTruncate}(s))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(Y)\\Rightarrow \\forall z\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall s\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(a),\\ \\operatorname{ChainAugmentation}(z)(b)\\land s=\\operatorname{ChainAugment}(z)(b)\\Rightarrow \\operatorname{IsoChain}(z)(\\operatorname{ChainTruncate}(s))",
    "rank": 0,
    "premises": [],
    "note": "",

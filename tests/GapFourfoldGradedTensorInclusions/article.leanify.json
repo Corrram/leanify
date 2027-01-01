@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFourfoldGradedTensorInclusions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFourfoldGradedTensorInclusions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FoGrTeInQMapped}=\\operatorname{FoGrTeInQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFoGrTeInQInputOf}(X),\\ \\operatorname{FoGrTeInQMapped}(y)=\\operatorname{FoGrTeInQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

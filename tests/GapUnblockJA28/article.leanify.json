@@ -432,7 +432,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJA28",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA28.Proofs",
  "definitions": [],
  "claims":
@@ -511,7 +511,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{JAArchClass}(y)(a)),\\ 0<y\\Rightarrow \\operatorname{JAArchOpenBall}(t)(z)\\Rightarrow s\\cdot z\\le y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{JAArchClass}(y)(a)),\\ 0<y\\land \\operatorname{JAArchOpenBall}(t)(z)\\Rightarrow s\\cdot z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -559,7 +559,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{JAMulArchClass}(y)(t)),\\ \\neg (y=1)\\Rightarrow \\operatorname{JAMulArchOpenBall}(s)(z)\\Rightarrow \\operatorname{JAMulArchClosedBall}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{JAMulArchClass}(y)(t)),\\ \\neg (y=1)\\land \\operatorname{JAMulArchOpenBall}(s)(z)\\Rightarrow \\operatorname{JAMulArchClosedBall}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -582,7 +582,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{JAMulArchClass}(y)(t)),\\ \\neg (y=1)\\Rightarrow \\operatorname{JAMulArchOpenBall}(s)(z)\\Rightarrow \\neg (z=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{JAMulArchClass}(y)(t)),\\ \\neg (y=1)\\land \\operatorname{JAMulArchOpenBall}(s)(z)\\Rightarrow \\neg (z=y)",
    "rank": 0,
    "premises": [],
    "note": "",

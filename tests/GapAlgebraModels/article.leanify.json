@@ -445,7 +445,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapAlgebraModels",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAlgebraModels.Proofs",
  "definitions": [],
  "claims":
@@ -457,7 +457,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\operatorname{RadicalDiagramObject}(X)\\text{ with }\\operatorname{RadicalDiagramSource}(y)(z),\\ \\operatorname{RadicalDiagramContains}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in \\operatorname{RadicalDiagramObject}(X)\\text{ with }\\operatorname{RadicalDiagramSource}(y)(z),\\ \\operatorname{RadicalDiagramContains}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

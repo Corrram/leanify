@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAdjunctionUnitIsoArrowValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdjunctionUnitIsoArrowValues.Proofs",
  "definitions": [],
  "claims":

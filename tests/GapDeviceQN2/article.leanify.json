@@ -536,7 +536,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceQN2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceQN2.Proofs",
  "definitions": [],
  "claims":
@@ -725,7 +725,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow \\operatorname{YIsHaarMeasureOf}(\\operatorname{QNHaarOf}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow \\operatorname{YIsHaarMeasureOf}(\\operatorname{QNHaarOf}(X))",
    "rank": 0,
    "premises": [],
    "note": "",

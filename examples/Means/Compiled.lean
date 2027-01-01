@@ -1,4 +1,5 @@
 import Leanify.Meta
+import Leanify.Library.Fields
 
 /-! # `article.tex`, compiled
 
@@ -13,4 +14,8 @@ and then `lake build`. -/
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-#leanify_article Means "article.tex" "fnv1a64:29224d17a948361b"
+/-- The vocabulary of the article: the core and the field `means`, which knows the arithmetic mean of two numbers. -/
+def Means.vocabulary : Leanify.Vocab :=
+  Leanify.Fields.select ["means"]
+
+#leanify_article Means "article.tex" "fnv1a64:29224d17a948361b" with Means.vocabulary

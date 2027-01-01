@@ -250,7 +250,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJA11",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA11.Proofs",
  "definitions": [],
  "claims":
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{GenContFract}(X),\\ \\forall z\\in \\mathbb{N},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\neg (\\operatorname{JAContFracDen}(y)(z)=0)\\Rightarrow s=\\operatorname{JAContFracNum}(y)(z)\\land t=\\operatorname{JAContFracDen}(y)(z)\\land a=\\operatorname{JAContFracConv}(y)(z)\\Rightarrow t\\,a=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{GenContFract}(X),\\ \\forall z\\in \\mathbb{N},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\neg (\\operatorname{JAContFracDen}(y)(z)=0)\\land s=\\operatorname{JAContFracNum}(y)(z)\\land t=\\operatorname{JAContFracDen}(y)(z)\\land a=\\operatorname{JAContFracConv}(y)(z)\\Rightarrow t\\,a=s",
    "rank": 0,
    "premises": [],
    "note": "",

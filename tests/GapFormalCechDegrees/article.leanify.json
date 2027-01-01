@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFormalCechDegrees",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFormalCechDegrees.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasFiniteProducts}(X)\\Rightarrow \\operatorname{FmChDgQDegree}=\\operatorname{FmChDgQPower}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasFiniteProducts}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFmChDgQInputOf}(X),\\ \\operatorname{FmChDgQDegree}(y)=\\operatorname{FmChDgQPower}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

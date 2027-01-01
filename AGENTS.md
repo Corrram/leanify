@@ -21,7 +21,7 @@ mathematical English, and compiles every definition and claim into a Lean
 statement over Mathlib. The statements are the compilation of exactly that source,
 by one fixed Lean function, and the source is pinned by its hash. A printed proof
 is compiled sentence by sentence: each step is a claim that may use only the
-results it cites.
+steps before it and the results that its proof has cited so far.
 
 For an author, Leanify is three steps:
 
@@ -52,9 +52,10 @@ a change may not weaken one of them:
   grammar and the vocabulary, it is printed (`\leanifyreadings`, the reports), and
   it is the reading of the pinned source. The compiler is run by Lean's evaluator;
   `leanify audit` has the kernel evaluate it too.
-* **The proofs are the paper's.** A step may use only what its sentence cites, and
-  the report says whether one fixed tactic closes it (`leanify_step`) or a longer
-  Lean argument was needed that the paper does not print.
+* **The proofs are the paper's.** A step may use only the steps before it and the
+  results that its proof has cited so far, and the report says whether one fixed
+  tactic closes it (`leanify_step`) or a longer Lean argument was needed that the
+  paper does not print.
 * **Nothing is true for an empty reason.** The hypotheses of every claim are asked
   to hold together (`satisfiableK`), except those a proof makes in order to refute
   them. A result is marked *derived* only if all of this holds for it.
@@ -132,10 +133,6 @@ for further hypotheses, and `NATURAL, that is, FORMAL` for a sentence or a displ
 Forms of careful authors that were *not* read there, and that the grammar should learn
 rather than the author unlearn:
 
-* `If $C$ is A, then … . Similarly, if $C$ is B, then …`: the second sentence keeps the
-  hypothesis A (it should open a new statement about `C`).
-* a sentence that begins with `However,`, `But`, `Nevertheless,`, `In contrast,`: not
-  read (the adverb should say nothing, as `Moreover,` does).
 * `…, and hence $C$ is SI.` after a clause that is not read: the claim is lost with it.
 * `for a.e. $u\in(0,1)$` after a condition (now written `$\lambda(\{…\})=1$`).
 * `Let $X\sim F$ and $Z\sim G$ be independent.` with `\mathbb{P}(X>Z)` and
@@ -143,11 +140,16 @@ rather than the author unlearn:
   with `P_H`, `\mathbb{E}_H`).
 * `Both inequalities are sharp:` before the statement of what sharp means.
 
+Two forms of this list are read since 0.16: `If $C$ is A, then … . Similarly, if $C$ is B,
+then …` (the second condition takes the place of the first one, `docs/writing.md`, "Letters
+that several sentences share"), and sentences that begin with `However,`, `But` or
+`In contrast,` ("Natural wordings").
+
 ### Certification
 
 9. **The compiler is a Lean function that the kernel can evaluate.**
    `compileArticle` is a total Lean function. `#leanify_article` runs it with
-   Lean's evaluator (as native code, the library `LeanifyNative`: seconds per article)
+   Lean's evaluator (as native code, `LeanifyNative` and the libraries below it: seconds per article)
    and records the source and the result;
    everything that is proved is proved from that result by the kernel. `leanify
    audit ARTICLE.tex` (`set_option leanify.kernel true`) has the kernel evaluate
@@ -233,15 +235,16 @@ rather than the author unlearn:
 | `Leanify/Lex.lean`, `Segment.lean`, `Math.lean` | lexing, sentences, formulas |
 | `Leanify/Grammar.lean` | the sentence constructions (each with one reading) |
 | `Leanify/Wording.lean` | other wordings of a definition or a statement (`definitionForms`, `statementForms`): a function from a sentence to sentences that are read, tried only where the sentence has no reading. Each matches the whole sentence. It compiles in seconds, so add a wording here rather than in `Doc.lean` |
+| `Leanify/Natural.lean`, `Compose.lean`, `Marks.lean` | natural wordings. `Natural` turns a sentence without a reading into sentences with the same meaning, one small step at a time; `Compose` reads statements made of statements (`and`, `or`, `if`, `unless`, ranges at the end) and refuses those with two groupings; `Marks` tells a name such as `x'` from an operation. A new step needs a row in `docs/writing.md`, an example in `tests/NaturalWordings` (a refusal in `tests/NaturalRefused`) and a pair in `tests/wordings.txt` |
 | `Leanify/Elab.lean`, `Doc.lean` | the readings: formulas and clauses to core terms, the article to a document |
 | `Leanify/Syntax.lean`, `Denote.lean` | the core language and its Mathlib meaning |
-| `Leanify/Vocab.lean`, `Library/` | vocabulary fields (data), the core vocabulary (`Library/Core.lean`), the Lean meanings of the fields' constants, the field registry. A notion's argument domains go both in `doms` and in its value's `lamT` (`Build.dom1/2/3`), so that a definition made from it is well defined and each use asks for them. `Fields.bundles` is a tree: `math`, its realms (`Fields.realms`) and their areas; every field is in a realm, and a bundle may not contain two fields that give a phrase different meanings, except a notion whose meanings take arguments of different types (`Fields.resolvedByType`; `theMeaningBy` picks by the arguments, a `We write` definition by a noun before its letter), a modifier whose meanings take variables of different types (`dense in $v$` of a set and of a topology), and a noun whose meanings have different complements, one of them none (`vector space over $K$` and `vector space`, `vector in $V$` and `vector`: `Fields.collisions`) (`lake exe glossary --bundles`, `tests/bundles.py`). `Build.dom4` for a domain about three arguments before |
+| `Leanify/Vocab.lean`, `Library/` | vocabulary fields (data), the core vocabulary (`Library/Core.lean`), the Lean meanings of the fields' constants, the field registry. A notion's argument domains go both in `doms` and in its value's `lamT` (`Build.dom1/2/3`), so that a definition made from it is well defined and each use asks for them. `Fields.bundles` is a tree: `math`, its realms (the bundles that it names) and their areas; every field is in a realm, and a bundle may not contain two fields that give a phrase different meanings, except a notion whose meanings take arguments of different types (`Fields.resolvedByType`; `theMeaningBy` picks by the arguments, a `We write` definition by a noun before its letter), a modifier whose meanings take variables of different types (`dense in $v$` of a set and of a topology), and a noun whose meanings have different complements, one of them none (`vector space over $K$` and `vector space`, `vector in $V$` and `vector`: `Fields.collisions`) (`lake exe glossary --bundles`, `tests/bundles.py`). `Build.dom4` for a domain about three arguments before |
 | `Leanify/Meta.lean`, `Readable.lean`, `Certify.lean` | the commands `#leanify_article` (with the kernel audit), `#leanify_semantics`, `#leanify_certify` |
-| `lakefile.toml`, `scripts/lake_libs.py` | the checker is two libraries. `LeanifyNative` has the modules that import no Mathlib (the compiler, the vocabulary, the reports): Lake compiles them to native code, and Lean loads it to build an article. `Leanify` has the modules that import Mathlib. Lake tells the modules of a library by their names, so both list theirs: after a new module, or a new import of Mathlib, run `python scripts/lake_libs.py --write` (`ci.sh` checks the lists). Keep Mathlib out of the compile path: a module that imports it is interpreted again |
+| `lakefile.toml`, `scripts/lake_libs.py` | the checker is four libraries. Three have the modules that import no Mathlib: `LeanifyBase` (what the vocabulary is written in), `LeanifyVocabulary`, and `LeanifyNative` (the compiler, the reports). Lake compiles them to native code, and Lean loads it to build an article; they are three because Windows allows 65,535 symbols in one library. `Leanify` has the modules that import Mathlib. Lake tells the modules of a library by their names, so all list theirs: after a new module, or a new import of Mathlib, run `python scripts/lake_libs.py --write` (`ci.sh` checks the lists). Keep Mathlib out of the compile path: a module that imports it is interpreted again |
 | `LeanifyAudited/Types.lean` | the vocabulary of the field `types` as a literal that the kernel has checked (`#leanify_vocabulary`); `leanify audit` imports it for an article with this vocabulary alone, and `ci.sh audit` builds it first |
 | `Leanify/Check.lean`, `LeanifyCli.lean` | `lake exe leanify check/certify/audit/init/prepare/flatten/tex`; `Leanify.version` |
 | `Leanify/Tactic.lean`, `Integers.lean` | `intro_premises`, `definedness`, `leanify_values`, `leanify_counter`, and `leanify_step`, the measure of a standard step (a change of it changes the reports) |
-| `scripts/` | `ci.sh` (the checks of the repository, which CI runs), `leanify_suggest.py`, `leanify_prove.py` (a hook proposes, the checker or Lean decides; counterexamples by `leanify_counter`), `leanify_hook.py` (a model behind a hook), `leanify_auto.py` (certify, prove, certify, status), `leanify_status.py` (what is left, for the author), `leanify_diagnostics.py` |
+| `scripts/` | `ci.sh` (the checks of the repository, which CI runs), `check_wordings.py` (generated sentences with a known meaning, `scripts/wordings/`: run it after every change of the grammar), `check_effects.py` (changes each relation of the formulas and reads the text again: a relation without an effect on the reading may be a lost condition; read its list after a change of the grammar), `leanify_suggest.py`, `leanify_prove.py` (a hook proposes, the checker or Lean decides; counterexamples by `leanify_counter`), `leanify_hook.py` (a model behind a hook), `leanify_auto.py` (certify, prove, certify, status), `leanify_status.py` (what is left, for the author), `leanify_diagnostics.py` |
 | `tex/leanify.sty` | the LaTeX package |
 | `tests/`, `examples/` | test articles, each compiled and audited by the kernel in CI |
 
@@ -249,12 +252,13 @@ A change is finished when `bash scripts/ci.sh` passes. It is what CI runs
 (`.github/workflows/lean.yml`). The checker builds once. The certificate jobs share the
 Mathlib build. `bash scripts/ci.sh build-plan` chooses the number of jobs from the selected
 libraries, aiming for at most 256 per job (`BUILD_SHARD=K/N`, up to eight jobs at once).
-Six jobs compare the saved readings and bundles (`READING_SHARD=K/6`),
-and one checks the glossary and author workflow. The kernel checks the shared vocabulary
+Six jobs compare the saved readings and bundles (`READING_SHARD=K/6`), each with another
+sample of the generated sentences (`check_wordings.py --sample K/25`), and one job
+checks the glossary and author workflow. The kernel checks the shared vocabulary
 in a separate job (`bash scripts/ci.sh audit-prepare`). Nine audit jobs reuse it after
 Lake checks its dependencies (`SHARD=K/9 bash scripts/ci.sh audit`). They need only
 the native compiler and the compiled articles. Pull requests sample the ledger
-(`BUILD_SAMPLE=10`, `AUDIT_SAMPLE=10`) and include directly edited articles, subject
+(`BUILD_SAMPLE=10`, `AUDIT_SAMPLE=100`) and include directly edited articles, subject
 to the audit memory budget. A change confined to ledger fixtures skips unrelated
 ledger fixtures. Main and on-demand runs use the full lists, and the nightly run
 covers the audit. CI keeps the build of the checker across runs, and two small records: the
@@ -308,7 +312,7 @@ compiler:
   with 12 processes). Of the 200 s of a `Compiled.lean` of the field `types`, 194 s were
   interpretation, 80 s of them the vocabulary, which every file of an article builds again.
   Elaboration and the kernel took less than a second. The checker read the same article in 9 s.
-* With the compile path as native code (`LeanifyNative`), the same build takes 11 hours of
+* With the compile path as native code (then one library), the same build takes 11 hours of
   processor time, 23 minutes with 32 processes. `GapCatOY1`, the slowest article, went from
   1320 s to 137 s. Every report came out as it was.
 * What is left is spread evenly: `Article.lean`, `Proofs.lean` and `Certified.lean` take
@@ -486,10 +490,10 @@ With the vocabulary of the third checkpoints (at the merge): `tests/GapCatU8` 49
   the vocabulary. Each list is now checked in the pieces it is put together from (`kernelPieces`
   in `Leanify/Meta.lean`), each piece once.
 * The vocabulary of the field `types` is the same for every article of that field alone. It is
-  checked once, in the module `LeanifyAudited/Types.lean` (four to six minutes with two threads),
-  and the audits import the theorem. An article that names a further field still checks its own
+  checked once, in the module `LeanifyAudited/Types.lean` (34 minutes and 18.6 GB of private
+  memory with two threads), and the audits import the theorem. An article that names a further field still checks its own
   vocabulary (`tests/GapCuratedQT8`: 382 s, 3.6 GB).
-* A selection of more than eight fields (`math`, the default) has its lists checked whole, as before (`Literals.pieces`). It has
+* A selection of more than eight fields (`math`, and `general`, the default) has its lists checked whole, as before (`Literals.pieces`). It has
   some hundred pieces in each list, the kernel finds the place of each field from all the fields before it, and a piece costs
   up to 15 s: `tests/Default` took 2730 s with the pieces and takes 434 s without them (403 s before, 4.6 GB each time).
 * A reading of the entries at a type gives only what it adds (`Vocab.addedFor`); the state is

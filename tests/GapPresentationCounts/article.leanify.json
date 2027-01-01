@@ -172,7 +172,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapPresentationCounts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPresentationCounts.Proofs",
  "definitions": [],
  "claims":

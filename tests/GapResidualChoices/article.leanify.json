@@ -367,7 +367,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapResidualChoices",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapResidualChoices.Proofs",
  "definitions": [],
  "claims":
@@ -505,7 +505,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ChosenIdemSemiringAddition}=\\operatorname{ChosenIdemSemiringJoin}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{ChosenIdemSemiring}(X),\\ \\operatorname{ChosenIdemSemiringAddition}(y)=\\operatorname{ChosenIdemSemiringJoin}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -526,7 +526,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ChosenIdemCommSemiringAddition}=\\operatorname{ChosenIdemCommSemiringJoin}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{ChosenIdemCommSemiring}(X),\\ \\operatorname{ChosenIdemCommSemiringAddition}(y)=\\operatorname{ChosenIdemCommSemiringJoin}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -547,7 +547,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ChosenKleeneAlgebraAddition}=\\operatorname{ChosenKleeneAlgebraJoin}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{ChosenKleeneAlgebra}(X),\\ \\operatorname{ChosenKleeneAlgebraAddition}(y)=\\operatorname{ChosenKleeneAlgebraJoin}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

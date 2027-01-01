@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSigmaTransformationComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSigmaTransformationComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SmTrCmQGlobal}=\\operatorname{SmTrCmQFamily}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSmTrCmQInputOf}(X),\\ \\operatorname{SmTrCmQGlobal}(y)=\\operatorname{SmTrCmQFamily}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

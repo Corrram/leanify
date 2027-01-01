@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB2048",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB2048.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\operatorname{uniformBoundedImageFirst}=\\operatorname{uniformBoundedImageSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBUniformBoundedImageOf}(X),\\ \\operatorname{uniformBoundedImageFirst}(y)=\\operatorname{uniformBoundedImageSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

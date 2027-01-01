@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSeriesAutomorphismReindexing",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSeriesAutomorphismReindexing.Proofs",
  "definitions": [],
  "claims":
@@ -249,7 +249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulAutoReindexLinear}=\\operatorname{MulAutoReindexAdd}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesByAuto}(X)(Y),\\ \\operatorname{MulAutoReindexLinear}(z)=\\operatorname{MulAutoReindexAdd}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulAutoReindexRing}=\\operatorname{MulAutoReindexAdd}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesByAuto}(X)(Y),\\ \\operatorname{MulAutoReindexRing}(z)=\\operatorname{MulAutoReindexAdd}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -293,7 +293,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulAutoReindexAlgebra}=\\operatorname{MulAutoReindexAdd}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesByAuto}(X)(Y),\\ \\operatorname{MulAutoReindexAlgebra}(z)=\\operatorname{MulAutoReindexAdd}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddAutoReindexLinear}=\\operatorname{AddAutoReindexAdd}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesByAuto}(X)(Y),\\ \\operatorname{AddAutoReindexLinear}(z)=\\operatorname{AddAutoReindexAdd}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -337,7 +337,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddAutoReindexRing}=\\operatorname{AddAutoReindexAdd}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesByAuto}(X)(Y),\\ \\operatorname{AddAutoReindexRing}(z)=\\operatorname{AddAutoReindexAdd}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -359,7 +359,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddAutoReindexAlgebra}=\\operatorname{AddAutoReindexAdd}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesByAuto}(X)(Y),\\ \\operatorname{AddAutoReindexAlgebra}(z)=\\operatorname{AddAutoReindexAdd}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

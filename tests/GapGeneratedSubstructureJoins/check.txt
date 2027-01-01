@@ -1,9 +1,9 @@
-tests/GapGeneratedSubstructureJoins/article.tex:8:63: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \operatorname{MulSubgroupLifted}=\operatorname{MulSubgroupUnion}
-tests/GapGeneratedSubstructureJoins/article.tex:12:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \operatorname{AddSubgroupLifted}=\operatorname{AddSubgroupUnion}
-tests/GapGeneratedSubstructureJoins/article.tex:16:65: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \operatorname{MulSubmonoidLifted}=\operatorname{MulSubmonoidUnion}
-tests/GapGeneratedSubstructureJoins/article.tex:20:84: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddSubmonoidLifted}=\operatorname{AddSubmonoidUnion}
-tests/GapGeneratedSubstructureJoins/article.tex:24:71: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Semigroup}(X)\Rightarrow \operatorname{MulSubsemigroupLifted}=\operatorname{MulSubsemigroupUnion}
-tests/GapGeneratedSubstructureJoins/article.tex:28:90: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{AddSemigroup}(X)\Rightarrow \operatorname{AddSubsemigroupLifted}=\operatorname{AddSubsemigroupUnion}
+tests/GapGeneratedSubstructureJoins/article.tex:8:63: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{MulSubgroupPair}(X),\ \operatorname{MulSubgroupLifted}(y)=\operatorname{MulSubgroupUnion}(y)
+tests/GapGeneratedSubstructureJoins/article.tex:12:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{AddSubgroupPair}(X),\ \operatorname{AddSubgroupLifted}(y)=\operatorname{AddSubgroupUnion}(y)
+tests/GapGeneratedSubstructureJoins/article.tex:16:65: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{MulSubmonoidPair}(X),\ \operatorname{MulSubmonoidLifted}(y)=\operatorname{MulSubmonoidUnion}(y)
+tests/GapGeneratedSubstructureJoins/article.tex:20:84: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{AddSubmonoidPair}(X),\ \operatorname{AddSubmonoidLifted}(y)=\operatorname{AddSubmonoidUnion}(y)
+tests/GapGeneratedSubstructureJoins/article.tex:24:71: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Semigroup}(X)\Rightarrow \forall y\in \operatorname{MulSubsemigroupPair}(X),\ \operatorname{MulSubsemigroupLifted}(y)=\operatorname{MulSubsemigroupUnion}(y)
+tests/GapGeneratedSubstructureJoins/article.tex:28:90: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{AddSemigroup}(X)\Rightarrow \forall y\in \operatorname{AddSubsemigroupPair}(X),\ \operatorname{AddSubsemigroupLifted}(y)=\operatorname{AddSubsemigroupUnion}(y)
 tests/GapGeneratedSubstructureJoins/article.tex: 0 definitions, 6 claims
   results: 12 compiled, 0 failed, 0 prose (of 12)
   all: 12 compiled, 0 failed, 0 prose (of 12)

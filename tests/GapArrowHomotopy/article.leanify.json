@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapArrowHomotopy",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapArrowHomotopy.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{LeftArrowHt}(a)(t)\\Rightarrow \\operatorname{LeftArrowHt}(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{LeftArrowHt}_{X}(a)(t)\\Rightarrow \\operatorname{LeftArrowHt}_{X}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -91,7 +91,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{RightArrowHt}(a)(t)\\Rightarrow \\operatorname{RightArrowHt}(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{ArrowsOf}(Y)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{RightArrowHt}_{X}(a)(t)\\Rightarrow \\operatorname{RightArrowHt}_{X}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

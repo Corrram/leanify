@@ -133,7 +133,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB27",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB27.Proofs",
  "definitions": [],
  "claims":
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{SpectralMap}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{SpectralMap}(t),\\ \\operatorname{JBSpectralMapOf}((a\\mapsto t(s(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{SpectralMap}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{SpectralMap}(t),\\ \\operatorname{JBSpectralMapOf}(b\\mapsto t(s(b)))",
    "rank": 0,
    "premises": [],
    "note": "",

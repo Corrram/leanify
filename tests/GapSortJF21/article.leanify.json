@@ -263,7 +263,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapSortJF21",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF21.Proofs",
  "definitions": [],
  "claims":
@@ -518,7 +518,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\to \\mathrm{Prop},\\ \\forall y\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{JFPrecoverageOf}(\\operatorname{LZSchemeOf}),\\ \\forall s\\in \\operatorname{JFPrecoverageOf}(\\operatorname{LZSchemeOf}),\\ \\forall t\\in \\operatorname{LZGrothendieckTopologyOf}(\\operatorname{LZSchemeOf}),\\ \\forall a\\in \\operatorname{LZGrothendieckTopologyOf}(\\operatorname{LZSchemeOf}),\\ t=\\operatorname{PreToGrothendieck}(z)\\Rightarrow a=\\operatorname{PreToGrothendieck}(s)\\Rightarrow z=\\operatorname{SchemePrecoverage}(x)\\Rightarrow s=\\operatorname{SchemePrecoverage}(y)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }x(b),\\ y(b))\\Rightarrow \\operatorname{finer}(a)(t)",
+   "\\forall x\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\to \\mathrm{Prop},\\ \\forall y\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{JFPrecoverageOf}(\\operatorname{LZSchemeOf}),\\ \\forall s\\in \\operatorname{JFPrecoverageOf}(\\operatorname{LZSchemeOf}),\\ \\forall t\\in \\operatorname{LZGrothendieckTopologyOf}(\\operatorname{LZSchemeOf}),\\ \\forall a\\in \\operatorname{LZGrothendieckTopologyOf}(\\operatorname{LZSchemeOf}),\\ t=\\operatorname{PreToGrothendieck}(z)\\land a=\\operatorname{PreToGrothendieck}(s)\\land z=\\operatorname{SchemePrecoverage}(x)\\land s=\\operatorname{SchemePrecoverage}(y)\\land (\\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }x(b),\\ y(b))\\Rightarrow \\operatorname{finer}(a)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -541,7 +541,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\to \\mathrm{Prop},\\ \\forall y\\in \\operatorname{JFPrecoverageOf}(\\operatorname{LZSchemeOf}),\\ \\forall z\\in \\operatorname{JFPrecoverageOf}(\\operatorname{LZSchemeOf}),\\ \\forall s\\in \\operatorname{LZGrothendieckTopologyOf}(\\operatorname{LZSchemeOf}),\\ \\forall t\\in \\operatorname{LZGrothendieckTopologyOf}(\\operatorname{LZSchemeOf}),\\ s=\\operatorname{PreToGrothendieck}(y)\\Rightarrow t=\\operatorname{PreToGrothendieck}(z)\\Rightarrow y=\\operatorname{SchemeQCPrecoverage}(x)\\land z=\\operatorname{SchemePrecoverage}(x)\\Rightarrow \\operatorname{finer}(t)(s)",
+   "\\forall x\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\to \\mathrm{Prop},\\ \\forall y\\in \\operatorname{JFPrecoverageOf}(\\operatorname{LZSchemeOf}),\\ \\forall z\\in \\operatorname{JFPrecoverageOf}(\\operatorname{LZSchemeOf}),\\ \\forall s\\in \\operatorname{LZGrothendieckTopologyOf}(\\operatorname{LZSchemeOf}),\\ \\forall t\\in \\operatorname{LZGrothendieckTopologyOf}(\\operatorname{LZSchemeOf}),\\ s=\\operatorname{PreToGrothendieck}(y)\\land t=\\operatorname{PreToGrothendieck}(z)\\land y=\\operatorname{SchemeQCPrecoverage}(x)\\land z=\\operatorname{SchemePrecoverage}(x)\\Rightarrow \\operatorname{finer}(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

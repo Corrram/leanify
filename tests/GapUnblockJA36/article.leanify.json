@@ -224,7 +224,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJA36",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA36.Proofs",
  "definitions": [],
  "claims":
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\mathbb{N},\\ \\forall z\\in \\mathbb{R}\\to X,\\ \\forall s\\in \\mathbb{R}\\to X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{Polynomial}(X),\\ (\\forall b\\in \\mathbb{N},\\ s(b)={t}^{b})\\Rightarrow a=\\operatorname{JALinRecChar}(y)(z)\\Rightarrow \\operatorname{ev}(a)(t)=0\\Rightarrow \\operatorname{JALinRecSolution}(y)(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\mathbb{N},\\ \\forall z\\in \\mathbb{R}\\to X,\\ \\forall s\\in \\mathbb{R}\\to X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{Polynomial}(X),\\ (\\forall b\\in \\mathbb{N},\\ s(b)={t}^{b})\\land a=\\operatorname{JALinRecChar}(y)(z)\\land \\operatorname{ev}(a)(t)=0\\Rightarrow \\operatorname{JALinRecSolution}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

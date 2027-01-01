@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExtFunctorComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExtFunctorComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ExtObjectwiseImage}=\\operatorname{ExtBifunctorImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ExtCovariantInput}(X),\\ \\operatorname{ExtObjectwiseImage}(y)=\\operatorname{ExtBifunctorImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

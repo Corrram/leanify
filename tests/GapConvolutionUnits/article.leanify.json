@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapConvolutionUnits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConvolutionUnits.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{DCQArrow}=\\operatorname{DCQComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDCQUnitOf}(X),\\ \\operatorname{DCQArrow}(y)=\\operatorname{DCQComponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

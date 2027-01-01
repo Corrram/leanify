@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB76",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB76.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBWeakStarOf}(X)\\text{ with }\\operatorname{weakStarAmbient}(z\\mapsto \\top)(y),\\ \\operatorname{Continuous}(\\operatorname{weakStarFunctional}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBWeakStarOf}(X)\\text{ with }\\operatorname{weakStarAmbient}(X)(y),\\ \\operatorname{Continuous}(\\operatorname{weakStarFunctional}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBClosedSpaceOf}(X)\\text{ with }\\operatorname{closedAmbient}(z\\mapsto \\top)(y),\\ \\operatorname{Closed}(\\operatorname{closedCarrier}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBClosedSpaceOf}(X)\\text{ with }\\operatorname{closedAmbient}(X)(y),\\ \\operatorname{Closed}(\\operatorname{closedCarrier}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

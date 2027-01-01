@@ -276,7 +276,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCatJD60",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD60.Proofs",
  "definitions": [],
  "claims":
@@ -313,7 +313,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{JDChainOf}(X),\\ \\forall p\\in X,\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(s)\\land \\operatorname{target}(q)(p),\\ b=(m\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{JDChain3Dom}(t)(a)(m)]\\mapsto \\operatorname{JDChain3}(t)(a)(m))(q)\\land \\operatorname{JDChainExact}(b)\\land \\operatorname{Mono}(q)\\Rightarrow \\operatorname{Epi}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{JDChainOf}(X),\\ \\forall p\\in X,\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(s)\\land \\operatorname{target}(q)(p),\\ b=\\operatorname{JDChain3}(t)(a)(q)\\land \\operatorname{JDChainExact}(b)\\land \\operatorname{Mono}(q)\\Rightarrow \\operatorname{Epi}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -332,20 +332,20 @@
    "status": "companion",
    "sentence": 8,
    "satisfiable":
-   "∃ C inst inst_1 y z s t a b p q w k,\n  (b =\n      if h : z = z ∧ s = s then\n        ⟨3,\n          CategoryTheory.ComposableArrows.mk₃ t (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯) a)\n            (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯) k)⟩\n      else ⟨1, CategoryTheory.ComposableArrows.mk₁ t⟩) ∧\n    b.snd.Exact ∧ CategoryTheory.Limits.IsZero y ∧ CategoryTheory.Limits.IsZero w",
+   "∃ C inst inst_1 y z s t a b p q,\n  (b =\n      if h : z = z ∧ s = s then\n        ⟨3,\n          CategoryTheory.ComposableArrows.mk₃ t (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯) a)\n            (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯) q)⟩\n      else ⟨1, CategoryTheory.ComposableArrows.mk₁ t⟩) ∧\n    b.snd.Exact ∧ CategoryTheory.Limits.IsZero y ∧ CategoryTheory.Limits.IsZero p",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{JDChainOf}(X),\\ \\forall p\\in X,\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(s)\\land \\operatorname{target}(q)(p),\\ \\forall w\\in X,\\ \\forall k\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(k)(s)\\land \\operatorname{target}(k)(w),\\ b=(v_{2}\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{JDChain3Dom}(t)(a)(v_{2})]\\mapsto \\operatorname{JDChain3}(t)(a)(v_{2}))(k)\\land \\operatorname{JDChainExact}(b)\\land \\operatorname{IsZero}(y)\\land \\operatorname{IsZero}(w)\\Rightarrow \\operatorname{IsIso}(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{JDChainOf}(X),\\ \\forall p\\in X,\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(s)\\land \\operatorname{target}(q)(p),\\ b=\\operatorname{JDChain3}(t)(a)(q)\\land \\operatorname{JDChainExact}(b)\\land \\operatorname{IsZero}(y)\\land \\operatorname{IsZero}(p)\\Rightarrow \\operatorname{IsIso}(a)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatJD60.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [CategoryTheory.Abelian C] (y z s : C) (t : y ⟶ z) (a : z ⟶ s) (b : JDChainOf C)\n  (p : C) (q : s ⟶ p) (w : C) (k : s ⟶ w), z = z ∧ s = s",
+   "∀ (C : Type) [inst : SmallCategory C] [CategoryTheory.Abelian C] (y z s : C) (t : y ⟶ z) (a : z ⟶ s) (b : JDChainOf C)\n  (p : C) (q : s ⟶ p), z = z ∧ s = s",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X Y Z : C) (f : X ⟶ Y) (g : Y ⟶ Z)\n  (S : JDChainOf C) (W : C) (h : Z ⟶ W) (w : C) (k : Z ⟶ w),\n  (S =\n        if h : Y = Y ∧ Z = Z then\n          ⟨3,\n            CategoryTheory.ComposableArrows.mk₃ f (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯) g)\n              (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯) k)⟩\n        else ⟨1, CategoryTheory.ComposableArrows.mk₁ f⟩) ∧\n      S.snd.Exact ∧ CategoryTheory.Limits.IsZero X ∧ CategoryTheory.Limits.IsZero w →\n    CategoryTheory.IsIso g",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X Y Z : C) (f : X ⟶ Y) (g : Y ⟶ Z)\n  (S : JDChainOf C) (W : C) (h : Z ⟶ W),\n  (S =\n        if h_1 : Y = Y ∧ Z = Z then\n          ⟨3,\n            CategoryTheory.ComposableArrows.mk₃ f (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯) g)\n              (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯) h)⟩\n        else ⟨1, CategoryTheory.ComposableArrows.mk₁ f⟩) ∧\n      S.snd.Exact ∧ CategoryTheory.Limits.IsZero X ∧ CategoryTheory.Limits.IsZero W →\n    CategoryTheory.IsIso g",
    "justification": "GapCatJD60.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -429,7 +429,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JDChainOf}(X),\\ \\operatorname{Additive}(z)\\Rightarrow \\operatorname{PreservesFiniteLimits}(z)\\land \\operatorname{PreservesFiniteColimits}(z)\\Rightarrow \\operatorname{JDChainExact}(s)\\Rightarrow \\operatorname{JDChainExact}(\\operatorname{JDChainImage}(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JDChainOf}(X),\\ \\operatorname{Additive}(z)\\land \\operatorname{PreservesFiniteLimits}(z)\\land \\operatorname{PreservesFiniteColimits}(z)\\land \\operatorname{JDChainExact}(s)\\Rightarrow \\operatorname{JDChainExact}(\\operatorname{JDChainImage}(s)(z))",
    "rank": 0,
    "premises": [],
    "note": "",

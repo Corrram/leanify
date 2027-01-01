@@ -406,7 +406,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapReaderRE1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReaderRE1.Proofs",
  "definitions": [],
  "claims":
@@ -528,7 +528,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(X)\\text{ with }y=\\mathbf{1}_{z\\mapsto \\top},\\ \\operatorname{Faithful}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(X)\\text{ with }y=\\mathbf{1}_{X},\\ \\operatorname{Faithful}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -550,7 +550,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\forall z\\in X\\text{ with }(\\forall s\\in X,\\ y(s)\\Leftrightarrow Z(t\\mapsto \\top)(s))\\land y(z),\\ Z(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\forall s\\in X\\text{ with }(\\forall t\\in X,\\ y(t)\\Leftrightarrow Z(X)(t))\\land y(s),\\ Z(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -637,7 +637,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }Z(s\\mapsto \\top)(y)\\land Z(s\\mapsto \\top)(z),\\ Z(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\forall s\\in X\\text{ with }Z(X)(y)\\land Z(X)(s),\\ Z(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

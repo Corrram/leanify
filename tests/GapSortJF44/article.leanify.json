@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSortJF44",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF44.Proofs",
  "definitions": [],
  "claims":
@@ -116,7 +116,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in \\operatorname{JFAlgCatOf}(X),\\ \\forall t\\in \\operatorname{JFAlgCatOf}(X),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFAlgCatOf}(X))\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{AlgCatInduced}(z)(a)\\Rightarrow s=\\operatorname{AlgCatMk}(b\\mapsto \\top)(b\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in \\operatorname{JFAlgCatOf}(X),\\ \\forall t\\in \\operatorname{JFAlgCatOf}(X),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFAlgCatOf}(X))\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{AlgCatInduced}(z)(a)\\Rightarrow s=\\operatorname{AlgCatMk}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",

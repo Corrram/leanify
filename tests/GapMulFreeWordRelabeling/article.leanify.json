@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMulFreeWordRelabeling",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulFreeWordRelabeling.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MulMonoidWordRecursive}=\\operatorname{MulMonoidWordRelabel}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MulMonoidRelabel}(X),\\ \\operatorname{MulMonoidWordRecursive}(y)=\\operatorname{MulMonoidWordRelabel}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MulMonoidWordTail}=\\operatorname{MulMonoidWordDrop}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MulMonoidLetterWord}(X),\\ \\operatorname{MulMonoidWordTail}(y)=\\operatorname{MulMonoidWordDrop}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

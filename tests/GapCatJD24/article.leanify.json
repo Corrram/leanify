@@ -81,7 +81,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCatJD24",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD24.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommMonOf}(X)(Y)\\land \\operatorname{JDIsCommMon}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivCommMon}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommMonOf}(X)(Y)\\land \\operatorname{JDIsCommMon}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivCommMon}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDBimonOf}(X)(Y)\\land \\operatorname{JDIsBimon}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivBimon}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDBimonOf}(X)(Y)\\land \\operatorname{JDIsBimon}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivBimon}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDBimonOf}(X)(Y)\\land \\operatorname{JDIsBimon}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDTrivBimon}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDBimonOf}(X)(Y)\\land \\operatorname{JDIsBimon}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDTrivBimon}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -159,7 +159,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonOf}(X)(Y)\\land \\operatorname{JDIsComon}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDTrivComon}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonOf}(X)(Y)\\land \\operatorname{JDIsComon}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDTrivComon}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",

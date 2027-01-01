@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAdjacentCochainSquares",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdjacentCochainSquares.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{AdjacentCochainNext}=\\operatorname{AdjacentCochainSquareNext}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{AdjacentCochainDegree}(X),\\ \\operatorname{AdjacentCochainNext}(y)=\\operatorname{AdjacentCochainSquareNext}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{AdjacentCochainPrev}=\\operatorname{AdjacentCochainSquarePrev}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{AdjacentCochainDegree}(X),\\ \\operatorname{AdjacentCochainPrev}(y)=\\operatorname{AdjacentCochainSquarePrev}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

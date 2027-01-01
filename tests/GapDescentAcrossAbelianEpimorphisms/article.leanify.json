@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDescentAcrossAbelianEpimorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDescentAcrossAbelianEpimorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DsAbEpQMapped}=\\operatorname{DsAbEpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDsAbEpQInputOf}(X),\\ \\operatorname{DsAbEpQMapped}(y)=\\operatorname{DsAbEpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

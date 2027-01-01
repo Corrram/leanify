@@ -770,7 +770,7 @@
    "claims": [23]}],
  "notDefined": [],
  "namespace": "GapNormed",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNormed.Proofs",
  "definitions": [],
  "claims":
@@ -955,7 +955,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{vsub}(z)(s),\\ d(z,s)=\\lVert t\\rVert",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{vsub}_{X}(z)(s),\\ d(z,s)=\\lVert t\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1109,7 +1109,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{MulAction.IsMinimal}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Dense}(\\operatorname{Orb}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{MulAction.IsMinimal}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Dense}(\\operatorname{Orb}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",

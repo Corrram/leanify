@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTransportedMonoidalUnits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTransportedMonoidalUnits.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{TrMoUnQLifted}=\\operatorname{TrMoUnQGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTrMoUnQInputOf}(X),\\ \\operatorname{TrMoUnQLifted}(y)=\\operatorname{TrMoUnQGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

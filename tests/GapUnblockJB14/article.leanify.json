@@ -380,7 +380,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJB14",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB14.Proofs",
  "definitions": [],
  "claims":
@@ -488,7 +488,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in (Y\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsBoxOf}(z),\\ \\forall s\\in \\operatorname{QTTaggedOf}(Y),\\ \\operatorname{JBIntegralVerticesOf}(z)\\Rightarrow \\operatorname{JBUnitPartitionOf}(z)(x)=s\\Rightarrow \\forall t\\in Y\\to \\mathbb{R},\\ \\operatorname{QTTaggedUnionOf}(s)(t)\\Leftrightarrow z(t)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in (Y\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBIsBoxOf}(z),\\ \\forall s\\in \\operatorname{QTTaggedOf}(Y),\\ \\operatorname{JBIntegralVerticesOf}(z)\\land \\operatorname{JBUnitPartitionOf}(z)(x)=s\\Rightarrow \\forall t\\in Y\\to \\mathbb{R},\\ \\operatorname{QTTaggedUnionOf}(s)(t)\\Leftrightarrow z(t)",
    "rank": 0,
    "premises": [],
    "note": "",

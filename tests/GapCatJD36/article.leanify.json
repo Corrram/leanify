@@ -172,7 +172,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapCatJD36",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD36.Proofs",
  "definitions": [],
  "claims":
@@ -184,7 +184,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall t\\in S,\\ \\operatorname{IsEquivalence}(\\operatorname{JDSkIncl}(a\\mapsto \\top)(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall t\\in S,\\ \\operatorname{IsEquivalence}(\\operatorname{JDSkIncl}(S)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -206,7 +206,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall t\\in S,\\ \\operatorname{IsEquivalence}(\\operatorname{JDToSk}(a\\mapsto \\top)(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall t\\in S,\\ \\operatorname{IsEquivalence}(\\operatorname{JDToSk}(X)(S))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -250,7 +250,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall t\\in S,\\ \\operatorname{IsIsomorphic}(y)(z)\\Leftrightarrow \\operatorname{JDSkClass}(y)((a\\mapsto \\top))=\\operatorname{JDSkClass}(z)((a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall t\\in S,\\ \\operatorname{IsIsomorphic}(y)(z)\\Leftrightarrow \\operatorname{JDSkClass}(y)(S)=\\operatorname{JDSkClass}(z)(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -273,7 +273,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall t\\in S\\text{ with }t=\\operatorname{JDSkClass}(y)((a\\mapsto \\top)),\\ \\operatorname{IsIsomorphic}(\\operatorname{JDUnderSk}(t))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall t\\in S\\text{ with }t=\\operatorname{JDSkClass}(y)(S),\\ \\operatorname{IsIsomorphic}(\\operatorname{JDUnderSk}_{X}(t))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -296,7 +296,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDSkOf}(Y)(T)\\land \\operatorname{JDIsSk}(T,Y)\\Rightarrow \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}((p\\mapsto \\operatorname{JDMapSk}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDSkOf}(Y)(T)\\land \\operatorname{JDIsSk}(T,Y)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDMapSk}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -319,7 +319,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDSkOf}(Y)(T)\\land \\operatorname{JDIsSk}(T,Y)\\Rightarrow \\operatorname{Full}(z)\\Rightarrow \\operatorname{Full}((p\\mapsto \\operatorname{JDMapSk}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDSkOf}(X)(S)\\land \\operatorname{JDIsSk}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDSkOf}(Y)(T)\\land \\operatorname{JDIsSk}(T,Y)\\land \\operatorname{Full}(z)\\Rightarrow \\operatorname{Full}(\\operatorname{JDMapSk}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -341,7 +341,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X)\\text{ with }\\operatorname{JDSkeletonOf}(s\\mapsto \\top)(s\\mapsto \\top)(z),\\ \\operatorname{IsEquivalence}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X)\\text{ with }\\operatorname{JDSkeletonOf}(Y)(X)(z),\\ \\operatorname{IsEquivalence}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -363,7 +363,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X)\\text{ with }\\operatorname{JDSkeletonOf}(s\\mapsto \\top)(s\\mapsto \\top)(z),\\ \\operatorname{SkeletalOf}(Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X)\\text{ with }\\operatorname{JDSkeletonOf}(Y)(X)(z),\\ \\operatorname{SkeletalOf}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -385,7 +385,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X)\\text{ with }\\operatorname{IsEquivalence}(z)\\land \\operatorname{SkeletalOf}(Y),\\ \\operatorname{JDSkeletonOf}(s\\mapsto \\top)(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X)\\text{ with }\\operatorname{IsEquivalence}(z)\\land \\operatorname{SkeletalOf}(Y),\\ \\operatorname{JDSkeletonOf}(Y)(X)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

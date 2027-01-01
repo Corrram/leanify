@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCentralMapNaturality",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCentralMapNaturality.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3277QMapped}=\\operatorname{NewCat3277QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3277QInputOf}(X),\\ \\operatorname{NewCat3277QMapped}(y)=\\operatorname{NewCat3277QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

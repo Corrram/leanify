@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveringFamilyOverlapEquation",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoveringFamilyOverlapEquation.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3253QMapped}=\\operatorname{NewCat3253QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3253QInputOf}(X),\\ \\operatorname{NewCat3253QMapped}(y)=\\operatorname{NewCat3253QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

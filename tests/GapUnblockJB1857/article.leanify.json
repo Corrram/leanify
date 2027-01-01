@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1857",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1857.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\operatorname{lexicalCutRight}=\\operatorname{lexicalCutRightRel}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in \\operatorname{JBLexicalCutOf}(X),\\ \\operatorname{lexicalCutRight}(y)=\\operatorname{lexicalCutRightRel}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

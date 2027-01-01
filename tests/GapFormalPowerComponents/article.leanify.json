@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFormalPowerComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFormalPowerComponents.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FmPwCpQComponent}=\\operatorname{FmPwCpQProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFmPwCpQInputOf}(X),\\ \\operatorname{FmPwCpQComponent}(y)=\\operatorname{FmPwCpQProduct}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FmPwCpQMap}=\\operatorname{FmPwCpQProjection}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFmPwCpQInputOf}(X),\\ \\operatorname{FmPwCpQMap}(y)=\\operatorname{FmPwCpQProjection}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

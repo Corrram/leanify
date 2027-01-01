@@ -94,7 +94,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCatJD9",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD9.Proofs",
  "definitions": [],
  "claims":
@@ -106,7 +106,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDMonOf}(X)(Y)\\land \\operatorname{JDIsMon}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDForgetMon}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDMonOf}(X)(Y)\\land \\operatorname{JDIsMon}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDForgetMon}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -128,7 +128,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDForgetGrp}(t\\mapsto \\top)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDForgetGrp}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -151,7 +151,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(X)(T)\\land \\operatorname{JDIsMon}(T,X)\\Rightarrow \\forall a\\in T,\\ \\operatorname{Full}(\\operatorname{JDForgetGrpMon}(b\\mapsto \\top)(b\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(X)(T)\\land \\operatorname{JDIsMon}(T,X)\\Rightarrow \\forall a\\in T,\\ \\operatorname{Full}(\\operatorname{JDForgetGrpMon}_{X}(Y)(T))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -174,7 +174,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(X)(T)\\land \\operatorname{JDIsMon}(T,X)\\Rightarrow \\forall a\\in T\\text{ with }a=\\operatorname{JDUnderGrpMon}(z)((b\\mapsto \\top))\\land \\operatorname{IsIsomorphic}(\\operatorname{JDUnderGrpMon}(s)((b\\mapsto \\top)))(a),\\ \\operatorname{IsIsomorphic}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(X)(T)\\land \\operatorname{JDIsMon}(T,X)\\Rightarrow \\forall a\\in T\\text{ with }a=\\operatorname{JDUnderGrpMon}_{X}(z)(T)\\land \\operatorname{IsIsomorphic}(\\operatorname{JDUnderGrpMon}_{X}(s)(T))(a),\\ \\operatorname{IsIsomorphic}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -196,7 +196,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDMonOf}(X)(Y)\\land \\operatorname{JDIsMon}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivMon}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDMonOf}(X)(Y)\\land \\operatorname{JDIsMon}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivMon}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",

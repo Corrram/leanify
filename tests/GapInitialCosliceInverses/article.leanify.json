@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInitialCosliceInverses",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInitialCosliceInverses.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{InCsIvQMapped}=\\operatorname{InCsIvQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFInCsIvQInputOf}(X),\\ \\operatorname{InCsIvQMapped}(y)=\\operatorname{InCsIvQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

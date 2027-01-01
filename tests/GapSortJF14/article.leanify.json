@@ -42,7 +42,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSortJF14",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF14.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JFOpensCategoryOf}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Open}(\\operatorname{OpenSetOf}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JFOpensCategoryOf}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Open}(\\operatorname{OpenSetOf}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -76,7 +76,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JFOpensCategoryOf}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Subcanonical}(\\operatorname{OpenCoverTopology}(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JFOpensCategoryOf}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Subcanonical}(\\operatorname{OpenCoverTopology}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",

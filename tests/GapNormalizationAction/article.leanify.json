@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapNormalizationAction",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNormalizationAction.Proofs",
  "definitions": [],
  "claims":
@@ -101,7 +101,8 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TNfInduced}=\\operatorname{TNfMap}",
+   "reading":
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JFTNfArrowOf}(X),\\ \\operatorname{TNfInduced}(y)=\\operatorname{TNfMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

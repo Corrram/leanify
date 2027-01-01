@@ -172,7 +172,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapOrderJC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrderJC2.Proofs",
  "definitions": [],
  "claims":
@@ -207,7 +207,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MvPolynomial}(X)(Y),\\ \\forall s\\in \\operatorname{JCMonomialOrderOf}(X)\\text{ with }s=\\operatorname{LexOrder}(t\\mapsto \\top)\\land \\operatorname{MonomialMonic}(s)(z),\\ \\operatorname{MonomialLeadingCoeff}(z)(s)=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MvPolynomial}(X)(Y),\\ \\forall s\\in \\operatorname{JCMonomialOrderOf}(X)\\text{ with }s=\\operatorname{LexOrder}(X)\\land \\operatorname{MonomialMonic}(s)(z),\\ \\operatorname{MonomialLeadingCoeff}(z)(s)=1",
    "rank": 0,
    "premises": [],
    "note": "",

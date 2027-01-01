@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCoxeterLiftPairs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoxeterLiftPairs.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AssignedCoxeterLift}=\\operatorname{AssignedCoxeterImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MarkedCoxeterAssignment}(X)(Y),\\ \\operatorname{AssignedCoxeterLift}(z)=\\operatorname{AssignedCoxeterImage}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AssignedCoxeterLeft}=\\operatorname{AssignedCoxeterRight}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MarkedCoxeterAssignment}(X)(Y),\\ \\operatorname{AssignedCoxeterLeft}(z)=\\operatorname{AssignedCoxeterRight}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

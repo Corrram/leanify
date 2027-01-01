@@ -42,7 +42,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSortJF30",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF30.Proofs",
  "definitions": [],
  "claims":
@@ -55,7 +55,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y)\\text{ with }\\operatorname{WSplitReduction}(s\\mapsto \\top)(z),\\ \\operatorname{WMultReduction}(s\\mapsto \\top)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y)\\text{ with }\\operatorname{WSplitReduction}(X)(z),\\ \\operatorname{WMultReduction}(X)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -78,7 +78,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y),\\ \\operatorname{WIsMinimal}(s\\mapsto \\top)(\\operatorname{WMinimal}(z)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(Y),\\ \\operatorname{WIsMinimal}(X)(\\operatorname{WMinimal}(z)(X))",
    "rank": 0,
    "premises": [],
    "note": "",

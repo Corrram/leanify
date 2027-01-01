@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapNestedColimitPresentationLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNestedColimitPresentationLegs.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NeClPrLeQMapped}=\\operatorname{NeClPrLeQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNeClPrLeQInputOf}(X),\\ \\operatorname{NeClPrLeQMapped}(y)=\\operatorname{NeClPrLeQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

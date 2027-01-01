@@ -1277,7 +1277,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapUnblockJB5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB5.Proofs",
  "definitions": [],
  "claims":
@@ -1409,7 +1409,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to [0,\\infty]\\text{ with }\\operatorname{JBIsOuterOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(s),\\ (\\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(t),\\ \\operatorname{JBCaratheodoryOf}(y)(t))\\Rightarrow z=\\operatorname{JBOuterToMeasureOf}(y)\\Rightarrow \\operatorname{measure}(s)(z)=y(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to [0,\\infty]\\text{ with }\\operatorname{JBIsOuterOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(s),\\ (\\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(t),\\ \\operatorname{JBCaratheodoryOf}(y)(t))\\land z=\\operatorname{JBOuterToMeasureOf}(y)\\Rightarrow \\operatorname{measure}(s)(z)=y(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1633,7 +1633,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{JBIsSimpleOf}(s),\\ \\operatorname{Integrable}(s)(z)\\Rightarrow (\\forall t\\in Y,\\ 0\\le s(t))\\Rightarrow \\operatorname{JBSimpleIntegralRealOf}(s)(z)=x\\Rightarrow 0\\le x",
+   "\\forall x\\in \\mathbb{R},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{JBIsSimpleOf}(s),\\ \\operatorname{Integrable}(s)(z)\\land (\\forall t\\in Y,\\ 0\\le s(t))\\land \\operatorname{JBSimpleIntegralRealOf}(s)(z)=x\\Rightarrow 0\\le x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1657,7 +1657,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in Y\\to X\\text{ with }\\operatorname{JBIsSimpleOf}(s),\\ \\operatorname{AEEqFun.Integrable}(z)(s)\\Rightarrow (\\forall t\\in Y,\\ s(t)=0)\\Rightarrow \\operatorname{JBSimpleIntegralOf}(s)(z)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in Y\\to X\\text{ with }\\operatorname{JBIsSimpleOf}(s),\\ \\operatorname{AEEqFun.Integrable}(z)(s)\\land (\\forall t\\in Y,\\ s(t)=0)\\Rightarrow \\operatorname{JBSimpleIntegralOf}(s)(z)=0",
    "rank": 0,
    "premises": [],
    "note": "",

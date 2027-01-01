@@ -97,13 +97,10 @@ def main():
         parser.error("choose an unused batch name")
     path.write_text(source(args.names), encoding="utf-8", newline="\n")
     if __package__:
-        from .check_certificates import lean_env
+        from .check_certificates import lean_env, native_libraries
     else:
-        from check_certificates import lean_env
-    lib = "leanify_LeanifyNative"
-    dll = lib + ".dll" if sys.platform == "win32" else "lib" + lib + (".dylib" if sys.platform == "darwin" else ".so")
-    library = Path(".lake/build/lib", dll).absolute()
-    command = ["lean", f"--load-dynlib={library}"]
+        from check_certificates import lean_env, native_libraries
+    command = ["lean", *native_libraries()]
     run_batch([*command, "-DwarningAsError=true", "-DautoImplicit=false",
                "-DrelaxedAutoImplicit=false", "-R", str(path.parent),
                "-o", str(obj), str(path)], args.names, lean_env())

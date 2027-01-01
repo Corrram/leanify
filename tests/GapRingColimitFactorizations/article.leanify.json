@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapRingColimitFactorizations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRingColimitFactorizations.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RingDiagramFactor}=\\operatorname{RingDiagramLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{RingDiagramCoconeTerm}(X),\\ \\operatorname{RingDiagramFactor}(y)=\\operatorname{RingDiagramLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RingDiagramDesc}=\\operatorname{RingDiagramLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{RingDiagramCoconeTerm}(X),\\ \\operatorname{RingDiagramDesc}(y)=\\operatorname{RingDiagramLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RingDiagramUniversal}=\\operatorname{RingDiagramLift}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{RingDiagramCoconeTerm}(X),\\ \\operatorname{RingDiagramUniversal}(y)=\\operatorname{RingDiagramLift}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RingDiagramByHom}=\\operatorname{RingDiagramByFunction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{RingDiagramSection}(X),\\ \\operatorname{RingDiagramByHom}(y)=\\operatorname{RingDiagramByFunction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -233,7 +233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RingDiagramByLeg}=\\operatorname{RingDiagramByFunction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{RingDiagramSection}(X),\\ \\operatorname{RingDiagramByLeg}(y)=\\operatorname{RingDiagramByFunction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapContinuedFractionStreams",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapContinuedFractionStreams.Proofs",
  "definitions": [],
  "claims":

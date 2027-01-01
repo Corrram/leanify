@@ -105,10 +105,10 @@ def articleVocab (ns : Name) : CoreM Vocab := do
 /-- The literal of a compiler state, with the vocabulary given by a constant
 (so that the vocabulary is not repeated in every literal). -/
 def cstateExpr (vocab : Expr) (c : CState) : Expr :=
-  let stE := toExpr { c.st with vocab := {} }
-  let stE := match stE.getAppFn, stE.getAppArgs with
-    | f, args => if h : 0 < args.size then mkAppN f (args.set 0 vocab) else stE
-  mkApp5 (Lean.mkConst ``CState.mk) stE (toExpr c.idx) (toExpr c.outcomesRev) (toExpr c.proofs) (toExpr c.logConflict)
+  let withFirst (e first : Expr) : Expr := match e.getAppFn, e.getAppArgs with
+    | f, args => if h : 0 < args.size then mkAppN f (args.set 0 first) else e
+  -- (`toExpr` of the whole state: a new field of `CState` or of `St` is in it without a change here)
+  withFirst (toExpr { c with st := {} }) (withFirst (toExpr { c.st with vocab := {} }) vocab)
 
 def defineExpr (n : Name) (ty val : Expr) : CommandElabM Unit :=
   liftCoreM <| addDecl <| Declaration.defnDecl
@@ -634,6 +634,97 @@ def selectedAlone? (sel : Expr) : MetaM (Option (Expr × Expr)) := do
     refl (mkApp (Lean.mkConst ``Option [.zero]) (Lean.mkConst ``Vocab)) some',
     refl (toTypeExpr Codes) c])
 
+/-! ### A selection of some fields, stage by stage
+
+The entries of a field are renumbered by the size of the vocabulary before it (`Vocab.append`:
+`V.consts.length`), and the lists of names before it are padded to that size. The kernel keeps nothing
+from one step to the next: it counts the constants before in every step with such an entry. After the
+field `types` they are 33,741, in a chain of appends, and each of these steps took eight to twelve
+minutes and up to 48 GB. So the fields after many constants are placed after the *literal* of the
+vocabulary before them (`kernelPlaces`): a step then takes half a minute at most and 14 GB. -/
+
+theorem foldlPart {α β : Type} {g : β → α → β} {a b c : β} {l xs ys : List α} (h : l = xs ++ ys)
+    (hx : xs.foldl g a = b) (hy : ys.foldl g b = c) : l.foldl g a = c := by
+  rw [h, List.foldl_append, hx, hy]
+
+/-- The first part of the pair that a fold gives, for a list that is `l'`. -/
+theorem foldlFst {α β γ : Type} {g : β × γ → α → β × γ} {a : β × γ} {l l' : List α} {v : β}
+    (h : l = l') (hv : (l'.foldl g a).1 = v) : (l.foldl g a).1 = v := by rw [h, hv]
+
+theorem pairEq {β γ : Type} {q : β × γ} {v : β} {p : γ} (h : q.1 = v) (h' : q.2 = p) : q = (v, p) := by
+  rw [← h, ← h']
+
+theorem fstEq {β γ : Type} {q : β × γ} {v : β} {p : γ} (h : q = (v, p)) : q.1 = v := by rw [h]
+
+/-- The fields `names` of a selection in the stages of `kernelPlaces`: a stage ends where it has added
+more than a thousand constants. `size k` is the number of constants of the first `k` fields. -/
+def placeStages (size : Nat → Nat) (names : List String) : List (List String) :=
+  let (parts, cur, _, _) := names.foldl (fun (parts, cur, k, at_) f =>
+    let cur := cur ++ [f]
+    if size (k + 1) - at_ > 1000 then (parts ++ [cur], [], k + 1, size (k + 1)) else (parts, cur, k + 1, at_))
+    (([], [], 0, 0) : List (List String) × List String × Nat × Nat)
+  if cur.isEmpty then parts else parts ++ [cur]
+
+/-- For `sel`, `Fields.selected fs`, whose fields `Fields.expand fs` are `names`: the literal of the
+vocabulary as the constant `n`, and the proof of `sel = n`, where the kernel places the fields of
+each stage after the literal of the stage before. `none` where there is one stage. -/
+def kernelPlaces (L : IO.Ref Literals) (n : Name) (sel : Expr) (names : List String)
+    (step : Name → CommandElabM Unit → CommandElabM Unit) : CommandElabM (Option Expr) := do
+  let some (.defnInfo d) := (← getEnv).find? sel.appFn!.constName! | throwError "{n}: no selection of fields"
+  -- (`selected fs` is `((expand fs).foldl g a).1`)
+  let #[β, γ, fold] := (d.value.beta #[sel.appArg!]).getAppArgs | throwError "{n}: not the first part of a pair"
+  let #[ββ, α, g, a, l] := fold.getAppArgs | throwError "{n}: not a fold"
+  let foldE (a l : Expr) : Expr := mkAppN fold.getAppFn #[ββ, α, g, a, l]
+  let prod (f : Name) (args : Array Expr) : Expr := mkAppN (Lean.mkConst f [Level.zero, Level.zero]) (#[β, γ] ++ args)
+  let refl (ty e : Expr) : Expr := mkApp2 (Lean.mkConst ``Eq.refl [Level.one]) ty e
+  let value (k : Nat) : CommandElabM (Vocab × List (String × Nat × Nat × Nat)) := liftTermElabM <|
+    unsafe Meta.evalExpr (Vocab × List (String × Nat × Nat × Nat)) ββ (foldE a (toExpr (names.take k)))
+  let values ← (List.range (names.length + 1)).toArray.mapM value
+  let stages := placeStages (fun k => values[k]!.1.consts.length) names
+  if stages.length ≤ 1 then return none
+  step (n ++ `fields) <| kernelRefl (n ++ `fields) (listTy α) l (toExpr names)
+  let mut acc := a
+  let mut k := 0
+  let mut done : Array (Expr × Expr × Expr) := #[]
+  for fs in stages do
+    k := k + fs.length
+    let m := if k == names.length then n else n ++ .mkSimple s!"to{k}"
+    let e := foldE acc (toExpr fs)
+    let (V, P) := values[k]!
+    -- (a first field that builds on no other: its entries as they are, `Fields.selected_one`)
+    let alone ← if k == 1 then liftTermElabM <| selectedAlone? (mkApp sel.appFn! (toExpr fs)) else pure none
+    kernelFields L m ((alone.map (·.1)).getD (prod ``Prod.fst #[e])) (← share L (toExpr V)) step
+    let P := toExpr P
+    step (m ++ `places) <| kernelRefl (m ++ `places) γ (prod ``Prod.snd #[e]) P
+    let h ← match alone with
+      | none => pure (Lean.mkConst (m ++ `eq))
+      | some (_, pf) => do
+        let one := mkApp l.appFn! (toExpr fs)
+        step (m ++ `field) <| kernelRefl (m ++ `field) (listTy α) (toExpr fs) one
+        pure <| mkAppN (Lean.mkConst ``foldlFst) #[α, β, γ, g, a, toExpr fs, one, Lean.mkConst m,
+          Lean.mkConst (m ++ `field), ← liftTermElabM <| mkEqTrans pf (Lean.mkConst (m ++ `eq))]
+    let b := prod ``Prod.mk #[Lean.mkConst m, P]
+    done := done.push (toExpr fs, b, mkAppN (Lean.mkConst ``pairEq) #[β, γ, e, Lean.mkConst m, P, h, Lean.mkConst (m ++ `places)])
+    acc := b
+  -- the stages together, from the last one on
+  let some (xs, _, h) := done.back? | throwError "{n}: no stage"
+  let mut pf := h
+  let mut rest := xs
+  for j in [1:done.size] do
+    let i := done.size - 1 - j
+    let (xs, b, h) := done[i]!
+    let all := toExpr (stages.drop i).flatten
+    pf := mkAppN (Lean.mkConst ``foldlPart) #[α, ββ, g, if i == 0 then a else done[i - 1]!.2.1, b, acc, all, xs, rest,
+      refl (listTy α) all, h, pf]
+    rest := all
+  let #[_, _, _, P] := acc.getAppArgs | throwError "{n}: no pair"
+  let placed := n ++ `placed
+  liftCoreM <| addDecl <| Declaration.thmDecl
+    { name := placed, levelParams := [], type := mkApp3 (Lean.mkConst ``Eq [Level.one]) β sel (Lean.mkConst n)
+      value := mkAppN (Lean.mkConst ``foldlFst) #[α, β, γ, g, a, l, toExpr names, Lean.mkConst n, Lean.mkConst (n ++ `fields),
+        mkAppN (Lean.mkConst ``fstEq) #[β, γ, foldE a (toExpr names), Lean.mkConst n, P, pf]] }
+  return some (Lean.mkConst placed)
+
 /-- For `sel`, `Fields.select fs` with the value `V₀`: its literal as the constant `base`, and
 `base.eq : sel = base`. The kernel checks it in the stages of `Vocab.prepare`: what is computed of
 the entries is computed from their literal. -/
@@ -650,21 +741,28 @@ def kernelSelected (L : IO.Ref Literals) (base : Name) (sel : Expr) (V₀ : Voca
   -- (a list of a selection of many fields, every field of `math`, has a piece or more for each field,
   -- and the kernel finds the place of a field from all the fields before it: each of some hundred
   -- pieces of a list would cost nearly as much as the whole list)
-  let fields ← liftTermElabM <| unsafe Meta.evalExpr Nat (Lean.mkConst ``Nat)
-    (mkApp2 (Lean.mkConst ``List.length [.zero]) (Lean.mkConst ``String)
-      (mkApp (Lean.mkConst (`Leanify ++ `Fields.expand)) sel.appArg!))
-  L.modify fun l => { l with pieces := fields ≤ 8 }
-  kernelFields L n₀ ((alone.map (·.1)).getD selected) (← share L (toExpr W₀)) step
+  let fields ← liftTermElabM <| unsafe Meta.evalExpr (List String) (toTypeExpr (List String))
+    (mkApp (Lean.mkConst (`Leanify ++ `Fields.expand)) sel.appArg!)
+  let few := fields.length ≤ 8
+  L.modify fun l => { l with pieces := few }
+  let placed ← if few then kernelPlaces L n₀ selected fields step else pure none
+  if placed.isNone then
+    kernelFields L n₀ ((alone.map (·.1)).getD selected) (← share L (toExpr W₀)) step
   L.modify fun l => { l with pieces := true }
   kernelFields L n₁ (app ``Vocab.withLookups (Lean.mkConst n₀)) (← share L (toExpr W₁)) step
   kernelFields L n₂ (app ``Vocab.withInfo (Lean.mkConst n₁)) (← share L (toExpr W₂)) step
   kernelFields L n₃ (app ``Vocab.withParts (Lean.mkConst n₂)) (← share L (toExpr V₀)) step
   let some (.defnInfo d) := (← getEnv).find? n₃ | throwError "no literal"
   defineExpr base (Lean.mkConst ``Vocab) d.value
+  -- (what an article adds to it is counted by Lean's evaluator, which runs `sel` in its place)
+  L.modify fun l => { l with values := l.values.insert base sel }
   let pf ← liftTermElabM do
     let c (f : Name) (h : Expr) : MetaM Expr := mkCongrArg (Lean.mkConst f) h
     let h₀ := Lean.mkConst (n₀ ++ `eq)
-    let h₀ ← match alone with | some (_, h) => mkEqTrans h h₀ | none => pure h₀
+    let h₀ ← match placed, alone with
+      | some h, _ => pure h
+      | none, some (_, h) => mkEqTrans h h₀
+      | none, none => pure h₀
     let h₁ ← mkEqTrans (← c ``Vocab.withLookups h₀) (Lean.mkConst (n₁ ++ `eq))
     let h₂ ← mkEqTrans (← c ``Vocab.withInfo h₁) (Lean.mkConst (n₂ ++ `eq))
     mkEqTrans (← c ``Vocab.withParts h₂) (Lean.mkConst (n₃ ++ `eq))
@@ -868,7 +966,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     return
   defineExpr (ns ++ `kernelChecked) (Lean.mkConst ``Bool) (Lean.mkConst ``Bool.true)
   let some k := src.findIdx? isBeginDocument | throwError "the article has no \\begin\{document}"
-  let some ms := macrosOf (joinLines (src.take k)) | throwError "the preamble macros could not be read"
+  let some ms := BodyMacros.macros src k | throwError "the preamble macros could not be read"
   let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   defineLiteral (ns ++ `bodyLine) k
   defineLiteral (ns ++ `macros) ms
@@ -885,7 +983,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   timed "start" do
     kernelEq (ns ++ `start) (← `(List.findIdx? isBeginDocument $(id `source))) (← `(some $(id `bodyLine)))
   timed "preamble" do
-    kernelEq (ns ++ `preamble) (← `(macrosOf (joinLines (List.take $(id `bodyLine) $(id `source)))))
+    kernelEq (ns ++ `preamble) (← `(BodyMacros.macros $(id `source) $(id `bodyLine)))
       (← `(some $(id `macros)))
   -- (the notions of `Foo.vocab` are those that the preamble of the source declares)
   timed "declared notions" do
@@ -909,12 +1007,12 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     defineLiteral (ns ++ nm s!"b{i}") text
     timed s!"joining block {i}" do
       kernelEq (ns ++ nm s!"join{i}") (← `(joinLines $(id (nm s!"l{i}")))) (← `($(id (nm s!"b{i}"))))
-    let some (t, m') := lexBlock ms text mode | throwError "block {i} could not be lexed"
+    let some (t, m') := lexText ms text mode | throwError "block {i} could not be lexed"
     defineLiteral (ns ++ nm s!"t{i}") t
     defineLiteral (ns ++ nm s!"mode{i+1}") m'
     timed s!"lexing block {i}" do
       kernelEq (ns ++ nm s!"lex{i}")
-        (← `(lexBlock $(id `macros) $(id (nm s!"b{i}")) $(id (nm s!"mode{i}"))))
+        (← `(lexText $(id `macros) $(id (nm s!"b{i}")) $(id (nm s!"mode{i}"))))
         (← `(some ($(id (nm s!"t{i}")), $(id (nm s!"mode{i+1}")))))
     let (ss, seg') := segBlock bs[i]!.1 (t ++ blockBreak m') seg
     defineLiteral (ns ++ nm s!"ss{i}") ss
@@ -963,9 +1061,6 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
       (← `($(id `sentences)))
   if stages ≤ 5 then return
   -- assembly, in chunks of sentences
-  let envs := envTable ss
-  defineLiteral (ns ++ `envs) envs
-  kernelEq (ns ++ `envsEq) (← `(envTable $(id `sentences))) (← `($(id `envs)))
   let size := max 1 (leanify.chunk.get (← getOptions))
   let m := max 1 ((ss.length + size - 1) / size)
   -- the vocabulary as a literal, which the kernel checks once (`Foo.vocabEq`): the steps
@@ -1020,6 +1115,9 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   let ty ← liftTermElabM <| mkEq (Lean.mkConst (ns ++ `vocab)) (Lean.mkConst value)
   liftCoreM <| addDecl <| Declaration.thmDecl { name := eqName, levelParams := [], type := ty, value := pf }
   let vocabE := Lean.mkConst (ns ++ `vocabValue)
+  let envs := envTable V ss
+  defineLiteral (ns ++ `envs) envs
+  kernelEq (ns ++ `envsEq) (← `(envTable $(id `vocabValue) $(id `sentences))) (← `($(id `envs)))
   let cstateTy := Lean.mkConst ``CState
   let mut cs : CState := { st := { vocab := V } }
   defineExpr (ns ++ nm "cstate0") cstateTy (cstateExpr vocabE cs)
@@ -1079,7 +1177,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     kernelEq (ns ++ `finished) (← `(finish $(id `sentences) $(id (nm s!"cstate{m}")))) (← `($(id `doc)))
   let thm ← `(command| theorem $(mkIdent (ns ++ `assembled)) :
       assemble $(id `vocab) $(id `sentences) = $(id `doc) := by
-        unfold assemble; rw [$(id `envsEq):term, $(id `vocabEq):term]
+        unfold assemble; rw [$(id `vocabEq):term, $(id `envsEq):term]
         exact (congrArg (finish $(id `sentences)) $(id `ranAll)).trans $(id `finished))
   elabCommand thm
   let fin ← `(command| theorem $(mkIdent (ns ++ `compiled)) :
@@ -1108,10 +1206,9 @@ syntax (name := leanifyCheck) "#leanify_check " str (" with " ident)? : command
   let V ← liftCoreM <| evalVocab vocabName
   let path ← liftCoreM (resolvePath rel)
   let lines ← readLines path
-  let V := V.forArticleRead lines
-  match compileArticle V lines with
+  match readArticle V lines with
   | none => throwError "{rel} could not be read (no \\begin\{document}, or unbalanced math)"
-  | some d =>
+  | some { vocab := V, doc := d, .. } =>
     let (out, cov) := diagnostics V rel lines d true false
     for l in out do logWarning l
     logInfo m!"{d.globs.length} definitions, {d.claims.length} claims\n{cov.render}"

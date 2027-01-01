@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMarkedGroupImages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMarkedGroupImages.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\operatorname{MarkedGroupTransferHomInduced}=\\operatorname{MarkedGroupTransferHomDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in \\operatorname{MarkedGroupTransferHom}(X)(Y),\\ \\operatorname{MarkedGroupTransferHomInduced}(z)=\\operatorname{MarkedGroupTransferHomDirect}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\operatorname{MarkedGroupTransferIsoInduced}=\\operatorname{MarkedGroupTransferIsoDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in \\operatorname{MarkedGroupTransferIso}(X)(Y),\\ \\operatorname{MarkedGroupTransferIsoInduced}(z)=\\operatorname{MarkedGroupTransferIsoDirect}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\operatorname{MarkedGroupTransferIsoTransport}=\\operatorname{MarkedGroupTransferIsoInduced}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in \\operatorname{MarkedGroupTransferIso}(X)(Y),\\ \\operatorname{MarkedGroupTransferIsoTransport}(z)=\\operatorname{MarkedGroupTransferIsoInduced}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

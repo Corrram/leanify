@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapElementIsomorphismValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapElementIsomorphismValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ElIsVaQMapped}=\\operatorname{ElIsVaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFElIsVaQInputOf}(X),\\ \\operatorname{ElIsVaQMapped}(y)=\\operatorname{ElIsVaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

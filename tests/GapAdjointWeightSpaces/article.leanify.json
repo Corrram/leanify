@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAdjointWeightSpaces",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdjointWeightSpaces.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{ReverseChainWeightSpace}=\\operatorname{ChainWeightSpace}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\forall y\\in \\operatorname{AdjointWeightChain}(X),\\ \\operatorname{ReverseChainWeightSpace}(y)=\\operatorname{ChainWeightSpace}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{ShiftedAdjointResult}=\\operatorname{SubtractWeightAction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\forall y\\in \\operatorname{ShiftedAdjointOperand}(X),\\ \\operatorname{ShiftedAdjointResult}(y)=\\operatorname{SubtractWeightAction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

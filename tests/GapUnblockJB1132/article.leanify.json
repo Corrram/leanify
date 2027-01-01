@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1132",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1132.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\operatorname{rCLikeCoordinatesValue}=\\operatorname{rCLikeCoordinatesBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall y\\in \\operatorname{JBRCLikeCoordinatesOf}(X),\\ \\operatorname{rCLikeCoordinatesValue}(y)=\\operatorname{rCLikeCoordinatesBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\operatorname{rCLikeCoordinatesImag}=\\operatorname{rCLikeCoordinatesOther}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall y\\in \\operatorname{JBRCLikeCoordinatesOf}(X),\\ \\operatorname{rCLikeCoordinatesImag}(y)=\\operatorname{rCLikeCoordinatesOther}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

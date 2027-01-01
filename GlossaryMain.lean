@@ -1,9 +1,10 @@
 import Leanify.Library.Fields
+import Leanify.Render
 
 /-! `lake exe glossary > docs/glossary.md` writes the glossary of the vocabulary:
 every phrase of every field, with its type and meaning. -/
 
-open Leanify
+open Leanify hiding phraseText
 
 def mtokText : MTok → String
   | .id n => Codes.toString n
@@ -159,7 +160,8 @@ partial def bundleTree (b : String) (depth : Nat) : List String :=
 def bundleSection : List String :=
   ["## Bundles", "",
    "A bundle is a name for several fields: `\\usepackage[vocab=analysis]{leanify}` reads an",
-   "article with all of them, and `vocab=math` with every field. The realms are the bundles",
+   "article with all of them, and `vocab=math` with every field (`vocab=general`, the default, has",
+   "every field but those with `[0,1]` as a type of its own). The realms are the bundles",
    "that `math` is made of. No two fields of a bundle give a phrase different meanings,",
    "except a notion whose meanings take arguments of different types, which the types decide",
    "(`lake exe glossary --bundles` checks this).", ""] ++
@@ -191,6 +193,15 @@ def checkBundles : IO UInt32 := do
     unless covered f do
       IO.println s!"math: the field {f} is in no realm"
       bad := bad + 1
+  -- `general` is `math` without the fields for which `[0,1]` is a type of its own, in the same order
+  let ownInterval := Fields.expand ["dependence"]
+  let general := Fields.expand ["general"]
+  unless general == inMath.filter (!ownInterval.contains ·) do
+    let missing := inMath.filter fun f => !general.contains f && !ownInterval.contains f
+    let extra := general.filter fun f => !inMath.contains f || ownInterval.contains f
+    IO.println s!"general: not the fields of math without those of dependence, in their order (missing: {", ".intercalate missing}; \
+      not of math: {", ".intercalate extra})"
+    bad := bad + 1
   for (p, fs) in Fields.bundleOverloads "math" do
     IO.println s!"math: \"{phraseText p}\" has a meaning for each type of its arguments (in {", ".intercalate (fs.map Codes.toString)})"
   if bad == 0 then IO.println s!"{Fields.bundles.length} bundles: no phrase with several meanings"
@@ -364,8 +375,265 @@ def modelsFile : List String :=
    "set_option linter.overlappingInstances false"] ++
   checks.1 ++ ["", "end"]
 
+/-! ## The printed names -/
+
+/-- The sign that stands for argument `k` of a constant in the check of the names. No name
+of a vocabulary has it. -/
+def argSign (k : Nat) : String := "\\arg" ++ String.singleton (Char.ofNat (65 + k))
+
+/-- The parts of a reading without the braces and spaces that do not show in print. -/
+partial def shownParts (ps : List NamePart) : List NamePart :=
+  ps.flatMap fun p => match p with
+    | .group b => shownParts b
+    | .sign " " => []
+    | .script m _ b => [.script m true (shownParts b)]
+    | .command c as => [.command (if c == "\\mathrm" then "\\operatorname" else c) (as.map shownParts)]
+    | p => [p]
+
+/-- The parts of a reading as a text, without the dots and spaces of its products: `a\cdot b` and `a\,b` say the same. -/
+partial def partsText (ps : List NamePart) : String := String.join <| ps.map fun p => match p with
+  | .place k => s!"#{k + 1}"
+  | .sign s => if ["\\cdot", "\\,", "\\;", "\\:", "\\ "].contains s then "" else s
+  | .script m _ b => String.singleton m ++ "{" ++ partsText b ++ "}"
+  | .group b => partsText b
+  | .command c as => c ++ String.join (as.map fun a => "{" ++ partsText a ++ "}")
+
+/-- Whether a sign beside the sum `s+t` or the product `s\,t` takes one of its terms away: `s+t\cdot u`, `s\,t^{-1}`. -/
+partial def takenApart (op s t : String) (ps : List NamePart) : Bool :=
+  here none ps || ps.any fun p => match p with
+    -- (`C^{\ast s\,t}`: the sign says what the script is)
+    | .script _ _ (.sign x :: b) => takenApart op s t (if op == "+" || (operatorStrength x).isNone then .sign x :: b else b)
+    | .script _ _ b => takenApart op s t b
+    | .command _ as => as.any (takenApart op s t)
+    | _ => false
+where
+  here (before : Option NamePart) : List NamePart → Bool
+    -- (the sign after `\left` opens, also in `\left]s,t\right[`)
+    | .sign "\\left" :: .sign _ :: r => here (some (.sign "(")) r
+    | .sign a :: .sign o :: .sign b :: r =>
+      if a == s && o == op && b == t then !(before.all left && r.head?.all right)
+      else here (some (.sign a)) (.sign o :: .sign b :: r)
+    -- (the script of a sign is part of the sign: `\le_v`)
+    | .script m f b :: r => here (if before.any (fun p => between p || big p) then before else some (.script m f b)) r
+    | p :: r => here (some p) r
+    | [] => false
+  big (p : NamePart) : Bool := p matches .sign "\\sum" | .sign "\\prod"
+  between : NamePart → Bool
+    | .sign x => relationSigns.contains x || [",", ";", ":", "|", "\\|", "\\colon", "+", "\\bigm", "\\mid"].contains x
+    | .command c _ => relationCommand c
+    | _ => false
+  left (p : NamePart) : Bool :=
+    between p || match p with
+      | .sign x => openingSigns.contains x || ["\\bigl", "\\Bigl"].contains x || (op != "+" && (x == "-" || big p))
+      | _ => false
+  right (p : NamePart) : Bool :=
+    between p || match p with
+      | .sign x => closingSigns.contains x || ["-", "\\bigr", "\\Bigr", "\\right"].contains x || (op != "+" && ["\\,", "\\cdot"].contains x)
+      | _ => false
+
+/-- Whether what is said with all arguments of a constant of this type is a statement. -/
+def statement : Ty → Bool
+  | .fn _ b => statement b
+  | t => t == .prop
+
+/-- The parameters of a type in the order in which they occur. -/
+def parOrder (acc : List Nat) : Ty → List Nat
+  | .par j => if acc.contains j then acc else acc ++ [j]
+  | .fn a b | .tapp a b => parOrder (parOrder acc a) b
+  | _ => acc
+
+/-- A type with its parameters numbered in the order `o`. -/
+def renamePars (o : List Nat) : Ty → Ty
+  | .par j => .par (o.idxOf j)
+  | .fn a b => .fn (renamePars o a) (renamePars o b)
+  | .tapp a b => .tapp (renamePars o a) (renamePars o b)
+  | t => t
+
+/-- A type as a pattern: a parameter with its number, of which the constant may ask a class (`classy`), or a sign with its parts. -/
+inductive TyPat where
+  | hole (n : Nat) (classy : Bool)
+  | node (s : String) (as : List TyPat)
+  deriving Inhabited, BEq
+
+/-- The pattern of a type of the vocabulary `V`; the parameters get the numbers `2 j + side`,
+so that two constants have none in common. `classy`: the parameters of which the constant asks a class. -/
+def tyPat (V : Vocab) (classy : List Nat) (side : Nat) : Ty → TyPat
+  | .par j => .hole (2 * j + side) (classy.contains j)
+  | .fn a b => .node "→" [tyPat V classy side a, tyPat V classy side b]
+  | .tapp f a => .node "@" [tyPat V classy side f, tyPat V classy side a]
+  | t => .node (leanTy V t) []
+
+/-- Whether two rows of types have a common case, with the choices `σ` made so far. A type of functions or of statements has no class of
+its own, and is no case of a parameter that needs one. -/
+partial def commonCase (σ : List (Nat × TyPat)) : List (TyPat × TyPat) → Bool
+  | [] => true
+  | (a, b) :: r =>
+    match value a, value b with
+    | .hole i c, .hole j d =>
+      commonCase (if i == j then σ else if d then (i, .hole j d) :: σ else (j, .hole i c) :: σ) r
+    | .hole i c, b | b, .hole i c => !within i b && !(c && bare b) && commonCase ((i, b) :: σ) r
+    | .node s as, .node t bs => s == t && as.length == bs.length && commonCase σ (as.zip bs ++ r)
+where
+  value : TyPat → TyPat
+    | .hole i c => match σ.find? (·.1 == i) with | some (_, t) => value t | none => .hole i c
+    | t => t
+  within (i : Nat) (t : TyPat) : Bool := match value t with
+    | .hole j _ => i == j
+    | .node _ as => as.any (within i)
+  bare : TyPat → Bool
+    | .node s _ => s == "→" || s == "Prop"
+    | _ => false
+
+/-- Constants of several vocabularies that are one notion, and share a printed name (their
+Lean names, without `Leanify.` and `Types.`). -/
+def oneNotion : List (List String) :=
+  [["quotKerZero", "quotKer", "kerZero", "kerOf"],
+   ["QNAddSubsemigroupEvenOf", "QNAddSubgroupEvenOf", "QNAddSubmonoidEvenOf"],
+   ["QNSubsemigroupSquareOf", "QNSubgroupSquareOf", "QNSubmonoidSquareOf"],
+   ["VZpowOf", "VNatPowOf", "npow"], ["FunCommute2Of", "FunCommuteOf"],
+   ["IsCompleteIn", "IsCompleteSet"], ["JCWholeSetOf", "QCWholeSetOf"],
+   ["KNFiniteSupportOf", "HasFiniteSupportMap"], ["KSMvPSConstantCoeffFOf", "KSMvPSConstantCoeffOf"],
+   ["MNdfEraseOf", "MNfsEraseOf"], ["MNdfFilterOf", "MNfsFilterOf"],
+   ["MNdfNeLocusOf", "MNfsNeLocusOf"], ["MNdfSupportOf", "MNfsSupportOf", "supportOf"],
+   ["MapFactorsThroughOf", "FactorsThroughOf"],
+   ["OZPreservesCofilteredLimitsOf", "ZPreservesCofilteredLimitsOf"],
+   ["QNAddSubmonoidSumSqOf", "QNSubsemiringSumSqOf"],
+   ["QNSubalgebraAlgebraicClosureOf", "ZAlgebraicClosureOf"],
+   ["VDComposesToZeroOf", "VZComposesToZeroOf"],
+   ["VZPreservesPullbacksOfInclusionsOf", "ZPreservesPullbacksOfInclusionsOf"],
+   ["VZsmulOf", "VNsmulOf", "VTorsorActOf", "actOf", "smulOf", "smul"], ["WNFLogHeight1Of", "WPFLogHeight1Of"],
+   ["WNFLogHeightOf", "WPFLogHeightOf"], ["WNFMulHeight1Of", "WPFMulHeight1Of"],
+   ["WNFMulHeightOf", "WPFMulHeightOf"], ["XIsUniversalColimitPointOf", "OZUniversalColimitPointOf"],
+   ["XIsVanKampenColimitPointOf", "OZVanKampenColimitPointOf"], ["ZSelfAdjointOf", "IsSelfAdjointOf"],
+   ["finInf1Of", "finInfOf"], ["UNatHomOf", "HomOf"], ["UNatIsIsoOf", "IsIsoOf"],
+   ["SMultisetCardMSSOf", "SMultisetCardOf"], ["SListLengthLLOf", "SListLengthOf"],
+   ["KNWithTopLeOf", "KNWithBotLeOf", "KSENNLeOf", "KSENatLeOf", "KTERealLeOf", "le"],
+   ["KNWithTopLtOf", "KNWithBotLtOf", "KSENNLtOf", "KSENatLtOf", "KTERealLtOf", "lt"],
+   ["VZProdHomPairOf", "VZFunctorPairOf", "pairOf"],
+   ["KNFinsuppValueOf", "KNMultiIndexValueOf", "VZFunCatObjOf", "VZFunCatMapOf", "UFunctorObjOf", "UFunctorMapOf"],
+   ["UOpObjOf", "UUnopObjOf", "UHomOpOf", "UHomUnopOf", "UFunctorOpOf"],
+   ["IsLinear", "IsLinearOver"], ["inner", "innerOver"], ["IsIrreducibleOf", "IsIrreduciblePoly"],
+   ["PrimrecMapOf", "PNatPrimrecOf"], ["NonTorsionWeightOf", "NonTorsionWeightFam"],
+   ["LieIsRegularOf", "LieModuleIsRegularOf"], ["intMultichooseOf", "ringMultichooseOf"],
+   ["GradedSMulFam", "GradedSMulFamB"], ["ZIsAdicCompleteOf", "QNAdicCompleteIdealOf"],
+   ["ZIsPrecompleteOf", "QNAdicPrecompleteIdealOf"], ["KTAnalyticAtOf", "AnalyticAtOf"],
+   ["star", "conjTransposeOf"], ["modByMonicOf", "euclRemOf"], ["OZPushoutProductOf", "OXPushoutProductOf"],
+   ["KSENNOfRealOf", "KSENatOfRealOf", "KTERealOfRealOf"], ["KSENNTopOf", "KSENatTopOf", "KTERealTopOf"]]
+
+/-- Constants that share a printed name, and whose types have a common case that no article has:
+no type has the classes of both (a family of matrices that is an object of a category). -/
+def apart : List (List String) :=
+  [["nilpotentExpOf", "KTERealExpOf"], ["cfcAbsOf", "KTERealAbsOf"],
+   ["IsLinearSetOf", "IsLinear", "IsLinearOver"], ["IsLinearIndep", "LinIndepFam"],
+   ["IsLocIntegerOf", "JFIsIntegerOf"], ["jordanHolderIsoOf", "LZSchemeIsoRelOf"],
+   ["IsIndecomposableMatB", "IndecomposableObj"], ["XCounitOf", "VYComonCounitOf"],
+   ["XAntipodeOf", "VYHopfAntipodeOf"], ["KNMultiIndexUnitOf", "tensorUnitOf"],
+   ["MNtmulOf", "tensorObjOf"], ["MNcomulOf", "VYComonComulOf"], ["MNmulMapOf", "VYMonMulOf"],
+   ["IsPrimitivePoly", "IsPrimitiveElemOver"], ["UObjIsoClosureOf", "UMorphIsoClosureOf"]]
+
+/-- `glossary --names`: the author compares the reading with the text, and a constant is in
+it by its printed name. So every constant is printed here with signs as arguments. The exit
+status is 1 if the reading leaves out an argument, or a type that no argument shows; if a
+sign beside an argument takes a sum or a product apart; if a power of the constant, or a sum
+that begins with it, reads as something else; or if two notions with arguments of the same
+types have the same reading. -/
+def checkNames : IO UInt32 := do
+  let gs : PrintNames := { name := fun _ => "?" }
+  -- (a reading with the types of its arguments, and the constants with it: their field and Lean name)
+  let mut seen : Std.HashMap String (List (String × String)) := {}
+  -- (a reading, and the constants with it: their field and Lean name, and the types as patterns)
+  let mut rows : Std.HashMap String (List (String × String × (Nat → List TyPat))) := {}
+  let mut done : Std.HashSet String := {}
+  let mut bad := 0
+  for (f, V) in ("core", Vocab.core) :: Fields.all do
+    let mut needs : Std.HashMap Nat (List Ty) := {}
+    for (i, ns) in V.constNeeds do needs := needs.insert i ns
+    let cs := { V.printNames with needs := fun i => (needs.get? i).getD [] }
+    for i in List.range V.consts.length do
+      let t := cs.type i
+      let ts := t.argTypes
+      let n := ts.length
+      let np := ((cs.needs i).map parCount).foldl max (parCount t)
+      let tys := (List.range np).map Ty.tvar
+      let shown := ts.foldl parOrder []
+      let types := " → ".intercalate ((ts ++ (if n == 0 then [t] else [])).map fun a => leanTy V (renamePars shown a))
+      let id := s!"{cs.lean i}|{cs.name i}|{types}"
+      if done.contains id then continue
+      done := done.insert id
+      let term (tys : List Ty) (as : List Tm) : Tm := as.foldl Tm.app (if np == 0 then .const i else .constAt i tys)
+      let print (t : Tm) : String := t.texCore { cs with several := [i] } gs ((List.range (n + 1)).map argSign)
+      let read (tys : List Ty) (as : List Tm) : String := print (term tys as)
+      let as := (List.range n).map Tm.loc
+      let r := read tys as
+      let mut faults : List String := []
+      if ((r.replace "\\#" "").replace "\\@" "").any fun c => c == '#' || c == '@' then
+        faults := faults ++ ["has a sign of the vocabulary"]
+      for k in List.range n do
+        if (r.splitOn (argSign k)).length < 2 then faults := faults ++ [s!"leaves out argument {k + 1}"]
+        for (op, w, a) in [("+", "sum", Tm.add (.loc k) (.loc n)), ("\\,", "product", .mul (.loc k) (.loc n))] do
+          let with_ := read tys (as.set k a)
+          if takenApart op (argSign k) (argSign n) (shownParts (nameParts with_)) then
+            faults := faults ++ [s!"takes a {w} as argument {k + 1} apart, {with_}"]
+      -- (a statement has no powers)
+      unless statement t do
+        let outer (t : Tm) : List NamePart := outerSigns (shownParts (nameParts (print t)))
+        let square := Tm.powNat (term tys as) 2
+        if (outer square).length > 1 then faults := faults ++ [s!"has no parentheses in a power, {print square}"]
+        let sum := Tm.add (term tys as) (.loc n)
+        let goesOn := match outer sum with
+          | .sign x :: p :: r => (x == "\\sum" || x == "\\prod") && (p :: r).any (· matches .sign "+") && !(p matches .sign "+")
+          | _ => false
+        if goesOn then faults := faults ++ [s!"has no parentheses in front of a sum, {print sum}"]
+      for j in List.range np do
+        if !shown.contains j && read (tys.set j (.tvar np)) as == r then
+          faults := faults ++ [s!"leaves out the type {leanTy V (.par j)}"]
+      if (cs.name i).isEmpty && (match t with | .fn _ .prop => true | _ => false) then
+        faults := faults ++ ["has no word for the statement"]
+      for w in faults do
+        IO.println s!"{f}: the reading {r} of {cs.lean i} {w}"
+        bad := bad + 1
+      unless (cs.name i).isEmpty do
+        let text := partsText (shownParts (nameParts r))
+        let key := text ++ "\t" ++ types
+        seen := seen.insert key ((f, cs.lean i) :: (seen.get? key).getD [])
+        -- (the signs of the operations are those of every type)
+        unless ["+", "-", "\\cdot", "/", "^"].contains (cs.name i) do
+          let classy := (cs.needs i).foldl parOrder []
+          let row := fun side => (if n == 0 then [t] else ts).map (tyPat V classy side)
+          rows := rows.insert text ((f, cs.lean i, row) :: (rows.get? text).getD [])
+  -- the operations and functions that every article has
+  let one := [Tm.app (.prim .floor) (.loc 0), .app (.prim .ceil) (.loc 0), .app (.prim .factorial) (.loc 0), .abs (.loc 0), .neg (.loc 0)] ++
+    [RealFn.exp, .log, .sin, .cos, .tan].map fun f => .app (.prim (.realFn f)) (.loc 0)
+  let two := [Prim.min, .max, .zpow, .rpow, .binom].map (fun p => Tm.app (.app (.prim p) (.loc 0)) (.loc 1)) ++
+    [.add (.loc 0) (.loc 1), .sub (.loc 0) (.loc 1), .mul (.loc 0) (.loc 1), .div (.loc 0) (.loc 1)]
+  for (t, types) in one.map (·, "ℝ") ++ two.map (·, "ℝ → ℝ") do
+    let r := t.texCore Vocab.core.printNames gs ((List.range 3).map argSign)
+    let key := partsText (shownParts (nameParts r)) ++ "\t" ++ types
+    seen := seen.insert key (("every article", r) :: (seen.get? key).getD [])
+  let short (l : String) : String := (l.replace "Leanify." "").replace "Types." ""
+  for (key, xs) in seen.toList do
+    let ls := (xs.map fun (_, l) => short l).eraseDups
+    if ls.length > 1 && !(oneNotion.any fun g => ls.all g.contains) then
+      IO.println s!"{key.replace "\t" " of "}: one reading for {", ".intercalate (xs.map fun (f, l) => s!"{l} ({f})")}"
+      bad := bad + 1
+  -- (types that differ, but have a common case: `\operatorname{supp}(f)(x)` of `f : α → β` and of `f : α → α`)
+  for (text, xs) in rows.toList do
+    let mut told : List (String × String) := []
+    for ((f, l, p), (g, m, q)) in xs.zipIdx.flatMap fun (x, k) => (xs.drop (k + 1)).map (x, ·) do
+      let (a, b) := (short l, short m)
+      if a != b && (f == g || f == "core" || g == "core") && !(told.contains (a, b)) &&
+          !((oneNotion ++ apart).any fun g => g.contains a && g.contains b) then
+        let (as, bs) := (p 0, q 1)
+        if as.length == bs.length && commonCase [] (as.zip bs) then
+          told := (a, b) :: told
+          IO.println s!"{text}: one reading for {l} ({f}) and {m} ({g}), whose types have a common case"
+          bad := bad + 1
+  if bad == 0 then IO.println s!"{done.size} constants: each reading shows all arguments, and is the reading of one notion"
+  pure (if bad == 0 then 0 else 1)
+
 def main (args : List String) : IO UInt32 := do
   if args == ["--bundles"] then return ← checkBundles
+  if args == ["--names"] then return ← checkNames
   if args == ["--models"] then
     IO.println ("\n".intercalate modelsFile)
     return 0

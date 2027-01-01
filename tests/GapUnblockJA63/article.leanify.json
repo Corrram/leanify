@@ -289,7 +289,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapUnblockJA63",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA63.Proofs",
  "definitions": [],
  "claims":
@@ -350,7 +350,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in X\\to X\\text{ with }(\\forall t\\in X,\\ s(t)=\\operatorname{JAPlaneRotation}(y)(t)),\\ \\forall t\\in X\\to X\\text{ with }(\\forall a\\in X,\\ t(a)=\\operatorname{JAPlaneRotation}(z)(a)),\\ \\forall a\\in X\\to X\\text{ with }(\\forall b\\in X,\\ a(b)=\\operatorname{JAPlaneRotation}((y+z))(b)),\\ \\forall b\\in X,\\ s(t(b))=a(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in X\\to X\\text{ with }(\\forall t\\in X,\\ s(t)=\\operatorname{JAPlaneRotation}(y)(t)),\\ \\forall t\\in X\\to X\\text{ with }(\\forall a\\in X,\\ t(a)=\\operatorname{JAPlaneRotation}(z)(a)),\\ \\forall a\\in X\\to X\\text{ with }(\\forall b\\in X,\\ a(b)=\\operatorname{JAPlaneRotation}(y+z)(b)),\\ \\forall b\\in X,\\ s(t(b))=a(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -372,7 +372,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }(\\forall z\\in X,\\ y(z)=\\operatorname{JAPlaneRightAngle}(X)(z)),\\ \\forall z\\in X,\\ y(y(z))=-z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }(\\forall z\\in X,\\ y(z)=\\operatorname{JAPlaneRightAngle}(z)),\\ \\forall z\\in X,\\ y(y(z))=-z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -395,7 +395,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }(\\forall z\\in X,\\ y(z)=\\operatorname{JAPlaneRightAngle}(X)(z)),\\ \\forall z\\in X\\to X\\text{ with }(\\forall s\\in X,\\ z(s)=\\operatorname{JAPlaneRotation}((\\frac{\\pi}{2}))(s)),\\ y=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }(\\forall z\\in X,\\ y(z)=\\operatorname{JAPlaneRightAngle}(z)),\\ \\forall z\\in X\\to X\\text{ with }(\\forall s\\in X,\\ z(s)=\\operatorname{JAPlaneRotation}(\\frac{\\pi}{2})(s)),\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -419,7 +419,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }(\\forall z\\in X,\\ y(z)=\\operatorname{JAPlaneRightAngle}(X)(z)),\\ \\forall z\\in X\\to X\\to \\mathbb{R}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)=\\operatorname{JAPlaneArea}(X)(s)(t)),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)=\\langle y(s),t\\rangle",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }(\\forall z\\in X,\\ y(z)=\\operatorname{JAPlaneRightAngle}(z)),\\ \\forall z\\in X\\to X\\to \\mathbb{R}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)=\\operatorname{JAPlaneArea}(s)(t)),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)=\\langle y(s),t\\rangle",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -442,7 +442,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ \\forall z\\in X\\text{ with }\\neg (z=0),\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{JAVectorAngle}(y)(z),\\ \\forall t\\in X\\to X\\to \\mathbb{R}\\text{ with }(\\forall a\\in X,\\ \\forall b\\in X,\\ t(a,b)=\\operatorname{JAPlaneArea}(X)(a)(b)),\\ t(y,z)=\\lVert y\\rVert\\,\\lVert z\\rVert\\,\\sin(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ \\forall z\\in X\\text{ with }\\neg (z=0),\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{JAVectorAngle}(y)(z),\\ \\forall t\\in X\\to X\\to \\mathbb{R}\\text{ with }(\\forall a\\in X,\\ \\forall b\\in X,\\ t(a,b)=\\operatorname{JAPlaneArea}(a)(b)),\\ t(y,z)=\\lVert y\\rVert\\,\\lVert z\\rVert\\,\\sin(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -466,7 +466,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in X\\to X\\to \\mathbb{C}\\text{ with }(\\forall z\\in X,\\ \\forall s\\in X,\\ y(z,s)=\\operatorname{JAPlaneKahler}(X)(z)(s)),\\ \\forall z\\in X\\to X\\to \\mathbb{R}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)=\\operatorname{JAPlaneArea}(X)(s)(t)),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ y(s,t)=\\langle s,t\\rangle+\\mathrm{i}\\,z(s,t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{JBOrientedPlaneOf}(X)\\Rightarrow \\forall y\\in X\\to X\\to \\mathbb{C}\\text{ with }(\\forall z\\in X,\\ \\forall s\\in X,\\ y(z,s)=\\operatorname{JAPlaneKahler}(z)(s)),\\ \\forall z\\in X\\to X\\to \\mathbb{R}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)=\\operatorname{JAPlaneArea}(s)(t)),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ y(s,t)=\\langle s,t\\rangle+\\mathrm{i}\\,z(s,t)",
    "rank": 0,
    "premises": [],
    "note": "",

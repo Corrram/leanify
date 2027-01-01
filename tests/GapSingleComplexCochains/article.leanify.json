@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSingleComplexCochains",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSingleComplexCochains.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{FromSingleCycleEquiv}=\\operatorname{FromSingleCycleDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{FromSingleCycleData}(X),\\ \\operatorname{FromSingleCycleEquiv}(y)=\\operatorname{FromSingleCycleDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{FromSingleCycleCycle}=\\operatorname{FromSingleCycleDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{FromSingleCycleData}(X),\\ \\operatorname{FromSingleCycleCycle}(y)=\\operatorname{FromSingleCycleDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ToSingleCycleEquiv}=\\operatorname{ToSingleCycleDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ToSingleCycleData}(X),\\ \\operatorname{ToSingleCycleEquiv}(y)=\\operatorname{ToSingleCycleDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ToSingleCycleCycle}=\\operatorname{ToSingleCycleDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ToSingleCycleData}(X),\\ \\operatorname{ToSingleCycleCycle}(y)=\\operatorname{ToSingleCycleDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

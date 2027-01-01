@@ -172,7 +172,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapFinsuppMN2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFinsuppMN2.Proofs",
  "definitions": [],
  "claims":
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{supp}(t)(b)),\\ a=(b\\mapsto \\bot)\\Rightarrow \\operatorname{sum}(s)(t)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{supp}(t)(b)),\\ a=(b\\in X\\mapsto \\bot)\\Rightarrow \\operatorname{sum}(s)(t)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -209,7 +209,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{supp}(t)(b)),\\ a=(b\\mapsto \\bot)\\Rightarrow \\operatorname{prod}(s)(t)=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{supp}(t)(b)),\\ a=(b\\in X\\mapsto \\bot)\\Rightarrow \\operatorname{prod}(s)(t)=1",
    "rank": 0,
    "premises": [],
    "note": "",

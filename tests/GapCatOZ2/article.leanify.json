@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCatOZ2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatOZ2.Proofs",
  "definitions": [],
  "claims":
@@ -550,7 +550,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YIsRegularEpiOf}(s)\\Rightarrow \\operatorname{RegularEpiClass}(t\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YIsRegularEpiOf}(s)\\Rightarrow \\operatorname{RegularEpiClass}(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -572,7 +572,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YIsRegularMonoOf}(s)\\Rightarrow \\operatorname{RegularMonoClass}(t\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YIsRegularMonoOf}(s)\\Rightarrow \\operatorname{RegularMonoClass}(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -617,7 +617,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsClosedUnderLimitsOfShape}(s)(t\\mapsto \\top)\\land \\operatorname{IsClosedUnderColimitsOfShape}(s)(t\\mapsto \\top),\\ \\operatorname{IsClosedUnderLimitsOfShape}(s)(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsClosedUnderLimitsOfShape}(s)(Y)\\land \\operatorname{IsClosedUnderColimitsOfShape}(s)(Y),\\ \\operatorname{IsClosedUnderLimitsOfShape}(s)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",

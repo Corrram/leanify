@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapElementStructuredArrowValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapElementStructuredArrowValues.Proofs",
  "definitions": [],
  "claims":

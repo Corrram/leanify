@@ -133,7 +133,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapDeviceVA1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceVA1.Proofs",
  "definitions": [],
  "claims":
@@ -299,7 +299,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Lattice}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Lattice}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{IsLatticeHom}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{IsLatticeHom}(t),\\ \\operatorname{IsLatticeHom}((a\\mapsto t(s(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Lattice}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Lattice}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{IsLatticeHom}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{IsLatticeHom}(t),\\ \\operatorname{IsLatticeHom}(b\\mapsto t(s(b)))",
    "rank": 0,
    "premises": [],
    "note": "",

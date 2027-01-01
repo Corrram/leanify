@@ -250,7 +250,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapSortJF1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF1.Proofs",
  "definitions": [],
  "claims":
@@ -310,7 +310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X)\\text{ with }\\operatorname{WIsElliptic}(y),\\ \\operatorname{Unit}_{s\\mapsto \\top}(\\operatorname{WDiscriminant}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X)\\text{ with }\\operatorname{WIsElliptic}(y),\\ \\operatorname{Unit}_{X}(\\operatorname{WDiscriminant}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

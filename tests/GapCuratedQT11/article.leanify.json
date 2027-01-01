@@ -146,7 +146,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCuratedQT11",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCuratedQT11.Proofs",
  "definitions": [],
  "claims":
@@ -159,7 +159,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\land \\operatorname{QTCompletionOf}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(S)\\land \\operatorname{QTCompletionOf}(X)(S)\\Rightarrow \\forall t\\in X,\\ \\forall a\\in Y\\to X\\text{ with }(\\forall b\\in Y,\\ a(b)=t),\\ \\forall b\\text{ with }b=(w\\in S\\to \\mathrm{Prop}\\,[\\operatorname{QTMapCompletionDomOf}(a)]\\mapsto \\operatorname{QTMapCompletionOf}(a))(p\\mapsto \\top),\\ \\operatorname{Continuous}(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\land \\operatorname{QTCompletionOf}(Y)(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(S)\\land \\operatorname{QTCompletionOf}(X)(S)\\Rightarrow \\forall t\\in X,\\ \\forall a\\in Y\\to X\\text{ with }(\\forall b\\in Y,\\ a(b)=t),\\ \\forall b\\text{ with }b=\\operatorname{QTMapCompletionOf}_{Z,S}(a),\\ \\operatorname{Continuous}(b)",
    "rank": 0,
    "premises": [],
    "note": "",

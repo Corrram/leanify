@@ -848,7 +848,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapUnblockJB18",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB18.Proofs",
  "definitions": [],
  "claims":
@@ -861,7 +861,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathbb{R}\\text{ with }\\operatorname{JBIsSignedMeasureOf}(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(t),\\ \\operatorname{measure}(t)(y)=0\\Rightarrow \\operatorname{JBSignedHasDensityOf}(y)(z)(s)\\Rightarrow s(t)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathbb{R}\\text{ with }\\operatorname{JBIsSignedMeasureOf}(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(t),\\ \\operatorname{measure}(t)(y)=0\\land \\operatorname{JBSignedHasDensityOf}(y)(z)(s)\\Rightarrow s(t)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -885,7 +885,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in Y\\to X,\\ \\forall t\\in \\operatorname{JBVectorMeasureOf}(X)(Y)\\text{ with }\\operatorname{JBVectorMeasureAtOf}(t),\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(a),\\ \\operatorname{measure}(a)(z)=0\\Rightarrow \\operatorname{JBVectorHasDensityOf}(z)(s)(t)\\Rightarrow \\operatorname{JBVectorValueOf}(t)(a)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in Y\\to X,\\ \\forall t\\in \\operatorname{JBVectorMeasureOf}(X)(Y)\\text{ with }\\operatorname{JBVectorMeasureAtOf}(t),\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(a),\\ \\operatorname{measure}(a)(z)=0\\land \\operatorname{JBVectorHasDensityOf}(z)(s)(t)\\Rightarrow \\operatorname{JBVectorValueOf}(t)(a)=0",
    "rank": 0,
    "premises": [],
    "note": "",

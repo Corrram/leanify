@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapAddFreeWordCounts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddFreeWordCounts.Proofs",
  "definitions": [],
  "claims":
@@ -166,7 +166,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddFreeWordLetters}=\\operatorname{AddFreeWordSupport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{AddFreeWord}(X),\\ \\operatorname{AddFreeWordLetters}(y)=\\operatorname{AddFreeWordSupport}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

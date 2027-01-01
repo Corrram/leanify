@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOppositeSquareLiftRecovery",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOppositeSquareLiftRecovery.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OpSqLiRcQMapped}=\\operatorname{OpSqLiRcQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOpSqLiRcQInputOf}(X),\\ \\operatorname{OpSqLiRcQMapped}(y)=\\operatorname{OpSqLiRcQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

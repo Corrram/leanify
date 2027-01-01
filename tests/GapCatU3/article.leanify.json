@@ -198,7 +198,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCatU3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatU3.Proofs",
  "definitions": [],
  "claims":
@@ -321,7 +321,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\operatorname{Equivalent}(X,Y)\\Rightarrow \\operatorname{Equivalent}(Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{Equivalent}(X,Y)\\Rightarrow \\operatorname{Equivalent}(Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",

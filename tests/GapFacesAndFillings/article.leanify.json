@@ -172,7 +172,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFacesAndFillings",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFacesAndFillings.Proofs",
  "definitions": [],
  "claims":
@@ -206,7 +206,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBSimplicialComplexOf}(X)\\text{ with }\\operatorname{complexAmbient}(z\\mapsto \\top)(y),\\ \\forall z\\in \\operatorname{FaceFamily}(X),\\ \\forall s\\in \\operatorname{MarkedFaceData}(X)\\text{ with }\\operatorname{MarkedFaceFamilyOf}(z)(s),\\ \\forall t\\in X\\text{ with }z=\\operatorname{GeometricFaceSystem}(y)\\land \\operatorname{MarkedFaceVertices}(s)(t),\\ \\operatorname{complexVertices}(y)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\operatorname{JBSimplicialComplexOf}(X)\\text{ with }\\operatorname{complexAmbient}(X)(y),\\ \\forall z\\in \\operatorname{FaceFamily}(X),\\ \\forall s\\in \\operatorname{MarkedFaceData}(X)\\text{ with }\\operatorname{MarkedFaceFamilyOf}(z)(s),\\ \\forall t\\in X\\text{ with }z=\\operatorname{GeometricFaceSystem}(y)\\land \\operatorname{MarkedFaceVertices}(s)(t),\\ \\operatorname{complexVertices}(y)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

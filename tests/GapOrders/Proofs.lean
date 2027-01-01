@@ -43,7 +43,7 @@ theorem proof14 : obligation14 := ⟨True.intro, by
 theorem proof15 : obligation15 := ⟨True.intro, by
   unfold claim15; intro X _ A h; exact h.1⟩
 theorem proof16 : obligation16 := ⟨True.intro, by
-  unfold claim16; intro X _ A hA B hB; exact fun s => Set.ext_iff.mp (hA.2 hB.1.1 hB.2) s⟩
+  unfold claim16; intro X _ A B h hAB; exact fun s => Set.ext_iff.mp (h.1.2 h.2.1 hAB) s⟩
 theorem proof17 : obligation17 := ⟨True.intro, by
   unfold claim17; intro X _ _ a; exact Set.finite_Iic a⟩
 theorem proof18 : obligation18 := ⟨True.intro, by

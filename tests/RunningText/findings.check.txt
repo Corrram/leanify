@@ -1,6 +1,7 @@
-tests/RunningText/findings.tex:23:1: warning: G is not defined: sentence not checked
+tests/RunningText/findings.tex:23:1: warning: G is not defined here (line 12 says what it is, and holds to the end of its section: begin that sentence with `Throughout,`): sentence not checked
 tests/RunningText/findings.tex:34:1: warning: definition not read; c is then undefined at line 37
-tests/RunningText/findings.tex: 0 definitions, 3 claims
+tests/RunningText/findings.tex:45:1: warning: the article has a convention that is not read (`Throughout the paper, all rings are commutative.`), and this sentence does not say it (`commutative`) of the objects that it introduces: say it here (as in `Let $G$ be a finite group.`): sentence not checked; R is then undefined at line 45
+tests/RunningText/findings.tex: 0 definitions, 2 claims
   text: 2 compiled, 0 failed, 2 prose (of 4)
-  results: 4 compiled, 2 failed, 0 prose (of 6)
-  all: 6 compiled, 2 failed, 2 prose (of 10)
+  results: 2 compiled, 4 failed, 0 prose (of 6)
+  all: 4 compiled, 4 failed, 2 prose (of 10)

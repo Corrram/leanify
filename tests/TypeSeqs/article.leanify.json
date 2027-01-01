@@ -419,7 +419,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "TypeSeqs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "TypeSeqs.Proofs",
  "definitions": [],
  "claims":
@@ -452,7 +452,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X\\text{ with }(\\exists s\\in X,\\ y\\to s),\\ \\operatorname{Cauchy}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X\\text{ with }(\\exists z\\in X,\\ y\\to z),\\ \\operatorname{Cauchy}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

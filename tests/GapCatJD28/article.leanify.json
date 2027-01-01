@@ -68,7 +68,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCatJD28",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD28.Proofs",
  "definitions": [],
  "claims":
@@ -104,7 +104,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JDGlueDataOf}(X),\\ \\forall t\\in \\operatorname{JDGlueDataOf}(Y),\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\operatorname{PreservesFiniteLimits}(z)\\Rightarrow \\operatorname{PreservesColimits}(z)\\Rightarrow t=\\operatorname{JDMapGlue}(s)(z)\\land a=\\operatorname{JDGlued}(s)\\land b=\\operatorname{JDGlued}(t)\\Rightarrow \\operatorname{IsIsomorphic}(z(a))(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JDGlueDataOf}(X),\\ \\forall t\\in \\operatorname{JDGlueDataOf}(Y),\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\operatorname{PreservesFiniteLimits}(z)\\land \\operatorname{PreservesColimits}(z)\\land t=\\operatorname{JDMapGlue}(s)(z)\\land a=\\operatorname{JDGlued}(s)\\land b=\\operatorname{JDGlued}(t)\\Rightarrow \\operatorname{IsIsomorphic}(z(a))(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -128,7 +128,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JDGlueDataOf}(X),\\ \\forall t\\in \\operatorname{JDGlueDataOf}(Y),\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\operatorname{PreservesFiniteLimits}(z)\\Rightarrow \\operatorname{PreservesColimits}(z)\\Rightarrow t=\\operatorname{JDMapGlue}(s)(z)\\land a=\\operatorname{JDGlueSum}(s)\\land b=\\operatorname{JDGlueSum}(t)\\Rightarrow \\operatorname{IsIsomorphic}(z(a))(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Limits.HasColimits}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JDGlueDataOf}(X),\\ \\forall t\\in \\operatorname{JDGlueDataOf}(Y),\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\operatorname{PreservesFiniteLimits}(z)\\land \\operatorname{PreservesColimits}(z)\\land t=\\operatorname{JDMapGlue}(s)(z)\\land a=\\operatorname{JDGlueSum}(s)\\land b=\\operatorname{JDGlueSum}(t)\\Rightarrow \\operatorname{IsIsomorphic}(z(a))(b)",
    "rank": 0,
    "premises": [],
    "note": "",

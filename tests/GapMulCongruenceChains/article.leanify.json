@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMulCongruenceChains",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulCongruenceChains.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulCongLayerImage}=\\operatorname{MulCongLayerDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulCongLayer}(X),\\ \\operatorname{MulCongLayerImage}(y)=\\operatorname{MulCongLayerDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulCongLayerGenerated}=\\operatorname{MulCongLayerDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulCongLayer}(X),\\ \\operatorname{MulCongLayerGenerated}(y)=\\operatorname{MulCongLayerDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

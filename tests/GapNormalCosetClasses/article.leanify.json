@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapNormalCosetClasses",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNormalCosetClasses.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{MulNormalCongruenceClass}=\\operatorname{MulPointedCoset}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MulPointedNormalSubgroup}(X),\\ \\operatorname{MulNormalCongruenceClass}(y)=\\operatorname{MulPointedCoset}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{AddNormalCongruenceClass}=\\operatorname{AddPointedCoset}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddPointedNormalSubgroup}(X),\\ \\operatorname{AddNormalCongruenceClass}(y)=\\operatorname{AddPointedCoset}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

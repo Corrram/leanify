@@ -887,7 +887,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapCatFM1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatFM1.Proofs",
  "definitions": [],
  "claims":
@@ -1241,7 +1241,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasWidePullbacksOf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in S\\to X,\\ \\forall a\\in S\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in S,\\ \\operatorname{source}(a(b))(t(b))\\land \\operatorname{target}(a(b))(y)),\\ \\forall b\\in S\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall p\\in S,\\ \\operatorname{source}(b(p))(z)\\land \\operatorname{target}(b(p))(t(p))),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(z)\\land \\operatorname{target}(p)(y),\\ \\operatorname{Mono}(p)\\land (\\forall q\\in S,\\ a(q)\\circ b(q)=p)\\Rightarrow \\operatorname{Mono}((k\\in S\\to \\operatorname{ArrowsOf}(X)\\,[\\forall m\\in S,\\ k(m)\\circ b(m)=p]\\mapsto \\operatorname{WidePullbackLift}(b)(p)(k))(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasWidePullbacksOf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in S\\to X,\\ \\forall a\\in S\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in S,\\ \\operatorname{source}(a(b))(t(b))\\land \\operatorname{target}(a(b))(y)),\\ \\forall b\\in S\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall p\\in S,\\ \\operatorname{source}(b(p))(z)\\land \\operatorname{target}(b(p))(t(p))),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(z)\\land \\operatorname{target}(p)(y),\\ \\operatorname{Mono}(p)\\land (\\forall q\\in S,\\ a(q)\\circ b(q)=p)\\Rightarrow \\operatorname{Mono}(\\operatorname{WidePullbackLift}(b)(p)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1265,7 +1265,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasWidePushoutsOf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in S\\to X,\\ \\forall a\\in S\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in S,\\ \\operatorname{source}(a(b))(y)\\land \\operatorname{target}(a(b))(t(b))),\\ \\forall b\\in S\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall p\\in S,\\ \\operatorname{source}(b(p))(t(p))\\land \\operatorname{target}(b(p))(z)),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(z),\\ \\operatorname{Epi}(p)\\land (\\forall q\\in S,\\ b(q)\\circ a(q)=p)\\Rightarrow \\operatorname{Epi}((k\\in S\\to \\operatorname{ArrowsOf}(X)\\,[\\forall m\\in S,\\ b(m)\\circ k(m)=p]\\mapsto \\operatorname{WidePushoutDesc}(b)(p)(k))(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasWidePushoutsOf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in S\\to X,\\ \\forall a\\in S\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in S,\\ \\operatorname{source}(a(b))(y)\\land \\operatorname{target}(a(b))(t(b))),\\ \\forall b\\in S\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall p\\in S,\\ \\operatorname{source}(b(p))(t(p))\\land \\operatorname{target}(b(p))(z)),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(z),\\ \\operatorname{Epi}(p)\\land (\\forall q\\in S,\\ b(q)\\circ a(q)=p)\\Rightarrow \\operatorname{Epi}(\\operatorname{WidePushoutDesc}(b)(p)(a))",
    "rank": 0,
    "premises": [],
    "note": "",

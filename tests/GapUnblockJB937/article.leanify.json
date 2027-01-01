@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB937",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB937.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\operatorname{completionPairBinary}=\\operatorname{completionPairOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBCompletionPairOf}(X),\\ \\operatorname{completionPairBinary}(y)=\\operatorname{completionPairOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

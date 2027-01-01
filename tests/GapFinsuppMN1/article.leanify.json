@@ -718,7 +718,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapFinsuppMN1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFinsuppMN1.Proofs",
  "definitions": [],
  "claims":
@@ -825,7 +825,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{neLocus}(z)(z)(t)),\\ s=(t\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{neLocus}(z)(z)(t)),\\ s=(t\\in X\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -917,7 +917,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(z),\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in X\\to S\\text{ with }\\operatorname{Injective}(t),\\ \\forall a\\in S\\to Y,\\ \\forall b\\in X,\\ a=\\operatorname{mapDomain}(z)(t)\\Rightarrow a(t(b))=z(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(z),\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in X\\to S\\text{ with }\\operatorname{Injective}(t),\\ \\forall a\\in S\\to Y,\\ \\forall b\\in X,\\ a=\\operatorname{mapDomain}(t)(z)\\Rightarrow a(t(b))=z(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -964,7 +964,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(t\\mapsto \\top)(z)(s),\\ \\forall t\\text{ with }t=\\operatorname{single}(s),\\ t(z)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(Y)(z)(s),\\ \\forall t\\in X\\to Y\\text{ with }(\\forall a\\in X,\\ t(a)=\\operatorname{piSingle}(s)(a)),\\ t(z)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -986,7 +986,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(t\\mapsto \\top)(z)(s),\\ \\forall t\\text{ with }t=\\operatorname{single}(s),\\ \\operatorname{IsDFinsupp}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(Y)(z)(s),\\ \\forall t\\in X\\to Y\\text{ with }(\\forall a\\in X,\\ t(a)=\\operatorname{piSingle}(s)(a)),\\ \\operatorname{IsDFinsupp}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1008,7 +1008,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(t\\mapsto \\top)(z)(s),\\ \\operatorname{of}(s)=\\operatorname{single}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(Y)(z)(s),\\ \\operatorname{of}_{X}(s)=\\operatorname{piSingle}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1055,7 +1055,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{neLocus}(z)(z)(t)),\\ s=(t\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{neLocus}(z)(z)(t)),\\ s=(t\\in X\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1079,7 +1079,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(z),\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }\\operatorname{fibre}(a\\mapsto \\top)(s)(t),\\ \\forall a\\text{ with }a=\\operatorname{update}(z)(t),\\ a(s)=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(z),\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }\\operatorname{fibre}(Y)(s)(t),\\ \\forall a\\text{ with }a=\\operatorname{update}(z)(t),\\ a(s)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1127,7 +1127,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{sigma}(z)(s)(a)),\\ \\forall a\\in Y\\text{ with }t(a),\\ \\forall b\\in X\\text{ with }b=\\operatorname{idx}(a),\\ s(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{sigma}(z)(s)(a)),\\ \\forall a\\in Y\\text{ with }t(a),\\ \\forall b\\in X\\text{ with }b=\\operatorname{idx}_{X}(a),\\ s(b)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafCongruenceCounits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSheafCongruenceCounits.Proofs",
  "definitions": [],
  "claims":

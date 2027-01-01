@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFormalCofanComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFormalCofanComponents.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FmCfCpQComponent}=\\operatorname{FmCfCpQMarked}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFmCfCpQInputOf}(X),\\ \\operatorname{FmCfCpQComponent}(y)=\\operatorname{FmCfCpQMarked}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FmCfCpQMap}=\\operatorname{FmCfCpQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFmCfCpQInputOf}(X),\\ \\operatorname{FmCfCpQMap}(y)=\\operatorname{FmCfCpQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

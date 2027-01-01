@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapRegularBimoduleSubmodules",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRegularBimoduleSubmodules.Proofs",
  "definitions": [],
  "claims":
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{RegularLeftIdealCarrier}=\\operatorname{RegularRightIdealCarrier}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{RegularIntSubbimodule}(X),\\ \\operatorname{RegularLeftIdealCarrier}(y)=\\operatorname{RegularRightIdealCarrier}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

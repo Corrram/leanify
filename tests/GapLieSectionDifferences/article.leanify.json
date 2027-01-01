@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapLieSectionDifferences",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLieSectionDifferences.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{LieExtensionSplittingComparison}=\\operatorname{LieExtensionSplittingDifference}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{LieExtensionSplittingPair}(X)(Y),\\ \\operatorname{LieExtensionSplittingComparison}(z)=\\operatorname{LieExtensionSplittingDifference}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{LieExtensionSplittingCocycle}=\\operatorname{LieExtensionSplittingDefect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{LieExtensionSplittingPair}(X)(Y),\\ \\operatorname{LieExtensionSplittingCocycle}(z)=\\operatorname{LieExtensionSplittingDefect}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

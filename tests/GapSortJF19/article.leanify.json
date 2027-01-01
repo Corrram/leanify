@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSortJF19",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF19.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Bialgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFCommBialgCatOf}(X),\\ \\forall s\\in \\operatorname{JFCommBialgCatOf}(X)\\text{ with }z=\\operatorname{CommBialgCatMk}(t\\mapsto \\top)(t\\mapsto \\top)\\land s=\\operatorname{CommBialgCatMk}(t\\mapsto \\top)(t\\mapsto \\top),\\ \\operatorname{IsIsomorphic}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Bialgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFCommBialgCatOf}(X),\\ \\forall s\\in \\operatorname{JFCommBialgCatOf}(X)\\text{ with }z=\\operatorname{CommBialgCatMk}(X)(Y)\\land s=\\operatorname{CommBialgCatMk}(X)(Y),\\ \\operatorname{IsIsomorphic}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFCoalgCatOf}(X),\\ \\forall s\\in \\operatorname{JFCoalgCatOf}(X)\\text{ with }z=\\operatorname{CoalgCatMk}(t\\mapsto \\top)(t\\mapsto \\top)\\land s=\\operatorname{CoalgCatMk}(t\\mapsto \\top)(t\\mapsto \\top),\\ \\operatorname{IsIsomorphic}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JFCoalgCatOf}(X),\\ \\forall s\\in \\operatorname{JFCoalgCatOf}(X)\\text{ with }z=\\operatorname{CoalgCatMk}(X)(Y)\\land s=\\operatorname{CoalgCatMk}(X)(Y),\\ \\operatorname{IsIsomorphic}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

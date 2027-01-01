@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB609",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB609.Proofs",
  "definitions": [],
  "claims":
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{mulRightConv}=\\operatorname{mulScaledConv}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{JBMulConvTestOf}(X),\\ \\operatorname{mulRightConv}(y)=\\operatorname{mulScaledConv}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

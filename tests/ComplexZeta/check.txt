@@ -6,7 +6,7 @@ tests/ComplexZeta/article.tex:20:1: info: claim 2: \forall x\in \mathbb{C}\text{
 tests/ComplexZeta/article.tex:21:1: info: claim 3: \forall x\in \mathbb{C}\text{ with }(\neg (x=1)\land \zeta(x)=0)\land 0<\operatorname{Re}(x)\land \operatorname{Re}(x)<1,\ \operatorname{NontrivialZero}(x)
 tests/ComplexZeta/article.tex:25:1: info: claim 4: \forall x\in \mathbb{C}\text{ with }1<\operatorname{Re}(x),\ \neg (\zeta(x)=0)
 tests/ComplexZeta/article.tex:25:1: info: claim 4 is meaningful if: \forall x\in \mathbb{C}\text{ with }1<\operatorname{Re}(x),\ \neg (x=1)
-tests/ComplexZeta/article.tex:31:1: info: claim 5: \forall x\in \mathbb{C}\text{ with }\neg (x=1),\ \zeta(x)=0\Rightarrow \frac{1}{2}<\operatorname{Re}(x)\land \operatorname{Re}(x)<1\Rightarrow \zeta(1-x)=0
+tests/ComplexZeta/article.tex:31:1: info: claim 5: \forall x\in \mathbb{C}\text{ with }\neg (x=1),\ \zeta(x)=0\land \frac{1}{2}<\operatorname{Re}(x)\land \operatorname{Re}(x)<1\Rightarrow \zeta(1-x)=0
 tests/ComplexZeta/article.tex:31:1: info: claim 5 is meaningful if: \forall x\in \mathbb{C}\text{ with }\neg (x=1),\ \neg (x=1)\land (\zeta(x)=0\Rightarrow \neg (2=0)\land (\frac{1}{2}<\operatorname{Re}(x)\land \operatorname{Re}(x)<1\Rightarrow \neg (1-x=1)))
 tests/ComplexZeta/article.tex:36:1: info: claim 6: \forall x\in \mathbb{C}\text{ with }\neg (x=1)\land \zeta(x)=0,\ \zeta(1-x)=0\lor \operatorname{Im}(x)=0
 tests/ComplexZeta/article.tex:36:1: info: claim 6 is meaningful if: \forall x\in \mathbb{C}\text{ with }\neg (x=1)\land \zeta(x)=0,\ \neg (1-x=1)

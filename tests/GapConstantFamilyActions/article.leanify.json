@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapConstantFamilyActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConstantFamilyActions.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CnFaAQProduct}=\\operatorname{CnFaAQProductMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCnFaAQProductInputOf}(X),\\ \\operatorname{CnFaAQProduct}(y)=\\operatorname{CnFaAQProductMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CnFaAQCoproduct}=\\operatorname{CnFaAQCoproductMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCnFaAQCoproductInputOf}(X),\\ \\operatorname{CnFaAQCoproduct}(y)=\\operatorname{CnFaAQCoproductMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

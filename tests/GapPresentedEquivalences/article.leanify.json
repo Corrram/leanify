@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPresentedEquivalences",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPresentedEquivalences.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{PresentedGeneratorImage}=\\operatorname{PresentedGeneratorTarget}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PresentationComparison}(X),\\ \\operatorname{PresentedGeneratorImage}(y)=\\operatorname{PresentedGeneratorTarget}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{SemilinearBundledValue}=\\operatorname{SemilinearDirectValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{SemilinearEvaluation}(X),\\ \\operatorname{SemilinearBundledValue}(y)=\\operatorname{SemilinearDirectValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

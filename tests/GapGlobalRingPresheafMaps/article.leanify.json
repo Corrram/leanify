@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapGlobalRingPresheafMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGlobalRingPresheafMaps.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{GlobalRingObject}=\\operatorname{GlobalRingArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{GlobalRingRestriction}(X),\\ \\operatorname{GlobalRingObject}(y)=\\operatorname{GlobalRingArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{GlobalRingFunctor}=\\operatorname{GlobalRingArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{GlobalRingRestriction}(X),\\ \\operatorname{GlobalRingFunctor}(y)=\\operatorname{GlobalRingArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

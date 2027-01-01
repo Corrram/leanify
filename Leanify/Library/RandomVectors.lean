@@ -146,6 +146,9 @@ def own (o : Offs) : Vocab :=
         "`E[e^{i⟨t,X⟩}] = φ(t)` for every vector `t` of the dimension of `X` (Mathlib `charFun`)"]
     notions := [
       { name := phrase!"dimension of $v$", value := close (c 2), ty := RV ⟶ .real, doc := "`d`, for a random vector with values in `ℝᵈ`" },
+      -- (what `0` is beside a random vector, `Elab.zeroLike`)
+      { name := phrase!"zero vector of the dimension of $v$", ty := RV ⟶ RV, doc := "the `0` beside a random vector `X`: `$X=0$`",
+        value := close <| lamT RV any fun x => app (c 12) (app (const (o.cv + 12)) (dimOf x)) },
       onVec phrase!"characteristic function of $v$" 15 C "`t ↦ E[e^{i⟨t,X⟩}]`, on the vectors of the dimension of `X` (Mathlib `charFun`)",
       onVec phrase!"joint distribution function of $v$" 16 .real "`t ↦ P(X ≤ t)`, coordinatewise, on the vectors of the dimension of `X`",
       mean phrase!"mean vector of $v$", mean phrase!"expectation of $v$", mean phrase!"expected value of $v$",

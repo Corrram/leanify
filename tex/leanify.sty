@@ -37,7 +37,8 @@
 %% Options: status, certify (implies status), check=false (no quick check),
 %% vocab=FIELDS (the fields of the vocabulary the article uses, e.g.
 %% vocab={numbers,analysis}; see docs/vocabulary.md; without it every field,
-%% vocab=math, or the fields of the article's certificate if it has one;
+%% vocab=general (vocab=math for an article about copulas, couplings or the unit
+%% square), or the fields of the article's certificate if it has one;
 %% vocab=core is the core vocabulary alone), notions={graph, finite graph}
 %% (nouns the article uses without defining them) and quantities={degree} (words
 %% that name numbers): Leanify reads both from the source, nothing is printed for
@@ -53,7 +54,7 @@
 %% Optionally, \leanifyreport prints a one-line summary where it appears, and
 %% \leanifyreadings the readings (in an appendix, say).
 \NeedsTeXFormat{LaTeX2e}[2022/06/01]
-\ProvidesPackage{leanify}[2026/12/21 v0.15.4 Leanify checks, status marks and readings]
+\ProvidesPackage{leanify}[2026/12/25 v0.16.0 Leanify checks, status marks and readings]
 \RequirePackage{mathtools}
 \RequirePackage{amssymb}
 
@@ -97,7 +98,7 @@
 \tl_replace_all:Nnn \l__leanify_vocab_tl { , } { , ~ }
 \cs_new:Npn \leanify@vocab
   {
-    \str_if_empty:NTF \l__leanify_vocab_str { math ~ (every ~ field) }
+    \str_if_empty:NTF \l__leanify_vocab_str { every ~ field }
       {
         \str_if_eq:VnTF \l__leanify_vocab_str { core } { core }
           { core, ~ \tl_use:N \l__leanify_vocab_tl }
@@ -116,8 +117,8 @@
 \newcommand*\leanifystatus[2]{\expandafter\gdef\csname leanify@st@#1\endcsname{#2}}
 \newcommand*\leanifysummary[6]{%
   \gdef\leanify@summary{#2 of #1 claims verified (#3 derived in the text from
-    their citations)\leanify@context; #5 of #6 sentences compiled; #4
-    \ifnum#4=1 definition\else definitions\fi\ well defined}}
+    their citations)\leanify@context; #5 of #6 sentences compiled\leanify@passed; #4
+    \ifnum#4=1 definition\else definitions\fi\ well defined\leanify@assumed}}
 \newcommand*\leanify@summary{no status file (build the Lean module first)}
 % The verified claims that follow a sentence of their result or proof that is not read:
 % their readings have the hypotheses of the sentences that are read. They are verified
@@ -126,6 +127,18 @@
     are\fi\ verified as read, after a sentence of \ifnum#1=1 its\else their\fi\ result
     or proof that is not read}}
 \newcommand*\leanify@context{}
+% The sentences that have words which no claim says (a reason in words, the words before
+% `that is'): the report of the article lists them. The definitions that are assumed to be
+% well defined. The words that the article defines in sentences that are not read, and
+% that are read with the meaning of the vocabulary.
+\newcommand*\leanifypassed[1]{\gdef\leanify@passed{, #1 of them with words that no claim
+    says}}
+\newcommand*\leanify@passed{}
+\newcommand*\leanifyassumed[1]{\gdef\leanify@assumed{, and #1 assumed to be (no proof yet)}}
+\newcommand*\leanify@assumed{}
+\newcommand*\leanifyknown[1]{\gdef\leanify@known{; defined here in sentences that are not
+    read, and read with the meaning of the vocabulary: #1}}
+\newcommand*\leanify@known{}
 % the MD5 sums of the article that the status file is of
 \newcommand*\leanifysource[1]{\gdef\leanify@source{#1}}
 \newcommand*\leanify@source{}
@@ -150,7 +163,7 @@
     or in the vocabulary (a kind of object among them is assumed to have an element): #1}}
 \newcommand*\leanify@notdefined{}
 \newcommand*\leanifyreport{\textsf{Leanify}\leanify@version\ (vocabulary: \leanify@vocab):
-  \leanify@summary\leanify@steps\leanify@hyps\leanify@quoted\leanify@notdefined.}
+  \leanify@summary\leanify@steps\leanify@hyps\leanify@quoted\leanify@notdefined\leanify@known.}
 
 % The readings: what Lean was asked to prove. \leanifyreadings prints them where it
 % stands. A reading is the reading of a version of the grammar with a vocabulary,
@@ -172,12 +185,15 @@
 \newcommand\leanifyreadings{%
   \par\begingroup\small\raggedright
   \noindent\textsf{Leanify}\leanify@version\ read the definitions and statements
-  of this article as follows, with the vocabulary \leanify@vocab. In a limit, a
-  sum, a set or a threshold whose variable has no stated domain, the letters
-  \(n\), \(m\), \(k\), \(j\), \(i\), \(N\), \(M\), \(K\) stand for
-  integers and every other letter for a real number; \(\mathbb{N}\) contains
-  \(0\); \(e^{x}\) is the exponential function and \(\log\) the natural
-  logarithm; a statement also asserts that every term in it is defined.
+  of this article as follows (vocabulary: \leanify@vocab). In a limit, a
+  sum or a set whose variable has no stated domain, and after `for all
+  sufficiently large', the letters \(n\), \(m\), \(k\), \(j\), \(i\), \(N\),
+  \(M\), \(K\) stand for integers and every other letter for a real number.
+  Where the text states a bound alone, as in `for \(n\ge2\)', \(M\) and \(K\)
+  stand for real numbers, too. Where no definition below says otherwise,
+  \(\mathbb{N}\) contains \(0\), \(e^{x}\) is the exponential function and
+  \(\log\) the natural logarithm; a statement also asserts that every term in
+  it is defined.
   \ifx\leanify@readings\empty
     \par\smallskip\noindent No readings (build the Lean module first).\par
   \else\leanify@readings\fi

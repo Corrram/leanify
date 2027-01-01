@@ -419,7 +419,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "ProseForms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "[anonymous]",
  "definitions":
  [{"wellDefined": "True",
@@ -587,7 +587,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\exists y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z\\land y\\le z,\\ \\lvert \\begin{cases}{2}^{-z}&z\\in \\mathbb{N}\\\\0&\\text{otherwise}\\end{cases}-0\\rvert<x",
+   "\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\exists y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z\\land y\\le z,\\ \\lvert (\\begin{cases}{2}^{-z}&z\\in \\mathbb{N}\\\\0&\\text{otherwise}\\end{cases})-0\\rvert<x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -615,7 +615,8 @@
    "premises": [],
    "note": "",
    "module": "",
-   "meaningful": "∀ (x : ℝ → ℝ), (∀ (x_1 : ℝ), ¬(isInt x_1 ∧ 0 ≤ x_1) → x x_1 = 0) → isNat 1",
+   "meaningful":
+   "∀ (x : ℝ → ℝ), (∀ (x_1 : ℝ), ¬(isInt x_1 ∧ 0 ≤ x_1) → x x_1 = 0) → isNat 1 ∧ 1 ≤ 1",
    "lean": "∀ (x : ℝ → ℝ), (∀ (x_1 : ℝ), ¬(isInt x_1 ∧ 0 ≤ x_1) → x x_1 = 0) → 0 ≤ x 1 ^ 2",
    "justification": "",
    "index": 8,

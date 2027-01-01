@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRelationPathLengths",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRelationPathLengths.Proofs",
  "definitions": [],
  "claims":

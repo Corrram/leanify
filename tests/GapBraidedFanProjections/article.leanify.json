@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBraidedFanProjections",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBraidedFanProjections.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BrFaPrQMapped}=\\operatorname{BrFaPrQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBrFaPrQInputOf}(X),\\ \\operatorname{BrFaPrQMapped}(y)=\\operatorname{BrFaPrQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -172,7 +172,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJA9",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA9.Proofs",
  "definitions": [],
  "claims":
@@ -254,7 +254,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X)\\text{ with }\\operatorname{JAFundConeIntegers}(X)(y),\\ \\operatorname{JAFundCone}(X)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X)\\text{ with }\\operatorname{JAFundConeIntegers}(y),\\ \\operatorname{JAFundCone}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -277,7 +277,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X)\\text{ with }\\operatorname{JAMixedPlus}(\\operatorname{JAFundCone}(X))(y),\\ \\operatorname{JAFundCone}(X)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X)\\text{ with }\\operatorname{JAMixedPlus}(\\operatorname{JAFundCone}(X))(y),\\ \\operatorname{JAFundCone}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -299,7 +299,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X)\\text{ with }\\operatorname{JAFundConeNormLeOne}(X)(y),\\ \\operatorname{JAMixedNorm}(y)\\le 1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X)\\text{ with }\\operatorname{JAFundConeNormLeOne}(y),\\ \\operatorname{JAMixedNorm}(y)\\le 1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -322,7 +322,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{JAFundConeIntegers}(X)(y)\\land z=\\operatorname{JAFundConePreimage}(y),\\ \\operatorname{JAMixedEmbedding}(z)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{JAFundConeIntegers}(y)\\land z=\\operatorname{JAFundConePreimage}(y),\\ \\operatorname{JAMixedEmbedding}(z)=y",
    "rank": 0,
    "premises": [],
    "note": "",

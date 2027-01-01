@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSupportMultisetData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSupportMultisetData.Proofs",
  "definitions": [],
  "claims":
@@ -127,7 +127,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MarkedRealFamily}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{MarkedRealEntry}(y),\\ \\forall t\\in \\operatorname{Multiset}(X),\\ z=\\operatorname{MarkedSupportIndex}(y)\\Rightarrow t=\\operatorname{SupportMultisetReal}(y)\\Rightarrow 0<s\\Rightarrow \\operatorname{mem}(t)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MarkedRealFamily}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{MarkedRealEntry}(y),\\ \\forall t\\in \\operatorname{Multiset}(X),\\ z=\\operatorname{MarkedSupportIndex}(y)\\land t=\\operatorname{SupportMultisetReal}(y)\\land 0<s\\Rightarrow \\operatorname{mem}(t)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -575,7 +575,7 @@
    "claims": [21]}],
  "notDefined": [],
  "namespace": "GapSubgroups",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSubgroups.Proofs",
  "definitions": [],
  "claims":
@@ -819,7 +819,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{FixedBlock}(z),\\ \\operatorname{InvariantBlock}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{FixedBlock}_{X}(z),\\ \\operatorname{InvariantBlock}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -841,7 +841,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{TrivialBlock}(z),\\ \\operatorname{Block}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{TrivialBlock}(z),\\ \\operatorname{Block}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -905,7 +905,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Complement}(y)(z),\\ \\exists t\\in X,\\ z(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{AddComplement}(y)(z),\\ \\exists t\\in X,\\ z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -927,7 +927,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Semilinear}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Semilinear}(z),\\ \\operatorname{Semilinear}((s\\mapsto y(s)\\lor z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Semilinear}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Semilinear}(z),\\ \\operatorname{Semilinear}(t\\mapsto y(t)\\lor z(t))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -328,7 +328,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJB9",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB9.Proofs",
  "definitions": [],
  "claims":
@@ -340,7 +340,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{ConnectedSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{JBComponentsOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{JBComponentMkOf}(z)=\\operatorname{JBComponentMkOf}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{ConnectedSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{JBComponentsOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{JBComponentMkOf}_{Y}(z)=\\operatorname{JBComponentMkOf}_{Y}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -408,7 +408,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddCommGroup}(Y)\\land \\operatorname{IsTopologicalAddGroup}(Y)\\Rightarrow \\forall z\\in Y\\to X\\to X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\operatorname{JBIsFlowOf}(z)\\Rightarrow (\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{JBFlowOrbitOf}(s)(z)(b))\\Rightarrow a(z(t,s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddCommGroup}(Y)\\land \\operatorname{IsTopologicalAddGroup}(Y)\\Rightarrow \\forall z\\in Y\\to X\\to X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\operatorname{JBIsFlowOf}(z)\\land (\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{JBFlowOrbitOf}(s)(z)(b))\\Rightarrow a(z(t,s))",
    "rank": 0,
    "premises": [],
    "note": "",

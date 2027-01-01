@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAlgebraNaturalEqualityValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAlgebraNaturalEqualityValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AlgNaEqQMapped}=\\operatorname{AlgNaEqQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFAlgNaEqQInputOf}(X),\\ \\operatorname{AlgNaEqQMapped}(y)=\\operatorname{AlgNaEqQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

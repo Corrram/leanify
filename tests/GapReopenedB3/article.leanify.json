@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapReopenedB3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReopenedB3.Proofs",
  "definitions": [],
  "claims":
@@ -316,7 +316,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{AnalyticOn}(s)(t),\\ \\operatorname{DifferentiableOn}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{AnalyticOn}_{X}(s)(t),\\ \\operatorname{DifferentiableOn}_{X}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

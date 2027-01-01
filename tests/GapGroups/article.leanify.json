@@ -640,7 +640,7 @@
    "claims": [22]}],
  "notDefined": [],
  "namespace": "GapGroups",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGroups.Proofs",
  "definitions": [],
  "claims":
@@ -904,7 +904,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow 0\\le \\exp(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow 0\\le \\operatorname{addexp}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1030,7 +1030,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{addCommutatorSet}(y+-y-y+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{addCommutatorSet}(y+(-y)-y+y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1072,7 +1072,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Block}(z),\\ \\forall s\\in Y,\\ s=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Block}_{X}(z),\\ \\forall s\\in Y,\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1094,7 +1094,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X,\\ \\operatorname{Fix}(z)\\Rightarrow s\\,z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X,\\ \\operatorname{Fix}_{X}(z)\\Rightarrow s\\,z=z",
    "rank": 0,
    "premises": [],
    "note": "",

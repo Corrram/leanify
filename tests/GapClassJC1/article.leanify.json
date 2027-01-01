@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapClassJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapClassJC1.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{QCZFSetOf},\\ \\forall y\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{QCZFSetOf},\\ y(x)\\Rightarrow \\operatorname{ZMem}(x)(s)\\Rightarrow z=\\operatorname{ClassUnion}(y)\\Rightarrow z(s)",
+   "\\forall x\\in \\operatorname{QCZFSetOf},\\ \\forall y\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{QCZFSetOf},\\ y(x)\\land \\operatorname{ZMem}(x)(s)\\land z=\\operatorname{ClassUnion}(y)\\Rightarrow z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{QCZFSetOf},\\ \\forall y\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{QCZFSetOf},\\ y(x)\\Rightarrow z(s)\\Rightarrow z=\\operatorname{ClassInter}(y)\\Rightarrow \\operatorname{ZMem}(x)(s)",
+   "\\forall x\\in \\operatorname{QCZFSetOf},\\ \\forall y\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{QCZFSetOf},\\ y(x)\\land z(s)\\land z=\\operatorname{ClassInter}(y)\\Rightarrow \\operatorname{ZMem}(x)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{QCZFSetOf},\\ \\forall y\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{QCZFSetOf}\\text{ with }z(s),\\ \\operatorname{ZMem}(s)(x)\\Rightarrow z=\\operatorname{ClassPower}(y)\\Rightarrow y(x)",
+   "\\forall x\\in \\operatorname{QCZFSetOf},\\ \\forall y\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{QCZFSetOf}\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{QCZFSetOf}\\text{ with }z(s),\\ \\operatorname{ZMem}(s)(x)\\land z=\\operatorname{ClassPower}(y)\\Rightarrow y(x)",
    "rank": 0,
    "premises": [],
    "note": "",

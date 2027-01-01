@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPullbackRightArrowValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPullbackRightArrowValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PlRtArQInduced}=\\operatorname{PlRtArQDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPlRtArQInputOf}(X),\\ \\operatorname{PlRtArQInduced}(y)=\\operatorname{PlRtArQDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

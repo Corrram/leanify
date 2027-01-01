@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFiniteSubsetInclusions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFiniteSubsetInclusions.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{MulUniformSubsetEmbed}=\\operatorname{MulUniformSubsetUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MulUniformSubset}(X),\\ \\operatorname{MulUniformSubsetEmbed}(y)=\\operatorname{MulUniformSubsetUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{AddUniformSubsetEmbed}=\\operatorname{AddUniformSubsetUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddUniformSubset}(X),\\ \\operatorname{AddUniformSubsetEmbed}(y)=\\operatorname{AddUniformSubsetUnderlying}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -198,7 +198,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapRulesJC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRulesJC2.Proofs",
  "definitions": [],
  "claims":
@@ -235,7 +235,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCNatPFunOf},\\ \\forall y\\in \\operatorname{JCNatPFunOf},\\ \\forall z\\in \\operatorname{JCCodeOf},\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in \\mathbb{R}\\text{ with }t\\in \\mathbb{N}\\land s\\le t,\\ \\forall a\\in \\mathbb{N},\\ \\forall b\\in \\mathbb{N},\\ x=\\operatorname{CodeEvalBound}(z)(s)\\Rightarrow y=\\operatorname{CodeEvalBound}(z)(t)\\Rightarrow \\operatorname{NatPFunTakes}(x)(b)(a)\\Rightarrow \\operatorname{NatPFunTakes}(y)(b)(a)",
+   "\\forall x\\in \\operatorname{JCNatPFunOf},\\ \\forall y\\in \\operatorname{JCNatPFunOf},\\ \\forall z\\in \\operatorname{JCCodeOf},\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in \\mathbb{R}\\text{ with }t\\in \\mathbb{N}\\land s\\le t,\\ \\forall a\\in \\mathbb{N},\\ \\forall b\\in \\mathbb{N},\\ x=\\operatorname{CodeEvalBound}(z)(s)\\land y=\\operatorname{CodeEvalBound}(z)(t)\\land \\operatorname{NatPFunTakes}(x)(b)(a)\\Rightarrow \\operatorname{NatPFunTakes}(y)(b)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

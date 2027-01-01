@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFreeAlgebraWordReversal",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeAlgebraWordReversal.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\operatorname{StarFreeWordViaOpposite}=\\operatorname{StarFreeWordDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\forall y\\in \\operatorname{StarFreeWord}(X),\\ \\operatorname{StarFreeWordViaOpposite}(y)=\\operatorname{StarFreeWordDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

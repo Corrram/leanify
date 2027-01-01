@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapArchimedeanFiniteArithmetic",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapArchimedeanFiniteArithmetic.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\operatorname{ArchFiniteSubringSum}=\\operatorname{ArchFiniteFieldSum}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall y\\in \\operatorname{ArchFiniteElement}(X),\\ \\operatorname{ArchFiniteSubringSum}(y)=\\operatorname{ArchFiniteFieldSum}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\operatorname{ArchFiniteSubringDifference}=\\operatorname{ArchFiniteFieldDifference}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall y\\in \\operatorname{ArchFiniteElement}(X),\\ \\operatorname{ArchFiniteSubringDifference}(y)=\\operatorname{ArchFiniteFieldDifference}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\operatorname{ArchFiniteSubringProduct}=\\operatorname{ArchFiniteFieldProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall y\\in \\operatorname{ArchFiniteElement}(X),\\ \\operatorname{ArchFiniteSubringProduct}(y)=\\operatorname{ArchFiniteFieldProduct}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

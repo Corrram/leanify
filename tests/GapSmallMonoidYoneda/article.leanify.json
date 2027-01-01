@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSmallMonoidYoneda",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSmallMonoidYoneda.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{SmMonYQRestriction}=\\operatorname{SmMonYQComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSmMonYQDiagramOf}(X),\\ \\operatorname{SmMonYQRestriction}(y)=\\operatorname{SmMonYQComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

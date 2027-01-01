@@ -1,4 +1,4 @@
-tests/GapUnblockJB1116/article.tex:15:89: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{absTransitionValue}=\operatorname{absTransitionBase}
+tests/GapUnblockJB1116/article.tex:15:89: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBAbsTransitionOf}(X),\ \operatorname{absTransitionValue}(y)=\operatorname{absTransitionBase}(y)
 tests/GapUnblockJB1116/article.tex:19:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBAbsTransitionOf}(X),\ \operatorname{absTransitionMap}(y)
 tests/GapUnblockJB1116/article.tex:23:89: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBAbsTransitionOf}(X),\ \operatorname{absTransitionCongr}(y)
 tests/GapUnblockJB1116/article.tex: 0 definitions, 3 claims

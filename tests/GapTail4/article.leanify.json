@@ -562,7 +562,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapTail4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTail4.Proofs",
  "definitions": [],
  "claims":
@@ -642,7 +642,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ContinuousConstSMul}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{IsQuotientCoveringMap}(s),\\ \\operatorname{IsQuotientCoveringMap}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ContinuousConstSMul}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{IsQuotientCoveringMap}_{X}(s),\\ \\operatorname{IsQuotientCoveringMap}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -665,7 +665,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ContinuousConstVAdd}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{IsAddQuotientCoveringMap}(s),\\ \\operatorname{IsAddQuotientCoveringMap}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ContinuousConstVAdd}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{IsAddQuotientCoveringMap}_{X}(s),\\ \\operatorname{IsAddQuotientCoveringMap}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -687,7 +687,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\operatorname{LocallyCompactPair}(X,Y)\\Rightarrow \\operatorname{LocallyCompactPair}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{LocallyCompactPair}(X,Y)\\Rightarrow \\operatorname{LocallyCompactPair}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -845,7 +845,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{rank}(Y,X),\\ z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{rank}_{\\mathrm{Lie}}(Y,X),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -868,7 +868,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{IsRegular}(z),\\ \\operatorname{IsRegular}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{IsRegular}_{X}(z),\\ \\operatorname{IsRegular}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

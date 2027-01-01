@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1594",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1594.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{emptyNeighborhoodPoint}=\\operatorname{emptyNeighborhoodBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBEmptyNeighborhoodOf}(X),\\ \\operatorname{emptyNeighborhoodPoint}(y)=\\operatorname{emptyNeighborhoodBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

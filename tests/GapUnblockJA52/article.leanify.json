@@ -146,7 +146,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJA52",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA52.Proofs",
  "definitions": [],
  "claims":
@@ -159,7 +159,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JAFreeLieOf}(Y)(X),\\ \\forall s\\in \\operatorname{JAFreeLieOf}(Y)(X),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{LieRing}(T)\\land \\operatorname{LieAlgebra}(Y)(T)\\Rightarrow \\forall a\\in X\\to T,\\ \\forall b\\in X,\\ \\forall p\\in X\\text{ with }z=\\operatorname{JAFreeLieOfGen}(b)\\land s=\\operatorname{JAFreeLieOfGen}(p),\\ \\operatorname{JAFreeLieLift}(\\operatorname{JAFreeLieAdd}(z)(s))(a)=a(b)+a(p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JAFreeLieOf}(Y)(X),\\ \\forall s\\in \\operatorname{JAFreeLieOf}(Y)(X),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{LieRing}(T)\\land \\operatorname{LieAlgebra}(Y)(T)\\Rightarrow \\forall a\\in X\\to T,\\ \\forall b\\in X,\\ \\forall p\\in X\\text{ with }z=\\operatorname{JAFreeLieOfGen}_{Y}(b)\\land s=\\operatorname{JAFreeLieOfGen}_{Y}(p),\\ \\operatorname{JAFreeLieLift}(\\operatorname{JAFreeLieAdd}(z)(s))(a)=a(b)+a(p)",
    "rank": 0,
    "premises": [],
    "note": "",

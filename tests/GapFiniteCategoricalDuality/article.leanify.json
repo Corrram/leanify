@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFiniteCategoricalDuality",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFiniteCategoricalDuality.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{CategoricalCovectorValue}=\\operatorname{FiniteCovectorValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{FiniteVectorCovector}(X),\\ \\operatorname{CategoricalCovectorValue}(y)=\\operatorname{FiniteCovectorValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{CategoricalDualTensor}=\\operatorname{LinearDualTensor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFGModuleCatOf}(X),\\ \\operatorname{CategoricalDualTensor}(y)=\\operatorname{LinearDualTensor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

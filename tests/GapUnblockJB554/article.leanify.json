@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB554",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB554.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\operatorname{dominatedSum}=\\operatorname{dominatedParts}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBDominatedIntegralOf}(X),\\ \\operatorname{dominatedSum}(y)=\\operatorname{dominatedParts}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\operatorname{dominatedValue}=\\operatorname{dominatedClass}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBDominatedIntegralOf}(X),\\ \\operatorname{dominatedValue}(y)=\\operatorname{dominatedClass}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

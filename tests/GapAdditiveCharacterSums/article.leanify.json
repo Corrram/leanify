@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAdditiveCharacterSums",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdditiveCharacterSums.Proofs",
  "definitions": [],
  "claims":
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\operatorname{DoubleDualCharacterValue}=\\operatorname{DirectCharacterValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{EvaluatedAdditiveCharacter}(X),\\ \\operatorname{DoubleDualCharacterValue}(y)=\\operatorname{DirectCharacterValue}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

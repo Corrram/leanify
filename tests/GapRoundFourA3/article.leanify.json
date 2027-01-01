@@ -146,7 +146,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapRoundFourA3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRoundFourA3.Proofs",
  "definitions": [],
  "claims":
@@ -158,7 +158,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{CategoryTheory.EnrichedOrdinaryCategory}(X)(Z)\\Rightarrow \\operatorname{HasConicalLimitsOfShape}(Z,Y,X)\\Rightarrow \\operatorname{HasConicalLimitsOfShape}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{CategoryTheory.EnrichedOrdinaryCategory}(X)(Z)\\land \\operatorname{HasConicalLimitsOfShape}(Z,Y,X)\\Rightarrow \\operatorname{HasConicalLimitsOfShape}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -203,7 +203,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Z)\\land \\operatorname{LieAlgebra}(X)(Z)\\land \\operatorname{Module}(Y)(Z)\\land \\operatorname{AnchorAction}(Y)(Z)\\land \\operatorname{LieRinehartRing}(Y)(Z)\\Rightarrow \\operatorname{LieRinehartAlgebra}(Z,Y,X)\\Rightarrow \\operatorname{LieRinehartAlgebra}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Z)\\land \\operatorname{LieAlgebra}(X)(Z)\\land \\operatorname{Module}(Y)(Z)\\land \\operatorname{AnchorAction}(Y)(Z)\\land \\operatorname{LieRinehartRing}(Y)(Z)\\land \\operatorname{LieRinehartAlgebra}(Z,Y,X)\\Rightarrow \\operatorname{LieRinehartAlgebra}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",

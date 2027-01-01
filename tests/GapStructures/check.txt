@@ -9,7 +9,7 @@ tests/GapStructures/article.tex:46:64: info: claim 7: \forall X\in \mathrm{Type}
 tests/GapStructures/article.tex:50:56: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{AddSemigroup}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y+z+s=y+(z+s)
 tests/GapStructures/article.tex:54:66: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{AddCommSemigroup}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y+z=z+y
 tests/GapStructures/article.tex:58:50: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{DivisionMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ (y\,z)^{-1}=z^{-1}\,y^{-1}
-tests/GapStructures/article.tex:62:51: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{SubtractionMonoid}(X)\Rightarrow \forall y\in X,\ --y=y
+tests/GapStructures/article.tex:62:51: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{SubtractionMonoid}(X)\Rightarrow \forall y\in X,\ -(-y)=y
 tests/GapStructures/article.tex:66:62: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{GeneralizedBooleanAlgebra}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\wedge z\le y
 tests/GapStructures/article.tex:70:40: info: claim 13: \forall X\in \mathrm{Type},\ \operatorname{Order.Frame}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\le y\vee z
 tests/GapStructures/article.tex:74:53: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{CoheytingAlgebra}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\wedge z\le z

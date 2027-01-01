@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapConeArrowMorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConeArrowMorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ConArMrQMapped}=\\operatorname{ConArMrQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFConArMrQInputOf}(X),\\ \\operatorname{ConArMrQMapped}(y)=\\operatorname{ConArMrQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

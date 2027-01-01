@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAddMonLiftedIsoComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddMonLiftedIsoComponents.Proofs",
  "definitions": [],
  "claims":

@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJA50",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA50.Proofs",
  "definitions": [],
  "claims":
@@ -172,7 +172,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JASymmetricAlgOf}(X)(Y),\\ \\forall s\\in \\operatorname{JASymmetricAlgOf}(X)(Y),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{CommRing}(T)\\land \\operatorname{Algebra}(X)(T)\\Rightarrow \\forall a\\in Y\\to T\\text{ with }\\operatorname{Linear}(a),\\ \\forall b\\in Y,\\ \\forall p\\in Y\\text{ with }z=(k\\in X\\to \\mathrm{Prop}\\,[\\forall m\\in X,\\ k(m)]\\mapsto \\operatorname{JASymAlgGenerator}(b))(q\\mapsto \\top)\\land s=(k\\in X\\to \\mathrm{Prop}\\,[\\forall m\\in X,\\ k(m)]\\mapsto \\operatorname{JASymAlgGenerator}(p))(q\\mapsto \\top),\\ \\operatorname{JASymAlgLift}(\\operatorname{JASymmetricAlgMul}(z)(s))(a)=a(b)\\,a(p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JASymmetricAlgOf}(X)(Y),\\ \\forall s\\in \\operatorname{JASymmetricAlgOf}(X)(Y),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{CommRing}(T)\\land \\operatorname{Algebra}(X)(T)\\Rightarrow \\forall a\\in Y\\to T\\text{ with }\\operatorname{Linear}_{X}(a),\\ \\forall b\\in Y,\\ \\forall p\\in Y\\text{ with }z=\\operatorname{JASymAlgGenerator}_{X}(b)\\land s=\\operatorname{JASymAlgGenerator}_{X}(p),\\ \\operatorname{JASymAlgLift}(\\operatorname{JASymmetricAlgMul}(z)(s))(a)=a(b)\\,a(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -196,7 +196,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JASymmetricAlgOf}(X)(Y),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }z=(p\\in X\\to \\mathrm{Prop}\\,[\\forall q\\in X,\\ p(q)]\\mapsto \\operatorname{JASymAlgGenerator}(s))(a\\mapsto \\top)\\land z=(p\\in X\\to \\mathrm{Prop}\\,[\\forall q\\in X,\\ p(q)]\\mapsto \\operatorname{JASymAlgGenerator}(t))(a\\mapsto \\top),\\ s=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JASymmetricAlgOf}(X)(Y),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }z=\\operatorname{JASymAlgGenerator}_{X}(s)\\land z=\\operatorname{JASymAlgGenerator}_{X}(t),\\ s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -218,7 +218,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JASymmetricAlgOf}(X)(Y),\\ \\forall s\\in \\operatorname{JASymmetricAlgOf}(X)(Y),\\ \\forall t\\in Y\\text{ with }z=(p\\in X\\to \\mathrm{Prop}\\,[\\forall q\\in X,\\ p(q)]\\mapsto \\operatorname{JASymAlgGenerator}(t))(a\\mapsto \\top),\\ \\operatorname{JASymAlgConstant}(\\operatorname{JASymmetricAlgMul}(z)(s))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JASymmetricAlgOf}(X)(Y),\\ \\forall s\\in \\operatorname{JASymmetricAlgOf}(X)(Y),\\ \\forall t\\in Y\\text{ with }z=\\operatorname{JASymAlgGenerator}_{X}(t),\\ \\operatorname{JASymAlgConstant}(\\operatorname{JASymmetricAlgMul}(z)(s))=0",
    "rank": 0,
    "premises": [],
    "note": "",

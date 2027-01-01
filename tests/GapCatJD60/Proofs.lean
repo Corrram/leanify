@@ -65,7 +65,7 @@ theorem proof1 : obligation1 := ⟨by unfold meaningful1; intros; exact ⟨rfl, 
 /- exactiso -/
 theorem proof2 : obligation2 := ⟨by unfold meaningful2; intros; exact ⟨rfl, rfl⟩, by
   unfold claim2
-  intro C _ _ X Y Z f g S _ _ W h hS
+  intro C _ _ X Y Z f g S W h hS
   obtain ⟨h1, h2, h3, h4⟩ := hS
   exact exactiso f g h h3 h4 S h1 h2⟩
 /- exactone -/

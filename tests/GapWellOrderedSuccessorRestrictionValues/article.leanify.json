@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapWellOrderedSuccessorRestrictionValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWellOrderedSuccessorRestrictionValues.Proofs",
  "definitions": [],
  "claims":

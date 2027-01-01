@@ -263,7 +263,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapDeviceQB4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceQB4.Proofs",
  "definitions": [],
  "claims":
@@ -275,7 +275,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{nonZeroSMulDivisors}(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{nonZeroSMulDivisors}_{Y}(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -341,7 +341,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsAugmentation}(z),\\ \\operatorname{IsAugmentation}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsAugmentation}_{X}(z),\\ \\operatorname{IsAugmentation}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -364,7 +364,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\forall s\\in \\mathbb{R}\\to Y\\text{ with }\\operatorname{submodule}(s)(z),\\ \\operatorname{submodule}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\forall s\\in \\mathbb{R}\\to Y\\text{ with }\\operatorname{submodule}(s)(z),\\ \\operatorname{submodule}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -386,7 +386,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DivisionRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{IsExceptional}(z),\\ \\operatorname{IsExceptional}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DivisionRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{IsExceptional}_{X}(z),\\ \\operatorname{IsExceptional}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -430,7 +430,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{elemental}(z)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{elemental}_{X}(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -452,7 +452,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{elemental}(z)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{nonunitalElemental}_{X}(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -475,7 +475,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subalgebra}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(s)\\land (\\forall a\\in Y\\text{ with }s(a),\\ z(a)),\\ \\operatorname{saturation}(z)(s)(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subalgebra}_{X}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(s)\\land (\\forall a\\in Y\\text{ with }s(a),\\ z(a)),\\ \\operatorname{saturation}_{X}(z)(s)(1)",
    "rank": 0,
    "premises": [],
    "note": "",

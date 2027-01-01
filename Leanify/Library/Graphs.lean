@@ -149,7 +149,7 @@ def vocab : Vocab where
     w!"\\operatorname{Hamiltonian}", w!"K_{#}", w!"C_{#}", w!"P_{#}", w!"\\overline{K_{#}}", w!"K_{#1,#2}",
     w!"\\overline{#}", w!"\\operatorname{Reachable}", w!"\\operatorname{Colorable}", w!"\\operatorname{Eulerian}",
     w!"\\operatorname{EulerTrail}", w!"\\operatorname{HamiltonianPath}", w!"\\operatorname{OddCycle}",
-    w!"\\lvert V_{\\mathrm{odd}}(#)\\rvert", w!"\\lvert\\{v:\\deg(v)=#1\\}\\rvert",
+    w!"\\lvert V_{\\mathrm{odd}}(#)\\rvert", w!"\\lvert\\{v\\in V(#2):\\deg(v)=#1\\}\\rvert",
     w!"\\operatorname{SpanningSub}", w!"\\sum_{v\\in V(#)}\\deg(v)",
     w!"\\chi_{\\mathrm{lin}}(#)", w!"\\chi_{\\mathrm{cen}}(#)"]
   constLean := [w!"Leanify.Graphs.IsVertex", w!"Leanify.Graphs.numVertices", w!"Leanify.Graphs.numEdges",
@@ -184,6 +184,10 @@ def vocab : Vocab where
     vertexNoun phrase!"leaf" phrase!"leaves" (fun v g => eq (app2 (const degree) v g) (num 1)) "a vertex of degree `1`",
     vertexNoun phrase!"isolated vertex" phrase!"isolated vertices" (fun v g => eq (app2 (const degree) v g) (num 0)) "a vertex of degree `0`"]
   mods := [
+    -- (every graph of the field is finite and simple: the words may stand before any adjective)
+    mod phrase!"finite" true anyGraph "with finitely many vertices, as every graph here (Mathlib `SimpleGraph (Fin n)`)",
+    mod phrase!"simple" true anyGraph "without loops and multiple edges, as every graph here (Mathlib `SimpleGraph (Fin n)`)",
+    mod phrase!"undirected" true anyGraph "whose edges have no direction, as in every graph here (Mathlib `SimpleGraph (Fin n)`)",
     mod phrase!"connected" true (.const connected) "nonempty, and any two vertices are joined by a walk (Mathlib `SimpleGraph.Connected`)",
     mod phrase!"acyclic" true (.const acyclic) "without cycles (Mathlib `SimpleGraph.IsAcyclic`)",
     mod phrase!"bipartite" true (.const bipartite) "2-colorable (Mathlib `SimpleGraph.Colorable 2`)",
@@ -285,6 +289,8 @@ def vocab : Vocab where
     { name := phrase!"edge set of $v$", value := adjacency, ty := G ⟶ .real ⟶ .real ⟶ .prop,
       doc := "the pairs `(u, v)` of adjacent vertices, each edge in both orders (Mathlib `SimpleGraph.Adj`)" },
     { name := phrase!"distance between $v$ and $v$ in $v$", value := distIn, ty := .real ⟶ .real ⟶ G ⟶ .real,
+      doc := "the length of a shortest walk, between vertices of one component (Mathlib `SimpleGraph.dist`)" },
+    { name := phrase!"distance from $v$ to $v$ in $v$", value := distIn, ty := .real ⟶ .real ⟶ G ⟶ .real,
       doc := "the length of a shortest walk, between vertices of one component (Mathlib `SimpleGraph.dist`)" },
     { ofG phrase!"minimum degree of $v$" minDegree "of a graph with a vertex (Mathlib `SimpleGraph.minDegree`)" with
       doms := [some nonempty] },

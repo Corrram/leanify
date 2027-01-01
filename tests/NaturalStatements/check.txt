@@ -1,0 +1,123 @@
+tests/NaturalStatements/article.tex:14:27: info: claim 0: \forall x\in \mathbb{R}\text{ with }1<x,\ x<{x}^{2}
+tests/NaturalStatements/article.tex:14:27: info: claim 1: \forall x\in \mathbb{R}\text{ with }1<x,\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 1\le y,\ x\le {x}^{y}
+tests/NaturalStatements/article.tex:18:1: info: claim 2: \forall x\in \mathbb{R}\text{ with }1<x,\ x<{x}^{2}
+tests/NaturalStatements/article.tex:18:1: info: claim 3: \forall x\in \mathbb{R}\text{ with }1<x,\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 1\le y,\ x\le {x}^{y}
+tests/NaturalStatements/article.tex:22:1: info: claim 4: \forall x\in \mathbb{R}\text{ with }1<x,\ x<{x}^{2}
+tests/NaturalStatements/article.tex:22:1: info: claim 5: \forall x\in \mathbb{R}\text{ with }1<x,\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 1\le y,\ {x}^{-y}<x
+tests/NaturalStatements/article.tex:26:1: info: claim 6: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1<x,\ x<{x}^{2}
+tests/NaturalStatements/article.tex:26:1: info: claim 7: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1<x,\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land x\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land x=y\,s),\ y\le x
+tests/NaturalStatements/article.tex:30:27: info: claim 8: \forall x\in \mathbb{R}\text{ with }1<x,\ x<{x}^{2}
+tests/NaturalStatements/article.tex:30:27: info: claim 9: \forall x\in \mathbb{R}\text{ with }1<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ y<x\,y
+tests/NaturalStatements/article.tex:34:113: info: claim 10: \forall x\in \mathbb{R}\text{ with }(1<x\Rightarrow x<{x}^{2}\land (\forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 1\le y,\ x\le {x}^{y})),\ x\le {x}^{2}+1
+tests/NaturalStatements/article.tex:38:1: info: claim 11: \forall x\in \mathbb{Z}\text{ with }2\le x\land (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }(y\in \mathbb{N}\land z\in \mathbb{N})\land y\,z=x,\ y=1\lor z=1),\ 2\le x
+tests/NaturalStatements/article.tex:38:1: info: claim 12: \forall x\in \mathbb{Z}\text{ with }2\le x\land (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }(y\in \mathbb{N}\land z\in \mathbb{N})\land y\,z=x,\ y=1\lor z=1),\ 2<x\Rightarrow 3\le x
+tests/NaturalStatements/article.tex:42:1: info: claim 13: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:42:1: info: claim 14: \forall x\in \mathbb{R}\text{ with }2<x,\ 3<x\Rightarrow 9<{x}^{2}
+tests/NaturalStatements/article.tex:46:27: info: claim 15: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalStatements/article.tex:46:27: info: claim 16: \forall x\in \mathbb{R}\text{ with }1<x,\ x<2\Rightarrow {x}^{2}<4
+tests/NaturalStatements/article.tex:50:27: info: claim 17: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalStatements/article.tex:50:27: info: claim 18: \forall x\in \mathbb{R}\text{ with }1<x,\ x<2\Rightarrow {x}^{2}<4
+tests/NaturalStatements/article.tex:56:1: info: claim 19: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:56:1: info: claim 20: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalStatements/article.tex:60:1: info: claim 21: \forall x\in \mathbb{R}\text{ with }0<x,\ 0<{x}^{3}
+tests/NaturalStatements/article.tex:60:1: info: claim 22: \forall x\in \mathbb{R}\text{ with }x<0,\ {x}^{3}<0
+tests/NaturalStatements/article.tex:64:42: info: claim 23: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ y\le \lvert y\rvert
+tests/NaturalStatements/article.tex:64:42: info: claim 24: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ -y\le \lvert y\rvert
+tests/NaturalStatements/article.tex:68:27: info: claim 25: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:68:27: info: claim 26: \forall x\in \mathbb{R}\text{ with }x<0,\ 0<{x}^{2}
+tests/NaturalStatements/article.tex:72:27: info: claim 27: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:72:27: info: claim 28: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalStatements/article.tex:76:27: info: claim 29: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:76:27: info: claim 30: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalStatements/article.tex:80:1: warning: a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there: sentence not checked
+tests/NaturalStatements/article.tex:84:42: warning: a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there: sentence not checked
+tests/NaturalStatements/article.tex:88:27: warning: a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there: sentence not checked
+tests/NaturalStatements/article.tex:92:1: warning: a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there: sentence not checked
+tests/NaturalStatements/article.tex:96:34: warning: a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there: sentence not checked
+tests/NaturalStatements/article.tex:100:24: info: claim 31: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\Rightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land {x}^{2}=2\,z)
+tests/NaturalStatements/article.tex:100:24: info: claim 32: \forall x\in \mathbb{Z},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land x=2\,z)\land 3<x\Rightarrow 9<{x}^{2}
+tests/NaturalStatements/article.tex:104:27: warning: a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there: sentence not checked
+tests/NaturalStatements/article.tex:108:24: warning: a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there: sentence not checked
+tests/NaturalStatements/article.tex:112:24: info: claim 33: \forall x\in \mathbb{Z},\ 0<x\land 5<x\Rightarrow 0<x
+tests/NaturalStatements/article.tex:112:24: info: claim 34: \forall x\in \mathbb{Z},\ 0<x\land 5<x\Rightarrow 0<x+2
+tests/NaturalStatements/article.tex:118:27: info: claim 35: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:118:27: info: claim 36: \forall x\in \mathbb{R}\text{ with }x<0,\ 0<{x}^{2}
+tests/NaturalStatements/article.tex:122:27: info: claim 37: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:122:27: info: claim 38: \forall x\in \mathbb{R}\text{ with }x<0,\ 0<{x}^{2}
+tests/NaturalStatements/article.tex:126:1: info: claim 39: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:126:1: info: claim 40: \forall x\in \mathbb{R}\text{ with }x<0,\ 0<{x}^{2}
+tests/NaturalStatements/article.tex:130:1: info: claim 41: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:130:1: info: claim 42: \forall x\in \mathbb{R}\text{ with }x<0,\ 0<{x}^{2}
+tests/NaturalStatements/article.tex:134:1: info: claim 43: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:134:1: info: claim 44: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalStatements/article.tex:138:27: info: claim 45: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:138:27: info: claim 46: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalStatements/article.tex:142:42: info: claim 47: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \forall z\in \mathbb{R}\text{ with }x(z),\ z\le \lvert z\rvert
+tests/NaturalStatements/article.tex:142:42: info: claim 48: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \forall z\in \mathbb{R}\text{ with }y(z),\ -z\le \lvert z\rvert
+tests/NaturalStatements/article.tex:146:1: info: claim 49: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:146:1: info: claim 50: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalStatements/article.tex:150:27: info: claim 51: \forall x\in \mathbb{R}\text{ with }2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:150:27: info: claim 52: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/NaturalStatements/article.tex:154:1: info: claim 53: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 2<x,\ 4<{x}^{2}
+tests/NaturalStatements/article.tex:154:1: info: claim 54: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 2<x,\ 3<x\Rightarrow 9<{x}^{2}
+tests/NaturalStatements/article.tex:158:1: info: claim 55: \forall x\in \mathbb{Z}\text{ with }2\le x\land (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }(y\in \mathbb{N}\land z\in \mathbb{N})\land y\,z=x,\ y=1\lor z=1),\ 2\le x
+tests/NaturalStatements/article.tex:158:1: info: claim 56: \forall x\in \mathbb{Z}\text{ with }2\le x\land (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }(y\in \mathbb{N}\land z\in \mathbb{N})\land y\,z=x,\ y=1\lor z=1),\ 2<x\Rightarrow 3\le x
+tests/NaturalStatements/article.tex:164:71: info: claim 57: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\to \mathrm{Prop},\ \exists s\in \mathbb{R},\ 1<x\Rightarrow s<y\land (\forall t\in \mathbb{R}\text{ with }z(t),\ t\le \lvert t\rvert)
+tests/NaturalStatements/article.tex:168:34: info: claim 58: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \exists z\in \mathbb{R},\ (1<x\Rightarrow z<y)\land (x<0\Rightarrow y<z)
+tests/NaturalStatements/article.tex:172:34: info: claim 59: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \exists z\in \mathbb{R},\ (1<x\Rightarrow z<y)\land (x<0\Rightarrow y<z)
+tests/NaturalStatements/article.tex:176:64: info: claim 60: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R},\ \exists z\in \mathbb{R},\ (\forall s\in \mathbb{R}\text{ with }x(s),\ s<s+z)\land (0<y\Rightarrow 0<y+z)
+tests/NaturalStatements/article.tex:180:71: warning: a later statement of the sentence has a range or a condition of its own, and the words do not say whether what stands in front of the first statement still holds for it: write two sentences, or state all of its conditions there: sentence not checked
+tests/NaturalStatements/article.tex:184:53: info: claim 61: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y\land y<1,\ 0\le x(y)
+tests/NaturalStatements/article.tex:184:53: info: claim 62: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y\land y<1,\ \operatorname{nonincreasing}(x)\text{ on }\{z:0<z\land z<1\}
+tests/NaturalStatements/article.tex:184:53: info: claim 63: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y\land y<1,\ y\le \frac{1}{2}\Rightarrow x(y)=1
+tests/NaturalStatements/article.tex:184:53: info: claim 64: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y\land y<1,\ \frac{2}{3}\le y\Rightarrow x(y)=0
+tests/NaturalStatements/article.tex:190:39: warning: the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$): sentence not checked
+tests/NaturalStatements/article.tex:194:39: warning: the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$): sentence not checked
+tests/NaturalStatements/article.tex:198:39: warning: the implication may be about the last statement alone or about both: write it with `if` (If $A$ and $B$, then $C$), or give it a sentence of its own: sentence not checked
+tests/NaturalStatements/article.tex:202:39: info: claim 65: \forall x\in \mathbb{R},\ 1<x
+tests/NaturalStatements/article.tex:202:39: info: claim 66: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 2<x\Leftrightarrow 3<y
+tests/NaturalStatements/article.tex:206:39: info: claim 67: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ 3<z\Leftrightarrow 1<x\land 2<y
+tests/NaturalStatements/article.tex:210:27: info: claim 68: \forall x\in \mathbb{R},\ 0\le \lvert x\rvert
+tests/NaturalStatements/article.tex:210:27: info: claim 69: \forall x\in \mathbb{R},\ \lvert x\rvert=0\Leftrightarrow x=0
+tests/NaturalStatements/article.tex:214:39: warning: the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$): sentence not checked
+tests/NaturalStatements/article.tex:218:39: warning: the equivalence may be about the last statement alone or about both: write that both hold ($A$ and $B$ hold if and only if $C$), or put a comma before `and` ($A$, and $B$ if and only if $C$): sentence not checked
+tests/NaturalStatements/article.tex:223:39: info: claim 70: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ 3<z\Leftrightarrow 1<x\land 2<y
+tests/NaturalStatements/article.tex:228:39: info: claim 71: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }3<z,\ 1<x\lor 2<y
+tests/NaturalStatements/article.tex:233:39: info: claim 72: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ (1<x\Leftrightarrow 2<y)\land 3<z
+tests/NaturalStatements/article.tex:238:27: info: claim 73: \forall x\in \mathbb{R},\ 0\le \lvert x\rvert
+tests/NaturalStatements/article.tex:238:27: info: claim 74: \forall x\in \mathbb{R},\ \lvert x\rvert=0\Leftrightarrow x=0
+tests/NaturalStatements/article.tex:244:27: info: claim 75: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalStatements/article.tex:244:27: info: claim 76: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<{x}^{2}
+tests/NaturalStatements/article.tex:248:27: info: claim 77: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalStatements/article.tex:248:27: info: claim 78: \forall x\in \mathbb{R},\ {x}^{2}=0\Leftrightarrow x=0
+tests/NaturalStatements/article.tex:252:44: warning: what stands after a list of statements may be about the last one alone or about all of them: put it first (If $D$, then $A$, $B$, and $C$), or put a comma before it: sentence not checked
+tests/NaturalStatements/article.tex:256:27: info: claim 79: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalStatements/article.tex:256:27: info: claim 80: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<{x}^{2}
+tests/NaturalStatements/article.tex:261:27: info: claim 81: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalStatements/article.tex:261:27: info: claim 82: \forall x\in \mathbb{R},\ {x}^{2}=0\Leftrightarrow x=0
+tests/NaturalStatements/article.tex:266:27: info: claim 83: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalStatements/article.tex:266:27: info: claim 84: \forall x\in \mathbb{R}\text{ with }x=0,\ {x}^{2}=0
+tests/NaturalStatements/article.tex:271:27: warning: the display has several formulas, and `or` stands before the last one: it may be one more case beside all of them, or a case of the formula before it alone. Give the statement that holds in every case a display of its own: sentence not checked
+tests/NaturalStatements/article.tex:278:1: info: claim 85: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ x(0)=1\land (\forall z\in \mathbb{R}\text{ with }y(z),\ 0<x(z))\Rightarrow 0<x(0)
+tests/NaturalStatements/article.tex:282:27: info: claim 86: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/NaturalStatements/article.tex:282:27: info: claim 87: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ 0<{x}^{2}
+tests/NaturalStatements/article.tex:292:1: info: claim 88: \forall x\in \mathbb{R}\text{ with }0\le x,\ \lvert x\rvert=x
+tests/NaturalStatements/article.tex:297:1: info: claim 89: \forall x\in \mathbb{R}\text{ with }0\le x,\ \lvert x\rvert=x
+tests/NaturalStatements/article.tex:297:1: info: claim 90: \forall x\in \mathbb{R}\text{ with }x<0,\ \lvert x\rvert=-x
+tests/NaturalStatements/article.tex:307:1: info: claim 91: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }y<z,\ x(y)<x(z)),\ x(0)<x(1)
+tests/NaturalStatements/article.tex:311:27: info: claim 92: \forall x\in \mathbb{R}\text{ with }2<x,\ x\le {x}^{2}
+tests/NaturalStatements/article.tex:311:27: info: claim 93: \forall x\in \mathbb{R}\text{ with }3<x,\ x\le {x}^{3}
+tests/NaturalStatements/article.tex:324:1: info: claim 94: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }0\le y,\ x(y)=1),\ (\forall y\in \mathbb{R}\text{ with }y<0,\ x(y)=0)\Rightarrow x(1)=1
+tests/NaturalStatements/article.tex:328:53: info: claim 95: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0\le y,\ x(y)=1
+tests/NaturalStatements/article.tex:328:53: info: claim 96: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }y<0,\ x(y)=0
+tests/NaturalStatements/article.tex:333:27: warning: the display has several formulas, and what stands behind the last one may be about this one alone or about all of them: put a condition of all of them first (If $C$, then …), and give a statement without the condition a display of its own: sentence not checked
+tests/NaturalStatements/article.tex:338:90: info: claim 97: \forall x\in \mathbb{R}\to \mathbb{R},\ x(0)=1
+tests/NaturalStatements/article.tex:338:90: info: claim 98: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\to \mathrm{Prop},\ \forall z\in \mathbb{R}\text{ with }y(z),\ 0<x(z)
+tests/NaturalStatements/article.tex:343:39: warning: the display ends with a formula about $y$, which the text has introduced before: it may be one more statement or a condition of the first one. Write \quad\text{and}\quad or \quad\text{if } in front of it: sentence not checked
+tests/NaturalStatements/article.tex:348:27: warning: the display ends with a formula about $x$, which the text has introduced before: it may be one more statement or a condition of the first one. Write \quad\text{and}\quad or \quad\text{if } in front of it: sentence not checked
+tests/NaturalStatements/article.tex:353:1: warning: the display ends with a formula about $x$, which the text has introduced before: it may be one more statement or a condition of the first one. Write \quad\text{and}\quad or \quad\text{if } in front of it: sentence not checked
+tests/NaturalStatements/article.tex:358:27: warning: the display ends with a formula about $x$, which the text has introduced before: it may be one more statement or a condition of the first one. Write \quad\text{and}\quad or \quad\text{if } in front of it: sentence not checked
+tests/NaturalStatements/article.tex: 0 definitions, 99 claims
+  text: 0 compiled, 0 failed, 2 prose (of 2)
+  results: 114 compiled, 20 failed, 0 prose (of 134)
+  all: 114 compiled, 20 failed, 2 prose (of 136)

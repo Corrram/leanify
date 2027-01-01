@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAdditiveScalarRestrictionMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdditiveScalarRestrictionMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{AdScReMaQMapped}=\\operatorname{AdScReMaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFAdScReMaQInputOf}(X),\\ \\operatorname{AdScReMaQMapped}(y)=\\operatorname{AdScReMaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

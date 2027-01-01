@@ -432,7 +432,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapQuivers",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapQuivers.Proofs",
  "definitions": [],
  "claims":
@@ -656,7 +656,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallQuiver}(X)\\land \\operatorname{Quiver.Arborescence}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{root}(z\\mapsto \\top),\\ y=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallQuiver}(X)\\land \\operatorname{Quiver.Arborescence}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{root}(X),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -678,7 +678,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{PerfectRing}(x)\\Rightarrow \\forall z\\in Y,\\ z=z",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{PerfectRing}_{Y}(x)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -700,7 +700,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{FermatLastTheoremWith}(x)\\Rightarrow \\forall z\\in Y,\\ z=z",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{FermatLastTheoremWith}_{Y}(x)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -722,7 +722,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{FermatLastTheoremWith}(x)\\Rightarrow \\forall z\\in Y,\\ z=z",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{FermatLastTheoremWith}'_{Y}(x)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",

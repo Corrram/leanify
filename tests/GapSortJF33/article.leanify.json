@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSortJF33",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF33.Proofs",
  "definitions": [],
  "claims":
@@ -143,7 +143,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFFiniteGrpOf},\\ \\forall y\\in \\operatorname{JFFiniteGrpOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFFiniteGrpOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Group}(S)\\land \\operatorname{Finite}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Group}(T)\\land \\operatorname{Finite}(T)\\Rightarrow x=\\operatorname{FiniteGrpMk}(a\\mapsto \\top)\\land y=\\operatorname{FiniteGrpMk}(a\\mapsto \\top)\\land \\operatorname{IsIsomorphic}(x)(y)\\Rightarrow \\lvert (a\\mapsto \\top)\\rvert=\\lvert (a\\mapsto \\top)\\rvert",
+   "\\forall x\\in \\operatorname{JFFiniteGrpOf},\\ \\forall y\\in \\operatorname{JFFiniteGrpOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFFiniteGrpOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Group}(S)\\land \\operatorname{Finite}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Group}(T)\\land \\operatorname{Finite}(T)\\land x=\\operatorname{FiniteGrpMk}(S)\\land y=\\operatorname{FiniteGrpMk}(T)\\land \\operatorname{IsIsomorphic}(x)(y)\\Rightarrow \\lvert S\\rvert=\\lvert T\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFFiniteAddGrpOf},\\ \\forall y\\in \\operatorname{JFFiniteAddGrpOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFFiniteAddGrpOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(S)\\land \\operatorname{Finite}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(T)\\land \\operatorname{Finite}(T)\\Rightarrow x=\\operatorname{FiniteAddGrpMk}(a\\mapsto \\top)\\land y=\\operatorname{FiniteAddGrpMk}(a\\mapsto \\top)\\land \\operatorname{IsIsomorphic}(x)(y)\\Rightarrow \\lvert (a\\mapsto \\top)\\rvert=\\lvert (a\\mapsto \\top)\\rvert",
+   "\\forall x\\in \\operatorname{JFFiniteAddGrpOf},\\ \\forall y\\in \\operatorname{JFFiniteAddGrpOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFFiniteAddGrpOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(S)\\land \\operatorname{Finite}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(T)\\land \\operatorname{Finite}(T)\\land x=\\operatorname{FiniteAddGrpMk}(S)\\land y=\\operatorname{FiniteAddGrpMk}(T)\\land \\operatorname{IsIsomorphic}(x)(y)\\Rightarrow \\lvert S\\rvert=\\lvert T\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -1,0 +1,209 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[vocab=numbers]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newcommand{\cond}{x>2}
+\newcommand{\bound}{5}
+% \renewcommand{\bound}{6}
+\title{Words that no claim says}
+% A test of the words that a reading passes over: words before `that is`, reasons in words, the digits after `\approx`, conditions in a
+% heading, in a tag and in a note. `leanify check` lists them, and a result that they cite is cited by the step. Further below: commands
+% that the body defines, a centered condition, and a sentence that breaks off. The expected output of `leanify check --claims` is check.txt.
+\begin{document}
+\maketitle
+
+\section{Restatements}
+
+\begin{theorem}\label{thm:hypothesis}
+The Riemann hypothesis holds, that is, for every real number $x$, $x^2\ge0$.
+\end{theorem}
+
+\begin{theorem}\label{thm:condition}
+Let $x$ be a real number. If $x$ is a small number, that is, $x>5$, then $x+1>0$.
+\end{theorem}
+
+\begin{theorem}\label{thm:spellings}
+Let $x$ be a real number.
+The square is harmless, i.e., $x^2\ge0$.
+The square is harmless (that is, $x^2\ge0$).
+The square is harmless; that is, $x^2\ge0$.
+\end{theorem}
+
+% Both statements are read: nothing is passed over.
+\begin{theorem}\label{thm:both}
+Let $x$ be a real number with $x>1$. Then $x$ is positive, that is, $x>0$.
+\end{theorem}
+
+\section{Reasons}
+
+\begin{lemma}\label{lem:nonzero}
+Let $a$ be a real number with $a>1$. Then $a\ne0$.
+\end{lemma}
+
+\begin{lemma}\label{lem:reasons}
+Let $a$ be a real number with $a>1$. Then $a^2>0$.
+\end{lemma}
+
+\begin{proof}
+Since the number $a$ is known to be small, $a^2>0$.
+We have $a^2>0$, because the square of a number is larger than the number.
+In view of the smallness of $a$, we have $a^2>0$.
+By the smallness of $a$, we have $a^2>0$.
+The smallness of $a$ gives $a^2>0$.
+% These phrases organize the proof, and state nothing of $a$.
+By the intermediate value theorem, $a^2>0$.
+Clearly, $a^2>0$.
+% The reason is a statement that is read: a claim of its own.
+Since $a>1$, we have $a^2>0$.
+\end{proof}
+
+% A result that these words cite is a premise of the step.
+\begin{lemma}\label{lem:cited}
+Let $a$ be a real number with $a>1$. Then $a^2>0$.
+\end{lemma}
+
+\begin{proof}
+Since $a$ is not special by Lemma~\ref{lem:nonzero}, $a^2>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:citedbefore}
+Let $a$ be a real number with $a>1$. Then $a^2>0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:nonzero}, the square is harmless, that is, $a^2>0$.
+\end{proof}
+
+\section{Digits, headings and notes}
+
+\begin{definition}\label{def:g}
+Define $g\coloneqq\frac23\approx0.67$.
+\end{definition}
+
+\begin{theorem}[for $a\ge5$]\label{thm:heading}
+Let $a$ be a real number. Then $a^2\ge0$.
+\end{theorem}
+
+\begin{theorem}[only for positive numbers]\label{thm:headingwords}
+Let $a$ be a real number. Then $a^2\ge0$.
+\end{theorem}
+
+% A name, a year and a topic say nothing that the claims lack.
+\begin{theorem}[Euler, 1748]\label{thm:name}
+Let $a$ be a real number. Then $a^2\ge0$.
+\end{theorem}
+
+\begin{theorem}[Squares of $a$]\label{thm:topic}
+Let $a$ be a real number. Then $a^2\ge0$.
+\end{theorem}
+
+\begin{theorem}\label{thm:tag}
+Let $a$ be a real number. Then
+\[ a^2\ge0. \tag{if $a\ge7$}\]
+Then $a^2+1>0$.\marginpar{only for $a>1$}
+\end{theorem}
+
+% The number of a formula is no condition.
+\begin{theorem}\label{thm:tagname}
+Let $a$ be a real number. Then
+\[ a^2\ge0. \tag{A}\]
+\end{theorem}
+
+\section{Emphasised words}
+
+% A title says nothing that the claims lack, also in a list that continues its sentence.
+\begin{theorem}\label{thm:titles}
+Let $n$ be an integer. Then the following hold:
+\begin{enumerate}
+\item \emph{Positivity.} $n^2\ge0$.
+\item\label{it:growth}\textbf{Growth.} $n^2\ge n$.
+\end{enumerate}
+\end{theorem}
+
+% Emphasised words that state something are a sentence.
+\begin{theorem}\label{thm:emphasis}
+Let $x$ be a real number.
+\begin{enumerate}
+\item \emph{Every} positive integer is nonnegative.
+\item \emph{Every positive integer is nonnegative.}
+\item \emph{$x^2\ge0$.}
+\item \textbf{Either} $x\ge0$ or $x<0$.
+\end{enumerate}
+
+\emph{Every positive integer is nonnegative.}
+\end{theorem}
+
+% A heading can say for what the text behind it holds.
+\begin{theorem}\label{thm:only}
+Let $x$ be a real number.
+\begin{enumerate}
+\item \emph{Only for large numbers.} We have $x^2\ge0$.
+\item \emph{Growth.} We have $x^2+1>0$.
+\end{enumerate}
+
+\textbf{Only for positive numbers.} We have $x^2+2>0$.
+\end{theorem}
+
+\begin{lemma}\label{lem:headings}
+Let $x$ be a real number. Then $x^2+3>0$.
+\end{lemma}
+
+\begin{proof}
+\emph{The square of a number is nonnegative.} We have $x^2\ge0$.
+
+\emph{Conclusion.} Hence $x^2+3>0$.
+\end{proof}
+
+\section{Commands that the body defines}
+
+% The page prints another condition than the preamble says.
+\renewcommand{\cond}{x>1}
+
+\begin{theorem}\label{thm:renewed}
+Let $x$ be a real number with $\cond$. Then $x<x^2$.
+\end{theorem}
+
+\newcommand{\newer}{x>3}
+
+\begin{theorem}\label{thm:new}
+Let $x$ be a real number with $\newer$. Then $x<x^2$.
+\end{theorem}
+
+% The definition in a drawing ends with it. A definition in a comment is none.
+\begin{tikzpicture}
+\def\bound{7}
+\end{tikzpicture}
+
+\begin{theorem}\label{thm:kept}
+Let $x$ be a real number with $x>\bound$. Then $x>5$.
+\end{theorem}
+
+\section{Centered conditions and broken sentences}
+
+\begin{theorem}\label{thm:centered}
+Let $x$ be a real number with
+\begin{center}
+$x>5$.
+\end{center}
+Then $x>4$.
+\end{theorem}
+
+\begin{theorem}\label{thm:broken}
+Let $x$ be a real number with
+
+Then $x^2\ge0$.
+\end{theorem}
+
+\section{Headings in a list that is announced}
+
+% The list is a part of the sentence in front of it, and its headings are listed as in every other list.
+\begin{theorem}\label{thm:announced}
+Let $x$ be a real number. Then the following hold:
+\begin{enumerate}
+\item \emph{Only for large numbers.} We have $x^2\ge0$.
+\item \emph{Growth.} We have $x^2+1>0$.
+\end{enumerate}
+\end{theorem}
+\end{document}

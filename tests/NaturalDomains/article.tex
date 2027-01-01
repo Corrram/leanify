@@ -1,0 +1,287 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,series,realsets,realfunctions,calculus,optimization,distributions,densities,information,stochasticorders,randomvariables}]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+Functions that the text defines on a part of the line, and what is said of them there
+(\texttt{docs/writing.md}). Many words of the vocabulary are about functions on the whole
+line. Said of a function on a smaller set, a word is read on this set, or it is not read.
+\texttt{check.txt} has the readings and the findings.
+
+\section{Points of the domain}
+
+Near a point, only the points of the domain count: $\sqrt x$ is continuous at~$0$.
+
+\begin{theorem}
+Let $f(x)=\sqrt{x}$ for $x\ge0$. Then $f$ is continuous at $0$.
+\end{theorem}
+
+\begin{theorem}
+Let $f(x)=\lfloor x\rfloor$ for $x\ge0$. Then $f$ is not continuous at $1$.
+\end{theorem}
+
+\begin{theorem}
+Let $f(x)=\sqrt{x}$ for $x\ge0$. Then $f$ is not differentiable at $0$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon(0,\infty)\to\mathbb{R}$ be differentiable. Then $f$ is continuous at $1$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon[0,1]\to\mathbb{R}$ be a function that is not continuous at $0$. Then $f$ is not continuous.
+\end{theorem}
+
+A minimizer is compared with the points of the domain, and it is one of them.
+
+\begin{theorem}
+Let $f(x)=x$ for $x\in[0,1]$. Then $0$ is a minimizer of $f$.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon[0,1]\to\mathbb{R}$ be a function. If $c$ is a minimizer of $f$, then $f(c)\le f(0)$.
+\end{theorem}
+
+\begin{theorem}
+Let $f(x)=x^2-2x$ for $x\in[1,2]$. Then $2$ is not a local maximizer of $f$.
+\end{theorem}
+
+Words about the derivative are read on open sets.
+
+\begin{theorem}
+Let $f(x)=x\ln x$ for $x>0$. Then $\frac1e$ is a critical point of $f$.
+\end{theorem}
+
+\begin{theorem}
+Let $f(x)=x^3$ for $x\ge0$. Then $0$ is an inflection point of $f$.
+\end{theorem}
+
+An antiderivative has the derivative within the domain.
+
+\begin{theorem}
+Let $f\colon[0,1]\to\mathbb{R}$ be continuous. Then there is a function $F\colon[0,1]\to\mathbb{R}$ such that $F$ is an antiderivative of $f$.
+\end{theorem}
+
+\section{Functions made of functions}
+
+A function that is written with other functions is defined where they are.
+
+\begin{theorem}
+Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Let $h=2f$. Then $h$ is continuous.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon[0,1]\to\mathbb{R}$ and $g\colon[0,2]\to\mathbb{R}$ be continuous functions. Let $h(x)=f(x)+g(x)$. Then $h$ is continuous.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon[0,1]\to[0,1]$ and $g\colon[0,1]\to\mathbb{R}$ be continuous functions. Let $h=g\circ f$. Then $h$ is continuous.
+\end{theorem}
+
+\begin{theorem}
+Let $f(x)=\ln x$ for $x>0$. Let $h=2f$. Then $h$ is increasing.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Let $h(x)=f(1-x)$. Then $h$ is continuous.
+\end{theorem}
+
+\begin{theorem}
+Let $a<b$ and let $f\colon[a,b]\to\mathbb{R}$ be a continuous function. Let $h(x)=f(x)^2$. Then $h$ is continuous.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Let $F(x)=\int_0^xf(t)\,dt$. Then $F$ is continuous.
+\end{theorem}
+
+Functions without a name, and the functions of a family, have their domains too.
+
+\begin{theorem}
+Let $a>0$. The function $x\mapsto\frac1x$ is decreasing on $[a,\infty)$.
+\end{theorem}
+
+\begin{theorem}
+For $c>0$, let $f_c(x)=cx$ for $x\in[0,1]$. Then $f_c$ is bounded.
+\end{theorem}
+
+\begin{theorem}
+For $c>0$, let $f_c\colon[0,1]\to\mathbb{R}$ be defined by $f_c(x)=x-c$. Then $c$ is not a zero of $f_c$.
+\end{theorem}
+
+The composition $f\circ g$ asks for values of $g$ where $f$ is defined: the claim has this
+as a condition, which is false for the first theorem.
+
+\begin{theorem}
+Let $f(x)=\ln x$ and let $g(x)=x^2$. Then $f\circ g$ is continuous.
+\end{theorem}
+
+\begin{theorem}
+Let $f(x)=\ln x$ and let $g(x)=x^2+1$. Then $f\circ g$ is continuous.
+\end{theorem}
+
+Where the formula does not say simply for which arguments it is meant, a word that is said
+on the whole domain is not read.
+
+\begin{theorem}
+Let $f\colon[0,1]\to\mathbb{R}$ be a continuous function. Let $M(x)=\sup_{t\le x}f(t)$. Then $M$ is continuous.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon(0,1]\to\mathbb{R}$ be a continuous function. Let $F(x)=\int_0^xf(t)\,dt$. Then $F$ is continuous.
+\end{theorem}
+
+\section{Ranges of the argument}
+
+A range about the argument of a function, which the statement does not name, says where the
+statement holds.
+
+\begin{theorem}
+Let $f(x)=x^3$. Then $f$ is positive for $x>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $f(x)=x^2$. For $x\in[0,1]$, the function $f$ is increasing.
+\end{theorem}
+
+\begin{theorem}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function that vanishes for $x<0$. Then $f(-1)=0$.
+\end{theorem}
+
+\begin{theorem}
+Let $f$ and $g$ be functions. Suppose that $f=g$ for all $x>0$. Then $f(2)=g(2)$.
+\end{theorem}
+
+\begin{theorem}
+Let $f(x)=x^2$. Then $f$ is increasing for all $x\ge0$ and decreasing for all $x\le0$.
+\end{theorem}
+
+\begin{theorem}
+Let $f$ be a function that is constant for $x>0$. Then $f(1)=f(2)$.
+\end{theorem}
+
+\begin{theorem}
+The function $f(x)=|x|$ is differentiable for $x\ne0$.
+\end{theorem}
+
+A letter that the text has introduced stays what it is.
+
+\begin{theorem}
+Let $a$ be a real number and let $f(x)=ax$. Then $f$ is increasing for $a>0$.
+\end{theorem}
+
+Continuous for $x\ge0$ can mean at each of these points or on the set, and the letter of a
+sequence is no argument of a function.
+
+\begin{theorem}
+Let $f(x)=\sqrt{|x|}$. Then $f$ is continuous for $x\ge0$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence. If $a$ is positive for $m>0$, then $a_1>0$.
+\end{theorem}
+
+A range about two statements, one of which names the letter, may be meant for this one alone.
+A function can be decreasing on each side of a point and not on both together.
+
+\begin{theorem}
+Let $f(x)=x^3$. For every $x>0$, $f(x)>0$ and $f$ is increasing.
+\end{theorem}
+
+\begin{theorem}
+Let $f(x)=\frac1x$ for $x\ne0$. Then $f$ is decreasing for $x\ne0$.
+\end{theorem}
+
+\begin{definition}
+A function $f\colon\mathbb{R}\to\mathbb{R}$ is called \emph{causal} if it vanishes for $t<0$.
+\end{definition}
+
+\begin{theorem}
+Every causal function $f$ satisfies $f(-1)=0$.
+\end{theorem}
+
+\section{Distributions and densities}
+
+The mean of a distribution on $\mathbb{N}_0$ is a sum, and the mean of a density is an integral.
+
+\begin{theorem}
+Let $p$ be a probability distribution on $\mathbb{N}_0$. Then the mean of $p$ is nonnegative.
+\end{theorem}
+
+\begin{theorem}
+Let $p$ be the Poisson distribution with mean $2$. Then the mean of $p$ is $2$.
+\end{theorem}
+
+\begin{theorem}
+Let $p$ be the Poisson distribution with mean $2$. Then the variance of the distribution $p$ is $2$.
+\end{theorem}
+
+\begin{theorem}
+Let $p(k)=2^{-k-1}$ for $k\in\mathbb{N}_0$. Then $p$ is a probability distribution on $\mathbb{N}_0$.
+\end{theorem}
+
+\begin{theorem}
+Let $p$ and $q$ be probability distributions on $\mathbb{N}_0$. Then the total variation distance between $p$ and $q$ is at most $1$.
+\end{theorem}
+
+\begin{theorem}
+Let $f$ be the standard normal density. Then the mean of the density $f$ is $0$.
+\end{theorem}
+
+\begin{theorem}
+Let $f(x)=e^{-x}$ for $x\ge0$. Then $f$ is a probability density.
+\end{theorem}
+
+Words of the one kind are not read for functions of the other.
+
+\begin{theorem}
+Let $f$ be the standard normal density. Then the mean of $f$ is $0$.
+\end{theorem}
+
+\begin{theorem}
+Let $p$ be a probability distribution on $\mathbb{N}_0$. Then the variance of $p$ is nonnegative.
+\end{theorem}
+
+\begin{theorem}
+Let $p$ and $q$ be probability distributions on $\mathbb{N}_0$. Then $p$ is stochastically smaller than $q$.
+\end{theorem}
+
+An event is a measurable set of outcomes.
+
+\begin{theorem}
+Let $A$ be an event. Then $P(A^c)=1-P(A)$.
+\end{theorem}
+
+\section{Multiples}
+
+Multiples, divisors and congruences are about integers.
+
+\begin{theorem}
+Let $x$ be a real number such that $x=2k\pi$ for some integer $k$. Then $\cos x=1$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a multiple of $6$. Then $x$ is even.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be an integer and let $x$ be a multiple of $a$. Then $x^2$ is divisible by $a^2$.
+\end{theorem}
+
+No number is a multiple of $2\pi$ in this sense, and the text has to say that $a$ is an integer.
+
+\begin{theorem}
+Let $x$ be a multiple of $2\pi$. Then $\cos x=1$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ and $y$ be real numbers with $x\equiv y\pmod{2\pi}$. Then $\cos x=\cos y$.
+\end{theorem}
+
+\begin{theorem}
+Let $a>0$ and let $x$ be a multiple of $a$. Then $x^2\ge0$.
+\end{theorem}
+
+\end{document}

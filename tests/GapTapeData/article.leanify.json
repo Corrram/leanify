@@ -107,7 +107,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTapeData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTapeData.Proofs",
  "definitions": [],
  "claims":
@@ -143,7 +143,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{HeadDirection},\\ \\forall y\\in \\operatorname{HeadDirection},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in \\operatorname{WorkTape}(Z),\\ \\forall t\\in \\operatorname{WorkTape}(Z),\\ y=\\operatorname{ReverseTapeDirection}(x)\\Rightarrow t=\\operatorname{ShiftTapeHead}(s)(x)\\Rightarrow \\operatorname{ShiftTapeHead}(t)(y)=s",
+   "\\forall x\\in \\operatorname{HeadDirection},\\ \\forall y\\in \\operatorname{HeadDirection},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in \\operatorname{WorkTape}(Z),\\ \\forall t\\in \\operatorname{WorkTape}(Z),\\ y=\\operatorname{ReverseTapeDirection}(x)\\land t=\\operatorname{ShiftTapeHead}(s)(x)\\Rightarrow \\operatorname{ShiftTapeHead}(t)(y)=s",
    "rank": 0,
    "premises": [],
    "note": "",

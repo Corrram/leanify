@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDependentEvaluations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDependentEvaluations.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DEZEval}=\\operatorname{DEZCounit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDEZSourceOf}(X),\\ \\operatorname{DEZEval}(y)=\\operatorname{DEZCounit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DEZCoeval}=\\operatorname{DEZUnit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDEZTargetOf}(X),\\ \\operatorname{DEZCoeval}(y)=\\operatorname{DEZUnit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DEZCurry}=\\operatorname{DEZAdjoint}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDEZArrowOf}(X),\\ \\operatorname{DEZCurry}(y)=\\operatorname{DEZAdjoint}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DEZUncurried}=\\operatorname{DEZInitial}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDEZArrowOf}(X),\\ \\operatorname{DEZUncurried}(y)=\\operatorname{DEZInitial}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

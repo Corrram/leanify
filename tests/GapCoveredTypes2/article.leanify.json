@@ -445,7 +445,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapCoveredTypes2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoveredTypes2.Proofs",
  "definitions": [],
  "claims":
@@ -457,7 +457,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{GCDMonoid}(X)\\Rightarrow \\gcd=\\gcd",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{GCDMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\gcd(y)=\\gcd(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -566,7 +566,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\operatorname{gcdA}=\\operatorname{gcdA}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{gcdA}(y)=\\operatorname{gcdA}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -631,7 +631,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\text{ with }\\operatorname{AnalyticAt}(s)(t),\\ \\operatorname{AnalyticAt}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\text{ with }\\operatorname{AnalyticAt}_{X}(s)(t),\\ \\operatorname{AnalyticAt}_{X}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -653,7 +653,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in X\\text{ with }(\\exists s\\in X,\\ y(s)\\land \\neg (s=z)),\\ \\exists t\\in X,\\ (s\\mapsto y(s)\\land \\neg (s=z))(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in X\\text{ with }(\\exists s\\in X,\\ y(s)\\land \\neg (s=z)),\\ \\exists t\\in X,\\ y(t)\\land \\neg (t=z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -696,7 +696,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(s),\\ \\operatorname{Finite}((t\\mapsto \\exists a\\in Y,\\ s(a)\\land z(a,t)))\\Rightarrow \\operatorname{Finite}((t\\mapsto \\exists a\\in Y,\\ s(a)\\land z(a,t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(s),\\ \\operatorname{Finite}(a\\mapsto \\exists b\\in Y,\\ s(b)\\land z(b,a))\\Rightarrow \\operatorname{Finite}(a\\mapsto \\exists b\\in Y,\\ s(b)\\land z(b,a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -718,7 +718,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y\\text{ with }t(a),\\ \\operatorname{AnalyticWithinAt}(s)(t)(a)\\Rightarrow \\operatorname{AnalyticWithinAt}(s)(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y\\text{ with }t(a),\\ \\operatorname{AnalyticWithinAt}_{X}(s)(t)(a)\\Rightarrow \\operatorname{AnalyticWithinAt}_{X}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -740,7 +740,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in X\\text{ with }(\\exists s\\in X,\\ s=z\\lor y(s)),\\ \\exists t\\in X,\\ (s\\mapsto s=z\\lor y(s))(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in X\\text{ with }(\\exists s\\in X,\\ s=z\\lor y(s)),\\ \\exists t\\in X,\\ t=z\\lor y(t)",
    "rank": 0,
    "premises": [],
    "note": "",

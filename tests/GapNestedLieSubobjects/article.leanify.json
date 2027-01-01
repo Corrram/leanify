@@ -172,7 +172,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapNestedLieSubobjects",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNestedLieSubobjects.Proofs",
  "definitions": [],
  "claims":

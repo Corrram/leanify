@@ -94,7 +94,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSetGluing",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSetGluing.Proofs",
  "definitions": [],
  "claims":
@@ -105,7 +105,8 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SVtFirst}=\\operatorname{SVtSecond}",
+   "reading":
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JFSVtPullOf}(X),\\ \\operatorname{SVtFirst}(y)=\\operatorname{SVtSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -263,7 +263,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJA76",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA76.Proofs",
  "definitions": [],
  "claims":
@@ -276,7 +276,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall s\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }z=\\operatorname{JAUnivEnvOf}(t)\\land s=\\operatorname{JAUnivEnvOf}(a),\\ \\operatorname{JAUnivEnvSub}(\\operatorname{JAUnivEnvMul}(z)(s))(\\operatorname{JAUnivEnvMul}(s)(z))=\\operatorname{JAUnivEnvOf}([t,a])",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall s\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }z=\\operatorname{JAUnivEnvOf}_{X}(t)\\land s=\\operatorname{JAUnivEnvOf}_{X}(a),\\ \\operatorname{JAUnivEnvSub}(\\operatorname{JAUnivEnvMul}(z)(s))(\\operatorname{JAUnivEnvMul}(s)(z))=\\operatorname{JAUnivEnvOf}_{X}([t,a])",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -299,7 +299,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall s\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }[t,a]=0,\\ z=\\operatorname{JAUnivEnvOf}(t)\\land s=\\operatorname{JAUnivEnvOf}(a)\\Rightarrow \\operatorname{JAUnivEnvMul}(z)(s)=\\operatorname{JAUnivEnvMul}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall s\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }[t,a]=0,\\ z=\\operatorname{JAUnivEnvOf}_{X}(t)\\land s=\\operatorname{JAUnivEnvOf}_{X}(a)\\Rightarrow \\operatorname{JAUnivEnvMul}(z)(s)=\\operatorname{JAUnivEnvMul}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -322,7 +322,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ (\\forall b\\in Y,\\ \\forall p\\in Y,\\ s([b,p])=s(b)\\,s(p)-s(p)\\,s(b))\\Rightarrow a=\\operatorname{JAUnivEnvOf}(t)\\Rightarrow \\operatorname{JAUnivEnvLift}(a)(s)=s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}_{X}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ (\\forall b\\in Y,\\ \\forall p\\in Y,\\ s([b,p])=s(b)\\,s(p)-s(p)\\,s(b))\\land a=\\operatorname{JAUnivEnvOf}_{X}(t)\\Rightarrow \\operatorname{JAUnivEnvLift}(a)(s)=s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -346,7 +346,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}(s),\\ \\forall t\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall a\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall b\\in Z,\\ \\forall p\\in Z,\\ (\\forall q\\in Y,\\ \\forall w\\in Y,\\ s([q,w])=s(q)\\,s(w)-s(w)\\,s(q))\\Rightarrow b=\\operatorname{JAUnivEnvLift}(t)(s)\\land p=\\operatorname{JAUnivEnvLift}(a)(s)\\Rightarrow \\operatorname{JAUnivEnvLift}(\\operatorname{JAUnivEnvMul}(t)(a))(s)=b\\,p",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}_{X}(s),\\ \\forall t\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall a\\in \\operatorname{JAUnivEnvOf}(X)(Y),\\ \\forall b\\in Z,\\ \\forall p\\in Z,\\ (\\forall q\\in Y,\\ \\forall w\\in Y,\\ s([q,w])=s(q)\\,s(w)-s(w)\\,s(q))\\land b=\\operatorname{JAUnivEnvLift}(t)(s)\\land p=\\operatorname{JAUnivEnvLift}(a)(s)\\Rightarrow \\operatorname{JAUnivEnvLift}(\\operatorname{JAUnivEnvMul}(t)(a))(s)=b\\,p",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTransportedMonoidalUnitMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTransportedMonoidalUnitMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TrMoUnMaQMapped}=\\operatorname{TrMoUnMaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTrMoUnMaQInputOf}(X),\\ \\operatorname{TrMoUnMaQMapped}(y)=\\operatorname{TrMoUnMaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

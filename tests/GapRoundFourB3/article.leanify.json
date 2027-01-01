@@ -614,7 +614,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapRoundFourB3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRoundFourB3.Proofs",
  "definitions": [],
  "claims":
@@ -934,7 +934,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{UniqueFactorizationMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{num}(z),\\ s=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{UniqueFactorizationMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{num}_{X}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -956,7 +956,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall y\\in \\mathbb{R},\\ \\forall z\\in X\\text{ with }z=\\operatorname{ofReal}(y)(s\\mapsto \\top),\\ z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall y\\in \\mathbb{R},\\ \\forall z\\in X\\text{ with }z=\\operatorname{ofReal}(y)(X),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",

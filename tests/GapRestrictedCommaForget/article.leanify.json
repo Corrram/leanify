@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRestrictedCommaForget",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRestrictedCommaForget.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RsCmFgQUnderlying}=\\operatorname{RsCmFgQForget}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRsCmFgQInputOf}(X),\\ \\operatorname{RsCmFgQUnderlying}(y)=\\operatorname{RsCmFgQForget}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

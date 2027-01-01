@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCatJD66",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD66.Proofs",
  "definitions": [],
  "claims":
@@ -133,7 +133,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonoOverOf}(X)(T)\\land \\operatorname{JDIsMonoOver}(y)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDMonoOverOf}(X)(A)\\land \\operatorname{JDIsMonoOver}(z)\\Rightarrow \\forall b\\in \\operatorname{UFunctorOf}(T)(A),\\ \\forall p\\in \\operatorname{UFunctorOf}(A)(T),\\ \\operatorname{Mono}(s)\\Rightarrow b=(k\\in A\\to \\mathrm{Prop}\\,[(\\forall m\\in A,\\ k(m))\\land \\operatorname{JDMonoMapDom}(s)((q\\mapsto \\top))(k)]\\mapsto \\operatorname{JDMonoMap}(s)((q\\mapsto \\top))(k))(q\\mapsto \\top)\\Rightarrow p=(k\\in T\\to \\mathrm{Prop}\\,[(\\forall m\\in T,\\ k(m))\\land \\operatorname{JDMonoPullDom}(s)((q\\mapsto \\top))(k)]\\mapsto \\operatorname{JDMonoPull}(s)((q\\mapsto \\top))(k))(q\\mapsto \\top)\\Rightarrow \\operatorname{Adjunction}(b)(p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonoOverOf}(X)(T)\\land \\operatorname{JDIsMonoOver}_{T}(y)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDMonoOverOf}(X)(A)\\land \\operatorname{JDIsMonoOver}_{A}(z)\\Rightarrow \\forall b\\in \\operatorname{UFunctorOf}(T)(A),\\ \\forall p\\in \\operatorname{UFunctorOf}(A)(T),\\ \\operatorname{Mono}(s)\\land b=\\operatorname{JDMonoMap}(s)(T)(A)\\land p=\\operatorname{JDMonoPull}(s)(A)(T)\\Rightarrow \\operatorname{Adjunction}(b)(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -156,7 +156,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonoOverOf}(X)(T)\\land \\operatorname{JDIsMonoOver}(y)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDMonoOverOf}(X)(A)\\land \\operatorname{JDIsMonoOver}(z)\\Rightarrow \\forall b\\in \\operatorname{UFunctorOf}(T)(A),\\ \\forall p\\in \\operatorname{UFunctorOf}(A)(T),\\ \\operatorname{Mono}(s)\\Rightarrow b=(k\\in A\\to \\mathrm{Prop}\\,[(\\forall m\\in A,\\ k(m))\\land \\operatorname{JDMonoMapDom}(s)((q\\mapsto \\top))(k)]\\mapsto \\operatorname{JDMonoMap}(s)((q\\mapsto \\top))(k))(q\\mapsto \\top)\\Rightarrow p=(k\\in T\\to \\mathrm{Prop}\\,[(\\forall m\\in T,\\ k(m))\\land \\operatorname{JDMonoPullDom}(s)((q\\mapsto \\top))(k)]\\mapsto \\operatorname{JDMonoPull}(s)((q\\mapsto \\top))(k))(q\\mapsto \\top)\\Rightarrow \\operatorname{FullyFaithful}(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonoOverOf}(X)(T)\\land \\operatorname{JDIsMonoOver}_{T}(y)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDMonoOverOf}(X)(A)\\land \\operatorname{JDIsMonoOver}_{A}(z)\\Rightarrow \\forall b\\in \\operatorname{UFunctorOf}(T)(A),\\ \\forall p\\in \\operatorname{UFunctorOf}(A)(T),\\ \\operatorname{Mono}(s)\\land b=\\operatorname{JDMonoMap}(s)(T)(A)\\land p=\\operatorname{JDMonoPull}(s)(A)(T)\\Rightarrow \\operatorname{FullyFaithful}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -179,7 +179,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonoOverOf}(X)(T)\\land \\operatorname{JDIsMonoOver}(y)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDMonoOverOf}(X)(A)\\land \\operatorname{JDIsMonoOver}(z)\\Rightarrow \\forall b\\in \\operatorname{UFunctorOf}(T)(A),\\ \\forall p\\in \\operatorname{UFunctorOf}(A)(T),\\ \\operatorname{Mono}(s)\\Rightarrow b=(k\\in A\\to \\mathrm{Prop}\\,[(\\forall m\\in A,\\ k(m))\\land \\operatorname{JDMonoMapDom}(s)((q\\mapsto \\top))(k)]\\mapsto \\operatorname{JDMonoMap}(s)((q\\mapsto \\top))(k))(q\\mapsto \\top)\\Rightarrow p=(k\\in T\\to \\mathrm{Prop}\\,[(\\forall m\\in T,\\ k(m))\\land \\operatorname{JDMonoPullDom}(s)((q\\mapsto \\top))(k)]\\mapsto \\operatorname{JDMonoPull}(s)((q\\mapsto \\top))(k))(q\\mapsto \\top)\\Rightarrow \\operatorname{NatIso}(\\mathbf{1}_{q\\mapsto \\top})(p\\circ b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonoOverOf}(X)(T)\\land \\operatorname{JDIsMonoOver}_{T}(y)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDMonoOverOf}(X)(A)\\land \\operatorname{JDIsMonoOver}_{A}(z)\\Rightarrow \\forall b\\in \\operatorname{UFunctorOf}(T)(A),\\ \\forall p\\in \\operatorname{UFunctorOf}(A)(T),\\ \\operatorname{Mono}(s)\\land b=\\operatorname{JDMonoMap}(s)(T)(A)\\land p=\\operatorname{JDMonoPull}(s)(A)(T)\\Rightarrow \\operatorname{NatIso}(\\mathbf{1}_{T})(p\\circ b)",
    "rank": 0,
    "premises": [],
    "note": "",

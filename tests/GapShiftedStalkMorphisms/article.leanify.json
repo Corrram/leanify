@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapShiftedStalkMorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapShiftedStalkMorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ShiftedStalkEquiv}=\\operatorname{ShiftedStalkDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEExtClassOf}(X),\\ \\operatorname{ShiftedStalkEquiv}(y)=\\operatorname{ShiftedStalkDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ShiftedStalkAdd}=\\operatorname{ShiftedStalkDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEExtClassOf}(X),\\ \\operatorname{ShiftedStalkAdd}(y)=\\operatorname{ShiftedStalkDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ShiftedStalkLinear}=\\operatorname{ShiftedStalkDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEExtClassOf}(X),\\ \\operatorname{ShiftedStalkLinear}(y)=\\operatorname{ShiftedStalkDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

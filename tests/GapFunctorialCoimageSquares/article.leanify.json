@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFunctorialCoimageSquares",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFunctorialCoimageSquares.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{FnCoImQTopPath}=\\operatorname{FnCoImQBottomPath}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFnCoImQInputOf}(X),\\ \\operatorname{FnCoImQTopPath}(y)=\\operatorname{FnCoImQBottomPath}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

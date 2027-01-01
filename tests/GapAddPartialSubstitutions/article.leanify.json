@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAddPartialSubstitutions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddPartialSubstitutions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddPartialBefore}=\\operatorname{AddPartialAfter}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{AddPartialSubstitution}(X),\\ \\operatorname{AddPartialBefore}(y)=\\operatorname{AddPartialAfter}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

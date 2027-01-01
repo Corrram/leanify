@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapGroupAutomorphismsWithZero",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGroupAutomorphismsWithZero.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{PointedGroupUnits}=\\operatorname{PointedGroupRestriction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedPointedGroupAuto}(X),\\ \\operatorname{PointedGroupUnits}(y)=\\operatorname{PointedGroupRestriction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{PointedGroupExtended}=\\operatorname{PointedGroupRestriction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedPointedGroupAuto}(X),\\ \\operatorname{PointedGroupExtended}(y)=\\operatorname{PointedGroupRestriction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

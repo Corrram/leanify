@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCoveredNumbersArithmeticSpecialnumbers1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoveredNumbersArithmeticSpecialnumbers1.Proofs",
  "definitions": [],
  "claims":
@@ -187,7 +187,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\to \\mathbb{R},\\ (t\\in \\mathbb{R}\\,[t\\in \\mathbb{Z}\\land 0<t]\\mapsto \\sum_{a=1}^{t}\\begin{cases}x(a)\\,y(\\frac{t}{a})&\\exists b\\in \\mathbb{R},\\ b\\in \\mathbb{Z}\\land t=a\\,b\\\\0&\\text{otherwise}\\end{cases})=(t\\in \\mathbb{R}\\,[t\\in \\mathbb{Z}\\land 0<t]\\mapsto \\sum_{a=1}^{t}\\begin{cases}x(a)\\,y(\\frac{t}{a})&\\exists b\\in \\mathbb{R},\\ b\\in \\mathbb{Z}\\land t=a\\,b\\\\0&\\text{otherwise}\\end{cases})",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\to \\mathbb{R},\\ (z\\in \\mathbb{R}\\,[z\\in \\mathbb{Z}\\land 0<z]\\mapsto \\sum_{s=1}^{z}(\\begin{cases}x(s)\\,y(\\frac{z}{s})&\\exists t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\land z=s\\,t\\\\0&\\text{otherwise}\\end{cases}))=(z\\in \\mathbb{R}\\,[z\\in \\mathbb{Z}\\land 0<z]\\mapsto \\sum_{s=1}^{z}(\\begin{cases}x(s)\\,y(\\frac{z}{s})&\\exists t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\land z=s\\,t\\\\0&\\text{otherwise}\\end{cases}))",
    "rank": 0,
    "premises": [],
    "note": "",

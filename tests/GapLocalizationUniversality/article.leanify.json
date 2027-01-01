@@ -393,7 +393,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapLocalizationUniversality",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLocalizationUniversality.Proofs",
  "definitions": [],
  "claims":
@@ -542,7 +542,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{LocalizationWitness}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{LocalizationSupported}(z)\\Rightarrow \\operatorname{LocalizationWitnessScalars}(s)(z)=\\operatorname{LocalizationWitnessScalars}(t)(z)\\Rightarrow s=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{LocalizationWitness}(X)(Y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{LocalizationSupported}(z)\\land \\operatorname{LocalizationWitnessScalars}(s)(z)=\\operatorname{LocalizationWitnessScalars}(t)(z)\\Rightarrow s=t",
    "rank": 0,
    "premises": [],
    "note": "",

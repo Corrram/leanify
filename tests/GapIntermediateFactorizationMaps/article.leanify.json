@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIntermediateFactorizationMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIntermediateFactorizationMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{InFaMpQMapped}=\\operatorname{InFaMpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFInFaMpQInputOf}(X),\\ \\operatorname{InFaMpQMapped}(y)=\\operatorname{InFaMpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

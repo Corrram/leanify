@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSheafPresentationComparison",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSheafPresentationComparison.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TransportedRelationsComposite}=\\operatorname{TransportedRelationsZero}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{PresentationTransport}(X),\\ \\operatorname{TransportedRelationsComposite}(y)=\\operatorname{TransportedRelationsZero}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TransportedGeneratorPresentation}=\\operatorname{TransportedGeneratorComparison}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{PresentationTransport}(X),\\ \\operatorname{TransportedGeneratorPresentation}(y)=\\operatorname{TransportedGeneratorComparison}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

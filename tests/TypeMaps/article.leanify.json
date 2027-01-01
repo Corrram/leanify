@@ -1316,7 +1316,7 @@
    "claims": [51]}],
  "notDefined": [],
  "namespace": "TypeMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "TypeMaps.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -1368,7 +1368,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{Injective}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{Injective}(t),\\ \\operatorname{Injective}((a\\mapsto t(s(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{Injective}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{Injective}(t),\\ \\operatorname{Injective}(b\\mapsto t(s(b)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1478,7 +1478,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow z(s)(a)),\\ \\forall a\\in Y\\text{ with }t(a),\\ z(b\\mapsto \\top)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow z(s)(a)),\\ \\forall a\\in Y\\text{ with }t(a),\\ z(X)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1544,7 +1544,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{Continuous}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{Continuous}(t),\\ \\operatorname{Continuous}((a\\mapsto t(s(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{Continuous}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{Continuous}(t),\\ \\operatorname{Continuous}(b\\mapsto t(s(b)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1720,7 +1720,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{GroupHom}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{GroupHom}(t),\\ \\operatorname{GroupHom}((a\\mapsto t(s(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{GroupHom}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{GroupHom}(t),\\ \\operatorname{GroupHom}(b\\mapsto t(s(b)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2259,7 +2259,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{Monotone}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{Monotone}(t),\\ \\operatorname{Monotone}((a\\mapsto t(s(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{Monotone}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{Monotone}(t),\\ \\operatorname{Monotone}(b\\mapsto t(s(b)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2366,7 +2366,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\operatorname{Isomorphic}(X,Y)\\Rightarrow \\operatorname{Isomorphic}(Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\land \\operatorname{Isomorphic}(X,Y)\\Rightarrow \\operatorname{Isomorphic}(Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2388,7 +2388,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{Isomorphic}(X,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{RingIsomorphic}(X,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2409,7 +2409,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\operatorname{Homeomorphic}(X,Y)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\operatorname{CompactSpace}(Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Homeomorphic}(X,Y)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\operatorname{CompactSpace}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2431,7 +2431,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\operatorname{Isometric}(X,Y)\\Rightarrow \\operatorname{Homeomorphic}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{Isometric}(X,Y)\\Rightarrow \\operatorname{Homeomorphic}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2453,7 +2453,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\operatorname{Isomorphic}(Y,Z,X)\\Rightarrow \\operatorname{Isomorphic}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LinearlyIsomorphic}(Y,Z,X)\\Rightarrow \\operatorname{LinearlyIsomorphic}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2475,7 +2475,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\operatorname{Isomorphic}(X,Y)\\land \\operatorname{Isomorphic}(Y,Z)\\Rightarrow \\operatorname{Isomorphic}(X,Z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\land \\operatorname{Isomorphic}(X,Y)\\land \\operatorname{Isomorphic}(Y,Z)\\Rightarrow \\operatorname{Isomorphic}(X,Z)",
    "rank": 0,
    "premises": [],
    "note": "",

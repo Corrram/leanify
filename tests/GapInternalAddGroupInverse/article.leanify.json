@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalAddGroupInverse",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInternalAddGroupInverse.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3309QMapped}=\\operatorname{NewCat3309QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3309QInputOf}(X),\\ \\operatorname{NewCat3309QMapped}(y)=\\operatorname{NewCat3309QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

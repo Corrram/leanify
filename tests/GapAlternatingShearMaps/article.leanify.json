@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAlternatingShearMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAlternatingShearMaps.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{ModuleAlternatingDesc}=\\operatorname{ModuleAlternatingComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{ModuleAlternatingInput}(X),\\ \\operatorname{ModuleAlternatingDesc}(y)=\\operatorname{ModuleAlternatingComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{ModuleAlternatingComposite}=\\operatorname{ModuleAlternatingDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{ModuleAlternatingInput}(X),\\ \\operatorname{ModuleAlternatingComposite}(y)=\\operatorname{ModuleAlternatingDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

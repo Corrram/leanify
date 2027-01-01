@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMulCongruencePullbacks",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulCongruencePullbacks.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\operatorname{MulMarkedPullbackSurj}=\\operatorname{MulMarkedPullbackCong}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulMarkedPullback}(X)(Y),\\ \\operatorname{MulMarkedPullbackSurj}(z)=\\operatorname{MulMarkedPullbackCong}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\operatorname{MulMarkedPullbackRange}=\\operatorname{MulMarkedPullbackCong}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulMarkedPullback}(X)(Y),\\ \\operatorname{MulMarkedPullbackRange}(z)=\\operatorname{MulMarkedPullbackCong}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\operatorname{MulMarkedPullbackKernel}=\\operatorname{MulMarkedPullbackCong}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulMarkedPullback}(X)(Y),\\ \\operatorname{MulMarkedPullbackKernel}(z)=\\operatorname{MulMarkedPullbackCong}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

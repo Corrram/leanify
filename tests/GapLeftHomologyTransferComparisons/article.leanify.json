@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapLeftHomologyTransferComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftHomologyTransferComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{LeftHomologyTransferForward}=\\operatorname{LeftHomologyTransferForwardIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{LeftHomologyTransferDiagram}(X),\\ \\operatorname{LeftHomologyTransferForward}(y)=\\operatorname{LeftHomologyTransferForwardIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{LeftHomologyTransferBackward}=\\operatorname{LeftHomologyTransferBackwardIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{LeftHomologyTransferDiagram}(X),\\ \\operatorname{LeftHomologyTransferBackward}(y)=\\operatorname{LeftHomologyTransferBackwardIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{RightHomologyTransferForward}=\\operatorname{RightHomologyTransferForwardIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{RightHomologyTransferDiagram}(X),\\ \\operatorname{RightHomologyTransferForward}(y)=\\operatorname{RightHomologyTransferForwardIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{RightHomologyTransferBackward}=\\operatorname{RightHomologyTransferBackwardIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{RightHomologyTransferDiagram}(X),\\ \\operatorname{RightHomologyTransferBackward}(y)=\\operatorname{RightHomologyTransferBackwardIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

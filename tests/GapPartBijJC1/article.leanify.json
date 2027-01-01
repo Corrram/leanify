@@ -393,7 +393,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapPartBijJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPartBijJC1.Proofs",
  "definitions": [],
  "claims":
@@ -561,7 +561,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in \\operatorname{JCPartBijOf}(X)(Y),\\ \\forall t\\in \\operatorname{JCPartBijOf}(Y)(Z),\\ \\forall a\\in \\operatorname{JCPartBijOf}(X)(Z),\\ \\forall b\\in X,\\ \\forall p\\in Y,\\ \\forall q\\in Z,\\ a=\\operatorname{PartBijTrans}(t)(s)\\Rightarrow \\operatorname{PartBijSends}(s)(p)(b)\\land \\operatorname{PartBijSends}(t)(q)(p)\\Rightarrow \\operatorname{PartBijSends}(a)(q)(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in \\operatorname{JCPartBijOf}(X)(Y),\\ \\forall t\\in \\operatorname{JCPartBijOf}(Y)(Z),\\ \\forall a\\in \\operatorname{JCPartBijOf}(X)(Z),\\ \\forall b\\in X,\\ \\forall p\\in Y,\\ \\forall q\\in Z,\\ a=\\operatorname{PartBijTrans}(t)(s)\\land \\operatorname{PartBijSends}(s)(p)(b)\\land \\operatorname{PartBijSends}(t)(q)(p)\\Rightarrow \\operatorname{PartBijSends}(a)(q)(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -606,7 +606,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Nontrivial}(Z)\\Rightarrow \\forall s\\in \\operatorname{JCPartBijOf}(X)(Y),\\ \\forall t\\in X\\to Y\\to Z,\\ \\forall a\\in X,\\ \\forall b\\in Y\\text{ with }t=\\operatorname{PartBijMatrix}(s)(p\\mapsto \\top)\\land \\operatorname{PartBijSends}(s)(b)(a),\\ t(a,b)=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Nontrivial}(Z)\\Rightarrow \\forall s\\in \\operatorname{JCPartBijOf}(X)(Y),\\ \\forall t\\in X\\to Y\\to Z,\\ \\forall a\\in X,\\ \\forall b\\in Y\\text{ with }t=\\operatorname{PartBijMatrix}(s)(Z)\\land \\operatorname{PartBijSends}(s)(b)(a),\\ t(a,b)=1",
    "rank": 0,
    "premises": [],
    "note": "",

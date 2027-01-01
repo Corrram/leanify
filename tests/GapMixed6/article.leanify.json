@@ -289,7 +289,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapMixed6",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMixed6.Proofs",
  "definitions": [],
  "claims":
@@ -390,7 +390,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{fixedBy}(z)(b\\mapsto \\top)(a)),\\ t(s)\\Rightarrow z\\,s=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{fixedBy}(z)(Y)(a)),\\ t(s)\\Rightarrow z\\,s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -413,7 +413,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{fixedBy}(z)(a\\mapsto \\top)(t)),\\ \\forall t\\in Y\\text{ with }s(t),\\ s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{fixedBy}(z)(Y)(t)),\\ \\forall t\\in Y\\text{ with }s(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -536,7 +536,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapCatOZ5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatOZ5.Proofs",
  "definitions": [],
  "claims":
@@ -618,7 +618,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{IsClosedUnderLimitsOfShape}(s)(a\\mapsto \\top)\\Rightarrow \\operatorname{limitsOfShape}(a\\mapsto \\top)(s)(t)\\Rightarrow s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{IsClosedUnderLimitsOfShape}(s)(Y)\\land \\operatorname{limitsOfShape}(Y)(s)(t)\\Rightarrow s(t)",
    "rank": 0,
    "premises": [],
    "note": "",

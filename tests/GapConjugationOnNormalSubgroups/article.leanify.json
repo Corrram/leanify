@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapConjugationOnNormalSubgroups",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConjugationOnNormalSubgroups.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{NormalConjugationValue}=\\operatorname{NormalConjugationAmbient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{NormalConjugationMark}(X),\\ \\operatorname{NormalConjugationValue}(y)=\\operatorname{NormalConjugationAmbient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

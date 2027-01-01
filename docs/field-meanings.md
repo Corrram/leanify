@@ -128,7 +128,9 @@ Further fields cover other branches of mathematics:
   finite, Noetherian, algebraically closed, Hausdorff, compact, connected, complete; the
   order of a group and of an element, index, centre, exponent, Sylow numbers,
   characteristic, dimension; cyclic, symmetric, alternating and dihedral groups, the Klein
-  four-group, direct products (also loaded as `groups`, `rings`, `spaces`);
+  four-group, direct products (also loaded as `groups`, `rings`, `spaces`). A numeral is an
+  element where it stands beside one. A formula with numerals alone (`a field with $1+1=0$`)
+  gets a finding here: write `Let $e$ be the identity of $K$.` and `$e+e=0$`;
 * `means`: the arithmetic, geometric, harmonic, quadratic, contraharmonic, Heronian,
   centroidal, logarithmic and identric means of two numbers, the power and Lehmer means of
   order `p`, each defined for the numbers its formula needs;
@@ -387,11 +389,13 @@ Further fields cover other branches of mathematics:
 `leanify fields article.tex` tries every field on an article and names those that read
 more of it, with the line for the preamble.
 
-An article that names no field is read with all of them (`vocab=math` is the default; an article
-with a certificate keeps the fields of its certificate). `vocab=core` is the core vocabulary alone.
+An article that names no field is read with all of them, `vocab=general`, and with `vocab=math`
+if its text names a copula, a coupling or the unit square
+([Loading `math`](library-guide.md#loading-math) says how the two differ). An article with a
+certificate keeps the fields of its certificate. `vocab=core` is the core vocabulary alone.
 
 A *bundle* names several fields (`vocab=probability`, `vocab=algebra`, …), and the bundles
-form a tree ([Libraries](libraries.md#the-tree-of-libraries) draws it): `math` has every
+form a tree ([Libraries](library-guide.md#the-tree-of-libraries) draws it): `math` has every
 field, and its seven *realms* are the branches of mathematics, `analysis`, `algebra`,
 `topology`, `numerics`, `stochastic`, `discrete` and `numbertheory`. A bundle has no words
 of its own: the article is read with its fields. No two fields of a bundle give a phrase

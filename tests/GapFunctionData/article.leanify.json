@@ -133,7 +133,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFunctionData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFunctionData.Proofs",
  "definitions": [],
  "claims":
@@ -168,7 +168,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in \\operatorname{PullbackPointOf}(Y)(X)\\text{ with }\\operatorname{PullbackLeftMap}(z)(t)\\land \\operatorname{PullbackRightMap}(s)(t),\\ \\forall a\\in X,\\ \\forall b\\in X,\\ a=\\operatorname{PointLeft}(t)\\Rightarrow b=\\operatorname{PointRight}(t)\\Rightarrow z(a)=s(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in \\operatorname{PullbackPointOf}(Y)(X)\\text{ with }\\operatorname{PullbackLeftMap}(z)(t)\\land \\operatorname{PullbackRightMap}(s)(t),\\ \\forall a\\in X,\\ \\forall b\\in X,\\ a=\\operatorname{PointLeft}(t)\\land b=\\operatorname{PointRight}(t)\\Rightarrow z(a)=s(b)",
    "rank": 0,
    "premises": [],
    "note": "",

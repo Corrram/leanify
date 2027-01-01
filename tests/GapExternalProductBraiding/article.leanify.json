@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExternalProductBraiding",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExternalProductBraiding.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{ExtPrBQSwap}=\\operatorname{ExtPrBQFlip}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFExtPrBQInputOf}(X),\\ \\operatorname{ExtPrBQSwap}(y)=\\operatorname{ExtPrBQFlip}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

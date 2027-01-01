@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCylinderEndpointProjection",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCylinderEndpointProjection.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3220QMapped}=\\operatorname{NewCat3220QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3220QInputOf}(X),\\ \\operatorname{NewCat3220QMapped}(y)=\\operatorname{NewCat3220QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

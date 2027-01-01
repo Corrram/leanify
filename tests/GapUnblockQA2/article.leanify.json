@@ -120,7 +120,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockQA2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockQA2.Proofs",
  "definitions": [],
  "claims":
@@ -133,7 +133,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsAffineSubspace}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }\\operatorname{QASSameSide}(s)(a)(t),\\ \\operatorname{QAWSameSide}(s)(a)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsAffineSubspace}_{X,Y}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }\\operatorname{QASSameSide}_{X,Y}(s)(a)(t),\\ \\operatorname{QAWSameSide}_{X,Y}(s)(a)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -155,7 +155,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsAffineSubspace}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }\\operatorname{QASSameSide}(s)(a)(t),\\ \\operatorname{QASSameSide}(s)(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsAffineSubspace}_{X,Y}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }\\operatorname{QASSameSide}_{X,Y}(s)(a)(t),\\ \\operatorname{QASSameSide}_{X,Y}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -178,7 +178,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsAffineSubspace}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }\\operatorname{QASOppSide}(s)(a)(t),\\ \\operatorname{QAWOppSide}(s)(a)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsAffineSubspace}_{X,Y}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }\\operatorname{QASOppSide}_{X,Y}(s)(a)(t),\\ \\operatorname{QAWOppSide}_{X,Y}(s)(a)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -200,7 +200,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsAffineSubspace}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }\\operatorname{QASOppSide}(s)(a)(t),\\ \\operatorname{QASOppSide}(s)(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsAffineSubspace}_{X,Y}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }\\operatorname{QASOppSide}_{X,Y}(s)(a)(t),\\ \\operatorname{QASOppSide}_{X,Y}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

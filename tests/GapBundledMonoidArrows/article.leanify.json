@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBundledMonoidArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBundledMonoidArrows.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{BuMoArQBundled}=\\operatorname{BuMoArQGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBuMoArQInputOf}(X),\\ \\operatorname{BuMoArQBundled}(y)=\\operatorname{BuMoArQGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

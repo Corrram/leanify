@@ -31,8 +31,6 @@ abbrev sq : Ty := I01 ⟶ I01 ⟶ .real
 abbrev self : Ty := I01 ⟶ I01
 
 /-- Constant indices (in this vocabulary). -/
-def distFn : Nat := 0
-def distFnUniform : Nat := 1
 def probMeasure : Nat := 2
 def measUniform : Nat := 3
 /-- The constants of the type `[0,1]`: the number of a point, the point of a number,
@@ -125,11 +123,70 @@ def fn1 (body : Tm) : Tm := .lam (I01 ⟶ .real) .tt body
 /-- The real number of a point of `[0,1]`. -/
 def v1 (x : Tm) : Tm := .app (.const val) x
 
-/-- Monotone (`strict`: strictly; `down`: decreasing) real functions on `[0,1]`. -/
-def mono (strict down : Bool) : Tm :=
+/-- The value of a function on `[0,1]` at a point, as a number: of a real function, or of a map of `[0,1]` to itself (`own`). -/
+def at1 (own : Bool) (f x : Tm) : Tm := if own then v1 (.app f x) else .app f x
+
+/-- Monotone (`strict`: strictly; `down`: decreasing), of the function `loc 0` on `[0,1]`. -/
+def monoBody (own strict down : Bool) : Tm :=
   let hyp := if strict then Tm.lt (v1 (.loc 1)) (v1 (.loc 0)) else .le (v1 (.loc 1)) (v1 (.loc 0))
-  let (a, b) := if down then (Tm.app (.loc 2) (.loc 0), Tm.app (.loc 2) (.loc 1)) else (.app (.loc 2) (.loc 1), .app (.loc 2) (.loc 0))
-  fn1 (.all I01 (.all I01 (.imp hyp (if strict then .lt a b else .le a b))))
+  let (a, b) := if down then (at1 own (.loc 2) (.loc 0), at1 own (.loc 2) (.loc 1)) else (at1 own (.loc 2) (.loc 1), at1 own (.loc 2) (.loc 0))
+  .all I01 (.all I01 (.imp hyp (if strict then .lt a b else .le a b)))
+
+/-- Monotone real functions on `[0,1]`. -/
+def mono (strict down : Bool) : Tm := fn1 (monoBody false strict down)
+
+/-- A property that the core has of a real function and a set (`convex`, `differentiable`), of the function `loc 0` on `[0,1]`: said of the
+function of the numbers of `[0,1]`, `0` elsewhere, on `[0,1]`. -/
+def onUnit (own : Bool) (p : Prim) : Tm :=
+  let unit : Tm := .and (.le (.num 0) (.loc 0)) (.le (.loc 0) (.num 1))
+  .app (.app (.prim p) (.lam .real .tt (.cases unit (at1 own (.loc 1) (.app (.const point) (.loc 0))) (.num 0)))) (.lam .real .tt unit)
+
+/-- An adjective of the functions on `[0,1]`, of the real ones (`own = false`) and of the maps of `[0,1]` to itself, from what it says of the function
+`loc 0`. -/
+def said (words : Phrase) (owns : List Bool) (body : Bool → Tm) (doc : String) : List Modifier :=
+  owns.map fun own =>
+    let ty : Ty := if own then self else (I01 ⟶ .real)
+    { phrase := words, prenominal := true, ty, pred := .lam ty .tt (body own), doc }
+
+/-- What is said of every value of the function `loc 0`. -/
+def everywhere (p : Tm → Tm) (own : Bool) : Tm := .all I01 (p (at1 own (.loc 1) (.loc 0)))
+
+/-- One-to-one, of the function `loc 0`, and onto `[0,1]`, of a map of `[0,1]`. -/
+def injective1 : Tm := .all I01 (.all I01 (.imp (.eq (.app (.loc 2) (.loc 1)) (.app (.loc 2) (.loc 0))) (.eq (.loc 1) (.loc 0))))
+def onto1 : Tm := .all I01 (.ex I01 (.eq (.app (.loc 2) (.loc 0)) (.loc 1)))
+
+/-- The properties of functions on `[0,1]` that are said of real functions on other intervals too (`fnAdjectiveOn`). -/
+def moreAdjectives : List Modifier :=
+  let two := [false, true]
+  let one := [true]
+  said phrase!"negative" [false] (everywhere fun x => .lt x (.num 0)) "`f(x) < 0` for all `x`" ++
+  said phrase!"nonpositive" [false] (everywhere fun x => .le x (.num 0)) "`f(x) ≤ 0` for all `x`" ++
+  said phrase!"identically zero" two (everywhere fun x => .eq x (.num 0)) "`f(x) = 0` for all `x`" ++
+  said phrase!"nowhere zero" two (everywhere fun x => .not (.eq x (.num 0))) "`f(x) ≠ 0` for all `x`" ++
+  said phrase!"positive" one (everywhere fun x => .lt (.num 0) x) "`f(x) > 0` for all `x`" ++
+  said phrase!"bounded above" [false] (fun _ => .ex .real (.all I01 (.le (.app (.loc 2) (.loc 0)) (.loc 1)))) "`f(x) ≤ M` for some `M` and all `x`" ++
+  said phrase!"bounded below" [false] (fun _ => .ex .real (.all I01 (.le (.loc 1) (.app (.loc 2) (.loc 0))))) "`f(x) ≥ M` for some `M` and all `x`" ++
+  said phrase!"constant" one (fun _ => .all I01 (.all I01 (.eq (.app (.loc 2) (.loc 1)) (.app (.loc 2) (.loc 0))))) "`f(x) = f(y)` for all `x`, `y`" ++
+  said phrase!"increasing" one (monoBody · false false) "`f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`)" ++
+  said phrase!"nondecreasing" one (monoBody · false false) "`f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`)" ++
+  said phrase!"strictly increasing" one (monoBody · true false) "`f(x) < f(y)` for `x < y` (Mathlib `StrictMono`)" ++
+  said phrase!"decreasing" one (monoBody · false true) "`f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`)" ++
+  said phrase!"nonincreasing" one (monoBody · false true) "`f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`)" ++
+  said phrase!"strictly decreasing" one (monoBody · true true) "`f(x) > f(y)` for `x < y` (Mathlib `StrictAnti`)" ++
+  said phrase!"monotone" two (fun own => .or (monoBody own false false) (monoBody own false true)) "increasing or decreasing" ++
+  said phrase!"strictly monotone" two (fun own => .or (monoBody own true false) (monoBody own true true)) "strictly increasing or strictly decreasing" ++
+  said phrase!"injective" two (fun _ => injective1) "`x = y` where `f(x) = f(y)` (Mathlib `Function.Injective`)" ++
+  said phrase!"surjective" one (fun _ => onto1) "every point of `[0,1]` is a value (Mathlib `Function.Surjective`)" ++
+  said phrase!"bijective" one (fun _ => .and injective1 onto1) "(Mathlib `Function.Bijective`)" ++
+  said phrase!"convex" two (onUnit · (.fnProp .convex)) "on `[0,1]` (Mathlib `ConvexOn`)" ++
+  said phrase!"concave" two (onUnit · .concaveOn) "on `[0,1]` (Mathlib `ConcaveOn`)" ++
+  said phrase!"strictly convex" two (onUnit · (.fnProp .strictConvex)) "on `[0,1]` (Mathlib `StrictConvexOn`)" ++
+  said phrase!"strictly concave" two (onUnit · (.fnProp .strictConcave)) "on `[0,1]` (Mathlib `StrictConcaveOn`)" ++
+  said phrase!"differentiable" two (onUnit · (.fnProp .differentiable)) "on `[0,1]`, one-sided at the ends (Mathlib `DifferentiableOn`)" ++
+  said phrase!"continuously differentiable" two (onUnit · (.fnProp .contDiff)) "on `[0,1]`, one-sided at the ends (Mathlib `ContDiffOn ℝ 1`)" ++
+  said phrase!"Lipschitz" one (onUnit · (.fnProp .lipschitz)) "on `[0,1]` (Mathlib `LipschitzOnWith`)" ++
+  said phrase!"measurable" [false] (fun _ => .app (.const borelReal) (.loc 0)) "Borel measurable (Mathlib `Measurable`)" ++
+  said phrase!"measurable" one (fun _ => .app (.const borel) (.loc 0)) "Borel measurable (Mathlib `Measurable`)"
 
 def vocab : Vocab where
   types := [w!"[0,1]"]
@@ -244,6 +301,14 @@ def vocab : Vocab where
     { sing := phrase!"fixed point", plural := phrase!"fixed points", ty := I01,
       pred := .lam I01 .tt .tt, arg := some ([w!"of"], self, .lam self .tt (.lam I01 .tt (.eq (.app (.loc 1) (.loc 0)) (.loc 0)))),
       doc := "a point `x` of `[0,1]` with `f(x) = x`, of a map `f` of `[0,1]` (Mathlib `Function.IsFixedPt`)" },
+    { sing := phrase!"zero", plural := phrase!"zeros", ty := I01,
+      pred := .lam I01 .tt .tt, arg := some ([w!"of"], I01 ⟶ .real, .lam (I01 ⟶ .real) .tt (.lam I01 .tt (.eq (.app (.loc 1) (.loc 0)) (.num 0)))),
+      doc := "a point `x` of `[0,1]` with `f(x) = 0`, of a real function `f` on `[0,1]`" },
+    { sing := phrase!"root", plural := phrase!"roots", ty := I01,
+      pred := .lam I01 .tt .tt, arg := some ([w!"of"], I01 ⟶ .real, .lam (I01 ⟶ .real) .tt (.lam I01 .tt (.eq (.app (.loc 1) (.loc 0)) (.num 0)))),
+      doc := "a zero: a point `x` of `[0,1]` with `f(x) = 0`, of a real function `f` on `[0,1]`" },
+    { sing := phrase!"bijection", plural := phrase!"bijections", ty := self, pred := .lam self .tt (.and injective1 onto1),
+      doc := "a map of `[0,1]` onto itself that is one-to-one (Mathlib `Function.Bijective`)" },
     { sing := phrase!"distribution function on $[0,1]^2$",
       plural := phrase!"distribution functions on $[0,1]^2$", ty := sq, pred := .const 0,
       doc := "`(u,v) ↦ μ([0,u]×[0,v])` for a probability measure `μ` on `[0,1]²`" },
@@ -265,7 +330,14 @@ def vocab : Vocab where
     { sing := phrase!"finite subset $v$ of $[0,1]$", plural := phrase!"finite subsets $v$ of $[0,1]$", ty := set1,
       pred := .lam set1 .tt (.app (.const finite1) (.loc 0)),
       doc := "a finite set of points of `[0,1]` (Mathlib `Set.Finite`)" },
-    { sing := phrase!"Borel set", plural := phrase!"Borel sets", ty := set1,
+    -- (with its interval: `a Borel set` alone is one of the real line)
+    { sing := phrase!"Borel set $v$ of $[0,1]$", plural := phrase!"Borel sets $v$ of $[0,1]$", ty := set1,
+      pred := .lam set1 .tt (.app (.const measurable1) (.loc 0)),
+      doc := "a Borel subset of `[0,1]` (Mathlib `MeasurableSet`)" },
+    { sing := phrase!"Borel set $v$ in $[0,1]$", plural := phrase!"Borel sets $v$ in $[0,1]$", ty := set1,
+      pred := .lam set1 .tt (.app (.const measurable1) (.loc 0)),
+      doc := "a Borel subset of `[0,1]` (Mathlib `MeasurableSet`)" },
+    { sing := phrase!"Borel subset $v$ of $[0,1]$", plural := phrase!"Borel subsets $v$ of $[0,1]$", ty := set1,
       pred := .lam set1 .tt (.app (.const measurable1) (.loc 0)),
       doc := "a Borel subset of `[0,1]` (Mathlib `MeasurableSet`)" },
     { sing := phrase!"sequence $v$ in $[0,1]$", plural := phrase!"sequences $v$ in $[0,1]$", ty := seq,
@@ -372,7 +444,7 @@ def vocab : Vocab where
     { phrase := phrase!"with uniform marginals", prenominal := false, ty := sq, pred := .const 1,
       doc := "`F(u,1) = u`, `F(1,v) = v`" },
     { phrase := phrase!"with uniform marginals", prenominal := false, ty := meas2, pred := .const 3,
-      doc := "`γ([0,u]×[0,1]) = u`, `γ([0,1]×[0,v]) = v`" }]
+      doc := "`γ([0,u]×[0,1]) = u`, `γ([0,1]×[0,v]) = v`" }] ++ moreAdjectives
 
 /-- The core vocabulary followed by this one: what an article about probability on
 the unit square is compiled with. -/

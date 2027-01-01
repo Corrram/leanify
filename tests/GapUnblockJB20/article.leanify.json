@@ -731,7 +731,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapUnblockJB20",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB20.Proofs",
  "definitions": [],
  "claims":
@@ -787,7 +787,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{N},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{N}\\land y\\le x,\\ \\forall z\\in \\operatorname{JBLightProfiniteOf},\\ \\operatorname{JBLightProfiniteSurjectiveOf}((a\\in \\mathbb{R}\\,[\\operatorname{JBLightTransitionNatOf}(z)(x)(a)]\\mapsto \\operatorname{JBLightTransitionOf}(z)(x)(a))(y))",
+   "\\forall x\\in \\mathbb{N},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{N}\\land y\\le x,\\ \\forall z\\in \\operatorname{JBLightProfiniteOf},\\ \\operatorname{JBLightProfiniteSurjectiveOf}(\\operatorname{JBLightTransitionOf}(z)(x)(y))",
    "rank": 0,
    "premises": [],
    "note": "",

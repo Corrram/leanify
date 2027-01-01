@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFullSubcategoryInclusions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFullSubcategoryInclusions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FuScInQImage}=\\operatorname{FuScInQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFuScInQInputOf}(X),\\ \\operatorname{FuScInQImage}(y)=\\operatorname{FuScInQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

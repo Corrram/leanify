@@ -250,7 +250,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapNormalFormProjections",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNormalFormProjections.Proofs",
  "definitions": [],
  "claims":
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{HnnDatum}(X),\\ \\forall z\\in \\operatorname{HnnReduced}(X)\\text{ with }\\operatorname{HnnReducedOf}(y)(z),\\ \\forall s\\in \\operatorname{HnnReduced}(X)\\text{ with }\\operatorname{HnnReducedOf}(y)(s),\\ \\operatorname{ReducedWordHead}(z)=\\operatorname{ReducedWordHead}(s)\\Rightarrow \\operatorname{ReducedWordLetters}(z)=\\operatorname{ReducedWordLetters}(s)\\Rightarrow z=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{HnnDatum}(X),\\ \\forall z\\in \\operatorname{HnnReduced}(X)\\text{ with }\\operatorname{HnnReducedOf}(y)(z),\\ \\forall s\\in \\operatorname{HnnReduced}(X)\\text{ with }\\operatorname{HnnReducedOf}(y)(s),\\ \\operatorname{ReducedWordHead}(z)=\\operatorname{ReducedWordHead}(s)\\land \\operatorname{ReducedWordLetters}(z)=\\operatorname{ReducedWordLetters}(s)\\Rightarrow z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -330,7 +330,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{AmalgamData}(X),\\ \\forall z\\in \\operatorname{AmalgamWord}(X)\\text{ with }\\operatorname{AmalgamWordOf}(y)(z),\\ \\forall s\\in \\operatorname{AmalgamWord}(X)\\text{ with }\\operatorname{AmalgamWordOf}(y)(s),\\ \\operatorname{AmalgamWordHead}(z)=\\operatorname{AmalgamWordHead}(s)\\Rightarrow \\operatorname{AmalgamFactorWord}(z)=\\operatorname{AmalgamFactorWord}(s)\\Rightarrow z=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{AmalgamData}(X),\\ \\forall z\\in \\operatorname{AmalgamWord}(X)\\text{ with }\\operatorname{AmalgamWordOf}(y)(z),\\ \\forall s\\in \\operatorname{AmalgamWord}(X)\\text{ with }\\operatorname{AmalgamWordOf}(y)(s),\\ \\operatorname{AmalgamWordHead}(z)=\\operatorname{AmalgamWordHead}(s)\\land \\operatorname{AmalgamFactorWord}(z)=\\operatorname{AmalgamFactorWord}(s)\\Rightarrow z=s",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDistributiveActionEvaluations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDistributiveActionEvaluations.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\operatorname{MulDistributiveViaEnd}=\\operatorname{MulDistributiveViaAut}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulDistributiveMark}(X)(Y),\\ \\operatorname{MulDistributiveViaEnd}(z)=\\operatorname{MulDistributiveViaAut}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\operatorname{MulDistributiveViaHom}=\\operatorname{MulDistributiveViaAut}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulDistributiveMark}(X)(Y),\\ \\operatorname{MulDistributiveViaHom}(z)=\\operatorname{MulDistributiveViaAut}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\operatorname{AddDistributiveViaEnd}=\\operatorname{AddDistributiveViaAut}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddDistributiveMark}(X)(Y),\\ \\operatorname{AddDistributiveViaEnd}(z)=\\operatorname{AddDistributiveViaAut}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\operatorname{AddDistributiveViaHom}=\\operatorname{AddDistributiveViaAut}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddDistributiveMark}(X)(Y),\\ \\operatorname{AddDistributiveViaHom}(z)=\\operatorname{AddDistributiveViaAut}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

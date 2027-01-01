@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDiscreteTransformationAssemblyValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDiscreteTransformationAssemblyValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{DiTrAsVlQMapped}=\\operatorname{DiTrAsVlQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFDiTrAsVlQInputOf}(X),\\ \\operatorname{DiTrAsVlQMapped}(y)=\\operatorname{DiTrAsVlQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -341,7 +341,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapSortQC7",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortQC7.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -499,7 +499,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{QCOrdinalOf}(\\mathbb{R}),\\ \\forall y\\in \\operatorname{QCOrdinalOf}(\\mathbb{R}),\\ \\forall z\\in \\operatorname{QCOrdinalOf}(\\mathbb{R}),\\ y=\\operatorname{InvVeblenOne}(x)\\Rightarrow z=\\operatorname{InvVeblenTwo}(x)\\Rightarrow \\operatorname{Veblen}(y)(z)=\\operatorname{OrdPow}(\\omega_0)(x)",
+   "\\forall x\\in \\operatorname{QCOrdinalOf}(\\mathbb{R}),\\ \\forall y\\in \\operatorname{QCOrdinalOf}(\\mathbb{R}),\\ \\forall z\\in \\operatorname{QCOrdinalOf}(\\mathbb{R}),\\ y=\\operatorname{InvVeblenOne}(x)\\land z=\\operatorname{InvVeblenTwo}(x)\\Rightarrow \\operatorname{Veblen}(y)(z)=\\operatorname{OrdPow}(\\omega_0)(x)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSubobjectPresheafValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSubobjectPresheafValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\operatorname{SubPVQRestriction}=\\operatorname{SubPVQPullback}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSubPVQDiagramOf}(X),\\ \\operatorname{SubPVQRestriction}(y)=\\operatorname{SubPVQPullback}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

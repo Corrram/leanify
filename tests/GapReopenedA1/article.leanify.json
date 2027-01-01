@@ -471,7 +471,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapReopenedA1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReopenedA1.Proofs",
  "definitions": [],
  "claims":
@@ -594,7 +594,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Torsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{sdiv}(z)(z)=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Torsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{sdiv}_{X}(z)(z)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -615,7 +615,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Torsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{sdiv}(z)(s),\\ t\\cdot s=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Torsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{sdiv}_{X}(z)(s),\\ t\\cdot s=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -637,7 +637,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{Orb}(z)(t)),\\ s(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{AddOrb}_{X}(z)(t)),\\ s(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -659,7 +659,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Block}(z),\\ \\operatorname{Block}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{AddBlock}_{X}(z),\\ \\operatorname{AddBlock}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -681,7 +681,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fixedBy}(z)(t\\mapsto \\top)(s),\\ \\operatorname{fixedBy}(z)(t\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{addfixedBy}(z)(Y)(s),\\ \\operatorname{addfixedBy}(z)(Y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -354,7 +354,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJA84",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA84.Proofs",
  "definitions": [],
  "claims":
@@ -367,7 +367,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JAIsSylow}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{N}(y)(s)),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{C}(y)(t)),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in X,\\ (\\forall q\\in X\\text{ with }z(q),\\ s(q))\\Rightarrow \\operatorname{JATransferSylow}(b)(y)=t\\land \\operatorname{JATransferSylow}(p)(y)=a\\Rightarrow \\operatorname{JATransferSylow}(b\\,p)(y)=t\\,a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JAIsSylow}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{N}(y)(s)),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{C}(y)(t)),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in X,\\ (\\forall q\\in X\\text{ with }z(q),\\ s(q))\\land \\operatorname{JATransferSylow}(b)(y)=t\\land \\operatorname{JATransferSylow}(p)(y)=a\\Rightarrow \\operatorname{JATransferSylow}(b\\,p)(y)=t\\,a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -391,7 +391,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JAIsSylow}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{N}(y)(s)),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{C}(y)(t)),\\ \\forall t\\in X\\text{ with }y(t),\\ \\forall a\\in \\mathbb{R}\\text{ with }a=[(b\\mapsto \\top):y],\\ (\\forall b\\in X\\text{ with }z(b),\\ s(b))\\Rightarrow \\operatorname{JATransferSylow}(t)(y)={t}^{a}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JAIsSylow}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{N}(y)(s)),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{C}(y)(t)),\\ \\forall t\\in X\\text{ with }y(t),\\ \\forall a\\in \\mathbb{R}\\text{ with }a=[X:y],\\ (\\forall b\\in X\\text{ with }z(b),\\ s(b))\\Rightarrow \\operatorname{JATransferSylow}(t)(y)={t}^{a}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -415,7 +415,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JAIsSylow}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{N}(y)(s)),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{C}(y)(t)),\\ \\forall t\\in X\\text{ with }y(t),\\ (\\forall a\\in X\\text{ with }z(a),\\ s(a))\\Rightarrow \\operatorname{JATransferSylow}(t)(y)=1\\Rightarrow t=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JAIsSylow}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{N}(y)(s)),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{C}(y)(t)),\\ \\forall t\\in X\\text{ with }y(t),\\ (\\forall a\\in X\\text{ with }z(a),\\ s(a))\\land \\operatorname{JATransferSylow}(t)(y)=1\\Rightarrow t=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -439,7 +439,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{JAGaloisClosure}(z)(t)),\\ \\forall t\\in Y\\text{ with }z(t),\\ s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{JAGaloisClosure}_{X}(z)(t)),\\ \\forall t\\in Y\\text{ with }z(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -463,7 +463,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{JAGaloisClosure}(z)(t)),\\ \\forall t\\in Y\\to Y\\text{ with }\\operatorname{AlgHom}(t)\\land \\operatorname{Bijective}(t),\\ \\forall a\\in Y\\text{ with }s(a),\\ s(t(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{JAGaloisClosure}_{X}(z)(t)),\\ \\forall t\\in Y\\to Y\\text{ with }\\operatorname{AlgHom}_{X}(t)\\land \\operatorname{Bijective}(t),\\ \\forall a\\in Y\\text{ with }s(a),\\ s(t(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -487,7 +487,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(s),\\ \\forall t\\in Y\\to Y\\text{ with }\\operatorname{AlgHom}(t)\\land \\operatorname{Bijective}(t),\\ (\\forall a\\in Y,\\ s(a)\\Leftrightarrow t(z)(a))\\Rightarrow \\forall a\\in Y,\\ \\operatorname{JAGaloisClosure}(s)(a)\\Leftrightarrow \\operatorname{JAGaloisClosure}(z)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(s),\\ \\forall t\\in Y\\to Y\\text{ with }\\operatorname{AlgHom}_{X}(t)\\land \\operatorname{Bijective}(t),\\ (\\forall a\\in Y,\\ s(a)\\Leftrightarrow t(z)(a))\\Rightarrow \\forall a\\in Y,\\ \\operatorname{JAGaloisClosure}_{X}(s)(a)\\Leftrightarrow \\operatorname{JAGaloisClosure}_{X}(z)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

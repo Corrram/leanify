@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAbelianSumRelabeling",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAbelianSumRelabeling.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AbelianRelabelEquivalence}=\\operatorname{AbelianRelabelAction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{AbelianRelabeling}(X)(Y),\\ \\operatorname{AbelianRelabelEquivalence}(z)=\\operatorname{AbelianRelabelAction}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

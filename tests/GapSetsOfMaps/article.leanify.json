@@ -406,7 +406,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapSetsOfMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSetsOfMaps.Proofs",
  "definitions": [],
  "claims":

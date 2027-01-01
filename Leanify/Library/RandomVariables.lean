@@ -90,9 +90,9 @@ def binomialLaw (n p x : B) : B :=
 
 def vocab : Vocab where
   types := [w!"\\mathrm{RV}"]
-  consts := [R ⟶ .real ⟶ .real, R ⟶ .prop]
-  constNames := [w!"#1(#2)", w!"\\operatorname{RV}"]
-  constLean := [w!"Leanify.RandomVariables.eval", w!"Leanify.RandomVariables.IsRV"]
+  consts := [R ⟶ .real ⟶ .real, R ⟶ .prop, (.real ⟶ .prop) ⟶ .prop]
+  constNames := [w!"#1(#2)", w!"\\operatorname{RV}", w!"\\operatorname{Event}"]
+  constLean := [w!"Leanify.RandomVariables.eval", w!"Leanify.RandomVariables.IsRV", w!"Leanify.RandomVariables.IsEvent"]
   typeLean := [(w!"Leanify.RandomVariables.RV", w!"Leanify.RandomVariables.RV.zero")]
   modules := [w!"Leanify.Library.RandomVariablesModel"]
   nouns := [
@@ -102,8 +102,8 @@ def vocab : Vocab where
       doc := "(Mathlib `Measurable`)" },
     { sing := phrase!"real-valued random variable", plural := phrase!"real-valued random variables", ty := R, pred := .const 1,
       doc := "(Mathlib `Measurable`)" },
-    { sing := phrase!"event", plural := phrase!"events", ty := .real ⟶ .prop, pred := close (lamT (.real ⟶ .prop) (fun _ => tt) fun _ => tt),
-      doc := "a set of outcomes, whose probability is `P(A)`" }]
+    { sing := phrase!"event", plural := phrase!"events", ty := .real ⟶ .prop, pred := .const 2,
+      doc := "a measurable set of outcomes (Mathlib `MeasurableSet`), whose probability is `P(A)`" }]
   mods := [
     mod phrase!"nonnegative" true (rvPred fun x => eq (probSet fun w => le (num 0) (ev x w)) (num 1)) "`X ≥ 0` almost surely",
     mod phrase!"positive" true (rvPred fun x => eq (probSet fun w => lt (num 0) (ev x w)) (num 1)) "`X > 0` almost surely",
@@ -111,6 +111,7 @@ def vocab : Vocab where
         eq (probSet fun w => app S (ev x w)) (num 1)) "`X ∈ S` almost surely",
     mod phrase!"integrable" true (rvPred fun x => integ fun w => ev x w) "`𝔼|X| < ∞` (Mathlib `Integrable`)",
     mod phrase!"square-integrable" true (rvPred fun x => integ fun w => sq (ev x w)) "`𝔼[X²] < ∞` (Mathlib `MemLp X 2`)",
+    mod phrase!"square integrable" true (rvPred fun x => integ fun w => sq (ev x w)) "`𝔼[X²] < ∞` (Mathlib `MemLp X 2`)",
     mod phrase!"bounded" true (rvPred fun x => exR fun c => eq (probSet fun w => le (abs (ev x w)) c) (num 1))
       "`|X| ≤ c` almost surely, for some `c`",
     mod phrase!"normally distributed" true (rvPred fun x => exR fun m => exR fun v => normalLaw m v x) "with a normal distribution",

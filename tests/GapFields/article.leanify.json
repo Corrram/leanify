@@ -786,7 +786,7 @@
    "claims": [28]}],
  "notDefined": [],
  "namespace": "GapFields",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFields.Proofs",
  "definitions": [],
  "claims":
@@ -1169,7 +1169,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{KrullDimLE}(1)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{RingKrullDimLE}_{X}(1)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1211,7 +1211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{ConjRoot}(z)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{ConjRoot}_{X}(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1233,7 +1233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Integral}(z),\\ \\operatorname{AlmostIntegral}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Integral}_{X}(z),\\ \\operatorname{AlmostIntegral}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

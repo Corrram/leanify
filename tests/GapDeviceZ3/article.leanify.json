@@ -510,7 +510,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceZ3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceZ3.Proofs",
  "definitions": [],
  "claims":
@@ -566,7 +566,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{t\\mapsto \\top}(s),\\ \\forall t\\in X\\text{ with }s(t),\\ \\operatorname{Ideal.map}(z)(s)(z(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(s),\\ \\forall t\\in X\\text{ with }s(t),\\ \\operatorname{Ideal.map}(z)(s)(z(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -588,7 +588,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(z)\\land \\operatorname{IsLocalization}(z),\\ z(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(z)\\land \\operatorname{IsLocalization}_{Y}(z),\\ z(1)",
    "rank": 0,
    "premises": [],
    "note": "",

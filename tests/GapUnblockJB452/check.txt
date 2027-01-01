@@ -1,4 +1,4 @@
-tests/GapUnblockJB452/article.tex:15:75: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{selectedTermNorm}=\operatorname{originalTermNorm}
+tests/GapUnblockJB452/article.tex:15:75: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBSeriesSlotOf}(X),\ \operatorname{selectedTermNorm}(y)=\operatorname{originalTermNorm}(y)
 tests/GapUnblockJB452/article.tex:19:32: info: claim 1: \forall x\in \operatorname{JBSplitSlotsOf},\ \operatorname{markedToSplit}(\operatorname{splitToMarked}(x))=x
 tests/GapUnblockJB452/article.tex:23:33: info: claim 2: \forall x\in \operatorname{JBMarkedSlotsOf},\ \operatorname{splitToMarked}(\operatorname{markedToSplit}(x))=x
 tests/GapUnblockJB452/article.tex: 0 definitions, 3 claims

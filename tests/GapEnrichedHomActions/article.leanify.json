@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEnrichedHomActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEnrichedHomActions.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{EnHAcQCovariant}=\\operatorname{EnHAcQPostcompose}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEnHAcQInputOf}(X),\\ \\operatorname{EnHAcQCovariant}(y)=\\operatorname{EnHAcQPostcompose}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{EnHAcQContravariant}=\\operatorname{EnHAcQPrecompose}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEnHAcQInputOf}(X),\\ \\operatorname{EnHAcQContravariant}(y)=\\operatorname{EnHAcQPrecompose}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

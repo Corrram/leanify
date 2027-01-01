@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDeviceJE54",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE54.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JEKCatOf}(X)(A)\\land \\operatorname{JEIsKCat}(A,X)\\Rightarrow (\\operatorname{Homotopic}(s)(t)\\Leftrightarrow \\operatorname{KMap}(s)((b\\mapsto \\top))=\\operatorname{KMap}(t)((b\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JEKCatOf}(X)(A)\\land \\operatorname{JEIsKCat}(A,X)\\Rightarrow (\\operatorname{Homotopic}(s)(t)\\Leftrightarrow \\operatorname{KMap}(s)(A)=\\operatorname{KMap}(t)(A))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JEKCatOf}(X)(A)\\land \\operatorname{JEIsKCat}(A,X)\\Rightarrow (\\operatorname{homotopyEquivalences}(s)\\Leftrightarrow \\operatorname{IsIso}(\\operatorname{KMap}(s)((b\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JEKCatOf}(X)(A)\\land \\operatorname{JEIsKCat}(A,X)\\Rightarrow (\\operatorname{homotopyEquivalences}(s)\\Leftrightarrow \\operatorname{IsIso}(\\operatorname{KMap}(s)(A)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -138,7 +138,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JEKCatOf}(X)(A)\\land \\operatorname{JEIsKCat}(A,X)\\Rightarrow \\operatorname{plus}(y)\\Rightarrow \\operatorname{KPlus}(b\\mapsto \\top)(\\operatorname{KObj}(y)((b\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JEKCatOf}(X)(A)\\land \\operatorname{JEIsKCat}(A,X)\\land \\operatorname{plus}(y)\\Rightarrow \\operatorname{KPlus}_{X}(A)(\\operatorname{KObj}(y)(A))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapBaseJC3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBaseJC3.Proofs",
  "definitions": [],
  "claims":
@@ -133,7 +133,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(t\\mapsto \\top)(z)\\land \\operatorname{GraphEdgesIn}(t\\mapsto \\top)(z),\\ \\forall s\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }s(t),\\ s=\\operatorname{GraphBonds}(z)\\Rightarrow (\\exists b\\in Y,\\ t(b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(z)\\land \\operatorname{GraphEdgesIn}(Y)(z),\\ \\forall s\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }s(t),\\ s=\\operatorname{GraphBonds}(z)\\Rightarrow (\\exists b\\in Y,\\ t(b))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -156,7 +156,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(t\\mapsto \\top)(z)\\land \\operatorname{GraphEdgesIn}(t\\mapsto \\top)(z),\\ \\forall s\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ s=\\operatorname{GraphBonds}(z)\\land t=\\operatorname{GraphBridges}(z)\\Rightarrow (t(a)\\Leftrightarrow s(b\\mapsto b=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(z)\\land \\operatorname{GraphEdgesIn}(Y)(z),\\ \\forall s\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ s=\\operatorname{GraphBonds}(z)\\land t=\\operatorname{GraphBridges}(z)\\Rightarrow (t(a)\\Leftrightarrow s(b\\mapsto b=a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -179,7 +179,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(t\\mapsto \\top)(z)\\land \\operatorname{GraphEdgesIn}(t\\mapsto \\top)(z),\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(s)(t)\\land \\operatorname{GraphEdgesIn}(b\\mapsto \\top)(t),\\ \\forall a\\in X\\text{ with }s(a),\\ \\forall b\\in X\\text{ with }s(b),\\ t=\\operatorname{GraphInduce}(z)(s)\\Rightarrow (\\operatorname{GraphAdj}(b)(t)(a)\\Leftrightarrow \\operatorname{GraphAdj}(b)(z)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(z)\\land \\operatorname{GraphEdgesIn}(Y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(s)(t)\\land \\operatorname{GraphEdgesIn}(Y)(t),\\ \\forall a\\in X\\text{ with }s(a),\\ \\forall b\\in X\\text{ with }s(b),\\ t=\\operatorname{GraphInduce}(z)(s)\\Rightarrow (\\operatorname{GraphAdj}(b)(t)(a)\\Leftrightarrow \\operatorname{GraphAdj}(b)(z)(a))",
    "rank": 0,
    "premises": [],
    "note": "",

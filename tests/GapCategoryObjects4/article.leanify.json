@@ -640,7 +640,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCategoryObjects4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCategoryObjects4.Proofs",
  "definitions": [],
  "claims":
@@ -875,7 +875,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\operatorname{HasLimitsOfShape}(X,Y)\\Rightarrow \\operatorname{HasLimitsOfShape}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasLimitsOfShape}(X,Y)\\Rightarrow \\operatorname{HasLimitsOfShape}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -897,7 +897,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\operatorname{HasColimitsOfShape}(X,Y)\\Rightarrow \\operatorname{HasColimitsOfShape}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasColimitsOfShape}(X,Y)\\Rightarrow \\operatorname{HasColimitsOfShape}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -919,7 +919,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\operatorname{HasWeakLimitsOfShape}(X,Y)\\Rightarrow \\operatorname{HasWeakLimitsOfShape}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasWeakLimitsOfShape}(X,Y)\\Rightarrow \\operatorname{HasWeakLimitsOfShape}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -941,7 +941,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{HasProductsOfShape}(z\\mapsto \\top)\\Rightarrow \\operatorname{HasProductsOfShape}(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{HasProductsOfShape}_{X}(Y)\\Rightarrow \\operatorname{HasProductsOfShape}_{X}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -963,7 +963,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{HasCoproductsOfShape}(z\\mapsto \\top)\\Rightarrow \\operatorname{HasCoproductsOfShape}(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{HasCoproductsOfShape}_{X}(Y)\\Rightarrow \\operatorname{HasCoproductsOfShape}_{X}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -985,7 +985,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{HasBiproductsOfShape}(z\\mapsto \\top)\\Rightarrow \\operatorname{HasBiproductsOfShape}(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{HasBiproductsOfShape}_{X}(Y)\\Rightarrow \\operatorname{HasBiproductsOfShape}_{X}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1007,7 +1007,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CoproductsOfShapeDisjoint}(z\\mapsto \\top)\\Rightarrow \\operatorname{CoproductsOfShapeDisjoint}(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CoproductsOfShapeDisjoint}_{X}(Y)\\Rightarrow \\operatorname{CoproductsOfShapeDisjoint}_{X}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1029,7 +1029,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(Y)\\Rightarrow \\operatorname{HasIterationOfShape}(X,Y)\\Rightarrow \\operatorname{HasIterationOfShape}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(Y)\\land \\operatorname{HasIterationOfShape}(X,Y)\\Rightarrow \\operatorname{HasIterationOfShape}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",

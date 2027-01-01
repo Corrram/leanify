@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapTensoringComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTensoringComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{TnsCpQLeft}=\\operatorname{TnsCpQComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTnsCpQInputOf}(X),\\ \\operatorname{TnsCpQLeft}(y)=\\operatorname{TnsCpQComponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{TnsCpQRight}=\\operatorname{TnsCpQComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTnsCpQInputOf}(X),\\ \\operatorname{TnsCpQRight}(y)=\\operatorname{TnsCpQComponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

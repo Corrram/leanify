@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRegularCounitCoequalizerValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRegularCounitCoequalizerValues.Proofs",
  "definitions": [],
  "claims":

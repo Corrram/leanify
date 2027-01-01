@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImageComparisonProjection",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapImageComparisonProjection.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ImCmPrQMapped}=\\operatorname{ImCmPrQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFImCmPrQInputOf}(X),\\ \\operatorname{ImCmPrQMapped}(y)=\\operatorname{ImCmPrQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

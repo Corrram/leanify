@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapGraphJC4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGraphJC4.Proofs",
  "definitions": [],
  "claims":
@@ -94,7 +94,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(t\\mapsto \\top)(z)\\land \\operatorname{GraphEdgesIn}(t\\mapsto \\top)(z),\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Y\\text{ with }\\operatorname{GraphEdges}(\\operatorname{GraphRestrict}(z)(s))(t),\\ s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(z)\\land \\operatorname{GraphEdgesIn}(Y)(z),\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Y\\text{ with }\\operatorname{GraphEdges}(\\operatorname{GraphRestrict}(z)(s))(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -138,7 +138,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\exists b\\in Y,\\ t(b)),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\forall b\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(a)(b)\\land \\operatorname{GraphEdgesIn}(q\\mapsto \\top)(b),\\ b=\\operatorname{GraphBanana}(z)(s)(t)\\Rightarrow \\operatorname{GraphAdj}(s)(b)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\exists a\\in Y,\\ t(a)),\\ \\forall a\\in X\\to \\mathrm{Prop},\\ \\forall b\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(a)(b)\\land \\operatorname{GraphEdgesIn}(Y)(b),\\ b=\\operatorname{GraphBanana}(z)(s)(t)\\Rightarrow \\operatorname{GraphAdj}(s)(b)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

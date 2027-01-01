@@ -367,7 +367,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapUnblockJA20",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA20.Proofs",
  "definitions": [],
  "claims":
@@ -380,7 +380,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(z),\\ \\forall s\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(s),\\ \\operatorname{JAPlaceUnramifiedIn}(z)\\land \\operatorname{JAPlaceLiesOver}(z)(s)\\Rightarrow \\operatorname{JAPlaceUnramified}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(z),\\ \\forall s\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(s),\\ \\operatorname{JAPlaceUnramifiedIn}_{Y}(z)\\land \\operatorname{JAPlaceLiesOver}(z)(s)\\Rightarrow \\operatorname{JAPlaceUnramified}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -451,7 +451,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(z),\\ \\forall s\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(s),\\ \\operatorname{JAPlaceUnramifiedIn}(z)\\land \\operatorname{JAPlacesOver}(z)(s)\\Rightarrow \\operatorname{JAPlacesUnramifiedOver}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(z),\\ \\forall s\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(s),\\ \\operatorname{JAPlaceUnramifiedIn}_{Y}(z)\\land \\operatorname{JAPlacesOver}(z)(s)\\Rightarrow \\operatorname{JAPlacesUnramifiedOver}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -498,7 +498,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{JARingOfIntegers}(X)(z)\\land y=\\operatorname{JAMixedEmbedding}(z),\\ \\operatorname{JAIntegerLattice}(X)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{JARingOfIntegers}(z)\\land y=\\operatorname{JAMixedEmbedding}(z),\\ \\operatorname{JAIntegerLattice}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -521,7 +521,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{JARingOfIntegers}(X)(s)),\\ \\operatorname{JAConeIdeal}(z)(y)\\Rightarrow \\operatorname{JAFundConeIntegers}(X)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{JARingOfIntegers}(s)),\\ \\operatorname{JAConeIdeal}(z)(y)\\Rightarrow \\operatorname{JAFundConeIntegers}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -545,7 +545,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{JARingOfIntegers}(X)(s)),\\ \\forall s\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\operatorname{JAIdealLattice}(z)(s)\\Leftrightarrow \\operatorname{JAIntegerLattice}(X)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{JARingOfIntegers}(s)),\\ \\forall s\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\operatorname{JAIdealLattice}(z)(s)\\Leftrightarrow \\operatorname{JAIntegerLattice}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -568,7 +568,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{JARingOfIntegers}(X)(s)),\\ 0<\\operatorname{JAMinkowskiBound}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\operatorname{NumberField.mixedEmbedding.mixedSpace}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{JARingOfIntegers}(s)),\\ 0<\\operatorname{JAMinkowskiBound}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

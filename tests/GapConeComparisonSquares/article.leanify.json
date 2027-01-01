@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapConeComparisonSquares",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConeComparisonSquares.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ConeInducedMapComposite}=\\operatorname{ConeInclusionComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ConeCommutingSquare}(X),\\ \\operatorname{ConeInducedMapComposite}(y)=\\operatorname{ConeInclusionComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ConePairRetraction}=\\operatorname{ConePairIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ConeComposableMaps}(X),\\ \\operatorname{ConePairRetraction}(y)=\\operatorname{ConePairIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -211,7 +211,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJA24",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA24.Proofs",
  "definitions": [],
  "claims":
@@ -224,7 +224,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{PolynomialModule}(X)(Y),\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ z=\\operatorname{JAModPolySingle}(s)(t)\\Rightarrow \\operatorname{JAModPolyEval}(z)(a)={a}^{s}\\,t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{PolynomialModule}(X)(Y),\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ z=\\operatorname{JAModPolySingle}_{X}(s)(t)\\Rightarrow \\operatorname{JAModPolyEval}(z)(a)={a}^{s}\\,t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -248,7 +248,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{PolynomialModule}(X)(Y),\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in Y\\text{ with }z=\\operatorname{JAModPolySingle}(s)(t),\\ \\operatorname{JAModPolyCoeff}(s)(z)=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{PolynomialModule}(X)(Y),\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in Y\\text{ with }z=\\operatorname{JAModPolySingle}_{X}(s)(t),\\ \\operatorname{JAModPolyCoeff}(s)(z)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -294,7 +294,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in \\operatorname{PolynomialModule}(X)(Y),\\ \\forall t\\in \\operatorname{PolynomialModule}(X)(Z),\\ \\forall a\\in Y\\to Z\\text{ with }\\operatorname{Linear}(a),\\ \\forall b\\in X,\\ \\forall p\\in Y\\text{ with }p=\\operatorname{JAModPolyEval}(s)(b)\\land t=\\operatorname{JAModPolyMap}(s)(a),\\ \\operatorname{JAModPolyEval}(t)(b)=a(p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in \\operatorname{PolynomialModule}(X)(Y),\\ \\forall t\\in \\operatorname{PolynomialModule}(X)(Z),\\ \\forall a\\in Y\\to Z\\text{ with }\\operatorname{Linear}_{X}(a),\\ \\forall b\\in X,\\ \\forall p\\in Y\\text{ with }p=\\operatorname{JAModPolyEval}(s)(b)\\land t=\\operatorname{JAModPolyMap}(s)(a),\\ \\operatorname{JAModPolyEval}(t)(b)=a(p)",
    "rank": 0,
    "premises": [],
    "note": "",

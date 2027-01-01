@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnderRingBaseChange",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnderRingBaseChange.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{UnderExtensionExplicit}=\\operatorname{UnderExtensionTensor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{UnderExtension}(X),\\ \\operatorname{UnderExtensionExplicit}(y)=\\operatorname{UnderExtensionTensor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

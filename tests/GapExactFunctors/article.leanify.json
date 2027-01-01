@@ -185,7 +185,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapExactFunctors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExactFunctors.Proofs",
  "definitions": [],
  "claims":
@@ -264,7 +264,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{JFFnExactFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JFFnLeftExactFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{JFFnRightExactFunctorOf}(X)(Y),\\ s=\\operatorname{FnExactToLeft}(z)\\Rightarrow t=\\operatorname{FnExactToRight}(z)\\Rightarrow \\operatorname{FnLeftExactFunctorBase}(s)=\\operatorname{FnRightExactFunctorBase}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{JFFnExactFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{JFFnLeftExactFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{JFFnRightExactFunctorOf}(X)(Y),\\ s=\\operatorname{FnExactToLeft}(z)\\land t=\\operatorname{FnExactToRight}(z)\\Rightarrow \\operatorname{FnLeftExactFunctorBase}(s)=\\operatorname{FnRightExactFunctorBase}(t)",
    "rank": 0,
    "premises": [],
    "note": "",

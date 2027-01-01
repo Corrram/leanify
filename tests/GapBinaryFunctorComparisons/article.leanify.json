@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBinaryFunctorComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBinaryFunctorComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BinFnCQProductIso}=\\operatorname{BinFnCQProductMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBinFnCQProductInputOf}(X),\\ \\operatorname{BinFnCQProductIso}(y)=\\operatorname{BinFnCQProductMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BinFnCQCoproductIso}=\\operatorname{BinFnCQCoproductMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBinFnCQCoproductInputOf}(X),\\ \\operatorname{BinFnCQCoproductIso}(y)=\\operatorname{BinFnCQCoproductMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

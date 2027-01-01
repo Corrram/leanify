@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAdditiveYonedaGroups",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdditiveYonedaGroups.Proofs",
  "definitions": [],
  "claims":
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{AYGCoyoneda}=\\operatorname{AYGCoyonedaModule}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{AYGCoyoneda}(y)=\\operatorname{AYGCoyonedaModule}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

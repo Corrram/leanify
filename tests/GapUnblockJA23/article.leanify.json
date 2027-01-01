@@ -250,7 +250,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJA23",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA23.Proofs",
  "definitions": [],
  "claims":
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{Unitization}(X)(Y),\\ \\forall s\\in \\operatorname{Unitization}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }z=\\operatorname{JAUnitizInr}(t)\\land s=\\operatorname{JAUnitizInr}(a),\\ \\operatorname{JAUnitizMul}(z)(s)=\\operatorname{JAUnitizInr}(t\\,a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{Unitization}(X)(Y),\\ \\forall s\\in \\operatorname{Unitization}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }z=\\operatorname{JAUnitizInr}_{X}(t)\\land s=\\operatorname{JAUnitizInr}_{X}(a),\\ \\operatorname{JAUnitizMul}(z)(s)=\\operatorname{JAUnitizInr}_{X}(t\\,a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -286,7 +286,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{Unitization}(X)(Y),\\ \\forall s\\in \\operatorname{Unitization}(X)(Y),\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }z=\\operatorname{JAUnitizInl}(t)\\land s=\\operatorname{JAUnitizInr}(a),\\ \\operatorname{JAUnitizMul}(z)(s)=\\operatorname{JAUnitizInr}(t\\,a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{Unitization}(X)(Y),\\ \\forall s\\in \\operatorname{Unitization}(X)(Y),\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }z=\\operatorname{JAUnitizInl}_{Y}(t)\\land s=\\operatorname{JAUnitizInr}_{X}(a),\\ \\operatorname{JAUnitizMul}(z)(s)=\\operatorname{JAUnitizInr}_{X}(t\\,a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -309,7 +309,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{Unitization}(X)(Y),\\ \\forall s\\in \\operatorname{Unitization}(X)(Y),\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }t=\\operatorname{JAUnitizFst}(z)\\land a=\\operatorname{JAUnitizSnd}(z)\\land s=\\operatorname{JAUnitizInl}(t),\\ \\operatorname{JAUnitizSub}(z)(s)=\\operatorname{JAUnitizInr}(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{Unitization}(X)(Y),\\ \\forall s\\in \\operatorname{Unitization}(X)(Y),\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }t=\\operatorname{JAUnitizFst}(z)\\land a=\\operatorname{JAUnitizSnd}(z)\\land s=\\operatorname{JAUnitizInl}_{Y}(t),\\ \\operatorname{JAUnitizSub}(z)(s)=\\operatorname{JAUnitizInr}_{X}(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -332,7 +332,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{Unitization}(X)(Y),\\ (\\forall b\\in X,\\ \\forall p\\in Y,\\ s(b\\,p)=b\\,s(p))\\Rightarrow (\\forall b\\in Y,\\ \\forall p\\in Y,\\ s(b+p)=s(b)+s(p)\\land s(b\\,p)=s(b)\\,s(p))\\Rightarrow a=\\operatorname{JAUnitizInr}(t)\\Rightarrow \\operatorname{JAUnitizLift}(a)(s)=s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{Unitization}(X)(Y),\\ (\\forall b\\in X,\\ \\forall p\\in Y,\\ s(b\\,p)=b\\,s(p))\\land (\\forall b\\in Y,\\ \\forall p\\in Y,\\ s(b+p)=s(b)+s(p)\\land s(b\\,p)=s(b)\\,s(p))\\land a=\\operatorname{JAUnitizInr}_{X}(t)\\Rightarrow \\operatorname{JAUnitizLift}(a)(s)=s(t)",
    "rank": 0,
    "premises": [],
    "note": "",

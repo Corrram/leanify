@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapBicomplexEvaluation",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBicomplexEvaluation.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{BicomplexEvaluationBicomplex}=\\operatorname{BicomplexEvaluationDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{BicomplexEvaluationInput}(X),\\ \\operatorname{BicomplexEvaluationBicomplex}(y)=\\operatorname{BicomplexEvaluationDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{BicomplexEvaluationRow}=\\operatorname{BicomplexMappedRow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{BicomplexEvaluationInput}(X),\\ \\operatorname{BicomplexEvaluationRow}(y)=\\operatorname{BicomplexMappedRow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{BicomplexEvaluationColumn}=\\operatorname{BicomplexMappedColumn}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{BicomplexEvaluationInput}(X),\\ \\operatorname{BicomplexEvaluationColumn}(y)=\\operatorname{BicomplexMappedColumn}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

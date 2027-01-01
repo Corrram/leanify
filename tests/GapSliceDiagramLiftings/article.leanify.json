@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSliceDiagramLiftings",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSliceDiagramLiftings.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlDgLQConeLift}=\\operatorname{SlDgLQConeLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlDgLQConeInputOf}(X),\\ \\operatorname{SlDgLQConeLift}(y)=\\operatorname{SlDgLQConeLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlDgLQCoconeLift}=\\operatorname{SlDgLQCoconeLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlDgLQCoconeInputOf}(X),\\ \\operatorname{SlDgLQCoconeLift}(y)=\\operatorname{SlDgLQCoconeLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlDgLQColimitLift}=\\operatorname{SlDgLQColimitLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlDgLQColimitInputOf}(X),\\ \\operatorname{SlDgLQColimitLift}(y)=\\operatorname{SlDgLQColimitLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

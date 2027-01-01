@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapConsecutiveTripleMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConsecutiveTripleMaps.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{ConsecutiveTripleMiddle}=\\operatorname{ConsecutiveTripleExplicit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{ConsecutiveTripleInput}(X),\\ \\operatorname{ConsecutiveTripleMiddle}(y)=\\operatorname{ConsecutiveTripleExplicit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -185,7 +185,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapPolynomials3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPolynomials3.Proofs",
  "definitions": [],
  "claims":
@@ -197,7 +197,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{Monic}(\\operatorname{cyclotomic}'(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{Monic}(\\operatorname{cyclotomic}'_{X}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -308,7 +308,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\deg((a\\mapsto \\operatorname{preHilbertPoly}(y)(z))(s\\mapsto \\top))=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\deg(\\operatorname{preHilbertPoly}_{X}(y)(z))=y",
    "rank": 0,
    "premises": [],
    "note": "",

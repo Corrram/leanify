@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSortQC16",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortQC16.Proofs",
  "definitions": [],
  "claims":
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{QCNFAOf}(X)(Y),\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ s=(a\\mapsto \\bot)\\Rightarrow \\operatorname{NFAStepSet}(z)(s)(t)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{QCNFAOf}(X)(Y),\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ s=(a\\in Y\\mapsto \\bot)\\Rightarrow \\operatorname{NFAStepSet}(z)(s)(t)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{QCEpsNFAOf}(X)(Y),\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ s=(a\\mapsto \\bot)\\Rightarrow \\operatorname{EpsNFAStepSet}(z)(s)(t)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{QCEpsNFAOf}(X)(Y),\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ s=(a\\in Y\\mapsto \\bot)\\Rightarrow \\operatorname{EpsNFAStepSet}(z)(s)(t)=s",
    "rank": 0,
    "premises": [],
    "note": "",

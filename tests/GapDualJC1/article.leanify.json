@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDualJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDualJC1.Proofs",
  "definitions": [],
  "claims":
@@ -146,7 +146,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X\\text{ with }y(s,t),\\ y(t,s)),\\ \\forall z\\text{ with }z=\\operatorname{RelSymmetrize}(y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)\\Leftrightarrow y(s,t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X,\\ \\forall s\\in X\\text{ with }y(z,s),\\ y(s,z)),\\ \\forall z\\text{ with }z=\\operatorname{RelSymmetrize}(y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)\\Leftrightarrow y(s,t)",
    "rank": 0,
    "premises": [],
    "note": "",

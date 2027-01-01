@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapShiftedArrowFunctoriality",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapShiftedArrowFunctoriality.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ShArFnQImage}=\\operatorname{ShArFnQDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFShArFnQInputOf}(X),\\ \\operatorname{ShArFnQImage}(y)=\\operatorname{ShArFnQDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapComplexHalves",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapComplexHalves.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{TwoSidedPositiveRestricted}=\\operatorname{TwoSidedPositiveDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{TwoSidedComplexIndex}(X),\\ \\operatorname{TwoSidedPositiveRestricted}(y)=\\operatorname{TwoSidedPositiveDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\operatorname{TwoSidedNegativeRestricted}=\\operatorname{TwoSidedNegativeDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{TwoSidedComplexIndex}(X),\\ \\operatorname{TwoSidedNegativeRestricted}(y)=\\operatorname{TwoSidedNegativeDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

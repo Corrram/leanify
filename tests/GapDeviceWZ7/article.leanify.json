@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDeviceWZ7",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceWZ7.Proofs",
  "definitions": [],
  "claims":
@@ -94,7 +94,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{Basis}(s),\\ \\forall t\\in Y\\to Y\\to X\\text{ with }\\operatorname{PairNondegenerate}(t),\\ \\operatorname{Basis}(\\operatorname{BilinDualBasis}(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{Basis}_{X}(s),\\ \\forall t\\in Y\\to Y\\to X\\text{ with }\\operatorname{PairNondegenerate}(t),\\ \\operatorname{Basis}_{X}(\\operatorname{BilinDualBasis}(s)(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -118,7 +118,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\to X,\\ \\forall s\\in Y\\to Y\\to X\\text{ with }\\operatorname{BilinForm}(z)\\land \\operatorname{PairNondegenerate}(s),\\ (b\\in Y\\,[\\operatorname{BilinForm}(z)\\land \\operatorname{PairNondegenerate}(s)]\\mapsto \\operatorname{BilinSymmComp}(z)(s)(b))(0)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\to X,\\ \\forall s\\in Y\\to Y\\to X\\text{ with }\\operatorname{BilinForm}(z)\\land \\operatorname{PairNondegenerate}(s),\\ \\operatorname{BilinSymmComp}(z)(s)(0)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{Basis}(s),\\ \\forall t\\in Y,\\ \\forall a\\in Z,\\ (q\\in Z\\to Y\\,[\\operatorname{Basis}(q)]\\mapsto \\operatorname{BasisToDualFlip}(t)(s(a))(q))(s)=\\operatorname{Basis.repr}(t)(a)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{Basis}_{X}(s),\\ \\forall t\\in Y,\\ \\forall a\\in Z,\\ \\operatorname{BasisToDualFlip}_{X}(t)(s(a))(s)=\\operatorname{Basis.repr}_{X}(t)(a)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExtendedTruncationBoundaries",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExtendedTruncationBoundaries.Proofs",
  "definitions": [],
  "claims":
@@ -42,7 +42,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\operatorname{ExTrBdQThird}=\\operatorname{ExTrBdQBoundary}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JFExTrBdQInputOf}(X),\\ \\operatorname{ExTrBdQThird}(y)=\\operatorname{ExTrBdQBoundary}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

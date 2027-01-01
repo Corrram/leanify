@@ -601,7 +601,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapGraphs3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGraphs3.Proofs",
  "definitions": [],
  "claims":
@@ -765,7 +765,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X)\\text{ with }\\trianglelefteq(z)(y),\\ \\sqsubseteq(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X)\\text{ with }z\\trianglelefteq y,\\ z\\sqsubseteq y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -786,7 +786,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\trianglelefteq(y)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ y\\trianglelefteq y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -807,7 +807,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\sqsubseteq(\\operatorname{killCopies}(y)(z))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{killCopies}(y)(z)\\sqsubseteq y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -828,7 +828,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X)\\text{ with }\\sqsubseteq(z)(y),\\ 0<\\operatorname{copyCount}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X)\\text{ with }z\\sqsubseteq y,\\ 0<\\operatorname{copyCount}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -893,7 +893,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 0\\le s,\\ \\sqsubseteq(y)(z)\\Rightarrow \\operatorname{ex}(s)(y)\\le \\operatorname{ex}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 0\\le s,\\ y\\sqsubseteq z\\Rightarrow \\operatorname{ex}(s)(y)\\le \\operatorname{ex}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -936,7 +936,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y)\\text{ with }\\operatorname{TuranMaximal}(z)(x),\\ \\operatorname{CliqueFreeOn}(z)(s\\mapsto \\top)(x+1)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y)\\text{ with }\\operatorname{TuranMaximal}(z)(x),\\ \\operatorname{CliqueFreeOn}(z)(Y)(x+1)",
    "rank": 0,
    "premises": [],
    "note": "",

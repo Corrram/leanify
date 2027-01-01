@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDiagonalLiftTriangles",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDiagonalLiftTriangles.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3194QMapped}=\\operatorname{NewCat3194QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3194QInputOf}(X),\\ \\operatorname{NewCat3194QMapped}(y)=\\operatorname{NewCat3194QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

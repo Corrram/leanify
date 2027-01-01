@@ -120,7 +120,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCatJD70",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD70.Proofs",
  "definitions": [],
  "claims":
@@ -133,7 +133,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{JDMonadOnOf}(Y),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDEMOf}(Y)(A)\\land \\operatorname{JDIsEM}(t)\\Rightarrow \\forall b\\in \\operatorname{UFunctorOf}(X)(A),\\ \\forall p\\in \\operatorname{UFunctorOf}(A)(Y),\\ \\operatorname{JDCompareEM}(z)(s)(b)\\Rightarrow p=\\operatorname{JDForgetEM}((q\\mapsto \\top))((q\\mapsto \\top))\\Rightarrow s=p\\circ b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{JDMonadOnOf}(Y),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDEMOf}(Y)(A)\\land \\operatorname{JDIsEM}_{A}(t)\\Rightarrow \\forall b\\in \\operatorname{UFunctorOf}(X)(A),\\ \\forall p\\in \\operatorname{UFunctorOf}(A)(Y),\\ \\operatorname{JDCompareEM}(z)(s)(b)\\land p=\\operatorname{JDForgetEM}(A)(Y)\\Rightarrow s=p\\circ b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -156,7 +156,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{JDMonadOnOf}(Y),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDEMOf}(Y)(A)\\land \\operatorname{JDIsEM}(t)\\Rightarrow \\forall b\\in \\operatorname{UFunctorOf}(X)(A),\\ \\forall p\\in \\operatorname{UFunctorOf}(A)(Y),\\ \\operatorname{JDCompareEM}(z)(s)(b)\\Rightarrow p=\\operatorname{JDForgetEM}((q\\mapsto \\top))((q\\mapsto \\top))\\Rightarrow \\operatorname{IsEquivalence}(b)\\Rightarrow \\operatorname{MonadicRightAdjoint}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{JDMonadOnOf}(Y),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDEMOf}(Y)(A)\\land \\operatorname{JDIsEM}_{A}(t)\\Rightarrow \\forall b\\in \\operatorname{UFunctorOf}(X)(A),\\ \\forall p\\in \\operatorname{UFunctorOf}(A)(Y),\\ \\operatorname{JDCompareEM}(z)(s)(b)\\land p=\\operatorname{JDForgetEM}(A)(Y)\\land \\operatorname{IsEquivalence}(b)\\Rightarrow \\operatorname{MonadicRightAdjoint}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

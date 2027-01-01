@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJB936",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB936.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\operatorname{completionPairValue}=\\operatorname{completionPairBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBCompletionPairOf}(X),\\ \\operatorname{completionPairValue}(y)=\\operatorname{completionPairBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

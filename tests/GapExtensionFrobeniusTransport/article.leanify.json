@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExtensionFrobeniusTransport",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExtensionFrobeniusTransport.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\operatorname{MarkedExtensionFrobAfter}=\\operatorname{MarkedExtensionFrobBefore}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MarkedFiniteExtensionAut}(X)(Y),\\ \\operatorname{MarkedExtensionFrobAfter}(z)=\\operatorname{MarkedExtensionFrobBefore}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

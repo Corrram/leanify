@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCatTwoIsomorphismValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatTwoIsomorphismValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CtTwIsVlQMapped}=\\operatorname{CtTwIsVlQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCtTwIsVlQInputOf}(X),\\ \\operatorname{CtTwIsVlQMapped}(y)=\\operatorname{CtTwIsVlQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

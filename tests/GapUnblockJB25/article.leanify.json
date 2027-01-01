@@ -445,7 +445,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapUnblockJB25",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB25.Proofs",
  "definitions": [],
  "claims":
@@ -458,7 +458,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{JBCWStructureOf}(X)\\text{ with }\\operatorname{JBRelCWOnOf}(y)(s)\\land \\operatorname{JBRelCWBaseOf}(z)(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBOpenCellOf}(s)(t),\\ (a\\mapsto t(a)\\land z(a))=(a\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{JBCWStructureOf}(X)\\text{ with }\\operatorname{JBRelCWOnOf}(y)(s)\\land \\operatorname{JBRelCWBaseOf}(z)(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBOpenCellOf}(s)(t),\\ (a\\mapsto t(a)\\land z(a))=(a\\in X\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",

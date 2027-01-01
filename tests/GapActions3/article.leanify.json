@@ -458,7 +458,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapActions3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapActions3.Proofs",
  "definitions": [],
  "claims":
@@ -514,7 +514,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Rack}(X)\\land \\operatorname{IsAbelianRackType}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\triangleleft y\\triangleleft^{-1} z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Rack}(X)\\land \\operatorname{IsAbelianRackType}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\triangleleft (y\\triangleleft^{-1} z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -621,7 +621,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\operatorname{freeRank}(X)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\operatorname{addfreeRank}(X)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -728,7 +728,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Fix}(z),\\ z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{AddFix}_{X}(z),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -772,7 +772,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{FixedBlock}(z),\\ \\operatorname{InvariantBlock}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{AddFixedBlock}_{X}(z),\\ \\operatorname{AddInvariantBlock}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

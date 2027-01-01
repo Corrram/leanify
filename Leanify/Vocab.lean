@@ -973,9 +973,6 @@ def shiftTy (k : Nat) (kc : Nat := 0) : Ty → Ty
   | .tapp f a => .tapp (shiftTy k kc f) (shiftTy k kc a)
   | t => t
 
-/-- The same shifts inside terms (binder annotations, the types of a constant). -/
-def shiftTm (k : Nat) (kc : Nat := 0) (t : Tm) : Tm := t.mapTy (shiftTy k kc)
-
 /-- The base-type indices of a type renumbered by `ft`, and the indices of its classes
 shifted by `kc`. -/
 def remapTy (ft : Nat → Nat) (kc : Nat := 0) : Ty → Ty
@@ -1233,14 +1230,15 @@ def needAt (V : Vocab) (need : Nat) (args : List Ty) (t : Ty) (scalars : List Ty
   (V.classAt need (args.getLast?.getD t)).instPars ([.par 0] ++ s)
 
 /-- The classes that a structure of the class `c` gives on its type, itself among them:
-the classes its entry names, and those that they give. -/
+the classes its entry names, and those that they give. (Every step finds a class more, so the number of the steps, `1000`, is only a bound: the number of all
+classes, which is counted anew in every call, would take half of the time of an article about types.) -/
 def classesFrom (V : Vocab) (c : Nat) : List Nat :=
   let rec go : Nat → List Nat → List Nat
     | 0, cs => cs
     | k + 1, cs =>
       let more := (cs.flatMap fun c => ((V.tycon? c).map (·.gives)).getD []).filter (!cs.contains ·)
       if more.isEmpty then cs else go k (cs ++ more.eraseDups)
-  go V.tycons.length [c]
+  go 1000 [c]
 
 /-- `classesFrom` as a set (`Bits`). -/
 def classBits (V : Vocab) (c : Nat) : Nat := Bits.ofList (V.classesFrom c)
@@ -1639,6 +1637,8 @@ structure Declared where
   /-- A noun whose objects these are (`Kripke frame`, a kind of `pair`): the new noun is of
   that noun's type, with a property that Lean knows nothing of. -/
   base : List Codes := []
+  /-- The vocabulary has these words already, and keeps its meaning of them. -/
+  had : Bool := false
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 namespace Declared
@@ -1694,7 +1694,9 @@ private def packageOptions : Nat → Codes → Option Codes
 /-- The entries of the option `key` (`notions`, `quantities`) of `leanify.sty` in the preamble
 of an article (its lines before `\begin{document}`), as the article writes them. -/
 def entriesOf (preamble : List Codes) (key : Codes := w!"notions") : List Codes :=
-  let text := (preamble.map uncomment).intersperse [32] |>.flatten
+  -- (a tab and the line ends of Windows are spaces)
+  let text := ((preamble.map uncomment).intersperse [32] |>.flatten).map fun (c : Nat) =>
+    if c == 9 || c == 13 then 32 else c
   match packageOptions (text.length + 1) text with
   | none => []
   | some opts =>
@@ -1770,6 +1772,8 @@ A phrase that `V` has already is not added. -/
 def declareOne (V : Vocab) (d : Declared) : Vocab :=
   let ph (ws : List Codes) : Phrase := ws.map PItem.w
   if V.nouns.any (fun n => n.sing == ph d.words) then V else
+  -- (nor a phrase that it has for every type of an article, `path` of a graph)
+  if (V.generic.kinds ++ V.generic.nouns).any (fun n => n.sing == ph d.words) then V else
   -- a word for a real number: a noun of real numbers that says nothing about them
   if d.number then
     { V with nouns := V.nouns ++ [{
@@ -1807,7 +1811,7 @@ def declareOne (V : Vocab) (d : Declared) : Vocab :=
       constLean := pad V.constLean ++ [[64] ++ Declared.ident (adj ++ nounName)]
       mods := V.mods ++ [{
         phrase := ph adj, prenominal := true, ty := n.ty, pred := Tm.const c,
-        field := articleField, doc := "not defined in the article" }] }
+        field := articleField, doc := s!"{Codes.toString ((d.words.intersperse [32]).flatten)}, not defined in the article" }] }
   | none =>
     let k := V.types.length
     let name := Declared.ident d.words
@@ -1878,12 +1882,21 @@ def forArticle (V : Vocab) (src : List Codes) : Vocab :=
 /-- The nouns and adjectives that the article declares (`graph`, `finite graph`). -/
 def declaredPhrases (V : Vocab) : List Codes :=
   let text (p : Phrase) : Codes := ((p.filterMap fun i => match i with | .w w => some w | _ => none).intersperse [32]).flatten
-  -- (the noun of a declared kind of object; of a type of the vocabulary, its first noun)
-  let nounOfTy (t : Ty) : Codes := ((V.nouns.find? fun n => n.ty == t && n.field != articleField).map (text ·.sing)).getD
-    (((V.nouns.find? fun n => n.ty == t).map (text ·.sing)).getD [])
   (V.nouns.filter (·.field == articleField)).map (fun n =>
       text n.sing ++ (if n.ty == .real then w!" (a number)" else [])) ++
-    (V.mods.filter (·.field == articleField)).map fun m => text m.phrase ++ [32] ++ nounOfTy m.ty
+    (V.mods.filter (·.field == articleField)).map fun m => Codes.ofString ((m.doc.splitOn ",").headD "")
+
+/-- The declared nouns and adjectives with an opaque property, as `declaredPhrases` names them, each with the constants of the property. -/
+def declaredProperties (V : Vocab) : List (Codes × List Nat) :=
+  let rec opaqueOf : Tm → List Nat
+    | .const c => if isDeclaredName (V.constLean.getD c []) then [c] else []
+    | .lam _ _ b => opaqueOf b
+    | .and p q => opaqueOf p ++ opaqueOf q
+    | .app f _ => opaqueOf f
+    | _ => []
+  let text (p : Phrase) : Codes := ((p.filterMap fun i => match i with | .w w => some w | _ => none).intersperse [32]).flatten
+  ((V.nouns.filter (·.field == articleField)).map (fun n => (text n.sing, opaqueOf n.pred)) ++
+    (V.mods.filter (·.field == articleField)).map fun m => (Codes.ofString ((m.doc.splitOn ",").headD ""), opaqueOf m.pred)).filter (!·.2.isEmpty)
 
 end Vocab
 

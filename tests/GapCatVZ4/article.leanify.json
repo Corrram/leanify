@@ -380,7 +380,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapCatVZ4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatVZ4.Proofs",
  "definitions": [],
  "claims":
@@ -548,7 +548,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Identities}(z\\mapsto \\top)(\\mathrm{id}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Identities}(X)(\\mathrm{id}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -636,7 +636,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasShiftBy}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\operatorname{IsStableUnderShift}(z)(t\\mapsto \\top)\\Rightarrow \\operatorname{IsStableUnderShiftBy}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasShiftBy}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\operatorname{IsStableUnderShift}(z)(X)\\Rightarrow \\operatorname{IsStableUnderShiftBy}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -658,7 +658,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasShiftBy}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsCompatibleWithShift}(z)(s\\mapsto \\top),\\ \\operatorname{IsCompatibleWithShift}(z)(s\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{HasShiftBy}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ArrowsOf}(Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsCompatibleWithShift}(z)(X),\\ \\operatorname{IsCompatibleWithShift}(z)(X)",
    "rank": 0,
    "premises": [],
    "note": "",

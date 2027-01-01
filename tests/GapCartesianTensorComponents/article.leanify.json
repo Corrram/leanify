@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCartesianTensorComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCartesianTensorComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{CtnCmpQLift}=\\operatorname{CtnCmpQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCtnCmpQInputOf}(X),\\ \\operatorname{CtnCmpQLift}(y)=\\operatorname{CtnCmpQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

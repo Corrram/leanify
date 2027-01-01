@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapComonadicLeftAdjointNaturalityComponent",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapComonadicLeftAdjointNaturalityComponent.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3361QMapped}=\\operatorname{NewCat3361QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3361QInputOf}(X),\\ \\operatorname{NewCat3361QMapped}(y)=\\operatorname{NewCat3361QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

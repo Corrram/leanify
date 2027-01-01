@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSortJF32C",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF32C.Proofs",
  "definitions": [],
  "claims":
@@ -117,7 +117,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFBoolRingOf},\\ \\forall y\\in \\operatorname{JFBoolRingOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFBoolRingOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{BooleanRing}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{BooleanRing}(T)\\Rightarrow x=\\operatorname{BoolRingMk}(a\\mapsto \\top)\\land y=\\operatorname{BoolRingMk}(a\\mapsto \\top)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
+   "\\forall x\\in \\operatorname{JFBoolRingOf},\\ \\forall y\\in \\operatorname{JFBoolRingOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JFBoolRingOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{BooleanRing}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{BooleanRing}(T)\\land x=\\operatorname{BoolRingMk}(T)\\land y=\\operatorname{BoolRingMk}(S)\\land \\operatorname{IsIsomorphic}(x)(y)\\land \\operatorname{Finite}(T)\\Rightarrow \\operatorname{Finite}(S)",
    "rank": 0,
    "premises": [],
    "note": "",

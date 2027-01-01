@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBaseChangeAdjunctionTriangles",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBaseChangeAdjunctionTriangles.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BsAdTrQOverTriangle}=\\operatorname{BsAdTrQOverIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBsAdTrQOverInputOf}(X),\\ \\operatorname{BsAdTrQOverTriangle}(y)=\\operatorname{BsAdTrQOverIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BsAdTrQUnderTriangle}=\\operatorname{BsAdTrQUnderIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBsAdTrQUnderInputOf}(X),\\ \\operatorname{BsAdTrQUnderTriangle}(y)=\\operatorname{BsAdTrQUnderIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

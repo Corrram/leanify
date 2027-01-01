@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRefinedCoverRelationLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRefinedCoverRelationLegs.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RfCoReLeQMapped}=\\operatorname{RfCoReLeQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRfCoReLeQInputOf}(X),\\ \\operatorname{RfCoReLeQMapped}(y)=\\operatorname{RfCoReLeQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

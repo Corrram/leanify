@@ -185,7 +185,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCatJD61",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD61.Proofs",
  "definitions": [],
  "claims":
@@ -219,7 +219,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JDSubfunctorOf}(X)\\text{ with }\\operatorname{JDSubfunctorOn}(z)(t),\\ t=\\operatorname{JDSubfunctorRange}(s)\\Rightarrow \\operatorname{Epi}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDSubfunctorIncl}(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JDSubfunctorOf}(X)\\text{ with }\\operatorname{JDSubfunctorOn}(z)(t),\\ t=\\operatorname{JDSubfunctorRange}(s)\\land \\operatorname{Epi}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDSubfunctorIncl}(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -242,7 +242,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JDSubfunctorOf}(X)\\text{ with }\\operatorname{JDSubfunctorOn}(z)(t),\\ t=\\operatorname{JDSubfunctorRange}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDSubfunctorIncl}(t))\\Rightarrow \\operatorname{Epi}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JDSubfunctorOf}(X)\\text{ with }\\operatorname{JDSubfunctorOn}(z)(t),\\ t=\\operatorname{JDSubfunctorRange}(s)\\land \\operatorname{IsIso}(\\operatorname{JDSubfunctorIncl}(t))\\Rightarrow \\operatorname{Epi}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -265,7 +265,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JDSubfunctorOf}(X)\\text{ with }\\operatorname{JDSubfunctorOn}(z)(t),\\ \\forall a\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ t=\\operatorname{JDSubfunctorRange}(s)\\Rightarrow a=\\operatorname{JDSubfunctorFun}(t)\\Rightarrow \\operatorname{Mono}(s)\\Rightarrow \\operatorname{NatIso}(y)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{JDSubfunctorOf}(X)\\text{ with }\\operatorname{JDSubfunctorOn}(z)(t),\\ \\forall a\\in \\operatorname{UFunctorOf}(X)(\\operatorname{JFSetCatOf}),\\ t=\\operatorname{JDSubfunctorRange}(s)\\land a=\\operatorname{JDSubfunctorFun}(t)\\land \\operatorname{Mono}(s)\\Rightarrow \\operatorname{NatIso}(y)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

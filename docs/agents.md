@@ -54,7 +54,7 @@ These hold in every step. A verified article is worth something only because of 
    or so that it can be proved.
 2. **Leanify decides what a sentence means, not you.** The reading of a sentence is
    fixed by the grammar. After every edit, compare the printed reading with what the
-   author means (`leanify check --claims`). If they differ, the edit is wrong.
+   author means (`leanify check --claims --definitions`). If they differ, the edit is wrong.
 3. **A false claim goes to the author.** If a claim is refuted, report it with the values
    at which it fails. Do not repair it without the author's consent: the fix may be a
    hypothesis, a strict inequality or a typo, and only the author knows which.
@@ -99,7 +99,7 @@ this first copy throughout all three steps. In the commands below,
 tree and use `leanify flatten` on both versions for the visual comparison.
 
 ```sh
-leanify check ARTICLE.tex --claims --prose
+leanify check ARTICLE.tex --claims --definitions --prose
 ```
 
 Every warning is at a line of the article: a sentence without a reading, a symbol that
@@ -132,10 +132,7 @@ read, with examples. Prefer, in this order:
 Before you accept an edit of a result, read the result aloud. Then try, in this order:
 
 * **The author's sentence, unchanged.** Leanify may read it as it is. Check the reading
-  (`--claims`): a hypothesis of the sentence before can stay in force, so that
-  `If $C$ is increasing, then … . Similarly, if $C$ is decreasing, then …` is read with
-  both hypotheses in the second claim. Then the fix is a subject of its own
-  (`Similarly, every decreasing $C$ satisfies …`), not a new theorem.
+  (`--claims`).
 * **Connectives, not repetition.** A second and third hypothesis read as
   `Suppose further that …`, `Suppose moreover that …`, `Suppose in addition that …`
   ([Hypotheses](writing.md#hypotheses-assumptions-cases-contradictions)). Several values in one sentence stay separate claims
@@ -144,12 +141,12 @@ Before you accept an edit of a result, read the result aloud. Then try, in this 
   use it for one more hypothesis.
 * **The natural statement first, then the form that is read.** `…, that is, …` keeps the
   author's words and adds the precise ones after them:
-  `Let $X\sim F$ and $Z\sim G$ be independent, that is, let $H$ be a distribution function
-  with $H(x,z)=F(x)G(z)$ for all $x,z$.` The same holds for a displayed formula followed
+  `Let $f$ be a contraction, that is, let $f\colon\mathbb{R}\to\mathbb{R}$ be a function
+  with $|f(x)-f(y)|\le\frac12|x-y|$ for all $x,y\in\mathbb{R}$.` The same holds for a displayed formula followed
   by `that is,` and the display that is read. Compare the reading before and after: it
   must be that of the formal part alone.
 * **Only then a rewrite**, and the shortest one. Keep the notation of the article
-  (`for a.e. $u$`, `$g_+$`, `$X\sim F$`) wherever a sentence around it is still read.
+  wherever a sentence around it is still read.
 
 After a wording edit of an article that is already proved, the readings must not change:
 compare `leanify check ARTICLE.tex --json` before and after (the readings, premises and
@@ -157,7 +154,7 @@ definitions, not the line numbers). One hypothesis `$A$ and $B$` is not two hypo
 `$A$`, `$B$` for the proofs, even though it says the same.
 
 `leanify_suggest.py` can propose rewrites with a model and keeps only those that read
-([reference](reference.md#leanify_suggestpy)). Check each one against rule 2.
+([reference](reports.md#leanify_suggestpy)). Check each one against rule 2.
 
 Then fix the vocabulary, so that the reading stays the same as Leanify grows:
 
@@ -168,8 +165,8 @@ leanify fields ARTICLE.tex
 prints the line for the preamble (`\usepackage[vocab={…}]{leanify}`).
 
 **Done when**, for the first level, `leanify check ARTICLE.tex --prose` has no warning
-in a result or a definition, you have compared every reading of `--claims` with its
-sentence, and you have read every edited result once more as its reader will (rule 7).
+in a result or a definition, you have compared every reading of `--claims` and
+`--definitions` with its sentence, and you have read every edited result once more as its reader will (rule 7).
 For the second level, every proof is read completely as well (`complete proofs: n of n`).
 A sentence of a proof that is read only in a wording the author would not write stays as
 it is: its result then stays at the first level, and the sentence goes on the list of
@@ -246,7 +243,7 @@ stopped. To prove by hand, edit `Proofs.lean`:
 * A claim that fails at some values: `leanify_counter v₁ v₂ …` proves `refuteK`. Then
   rule 3.
 
-[Tactics](reference.md#tactics) lists them all.
+[Tactics](certificates.md#tactics) lists them all.
 
 A result whose proof is not read has no steps to be proved from: its `proofK` proves the
 statement on its own, by any Lean proof. The report then says *proved in Lean, as read

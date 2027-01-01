@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCategoricalPullbackSquareComponent",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCategoricalPullbackSquareComponent.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3342QMapped}=\\operatorname{NewCat3342QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3342QInputOf}(X),\\ \\operatorname{NewCat3342QMapped}(y)=\\operatorname{NewCat3342QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

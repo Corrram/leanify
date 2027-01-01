@@ -237,7 +237,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapCatJD43",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD43.Proofs",
  "definitions": [],
  "claims":
@@ -250,7 +250,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall b\\in X,\\ \\operatorname{JDFibreIncl}(p\\mapsto \\top)(s)(t)(a)\\Rightarrow \\operatorname{Faithful}(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall b\\in X,\\ \\operatorname{JDFibreIncl}(X)(s)(t)(a)\\Rightarrow \\operatorname{Faithful}(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -272,7 +272,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall b\\in X,\\ \\operatorname{JDFibreIncl}(p\\mapsto \\top)(s)(t)(a)\\Rightarrow s(a(b))=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall b\\in X,\\ \\operatorname{JDFibreIncl}(X)(s)(t)(a)\\Rightarrow s(a(b))=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -295,7 +295,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall b\\in X,\\ \\forall p\\in Y,\\ \\operatorname{JDFibreIncl}(q\\mapsto \\top)(s)(t)(a)\\Rightarrow s(p)=t\\Rightarrow (\\exists q\\in X,\\ a(q)=p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall b\\in X,\\ \\forall p\\in Y,\\ \\operatorname{JDFibreIncl}(X)(s)(t)(a)\\land s(p)=t\\Rightarrow (\\exists q\\in X,\\ a(q)=p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -318,7 +318,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall b\\in X,\\ \\forall p\\in X,\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(b)\\land \\operatorname{target}(q)(p),\\ \\operatorname{JDFibreIncl}(w\\mapsto \\top)(s)(t)(a)\\Rightarrow \\operatorname{IsIso}(a(q))\\Rightarrow \\operatorname{IsIso}(q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall b\\in X,\\ \\forall p\\in X,\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(b)\\land \\operatorname{target}(q)(p),\\ \\operatorname{JDFibreIncl}(X)(s)(t)(a)\\land \\operatorname{IsIso}(a(q))\\Rightarrow \\operatorname{IsIso}(q)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -341,7 +341,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(Y),\\ \\operatorname{JDFullSubOn}(b\\mapsto \\top)(s)(t)\\Rightarrow \\operatorname{FullyFaithful}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(Y),\\ \\operatorname{JDFullSubOn}(X)(s)(t)\\Rightarrow \\operatorname{FullyFaithful}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -364,7 +364,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(Y),\\ \\forall b\\in X,\\ \\operatorname{JDFullSubOn}(p\\mapsto \\top)(s)(t)\\Rightarrow s(t(b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(Y),\\ \\forall b\\in X,\\ \\operatorname{JDFullSubOn}(X)(s)(t)\\Rightarrow s(t(b))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -387,7 +387,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(Y),\\ \\forall b\\in X,\\ \\operatorname{JDFullSubOn}(p\\mapsto \\top)(s)(t)\\Rightarrow (\\forall p\\in Z,\\ s(a(p)))\\Rightarrow (\\exists p\\in \\operatorname{UFunctorOf}(Z)(X),\\ t\\circ p=a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(Y),\\ \\forall b\\in X,\\ \\operatorname{JDFullSubOn}(X)(s)(t)\\land (\\forall p\\in Z,\\ s(a(p)))\\Rightarrow (\\exists p\\in \\operatorname{UFunctorOf}(Z)(X),\\ t\\circ p=a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -410,7 +410,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(Y)\\text{ with }s=\\operatorname{essImage}(a),\\ \\operatorname{JDFullSubOn}(b\\mapsto \\top)(s)(t)\\Rightarrow (\\exists b\\in \\operatorname{UFunctorOf}(Z)(X),\\ t\\circ b=a\\land \\operatorname{EssSurj}(b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(Y)\\text{ with }s=\\operatorname{essImage}(a),\\ \\operatorname{JDFullSubOn}(X)(s)(t)\\Rightarrow (\\exists b\\in \\operatorname{UFunctorOf}(Z)(X),\\ t\\circ b=a\\land \\operatorname{EssSurj}(b))",
    "rank": 0,
    "premises": [],
    "note": "",

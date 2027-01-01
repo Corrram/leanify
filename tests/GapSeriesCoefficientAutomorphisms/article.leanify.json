@@ -315,7 +315,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapSeriesCoefficientAutomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSeriesCoefficientAutomorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -327,7 +327,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulAutoCoeffAdd}=\\operatorname{MulAutoCoeffAlgebra}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesCoeffAuto}(X)(Y),\\ \\operatorname{MulAutoCoeffAdd}(z)=\\operatorname{MulAutoCoeffAlgebra}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -349,7 +349,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulAutoCoeffRing}=\\operatorname{MulAutoCoeffAlgebra}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesCoeffAuto}(X)(Y),\\ \\operatorname{MulAutoCoeffRing}(z)=\\operatorname{MulAutoCoeffAlgebra}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -371,7 +371,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulAutoCoeffAut}=\\operatorname{MulAutoCoeffAlgebra}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesCoeffAuto}(X)(Y),\\ \\operatorname{MulAutoCoeffAut}(z)=\\operatorname{MulAutoCoeffAlgebra}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -393,7 +393,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulAutoCoeffHom}=\\operatorname{MulAutoCoeffAlgebra}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesCoeffAuto}(X)(Y),\\ \\operatorname{MulAutoCoeffHom}(z)=\\operatorname{MulAutoCoeffAlgebra}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -415,7 +415,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddAutoCoeffAdd}=\\operatorname{AddAutoCoeffAlgebra}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesCoeffAuto}(X)(Y),\\ \\operatorname{AddAutoCoeffAdd}(z)=\\operatorname{AddAutoCoeffAlgebra}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -437,7 +437,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddAutoCoeffRing}=\\operatorname{AddAutoCoeffAlgebra}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesCoeffAuto}(X)(Y),\\ \\operatorname{AddAutoCoeffRing}(z)=\\operatorname{AddAutoCoeffAlgebra}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -459,7 +459,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddAutoCoeffAut}=\\operatorname{AddAutoCoeffAlgebra}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesCoeffAuto}(X)(Y),\\ \\operatorname{AddAutoCoeffAut}(z)=\\operatorname{AddAutoCoeffAlgebra}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -481,7 +481,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddAutoCoeffHom}=\\operatorname{AddAutoCoeffAlgebra}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesCoeffAuto}(X)(Y),\\ \\operatorname{AddAutoCoeffHom}(z)=\\operatorname{AddAutoCoeffAlgebra}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

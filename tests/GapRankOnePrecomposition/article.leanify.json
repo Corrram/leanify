@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapRankOnePrecomposition",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRankOnePrecomposition.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CommutativeRankOneRing}=\\operatorname{CommutativeRankOneScalar}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{CommutativeRankOneInput}(X),\\ \\operatorname{CommutativeRankOneRing}(y)=\\operatorname{CommutativeRankOneScalar}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CommutativeRankOneComm}=\\operatorname{CommutativeRankOneScalar}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{CommutativeRankOneInput}(X),\\ \\operatorname{CommutativeRankOneComm}(y)=\\operatorname{CommutativeRankOneScalar}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

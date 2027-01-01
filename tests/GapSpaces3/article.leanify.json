@@ -918,7 +918,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapSpaces3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSpaces3.Proofs",
  "definitions": [],
  "claims":
@@ -951,7 +951,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{SmallIndDimLT}(0)\\Rightarrow \\operatorname{IsEmpty}(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{SmallIndDimLT}_{X}(0)\\Rightarrow \\operatorname{IsEmpty}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -973,7 +973,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{SmallIndDimLE}(0)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\operatorname{Open}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{SmallIndDimLE}_{X}(0)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\operatorname{Open}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

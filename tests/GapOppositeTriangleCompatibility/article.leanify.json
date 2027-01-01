@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapOppositeTriangleCompatibility",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOppositeTriangleCompatibility.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OpTgFQOpposite}=\\operatorname{OpTgFQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOpTgFQInputOf}(X),\\ \\operatorname{OpTgFQOpposite}(y)=\\operatorname{OpTgFQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OpTgFQNatural}=\\operatorname{OpTgFQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOpTgFQInputOf}(X),\\ \\operatorname{OpTgFQNatural}(y)=\\operatorname{OpTgFQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

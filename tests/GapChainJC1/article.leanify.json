@@ -562,7 +562,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapChainJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapChainJC1.Proofs",
  "definitions": [],
  "claims":
@@ -575,7 +575,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{JCRelChainOf}(X)\\text{ with }\\operatorname{RelChainFor}(y)(z),\\ \\forall s\\in X\\text{ with }s=\\operatorname{RelChainFirst}(z),\\ \\forall t\\in X\\text{ with }t=\\operatorname{RelChainLast}(z),\\ (\\forall b\\in X,\\ \\forall p\\in X,\\ \\forall q\\in X,\\ y(b,p)\\Rightarrow y(p,q)\\Rightarrow y(b,q))\\Rightarrow 1\\le \\operatorname{RelChainLength}(z)\\Rightarrow y(s,t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{JCRelChainOf}(X)\\text{ with }\\operatorname{RelChainFor}(y)(z),\\ \\forall s\\in X\\text{ with }s=\\operatorname{RelChainFirst}(z),\\ \\forall t\\in X\\text{ with }t=\\operatorname{RelChainLast}(z),\\ (\\forall b\\in X,\\ \\forall p\\in X,\\ \\forall q\\in X,\\ y(b,p)\\land y(p,q)\\Rightarrow y(b,q))\\land 1\\le \\operatorname{RelChainLength}(z)\\Rightarrow y(s,t)",
    "rank": 0,
    "premises": [],
    "note": "",

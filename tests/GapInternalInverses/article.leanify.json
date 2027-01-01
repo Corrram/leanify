@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapInternalInverses",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInternalInverses.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsIso}(\\operatorname{IOSGrpInverse}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsIso}(\\operatorname{IOSGrpInverse}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDAddGrpOf}(X)(Y)\\land \\operatorname{JDIsAddGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsIso}(\\operatorname{IOSAddGrpInverse}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDAddGrpOf}(X)(Y)\\land \\operatorname{JDIsAddGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsIso}(\\operatorname{IOSAddGrpInverse}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsIso}(\\operatorname{IOSCommGrpInverse}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsIso}(\\operatorname{IOSCommGrpInverse}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",

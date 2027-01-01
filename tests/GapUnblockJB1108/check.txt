@@ -1,4 +1,4 @@
-tests/GapUnblockJB1108/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow \operatorname{starPairCoordsPoint}=\operatorname{starPairCoordsImage}
+tests/GapUnblockJB1108/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBStarPairCoordsOf}(X),\ \operatorname{starPairCoordsPoint}(y)=\operatorname{starPairCoordsImage}(y)
 tests/GapUnblockJB1108/article.tex:19:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBStarPairCoordsOf}(X),\ \operatorname{starPairCoordsSum}(y)
 tests/GapUnblockJB1108/article.tex:23:85: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBStarPairCoordsOf}(X),\ \operatorname{starPairCoordsScalar}(y)
 tests/GapUnblockJB1108/article.tex: 0 definitions, 3 claims

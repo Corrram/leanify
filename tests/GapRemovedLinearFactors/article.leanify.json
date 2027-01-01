@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRemovedLinearFactors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRemovedLinearFactors.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{NonconstantSplittingResidual}=\\operatorname{NonconstantSplittingPredecessor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{NonconstantSplittingInput}(X),\\ \\operatorname{NonconstantSplittingResidual}(y)=\\operatorname{NonconstantSplittingPredecessor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

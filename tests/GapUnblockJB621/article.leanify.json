@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB621",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB621.Proofs",
  "definitions": [],
  "claims":
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{shearTestValue}=\\operatorname{shearTestPrediction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBShearTestOf}(X),\\ \\operatorname{shearTestValue}(y)=\\operatorname{shearTestPrediction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

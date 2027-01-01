@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExponentsAtZero",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExponentsAtZero.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{ExponentWithBottom}=\\operatorname{ExponentByUnits}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{FormalPowerOrZero}(X),\\ \\operatorname{ExponentWithBottom}(y)=\\operatorname{ExponentByUnits}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDegreewiseConeSplittings",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDegreewiseConeSplittings.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{SplitConeForward}=\\operatorname{SplitConeTerm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{DegreewiseSplitInput}(X),\\ \\operatorname{SplitConeForward}(y)=\\operatorname{SplitConeTerm}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{SplitConeConnecting}=\\operatorname{SplitConeCocycle}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{DegreewiseSplitInput}(X),\\ \\operatorname{SplitConeConnecting}(y)=\\operatorname{SplitConeCocycle}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

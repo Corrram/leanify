@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1920",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1920.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\operatorname{measurablePartitionLawFirst}=\\operatorname{measurablePartitionLawSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBMeasurablePartitionLawOf}(X),\\ \\operatorname{measurablePartitionLawFirst}(y)=\\operatorname{measurablePartitionLawSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

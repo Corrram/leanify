@@ -28,7 +28,7 @@ tests/GapRings/article.tex:122:57: info: claim 26: \forall X\in \mathrm{Type},\ 
 tests/GapRings/article.tex:126:67: info: claim 27: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\Rightarrow \forall y\in \operatorname{Polynomial}(X),\ 0\le \operatorname{V}(y)
 tests/GapRings/article.tex:130:41: info: claim 28: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \operatorname{discrim}(y)(z)(s)={z}^{2}-4\,y\,s
 tests/GapRings/article.tex:134:44: info: claim 29: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{CharZero}(X)\Rightarrow \operatorname{expchar}(X)=1
-tests/GapRings/article.tex:138:72: info: claim 30: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{ExpChar}(1)\Rightarrow \forall y\in X,\ y\,1=y
+tests/GapRings/article.tex:138:72: info: claim 30: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{ExpChar}_{X}(1)\Rightarrow \forall y\in X,\ y\,1=y
 tests/GapRings/article.tex: 0 definitions, 31 claims
   results: 63 compiled, 0 failed, 0 prose (of 63)
   all: 63 compiled, 0 failed, 0 prose (of 63)

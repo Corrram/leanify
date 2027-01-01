@@ -115,7 +115,7 @@ sample() {
       print $3 }'
 }
 
-libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify" && $0 != "LeanifyNative") print $0; lib=0}' lakefile.toml; }
+libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 !~ /^Leanify(Base|Vocabulary|Native)?$/) print $0; lib=0}' lakefile.toml; }
 articles() { local f; for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "${f%/*}/article.tex"; done; }
 # The articles from the costliest audit to the cheapest (`costs`): the parts of the audit
 # (`shard`) then take about the same time, and the long audits start first.
@@ -350,7 +350,7 @@ build() {
     "$PYTHON" scripts/certificate_cache.py select "$CERT_CACHE" < "$TMP/build-libraries" | tr -d '\r' > "$TMP/certificates"
     mv "$TMP/certificates" "$TMP/build-libraries"
   fi
-  # Audit jobs only need LeanifyNative. Keep the complete Mathlib library
+  # Audit jobs only need the libraries without Mathlib. Keep the complete Mathlib library
   # in the certificate build, once across all shards.
   if [[ "${BUILD_SHARD:-1/1}" == 1/* ]]; then
     group "Build the Mathlib meanings and tactics"
@@ -412,6 +412,19 @@ comparisons() {
   $PYTHON tests/bundles.py $LEANIFY > "$TMP/bundles.txt" || { grep -v "^ok" "$TMP/bundles.txt"; fail "a bundle reads a test article differently"; }
   tail -1 "$TMP/bundles.txt"
   endgroup
+
+  # Every 25th sentence, and in each of the six jobs of CI (`READING_SHARD=K/6`) from another one on. WORDING_SAMPLE=1 takes
+  # all of them, in two to three hours with 28 checkers side by side. `update` records the numbers of all six samples.
+  group "Generated sentences are read as their words say"
+  local every="${WORDING_SAMPLE:-25}" parts="${READING_SHARD:-1/1}" part
+  parts="${parts%/*}"
+  if [ "${UPDATE:-}" = 1 ]; then parts="1 2 3 4 5 6"; fi
+  if [ "$every" = 1 ]; then parts=1; fi
+  for part in $parts; do
+    "$PYTHON" scripts/check_wordings.py --checker "$LEANIFY" --jobs "$jobs" --sample "$part/$every" "${flags[@]}" ||
+      fail "a generated sentence is misread, or fewer of them are read than before (scripts/check_wordings.py)"
+  done
+  endgroup
 }
 
 checks() {
@@ -458,6 +471,12 @@ checks() {
     fail "the Lean files of the article are not in the new project"
   grep -q '^name = "MyNote"' "$lone/my-note/lean/lakefile.toml" ||
     fail "the library of the article is not in the lakefile of the new project"
+  # (the certificate has the fields that the preamble names)
+  mkdir "$lone/fields"
+  sed 's/\\usepackage{leanify}/\\usepackage[vocab={calculus,numbers}]{leanify}/' tests/Default/article.tex > "$lone/fields/note.tex"
+  (cd "$lone/fields" && "$leanify" init note.tex > "$TMP/fields.init.txt") || fail "leanify init with fields in the preamble"
+  grep -qF 'Leanify.Fields.select ["calculus", "numbers"]' "$lone/fields/lean/Fields/Compiled.lean" ||
+    fail "leanify init did not take the fields of the preamble"
   (cd "$lone/plain" && "$leanify" tex note.tex --no-project > note.leanify.log) || fail "leanify tex --no-project"
   [ ! -e "$lone/plain/lean" ] || fail "--no-project made a project"
   endgroup
@@ -465,8 +484,13 @@ checks() {
   group "An article that names no field is read with every field; one with a certificate, with its fields"
   cp tests/Default/article.tex "$TMP/default.tex"
   $LEANIFY check "$TMP/default.tex" > "$TMP/default.txt" || fail "an article without fields is not read with all of them"
-  grep -q "all: 7 compiled, 0 failed" "$TMP/default.txt" || fail "the default vocabulary"
+  grep -q "all: 9 compiled, 0 failed" "$TMP/default.txt" || fail "the default vocabulary"
   $LEANIFY check "$TMP/default.tex" --vocab core > "$TMP/default.txt" && fail "vocab=core read the words of fields" || true
+  # (an article about copulas is read with the bundle where `[0,1]` is a type of its own)
+  sed 's/^Let \$p\$ be a real number with .*/Let $C$ be a copula and let $u,v\\in[0,1]$. Then $C(u,v)\\le u$./' \
+    tests/Default/article.tex > "$TMP/copula.tex"
+  $LEANIFY check "$TMP/copula.tex" --claims > "$TMP/default.txt" || true
+  grep -qF 'x\in [0,1]\to [0,1]\to \mathbb{R}' "$TMP/default.txt" || fail "an article about copulas is not read with vocab=math"
   # (tests/Notation has a certificate with the core alone: `[0,1]` is not a type there)
   $LEANIFY check tests/Notation/article.tex --claims > "$TMP/default.txt" || true
   grep -qF 'claim 26: \int_{0}^{1}x' "$TMP/default.txt" || fail "an article with a certificate is not read with its fields"
@@ -489,6 +513,10 @@ checks() {
   grep -q "the bundle probability has distributions, information" "$TMP/fields.txt" || fail "tests/Information: the bundle is not named"
   endgroup
 
+  group "The readings write each notion by a name of its own, with all of its arguments"
+  "$GLOSSARY" --names || fail "glossary --names failed (see output above)"
+  endgroup
+
   group "The glossary of the vocabulary is up to date"
   "$GLOSSARY" > "$TMP/glossary.md"
   if [ "${UPDATE:-}" = 1 ]; then cp "$TMP/glossary.md" docs/glossary.md; echo "wrote docs/glossary.md"
@@ -509,6 +537,11 @@ checks() {
   grep -q "kept 1 of 1 suggestions" "$TMP/suggest.txt" || fail "the suggestion was not kept"
   grep -q "reads as: " "$TMP/suggest.txt" || fail "the suggestion has no reading"
   endgroup
+
+  # (a measured number is written as `{TIMES}` until it is known; `\emph{NAME}` is LaTeX)
+  group "No placeholder is left in the documentation"
+  if grep -nE '(^|[^A-Za-z])\{[A-Z]{4,}\}' AGENTS.md README.md docs/*.md; then fail "write the text in the place of these placeholders"; fi
+  endgroup
 }
 
 proofs() {
@@ -527,6 +560,10 @@ proofs() {
   # (the hypotheses of the copula example are met by the independence copula)
   $PYTHON scripts/leanify_diagnostics.py tests/TailDependence/article.leanify.json --satisfiable > "$TMP/tail.txt"
   if grep -q "not shown to hold together" "$TMP/tail.txt"; then cat "$TMP/tail.txt"; fail "tests/TailDependence: hypotheses"; fi
+  # (the printed proofs of the arXiv example are read only in part; its claims are all verified, under hypotheses that hold together)
+  $PYTHON scripts/leanify_diagnostics.py examples/SemiCutting/article.leanify.json --verified --satisfiable > "$TMP/semi.txt" ||
+    { cat "$TMP/semi.txt"; fail "examples/SemiCutting: a claim is not verified"; }
+  if grep -q "not shown to hold together" "$TMP/semi.txt"; then cat "$TMP/semi.txt"; fail "examples/SemiCutting: hypotheses"; fi
   # (a step that needs more than the standard tactic is reported as such)
   $PYTHON scripts/leanify_diagnostics.py examples/Means/article.leanify.json --standard > "$TMP/means.txt"
   grep -q "proof step (claim 1) is derived in the text, but the standard tactic does not close it" "$TMP/means.txt" ||

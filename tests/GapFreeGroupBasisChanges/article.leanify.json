@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFreeGroupBasisChanges",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeGroupBasisChanges.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsFreeGroup}(X)\\Rightarrow \\operatorname{MulBasisChangeValue}=\\operatorname{MulBasisChangeExplicit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsFreeGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulBasisChange}(X),\\ \\operatorname{MulBasisChangeValue}(y)=\\operatorname{MulBasisChangeExplicit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsFreeGroup}(X)\\Rightarrow \\operatorname{MulBasisChangeRev}=\\operatorname{MulBasisChangeExplicit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsFreeGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulBasisChange}(X),\\ \\operatorname{MulBasisChangeRev}(y)=\\operatorname{MulBasisChangeExplicit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsFreeAddGroup}(X)\\Rightarrow \\operatorname{AddBasisChangeValue}=\\operatorname{AddBasisChangeExplicit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsFreeAddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddBasisChange}(X),\\ \\operatorname{AddBasisChangeValue}(y)=\\operatorname{AddBasisChangeExplicit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsFreeAddGroup}(X)\\Rightarrow \\operatorname{AddBasisChangeRev}=\\operatorname{AddBasisChangeExplicit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsFreeAddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddBasisChange}(X),\\ \\operatorname{AddBasisChangeRev}(y)=\\operatorname{AddBasisChangeExplicit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

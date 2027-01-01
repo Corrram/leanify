@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAddFreeWordRelabeling",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddFreeWordRelabeling.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoidWordRecursive}=\\operatorname{AddMonoidWordRelabel}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{AddMonoidRelabel}(X),\\ \\operatorname{AddMonoidWordRecursive}(y)=\\operatorname{AddMonoidWordRelabel}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoidWordTail}=\\operatorname{AddMonoidWordDrop}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{AddMonoidLetterWord}(X),\\ \\operatorname{AddMonoidWordTail}(y)=\\operatorname{AddMonoidWordDrop}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

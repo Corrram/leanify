@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightKanLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRightKanLegs.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{RtKnEvQLeg}=\\operatorname{RtKnEvQPath}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFRtKnEvQInputOf}(X),\\ \\operatorname{RtKnEvQLeg}(y)=\\operatorname{RtKnEvQPath}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

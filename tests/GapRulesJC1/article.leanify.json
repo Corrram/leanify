@@ -393,7 +393,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapRulesJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRulesJC1.Proofs",
  "definitions": [],
  "claims":

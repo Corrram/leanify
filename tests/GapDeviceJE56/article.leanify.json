@@ -237,7 +237,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDeviceJE56",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE56.Proofs",
  "definitions": [],
  "claims":
@@ -250,7 +250,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{LZAddCommGrpCatOf}),\\ \\forall z\\in \\operatorname{JETriangleOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(t)\\land \\operatorname{target}(q)(a),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(a)\\land \\operatorname{target}(w)(b),\\ \\operatorname{HomologicalFunctor}(y)\\Rightarrow \\operatorname{Distinguished}(z)\\Rightarrow q=\\operatorname{TriangleMor2}(z)\\Rightarrow p=\\operatorname{TriangleMor1}(z)\\Rightarrow \\operatorname{ExactBefore}(y(p))(y(q))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{LZAddCommGrpCatOf}),\\ \\forall z\\in \\operatorname{JETriangleOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(t)\\land \\operatorname{target}(q)(a),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(a)\\land \\operatorname{target}(w)(b),\\ \\operatorname{HomologicalFunctor}(y)\\land \\operatorname{Distinguished}(z)\\land q=\\operatorname{TriangleMor2}(z)\\land p=\\operatorname{TriangleMor1}(z)\\Rightarrow \\operatorname{ExactBefore}(y(p))(y(q))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -273,7 +273,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{LZAddCommGrpCatOf}),\\ \\forall z\\in \\operatorname{JETriangleOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(t)\\land \\operatorname{target}(q)(a),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(a)\\land \\operatorname{target}(w)(b),\\ \\operatorname{HomologicalFunctor}(y)\\Rightarrow \\operatorname{Distinguished}(z)\\Rightarrow q=\\operatorname{TriangleMor2}(z)\\Rightarrow w=\\operatorname{TriangleMor3}(z)\\Rightarrow \\operatorname{ExactBefore}(y(q))(y(w))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{LZAddCommGrpCatOf}),\\ \\forall z\\in \\operatorname{JETriangleOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(t)\\land \\operatorname{target}(q)(a),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(a)\\land \\operatorname{target}(w)(b),\\ \\operatorname{HomologicalFunctor}(y)\\land \\operatorname{Distinguished}(z)\\land q=\\operatorname{TriangleMor2}(z)\\land w=\\operatorname{TriangleMor3}(z)\\Rightarrow \\operatorname{ExactBefore}(y(q))(y(w))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -296,7 +296,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{LZAddCommGrpCatOf}),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{JEExtClassOf}(X),\\ \\forall b\\in \\operatorname{JEExtClassOf}(X),\\ \\operatorname{ExactFunctor}(y)\\Rightarrow b=\\operatorname{ExtMk}(t)\\Rightarrow \\operatorname{ExtMap}(b)(y)=\\operatorname{ExtMk}(y(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{LZAddCommGrpCatOf}),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{JEExtClassOf}(X),\\ \\forall b\\in \\operatorname{JEExtClassOf}(X),\\ \\operatorname{ExactFunctor}(y)\\land b=\\operatorname{ExtMk}(t)\\Rightarrow \\operatorname{ExtMap}(b)(y)=\\operatorname{ExtMk}(y(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -320,7 +320,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{LZAddCommGrpCatOf}),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{JEExtClassOf}(X),\\ \\forall b\\in \\operatorname{JEExtClassOf}(X),\\ \\operatorname{ExactFunctor}(y)\\Rightarrow \\operatorname{ExtTrivial}(a)\\Rightarrow \\operatorname{ExtTrivial}(\\operatorname{ExtMap}(a)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{UFunctorOf}(X)(\\operatorname{LZAddCommGrpCatOf}),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{JEExtClassOf}(X),\\ \\forall b\\in \\operatorname{JEExtClassOf}(X),\\ \\operatorname{ExactFunctor}(y)\\land \\operatorname{ExtTrivial}(a)\\Rightarrow \\operatorname{ExtTrivial}(\\operatorname{ExtMap}(a)(y))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCanonicalHomologyTransport",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCanonicalHomologyTransport.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ShortIsoTransportLeft}=\\operatorname{ShortIsoTransportSource}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ShortIsoTransport}(X),\\ \\operatorname{ShortIsoTransportLeft}(y)=\\operatorname{ShortIsoTransportSource}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ShortIsoTransportRight}=\\operatorname{ShortIsoTransportSource}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ShortIsoTransport}(X),\\ \\operatorname{ShortIsoTransportRight}(y)=\\operatorname{ShortIsoTransportSource}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ShortIsoTransportPaired}=\\operatorname{ShortIsoTransportSource}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ShortIsoTransport}(X),\\ \\operatorname{ShortIsoTransportPaired}(y)=\\operatorname{ShortIsoTransportSource}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

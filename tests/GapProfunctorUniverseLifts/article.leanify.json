@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProfunctorUniverseLifts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProfunctorUniverseLifts.Proofs",
  "definitions": [],
  "claims":

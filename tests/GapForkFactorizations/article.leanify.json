@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapForkFactorizations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapForkFactorizations.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow \\operatorname{FKFKernelComposite}=\\operatorname{FKFKernelLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFKFKernelOf}(X),\\ \\operatorname{FKFKernelComposite}(y)=\\operatorname{FKFKernelLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasCokernels}(X)\\Rightarrow \\operatorname{FKFCokernelComposite}=\\operatorname{FKFCokernelLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasCokernels}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFKFCokernelOf}(X),\\ \\operatorname{FKFCokernelComposite}(y)=\\operatorname{FKFCokernelLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

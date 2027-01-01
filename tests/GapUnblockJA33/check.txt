@@ -1,6 +1,6 @@
 tests/GapUnblockJA33/article.tex:17:59: info: claim 0: \forall x\in \operatorname{JARingHomClassOf}\text{ with }\operatorname{JARingHomClassFlat}(x),\ \operatorname{JARHIsStableUnderBaseChange}(x)
 tests/GapUnblockJA33/article.tex:21:61: info: claim 1: \forall x\in \operatorname{JARingHomClassOf}\text{ with }\operatorname{JARingHomClassFinite}(x),\ \operatorname{JARHOfLocalizationSpan}(x)
-tests/GapUnblockJA33/article.tex:25:170: info: claim 2: \forall x\in \operatorname{JARingHomClassOf},\ \forall y\in \operatorname{JARingHomClassOf},\ \operatorname{JARingHomClassFlat}(x)\Rightarrow \operatorname{JARingHomClassFaithfullyFlat}(y)\Rightarrow \operatorname{JARHCodescendsAlong}(y)(x)
+tests/GapUnblockJA33/article.tex:25:170: info: claim 2: \forall x\in \operatorname{JARingHomClassOf},\ \forall y\in \operatorname{JARingHomClassOf},\ \operatorname{JARingHomClassFlat}(x)\land \operatorname{JARingHomClassFaithfullyFlat}(y)\Rightarrow \operatorname{JARHCodescendsAlong}(y)(x)
 tests/GapUnblockJA33/article.tex:29:61: info: claim 3: \forall x\in \operatorname{JARingHomClassOf}\text{ with }\operatorname{JARingHomClassFinite}(x),\ \operatorname{JARHLocalizationPreserves}(x)
 tests/GapUnblockJA33/article.tex:33:59: info: claim 4: \forall x\in \operatorname{JARingHomClassOf}\text{ with }\operatorname{JARingHomClassFlat}(x),\ \operatorname{JARHHoldsForLocalization}(x)
 tests/GapUnblockJA33/article.tex:37:1: info: claim 5: \forall x\in \operatorname{JARingHomClassOf}\text{ with }\operatorname{JARHHoldsForLocalizationAway}(x),\ \operatorname{JARHContainsIdentities}(x)

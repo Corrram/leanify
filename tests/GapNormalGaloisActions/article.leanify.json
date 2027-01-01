@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapNormalGaloisActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapNormalGaloisActions.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\operatorname{QuotientGaloisOrbit}=\\operatorname{AmbientGaloisOrbit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{NormalGaloisOrbit}(X)(Y),\\ \\operatorname{QuotientGaloisOrbit}(z)=\\operatorname{AmbientGaloisOrbit}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

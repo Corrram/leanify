@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""The two libraries of the checker in `lakefile.toml`.
+"""The libraries of the checker in `lakefile.toml`.
 
-`LeanifyNative` has the modules of `Leanify/` that import no Mathlib: the compiler, the
-vocabulary, the reports. Lake compiles them to native code (`precompileModules`) and Lean
+The modules of `Leanify/` that import no Mathlib are three libraries: `LeanifyBase` (what the
+vocabulary is written in), `LeanifyVocabulary` (the vocabulary) and `LeanifyNative` (the
+compiler and the reports). Lake compiles them to native code (`precompileModules`) and Lean
 loads that code when it builds an article, so the compiler runs as it does in the checker
 and is not interpreted. `Leanify` has the modules that import Mathlib (the meanings, the
 tactics, the commands that need them); compiling those would mean compiling Mathlib.
 
-Lake tells the modules of a library by their names only, so both libraries list theirs.
+A project that uses Leanify loads each library as one file, and a file of this kind has at
+most 65,535 symbols on Windows: the three together have about 85,000 (0.15.4 had 57,225).
+With these three, a change of the compiler builds no vocabulary again, and a change of the
+vocabulary builds of the compiler only what uses it (`Check.lean` and the reports).
+
+Lake tells the modules of a library by their names only, so all libraries list theirs.
 A new module, or a new import of Mathlib, changes the lists:
 
     python scripts/lake_libs.py           # check that lakefile.toml has the lists (CI)
@@ -23,6 +29,9 @@ BEGIN = "# >>> the libraries of the checker: `python scripts/lake_libs.py --writ
 END = "# <<< the libraries of the checker"
 # what Lean has compiled already: a module that imports only these and such modules is native
 NATIVE = ("Lean", "Std", "Init")
+# the libraries of native code, each after those that it uses (scripts/check_certificates.py
+# loads them in this order)
+VOCABULARY = "Leanify.Library."
 
 
 def modules():
@@ -55,20 +64,47 @@ def split(imp):
     return sorted(m for m in imp if not outside(m)), sorted(m for m in imp if outside(m))
 
 
+def layers(imp, native):
+    """The native modules: those that the vocabulary uses, the vocabulary, the others."""
+    memo = {}
+
+    def uses(m):
+        if m not in memo:
+            memo[m] = {m}.union(*(uses(i) for i in imp[m] if i in imp))
+        return memo[m]
+
+    vocabulary = [m for m in native if m.startswith(VOCABULARY)]
+    base = {i for m in vocabulary for i in uses(m)} - set(vocabulary)
+    return sorted(base), vocabulary, [m for m in native if m not in base and m not in vocabulary]
+
+
 def names(key, ms):
     return key + " = [\n" + "".join('  "%s",\n' % m for m in ms) + "]\n"
 
 
 def block():
-    native, rest = split(modules())
+    imp = modules()
+    native, rest = split(imp)
+    base, vocabulary, compiler = layers(imp, native)
     return (BEGIN + "\n"
             "[[lean_lib]]\n"
-            "# The compiler, the vocabulary and the reports: the modules that import no Mathlib. Lake\n"
-            "# compiles them to native code, which Lean loads when it builds an article: the compiler\n"
-            "# then runs as it does in the checker, and is not interpreted.\n"
+            "# The compiler, the vocabulary and the reports import no Mathlib. Lake compiles them to\n"
+            "# native code, which Lean loads when it builds an article: the compiler then runs as it\n"
+            "# does in the checker, and is not interpreted. They are three libraries, because Windows\n"
+            "# has a limit for one (`scripts/lake_libs.py`). This one has what the vocabulary uses.\n"
+            'name = "LeanifyBase"\n'
+            "precompileModules = true\n"
+            + names("globs", base) + names("roots", base) + "\n"
+            "[[lean_lib]]\n"
+            "# The vocabulary.\n"
+            'name = "LeanifyVocabulary"\n'
+            "precompileModules = true\n"
+            + names("globs", vocabulary) + names("roots", vocabulary) + "\n"
+            "[[lean_lib]]\n"
+            "# The compiler and the reports. `lake build LeanifyNative:shared` builds all three.\n"
             'name = "LeanifyNative"\n'
             "precompileModules = true\n"
-            + names("globs", native) + names("roots", native) + "\n"
+            + names("globs", compiler) + names("roots", compiler) + "\n"
             "[[lean_lib]]\n"
             "# The Mathlib meanings, the tactics and the commands that need them. (No root `Leanify`:\n"
             "# a root owns every module that its name begins.)\n"

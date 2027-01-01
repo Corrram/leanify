@@ -549,7 +549,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapCatU2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatU2.Proofs",
  "definitions": [],
  "claims":
@@ -760,7 +760,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{IsIso}((b\\mapsto \\alpha_{y,z,b})(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{IsIso}(\\alpha_{y,z,s})",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -955,7 +955,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{UOppositeOf}(X)(B)\\land \\operatorname{Opposite}(B,X)\\Rightarrow a\\circ t^{\\mathrm{op}}=t^{\\mathrm{op}}\\circ a^{\\mathrm{op}}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall B\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(B)\\land \\operatorname{UOppositeOf}(X)(B)\\land \\operatorname{Opposite}(B,X)\\Rightarrow (a\\circ t)^{\\mathrm{op}}=t^{\\mathrm{op}}\\circ a^{\\mathrm{op}}",
    "rank": 0,
    "premises": [],
    "note": "",

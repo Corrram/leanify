@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPresheafDoublePushforward",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPresheafDoublePushforward.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PresheafDoubleImageCompare}=\\operatorname{PresheafDoubleImageInput}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{PresheafDoubleImage}(X),\\ \\operatorname{PresheafDoubleImageCompare}(y)=\\operatorname{PresheafDoubleImageInput}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

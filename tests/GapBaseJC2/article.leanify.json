@@ -120,7 +120,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapBaseJC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBaseJC2.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\forall z\\text{ with }z=\\operatorname{MatroidIndeps}(y),\\ \\operatorname{MatroidOfIndeps}(t\\mapsto \\top)(z)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\forall z\\text{ with }z=\\operatorname{MatroidIndeps}(y),\\ \\operatorname{MatroidOfIndeps}(X)(z)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -155,7 +155,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(t\\mapsto \\top)(z)\\land \\operatorname{GraphEdgesIn}(t\\mapsto \\top)(z),\\ \\operatorname{GraphSimple}(z)\\Rightarrow \\operatorname{GraphLoopless}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(z)\\land \\operatorname{GraphEdgesIn}(Y)(z),\\ \\operatorname{GraphSimple}(z)\\Rightarrow \\operatorname{GraphLoopless}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -178,7 +178,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(t\\mapsto \\top)(z)\\land \\operatorname{GraphEdgesIn}(t\\mapsto \\top)(z),\\ \\forall s\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall t\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }s=\\operatorname{GraphBonds}(z)\\land t=\\operatorname{GraphEdgeCuts}(z),\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }s(a),\\ t(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(z)\\land \\operatorname{GraphEdgesIn}(Y)(z),\\ \\forall s\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall t\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }s=\\operatorname{GraphBonds}(z)\\land t=\\operatorname{GraphEdgeCuts}(z),\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }s(a),\\ t(a)",
    "rank": 0,
    "premises": [],
    "note": "",

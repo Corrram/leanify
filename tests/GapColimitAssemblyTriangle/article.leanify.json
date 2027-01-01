@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapColimitAssemblyTriangle",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapColimitAssemblyTriangle.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3197QMapped}=\\operatorname{NewCat3197QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3197QInputOf}(X),\\ \\operatorname{NewCat3197QMapped}(y)=\\operatorname{NewCat3197QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

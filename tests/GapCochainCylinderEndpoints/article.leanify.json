@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCochainCylinderEndpoints",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCochainCylinderEndpoints.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainCylinderProjection}=\\operatorname{CochainCylinderProjectionEquivalence}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainCylinderMark}(X),\\ \\operatorname{CochainCylinderProjection}(y)=\\operatorname{CochainCylinderProjectionEquivalence}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainPathInclusion}=\\operatorname{CochainPathInclusionEquivalence}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainCylinderMark}(X),\\ \\operatorname{CochainPathInclusion}(y)=\\operatorname{CochainPathInclusionEquivalence}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

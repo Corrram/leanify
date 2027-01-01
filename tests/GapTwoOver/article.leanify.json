@@ -705,7 +705,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapTwoOver",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTwoOver.Proofs",
  "definitions": [],
  "claims":
@@ -717,7 +717,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\land \\operatorname{LieModule}(Z,Y,X)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -761,7 +761,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\operatorname{Module.Free}(X)(Z)\\Rightarrow \\operatorname{Module.Free}(X)(Z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{Module.Free}(X)(Z)\\Rightarrow \\operatorname{Module.Free}(X)(Z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -784,7 +784,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\operatorname{IsTriangularizable}(Z,Y,X)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\land \\operatorname{IsTriangularizable}(Z,Y,X)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -806,7 +806,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\operatorname{LinearWeights}(Z,Y,X)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\land \\operatorname{LinearWeights}(Z,Y,X)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -828,7 +828,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\operatorname{IsFaithful}(Z,Y,X)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\land \\operatorname{IsFaithful}(Z,Y,X)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -850,7 +850,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\operatorname{IsIrreducible}(Z,Y,X)\\Rightarrow \\operatorname{IsIrreducible}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\land \\operatorname{IsIrreducible}(Z,Y,X)\\Rightarrow \\operatorname{IsIrreducible}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -872,7 +872,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{rank}(Z,Y,X),\\ 0\\le s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{rank}_{\\mathrm{LieMod}}(Z,Y,X),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -895,7 +895,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\forall s\\in Y,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{IsRegular}(a)),\\ t(s)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\forall s\\in Y,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{IsRegular}_{X,Z}(a)),\\ t(s)\\Rightarrow \\operatorname{LieModule}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -940,7 +940,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieRingModule}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{LieRingModule}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\Rightarrow \\operatorname{IsLieTower}(Z,Y,X)\\Rightarrow \\operatorname{IsLieTower}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieRingModule}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{LieRingModule}(X)(Z)\\land \\operatorname{LieRingModule}(Y)(Z)\\land \\operatorname{IsLieTower}(Z,Y,X)\\Rightarrow \\operatorname{IsLieTower}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -962,7 +962,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(X)(Z)\\land \\operatorname{RingActionOf}(Y)(Z)\\Rightarrow \\operatorname{IsGaloisGroup}(Z,Y,X)\\Rightarrow \\operatorname{IsInvariant}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(X)(Z)\\land \\operatorname{RingActionOf}(Y)(Z)\\land \\operatorname{IsGaloisGroup}(Z,Y,X)\\Rightarrow \\operatorname{IsInvariant}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -984,7 +984,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(X)(Z)\\land \\operatorname{RingActionOf}(Y)(Z)\\Rightarrow \\operatorname{IsInvariant}(Z,Y,X)\\Rightarrow \\operatorname{IsInvariant}(Z,Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(X)(Z)\\land \\operatorname{RingActionOf}(Y)(Z)\\land \\operatorname{IsInvariant}(Z,Y,X)\\Rightarrow \\operatorname{IsInvariant}(Z,Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -159,7 +159,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSortJF55",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF55.Proofs",
  "definitions": [],
  "claims":
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(y)(s),\\ \\forall t\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(y)(t),\\ \\forall a\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(x)(a),\\ \\operatorname{QuasiCompact}(z)\\Rightarrow t=\\operatorname{SchemeKernel}(z)\\Rightarrow \\operatorname{IdealSheafLe}(a)(\\operatorname{IdealSheafPullback}(t)(z))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(y)(s),\\ \\forall t\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(y)(t),\\ \\forall a\\in \\operatorname{JFIdealSheafOf}\\text{ with }\\operatorname{IdealSheafOn}(x)(a),\\ \\operatorname{QuasiCompact}(z)\\land t=\\operatorname{SchemeKernel}(z)\\Rightarrow \\operatorname{IdealSheafLe}(a)(\\operatorname{IdealSheafPullback}(t)(z))",
    "rank": 0,
    "premises": [],
    "note": "",

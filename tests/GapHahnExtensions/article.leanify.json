@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapHahnExtensions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHahnExtensions.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\operatorname{HahnExtensionDomain}=\\operatorname{HahnExtensionMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{HahnExtensionInput}(X),\\ \\operatorname{HahnExtensionDomain}(y)=\\operatorname{HahnExtensionMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\operatorname{HahnExtensionEval}=\\operatorname{HahnExtensionCoeff}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{HahnExtensionInput}(X),\\ \\operatorname{HahnExtensionEval}(y)=\\operatorname{HahnExtensionCoeff}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

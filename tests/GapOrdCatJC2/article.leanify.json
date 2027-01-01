@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapOrdCatJC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrdCatJC2.Proofs",
  "definitions": [],
  "claims":
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCLatOf},\\ \\forall y\\in \\operatorname{JCLatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCLatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Lattice}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Lattice}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{LatInduced}(a)(z),\\ x=\\operatorname{LatMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCLatOf},\\ \\forall y\\in \\operatorname{JCLatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCLatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Lattice}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Lattice}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{LatInduced}(a)(z),\\ x=\\operatorname{LatMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCDistLatOf},\\ \\forall y\\in \\operatorname{JCDistLatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCDistLatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{DistribLattice}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{DistribLattice}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{DistLatInduced}(a)(z),\\ x=\\operatorname{DistLatMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCDistLatOf},\\ \\forall y\\in \\operatorname{JCDistLatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCDistLatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{DistribLattice}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{DistribLattice}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{DistLatInduced}(a)(z),\\ x=\\operatorname{DistLatMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -361,7 +361,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCBddOrdOf},\\ \\forall y\\in \\operatorname{JCBddOrdOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCBddOrdOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\land \\operatorname{BoundedOrder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\land \\operatorname{BoundedOrder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{BddOrdInduced}(a)(z),\\ x=\\operatorname{BddOrdMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCBddOrdOf},\\ \\forall y\\in \\operatorname{JCBddOrdOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCBddOrdOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\land \\operatorname{BoundedOrder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\land \\operatorname{BoundedOrder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{BddOrdInduced}(a)(z),\\ x=\\operatorname{BddOrdMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",

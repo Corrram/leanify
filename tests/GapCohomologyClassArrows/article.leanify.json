@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCohomologyClassArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCohomologyClassArrows.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CocycleClassArrow}=\\operatorname{CocycleClassQuotient}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CocycleClassInput}(X),\\ \\operatorname{CocycleClassArrow}(y)=\\operatorname{CocycleClassQuotient}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CocycleClassAdjacent}=\\operatorname{CocycleClassTriple}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CocycleClassInput}(X),\\ \\operatorname{CocycleClassAdjacent}(y)=\\operatorname{CocycleClassTriple}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -432,7 +432,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapUnblockJA12",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA12.Proofs",
  "definitions": [],
  "claims":
@@ -445,7 +445,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in \\operatorname{LaurentPolynomial}(Z),\\ \\forall t\\in \\operatorname{LaurentPolynomial}(Z)\\text{ with }s=\\operatorname{JALaurentT}(x)\\land t=\\operatorname{JALaurentT}(y),\\ s\\,t=\\operatorname{JALaurentT}(x+y)",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in \\operatorname{LaurentPolynomial}(Z),\\ \\forall t\\in \\operatorname{LaurentPolynomial}(Z)\\text{ with }s=\\operatorname{JALaurentT}_{Z}(x)\\land t=\\operatorname{JALaurentT}_{Z}(y),\\ s\\,t=\\operatorname{JALaurentT}_{Z}(x+y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -490,7 +490,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{LaurentPolynomial}(Y),\\ \\forall s\\in \\operatorname{LaurentPolynomial}(Y),\\ z=\\operatorname{JALaurentT}(x)\\Rightarrow \\operatorname{JALaurentCoefficient}(z)(x)=1",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{LaurentPolynomial}(Y),\\ \\forall s\\in \\operatorname{LaurentPolynomial}(Y),\\ z=\\operatorname{JALaurentT}_{Y}(x)\\Rightarrow \\operatorname{JALaurentCoefficient}(z)(x)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -559,7 +559,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{LaurentPolynomial}(Y)\\text{ with }\\operatorname{Nontrivial}(Y)\\land z=\\operatorname{JALaurentT}(x),\\ \\operatorname{JALaurentDegree}(z)=x",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{LaurentPolynomial}(Y)\\text{ with }\\operatorname{Nontrivial}(Y)\\land z=\\operatorname{JALaurentT}_{Y}(x),\\ \\operatorname{JALaurentDegree}(z)=x",
    "rank": 0,
    "premises": [],
    "note": "",

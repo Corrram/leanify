@@ -523,7 +523,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSortKS2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortKS2.Proofs",
  "definitions": [],
  "claims":
@@ -535,7 +535,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in [0,\\infty],\\ \\forall y\\in [0,\\infty]\\text{ with }<(x)(\\infty)\\land <(y)(\\infty),\\ <(x+y)(\\infty)",
+   "\\forall x\\in [0,\\infty],\\ \\forall y\\in [0,\\infty]\\text{ with }x<\\infty\\land y<\\infty,\\ x+y<\\infty",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -555,7 +555,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in [0,\\infty]\\text{ with }x=2,\\ <(x)(\\infty)",
+   "reading": "\\forall x\\in [0,\\infty]\\text{ with }x=2,\\ x<\\infty",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -576,7 +576,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in [0,\\infty]\\text{ with }<(x)(\\infty),\\ 0\\le \\operatorname{toReal}(x)",
+   "\\forall x\\in [0,\\infty]\\text{ with }x<\\infty,\\ 0\\le \\operatorname{toReal}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -596,7 +596,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in [0,\\infty],\\ \\le(x)(\\infty)",
+   "reading": "\\forall x\\in [0,\\infty],\\ x\\le \\infty",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -638,7 +638,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\text{ with }z(t),\\ s(t)),\\ \\le(\\operatorname{measure}(z)(y))(\\operatorname{measure}(s)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\text{ with }z(t),\\ s(t)),\\ \\operatorname{measure}(z)(y)\\le \\operatorname{measure}(s)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -660,7 +660,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to [0,\\infty],\\ \\forall t\\in X\\to \\mathrm{Prop},\\ z=\\operatorname{withDensity}(s)(y)\\Rightarrow \\operatorname{measure}(t)(y)=0\\Rightarrow \\operatorname{measure}(t)(z)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to [0,\\infty],\\ \\forall t\\in X\\to \\mathrm{Prop},\\ z=\\operatorname{withDensity}(s)(y)\\land \\operatorname{measure}(t)(y)=0\\Rightarrow \\operatorname{measure}(t)(z)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -683,7 +683,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to [0,\\infty],\\ \\forall s\\in X\\to [0,\\infty]\\text{ with }(\\forall t\\in X,\\ \\le(z(t))(s(t))),\\ \\le(\\operatorname{lintegral}(z)(y))(\\operatorname{lintegral}(s)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to [0,\\infty],\\ \\forall s\\in X\\to [0,\\infty]\\text{ with }(\\forall t\\in X,\\ z(t)\\le s(t)),\\ \\operatorname{lintegral}(z)(y)\\le \\operatorname{lintegral}(s)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -705,7 +705,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ <(\\operatorname{enorm}(y))(\\infty)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{enorm}(y)<\\infty",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -748,7 +748,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\le(\\operatorname{ediam}(y))(\\operatorname{ediam}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\operatorname{ediam}(y)\\le \\operatorname{ediam}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -770,7 +770,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in [0,\\infty]\\text{ with }<(0)(z),\\ \\operatorname{eball}(z)(y)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in [0,\\infty]\\text{ with }0<z,\\ \\operatorname{eball}(z)(y)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -879,7 +879,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to [0,\\infty],\\ \\forall t\\in X,\\ \\operatorname{YHaveLebesgueDecompositionOf}(y)(z)\\Rightarrow s=\\operatorname{rnDeriv}(y)(z)\\Rightarrow \\le(s(t))(\\infty)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to [0,\\infty],\\ \\forall t\\in X,\\ \\operatorname{YHaveLebesgueDecompositionOf}(y)(z)\\land s=\\operatorname{rnDeriv}(y)(z)\\Rightarrow s(t)\\le \\infty",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -925,7 +925,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{Integrable}(z)(y),\\ \\le(0)(\\operatorname{evariance}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{Integrable}(z)(y),\\ 0\\le \\operatorname{evariance}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",

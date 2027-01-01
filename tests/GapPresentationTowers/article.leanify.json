@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPresentationTowers",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPresentationTowers.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{ComposedGeneratorExcess}=\\operatorname{SumGeneratorExcess}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{FiniteSubmersiveTower}(X),\\ \\operatorname{ComposedGeneratorExcess}(y)=\\operatorname{SumGeneratorExcess}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{SubmersiveCompositePresentation}=\\operatorname{DirectCompositePresentation}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{FiniteSubmersiveTower}(X),\\ \\operatorname{SubmersiveCompositePresentation}(y)=\\operatorname{DirectCompositePresentation}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -341,7 +341,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSortJF79",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF79.Proofs",
  "definitions": [],
  "claims":
@@ -423,7 +423,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(a)(x)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{JFRationalMapOf}\\text{ with }\\operatorname{RationalMapFrom}(x)(b)\\land \\operatorname{RationalMapTo}(y)(b),\\ \\forall p\\in \\operatorname{JFRationalMapOf}\\text{ with }\\operatorname{RationalMapFrom}(x)(p)\\land \\operatorname{RationalMapTo}(z)(p),\\ a=t\\circ s\\Rightarrow b=\\operatorname{MorphismRational}(s)\\Rightarrow p=\\operatorname{RationalCompHom}(b)(t)\\Rightarrow p=\\operatorname{MorphismRational}(a)",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(a)(x)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{JFRationalMapOf}\\text{ with }\\operatorname{RationalMapFrom}(x)(b)\\land \\operatorname{RationalMapTo}(y)(b),\\ \\forall p\\in \\operatorname{JFRationalMapOf}\\text{ with }\\operatorname{RationalMapFrom}(x)(p)\\land \\operatorname{RationalMapTo}(z)(p),\\ a=t\\circ s\\land b=\\operatorname{MorphismRational}(s)\\land p=\\operatorname{RationalCompHom}(b)(t)\\Rightarrow p=\\operatorname{MorphismRational}(a)",
    "rank": 0,
    "premises": [],
    "note": "",

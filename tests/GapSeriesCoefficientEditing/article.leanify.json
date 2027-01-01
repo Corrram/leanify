@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSeriesCoefficientEditing",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSeriesCoefficientEditing.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulSeriesEraseTerm}=\\operatorname{MulSeriesZeroTerm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesMarkedTerm}(X)(Y),\\ \\operatorname{MulSeriesEraseTerm}(z)=\\operatorname{MulSeriesZeroTerm}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{MulSeriesMarkedSummand}=\\operatorname{MulSeriesMarkedTermSum}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulSeriesMarkedTerm}(X)(Y),\\ \\operatorname{MulSeriesMarkedSummand}(z)=\\operatorname{MulSeriesMarkedTermSum}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddSeriesEraseTerm}=\\operatorname{AddSeriesZeroTerm}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesMarkedTerm}(X)(Y),\\ \\operatorname{AddSeriesEraseTerm}(z)=\\operatorname{AddSeriesZeroTerm}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\operatorname{AddSeriesMarkedSummand}=\\operatorname{AddSeriesMarkedTermSum}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddSeriesMarkedTerm}(X)(Y),\\ \\operatorname{AddSeriesMarkedSummand}(z)=\\operatorname{AddSeriesMarkedTermSum}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

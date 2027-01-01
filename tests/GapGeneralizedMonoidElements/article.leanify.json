@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapGeneralizedMonoidElements",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGeneralizedMonoidElements.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{GMEltQImage}=\\operatorname{GMEltQComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGMEltQDiagramOf}(X),\\ \\operatorname{GMEltQImage}(y)=\\operatorname{GMEltQComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{GMEltQAddImage}=\\operatorname{GMEltQAddComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGMEltQAddDiagramOf}(X),\\ \\operatorname{GMEltQAddImage}(y)=\\operatorname{GMEltQAddComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

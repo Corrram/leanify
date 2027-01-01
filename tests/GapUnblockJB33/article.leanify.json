@@ -835,7 +835,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapUnblockJB33",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB33.Proofs",
  "definitions": [],
  "claims":
@@ -848,7 +848,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(\\mathbb{R})(Y)\\land \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{IsTopologicalAddGroup}(Y)\\land \\operatorname{ContinuousSMul}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y\\to \\mathbb{R},\\ \\forall t\\in X,\\ \\operatorname{JBGeneratingSeminormsOf}(s)\\Rightarrow (\\forall a\\in X,\\ \\forall b\\in Y,\\ z(a,b)\\Leftrightarrow s(a,b)<1)\\Rightarrow \\operatorname{Open}(z(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(\\mathbb{R})(Y)\\land \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{IsTopologicalAddGroup}(Y)\\land \\operatorname{ContinuousSMul}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y\\to \\mathbb{R},\\ \\forall t\\in X,\\ \\operatorname{JBGeneratingSeminormsOf}(s)\\land (\\forall a\\in X,\\ \\forall b\\in Y,\\ z(a,b)\\Leftrightarrow s(a,b)<1)\\Rightarrow \\operatorname{Open}(z(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -985,7 +985,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\land \\operatorname{T2Space}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to [0,\\infty]\\text{ with }\\operatorname{JBContentOf}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(z),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{JBContentRegularOf}(y)\\Rightarrow s=\\operatorname{JBContentMeasureOf}(y)\\Rightarrow \\operatorname{measure}(z)(s)=y(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\land \\operatorname{T2Space}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to [0,\\infty]\\text{ with }\\operatorname{JBContentOf}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(z),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{JBContentRegularOf}(y)\\land s=\\operatorname{JBContentMeasureOf}(y)\\Rightarrow \\operatorname{measure}(z)(s)=y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1009,7 +1009,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to [0,\\infty]\\text{ with }\\operatorname{JBAddContentOnOf}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }y(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }y(t)\\land (\\forall a\\in X\\text{ with }s(a),\\ t(a)),\\ \\operatorname{IsSetSemiring}(y)\\Rightarrow \\le(z(s))(z(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to [0,\\infty]\\text{ with }\\operatorname{JBAddContentOnOf}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }y(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }y(t)\\land (\\forall a\\in X\\text{ with }s(a),\\ t(a)),\\ \\operatorname{IsSetSemiring}(y)\\Rightarrow z(s)\\le z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1032,7 +1032,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to [0,\\infty]\\text{ with }\\operatorname{JBAddContentOnOf}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }y(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }y(t)\\land y(a\\mapsto s(a)\\lor t(a)),\\ \\operatorname{IsSetSemiring}(y)\\Rightarrow \\operatorname{JBSigmaSubadditiveOf}(y)(z)\\Rightarrow \\le(z(a\\mapsto s(a)\\lor t(a)))(z(s)+z(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to [0,\\infty]\\text{ with }\\operatorname{JBAddContentOnOf}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }y(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }y(t)\\land y(a\\mapsto s(a)\\lor t(a)),\\ \\operatorname{IsSetSemiring}(y)\\land \\operatorname{JBSigmaSubadditiveOf}(y)(z)\\Rightarrow z(a\\mapsto s(a)\\lor t(a))\\le z(s)+z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1055,7 +1055,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBDynkinOf}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }y(s),\\ (t\\mapsto z(t)\\land s(t))=(t\\mapsto \\bot)\\Rightarrow y(t\\mapsto z(t)\\lor s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{JBDynkinOf}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }y(s),\\ (t\\mapsto z(t)\\land s(t))=(t\\in X\\mapsto \\bot)\\Rightarrow y(t\\mapsto z(t)\\lor s(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1078,7 +1078,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathbb{R}\\text{ with }\\operatorname{JBPseudometricOf}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{JBPseudometricUltraOf}(y)\\Rightarrow y(z,s)<y(s,t)\\Rightarrow y(z,t)=y(s,t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathbb{R}\\text{ with }\\operatorname{JBPseudometricOf}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{JBPseudometricUltraOf}(y)\\land y(z,s)<y(s,t)\\Rightarrow y(z,t)=y(s,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1101,7 +1101,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop},\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ (\\forall b\\in Z,\\ \\langle s\\rangle(b)\\Leftrightarrow \\top)\\Rightarrow x=\\operatorname{JBWordNormOf}(t)(s)\\land y=\\operatorname{JBWordNormOf}(a)(s)\\Rightarrow \\operatorname{JBWordNormOf}(t\\,a)(s)\\le x+y",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop},\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ (\\forall b\\in Z,\\ \\langle s\\rangle(b)\\Leftrightarrow \\top)\\land x=\\operatorname{JBWordNormOf}(t)(s)\\land y=\\operatorname{JBWordNormOf}(a)(s)\\Rightarrow \\operatorname{JBWordNormOf}(t\\,a)(s)\\le x+y",
    "rank": 0,
    "premises": [],
    "note": "",

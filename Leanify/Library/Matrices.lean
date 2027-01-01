@@ -210,6 +210,9 @@ def vocab : Vocab where
       doms := [natDom, natDom], doc := "the `m × n` matrix of zeros" },
     { name := phrase!"zero matrix of size $v\\times v$", value := .const zero, ty := .real ⟶ .real ⟶ M,
       doms := [natDom, natDom], doc := "the `m × n` matrix of zeros" },
+    -- (what `0` is beside a matrix, `Elab.zeroLike`)
+    { name := phrase!"zero matrix of the size of $v$", ty := M ⟶ M, doc := "the `0` beside a matrix `A`: `$A=0$`, `$Ax=0$`",
+      value := close <| lamT M (fun _ => tt) fun a => app2 (const zero) (app (const rows) a) (app (const cols) a) },
     ofM phrase!"characteristic polynomial of $v$" (.const charpoly) sqDom (M ⟶ Ty.rfun)
       "`t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`)",
     ofM phrase!"matrix square root of $v$" (.const sqrt) (some (.const posSemidef)) (M ⟶ M)

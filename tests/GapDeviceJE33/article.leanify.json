@@ -211,7 +211,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapDeviceJE33",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE33.Proofs",
  "definitions": [],
  "claims":
@@ -224,7 +224,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall t\\in \\operatorname{JESimplicialObjectOf}(Y),\\ s=\\operatorname{AlternatingConst}(z)\\Rightarrow 1\\le x\\Rightarrow \\operatorname{ExactAt}(s)(x)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{HCChainComplexOf}(Y),\\ \\forall t\\in \\operatorname{JESimplicialObjectOf}(Y),\\ s=\\operatorname{AlternatingConst}(z)\\land 1\\le x\\Rightarrow \\operatorname{ExactAt}(s)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -270,7 +270,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{HCChainComplexOf}(X),\\ \\forall s\\in \\operatorname{JESimplicialObjectOf}(X),\\ z=\\operatorname{AlternatingConst}(y)\\Rightarrow s=\\operatorname{ConstSimplicial}(y)\\Rightarrow \\operatorname{IsoChain}(z)(\\operatorname{AlternatingComplex}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{HCChainComplexOf}(X),\\ \\forall s\\in \\operatorname{JESimplicialObjectOf}(X),\\ z=\\operatorname{AlternatingConst}(y)\\land s=\\operatorname{ConstSimplicial}(y)\\Rightarrow \\operatorname{IsoChain}(z)(\\operatorname{AlternatingComplex}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -293,7 +293,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{HCChainComplexOf}(Y)\\text{ with }s=\\operatorname{single}(z)(0),\\ 1\\le x\\Rightarrow \\operatorname{ExactAt}(s)(x)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{HCChainComplexOf}(Y)\\text{ with }s=\\operatorname{single}_{\\bullet}(z)(0),\\ 1\\le x\\Rightarrow \\operatorname{ExactAt}(s)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -317,7 +317,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{HCChainComplexOf}(X)\\text{ with }z=\\operatorname{single}(y)(0),\\ \\operatorname{IsIsomorphic}(\\operatorname{homology}(z)(0))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\operatorname{HCChainComplexOf}(X)\\text{ with }z=\\operatorname{single}_{\\bullet}(y)(0),\\ \\operatorname{IsIsomorphic}(\\operatorname{homology}(z)(0))(y)",
    "rank": 0,
    "premises": [],
    "note": "",

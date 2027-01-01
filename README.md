@@ -18,7 +18,8 @@ Leanify closes that gap.
   condition that is missing: each is a LaTeX warning at its line, and nothing is asserted
   about that sentence.
 * **Lean decides.** A proof is accepted by the kernel or it is not, a step may use only
-  the results it cites, and a theorem that is false as stated is refuted.
+  the steps before it and the results that its proof has cited so far, and a theorem that
+  is false as stated is refuted.
 
 The work is three steps, and the first two need no knowledge of Lean
 ([quick start](https://corrram.github.io/leanify/quickstart/)).
@@ -30,7 +31,7 @@ The work is three steps, and the first two need no knowledge of Lean
 3. **Have the statements proved**, by you or by a model. The certificate comes with a
    report that says, result by result, what is verified and what is assumed.
 
-The compilation of an article takes a second, and `leanify audit` has the kernel check
+The compilation of an article takes seconds, and `leanify audit` has the kernel check
 the compiler's work on it too.
 
 ```latex
@@ -51,20 +52,22 @@ sentences of its proof and the lemma they cite.
 
 ## Exemplars
 
-Two articles are compiled in
-[lean-verifications](https://github.com/Corrram/lean-verifications):
+Three research articles are compiled in
+[lean-verifications](https://github.com/Corrram/lean-verifications). All their claims
+are certified, and all their definitions are shown to be well defined:
 
-* *Rank weighting and asymmetry in Blest's rank correlation: two exact regions*
-  (arXiv:2609.27634), `Papers/Rockel2026ExactBlest/Source`: 37 definitions and
-  48 claims, all certified. The proof of Corollary 3.2 is checked sentence by
-  sentence against what it cites; the other results are proved through bridges to
-  the companion development.
+* *Kendall and Spearman bounds for Chatterjee's rank correlation under positive
+  dependence*, `Papers/Rockel2026XiTau/Source`: 26 definitions and 43 claims.
+* *Rank weighting and asymmetry in Blest's rank correlation*, the revised version of
+  arXiv:2609.27634, `Papers/Rockel2026ExactBlest/Source`: 51 definitions and 71 claims.
+  The steps in the proof of Corollary 3.3 are checked against what they cite.
 * *The exact region determined by Spearman's rho and Gini's gamma*
-  (arXiv:2609.19890), `Papers/AnsariRockelSteinmassl2026RhoGamma/Source`: 11
-  definitions and 8 claims, all certified.
+  (arXiv:2609.19890), `Papers/AnsariRockelSteinmassl2026RhoGamma/Source`: 12
+  definitions and 9 claims.
 
-Each folder's `article-edits.diff` lists every edit the conventions asked for,
-and its README the coverage: which sentences compiled, and which are still prose.
+The other claims are proved through bridges to the formalization beside each article.
+Each folder's README gives the coverage: which sentences are read, and which are prose.
+The first and the third folder list every edit of the preprint in `article-edits.diff`.
 
 ## Use
 
@@ -118,10 +121,12 @@ if Lean accepts it. The check reads an article with the files it inputs
 (`\input`, `\include`, the article's own `.sty` files). Articles about probability on the
 unit square use `--vocab unitsquare` ([Vocabularies and models](docs/vocabularies.md)); other
 subjects have fields of their own, grouped into a tree of bundles ([Libraries](docs/libraries.md)):
-`vocab=math` loads every field, and seven realms load a branch of mathematics,
+`vocab=math` loads every field except `types`, and seven realms load a branch of mathematics,
 `analysis`, `algebra`, `topology`, `numerics`, `stochastic`, `discrete` and `numbertheory`.
-An article that names no field is read with all of them (`vocab=math` is the default; `vocab=core`
-is the core alone). `leanify fields article.tex` names the fields an article uses.
+An article that names no field is read with all of them (`vocab=core` is the core alone). An
+article about copulas, couplings or the unit square gets `vocab=math`, where `[0,1]` is a type of
+its own, and every other one `vocab=general`, where `[0,1]` is an interval like `[a,b]`.
+`leanify fields article.tex` names the fields an article uses.
 
 The same source gives the two readable outputs:
 
@@ -156,7 +161,11 @@ The examples are short papers in the usual style, each certified by CI:
   contradictions and inductions, each step closed by the standard tactic;
 * [`tests/TailDependence`](tests/TailDependence), two notions of positive
   dependence of copulas, with the field `unitsquare`; the independence copula shows
-  that the hypotheses of its proofs can be met.
+  that the hypotheses of its proofs can be met;
+* [`examples/SemiCutting`](examples/SemiCutting), an arXiv article on graph theory by
+  other authors (CC BY 4.0), with the 17 edits that let Leanify read its definitions and
+  results, and a reason for each. Its results have Lean proofs of their own, so they are
+  marked *checked*.
 
 `bash scripts/ci.sh` runs every check of the repository, as CI does.
 
@@ -180,14 +189,17 @@ The examples are short papers in the usual style, each certified by CI:
 | --- | --- |
 | `Leanify/Lex.lean`, `Segment.lean`, `Math.lean` | Lexing (macros, blocks), sentence segmentation, formulas |
 | `Leanify/Grammar.lean`, `Elab.lean`, `Doc.lean` | Sentence constructions and their readings, compilation of an article (`compileArticle`) |
+| `Leanify/Wording.lean`, `Natural.lean`, `Compose.lean`, `Marks.lean` | Other wordings of a sentence, turned into sentences that the grammar reads |
 | `Leanify/Syntax.lean`, `Denote.lean` | The core language and its Lean denotation |
 | `Leanify/Vocab.lean`, `Library/` | Vocabularies, `phrase!`, and the fields: each is data (phrases, types and the names of their Lean meanings) |
 | `Leanify/Meta.lean`, `Readable.lean`, `Certify.lean` | The commands `#leanify_article`, `#leanify_semantics`, `#leanify_certify` |
-| `Leanify/Check.lean`, `LeanifyCli.lean` | The command line `lake exe leanify`: `check` (the native checker, with the files the article inputs), `certify` (from an article to its certificate), `audit` (the kernel evaluates the compiler), `init` (the Lean files of an article, and its project), `prepare` (the pin), `flatten` (the article and its inputs as one file), `tex` (what `leanify.sty` runs) |
+| `Leanify/Check.lean`, `LeanifyCli.lean` | The command line `lake exe leanify`: `check` (the native checker, with the files the article inputs), `check-batch` (many articles in one process), `fields` (the fields of the vocabulary that an article needs), `certify` (from an article to its certificate), `audit` (the kernel evaluates the compiler), `init` (the Lean files of an article, and its project), `prepare` (the pin), `flatten` (the article and its inputs as one file), `tex` (what `leanify.sty` runs), `reader` (the web reader) |
 | `examples/`, `tests/` | The example articles of the documentation, and the test articles (a refuted theorem, notions in the running text), certified in CI |
 | `reader/` | The web reader: the article rendered from its source with the status of every sentence, its Lean version, and the guide to checking the certificate |
 | `tex/leanify.sty` | The check on every compile (with shell escape), the certificate with `certify`, and margin marks with `status` |
 | `docs/`, `mkdocs.yml` | The documentation site, https://corrram.github.io/leanify/ |
+| `scripts/check_wordings.py`, `scripts/wordings/` | Generated sentences with a known meaning, the test of the grammar |
+| `scripts/check_effects.py` | Conditions of an article that have no effect on its reading |
 | `scripts/leanify_diagnostics.py` | Findings from the certificate report, for editors and CI |
 | `scripts/leanify_suggest.py`, `scripts/leanify_prove.py` | A hook proposes rewrites of unread sentences, or proofs of open obligations; the checker and Lean decide. `leanify_prove.py` also finds values at which an open claim fails |
 | `scripts/leanify_auto.py`, `scripts/leanify_hook.py`, `scripts/leanify_status.py` | From the article to its certificate in one command, with a model behind a ready hook; and where the article stands, in the words of its author |

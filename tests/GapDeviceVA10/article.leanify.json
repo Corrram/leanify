@@ -237,7 +237,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapDeviceVA10",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceVA10.Proofs",
  "definitions": [],
  "claims":
@@ -404,7 +404,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{VASchemePointsOf}\\text{ with }\\operatorname{SchemePointAt}(t)(y),\\ z=\\operatorname{SchemeFiber}(s)(t)\\Rightarrow \\operatorname{IsAffineHom}(s)\\Rightarrow \\operatorname{IsAffine}(z)",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{VASchemePointsOf}\\text{ with }\\operatorname{SchemePointAt}(t)(y),\\ z=\\operatorname{SchemeFiber}(s)(t)\\land \\operatorname{IsAffineHom}(s)\\Rightarrow \\operatorname{IsAffine}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -426,7 +426,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{VASchemePointsOf}\\text{ with }\\operatorname{SchemePointAt}(t)(y),\\ z=\\operatorname{SchemeFiber}(s)(t)\\Rightarrow \\operatorname{IsAffineHom}(s)\\Rightarrow \\operatorname{IsAffineHom}(\\operatorname{SchemeFiberToSpec}(s)(t))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(s)(x)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{VASchemePointsOf}\\text{ with }\\operatorname{SchemePointAt}(t)(y),\\ z=\\operatorname{SchemeFiber}(s)(t)\\land \\operatorname{IsAffineHom}(s)\\Rightarrow \\operatorname{IsAffineHom}(\\operatorname{SchemeFiberToSpec}(s)(t))",
    "rank": 0,
    "premises": [],
    "note": "",

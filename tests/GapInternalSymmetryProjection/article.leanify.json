@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalSymmetryProjection",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInternalSymmetryProjection.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3262QMapped}=\\operatorname{NewCat3262QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3262QInputOf}(X),\\ \\operatorname{NewCat3262QMapped}(y)=\\operatorname{NewCat3262QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

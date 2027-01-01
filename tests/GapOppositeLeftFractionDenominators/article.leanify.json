@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOppositeLeftFractionDenominators",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOppositeLeftFractionDenominators.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{OppLeFrDenQMapped}=\\operatorname{OppLeFrDenQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFOppLeFrDenQInputOf}(X),\\ \\operatorname{OppLeFrDenQMapped}(y)=\\operatorname{OppLeFrDenQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

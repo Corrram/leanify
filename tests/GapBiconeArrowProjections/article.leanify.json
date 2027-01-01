@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBiconeArrowProjections",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBiconeArrowProjections.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3200QMapped}=\\operatorname{NewCat3200QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3200QInputOf}(X),\\ \\operatorname{NewCat3200QMapped}(y)=\\operatorname{NewCat3200QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

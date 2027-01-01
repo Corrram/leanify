@@ -185,7 +185,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapWordJC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapWordJC2.Proofs",
  "definitions": [],
  "claims":
@@ -197,7 +197,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CycleLength}(\\operatorname{CycleNil}(y\\mapsto \\top))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CycleLength}(\\operatorname{CycleNil}(X))=0",
    "rank": 0,
    "premises": [],
    "note": "",

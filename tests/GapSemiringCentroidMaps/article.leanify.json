@@ -211,7 +211,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSemiringCentroidMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSemiringCentroidMaps.Proofs",
  "definitions": [],
  "claims":
@@ -288,7 +288,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow \\operatorname{SemiringCentroidCentral}=\\operatorname{SemiringCentroidMult}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow \\forall y\\in \\operatorname{SemiringCenterElement}(X),\\ \\operatorname{SemiringCentroidCentral}(y)=\\operatorname{SemiringCentroidMult}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -310,7 +310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow \\operatorname{SemiringCentroidIso}=\\operatorname{SemiringCentroidMult}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow \\forall y\\in \\operatorname{SemiringCenterElement}(X),\\ \\operatorname{SemiringCentroidIso}(y)=\\operatorname{SemiringCentroidMult}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

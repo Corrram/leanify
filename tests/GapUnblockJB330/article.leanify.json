@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB330",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB330.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{freeBasisGenerator}=\\operatorname{freeDesignated}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFreeLiftOf}(X),\\ \\operatorname{freeBasisGenerator}(y)=\\operatorname{freeDesignated}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -136,7 +136,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{freeAddBasisGenerator}=\\operatorname{freeAddDesignated}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFreeAddLiftOf}(X),\\ \\operatorname{freeAddBasisGenerator}(y)=\\operatorname{freeAddDesignated}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

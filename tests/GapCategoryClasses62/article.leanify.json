@@ -627,7 +627,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapCategoryClasses62",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCategoryClasses62.Proofs",
  "definitions": [],
  "claims":
@@ -639,7 +639,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\operatorname{ChosenEndsOfShape}(X,Y)\\Rightarrow \\operatorname{ChosenEndsOfShape}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{ChosenEndsOfShape}(X,Y)\\Rightarrow \\operatorname{ChosenEndsOfShape}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -661,7 +661,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\operatorname{ChosenCoendsOfShape}(X,Y)\\Rightarrow \\operatorname{ChosenCoendsOfShape}(X,Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{ChosenCoendsOfShape}(X,Y)\\Rightarrow \\operatorname{ChosenCoendsOfShape}(X,Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -773,7 +773,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{IsIPCOfShape}(z\\mapsto \\top)\\Rightarrow \\operatorname{HasProductsOfShape}(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{IsIPCOfShape}_{X}(Y)\\Rightarrow \\operatorname{HasProductsOfShape}_{X}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -951,7 +951,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{CategoryTheory.EnrichedOrdinaryCategory}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{HasConicalProduct}(s),\\ \\operatorname{HasConicalProduct}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{CategoryTheory.EnrichedOrdinaryCategory}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{HasConicalProduct}_{Y}(s),\\ \\operatorname{HasConicalProduct}_{Y}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

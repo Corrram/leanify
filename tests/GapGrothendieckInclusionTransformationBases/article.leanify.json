@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGrothendieckInclusionTransformationBases",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGrothendieckInclusionTransformationBases.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{GrInTrBaQMapped}=\\operatorname{GrInTrBaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGrInTrBaQInputOf}(X),\\ \\operatorname{GrInTrBaQMapped}(y)=\\operatorname{GrInTrBaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -1,0 +1,45 @@
+tests/NaturalLists/article.tex:15:71: info: claim 0: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ 0<y
+tests/NaturalLists/article.tex:15:71: info: claim 1: \forall x\in \mathbb{R},\ 3<x
+tests/NaturalLists/article.tex:19:71: info: claim 2: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ 0<y
+tests/NaturalLists/article.tex:19:71: info: claim 3: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R},\ x(y)
+tests/NaturalLists/article.tex:23:64: info: claim 4: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ 0<y
+tests/NaturalLists/article.tex:23:64: info: claim 5: \forall x\in \mathbb{R},\ x=3
+tests/NaturalLists/article.tex:27:64: info: claim 6: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \neg (\exists y\in \mathbb{R},\ x(y)\land 0<y)
+tests/NaturalLists/article.tex:27:64: info: claim 7: \forall x\in \mathbb{R},\ 3<x
+tests/NaturalLists/article.tex:31:90: info: claim 8: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ 0<y
+tests/NaturalLists/article.tex:31:90: info: claim 9: \forall x\in \mathbb{R}\to \mathbb{R},\ x(0)=0
+tests/NaturalLists/article.tex:37:35: info: claim 10: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ 0<y
+tests/NaturalLists/article.tex:37:35: info: claim 11: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ 3<y
+tests/NaturalLists/article.tex:41:34: info: claim 12: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x=5\land y=5,\ 4<x
+tests/NaturalLists/article.tex:41:34: info: claim 13: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x=5\land y=5,\ 4<y
+tests/NaturalLists/article.tex:49:1: info: claim 14: \exists x\in \mathbb{R},\ 3<x\land 2<x
+tests/NaturalLists/article.tex:53:47: info: claim 15: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x<y,\ \neg (x=y)
+tests/NaturalLists/article.tex:57:42: info: claim 16: \forall x\in \mathbb{R},\ x<x+1
+tests/NaturalLists/article.tex:61:35: info: claim 17: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ 0<y
+tests/NaturalLists/article.tex:61:35: info: claim 18: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ -1<y
+tests/NaturalLists/article.tex:67:35: info: claim 19: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ 0<y
+tests/NaturalLists/article.tex:67:35: info: claim 20: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ -1<y
+tests/NaturalLists/article.tex:71:35: info: claim 21: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ 0<y
+tests/NaturalLists/article.tex:71:35: info: claim 22: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \forall y\in \mathbb{R}\text{ with }x(y),\ \neg (y=0)
+tests/NaturalLists/article.tex:75:1: info: claim 23: \forall x\in \mathbb{R}\text{ with }0<x\land x<\pi,\ 0<\sin(x)
+tests/NaturalLists/article.tex:75:1: info: claim 24: 3<\pi
+tests/NaturalLists/article.tex:81:48: info: claim 25: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ 0<y(z)),\ 0<\sum_{z=1}^{x}y(z)
+tests/NaturalLists/article.tex:81:48: info: claim 26: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{Z}\text{ with }1\le z\land z\le x,\ 0<y(z)),\ 0<\prod_{z=1}^{x}y(z)
+tests/NaturalLists/article.tex:85:75: info: claim 27: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ \forall t\in \mathbb{R},\ \forall a\in \mathbb{R},\ \forall b\in \mathbb{R},\ \forall p\in \mathbb{R},\ \forall q\in \mathbb{R},\ \forall w\in \mathbb{R}\text{ with }0<x\land 0<y\land 0<z\land 0<s\land 0<t\land 0<a\land 0<b\land 0<p\land 0<q\land 0<w,\ 0<x+w
+tests/NaturalLists/article.tex:89:12: info: claim 28: \forall x\in \mathbb{R}\text{ with }9<x,\ 0<x
+tests/NaturalLists/article.tex:89:12: info: claim 29: \forall x\in \mathbb{R}\text{ with }9<x,\ 1<x
+tests/NaturalLists/article.tex:89:12: info: claim 30: \forall x\in \mathbb{R}\text{ with }9<x,\ 2<x
+tests/NaturalLists/article.tex:89:12: info: claim 31: \forall x\in \mathbb{R}\text{ with }9<x,\ 3<x
+tests/NaturalLists/article.tex:89:12: info: claim 32: \forall x\in \mathbb{R}\text{ with }9<x,\ 4<x
+tests/NaturalLists/article.tex:89:12: info: claim 33: \forall x\in \mathbb{R}\text{ with }9<x,\ 5<x
+tests/NaturalLists/article.tex:89:12: info: claim 34: \forall x\in \mathbb{R}\text{ with }9<x,\ 6<x
+tests/NaturalLists/article.tex:89:12: info: claim 35: \forall x\in \mathbb{R}\text{ with }9<x,\ 7<x
+tests/NaturalLists/article.tex:89:12: info: claim 36: \forall x\in \mathbb{R}\text{ with }9<x,\ 8<x
+tests/NaturalLists/article.tex:94:1: info: defines p_{\cdot} (n0)
+tests/NaturalLists/article.tex:94:1: info: definition of p_{\cdot}: \operatorname{Arithmetic.nthPrime}
+tests/NaturalLists/article.tex:97:1: info: claim 37: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ x<p_{x}
+tests/NaturalLists/article.tex:101:39: info: claim 38: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }y=\operatorname{Arithmetic.nthPrime}(x),\ 1\le x\Rightarrow x<y
+tests/NaturalLists/article.tex: 1 definitions, 39 claims
+  text: 1 compiled, 0 failed, 6 prose (of 7)
+  results: 35 compiled, 0 failed, 0 prose (of 35)
+  all: 36 compiled, 0 failed, 6 prose (of 42)

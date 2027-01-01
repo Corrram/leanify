@@ -1,4 +1,4 @@
-tests/GapUnblockJB1112/article.tex:15:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{zeroConePoint}=\operatorname{zeroConeImage}
+tests/GapUnblockJB1112/article.tex:15:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBZeroConeOf}(X),\ \operatorname{zeroConePoint}(y)=\operatorname{zeroConeImage}(y)
 tests/GapUnblockJB1112/article.tex:19:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBZeroConeOf}(X),\ \operatorname{zeroConeZero}(y)
 tests/GapUnblockJB1112/article.tex:23:84: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBZeroConeOf}(X),\ \operatorname{zeroConePreserve}(y)
 tests/GapUnblockJB1112/article.tex: 0 definitions, 3 claims

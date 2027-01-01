@@ -1,4 +1,4 @@
-tests/GapUnblockJB1124/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \operatorname{ringTransferValue}=\operatorname{ringTransferBase}
+tests/GapUnblockJB1124/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JBRingTransferOf}(X),\ \operatorname{ringTransferValue}(y)=\operatorname{ringTransferBase}(y)
 tests/GapUnblockJB1124/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JBRingTransferOf}(X),\ \operatorname{ringTransferRight}(y)
 tests/GapUnblockJB1124/article.tex:23:76: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JBRingTransferOf}(X),\ \operatorname{ringTransferComm}(y)
 tests/GapUnblockJB1124/article.tex: 0 definitions, 3 claims

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBiproductComparisonInclusions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBiproductComparisonInclusions.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{BpInZQDirect}=\\operatorname{BpInZQDirectLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBpInZQDirectInputOf}(X),\\ \\operatorname{BpInZQDirect}(y)=\\operatorname{BpInZQDirectLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\operatorname{BpInZQChanged}=\\operatorname{BpInZQChangedLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBpInZQChangedInputOf}(X),\\ \\operatorname{BpInZQChanged}(y)=\\operatorname{BpInZQChangedLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

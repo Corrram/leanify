@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPresentedGeneratorClasses",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPresentedGeneratorClasses.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidGeneratorClass}=\\operatorname{MonoidGeneratorWord}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MarkedMonoidRelations}(X),\\ \\operatorname{MonoidGeneratorClass}(y)=\\operatorname{MonoidGeneratorWord}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoidGeneratorClass}=\\operatorname{AddMonoidGeneratorWord}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MarkedAddMonoidRelations}(X),\\ \\operatorname{AddMonoidGeneratorClass}(y)=\\operatorname{AddMonoidGeneratorWord}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

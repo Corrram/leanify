@@ -867,7 +867,7 @@
    "claims": [31]}],
  "notDefined": [],
  "namespace": "GapSpaces",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSpaces.Proofs",
  "definitions": [],
  "claims":
@@ -1400,7 +1400,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSingletonClass}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Measurable}((z\\mapsto z=y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSingletonClass}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Measurable}(s\\mapsto s=y)",
    "rank": 0,
    "premises": [],
    "note": "",

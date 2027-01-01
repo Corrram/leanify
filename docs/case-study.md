@@ -75,8 +75,10 @@ In the preprint the second sentence begins `Similarly, if \(C\) is stochasticall
 decreasing`. Leanify 0.10 keeps the hypothesis of the sentence before for the same letter
 and reads a claim about copulas that are both increasing and decreasing. The reading
 (`leanify check --claims`) shows it at once. `Similarly, every stochastically decreasing
-bivariate copula \(C\) satisfies …` opens a new statement. This is a gap of the grammar,
-not a fault of the sentence, and it is on the list of forms that Leanify should learn.
+bivariate copula \(C\) satisfies …` opens a new statement. This was a gap of the grammar,
+not a fault of the sentence. Since 0.16 the preprint's sentence is read as it is meant: a new
+condition on a letter takes the place of the earlier one
+([Letters that several sentences share](writing.md#letters-that-several-sentences-share)).
 
 ### 3. Hypotheses in sentences of their own
 

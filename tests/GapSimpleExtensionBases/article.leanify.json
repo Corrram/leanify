@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSimpleExtensionBases",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSimpleExtensionBases.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{PrimitiveFieldTransport}=\\operatorname{PrimitiveActualValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{PrimitiveAlgebraicGenerator}(X)(Y),\\ \\operatorname{PrimitiveFieldTransport}(z)=\\operatorname{PrimitiveActualValue}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{PrimitiveAlgebraTransport}=\\operatorname{PrimitiveActualValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{PrimitiveAlgebraicGenerator}(X)(Y),\\ \\operatorname{PrimitiveAlgebraTransport}(z)=\\operatorname{PrimitiveActualValue}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

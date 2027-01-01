@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapGeneratedSubstructureJoins",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGeneratedSubstructureJoins.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{MulSubgroupLifted}=\\operatorname{MulSubgroupUnion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{MulSubgroupPair}(X),\\ \\operatorname{MulSubgroupLifted}(y)=\\operatorname{MulSubgroupUnion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{AddSubgroupLifted}=\\operatorname{AddSubgroupUnion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddSubgroupPair}(X),\\ \\operatorname{AddSubgroupLifted}(y)=\\operatorname{AddSubgroupUnion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulSubmonoidLifted}=\\operatorname{MulSubmonoidUnion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulSubmonoidPair}(X),\\ \\operatorname{MulSubmonoidLifted}(y)=\\operatorname{MulSubmonoidUnion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddSubmonoidLifted}=\\operatorname{AddSubmonoidUnion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddSubmonoidPair}(X),\\ \\operatorname{AddSubmonoidLifted}(y)=\\operatorname{AddSubmonoidUnion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -259,7 +259,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\operatorname{MulSubsemigroupLifted}=\\operatorname{MulSubsemigroupUnion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulSubsemigroupPair}(X),\\ \\operatorname{MulSubsemigroupLifted}(y)=\\operatorname{MulSubsemigroupUnion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -281,7 +281,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\Rightarrow \\operatorname{AddSubsemigroupLifted}=\\operatorname{AddSubsemigroupUnion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddSubsemigroupPair}(X),\\ \\operatorname{AddSubsemigroupLifted}(y)=\\operatorname{AddSubsemigroupUnion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

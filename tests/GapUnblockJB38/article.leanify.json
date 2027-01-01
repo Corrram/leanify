@@ -523,7 +523,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJB38",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB38.Proofs",
  "definitions": [],
  "claims":
@@ -558,7 +558,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\to \\mathbb{R},\\ \\forall a\\in X,\\ \\operatorname{MeromorphicOn}(z)(s)\\Rightarrow t=\\operatorname{JBMeroDivisorOf}(z)(s)\\land \\neg s(a)\\Rightarrow t(a)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\to \\mathbb{R},\\ \\forall a\\in X,\\ \\operatorname{MeromorphicOn}(z)(s)\\land t=\\operatorname{JBMeroDivisorOf}(z)(s)\\land \\neg s(a)\\Rightarrow t(a)=0",
    "rank": 0,
    "premises": [],
    "note": "",

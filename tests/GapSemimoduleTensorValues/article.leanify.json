@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSemimoduleTensorValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSemimoduleTensorValues.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\operatorname{SemimoduleTensorAssociator}=\\operatorname{SemimoduleRightTensor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\forall y\\in \\operatorname{SemimoduleTripleInput}(X),\\ \\operatorname{SemimoduleTensorAssociator}(y)=\\operatorname{SemimoduleRightTensor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\operatorname{SemimoduleTensorLift}=\\operatorname{SemimoduleDirectEvaluation}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\forall y\\in \\operatorname{SemimoduleBilinearInput}(X),\\ \\operatorname{SemimoduleTensorLift}(y)=\\operatorname{SemimoduleDirectEvaluation}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

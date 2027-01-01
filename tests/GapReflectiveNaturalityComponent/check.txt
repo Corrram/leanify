@@ -1,4 +1,4 @@
-tests/GapReflectiveNaturalityComponent/article.tex:10:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{NewCat3362QMapped}=\operatorname{NewCat3362QImage}
+tests/GapReflectiveNaturalityComponent/article.tex:10:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFNewCat3362QInputOf}(X),\ \operatorname{NewCat3362QMapped}(y)=\operatorname{NewCat3362QImage}(y)
 tests/GapReflectiveNaturalityComponent/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

@@ -94,7 +94,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCatJD26",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD26.Proofs",
  "definitions": [],
  "claims":
@@ -106,7 +106,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDSqFlipFun}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDSqOf}(X)(Y)\\land \\operatorname{JDIsSq}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDSqFlipFun}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -129,7 +129,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDLConeOf}(X)(T)\\land \\operatorname{JDIsLCone}(T,X)\\Rightarrow \\operatorname{IsInitialObject}(s)\\land \\operatorname{EssSurj}(z)\\Rightarrow \\operatorname{EssSurj}((p\\in Y\\,[\\operatorname{JDLiftLConeDom}(z)((a\\mapsto \\top))(p)]\\mapsto \\operatorname{JDLiftLCone}(z)((a\\mapsto \\top))(p))(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDLConeOf}(X)(T)\\land \\operatorname{JDIsLCone}(T,X)\\land \\operatorname{IsInitialObject}(s)\\land \\operatorname{EssSurj}(z)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDLiftLCone}(z)(T)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -153,7 +153,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDLConeOf}(X)(T)\\land \\operatorname{JDIsLCone}(T,X)\\Rightarrow \\operatorname{IsInitialObject}(s)\\land \\operatorname{Faithful}((p\\in Y\\,[\\operatorname{JDLiftLConeDom}(z)((a\\mapsto \\top))(p)]\\mapsto \\operatorname{JDLiftLCone}(z)((a\\mapsto \\top))(p))(s))\\Rightarrow \\operatorname{Faithful}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDLConeOf}(X)(T)\\land \\operatorname{JDIsLCone}(T,X)\\land \\operatorname{IsInitialObject}(s)\\land \\operatorname{Faithful}(\\operatorname{JDLiftLCone}(z)(T)(s))\\Rightarrow \\operatorname{Faithful}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -177,7 +177,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDRConeOf}(X)(T)\\land \\operatorname{JDIsRCone}(T,X)\\Rightarrow \\operatorname{IsTerminalObject}(s)\\land \\operatorname{EssSurj}(z)\\Rightarrow \\operatorname{EssSurj}((p\\in Y\\,[\\operatorname{JDLiftRConeDom}(z)((a\\mapsto \\top))(p)]\\mapsto \\operatorname{JDLiftRCone}(z)((a\\mapsto \\top))(p))(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDRConeOf}(X)(T)\\land \\operatorname{JDIsRCone}(T,X)\\land \\operatorname{IsTerminalObject}(s)\\land \\operatorname{EssSurj}(z)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDLiftRCone}(z)(T)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -201,7 +201,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDRConeOf}(X)(T)\\land \\operatorname{JDIsRCone}(T,X)\\Rightarrow \\operatorname{IsTerminalObject}(s)\\land \\operatorname{Faithful}((p\\in Y\\,[\\operatorname{JDLiftRConeDom}(z)((a\\mapsto \\top))(p)]\\mapsto \\operatorname{JDLiftRCone}(z)((a\\mapsto \\top))(p))(s))\\Rightarrow \\operatorname{Faithful}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDRConeOf}(X)(T)\\land \\operatorname{JDIsRCone}(T,X)\\land \\operatorname{IsTerminalObject}(s)\\land \\operatorname{Faithful}(\\operatorname{JDLiftRCone}(z)(T)(s))\\Rightarrow \\operatorname{Faithful}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1118",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1118.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{T2Space}(X)\\Rightarrow \\operatorname{unitizedPointValue}=\\operatorname{unitizedPointBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{T2Space}(X)\\Rightarrow \\forall y\\in \\operatorname{JBUnitizedPointOf}(X),\\ \\operatorname{unitizedPointValue}(y)=\\operatorname{unitizedPointBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

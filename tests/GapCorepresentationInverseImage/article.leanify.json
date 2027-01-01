@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCorepresentationInverseImage",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCorepresentationInverseImage.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3214QMapped}=\\operatorname{NewCat3214QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3214QInputOf}(X),\\ \\operatorname{NewCat3214QMapped}(y)=\\operatorname{NewCat3214QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

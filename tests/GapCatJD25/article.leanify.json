@@ -107,7 +107,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCatJD25",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD25.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonadOf}(X)(Y)\\land \\operatorname{JDIsComonad}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsTerminalObject}(\\operatorname{JDIdComonad}(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonadOf}(X)(Y)\\land \\operatorname{JDIsComonad}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsTerminalObject}(\\operatorname{JDIdComonad}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -142,7 +142,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonadOf}(X)(Y)\\land \\operatorname{JDIsComonad}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }z=\\operatorname{JDIdComonad}(s\\mapsto \\top),\\ \\operatorname{IsEquivalence}(\\operatorname{JDComonadF}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonadOf}(X)(Y)\\land \\operatorname{JDIsComonad}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }z=\\operatorname{JDIdComonad}_{X}(Y),\\ \\operatorname{IsEquivalence}(\\operatorname{JDComonadF}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -164,7 +164,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonOf}(X)(Y)\\land \\operatorname{JDIsComon}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDDiagonal}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonOf}(X)(Y)\\land \\operatorname{JDIsComon}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDDiagonal}(X)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -186,7 +186,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonOf}(X)(Y)\\land \\operatorname{JDIsComon}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDForgetComon}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonOf}(X)(Y)\\land \\operatorname{JDIsComon}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDForgetComon}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -208,7 +208,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDToCommGrp}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDToCommGrp}(X)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",

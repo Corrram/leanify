@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCommutativeGroupInverseLaw",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCommutativeGroupInverseLaw.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3379QMapped}=\\operatorname{NewCat3379QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3379QInputOf}(X),\\ \\operatorname{NewCat3379QMapped}(y)=\\operatorname{NewCat3379QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

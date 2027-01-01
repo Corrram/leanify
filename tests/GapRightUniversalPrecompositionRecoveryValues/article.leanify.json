@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightUniversalPrecompositionRecoveryValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRightUniversalPrecompositionRecoveryValues.Proofs",
  "definitions": [],
  "claims":

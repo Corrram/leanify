@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB470",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB470.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalCStarAlgebra}(X)\\Rightarrow \\operatorname{zeroSpectrumImage}=\\operatorname{zeroSpectrumLinear}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalCStarAlgebra}(X)\\Rightarrow \\forall y\\in \\operatorname{JBZeroSpectrumInputOf}(X),\\ \\operatorname{zeroSpectrumImage}(y)=\\operatorname{zeroSpectrumLinear}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalCStarAlgebra}(X)\\Rightarrow \\operatorname{zeroSpectrumId}=\\operatorname{zeroSpectrumBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalCStarAlgebra}(X)\\Rightarrow \\forall y\\in \\operatorname{JBZeroSpectrumDomainOf}(X),\\ \\operatorname{zeroSpectrumId}(y)=\\operatorname{zeroSpectrumBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

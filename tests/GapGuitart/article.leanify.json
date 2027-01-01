@@ -94,7 +94,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGuitart",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGuitart.Proofs",
  "definitions": [],
  "claims":
@@ -107,7 +107,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\Rightarrow w=a\\circ p\\Rightarrow \\operatorname{IsEquivalence}(p)\\Rightarrow \\operatorname{IsEquivalence}(t)\\Rightarrow \\operatorname{IsIso}(k)\\Rightarrow \\operatorname{GuitartSquare}(b)(a)(p)(t)(k)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\Rightarrow \\forall t\\in \\operatorname{UFunctorOf}(Y)(S),\\ \\forall a\\in \\operatorname{UFunctorOf}(Z)(S),\\ \\forall b\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall p\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall w\\in \\operatorname{UFunctorOf}(X)(S),\\ \\forall k\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(S))\\text{ with }\\operatorname{source}(k)(q)\\land \\operatorname{target}(k)(w),\\ q=t\\circ b\\land w=a\\circ p\\land \\operatorname{IsEquivalence}(p)\\land \\operatorname{IsEquivalence}(t)\\land \\operatorname{IsIso}(k)\\Rightarrow \\operatorname{GuitartSquare}(b)(a)(p)(t)(k)",
    "rank": 0,
    "premises": [],
    "note": "",

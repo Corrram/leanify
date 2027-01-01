@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapHomHC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHomHC2.Proofs",
  "definitions": [],
  "claims":
@@ -783,7 +783,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{Z},\\ \\operatorname{IsZero}(y)\\Rightarrow \\operatorname{Acyclic}(\\operatorname{single}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{Z},\\ \\operatorname{IsZero}(y)\\Rightarrow \\operatorname{Acyclic}(\\operatorname{single}^{\\bullet}(y)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -854,7 +854,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasBinaryBiproducts}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{IsIso}(\\operatorname{inr}(s))\\Rightarrow \\operatorname{Mono}(\\operatorname{inr}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasBinaryBiproducts}(X)\\Rightarrow \\forall y\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{IsIso}(\\operatorname{inr}_{\\mathrm{cone}}(s))\\Rightarrow \\operatorname{Mono}(\\operatorname{inr}_{\\mathrm{cone}}(s))",
    "rank": 0,
    "premises": [],
    "note": "",

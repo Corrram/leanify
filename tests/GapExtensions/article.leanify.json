@@ -930,7 +930,7 @@
    "claims": [29]}],
  "notDefined": [],
  "namespace": "GapExtensions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExtensions.Proofs",
  "definitions": [],
  "claims":
@@ -986,7 +986,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{Normal}(X)(Y)\\land \\operatorname{Algebra.IsSeparable}(X)(Y)\\Rightarrow \\operatorname{IsGalois}(X)(Y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Normal}(X)(Y)\\land \\operatorname{Algebra.IsSeparable}(X)(Y)\\Rightarrow \\operatorname{IsGalois}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1030,7 +1030,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsIntegral}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Integral}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsIntegral}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Integral}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1052,7 +1052,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsSeparable}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{SeparableElement}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsSeparable}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{SeparableElement}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1581,7 +1581,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{GroupLike}(z),\\ z+0=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{GroupLike}_{X}(z),\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",

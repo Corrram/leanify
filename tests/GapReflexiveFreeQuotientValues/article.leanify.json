@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapReflexiveFreeQuotientValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReflexiveFreeQuotientValues.Proofs",
  "definitions": [],
  "claims":

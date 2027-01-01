@@ -614,7 +614,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapMoreBinders2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMoreBinders2.Proofs",
  "definitions": [],
  "claims":
@@ -627,7 +627,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(X)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))((#1,#2)(Z,X,X)))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\pi_1(Z,X,X)))\\land \\operatorname{GroupHom}(\\pi_2(Z,X,X))\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{IsCoboundary_2}(s),\\ \\operatorname{IsCoboundary_2}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(X)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))((s\\in X,t\\in X)\\mapsto (s,t)))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\pi_1(Z,X,X)))\\land \\operatorname{GroupHom}(\\pi_2(Z,X,X))\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{IsCoboundary_2}(s),\\ \\operatorname{IsCoboundary_2}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -650,7 +650,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(X)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))((#1,#2)(Z,X,X)))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\pi_1(Z,X,X)))\\land \\operatorname{GroupHom}(\\pi_2(Z,X,X))\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{IsMulCocycle_2}(s),\\ \\operatorname{IsMulCocycle_2}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(X)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))((s\\in X,t\\in X)\\mapsto (s,t)))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\pi_1(Z,X,X)))\\land \\operatorname{GroupHom}(\\pi_2(Z,X,X))\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{IsMulCocycle_2}(s),\\ \\operatorname{IsMulCocycle_2}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -673,7 +673,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(X)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))((#1,#2)(Z,X,X)))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\pi_1(Z,X,X)))\\land \\operatorname{GroupHom}(\\pi_2(Z,X,X))\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{IsMulCoboundary_2}(s),\\ \\operatorname{IsMulCoboundary_2}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(X)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))((s\\in X,t\\in X)\\mapsto (s,t)))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\pi_1(Z,X,X)))\\land \\operatorname{GroupHom}(\\pi_2(Z,X,X))\\Rightarrow \\forall s\\in Z\\to Y\\text{ with }\\operatorname{IsMulCoboundary_2}(s),\\ \\operatorname{IsMulCoboundary_2}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -696,7 +696,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow \\forall s\\in Y\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Z,\\ \\forall b\\in Z\\to Z\\text{ with }(\\forall p\\in Z,\\ b(p)=\\operatorname{prodExtendRight}(t)(s)(p)),\\ b(a)=b(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((s\\in X,t\\in Y)\\mapsto (s,t))\\Rightarrow \\forall s\\in Y\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Z,\\ \\forall b\\in Z\\to Z\\text{ with }(\\forall p\\in Z,\\ b(p)=\\operatorname{prodExtendRight}(t)(s)(p)),\\ b(a)=b(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -719,7 +719,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(Y)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,Y,Y))(\\pi_2(Z,Y,Y))((#1,#2)(Z,Y,Y))\\Rightarrow \\forall s\\in Y\\to X,\\ \\forall t\\in Z\\to X,\\ \\forall a\\in X\\text{ with }\\operatorname{MulticoequalizerDiagram}(a)(s)(t),\\ \\operatorname{MulticoequalizerDiagram}(a)(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(Y)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,Y,Y))(\\pi_2(Z,Y,Y))((s\\in Y,t\\in Y)\\mapsto (s,t))\\Rightarrow \\forall s\\in Y\\to X,\\ \\forall t\\in Z\\to X,\\ \\forall a\\in X\\text{ with }\\operatorname{MulticoequalizerDiagram}(a)(s)(t),\\ \\operatorname{MulticoequalizerDiagram}(a)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -764,7 +764,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\to X\\to \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R}\\text{ with }t\\in \\mathbb{Z}\\land 0\\le t,\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\forall b\\in X,\\ \\forall p\\in \\mathbb{R}\\text{ with }p=((k,m,v_{1},v_{2})\\mapsto \\operatorname{upcrossingStrat}(z)(k)(y)(m)(v_{1})(v_{2}))(s)(t)(a)(b),\\ 0\\le p",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\to X\\to \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R}\\text{ with }t\\in \\mathbb{Z}\\land 0\\le t,\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\forall b\\in X,\\ \\forall p\\in \\mathbb{R}\\text{ with }p=\\operatorname{upcrossingStrat}(z)(s)(y)(t)(a)(b),\\ 0\\le p",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -787,7 +787,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,\\mathbb{R}))(\\pi_2(Y,X,\\mathbb{R}))((#1,#2)(Y,X,\\mathbb{R}))\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{IsMeasurableRatCDF}(z),\\ \\operatorname{IsMeasurableRatCDF}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,\\mathbb{R}))(\\pi_2(Y,X,\\mathbb{R}))((z\\in X,s)\\mapsto (z,s))\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{IsMeasurableRatCDF}(z),\\ \\operatorname{IsMeasurableRatCDF}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -810,7 +810,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,\\mathbb{R}))(\\pi_2(Y,X,\\mathbb{R}))((#1,#2)(Y,X,\\mathbb{R}))\\Rightarrow \\forall z\\in Y\\to \\mathbb{R},\\ \\forall s\\in X\\text{ with }\\operatorname{IsRatStieltjesPoint}(z)(s),\\ \\operatorname{IsRatStieltjesPoint}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,\\mathbb{R}))(\\pi_2(Y,X,\\mathbb{R}))((z\\in X,s)\\mapsto (z,s))\\Rightarrow \\forall z\\in Y\\to \\mathbb{R},\\ \\forall s\\in X\\text{ with }\\operatorname{IsRatStieltjesPoint}(z)(s),\\ \\operatorname{IsRatStieltjesPoint}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -901,7 +901,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ ((\\operatorname{Pairs}(\\mathbb{R})(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,\\mathbb{R},X))(\\pi_2(Y,\\mathbb{R},X))((#1,#2)(Y,\\mathbb{R},X)))\\land \\operatorname{TopologicalSpace}(Y))\\land \\operatorname{ProductTopology}(\\pi_1(Y,\\mathbb{R},X))(\\pi_2(Y,\\mathbb{R},X))\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in \\mathbb{R}\\to X,\\ \\forall t\\in X,\\ \\forall a\\in \\mathbb{R},\\ \\forall b\\in \\mathbb{R},\\ \\forall p\\in X\\text{ with }p=((k,m,v_{1})\\mapsto \\operatorname{picard}(z)(k)(m)(s)(v_{1}))(a)(t)(b),\\ p=p",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ ((\\operatorname{Pairs}(\\mathbb{R})(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,\\mathbb{R},X))(\\pi_2(Y,\\mathbb{R},X))((z,s\\in X)\\mapsto (z,s)))\\land \\operatorname{TopologicalSpace}(Y))\\land \\operatorname{ProductTopology}(\\pi_1(Y,\\mathbb{R},X))(\\pi_2(Y,\\mathbb{R},X))\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in \\mathbb{R}\\to X,\\ \\forall t\\in X,\\ \\forall a\\in \\mathbb{R},\\ \\forall b\\in \\mathbb{R},\\ \\forall p\\in X\\text{ with }p=\\operatorname{picard}(z)(a)(t)(s)(b),\\ p=p",
    "rank": 0,
    "premises": [],
    "note": "",

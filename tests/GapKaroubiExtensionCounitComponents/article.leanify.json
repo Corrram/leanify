@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapKaroubiExtensionCounitComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapKaroubiExtensionCounitComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{KaCoCpQMapped}=\\operatorname{KaCoCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFKaCoCpQInputOf}(X),\\ \\operatorname{KaCoCpQMapped}(y)=\\operatorname{KaCoCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLocalSheafGeneratorRestrictions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLocalSheafGeneratorRestrictions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LocalGeneratorValue}=\\operatorname{LocalGeneratorMapped}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedLocalGenerator}(X),\\ \\operatorname{LocalGeneratorValue}(y)=\\operatorname{LocalGeneratorMapped}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

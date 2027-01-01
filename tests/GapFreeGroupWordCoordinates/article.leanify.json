@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFreeGroupWordCoordinates",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeGroupWordCoordinates.Proofs",
  "definitions": [],
  "claims":
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsFreeGroup}(X)\\Rightarrow \\operatorname{MulLiftBasisWord}=\\operatorname{MulReadBasisWord}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsFreeGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulChosenBasisWord}(X),\\ \\operatorname{MulLiftBasisWord}(y)=\\operatorname{MulReadBasisWord}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsFreeAddGroup}(X)\\Rightarrow \\operatorname{AddLiftBasisWord}=\\operatorname{AddReadBasisWord}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsFreeAddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddChosenBasisWord}(X),\\ \\operatorname{AddLiftBasisWord}(y)=\\operatorname{AddReadBasisWord}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -107,7 +107,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCatJD23",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD23.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivGrp}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivGrp}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDTrivGrp}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDGrpOf}(X)(Y)\\land \\operatorname{JDIsGrp}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDTrivGrp}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDAddGrpOf}(X)(Y)\\land \\operatorname{JDIsAddGrp}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivAddGrp}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDAddGrpOf}(X)(Y)\\land \\operatorname{JDIsAddGrp}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivAddGrp}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDAddGrpOf}(X)(Y)\\land \\operatorname{JDIsAddGrp}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDTrivAddGrp}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDAddGrpOf}(X)(Y)\\land \\operatorname{JDIsAddGrp}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDTrivAddGrp}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -207,7 +207,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivCommGrp}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\operatorname{IsInitialObject}(\\operatorname{JDTrivCommGrp}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -229,7 +229,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDTrivCommGrp}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommGrpOf}(X)(Y)\\land \\operatorname{JDIsCommGrp}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDTrivCommGrp}_{X}(Y))",
    "rank": 0,
    "premises": [],
    "note": "",

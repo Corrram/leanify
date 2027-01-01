@@ -718,7 +718,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapUnblockJB12",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB12.Proofs",
  "definitions": [],
  "claims":
@@ -731,7 +731,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{IsTopologicalAddGroup}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z\\to X\\to X,\\ \\forall a\\in Y\\to X,\\ \\forall b\\in Z,\\ \\forall p\\in Y,\\ \\operatorname{JBIsFlowOf}(s)\\Rightarrow \\operatorname{JBIsFlowOf}(t)\\Rightarrow \\operatorname{JBSemiconjugacyOf}(t)(a)(s)\\Rightarrow a(s(b,p))=t(b,a(p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{IsTopologicalAddGroup}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z\\to X\\to X,\\ \\forall a\\in Y\\to X,\\ \\forall b\\in Z,\\ \\forall p\\in Y,\\ \\operatorname{JBIsFlowOf}(s)\\land \\operatorname{JBIsFlowOf}(t)\\land \\operatorname{JBSemiconjugacyOf}(t)(a)(s)\\Rightarrow a(s(b,p))=t(b,a(p))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -754,7 +754,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{IsTopologicalAddGroup}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z\\to X\\to X,\\ \\forall a\\in Y\\to X,\\ \\operatorname{JBIsFlowOf}(s)\\Rightarrow \\operatorname{JBIsFlowOf}(t)\\Rightarrow \\operatorname{JBSemiconjugacyOf}(t)(a)(s)\\Rightarrow \\operatorname{JBFlowFactorOf}(t)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{AddCommGroup}(Z)\\land \\operatorname{IsTopologicalAddGroup}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall t\\in Z\\to X\\to X,\\ \\forall a\\in Y\\to X,\\ \\operatorname{JBIsFlowOf}(s)\\land \\operatorname{JBIsFlowOf}(t)\\land \\operatorname{JBSemiconjugacyOf}(t)(a)(s)\\Rightarrow \\operatorname{JBFlowFactorOf}(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -777,7 +777,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddCommGroup}(Y)\\land \\operatorname{IsTopologicalAddGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\Rightarrow \\forall z\\in Y\\to X\\to X,\\ \\forall s\\in X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{JBIsFlowOf}(z)\\Rightarrow (\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{JBForwardOrbitOf}(s)(z)(a))\\Rightarrow t(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddCommGroup}(Y)\\land \\operatorname{IsTopologicalAddGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\Rightarrow \\forall z\\in Y\\to X\\to X,\\ \\forall s\\in X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{JBIsFlowOf}(z)\\land (\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{JBForwardOrbitOf}(s)(z)(a))\\Rightarrow t(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -801,7 +801,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddCommGroup}(Y)\\land \\operatorname{IsTopologicalAddGroup}(Y)\\Rightarrow \\forall z\\in Y\\to X\\to X,\\ \\forall s\\in Y\\to X\\to X,\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ \\operatorname{JBIsFlowOf}(z)\\Rightarrow s=\\operatorname{JBFlowReverseOf}(z)\\Rightarrow s(t,z(t,a))=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddCommGroup}(Y)\\land \\operatorname{IsTopologicalAddGroup}(Y)\\Rightarrow \\forall z\\in Y\\to X\\to X,\\ \\forall s\\in Y\\to X\\to X,\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ \\operatorname{JBIsFlowOf}(z)\\land s=\\operatorname{JBFlowReverseOf}(z)\\Rightarrow s(t,z(t,a))=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -895,7 +895,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to [0,\\infty]\\text{ with }(\\forall z\\in X,\\ y(z)=1),\\ \\operatorname{JBNormalizedMassOf}(y)=\\operatorname{JBUniformMassOf}((z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to [0,\\infty]\\text{ with }(\\forall z\\in X,\\ y(z)=1),\\ \\operatorname{JBNormalizedMassOf}(y)=\\operatorname{JBUniformMassOf}(X)",
    "rank": 0,
    "premises": [],
    "note": "",

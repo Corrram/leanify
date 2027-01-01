@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPrimeModuleLifts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPrimeModuleLifts.Proofs",
  "definitions": [],
  "claims":
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{RestrictPrimeLift}=\\operatorname{ForgetPrimeInversion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PrimeLiftArrow}(X),\\ \\operatorname{RestrictPrimeLift}(y)=\\operatorname{ForgetPrimeInversion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

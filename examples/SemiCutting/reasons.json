@@ -1,0 +1,23 @@
+{
+  "original": "fnv1a64:89494be32a321740",
+  "edited": "fnv1a64:21a0fe822304b53b",
+  "reasons": [
+    "Loads Leanify with the field `types`, which has finite simple graphs, walks and distances. The rest of the preamble is unchanged.",
+    "`Throughout` keeps G, V and E in force in the later sections, which use them without introducing them again. The notation for deleted edges, neighbourhoods and shortest paths moves to the two definitions that follow. The last half sentence is new: it names the parts of a path, which a later lemma speaks about, its subwalks.",
+    "States the notation of the paragraph before it in sentences with one reading each. The distance is `extended`: it is infinite if there is no path, as the paragraph says. `Shortest` gets a definition of its own, because the lemmas use `shortest path` as a noun.",
+    "`A new vertex outside V` has no reading. The definition now states the properties of the map that the article uses: it is a map onto a finite set, it sends exactly W to one vertex, and it is injective elsewhere. The map of the original has these properties, and any other contraction of W differs from it only in the names of the vertices (edit 5).",
+    "Defines G/π and F/π by the formulas of the original, for a map π. The construction of the original follows as the usual choice, with its notation G/W, F/W and e/W, which the proofs keep using.",
+    "`Edge set` is not a noun of the vocabulary. A set F ⊆ E is a set of edges, so the definition says the same.",
+    "`Contains` is not read, because a walk is not a set. The new wording says what it means: every edge of the path is an edge of the walk. It also names the walk and the path.",
+    "A part of a sequence, P[v_i, v_j], is not read. It is a subwalk of P, and the new wording names its ends. It also allows a part with one vertex, for which the claim is trivial.",
+    "Editorial. The proof recalls the letters that the statement no longer introduces.",
+    "The statement describes the walk by a construction, in sentences that are not read. The new wording claims what the article uses of it: there is a walk between the images of the ends that is not longer. The construction is now in the proof (edit 11). The lemma is stated for every map π, which includes the contractions.",
+    "The construction of the original statement, now in the proof.",
+    "F/W is F/π for the map of the contraction (edit 5), and the lemma holds for every map.",
+    "The contracted graph is G/π for a contraction π of N[t] (edit 4), so its vertices are π(x) and π(y). The remark at the end of the original, on the name of the contracted edge, holds by definition and is left out.",
+    "A sequence such as (t', x_1, …, z) is not read. The new wording claims what the article uses of the lifted path: it is a shortest path, it has one edge more than P', and its edges that do not meet t are mapped to edges of P'. The explicit form of the original is in the proof (edit 15).",
+    "The explicit form of the lifted path, from the original statement.",
+    "The contraction is a map π with its target, as in edit 13, and T' and F' are written with π. With the names of the original, π(T∖{t}) is T∖{t}, because no vertex of T other than t lies in N[t], as the proof shows.",
+    "The explicit form of the lifted path stands in the proof of the lemma now (edit 15), so the reference names it too."
+  ]
+}

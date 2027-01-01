@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSliceCoproductMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSliceCoproductMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasBinaryCoproducts}(X)\\Rightarrow \\operatorname{SlCpMrQBundle}=\\operatorname{SlCpMrQDesc}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasBinaryCoproducts}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlCpMrQInputOf}(X),\\ \\operatorname{SlCpMrQBundle}(y)=\\operatorname{SlCpMrQDesc}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

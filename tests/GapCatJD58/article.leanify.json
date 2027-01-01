@@ -107,7 +107,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCatJD58",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD58.Proofs",
  "definitions": [],
  "claims":
@@ -120,7 +120,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDMonoOverOf}(X)(Z)\\land \\operatorname{JDIsMonoOver}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ a=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDMonoOverOf}(X)(Z)\\land \\operatorname{JDIsMonoOver}_{Z}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ a=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -142,7 +142,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDMonoOverOf}(X)(Z)\\land \\operatorname{JDIsMonoOver}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{Mono}(\\operatorname{JDMonoArrow}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDMonoOverOf}(X)(Z)\\land \\operatorname{JDIsMonoOver}_{Z}(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\forall b\\in \\operatorname{ArrowsOf}(Z)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{Mono}(\\operatorname{JDMonoArrow}_{X}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -165,7 +165,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }(\\operatorname{source}(s)(z)\\land \\operatorname{target}(s)(y))\\land \\operatorname{Mono}(s),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonoOverOf}(X)(T)\\land \\operatorname{JDIsMonoOver}(y)\\Rightarrow (\\exists a\\in T,\\ \\operatorname{JDMonoUnder}(a)=z\\land \\operatorname{JDMonoArrow}(a)=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }(\\operatorname{source}(s)(z)\\land \\operatorname{target}(s)(y))\\land \\operatorname{Mono}(s),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonoOverOf}(X)(T)\\land \\operatorname{JDIsMonoOver}_{T}(y)\\Rightarrow (\\exists a\\in T,\\ \\operatorname{JDMonoUnder}_{X}(a)=z\\land \\operatorname{JDMonoArrow}_{X}(a)=s)",
    "rank": 0,
    "premises": [],
    "note": "",

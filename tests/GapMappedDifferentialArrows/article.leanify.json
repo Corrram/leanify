@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMappedDifferentialArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMappedDifferentialArrows.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MaDiArQMapped}=\\operatorname{MaDiArQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMaDiArQInputOf}(X),\\ \\operatorname{MaDiArQMapped}(y)=\\operatorname{MaDiArQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

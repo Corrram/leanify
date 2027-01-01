@@ -94,7 +94,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapGraphJC3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGraphJC3.Proofs",
  "definitions": [],
  "claims":
@@ -107,7 +107,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(t\\mapsto \\top)(z)\\land \\operatorname{GraphEdgesIn}(t\\mapsto \\top)(z),\\ \\forall s\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphSpanningOf}(z)(s),\\ \\operatorname{GraphInducedOf}(z)(s)\\Rightarrow s=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(z)\\land \\operatorname{GraphEdgesIn}(Y)(z),\\ \\forall s\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphSpanningOf}(z)(s),\\ \\operatorname{GraphInducedOf}(z)(s)\\Rightarrow s=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -130,7 +130,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(t\\mapsto \\top)(z)\\land \\operatorname{GraphEdgesIn}(t\\mapsto \\top)(z),\\ \\forall s\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphClosedOf}(z)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall p\\in X,\\ b(p)\\Leftrightarrow \\operatorname{GraphVertices}(s)(p)),\\ b(t)\\land \\operatorname{GraphAdj}(a)(z)(t)\\Rightarrow \\operatorname{GraphAdj}(a)(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(z)\\land \\operatorname{GraphEdgesIn}(Y)(z),\\ \\forall s\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphClosedOf}(z)(s),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall p\\in X,\\ b(p)\\Leftrightarrow \\operatorname{GraphVertices}(s)(p)),\\ b(t)\\land \\operatorname{GraphAdj}(a)(z)(t)\\Rightarrow \\operatorname{GraphAdj}(a)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -152,7 +152,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(t\\mapsto \\top)(z)\\land \\operatorname{GraphEdgesIn}(t\\mapsto \\top)(z),\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{GraphSpanningOf}(z)(\\operatorname{GraphDeleteEdges}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(z)\\land \\operatorname{GraphEdgesIn}(Y)(z),\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{GraphSpanningOf}(z)(\\operatorname{GraphDeleteEdges}(z)(s))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalMonoidCounitCarriers",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInternalMonoidCounitCarriers.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{InMoCuCrQMapped}=\\operatorname{InMoCuCrQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFInMoCuCrQInputOf}(X),\\ \\operatorname{InMoCuCrQMapped}(y)=\\operatorname{InMoCuCrQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

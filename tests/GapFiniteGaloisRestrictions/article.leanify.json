@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFiniteGaloisRestrictions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFiniteGaloisRestrictions.Proofs",
  "definitions": [],
  "claims":
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\operatorname{GaloisLimitContinuous}=\\operatorname{GaloisLimitAlgebraic}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ChosenAlgebraAuto}(X)(Y),\\ \\operatorname{GaloisLimitContinuous}(z)=\\operatorname{GaloisLimitAlgebraic}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

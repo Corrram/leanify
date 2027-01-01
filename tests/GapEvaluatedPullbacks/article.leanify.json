@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEvaluatedPullbacks",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEvaluatedPullbacks.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\operatorname{PBEvQFirst}=\\operatorname{PBEvQEvaluatedFirst}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPBEvQDiagramOf}(X),\\ \\operatorname{PBEvQFirst}(y)=\\operatorname{PBEvQEvaluatedFirst}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\operatorname{PBEvQSecond}=\\operatorname{PBEvQEvaluatedSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPBEvQDiagramOf}(X),\\ \\operatorname{PBEvQSecond}(y)=\\operatorname{PBEvQEvaluatedSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

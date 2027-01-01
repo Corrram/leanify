@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceQB1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceQB1.Proofs",
  "definitions": [],
  "claims":
@@ -484,7 +484,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(z),\\ \\operatorname{IsEtaleAt}(z)\\Rightarrow \\operatorname{Algebra.IsUnramifiedAt}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{Y}(z),\\ \\operatorname{IsEtaleAt}_{X}(z)\\Rightarrow \\operatorname{Algebra.IsUnramifiedAt}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -506,7 +506,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(z),\\ \\operatorname{IsEtaleAt}(z)\\Rightarrow \\operatorname{IsSmoothAt}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{Y}(z),\\ \\operatorname{IsEtaleAt}_{X}(z)\\Rightarrow \\operatorname{IsSmoothAt}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -529,7 +529,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(z),\\ \\operatorname{ZariskisMainProperty}(z)\\Rightarrow \\operatorname{ZariskisMainProperty}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{Y}(z),\\ \\operatorname{ZariskisMainProperty}_{X}(z)\\Rightarrow \\operatorname{ZariskisMainProperty}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -552,7 +552,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(z),\\ \\operatorname{IsUnramifiedIn}(z)\\Rightarrow \\operatorname{IsUnramifiedIn}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(z),\\ \\operatorname{IsUnramifiedIn}_{Y}(z)\\Rightarrow \\operatorname{IsUnramifiedIn}_{Y}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -575,7 +575,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(z),\\ \\operatorname{HasSeparableResidueFieldsAt}(z)\\Rightarrow \\operatorname{HasSeparableResidueFieldsAt}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(z),\\ \\operatorname{HasSeparableResidueFieldsAt}_{Y}(z)\\Rightarrow \\operatorname{HasSeparableResidueFieldsAt}_{Y}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -598,7 +598,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(s),\\ \\operatorname{IsQuotientEquivQuotientPrime}(s)(z)\\Rightarrow \\forall t\\in Y\\text{ with }z(t),\\ s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{X}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{X}(s),\\ \\operatorname{IsQuotientEquivQuotientPrime}_{X}(s)(z)\\Rightarrow \\forall t\\in Y\\text{ with }z(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -621,7 +621,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{t\\mapsto \\top}(s),\\ \\operatorname{IsAssociatedPrime}(s)(z)\\Rightarrow \\operatorname{IdealIsPrimeAs}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{X}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(s),\\ \\operatorname{IsAssociatedPrime}(s)(z)\\Rightarrow \\operatorname{IdealIsPrimeAs}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -643,7 +643,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsOka}(y),\\ y(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsOka}(y),\\ y(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -731,7 +731,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ (a\\mapsto \\operatorname{eqIdeal}(z)(z))(s\\mapsto \\top)(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{eqIdeal}(z)(z)(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -865,7 +865,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall X\\in \\mathrm{Type},\\ \\operatorname{cocountable}(y\\mapsto \\top)",
+   "reading": "\\forall X\\in \\mathrm{Type},\\ \\operatorname{cocountable}(X)",
    "rank": 0,
    "premises": [],
    "note": "",

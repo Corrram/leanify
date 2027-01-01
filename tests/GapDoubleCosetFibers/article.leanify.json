@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDoubleCosetFibers",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDoubleCosetFibers.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\operatorname{QuotientDoubleCoset}=\\operatorname{FiberDoubleCoset}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in \\operatorname{DoubleCosetClass}(X),\\ \\operatorname{QuotientDoubleCoset}(y)=\\operatorname{FiberDoubleCoset}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -289,7 +289,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapDeviceY2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceY2.Proofs",
  "definitions": [],
  "claims":
@@ -324,7 +324,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{LinearEquiv.transvections}(z),\\ \\operatorname{LinearEquiv.dilatransvections}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{LinearEquiv.transvections}_{X}(z),\\ \\operatorname{LinearEquiv.dilatransvections}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -346,7 +346,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{LinearEquiv.dilatransvections}(z),\\ \\operatorname{Linear}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{LinearEquiv.dilatransvections}_{X}(z),\\ \\operatorname{Linear}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -414,7 +414,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{InnerProductSpace}(X)(Z)\\land \\operatorname{Module.Finite}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\text{ with }t=\\operatorname{LinearMap.adjoint}(s),\\ \\forall a\\in Y,\\ \\forall b\\in Z,\\ \\operatorname{Linear}(s)\\Rightarrow \\langle t(b),a\\rangle=\\langle b,s(a)\\rangle",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{InnerProductSpace}(X)(Z)\\land \\operatorname{Module.Finite}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Y\\text{ with }(\\forall a\\in Z,\\ t(a)=\\operatorname{LinearMap.adjoint}_{X}(s)(a)),\\ \\forall a\\in Y,\\ \\forall b\\in Z,\\ \\operatorname{Linear}_{X}(s)\\Rightarrow \\langle t(b),a\\rangle_{X}=\\langle b,s(a)\\rangle_{X}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -459,7 +459,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\text{ with }z=\\operatorname{FiniteField.frobeniusAlgEquivOfAlgebraic},\\ \\operatorname{Bijective}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }(\\forall s\\in Y,\\ z(s)=\\operatorname{FiniteField.frobeniusAlgEquivOfAlgebraic}_{X}(s)),\\ \\operatorname{Bijective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

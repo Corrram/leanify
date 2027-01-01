@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapExtensionDegreeComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapExtensionDegreeComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ExtensionDegreeDifferential}=\\operatorname{ExtensionDegreeLookup}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ExtensionDegreeInput}(X),\\ \\operatorname{ExtensionDegreeDifferential}(y)=\\operatorname{ExtensionDegreeLookup}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

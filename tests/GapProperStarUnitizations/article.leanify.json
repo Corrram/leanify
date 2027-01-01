@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapProperStarUnitizations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProperStarUnitizations.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\operatorname{ProperUnitizationOrdinary}=\\operatorname{ProperUnitizationStar}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ProperStarUnitization}(X)(Y),\\ \\operatorname{ProperUnitizationOrdinary}(z)=\\operatorname{ProperUnitizationStar}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\operatorname{ProperUnitizationAdjoin}=\\operatorname{ProperUnitizationStar}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ProperStarUnitization}(X)(Y),\\ \\operatorname{ProperUnitizationAdjoin}(z)=\\operatorname{ProperUnitizationStar}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\operatorname{ProperUnitizationStarAdjoin}=\\operatorname{ProperUnitizationStar}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{JAStarAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ProperStarUnitization}(X)(Y),\\ \\operatorname{ProperUnitizationStarAdjoin}(z)=\\operatorname{ProperUnitizationStar}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPostcompositionVertices",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPostcompositionVertices.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PstVtQOverVertex}=\\operatorname{SlDLQCone}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlDLQMarkedConeOf}(X),\\ \\operatorname{PstVtQOverVertex}(y)=\\operatorname{SlDLQCone}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PstVtQUnderVertex}=\\operatorname{SlDLQCocone}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlDLQMarkedCoconeOf}(X),\\ \\operatorname{PstVtQUnderVertex}(y)=\\operatorname{SlDLQCocone}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -94,7 +94,7 @@
    "claims": [2, 3]}],
  "notDefined": [],
  "namespace": "GapIndexData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIndexData.Proofs",
  "definitions": [],
  "claims":
@@ -148,7 +148,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{EmptyFamilyOf}(X),\\ \\operatorname{EmptyFamilyRange}(y)=(z\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{EmptyFamilyOf}(X),\\ \\operatorname{EmptyFamilyRange}(y)=(z\\in X\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -169,7 +169,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{EmptyFamilyOf}(X),\\ \\operatorname{EmptyFamilyDomain}(y)=(z\\mapsto \\bot)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{EmptyFamilyOf}(X),\\ \\operatorname{EmptyFamilyDomain}(y)=(z\\in \\operatorname{EmptyIndex}\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",

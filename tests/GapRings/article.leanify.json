@@ -853,7 +853,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapRings",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRings.Proofs",
  "definitions": [],
  "claims":
@@ -1506,7 +1506,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{ExpChar}(1)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{ExpChar}_{X}(1)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",

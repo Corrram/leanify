@@ -107,7 +107,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCatJD19",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD19.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCenterOf}(X)(Y)\\land \\operatorname{JDIsCenter}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDForgetCenter}(p\\mapsto \\top)(p\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCenterOf}(X)(Y)\\land \\operatorname{JDIsCenter}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDForgetCenter}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCenterOf}(X)(Y)\\land \\operatorname{JDIsCenter}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{ReflectsIsomorphisms}(\\operatorname{JDForgetCenter}(p\\mapsto \\top)(p\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCenterOf}(X)(Y)\\land \\operatorname{JDIsCenter}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{ReflectsIsomorphisms}(\\operatorname{JDForgetCenter}(Y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -164,7 +164,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCenterOf}(X)(Y)\\land \\operatorname{JDIsCenter}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ t=(w\\mapsto \\operatorname{JDCenterTensor}(z)(s)(w))(p\\mapsto \\top)\\land a=(w\\mapsto \\operatorname{JDCenterTensor}(s)(z)(w))(p\\mapsto \\top)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCenterOf}(X)(Y)\\land \\operatorname{JDIsCenter}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ t=\\operatorname{JDCenterTensor}_{X}(z)(s)(Y)\\land a=\\operatorname{JDCenterTensor}_{X}(s)(z)(Y)\\Rightarrow \\operatorname{IsIsomorphic}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -187,7 +187,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCenterOf}(X)(Y)\\land \\operatorname{JDIsCenter}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }b=\\operatorname{JDCenterUnit}(p\\mapsto \\top)\\land t=(w\\mapsto \\operatorname{JDCenterTensor}(b)(z)(w))(p\\mapsto \\top),\\ \\operatorname{IsIsomorphic}(t)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCenterOf}(X)(Y)\\land \\operatorname{JDIsCenter}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }b=\\operatorname{JDCenterUnit}_{X}(Y)\\land t=\\operatorname{JDCenterTensor}_{X}(b)(z)(Y),\\ \\operatorname{IsIsomorphic}(t)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -231,7 +231,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCenterOf}(X)(Y)\\land \\operatorname{JDIsCenter}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDToCenter}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCenterOf}(X)(Y)\\land \\operatorname{JDIsCenter}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDToCenter}(X)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",

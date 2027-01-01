@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDenseHypercoverFactorization",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDenseHypercoverFactorization.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3346QMapped}=\\operatorname{NewCat3346QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3346QInputOf}(X),\\ \\operatorname{NewCat3346QMapped}(y)=\\operatorname{NewCat3346QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

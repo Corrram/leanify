@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSliceDiagramEvaluations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSliceDiagramEvaluations.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlDEQOver}=\\operatorname{SlDEQOverLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlDEQOverDataOf}(X),\\ \\operatorname{SlDEQOver}(y)=\\operatorname{SlDEQOverLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{SlDEQUnder}=\\operatorname{SlDEQUnderLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFSlDEQUnderDataOf}(X),\\ \\operatorname{SlDEQUnder}(y)=\\operatorname{SlDEQUnderLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

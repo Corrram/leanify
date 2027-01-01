@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInjectiveExtensionComposites",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInjectiveExtensionComposites.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{InExCoQMapped}=\\operatorname{InExCoQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFInExCoQInputOf}(X),\\ \\operatorname{InExCoQMapped}(y)=\\operatorname{InExCoQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

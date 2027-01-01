@@ -380,7 +380,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapCanonicalData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCanonicalData.Proofs",
  "definitions": [],
  "claims":
@@ -479,7 +479,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{FieldVectorSubspace}(z),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }z(s)\\land z(t),\\ z(s+t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{FieldVectorSubspace}_{X}(z),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }z(s)\\land z(t),\\ z(s+t)",
    "rank": 0,
    "premises": [],
    "note": "",

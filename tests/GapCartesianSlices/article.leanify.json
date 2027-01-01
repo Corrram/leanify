@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCartesianSlices",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCartesianSlices.Proofs",
  "definitions": [],
  "claims":
@@ -102,7 +102,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\operatorname{CSQUnitCounit}=\\mathrm{id}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{CSQUnitCounit}(y)=\\mathrm{id}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

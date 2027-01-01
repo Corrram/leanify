@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCostructuredArrowBaseChange",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCostructuredArrowBaseChange.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CosBCtQImage}=\\operatorname{CosBCtQDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCosBCtQInputOf}(X),\\ \\operatorname{CosBCtQImage}(y)=\\operatorname{CosBCtQDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

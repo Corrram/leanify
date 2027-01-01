@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB589",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB589.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\operatorname{parityDetTranspose}=\\operatorname{parityDet}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\forall y\\in \\operatorname{JBParityMatrixOf}(X),\\ \\operatorname{parityDetTranspose}(y)=\\operatorname{parityDet}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

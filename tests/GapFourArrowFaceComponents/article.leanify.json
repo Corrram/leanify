@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFourArrowFaceComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFourArrowFaceComponents.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FrArFcQFirstFace}=\\operatorname{FrArFcQFirstArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFrArFcQInputOf}(X),\\ \\operatorname{FrArFcQFirstFace}(y)=\\operatorname{FrArFcQFirstArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FrArFcQSecondFace}=\\operatorname{FrArFcQSecondArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFrArFcQInputOf}(X),\\ \\operatorname{FrArFcQSecondFace}(y)=\\operatorname{FrArFcQSecondArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FrArFcQThirdFace}=\\operatorname{FrArFcQThirdArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFrArFcQInputOf}(X),\\ \\operatorname{FrArFcQThirdFace}(y)=\\operatorname{FrArFcQThirdArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FrArFcQFourthFace}=\\operatorname{FrArFcQFourthArrow}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFrArFcQInputOf}(X),\\ \\operatorname{FrArFcQFourthFace}(y)=\\operatorname{FrArFcQFourthArrow}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGrpCatReduction",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGrpCatReduction.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{GrpCatSmallAfter}=\\operatorname{GrpCatSmallBefore}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{GrpCatSmallNaturalDatum}(X),\\ \\operatorname{GrpCatSmallAfter}(y)=\\operatorname{GrpCatSmallBefore}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

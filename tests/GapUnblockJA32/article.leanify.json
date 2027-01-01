@@ -328,7 +328,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJA32",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA32.Proofs",
  "definitions": [],
  "claims":
@@ -410,7 +410,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JARingHomClassOf},\\ \\forall s\\in \\operatorname{JARingHomClassOf},\\ \\forall t\\in X\\to Y,\\ z=\\operatorname{JARHLocally}(s)\\Rightarrow \\operatorname{JARHRespectsIso}(s)\\land \\operatorname{JARingHomMem}(s)(t)\\Rightarrow \\operatorname{JARingHomMem}(z)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JARingHomClassOf},\\ \\forall s\\in \\operatorname{JARingHomClassOf},\\ \\forall t\\in X\\to Y,\\ z=\\operatorname{JARHLocally}(s)\\land \\operatorname{JARHRespectsIso}(s)\\land \\operatorname{JARingHomMem}(s)(t)\\Rightarrow \\operatorname{JARingHomMem}(z)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -433,7 +433,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JARingHomClassOf},\\ \\forall s\\in \\operatorname{JARingHomClassOf},\\ \\forall t\\in X\\to Y,\\ z=\\operatorname{JARHLocally}(s)\\Rightarrow \\operatorname{JARHOfLocalizationSpanTarget}(s)\\Rightarrow \\operatorname{JARingHomMem}(z)(t)\\Rightarrow \\operatorname{JARingHomMem}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JARingHomClassOf},\\ \\forall s\\in \\operatorname{JARingHomClassOf},\\ \\forall t\\in X\\to Y,\\ z=\\operatorname{JARHLocally}(s)\\land \\operatorname{JARHOfLocalizationSpanTarget}(s)\\land \\operatorname{JARingHomMem}(z)(t)\\Rightarrow \\operatorname{JARingHomMem}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -456,7 +456,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JARingHomClassOf},\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{RingHom}(s),\\ \\operatorname{JARingHomClassFinite}(z)\\Rightarrow \\operatorname{Surjective}(s)\\Rightarrow \\operatorname{JARingHomMem}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{JARingHomClassOf},\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{RingHom}(s),\\ \\operatorname{JARingHomClassFinite}(z)\\land \\operatorname{Surjective}(s)\\Rightarrow \\operatorname{JARingHomMem}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

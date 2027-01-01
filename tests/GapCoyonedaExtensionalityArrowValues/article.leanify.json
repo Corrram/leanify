@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoyonedaExtensionalityArrowValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoyonedaExtensionalityArrowValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CyExArVQMapped}=\\operatorname{CyExArVQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCyExArVQInputOf}(X),\\ \\operatorname{CyExArVQMapped}(y)=\\operatorname{CyExArVQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

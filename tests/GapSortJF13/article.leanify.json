@@ -146,7 +146,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSortJF13",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF13.Proofs",
  "definitions": [],
  "claims":
@@ -159,7 +159,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Precoherent}(X)\\land \\operatorname{CategoryTheory.Preregular}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }y=\\operatorname{RegularTopology}(z\\mapsto \\top),\\ \\operatorname{finer}(\\operatorname{CoherentTopology}(z\\mapsto \\top))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Precoherent}(X)\\land \\operatorname{CategoryTheory.Preregular}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }y=\\operatorname{RegularTopology}(X),\\ \\operatorname{finer}(\\operatorname{CoherentTopology}(X))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -181,7 +181,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Precoherent}(X)\\Rightarrow \\operatorname{Subcanonical}(\\operatorname{CoherentTopology}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Precoherent}(X)\\Rightarrow \\operatorname{Subcanonical}(\\operatorname{CoherentTopology}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -203,7 +203,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preregular}(X)\\Rightarrow \\operatorname{Subcanonical}(\\operatorname{RegularTopology}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preregular}(X)\\Rightarrow \\operatorname{Subcanonical}(\\operatorname{RegularTopology}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -225,7 +225,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.FinitaryPreExtensive}(X)\\Rightarrow \\operatorname{Subcanonical}(\\operatorname{ExtensiveTopology}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.FinitaryPreExtensive}(X)\\Rightarrow \\operatorname{Subcanonical}(\\operatorname{ExtensiveTopology}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -248,7 +248,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{OYOverOf}(X)(S)\\land \\operatorname{Slice}(z)\\Rightarrow \\operatorname{Subcanonical}(y)\\Rightarrow \\operatorname{Subcanonical}(\\operatorname{OverTopology}(y)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{OYOverOf}(X)(S)\\land \\operatorname{Slice}_{S}(z)\\land \\operatorname{Subcanonical}(y)\\Rightarrow \\operatorname{Subcanonical}(\\operatorname{OverTopology}(y)(S))",
    "rank": 0,
    "premises": [],
    "note": "",

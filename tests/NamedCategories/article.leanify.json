@@ -146,7 +146,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "NamedCategories",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "NamedCategories.Proofs",
  "definitions": [],
  "claims":
@@ -242,7 +242,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{Faithful}(\\operatorname{ForgetGrpSet}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{Faithful}(\\operatorname{ForgetGrpSet}(\\operatorname{LZGrpCatOf})(\\operatorname{JFSetCatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{FullyFaithful}(\\operatorname{ForgetProfiniteTop}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{FullyFaithful}(\\operatorname{ForgetProfiniteTop}(\\operatorname{JBProfiniteOf})(\\operatorname{LZTopCatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",

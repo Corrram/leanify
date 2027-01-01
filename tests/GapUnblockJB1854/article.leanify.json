@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1854",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1854.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\operatorname{finiteExtensionSetTop}=\\operatorname{finiteExtensionSetBase}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in \\operatorname{JBFiniteExtensionSetOf}(X),\\ \\operatorname{finiteExtensionSetTop}(y)=\\operatorname{finiteExtensionSetBase}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

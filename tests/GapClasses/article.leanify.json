@@ -693,7 +693,7 @@
    "claims": [26]}],
  "notDefined": [],
  "namespace": "GapClasses",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapClasses.Proofs",
  "definitions": [],
  "claims":
@@ -1064,7 +1064,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Open}((z\\mapsto z<y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Open}(s\\in X\\mapsto s<y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1086,7 +1086,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Open}((z\\mapsto y<z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Open}(s\\in X\\mapsto y<s)",
    "rank": 0,
    "premises": [],
    "note": "",

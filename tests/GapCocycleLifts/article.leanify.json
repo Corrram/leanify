@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCocycleLifts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCocycleLifts.Proofs",
  "definitions": [],
  "claims":

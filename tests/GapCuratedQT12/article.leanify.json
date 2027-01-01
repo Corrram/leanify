@@ -419,7 +419,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapCuratedQT12",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCuratedQT12.Proofs",
  "definitions": [],
  "claims":
@@ -432,7 +432,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CompactSpace}(X)\\land \\operatorname{T2Space}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{QTStoneCechOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{QTToStoneCechOf}(z),\\ \\forall a\\in Y\\text{ with }a=\\operatorname{QTToStoneCechOf}(s),\\ t=a\\Rightarrow z=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CompactSpace}(X)\\land \\operatorname{T2Space}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{QTStoneCechOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{QTToStoneCechOf}_{Y}(z),\\ \\forall a\\in Y\\text{ with }a=\\operatorname{QTToStoneCechOf}_{Y}(s),\\ t=a\\Rightarrow z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -455,7 +455,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{QTGroupoidOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\land \\operatorname{QTHasGroupoidOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{QTStructomorphicOf}(z),\\ \\operatorname{Continuous}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{QTGroupoidOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\land \\operatorname{QTHasGroupoidOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{QTStructomorphicOf}_{X}(z),\\ \\operatorname{Continuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

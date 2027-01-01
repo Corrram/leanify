@@ -510,7 +510,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapRelMaps2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRelMaps2.Proofs",
  "definitions": [],
  "claims":
@@ -588,7 +588,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\lvert y1\\rvert_m,\\ y\\le z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\lvert y\\rvert_m,\\ y\\le z",
    "rank": 0,
    "premises": [],
    "note": "",

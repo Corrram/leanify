@@ -237,7 +237,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDeviceJE26",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE26.Proofs",
  "definitions": [],
  "claims":
@@ -318,7 +318,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSSetOf},\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ \\forall s\\in \\mathbb{Z}\\text{ with }0\\le s,\\ \\forall t\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(t),\\ y\\le s+1\\Rightarrow z\\le s+1\\Rightarrow \\neg (z=y)\\Rightarrow t=\\operatorname{HornFace}(z)((s+1))(y)\\Rightarrow \\operatorname{SimplexNondegenerate}(t)",
+   "\\forall x\\in \\operatorname{LZSSetOf},\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ \\forall s\\in \\mathbb{Z}\\text{ with }0\\le s,\\ \\forall t\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(t),\\ y\\le s+1\\land z\\le s+1\\land \\neg (z=y)\\land t=\\operatorname{HornFace}(z)(s+1)(y)\\Rightarrow \\operatorname{SimplexNondegenerate}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -342,7 +342,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSSetOf},\\ \\forall y\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(y),\\ \\forall z\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(z),\\ y=\\operatorname{WalkingIsoSource}\\Rightarrow z=\\operatorname{WalkingIsoTarget}\\Rightarrow \\operatorname{SimplexEdgeRel}(y)(z)",
+   "\\forall x\\in \\operatorname{LZSSetOf},\\ \\forall y\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(y),\\ \\forall z\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(z),\\ y=\\operatorname{WalkingIsoSource}\\land z=\\operatorname{WalkingIsoTarget}\\Rightarrow \\operatorname{SimplexEdgeRel}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -364,7 +364,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSSetOf},\\ \\forall y\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(y),\\ \\forall z\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(z),\\ y=\\operatorname{WalkingIsoSource}\\Rightarrow z=\\operatorname{WalkingIsoTarget}\\Rightarrow \\operatorname{SimplexEdgeRel}(z)(y)",
+   "\\forall x\\in \\operatorname{LZSSetOf},\\ \\forall y\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(y),\\ \\forall z\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(z),\\ y=\\operatorname{WalkingIsoSource}\\land z=\\operatorname{WalkingIsoTarget}\\Rightarrow \\operatorname{SimplexEdgeRel}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -386,7 +386,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSSetOf},\\ \\forall y\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(y),\\ \\forall z\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(z),\\ y=\\operatorname{WalkingIsoSource}\\Rightarrow z=\\operatorname{WalkingIsoTarget}\\Rightarrow \\neg (y=z)",
+   "\\forall x\\in \\operatorname{LZSSetOf},\\ \\forall y\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(y),\\ \\forall z\\in \\operatorname{JESimplexOf}\\text{ with }\\operatorname{SimplexIn}(x)(z),\\ y=\\operatorname{WalkingIsoSource}\\land z=\\operatorname{WalkingIsoTarget}\\Rightarrow \\neg (y=z)",
    "rank": 0,
    "premises": [],
    "note": "",

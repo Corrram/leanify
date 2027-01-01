@@ -55,7 +55,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB41",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB41.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y\\text{ with }z(t),\\ s(t)),\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{JBRestrictedProductOf}(b\\mapsto \\top)(b\\mapsto \\top)(z)(t),\\ \\operatorname{JBRestrictedProductOf}(b\\mapsto \\top)(b\\mapsto \\top)(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y\\text{ with }z(t),\\ s(t)),\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{JBRestrictedProductOf}(X)(Y)(z)(t),\\ \\operatorname{JBRestrictedProductOf}(X)(Y)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

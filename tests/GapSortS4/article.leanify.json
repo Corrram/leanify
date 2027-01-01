@@ -588,7 +588,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSortS4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortS4.Proofs",
  "definitions": [],
  "claims":
@@ -889,7 +889,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ y=1\\Rightarrow \\operatorname{PowerSeries.coeff}(y)(\\operatorname{PowerSeries.X}(z\\mapsto \\top))=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ y=1\\Rightarrow \\operatorname{PowerSeries.coeff}(y)(\\operatorname{PowerSeries.X}(X))=1",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB478",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB478.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\operatorname{denseDualIsoEval}=\\operatorname{denseDualOrig}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBDenseDualOf}(X),\\ \\operatorname{denseDualIsoEval}(y)=\\operatorname{denseDualOrig}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\operatorname{denseDualContEval}=\\operatorname{denseDualIsoEval}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{JBDenseDualOf}(X),\\ \\operatorname{denseDualContEval}(y)=\\operatorname{denseDualIsoEval}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

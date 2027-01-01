@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStrictProductLocalizationValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStrictProductLocalizationValues.Proofs",
  "definitions": [],
  "claims":

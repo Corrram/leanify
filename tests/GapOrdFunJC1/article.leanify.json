@@ -575,7 +575,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapOrdFunJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrdFunJC1.Proofs",
  "definitions": [],
  "claims":
@@ -587,7 +587,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCPreordOf})(\\operatorname{JCPreordOf}),\\ \\forall y\\in \\operatorname{JCPreordOf},\\ x=\\operatorname{PreordDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCPreordOf})(\\operatorname{JCPreordOf}),\\ \\forall y\\in \\operatorname{JCPreordOf},\\ x=\\operatorname{PreordDual}(\\operatorname{JCPreordOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -609,7 +609,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCPartOrdOf})(\\operatorname{JCPartOrdOf}),\\ \\forall y\\in \\operatorname{JCPartOrdOf},\\ x=\\operatorname{PartOrdDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCPartOrdOf})(\\operatorname{JCPartOrdOf}),\\ \\forall y\\in \\operatorname{JCPartOrdOf},\\ x=\\operatorname{PartOrdDual}(\\operatorname{JCPartOrdOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -631,7 +631,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCLinOrdOf})(\\operatorname{JCLinOrdOf}),\\ \\forall y\\in \\operatorname{JCLinOrdOf},\\ x=\\operatorname{LinOrdDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCLinOrdOf})(\\operatorname{JCLinOrdOf}),\\ \\forall y\\in \\operatorname{JCLinOrdOf},\\ x=\\operatorname{LinOrdDual}(\\operatorname{JCLinOrdOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -653,7 +653,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCLatOf})(\\operatorname{JCLatOf}),\\ \\forall y\\in \\operatorname{JCLatOf},\\ x=\\operatorname{LatDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCLatOf})(\\operatorname{JCLatOf}),\\ \\forall y\\in \\operatorname{JCLatOf},\\ x=\\operatorname{LatDual}(\\operatorname{JCLatOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -674,7 +674,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCDistLatOf})(\\operatorname{JCDistLatOf}),\\ \\forall y\\in \\operatorname{JCDistLatOf},\\ x=\\operatorname{DistLatDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCDistLatOf})(\\operatorname{JCDistLatOf}),\\ \\forall y\\in \\operatorname{JCDistLatOf},\\ x=\\operatorname{DistLatDual}(\\operatorname{JCDistLatOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -696,7 +696,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddOrdOf})(\\operatorname{JCBddOrdOf}),\\ \\forall y\\in \\operatorname{JCBddOrdOf},\\ x=\\operatorname{BddOrdDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddOrdOf})(\\operatorname{JCBddOrdOf}),\\ \\forall y\\in \\operatorname{JCBddOrdOf},\\ x=\\operatorname{BddOrdDual}(\\operatorname{JCBddOrdOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -718,7 +718,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddLatOf})(\\operatorname{JCBddLatOf}),\\ \\forall y\\in \\operatorname{JCBddLatOf},\\ x=\\operatorname{BddLatDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddLatOf})(\\operatorname{JCBddLatOf}),\\ \\forall y\\in \\operatorname{JCBddLatOf},\\ x=\\operatorname{BddLatDual}(\\operatorname{JCBddLatOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -740,7 +740,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddDistLatOf})(\\operatorname{JCBddDistLatOf}),\\ \\forall y\\in \\operatorname{JCBddDistLatOf},\\ x=\\operatorname{BddDistLatDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBddDistLatOf})(\\operatorname{JCBddDistLatOf}),\\ \\forall y\\in \\operatorname{JCBddDistLatOf},\\ x=\\operatorname{BddDistLatDual}(\\operatorname{JCBddDistLatOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -762,7 +762,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBoolAlgOf})(\\operatorname{JCBoolAlgOf}),\\ \\forall y\\in \\operatorname{JCBoolAlgOf},\\ x=\\operatorname{BoolAlgDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCBoolAlgOf})(\\operatorname{JCBoolAlgOf}),\\ \\forall y\\in \\operatorname{JCBoolAlgOf},\\ x=\\operatorname{BoolAlgDual}(\\operatorname{JCBoolAlgOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -784,7 +784,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCCompleteLatOf})(\\operatorname{JCCompleteLatOf}),\\ \\forall y\\in \\operatorname{JCCompleteLatOf},\\ x=\\operatorname{CompleteLatDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCCompleteLatOf})(\\operatorname{JCCompleteLatOf}),\\ \\forall y\\in \\operatorname{JCCompleteLatOf},\\ x=\\operatorname{CompleteLatDual}(\\operatorname{JCCompleteLatOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -806,7 +806,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCFinPartOrdOf})(\\operatorname{JCFinPartOrdOf}),\\ \\forall y\\in \\operatorname{JCFinPartOrdOf},\\ x=\\operatorname{FinPartOrdDual}(z\\mapsto \\top)\\Rightarrow x(x(y))=y",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCFinPartOrdOf})(\\operatorname{JCFinPartOrdOf}),\\ \\forall y\\in \\operatorname{JCFinPartOrdOf},\\ x=\\operatorname{FinPartOrdDual}(\\operatorname{JCFinPartOrdOf})\\Rightarrow x(x(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",

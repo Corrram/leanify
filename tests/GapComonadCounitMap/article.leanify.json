@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapComonadCounitMap",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapComonadCounitMap.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3216QMapped}=\\operatorname{NewCat3216QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3216QInputOf}(X),\\ \\operatorname{NewCat3216QMapped}(y)=\\operatorname{NewCat3216QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

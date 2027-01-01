@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1518",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1518.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{projectiveCoordinateAffine}=\\operatorname{projectiveCoordinateCoordinate}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JBProjectiveCoordinateOf}(X),\\ \\operatorname{projectiveCoordinateAffine}(y)=\\operatorname{projectiveCoordinateCoordinate}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

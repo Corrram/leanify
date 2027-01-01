@@ -8,7 +8,8 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 ## Bundles
 
 A bundle is a name for several fields: `\usepackage[vocab=analysis]{leanify}` reads an
-article with all of them, and `vocab=math` with every field. The realms are the bundles
+article with all of them, and `vocab=math` with every field (`vocab=general`, the default, has
+every field but those with `[0,1]` as a type of its own). The realms are the bundles
 that `math` is made of. No two fields of a bundle give a phrase different meanings,
 except a notion whose meanings take arguments of different types, which the types decide
 (`lake exe glossary --bundles` checks this).
@@ -174,6 +175,7 @@ except a notion whose meanings take arguments of different types, which the type
 | Bundle | Made of | Its fields |
 | --- | --- | --- |
 | `math` | `analysis`, `algebra`, `topology`, `numerics`, `stochastic`, `discrete`, `numbertheory` | `realfunctions`, `realsets`, `calculus`, `series`, `integration`, `optimization`, `asymptotics`, `transforms`, `fourier`, `signals`, `dynamics`, `functionalequations`, `convexity`, `fractional`, `summability`, `functionsequences`, `odes`, `epidemics`, `populationdynamics`, `pharmacokinetics`, `variations`, `mechanics`, `waves`, `relativity`, `circuits`, `thermodynamics`, `kinetics`, `fluids`, `quantum`, `materials`, `astronomy`, `electromagnetism`, `kinematics`, `optics`, `acoustics`, `music`, `crystallography`, `orbits`, `integralequations`, `classicalpdes`, `special`, `hyperbolic`, `trigonometry`, `means`, `orthogonalpolynomials`, `higherfunctions`, `complex`, `torus`, `vectors`, `matrices`, `majorization`, `linearsystems`, `polynomials`, `quadratics`, `structures`, `finitefields`, `liealgebras`, `topologies`, `metricspaces`, `geometry`, `planegeometry`, `triangles`, `solids`, `polyhedra`, `sphericalgeometry`, `mapprojections`, `surfaces`, `curves`, `fractals`, `approximation`, `iteration`, `odesolvers`, `matrixnorms`, `descent`, `floatingpoint`, `convergence`, `randomvariables`, `randomvectors`, `distributions`, `densities`, `information`, `channels`, `concentration`, `classicalprobability`, `geometricprobability`, `risk`, `stochasticorders`, `markovchains`, `branching`, `randomwalks`, `poissonprocesses`, `extremes`, `populationgenetics`, `betting`, `samples`, `regression`, `timeseries`, `testing`, `bayesian`, `diagnostictests`, `learning`, `surveysampling`, `variograms`, `copulas`, `finance`, `fixedincome`, `options`, `utility`, `economics`, `macroeconomics`, `games`, `ratings`, `queues`, `reliability`, `actuarial`, `inventory`, `voting`, `traffic`, `combinatorics`, `counting`, `words`, `permutations`, `graphs`, `graphcounts`, `recurrences`, `codes`, `algorithms`, `combinatorialgames`, `designs`, `numbers`, `arithmetic`, `congruences`, `specialnumbers`, `analyticnumbertheory`, `continuedfractions`, `digits`, `collatz`, `cryptography`, `diophantine`, `latticepoints`, `calendar` |
+| `general` | `analysis`, `algebra`, `topology`, `numerics`, `probability`, `samples`, `regression`, `timeseries`, `testing`, `bayesian`, `diagnostictests`, `learning`, `surveysampling`, `variograms`, `finance`, `fixedincome`, `options`, `utility`, `economics`, `macroeconomics`, `games`, `ratings`, `queues`, `reliability`, `actuarial`, `inventory`, `voting`, `traffic`, `discrete`, `numbertheory` | `realfunctions`, `realsets`, `calculus`, `series`, `integration`, `optimization`, `asymptotics`, `transforms`, `fourier`, `signals`, `dynamics`, `functionalequations`, `convexity`, `fractional`, `summability`, `functionsequences`, `odes`, `epidemics`, `populationdynamics`, `pharmacokinetics`, `variations`, `mechanics`, `waves`, `relativity`, `circuits`, `thermodynamics`, `kinetics`, `fluids`, `quantum`, `materials`, `astronomy`, `electromagnetism`, `kinematics`, `optics`, `acoustics`, `music`, `crystallography`, `orbits`, `integralequations`, `classicalpdes`, `special`, `hyperbolic`, `trigonometry`, `means`, `orthogonalpolynomials`, `higherfunctions`, `complex`, `torus`, `vectors`, `matrices`, `majorization`, `linearsystems`, `polynomials`, `quadratics`, `structures`, `finitefields`, `liealgebras`, `topologies`, `metricspaces`, `geometry`, `planegeometry`, `triangles`, `solids`, `polyhedra`, `sphericalgeometry`, `mapprojections`, `surfaces`, `curves`, `fractals`, `approximation`, `iteration`, `odesolvers`, `matrixnorms`, `descent`, `floatingpoint`, `convergence`, `randomvariables`, `randomvectors`, `distributions`, `densities`, `information`, `channels`, `concentration`, `classicalprobability`, `geometricprobability`, `risk`, `stochasticorders`, `markovchains`, `branching`, `randomwalks`, `poissonprocesses`, `extremes`, `populationgenetics`, `betting`, `samples`, `regression`, `timeseries`, `testing`, `bayesian`, `diagnostictests`, `learning`, `surveysampling`, `variograms`, `finance`, `fixedincome`, `options`, `utility`, `economics`, `macroeconomics`, `games`, `ratings`, `queues`, `reliability`, `actuarial`, `inventory`, `voting`, `traffic`, `combinatorics`, `counting`, `words`, `permutations`, `graphs`, `graphcounts`, `recurrences`, `codes`, `algorithms`, `combinatorialgames`, `designs`, `numbers`, `arithmetic`, `congruences`, `specialnumbers`, `analyticnumbertheory`, `continuedfractions`, `digits`, `collatz`, `cryptography`, `diophantine`, `latticepoints`, `calendar` |
 | `analysis` | `realfunctions`, `realsets`, `calculus`, `series`, `integration`, `optimization`, `asymptotics`, `transforms`, `fourier`, `signals`, `dynamics`, `functionalequations`, `convexity`, `fractional`, `summability`, `functionsequences`, `odes`, `epidemics`, `populationdynamics`, `pharmacokinetics`, `variations`, `physics`, `integralequations`, `classicalpdes`, `elementary`, `complex`, `torus` | `realfunctions`, `realsets`, `calculus`, `series`, `integration`, `optimization`, `asymptotics`, `transforms`, `fourier`, `signals`, `dynamics`, `functionalequations`, `convexity`, `fractional`, `summability`, `functionsequences`, `odes`, `epidemics`, `populationdynamics`, `pharmacokinetics`, `variations`, `mechanics`, `waves`, `relativity`, `circuits`, `thermodynamics`, `kinetics`, `fluids`, `quantum`, `materials`, `astronomy`, `electromagnetism`, `kinematics`, `optics`, `acoustics`, `music`, `crystallography`, `orbits`, `integralequations`, `classicalpdes`, `special`, `hyperbolic`, `trigonometry`, `means`, `orthogonalpolynomials`, `higherfunctions`, `complex`, `torus` |
 | `algebra` | `linearalgebra`, `polynomials`, `quadratics`, `structures`, `finitefields`, `liealgebras` | `vectors`, `matrices`, `majorization`, `linearsystems`, `polynomials`, `quadratics`, `structures`, `finitefields`, `liealgebras` |
 | `topology` | `realsets`, `structures`, `topologies`, `metricspaces`, `geometry`, `planegeometry`, `triangles`, `solids`, `polyhedra`, `sphericalgeometry`, `mapprojections`, `surfaces`, `curves`, `fractals` | `realsets`, `structures`, `topologies`, `metricspaces`, `geometry`, `planegeometry`, `triangles`, `solids`, `polyhedra`, `sphericalgeometry`, `mapprojections`, `surfaces`, `curves`, `fractals` |
@@ -237,13 +239,18 @@ except a notion whose meanings take arguments of different types, which the type
 | Noun | Of | Meaning |
 | --- | --- | --- |
 | fixed point | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = x`, of a map `f` of `[0,1]` (Mathlib `Function.IsFixedPt`) |
+| zero | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = 0`, of a real function `f` on `[0,1]` |
+| root | $[0,1]$ | a zero: a point `x` of `[0,1]` with `f(x) = 0`, of a real function `f` on `[0,1]` |
+| bijection | $[0,1]$ → $[0,1]$ | a map of `[0,1]` onto itself that is one-to-one (Mathlib `Function.Bijective`) |
 | distribution function on $[0,1]^2$ | $[0,1]$ → $[0,1]$ → ℝ | `(u,v) ↦ μ([0,u]×[0,v])` for a probability measure `μ` on `[0,1]²` |
 | probability measure $x$ on $[0,1]^2$ | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | agrees with a probability measure (Mathlib `IsProbabilityMeasure`) on measurable sets |
 | bivariate copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | coupling | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | a probability measure on `[0,1]²` with uniform marginals: the law of a pair `(X,Z)` of uniform random variables |
 | finite subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a finite set of points of `[0,1]` (Mathlib `Set.Finite`) |
-| borel set | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ in $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
 | sequence $x$ in $[0,1]$ | ℝ → $[0,1]$ | a sequence of points of `[0,1]`: its terms are those at the indices `0, 1, 2, …` |
 | kernel | (ℝ → $[0,1]$) → ℝ | a Borel function of the terms `1, …, m` of a sequence in `[0,1]` for some `m` (a function on `[0,1]^m`), square-integrable for independent uniform terms |
 | statistic | (ℝ → $[0,1]$) → (ℝ → $[0,1]$) → ℝ | a real function of finitely many observations `(U_i,V_i)` of a sample, measurable in them |
@@ -275,6 +282,45 @@ except a notion whose meanings take arguments of different types, which the type
 | borel measurable | $[0,1]$ → ℝ | a Borel measurable real function on `[0,1]` (Mathlib `Measurable`) |
 | with uniform marginals | $[0,1]$ → $[0,1]$ → ℝ | `F(u,1) = u`, `F(1,v) = v` |
 | with uniform marginals | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | `γ([0,u]×[0,1]) = u`, `γ([0,1]×[0,v]) = v` |
+| negative | $[0,1]$ → ℝ | `f(x) < 0` for all `x` |
+| nonpositive | $[0,1]$ → ℝ | `f(x) ≤ 0` for all `x` |
+| identically zero | $[0,1]$ → ℝ | `f(x) = 0` for all `x` |
+| identically zero | $[0,1]$ → $[0,1]$ | `f(x) = 0` for all `x` |
+| nowhere zero | $[0,1]$ → ℝ | `f(x) ≠ 0` for all `x` |
+| nowhere zero | $[0,1]$ → $[0,1]$ | `f(x) ≠ 0` for all `x` |
+| positive | $[0,1]$ → $[0,1]$ | `f(x) > 0` for all `x` |
+| bounded above | $[0,1]$ → ℝ | `f(x) ≤ M` for some `M` and all `x` |
+| bounded below | $[0,1]$ → ℝ | `f(x) ≥ M` for some `M` and all `x` |
+| constant | $[0,1]$ → $[0,1]$ | `f(x) = f(y)` for all `x`, `y` |
+| increasing | $[0,1]$ → $[0,1]$ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| nondecreasing | $[0,1]$ → $[0,1]$ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| strictly increasing | $[0,1]$ → $[0,1]$ | `f(x) < f(y)` for `x < y` (Mathlib `StrictMono`) |
+| decreasing | $[0,1]$ → $[0,1]$ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| nonincreasing | $[0,1]$ → $[0,1]$ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| strictly decreasing | $[0,1]$ → $[0,1]$ | `f(x) > f(y)` for `x < y` (Mathlib `StrictAnti`) |
+| monotone | $[0,1]$ → ℝ | increasing or decreasing |
+| monotone | $[0,1]$ → $[0,1]$ | increasing or decreasing |
+| strictly monotone | $[0,1]$ → ℝ | strictly increasing or strictly decreasing |
+| strictly monotone | $[0,1]$ → $[0,1]$ | strictly increasing or strictly decreasing |
+| injective | $[0,1]$ → ℝ | `x = y` where `f(x) = f(y)` (Mathlib `Function.Injective`) |
+| injective | $[0,1]$ → $[0,1]$ | `x = y` where `f(x) = f(y)` (Mathlib `Function.Injective`) |
+| surjective | $[0,1]$ → $[0,1]$ | every point of `[0,1]` is a value (Mathlib `Function.Surjective`) |
+| bijective | $[0,1]$ → $[0,1]$ | (Mathlib `Function.Bijective`) |
+| convex | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `ConvexOn`) |
+| convex | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `ConvexOn`) |
+| concave | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `ConcaveOn`) |
+| concave | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `ConcaveOn`) |
+| strictly convex | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `StrictConvexOn`) |
+| strictly convex | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `StrictConvexOn`) |
+| strictly concave | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `StrictConcaveOn`) |
+| strictly concave | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `StrictConcaveOn`) |
+| differentiable | $[0,1]$ → ℝ | on `[0,1]`, one-sided at the ends (Mathlib `DifferentiableOn`) |
+| differentiable | $[0,1]$ → $[0,1]$ | on `[0,1]`, one-sided at the ends (Mathlib `DifferentiableOn`) |
+| continuously differentiable | $[0,1]$ → ℝ | on `[0,1]`, one-sided at the ends (Mathlib `ContDiffOn ℝ 1`) |
+| continuously differentiable | $[0,1]$ → $[0,1]$ | on `[0,1]`, one-sided at the ends (Mathlib `ContDiffOn ℝ 1`) |
+| lipschitz | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `LipschitzOnWith`) |
+| measurable | $[0,1]$ → ℝ | Borel measurable (Mathlib `Measurable`) |
+| measurable | $[0,1]$ → $[0,1]$ | Borel measurable (Mathlib `Measurable`) |
 
 | Adjective | Of | Meaning |
 | --- | --- | --- |
@@ -303,13 +349,18 @@ except a notion whose meanings take arguments of different types, which the type
 | Noun | Of | Meaning |
 | --- | --- | --- |
 | fixed point | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = x`, of a map `f` of `[0,1]` (Mathlib `Function.IsFixedPt`) |
+| zero | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = 0`, of a real function `f` on `[0,1]` |
+| root | $[0,1]$ | a zero: a point `x` of `[0,1]` with `f(x) = 0`, of a real function `f` on `[0,1]` |
+| bijection | $[0,1]$ → $[0,1]$ | a map of `[0,1]` onto itself that is one-to-one (Mathlib `Function.Bijective`) |
 | distribution function on $[0,1]^2$ | $[0,1]$ → $[0,1]$ → ℝ | `(u,v) ↦ μ([0,u]×[0,v])` for a probability measure `μ` on `[0,1]²` |
 | probability measure $x$ on $[0,1]^2$ | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | agrees with a probability measure (Mathlib `IsProbabilityMeasure`) on measurable sets |
 | bivariate copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | coupling | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | a probability measure on `[0,1]²` with uniform marginals: the law of a pair `(X,Z)` of uniform random variables |
 | finite subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a finite set of points of `[0,1]` (Mathlib `Set.Finite`) |
-| borel set | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ in $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
 | sequence $x$ in $[0,1]$ | ℝ → $[0,1]$ | a sequence of points of `[0,1]`: its terms are those at the indices `0, 1, 2, …` |
 | kernel | (ℝ → $[0,1]$) → ℝ | a Borel function of the terms `1, …, m` of a sequence in `[0,1]` for some `m` (a function on `[0,1]^m`), square-integrable for independent uniform terms |
 | statistic | (ℝ → $[0,1]$) → (ℝ → $[0,1]$) → ℝ | a real function of finitely many observations `(U_i,V_i)` of a sample, measurable in them |
@@ -342,6 +393,45 @@ except a notion whose meanings take arguments of different types, which the type
 | borel measurable | $[0,1]$ → ℝ | a Borel measurable real function on `[0,1]` (Mathlib `Measurable`) |
 | with uniform marginals | $[0,1]$ → $[0,1]$ → ℝ | `F(u,1) = u`, `F(1,v) = v` |
 | with uniform marginals | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | `γ([0,u]×[0,1]) = u`, `γ([0,1]×[0,v]) = v` |
+| negative | $[0,1]$ → ℝ | `f(x) < 0` for all `x` |
+| nonpositive | $[0,1]$ → ℝ | `f(x) ≤ 0` for all `x` |
+| identically zero | $[0,1]$ → ℝ | `f(x) = 0` for all `x` |
+| identically zero | $[0,1]$ → $[0,1]$ | `f(x) = 0` for all `x` |
+| nowhere zero | $[0,1]$ → ℝ | `f(x) ≠ 0` for all `x` |
+| nowhere zero | $[0,1]$ → $[0,1]$ | `f(x) ≠ 0` for all `x` |
+| positive | $[0,1]$ → $[0,1]$ | `f(x) > 0` for all `x` |
+| bounded above | $[0,1]$ → ℝ | `f(x) ≤ M` for some `M` and all `x` |
+| bounded below | $[0,1]$ → ℝ | `f(x) ≥ M` for some `M` and all `x` |
+| constant | $[0,1]$ → $[0,1]$ | `f(x) = f(y)` for all `x`, `y` |
+| increasing | $[0,1]$ → $[0,1]$ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| nondecreasing | $[0,1]$ → $[0,1]$ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| strictly increasing | $[0,1]$ → $[0,1]$ | `f(x) < f(y)` for `x < y` (Mathlib `StrictMono`) |
+| decreasing | $[0,1]$ → $[0,1]$ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| nonincreasing | $[0,1]$ → $[0,1]$ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| strictly decreasing | $[0,1]$ → $[0,1]$ | `f(x) > f(y)` for `x < y` (Mathlib `StrictAnti`) |
+| monotone | $[0,1]$ → ℝ | increasing or decreasing |
+| monotone | $[0,1]$ → $[0,1]$ | increasing or decreasing |
+| strictly monotone | $[0,1]$ → ℝ | strictly increasing or strictly decreasing |
+| strictly monotone | $[0,1]$ → $[0,1]$ | strictly increasing or strictly decreasing |
+| injective | $[0,1]$ → ℝ | `x = y` where `f(x) = f(y)` (Mathlib `Function.Injective`) |
+| injective | $[0,1]$ → $[0,1]$ | `x = y` where `f(x) = f(y)` (Mathlib `Function.Injective`) |
+| surjective | $[0,1]$ → $[0,1]$ | every point of `[0,1]` is a value (Mathlib `Function.Surjective`) |
+| bijective | $[0,1]$ → $[0,1]$ | (Mathlib `Function.Bijective`) |
+| convex | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `ConvexOn`) |
+| convex | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `ConvexOn`) |
+| concave | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `ConcaveOn`) |
+| concave | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `ConcaveOn`) |
+| strictly convex | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `StrictConvexOn`) |
+| strictly convex | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `StrictConvexOn`) |
+| strictly concave | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `StrictConcaveOn`) |
+| strictly concave | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `StrictConcaveOn`) |
+| differentiable | $[0,1]$ → ℝ | on `[0,1]`, one-sided at the ends (Mathlib `DifferentiableOn`) |
+| differentiable | $[0,1]$ → $[0,1]$ | on `[0,1]`, one-sided at the ends (Mathlib `DifferentiableOn`) |
+| continuously differentiable | $[0,1]$ → ℝ | on `[0,1]`, one-sided at the ends (Mathlib `ContDiffOn ℝ 1`) |
+| continuously differentiable | $[0,1]$ → $[0,1]$ | on `[0,1]`, one-sided at the ends (Mathlib `ContDiffOn ℝ 1`) |
+| lipschitz | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `LipschitzOnWith`) |
+| measurable | $[0,1]$ → ℝ | Borel measurable (Mathlib `Measurable`) |
+| measurable | $[0,1]$ → $[0,1]$ | Borel measurable (Mathlib `Measurable`) |
 
 | Adjective | Of | Meaning |
 | --- | --- | --- |
@@ -375,13 +465,18 @@ except a notion whose meanings take arguments of different types, which the type
 | Noun | Of | Meaning |
 | --- | --- | --- |
 | fixed point | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = x`, of a map `f` of `[0,1]` (Mathlib `Function.IsFixedPt`) |
+| zero | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = 0`, of a real function `f` on `[0,1]` |
+| root | $[0,1]$ | a zero: a point `x` of `[0,1]` with `f(x) = 0`, of a real function `f` on `[0,1]` |
+| bijection | $[0,1]$ → $[0,1]$ | a map of `[0,1]` onto itself that is one-to-one (Mathlib `Function.Bijective`) |
 | distribution function on $[0,1]^2$ | $[0,1]$ → $[0,1]$ → ℝ | `(u,v) ↦ μ([0,u]×[0,v])` for a probability measure `μ` on `[0,1]²` |
 | probability measure $x$ on $[0,1]^2$ | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | agrees with a probability measure (Mathlib `IsProbabilityMeasure`) on measurable sets |
 | bivariate copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | coupling | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | a probability measure on `[0,1]²` with uniform marginals: the law of a pair `(X,Z)` of uniform random variables |
 | finite subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a finite set of points of `[0,1]` (Mathlib `Set.Finite`) |
-| borel set | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ in $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
 | sequence $x$ in $[0,1]$ | ℝ → $[0,1]$ | a sequence of points of `[0,1]`: its terms are those at the indices `0, 1, 2, …` |
 | kernel | (ℝ → $[0,1]$) → ℝ | a Borel function of the terms `1, …, m` of a sequence in `[0,1]` for some `m` (a function on `[0,1]^m`), square-integrable for independent uniform terms |
 | statistic | (ℝ → $[0,1]$) → (ℝ → $[0,1]$) → ℝ | a real function of finitely many observations `(U_i,V_i)` of a sample, measurable in them |
@@ -414,6 +509,45 @@ except a notion whose meanings take arguments of different types, which the type
 | borel measurable | $[0,1]$ → ℝ | a Borel measurable real function on `[0,1]` (Mathlib `Measurable`) |
 | with uniform marginals | $[0,1]$ → $[0,1]$ → ℝ | `F(u,1) = u`, `F(1,v) = v` |
 | with uniform marginals | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | `γ([0,u]×[0,1]) = u`, `γ([0,1]×[0,v]) = v` |
+| negative | $[0,1]$ → ℝ | `f(x) < 0` for all `x` |
+| nonpositive | $[0,1]$ → ℝ | `f(x) ≤ 0` for all `x` |
+| identically zero | $[0,1]$ → ℝ | `f(x) = 0` for all `x` |
+| identically zero | $[0,1]$ → $[0,1]$ | `f(x) = 0` for all `x` |
+| nowhere zero | $[0,1]$ → ℝ | `f(x) ≠ 0` for all `x` |
+| nowhere zero | $[0,1]$ → $[0,1]$ | `f(x) ≠ 0` for all `x` |
+| positive | $[0,1]$ → $[0,1]$ | `f(x) > 0` for all `x` |
+| bounded above | $[0,1]$ → ℝ | `f(x) ≤ M` for some `M` and all `x` |
+| bounded below | $[0,1]$ → ℝ | `f(x) ≥ M` for some `M` and all `x` |
+| constant | $[0,1]$ → $[0,1]$ | `f(x) = f(y)` for all `x`, `y` |
+| increasing | $[0,1]$ → $[0,1]$ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| nondecreasing | $[0,1]$ → $[0,1]$ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| strictly increasing | $[0,1]$ → $[0,1]$ | `f(x) < f(y)` for `x < y` (Mathlib `StrictMono`) |
+| decreasing | $[0,1]$ → $[0,1]$ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| nonincreasing | $[0,1]$ → $[0,1]$ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| strictly decreasing | $[0,1]$ → $[0,1]$ | `f(x) > f(y)` for `x < y` (Mathlib `StrictAnti`) |
+| monotone | $[0,1]$ → ℝ | increasing or decreasing |
+| monotone | $[0,1]$ → $[0,1]$ | increasing or decreasing |
+| strictly monotone | $[0,1]$ → ℝ | strictly increasing or strictly decreasing |
+| strictly monotone | $[0,1]$ → $[0,1]$ | strictly increasing or strictly decreasing |
+| injective | $[0,1]$ → ℝ | `x = y` where `f(x) = f(y)` (Mathlib `Function.Injective`) |
+| injective | $[0,1]$ → $[0,1]$ | `x = y` where `f(x) = f(y)` (Mathlib `Function.Injective`) |
+| surjective | $[0,1]$ → $[0,1]$ | every point of `[0,1]` is a value (Mathlib `Function.Surjective`) |
+| bijective | $[0,1]$ → $[0,1]$ | (Mathlib `Function.Bijective`) |
+| convex | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `ConvexOn`) |
+| convex | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `ConvexOn`) |
+| concave | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `ConcaveOn`) |
+| concave | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `ConcaveOn`) |
+| strictly convex | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `StrictConvexOn`) |
+| strictly convex | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `StrictConvexOn`) |
+| strictly concave | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `StrictConcaveOn`) |
+| strictly concave | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `StrictConcaveOn`) |
+| differentiable | $[0,1]$ → ℝ | on `[0,1]`, one-sided at the ends (Mathlib `DifferentiableOn`) |
+| differentiable | $[0,1]$ → $[0,1]$ | on `[0,1]`, one-sided at the ends (Mathlib `DifferentiableOn`) |
+| continuously differentiable | $[0,1]$ → ℝ | on `[0,1]`, one-sided at the ends (Mathlib `ContDiffOn ℝ 1`) |
+| continuously differentiable | $[0,1]$ → $[0,1]$ | on `[0,1]`, one-sided at the ends (Mathlib `ContDiffOn ℝ 1`) |
+| lipschitz | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `LipschitzOnWith`) |
+| measurable | $[0,1]$ → ℝ | Borel measurable (Mathlib `Measurable`) |
+| measurable | $[0,1]$ → $[0,1]$ | Borel measurable (Mathlib `Measurable`) |
 
 | Adjective | Of | Meaning |
 | --- | --- | --- |
@@ -503,6 +637,8 @@ except a notion whose meanings take arguments of different types, which the type
 | least common multiple of $a$ and $b$ | ℝ → ℝ → ℝ | the smallest positive common multiple; defined when both are nonzero (Mathlib `Int.lcm`) |
 | remainder of $a$ modulo $b$ | ℝ → ℝ → ℝ | `a - b⌊a/b⌋` for `b > 0` (Mathlib `Int.emod`) |
 | quotient of $a$ by $b$ | ℝ → ℝ → ℝ | `⌊a/b⌋` for `b > 0` (Mathlib `Int.ediv`) |
+| distance between $a$ and $b$ | ℝ → ℝ → ℝ | `\|x - y\|`, of two real numbers (Mathlib `Real.dist_eq`) |
+| distance from $a$ to $b$ | ℝ → ℝ → ℝ | `\|x - y\|`, of two real numbers (Mathlib `Real.dist_eq`) |
 | integer part of $a$ | ℝ → ℝ | `⌊x⌋` (Mathlib `Int.floor`) |
 | fractional part of $a$ | ℝ → ℝ | `x - ⌊x⌋` (Mathlib `Int.fract`) |
 
@@ -845,6 +981,9 @@ except a notion whose meanings take arguments of different types, which the type
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
+| finite | $\mathrm{Graph}$ | with finitely many vertices, as every graph here (Mathlib `SimpleGraph (Fin n)`) |
+| simple | $\mathrm{Graph}$ | without loops and multiple edges, as every graph here (Mathlib `SimpleGraph (Fin n)`) |
+| undirected | $\mathrm{Graph}$ | whose edges have no direction, as in every graph here (Mathlib `SimpleGraph (Fin n)`) |
 | connected | $\mathrm{Graph}$ | nonempty, and any two vertices are joined by a walk (Mathlib `SimpleGraph.Connected`) |
 | acyclic | $\mathrm{Graph}$ | without cycles (Mathlib `SimpleGraph.IsAcyclic`) |
 | bipartite | $\mathrm{Graph}$ | 2-colorable (Mathlib `SimpleGraph.Colorable 2`) |
@@ -934,6 +1073,7 @@ except a notion whose meanings take arguments of different types, which the type
 | adjacency relation of $a$ | $\mathrm{Graph}$ → ℝ → ℝ → Prop | `u ∼ v` (Mathlib `SimpleGraph.Adj`) |
 | edge set of $a$ | $\mathrm{Graph}$ → ℝ → ℝ → Prop | the pairs `(u, v)` of adjacent vertices, each edge in both orders (Mathlib `SimpleGraph.Adj`) |
 | distance between $a$ and $b$ in $c$ | ℝ → ℝ → $\mathrm{Graph}$ → ℝ | the length of a shortest walk, between vertices of one component (Mathlib `SimpleGraph.dist`) |
+| distance from $a$ to $b$ in $c$ | ℝ → ℝ → $\mathrm{Graph}$ → ℝ | the length of a shortest walk, between vertices of one component (Mathlib `SimpleGraph.dist`) |
 | minimum degree of $a$ | $\mathrm{Graph}$ → ℝ | of a graph with a vertex (Mathlib `SimpleGraph.minDegree`) |
 | maximum degree of $a$ | $\mathrm{Graph}$ → ℝ | of a graph with a vertex (Mathlib `SimpleGraph.maxDegree`) |
 | chromatic number of $a$ | $\mathrm{Graph}$ → ℝ | (Mathlib `SimpleGraph.chromaticNumber`) |
@@ -1070,6 +1210,7 @@ except a notion whose meanings take arguments of different types, which the type
 | $a\timesb$ identity matrix | ℝ → ℝ → $\mathrm{Mat}$ | `I_n` |
 | $a\timesb$ zero matrix | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
 | zero matrix of size $a\timesb$ | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| zero matrix of the size of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | the `0` beside a matrix `A`: `$A=0$`, `$Ax=0$` |
 | characteristic polynomial of $a$ | $\mathrm{Mat}$ → ℝ → ℝ | `t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`) |
 | matrix square root of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse |
 | set of eigenvalues of $a$ | $\mathrm{Mat}$ → ℝ → Prop | the real `λ` with `Av = λv` for some `v ≠ 0` |
@@ -1187,6 +1328,7 @@ except a notion whose meanings take arguments of different types, which the type
 | interior of $a$ | (ℝ → Prop) → ℝ → Prop | (Mathlib `interior`) |
 | boundary of $a$ | (ℝ → Prop) → ℝ → Prop | (Mathlib `frontier`) |
 | complement of $a$ | (ℝ → Prop) → ℝ → Prop | `ℝ ∖ S` |
+| complement of $a$ in $b$ | (ℝ → Prop) → (ℝ → Prop) → ℝ → Prop | `B ∖ S`, of a set `S` in the set `B` |
 | set of limit points of $a$ | (ℝ → Prop) → ℝ → Prop | the accumulation points (Mathlib `derivedSet`) |
 | set of accumulation points of $a$ | (ℝ → Prop) → ℝ → Prop | (Mathlib `derivedSet`) |
 | set of isolated points of $a$ | (ℝ → Prop) → ℝ → Prop | the points of `S` that are not limit points of `S` |
@@ -1230,6 +1372,7 @@ except a notion whose meanings take arguments of different types, which the type
 | infinitely differentiable | ℝ → ℝ | (Mathlib `ContDiff ℝ ⊤`) |
 | analytic | ℝ → ℝ | real analytic at every point of the domain of the signature (Mathlib `AnalyticOnNhd`) |
 | bounded | ℝ → ℝ | `\|f\| ≤ M` for some `M` |
+| unbounded | ℝ → ℝ | not bounded |
 | increasing | ℝ → ℝ | `x ≤ y → f(x) ≤ f(y)` (Mathlib `Monotone`) |
 | nondecreasing | ℝ → ℝ | (Mathlib `Monotone`) |
 | decreasing | ℝ → ℝ | `x ≤ y → f(y) ≤ f(x)` (Mathlib `Antitone`) |
@@ -1335,6 +1478,7 @@ except a notion whose meanings take arguments of different types, which the type
 | cross product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → $\mathrm{Vec}$ | of vectors of dimension 3 (Mathlib `crossProduct`) |
 | zero vector of dimension $a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
 | zero vector in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
+| zero vector of the dimension of $a$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ | the `0` beside a vector `x`: `$x=0$`, `$x\ne0$` |
 | $a$ th standard basis vector of dimension $b$ | ℝ → ℝ → $\mathrm{Vec}$ | `eᵢ ∈ ℝⁿ`, for `1 ≤ i ≤ n` |
 | sum of the coordinates of $a$ | $\mathrm{Vec}$ → ℝ | `∑ xᵢ` |
 | set of vectors in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ → Prop | `ℝⁿ` |
@@ -1792,6 +1936,7 @@ except a notion whose meanings take arguments of different types, which the type
 | diagonal of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the pairs `(x, x)` of `X\times X` (Mathlib `Set.diagonal`) |
 | closure of $a$ @in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `the closure of $A$` of a subset `A` of `X`: the points of `X` whose every open neighbourhood meets `A` (Mathlib `closure`) |
 | interior of $a$ @in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `the interior of $A$` of a subset `A` of `X`: the points of `A` with an open neighbourhood in `A` (Mathlib `interior`) |
+| complement of $a$ in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `X ∖ A`, of a subset `A` of `X` |
 | orthogonal complement of $a$ @in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `the orthogonal complement of $U$`, `U^{\perp}` of a subset `U` of an inner product space `V`: the elements of `V` orthogonal to every element of `U` (Mathlib `Submodule.orthogonal`) |
 | orthogonal complement of $a$ in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the elements of the inner product space orthogonal to every element of the subset (Mathlib `Submodule.orthogonal`) |
 | commutator subgroup of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the subgroup generated by the commutators `aba⁻¹b⁻¹` (Mathlib `commutator`) |
@@ -41190,6 +41335,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | polynomial computation sample | Leanify.Types.JBPolynomialRunOf α | a self map computed in polynomial time under an injective binary encoding with a selected input |
 | primitive recursive coding sample | Leanify.Types.JBPrimitiveDecodingOf α | a coding with primitive recursive decoding on codes and a selected element |
 | divide and conquer recurrence sample | Leanify.Types.JBRecurrenceShrinkageOf α | a recurrence satisfying the Akra and Bazzi hypotheses with a family of problem sizes and a selected instance beyond the base cases |
+| vertex | α | of a simple graph on `V`: an element of `V`: `Let $v$ be a vertex of $G$` |
+| vertex | α | of a walk in a simple graph: a vertex that it visits (Mathlib `v ∈ p.support`) |
+| edge | Sym2 α | of a simple graph: an unordered pair of adjacent vertices: `Let $e$ be an edge of $G$` (Mathlib `e ∈ G.edgeSet`) |
+| edge | Sym2 α | of a walk in a simple graph: an edge that it uses (Mathlib `e ∈ p.edges`) |
+| edge | Sym2 α | of a set `F` of edges: an element of `F`: `every edge $e$ of $F$` |
+| end | α | of an edge: one of its two vertices (Mathlib `v ∈ e`) |
+| endpoint | α | of an edge: one of its two vertices (Mathlib `v ∈ e`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -56093,6 +56245,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | recognizable by primitive recursion | Leanify.Types.JBPrimitiveDecodingOf α | membership in the range of the assembled encoding is a primitive recursive predicate |
 | decreasing in every branch | Leanify.Types.JBRecurrenceShrinkageOf α | all recursive calls have strictly smaller input size |
 | incurring a strictly positive cost | Leanify.Types.JBRecurrenceShrinkageOf α | the cost at the selected size is strictly positive |
+| incident with $x$ | Sym2 α | of an edge and a vertex: the vertex is one of the two ends of the edge: `an edge $e\in F$ incident with $v$` (Mathlib `v ∈ e`) |
+| incident to $x$ | Sym2 α | of an edge and a vertex: the vertex is one of the two ends of the edge: `an edge $e\in F$ incident with $v$` (Mathlib `v ∈ e`) |
+| incident with $x$ | α | of a vertex and an edge: the vertex is one of the two ends of the edge (Mathlib `v ∈ e`) |
+| incident to $x$ | α | of a vertex and an edge: the vertex is one of the two ends of the edge (Mathlib `v ∈ e`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -72498,6 +72654,14 @@ maps `α → β`, between two such types (or from one into the numbers):
 | marked point of the polynomial computation sample of $a$ | Leanify.Types.JBPolynomialRunOf α → α | the chosen point |
 | marked point of the primitive recursive coding sample of $a$ | Leanify.Types.JBPrimitiveDecodingOf α → α | the chosen point |
 | marked point of the divide and conquer recurrence sample of $a$ | Leanify.Types.JBRecurrenceShrinkageOf α → α | the chosen point |
+| neighborhood of $a$ in $b$ | α → SimpleGraph α → α → Prop | of a vertex of a simple graph: the vertices adjacent to it (Mathlib `G.neighborSet v`) |
+| neighbourhood of $a$ in $b$ | α → SimpleGraph α → α → Prop | of a vertex of a simple graph: the vertices adjacent to it (Mathlib `G.neighborSet v`) |
+| set of neighbors of $a$ in $b$ | α → SimpleGraph α → α → Prop | of a vertex of a simple graph: the vertices adjacent to it (Mathlib `G.neighborSet v`) |
+| neighbor set of $a$ in $b$ | α → SimpleGraph α → α → Prop | of a vertex of a simple graph: the vertices adjacent to it (Mathlib `G.neighborSet v`) |
+| open neighborhood of $a$ in $b$ | α → SimpleGraph α → α → Prop | of a vertex of a simple graph: the vertices adjacent to it (Mathlib `G.neighborSet v`) |
+| open neighbourhood of $a$ in $b$ | α → SimpleGraph α → α → Prop | of a vertex of a simple graph: the vertices adjacent to it (Mathlib `G.neighborSet v`) |
+| closed neighborhood of $a$ in $b$ | α → SimpleGraph α → α → Prop | of a vertex of a simple graph: the vertex and the vertices adjacent to it |
+| closed neighbourhood of $a$ in $b$ | α → SimpleGraph α → α → Prop | of a vertex of a simple graph: the vertex and the vertices adjacent to it |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -89244,6 +89408,11 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | sequence of real numbers | ℝ → ℝ | `a_0, a_1, …`: a function of the natural numbers (Mathlib `ℕ → ℝ`) |
 | real sequence | ℝ → ℝ | (Mathlib `ℕ → ℝ`) |
 | sequence | ℝ → ℝ | a sequence of real numbers (Mathlib `ℕ → ℝ`) |
+| sequence | ℝ → ℝ | a sequence whose terms are elements of the set |
+| sequence of real numbers | ℝ → ℝ | as `sequence in` |
+| real sequence | ℝ → ℝ | as `sequence in` |
+| sequence of points | ℝ → ℝ | as `sequence in` |
+| sequence of integers | ℝ → ℝ | integers of the set |
 | sequence of positive real numbers | ℝ → ℝ | `a_n > 0` |
 | sequence of nonnegative real numbers | ℝ → ℝ | `a_n ≥ 0` |
 | sequence of integers | ℝ → ℝ | (Mathlib `ℕ → ℤ`) |
@@ -89417,6 +89586,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | $a\timesb$ identity matrix | ℝ → ℝ → $\mathrm{Mat}$ | `I_n` |
 | $a\timesb$ zero matrix | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
 | zero matrix of size $a\timesb$ | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| zero matrix of the size of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | the `0` beside a matrix `A`: `$A=0$`, `$Ax=0$` |
 | characteristic polynomial of $a$ | $\mathrm{Mat}$ → ℝ → ℝ | `t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`) |
 | matrix square root of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse |
 | set of eigenvalues of $a$ | $\mathrm{Mat}$ → ℝ → Prop | the real `λ` with `Av = λv` for some `v ≠ 0` |
@@ -89500,13 +89670,18 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | Noun | Of | Meaning |
 | --- | --- | --- |
 | fixed point | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = x`, of a map `f` of `[0,1]` (Mathlib `Function.IsFixedPt`) |
+| zero | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = 0`, of a real function `f` on `[0,1]` |
+| root | $[0,1]$ | a zero: a point `x` of `[0,1]` with `f(x) = 0`, of a real function `f` on `[0,1]` |
+| bijection | $[0,1]$ → $[0,1]$ | a map of `[0,1]` onto itself that is one-to-one (Mathlib `Function.Bijective`) |
 | distribution function on $[0,1]^2$ | $[0,1]$ → $[0,1]$ → ℝ | `(u,v) ↦ μ([0,u]×[0,v])` for a probability measure `μ` on `[0,1]²` |
 | probability measure $x$ on $[0,1]^2$ | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | agrees with a probability measure (Mathlib `IsProbabilityMeasure`) on measurable sets |
 | bivariate copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
 | coupling | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | a probability measure on `[0,1]²` with uniform marginals: the law of a pair `(X,Z)` of uniform random variables |
 | finite subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a finite set of points of `[0,1]` (Mathlib `Set.Finite`) |
-| borel set | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel set $x$ in $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| borel subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
 | sequence $x$ in $[0,1]$ | ℝ → $[0,1]$ | a sequence of points of `[0,1]`: its terms are those at the indices `0, 1, 2, …` |
 | kernel | (ℝ → $[0,1]$) → ℝ | a Borel function of the terms `1, …, m` of a sequence in `[0,1]` for some `m` (a function on `[0,1]^m`), square-integrable for independent uniform terms |
 | statistic | (ℝ → $[0,1]$) → (ℝ → $[0,1]$) → ℝ | a real function of finitely many observations `(U_i,V_i)` of a sample, measurable in them |
@@ -89539,6 +89714,45 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | borel measurable | $[0,1]$ → ℝ | a Borel measurable real function on `[0,1]` (Mathlib `Measurable`) |
 | with uniform marginals | $[0,1]$ → $[0,1]$ → ℝ | `F(u,1) = u`, `F(1,v) = v` |
 | with uniform marginals | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | `γ([0,u]×[0,1]) = u`, `γ([0,1]×[0,v]) = v` |
+| negative | $[0,1]$ → ℝ | `f(x) < 0` for all `x` |
+| nonpositive | $[0,1]$ → ℝ | `f(x) ≤ 0` for all `x` |
+| identically zero | $[0,1]$ → ℝ | `f(x) = 0` for all `x` |
+| identically zero | $[0,1]$ → $[0,1]$ | `f(x) = 0` for all `x` |
+| nowhere zero | $[0,1]$ → ℝ | `f(x) ≠ 0` for all `x` |
+| nowhere zero | $[0,1]$ → $[0,1]$ | `f(x) ≠ 0` for all `x` |
+| positive | $[0,1]$ → $[0,1]$ | `f(x) > 0` for all `x` |
+| bounded above | $[0,1]$ → ℝ | `f(x) ≤ M` for some `M` and all `x` |
+| bounded below | $[0,1]$ → ℝ | `f(x) ≥ M` for some `M` and all `x` |
+| constant | $[0,1]$ → $[0,1]$ | `f(x) = f(y)` for all `x`, `y` |
+| increasing | $[0,1]$ → $[0,1]$ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| nondecreasing | $[0,1]$ → $[0,1]$ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| strictly increasing | $[0,1]$ → $[0,1]$ | `f(x) < f(y)` for `x < y` (Mathlib `StrictMono`) |
+| decreasing | $[0,1]$ → $[0,1]$ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| nonincreasing | $[0,1]$ → $[0,1]$ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| strictly decreasing | $[0,1]$ → $[0,1]$ | `f(x) > f(y)` for `x < y` (Mathlib `StrictAnti`) |
+| monotone | $[0,1]$ → ℝ | increasing or decreasing |
+| monotone | $[0,1]$ → $[0,1]$ | increasing or decreasing |
+| strictly monotone | $[0,1]$ → ℝ | strictly increasing or strictly decreasing |
+| strictly monotone | $[0,1]$ → $[0,1]$ | strictly increasing or strictly decreasing |
+| injective | $[0,1]$ → ℝ | `x = y` where `f(x) = f(y)` (Mathlib `Function.Injective`) |
+| injective | $[0,1]$ → $[0,1]$ | `x = y` where `f(x) = f(y)` (Mathlib `Function.Injective`) |
+| surjective | $[0,1]$ → $[0,1]$ | every point of `[0,1]` is a value (Mathlib `Function.Surjective`) |
+| bijective | $[0,1]$ → $[0,1]$ | (Mathlib `Function.Bijective`) |
+| convex | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `ConvexOn`) |
+| convex | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `ConvexOn`) |
+| concave | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `ConcaveOn`) |
+| concave | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `ConcaveOn`) |
+| strictly convex | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `StrictConvexOn`) |
+| strictly convex | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `StrictConvexOn`) |
+| strictly concave | $[0,1]$ → ℝ | on `[0,1]` (Mathlib `StrictConcaveOn`) |
+| strictly concave | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `StrictConcaveOn`) |
+| differentiable | $[0,1]$ → ℝ | on `[0,1]`, one-sided at the ends (Mathlib `DifferentiableOn`) |
+| differentiable | $[0,1]$ → $[0,1]$ | on `[0,1]`, one-sided at the ends (Mathlib `DifferentiableOn`) |
+| continuously differentiable | $[0,1]$ → ℝ | on `[0,1]`, one-sided at the ends (Mathlib `ContDiffOn ℝ 1`) |
+| continuously differentiable | $[0,1]$ → $[0,1]$ | on `[0,1]`, one-sided at the ends (Mathlib `ContDiffOn ℝ 1`) |
+| lipschitz | $[0,1]$ → $[0,1]$ | on `[0,1]` (Mathlib `LipschitzOnWith`) |
+| measurable | $[0,1]$ → ℝ | Borel measurable (Mathlib `Measurable`) |
+| measurable | $[0,1]$ → $[0,1]$ | Borel measurable (Mathlib `Measurable`) |
 | positively quadrant dependent | $[0,1]$ → $[0,1]$ → ℝ | `C(u,v) ≥ uv` (PQD) |
 | negatively quadrant dependent | $[0,1]$ → $[0,1]$ → ℝ | `C(u,v) ≤ uv` (NQD) |
 | radially symmetric | $[0,1]$ → $[0,1]$ → ℝ | `C(u,v) = u + v - 1 + C(1-u,1-v)`: `(U,V)` and `(1-U,1-V)` have the same law |
@@ -89838,6 +90052,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | $a\timesb$ identity matrix | ℝ → ℝ → $\mathrm{Mat}$ | `I_n` |
 | $a\timesb$ zero matrix | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
 | zero matrix of size $a\timesb$ | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| zero matrix of the size of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | the `0` beside a matrix `A`: `$A=0$`, `$Ax=0$` |
 | characteristic polynomial of $a$ | $\mathrm{Mat}$ → ℝ → ℝ | `t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`) |
 | matrix square root of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse |
 | set of eigenvalues of $a$ | $\mathrm{Mat}$ → ℝ → Prop | the real `λ` with `Av = λv` for some `v ≠ 0` |
@@ -90195,6 +90410,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | cross product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → $\mathrm{Vec}$ | of vectors of dimension 3 (Mathlib `crossProduct`) |
 | zero vector of dimension $a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
 | zero vector in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
+| zero vector of the dimension of $a$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ | the `0` beside a vector `x`: `$x=0$`, `$x\ne0$` |
 | $a$ th standard basis vector of dimension $b$ | ℝ → ℝ → $\mathrm{Vec}$ | `eᵢ ∈ ℝⁿ`, for `1 ≤ i ≤ n` |
 | sum of the coordinates of $a$ | $\mathrm{Vec}$ → ℝ | `∑ xᵢ` |
 | set of vectors in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ → Prop | `ℝⁿ` |
@@ -91163,7 +91379,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | random variable | $\mathrm{RV}$ | a measurable function of the outcome (Mathlib `Measurable`), on `[0,1]` with Lebesgue measure |
 | real random variable | $\mathrm{RV}$ | (Mathlib `Measurable`) |
 | real-valued random variable | $\mathrm{RV}$ | (Mathlib `Measurable`) |
-| event | ℝ → Prop | a set of outcomes, whose probability is `P(A)` |
+| event | ℝ → Prop | a measurable set of outcomes (Mathlib `MeasurableSet`), whose probability is `P(A)` |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -91172,6 +91388,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | with values in $x$ | $\mathrm{RV}$ | `X ∈ S` almost surely |
 | integrable | $\mathrm{RV}$ | `𝔼\|X\| < ∞` (Mathlib `Integrable`) |
 | square-integrable | $\mathrm{RV}$ | `𝔼[X²] < ∞` (Mathlib `MemLp X 2`) |
+| square integrable | $\mathrm{RV}$ | `𝔼[X²] < ∞` (Mathlib `MemLp X 2`) |
 | bounded | $\mathrm{RV}$ | `\|X\| ≤ c` almost surely, for some `c` |
 | normally distributed | $\mathrm{RV}$ | with a normal distribution |
 | exponentially distributed | $\mathrm{RV}$ | with an exponential distribution |
@@ -91353,6 +91570,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | cross product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → $\mathrm{Vec}$ | of vectors of dimension 3 (Mathlib `crossProduct`) |
 | zero vector of dimension $a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
 | zero vector in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
+| zero vector of the dimension of $a$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ | the `0` beside a vector `x`: `$x=0$`, `$x\ne0$` |
 | $a$ th standard basis vector of dimension $b$ | ℝ → ℝ → $\mathrm{Vec}$ | `eᵢ ∈ ℝⁿ`, for `1 ≤ i ≤ n` |
 | sum of the coordinates of $a$ | $\mathrm{Vec}$ → ℝ | `∑ xᵢ` |
 | set of vectors in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ → Prop | `ℝⁿ` |
@@ -91373,6 +91591,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | $a\timesb$ identity matrix | ℝ → ℝ → $\mathrm{Mat}$ | `I_n` |
 | $a\timesb$ zero matrix | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
 | zero matrix of size $a\timesb$ | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| zero matrix of the size of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | the `0` beside a matrix `A`: `$A=0$`, `$Ax=0$` |
 | characteristic polynomial of $a$ | $\mathrm{Mat}$ → ℝ → ℝ | `t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`) |
 | matrix square root of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse |
 | set of eigenvalues of $a$ | $\mathrm{Mat}$ → ℝ → Prop | the real `λ` with `Av = λv` for some `v ≠ 0` |
@@ -91392,6 +91611,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | hypergeometric function with parameters $a$, $b$ and $c$ at $d$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | Gauss's `₂F₁(a, b; c; z)`, the sum of its power series (Mathlib `ordinaryHypergeometric`, at the complex numbers) |
 | image of $a$ under $b$ | $\mathrm{Vec}$ → $\mathrm{Mat}$ → $\mathrm{Vec}$ | `Ax`, for a matrix `A` with as many columns as the vector `x` has coordinates (Mathlib `Matrix.mulVec`) |
 | dimension of $a$ | $\mathrm{RVec}$ → ℝ | `d`, for a random vector with values in `ℝᵈ` |
+| zero vector of the dimension of $a$ | $\mathrm{RVec}$ → $\mathrm{RVec}$ | the `0` beside a random vector `X`: `$X=0$` |
 | characteristic function of $a$ | $\mathrm{RVec}$ → $\mathrm{Vec}$ → $\mathbb{C}$ | `t ↦ E[e^{i⟨t,X⟩}]`, on the vectors of the dimension of `X` (Mathlib `charFun`) |
 | joint distribution function of $a$ | $\mathrm{RVec}$ → $\mathrm{Vec}$ → ℝ | `t ↦ P(X ≤ t)`, coordinatewise, on the vectors of the dimension of `X` |
 | mean vector of $a$ | $\mathrm{RVec}$ → $\mathrm{Vec}$ | `\mathbb{E}[X]`: the vector of the expectations of the coordinates, of an integrable random vector |
@@ -91546,6 +91766,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | cross product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → $\mathrm{Vec}$ | of vectors of dimension 3 (Mathlib `crossProduct`) |
 | zero vector of dimension $a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
 | zero vector in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
+| zero vector of the dimension of $a$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ | the `0` beside a vector `x`: `$x=0$`, `$x\ne0$` |
 | $a$ th standard basis vector of dimension $b$ | ℝ → ℝ → $\mathrm{Vec}$ | `eᵢ ∈ ℝⁿ`, for `1 ≤ i ≤ n` |
 | sum of the coordinates of $a$ | $\mathrm{Vec}$ → ℝ | `∑ xᵢ` |
 | set of vectors in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ → Prop | `ℝⁿ` |
@@ -91566,6 +91787,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | $a\timesb$ identity matrix | ℝ → ℝ → $\mathrm{Mat}$ | `I_n` |
 | $a\timesb$ zero matrix | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
 | zero matrix of size $a\timesb$ | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| zero matrix of the size of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | the `0` beside a matrix `A`: `$A=0$`, `$Ax=0$` |
 | characteristic polynomial of $a$ | $\mathrm{Mat}$ → ℝ → ℝ | `t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`) |
 | matrix square root of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse |
 | set of eigenvalues of $a$ | $\mathrm{Mat}$ → ℝ → Prop | the real `λ` with `Av = λv` for some `v ≠ 0` |

@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapAntisymJC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAntisymJC2.Proofs",
  "definitions": [],
  "claims":
@@ -216,7 +216,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{FiniteDimensionalOrder}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in \\operatorname{JCStrictChainOf}(X),\\ \\forall z\\in \\operatorname{JCStrictChainOf}(X)\\text{ with }z=\\operatorname{ChainLongest}((s\\mapsto \\top)),\\ \\operatorname{ChainSteps}(y)\\le \\operatorname{ChainSteps}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{FiniteDimensionalOrder}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in \\operatorname{JCStrictChainOf}(X),\\ \\forall z\\in \\operatorname{JCStrictChainOf}(X)\\text{ with }z=\\operatorname{ChainLongest}(X),\\ \\operatorname{ChainSteps}(y)\\le \\operatorname{ChainSteps}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

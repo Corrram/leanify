@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCochainBoundaryComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCochainBoundaryComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainBoundaryProjection}=\\operatorname{CochainBoundaryProjectionComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainBoundaryInput}(X),\\ \\operatorname{CochainBoundaryProjection}(y)=\\operatorname{CochainBoundaryProjectionComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainInteriorProjection}=\\operatorname{CochainInteriorProjectionComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainBoundaryInput}(X),\\ \\operatorname{CochainInteriorProjection}(y)=\\operatorname{CochainInteriorProjectionComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{CochainBoundaryUpperDirect}=\\operatorname{CochainBoundaryUpperNatural}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{CochainBoundaryInput}(X),\\ \\operatorname{CochainBoundaryUpperDirect}(y)=\\operatorname{CochainBoundaryUpperNatural}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

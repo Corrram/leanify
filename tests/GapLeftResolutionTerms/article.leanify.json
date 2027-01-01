@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapLeftResolutionTerms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftResolutionTerms.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{MarkedResolutionZeroComposite}=\\operatorname{MarkedResolutionZeroIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedLeftResolution}(X),\\ \\operatorname{MarkedResolutionZeroComposite}(y)=\\operatorname{MarkedResolutionZeroIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{MarkedResolutionOneComposite}=\\operatorname{MarkedResolutionOneIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedLeftResolution}(X),\\ \\operatorname{MarkedResolutionOneComposite}(y)=\\operatorname{MarkedResolutionOneIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{MarkedResolutionStepComposite}=\\operatorname{MarkedResolutionStepIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedLeftResolution}(X),\\ \\operatorname{MarkedResolutionStepComposite}(y)=\\operatorname{MarkedResolutionStepIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBifunctorEvaluationMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBifunctorEvaluationMaps.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BivQForward}=\\operatorname{BivQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBivQInputOf}(X),\\ \\operatorname{BivQForward}(y)=\\operatorname{BivQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BivQReverse}=\\operatorname{BivQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBivQInputOf}(X),\\ \\operatorname{BivQReverse}(y)=\\operatorname{BivQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

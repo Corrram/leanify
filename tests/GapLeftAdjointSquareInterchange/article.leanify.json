@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftAdjointSquareInterchange",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftAdjointSquareInterchange.Proofs",
  "definitions": [],
  "claims":

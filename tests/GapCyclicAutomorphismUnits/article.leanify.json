@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCyclicAutomorphismUnits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCyclicAutomorphismUnits.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsCyclic}(X)\\Rightarrow \\operatorname{CyclicUnitComposite}=\\operatorname{CyclicUnitProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsCyclic}(X)\\Rightarrow \\forall y\\in \\operatorname{CyclicAutomorphismPair}(X),\\ \\operatorname{CyclicUnitComposite}(y)=\\operatorname{CyclicUnitProduct}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

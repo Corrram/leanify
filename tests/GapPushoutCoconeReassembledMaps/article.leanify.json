@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPushoutCoconeReassembledMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPushoutCoconeReassembledMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PuCoReMQMapped}=\\operatorname{PuCoReMQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPuCoReMQInputOf}(X),\\ \\operatorname{PuCoReMQMapped}(y)=\\operatorname{PuCoReMQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

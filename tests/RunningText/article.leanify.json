@@ -328,7 +328,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "RunningText",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "RunningText.Proofs",
  "definitions": [],
  "claims":
@@ -607,7 +607,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Continuous}(y),\\ \\operatorname{Continuous}((z\\mapsto y(y(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Continuous}(y),\\ \\operatorname{Continuous}(s\\mapsto y(y(s)))",
    "rank": 0,
    "premises": [],
    "note": "",

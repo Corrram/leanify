@@ -107,7 +107,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSortJF45",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF45.Proofs",
  "definitions": [],
  "claims":
@@ -142,7 +142,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Bialgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in \\operatorname{JFBialgCatOf}(X),\\ \\forall t\\in \\operatorname{JFBialgCatOf}(X),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFBialgCatOf}(X))\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{BialgCatInduced}(z)(a)\\Rightarrow s=\\operatorname{BialgCatMk}(b\\mapsto \\top)(b\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Bialgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in \\operatorname{JFBialgCatOf}(X),\\ \\forall t\\in \\operatorname{JFBialgCatOf}(X),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFBialgCatOf}(X))\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{BialgCatInduced}(z)(a)\\Rightarrow s=\\operatorname{BialgCatMk}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",

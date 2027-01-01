@@ -146,7 +146,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapCatJD1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD1.Proofs",
  "definitions": [],
  "claims":
@@ -158,7 +158,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Full}(\\operatorname{JDToKar}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Full}(\\operatorname{JDToKar}(X)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -180,7 +180,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDToKar}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Faithful}(\\operatorname{JDToKar}(X)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -203,7 +203,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{CategoryTheory.IsIdempotentComplete}(X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDToKar}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{CategoryTheory.IsIdempotentComplete}(X)\\Rightarrow \\operatorname{IsEquivalence}(\\operatorname{JDToKar}(X)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -226,7 +226,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Mono}(\\operatorname{JDKarP}(z)),\\ \\operatorname{IsIso}(\\operatorname{JDKarR}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Mono}(\\operatorname{JDKarP}_{X}(z)),\\ \\operatorname{IsIso}(\\operatorname{JDKarR}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -249,7 +249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{IsInitialObject}(\\operatorname{JDKarX}(z)),\\ \\operatorname{IsInitialObject}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{IsInitialObject}(\\operatorname{JDKarX}_{X}(z)),\\ \\operatorname{IsInitialObject}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Mono}(\\operatorname{JDKarI}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Mono}(\\operatorname{JDKarI}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -293,7 +293,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Epi}(\\operatorname{JDKarR}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Epi}(\\operatorname{JDKarR}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -316,7 +316,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Epi}(\\operatorname{JDKarP}(z)),\\ \\operatorname{IsIso}(\\operatorname{JDKarI}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDKarOf}(X)(Y)\\land \\operatorname{JDIsKar}(Y,X)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Epi}(\\operatorname{JDKarP}_{X}(z)),\\ \\operatorname{IsIso}(\\operatorname{JDKarI}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -339,7 +339,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDKarOf}(X)(S)\\land \\operatorname{JDIsKar}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDKarOf}(Y)(T)\\land \\operatorname{JDIsKar}(T,Y)\\Rightarrow \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}((p\\mapsto \\operatorname{JDMapKar}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDKarOf}(X)(S)\\land \\operatorname{JDIsKar}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDKarOf}(Y)(T)\\land \\operatorname{JDIsKar}(T,Y)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDMapKar}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",

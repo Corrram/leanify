@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapOreFractionProducts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOreFractionProducts.Proofs",
  "definitions": [],
  "claims":
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulOreProductCalculation}=\\operatorname{MulOreProductCrossing}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulOreProductInput}(X),\\ \\operatorname{MulOreProductCalculation}(y)=\\operatorname{MulOreProductCrossing}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -259,7 +259,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddOreProductCalculation}=\\operatorname{AddOreProductCrossing}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddOreProductInput}(X),\\ \\operatorname{AddOreProductCalculation}(y)=\\operatorname{AddOreProductCrossing}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

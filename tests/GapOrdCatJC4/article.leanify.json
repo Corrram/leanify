@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapOrdCatJC4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrdCatJC4.Proofs",
  "definitions": [],
  "claims":
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCHeytAlgOf},\\ \\forall y\\in \\operatorname{JCHeytAlgOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCHeytAlgOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{HeytingAlgebra}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{HeytingAlgebra}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{HeytAlgInduced}(a)(z),\\ x=\\operatorname{HeytAlgMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCHeytAlgOf},\\ \\forall y\\in \\operatorname{JCHeytAlgOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCHeytAlgOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{HeytingAlgebra}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{HeytingAlgebra}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{HeytAlgInduced}(a)(z),\\ x=\\operatorname{HeytAlgMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCFrmOf},\\ \\forall y\\in \\operatorname{JCFrmOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCFrmOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Order.Frame}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Order.Frame}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{FrmInduced}(a)(z),\\ x=\\operatorname{FrmMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCFrmOf},\\ \\forall y\\in \\operatorname{JCFrmOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCFrmOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Order.Frame}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Order.Frame}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{FrmInduced}(a)(z),\\ x=\\operatorname{FrmMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -360,7 +360,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCCompleteLatOf},\\ \\forall y\\in \\operatorname{JCCompleteLatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCCompleteLatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{CompleteLatInduced}(a)(z),\\ x=\\operatorname{CompleteLatMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCCompleteLatOf},\\ \\forall y\\in \\operatorname{JCCompleteLatOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCCompleteLatOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{CompleteLatInduced}(a)(z),\\ x=\\operatorname{CompleteLatMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",

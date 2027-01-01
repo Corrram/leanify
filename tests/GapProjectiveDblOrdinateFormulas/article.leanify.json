@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProjectiveDblOrdinateFormulas",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProjectiveDblOrdinateFormulas.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{ProjectiveDblOrdFoQFirst}=\\operatorname{ProjectiveDblOrdFoQSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFProjectiveDblOrdFoQInputOf}(X),\\ \\operatorname{ProjectiveDblOrdFoQFirst}(y)=\\operatorname{ProjectiveDblOrdFoQSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

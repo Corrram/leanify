@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalRingUnitMap",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInternalRingUnitMap.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3273QMapped}=\\operatorname{NewCat3273QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3273QInputOf}(X),\\ \\operatorname{NewCat3273QMapped}(y)=\\operatorname{NewCat3273QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

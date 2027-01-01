@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRegularBimoduleActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRegularBimoduleActions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{RgBiAcQLeft}=\\operatorname{RgBiAcQRight}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMoDuMonOf}(X),\\ \\operatorname{RgBiAcQLeft}(y)=\\operatorname{RgBiAcQRight}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def Samples.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["samples"]
 
-#leanify_article Samples "article.tex" "fnv1a64:f77e9f80f270892c" with Samples.vocabulary
+#leanify_article Samples "article.tex" "fnv1a64:e43a967802d3fafa" with Samples.vocabulary

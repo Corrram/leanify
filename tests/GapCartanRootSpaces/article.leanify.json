@@ -146,7 +146,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCartanRootSpaces",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCartanRootSpaces.Proofs",
  "definitions": [],
  "claims":
@@ -158,7 +158,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\operatorname{CartanZeroRoot}=\\operatorname{CartanUnderlying}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{CartanFiniteAmbient}(X)(Y),\\ \\operatorname{CartanZeroRoot}(z)=\\operatorname{CartanUnderlying}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

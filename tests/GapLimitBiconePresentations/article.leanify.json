@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLimitBiconePresentations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLimitBiconePresentations.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LimBiPrQMapped}=\\operatorname{LimBiPrQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLimBiPrQInputOf}(X),\\ \\operatorname{LimBiPrQMapped}(y)=\\operatorname{LimBiPrQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

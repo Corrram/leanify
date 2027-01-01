@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapMatroidJC4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMatroidJC4.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\operatorname{MatroidFinitary}(y)\\Rightarrow \\operatorname{MatroidInvariantCardinalRank}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\operatorname{MatroidFinitary}(y)\\Rightarrow \\operatorname{MatroidInvariantCardinalRank}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\operatorname{MatroidRankInfinite}(y)\\Rightarrow \\neg \\operatorname{MatroidRankFinite}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\operatorname{MatroidRankInfinite}(y)\\Rightarrow \\neg \\operatorname{MatroidRankFinite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\operatorname{MatroidRankPos}(y)\\Rightarrow \\operatorname{MatroidNonempty}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\operatorname{MatroidRankPos}(y)\\Rightarrow \\operatorname{MatroidNonempty}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(z\\mapsto \\top)(y),\\ \\operatorname{MatroidLoopless}(\\operatorname{MatroidRemoveLoops}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JCMatroidOf}(X)\\text{ with }\\operatorname{MatroidOn}(X)(y),\\ \\operatorname{MatroidLoopless}(\\operatorname{MatroidRemoveLoops}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

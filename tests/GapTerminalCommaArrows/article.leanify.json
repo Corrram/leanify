@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapTerminalCommaArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTerminalCommaArrows.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TrCmPrQProjected}=\\operatorname{TrCmPrQGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTrCmPrQInputOf}(X),\\ \\operatorname{TrCmPrQProjected}(y)=\\operatorname{TrCmPrQGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TrCmPrQRecovered}=\\operatorname{TrCmPrQGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTrCmPrQInputOf}(X),\\ \\operatorname{TrCmPrQRecovered}(y)=\\operatorname{TrCmPrQGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

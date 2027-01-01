@@ -276,7 +276,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJA45",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA45.Proofs",
  "definitions": [],
  "claims":
@@ -313,7 +313,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(y),\\ \\forall z\\in X,\\ (\\forall s\\in X,\\ y(s)\\Leftrightarrow s=1)\\Rightarrow \\operatorname{JASubmonoidSaturation}(y)(z)\\Rightarrow \\operatorname{Unit}_{t\\mapsto \\top}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(y),\\ \\forall z\\in X,\\ (\\forall s\\in X,\\ y(s)\\Leftrightarrow s=1)\\land \\operatorname{JASubmonoidSaturation}(y)(z)\\Rightarrow \\operatorname{Unit}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -405,7 +405,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JARingPreorder}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{JARingPreorderSupport}(y)(s)),\\ \\operatorname{JARingPreorderIdealSupport}(y)\\Rightarrow \\operatorname{Ideal}_{s\\mapsto \\top}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{JARingPreorder}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{JARingPreorderSupport}(y)(s)),\\ \\operatorname{JARingPreorderIdealSupport}(y)\\Rightarrow \\operatorname{Ideal}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

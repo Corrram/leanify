@@ -341,7 +341,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapDeviceJE31",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE31.Proofs",
  "definitions": [],
  "claims":
@@ -489,7 +489,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZTopCatOf},\\ \\forall z\\in \\operatorname{LZTopCatOf},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{CategoryTheory.Abelian}(S)\\land \\operatorname{HasCoproductsOf}(S)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZTopCatOf})\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsIso}((q\\mapsto \\operatorname{SingularHomologyMap}(a)(x)(q))(t))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZTopCatOf},\\ \\forall z\\in \\operatorname{LZTopCatOf},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{CategoryTheory.Abelian}(S)\\land \\operatorname{HasCoproductsOf}(S)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZTopCatOf})\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsIso}(\\operatorname{SingularHomologyMap}(a)(x)(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -513,7 +513,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZTopCatOf},\\ \\forall z\\in \\operatorname{LZTopCatOf},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{CategoryTheory.Abelian}(S)\\land \\operatorname{HasCoproductsOf}(S)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZTopCatOf})\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\operatorname{ExactAt}(\\operatorname{SingularChains}(y)(t))(x)\\Rightarrow \\operatorname{IsZero}((q\\mapsto \\operatorname{SingularHomology}(y)(x)(q))(t))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZTopCatOf},\\ \\forall z\\in \\operatorname{LZTopCatOf},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{CategoryTheory.Abelian}(S)\\land \\operatorname{HasCoproductsOf}(S)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZTopCatOf})\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\operatorname{ExactAt}(\\operatorname{SingularChains}(y)(t))(x)\\Rightarrow \\operatorname{IsZero}(\\operatorname{SingularHomology}(y)(x)(t))",
    "rank": 0,
    "premises": [],
    "note": "",

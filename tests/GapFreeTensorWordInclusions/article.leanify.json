@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFreeTensorWordInclusions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeTensorWordInclusions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{FrTeWdQRecursive}=\\operatorname{FrTeWdQIncluded}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{JFTStNormalOf}(X),\\ \\operatorname{FrTeWdQRecursive}(y)=\\operatorname{FrTeWdQIncluded}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

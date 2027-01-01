@@ -653,7 +653,7 @@
    "claims": [22]}],
  "notDefined": [],
  "namespace": "GapPolynomials",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPolynomials.Proofs",
  "definitions": [],
  "claims":
@@ -752,7 +752,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(\\circ(y)(z))\\le \\deg(y)\\,\\deg(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(y\\circ z)\\le \\deg(y)\\,\\deg(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -796,7 +796,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X)\\text{ with }\\operatorname{Monic}(z),\\ \\deg(\\bmod(y)(z))\\le \\deg(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X)\\text{ with }\\operatorname{Monic}(z),\\ \\deg(y\\bmod z)\\le \\deg(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1077,7 +1077,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{Z}\\text{ with }0<y,\\ \\operatorname{Monic}(\\Phi(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{Z}\\text{ with }0<y,\\ \\operatorname{Monic}(\\Phi_{X}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1099,7 +1099,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{Monic}(x^{\\overline{y}})",
+   "\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{IsDomain}(Y)\\Rightarrow \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\operatorname{Monic}(x^{\\overline{z}}_{Y})",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1121,7 +1121,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{Monic}(x^{\\underline{y}})",
+   "\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{IsDomain}(Y)\\Rightarrow \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\operatorname{Monic}(x^{\\underline{z}}_{Y})",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1143,7 +1143,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{lc}(\\mu(z))=0\\lor \\operatorname{lc}(\\mu(z))=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{lc}(\\operatorname{minpoly}_{X}(z))=0\\lor \\operatorname{lc}(\\operatorname{minpoly}_{X}(z))=1",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftExtensionBaseChangeValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLeftExtensionBaseChangeValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{LfExBcQChanged}=\\operatorname{LfExBcQComposed}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFLfExBcQInputOf}(X),\\ \\operatorname{LfExBcQChanged}(y)=\\operatorname{LfExBcQComposed}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

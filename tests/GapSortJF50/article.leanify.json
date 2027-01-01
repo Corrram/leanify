@@ -107,7 +107,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSortJF50",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF50.Proofs",
  "definitions": [],
  "claims":
@@ -120,7 +120,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{t\\mapsto \\top}(s),\\ \\forall t\\in \\operatorname{UFunctorOf}(\\operatorname{JFModuleCatOf}(Y))(\\operatorname{JFModuleCatOf}(Y)),\\ \\forall a\\in \\operatorname{UFunctorOf}(\\operatorname{JFModuleCatOf}(Y))(\\operatorname{JFModuleCatOf}(Y)),\\ \\operatorname{IsNoetherianRing}(Y)\\Rightarrow \\sqrt{z}=\\sqrt{s}\\land t=\\operatorname{LocalCohomologyFun}(x)(z)\\land a=\\operatorname{LocalCohomologyFun}(x)(s)\\Rightarrow \\operatorname{NatIso}(t)(a)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{Y}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{Y}(s),\\ \\forall t\\in \\operatorname{UFunctorOf}(\\operatorname{JFModuleCatOf}(Y))(\\operatorname{JFModuleCatOf}(Y)),\\ \\forall a\\in \\operatorname{UFunctorOf}(\\operatorname{JFModuleCatOf}(Y))(\\operatorname{JFModuleCatOf}(Y)),\\ \\operatorname{IsNoetherianRing}(Y)\\land \\sqrt{z}=\\sqrt{s}\\land t=\\operatorname{LocalCohomologyFun}(x)(z)\\land a=\\operatorname{LocalCohomologyFun}(x)(s)\\Rightarrow \\operatorname{NatIso}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

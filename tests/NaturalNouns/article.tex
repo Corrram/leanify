@@ -1,0 +1,180 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,realsets,polynomials,graphs,randomvariables,types}]{leanify}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+Noun phrases with several objects, and words about a part of a structure or of the line
+(\texttt{docs/writing.md}, ``Indefinites inside other noun phrases''). \texttt{check.txt} has the
+readings, and the findings about sentences that readers take in two ways.
+
+\section{The subject of a sentence}
+
+What a sentence says is said of the first noun of its subject, whatever stands behind it.
+
+\begin{theorem}
+Every subgroup of a group $G$ of index $2$ is normal in $G$.
+\end{theorem}
+
+\begin{theorem}
+Every divisor of a positive integer $n$ is at most $n$.
+\end{theorem}
+
+\section{Words that both nouns can have}
+
+\begin{theorem}
+Let $H$ be a subgroup of a group $G$ of order $n$. Then $|H|$ divides $n$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group of order $n$ and let $H$ be a subgroup of $G$. Then $|H|$ divides $n$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ be a closed subset of a topological space $X$ that is compact. Then $A$ is compact.
+\end{theorem}
+
+\begin{theorem}
+Every divisor of an integer $n$ greater than $1$ is positive.
+\end{theorem}
+
+\begin{theorem}
+Every divisor $d>1$ of an integer $n$ is positive.
+\end{theorem}
+
+\begin{theorem}
+Every spanning subgraph of a graph $G$ with $5$ edges is connected.
+\end{theorem}
+
+\section{A part of a structure}
+
+What is said of an object in a subgroup, a subspace or a subset is meant there. Where the vocabulary
+has only the notion of the whole structure, the finding names a wording for it.
+
+\begin{theorem}
+Let $G$ be a group, let $H$ be a subgroup of $G$, and let $K$ be a subgroup of $H$ of index $2$. Then $K$ is normal in $H$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group and let $H$ be a normal subgroup of $G$. Then every subgroup of $H$ is normal.
+\end{theorem}
+
+\begin{theorem}
+Let $P$ be a partially ordered set and let $A$ be a finite nonempty subset of $P$. Then $A$ has a maximal element.
+\end{theorem}
+
+\begin{theorem}
+Let $P$ be a partially ordered set, let $A\subseteq P$, and let $B\subseteq A$. If $A$ is bounded above, then $B$ is bounded above.
+\end{theorem}
+
+\begin{theorem}
+Let $P$ be a partially ordered set, let $A\subseteq P$, and let $B\subseteq A$. Then $B$ is cofinal.
+\end{theorem}
+
+\begin{theorem}
+Let $K$ be a field, let $V$ be a vector space over $K$, let $W$ be a subspace of $V$, and let $B$ be a basis of $W$. Then $B\subseteq W$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group, let $H$ be a subgroup of $G$, and let $x$ be a central element of $H$. Then $xh=hx$ for all $h\in H$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then every element of $H$ is central.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then every element of $H$ is central in $G$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a finite group and let $H$ be a subgroup of $G$. Then the exponent of $H$ is at most the exponent of $G$.
+\end{theorem}
+
+\begin{theorem}
+Let $R$ be a ring and let $A$ be a subset of $R$. If $A$ contains no unit, then $1\notin A$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group and let $H$ be a subgroup of $G$. If $H$ contains a normal subgroup, then $H$ is normal in $G$.
+\end{theorem}
+
+\section{Sets inside another set}
+
+The complement of a set of natural numbers can be taken in $\mathbb{N}$ or in $\mathbb{R}$, and words
+about the real line say nothing about the vertices of a graph.
+
+\begin{theorem}
+Let $A\subseteq\mathbb{N}$. Then $A^c$ is infinite.
+\end{theorem}
+
+\begin{theorem}
+Let $A\subseteq\mathbb{N}$. If $A$ is finite, then $\mathbb{N}\setminus A$ is infinite.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ be a dense subset of $[0,1]$. Then $A$ is infinite.
+\end{theorem}
+
+\begin{theorem}
+Let $A\subseteq[0,1]$ be a closed set. Then $A$ is compact.
+\end{theorem}
+
+\begin{theorem}
+Let $S$ be a set of measure zero. Then the closure of $S$ is closed.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a graph and let $S$ be a set of vertices of $G$. If $S$ is connected, then $S$ is finite.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a graph and let $v$ be a vertex of $G$. Then $v$ is even.
+\end{theorem}
+
+\section{Ranges and index letters}
+
+A range behind a statement is the range of this statement alone, where the statement before it has
+its own.
+
+\begin{theorem}
+Let $A$ be a set of real numbers such that $x>0$ for some $x\in A$, and $x<1$ for all $x\in A$. Then $A$ is not empty.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ and $B$ be sets of real numbers with $x>0$ for all $x\in A$ and $x<0$ for all $x\in B$. Then $A\cap B$ is empty.
+\end{theorem}
+
+\begin{theorem}
+Let $X_1,\dots,X_n$ be random variables with $\mathbb{E}[X_i^2]\le1$. Then $\mathbb{E}[X_1^2]\le1$.
+\end{theorem}
+
+\begin{theorem}
+Let $X_1,\dots,X_n$ be random variables with $\mathbb{E}[X_i^2]\le1$ for all $i$. Then $\mathbb{E}[X_1^2]\le1$.
+\end{theorem}
+
+\section{Consecutive numbers}
+
+Consecutive integers are one apart, consecutive odd or even integers two, and between two
+consecutive primes there is no prime. Where the words do not say which of these is meant, or where
+no numbers are as they say, the finding tells what to write.
+
+\begin{theorem}
+The sum of two consecutive odd integers is divisible by $4$.
+\end{theorem}
+
+\begin{theorem}
+Let $p$ and $q$ be consecutive primes. Then $q\le2p$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be odd integers. Suppose that $a$ and $b$ are consecutive. Then $a+b$ is divisible by $4$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be consecutive integers. Suppose that $a$ and $b$ are odd. Then $a<b$.
+\end{theorem}
+
+\end{document}

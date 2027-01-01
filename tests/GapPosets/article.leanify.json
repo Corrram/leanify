@@ -879,7 +879,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapPosets",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPosets.Proofs",
  "definitions": [],
  "claims":
@@ -1038,7 +1038,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{KrullDimLE}(0)\\Rightarrow \\forall y\\in X,\\ y\\le y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{KrullDimLE}_{X}(0)\\Rightarrow \\forall y\\in X,\\ y\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1228,7 +1228,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{DirSupClosed}(y)\\land \\operatorname{DirSupClosed}(z),\\ \\operatorname{DirSupClosed}((s\\mapsto y(s)\\land z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{DirSupClosed}(y)\\land \\operatorname{DirSupClosed}(z),\\ \\operatorname{DirSupClosed}(t\\mapsto y(t)\\land z(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1250,7 +1250,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{DirSupInacc}(y)\\land \\operatorname{DirSupInacc}(z),\\ \\operatorname{DirSupInacc}((s\\mapsto y(s)\\lor z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{DirSupInacc}(y)\\land \\operatorname{DirSupInacc}(z),\\ \\operatorname{DirSupInacc}(t\\mapsto y(t)\\lor z(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1272,7 +1272,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{CountableSupClosed}(y)\\land \\operatorname{CountableSupClosed}(z),\\ \\operatorname{CountableSupClosed}((s\\mapsto y(s)\\land z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{CountableSupClosed}(y)\\land \\operatorname{CountableSupClosed}(z),\\ \\operatorname{CountableSupClosed}(t\\mapsto y(t)\\land z(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1294,7 +1294,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{CountableInfClosed}(y)\\land \\operatorname{CountableInfClosed}(z),\\ \\operatorname{CountableInfClosed}((s\\mapsto y(s)\\land z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{CountableInfClosed}(y)\\land \\operatorname{CountableInfClosed}(z),\\ \\operatorname{CountableInfClosed}(t\\mapsto y(t)\\land z(t))",
    "rank": 0,
    "premises": [],
    "note": "",

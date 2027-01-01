@@ -94,7 +94,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightExtensions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRightExtensions.Proofs",
  "definitions": [],
  "claims":
@@ -107,7 +107,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{JFRightExtOf}(X)(Y)(Z)\\text{ with }\\operatorname{RightExtOfFunctor}(s)(a)\\land \\operatorname{RightExtAlong}(t)(a),\\ \\forall b\\in \\operatorname{JFRightExtOf}(X)(Y)(Z)\\text{ with }\\operatorname{RightExtOfFunctor}(s)(b)\\land \\operatorname{RightExtAlong}(t)(b),\\ \\forall p\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(Y)(Z),\\ p=\\operatorname{RightExtFun}(a)\\Rightarrow q=\\operatorname{RightExtFun}(b)\\Rightarrow \\operatorname{RightExtUniversal}(a)\\land \\operatorname{RightExtUniversal}(b)\\Rightarrow \\operatorname{NatIso}(p)(q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{UFunctorOf}(X)(Z),\\ \\forall t\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall a\\in \\operatorname{JFRightExtOf}(X)(Y)(Z)\\text{ with }\\operatorname{RightExtOfFunctor}(s)(a)\\land \\operatorname{RightExtAlong}(t)(a),\\ \\forall b\\in \\operatorname{JFRightExtOf}(X)(Y)(Z)\\text{ with }\\operatorname{RightExtOfFunctor}(s)(b)\\land \\operatorname{RightExtAlong}(t)(b),\\ \\forall p\\in \\operatorname{UFunctorOf}(Y)(Z),\\ \\forall q\\in \\operatorname{UFunctorOf}(Y)(Z),\\ p=\\operatorname{RightExtFun}(a)\\land q=\\operatorname{RightExtFun}(b)\\land \\operatorname{RightExtUniversal}(a)\\land \\operatorname{RightExtUniversal}(b)\\Rightarrow \\operatorname{NatIso}(p)(q)",
    "rank": 0,
    "premises": [],
    "note": "",

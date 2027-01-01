@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapIndexedFunctorValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIndexedFunctorValues.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IVFFamilyValue}=\\operatorname{IVFFamilyEntry}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFIVFFamilyOf}(X),\\ \\operatorname{IVFFamilyValue}(y)=\\operatorname{IVFFamilyEntry}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IVFTransValue}=\\operatorname{IVFTransEntry}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFIVFTransOf}(X),\\ \\operatorname{IVFTransValue}(y)=\\operatorname{IVFTransEntry}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IVFIsoValue}=\\operatorname{IVFIsoEntry}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFIVFIsoOf}(X),\\ \\operatorname{IVFIsoValue}(y)=\\operatorname{IVFIsoEntry}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{IVFEquivalentValue}=\\operatorname{IVFEquivalentEntry}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFIVFEquivalentOf}(X),\\ \\operatorname{IVFEquivalentValue}(y)=\\operatorname{IVFEquivalentEntry}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapEquivariantInverses",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEquivariantInverses.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulEquivariantInverseValue}=\\operatorname{MulEquivariantInverseScalar}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MulEquivariantInverseMark}(X)(Y),\\ \\operatorname{MulEquivariantInverseValue}(z)=\\operatorname{MulEquivariantInverseScalar}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddEquivariantInverseValue}=\\operatorname{AddEquivariantInverseScalar}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{AddEquivariantInverseMark}(X)(Y),\\ \\operatorname{AddEquivariantInverseValue}(z)=\\operatorname{AddEquivariantInverseScalar}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

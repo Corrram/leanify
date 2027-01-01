@@ -55,7 +55,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAmbientComponentData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAmbientComponentData.Proofs",
  "definitions": [],
  "claims":
@@ -68,7 +68,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{DeletedComponent}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ (\\forall a\\in X,\\ z(a)\\Leftrightarrow \\operatorname{DeletionSupport}(y)(a))\\Rightarrow (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{RestoredComponentSet}(y)(a))\\Rightarrow z(t)\\Rightarrow s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{DeletedComponent}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ (\\forall a\\in X,\\ z(a)\\Leftrightarrow \\operatorname{DeletionSupport}(y)(a))\\land (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{RestoredComponentSet}(y)(a))\\land z(t)\\Rightarrow s(t)",
    "rank": 0,
    "premises": [],
    "note": "",

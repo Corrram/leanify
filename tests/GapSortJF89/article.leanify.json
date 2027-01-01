@@ -211,7 +211,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSortJF89",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF89.Proofs",
  "definitions": [],
  "claims":
@@ -223,7 +223,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFSetCatOf},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in Z,\\ x=\\operatorname{SetObject}(t\\mapsto \\top)\\Rightarrow \\operatorname{TopFlasque}(\\operatorname{TopAllFunctions}((t\\mapsto \\top))(x))",
+   "\\forall x\\in \\operatorname{JFSetCatOf},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in Z,\\ x=\\operatorname{SetObject}(Y)\\Rightarrow \\operatorname{TopFlasque}(\\operatorname{TopAllFunctions}(Z)(x))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -245,7 +245,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JFSetCatOf},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in Z,\\ x=\\operatorname{SetObject}(t\\mapsto \\top)\\Rightarrow \\operatorname{TopFlasque}(\\operatorname{TopSkyscraper}(s)(x))",
+   "\\forall x\\in \\operatorname{JFSetCatOf},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in Z,\\ x=\\operatorname{SetObject}(Y)\\Rightarrow \\operatorname{TopFlasque}(\\operatorname{TopSkyscraper}(s)(x))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -291,7 +291,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{DiscreteTopology}(Y)\\Rightarrow \\forall z\\in Y\\to X\\text{ with }\\operatorname{Continuous}(z),\\ \\forall s\\in \\operatorname{JFTopSheafOf}(Y)\\text{ with }s=\\operatorname{TopContinuousFunctions}((t\\mapsto \\top))((t\\mapsto \\top)),\\ \\operatorname{TopFlasque}(\\operatorname{TopPushforward}(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{DiscreteTopology}(Y)\\Rightarrow \\forall z\\in Y\\to X\\text{ with }\\operatorname{Continuous}(z),\\ \\forall s\\in \\operatorname{JFTopSheafOf}(Y)\\text{ with }s=\\operatorname{TopContinuousFunctions}(Y)(X),\\ \\operatorname{TopFlasque}(\\operatorname{TopPushforward}(s)(z))",
    "rank": 0,
    "premises": [],
    "note": "",

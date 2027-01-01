@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapResolutionInitialDifferentials",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapResolutionInitialDifferentials.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\land \\operatorname{CategoryTheory.EnoughProjectives}(X)\\Rightarrow \\operatorname{RsInDfQProjective}=\\operatorname{RsInDfQProjectiveMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\land \\operatorname{CategoryTheory.EnoughProjectives}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{RsInDfQProjective}(y)=\\operatorname{RsInDfQProjectiveMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\land \\operatorname{CategoryTheory.EnoughInjectives}(X)\\Rightarrow \\operatorname{RsInDfQInjective}=\\operatorname{RsInDfQInjectiveMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\land \\operatorname{CategoryTheory.EnoughInjectives}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{RsInDfQInjective}(y)=\\operatorname{RsInDfQInjectiveMap}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

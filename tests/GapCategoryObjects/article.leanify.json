@@ -902,7 +902,7 @@
    "claims": [27]}],
  "notDefined": [],
  "namespace": "GapCategoryObjects",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCategoryObjects.Proofs",
  "definitions": [],
  "claims":
@@ -1025,7 +1025,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasTerminal}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{terminal}(s\\mapsto \\top),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ s=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasTerminal}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{terminal}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1048,7 +1048,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasInitial}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{initial}(s\\mapsto \\top),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(z)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(y),\\ s=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasInitial}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{initial}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(z)\\land \\operatorname{target}(s)(y),\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(y),\\ s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1071,7 +1071,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{unit}(s\\mapsto \\top),\\ \\forall s\\in X\\text{ with }s=y\\otimes z,\\ \\mathrm{id}(s)\\circ \\mathrm{id}(s)=\\mathrm{id}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{unit}(X),\\ \\forall s\\in X\\text{ with }s=y\\otimes z,\\ \\mathrm{id}(s)\\circ \\mathrm{id}(s)=\\mathrm{id}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

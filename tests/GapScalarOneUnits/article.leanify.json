@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapScalarOneUnits",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapScalarOneUnits.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\operatorname{ScalarOneRegular}=\\operatorname{ScalarOneComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ScalarOneUnit}(X)(Y),\\ \\operatorname{ScalarOneRegular}(z)=\\operatorname{ScalarOneComponent}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\operatorname{ScalarOneInverse}=\\operatorname{ScalarOneInv}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{JANonUnitalAlgebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ScalarOneUnit}(X)(Y),\\ \\operatorname{ScalarOneInverse}(z)=\\operatorname{ScalarOneInv}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

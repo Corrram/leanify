@@ -1,4 +1,4 @@
-tests/GapUnblockJB1868/article.tex:15:97: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\Rightarrow \operatorname{assembledUniformValue}=\operatorname{assembledUniformUnderlying}
+tests/GapUnblockJB1868/article.tex:15:97: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\Rightarrow \forall y\in \operatorname{JBAssembledUniformOf}(X),\ \operatorname{assembledUniformValue}(y)=\operatorname{assembledUniformUnderlying}(y)
 tests/GapUnblockJB1868/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

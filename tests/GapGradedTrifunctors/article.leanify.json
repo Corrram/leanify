@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapGradedTrifunctors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGradedTrifunctors.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\operatorname{GTFValue}=\\operatorname{GTFRegroup}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGTFInputOf}(X),\\ \\operatorname{GTFValue}(y)=\\operatorname{GTFRegroup}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\operatorname{GTFComponent}=\\operatorname{GTFPartial}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGTFInputOf}(X),\\ \\operatorname{GTFComponent}(y)=\\operatorname{GTFPartial}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\operatorname{GTFLeg}=\\operatorname{GTFInclusion}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGTFInputOf}(X),\\ \\operatorname{GTFLeg}(y)=\\operatorname{GTFInclusion}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\operatorname{GTFComposite}=\\operatorname{GTFImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGTFArrowOf}(X),\\ \\operatorname{GTFComposite}(y)=\\operatorname{GTFImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

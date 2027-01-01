@@ -523,7 +523,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapDeviceJE7",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE7.Proofs",
  "definitions": [],
  "claims":
@@ -813,7 +813,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDerivedTriangleOf}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{ShortExactBefore}(a)(b)\\Rightarrow y=\\operatorname{SingleTriangle}(a)(b)\\Rightarrow \\operatorname{DerivedDistinguished}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDerivedTriangleOf}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{ShortExactBefore}(a)(b)\\land y=\\operatorname{SingleTriangle}(a)(b)\\Rightarrow \\operatorname{DerivedDistinguished}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -837,7 +837,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDerivedTriangleOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{ShortExactBefore}(a)(b)\\Rightarrow y=\\operatorname{SESTriangle}(a)(b)\\Rightarrow \\operatorname{DerivedDistinguished}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDerivedTriangleOf}(X),\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall s\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(X))\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\operatorname{ShortExactBefore}(a)(b)\\land y=\\operatorname{SESTriangle}(a)(b)\\Rightarrow \\operatorname{DerivedDistinguished}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

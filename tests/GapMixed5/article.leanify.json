@@ -328,7 +328,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapMixed5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMixed5.Proofs",
  "definitions": [],
  "claims":
@@ -340,7 +340,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{lineDeriv}(s)(t)(a),\\ b=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{lineDeriv}_{X}(s)(t)(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -495,7 +495,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to X,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in \\mathbb{R}\\text{ with }t\\in \\mathbb{Z}\\land 0\\le t,\\ \\forall a\\in X,\\ \\forall b\\in Y\\text{ with }b=((w,k)\\mapsto \\operatorname{birkhoffSum}(z)(s)(w)(k))(t)(a),\\ b=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to X,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in \\mathbb{R}\\text{ with }t\\in \\mathbb{Z}\\land 0\\le t,\\ \\forall a\\in X,\\ \\forall b\\in Y\\text{ with }b=\\operatorname{birkhoffSum}(z)(s)(t)(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",

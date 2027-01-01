@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapDeviceJE21",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE21.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ y\\le x\\Rightarrow \\operatorname{Epi}((b\\in \\mathbb{R}\\,[b\\in \\mathbb{N}\\land b\\le x]\\mapsto \\operatorname{SimplicialFaceIter}(s)(x)(b))(y))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ y\\le x\\Rightarrow \\operatorname{Epi}(\\operatorname{SimplicialFaceIter}(s)(x)(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -194,7 +194,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ y\\le x\\Rightarrow \\operatorname{Mono}((b\\in \\mathbb{R}\\,[b\\in \\mathbb{N}\\land y\\le b]\\mapsto \\operatorname{SimplicialDegeneracyIter}(s)(y)(b))(x))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\Rightarrow \\forall s\\in \\operatorname{JESimplicialObjectOf}(Z),\\ y\\le x\\Rightarrow \\operatorname{Mono}(\\operatorname{SimplicialDegeneracyIter}(s)(y)(x))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -264,7 +264,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ y\\le z\\Rightarrow x<y\\Rightarrow \\operatorname{Mono}(\\operatorname{SimplexCatEdge}(x)(y)(z))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ y\\le z\\land x<y\\Rightarrow \\operatorname{Mono}(\\operatorname{SimplexCatEdge}(x)(y)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -288,7 +288,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ y\\le z\\Rightarrow x\\le y\\Rightarrow \\operatorname{Mono}(\\operatorname{SimplexCatInterval}(x)(y)(z))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ y\\le z\\land x\\le y\\Rightarrow \\operatorname{Mono}(\\operatorname{SimplexCatInterval}(x)(y)(z))",
    "rank": 0,
    "premises": [],
    "note": "",

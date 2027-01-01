@@ -1,5 +1,5 @@
-tests/GapSigmaHypercoverValues/article.tex:10:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{SiHyVlQOne}=\operatorname{SiHyVlQZero}
-tests/GapSigmaHypercoverValues/article.tex:14:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{SiHyVlQZero}=\operatorname{SiHyVlQPoint}
+tests/GapSigmaHypercoverValues/article.tex:10:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSiHyVlQInputOf}(X),\ \operatorname{SiHyVlQOne}(y)=\operatorname{SiHyVlQZero}(y)
+tests/GapSigmaHypercoverValues/article.tex:14:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSiHyVlQInputOf}(X),\ \operatorname{SiHyVlQZero}(y)=\operatorname{SiHyVlQPoint}(y)
 tests/GapSigmaHypercoverValues/article.tex: 0 definitions, 2 claims
   results: 4 compiled, 0 failed, 0 prose (of 4)
   all: 4 compiled, 0 failed, 0 prose (of 4)

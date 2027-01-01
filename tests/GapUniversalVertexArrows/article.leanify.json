@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUniversalVertexArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUniversalVertexArrows.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{UVaQConeMap}=\\operatorname{UVaQConeUnique}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFUVaQConePairOf}(X),\\ \\operatorname{UVaQConeMap}(y)=\\operatorname{UVaQConeUnique}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{UVaQCoconeMap}=\\operatorname{UVaQCoconeUnique}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFUVaQCoconePairOf}(X),\\ \\operatorname{UVaQCoconeMap}(y)=\\operatorname{UVaQCoconeUnique}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

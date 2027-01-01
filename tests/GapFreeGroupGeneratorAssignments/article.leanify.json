@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFreeGroupGeneratorAssignments",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeGroupGeneratorAssignments.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsFreeGroup}(X)\\Rightarrow \\operatorname{MulAssignmentByLift}=\\operatorname{MulAssignmentGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsFreeGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulBasisAssignment}(X),\\ \\operatorname{MulAssignmentByLift}(y)=\\operatorname{MulAssignmentGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsFreeGroup}(X)\\Rightarrow \\operatorname{MulAssignmentByBasis}=\\operatorname{MulAssignmentGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsFreeGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{MulBasisAssignment}(X),\\ \\operatorname{MulAssignmentByBasis}(y)=\\operatorname{MulAssignmentGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsFreeAddGroup}(X)\\Rightarrow \\operatorname{AddAssignmentByLift}=\\operatorname{AddAssignmentGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsFreeAddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddBasisAssignment}(X),\\ \\operatorname{AddAssignmentByLift}(y)=\\operatorname{AddAssignmentGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsFreeAddGroup}(X)\\Rightarrow \\operatorname{AddAssignmentByBasis}=\\operatorname{AddAssignmentGiven}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsFreeAddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{AddBasisAssignment}(X),\\ \\operatorname{AddAssignmentByBasis}(y)=\\operatorname{AddAssignmentGiven}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

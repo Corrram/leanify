@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFractionalIdealCopies",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFractionalIdealCopies.Proofs",
  "definitions": [],
  "claims":

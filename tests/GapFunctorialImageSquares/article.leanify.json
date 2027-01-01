@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFunctorialImageSquares",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFunctorialImageSquares.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FnImSqQAction}=\\operatorname{FnImSqQInduced}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFFnImSqQInputOf}(X),\\ \\operatorname{FnImSqQAction}(y)=\\operatorname{FnImSqQInduced}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

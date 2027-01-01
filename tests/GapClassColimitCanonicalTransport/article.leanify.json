@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapClassColimitCanonicalTransport",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapClassColimitCanonicalTransport.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ClCoCaTQMapped}=\\operatorname{ClCoCaTQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFClCoCaTQInputOf}(X),\\ \\operatorname{ClCoCaTQMapped}(y)=\\operatorname{ClCoCaTQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

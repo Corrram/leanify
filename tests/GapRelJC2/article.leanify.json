@@ -159,7 +159,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapRelJC2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRelJC2.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)\\Leftrightarrow \\operatorname{RelId}(a\\mapsto \\top)(s)(t)),\\ \\operatorname{RelImage}(y)(z)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)\\Leftrightarrow \\operatorname{RelId}(X)(s)(t)),\\ \\operatorname{RelImage}(y)(z)=y",
    "rank": 0,
    "premises": [],
    "note": "",

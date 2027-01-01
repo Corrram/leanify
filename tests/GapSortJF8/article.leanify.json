@@ -159,7 +159,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSortJF8",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF8.Proofs",
  "definitions": [],
  "claims":
@@ -216,7 +216,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{JFPrecoverageOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{ObjLocal}(z)(y)\\Rightarrow y(s)\\land \\operatorname{IsIsomorphic}(s)(t)\\Rightarrow y(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{JFPrecoverageOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{ObjLocal}(z)(y)\\land y(s)\\land \\operatorname{IsIsomorphic}(s)(t)\\Rightarrow y(t)",
    "rank": 0,
    "premises": [],
    "note": "",

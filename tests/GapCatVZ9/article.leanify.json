@@ -393,7 +393,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapCatVZ9",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatVZ9.Proofs",
  "definitions": [],
  "claims":
@@ -616,7 +616,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }(\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(s))\\land \\operatorname{Mono}(a),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\operatorname{SCHasLeftHomology}(b)(p)\\land \\operatorname{ComposesToZero}(a)(p)\\Rightarrow \\operatorname{Mono}((k\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{SCHasLeftHomology}(b)(k)\\land \\operatorname{ComposesToZero}(a)(k)]\\mapsto \\operatorname{CyclesLift}(a)(b)(k))(p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }(\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(s))\\land \\operatorname{Mono}(a),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\operatorname{SCHasLeftHomology}(b)(p)\\land \\operatorname{ComposesToZero}(a)(p)\\Rightarrow \\operatorname{Mono}(\\operatorname{CyclesLift}(a)(b)(p))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -640,7 +640,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }(\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(y))\\land \\operatorname{Epi}(a),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\operatorname{SCHasRightHomology}(b)(p)\\land \\operatorname{ComposesToZero}(b)(a)\\Rightarrow \\operatorname{Epi}((k\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{SCHasRightHomology}(b)(k)\\land \\operatorname{ComposesToZero}(b)(a)]\\mapsto \\operatorname{OpcyclesDescent}(a)(b)(k))(p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }(\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(y))\\land \\operatorname{Epi}(a),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\operatorname{SCHasRightHomology}(b)(p)\\land \\operatorname{ComposesToZero}(b)(a)\\Rightarrow \\operatorname{Epi}(\\operatorname{OpcyclesDescent}(a)(b)(p))",
    "rank": 0,
    "premises": [],
    "note": "",

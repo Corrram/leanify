@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInducedShiftAdditionComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInducedShiftAdditionComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{InShAdQMapped}=\\operatorname{InShAdQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFInShAdQInputOf}(X),\\ \\operatorname{InShAdQMapped}(y)=\\operatorname{InShAdQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

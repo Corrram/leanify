@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEnrichedIdentityElements",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEnrichedIdentityElements.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{EnIdElQImage}=\\operatorname{EnIdElQIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEnIdElQInputOf}(X),\\ \\operatorname{EnIdElQImage}(y)=\\operatorname{EnIdElQIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

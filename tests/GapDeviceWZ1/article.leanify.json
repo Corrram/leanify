@@ -224,7 +224,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapDeviceWZ1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceWZ1.Proofs",
  "definitions": [],
  "claims":
@@ -283,7 +283,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{t\\mapsto \\top}(s),\\ \\operatorname{AlgHomIsArithFrobAt}(s)(z)\\Rightarrow \\operatorname{AlgHom}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{Y}(s),\\ \\operatorname{AlgHomIsArithFrobAt}_{X}(s)(z)\\Rightarrow \\operatorname{AlgHom}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -372,7 +372,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{t\\mapsto \\top}(s),\\ \\operatorname{RingHom.QuasiFinite}(z)\\Rightarrow \\operatorname{RingHomQuasiFiniteAt}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{Y}(s),\\ \\operatorname{RingHom.QuasiFinite}(z)\\Rightarrow \\operatorname{RingHomQuasiFiniteAt}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

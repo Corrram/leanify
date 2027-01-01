@@ -146,7 +146,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSortQC17",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortQC17.Proofs",
  "definitions": [],
  "claims":
@@ -246,7 +246,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{QCOrdinalOf}(\\mathbb{R}),\\ \\operatorname{IsWellOrderRel}(y)\\Rightarrow z=\\operatorname{OrderTypeRel}(y)\\Rightarrow \\operatorname{OrdCard}(z)=\\operatorname{CardMk}(s\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{QCOrdinalOf}(\\mathbb{R}),\\ \\operatorname{IsWellOrderRel}(y)\\land z=\\operatorname{OrderTypeRel}(y)\\Rightarrow \\operatorname{OrdCard}(z)=\\operatorname{CardMk}(X)",
    "rank": 0,
    "premises": [],
    "note": "",

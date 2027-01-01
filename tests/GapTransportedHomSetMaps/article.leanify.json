@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTransportedHomSetMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTransportedHomSetMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TrHoSeMaQMapped}=\\operatorname{TrHoSeMaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTrHoSeMaQInputOf}(X),\\ \\operatorname{TrHoSeMaQMapped}(y)=\\operatorname{TrHoSeMaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

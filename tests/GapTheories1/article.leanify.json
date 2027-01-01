@@ -575,7 +575,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapTheories1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTheories1.Proofs",
  "definitions": [],
  "claims":
@@ -587,7 +587,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{QCornerModel}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{ChartedSpace}(Y)(Z)\\Rightarrow \\forall s\\in Z\\text{ with }\\operatorname{Mboundary}(s),\\ \\neg \\operatorname{Minterior}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{QCornerModel}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{ChartedSpace}(Y)(Z)\\Rightarrow \\forall s\\in Z\\text{ with }\\operatorname{Mboundary}_{Y,X}(s),\\ \\neg \\operatorname{Minterior}_{Y,X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -609,7 +609,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{QCornerModel}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{ChartedSpace}(Y)(Z)\\Rightarrow \\forall s\\in Z\\text{ with }\\neg \\operatorname{Minterior}(s),\\ \\operatorname{Mboundary}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{QCornerModel}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{ChartedSpace}(Y)(Z)\\Rightarrow \\forall s\\in Z\\text{ with }\\neg \\operatorname{Minterior}_{Y,X}(s),\\ \\operatorname{Mboundary}_{Y,X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -653,7 +653,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{ChartedSpace}(X)(Z)\\Rightarrow \\forall s\\in (X\\to X)\\to (X\\to \\mathrm{Prop})\\to X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\text{ with }\\operatorname{LiftPropAt}(s)(t)(a),\\ \\operatorname{LiftPropWithinAt}(s)(t)((b\\mapsto \\top))(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ChartedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{ChartedSpace}(X)(Z)\\Rightarrow \\forall s\\in (X\\to X)\\to (X\\to \\mathrm{Prop})\\to X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\text{ with }\\operatorname{LiftPropAt}(s)(t)(a),\\ \\operatorname{LiftPropWithinAt}(s)(t)(Y)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -764,7 +764,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{QGraphLangStructure}(X)\\land \\operatorname{QSimpleGraphModel}(X)\\Rightarrow \\operatorname{Connected}(\\operatorname{graphOfStructure}(X))\\Rightarrow \\operatorname{Preconnected}(\\operatorname{graphOfStructure}(X))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{QGraphLangStructure}(X)\\land \\operatorname{QSimpleGraphModel}(X)\\land \\operatorname{Connected}(\\operatorname{graphOfStructure}(X))\\Rightarrow \\operatorname{Preconnected}(\\operatorname{graphOfStructure}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -808,7 +808,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\operatorname{Isocrystal}(Y,X)\\Rightarrow \\operatorname{Isocrystal}(Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Isocrystal}(Y,X)\\Rightarrow \\operatorname{Isocrystal}(Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -876,7 +876,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ 0\\le (q\\mapsto \\operatorname{chainTopCoeff}(q)(t)(a))(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ 0\\le \\operatorname{chainTopCoeff}_{X}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

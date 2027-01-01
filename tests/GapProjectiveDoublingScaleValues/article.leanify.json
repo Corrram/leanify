@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProjectiveDoublingScaleValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapProjectiveDoublingScaleValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{ProjectiveDoScVlQFirst}=\\operatorname{ProjectiveDoScVlQSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{JFProjectiveDoScVlQInputOf}(X),\\ \\operatorname{ProjectiveDoScVlQFirst}(y)=\\operatorname{ProjectiveDoScVlQSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

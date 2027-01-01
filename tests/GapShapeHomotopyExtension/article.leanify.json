@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapShapeHomotopyExtension",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapShapeHomotopyExtension.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ShapeHomotopyExtension}=\\operatorname{ShapeHomotopyExtensionComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ShapeHomotopyInput}(X),\\ \\operatorname{ShapeHomotopyExtension}(y)=\\operatorname{ShapeHomotopyExtensionComponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ShapeHomotopyRecovered}=\\operatorname{ShapeHomotopyOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{ShapeHomotopyInput}(X),\\ \\operatorname{ShapeHomotopyRecovered}(y)=\\operatorname{ShapeHomotopyOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

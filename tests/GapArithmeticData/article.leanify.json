@@ -263,7 +263,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapArithmeticData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapArithmeticData.Proofs",
  "definitions": [],
  "claims":
@@ -299,7 +299,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\forall s\\in \\operatorname{ModuleCompletionData}(X)(Y)\\text{ with }\\operatorname{ModuleCompletionCarrier}(z)(s),\\ \\forall t\\in \\operatorname{ModuleCompletionData}(X)(Y)\\text{ with }\\operatorname{ModuleCompletionCarrier}(z)(t),\\ \\forall a\\in Y\\text{ with }\\operatorname{ModuleCompletionRepresentative}(a)(s)\\land \\operatorname{ModuleCompletionRepresentative}(a)(t),\\ s=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\forall s\\in \\operatorname{ModuleCompletionData}(X)(Y)\\text{ with }\\operatorname{ModuleCompletionCarrier}(z)(s),\\ \\forall t\\in \\operatorname{ModuleCompletionData}(X)(Y)\\text{ with }\\operatorname{ModuleCompletionCarrier}(z)(t),\\ \\forall a\\in Y\\text{ with }\\operatorname{ModuleCompletionRepresentative}(a)(s)\\land \\operatorname{ModuleCompletionRepresentative}(a)(t),\\ s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -345,7 +345,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\operatorname{PrimeLocalData}(X)\\text{ with }\\operatorname{PrimeLocalCarrier}(y)(z),\\ \\forall s\\in X\\text{ with }\\operatorname{PrimeLocalRepresentative}(s)(z),\\ \\operatorname{PrimeLocalUnit}(z)\\Leftrightarrow \\neg y(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(y),\\ \\forall z\\in \\operatorname{PrimeLocalData}(X)\\text{ with }\\operatorname{PrimeLocalCarrier}(y)(z),\\ \\forall s\\in X\\text{ with }\\operatorname{PrimeLocalRepresentative}(s)(z),\\ \\operatorname{PrimeLocalUnit}(z)\\Leftrightarrow \\neg y(s)",
    "rank": 0,
    "premises": [],
    "note": "",

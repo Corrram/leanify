@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPushoutProductLeftIdentityComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPushoutProductLeftIdentityComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PushoutProductLeftIdCpQMapped}=\\operatorname{PushoutProductLeftIdCpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPushoutProductLeftIdCpQInputOf}(X),\\ \\operatorname{PushoutProductLeftIdCpQMapped}(y)=\\operatorname{PushoutProductLeftIdCpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

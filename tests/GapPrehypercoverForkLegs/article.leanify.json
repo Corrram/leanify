@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPrehypercoverForkLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPrehypercoverForkLegs.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PrHyFoLQMapped}=\\operatorname{PrHyFoLQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPrHyFoLQInputOf}(X),\\ \\operatorname{PrHyFoLQMapped}(y)=\\operatorname{PrHyFoLQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

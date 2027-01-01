@@ -120,7 +120,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapOrdCatJC6",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrdCatJC6.Proofs",
  "definitions": [],
  "claims":
@@ -133,7 +133,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCFinBoolAlgOf})(\\operatorname{JCBoolAlgOf}),\\ \\forall y\\in \\operatorname{JCFinBoolAlgOf},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{BooleanAlgebra}(Z)\\land \\operatorname{Finite}(Z)\\Rightarrow x=\\operatorname{ForgetFinBoolAlgToBoolAlg}(s\\mapsto \\top)(s\\mapsto \\top)\\Rightarrow y=\\operatorname{FinBoolAlgMk}((s\\mapsto \\top))\\Rightarrow x(y)=\\operatorname{BoolAlgMk}((s\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCFinBoolAlgOf})(\\operatorname{JCBoolAlgOf}),\\ \\forall y\\in \\operatorname{JCFinBoolAlgOf},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{BooleanAlgebra}(Z)\\land \\operatorname{Finite}(Z)\\land x=\\operatorname{ForgetFinBoolAlgToBoolAlg}(\\operatorname{JCFinBoolAlgOf})(\\operatorname{JCBoolAlgOf})\\land y=\\operatorname{FinBoolAlgMk}(Z)\\Rightarrow x(y)=\\operatorname{BoolAlgMk}(Z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -155,7 +155,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCPointedOf},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }x=\\operatorname{PointedMk}((t\\mapsto \\top))(z)\\land x=\\operatorname{PointedMk}((t\\mapsto \\top))(s),\\ z=s",
+   "\\forall x\\in \\operatorname{JCPointedOf},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }x=\\operatorname{PointedMk}(Y)(z)\\land x=\\operatorname{PointedMk}(Y)(s),\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",

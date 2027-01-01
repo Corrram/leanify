@@ -68,7 +68,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCatJD6",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD6.Proofs",
  "definitions": [],
  "claims":
@@ -80,7 +80,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDRConeOf}(X)(S)\\land \\operatorname{JDIsRCone}(S,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDInclRCone}(t\\mapsto \\top)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDRConeOf}(X)(S)\\land \\operatorname{JDIsRCone}(S,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDInclRCone}(X)(S))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -102,7 +102,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDRConeOf}(X)(S)\\land \\operatorname{JDIsRCone}(S,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDInclRCone}(t\\mapsto \\top)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDRConeOf}(X)(S)\\land \\operatorname{JDIsRCone}(S,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDInclRCone}(X)(S))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -124,7 +124,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDRConeOf}(X)(S)\\land \\operatorname{JDIsRCone}(S,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDConePtR}(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDRConeOf}(X)(S)\\land \\operatorname{JDIsRCone}(S,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDConePtR}_{X}(S))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -147,7 +147,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDRConeOf}(X)(S)\\land \\operatorname{JDIsRCone}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDRConeOf}(Y)(T)\\land \\operatorname{JDIsRCone}(T,Y)\\Rightarrow \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}((p\\mapsto \\operatorname{JDMapRCone}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDRConeOf}(X)(S)\\land \\operatorname{JDIsRCone}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDRConeOf}(Y)(T)\\land \\operatorname{JDIsRCone}(T,Y)\\land \\operatorname{Faithful}(z)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDMapRCone}(z)(S)(T))",
    "rank": 0,
    "premises": [],
    "note": "",

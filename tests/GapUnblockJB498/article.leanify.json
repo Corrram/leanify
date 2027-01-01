@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB498",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB498.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalCStarAlgebra}(X)\\Rightarrow \\operatorname{posPointEval}=\\operatorname{posPointDiff}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalCStarAlgebra}(X)\\Rightarrow \\forall y\\in \\operatorname{JBPosPointedOf}(X),\\ \\operatorname{posPointEval}(y)=\\operatorname{posPointDiff}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

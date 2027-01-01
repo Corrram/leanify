@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAddOrderedTags",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddOrderedTags.Proofs",
  "definitions": [],
  "claims":
@@ -133,7 +133,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\Rightarrow \\operatorname{OctAddTarget}=\\operatorname{OctAddBoth}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{ChosenOrderAddMonoidIso}(X)(Y),\\ \\operatorname{OctAddTarget}(z)=\\operatorname{OctAddBoth}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -155,7 +155,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\Rightarrow \\operatorname{OctAddSource}=\\operatorname{OctAddBoth}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{ChosenOrderAddMonoidIso}(X)(Y),\\ \\operatorname{OctAddSource}(z)=\\operatorname{OctAddBoth}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -177,7 +177,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\Rightarrow \\operatorname{OctAddPost}=\\operatorname{OctAddMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{ChosenOrderAddMonoidIso}(X)(Y),\\ \\operatorname{OctAddPost}(z)=\\operatorname{OctAddMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

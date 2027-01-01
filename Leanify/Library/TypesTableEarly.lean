@@ -12,7 +12,7 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ P, w!"\\operatorname{root}", w!"Leanify.Types.quiverRootOf", [cls (K0 + 1), cls (K0 + 5)]),  -- C0 + 2
   (.real ⟶ .prop, w!"\\operatorname{PerfectRing}", w!"Leanify.Types.PerfectRingOf", [cls 11]),  -- C0 + 3
   (.real ⟶ .prop, w!"\\operatorname{FermatLastTheoremWith}", w!"Leanify.Types.FLTWithOf", [cls 10]),  -- C0 + 4
-  (.real ⟶ .prop, w!"\\operatorname{FermatLastTheoremWith}", w!"Leanify.Types.FLTWith1Of", [cls 11]),  -- C0 + 5
+  (.real ⟶ .prop, w!"\\operatorname{FermatLastTheoremWith}'", w!"Leanify.Types.FLTWith1Of", [cls 11]),  -- C0 + 5
   (PQ ⟶ .prop, w!"\\operatorname{IsAffineMap}", w!"Leanify.Types.ConvAffineMapOf", [clsR (K0 + 8), clsR (K0 + 8) Q]),  -- C0 + 6
   (P ⟶ P ⟶ .real ⟶ P, w!"\\operatorname{convexComb}", w!"Leanify.Types.convexCombOf", [clsR (K0 + 8)]),  -- C0 + 7
   (P ⟶ SP ⟶ .prop, w!"\\operatorname{IsStarConvexSet}", w!"Leanify.Types.ConvStarConvexOf", [clsR (K0 + 8)]),  -- C0 + 8
@@ -24,7 +24,7 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ P ⟶ P ⟶ Q, w!"\\Delta", w!"Leanify.Types.fwdDiffOf", [cls 169, cls 24 Q]),  -- C0 + 14
   (PQ ⟶ P ⟶ P ⟶ Q, w!"\\tau", w!"Leanify.Types.translateOf", [cls 24]),  -- C0 + 15
   (PQ ⟶ P ⟶ Q, w!"\\operatorname{conjneg}", w!"Leanify.Types.conjnegOf", [cls 168, cls 11 Q, cls 93 Q]),  -- C0 + 16
-  (Q ⟶ P ⟶ .real, w!"\\operatorname{per}", w!"Leanify.Types.addPeriodOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 17
+  (Q ⟶ P ⟶ .real, w!"\\operatorname{addper}", w!"Leanify.Types.addPeriodOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 17
   (PQ ⟶ .prop, w!"\\operatorname{IsDvdSequence}", w!"Leanify.Types.IsDvdSequenceOf", [cls 3, cls 3 Q]),  -- C0 + 18
   (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{Similar}", w!"Leanify.Types.SimilarFamOf", [cls 197 Q, cls 197 (.par 2)]),  -- C0 + 19
   (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{Congruent}", w!"Leanify.Types.CongruentFamOf", [cls 197 Q, cls 197 (.par 2)]),  -- C0 + 20
@@ -58,7 +58,7 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ RP, w!"\\operatorname{offDiag}", w!"Leanify.Types.offDiagRelOf", []),  -- C0 + 48
   (P ⟶ RP ⟶ SP, w!"\\operatorname{ball}", w!"Leanify.Types.entourageBallOf", []),  -- C0 + 49
   (RP ⟶ .prop, w!"\\operatorname{IsCornerFree}", w!"Leanify.Types.CornerFreeRelOf", [cls 169]),  -- C0 + 50
-  (SP ⟶ SP ⟶ P ⟶ RP, w!"\\operatorname{antidiag}", w!"Leanify.Types.mulAntidiagRelOf", [cls 0]),  -- C0 + 51
+  (SP ⟶ SP ⟶ P ⟶ RP, w!"\\operatorname{mulantidiag}", w!"Leanify.Types.mulAntidiagRelOf", [cls 0]),  -- C0 + 51
   (SP ⟶ SP ⟶ P ⟶ RP, w!"\\operatorname{antidiag}", w!"Leanify.Types.addAntidiagRelOf", [cls 6]),  -- C0 + 52
   ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{LeftTotal}", w!"Leanify.Types.LeftTotalRelOf", []),  -- C0 + 53
   ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{RightTotal}", w!"Leanify.Types.RightTotalRelOf", []),  -- C0 + 54
@@ -79,7 +79,7 @@ def table1 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ P) ⟶ (P ⟶ P) ⟶ .prop, w!"\\operatorname{Disjoint}", w!"Leanify.Types.PermDisjointOf", []),  -- C0 + 69
   ((P ⟶ P) ⟶ SP ⟶ .prop, w!"\\operatorname{IsCycleOn}", w!"Leanify.Types.IsCycleOnOf", []),  -- C0 + 70
   ((P ⟶ P) ⟶ .prop, w!"\\operatorname{IsThreeCycle}", w!"Leanify.Types.IsThreeCycleOf", [cls 21]),  -- C0 + 71
-  ((P ⟶ P) ⟶ SP, w!"\\operatorname{supp}", w!"Leanify.Types.permSupportOf", [cls 21]),  -- C0 + 72
+  ((P ⟶ P) ⟶ SP, w!"\\operatorname{supp}_{\\mathrm{perm}}", w!"Leanify.Types.permSupportOf", [cls 21]),  -- C0 + 72
   ((P ⟶ (Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{Equicontinuous}", w!"Leanify.Types.EquicontFamOf", [cls 13 Q, cls 144 (.par 2)]),  -- C0 + 73
   ((P ⟶ (Q ⟶ .par 2)) ⟶ Q ⟶ .prop, w!"\\operatorname{EquicontinuousAt}", w!"Leanify.Types.EquicontAtFamOf", [cls 13 Q, cls 144 (.par 2)]),  -- C0 + 74
   ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{EquicontinuousOn}", w!"Leanify.Types.EquicontOnFamOf", [cls 13 Q, cls 144 (.par 2)]),  -- C0 + 75
@@ -114,7 +114,7 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ (Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{MulExact}", w!"Leanify.Types.MulExactPairOf", [cls 1 (.par 2)]),  -- C0 + 102
   ((P ⟶ .real) ⟶ .real ⟶ P ⟶ .real, w!"\\operatorname{truncation}", w!"Leanify.Types.truncationOf", []),  -- C0 + 103
   (SP ⟶ SP ⟶ .real, w!"\\operatorname{index}", w!"Leanify.Types.haarIndexOf", [cls 4]),  -- C0 + 104
-  (SP ⟶ SP ⟶ .real, w!"\\operatorname{index}", w!"Leanify.Types.haarAddIndexOf", [cls 168]),  -- C0 + 105
+  (SP ⟶ SP ⟶ .real, w!"\\operatorname{addindex}", w!"Leanify.Types.haarAddIndexOf", [cls 168]),  -- C0 + 105
   ((SP ⟶ .prop) ⟶ (SP ⟶ .prop), w!"\\operatorname{shadow}", w!"Leanify.Types.shadowOf", [cls 21]),  -- C0 + 106
   ((SP ⟶ .prop) ⟶ (SP ⟶ .prop), w!"\\operatorname{upShadow}", w!"Leanify.Types.upShadowOf", [cls 21]),  -- C0 + 107
   ((SP ⟶ .prop) ⟶ (SP ⟶ .prop), w!"\\operatorname{shatterer}", w!"Leanify.Types.shattererOf", [cls 21]),  -- C0 + 108
@@ -167,7 +167,7 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ cls (K0 + 19) ⟶ P ⟶ Q, w!"\\operatorname{AEFinStronglyMeasurable.mk}", w!"Leanify.Types.aefinStronglyMeasurableMkUnderOf", [cls 85, cls 13 Q, cls 7 Q]),  -- C0 + 155
   (RP ⟶ SP ⟶ P, w!"\\operatorname{min}", w!"Leanify.Types.wfRelMinOf", [cls 20]),  -- C0 + 156
   (RP ⟶ SP ⟶ P, w!"\\operatorname{sup}", w!"Leanify.Types.wfRelSupOf", [cls 20]),  -- C0 + 157
-  (SP ⟶ P, w!"\\operatorname{min}", w!"Leanify.Types.wfLTMinOf", [cls 31, cls 141, cls 20]),  -- C0 + 158
+  (SP ⟶ P, w!"\\operatorname{min}_{\\mathrm{wf}}", w!"Leanify.Types.wfLTMinOf", [cls 31, cls 141, cls 20]),  -- C0 + 158
   (SP ⟶ P, w!"\\operatorname{max}", w!"Leanify.Types.wfGTMaxOf", [cls 31, cls (SegA1.K0 + 32), cls 20]),  -- C0 + 159
   (PQ ⟶ SP ⟶ P, w!"\\operatorname{argmaxOn}", w!"Leanify.Types.argmaxOnOf", [cls 20, cls 31 Q, cls (SegA1.K0 + 32) Q]),  -- C0 + 160
   (SP ⟶ P ⟶ .real ⟶ P, w!"\\operatorname{enumerateCountable}", w!"Leanify.Types.enumerateCountableOf", []),  -- C0 + 161
@@ -215,14 +215,14 @@ def table3 : List (Ty × Codes × Codes × List Ty) := [
   (.prop, w!"\\operatorname{IsNormalClosure}", w!"Leanify.Types.IsNormalClosureOf", [cls 12 (.par 2), cls 12 Q, clsOver 37 (.par 2) Q, cls 12, clsOver 37 (.par 2)]),  -- C0 + 201
   (.prop, w!"\\operatorname{VAddCommClass}", w!"Leanify.Types.VAddCommClassOf", [cls 167 (.par 2), cls 167 Q, clsOver (SegB1.K0 + 54) Q, clsOver (SegB1.K0 + 54) (.par 2)]),  -- C0 + 202
   (.prop, w!"\\operatorname{VAddAssocClass}", w!"Leanify.Types.VAddAssocClassOf", [cls 167 (.par 2), cls 167 Q, clsOver (SegB1.K0 + 54) (.par 2) Q, clsOver (SegB1.K0 + 54) Q, clsOver (SegB1.K0 + 54) (.par 2)]),  -- C0 + 203
-  ((P ⟶ .par 2) ⟶ PQ ⟶ Q ⟶ .par 2, w!"\\operatorname{extend}", w!"Leanify.Types.denseExtendOf", [cls 13, cls 13 Q, cls 13 (.par 2), cls 20 (.par 2)]),  -- C0 + 204
+  ((P ⟶ .par 2) ⟶ PQ ⟶ Q ⟶ .par 2, w!"\\operatorname{denseExtend}", w!"Leanify.Types.denseExtendOf", [cls 13, cls 13 Q, cls 13 (.par 2), cls 20 (.par 2)]),  -- C0 + 204
   (.real, w!"\\operatorname{nilpotencyLength}", w!"Leanify.Types.lieNilpotencyLengthOf", [cls 96 Q, cls 24, clsOver (SegB1.K0 + 55) Q]),  -- C0 + 205
   (P ⟶ .real, w!"\\operatorname{quadraticCharFun}", w!"Leanify.Types.quadraticCharFunOf", [cls 185]),  -- C0 + 206
   (.real ⟶ .real ⟶ SP, w!"\\operatorname{approxAddOrderOf}", w!"Leanify.Types.approxAddOrderOfOf", [cls 210]),  -- C0 + 207
   (.real ⟶ .real ⟶ SP, w!"\\operatorname{approxOrderOf}", w!"Leanify.Types.approxOrderOfOf", [cls (SegC1.K0 + 42)]),  -- C0 + 208
   ((.real ⟶ .real) ⟶ SP, w!"\\operatorname{addWellApproximable}", w!"Leanify.Types.addWellApproximableOf", [cls 210]),  -- C0 + 209
   ((.real ⟶ .real) ⟶ SP, w!"\\operatorname{wellApproximable}", w!"Leanify.Types.wellApproximableOf", [cls (SegC1.K0 + 42)]),  -- C0 + 210
-  (.real, w!"\\operatorname{dedekindZeta_residue}", w!"Leanify.Types.dedekindZetaResidueOf", [cls 12, cls 103]),  -- C0 + 211
+  (.real, w!"\\operatorname{dedekindZetaResidue}", w!"Leanify.Types.dedekindZetaResidueOf", [cls 12, cls 103]),  -- C0 + 211
   (.real, w!"\\operatorname{indexRealUnits}", w!"Leanify.Types.indexRealUnitsOf", [cls 12]),  -- C0 + 212
   (P ⟶ P, w!"\\operatorname{log}", w!"Leanify.Types.cfcLogOf", [cls (SegF3.K0 + 0)]),  -- C0 + 213
   (P ⟶ P, w!"\\operatorname{abs}", w!"Leanify.Types.cfcAbsOf", [cls (SegF3.K0 + 0)]),  -- C0 + 214
@@ -301,7 +301,7 @@ def table3 : List (Ty × Codes × Codes × List Ty) := [
   ((.real ⟶ P) ⟶ (.real ⟶ .prop) ⟶ .prop, w!"\\operatorname{HasUnitSpeedOn}", w!"Leanify.Types.HasUnitSpeedOnOf", [cls 196]),  -- C0 + 287
   (PQ ⟶ SP ⟶ P ⟶ .real ⟶ Q, w!"\\operatorname{naturalParameterization}", w!"Leanify.Types.naturalParameterizationOf", [cls 34, cls 196 Q]),  -- C0 + 288
   (PQ ⟶ SP ⟶ P ⟶ Q, w!"\\operatorname{extendFrom}", w!"Leanify.Types.extendFromOf", [cls 13, cls 13 Q]),  -- C0 + 289
-  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsBlockSystem}", w!"Leanify.Types.IsAddBlockSystemOf", [cls 168 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 290
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsAddBlockSystem}", w!"Leanify.Types.IsAddBlockSystemOf", [cls 168 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 290
   ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{GroupFilterBasis}", w!"Leanify.Types.IsGroupFilterBasisOf", [cls 4]),  -- C0 + 291
   ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{AddGroupFilterBasis}", w!"Leanify.Types.IsAddGroupFilterBasisOf", [cls 168]),  -- C0 + 292
   ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{RingFilterBasis}", w!"Leanify.Types.IsRingFilterBasisOf", [cls 10]),  -- C0 + 293
@@ -319,9 +319,9 @@ def table4 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ P) ⟶ .prop, w!"\\operatorname{FixedPointFree}", w!"Leanify.Types.FixedPointFreeOf", [cls 1]),  -- C0 + 303
   ((P ⟶ P) ⟶ P ⟶ P, w!"\\operatorname{commutatorMap}", w!"Leanify.Types.commutatorMapOf", [cls 4]),  -- C0 + 304
   (SQ ⟶ P ⟶ .prop, w!"\\operatorname{Supports}", w!"Leanify.Types.SupportsOf", [cls 4 (.par 2), clsOver 178 (.par 2), clsOver 178 (.par 2) Q]),  -- C0 + 305
-  (SQ ⟶ P ⟶ .prop, w!"\\operatorname{Supports}", w!"Leanify.Types.AddSupportsOf", [cls 167 (.par 2), clsOver (SegB1.K0 + 54) (.par 2), clsOver (SegB1.K0 + 54) (.par 2) Q]),  -- C0 + 306
+  (SQ ⟶ P ⟶ .prop, w!"\\operatorname{AddSupports}", w!"Leanify.Types.AddSupportsOf", [cls 167 (.par 2), clsOver (SegB1.K0 + 54) (.par 2), clsOver (SegB1.K0 + 54) (.par 2) Q]),  -- C0 + 306
   (.real, w!"\\operatorname{rank}", w!"Leanify.Types.groupRankOf", [cls 4]),  -- C0 + 307
-  (.real, w!"\\operatorname{rank}", w!"Leanify.Types.addGroupRankOf", [cls 168]),  -- C0 + 308
+  (.real, w!"\\operatorname{addrank}", w!"Leanify.Types.addGroupRankOf", [cls 168]),  -- C0 + 308
   (MAT ⟶ .prop, w!"\\operatorname{IsParabolic}", w!"Leanify.Types.IsParabolicOf", [cls 11, cls 182 Q, cls 183 Q]),  -- C0 + 309
   (MAT ⟶ .prop, w!"\\operatorname{IsElliptic}", w!"Leanify.Types.IsEllipticOf", [cls 11, cls 32, cls 182 Q, cls 183 Q]),  -- C0 + 310
   (MAT ⟶ .prop, w!"\\operatorname{IsHyperbolic}", w!"Leanify.Types.IsHyperbolicOf", [cls 11, cls 32, cls 182 Q, cls 183 Q]),  -- C0 + 311
@@ -350,8 +350,8 @@ def table4 : List (Ty × Codes × Codes × List Ty) := [
   (POL ⟶ .real ⟶ .real, w!"\\operatorname{degree}", w!"Leanify.Types.separableContractionDegreeOf", [cls 11]),  -- C0 + 334
   (P ⟶ P, w!"\\operatorname{divRadical}", w!"Leanify.Types.divRadicalOf", [cls 59, cls (SegB2.K0 + 3)]),  -- C0 + 335
   (P ⟶ .real, w!"\\mu", w!"Leanify.Types.ufmMoebiusOf", [cls 11, cls 53]),  -- C0 + 336
-  (PQ ⟶ PQ ⟶ P ⟶ Q, w!"\\star", w!"Leanify.Types.ringConvolutionOf", [cls 3, cls 10 Q, cls 13 Q]),  -- C0 + 337
-  (PQ ⟶ PQ ⟶ P ⟶ Q, w!"\\star", w!"Leanify.Types.addRingConvolutionOf", [cls 167, cls 10 Q, cls 13 Q]),  -- C0 + 338
+  (PQ ⟶ PQ ⟶ P ⟶ Q, w!"#1\\star #2", w!"Leanify.Types.ringConvolutionOf", [cls 3, cls 10 Q, cls 13 Q]),  -- C0 + 337
+  (PQ ⟶ PQ ⟶ P ⟶ Q, w!"#1\\star_{+}#2", w!"Leanify.Types.addRingConvolutionOf", [cls 167, cls 10 Q, cls 13 Q]),  -- C0 + 338
   (P ⟶ RP, w!"\\operatorname{mulFiber}", w!"Leanify.Types.mulFiberRelOf", [cls 3]),  -- C0 + 339
   (P ⟶ RP, w!"\\operatorname{addFiber}", w!"Leanify.Types.addFiberRelOf", [cls 167]),  -- C0 + 340
   (.real ⟶ P, w!"\\operatorname{denseSeq}", w!"Leanify.Types.denseSeqOf", [cls 13, cls 65, cls 20]),  -- C0 + 341
@@ -373,7 +373,7 @@ def table4 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ P) ⟶ SP ⟶ P ⟶ P, w!"\\operatorname{efixedPoint'}", w!"Leanify.Types.efixedPointOnOf", [cls 211]),  -- C0 + 357
   (P, w!"\\operatorname{genericPoint}", w!"Leanify.Types.genericPointOf", [cls 13, cls 140, cls 111]),  -- C0 + 358
   (SP ⟶ P, w!"\\operatorname{genericPoint}", w!"Leanify.Types.irreducibleGenericPointOf", [cls 13, cls 140, cls 20]),  -- C0 + 359
-  (.real, w!"\\operatorname{rank}", w!"Leanify.Types.lieAlgebraRankOf", [cls 96, cls 11 Q, clsOver 97 Q]),  -- C0 + 360
+  (.real, w!"\\operatorname{rank}_{\\mathrm{Lie}}", w!"Leanify.Types.lieAlgebraRankOf", [cls 96, cls 11 Q, clsOver 97 Q]),  -- C0 + 360
   (P ⟶ .prop, w!"\\operatorname{IsRegular}", w!"Leanify.Types.LieIsRegularOf", [cls 96, cls 11 Q, clsOver 97 Q]),  -- C0 + 361
   (P ⟶ P, w!"\\operatorname{sqrt}", w!"Leanify.Types.rclikeSqrtOf", [cls 38]),  -- C0 + 362
   (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{IsVisible}", w!"Leanify.Types.VisibleOf", [cls 26, clsR 27]),  -- C0 + 363
@@ -421,7 +421,7 @@ def table5 : List (Ty × Codes × Codes × List Ty) := [
   ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{ExistsMaximalSubsetProperty}", w!"Leanify.Types.ExistsMaximalSubsetPropertyOf", []),  -- C0 + 403
   ((SP ⟶ .prop) ⟶ .real ⟶ .prop, w!"\\operatorname{Sized}", w!"Leanify.Types.SizedOf", []),  -- C0 + 404
   ((SP ⟶ .prop) ⟶ (.real ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsIntersectingOf}", w!"Leanify.Types.IsIntersectingOfOf", []),  -- C0 + 405
-  (.real ⟶ SP ⟶ (SP ⟶ .prop), w!"\\operatorname{powersetCard}", w!"Leanify.Types.setPowersetCardOf", []),  -- C0 + 406
+  (.real ⟶ SP ⟶ (SP ⟶ .prop), w!"\\operatorname{Set.powersetCard}", w!"Leanify.Types.setPowersetCardOf", []),  -- C0 + 406
   (MAT ⟶ cls 181 Q, w!"\\operatorname{toGraph}", w!"Leanify.Types.adjToGraphOf", [cls 10, cls 115]),  -- C0 + 407
   (GR ⟶ PQ ⟶ cls 181 Q, w!"\\operatorname{map}", w!"Leanify.Types.mapGraphOf", []),  -- C0 + 408
   (SP ⟶ SQ ⟶ .prop, w!"\\operatorname{ManyOneReducible}", w!"Leanify.Types.ManyOneReducibleOf", [cls (K0 + 17), cls (K0 + 17) Q]),  -- C0 + 409
@@ -440,7 +440,7 @@ def table5 : List (Ty × Codes × Codes × List Ty) := [
   (.prop, w!"\\operatorname{LinearWeights}", w!"Leanify.Types.LieModuleLinearWeightsOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 422
   (.prop, w!"\\operatorname{IsFaithful}", w!"Leanify.Types.LieModuleIsFaithfulOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 423
   (.prop, w!"\\operatorname{IsIrreducible}", w!"Leanify.Types.LieModuleIsIrreducibleOf", [cls 11 (.par 2), cls 96 Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 424
-  (.real, w!"\\operatorname{rank}", w!"Leanify.Types.lieModuleRankOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 425
+  (.real, w!"\\operatorname{rank}_{\\mathrm{LieMod}}", w!"Leanify.Types.lieModuleRankOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 425
   (Q ⟶ .prop, w!"\\operatorname{IsRegular}", w!"Leanify.Types.LieModuleIsRegularOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 426
   (Q ⟶ Q ⟶ Q ⟶ P ⟶ .par 2 ⟶ .prop, w!"\\operatorname{HasPrimitiveVectorWith}", w!"Leanify.Types.HasPrimitiveVectorWithOf", [cls 11 (.par 2), cls 96 Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 427
   (.prop, w!"\\operatorname{IsLieTower}", w!"Leanify.Types.IsLieTowerOf", [cls 96 (.par 2), cls 96 Q, clsOver (SegB1.K0 + 55) (.par 2) Q, cls 24, clsOver (SegB1.K0 + 55) (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 428
@@ -449,7 +449,7 @@ def table5 : List (Ty × Codes × Codes × List Ty) := [
   ((.real ⟶ .real) ⟶ P ⟶ P, w!"\\operatorname{cfc}", w!"Leanify.Types.cfcRealOf", [cls 10, cls 93, cls 13, clsOver 37 .real, clsR (K0 + 64)]),  -- C0 + 431
   ((.real ⟶ .real) ⟶ P ⟶ P, w!"\\operatorname{cfc_n}", w!"Leanify.Types.cfcnRealOf", [cls (SegF3.K0 + 1), clsR (K0 + 68)]),  -- C0 + 432
   (.real ⟶ .prop, w!"\\operatorname{IsMultiplyPreprimitive}", w!"Leanify.Types.MultiplyPreprimitiveOf", [cls 4 Q, clsOver 178 Q]),  -- C0 + 433
-  (.real ⟶ .prop, w!"\\operatorname{IsMultiplyPreprimitive}", w!"Leanify.Types.AddMultiplyPreprimitiveOf", [cls 168 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 434
+  (.real ⟶ .prop, w!"\\operatorname{IsAddMultiplyPreprimitive}", w!"Leanify.Types.AddMultiplyPreprimitiveOf", [cls 168 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 434
   ((P ⟶ (Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{IsBoundedBilinearMap}", w!"Leanify.Types.IsBoundedBilinearFamOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q, cls 26 (.par 2), clsR 27 (.par 2)]),  -- C0 + 435
   ((P ⟶ (Q ⟶ Q)) ⟶ SQ ⟶ .prop, w!"\\operatorname{IsInvariant}", w!"Leanify.Types.IsInvariantFamOf", []),  -- C0 + 436
   ((P ⟶ (Q ⟶ Q)) ⟶ SQ ⟶ .prop, w!"\\operatorname{IsForwardInvariant}", w!"Leanify.Types.IsForwardInvariantFamOf", [cls 32, cls 7]),  -- C0 + 437
@@ -498,8 +498,8 @@ def table5 : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ .real ⟶ .real, w!"\\operatorname{beta}", w!"Leanify.Types.betaRealOf", []),  -- C0 + 480
   (.real ⟶ .real ⟶ .real ⟶ .real, w!"\\operatorname{betaPDFReal}", w!"Leanify.Types.betaPDFRealOf", []),  -- C0 + 481
   (.real ⟶ .real ⟶ .real ⟶ .real, w!"\\operatorname{paretoPDFReal}", w!"Leanify.Types.paretoPDFRealOf", []),  -- C0 + 482
-  ((.real ⟶ .real) ⟶ .real ⟶ .real ⟶ .real ⟶ .real, w!"\\operatorname{trapezoidal_integral}", w!"Leanify.Types.trapezoidalIntegralOf", []),  -- C0 + 483
-  ((.real ⟶ .real) ⟶ .real ⟶ .real ⟶ .real ⟶ .real, w!"\\operatorname{trapezoidal_error}", w!"Leanify.Types.trapezoidalErrorOf", []),  -- C0 + 484
+  ((.real ⟶ .real) ⟶ .real ⟶ .real ⟶ .real ⟶ .real, w!"\\operatorname{trapezoidalIntegral}", w!"Leanify.Types.trapezoidalIntegralOf", []),  -- C0 + 483
+  ((.real ⟶ .real) ⟶ .real ⟶ .real ⟶ .real ⟶ .real, w!"\\operatorname{trapezoidalError}", w!"Leanify.Types.trapezoidalErrorOf", []),  -- C0 + 484
   (.real ⟶ .real, w!"\\operatorname{ruzsaSzemerediNumberNat}", w!"Leanify.Types.ruzsaSzemerediNumberNatOf", []),  -- C0 + 485
   (.real ⟶ .real, w!"\\operatorname{fastGrowing\\varepsilon_0}", w!"Leanify.Types.fastGrowingEps0Of", []),  -- C0 + 486
   (.real ⟶ .real ⟶ .real, w!"\\operatorname{multichoose}", w!"Leanify.Types.intMultichooseOf", []),  -- C0 + 487
@@ -533,13 +533,13 @@ def table6 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ .real, w!"\\operatorname{dist}", w!"Leanify.Types.euclideanDistOf", [cls 24, cls 13, cls 88, cls 17, clsOver 35 .real, clsR 89, clsOver 36 .real]),  -- C0 + 513
   (P ⟶ .real ⟶ SP, w!"\\operatorname{ball}", w!"Leanify.Types.euclideanBallOf", [cls 24, cls 13, cls 88, cls 17, clsOver 35 .real, clsR 89, clsOver 36 .real]),  -- C0 + 514
   (P ⟶ .real ⟶ SP, w!"\\operatorname{closedBall}", w!"Leanify.Types.euclideanClosedBallOf", [cls 24, cls 13, cls 88, cls 17, clsOver 35 .real, clsR 89, clsOver 36 .real]),  -- C0 + 515
-  (.real ⟶ .real ⟶ .real ⟶ .real, w!"E_{#1}", w!"Leanify.Types.cartanEEntryOf", []),  -- C0 + 516
-  (.real ⟶ .real ⟶ .real ⟶ .real, w!"A_{#1}", w!"Leanify.Types.cartanAEntryOf", []),  -- C0 + 517
-  (.real ⟶ .real ⟶ .real ⟶ .real, w!"B_{#1}", w!"Leanify.Types.cartanBEntryOf", []),  -- C0 + 518
-  (.real ⟶ .real ⟶ .real ⟶ .real, w!"C_{#1}", w!"Leanify.Types.cartanCEntryOf", []),  -- C0 + 519
-  (.real ⟶ .real ⟶ .real ⟶ .real, w!"D_{#1}", w!"Leanify.Types.cartanDEntryOf", []),  -- C0 + 520
-  (.real ⟶ .real ⟶ .real, w!"F_4", w!"Leanify.Types.cartanF4EntryOf", []),  -- C0 + 521
-  (.real ⟶ .real ⟶ .real, w!"G_2", w!"Leanify.Types.cartanG2EntryOf", []),  -- C0 + 522
+  (.real ⟶ .real ⟶ .real ⟶ .real, w!"(E_{#1})_{#2,#3}", w!"Leanify.Types.cartanEEntryOf", []),  -- C0 + 516
+  (.real ⟶ .real ⟶ .real ⟶ .real, w!"(A_{#1})_{#2,#3}", w!"Leanify.Types.cartanAEntryOf", []),  -- C0 + 517
+  (.real ⟶ .real ⟶ .real ⟶ .real, w!"(B_{#1})_{#2,#3}", w!"Leanify.Types.cartanBEntryOf", []),  -- C0 + 518
+  (.real ⟶ .real ⟶ .real ⟶ .real, w!"(C_{#1})_{#2,#3}", w!"Leanify.Types.cartanCEntryOf", []),  -- C0 + 519
+  (.real ⟶ .real ⟶ .real ⟶ .real, w!"(D_{#1})_{#2,#3}", w!"Leanify.Types.cartanDEntryOf", []),  -- C0 + 520
+  (.real ⟶ .real ⟶ .real, w!"(F_4)_{#1,#2}", w!"Leanify.Types.cartanF4EntryOf", []),  -- C0 + 521
+  (.real ⟶ .real ⟶ .real, w!"(G_2)_{#1,#2}", w!"Leanify.Types.cartanG2EntryOf", []),  -- C0 + 522
   (MAT ⟶ (P ⟶ .par 2) ⟶ .tapp (.tapp (.tcon 184) Q) (.par 2), w!"\\operatorname{map}", w!"Leanify.Types.matrixMapOf", []),  -- C0 + 523
   (MAT ⟶ (.par 2 ⟶ Q) ⟶ .tapp (.tapp (.tcon 184) (.par 2)) P, w!"\\operatorname{submatrix}", w!"Leanify.Types.squareSubmatrixOf", []),  -- C0 + 524
   ((P ⟶ .par 2 ⟶ .prop) ⟶ PQ ⟶ (.par 2 ⟶ .par 3) ⟶ Q ⟶ .par 3 ⟶ .prop, w!"\\operatorname{Map}", w!"Leanify.Types.relMapOf", []),  -- C0 + 525
@@ -565,8 +565,8 @@ def table6 : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ .real ⟶ (.real ⟶ P ⟶ .real) ⟶ .real ⟶ .real ⟶ P ⟶ .real, w!"\\operatorname{upcrossingStrat}", w!"Leanify.Types.upcrossingStratOf", []),  -- C0 + 545
   ((P ⟶ .real) ⟶ .prop, w!"\\operatorname{IsMeasurableRatCDF}", w!"Leanify.Types.IsMeasurableRatCDFOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.real)) P, cls 85 Q]),  -- C0 + 546
   ((P ⟶ .real) ⟶ Q ⟶ .prop, w!"\\operatorname{IsRatStieltjesPoint}", w!"Leanify.Types.IsRatStieltjesPointOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.real)) P]),  -- C0 + 547
-  ((.real ⟶ .real) ⟶ .real, w!"\\operatorname{linearGrowthInf}", w!"Leanify.Types.linearGrowthInfOf", []),  -- C0 + 548
-  ((.real ⟶ .real) ⟶ .real, w!"\\operatorname{linearGrowthSup}", w!"Leanify.Types.linearGrowthSupOf", []),  -- C0 + 549
+  ((.real ⟶ .real) ⟶ .real, w!"\\operatorname{toReal}(\\operatorname{linearGrowthInf}(#))", w!"Leanify.Types.linearGrowthInfOf", []),  -- C0 + 548
+  ((.real ⟶ .real) ⟶ .real, w!"\\operatorname{toReal}(\\operatorname{linearGrowthSup}(#))", w!"Leanify.Types.linearGrowthSupOf", []),  -- C0 + 549
   (POL ⟶ (.real ⟶ P ⟶ Q) ⟶ Q, w!"\\operatorname{sum}", w!"Leanify.Types.polySumOf", [cls 10, cls 24 Q]),  -- C0 + 550
   ((P ⟶ Q) ⟶ .real ⟶ Q ⟶ (.real ⟶ Q) ⟶ .real ⟶ Q, w!"\\operatorname{picard}", w!"Leanify.Types.picardOf", [.tapp (.tapp (.tapp (.tcon 133) (.real)) (Q)) P, cls 26 Q, clsR 27 Q]),  -- C0 + 551
   ((.real ⟶ P) ⟶ .real ⟶ .real ⟶ .prop, w!"\\operatorname{AbsolutelyContinuousOnInterval}", w!"Leanify.Types.AbsolutelyContinuousOnIntervalOf", [cls 197]),  -- C0 + 552
@@ -701,17 +701,17 @@ def table7 : List (Ty × Codes × Codes × List Ty) := [
   (Q ⟶ SP, w!"\\operatorname{loopSet}", w!"Leanify.Types.QLoopSetOf", [clsOver (K0 + 124) Q]),  -- C0 + 679
   (P ⟶ Q ⟶ Q, w!"\\operatorname{other}", w!"Leanify.Types.QIncOtherOf", [clsOver (K0 + 124) Q]),  -- C0 + 680
   (PQ, w!"\\operatorname{unzero}", w!"Leanify.Types.QUnzeroOf", [clsOver (K0 + 125) Q, cls 20 Q]),  -- C0 + 681
-  (Q ⟶ P, w!"\\operatorname{coe}", w!"Leanify.Types.QWithZeroCoeOf", [clsOver (K0 + 125) Q]),  -- C0 + 682
+  (Q ⟶ P, w!"\\operatorname{coe}_0", w!"Leanify.Types.QWithZeroCoeOf", [clsOver (K0 + 125) Q]),  -- C0 + 682
   (PQ, w!"\\operatorname{unone}", w!"Leanify.Types.QUnoneOf", [clsOver (K0 + 126) Q, cls 20 Q]),  -- C0 + 683
-  (Q ⟶ P, w!"\\operatorname{coe}", w!"Leanify.Types.QWithOneCoeOf", [clsOver (K0 + 126) Q]),  -- C0 + 684
+  (Q ⟶ P, w!"\\operatorname{coe}_1", w!"Leanify.Types.QWithOneCoeOf", [clsOver (K0 + 126) Q]),  -- C0 + 684
   (SP ⟶ .prop, w!"\\operatorname{OrthocentricSystem}", w!"Leanify.Types.QOrthocentricSystemOf", [cls 15, cls 26 Q, clsR 28 Q, clsOver (SegC2.K0 + 39) Q]),  -- C0 + 685
   (.prop, w!"\\operatorname{IsConvexCombComm}", w!"Leanify.Types.QConvexCombCommOf", [cls 10 Q, cls 33 Q, cls 107 Q, cls 10 (.par 2), cls 33 (.par 2), cls 107 (.par 2), clsOver (K0 + 127) Q, clsOver (K0 + 127) (.par 2)]),  -- C0 + 686
   (.prop, w!"\\operatorname{IsAffineConvexSpace}", w!"Leanify.Types.QAffineConvexOf", [cls 10 (.par 2), cls 33 (.par 2), cls 107 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q, clsOver 179 Q, clsOver (K0 + 127) (.par 2)]),  -- C0 + 687
   (P ⟶ P ⟶ Q, w!"\\operatorname{sdiv}", w!"Leanify.Types.VTorsorQuotOf", [cls 4 Q, clsOver (SegB1.K0 + 53) Q]),  -- C0 + 688
   (Q ⟶ P ⟶ P, w!"#1\\cdot #2", w!"Leanify.Types.VTorsorActOf", [cls 4 Q, clsOver (SegB1.K0 + 53) Q]),  -- C0 + 689
-  (P ⟶ SP, w!"\\operatorname{Orb}", w!"Leanify.Types.VAddOrbitOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 690
-  (SP ⟶ .prop, w!"\\operatorname{Block}", w!"Leanify.Types.VIsAddBlockOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 691
-  (Q ⟶ SP ⟶ SP, w!"\\operatorname{fixedBy}", w!"Leanify.Types.VAddFixedByOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 692
+  (P ⟶ SP, w!"\\operatorname{AddOrb}", w!"Leanify.Types.VAddOrbitOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 690
+  (SP ⟶ .prop, w!"\\operatorname{AddBlock}", w!"Leanify.Types.VIsAddBlockOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 691
+  (Q ⟶ SP ⟶ SP, w!"\\operatorname{addfixedBy}", w!"Leanify.Types.VAddFixedByOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 692
   (P ⟶ .real ⟶ P, w!"^", w!"Leanify.Types.VNatPowOf", [cls (K0 + 134)]),  -- C0 + 693
   (POL ⟶ POL ⟶ P, w!"\\operatorname{Res}", w!"Leanify.Types.VResultantOf", [cls 11]),  -- C0 + 694
   (.real ⟶ SP, w!"\\operatorname{primitiveRoots}", w!"Leanify.Types.VPrimitiveRootsOf", [cls 11, cls 48]),  -- C0 + 695
@@ -729,8 +729,8 @@ def table8 : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ P ⟶ P, w!"#1\\cdot #2", w!"Leanify.Types.VNsmulOf", [cls 167]),  -- C0 + 705
   (.real ⟶ P ⟶ P, w!"#1\\cdot #2", w!"Leanify.Types.VZsmulOf", [cls 168]),  -- C0 + 706
   (P ⟶ .real ⟶ P, w!"^", w!"Leanify.Types.VZpowOf", [cls 4]),  -- C0 + 707
-  (P ⟶ P, w!"#^{+}", w!"Leanify.Types.VOneLePartOf", [cls 81, cls 4]),  -- C0 + 708
-  (P ⟶ P, w!"#^{-}", w!"Leanify.Types.VLeOnePartOf", [cls 81, cls 4]),  -- C0 + 709
+  (P ⟶ P, w!"#^{+\\mathrm{m}}", w!"Leanify.Types.VOneLePartOf", [cls 81, cls 4]),  -- C0 + 708
+  (P ⟶ P, w!"#^{-\\mathrm{m}}", w!"Leanify.Types.VLeOnePartOf", [cls 81, cls 4]),  -- C0 + 709
   (SP ⟶ .prop, w!"\\operatorname{IsLindelof}", w!"Leanify.Types.WIsLindelofOf", [cls 13]),  -- C0 + 710
   (SP ⟶ .prop, w!"\\operatorname{IsSigmaCompact}", w!"Leanify.Types.WIsSigmaCompactOf", [cls 13]),  -- C0 + 711
   (SP ⟶ .prop, w!"\\operatorname{IsSimplyConnected}", w!"Leanify.Types.WIsSimplyConnectedOf", [cls 13]),  -- C0 + 712
@@ -1848,7 +1848,7 @@ def table21 : List (Ty × Codes × Codes × List Ty) := [
   (SP, w!"\\operatorname{completeIntegralClosure}", w!"Leanify.Types.QNCompleteIntegralClosureOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 1805
   (SP, w!"\\operatorname{algebraicClosure}", w!"Leanify.Types.QNSubalgebraAlgebraicClosureOf", [cls 11 Q, cls 48 Q, cls 11, clsOver 37 Q]),  -- C0 + 1806
   (.real ⟶ SP, w!"\\operatorname{primaryComponent}", w!"Leanify.Types.QNCommMonoidPrimaryComponentOf", [cls 80]),  -- C0 + 1807
-  (.real ⟶ SP, w!"\\operatorname{primaryComponent}", w!"Leanify.Types.QNAddCommMonoidPrimaryComponentOf", [cls 169]),  -- C0 + 1808
+  (.real ⟶ SP, w!"\\operatorname{addprimaryComponent}", w!"Leanify.Types.QNAddCommMonoidPrimaryComponentOf", [cls 169]),  -- C0 + 1808
   (.real ⟶ SP, w!"\\operatorname{torsionBy}", w!"Leanify.Types.QNAddSubgroupTorsionByOf", [cls 24]),  -- C0 + 1809
   (P ⟶ SP, w!"\\operatorname{corner}", w!"Leanify.Types.QNSubsemigroupCornerOf", [cls 79]),  -- C0 + 1810
   (P ⟶ SQ, w!"\\operatorname{stabilizerSubmonoid}", w!"Leanify.Types.QNStabilizerSubmonoidOf", [cls 3 Q, clsOver 178 Q]),  -- C0 + 1811
@@ -2125,10 +2125,10 @@ def table23 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ Q) ⟶ (P ⟶ Q) ⟶ (P ⟶ .prop), w!"\\operatorname{neLocus}", w!"Leanify.Types.MNfsNeLocusOf", [cls 169 Q]),  -- C0 + 2079
   ((P ⟶ Q) ⟶ Q, w!"\\operatorname{sum}", w!"Leanify.Types.MNfsSumOf", [cls 169 Q]),  -- C0 + 2080
   ((P ⟶ Q) ⟶ Q, w!"\\operatorname{prod}", w!"Leanify.Types.MNfsProdOf", [cls 11 Q]),  -- C0 + 2081
-  ((P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ (.par 2 ⟶ Q), w!"\\operatorname{mapDomain}", w!"Leanify.Types.MNfsMapDomainOf", [cls 169 Q]),  -- C0 + 2082
+  ((P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ (.par 2 ⟶ Q), w!"\\operatorname{mapDomain}(#2)(#1)", w!"Leanify.Types.MNfsMapDomainOf", [cls 169 Q]),  -- C0 + 2082
   ((P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ Q, w!"\\operatorname{linComb}", w!"Leanify.Types.MNlinCombOf", [cls 24 Q, cls 10 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 2083
   ((Q ⟶ P) ⟶ .prop, w!"\\operatorname{IsDFinsupp}", w!"Leanify.Types.MNIsDfOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2084
-  (P ⟶ (Q ⟶ P), w!"\\operatorname{single}", w!"Leanify.Types.MNdfSingleOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2085
+  (P ⟶ (Q ⟶ P), w!"\\operatorname{piSingle}", w!"Leanify.Types.MNdfSingleOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2085
   (P ⟶ (Q ⟶ P), w!"\\operatorname{of}", w!"Leanify.Types.MNdsOfOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2086
   ((Q ⟶ P) ⟶ (Q ⟶ .prop), w!"\\operatorname{supp}", w!"Leanify.Types.MNdfSupportOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2087
   ((Q ⟶ P) ⟶ Q ⟶ (Q ⟶ P), w!"\\operatorname{erase}", w!"Leanify.Types.MNdfEraseOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2088
@@ -2246,7 +2246,7 @@ def table25 : List (Ty × Codes × Codes × List Ty) := [
   (((P ⟶ P)) ⟶ .prop, w!"\\operatorname{IsExceptional}", w!"Leanify.Types.QBLinearEquivIsExceptionalOf", [cls 55 Q, cls 24, clsOver 35 Q]),  -- C0 + 2198
   (SP ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsHeckeTriple}", w!"Leanify.Types.QBIsHeckeTripleOf", [cls 4]),  -- C0 + 2199
   (P ⟶ SP, w!"\\operatorname{elemental}", w!"Leanify.Types.QBAlgebraElementalOf", [cls 11 Q, cls 10, clsOver 37 Q, cls 13, cls 87]),  -- C0 + 2200
-  (P ⟶ SP, w!"\\operatorname{elemental}", w!"Leanify.Types.QBNonUnitalElementalOf", [cls 11 Q, cls 10, clsOver 37 Q, cls 13, cls 87]),  -- C0 + 2201
+  (P ⟶ SP, w!"\\operatorname{nonunitalElemental}", w!"Leanify.Types.QBNonUnitalElementalOf", [cls 11 Q, cls 10, clsOver 37 Q, cls 13, cls 87]),  -- C0 + 2201
   (SP ⟶ SP ⟶ .prop, w!"\\operatorname{QBSaturationDomOf}", w!"Leanify.Types.QBSaturationDomOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2202
   (SP ⟶ SP ⟶ SP, w!"\\operatorname{saturation}", w!"Leanify.Types.QBSubalgebraSaturationOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2203
   (P ⟶ .par 2, w!"\\operatorname{val}", w!"Leanify.Types.MNsigmaValueOf", [(.tapp (.tapp (.tapp (.tcon (K0 + 161)) (Q)) (.par 2)) (P))]),  -- C0 + 2204
@@ -2330,9 +2330,9 @@ def table25 : List (Ty × Codes × Codes × List Ty) := [
   ((cls (K0 + 171)) ⟶ .prop, w!"\\operatorname{Subcanonical}", w!"Leanify.Types.LZSubcanonicalOf", [cls (SegA4.K0 + 3)]),  -- C0 + 2282
   ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ P, w!"\\operatorname{coeff}", w!"Leanify.Types.KSMvPSCoeffOf", [cls 10]),  -- C0 + 2283
   ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ P, w!"\\operatorname{constantCoeff}", w!"Leanify.Types.KSMvPSConstantCoeffOf", [cls 10]),  -- C0 + 2284
-  (Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{X}", w!"Leanify.Types.KSMvPSXOf", [cls 10]),  -- C0 + 2285
-  (P ⟶ SQ ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{C}", w!"Leanify.Types.KSMvPSCOf", [cls 10]),  -- C0 + 2286
-  ((cls (K0 + 158) (Q)) ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{monomial}", w!"Leanify.Types.KSMvPSMonomialOf", [cls 10]),  -- C0 + 2287
+  (Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{X}_{\\mathrm{ser}}", w!"Leanify.Types.KSMvPSXOf", [cls 10]),  -- C0 + 2285
+  (P ⟶ SQ ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{C}_{\\mathrm{ser}}", w!"Leanify.Types.KSMvPSCOf", [cls 10]),  -- C0 + 2286
+  ((cls (K0 + 158) (Q)) ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{monomial}_{\\mathrm{ser}}", w!"Leanify.Types.KSMvPSMonomialOf", [cls 10]),  -- C0 + 2287
   ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{toMvPowerSeries}", w!"Leanify.Types.KSMvPSOfPolyOf", [cls 11]),  -- C0 + 2288
   ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{HasSubst}", w!"Leanify.Types.KSMvPSHasSubstOf", [cls 11]),  -- C0 + 2289
   ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .real ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{truncTotal}", w!"Leanify.Types.KSMvPSTruncTotalOf", [cls 11, cls 21 Q]),  -- C0 + 2290
@@ -2355,8 +2355,8 @@ def table26 : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ (.base 1), w!"", w!"Leanify.Types.KSENNOfRealOf", []),  -- C0 + 2306
   ((.base 1) ⟶ (.base 1) ⟶ (.base 1), w!"+", w!"Leanify.Types.KSENNAddOf", []),  -- C0 + 2307
   ((.base 1) ⟶ (.base 1) ⟶ (.base 1), w!"\\cdot", w!"Leanify.Types.KSENNMulOf", []),  -- C0 + 2308
-  ((.base 1) ⟶ (.base 1) ⟶ .prop, w!"\\le", w!"Leanify.Types.KSENNLeOf", []),  -- C0 + 2309
-  ((.base 1) ⟶ (.base 1) ⟶ .prop, w!"<", w!"Leanify.Types.KSENNLtOf", []),  -- C0 + 2310
+  ((.base 1) ⟶ (.base 1) ⟶ .prop, w!"#1\\le #2", w!"Leanify.Types.KSENNLeOf", []),  -- C0 + 2309
+  ((.base 1) ⟶ (.base 1) ⟶ .prop, w!"#1<#2", w!"Leanify.Types.KSENNLtOf", []),  -- C0 + 2310
   ((.base 1) ⟶ .real ⟶ (.base 1), w!"^", w!"Leanify.Types.KSENNPowOf", []),  -- C0 + 2311
   ((.base 1), w!"\\infty", w!"Leanify.Types.KSENNTopOf", []),  -- C0 + 2312
   ((.base 1) ⟶ .real, w!"\\operatorname{toReal}", w!"Leanify.Types.KSENNToRealOf", []),  -- C0 + 2313
@@ -2381,8 +2381,8 @@ def table26 : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ (.base 2), w!"", w!"Leanify.Types.KSENatOfRealOf", []),  -- C0 + 2332
   ((.base 2) ⟶ (.base 2) ⟶ (.base 2), w!"+", w!"Leanify.Types.KSENatAddOf", []),  -- C0 + 2333
   ((.base 2) ⟶ (.base 2) ⟶ (.base 2), w!"\\cdot", w!"Leanify.Types.KSENatMulOf", []),  -- C0 + 2334
-  ((.base 2) ⟶ (.base 2) ⟶ .prop, w!"\\le", w!"Leanify.Types.KSENatLeOf", []),  -- C0 + 2335
-  ((.base 2) ⟶ (.base 2) ⟶ .prop, w!"<", w!"Leanify.Types.KSENatLtOf", []),  -- C0 + 2336
+  ((.base 2) ⟶ (.base 2) ⟶ .prop, w!"#1\\le #2", w!"Leanify.Types.KSENatLeOf", []),  -- C0 + 2335
+  ((.base 2) ⟶ (.base 2) ⟶ .prop, w!"#1<#2", w!"Leanify.Types.KSENatLtOf", []),  -- C0 + 2336
   ((.base 2), w!"\\infty", w!"Leanify.Types.KSENatTopOf", []),  -- C0 + 2337
   ((.base 2) ⟶ .real, w!"\\operatorname{toNat}", w!"Leanify.Types.KSENatToRealOf", []),  -- C0 + 2338
   (SP ⟶ (.base 2), w!"\\operatorname{encard}", w!"Leanify.Types.KSEncardOf", []),  -- C0 + 2339
@@ -2398,11 +2398,11 @@ def table26 : List (Ty × Codes × Codes × List Ty) := [
   (GR ⟶ (.base 2), w!"\\operatorname{radius}", w!"Leanify.Types.KSGraphRadiusOf", []),  -- C0 + 2349
   (GR ⟶ (.base 2), w!"\\operatorname{egirth}", w!"Leanify.Types.KSGraphEGirthOf", []),  -- C0 + 2350
   (GR ⟶ (.base 2), w!"\\operatorname{vertexCoverNum}", w!"Leanify.Types.KSGraphVertexCoverNumOf", []),  -- C0 + 2351
-  (SP ⟶ .prop, w!"\\operatorname{Nontrivial}", w!"Leanify.Types.KTNontrivialOf", []),  -- C0 + 2352
-  (SP ⟶ .prop, w!"\\operatorname{Nonempty}", w!"Leanify.Types.KTNonemptyOf", []),  -- C0 + 2353
+  (SP ⟶ .prop, w!"\\operatorname{NontrivialType}", w!"Leanify.Types.KTNontrivialOf", []),  -- C0 + 2352
+  (SP ⟶ .prop, w!"\\operatorname{NonemptyType}", w!"Leanify.Types.KTNonemptyOf", []),  -- C0 + 2353
   ((.base 1) ⟶ (cls (K0 + 19)) ⟶ PQ ⟶ .prop, w!"\\operatorname{Lp}", w!"Leanify.Types.KTMemLpSpaceOf", [cls 85, cls 26 Q]),  -- C0 + 2354
   ((.base 1) ⟶ (cls (K0 + 19)) ⟶ PQ ⟶ .prop, w!"\\operatorname{Lp.simpleFunc}", w!"Leanify.Types.KTMemLpSimpleOf", [cls 85, cls 26 Q]),  -- C0 + 2355
-  ((.base 1) ⟶ PQ ⟶ (cls (K0 + 19)) ⟶ .prop, w!"", w!"Leanify.Types.KTLpNormDomOf", [cls 85, cls 26 Q]),  -- C0 + 2356
+  ((.base 1) ⟶ PQ ⟶ (cls (K0 + 19)) ⟶ .prop, w!"\\operatorname{LpNormDomain}", w!"Leanify.Types.KTLpNormDomOf", [cls 85, cls 26 Q]),  -- C0 + 2356
   ((.base 1) ⟶ PQ ⟶ (cls (K0 + 19)) ⟶ .real, w!"\\operatorname{lpNorm}", w!"Leanify.Types.KTLpNormOf", [cls 85, cls 26 Q]),  -- C0 + 2357
   ((.base 1) ⟶ PQ ⟶ (cls (K0 + 19)) ⟶ (.base 1), w!"\\operatorname{eLpNorm}", w!"Leanify.Types.KTELpNormOf", [cls 85, cls 26 Q]),  -- C0 + 2358
   (.real ⟶ PQ ⟶ (cls (K0 + 19)) ⟶ (.base 1), w!"\\operatorname{eLpNorm'}", w!"Leanify.Types.KTELpNormRealOf", [cls 85, cls 26 Q]),  -- C0 + 2359
@@ -2423,7 +2423,7 @@ def table26 : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ .real ⟶ .real ⟶ (.base 1), w!"\\operatorname{gammaPDF}", w!"Leanify.Types.KTGammaPDFOf", []),  -- C0 + 2374
   (.real ⟶ .real ⟶ .real ⟶ (.base 1), w!"\\operatorname{betaPDF}", w!"Leanify.Types.KTBetaPDFOf", []),  -- C0 + 2375
   (.real ⟶ .real ⟶ .real ⟶ (.base 1), w!"\\operatorname{paretoPDF}", w!"Leanify.Types.KTParetoPDFOf", []),  -- C0 + 2376
-  (SP ⟶ (cls (K0 + 19)) ⟶ .prop, w!"", w!"Leanify.Types.KTPosFiniteMeasureOf", [cls 85]),  -- C0 + 2377
+  (SP ⟶ (cls (K0 + 19)) ⟶ .prop, w!"\\operatorname{PosFiniteMeasure}", w!"Leanify.Types.KTPosFiniteMeasureOf", [cls 85]),  -- C0 + 2377
   (SP ⟶ (cls (K0 + 19)) ⟶ P ⟶ (.base 1), w!"\\operatorname{uniformPDF}", w!"Leanify.Types.KTUniformPDFOf", [cls 85]),  -- C0 + 2378
   (.real ⟶ PQ ⟶ (.base 1), w!"\\operatorname{eHolderNorm}", w!"Leanify.Types.KTEHolderNormOf", [cls 15, cls 15 Q]),  -- C0 + 2379
   (((.base 1) ⟶ (.base 1)) ⟶ (cls (K0 + 19)), w!"\\operatorname{mkMetric}", w!"Leanify.Types.KTMkMetricOf", [cls 15, cls 85, cls 158]),  -- C0 + 2380
@@ -2457,7 +2457,7 @@ def table27 : List (Ty × Codes × Codes × List Ty) := [
   ((.base 2) ⟶ SP ⟶ P ⟶ PQ ⟶ .prop, w!"\\operatorname{ContDiffWithinAt}", w!"Leanify.Types.KTContDiffWithinAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 2407
   ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (cls (K0 + 150)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{PowerSeries.subst}", w!"Leanify.Types.KTPSSubstOf", [cls 11]),  -- C0 + 2408
   ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (Q ⟶ .real) ⟶ (.base 2), w!"\\operatorname{weightedOrder}", w!"Leanify.Types.KTMvPSWeightedOrderOf", [cls 10]),  -- C0 + 2409
-  ((P ⟶ P) ⟶ .prop, w!"", w!"Leanify.Types.KTIsRingEndOf", [cls 11]),  -- C0 + 2410
+  ((P ⟶ P) ⟶ .prop, w!"\\operatorname{RingEnd}", w!"Leanify.Types.KTIsRingEndOf", [cls 11]),  -- C0 + 2410
   ((P ⟶ P) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{MvPowerSeries.map}", w!"Leanify.Types.KTMvPSMapOf", [cls 11]),  -- C0 + 2411
   (Q ⟶ .prop, w!"\\operatorname{Slice}", w!"Leanify.Types.OYIsOverOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 173)) (Q)) (P)]),  -- C0 + 2412
   (Q ⟶ .prop, w!"\\operatorname{Coslice}", w!"Leanify.Types.OYIsUnderOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 174)) (Q)) (P)]),  -- C0 + 2413
@@ -2580,9 +2580,9 @@ def table28 : List (Ty × Codes × Codes × List Ty) := [
   ((.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{MvPolynomial.IsWeightedHomogeneous}", w!"Leanify.Types.MPMvIsWeightedHomOf", [cls 11 Q, cls 169 (.par 2)]),  -- C0 + 2529
   ((.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)), w!"\\operatorname{MvPolynomial.weightedHomogeneousComponent}", w!"Leanify.Types.MPMvWeightedHomCompOf", [cls 11 Q, cls 169 (.par 2)]),  -- C0 + 2530
   ((.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (Q ⟶ .prop) ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ .prop), w!"\\operatorname{MvPolynomial.weightedHomogeneousSubmodule}", w!"Leanify.Types.MPMvWeightedHomSubOf", [cls 11 Q, cls 169 (.par 2)]),  -- C0 + 2531
-  (.real ⟶ P ⟶ PQ ⟶ .prop, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderIsOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2532
-  (P ⟶ PQ ⟶ .prop, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderTopOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2533
-  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderFiniteOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2534
+  (.real ⟶ P ⟶ PQ ⟶ .prop, w!"\\operatorname{MeromorphicOfOrder}_{#1}(#3)(#2)", w!"Leanify.Types.MPMeroOrderIsOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2532
+  (P ⟶ PQ ⟶ .prop, w!"\\operatorname{MeromorphicOfOrder}_{\\infty}(#2)(#1)", w!"Leanify.Types.MPMeroOrderTopOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2533
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{FiniteMeromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderFiniteOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2534
   (PQ ⟶ P ⟶ .real, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2535
   ((C ⟶ P) ⟶ .prop, w!"\\operatorname{MeromorphicOn}", w!"Leanify.Types.MPMeroOnPlaneOf", [cls 26, clsOver 40 C]),  -- C0 + 2536
   ((C ⟶ P) ⟶ (cls (K0 + 154) (P)) ⟶ .real ⟶ .real, w!"\\operatorname{ValueDistribution.proximity}", w!"Leanify.Types.MPProximityOf", [cls 26, clsOver 40 C]),  -- C0 + 2537
@@ -2593,25 +2593,25 @@ def table28 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ (Q ⟶ (.par 2))) ⟶ ((.par 2) ⟶ .prop) ⟶ P ⟶ Q ⟶ (cls (K0 + 154) (P)), w!"\\operatorname{MeasureTheory.hittingAfter}", w!"Leanify.Types.MPHittingAfterOf", [cls 200]),  -- C0 + 2542
   ((P ⟶ (Q ⟶ (.par 2))) ⟶ (.par 2) ⟶ Q ⟶ (cls (K0 + 154) (P)), w!"\\operatorname{MeasureTheory.leastGE}", w!"Leanify.Types.MPLeastGEOf", [cls (SegA1.K0 + 10), cls 32 (.par 2)]),  -- C0 + 2543
   (.real ⟶ .real ⟶ .prop, w!"\\operatorname{polarCoord.source}", w!"Leanify.Types.MPPolarSourceOf", []),  -- C0 + 2544
-  (.real ⟶ .real ⟶ .real, w!"\\operatorname{polarCoord}", w!"Leanify.Types.MPPolarRadiusOf", []),  -- C0 + 2545
-  (.real ⟶ .real ⟶ .real, w!"\\operatorname{polarCoord}", w!"Leanify.Types.MPPolarAngleOf", []),  -- C0 + 2546
+  (.real ⟶ .real ⟶ .real, w!"\\operatorname{polarRadius}", w!"Leanify.Types.MPPolarRadiusOf", []),  -- C0 + 2545
+  (.real ⟶ .real ⟶ .real, w!"\\operatorname{polarAngle}", w!"Leanify.Types.MPPolarAngleOf", []),  -- C0 + 2546
   (P ⟶ P, w!"\\operatorname{OpenPartialHomeomorph.univUnitBall}", w!"Leanify.Types.MPUnivUnitBallOf", [cls 26, clsR 27]),  -- C0 + 2547
   (P ⟶ .real, w!"\\operatorname{IsDiscreteValuationRing.toWithBotNat}", w!"Leanify.Types.MPDvrOrderOf", [cls 11, cls 48, cls 105]),  -- C0 + 2548
   ((cls (K0 + 153) (P)) ⟶ GR ⟶ (cls (K0 + 153) (P)) ⟶ .prop, w!"\\operatorname{SimpleGraph.lineGraph}", w!"Leanify.Types.MPLineGraphAdjOf", []),  -- C0 + 2549
   (.real ⟶ (.base 3), w!"", w!"Leanify.Types.KTERealOfRealOf", []),  -- C0 + 2550
-  ((.base 3) ⟶ (.base 3) ⟶ .prop, w!"", w!"Leanify.Types.KTERealAddableOf", []),  -- C0 + 2551
+  ((.base 3) ⟶ (.base 3) ⟶ .prop, w!"\\operatorname{Addable}", w!"Leanify.Types.KTERealAddableOf", []),  -- C0 + 2551
   ((.base 3) ⟶ (.base 3) ⟶ (.base 3), w!"+", w!"Leanify.Types.KTERealAddOf", []),  -- C0 + 2552
   ((.base 3) ⟶ (.base 3), w!"-", w!"Leanify.Types.KTERealNegOf", []),  -- C0 + 2553
   ((.base 3) ⟶ (.base 3) ⟶ (.base 3), w!"-", w!"Leanify.Types.KTERealSubOf", []),  -- C0 + 2554
   ((.base 3) ⟶ (.base 3) ⟶ (.base 3), w!"\\cdot", w!"Leanify.Types.KTERealMulOf", []),  -- C0 + 2555
-  ((.base 3) ⟶ (.base 3) ⟶ .prop, w!"\\le", w!"Leanify.Types.KTERealLeOf", []),  -- C0 + 2556
-  ((.base 3) ⟶ (.base 3) ⟶ .prop, w!"<", w!"Leanify.Types.KTERealLtOf", []),  -- C0 + 2557
+  ((.base 3) ⟶ (.base 3) ⟶ .prop, w!"#1\\le #2", w!"Leanify.Types.KTERealLeOf", []),  -- C0 + 2556
+  ((.base 3) ⟶ (.base 3) ⟶ .prop, w!"#1<#2", w!"Leanify.Types.KTERealLtOf", []),  -- C0 + 2557
   ((.base 3) ⟶ (.base 1), w!"\\exp", w!"Leanify.Types.KTERealExpOf", []),  -- C0 + 2558
   ((.base 1) ⟶ (.base 3), w!"\\log", w!"Leanify.Types.KTENNLogOf", []),  -- C0 + 2559
   ((.base 3), w!"\\infty", w!"Leanify.Types.KTERealTopOf", []),  -- C0 + 2560
   ((.base 3), w!"-\\infty", w!"Leanify.Types.KTERealBotOf", []),  -- C0 + 2561
   ((.base 1) ⟶ (.base 3), w!"\\operatorname{toEReal}", w!"Leanify.Types.KTENNToERealOf", []),  -- C0 + 2562
-  ((.base 3) ⟶ .prop, w!"", w!"Leanify.Types.KTERealNonnegOf", []),  -- C0 + 2563
+  ((.base 3) ⟶ .prop, w!"\\operatorname{Nonneg}", w!"Leanify.Types.KTERealNonnegOf", []),  -- C0 + 2563
   ((.base 3) ⟶ (.base 1), w!"\\operatorname{toENNReal}", w!"Leanify.Types.KTERealToENNOf", []),  -- C0 + 2564
   ((.base 3) ⟶ (.base 1), w!"\\operatorname{abs}", w!"Leanify.Types.KTERealAbsOf", []),  -- C0 + 2565
   ((.real ⟶ (.base 0)) ⟶ (.base 3), w!"\\operatorname{abscissaOfAbsConv}", w!"Leanify.Types.KTAbscissaOfAbsConvOf", []),  -- C0 + 2566
@@ -2673,7 +2673,7 @@ def table29 : List (Ty × Codes × Codes × List Ty) := [
   (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ .prop, w!"\\operatorname{QuasiIsoAt}", w!"Leanify.Types.HCCochainQuasiIsoAtOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2621
   (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .prop, w!"\\operatorname{QuasiIso}", w!"Leanify.Types.HCCochainQuasiIsoOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2622
   (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .prop, w!"\\operatorname{Homotopic}", w!"Leanify.Types.HCCochainHomotopicOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2623
-  (P ⟶ .real ⟶ cls (K0 + 151) (P), w!"\\operatorname{single}", w!"Leanify.Types.HCCochainSingleOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2624
+  (P ⟶ .real ⟶ cls (K0 + 151) (P), w!"\\operatorname{single}^{\\bullet}", w!"Leanify.Types.HCCochainSingleOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2624
   (cls (K0 + 190) (P) ⟶ .real ⟶ .prop, w!"\\operatorname{HasHomology}", w!"Leanify.Types.HCChainHasHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2625
   (cls (K0 + 190) (P) ⟶ .real ⟶ P, w!"\\operatorname{homology}", w!"Leanify.Types.HCChainHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2626
   (cls (K0 + 190) (P) ⟶ .real ⟶ P, w!"\\operatorname{cycles}", w!"Leanify.Types.HCChainCyclesOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2627
@@ -2692,7 +2692,7 @@ def table29 : List (Ty × Codes × Codes × List Ty) := [
   (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ .prop, w!"\\operatorname{QuasiIsoAt}", w!"Leanify.Types.HCChainQuasiIsoAtOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2640
   (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .prop, w!"\\operatorname{QuasiIso}", w!"Leanify.Types.HCChainQuasiIsoOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2641
   (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .prop, w!"\\operatorname{Homotopic}", w!"Leanify.Types.HCChainHomotopicOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2642
-  (P ⟶ .real ⟶ cls (K0 + 190) (P), w!"\\operatorname{single}", w!"Leanify.Types.HCChainSingleOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2643
+  (P ⟶ .real ⟶ cls (K0 + 190) (P), w!"\\operatorname{single}_{\\bullet}", w!"Leanify.Types.HCChainSingleOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2643
   (cls (K0 + 151) (P) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (K0 + 151) (Q), w!"\\operatorname{mapHomologicalComplex}", w!"Leanify.Types.HCCochainMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) P, cls (SegA4.K0 + 5) Q]),  -- C0 + 2644
   (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .prop, w!"\\operatorname{HasHomotopyCofiber}", w!"Leanify.Types.HCCochainHasCofiberOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2645
   (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (K0 + 151) (P), w!"\\operatorname{homotopyCofiber}", w!"Leanify.Types.HCCochainCofiberOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2646
@@ -2704,7 +2704,7 @@ def table29 : List (Ty × Codes × Codes × List Ty) := [
   (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), w!"\\operatorname{inr}", w!"Leanify.Types.HCChainCofiberInrOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2652
   (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .prop, w!"\\operatorname{homotopyEquivalences}", w!"Leanify.Types.HCChainHomotopyEquivOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2653
   (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (K0 + 151) (P), w!"\\operatorname{mappingCone}", w!"Leanify.Types.HCMappingConeOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2654
-  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{inr}", w!"Leanify.Types.HCMappingConeInrOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2655
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{inr}_{\\mathrm{cone}}", w!"Leanify.Types.HCMappingConeInrOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2655
   (cls (K0 + 151) (P) ⟶ .real ⟶ cls (K0 + 151) (P), w!"\\operatorname{shift}", w!"Leanify.Types.HCShiftOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2656
   (cls (K0 + 151) (P) ⟶ .real ⟶ .prop, w!"\\operatorname{IsStrictlyGE}", w!"Leanify.Types.HCStrictlyGEOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2657
   (cls (K0 + 151) (P) ⟶ .real ⟶ .prop, w!"\\operatorname{IsStrictlyLE}", w!"Leanify.Types.HCStrictlyLEOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2658
@@ -5789,7 +5789,7 @@ def table61 : List (Ty × Codes × Codes × List Ty) := [
   ((.par 0) ⟶ (.par 1), w!"\\operatorname{left}", w!"Leanify.Types.RDCommaLeftOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 3) (.par 3), .tapp (.tapp (.tapp (.tapp (.tcon (K0 + 425)) (.par 1)) (.par 2)) (.par 3)) (.par 0)]),  -- C0 + 5705
   ((.par 0) ⟶ (.par 2), w!"\\operatorname{right}", w!"Leanify.Types.RDCommaRightOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 3) (.par 3), .tapp (.tapp (.tapp (.tapp (.tcon (K0 + 425)) (.par 1)) (.par 2)) (.par 3)) (.par 0)]),  -- C0 + 5706
   (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 1)), w!"\\operatorname{proj}", w!"Leanify.Types.RDStructuredProjOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 426)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 5707
-  (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 1)), w!"\\operatorname{proj}", w!"Leanify.Types.RDCostructuredProjOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 427)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 5708
+  (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 1)), w!"\\operatorname{costructuredproj}", w!"Leanify.Types.RDCostructuredProjOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 427)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 5708
   (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 1)) (.par 0)), w!"\\operatorname{inclLeft}", w!"Leanify.Types.RDJoinLeftOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 428)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 5709
   (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 2)) (.par 0)), w!"\\operatorname{inclRight}", w!"Leanify.Types.RDJoinRightOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 428)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 5710
   (SP ⟶ .prop, w!"\\operatorname{JARootSystem}", w!"Leanify.Types.JARootSystemOf", [cls 24, cls 12 Q, clsOver 35 Q]),  -- C0 + 5711

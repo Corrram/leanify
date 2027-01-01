@@ -198,7 +198,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapCatJD39",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD39.Proofs",
  "definitions": [],
  "claims":
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDFreydOf}(X)(Y)\\land \\operatorname{JDIsFreyd}(Y,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDToFreyd}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDFreydOf}(X)(Y)\\land \\operatorname{JDIsFreyd}(Y,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDToFreyd}(X)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -233,7 +233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDFreydOf}(X)(Y)\\land \\operatorname{JDIsFreyd}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDToFreyd}(z\\mapsto \\top)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDFreydOf}(X)(Y)\\land \\operatorname{JDIsFreyd}(Y,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDToFreyd}(X)(Y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -256,7 +256,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDFreydOf}(X)(Z)\\land \\operatorname{JDIsFreyd}(Z,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDFreydQuot}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDFreydOf}(X)(Z)\\land \\operatorname{JDIsFreyd}(Z,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDFreydQuot}_{X}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -278,7 +278,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDFreydOf}(X)(Z)\\land \\operatorname{JDIsFreyd}(Z,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDFreydQuot}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{OXArrowOf}(X)(Y)\\land \\operatorname{ArrowCategory}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDFreydOf}(X)(Z)\\land \\operatorname{JDIsFreyd}(Z,X)\\Rightarrow \\operatorname{EssSurj}(\\operatorname{JDFreydQuot}_{X}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -301,7 +301,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommComonOf}(X)(Y)\\land \\operatorname{JDIsCommComon}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDComonOf}(X)(Z)\\land \\operatorname{JDIsComon}(Z,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDForgetCommComonComon}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommComonOf}(X)(Y)\\land \\operatorname{JDIsCommComon}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDComonOf}(X)(Z)\\land \\operatorname{JDIsComon}(Z,X)\\Rightarrow \\operatorname{Full}(\\operatorname{JDForgetCommComonComon}_{X}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -323,7 +323,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommComonOf}(X)(Y)\\land \\operatorname{JDIsCommComon}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDComonOf}(X)(Z)\\land \\operatorname{JDIsComon}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetCommComonComon}(s\\mapsto \\top)(s\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommComonOf}(X)(Y)\\land \\operatorname{JDIsCommComon}(Y,X)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Z)\\land \\operatorname{JDComonOf}(X)(Z)\\land \\operatorname{JDIsComon}(Z,X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{JDForgetCommComonComon}_{X}(Y)(Z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -346,7 +346,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommComonOf}(X)(Y)\\land \\operatorname{JDIsCommComon}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDComonOf}(X)(S)\\land \\operatorname{JDIsComon}(S,X)\\Rightarrow z=\\operatorname{JDTrivCommComon}(t\\mapsto \\top)\\Rightarrow \\operatorname{JDUnderCommComon}(z)((t\\mapsto \\top))=\\operatorname{JDTrivComon}(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDCommComonOf}(X)(Y)\\land \\operatorname{JDIsCommComon}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDComonOf}(X)(S)\\land \\operatorname{JDIsComon}(S,X)\\land z=\\operatorname{JDTrivCommComon}_{X}(Y)\\Rightarrow \\operatorname{JDUnderCommComon}_{X}(z)(S)=\\operatorname{JDTrivComon}_{X}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -368,7 +368,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDHopfOf}(X)(Y)\\land \\operatorname{JDIsHopf}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{HopfObj}(\\operatorname{JDHopfObj}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDHopfOf}(X)(Y)\\land \\operatorname{JDIsHopf}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{HopfObj}(\\operatorname{JDHopfObj}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -391,7 +391,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDHopfOf}(X)(Y)\\land \\operatorname{JDIsHopf}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDBimonOf}(X)(T)\\land \\operatorname{JDIsBimon}(T,X)\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T\\text{ with }a=\\operatorname{JDUnderHopfBimon}(z)((p\\mapsto \\top))\\land b=\\operatorname{JDUnderHopfBimon}(s)((p\\mapsto \\top))\\land \\operatorname{IsIsomorphic}(a)(b),\\ \\operatorname{IsIsomorphic}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDHopfOf}(X)(Y)\\land \\operatorname{JDIsHopf}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDBimonOf}(X)(T)\\land \\operatorname{JDIsBimon}(T,X)\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T\\text{ with }a=\\operatorname{JDUnderHopfBimon}_{X}(z)(T)\\land b=\\operatorname{JDUnderHopfBimon}_{X}(s)(T)\\land \\operatorname{IsIsomorphic}(a)(b),\\ \\operatorname{IsIsomorphic}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -224,7 +224,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapSortJF23",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF23.Proofs",
  "definitions": [],
  "claims":
@@ -236,7 +236,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ y=\\operatorname{TrivialTopology}(s\\mapsto \\top)\\Rightarrow \\operatorname{finer}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ y=\\operatorname{TrivialTopology}(X)\\Rightarrow \\operatorname{finer}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -258,7 +258,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\operatorname{finer}(\\operatorname{DiscreteTopology}(z\\mapsto \\top))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\operatorname{finer}(\\operatorname{DiscreteTopology}(X))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -280,7 +280,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }\\operatorname{Subcanonical}(y),\\ \\operatorname{finer}(\\operatorname{CanonicalTopology}(z\\mapsto \\top))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }\\operatorname{Subcanonical}(y),\\ \\operatorname{finer}(\\operatorname{CanonicalTopology}(X))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -302,7 +302,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }y=\\operatorname{CanonicalTopology}(z\\mapsto \\top),\\ \\operatorname{Subcanonical}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }y=\\operatorname{CanonicalTopology}(X),\\ \\operatorname{Subcanonical}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -324,7 +324,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }y=\\operatorname{TrivialTopology}(z\\mapsto \\top),\\ \\operatorname{EnoughPoints}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }y=\\operatorname{TrivialTopology}(X),\\ \\operatorname{EnoughPoints}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -368,7 +368,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\operatorname{AtomicTopology}((z\\mapsto \\top))=\\operatorname{DenseTopology}(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\operatorname{AtomicTopology}(X)=\\operatorname{DenseTopology}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -391,7 +391,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\operatorname{IsPretopology}(\\operatorname{FinitePrecoverage}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\operatorname{IsPretopology}(\\operatorname{FinitePrecoverage}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -413,7 +413,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\operatorname{IsPretopology}(\\operatorname{TrivialPretopology}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\operatorname{IsPretopology}(\\operatorname{TrivialPretopology}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -435,7 +435,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\operatorname{PreToGrothendieck}(\\operatorname{TrivialPretopology}(z\\mapsto \\top))=\\operatorname{TrivialTopology}(z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\operatorname{PreToGrothendieck}(\\operatorname{TrivialPretopology}(X))=\\operatorname{TrivialTopology}(X)",
    "rank": 0,
    "premises": [],
    "note": "",

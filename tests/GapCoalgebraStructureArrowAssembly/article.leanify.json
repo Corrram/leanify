@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoalgebraStructureArrowAssembly",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoalgebraStructureArrowAssembly.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CoalgebraStArAsQMapped}=\\operatorname{CoalgebraStArAsQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCoalgebraStArAsQInputOf}(X),\\ \\operatorname{CoalgebraStArAsQMapped}(y)=\\operatorname{CoalgebraStArAsQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

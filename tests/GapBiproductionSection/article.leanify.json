@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBiproductionSection",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBiproductionSection.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3199QMapped}=\\operatorname{NewCat3199QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3199QInputOf}(X),\\ \\operatorname{NewCat3199QMapped}(y)=\\operatorname{NewCat3199QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

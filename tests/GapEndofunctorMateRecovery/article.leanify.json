@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEndofunctorMateRecovery",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEndofunctorMateRecovery.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{EnMtRcQRecovered}=\\operatorname{EnMtRcQOriginal}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEnMtRcQInputOf}(X),\\ \\operatorname{EnMtRcQRecovered}(y)=\\operatorname{EnMtRcQOriginal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

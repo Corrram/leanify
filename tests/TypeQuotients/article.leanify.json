@@ -289,7 +289,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "TypeQuotients",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "TypeQuotients.Proofs",
  "definitions": [],
  "claims":
@@ -302,7 +302,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }y\\trianglelefteq (z\\mapsto \\top),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{GroupHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ (\\forall t\\in Z,\\ \\forall a\\in Z,\\ t\\,a=a\\,t)\\Leftrightarrow (\\forall t\\in X,\\ \\forall a\\in X,\\ y(t\\,a\\,t^{-1}\\,a^{-1}))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }y\\trianglelefteq X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{GroupHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ (\\forall t\\in Z,\\ \\forall a\\in Z,\\ t\\,a=a\\,t)\\Leftrightarrow (\\forall t\\in X,\\ \\forall a\\in X,\\ y(t\\,a\\,t^{-1}\\,a^{-1}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -325,7 +325,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{RingHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\operatorname{IsDomain}(Z)\\Leftrightarrow \\operatorname{PrimeIdeal}_{a\\mapsto \\top}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{RingHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\operatorname{IsDomain}(Z)\\Leftrightarrow \\operatorname{PrimeIdeal}_{X}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -348,7 +348,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }y\\trianglelefteq (z\\mapsto \\top),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{GroupHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\lvert (t\\mapsto \\top)\\rvert=[(t\\mapsto \\top):y]",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }y\\trianglelefteq X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{GroupHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\lvert Z\\rvert=[X:y]",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -372,7 +372,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }y\\trianglelefteq (z\\mapsto \\top),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{GroupHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ t\\,a=a\\,t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }y\\trianglelefteq X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{GroupHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ t\\,a=a\\,t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -395,7 +395,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }y\\trianglelefteq (z\\mapsto \\top),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{GroupHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\forall t\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(t),\\ t(1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }y\\trianglelefteq X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{GroupHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\forall t\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(t),\\ t(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -418,7 +418,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }y\\trianglelefteq (z\\mapsto \\top),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{GroupHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\operatorname{IsCyclic}(X)\\Rightarrow \\operatorname{IsCyclic}(Z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }y\\trianglelefteq X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{GroupHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\operatorname{IsCyclic}(X)\\Rightarrow \\operatorname{IsCyclic}(Z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -440,7 +440,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{RingHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\operatorname{IsAField}(Z)\\Leftrightarrow \\operatorname{MaximalIdeal}_{a\\mapsto \\top}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{RingHom}(s)\\land \\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\ker(s)(a)\\Leftrightarrow y(a)),\\ \\operatorname{IsAField}(Z)\\Leftrightarrow \\operatorname{MaximalIdeal}_{X}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -462,7 +462,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{IsAField}(X)\\Rightarrow \\operatorname{IsDomain}(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsAField}(X)\\Rightarrow \\operatorname{IsDomain}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -483,7 +483,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{T1Space}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Closed}((z\\mapsto z=y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{T1Space}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Closed}(s\\mapsto s=y)",
    "rank": 0,
    "premises": [],
    "note": "",

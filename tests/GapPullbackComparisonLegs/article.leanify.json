@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPullbackComparisonLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPullbackComparisonLegs.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PullbackCpLgQMapped}=\\operatorname{PullbackCpLgQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPullbackCpLgQInputOf}(X),\\ \\operatorname{PullbackCpLgQMapped}(y)=\\operatorname{PullbackCpLgQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

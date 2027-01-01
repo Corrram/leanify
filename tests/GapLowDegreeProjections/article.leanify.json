@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapLowDegreeProjections",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapLowDegreeProjections.Proofs",
  "definitions": [],
  "claims":

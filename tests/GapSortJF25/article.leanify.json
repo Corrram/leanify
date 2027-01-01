@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortJF25",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF25.Proofs",
  "definitions": [],
  "claims":
@@ -216,7 +216,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPrecoverageOf}(X),\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{OYOverOf}(X)(S)\\land \\operatorname{Slice}(z)\\Rightarrow \\operatorname{PreComposition}(y)\\Rightarrow \\operatorname{PreComposition}(\\operatorname{OverPrecoverage}(y)(t\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPrecoverageOf}(X),\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{OYOverOf}(X)(S)\\land \\operatorname{Slice}_{S}(z)\\land \\operatorname{PreComposition}(y)\\Rightarrow \\operatorname{PreComposition}(\\operatorname{OverPrecoverage}(y)(S))",
    "rank": 0,
    "premises": [],
    "note": "",

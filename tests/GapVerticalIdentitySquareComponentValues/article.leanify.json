@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapVerticalIdentitySquareComponentValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapVerticalIdentitySquareComponentValues.Proofs",
  "definitions": [],
  "claims":

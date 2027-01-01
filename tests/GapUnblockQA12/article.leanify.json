@@ -211,7 +211,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockQA12",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockQA12.Proofs",
  "definitions": [],
  "claims":
@@ -223,7 +223,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{List}(Y),\\ \\operatorname{QAExteriorMulti}(z)=\\operatorname{QAExteriorMulti}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{List}(Y),\\ \\operatorname{QAExteriorMulti}_{X}(z)=\\operatorname{QAExteriorMulti}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -245,7 +245,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{QAExteriorPower}(1)(\\operatorname{QAExteriorIota}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{QAExteriorPower}(1)(\\operatorname{QAExteriorIota}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -269,7 +269,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{ExteriorAlgebra}(X)(Y)\\text{ with }\\operatorname{QAIsEX}(s),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(T)\\land \\operatorname{Module}(X)(T)\\Rightarrow \\forall a\\in Y\\to T\\text{ with }\\operatorname{Linear}(a),\\ s=\\operatorname{QAExteriorIota}(z)\\Rightarrow \\operatorname{QAExteriorMap}(s)(a)=\\operatorname{QAExteriorIota}(a(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{ExteriorAlgebra}(X)(Y)\\text{ with }\\operatorname{QAIsEX}(s),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(T)\\land \\operatorname{Module}(X)(T)\\Rightarrow \\forall a\\in Y\\to T\\text{ with }\\operatorname{Linear}_{X}(a),\\ s=\\operatorname{QAExteriorIota}_{X}(z)\\Rightarrow \\operatorname{QAExteriorMap}(s)(a)=\\operatorname{QAExteriorIota}_{X}(a(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -292,7 +292,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{List}(Y),\\ \\operatorname{QATensorMulti}(z)=\\operatorname{QATensorMulti}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{List}(Y),\\ \\operatorname{QATensorMulti}_{X}(z)=\\operatorname{QATensorMulti}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{TensorAlgebra}(X)(Y)\\text{ with }\\operatorname{QAIsTA}(a),\\ a=\\operatorname{QATensorIota}(t)\\Rightarrow \\operatorname{QATensorLift}(a)(s)=s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}_{X}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{TensorAlgebra}(X)(Y)\\text{ with }\\operatorname{QAIsTA}(a),\\ a=\\operatorname{QATensorIota}_{X}(t)\\Rightarrow \\operatorname{QATensorLift}(a)(s)=s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -339,7 +339,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{ExteriorAlgebra}(X)(Y)\\text{ with }\\operatorname{QAIsEX}(a),\\ (\\forall b\\in Y,\\ s(b)\\,s(b)=0)\\Rightarrow a=\\operatorname{QAExteriorIota}(t)\\Rightarrow \\operatorname{QAExteriorLift}(a)(s)=s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Linear}_{X}(s),\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{ExteriorAlgebra}(X)(Y)\\text{ with }\\operatorname{QAIsEX}(a),\\ (\\forall b\\in Y,\\ s(b)\\,s(b)=0)\\land a=\\operatorname{QAExteriorIota}_{X}(t)\\Rightarrow \\operatorname{QAExteriorLift}(a)(s)=s(t)",
    "rank": 0,
    "premises": [],
    "note": "",

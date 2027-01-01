@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapQuaternionCoordinatePairs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapQuaternionCoordinatePairs.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{ClassicalQuaternionTuple}=\\operatorname{ClassicalQuaternionProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Quaternion}(X),\\ \\operatorname{ClassicalQuaternionTuple}(y)=\\operatorname{ClassicalQuaternionProduct}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{ClassicalQuaternionOpposite}=\\operatorname{ClassicalQuaternionStar}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Quaternion}(X),\\ \\operatorname{ClassicalQuaternionOpposite}(y)=\\operatorname{ClassicalQuaternionStar}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -189,7 +189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{GeneralQuaternionTuple}=\\operatorname{GeneralQuaternionProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{GeneralQuaternionData}(X),\\ \\operatorname{GeneralQuaternionTuple}(y)=\\operatorname{GeneralQuaternionProduct}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{GeneralQuaternionAdditive}=\\operatorname{GeneralQuaternionProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{GeneralQuaternionData}(X),\\ \\operatorname{GeneralQuaternionAdditive}(y)=\\operatorname{GeneralQuaternionProduct}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -233,7 +233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{GeneralQuaternionOpposite}=\\operatorname{GeneralQuaternionStar}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{GeneralQuaternionData}(X),\\ \\operatorname{GeneralQuaternionOpposite}(y)=\\operatorname{GeneralQuaternionStar}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

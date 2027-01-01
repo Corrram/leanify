@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPullingBackModuleCharacters",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPullingBackModuleCharacters.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{ModuleCharacterPullback}=\\operatorname{ModuleCharacterComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{ModuleCharacterInput}(X)(Y),\\ \\operatorname{ModuleCharacterPullback}(z)=\\operatorname{ModuleCharacterComposite}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

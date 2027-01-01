@@ -289,7 +289,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapCatVZ8",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatVZ8.Proofs",
  "definitions": [],
  "claims":
@@ -371,7 +371,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{EpiWithInjectiveKernel}(t\\mapsto \\top)(s)\\Rightarrow \\operatorname{Epi}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{EpiWithInjectiveKernel}(X)(s)\\Rightarrow \\operatorname{Epi}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -393,7 +393,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\operatorname{IsMultiplicative}(\\operatorname{ConcInjective}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\operatorname{IsMultiplicative}(\\operatorname{ConcInjective}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -415,7 +415,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\operatorname{IsMultiplicative}(\\operatorname{ConcSurjective}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\operatorname{IsMultiplicative}(\\operatorname{ConcSurjective}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -437,7 +437,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\operatorname{IsMultiplicative}(\\operatorname{ConcBijective}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\operatorname{IsMultiplicative}(\\operatorname{ConcBijective}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -460,7 +460,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{ConcInjective}(t\\mapsto \\top)(s)\\Rightarrow \\operatorname{Mono}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{ConcInjective}(X)(s)\\Rightarrow \\operatorname{Mono}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -483,7 +483,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{ConcSurjective}(t\\mapsto \\top)(s)\\Rightarrow \\operatorname{Epi}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{SmallConcreteCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{ConcSurjective}(X)(s)\\Rightarrow \\operatorname{Epi}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -506,7 +506,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{FinPresMorphisms}(t\\mapsto \\top)(s)\\Rightarrow \\operatorname{FinPresMorphisms}(t\\mapsto \\top)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{FinPresMorphisms}(X)(s)\\Rightarrow \\operatorname{FinPresMorphisms}(X)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -528,7 +528,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StableUnderInfiniteComposition}(\\operatorname{isomorphisms}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StableUnderInfiniteComposition}(\\operatorname{isomorphisms}(X))",
    "rank": 0,
    "premises": [],
    "note": "",

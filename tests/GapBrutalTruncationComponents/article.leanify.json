@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBrutalTruncationComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBrutalTruncationComponents.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{BrutalTruncationGEMap}=\\operatorname{BrutalTruncationGEGraded}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{BrutalTruncationInput}(X),\\ \\operatorname{BrutalTruncationGEMap}(y)=\\operatorname{BrutalTruncationGEGraded}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{BrutalTruncationLEMap}=\\operatorname{BrutalTruncationLEGraded}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{BrutalTruncationInput}(X),\\ \\operatorname{BrutalTruncationLEMap}(y)=\\operatorname{BrutalTruncationLEGraded}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

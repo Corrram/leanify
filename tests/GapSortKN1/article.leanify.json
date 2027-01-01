@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapSortKN1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortKN1.Proofs",
  "definitions": [],
  "claims":
@@ -567,7 +567,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in \\operatorname{Sym2}(X)\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in \\operatorname{Sym2}(X),\\ z(s)\\Leftrightarrow \\operatorname{Sym2.diagSet}(t\\mapsto \\top)(s)),\\ z(\\operatorname{Sym2.diag}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in \\operatorname{Sym2}(X)\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in \\operatorname{Sym2}(X),\\ z(s)\\Leftrightarrow \\operatorname{Sym2.diagSet}(X)(s)),\\ z(\\operatorname{Sym2.diag}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

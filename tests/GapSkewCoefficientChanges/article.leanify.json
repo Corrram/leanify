@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSkewCoefficientChanges",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSkewCoefficientChanges.Proofs",
  "definitions": [],
  "claims":
@@ -80,7 +80,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{SkewCoefficientZero}=\\operatorname{SkewCoefficientErasure}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedSkewCoefficient}(X),\\ \\operatorname{SkewCoefficientZero}(y)=\\operatorname{SkewCoefficientErasure}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

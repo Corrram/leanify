@@ -1,4 +1,4 @@
-tests/GapSortS3/article.tex:15:19: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{card}(\operatorname{Multiset.zero}(y\mapsto \top))=0
+tests/GapSortS3/article.tex:15:19: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{card}(\operatorname{Multiset.zero}(X))=0
 tests/GapSortS3/article.tex:19:102: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in \operatorname{Multiset}(X),\ \operatorname{card}(\operatorname{Multiset.map}(s)(z))=\operatorname{card}(s)
 tests/GapSortS3/article.tex:23:124: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{Multiset}(X),\ \forall z\in X,\ \forall s\in \mathbb{R}\text{ with }s=\operatorname{Multiset.count}(z)(y),\ \operatorname{mem}(y)(z)\Leftrightarrow 0<s
 tests/GapSortS3/article.tex:27:116: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{Multiset}(X),\ \forall z\in X,\ \forall s\in \mathbb{R}\text{ with }s=\operatorname{card}(y),\ \operatorname{card}(\operatorname{Multiset.cons}(y)(z))=s+1

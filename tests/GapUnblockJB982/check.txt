@@ -1,4 +1,4 @@
-tests/GapUnblockJB982/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{prebundleAtlasValue}=\operatorname{prebundleAtlasBase}
+tests/GapUnblockJB982/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBPrebundleAtlasOf}(X),\ \operatorname{prebundleAtlasValue}(y)=\operatorname{prebundleAtlasBase}(y)
 tests/GapUnblockJB982/article.tex:19:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBPrebundleAtlasOf}(X),\ \operatorname{prebundleAtlasContinuous}(y)
 tests/GapUnblockJB982/article.tex:23:85: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBPrebundleAtlasOf}(X),\ \operatorname{prebundleAtlasForget}(y)
 tests/GapUnblockJB982/article.tex: 0 definitions, 3 claims

@@ -1655,7 +1655,7 @@
    "start": 6993,
    "outcome": "failed",
    "message":
-   "not read: a contradiction without a hypothesis: say what is assumed (Suppose, for contradiction, that …)",
+   "not read: the assumption that this contradiction refutes is not read: write it in other words (Suppose, for contradiction, that …)",
    "line": 264,
    "label": "",
    "index": 125,
@@ -1681,7 +1681,7 @@
    "code": 13}],
  "notDefined": [],
  "namespace": "Arguments",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "Arguments.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -1815,7 +1815,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\Rightarrow x<y\\Rightarrow 0<y-x",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\land x<y\\Rightarrow 0<y-x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1836,7 +1836,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\Rightarrow x<y\\Rightarrow 0<y+x\\Rightarrow {y}^{2}-{x}^{2}=(y-x)\\,(y+x)\\land 0<(y-x)\\,(y+x)",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\land x<y\\land 0<y+x\\Rightarrow {y}^{2}-{x}^{2}=(y-x)\\,(y+x)\\land 0<(y-x)\\,(y+x)",
    "rank": 1,
    "premises": [5],
    "note": "",
@@ -2203,7 +2203,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\Rightarrow x<y\\Rightarrow 0<y+x",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\land x<y\\Rightarrow 0<y+x",
    "rank": 1,
    "premises": [23],
    "note": "",
@@ -2224,7 +2224,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\Rightarrow x<y\\Rightarrow 0<y-x",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\land x<y\\Rightarrow 0<y-x",
    "rank": 2,
    "premises": [23, 24],
    "note": "",
@@ -2245,7 +2245,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\Rightarrow x<y\\Rightarrow {y}^{2}-{x}^{2}=(y-x)\\,(y+x)\\land 0<(y-x)\\,(y+x)",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ 0<x\\land x<y\\Rightarrow {y}^{2}-{x}^{2}=(y-x)\\,(y+x)\\land 0<(y-x)\\,(y+x)",
    "rank": 3,
    "premises": [23, 24, 25],
    "note": "",
@@ -2326,7 +2326,8 @@
    "role": "proof step",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }x<0,\\ {x}^{2}=-x\\,(-x)\\land 0<-x\\,(-x)",
+   "reading":
+   "\\forall x\\in \\mathbb{R}\\text{ with }x<0,\\ {x}^{2}=(-x)\\,(-x)\\land 0<(-x)\\,(-x)",
    "rank": 2,
    "premises": [28, 29],
    "note": "",
@@ -2575,7 +2576,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ x\\le {x}^{2}\\Rightarrow x+1\\in \\mathbb{Z}\\land 0<x+1\\Rightarrow x+1\\le {(x+1)}^{2}",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ x\\le {x}^{2}\\land x+1\\in \\mathbb{Z}\\land 0<x+1\\Rightarrow x+1\\le {(x+1)}^{2}",
    "rank": 3,
    "premises": [39, 40, 41],
    "note": "",
@@ -2658,7 +2659,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ 2\\le x\\Rightarrow (x-1\\in \\mathbb{Z}\\land 0<x-1\\Rightarrow 2\\,(x-1)\\le {(x-1)}^{2}+1)\\Rightarrow 2\\,(x-1)\\le {(x-1)}^{2}+1",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ 2\\le x\\land (x-1\\in \\mathbb{Z}\\land 0<x-1\\Rightarrow 2\\,(x-1)\\le {(x-1)}^{2}+1)\\Rightarrow 2\\,(x-1)\\le {(x-1)}^{2}+1",
    "rank": 2,
    "premises": [44, 45],
    "note": "",
@@ -2680,7 +2681,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ 2\\le x\\Rightarrow (x-1\\in \\mathbb{Z}\\land 0<x-1\\Rightarrow 2\\,(x-1)\\le {(x-1)}^{2}+1)\\Rightarrow 2\\,x\\le {(x-1)}^{2}+3",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ 2\\le x\\land (x-1\\in \\mathbb{Z}\\land 0<x-1\\Rightarrow 2\\,(x-1)\\le {(x-1)}^{2}+1)\\Rightarrow 2\\,x\\le {(x-1)}^{2}+3",
    "rank": 3,
    "premises": [44, 45, 46],
    "note": "",
@@ -2702,7 +2703,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ 2\\le x\\Rightarrow (x-1\\in \\mathbb{Z}\\land 0<x-1\\Rightarrow 2\\,(x-1)\\le {(x-1)}^{2}+1)\\Rightarrow {(x-1)}^{2}+3={x}^{2}-2\\,x+4\\land {x}^{2}-2\\,x+4\\le {x}^{2}+1",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ 2\\le x\\land (x-1\\in \\mathbb{Z}\\land 0<x-1\\Rightarrow 2\\,(x-1)\\le {(x-1)}^{2}+1)\\Rightarrow {(x-1)}^{2}+3={x}^{2}-2\\,x+4\\land {x}^{2}-2\\,x+4\\le {x}^{2}+1",
    "rank": 4,
    "premises": [44, 45, 46, 47],
    "note": "",
@@ -2739,18 +2740,20 @@
   {"step": "standard",
    "status": "text",
    "sentence": 96,
-   "satisfiable": "∃ x, (isInt x ∧ 0 < x) ∧ ∀ x_1 < x, isInt x_1 ∧ 0 < x_1 → 1 ≤ x_1",
+   "satisfiable":
+   "∃ x,\n  (isInt x ∧ 0 < x) ∧\n    ∀ (x_1 : ℝ), isInt x_1 ∧ x_1 < x → isInt x_1 ∧ 0 < x_1 → 1 ≤ x_1",
    "role": "proof step",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ (\\forall y\\in \\mathbb{R}\\text{ with }y<x,\\ y\\in \\mathbb{Z}\\land 0<y\\Rightarrow 1\\le y)\\Rightarrow 1\\le x",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ (\\forall y\\in \\mathbb{Z}\\text{ with }y<x,\\ y\\in \\mathbb{Z}\\land 0<y\\Rightarrow 1\\le y)\\Rightarrow 1\\le x",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "Arguments.Proofs",
    "meaningful": "True",
-   "lean": "∀ (x : ℝ), isInt x ∧ 0 < x → (∀ x_2 < x, isInt x_2 ∧ 0 < x_2 → 1 ≤ x_2) → 1 ≤ x",
+   "lean":
+   "∀ (x : ℝ),\n  isInt x ∧ 0 < x →\n    (∀ (x_2 : ℝ), isInt x_2 ∧ x_2 < x → isInt x_2 ∧ 0 < x_2 → 1 ≤ x_2) → 1 ≤ x",
    "justification": "Arguments.Proofs.proof50",
    "index": 50,
    "hypothesesOf": 50,

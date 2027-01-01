@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAbelianArrowImages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAbelianArrowImages.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{AbArIZQImage}=\\operatorname{AbArIZQUnderlyingImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFArSgZQObjectOf}(X),\\ \\operatorname{AbArIZQImage}(y)=\\operatorname{AbArIZQUnderlyingImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{AbArIZQCoimage}=\\operatorname{AbArIZQUnderlyingCoimage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFArSgZQObjectOf}(X),\\ \\operatorname{AbArIZQCoimage}(y)=\\operatorname{AbArIZQUnderlyingCoimage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{AbArIZQComparison}=\\operatorname{AbArIZQComponent}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFArSgZQObjectOf}(X),\\ \\operatorname{AbArIZQComparison}(y)=\\operatorname{AbArIZQComponent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -706,7 +706,7 @@
    "claims": [24]}],
  "notDefined": [],
  "namespace": "GapDomains",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDomains.Proofs",
  "definitions": [],
  "claims":
@@ -718,7 +718,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ \\gcd(y)(0)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{euclgcd}(y)(0)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -739,7 +739,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{lcm}(y)(0)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{eucllcm}(y)(0)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -824,7 +824,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{InvolutiveNeg}(X)\\Rightarrow \\forall y\\in X,\\ --y=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{InvolutiveNeg}(X)\\Rightarrow \\forall y\\in X,\\ -(-y)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -866,7 +866,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\land \\operatorname{HasDistribNeg}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ -y\\,z=-(y\\,z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\land \\operatorname{HasDistribNeg}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ (-y)\\,z=-(y\\,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1145,7 +1145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{MixedCharZero}(5)\\Rightarrow \\forall y\\in X,\\ y+0=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{MixedCharZero}_{X}(5)\\Rightarrow \\forall y\\in X,\\ y+0=y",
    "rank": 0,
    "premises": [],
    "note": "",

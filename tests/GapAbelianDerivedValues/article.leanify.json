@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapAbelianDerivedValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAbelianDerivedValues.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ADVLeftValue}=\\operatorname{ADVLeftHomology}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFADVLeftDataOf}(X),\\ \\operatorname{ADVLeftValue}(y)=\\operatorname{ADVLeftHomology}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\operatorname{ADVRightValue}=\\operatorname{ADVRightHomology}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\operatorname{JFADVRightDataOf}(X),\\ \\operatorname{ADVRightValue}(y)=\\operatorname{ADVRightHomology}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

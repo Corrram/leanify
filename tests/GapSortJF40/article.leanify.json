@@ -185,7 +185,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSortJF40",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF40.Proofs",
  "definitions": [],
  "claims":
@@ -264,7 +264,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{JFVariableChangeOf}(X),\\ \\forall q\\in X,\\ \\forall w\\in X,\\ \\operatorname{Unit}_{m\\mapsto \\top}(s)\\Rightarrow p=\\operatorname{VCMk}(s)(t)(a)(b)\\Rightarrow z=\\operatorname{VCApply}(y)(p)\\land q=\\operatorname{WDiscriminant}(z)\\land w=\\operatorname{WDiscriminant}(y)\\Rightarrow {s}^{12}\\,q=w",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{JFVariableChangeOf}(X),\\ \\forall q\\in X,\\ \\forall w\\in X,\\ \\operatorname{Unit}_{X}(s)\\land p=\\operatorname{VCMk}(s)(t)(a)(b)\\land z=\\operatorname{VCApply}(y)(p)\\land q=\\operatorname{WDiscriminant}(z)\\land w=\\operatorname{WDiscriminant}(y)\\Rightarrow {s}^{12}\\,q=w",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -288,7 +288,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{JFVariableChangeOf}(X),\\ \\forall q\\in X,\\ \\forall w\\in X,\\ \\operatorname{Unit}_{m\\mapsto \\top}(s)\\Rightarrow p=\\operatorname{VCMk}(s)(t)(a)(b)\\Rightarrow z=\\operatorname{VCApply}(y)(p)\\land q=\\operatorname{WCoeff}(1)(z)\\land w=\\operatorname{WCoeff}(1)(y)\\Rightarrow s\\,q=w+2\\,a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall z\\in \\operatorname{JFWeierstrassCurveOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{JFVariableChangeOf}(X),\\ \\forall q\\in X,\\ \\forall w\\in X,\\ \\operatorname{Unit}_{X}(s)\\land p=\\operatorname{VCMk}(s)(t)(a)(b)\\land z=\\operatorname{VCApply}(y)(p)\\land q=\\operatorname{WCoeff}(1)(z)\\land w=\\operatorname{WCoeff}(1)(y)\\Rightarrow s\\,q=w+2\\,a",
    "rank": 0,
    "premises": [],
    "note": "",

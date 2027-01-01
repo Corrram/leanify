@@ -913,7 +913,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapTuplesMatrices1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTuplesMatrices1.Proofs",
  "definitions": [],
  "claims":
@@ -972,7 +972,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\operatorname{LinearOrder}(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to X,\\ \\forall b\\in Y\\to Z\\to X\\text{ with }(\\forall p\\in Y,\\ \\forall q\\in Z,\\ b(p,q)=(m\\mapsto \\operatorname{rectVandermonde}(t)(a))(w\\mapsto \\top)(p)(q)),\\ b=b",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\operatorname{LinearOrder}(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to X,\\ \\forall b\\in Y\\to Z\\to X\\text{ with }(\\forall p\\in Y,\\ \\forall q\\in Z,\\ b(p,q)=\\operatorname{rectVandermonde}(t)(a)(p)(q)),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -994,7 +994,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\operatorname{vandermonde}=\\operatorname{vandermonde}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y\\to X,\\ \\operatorname{vandermonde}(s)=\\operatorname{vandermonde}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1016,7 +1016,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\operatorname{projVandermonde}=\\operatorname{projVandermonde}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y\\to X,\\ \\operatorname{projVandermonde}(s)=\\operatorname{projVandermonde}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1039,7 +1039,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in \\operatorname{Polynomial}(X),\\ \\forall t\\in \\operatorname{Polynomial}(X),\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\forall b\\in \\mathbb{R}\\text{ with }b\\in \\mathbb{Z}\\land 0\\le b,\\ ((w,k,m)\\mapsto \\operatorname{sylvester}(s)(t)(w)(k))(a)(b)(p\\mapsto \\top)=((w,k,m)\\mapsto \\operatorname{sylvester}(s)(t)(w)(k))(a)(b)(p\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in \\operatorname{Polynomial}(X),\\ \\forall t\\in \\operatorname{Polynomial}(X),\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\forall b\\in \\mathbb{R}\\text{ with }b\\in \\mathbb{Z}\\land 0\\le b,\\ \\operatorname{sylvester}_{Y}(s)(t)(a)(b)=\\operatorname{sylvester}_{Y}(s)(t)(a)(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1061,7 +1061,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in \\operatorname{Polynomial}(X),\\ \\operatorname{sylvesterDeriv}(s)=\\operatorname{sylvesterDeriv}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in \\operatorname{Polynomial}(X),\\ \\operatorname{sylvesterDeriv}_{Y}(s)=\\operatorname{sylvesterDeriv}_{Y}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1150,7 +1150,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\lvert (z\\mapsto \\top)\\rvert=x\\Rightarrow \\forall z\\in Y\\to Y\\to \\mathbb{R}\\text{ with }\\operatorname{SimplyLaced}(z),\\ \\operatorname{SimplyLaced}(z)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\lvert Y\\rvert=x\\Rightarrow \\forall z\\in Y\\to Y\\to \\mathbb{R}\\text{ with }\\operatorname{SimplyLaced}(z),\\ \\operatorname{SimplyLaced}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1173,7 +1173,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\lvert (s\\mapsto \\top)\\rvert=x\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Fintype}(S)\\land \\operatorname{DecidableEq}(S)\\land \\lvert (t\\mapsto \\top)\\rvert=y\\Rightarrow \\forall t\\in Z\\to S\\to \\mathbb{R},\\ \\forall a\\in \\mathbb{R}\\text{ with }a=\\operatorname{den}(t),\\ 0\\le a",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\lvert Z\\rvert=x\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Fintype}(S)\\land \\operatorname{DecidableEq}(S)\\land \\lvert S\\rvert=y\\Rightarrow \\forall t\\in Z\\to S\\to \\mathbb{R},\\ \\forall a\\in \\mathbb{R}\\text{ with }a=\\operatorname{den}(t),\\ 0\\le a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1196,7 +1196,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\lvert (s\\mapsto \\top)\\rvert=x\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Fintype}(S)\\land \\operatorname{DecidableEq}(S)\\land \\lvert (t\\mapsto \\top)\\rvert=y\\Rightarrow \\forall t\\in Z\\to S\\to \\mathbb{R},\\ \\forall a\\text{ with }a=\\operatorname{num}(t),\\ a=a",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\land \\lvert Z\\rvert=x\\Rightarrow \\forall S\\in \\mathrm{Type},\\ \\operatorname{Fintype}(S)\\land \\operatorname{DecidableEq}(S)\\land \\lvert S\\rvert=y\\Rightarrow \\forall t\\in Z\\to S\\to \\mathbb{R},\\ \\forall a\\text{ with }a=\\operatorname{num}(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",

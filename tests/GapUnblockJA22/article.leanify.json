@@ -211,7 +211,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapUnblockJA22",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA22.Proofs",
  "definitions": [],
  "claims":
@@ -224,7 +224,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Ring}(S)\\land \\operatorname{MulSemiringAction}(X)(S)\\Rightarrow \\forall t\\in \\operatorname{JASkewAlg}(X)(S),\\ \\forall a\\in \\operatorname{JASkewAlg}(X)(S)\\text{ with }t=\\operatorname{JASkewOf}(y)\\land a=\\operatorname{JASkewOf}(z),\\ \\operatorname{JASkewMul}(t)(a)=\\operatorname{JASkewOf}(y\\,z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Ring}(S)\\land \\operatorname{MulSemiringAction}(X)(S)\\Rightarrow \\forall t\\in \\operatorname{JASkewAlg}(X)(S),\\ \\forall a\\in \\operatorname{JASkewAlg}(X)(S)\\text{ with }t=\\operatorname{JASkewOf}_{S}(y)\\land a=\\operatorname{JASkewOf}_{S}(z),\\ \\operatorname{JASkewMul}(t)(a)=\\operatorname{JASkewOf}_{S}(y\\,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -247,7 +247,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{MulSemiringAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{JASkewAlg}(X)(Y),\\ \\forall a\\in \\operatorname{JASkewAlg}(X)(Y)\\text{ with }t=\\operatorname{JASkewOf}(z)\\land a=\\operatorname{JASkewSingle}(1)(s),\\ \\operatorname{JASkewMul}(t)(a)=\\operatorname{JASkewSingle}(z)(z\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{MulSemiringAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{JASkewAlg}(X)(Y),\\ \\forall a\\in \\operatorname{JASkewAlg}(X)(Y)\\text{ with }t=\\operatorname{JASkewOf}_{Y}(z)\\land a=\\operatorname{JASkewSingle}(1)(s),\\ \\operatorname{JASkewMul}(t)(a)=\\operatorname{JASkewSingle}(z)(z\\,s)",
    "rank": 0,
    "premises": [],
    "note": "",

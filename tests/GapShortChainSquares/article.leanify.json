@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapShortChainSquares",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapShortChainSquares.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ShChSqQLeft}=\\operatorname{ShChSqQGivenLeft}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFShChSqQInputOf}(X),\\ \\operatorname{ShChSqQLeft}(y)=\\operatorname{ShChSqQGivenLeft}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ShChSqQRight}=\\operatorname{ShChSqQGivenRight}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFShChSqQInputOf}(X),\\ \\operatorname{ShChSqQRight}(y)=\\operatorname{ShChSqQGivenRight}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

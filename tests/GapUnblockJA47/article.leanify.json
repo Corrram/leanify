@@ -432,7 +432,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockJA47",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA47.Proofs",
  "definitions": [],
  "claims":
@@ -445,7 +445,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JARayOf}(X)(Y),\\ \\forall s\\in \\operatorname{JARayOf}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in X\\text{ with }0<b,\\ a=b\\,t\\Rightarrow \\operatorname{JARaySpannedBy}(t)(z)\\land \\operatorname{JARaySpannedBy}(a)(s)\\Rightarrow z=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{JARayOf}(X)(Y),\\ \\forall s\\in \\operatorname{JARayOf}(X)(Y),\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\forall b\\in X\\text{ with }0<b,\\ a=b\\,t\\land \\operatorname{JARaySpannedBy}(t)(z)\\land \\operatorname{JARaySpannedBy}(a)(s)\\Rightarrow z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -561,7 +561,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{JADivisibleHullOf}(X),\\ \\forall z\\in \\operatorname{JADivisibleHullOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{N},\\ \\forall a\\in \\mathbb{N},\\ 0<t\\Rightarrow 0<a\\Rightarrow t\\cdot s=0\\Rightarrow y=\\operatorname{JADivisibleHullMk}(s)(a)\\Rightarrow \\operatorname{JADivisibleHullAdd}(y)(z)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{JADivisibleHullOf}(X),\\ \\forall z\\in \\operatorname{JADivisibleHullOf}(X),\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{N},\\ \\forall a\\in \\mathbb{N},\\ 0<t\\land 0<a\\land t\\cdot s=0\\land y=\\operatorname{JADivisibleHullMk}(s)(a)\\Rightarrow \\operatorname{JADivisibleHullAdd}(y)(z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -585,7 +585,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in \\operatorname{JADivisibleHullOf}(X),\\ \\forall a\\in \\operatorname{JADivisibleHullOf}(X),\\ 0<s\\Rightarrow y\\le z\\Rightarrow t=\\operatorname{JADivisibleHullMk}(y)(s)\\land a=\\operatorname{JADivisibleHullMk}(z)(s)\\Rightarrow \\operatorname{JADivisibleHullLe}(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in \\operatorname{JADivisibleHullOf}(X),\\ \\forall a\\in \\operatorname{JADivisibleHullOf}(X),\\ 0<s\\land y\\le z\\land t=\\operatorname{JADivisibleHullMk}(y)(s)\\land a=\\operatorname{JADivisibleHullMk}(z)(s)\\Rightarrow \\operatorname{JADivisibleHullLe}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

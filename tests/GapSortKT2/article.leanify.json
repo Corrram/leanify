@@ -562,7 +562,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapSortKT2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortKT2.Proofs",
  "definitions": [],
  "claims":
@@ -573,7 +573,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in [0,\\infty],\\ <(\\operatorname{LpAddConst}(x))(\\infty)",
+   "reading": "\\forall x\\in [0,\\infty],\\ \\operatorname{LpAddConst}(x)<\\infty",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -594,7 +594,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{ringKrullDim}((y\\mapsto \\top))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\operatorname{ringKrullDim}(X)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -615,7 +615,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\text{ with }(\\forall z\\in X,\\ z=y),\\ \\operatorname{Order.krullDim}((z\\mapsto \\top))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\text{ with }(\\forall z\\in X,\\ z=y),\\ \\operatorname{Order.krullDim}(X)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -637,7 +637,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=0)\\Rightarrow \\operatorname{Module.length}(z\\mapsto \\top)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land (\\forall z\\in Y,\\ z=0)\\Rightarrow \\operatorname{Module.length}_{X}(Y)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -660,7 +660,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\le(\\operatorname{coveringNumber}(y)(1))(\\operatorname{encard}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{coveringNumber}(y)(1)\\le \\operatorname{encard}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -682,7 +682,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\le(\\operatorname{packingNumber}(y)(1))(\\operatorname{encard}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{packingNumber}(y)(1)\\le \\operatorname{encard}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -704,7 +704,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{chainHeight}(z\\mapsto \\bot)(y)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{chainHeight}(z\\in X\\mapsto \\bot)(y)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -725,7 +725,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\le(1)(\\operatorname{Monoid.minOrder}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow 1\\le \\operatorname{Monoid.minOrder}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -768,7 +768,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in \\mathbb{N}_\\infty,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\to Z\\text{ with }\\le(1)(s)\\land \\operatorname{ContDiffAt}(s)(t)(a),\\ \\operatorname{DifferentiableAt}(a)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in \\mathbb{N}_\\infty,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\to Z\\text{ with }1\\le s\\land \\operatorname{ContDiffAt}_{X}(s)(t)(a),\\ \\operatorname{DifferentiableAt}_{X}(a)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -791,7 +791,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in \\mathbb{N}_\\infty,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ \\forall b\\in Y\\to Z\\text{ with }\\operatorname{ContDiffAt}(s)(a)(b),\\ \\operatorname{ContDiffWithinAt}(s)(t)(a)(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in \\mathbb{N}_\\infty,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ \\forall b\\in Y\\to Z\\text{ with }\\operatorname{ContDiffAt}_{X}(s)(a)(b),\\ \\operatorname{ContDiffWithinAt}_{X}(s)(t)(a)(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -835,7 +835,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to \\mathbb{R},\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ (\\forall t\\in Y,\\ z(t)\\in \\mathbb{N})\\Rightarrow \\le(0)(\\operatorname{weightedOrder}(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to \\mathbb{R},\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ (\\forall t\\in Y,\\ z(t)\\in \\mathbb{N})\\Rightarrow 0\\le \\operatorname{weightedOrder}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -881,7 +881,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall t\\in \\operatorname{PowerSeries}(X),\\ \\operatorname{HasSubst}(z)\\Rightarrow s=\\operatorname{PowerSeries.subst}(z)(t)\\Rightarrow s=\\operatorname{PowerSeries.subst}(z)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall t\\in \\operatorname{PowerSeries}(X),\\ \\operatorname{HasSubst}(z)\\land s=\\operatorname{PowerSeries.subst}(z)(t)\\Rightarrow s=\\operatorname{PowerSeries.subst}(z)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -927,7 +927,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\le(\\operatorname{topologicalKrullDim}((y\\mapsto \\top)))(\\operatorname{topologicalKrullDim}((y\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\operatorname{topologicalKrullDim}(X)\\le \\operatorname{topologicalKrullDim}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -949,7 +949,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Nontrivial}(Y)\\Rightarrow \\le(\\operatorname{Module.supportDim}((z\\mapsto \\top)))(\\operatorname{Module.supportDim}((z\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Nontrivial}(Y)\\Rightarrow \\operatorname{Module.supportDim}_{X}(Y)\\le \\operatorname{Module.supportDim}_{X}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -973,7 +973,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in [0,\\infty]\\to [0,\\infty],\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }s=\\operatorname{mkMetric}(y),\\ \\le(\\operatorname{measure}(z)(s))(\\operatorname{measure}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in [0,\\infty]\\to [0,\\infty],\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }s=\\operatorname{mkMetric}_{X}(y),\\ \\operatorname{measure}(z)(s)\\le \\operatorname{measure}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1844",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1844.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\operatorname{boundedMorphismPoint}=\\operatorname{boundedMorphismJoin}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in \\operatorname{JBBoundedMorphismOf}(X),\\ \\operatorname{boundedMorphismPoint}(y)=\\operatorname{boundedMorphismJoin}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\operatorname{boundedMorphismMeet}=\\operatorname{boundedMorphismInf}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in \\operatorname{JBBoundedMorphismOf}(X),\\ \\operatorname{boundedMorphismMeet}(y)=\\operatorname{boundedMorphismInf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

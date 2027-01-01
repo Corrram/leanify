@@ -28,11 +28,11 @@ tests/Notation/article.tex:73:1: info: claim 19: \forall x\in \mathbb{R},\ \exis
 tests/Notation/article.tex:74:1: info: claim 20: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
 tests/Notation/article.tex:74:1: info: claim 21: \forall x\in \mathbb{R},\ \neg (x<x)
 tests/Notation/article.tex:78:1: info: claim 22: \forall x\in \mathbb{R},\ \max\{x,-x\}=\lvert x\rvert
-tests/Notation/article.tex:78:1: info: claim 23: \forall x\in \mathbb{R},\ \begin{cases}1&0<x\\-1&x<0\\0&\text{otherwise}\end{cases}\,x=\lvert x\rvert
+tests/Notation/article.tex:78:1: info: claim 23: \forall x\in \mathbb{R},\ (\begin{cases}1&0<x\\-1&x<0\\0&\text{otherwise}\end{cases})\,x=\lvert x\rvert
 tests/Notation/article.tex:78:1: info: claim 23 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ x<0\Rightarrow -1=1
 tests/Notation/article.tex:78:82: info: claim 24: {8}^{\frac{1}{3}}=2
 tests/Notation/article.tex:78:82: info: claim 24 is meaningful if: 0\le 8\land \neg (3=0)
-tests/Notation/article.tex:78:82: info: claim 25: 2\,3=6
+tests/Notation/article.tex:78:82: info: claim 25: 2\cdot 3=6
 tests/Notation/article.tex:78:82: info: claim 26: \int_{0}^{1}x\,dx=\frac{1}{2}
 tests/Notation/article.tex:78:82: info: claim 26 is meaningful if: \operatorname{Int}(x\in \mathbb{R}\,[0\le x\land x\le 1]\mapsto x)(0)(1)\land \neg (2=0)
 tests/Notation/article.tex:82:1: info: claim 27: \forall x\in \mathbb{R}\text{ with }\neg (x=0),\ \frac{1}{x}\,x=1
@@ -71,32 +71,32 @@ tests/Notation/article.tex:126:1: info: claim 44: \forall x\in \mathbb{Z}\text{ 
 tests/Notation/article.tex:126:1: info: claim 44 is meaningful if: \forall x\in \mathbb{Z}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0\le y,\ x\in \mathbb{Z}\land (\neg (y=0)\lor 0\le x)
 tests/Notation/article.tex:127:1: info: claim 45: \neg (\exists x\in \mathbb{R},\ (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land (\exists s\in \mathbb{R},\ s\in \mathbb{Z}\land \neg (s=0)\land x=\frac{z}{s}))\land {x}^{2}=2)
 tests/Notation/article.tex:131:1: info: claim 46: \int_{1}^{2}\frac{1}{x}\,dx=\log(2)
-tests/Notation/article.tex:131:1: info: claim 46 is meaningful if: (\operatorname{Int}(x\in \mathbb{R}\,[(1\le x\land x\le 2)\land \neg (x=0)]\mapsto \frac{1}{x})(1)(2)\land \text{for almost every }x\in \mathbb{R},\ 1\le x\land x\le 2\Rightarrow \neg (x=0))\land 0<2
+tests/Notation/article.tex:131:1: info: claim 46 is meaningful if: (\operatorname{Int}(x\in \mathbb{R}\,[(1\le x\land x\le 2)\land \neg (x=0)]\mapsto \frac{1}{x})(1)(2)\land (\text{for almost every }x\in \mathbb{R},\ 1\le x\land x\le 2\Rightarrow \neg (x=0)))\land 0<2
 tests/Notation/article.tex:132:1: info: claim 47: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }x<y,\ \int_{x}^{y}z\,dz=\frac{{y}^{2}-{x}^{2}}{2}
-tests/Notation/article.tex:132:1: info: claim 47 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }x<y,\ \operatorname{Int}(z\in \mathbb{R}\,[x\le z\land z\le y\lor y\le z\land z\le x]\mapsto z)(x)(y)\land \neg (2=0)
+tests/Notation/article.tex:132:1: info: claim 47 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }x<y,\ \operatorname{Int}(z\in \mathbb{R}\,[(x\le z\land z\le y)\lor (y\le z\land z\le x)]\mapsto z)(x)(y)\land \neg (2=0)
 tests/Notation/article.tex:133:1: info: claim 48: \int_{0}^{1}\int_{0}^{1}y\,x\,dy\,dx=\frac{1}{4}
-tests/Notation/article.tex:133:1: info: claim 48 is meaningful if: (\operatorname{Int}(x\in \mathbb{R}\,[(0\le x\land x\le 1)\land \operatorname{Int}(y\in \mathbb{R}\,[0\le y\land y\le 1]\mapsto y\,x)(0)(1)]\mapsto \int_{0}^{1}y\,x\,dy)(0)(1)\land \text{for almost every }x\in \mathbb{R},\ 0\le x\land x\le 1\Rightarrow \operatorname{Int}(y\in \mathbb{R}\,[0\le y\land y\le 1]\mapsto y\,x)(0)(1))\land \neg (4=0)
+tests/Notation/article.tex:133:1: info: claim 48 is meaningful if: (\operatorname{Int}(x\in \mathbb{R}\,[(0\le x\land x\le 1)\land \operatorname{Int}(y\in \mathbb{R}\,[0\le y\land y\le 1]\mapsto y\,x)(0)(1)]\mapsto \int_{0}^{1}y\,x\,dy)(0)(1)\land (\text{for almost every }x\in \mathbb{R},\ 0\le x\land x\le 1\Rightarrow \operatorname{Int}(y\in \mathbb{R}\,[0\le y\land y\le 1]\mapsto y\,x)(0)(1)))\land \neg (4=0)
 tests/Notation/article.tex:139:1: info: claim 49: \int_{0}^{1}\frac{1}{{x}^{\frac{1}{2}}}\,dx=2
-tests/Notation/article.tex:139:1: info: claim 49 is meaningful if: \operatorname{Int}(x\in \mathbb{R}\,[(0\le x\land x\le 1)\land (0\le x\land \neg (2=0))\land \neg ({x}^{\frac{1}{2}}=0)]\mapsto \frac{1}{{x}^{\frac{1}{2}}})(0)(1)\land \text{for almost every }x\in \mathbb{R},\ 0\le x\land x\le 1\Rightarrow (0\le x\land \neg (2=0))\land \neg ({x}^{\frac{1}{2}}=0)
+tests/Notation/article.tex:139:1: info: claim 49 is meaningful if: \operatorname{Int}(x\in \mathbb{R}\,[(0\le x\land x\le 1)\land (0\le x\land \neg (2=0))\land \neg ({x}^{\frac{1}{2}}=0)]\mapsto \frac{1}{{x}^{\frac{1}{2}}})(0)(1)\land (\text{for almost every }x\in \mathbb{R},\ 0\le x\land x\le 1\Rightarrow (0\le x\land \neg (2=0))\land \neg ({x}^{\frac{1}{2}}=0))
 tests/Notation/article.tex:145:1: info: claim 50: \int_{-\infty}^{\infty}\exp(-{x}^{2})\,dx={\pi}^{\frac{1}{2}}
-tests/Notation/article.tex:145:1: info: claim 50 is meaningful if: \operatorname{Int}(x\mapsto \exp(-{x}^{2}))(x\mapsto \top)\land 0\le \pi\land \neg (2=0)
+tests/Notation/article.tex:145:1: info: claim 50 is meaningful if: \operatorname{Int}(x\mapsto \exp(-{x}^{2}))(\mathbb{R})\land 0\le \pi\land \neg (2=0)
 tests/Notation/article.tex:145:1: info: claim 51: \int_{1}^{\infty}\frac{1}{{x}^{2}}\,dx=1
-tests/Notation/article.tex:145:1: info: claim 51 is meaningful if: \operatorname{Int}(x\in \mathbb{R}\,[1\le x\land \neg ({x}^{2}=0)]\mapsto \frac{1}{{x}^{2}})(x\mapsto 1\le x)\land \text{for almost every }x\in \mathbb{R},\ 1\le x\Rightarrow \neg ({x}^{2}=0)
+tests/Notation/article.tex:145:1: info: claim 51 is meaningful if: \operatorname{Int}(x\in \mathbb{R}\,[1\le x\land \neg ({x}^{2}=0)]\mapsto \frac{1}{{x}^{2}})(x\mapsto 1\le x)\land (\text{for almost every }x\in \mathbb{R},\ 1\le x\Rightarrow \neg ({x}^{2}=0))
 tests/Notation/article.tex:146:1: info: claim 52: \forall x\in \mathbb{R},\ \int_{-\infty}^{x}\exp(y)\,dy=\exp(x)
 tests/Notation/article.tex:146:1: info: claim 52 is meaningful if: \forall x\in \mathbb{R},\ \operatorname{Int}(y\in \mathbb{R}\,[y\le x]\mapsto \exp(y))(y\mapsto y\le x)
 tests/Notation/article.tex:153:1: info: defines r (r)
-tests/Notation/article.tex:153:1: info: r is well defined if: \forall x\in \mathbb{R}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }0\le y\land y\le x,\ \neg (y+1=0)
-tests/Notation/article.tex:154:1: info: claim 53: \forall x\in \mathbb{R}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }0\le y\land y\le x,\ r(x,y)\le 1
-tests/Notation/article.tex:154:1: info: claim 53 is meaningful if: \forall x\in \mathbb{R}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }0\le y\land y\le x,\ (0\le y\land y\le x)\land 1\le x
-tests/Notation/article.tex:155:1: info: claim 54: \forall x\in \mathbb{R}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }0\le y\land y\le x,\ \forall z\in \mathbb{R}\text{ with }0<z\land z<1,\ r(x,y)\le 1+z
-tests/Notation/article.tex:155:1: info: claim 54 is meaningful if: \forall x\in \mathbb{R}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }0\le y\land y\le x,\ \forall z\in \mathbb{R}\text{ with }0<z\land z<1,\ (0\le y\land y\le x)\land 1\le x
+tests/Notation/article.tex:153:1: info: r is well defined if: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }0\le y\land y\le x,\ \neg (y+1=0)
+tests/Notation/article.tex:154:1: info: claim 53: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }0\le y\land y\le x,\ r(x,y)\le 1
+tests/Notation/article.tex:154:1: info: claim 53 is meaningful if: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }0\le y\land y\le x,\ (0\le y\land y\le x)\land x\in \mathbb{Z}\land 1\le x
+tests/Notation/article.tex:155:1: info: claim 54: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }0\le y\land y\le x,\ \forall z\in \mathbb{R}\text{ with }0<z\land z<1,\ r(x,y)\le 1+z
+tests/Notation/article.tex:155:1: info: claim 54 is meaningful if: \forall x\in \mathbb{Z}\text{ with }1\le x,\ \forall y\in \mathbb{R}\text{ with }0\le y\land y\le x,\ \forall z\in \mathbb{R}\text{ with }0<z\land z<1,\ (0\le y\land y\le x)\land x\in \mathbb{Z}\land 1\le x
 tests/Notation/article.tex:159:1: info: defines \kappa_{\cdot} (kappa)
 tests/Notation/article.tex:162:1: info: claim 55: \kappa_{1}(\frac{1}{2})=\frac{1}{2}
 tests/Notation/article.tex:162:1: info: claim 55 is meaningful if: (\neg (2=0)\land (0\le \frac{1}{2}\land \frac{1}{2}\le 1)\land (0<1\land 1<2)\land \neg (2=0))\land \neg (2=0)
 tests/Notation/article.tex:166:1: info: defines e_{\cdot} (e)
 tests/Notation/article.tex:167:1: info: defines w (w)
 tests/Notation/article.tex:170:1: info: claim 56: \forall x\in \mathbb{R}\text{ with }0\le x\land x\le 1,\ \int_{0}^{1}e_{x}(y)\,dy=0
-tests/Notation/article.tex:170:1: info: claim 56 is meaningful if: \forall x\in \mathbb{R}\text{ with }0\le x\land x\le 1,\ \operatorname{Int}(y\in \mathbb{R}\,[(0\le y\land y\le 1)\land 0\le x\land x\le 1]\mapsto e_{x}(y))(0)(1)\land \text{for almost every }y\in \mathbb{R},\ 0\le y\land y\le 1\Rightarrow 0\le x\land x\le 1
+tests/Notation/article.tex:170:1: info: claim 56 is meaningful if: \forall x\in \mathbb{R}\text{ with }0\le x\land x\le 1,\ \operatorname{Int}(y\in \mathbb{R}\,[(0\le y\land y\le 1)\land 0\le x\land x\le 1]\mapsto e_{x}(y))(0)(1)\land (\text{for almost every }y\in \mathbb{R},\ 0\le y\land y\le 1\Rightarrow 0\le x\land x\le 1)
 tests/Notation/article.tex:171:1: info: claim 57: \forall x\in \mathbb{R},\ 0\le w(x)\land w(x)\le 1
 tests/Notation/article.tex:172:1: info: claim 58: \int_{0}^{2}w(x)\,dx=2
 tests/Notation/article.tex:172:1: info: claim 58 is meaningful if: \operatorname{Int}(x\in \mathbb{R}\,[0\le x\land x\le 2]\mapsto w(x))(0)(2)

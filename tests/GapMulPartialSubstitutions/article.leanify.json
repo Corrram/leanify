@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMulPartialSubstitutions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulPartialSubstitutions.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MulPartialBefore}=\\operatorname{MulPartialAfter}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{MulPartialSubstitution}(X),\\ \\operatorname{MulPartialBefore}(y)=\\operatorname{MulPartialAfter}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

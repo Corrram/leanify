@@ -1,13 +1,13 @@
-tests/GapSpecial3/article.tex:18:1: info: defines \@n0 (n0)
-tests/GapSpecial3/article.tex:21:1: info: claim 0: \@n0<0
-tests/GapSpecial3/article.tex:25:1: info: claim 1: {\@n0}^{2}=\@n0+1
+tests/GapSpecial3/article.tex:18:1: info: defines g (n0)
+tests/GapSpecial3/article.tex:21:1: info: claim 0: g<0
+tests/GapSpecial3/article.tex:25:1: info: claim 1: {g}^{2}=g+1
 tests/GapSpecial3/article.tex:29:1: info: claim 2: \forall x\in \mathbb{R},\ 0\le \log^{+}(x)
 tests/GapSpecial3/article.tex:33:1: info: claim 3: \log^{+}(1)=0
 tests/GapSpecial3/article.tex:37:1: info: claim 4: \forall x\in \mathbb{R},\ B_{1}(x)=x-\frac{1}{2}
 tests/GapSpecial3/article.tex:37:1: info: claim 4 is meaningful if: \forall x\in \mathbb{R},\ (1\in \mathbb{Z}\land 0\le 1)\land \neg (2=0)
-tests/GapSpecial3/article.tex:40:1: info: defines \@n1 (n1)
-tests/GapSpecial3/article.tex:43:1: info: claim 5: \forall x\in \mathbb{R}\text{ with }x\le 0,\ \@n1(x)=0
-tests/GapSpecial3/article.tex:47:1: info: claim 6: \forall x\in \mathbb{R}\text{ with }1\le x,\ \@n1(x)=1
+tests/GapSpecial3/article.tex:40:1: info: defines s (n1)
+tests/GapSpecial3/article.tex:43:1: info: claim 5: \forall x\in \mathbb{R}\text{ with }x\le 0,\ s(x)=0
+tests/GapSpecial3/article.tex:47:1: info: claim 6: \forall x\in \mathbb{R}\text{ with }1\le x,\ s(x)=1
 tests/GapSpecial3/article.tex:51:1: info: claim 7: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }\operatorname{HolderConjugate}(x,y),\ \operatorname{HolderConjugate}(y,x)
 tests/GapSpecial3/article.tex:55:1: info: claim 8: \forall x\in \mathbb{R},\ \operatorname{LiouvilleWith}(1,x)
 tests/GapSpecial3/article.tex:59:1: info: claim 9: \forall x\in \mathbb{Z}\text{ with }0<x,\ 0<\operatorname{stirlingSeq}(x)
@@ -30,8 +30,8 @@ tests/GapSpecial3/article.tex:105:1: info: claim 20: \Gamma_{\mathbb{R}}(1)=1
 tests/GapSpecial3/article.tex:105:1: info: claim 20 is meaningful if: \forall y\in \mathbb{N},\ \neg (1=-(2\,y))
 tests/GapSpecial3/article.tex:109:1: info: claim 21: \Gamma_{\mathbb{C}}(1)=\frac{1}{\pi}
 tests/GapSpecial3/article.tex:109:1: info: claim 21 is meaningful if: (\forall y\in \mathbb{N},\ \neg (1=-y))\land \neg (\pi=0)
-tests/GapSpecial3/article.tex:112:1: info: defines \@n2 (n2)
-tests/GapSpecial3/article.tex:115:1: info: claim 22: \psi(1)=-\@n2
+tests/GapSpecial3/article.tex:112:1: info: defines k (n2)
+tests/GapSpecial3/article.tex:115:1: info: claim 22: \psi(1)=-k
 tests/GapSpecial3/article.tex:115:1: info: claim 22 is meaningful if: \forall y\in \mathbb{N},\ \neg (1=-y)
 tests/GapSpecial3/article.tex:119:1: info: claim 23: \forall x\in \mathbb{C},\ \operatorname{cpow}(x,1)=x
 tests/GapSpecial3/article.tex: 3 definitions, 24 claims

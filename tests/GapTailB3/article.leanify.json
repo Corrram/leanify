@@ -653,7 +653,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapTailB3",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTailB3.Proofs",
  "definitions": [],
  "claims":
@@ -665,7 +665,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(z),\\ \\operatorname{UniqueDiffOn}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(z),\\ \\operatorname{UniqueDiffOn}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -687,7 +687,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\text{ with }z(s),\\ \\operatorname{UniqueDiffOn}(z)\\Rightarrow \\operatorname{UniqueDiffWithinAt}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\text{ with }z(s),\\ \\operatorname{UniqueDiffOn}_{X}(z)\\Rightarrow \\operatorname{UniqueDiffWithinAt}_{X}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

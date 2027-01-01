@@ -1,4 +1,4 @@
-tests/GapUnblockJB942/article.tex:15:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{triplePathValue}=\operatorname{triplePathBase}
+tests/GapUnblockJB942/article.tex:15:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBTriplePathOf}(X),\ \operatorname{triplePathValue}(y)=\operatorname{triplePathBase}(y)
 tests/GapUnblockJB942/article.tex:19:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBTriplePathOf}(X),\ \operatorname{triplePathAssoc}(y)
 tests/GapUnblockJB942/article.tex:23:83: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBTriplePathOf}(X),\ \operatorname{triplePathEndpoint}(y)
 tests/GapUnblockJB942/article.tex: 0 definitions, 3 claims

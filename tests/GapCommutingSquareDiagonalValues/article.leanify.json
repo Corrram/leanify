@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCommutingSquareDiagonalValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCommutingSquareDiagonalValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CoSqDiVlQMapped}=\\operatorname{CoSqDiVlQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCoSqDiVlQInputOf}(X),\\ \\operatorname{CoSqDiVlQMapped}(y)=\\operatorname{CoSqDiVlQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

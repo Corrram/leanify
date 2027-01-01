@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMonoOverCompComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMonoOverCompComponents.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{MnOvCpCQMapped}=\\operatorname{MnOvCpCQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFMnOvCpCQInputOf}(X),\\ \\operatorname{MnOvCpCQMapped}(y)=\\operatorname{MnOvCpCQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

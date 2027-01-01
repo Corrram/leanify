@@ -1,0 +1,755 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,series,realsets,realfunctions,calculus,structures}]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\begin{document}
+
+Letters that several sentences share: a phrase or a \texttt{Let} that introduces a letter again, the items
+of a list, the terms of a sequence, and assumptions of the running text. Beside the sentences that are
+read stand some that the words do not settle: they are refused, and the finding says what to write.
+
+\section{A phrase that introduces a letter again}
+
+\begin{theorem}
+Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. For every real number $x$ we have $x^2\ge0$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Suppose that $x>1$. Then $x^2>1$. Moreover, $x^2\ge0$ for every real number $x$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ and $y$ be real numbers. Suppose that $x<y$ and $x>1$. For every $x>2$ we have $x^2>4$. For every
+real number $x$ we have $x^2+y>x^2$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $2^n>n$.
+\end{theorem}
+\begin{proof}
+We use induction on $n$. For $n=1$ we have $2^1>1$. Suppose that $2^n>n$. Then $2^{n+1}>n+1$. Hence $2^n>n$ for
+every positive integer $n$.
+\end{proof}
+
+\begin{theorem}
+Let $x$ be a real number. Suppose that $x>1$. Then $x>0$, and $x^2\ge0$ for every real number $x$.
+\end{theorem}
+
+A bound after \emph{every} is a condition where another letter of the sentence is described with its letter:
+
+\begin{theorem}
+Let $a>0$. Let $b>a$. For every $a>1$ we have $b>1$. For every $a>1$ we have $a^2>1$.
+\end{theorem}
+
+\begin{theorem}
+Let $a>0$. Let $b$ be a real number. Suppose that $b>a$. For every $a>1$ we have $b>1$.
+\end{theorem}
+
+In a display, the words say the same as in the line:
+
+\begin{theorem}
+Let $x>5$. Then
+\[x^2>1\qquad\text{for all }x>1.\]
+\end{theorem}
+
+A display that is a condition says the same as its formulas in the line, and a formula alone at its end is one more condition:
+
+\begin{theorem}
+Let $n$ be an integer. Let $k$ be an integer with
+\[n=2k.\]
+Then $n$ is even. Let $k$ be an integer with
+\[n=3k.\]
+Then $n$ is divisible by $3$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ and $y$ be real numbers. Suppose that
+\[x+y=1,\qquad x>0.\]
+Then $y<1$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence of real numbers with
+\[a_{n+1}\ge a_n,\qquad a_0>0.\]
+Then $a_1>0$. Moreover,
+\[a_1^2\ge a_1\qquad\text{if }a_1\ge1.\]
+\end{theorem}
+
+An equation for a number of an earlier sentence needs \emph{for some} or \emph{for every}:
+
+\begin{theorem}
+Let $n$ be an even integer. Then
+\[n=2k,\qquad k\in\mathbb{Z}.\]
+\end{theorem}
+
+The words \emph{for all $p$} do not say whether what an earlier sentence says of the letter still holds:
+
+\begin{theorem}
+Let $p$ be a prime number. For all $p$ we have $p\ge2$.
+\end{theorem}
+
+A condition that introduces a letter and says something of older ones holds for a later sentence as a whole, or not at all:
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$. Moreover, $\varepsilon^2>0$. If, in addition,
+$\varepsilon<1$, then $a<b+1$. Suppose that $a<b$. Then $a<b+2\varepsilon$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$. If $a<b$, then $a<b+2\varepsilon$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $a<b$ and $\varepsilon>0$, then $a<b+\varepsilon$. Moreover, $b<b+\varepsilon$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be an integer. If $n$ is even and $m$ is an odd integer, then $n+m$ is odd. Moreover, $n+m+1$ is even.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group. If $G$ is finite and $H$ is a subgroup of $G$, then $H$ is finite. Moreover, $H$ is finite.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$.
+\end{theorem}
+\begin{proof}
+We have $b-a>0$. Hence $c(b-a)>0$.
+\end{proof}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. If $c>0$ and $a<b$, then $ac<bc$.
+\end{theorem}
+\begin{proof}
+Suppose that $a<b$. Then $b-a>0$. Hence $c(b-a)>0$.
+\end{proof}
+
+A later sentence with the letter does not say which of the two it means:
+
+\begin{theorem}
+Let $x$ be a real number. Suppose that $x>1$. For every real number $x$ we have $x^2\ge0$. Then $x>0$. For every
+integer $x$ we have $x^2\ge x$.
+\end{theorem}
+
+\section{A second \texttt{Let}}
+
+\begin{theorem}
+Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Then $n$ is even. Let $k$ be an integer with $n=3k$.
+Then $n$ is divisible by $3$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ be a positive real number. Let $x\in[0,a]$. Then $x\ge0$. Let $x\in[-1,a+1]$. Then $x\ge-1$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ and $y$ be positive real numbers with $x<y$. Then $y>0$. Let $x$ be a real number with $x>y$. Then $x>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a positive real number. Let $y$ be a real number with $y>x$. Then $y>0$. Let $x>y$. Then $x>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Suppose that $x>1$. Let $x$ be an integer. Then $x\ge2$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a positive real number. Let $x$ be a real number with $x<5$. Then $x<6$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ and $B$ be sets of real numbers such that every $t\in A$ satisfies $t\in B$, and every $t\in B$ satisfies $t\in A$. Then $A=B$.
+\end{theorem}
+\begin{proof}
+Let $x\in A$. Then $x\in B$. Let $x\in B$. Then $x\in A$. Hence $A=B$.
+\end{proof}
+
+\begin{theorem}
+Let $x$ be a real number. Then $x^2\ge0$.
+\end{theorem}
+\begin{proof}
+Let $x\ge0$. Then $x\cdot x\ge0$. Now let $x<0$. Then $-x>0$. Hence $x^2>0$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be an integer. Then $n^2\ge n$.
+\end{theorem}
+\begin{proof}
+Suppose that $n$ is even. Then $n^2$ is even. Let $n>2$. Then $n^2>2n$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $2^n\ge2$.
+\end{theorem}
+\begin{proof}
+Let $n=1$. Then $2^n=2$. Suppose now that $n>1$. Then $2^n\ge4$.
+\end{proof}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. Then $(a-b)^2\ge0$.
+\end{theorem}
+\begin{proof}
+Let $a=b$. Then $(a-b)^2=0$. Let $a\ne b$. Then $(a-b)^2>0$.
+\end{proof}
+
+An assumption that gives a letter a value ends with the next assumption about this letter:
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $2^n>n$.
+\end{theorem}
+\begin{proof}
+We use induction on $n$. Let $n=1$. Then $2^n=2$. Suppose that the claim holds for $n$. Then $2^{n+1}>n+1$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $2^n\ge n+1$.
+\end{theorem}
+\begin{proof}
+We use induction on $n$. Suppose that $n\le2$. Then $2^n\le4$. Suppose that $n\ge3$ and that the claim holds for
+$n-1$. Then $2^n\ge n+1$.
+\end{proof}
+
+\begin{theorem}
+Let $p$ be a prime number. Suppose that $p=2$. Then $p$ is even. Suppose that $p$ is odd. Then $p\ge3$.
+\end{theorem}
+
+\begin{theorem}
+Let $p$ be a prime number. Suppose that $p=2$. Then $p$ is even. If $p$ is odd, then $p\ge3$.
+\end{theorem}
+
+A letter that a case introduces ends with it:
+
+\begin{theorem}
+Let $n$ be an integer. Then $n^2\ge n$.
+\end{theorem}
+\begin{proof}
+Suppose first that $n>0$. Let $k$ be an integer with $k<n$. Then $k<n+1$. Suppose now that $n\le0$. Let $k$ be an
+integer with $k<n$. Then $k<0$.
+\end{proof}
+
+\begin{theorem}
+Let $x$ and $y$ be real numbers. Then $x+y=y+x$.
+\end{theorem}
+\begin{proof}
+Suppose that $x<y$. Then $x<y+1$. Let $x$ be a real number with $x>y$. Then $x>y-1$. Suppose now that $y>0$. Then
+$x>0$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be an integer. Let $k$ be an integer with $n=2k$. Suppose that $k>0$. Then $n>0$. Let $k$ be an integer
+with $n=3k$. Then $n$ is divisible by $3$. Suppose now that $k<0$. Then $n<0$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be a positive integer. Suppose that $n>1$. Let $k$ be an integer with $k>n$. Then $k>2$. Suppose now that
+$n=1$. Then $\sum_{k=1}^nk=1$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $n^2\ge n$.
+\end{theorem}
+\begin{proof}
+Suppose that $n>1$. Let $k$ be an integer with $k<n$. Then $k+1\le n$. Suppose now that $n=1$. Then $k<2$.
+\end{proof}
+
+\section{Sentences that say nothing of a letter in force}
+
+\begin{theorem}
+Let $x>1$. Then $x^2>1$.
+\end{theorem}
+\begin{proof}
+Fix $x$. Then $x^2>x$.
+\end{proof}
+
+\begin{theorem}
+For every real number $x>1$ we have $x^2>1$.
+\end{theorem}
+\begin{proof}
+Let $x$ be fixed but arbitrary. Then $x^2>x$.
+\end{proof}
+
+\begin{theorem}
+We have $x^2>1$ for every real number $x>1$.
+\end{theorem}
+\begin{proof}
+Fix $x$. Then $x^2>x$.
+\end{proof}
+
+\begin{theorem}
+Let $n$ be a positive integer. Let $n$ be arbitrary. Then $n^2\ge n$.
+\end{theorem}
+\begin{proof}
+Now fix $n$. Then $n\ge1$. Hence $n^2\ge n$.
+\end{proof}
+
+A sentence of a proof that is not read and only uses the letter leaves it what it is:
+
+\begin{theorem}
+Let $n$ be an even integer. Then $n^2$ is even.
+\end{theorem}
+\begin{proof}
+Write $n=2k$, where $k$ is an integer. Then $n^2\ge0$. Hence $n^2$ is even.
+\end{proof}
+
+A definition that is refused is named:
+
+\begin{theorem}
+Let $y=5$. Then $y>4$. Let $y=6$. Then $y>4$.
+\end{theorem}
+
+\section{The items of a list}
+
+\begin{theorem}
+Let $x$ be a real number.
+\begin{enumerate}
+\item\label{i:pos} Let $x>0$. Then $x^3>0$.
+\item\label{i:neg} Let $x<0$. Then $x^3<0$.
+\end{enumerate}
+Then $x^2\ge0$.
+\end{theorem}
+
+\begin{theorem}
+\begin{enumerate}
+\item Let $x$ be a real number with $x>1$. Then $x^2>1$.
+\item Let $y$ be a real number with $y<0$. Then $y^2>0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We have $x^2>x$. We have $y^2>0$.
+\end{proof}
+
+\begin{theorem}
+Let $x$ be a real number.
+\begin{enumerate}
+\item[(i)] Suppose that $x>0$. Set $y=\sqrt x$. Then $y^2=x$.
+\item[(ii)] Suppose that $x<0$. Set $y=\sqrt{-x}$. Then $y^2=-x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number.
+\begin{enumerate}
+\item Let $z$ be a real number with $z>x$. Then $z+1>x$.
+\item Then $z>x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number. Then:
+\begin{enumerate}
+\item\label{i:sq} $x^2\ge0$,
+\item[(b)]\label{i:quart} if $x>1$, then $x^4>1$. \label{i:last}
+\end{enumerate}
+\end{theorem}
+
+\section{Terms of a sequence}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_{n+1}\le a_n$ for all $n\ge0$. Let $a_0\le1$. Then
+$a_1\le1$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence of real numbers such that $a_{n+1}\le a_n$ for all $n\ge0$, and let $a_0\le1$. Then
+$a_1\le1$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)_{n\ge1}$ be a sequence of real numbers. Let $a_0$ be a real number with $a_0<a_1$. Then $a_0<a_1+1$.
+\end{theorem}
+
+\begin{theorem}
+Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_n\le1$. Then $x_n\le2$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence of real numbers. Let $k$ be a positive integer, and let $a_k\le1$. Then $a_k\le2$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence of real numbers. Let $k$ be a positive integer. Let $a_k=1$. Then $a_k\le2$.
+\end{theorem}
+
+\begin{theorem}
+Let $x_1,\ldots,x_n$ be real numbers. Let $x_n\in[0,1]$. Then $x_n\ge0$.
+\end{theorem}
+
+\section{A number and a sequence with one letter}
+
+\begin{theorem}
+Let $x>0$. Let $(x_n)$ be a sequence of real numbers with $x_n\to x$. Then $x_n^2\to x^2$.
+\end{theorem}
+
+\begin{theorem}
+Let $(x_n)$ be a sequence of real numbers. Let $x$ be a real number. Suppose that $x>1$. Then $x+1>2$. For every
+real number $x$ we have $x^2\ge0$.
+\end{theorem}
+
+\begin{theorem}
+Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. Let $x$ be a real number
+with $x_n\to x$. Then $x\ge0$.
+\end{theorem}
+
+\begin{theorem}
+Let $(x_n)$ be a sequence of real numbers. Suppose that $x_n>0$ for all $n$. Then $x_0>0$. Let $(x_n)$ be a
+sequence of real numbers with $x_n<1$ for all $n$. Then $x_0<1$.
+\end{theorem}
+
+\begin{theorem}
+Let $x_1,\ldots,x_n$ be real numbers. Suppose that $x_i>0$ for all $i$. Then $x_1>0$. For all real numbers
+$x_1,\ldots,x_n$ we have $x_1^2\ge0$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence of real numbers. Suppose that $a_n\to a$. Then $a_n^2\to a^2$. Let $b$ be a real number.
+Then $b^2\ge0$.
+\end{theorem}
+
+Let $y$ be a positive real number.
+
+\begin{theorem}
+Then $y+1>0$.
+\end{theorem}
+
+Let $(y_n)$ be a sequence of real numbers with $y_n\to y$.
+
+\begin{theorem}
+Then $y_n^2\to y^2$.
+\end{theorem}
+
+\section{A list has no number beside it}
+
+\begin{theorem}
+Let $x$ be a positive real number. Let $x_1,\ldots,x_n$ be real numbers with $x_i\le x$ for all $i$. Then
+$x_1\le x$.
+\end{theorem}
+
+\begin{theorem}
+Let $x_1,\ldots,x_n$ be real numbers. Then $2x\le1$.
+\end{theorem}
+
+\begin{theorem}
+Let $(a_n)$ be a sequence of real numbers. Then $2a\le1$.
+\end{theorem}
+
+\begin{theorem}
+Let $c>0$. Let $x_1,\ldots,x_n$ be real numbers with $x_i\le c$ for all $i$. Then $\sum_{i=1}^nx_i\le nc$.
+\end{theorem}
+
+\section{An assumption by its name}
+
+\begin{assumption}\label{a:one}
+Let $x$ be a real number. Suppose that $x>1$.
+\end{assumption}
+
+\begin{theorem}
+Let $x<2$ be a real number. Under Assumption~\ref{a:one}, $x^2<4$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be an integer. Under Assumption~\ref{a:one}, $x\ge2$.
+\end{theorem}
+
+\section{An assumption of the running text}
+
+Let $n$ be an integer. Suppose that $n\ge3$.
+
+\begin{theorem}
+Then $n^2\ge9$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be even. Then $n\ge4$.
+\end{theorem}
+
+\begin{theorem}
+For every integer $n$ we have $n^2\ge n$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be a positive integer. Then $2^n>n$.
+\end{theorem}
+
+\section{Words that say how far an assumption holds}
+
+Let $c$ be a real number and suppose that $c>0$. Let $V$ be a finite set throughout this section. In this
+section, the integer $q$ is positive. Let $(u_n)_{n\ge1}$ be a sequence of real numbers. Suppose that $u_1\le1$.
+
+\begin{theorem}
+Then $c>-1$.
+\end{theorem}
+
+\begin{theorem}
+Let $U$ be a subset of $V$. Then $U$ is finite.
+\end{theorem}
+
+\begin{theorem}
+Then $q\ge1$.
+\end{theorem}
+
+\begin{theorem}
+Then $u_1\le2$.
+\end{theorem}
+
+\section{Assumptions about a group and about a function}
+
+Let $G$ be a group. Throughout this section, we assume that $G$ is finite. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a
+function. The function $f$ is assumed to be continuous throughout.
+
+\begin{theorem}
+Let $H$ be a subgroup of $G$. Then $H$ is finite.
+\end{theorem}
+
+\begin{theorem}
+Then $f$ is bounded on $[0,1]$.
+\end{theorem}
+
+\section{A letter of the text that is introduced again}
+
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+
+\begin{theorem}
+Then $b>0$.
+\end{theorem}
+
+Now let $a$ be a negative real number.
+
+\begin{theorem}
+Then $a<0$.
+\end{theorem}
+
+\begin{theorem}
+Then $a+b>0$.
+\end{theorem}
+
+We now fix a real number $a$ with $a>2$.
+
+\begin{theorem}
+Then $a^2>4$.
+\end{theorem}
+
+\section{A letter of the text that is introduced again before a result}
+
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. Let $b<5$. Now let $a$ be a negative real
+number.
+
+\begin{theorem}
+Then $a<1$.
+\end{theorem}
+
+\section{A new letter that is described with another one}
+
+Let $x$ be a positive real number. Let $y$ be a real number with $y>x$.
+
+\begin{theorem}
+Then $y>0$.
+\end{theorem}
+
+Let $x$ be a real number with $x>y$.
+
+\begin{theorem}
+Then $x>0$.
+\end{theorem}
+
+\section{Words that name a part of the text}
+
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. In this example, let $a$ be a negative real
+number.
+
+\begin{theorem}
+Then $a<1$.
+\end{theorem}
+
+\section{Bounds alone}
+
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$. Let $a>2$.
+
+\begin{theorem}
+Then $b>2$.
+\end{theorem}
+
+\section{The same in a result}
+
+Let $G$ be a finite group. Let $H$ be a subgroup of $G$.
+
+\begin{theorem}
+Then $H$ is finite.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be a group. Then $H$ is finite.
+\end{theorem}
+
+\section{A phrase about a letter of the text}
+
+Let $a$ be a positive real number. Let $b$ be a real number with $b>a$.
+
+\begin{theorem}
+For $a>1$ we have $b>1$.
+\end{theorem}
+
+\begin{theorem}
+For every $a>1$ we have $b>1$.
+\end{theorem}
+
+\begin{theorem}
+For every $a>1$ we have $a^2>1$.
+\end{theorem}
+
+The letters of the text keep their conditions in a result that introduces others:
+
+\begin{theorem}
+For every $c>b$ we have $c>0$.
+\end{theorem}
+
+\begin{theorem}
+Consider a real number $c>b$. Then $c>0$.
+\end{theorem}
+
+\begin{theorem}
+For every $b>2a$ we have $b>0$.
+\end{theorem}
+
+\section{A result with a letter of its own, and an assumption behind it}
+
+Let $n$ be a positive integer.
+
+\begin{theorem}
+Consider a positive integer $n$. Then $n^2\ge n$.
+\end{theorem}
+
+\begin{theorem}
+If a real number $n$ is positive, then $n^2>0$.
+\end{theorem}
+
+Assume that $n$ is even.
+
+\begin{theorem}
+Then $n\ge2$.
+\end{theorem}
+
+\section{Assumptions that the words do not settle}
+
+Let $m$ be an integer. We may assume that $m\ge3$.
+
+\begin{theorem}
+Then $m^2\ge9$.
+\end{theorem}
+
+\section{A second assumption}
+
+Let $k$ be an integer. Suppose that $k\ge3$.
+
+\begin{theorem}
+Then $k^2\ge9$.
+\end{theorem}
+
+Suppose now that $k$ is even.
+
+\begin{theorem}
+Then $k^2$ is even.
+\end{theorem}
+
+\section{A second assumption that is added}
+
+Let $k$ be an integer. Suppose that $k\ge3$.
+
+\begin{theorem}
+Then $k^2\ge9$.
+\end{theorem}
+
+Suppose, in addition, that $k$ is even.
+
+\begin{theorem}
+Then $k\ge4$.
+\end{theorem}
+
+\section{Displays about letters of the text}
+
+Let $s$ and $t$ be real numbers.
+
+\begin{theorem}
+Suppose that
+\[s<t.\]
+Then $t^2\ge0$.
+\end{theorem}
+
+\begin{theorem}
+Suppose that
+\[s+t=1\qquad\text{and}\qquad s>0.\]
+Then $t<1$.
+\end{theorem}
+
+\section{An object that a result introduces again}
+
+Let $(v_n)$ be a sequence of real numbers. Suppose that $v_n>0$ for all $n$. Let $z$ be a real number. Suppose
+that $z>0$.
+
+\begin{theorem}
+Then $v_0>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $(v_n)$ be a sequence of real numbers with $v_n<1$ for all $n$. Then $v_0<1$.
+\end{theorem}
+
+\begin{theorem}
+For every real number $z$ we have $z^2\ge0$.
+\end{theorem}
+
+\section{A condition on the letter of a range}
+
+\begin{theorem}
+For every real number $u$ we have $u^2\ge0$. If $u>0$, then $u^3>0$. Moreover, $u^4\ge0$.
+\end{theorem}
+
+\section{Ranges about letters in force}
+
+\begin{theorem}
+Let $a$, $b$ and $c$ be real numbers. Suppose that
+\[ab>c\]
+for all $a>1$ and $b>1$. Then $c\le1$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. Then
+\[a+b>2\]
+for all $a>1$ and $b>1$.
+\end{theorem}
+
+\section{Converses, and words that say again what a letter is}
+
+Let $q$ be a real number. Suppose that $q>1$.
+
+\begin{theorem}
+Then $q^2>1$. Conversely, if $q^2>1$, then $q>1$.
+\end{theorem}
+
+\begin{theorem}
+If $q$ is a real number, then $q^2\ge0$.
+\end{theorem}
+
+\begin{theorem}
+For every real number $r>1$ we have $r^2>1$. Conversely, if $r^2>1$, then $r>1$.
+\end{theorem}
+
+\begin{theorem}
+For every real number $r>1$ we have $r^2>1$. Conversely, let $r$ be a real number with $r^3>1$. Then $r>1$.
+\end{theorem}
+
+\section{Assumptions that are not read}
+
+Let $n$ be an integer. We assume that $n$ is large. We assume that all groups are finite. All sets in this
+section are finite.
+
+\begin{theorem}
+Then $n>0$.
+\end{theorem}
+
+\end{document}

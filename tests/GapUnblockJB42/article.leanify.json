@@ -172,7 +172,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnblockJB42",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB42.Proofs",
  "definitions": [],
  "claims":
@@ -184,7 +184,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in [0,\\infty],\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\le(1)(x)\\Rightarrow \\lVert t\\rVert\\le \\operatorname{prodNorm}(x)(t)(s(t))",
+   "\\forall x\\in [0,\\infty],\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ 1\\le x\\Rightarrow \\lVert t\\rVert\\le \\operatorname{prodNorm}(x)(t)(s(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -207,7 +207,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in [0,\\infty],\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\le(1)(z)\\Rightarrow \\lVert s(t)\\rVert\\le \\operatorname{finiteProdNorm}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in [0,\\infty],\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ 1\\le z\\Rightarrow \\lVert s(t)\\rVert\\le \\operatorname{finiteProdNorm}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -230,7 +230,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in [0,\\infty],\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\le(1)(z)\\Rightarrow \\ell^p(z)(s)\\Rightarrow \\lVert s(t)\\rVert\\le \\operatorname{sequenceNorm}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in [0,\\infty],\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ 1\\le z\\land \\ell^p(z)(s)\\Rightarrow \\lVert s(t)\\rVert\\le \\operatorname{sequenceNorm}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

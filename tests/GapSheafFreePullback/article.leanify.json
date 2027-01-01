@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSheafFreePullback",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSheafFreePullback.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{FreePullbackComparison}=\\operatorname{FreePullbackUnit}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{FreePullbackInput}(X),\\ \\operatorname{FreePullbackComparison}(y)=\\operatorname{FreePullbackUnit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

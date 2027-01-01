@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBifunctorLocalizationIsoMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBifunctorLocalizationIsoMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{BiLoIsMQMapped}=\\operatorname{BiLoIsMQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBiLoIsMQInputOf}(X),\\ \\operatorname{BiLoIsMQMapped}(y)=\\operatorname{BiLoIsMQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoreflectiveNaturalityComponent",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoreflectiveNaturalityComponent.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3363QMapped}=\\operatorname{NewCat3363QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3363QInputOf}(X),\\ \\operatorname{NewCat3363QMapped}(y)=\\operatorname{NewCat3363QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

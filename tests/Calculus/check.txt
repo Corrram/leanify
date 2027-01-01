@@ -4,15 +4,15 @@ tests/Calculus/article.tex:11:1: info: defines h (h)
 tests/Calculus/article.tex:14:1: info: claim 0: f(1,2)=2
 tests/Calculus/article.tex:14:1: info: claim 1: g(3,1)=2
 tests/Calculus/article.tex:14:1: info: claim 2: h(1,2,3)=6
-tests/Calculus/article.tex:20:1: info: claim 3: (\tfrac{\mathrm{d}}{\mathrm{d}s}f(s,2)\big|_{s=1})=4
-tests/Calculus/article.tex:20:1: info: claim 4: (\tfrac{\mathrm{d}}{\mathrm{d}s}f(3,s)\big|_{s=1})=9
-tests/Calculus/article.tex:24:1: info: claim 5: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (\tfrac{\mathrm{d}}{\mathrm{d}a}f(a,y)\big|_{a=x})=2\,x\,y
-tests/Calculus/article.tex:24:1: info: claim 6: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (\tfrac{\mathrm{d}}{\mathrm{d}a}f(x,a)\big|_{a=y})={x}^{2}
-tests/Calculus/article.tex:28:1: info: claim 7: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (\tfrac{\mathrm{d}}{\mathrm{d}p}\tfrac{\mathrm{d}}{\mathrm{d}m}f(m,y)\big|_{m=p}\big|_{p=x})+(\tfrac{\mathrm{d}}{\mathrm{d}p}\tfrac{\mathrm{d}}{\mathrm{d}m}f(x,m)\big|_{m=p}\big|_{p=y})=2\,y
-tests/Calculus/article.tex:28:1: info: claim 8: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (\tfrac{\mathrm{d}}{\mathrm{d}a}\tfrac{\mathrm{d}}{\mathrm{d}w}f(a,w)\big|_{w=y}\big|_{a=x})=2\,x
-tests/Calculus/article.tex:32:1: info: claim 9: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ (a\mapsto \tfrac{\mathrm{d}}{\mathrm{d}p}h(x,p,a)\big|_{p=y})(z)=x\,z
-tests/Calculus/article.tex:36:78: info: claim 10: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }x\in \mathcal{D}^{2}\land (\forall z\in \mathbb{R},\ 0\le (\tfrac{\mathrm{d}}{\mathrm{d}a}\tfrac{\mathrm{d}}{\mathrm{d}q}x(q)\big|_{q=a}\big|_{a=z})),\ \operatorname{nondecreasing}((y\mapsto \tfrac{\mathrm{d}}{\mathrm{d}s}x(s)\big|_{s=y}))\text{ on }\{z:\top\}
-tests/Calculus/article.tex:40:59: info: claim 11: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{differentiable}(x)\text{ on }\{y:\top\},\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{differentiable}(y)\text{ on }\{z:\top\},\ (z\mapsto \tfrac{\mathrm{d}}{\mathrm{d}t}x(t)\,y(t)\big|_{t=z})=(z\mapsto (\tfrac{\mathrm{d}}{\mathrm{d}b}x(b)\big|_{b=z})\,y(z)+x(z)\,(\tfrac{\mathrm{d}}{\mathrm{d}b}y(b)\big|_{b=z}))
+tests/Calculus/article.tex:20:1: info: claim 3: (\tfrac{\mathrm{d}}{\mathrm{d}y}f(y,2)\big|_{y=1})=4
+tests/Calculus/article.tex:20:1: info: claim 4: (\tfrac{\mathrm{d}}{\mathrm{d}y}f(3,y)\big|_{y=1})=9
+tests/Calculus/article.tex:24:1: info: claim 5: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (\tfrac{\mathrm{d}}{\mathrm{d}s}f(s,y)\big|_{s=x})=2\,x\,y
+tests/Calculus/article.tex:24:1: info: claim 6: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (\tfrac{\mathrm{d}}{\mathrm{d}s}f(x,s)\big|_{s=y})={x}^{2}
+tests/Calculus/article.tex:28:1: info: claim 7: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (\tfrac{\mathrm{d}}{\mathrm{d}s}\tfrac{\mathrm{d}}{\mathrm{d}a}f(a,y)\big|_{a=s}\big|_{s=x})+(\tfrac{\mathrm{d}}{\mathrm{d}s}\tfrac{\mathrm{d}}{\mathrm{d}a}f(x,a)\big|_{a=s}\big|_{s=y})=2\,y
+tests/Calculus/article.tex:28:1: info: claim 8: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ (\tfrac{\mathrm{d}}{\mathrm{d}s}\tfrac{\mathrm{d}}{\mathrm{d}a}f(s,a)\big|_{a=y}\big|_{s=x})=2\,x
+tests/Calculus/article.tex:32:1: info: claim 9: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ (\tfrac{\mathrm{d}}{\mathrm{d}t}h(x,t,z)\big|_{t=y})=x\,z
+tests/Calculus/article.tex:36:78: info: claim 10: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }x\in \mathcal{D}^{2}\land (\forall z\in \mathbb{R},\ 0\le (\tfrac{\mathrm{d}}{\mathrm{d}a}\tfrac{\mathrm{d}}{\mathrm{d}q}x(q)\big|_{q=a}\big|_{a=z})),\ \operatorname{nondecreasing}(z\mapsto \tfrac{\mathrm{d}}{\mathrm{d}t}x(t)\big|_{t=z})\text{ on }\mathbb{R}
+tests/Calculus/article.tex:40:59: info: claim 11: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{differentiable}(x)\text{ on }\mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{differentiable}(y)\text{ on }\mathbb{R},\ (z\mapsto \tfrac{\mathrm{d}}{\mathrm{d}t}(x(t)\,y(t))\big|_{t=z})=(z\mapsto (\tfrac{\mathrm{d}}{\mathrm{d}b}x(b)\big|_{b=z})\,y(z)+x(z)\,(\tfrac{\mathrm{d}}{\mathrm{d}b}y(b)\big|_{b=z}))
 tests/Calculus/article.tex: 3 definitions, 12 claims
   text: 3 compiled, 0 failed, 0 prose (of 3)
   results: 9 compiled, 0 failed, 0 prose (of 9)

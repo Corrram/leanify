@@ -614,7 +614,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "TypeDomains",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "TypeDomains.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -658,7 +658,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(S)\\land \\operatorname{Domain}(\\iota(S,X))(z)\\Rightarrow \\forall t\\in S\\to Y\\text{ with }\\operatorname{Injective}(t),\\ \\forall a\\in S,\\ \\forall b\\in S\\text{ with }t(a)=t(b),\\ \\iota(a)=\\iota(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(S)\\land \\operatorname{Domain}(\\iota(S,X))(z)\\Rightarrow \\forall t\\in S\\to Y\\text{ with }\\operatorname{Injective}(t),\\ \\forall a\\in S,\\ \\forall b\\in S\\text{ with }t(a)=t(b),\\ \\iota_{X}(a)=\\iota_{X}(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -680,7 +680,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\forall Z\\in \\mathrm{Type},\\ ((\\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\iota(Z,X))\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in Z,\\ y(\\iota(s(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\forall Z\\in \\mathrm{Type},\\ ((\\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\iota(Z,X))\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in Z,\\ y(\\iota_{X}(s(t)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -702,7 +702,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(y),\\ \\forall Z\\in \\mathrm{Type},\\ ((\\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y))\\land \\operatorname{TopologicalSpace}(Z))\\land \\operatorname{Embedding}(\\iota(Z,X))\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in Z,\\ y(\\iota(s(s(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(y),\\ \\forall Z\\in \\mathrm{Type},\\ ((\\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y))\\land \\operatorname{TopologicalSpace}(Z))\\land \\operatorname{Embedding}(\\iota(Z,X))\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in Z,\\ y(\\iota_{X}(s(s(t))))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -724,7 +724,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Incl}(Y)(S)\\land \\operatorname{Domain}(\\iota(S,Y))(z)\\Rightarrow \\forall t\\in X\\to S\\text{ with }\\operatorname{Surjective}(t),\\ \\forall a\\in S,\\ \\exists b\\in X,\\ \\iota(t(b))=\\iota(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Incl}(Y)(S)\\land \\operatorname{Domain}(\\iota(S,Y))(z)\\Rightarrow \\forall t\\in X\\to S\\text{ with }\\operatorname{Surjective}(t),\\ \\forall a\\in S,\\ \\exists b\\in X,\\ \\iota_{Y}(t(b))=\\iota_{Y}(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -747,7 +747,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\forall Z\\in \\mathrm{Type},\\ ((\\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\iota(Z,X))\\Rightarrow \\forall s\\in Z\\to Z\\text{ with }\\operatorname{Bijective}(s),\\ \\forall t\\in Z,\\ \\exists a\\in Z,\\ \\iota(s(a))=\\iota(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\forall Z\\in \\mathrm{Type},\\ ((\\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\iota(Z,X))\\Rightarrow \\forall s\\in Z\\to Z\\text{ with }\\operatorname{Bijective}(s),\\ \\forall t\\in Z,\\ \\exists a\\in Z,\\ \\iota_{X}(s(a))=\\iota_{X}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -769,7 +769,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\to Z,\\ y(\\iota(t(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\to Z,\\ y(\\iota_{X}(t(s)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -791,7 +791,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ ((\\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y))\\land \\operatorname{MetricSpace}(Z))\\land \\operatorname{Isometry}(\\iota(Z,X))\\Rightarrow \\forall s\\in Z\\to Z\\text{ with }\\operatorname{shrinking}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ d(\\iota(s(s(t))),\\iota(s(s(a))))\\le d(\\iota(t),\\iota(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ ((\\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y))\\land \\operatorname{MetricSpace}(Z))\\land \\operatorname{Isometry}(\\iota(Z,X))\\Rightarrow \\forall s\\in Z\\to Z\\text{ with }\\operatorname{shrinking}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z,\\ d(\\iota_{X}(s(s(t))),\\iota_{X}(s(s(a))))\\le d(\\iota_{X}(t),\\iota_{X}(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -814,7 +814,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X\\to \\mathrm{Prop})(Z)\\land \\operatorname{Domain}(\\iota(Z,X\\to \\mathrm{Prop}))(y)\\Rightarrow \\forall s\\in Z\\to X\\text{ with }\\operatorname{Injective}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }s(t)=s(a),\\ \\forall b\\in X,\\ \\iota(t)(b)\\Leftrightarrow \\iota(a)(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X\\to \\mathrm{Prop})(Z)\\land \\operatorname{Domain}(\\iota(Z,X\\to \\mathrm{Prop}))(y)\\Rightarrow \\forall s\\in Z\\to X\\text{ with }\\operatorname{Injective}(s),\\ \\forall t\\in Z,\\ \\forall a\\in Z\\text{ with }s(t)=s(a),\\ \\forall b\\in X,\\ \\iota_{X\\to \\mathrm{Prop}}(t)(b)\\Leftrightarrow \\iota_{X\\to \\mathrm{Prop}}(a)(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -836,7 +836,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X\\to \\mathrm{Prop})(Z)\\land \\operatorname{Domain}(\\iota(Z,X\\to \\mathrm{Prop}))(y)\\Rightarrow \\forall s\\in Z\\to X,\\ \\forall t\\in Z,\\ (\\forall a\\in Z,\\ \\iota(a)(s(a)))\\Rightarrow (\\exists a\\in X,\\ \\iota(t)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X\\to \\mathrm{Prop})(Z)\\land \\operatorname{Domain}(\\iota(Z,X\\to \\mathrm{Prop}))(y)\\Rightarrow \\forall s\\in Z\\to X,\\ \\forall t\\in Z,\\ (\\forall a\\in Z,\\ \\iota_{X\\to \\mathrm{Prop}}(a)(s(a)))\\Rightarrow (\\exists a\\in X,\\ \\iota_{X\\to \\mathrm{Prop}}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -879,7 +879,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(S(y))\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in Z,\\ y(\\iota(s(t)))=\\iota(s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(S(y))\\Rightarrow \\forall t\\in Z\\to Z,\\ \\forall a\\in Z,\\ y(\\iota_{X}(t(a)))=\\iota_{X}(t(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -901,7 +901,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }0<z,\\ \\forall S\\in \\mathrm{Type},\\ ((\\operatorname{Incl}(X)(S)\\land \\operatorname{Domain}(\\iota(S,X))(B(y,z)))\\land \\operatorname{MetricSpace}(S))\\land \\operatorname{Isometry}(\\iota(S,X))\\Rightarrow \\forall t\\in S\\to S,\\ \\forall a\\in S,\\ d(\\iota(t(a)),y)<z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }0<z,\\ \\forall S\\in \\mathrm{Type},\\ ((\\operatorname{Incl}(X)(S)\\land \\operatorname{Domain}(\\iota(S,X))(B(y,z)))\\land \\operatorname{MetricSpace}(S))\\land \\operatorname{Isometry}(\\iota(S,X))\\Rightarrow \\forall t\\in S\\to S,\\ \\forall a\\in S,\\ d(\\iota_{X}(t(a)),y)<z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -925,7 +925,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y)\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X\\text{ with }t(a),\\ y(a)),\\ \\forall a\\in Z\\text{ with }t(\\iota(a)),\\ y(\\iota(s(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y)\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X\\text{ with }t(a),\\ y(a)),\\ \\forall a\\in Z\\text{ with }t(\\iota_{X}(a)),\\ y(\\iota_{X}(s(a)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -948,7 +948,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y)\\Rightarrow \\forall s\\in Z\\to X\\text{ with }\\operatorname{Injective}(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X\\text{ with }t(a),\\ y(a)),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X\\text{ with }a(b),\\ y(b)),\\ (\\forall b\\in X\\text{ with }s(p\\mapsto t(\\iota(p)))(b),\\ s(p\\mapsto a(\\iota(p)))(b))\\Rightarrow \\forall b\\in X\\text{ with }t(b),\\ a(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y)\\Rightarrow \\forall s\\in Z\\to X\\text{ with }\\operatorname{Injective}(s),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X\\text{ with }t(a),\\ y(a)),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X\\text{ with }a(b),\\ y(b)),\\ (\\forall b\\in X\\text{ with }s(p\\in Z\\mapsto t(\\iota_{X}(p)))(b),\\ s(p\\in Z\\mapsto a(\\iota_{X}(p)))(b))\\Rightarrow \\forall b\\in X\\text{ with }t(b),\\ a(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -972,7 +972,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y)\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X\\text{ with }t(a),\\ y(a)),\\ \\forall a\\in X\\text{ with }\\iota(Z,X)(s(b\\mapsto t(\\iota(b))))(a),\\ y(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X)(Z)\\land \\operatorname{Domain}(\\iota(Z,X))(y)\\Rightarrow \\forall s\\in Z\\to Z,\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X\\text{ with }t(a),\\ y(a)),\\ \\forall a\\in X\\text{ with }\\iota(Z,X)(s(b\\in Z\\mapsto t(\\iota_{X}(b))))(a),\\ y(a)",
    "rank": 0,
    "premises": [],
    "note": "",

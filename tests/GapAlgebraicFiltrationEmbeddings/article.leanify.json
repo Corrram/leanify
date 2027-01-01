@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAlgebraicFiltrationEmbeddings",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAlgebraicFiltrationEmbeddings.Proofs",
  "definitions": [],
  "claims":
@@ -54,7 +54,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{FiltrationEmbeddingDirect}=\\operatorname{FiltrationEmbeddingTwoSteps}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{FiltrationEmbeddingChain}(X)(Y),\\ \\operatorname{FiltrationEmbeddingDirect}(z)=\\operatorname{FiltrationEmbeddingTwoSteps}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFilteredGroupClasses",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFilteredGroupClasses.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\operatorname{GrpCatSystemViaLeg}=\\operatorname{GrpCatSystemRepresentative}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\forall y\\in \\operatorname{GrpCatSystemElement}(X),\\ \\operatorname{GrpCatSystemViaLeg}(y)=\\operatorname{GrpCatSystemRepresentative}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\operatorname{GrpCatSystemViaForget}=\\operatorname{GrpCatSystemRepresentative}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\forall y\\in \\operatorname{GrpCatSystemElement}(X),\\ \\operatorname{GrpCatSystemViaForget}(y)=\\operatorname{GrpCatSystemRepresentative}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\operatorname{AddGrpCatSystemViaLeg}=\\operatorname{AddGrpCatSystemRepresentative}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\forall y\\in \\operatorname{AddGrpCatSystemElement}(X),\\ \\operatorname{AddGrpCatSystemViaLeg}(y)=\\operatorname{AddGrpCatSystemRepresentative}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\operatorname{AddGrpCatSystemViaForget}=\\operatorname{AddGrpCatSystemRepresentative}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.IsFiltered}(X)\\Rightarrow \\forall y\\in \\operatorname{AddGrpCatSystemElement}(X),\\ \\operatorname{AddGrpCatSystemViaForget}(y)=\\operatorname{AddGrpCatSystemRepresentative}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

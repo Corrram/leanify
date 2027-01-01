@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBicategoryYonedaValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapBicategoryYonedaValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\operatorname{BiYnVlQValue}=\\operatorname{BiYnVlQHom}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFBiYnVlQInputOf}(X),\\ \\operatorname{BiYnVlQValue}(y)=\\operatorname{BiYnVlQHom}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

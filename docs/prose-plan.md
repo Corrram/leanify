@@ -378,6 +378,212 @@ name objects or notations that neither the article's definitions nor the vocabul
 polynomial with multiplicity). The next gain is there: the definitions of an article read in
 full, and a field for polynomials and their roots.
 
+### Wave 7: natural wordings (0.16.0)
+
+`Leanify/Natural.lean` turns a sentence that no form reads, step by step, into sentences that say
+the same. It drops an opening such as `It is easy to see that`, puts a condition or a range in
+front, takes a reason or a consequence as a claim of its own, and gives an unnamed object a letter.
+`Leanify/Compose.lean` takes a sentence apart into its statements and puts the conditions, the
+quantifiers and the links around them. [Natural wordings](writing.md#natural-wordings) and the
+sections after it list the forms. The main decisions are:
+
+* **Groupings.** The words that join statements bind in a fixed order, and a word behind a comma
+  joins more than the same word without one. Where two groupings are left, as in `$a>1$ and $b>2$
+  if $c>3$.`, the sentence gets a finding that names the edit.
+* **Descriptions.** In `the smallest positive integer with $m^2>10$`, the condition belongs to the
+  number that the words describe, and the letter that is being defined may stand for this number.
+* **Letters.** A letter belongs to its result or to its section. A statement that uses a letter
+  without introducing it is read with everything that the text says of it, or not at all. Where a
+  phrase introduces a letter again, a comma parts it from the other statement. Without the comma,
+  the sentence is refused. A formula alone (`Let $p>2$.`) introduces a letter again only if it says
+  all that the text has said of it. In `for all real numbers $a<x<b$`, a known letter and the constants
+  `\pi` and `e` keep their meaning, and only the new letters are bound.
+* **Letters with an index.** `$x_1$`, `$x_2$`, `$\alpha$`, `$f_1$` and `$x'$` are letters as `$x$` is.
+  A sentence with them is read as the same sentence with plain letters, and refused where that one
+  is. An index has another meaning only where the text gives it one: the terms of a sequence, the
+  values of a notation (`$F_{10}$`).
+* **Displays.** The formulas and the words of a display say what they say in the line, whatever its
+  environment and its punctuation are. For the words around it, a display is one statement. Where
+  they divide it, the sentence is refused.
+* **Conditions inside a sentence.** What stands behind `such that`, `with`, `If` or a range says what
+  it says in a sentence of its own (`Suppose that …`). The compiler reads this sentence too and
+  compares the two by their truth tables. Where they differ, the sentence is refused. The same check
+  is made of a statement with a condition of its own behind a range at the end. `and that` behind a
+  condition is compared with `and`, and `whenever` with `if`.
+* **Several statements in one sentence.** What a comma or a semicolon divides (`$A$, and $B$`) is
+  read as sentences of their own too, one behind the other. Where one of them has a finding there, or
+  where the sentence says something else, the sentence is refused. A condition at the end is one of
+  the last statement. What stands in front of `in particular`, `because`, `as well as` or `which
+  gives` is claimed without it, or the sentence is refused.
+* **Letters side by side.** They are factors only where they are letters. A word (`$x>1 and y>2$`),
+  the name of a function (`$sin x$`), the sign of a derivative (`\frac{d}{dx}`) and an unknown
+  command (`\foo`) are no factors, and the sentence is refused.
+* **Words in front.** `Then`, `Hence`, `By continuity,`, `Since $a>0$,` and `For every $x\in A$ we
+  have` do not change how the words behind them are grouped, and a statement is refused behind
+  `Suppose that` where it is refused behind `Then`.
+* **Reasons.** A reason, an opening such as `A direct computation shows that` and a citation change
+  nothing in what a statement claims. The sentence is read without them too, and the two readings are
+  compared. What a reason says is a claim of its own, in front of the statement. A few statements are
+  read alone, but not behind a citation (see [below](#left-for-a-later-version)).
+* **Equations with new letters.** `$n=2k$, where $k$ is an integer` does not say whether it is meant
+  for every `k` or for some `k`. It gets a finding.
+* **Fields.** An article that names no field is read with all fields but those about copulas. If
+  it names a copula, a coupling or the unit square, it has these too.
+
+The tests of this wave are generated sentences whose meaning is known from the way they are made
+(`python scripts/check_wordings.py`). The readings are compared with this meaning in small models,
+or with the reading of a plain form. This found many readings of version 0.15.4 that were wrong,
+and they are corrected. Among them:
+
+* `For some integer $n$ we have $n^2=4$.` was a statement about every `n`.
+* In `If $x>0$, then … If $x<0$, then …`, the second statement had both conditions.
+* In `Let $m$ be the smallest positive integer such that $m^2>10$.`, `m` was `1`, and `$m^2>10$`
+  was an assumption about it.
+* `Let $x\in\mathbb{R}^2$. Then $x\ne0$.` compared a vector with a number, and had a proof.
+* `There is an element $e$ of $G$ satisfying $eg=g$ for every element $g$ of $G$.` said that every
+  `g` has such an `e`.
+* `There is no $x\in A$ with $x>0$, or $B$ is empty.` had the second statement under the negation.
+* The letters of a theorem or of a section reached into later ones.
+* Words that are not read were left out without a finding in front of a claim (`For continuous
+  functions, we have …`) and before `, so`.
+
+Generated sentences show only the errors that somebody thought of. So testers who had not worked on
+the grammar looked for more, in several rounds: sentences made to mislead it, statements collected
+before they had seen it, the repairs of the rounds before, texts that 0.15.4 reads and the new
+grammar refused, and ordinary sentences of textbooks. Each kind of error that they found has its
+pairs in `tests/wordings.txt`: a text, and another one that must be read in the same way, or in
+another way, or a part of the finding that it must get. Many of these errors are in 0.15.4 too:
+
+* `If $f$ is continuous, $f(0)<0$ and $f(1)>0$, $f(x)=0$ for some real number $x$.` claimed
+  `$f(0)<0$` and `$f(1)>0$` for every continuous `f`.
+* `Let $x$ and $y$ be real numbers, where $x>y$. Then $x-y>0$.` claimed `$x-y>0$` for all `x` and
+  `y`.
+* `Then $n$ is even, that is, $x\ge0$ if $x>0$, and $n^2$ is odd.` claimed the statement in the
+  middle alone.
+* `Then $n^2+n$ is even, since $n+1$ is even for $n>3$.` claimed it only for `$n>3$`.
+* In `Let $I=[0,1]$. Let $f\colon I\to\mathbb{R}$ be continuous.`, `f` was continuous on the whole
+  line.
+* In `If $e^x>1$, then $x>0$.`, `e` was any real number.
+* `$\pi(R-r)^2$` was the square of `$\pi(R-r)$`.
+* `Let $x$ be fixed.` had no condition, also where the article defines the word `fixed`.
+* `In particular, …` behind a sentence with a condition was claimed without the condition.
+* `A prime $p$ is odd if $p>2$.` was a definition of the word `odd`.
+* After `Throughout, $p$ denotes a prime.`, `$\sum_{p\le x}\frac1p$` was the sum over all integers up
+  to `x`.
+* `We have $p\ge2$ for every prime $p$. If $p>2$, then $p$ is odd.` claimed the second sentence for
+  every real number `p`, and so did `Let $p>2$. Then $p$ is odd.` after `Throughout, $p$ denotes a
+  prime.`
+* `Then $a=bq+r$, where $q$ and $r$ are integers with $0\le r<b$.` was claimed for all `q` and `r`.
+* `Then $xy>1$ if and only if $x>0$, $y>0$.` claimed `$y>0$`.
+* `Then either there is no $x$ with $f(x)=0$ or $f(0)=1$.` had the second statement under the
+  negation.
+* `We have $x^2\ge1$ for $x\ge1$, and $x^2>1$ if $x\ne1$.` had the second condition on both statements.
+* `Let $a$, $b$ and $c$ be real numbers with $a=0$, or $b>0$ and $c>0$.` was the assumption that
+  `$c>0$` holds in both cases.
+* `Let $f$ be a function with $f(x)>0$ for all real numbers $x$ such that $x>1$.` lost `$x>1$`.
+* In `If $x>1\hfill$, …` and `If $\abs{x}<1$, …`, the command was one more number, about which nothing
+  was said. `If $sin x>0$, …` was about a product of the numbers `s`, `i` and `n`.
+* `Then $x+y=3$ for $x=1$ and $y=2$.` claimed `$x+y=3$` for all `x` and `y`, and `$y=2$` for every `y`.
+* `$x_{01}$` and `$x_1$` were one number: `Let $x_{01}>1$ be a real number. Then $x_1>1$.` had a proof.
+* After `Then there is an integer $N$ such that $N>5$.`, the sentence `If $n\ge N$, then $n>5$.` was about
+  every `N`.
+* In `Throughout, $m$ denotes a positive integer. Let $n$ be an integer with $n\ge m$.`, the word
+  `positive` was lost for the results.
+* `Every divisor $d$ of an odd integer $n>1$ is odd.` was claimed for every `$n>1$`. In `Let $H$ be a
+  subgroup of a group $G$ and let $N$ be a subgroup of an abelian group $G$.`, the word `abelian`
+  was lost.
+
+`python scripts/check_effects.py` changes each relation of a text, one at a time, its number and its
+sign, and names those that do not change the reading. So it finds conditions that are lost, and it
+needs no meaning to compare with.
+
+An article that has been certified with an earlier version can therefore get another statement or
+a new finding where it has one of these forms. Compare its readings before and after the update.
+
+| Measured on | Before | After |
+| --- | ---: | ---: |
+| 1,307,801 generated sentences: right / wrong | 645,383 / 33,152 | 1,155,049 / 2 |
+| 100 statements in the words of textbooks, written after the grammar was finished | 29 | 52 |
+| 14,454 ordinary sentences and short texts of the last testers: read | 7,546 | 10,418 |
+
+(The texts of the last testers were also used to correct and extend the grammar, so that number does
+not say how much is read of other texts.)
+
+So the new wordings help an author who writes or edits a statement. An article of other authors is
+edited first, and its preliminaries define the notions that the vocabulary lacks.
+`examples/SemiCutting` shows this for one article. With seventeen edits, ten of them in its
+preliminaries, all of its ten results are read, and all have proofs.
+
+### Left for a later version
+
+Five misreadings that the tests have found are left:
+
+* A sentence of the running text that is not read introduces a letter (`Here, $p$ is a fixed
+  exponent.`), a lemma gives this letter a value (`Let $p=2$.`), and a later theorem uses the letter
+  without introducing it. The theorem is then read with the value of the lemma. It should be refused,
+  as it is without the lemma.
+* `By continuity, $f(x)$ is positive, since there is a real number $v$ with $f(v)>1$, provided that
+  $x>2$.` is read as the reason under the condition. The main statement is left out, and the check
+  names its words as words that no claim says.
+* `Let $\mathbb{N}=\{1,2,4,\dots\}$.` is read as the positive integers. Only the first two numbers of
+  the list are compared. For other letters than `\mathbb{N}`, such a list is refused.
+* `For every real number $x$ we have $x^2\ge0$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function.
+  Suppose that $f(x)>0$ whenever $x>0$.` in one result: the assumption is read about the one `$x$` of
+  the claim before it, as in 0.15.4. With `for all $x>0$` it is about every number.
+* `Let $x$ and $y$ be real numbers. Suppose that $x>0$ whenever $y>0$. Let $y$ be a real number with
+  $y^2>1$.`: the letter of the assumption is introduced before it and once more behind it. The
+  assumption is then read as `$x>0$` for every number `$y>0$`.
+
+The guide lists the [known gaps](writing.md#known-gaps), with the wording to write instead. These
+come first, because they are usual wordings with a clear meaning:
+
+* a definition whose conditions stand in a list: `… is called tame if the following conditions hold:
+  \begin{enumerate} … \end{enumerate}`. Of 639 definitions in papers from arXiv, 50 have such a list.
+  The same with `with the following properties:` in a hypothesis, and semicolons between conditions;
+* `By Lemma~\ref{l}, for every real number $y$ we have $y^2+1\ge1$.`: a range between a citation and
+  the claim. With the range behind the claim the sentence is read;
+* `Using Lemma~\ref{l}, we get $A$.` and `Lemma~\ref{l} implies that $A$.`: more verbs around a
+  citation. `By Lemma~\ref{l}, we get $A$.` and `Lemma~\ref{l} yields $A$.` are read;
+* `Then there is a real number $t$ such that $t>x$, and $t>0$.` behind an earlier result with
+  `Let $t=2$.`: the statement behind the comma is refused there. It is read where no earlier result
+  or proof gives `$t$` a value, and where the comma is missing. Version 0.15.4 read it with the `2`;
+* `$\lim_{\varepsilon\to0}\varepsilon^2=0$`: a Greek letter below `\lim`;
+* `$x^2=0$ if, and only if, $x=0$`: the commas;
+* `$0.5$`, `$\operatorname{gcd}(m,n)$` and `$x_{\min}$`;
+* `Let $(u_n)_{n\ge0}$ be the sequence defined by $u_0=1$ and $u_{n+1}=2u_n$.`: the range of the step
+  stands at the sequence alone;
+* `for $n\ge1$ and $p$ prime`, `for even $n$`;
+* two conditions of a definition in one sentence: `… is called tame if $f(x)\ge0$ for all $x$, and
+  $f(x)=0$ if and only if $x=0$.`;
+* three or more objects without letters: `the product of any three consecutive integers`;
+* an addition in words to a formula: `with equality exactly when all the $x_i$ are equal`, `and
+  conversely`;
+* a series whose terms nothing introduces: `Assume that $\sum a_n$ converges.`;
+* the claim that a number is the smallest one: `$4$ is the smallest positive integer $k$ with
+  $k^2>10$.`
+
+Some findings give a reason that does not help the author:
+
+| Sentence | The finding says | It should ask for |
+| --- | --- | --- |
+| `Let $-1<\beta<1$.` in a result, behind a sentence of the running text about `$\beta$` that is not read | `\beta is not defined` | `Let $\beta$ be a real number with $-1<\beta<1$.` |
+| `Then $xy>0$ if $x>0$, $y>0$, $x+y=1$.` | `its form is read, and what it says is not` | `and` between the last two conditions |
+| `There are $m<n$ with $m^2=n^2$.` | `n is not defined` | `There are integers $m$ and $n$ with …` |
+| `Then $s\ge1$, where $s$ is the supremum of $A$.` | `the text does not say what $A$ is`, though it does | `where $s=\sup A$` |
+| `Suppose that $f(x)\to0$ as $x\to\infty$. Then $f(x)<1$ if $x$ is sufficiently large.` | `variable shadows a definition: x` | `for all sufficiently large $x$` |
+
+The check has become slower, because the compiler reads a sentence of several statements more than
+once and compares the readings: a short note takes 0.9 s instead of 0.5 s, the author's long articles
+3 to 8 s instead of 1 to 2 s, and `examples/SemiCutting` with the field `types` 37 s instead of
+3.6 s.
+
+Two readings are the maintainer's to decide:
+
+* `natural number` gets a finding in every article that does not say whether `0` is one, while
+  `$\mathbb{N}$` contains `0`. A default would spare the finding.
+* After `Let $f\colon\mathbb{R}^2\to\mathbb{R}$ be a function.`, the claim `$f(1)\ge0$` is read as
+  `$f(1,y)\ge0$` for every `y`. A finding may help more.
+
 ## Related work
 
 * **Definitions that are used at a concrete instance.** This is on the branch

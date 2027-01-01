@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEnrichedCompositeArrows",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEnrichedCompositeArrows.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{EnCpArQComposite}=\\operatorname{EnCpArQSuccessive}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFEnCpArQInputOf}(X),\\ \\operatorname{EnCpArQComposite}(y)=\\operatorname{EnCpArQSuccessive}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

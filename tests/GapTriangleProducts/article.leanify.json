@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapTriangleProducts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTriangleProducts.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasProductsOf}(X)\\Rightarrow \\operatorname{PRTSide}=\\operatorname{PRTProduct}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasProductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPRTFanOf}(X),\\ \\operatorname{PRTSide}(y)=\\operatorname{PRTProduct}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasProductsOf}(X)\\Rightarrow \\operatorname{PRTProjection}=\\operatorname{PRTFanProj}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasProductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPRTFanOf}(X),\\ \\operatorname{PRTProjection}(y)=\\operatorname{PRTFanProj}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasProductsOf}(X)\\Rightarrow \\operatorname{PRTLift}=\\operatorname{PRTFactor}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasProductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPRTFanOf}(X),\\ \\operatorname{PRTLift}(y)=\\operatorname{PRTFactor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasProductsOf}(X)\\Rightarrow \\operatorname{PRTComposite}=\\operatorname{PRTEntry}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasProductsOf}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPRTFanOf}(X),\\ \\operatorname{PRTComposite}(y)=\\operatorname{PRTEntry}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

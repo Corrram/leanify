@@ -81,7 +81,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSortJF28",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF28.Proofs",
  "definitions": [],
  "claims":
@@ -117,7 +117,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{SmallConcreteCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall s\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{UOppositeOf}(X)(T)\\land \\operatorname{Opposite}(T,X)\\Rightarrow \\forall a\\in \\operatorname{UFunctorOf}(T)(Y),\\ z=\\operatorname{TrivialTopology}(b\\mapsto \\top)\\Rightarrow \\operatorname{PresheafSeparated}(z)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{SmallConcreteCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall s\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{UOppositeOf}(X)(T)\\land \\operatorname{Opposite}(T,X)\\Rightarrow \\forall a\\in \\operatorname{UFunctorOf}(T)(Y),\\ z=\\operatorname{TrivialTopology}(X)\\Rightarrow \\operatorname{PresheafSeparated}(z)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -140,7 +140,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDPresheafFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall s\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ z=\\operatorname{FinestTopology}(t\\mapsto \\top)\\Rightarrow \\operatorname{SetsSeparated}(z)(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDPresheafFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall s\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ z=\\operatorname{FinestTopology}_{X}(Y)\\Rightarrow \\operatorname{SetsSeparated}(z)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDPresheafFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall s\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }z=\\operatorname{FinestTopology}(t\\mapsto \\top)\\land s=\\operatorname{TrivialTopology}(t\\mapsto \\top),\\ \\operatorname{finer}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDPresheafFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{LZGrothendieckTopologyOf}(X),\\ \\forall s\\in \\operatorname{LZGrothendieckTopologyOf}(X)\\text{ with }z=\\operatorname{FinestTopology}_{X}(Y)\\land s=\\operatorname{TrivialTopology}(X),\\ \\operatorname{finer}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

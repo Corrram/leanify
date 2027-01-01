@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalCommutativeGroupIsomorphisms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapInternalCommutativeGroupIsomorphisms.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{InCmGrIsQMapped}=\\operatorname{InCmGrIsQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFInCmGrIsQInputOf}(X),\\ \\operatorname{InCmGrIsQMapped}(y)=\\operatorname{InCmGrIsQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

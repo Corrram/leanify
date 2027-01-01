@@ -107,7 +107,7 @@ def table1 : List (Ty × Codes × Codes) := [
   (S ⟶ .prop, w!"\\operatorname{Finite}", w!"Leanify.Structures.Finite"),                   -- 21
   (S ⟶ .prop, w!"\\operatorname{Countable}", w!"Leanify.Structures.Countable"),             -- 22
   (E ⟶ .real, w!"\\operatorname{ord}", w!"Leanify.Structures.orderEl"),                     -- 23
-  (S ⟶ S ⟶ .real, w!"[#1:#2]", w!"Leanify.Structures.index"),                               -- 24
+  (S ⟶ S ⟶ .real, w!"\\lvert #1:#2\\rvert", w!"Leanify.Structures.index"),                               -- 24
   (S ⟶ S, w!"Z(#)", w!"Leanify.Structures.center"),                                         -- 25
   (S ⟶ .real, w!"\\exp", w!"Leanify.Structures.exponent"),                                  -- 26
   (.real ⟶ S ⟶ .real, w!"n_{#1}(#2)", w!"Leanify.Structures.numSylow"),                     -- 27
@@ -133,7 +133,7 @@ def table1 : List (Ty × Codes × Codes) := [
   (S ⟶ .real, w!"\\operatorname{char}", w!"Leanify.Structures.char"),                       -- 47
   (S ⟶ .prop, w!"\\operatorname{AlgClosed}", w!"Leanify.Structures.AlgClosed"),             -- 48
   (S ⟶ .prop, w!"\\operatorname{Perfect}", w!"Leanify.Structures.Perfect"),                 -- 49
-  (S ⟶ S ⟶ .prop, w!"#2\\trianglelefteq #1", w!"Leanify.Structures.IdealOf"),               -- 50
+  (S ⟶ S ⟶ .prop, w!"\\operatorname{Ideal}_{#1}(#2)", w!"Leanify.Structures.IdealOf"),               -- 50
   (S ⟶ S ⟶ .prop, w!"\\operatorname{ProperIdeal}", w!"Leanify.Structures.ProperIdealOf"),   -- 51
   (S ⟶ S ⟶ .prop, w!"\\operatorname{PrimeIdeal}", w!"Leanify.Structures.PrimeIdealOf"),     -- 52
   (S ⟶ S ⟶ .prop, w!"\\operatorname{MaximalIdeal}", w!"Leanify.Structures.MaximalIdealOf"), -- 53
@@ -141,12 +141,12 @@ def table1 : List (Ty × Codes × Codes) := [
   (S ⟶ E ⟶ .prop, w!"#2\\in #1^\\times", w!"Leanify.Structures.UnitIn"),                    -- 55
   (S ⟶ E ⟶ .prop, w!"\\operatorname{ZeroDivisor}", w!"Leanify.Structures.ZeroDivisorIn"),   -- 56
   (S ⟶ E ⟶ .prop, w!"\\operatorname{IsNilpotent}", w!"Leanify.Structures.NilpotentIn"),     -- 57
-  (S ⟶ S ⟶ .prop, w!"#2\\subseteq #1", w!"Leanify.Structures.SubfieldOf"),                  -- 58
-  (S ⟶ S ⟶ .prop, w!"#2\\subseteq #1", w!"Leanify.Structures.SubringOf"),                   -- 59
+  (S ⟶ S ⟶ .prop, w!"\\operatorname{Subfield}_{#1}(#2)", w!"Leanify.Structures.SubfieldOf"),                  -- 58
+  (S ⟶ S ⟶ .prop, w!"\\operatorname{Subring}_{#1}(#2)", w!"Leanify.Structures.SubringOf"),                   -- 59
   (S ⟶ S ⟶ .prop, w!"\\operatorname{Module}", w!"Leanify.Structures.ModuleOver"),           -- 60
   (S ⟶ S ⟶ .prop, w!"\\operatorname{VectorSpace}", w!"Leanify.Structures.VectorSpaceOver"), -- 61
   (S ⟶ .prop, w!"\\operatorname{Subspace}", w!"Leanify.Structures.Subspace"),               -- 62
-  (S ⟶ S ⟶ .prop, w!"#2\\le #1", w!"Leanify.Structures.SubspaceOf"),                        -- 63
+  (S ⟶ S ⟶ .prop, w!"\\operatorname{Subspace}_{#1}(#2)", w!"Leanify.Structures.SubspaceOf"),                        -- 63
   (S ⟶ S ⟶ .real, w!"\\dim_{#1}#2", w!"Leanify.Structures.dim"),                            -- 64
   (S ⟶ S ⟶ .prop, w!"\\operatorname{FiniteDimensional}", w!"Leanify.Structures.FiniteDim"), -- 65
   (S ⟶ F ⟶ .prop, w!"\\operatorname{Linear}", w!"Leanify.Structures.LinearOn"),             -- 66
@@ -172,7 +172,7 @@ def table1 : List (Ty × Codes × Codes) := [
   (S ⟶ .prop, w!"\\operatorname{MetricSpace}", w!"Leanify.Structures.IsMetricSpace"),       -- 86
   (S ⟶ .prop, w!"\\operatorname{Complete}", w!"Leanify.Structures.CompleteS"),              -- 87
   (S ⟶ .prop, w!"\\operatorname{TotallyBounded}", w!"Leanify.Structures.TotallyBoundedS"),  -- 88
-  (S ⟶ .prop, w!"\\operatorname{Bounded}", w!"Leanify.Structures.BoundedS"),                -- 89
+  (S ⟶ .prop, w!"\\operatorname{BoundedSpace}", w!"Leanify.Structures.BoundedS"),                -- 89
   (S ⟶ F ⟶ .prop, w!"\\operatorname{Isometry}", w!"Leanify.Structures.IsometryOn"),         -- 90
   (.real ⟶ S ⟶ F ⟶ .prop, w!"\\operatorname{Lipschitz}", w!"Leanify.Structures.LipschitzOn"), -- 91
   (S ⟶ .prop, w!"\\operatorname{Poset}", w!"Leanify.Structures.IsPoset"),                   -- 92
@@ -216,7 +216,7 @@ def table2 : List (Ty × Codes × Codes) := [
   (S ⟶ .prop, w!"\\operatorname{Hilbert}", w!"Leanify.Structures.Hilbert"),                -- 128
   (E ⟶ E ⟶ .prop, w!"#1\\perp #2", w!"Leanify.Structures.Orthogonal"),                    -- 129
   (S ⟶ F ⟶ .prop, w!"\\operatorname{BoundedLinear}", w!"Leanify.Structures.BoundedLinearOn"), -- 130
-  (S ⟶ F ⟶ .real, w!"\\lVert #2\\rVert", w!"Leanify.Structures.opNorm"),                 -- 131
+  (S ⟶ F ⟶ .real, w!"\\lVert #2\\rVert_{#1}", w!"Leanify.Structures.opNorm"),                 -- 131
   (S ⟶ S ⟶ F ⟶ .prop, w!"\\operatorname{Surjective}", w!"Leanify.Structures.SurjOnto"),  -- 132
   (S ⟶ S ⟶ F ⟶ .prop, w!"\\operatorname{Bijective}", w!"Leanify.Structures.BijOnto"),    -- 133
   (S ⟶ S ⟶ F ⟶ .prop, w!"\\operatorname{Isomorphism}", w!"Leanify.Structures.IsoOnto"),  -- 134
@@ -227,7 +227,7 @@ def table2 : List (Ty × Codes × Codes) := [
   (E ⟶ E ⟶ .real, w!"\\langle #1,#2\\rangle", w!"Leanify.Structures.inner"),            -- 139
   (M ⟶ E ⟶ E, w!"#1(#2)", w!"Leanify.Structures.apply"),                                   -- 140
   (S ⟶ S ⟶ M ⟶ .prop, w!"#3\\colon #1\\to #2", w!"Leanify.Structures.MapSig"),          -- 141
-  (M ⟶ M ⟶ M, w!"\\circ", w!"Leanify.Structures.compose"),                               -- 142
+  (M ⟶ M ⟶ M, w!"#1\\circ #2", w!"Leanify.Structures.compose"),                               -- 142
   (M ⟶ M ⟶ .prop, w!"#1=#2", w!"Leanify.Structures.mapEq"),                                -- 143
   (S ⟶ M, w!"\\operatorname{id}_{#}", w!"Leanify.Structures.idMap"),                     -- 144
   (M ⟶ S, w!"\\operatorname{dom}", w!"Leanify.Structures.mDom"),                         -- 145
@@ -260,12 +260,12 @@ def table2 : List (Ty × Codes × Codes) := [
   (S ⟶ .prop, w!"\\operatorname{Semigroup}", w!"Leanify.Structures.IsSemigroup"),         -- 172
   (S ⟶ .prop, w!"\\operatorname{FG}", w!"Leanify.Structures.FGGroup"),                    -- 173
   (S ⟶ S ⟶ .prop, w!"\\operatorname{FG}", w!"Leanify.Structures.FGModule"),              -- 174
-  (S ⟶ S ⟶ .prop, w!"\\operatorname{FG}", w!"Leanify.Structures.FGExtension"),           -- 175
-  (S ⟶ S ⟶ .real, w!"[#1:#2]", w!"Leanify.Structures.degree"),                             -- 176
+  (S ⟶ S ⟶ .prop, w!"\\operatorname{FGExt}", w!"Leanify.Structures.FGExtension"),           -- 175
+  (S ⟶ S ⟶ .real, w!"\\deg(#1/#2)", w!"Leanify.Structures.degree"),                             -- 176
   (S ⟶ E ⟶ .prop, w!"\\operatorname{Algebraic}", w!"Leanify.Structures.AlgebraicEl"),    -- 177
   (S ⟶ S ⟶ .prop, w!"\\operatorname{Algebraic}", w!"Leanify.Structures.AlgebraicExt"),   -- 178
   (S ⟶ S ⟶ .prop, w!"\\operatorname{FiniteExtension}", w!"Leanify.Structures.FiniteExt"), -- 179
-  (S ⟶ S ⟶ S, w!"\\overline{#1}", w!"Leanify.Structures.closureIn"),                      -- 180
+  (S ⟶ S ⟶ S, w!"\\operatorname{cl}_{#2}(#1)", w!"Leanify.Structures.closureIn"),                      -- 180
   (S ⟶ S ⟶ S, w!"\\operatorname{int}", w!"Leanify.Structures.interiorIn"),                -- 181
   (S ⟶ S ⟶ S, w!"\\partial", w!"Leanify.Structures.boundaryIn"),                          -- 182
   (S ⟶ E ⟶ .prop, w!"\\operatorname{LimitPoint}", w!"Leanify.Structures.LimitPointOf"),  -- 183
@@ -275,11 +275,11 @@ def table2 : List (Ty × Codes × Codes) := [
   (S ⟶ .prop, w!"\\operatorname{SigmaCompact}", w!"Leanify.Structures.SigmaCompactS"),   -- 187
   (S ⟶ .prop, w!"\\operatorname{Lindelof}", w!"Leanify.Structures.LindelofS"),           -- 188
   (S ⟶ .prop, w!"\\operatorname{T_0}", w!"Leanify.Structures.T0"),                       -- 189
-  (S ⟶ .prop, w!"\\operatorname{Perfect}", w!"Leanify.Structures.PerfectSpace'"),         -- 190
+  (S ⟶ .prop, w!"\\operatorname{PerfectSpace}", w!"Leanify.Structures.PerfectSpace'"),         -- 190
   (S ⟶ .real, w!"\\operatorname{diam}", w!"Leanify.Structures.diam"),                     -- 191
   (S ⟶ .prop, w!"\\operatorname{Bounded}", w!"Leanify.Structures.BoundedSet"),            -- 192
   (S ⟶ .prop, w!"\\operatorname{RealVectorSpace}", w!"Leanify.Structures.RealVectorSpace"), -- 193
-  (M ⟶ S ⟶ S, w!"#[#]", w!"Leanify.Structures.imageSetM"),                                  -- 194
+  (M ⟶ S ⟶ S, w!"#1[#2]", w!"Leanify.Structures.imageSetM"),                                  -- 194
   (S ⟶ S, w!"#^{p^\\infty}", w!"Leanify.Structures.perfectionS"),                           -- 195
   (S ⟶ S ⟶ .real, w!"[#1:#2]", w!"Leanify.Structures.bracketIndex"),                       -- 196
   (S ⟶ .prop, w!"\\operatorname{Polish}", w!"Leanify.Structures.PolishS"),                   -- 197
@@ -311,7 +311,7 @@ def table2 : List (Ty × Codes × Codes) := [
   (S ⟶ .prop, w!"\\operatorname{ChainsBounded}", w!"Leanify.Structures.ChainsBoundedS"),       -- 223
   (S ⟶ .prop, w!"\\operatorname{PrimePowerOrder}", w!"Leanify.Structures.PrimePowerOrder"),    -- 224
   (S ⟶ S, w!"[#,#]", w!"Leanify.Structures.commutatorSub"),                                     -- 225
-  (S ⟶ S ⟶ S, w!"{#1}^{\\perp}", w!"Leanify.Structures.orthCompIn"),                             -- 226
+  (S ⟶ S ⟶ S, w!"{#1}^{\\perp_{#2}}", w!"Leanify.Structures.orthCompIn"),                             -- 226
   (S ⟶ S, w!"\\Delta_{#}", w!"Leanify.Structures.diagonalS"),                                     -- 227
   (S ⟶ S, w!"#[X]", w!"Leanify.Structures.polyRing"),                                                -- 228
   (E ⟶ .prop, w!"\\operatorname{Polynomial}", w!"Leanify.Structures.IsPoly"),                         -- 229
@@ -351,26 +351,11 @@ def mapNoun (sing plural : Phrase) (pred : Tm) (doc : String) : Noun :=
 def mapN (sing plural : Phrase) (i : Nat) (doc : String) : Noun := { sing, plural, ty := M, pred := .const i, doc }
 def mapM (p : Phrase) (i : Nat) (doc : String) : Modifier := { phrase := p, prenominal := true, ty := M, pred := .const i, doc }
 
-/-- A noun of maps meant on the domain and the codomain: `pred : S → S → F → Prop`. -/
-def mapNoun2 (sing plural : Phrase) (pred : Tm) (doc : String) : Noun :=
-  { sing, plural, ty := F, pred, doc, onDomain := true, onCodomain := true }
-def mapAdj2 (p : Phrase) (pred : Tm) (doc : String) : Modifier :=
-  { phrase := p, prenominal := true, ty := F, pred, doc, onDomain := true, onCodomain := true }
-/-- For `$\varphi$ is ADJ` about the domain and codomain (the map first). -/
-def mapAdjective2 (ws : List Codes) (i : Nat) (doc : String) : Adjective :=
-  { words := ws, ty := F, pred := close (lamT F (fun _ => tt) fun f => lamT S (fun _ => tt) fun d => lamT S (fun _ => tt) fun c =>
-      app (app2 (const i) d c) f), onDomain := true, onCodomain := true, doc }
 /-- A sequence of elements: a function of the natural numbers. -/
 abbrev Q : Ty := .real ⟶ E
 
 def mapAdj (p : Phrase) (pred : Tm) (doc : String) : Modifier :=
   { phrase := p, prenominal := true, ty := F, pred, doc, onDomain := true }
-/-- The same, for `$\varphi$ is ADJ` (the map first, then its domain). -/
-def mapAdjective (ws : List Codes) (i : Nat) (doc : String) : Adjective :=
-  { words := ws, ty := F, pred := close (lamT F (fun _ => tt) fun f => lamT S (fun _ => tt) fun d => app2 (const i) d f),
-    onDomain := true, doc }
-/-- A property of a domain, a codomain and a map. -/
-def sP3 (p : B → B → B → B) : Tm := close <| lamT S (fun _ => tt) fun d => lamT S (fun _ => tt) fun c => lamT F (fun _ => tt) fun f => p d c f
 /-- Two structures with the same elements. -/
 def setEq (a b : B) : B := allT E fun x => iff (app a x) (app b x)
 
@@ -944,6 +929,9 @@ def vocab : Vocab where
       doc := "`the closure of $A$` of a subset `A` of `X`: the points of `X` whose every open neighbourhood meets `A` (Mathlib `closure`)" },
     { name := [.w w!"interior", .w w!"of", .v, .w w!"@in", .v], value := .const 181, ty := S ⟶ S ⟶ S,
       doc := "`the interior of $A$` of a subset `A` of `X`: the points of `A` with an open neighbourhood in `A` (Mathlib `interior`)" },
+    { name := phrase!"complement of $v$ in $v$", ty := S ⟶ S ⟶ S,
+      value := close <| lamT S (fun _ => tt) fun a => lamT S (fun _ => tt) fun x => lamT E (fun _ => tt) fun e => and (app x e) (not (app a e)),
+      doc := "`X ∖ A`, of a subset `A` of `X`" },
     { name := [.w w!"orthogonal", .w w!"complement", .w w!"of", .v, .w w!"@in", .v], value := .const 226, ty := S ⟶ S ⟶ S,
       doc := "`the orthogonal complement of $U$`, `U^{\\perp}` of a subset `U` of an inner product space `V`: the elements of `V` orthogonal to every element of `U` (Mathlib `Submodule.orthogonal`)" },
     { name := phrase!"orthogonal complement of $v$ in $v$", value := .const 226, ty := S ⟶ S ⟶ S,

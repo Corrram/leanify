@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnblockJB676",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB676.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\operatorname{contractivePart}=\\operatorname{contractiveInput}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\forall y\\in \\operatorname{JBSelfContractionOf}(X),\\ \\operatorname{contractivePart}(y)=\\operatorname{contractiveInput}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

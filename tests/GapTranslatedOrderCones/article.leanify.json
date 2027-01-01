@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTranslatedOrderCones",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTranslatedOrderCones.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\operatorname{AddConeTranslate}=\\operatorname{AddConeUpperRay}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{AddConeTranslate}(y)=\\operatorname{AddConeUpperRay}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\operatorname{RingConeTranslate}=\\operatorname{RingConeAddTranslate}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{RingConeTranslate}(y)=\\operatorname{RingConeAddTranslate}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\operatorname{MulConeTranslate}=\\operatorname{MulConeUpperRay}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{MulConeTranslate}(y)=\\operatorname{MulConeUpperRay}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

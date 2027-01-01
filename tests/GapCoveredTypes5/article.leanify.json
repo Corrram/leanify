@@ -432,7 +432,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapCoveredTypes5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoveredTypes5.Proofs",
  "definitions": [],
  "claims":
@@ -487,7 +487,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\land \\operatorname{GradeOrder}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{grade}(z),\\ s=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\land \\operatorname{GradeOrder}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{grade}_{X}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -572,7 +572,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathbb{R},\\ \\forall t\\in Y,\\ \\sum_{a\\in (a\\mapsto z(a)=t)}s(a)=\\sum_{a\\in (a\\mapsto z(a)=t)}s(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathbb{R},\\ \\forall t\\in Y,\\ \\sum_{a\\in \\{b : z(b)=t\\}}s(a)=\\sum_{a\\in \\{b : z(b)=t\\}}s(a)",
    "rank": 0,
    "premises": [],
    "note": "",

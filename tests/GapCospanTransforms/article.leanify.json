@@ -42,7 +42,7 @@
    "claims": [0, 1]}],
  "notDefined": [],
  "namespace": "GapCospanTransforms",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCospanTransforms.Proofs",
  "definitions": [],
  "claims":

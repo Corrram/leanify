@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAddLocalizationFactors",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAddLocalizationFactors.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\operatorname{AddLocalizationFactorsInverse}=\\operatorname{AddLocalizationFactorsTransport}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddLocalizationFactors}(X)(Y),\\ \\operatorname{AddLocalizationFactorsInverse}(z)=\\operatorname{AddLocalizationFactorsTransport}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\operatorname{AddLocalizationFactorsLift}=\\operatorname{AddLocalizationFactorsSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddLocalizationFactors}(X)(Y),\\ \\operatorname{AddLocalizationFactorsLift}(z)=\\operatorname{AddLocalizationFactorsSecond}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\operatorname{AddLocalizationFactorsSuccessive}=\\operatorname{AddLocalizationFactorsSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddLocalizationFactors}(X)(Y),\\ \\operatorname{AddLocalizationFactorsSuccessive}(z)=\\operatorname{AddLocalizationFactorsSecond}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

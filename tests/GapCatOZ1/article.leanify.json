@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCatOZ1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatOZ1.Proofs",
  "definitions": [],
  "claims":
@@ -703,7 +703,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\operatorname{StableColimitsOfShape}(\\operatorname{isomorphisms}(s\\mapsto \\top))(s\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\operatorname{StableColimitsOfShape}(\\operatorname{isomorphisms}(X))(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -725,7 +725,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{StableLimitsOfShape}(s)(t\\mapsto \\top),\\ \\operatorname{StableLimitsOfShape}(s)(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{StableLimitsOfShape}(s)(Y),\\ \\operatorname{StableLimitsOfShape}(s)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -770,7 +770,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StableCoproducts}(\\operatorname{isomorphisms}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StableCoproducts}(\\operatorname{isomorphisms}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -814,7 +814,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StableFiniteCoproducts}(\\operatorname{isomorphisms}(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{StableFiniteCoproducts}(\\operatorname{isomorphisms}(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -837,7 +837,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.IsFiltered}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{StableFilteredColimits}(s),\\ \\operatorname{StableColimitsOfShape}(s)(t\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.IsFiltered}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{StableFilteredColimits}(s),\\ \\operatorname{StableColimitsOfShape}(s)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",

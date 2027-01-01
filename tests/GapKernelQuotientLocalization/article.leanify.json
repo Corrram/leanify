@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapKernelQuotientLocalization",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapKernelQuotientLocalization.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{LocalizeKernelPoint}=\\operatorname{LocalizeOriginalSubmodule}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedKernelLocalization}(X),\\ \\operatorname{LocalizeKernelPoint}(y)=\\operatorname{LocalizeOriginalSubmodule}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{LocalizeKernelPoint}=\\operatorname{LocalizeExtendedSubmodule}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedKernelLocalization}(X),\\ \\operatorname{LocalizeKernelPoint}(y)=\\operatorname{LocalizeExtendedSubmodule}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -137,7 +137,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{LocalizeOriginalClass}=\\operatorname{QuotientOfLocalizedVector}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{MarkedQuotientLocalization}(X),\\ \\operatorname{LocalizeOriginalClass}(y)=\\operatorname{QuotientOfLocalizedVector}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

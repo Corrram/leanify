@@ -588,7 +588,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapComputable",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapComputable.Proofs",
  "definitions": [],
  "claims":
@@ -775,7 +775,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\forall b\\in Z\\to \\mathrm{Prop}\\text{ with }(\\forall p\\in Z,\\ b(p)\\Leftrightarrow (k\\mapsto \\operatorname{image2}(k)(t)(a))(s)(p)),\\ \\forall p\\in Z\\text{ with }b(p),\\ b(p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\forall b\\in Z\\to \\mathrm{Prop}\\text{ with }(\\forall p\\in Z,\\ b(p)\\Leftrightarrow \\operatorname{image2}(s)(t)(a)(p)),\\ \\forall p\\in Z\\text{ with }b(p),\\ b(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -907,7 +907,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{index}(y)(z),\\ 0\\le s",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{addindex}(y)(z),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",

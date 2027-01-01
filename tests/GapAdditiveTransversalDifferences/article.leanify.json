@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAdditiveTransversalDifferences",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdditiveTransversalDifferences.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\operatorname{AdjacentTransversalDifferences}=\\operatorname{OuterTransversalDifferences}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\operatorname{TransversalTriple}(X),\\ \\operatorname{AdjacentTransversalDifferences}(y)=\\operatorname{OuterTransversalDifferences}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

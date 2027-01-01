@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTruncatedArrowSequenceMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapTruncatedArrowSequenceMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TrArSeMaQMapped}=\\operatorname{TrArSeMaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTrArSeMaQInputOf}(X),\\ \\operatorname{TrArSeMaQMapped}(y)=\\operatorname{TrArSeMaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

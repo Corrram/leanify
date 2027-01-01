@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapJacobianDoublingScaleValues",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapJacobianDoublingScaleValues.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{JacobianDoScVlQFirst}=\\operatorname{JacobianDoScVlQSecond}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{JFJacobianDoScVlQInputOf}(X),\\ \\operatorname{JacobianDoScVlQFirst}(y)=\\operatorname{JacobianDoScVlQSecond}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

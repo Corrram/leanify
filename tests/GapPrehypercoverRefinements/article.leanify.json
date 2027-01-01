@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPrehypercoverRefinements",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapPrehypercoverRefinements.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{PrHyRfQCombined}=\\operatorname{PrHyRfQPath}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFPrHyRfQInputOf}(X),\\ \\operatorname{PrHyRfQCombined}(y)=\\operatorname{PrHyRfQPath}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

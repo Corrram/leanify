@@ -1,0 +1,308 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,realsets,realfunctions,unitsquare}]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+
+Formulas and phrases with two readings, where another place of the text says which one is meant
+(\texttt{docs/writing.md}, ``Natural wordings''). Where no place says it, the sentence is not read.
+\texttt{check.txt} has the readings.
+
+\section{Open intervals that are written as pairs}
+
+The formula $(1,3)$ is a pair and an open interval. The symbol of an interval is used as a set.
+
+For $t\in(0,1)$, let $I_t\coloneqq(-t,t)$.
+Let $J\coloneqq(1,3)$.
+Let $P\coloneqq(1,2)$.
+
+\begin{theorem}
+Let $t\in(0,1)$ and $x\in I_t$. Then $x^2<1$.
+\end{theorem}
+
+\begin{theorem}
+The function $x\mapsto x^2$ is strictly increasing on $J$.
+\end{theorem}
+
+No sentence says whether $P$ is a pair or an interval.
+
+\begin{theorem}
+We have $P=P$.
+\end{theorem}
+
+A symbol of a result has its meaning in the result and its proof.
+
+\begin{theorem}
+Let $a>0$ and set $K\coloneqq(-a,a)$. Then $x^2<a^2$ for every $x\in K$.
+\end{theorem}
+
+\begin{lemma}
+Let $a>0$. Then $a^2>0$.
+\end{lemma}
+
+\begin{proof}
+Set $L\coloneqq(0,a)$. For every $x\in L$, we have $x^2<a^2$. Hence $a^2>0$.
+\end{proof}
+
+The set $D$ of the second theorem is not the $D$ of the first one.
+
+\begin{theorem}
+Let $b>0$ and set $D\coloneqq(-b,b)$. Then $b^2>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $D$ be a finite set of real numbers and let $x\in D$. Then $x^2\ge0$.
+\end{theorem}
+
+\section{Sets whose elements have the letter $e$}
+
+Between two bounds, a component $e$ is a variable.
+
+\begin{definition}
+Set $S\coloneqq\{(e,q^2):0\le q\le1,\ -q\le e\le q\}$.
+\end{definition}
+
+\begin{definition}
+Set $T\coloneqq\{(e,q^2):0\le q\le1,\ |e|\le q\}$.
+\end{definition}
+
+\begin{theorem}
+We have $S=T$.
+\end{theorem}
+
+With one bound, it can also be Euler's number.
+
+\begin{definition}
+Set $V\coloneqq\{(e,q^2):0\le q\le1,\ e\le q\}$.
+\end{definition}
+
+\section{The only one}
+
+Let $\mathcal{C}$ denote the class of bivariate copulas, that is, distribution functions on $[0,1]^2$ with uniform marginals.
+For a copula $C$, we write $C^\top(u,v)\coloneqq C(v,u)$ for the transpose of $C$.
+For a copula $C$, let $\alpha(C)\coloneqq C(\frac12,\frac12)$ and $\beta(C)\coloneqq C(\frac14,\frac12)$.
+
+\begin{theorem}
+For every $r\in[0,\frac12]$, exactly one copula $C$ with $\alpha(C)=r$ satisfies $\beta(C)=\frac r2$, and its transpose is the only copula with $\alpha=r$ and $\beta=\frac r4$.
+\end{theorem}
+
+\begin{theorem}
+Let $C$ be a copula. If $\beta(C)=0$, then $C$ is the only copula with $\alpha(C)=0$.
+\end{theorem}
+
+\begin{theorem}
+Let $C$ be a copula. If $\beta(C)=0$, then $C^\top$ is the only copula with $\alpha(C)=0$.
+\end{theorem}
+
+\section{Values and ranges}
+
+A value takes the place of a range, and a range the place of a value.
+
+\begin{theorem}
+For every $x\in[-1,1]$, we have $x^2\le1$. For $x=-1$, we have $x^2=1$.
+\end{theorem}
+
+\begin{theorem}
+If $x\in(0,1)$, then $x^2<x$. If $x=1$, then $x^2=x$. If $x\in(1,2)$, then $x^2>x$.
+\end{theorem}
+
+\begin{theorem}
+For $n=2$, we have $n^2=4$. If $n$ is an odd integer, then $n^2$ is odd.
+\end{theorem}
+
+\begin{theorem}
+If $x\in(0,y)$, then $x<y$. If $x=1$, then $x^2=x$.
+\end{theorem}
+
+\section{Values of letters in force}
+
+A statement can be about a letter that it does not name.
+
+\begin{theorem}
+Let $n\in[-1,1]$, and let $a\coloneqq n^2$. For $n=1$, we have $a=1$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ and $y$ be real numbers with $x<y$. For $y=1$, we have $x<1$.
+\end{theorem}
+
+If it is not about the letter, the value says nothing.
+
+\begin{theorem}
+Let $n\in[-1,1]$. For $n=-1$, we have $-1<0$.
+\end{theorem}
+
+A letter of $[0,1]$ is a number, too.
+
+\begin{theorem}
+Let $t\in[0,1]$. For $t=0$ and $t=1$, we have $t^2=t$.
+\end{theorem}
+
+\begin{theorem}
+Let $t\in[0,1]$. For $t=1$, we have $1<2$.
+\end{theorem}
+
+\section{Bounds behind ``every''}
+
+The bound ends the bound of the introduction, and the letter keeps its kind.
+
+\begin{theorem}
+Let $x>1$. For every $x>0$, we have $x^2>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be a positive integer. For every $n\ge0$, we have $n+1>0$.
+\end{theorem}
+
+An interval states bounds, too.
+
+\begin{theorem}
+Let $x\in(1,2)$. For every $x>0$, we have $x^4>0$.
+\end{theorem}
+
+If the introduction says more, the words do not say whether it still holds.
+
+\begin{theorem}
+Let $n>3$ be an odd integer. For every $n\ge0$, we have $n+2>0$.
+\end{theorem}
+
+\section{Bounds on letters of the running text}
+
+So it is with a letter that the running text introduces.
+
+Let $a>1$, and let $k$ be a positive integer.
+
+\begin{theorem}
+We have $a^2>1$. For every $a>0$, we have $a^3>0$.
+\end{theorem}
+
+\begin{theorem}
+We have $k^2\ge1$. For every $k\ge0$, we have $k+1>0$.
+\end{theorem}
+
+\begin{lemma}
+We have $a+1>2$.
+\end{lemma}
+
+\begin{proof}
+For every $a>0$, we have $a+1>1$. Hence $a+1>1$.
+\end{proof}
+
+Here the first formula can be about either $a$.
+
+\begin{theorem}
+We have $a+1>0$, and $a^3>0$ for every $a>0$.
+\end{theorem}
+
+\section{Restatements}
+
+A restatement that introduces the letters of the ranges in front of it is read alone, and in
+``its value there is'', the word ``there'' is a place.
+
+\begin{theorem}
+Let $f(x)\coloneqq x^3$ for every real number $x$. Then $f(1)=1$.
+\end{theorem}
+
+\begin{proof}
+For fixed $x>1$, the value is large, and for fixed $x<0$, it is negative, so the function is tame, that is, for every real number $x$, we have $f(x)f(-x)\le0$.
+The function $f$ is continuous at $0$, and its value there is $0$, that is, $f(0)=0$.
+\end{proof}
+
+\section{Symbols with an index}
+
+A symbol with an index of its own is not the letter without the index.
+
+Fix $\nu>0$ and define $d_\nu(x)\coloneqq\nu x$.
+Fix $b\in(0,1)$ and put $\nu_b\coloneqq\frac1b$.
+
+\begin{theorem}
+We have $d_{\nu_b}(b)=1$.
+\end{theorem}
+
+\section{Quoted examples}
+
+An example in \texttt{emph} or in quotation marks says nothing of the letters of the text.
+
+After \emph{Let $y$ and $z$ be real numbers. Assume that $yz\ne0$.}, the sentence \emph{Set $w\coloneqq\frac1y$.} defines a number.
+
+\begin{theorem}
+For every real number $y$, we have $y^2\ge0$.
+\end{theorem}
+
+\section{Notations with a letter of the text}
+
+Let $c$ be a real number.
+We write $s(x)$ for $x+c$.
+We write $w(x)$ for $cx$.
+
+The first theorem introduces its own $c$ and names it only in the notation.
+
+\begin{theorem}
+For every $c>0$, we have $s(1)>1$.
+\end{theorem}
+
+\begin{theorem}
+For every $c>0$, we have $s(1)>c$.
+\end{theorem}
+
+Here the notation can be about either $c$.
+
+\begin{theorem}
+For every $c>0$, we have $w(1)\ge c$.
+\end{theorem}
+
+\section{Notions of an appendix}
+
+The notions of the appendix are read first. The text introduces them in words that are not read.
+
+The charge of a real number $x$ is denoted by $\kappa(x)$.
+
+\begin{theorem}
+We have $\kappa(2)=4$.
+\end{theorem}
+
+A real number is called \emph{tame} if its charge is a small wibble.
+
+\begin{theorem}
+Let $x$ be a tame real number. Then $x<1$.
+\end{theorem}
+
+The appendix has other words for the next one.
+
+Let $\mu(x)$ be the wibble of $x$.
+
+\begin{theorem}
+We have $\mu(1)=2$.
+\end{theorem}
+
+The text can name a notion in the same words, and a result can take its letter for another object.
+
+Let $\lambda$ denote the Lebesgue measure on $[0,1]$.
+
+\begin{theorem}
+We have $\lambda([0,1])=1$.
+\end{theorem}
+
+\begin{theorem}
+Let $\lambda$ be a real number. Then $\lambda^2\ge0$.
+\end{theorem}
+
+\appendix
+\section{Notions}
+
+\begin{leanifynotions}
+
+For a real number $x$, the charge of $x$ is $\kappa(x)\coloneqq x^2$.
+
+A real number $x$ is called \emph{tame} if $x<1$ and $x\ne0$.
+
+For a real number $x$, let $\mu(x)\coloneqq x+1$.
+
+We write $\lambda$ for the Lebesgue measure on $[0,1]$.
+
+\end{leanifynotions}
+
+\end{document}

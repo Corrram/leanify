@@ -211,7 +211,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapOrderJC4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrderJC4.Proofs",
  "definitions": [],
  "claims":
@@ -312,7 +312,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{OmegaCompletePartialOrder}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X\\text{ with }(\\forall s\\in \\mathbb{N},\\ y(s)\\le y(s+1)),\\ \\forall z\\in X\\text{ with }z=\\operatorname{OmegaSup}(y),\\ \\forall s\\in \\mathbb{N},\\ y(s)\\le z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{OmegaCompletePartialOrder}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X\\text{ with }(\\forall z\\in \\mathbb{N},\\ y(z)\\le y(z+1)),\\ \\forall z\\in X\\text{ with }z=\\operatorname{OmegaSup}(y),\\ \\forall s\\in \\mathbb{N},\\ y(s)\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -336,7 +336,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Infinite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\to \\mathrm{Prop},\\ z(s)\\Leftrightarrow \\operatorname{Hyperfilter}(t\\mapsto \\top)(s)),\\ \\neg z(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Infinite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\to \\mathrm{Prop},\\ z(s)\\Leftrightarrow \\operatorname{Hyperfilter}(X)(s)),\\ \\neg z(y)",
    "rank": 0,
    "premises": [],
    "note": "",

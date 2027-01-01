@@ -2,43 +2,43 @@ tests/Materials/article.tex:9:1: info: defines \sigma (sigma)
 tests/Materials/article.tex:9:1: info: \sigma is well defined if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y,\ \neg (y=0)
 tests/Materials/article.tex:10:1: info: defines \varepsilon (varepsilon)
 tests/Materials/article.tex:10:1: info: \varepsilon is well defined if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0<y,\ \neg (y=0)
-tests/Materials/article.tex:11:1: info: defines \@n2 (n2)
-tests/Materials/article.tex:11:1: info: \@n2 is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ \neg (x=0)
-tests/Materials/article.tex:12:1: info: defines \@n3 (n3)
-tests/Materials/article.tex:12:1: info: \@n3 is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y+1\land 2\,y<1,\ \neg (2\,(1+y)=0)
-tests/Materials/article.tex:13:1: info: defines \@n4 (n4)
-tests/Materials/article.tex:13:1: info: \@n4 is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y+1\land 2\,y<1,\ \neg (3\,(1-2\,y)=0)
-tests/Materials/article.tex:14:1: info: defines \@n5 (n5)
-tests/Materials/article.tex:14:1: info: \@n5 is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \neg (12=0)
-tests/Materials/article.tex:15:1: info: defines \@n6 (n6)
-tests/Materials/article.tex:15:1: info: \@n6 is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (4=0)
+tests/Materials/article.tex:11:1: info: defines k (n2)
+tests/Materials/article.tex:11:1: info: k is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ \neg (x=0)
+tests/Materials/article.tex:12:1: info: defines G (n3)
+tests/Materials/article.tex:12:1: info: G is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y+1\land 2\,y<1,\ \neg (2\,(1+y)=0)
+tests/Materials/article.tex:13:1: info: defines K (n4)
+tests/Materials/article.tex:13:1: info: K is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y+1\land 2\,y<1,\ \neg (3\,(1-2\,y)=0)
+tests/Materials/article.tex:14:1: info: defines I (n5)
+tests/Materials/article.tex:14:1: info: I is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \neg (12=0)
+tests/Materials/article.tex:15:1: info: defines J (n6)
+tests/Materials/article.tex:15:1: info: J is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \neg (4=0)
 tests/Materials/article.tex:16:1: info: defines \delta (delta)
 tests/Materials/article.tex:16:1: info: \delta is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }0<z,\ \forall s\in \mathbb{R}\text{ with }0<s,\ \neg (3\,(z\,s)=0)
 tests/Materials/article.tex:17:1: info: defines \Delta (Delta)
 tests/Materials/article.tex:17:1: info: \Delta is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R}\text{ with }0<z,\ \forall s\in \mathbb{R}\text{ with }0<s,\ \neg (48\,(z\,s)=0)
-tests/Materials/article.tex:18:1: info: defines \@n9 (n9)
-tests/Materials/article.tex:18:1: info: \@n9 is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ \neg (x\,x=0)
+tests/Materials/article.tex:18:1: info: defines P (n9)
+tests/Materials/article.tex:18:1: info: P is well defined if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ \neg (x\,x=0)
 tests/Materials/article.tex:23:1: info: claim 0: \sigma(10,2)=5
 tests/Materials/article.tex:23:1: info: claim 0 is meaningful if: 0<2
 tests/Materials/article.tex:23:1: info: claim 1: \varepsilon(1,100)=\frac{1}{100}
 tests/Materials/article.tex:23:1: info: claim 1 is meaningful if: 0<100\land \neg (100=0)
-tests/Materials/article.tex:23:1: info: claim 2: \@n2(2,3,4)=6
+tests/Materials/article.tex:23:1: info: claim 2: k(2,3,4)=6
 tests/Materials/article.tex:23:1: info: claim 2 is meaningful if: 0<4\land 0<3\land 0<2
-tests/Materials/article.tex:23:1: info: claim 3: \@n5(1,2)=\frac{2}{3}
+tests/Materials/article.tex:23:1: info: claim 3: I(1,2)=\frac{2}{3}
 tests/Materials/article.tex:23:1: info: claim 3 is meaningful if: (0<2\land 0<1)\land \neg (3=0)
-tests/Materials/article.tex:23:1: info: claim 4: \@n6(1)=\frac{\pi}{4}
+tests/Materials/article.tex:23:1: info: claim 4: J(1)=\frac{\pi}{4}
 tests/Materials/article.tex:23:1: info: claim 4 is meaningful if: 0<1\land \neg (4=0)
-tests/Materials/article.tex:27:1: info: claim 5: \@n3(5,\frac{1}{4})=2
-tests/Materials/article.tex:27:1: info: claim 5 is meaningful if: \neg (4=0)\land (0<\frac{1}{4}+1\land 2\,\frac{1}{4}<1)\land 0<5\land \neg (4=0)
-tests/Materials/article.tex:27:1: info: claim 6: \@n4(3,0)=1
-tests/Materials/article.tex:27:1: info: claim 6 is meaningful if: (0<0+1\land 2\,0<1)\land 0<3
-tests/Materials/article.tex:31:68: info: claim 7: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }-1<y\land y<\frac{1}{2},\ x=2\,(1+y)\,\@n3(x,y)
+tests/Materials/article.tex:27:1: info: claim 5: G(5,\frac{1}{4})=2
+tests/Materials/article.tex:27:1: info: claim 5 is meaningful if: \neg (4=0)\land (0<\frac{1}{4}+1\land 2\,(\frac{1}{4})<1)\land 0<5\land \neg (4=0)
+tests/Materials/article.tex:27:1: info: claim 6: K(3,0)=1
+tests/Materials/article.tex:27:1: info: claim 6 is meaningful if: (0<0+1\land 2\cdot 0<1)\land 0<3
+tests/Materials/article.tex:31:68: info: claim 7: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }-1<y\land y<\frac{1}{2},\ x=2\,(1+y)\,G(x,y)
 tests/Materials/article.tex:31:68: info: claim 7 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R},\ (-1<y\Rightarrow \neg (2=0))\land (-1<y\land y<\frac{1}{2}\Rightarrow (0<y+1\land 2\,y<1)\land 0<x)
-tests/Materials/article.tex:31:68: info: claim 8: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }-1<y\land y<\frac{1}{2},\ x=3\,(1-2\,y)\,\@n4(x,y)
+tests/Materials/article.tex:31:68: info: claim 8: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }-1<y\land y<\frac{1}{2},\ x=3\,(1-2\,y)\,K(x,y)
 tests/Materials/article.tex:31:68: info: claim 8 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R},\ (-1<y\Rightarrow \neg (2=0))\land (-1<y\land y<\frac{1}{2}\Rightarrow (0<y+1\land 2\,y<1)\land 0<x)
 tests/Materials/article.tex:37:53: info: claim 9: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ \forall s\in \mathbb{R}\text{ with }0<s,\ \delta(x,y,z,s)=16\,\Delta(x,y,z,s)
 tests/Materials/article.tex:37:53: info: claim 9 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ \forall s\in \mathbb{R}\text{ with }0<s,\ (0<s\land 0<z\land 0<x)\land 0<s\land 0<z\land 0<x
-tests/Materials/article.tex:37:53: info: claim 10: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ 0<\@n9(x,y,z)
+tests/Materials/article.tex:37:53: info: claim 10: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ 0<P(x,y,z)
 tests/Materials/article.tex:37:53: info: claim 10 is meaningful if: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ \forall z\in \mathbb{R}\text{ with }0<z,\ 0<z\land 0<y\land 0<x
 tests/Materials/article.tex: 10 definitions, 11 claims
   text: 10 compiled, 0 failed, 0 prose (of 10)

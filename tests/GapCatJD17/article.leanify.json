@@ -224,7 +224,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapCatJD17",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatJD17.Proofs",
  "definitions": [],
  "claims":
@@ -258,7 +258,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in Y,\\ \\operatorname{source}(a(b))(s(b))\\land \\operatorname{target}(a(b))(t(b))),\\ \\forall b\\in Y\\to Z,\\ \\forall p\\in Z,\\ \\forall q\\in Y,\\ \\operatorname{Injective}(b)\\Rightarrow \\operatorname{IsIso}((m\\mapsto \\operatorname{JDIotaMapObj}(s)(q)(m))(b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in Y,\\ \\operatorname{source}(a(b))(s(b))\\land \\operatorname{target}(a(b))(t(b))),\\ \\forall b\\in Y\\to Z,\\ \\forall p\\in Z,\\ \\forall q\\in Y,\\ \\operatorname{Injective}(b)\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDIotaMapObj}(s)(q)(b))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -281,7 +281,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in Y,\\ \\operatorname{source}(a(b))(s(b))\\land \\operatorname{target}(a(b))(t(b))),\\ \\forall b\\in Y\\to Z,\\ \\forall p\\in Z,\\ \\forall q\\in Y\\text{ with }\\operatorname{Injective}(b)\\land p=b(q),\\ \\operatorname{IsIsomorphic}((m\\mapsto \\operatorname{JDMapObj}(s)(b)(m))(p))(s(q))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in Y,\\ \\operatorname{source}(a(b))(s(b))\\land \\operatorname{target}(a(b))(t(b))),\\ \\forall b\\in Y\\to Z,\\ \\forall p\\in Z,\\ \\forall q\\in Y\\text{ with }\\operatorname{Injective}(b)\\land p=b(q),\\ \\operatorname{IsIsomorphic}(\\operatorname{JDMapObj}(s)(b)(p))(s(q))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -304,7 +304,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in Y,\\ \\operatorname{source}(a(b))(s(b))\\land \\operatorname{target}(a(b))(t(b))),\\ \\forall b\\in Y\\to Z,\\ \\forall p\\in Z,\\ \\forall q\\in Y\\text{ with }\\operatorname{Injective}(b)\\land p=b(q)\\land \\operatorname{IsIso}(a(q)),\\ \\operatorname{IsIso}((m\\mapsto \\operatorname{JDMapMap}(a)(b)(m))(p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in Y,\\ \\operatorname{source}(a(b))(s(b))\\land \\operatorname{target}(a(b))(t(b))),\\ \\forall b\\in Y\\to Z,\\ \\forall p\\in Z,\\ \\forall q\\in Y\\text{ with }\\operatorname{Injective}(b)\\land p=b(q)\\land \\operatorname{IsIso}(a(q)),\\ \\operatorname{IsIso}(\\operatorname{JDMapMap}(a)(b)(p))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -349,7 +349,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y,\\ t=\\operatorname{JDTensorObj}(z)(s)\\Rightarrow (q\\mapsto \\operatorname{JDTensorObjAt}(z)(s)(q))(a)=t(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y,\\ t=\\operatorname{JDTensorObj}(z)(s)\\Rightarrow \\operatorname{JDTensorObjAt}(z)(s)(a)=t(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -372,7 +372,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }\\operatorname{IsIso}(((w,k)\\mapsto \\operatorname{JDIotaTensor}(a)(b)(w)(k))(z)(s))\\land t=\\operatorname{JDTensorObj}(z)(s),\\ \\operatorname{IsIsomorphic}(z(a)\\otimes s(b))(t(a+b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }\\operatorname{IsIso}(\\operatorname{JDIotaTensor}(a)(b)(z)(s))\\land t=\\operatorname{JDTensorObj}(z)(s),\\ \\operatorname{IsIsomorphic}(z(a)\\otimes s(b))(t(a+b))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -441,7 +441,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasInitial}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }z=\\operatorname{JDTensorUnit}(a\\mapsto \\top)(a\\mapsto \\top)\\land \\neg (s+t=t),\\ \\operatorname{IsInitialObject}(z(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasInitial}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }z=\\operatorname{JDTensorUnit}(X)(Y)\\land \\neg (s+t=t),\\ \\operatorname{IsInitialObject}(z(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -464,7 +464,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall a\\in Y,\\ \\operatorname{source}(t(a))(z(a))\\land \\operatorname{target}(t(a))(z(a))),\\ \\forall a\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in Y,\\ \\operatorname{source}(a(b))(s(b))\\land \\operatorname{target}(a(b))(s(b))),\\ \\forall b\\in Y,\\ (\\forall p\\in Y,\\ t(p)=\\mathrm{id}(z(p))\\land a(p)=\\mathrm{id}(s(p)))\\Rightarrow \\operatorname{IsIso}((w\\mapsto \\operatorname{JDTensorHom}(t)(a)(w))(b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\land \\operatorname{HasCoproductsOf}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall a\\in Y,\\ \\operatorname{source}(t(a))(z(a))\\land \\operatorname{target}(t(a))(z(a))),\\ \\forall a\\in Y\\to \\operatorname{ArrowsOf}(X)\\text{ with }(\\forall b\\in Y,\\ \\operatorname{source}(a(b))(s(b))\\land \\operatorname{target}(a(b))(s(b))),\\ \\forall b\\in Y,\\ (\\forall p\\in Y,\\ t(p)=\\mathrm{id}(z(p))\\land a(p)=\\mathrm{id}(s(p)))\\Rightarrow \\operatorname{IsIso}(\\operatorname{JDTensorHom}(t)(a)(b))",
    "rank": 0,
    "premises": [],
    "note": "",

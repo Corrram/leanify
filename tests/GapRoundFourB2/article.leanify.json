@@ -679,7 +679,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapRoundFourB2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRoundFourB2.Proofs",
  "definitions": [],
  "claims":
@@ -715,7 +715,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{ConditionallyCompleteLinearOrder}(Y)\\land \\operatorname{IsStrictOrderedRing}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{inducedMap}(s),\\ t=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{ConditionallyCompleteLinearOrder}(Y)\\land \\operatorname{IsStrictOrderedRing}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{inducedMap}_{Y}(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -737,7 +737,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{RingActionOf}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\deg(\\operatorname{charpoly}(z))=\\deg(\\operatorname{charpoly}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{RingActionOf}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\deg(\\operatorname{charpoly}_{X}(z))=\\deg(\\operatorname{charpoly}_{X}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -806,7 +806,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\land \\operatorname{Nontrivial}(X)\\land \\operatorname{IsCyclic}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{genLTOne}(z\\mapsto \\top),\\ y=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\land \\operatorname{Nontrivial}(X)\\land \\operatorname{IsCyclic}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{genLTOne}(X),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -829,7 +829,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{Nontrivial}(X)\\land \\operatorname{IsAddCyclic}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{negGen}(z\\mapsto \\top),\\ y=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{Nontrivial}(X)\\land \\operatorname{IsAddCyclic}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=\\operatorname{negGen}(X),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -963,7 +963,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\operatorname{MoritaEquivalent}(Y,Z,X)\\Rightarrow \\operatorname{MoritaEquivalent}(Y,Z,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\land \\operatorname{MoritaEquivalent}(Y,Z,X)\\Rightarrow \\operatorname{MoritaEquivalent}(Y,Z,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -985,7 +985,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{IsEffective}(Y,X)\\Rightarrow \\operatorname{IsEffective}(Y,X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsEffective}(Y,X)\\Rightarrow \\operatorname{IsEffective}(Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1092,7 +1092,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 1\\le s,\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{trapezoidal_integral}(x)(s)(y)(z),\\ t=t",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 1\\le s,\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{trapezoidalIntegral}(x)(s)(y)(z),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1114,7 +1114,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 1\\le s,\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{trapezoidal_error}(x)(s)(y)(z),\\ t=t",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 1\\le s,\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{trapezoidalError}(x)(s)(y)(z),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",

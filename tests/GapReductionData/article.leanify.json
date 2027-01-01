@@ -159,7 +159,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapReductionData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReductionData.Proofs",
  "definitions": [],
  "claims":
@@ -172,7 +172,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{ReductionDegree},\\ \\forall y\\in \\operatorname{ReductionDegree},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Z)\\land \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop},\\ \\forall t\\in Z\\to \\mathrm{Prop},\\ x=\\operatorname{ManyOneClass}(s)\\Rightarrow y=\\operatorname{ManyOneClass}(t)\\Rightarrow \\operatorname{ManyOneReducible}(s)(t)\\Rightarrow \\operatorname{ReductionDegreeLe}(y)(x)",
+   "\\forall x\\in \\operatorname{ReductionDegree},\\ \\forall y\\in \\operatorname{ReductionDegree},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Z)\\land \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop},\\ \\forall t\\in Z\\to \\mathrm{Prop},\\ x=\\operatorname{ManyOneClass}(s)\\land y=\\operatorname{ManyOneClass}(t)\\land \\operatorname{ManyOneReducible}(s)(t)\\Rightarrow \\operatorname{ReductionDegreeLe}(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -195,7 +195,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{ReductionDegree},\\ \\forall y\\in \\operatorname{ReductionDegree},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Z)\\land \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop},\\ \\forall t\\in Z\\to \\mathrm{Prop},\\ x=\\operatorname{ManyOneClass}(s)\\Rightarrow y=\\operatorname{ManyOneClass}(t)\\Rightarrow x=y\\Rightarrow \\operatorname{ManyOneEquiv}(s)(t)",
+   "\\forall x\\in \\operatorname{ReductionDegree},\\ \\forall y\\in \\operatorname{ReductionDegree},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Z)\\land \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop},\\ \\forall t\\in Z\\to \\mathrm{Prop},\\ x=\\operatorname{ManyOneClass}(s)\\land y=\\operatorname{ManyOneClass}(t)\\land x=y\\Rightarrow \\operatorname{ManyOneEquiv}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

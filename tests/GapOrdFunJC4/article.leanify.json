@@ -211,7 +211,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapOrdFunJC4",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrdFunJC4.Proofs",
  "definitions": [],
  "claims":
@@ -223,7 +223,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{FullyFaithful}(\\operatorname{ForgetFinPartOrdToPartOrd}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{FullyFaithful}(\\operatorname{ForgetFinPartOrdToPartOrd}(\\operatorname{JCFinPartOrdOf})(\\operatorname{JCPartOrdOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -244,7 +244,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{FullyFaithful}(\\operatorname{ForgetFinBoolAlgToBoolAlg}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{FullyFaithful}(\\operatorname{ForgetFinBoolAlgToBoolAlg}(\\operatorname{JCFinBoolAlgOf})(\\operatorname{JCBoolAlgOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -265,7 +265,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{FullyFaithful}(\\operatorname{ForgetFinBddDistLatToBddDistLat}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{FullyFaithful}(\\operatorname{ForgetFinBddDistLatToBddDistLat}(\\operatorname{JCFinBddDistLatOf})(\\operatorname{JCBddDistLatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -286,7 +286,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{Faithful}(\\operatorname{ForgetFrmToLat}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{Faithful}(\\operatorname{ForgetFrmToLat}(\\operatorname{JCFrmOf})(\\operatorname{JCLatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -307,7 +307,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{Faithful}(\\operatorname{ForgetCompleteLatToBddLat}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{Faithful}(\\operatorname{ForgetCompleteLatToBddLat}(\\operatorname{JCCompleteLatOf})(\\operatorname{JCBddLatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -328,7 +328,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{Faithful}(\\operatorname{ForgetSemilatSupToPartOrd}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{Faithful}(\\operatorname{ForgetSemilatSupToPartOrd}(\\operatorname{JCSemilatSupOf})(\\operatorname{JCPartOrdOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -349,7 +349,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{Faithful}(\\operatorname{ForgetSemilatInfToPartOrd}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{Faithful}(\\operatorname{ForgetSemilatInfToPartOrd}(\\operatorname{JCSemilatInfOf})(\\operatorname{JCPartOrdOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -370,7 +370,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\operatorname{Faithful}(\\operatorname{ForgetPartOrdEmbToPartOrd}(x\\mapsto \\top)(x\\mapsto \\top))",
+   "\\operatorname{Faithful}(\\operatorname{ForgetPartOrdEmbToPartOrd}(\\operatorname{JCPartOrdEmbOf})(\\operatorname{JCPartOrdOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -392,7 +392,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCLatOf})(\\operatorname{JFSetCatOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCPartOrdOf})(\\operatorname{JFSetCatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(\\operatorname{JCLatOf})(\\operatorname{JCPartOrdOf})\\text{ with }z=\\operatorname{ForgetLatToPartOrd}(s\\mapsto \\top)(s\\mapsto \\top),\\ y=\\operatorname{ForgetPartOrdToSet}(s\\mapsto \\top)(s\\mapsto \\top)\\Rightarrow x=\\operatorname{ForgetLatToSet}(s\\mapsto \\top)(s\\mapsto \\top)\\Rightarrow y\\circ z=x",
+   "\\forall x\\in \\operatorname{UFunctorOf}(\\operatorname{JCLatOf})(\\operatorname{JFSetCatOf}),\\ \\forall y\\in \\operatorname{UFunctorOf}(\\operatorname{JCPartOrdOf})(\\operatorname{JFSetCatOf}),\\ \\forall z\\in \\operatorname{UFunctorOf}(\\operatorname{JCLatOf})(\\operatorname{JCPartOrdOf})\\text{ with }z=\\operatorname{ForgetLatToPartOrd}(\\operatorname{JCLatOf})(\\operatorname{JCPartOrdOf}),\\ y=\\operatorname{ForgetPartOrdToSet}(\\operatorname{JCPartOrdOf})(\\operatorname{JFSetCatOf})\\land x=\\operatorname{ForgetLatToSet}(\\operatorname{JCLatOf})(\\operatorname{JFSetCatOf})\\Rightarrow y\\circ z=x",
    "rank": 0,
    "premises": [],
    "note": "",

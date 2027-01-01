@@ -965,7 +965,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapCuratedQT7",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCuratedQT7.Proofs",
  "definitions": [],
  "claims":
@@ -978,7 +978,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTConvexConeOf}(z),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }z(s)\\land z(t),\\ z(s+t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTConvexConeOf}_{X}(z),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }z(s)\\land z(t),\\ z(s+t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1001,7 +1001,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConvexOf}(z),\\ z(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConvexOf}_{X}(z),\\ z(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1024,7 +1024,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTSalientConeOf}(z),\\ \\forall s\\in Y\\text{ with }z(s)\\land z(-s),\\ s=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTSalientConeOf}_{X}(z),\\ \\forall s\\in Y\\text{ with }z(s)\\land z(-s),\\ s=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1047,7 +1047,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTBluntConeOf}(z),\\ \\neg z(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTBluntConeOf}_{X}(z),\\ \\neg z(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1070,7 +1070,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConeOf}(z),\\ \\operatorname{QTPointedConvexOf}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConeOf}_{X}(z),\\ \\operatorname{QTPointedConvexOf}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1093,7 +1093,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(z),\\ \\operatorname{QTPointedConeOf}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{X}(z),\\ \\operatorname{QTPointedConeOf}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1116,7 +1116,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{QTConvexHullConeOf}(z)(t)),\\ \\forall t\\in Y\\text{ with }z(t),\\ s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{QTConvexHullConeOf}_{X}(z)(t)),\\ \\forall t\\in Y\\text{ with }z(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1139,7 +1139,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{QTHullConeOf}(z)(t)),\\ \\forall t\\in Y\\text{ with }z(t),\\ s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{QTHullConeOf}_{X}(z)(t)),\\ \\forall t\\in Y\\text{ with }z(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1162,7 +1162,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConeOf}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTFaceOf}(z)(s),\\ \\forall t\\in Y\\text{ with }s(t),\\ z(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConeOf}_{X}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTFaceOf}_{X}(z)(s),\\ \\forall t\\in Y\\text{ with }s(t),\\ z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1185,7 +1185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConeOf}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{QTLinealOf}(z)(t)),\\ \\forall t\\in Y\\text{ with }s(t),\\ z(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConeOf}_{X}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{QTLinealOf}_{X}(z)(t)),\\ \\forall t\\in Y\\text{ with }s(t),\\ z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1209,7 +1209,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to X,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ (\\forall a\\in Y,\\ \\forall b\\in Z,\\ s(a,b)=0)\\Rightarrow \\operatorname{QTPointedConeOf}(\\operatorname{QTDualConeOf}(t)(s))\\land (\\forall a\\in Z\\text{ with }\\operatorname{QTDualConeOf}(t)(s)(a),\\ \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to X,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ (\\forall a\\in Y,\\ \\forall b\\in Z,\\ s(a,b)=0)\\Rightarrow \\operatorname{QTPointedConeOf}_{X}(\\operatorname{QTDualConeOf}(t)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1233,7 +1233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to X,\\ \\forall t\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTDualFGOf}(s)(t),\\ \\operatorname{QTPointedConeOf}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to X,\\ \\forall t\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTDualFGOf}(s)(t),\\ \\operatorname{QTPointedConeOf}_{X}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1256,7 +1256,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConeOf}(s),\\ \\forall t\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConeOf}(t),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(A)\\land \\operatorname{Module}(X)(A)\\land \\operatorname{MNTensorOf}(X)(Y)(Z)(A)\\land \\operatorname{IsTensorProduct}(A,X,Y,Z)\\Rightarrow \\forall b\\in A\\to \\mathrm{Prop},\\ \\forall p\\in A\\to \\mathrm{Prop}\\text{ with }(\\forall q\\in A,\\ b(q)\\Leftrightarrow \\operatorname{QTMinTensorConeOf}(s)(t)(q))\\land (\\forall q\\in A,\\ p(q)\\Leftrightarrow \\operatorname{QTMaxTensorConeOf}(s)(t)(q)),\\ \\forall q\\in A\\text{ with }b(q),\\ p(q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConeOf}_{X}(s),\\ \\forall t\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{QTPointedConeOf}_{X}(t),\\ \\forall A\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(A)\\land \\operatorname{Module}(X)(A)\\land \\operatorname{MNTensorOf}(X)(Y)(Z)(A)\\land \\operatorname{IsTensorProduct}(A,X,Y,Z)\\Rightarrow \\forall b\\in A\\to \\mathrm{Prop},\\ \\forall p\\in A\\to \\mathrm{Prop}\\text{ with }(\\forall q\\in A,\\ b(q)\\Leftrightarrow \\operatorname{QTMinTensorConeOf}(s)(t)(q))\\land (\\forall q\\in A,\\ p(q)\\Leftrightarrow \\operatorname{QTMaxTensorConeOf}(s)(t)(q)),\\ \\forall q\\in A\\text{ with }b(q),\\ p(q)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1280,7 +1280,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(X)(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in Y,\\ \\operatorname{QTIsFunctionalOf}(z)\\Rightarrow 0=\\operatorname{QTRieszOf}(z)\\Rightarrow z(s)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(X)(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in Y,\\ \\operatorname{QTIsFunctionalOf}(z)\\land 0=\\operatorname{QTRieszOf}(z)\\Rightarrow z(s)=0",
    "rank": 0,
    "premises": [],
    "note": "",

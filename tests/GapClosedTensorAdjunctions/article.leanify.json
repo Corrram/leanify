@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapClosedTensorAdjunctions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapClosedTensorAdjunctions.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{ClsTsAQUnit}=\\operatorname{ClsTsAQCoevaluation}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFClsTsAQInputOf}(X),\\ \\operatorname{ClsTsAQUnit}(y)=\\operatorname{ClsTsAQCoevaluation}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{ClsTsAQCounit}=\\operatorname{ClsTsAQEvaluation}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFClsTsAQInputOf}(X),\\ \\operatorname{ClsTsAQCounit}(y)=\\operatorname{ClsTsAQEvaluation}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

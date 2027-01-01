@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapHypercoverCylinderCharts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapHypercoverCylinderCharts.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\operatorname{HyCyChQStructure}=\\operatorname{HyCyChQComposite}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in \\operatorname{JFHyCyChQInputOf}(X),\\ \\operatorname{HyCyChQStructure}(y)=\\operatorname{HyCyChQComposite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

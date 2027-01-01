@@ -1,4 +1,4 @@
-tests/GapUnblockJB1156/article.tex:15:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{topFiberValue}=\operatorname{topFiberBase}
+tests/GapUnblockJB1156/article.tex:15:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBTopFiberOf}(X),\ \operatorname{topFiberValue}(y)=\operatorname{topFiberBase}(y)
 tests/GapUnblockJB1156/article.tex:19:90: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBTopFiberOf}(X),\ \operatorname{topFiberSecond}(y)
 tests/GapUnblockJB1156/article.tex:23:90: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBTopFiberOf}(X),\ \operatorname{topFiberCondition}(y)
 tests/GapUnblockJB1156/article.tex: 0 definitions, 3 claims

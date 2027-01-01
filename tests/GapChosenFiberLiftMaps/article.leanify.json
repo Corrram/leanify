@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapChosenFiberLiftMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapChosenFiberLiftMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{ChFibLfMpQMapped}=\\operatorname{ChFibLfMpQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFChFibLfMpQInputOf}(X),\\ \\operatorname{ChFibLfMpQMapped}(y)=\\operatorname{ChFibLfMpQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

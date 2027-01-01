@@ -614,7 +614,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceY1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceY1.Proofs",
  "definitions": [],
  "claims":
@@ -736,7 +736,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsLinearEquivOf}(s),\\ \\operatorname{Linear}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsLinearEquivOf}_{X}(s),\\ \\operatorname{Linear}_{X}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -758,7 +758,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsContinuousLinearEquivOf}(s),\\ \\operatorname{Continuous}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsContinuousLinearEquivOf}_{X}(s),\\ \\operatorname{Continuous}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -781,7 +781,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsLinearEquivOf}(s),\\ \\forall t\\text{ with }t=\\operatorname{LinearEquiv.symm}(s),\\ \\forall a\\in Z,\\ s(t(a))=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsLinearEquivOf}_{X}(s),\\ \\forall t\\in Z\\to Y\\text{ with }(\\forall a\\in Z,\\ t(a)=\\operatorname{LinearEquiv.symm}_{X}(s)(a)),\\ \\forall a\\in Z,\\ s(t(a))=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -804,7 +804,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsContinuousLinearEquivOf}(s),\\ \\forall t\\text{ with }t=\\operatorname{ContinuousLinearEquiv.symm}(s),\\ \\operatorname{Continuous}(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsContinuousLinearEquivOf}_{X}(s),\\ \\forall t\\in Z\\to Y\\text{ with }(\\forall a\\in Z,\\ t(a)=\\operatorname{ContinuousLinearEquiv.symm}_{X}(s)(a)),\\ \\operatorname{Continuous}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -827,7 +827,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{AlgHom}(s)\\land \\operatorname{Bijective}(s),\\ \\forall t\\text{ with }t=\\operatorname{AlgEquiv.symm}(s),\\ \\forall a\\in Y,\\ t(s(a))=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{AlgHom}_{X}(s)\\land \\operatorname{Bijective}(s),\\ \\forall t\\in Z\\to Y\\text{ with }(\\forall a\\in Z,\\ t(a)=\\operatorname{AlgEquiv.symm}_{X}(s)(a)),\\ \\forall a\\in Y,\\ t(s(a))=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -988,7 +988,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{ExpChar}(x)\\land \\operatorname{PerfectRing}(x)\\Rightarrow \\forall z\\text{ with }z=\\operatorname{frobeniusEquiv}(t\\mapsto \\top)(x),\\ \\operatorname{Bijective}(z)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{ExpChar}_{Y}(x)\\land \\operatorname{PerfectRing}_{Y}(x)\\Rightarrow \\forall z\\text{ with }z=\\operatorname{frobeniusEquiv}(Y)(x),\\ \\operatorname{Bijective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1011,7 +1011,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{ExpChar}(x)\\land \\operatorname{PerfectRing}(x)\\Rightarrow \\forall s\\text{ with }s=\\operatorname{iterateFrobeniusEquiv}(a\\mapsto \\top)(x)(y),\\ \\operatorname{Bijective}(s)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{ExpChar}_{Z}(x)\\land \\operatorname{PerfectRing}_{Z}(x)\\Rightarrow \\forall s\\text{ with }s=\\operatorname{iterateFrobeniusEquiv}(Z)(x)(y),\\ \\operatorname{Bijective}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDayConvolutionCoherence",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDayConvolutionCoherence.Proofs",
  "definitions": [],
  "claims":

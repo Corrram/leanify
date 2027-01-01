@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCoproductLetters",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCoproductLetters.Proofs",
  "definitions": [],
  "claims":
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CopyInducedMap}=\\operatorname{CopyPrescribedValue}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{CopyMapEvaluation}(Y)(X),\\ \\operatorname{CopyInducedMap}(z)=\\operatorname{CopyPrescribedValue}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

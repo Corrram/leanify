@@ -94,6 +94,24 @@ def group : Nat → Nat → Codes → Codes → Option (Codes × Codes × Nat)
       if depth == 0 then some (acc.reverse, cs, acc.length + 1) else group f (depth - 1) cs (c :: acc)
     else group f depth cs (c :: acc)
 
+/-- The words and the formulas of `\text{for all $x\in A$ and $y\in B$}` in a formula: `\text{for all }x\in A\text{ and }y\in B`. -/
+def textGroups : Nat → List PTok → Option (List PTok)
+  | 0, _ => none
+  | _ + 1, [] => some []
+  | f + 1, t :: ts =>
+    let isText (p : PTok) : Bool := match p.tok with | .word _ | .punct _ => true | _ => false
+    if t.tok == .mopen then
+      let body := ts.takeWhile (·.tok != .mclose)
+      match ts.drop body.length with
+      | _ :: rest => (textGroups f rest).map (body ++ ·)
+      | [] => none
+    else if isText t then
+      let ws := t :: ts.takeWhile isText
+      let last := (ws.getLast?.map (·.pos)).getD t.pos
+      (textGroups f (ts.drop (ws.length - 1))).map fun r =>
+        ⟨.cmd w!"text", t.pos, true⟩ :: ⟨.lbrace, t.pos, true⟩ :: ws.map (fun p => { p with math := true }) ++ ⟨.rbrace, last, true⟩ :: r
+    else none
+
 /-- Skip whitespace, returning the number of skipped code points. -/
 def spaces : Codes → Codes × Nat
   | c :: cs => if isSpace c then let (r, n) := spaces cs; (r, n + 1) else (c :: cs, 0)
@@ -186,6 +204,9 @@ def mathAlias (n : Codes) : Option Tok :=
   else if n == w!"mathds" || n == w!"mathbbm" || n == w!"mathbbb" then some (.cmd w!"mathbb")
   else if n == w!"pmb" then some (.cmd w!"mathbf")
   else if n == w!"thicksim" then some (.cmd w!"sim")
+  -- (the dots of `amsmath` for a list, and those between the signs of a sum or a product)
+  else if n == w!"dotsc" || n == w!"dotso" then some (.cmd w!"ldots")
+  else if n == w!"dotsb" || n == w!"dotsm" || n == w!"dotsi" then some (.cmd w!"cdots")
   else if n == w!"lbrace" then some (.csym 123)
   else if n == w!"rbrace" then some (.csym 125)
   else none
@@ -373,6 +394,87 @@ def proofOfTitle (title : Codes) : Option Codes :=
       else findRef f cs
   if opens then findRef title.length title else none
 
+/-- The commands of a font or a heading in which an article sets the word *Proof*. -/
+def wTitleFonts : List Codes := [w!"textbf", w!"emph", w!"textit", w!"textsc", w!"textsl", w!"textsf", w!"underline", w!"paragraph", w!"subparagraph"]
+
+/-- The marks at the end of a proof, which state nothing. An article's own definition of one (`\def\qed{\hfill$\Box$}`) is not expanded in its text. -/
+def wEndMarks : List Codes := [w!"qed", w!"qedhere", w!"qedsymbol", w!"endproof"]
+
+/-- The first letter of a title, without its commands. -/
+def titleLetter : Codes → Bool → Option Nat
+  | [], _ => none
+  | c :: cs, cmd => if isLetter c then (if cmd then titleLetter cs true else some c) else titleLetter cs (c == 92)
+
+/-- The kinds of results that a title names, `Proof of Lemma 2`. -/
+def wTitleKinds : List Codes := [w!"theorem", w!"theorems", w!"lemma", w!"lemmas", w!"lemmata", w!"proposition", w!"propositions", w!"corollary", w!"corollaries",
+  w!"claim", w!"claims", w!"thm", w!"lem", w!"prop", w!"cor"]
+
+/-- Whether the words of a title announce a proof: `Proof`, `Proof sketch`, `Idea of the proof`, `Proof of Theorem 2`, `Proof of \cref{l}`; not `Proof strategy`. -/
+def announcesProof (title : Codes) : Bool :=
+  let sorts : List Codes := [w!"sketch", w!"idea", w!"outline"]
+  (titleLetter title false).any (fun c => 65 ≤ c && c ≤ 90) &&
+  match nameWords title false [] [] with
+  | [a] => a == w!"proof"
+  | [a, b] => a == w!"proof" && sorts.contains b
+  | a :: b :: rest =>
+    if sorts.contains a then b == w!"of" && (rest == [w!"proof"] || rest == [w!"the", w!"proof"])
+    else a == w!"proof" && b == w!"of" &&
+      ((proofOfTitle title).isSome || (rest.dropWhile [w!"the", w!"main"].contains).head?.any wTitleKinds.contains)
+  | [] => false
+
+/-- `Proof.`, `Proof of Theorem~\ref{l}.` without a font: the title with its period or colon, and the text behind it. No other words may stand in it. -/
+def bareTitle : Nat → Codes → Codes → Option (Codes × Codes)
+  | 0, _, _ => none
+  | _ + 1, [], _ => none
+  | f + 1, c :: cs, acc =>
+    if (c == 46 || c == 58) && cs.head?.all isSpace then
+      let title := acc.reverse
+      let front := title.takeWhile (· != 92)
+      let behind := title.drop front.length
+      if (nameWords front false [] []).all (fun w => wTitleKinds.contains w || [w!"proof", w!"of", w!"the", w!"main", w!"sketch", w!"idea", w!"outline"].contains w) &&
+          (behind.isEmpty || (behind.getLast? == some 125 && (behind.drop 1).all (· != 92))) then some (title ++ [c], cs) else none
+    else if c == 36 then none else bareTitle f cs (c :: acc)
+
+/-- The heading of a proof that the article writes without the environment, at the beginning of `cs`: `\textbf{Proof.}`, `{\bf Proof of Theorem~\ref{l}.}`,
+`\emph{Proof}:`, `\paragraph{Proof}`, and, if `bare`, `Proof.` The place of its title, the title, the text behind the heading, and the length of the heading. -/
+def proofHeading (bare : Bool) (cs : Codes) : Option (Nat × Codes × Codes × Nat) :=
+  let inGroup (off : Nat) (r : Codes) (named : Bool) : Option (Nat × Codes × Codes × Nat) :=
+    match group 100000 0 r [] with
+    | some (inner, after, k) =>
+      if !announcesProof inner then none else
+      let last := (inner.reverse.dropWhile fun c => isSpace c || c == 125).head?
+      if named || last.any [46, 58, 45].contains then some (off, inner, after, off + k) else
+      match after with
+      | 46 :: r => some (off, inner ++ [46], r, off + k + 1)
+      | 58 :: r => some (off, inner ++ [58], r, off + k + 1)
+      -- (`\textbf{Proof} We have …`, not `\emph{Proof} is a word`)
+      | _ => if (after.dropWhile isSpace).head?.any (fun c => c != 44 && !(97 ≤ c && c ≤ 122)) then some (off, inner, after, off + k) else none
+    | none => none
+  match cs with
+  | 92 :: r =>
+    let (name, r1) := takeWhile isLetter r
+    if !wTitleFonts.contains name then none else
+    let sp := (r1.takeWhile fun c => c == 42 || c == 32).length
+    match r1.drop sp with
+    | 123 :: r2 => inGroup (name.length + sp + 2) r2 (name == w!"paragraph" || name == w!"subparagraph")
+    | _ => none
+  | 123 :: r => inGroup 1 r false
+  | _ => if !bare then none else match bareTitle 90 cs [] with
+    | some (title, after) => if announcesProof title then some (0, title, after, title.length) else none
+    | none => none
+
+/-- Whether a heading may stand here: the tokens so far, the latest first, end a paragraph or an environment, with nothing but space behind it. -/
+def atHeading : Nat → List PTok → Bool
+  | 0, _ => false
+  | _ + 1, [] => true
+  | f + 1, t :: r => match t.tok with
+    | .par => true
+    | .begin e => !t.math && e != w!"@proofhand"
+    | .finish _ => !t.math
+    | .cmd n => (n == w!"vspace" || n == w!"hspace") && atHeading f r
+    | .ref .label _ => atHeading f r
+    | _ => false
+
 /-- The tokens so far end a paragraph (or open a proof). -/
 def afterPar (out : List PTok) : Bool :=
   match out with
@@ -392,6 +494,51 @@ def paraHeading (rest : Codes) : Bool :=
     | none => false
   | _ => false
 
+/-- The title of `\paragraph{Case 1.}` where it is that of a case or a step of a proof: the text from the title on, with a period in place of the closing brace, and the
+number of code points before it. -/
+def caseTitle (rest : Codes) : Option (Codes × Nat) :=
+  let k := (rest.takeWhile fun c => c == 42 || c == 32).length
+  match rest.drop k with
+  | 123 :: r => match group 100000 0 r [] with
+    | some (inner, r', _) =>
+      let low (c : Nat) : Nat := if 65 ≤ c && c ≤ 90 then c + 32 else c
+      let word (t : Codes) : Codes × Codes :=
+        let t := t.dropWhile (· == 32)
+        ((t.takeWhile isLetter).map low, t.dropWhile isLetter)
+      let (w, t) := word inner
+      let (w2, _) := word t
+      let next := (t.dropWhile (· == 32)).head?
+      let numbered : Bool := next.any (fun c => (48 ≤ c && c ≤ 57) || c == 36 || c == 40) ||
+        [w!"one", w!"two", w!"three", w!"four", w!"i", w!"ii", w!"iii", w!"iv", w!"a", w!"b", w!"c", w!"d"].contains w2
+      let named : Bool := ([w!"case", w!"subcase", w!"step"].contains w && numbered) || ([w!"base", w!"initial"].contains w && w2 == w!"case") ||
+        ([w!"induction", w!"inductive"].contains w && [w!"step", w!"base", w!"start"].contains w2)
+      let last := (inner.reverse.dropWhile (· == 32)).head?
+      -- (a command only in a formula, `\paragraph{Case $x\ge0$}`)
+      if named && (!inner.contains 92 || inner.contains 36) then some (inner ++ (if last == some 46 || last == some 58 then 32 else 46) :: r', k + 1) else none
+    | none => none
+  | _ => none
+
+/-- A group `{$x\ge0$.}` of formulas that ends with a period, with `and`, `or` and commas between them, and with a mark in front of them (`(i)`). -/
+def formulaHeading (rest : Codes) : Bool :=
+  match rest with
+  | 123 :: r =>
+    match group 100000 0 r [] with
+    | some (inner, _, _) =>
+      let trim (t : Codes) : Codes := ((t.dropWhile (· == 32)).reverse.dropWhile (· == 32)).reverse
+      -- (the text outside the formulas)
+      let rec outside : Bool → List Codes → List Codes
+        | _, [] => []
+        | out, t :: ts => (if out then [trim t] else []) ++ outside (!out) ts
+      let parts := inner.splitOn 36
+      match outside true parts with
+      | first :: more =>
+        parts.length ≥ 3 && parts.length % 2 == 1 && more.getLast? == some [46] &&
+          (first.isEmpty || (first.head? == some 40 && first.getLast? == some 41 && first.length ≤ 6)) &&
+          more.dropLast.all [w!"and", w!"or", [44], w!", and", w!", or"].contains
+      | [] => false
+    | none => false
+  | _ => false
+
 /-- Directly after `\item` (or `\item[…]`), and after a `\label{…}` there: the emitted
 tokens, latest first. -/
 def afterItem (out : List PTok) : Bool :=
@@ -405,6 +552,16 @@ def afterItem (out : List PTok) : Bool :=
     | ⟨.cmd i, _, _⟩ :: _ => i == w!"item" && (rest.takeWhile (·.tok != .cmd w!"item")).length ≤ 8
     | _ => false
   | _ => false
+
+/-- Words that join an item of a list with the others, or say when it holds: `\item[Either] … \item[Or] …`, `\item[If] … \item[Then] …`. -/
+def joiningWords : List Codes := [w!"either", w!"or", w!"neither", w!"nor", w!"and", w!"but", w!"if", w!"iff", w!"then", w!"else", w!"otherwise", w!"unless", w!"except",
+  w!"not", w!"only", w!"when", w!"whenever", w!"while", w!"whereas", w!"where", w!"for", w!"case", w!"cases", w!"suppose", w!"assume", w!"assuming", w!"let", w!"given",
+  w!"since", w!"because", w!"provided", w!"thus", w!"hence", w!"therefore", w!"so"]
+
+/-- Whether the label of an item is such a word, also `(or)` and `Or.`: it is a word of the text, and no name of the item (`Compile.joinedLabel`). -/
+def joinsItems (label : Codes) : Bool :=
+  let r := label.dropWhile w!"().:,-* ".contains
+  joiningWords.contains (((r.reverse.dropWhile w!"().:,-* ".contains).reverse).map lower)
 
 /-- The heading in the optional argument of `\item`, which ends with a period:
 `[\emph{Monotonicity.}]`, `[\textbf{Step 1.}]`, `[Title.]`, `[\emph{Case $x\ge0$.}]`. Its
@@ -426,7 +583,8 @@ def itemTitle (rest : Codes) : Option (Nat × Codes × Codes × Nat) :=
           if t.getLast? == some 125 then (sp2 + fo.length, t.dropLast) else (0, [92])
         | none => (0, inner)
       let t := (core.reverse.dropWhile isSpace).reverse
-      if t.getLast? == some 46 && t.any isLetter then
+      -- (`\item[If.]`, `\item[Only if.]`: the heading of a direction)
+      if t.getLast? == some 46 && t.any isLetter && (!joinsItems t || t.map lower == w!"if.") then
         some (sp + 1 + off, core, after, sp + inner.length + 2)
       else none
     | _ => none
@@ -435,7 +593,7 @@ def itemTitle (rest : Codes) : Option (Nat × Codes × Codes × Nat) :=
 /-- The mark of an item, `\item[(i)]`, `\item[(a)]`, `\item[b)]`, `\item[2.]`, `\item[\textbf{(c)}]`:
 the number of characters through its `]`. A mark is a label of at most six letters, digits and
 `().-*` without a space; it is layout, not a word of the text (`\item[Step 1.]` is a heading,
-`itemTitle`). -/
+`itemTitle`, and `\item[Or]` a word of the text, `joinsItems`). -/
 def itemMark (rest : Codes) : Option Nat :=
   let (r, sp) := spaces rest
   match r with
@@ -449,7 +607,7 @@ def itemMark (rest : Codes) : Option Nat :=
         | some fo => if core.getLast? == some 125 then (core.drop fo.length).dropLast else core
         | none => core
       let markChar (c : Nat) : Bool := isLetter c || isDigit c || [40, 41, 46, 45, 42].contains c
-      if !core.isEmpty && core.length ≤ 6 && core.all markChar then some (sp + inner.length + 2) else none
+      if !core.isEmpty && core.length ≤ 6 && core.all markChar && !joinsItems core then some (sp + inner.length + 2) else none
     | _ => none
   | _ => none
 
@@ -539,6 +697,14 @@ def drawingArg (tikz : Bool) (rest : Codes) : Option (Codes × Nat) :=
     braced (r0.drop pre.length) pre.length
   else none
 
+/-- `\middle|`, `\middle\vert`: the text after the bar, and the length of what is before it. -/
+def middleBar (rest : Codes) : Option (Codes × Nat) :=
+  let (rest, k) := spaces rest
+  match rest with
+  | 124 :: r => some (r, k + 1)
+  | 92 :: 118 :: 101 :: 114 :: 116 :: r => if r.head?.any isLetter then none else some (r, k + 5)
+  | _ => none
+
 /-- Lexer state: the remaining input, its offset and the mode stack (`true` entries
 are math modes opened by `$`, `false` by other delimiters). -/
 def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok →
@@ -605,7 +771,7 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
           -- before `\else`: conditionals whose value is fixed, as those of the article)
           let known : Option Codes :=
             if name == w!"iffalse" then some wIfFalse else if name == w!"iftrue" then some wIfTrue
-            else macros.lookup name
+            else if !math && wEndMarks.contains name then none else macros.lookup name
           match known with
           | some body0 =>
             -- a conditional of the article (`\newif`): the branch that its value selects
@@ -639,6 +805,15 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
                 | some (r', k') => lexAux macros f r' (pos + n + k + k') st out
                 | none => lexAux macros f rest (pos + n + k) st (⟨.cmd name, pos, math⟩ :: out)
               | none => lexAux macros f rest (pos + n + k) st (⟨.cmd name, pos, math⟩ :: out)
+          | none =>
+          -- `\noindent\textbf{Proof.} …`: a proof that has no environment (`Segment.go`)
+          match (if !math && wTitleFonts.contains name && (atHeading 4 out || out.head?.any (·.tok == .punct 46)) then proofHeading false (c :: cs) else none) with
+          | some (off, title, after, k) =>
+            let mark : List PTok := if name == w!"paragraph" || name == w!"subparagraph" then [⟨.cmd name, pos, false⟩]
+              else if afterPar out && paraHeading rest then [⟨.cmd w!"@paraheading", pos, false⟩] else []
+            match lexAux macros f title (pos + off) [] (mark ++ [⟨.begin w!"@proofhand", pos, false⟩]) with
+            | some (ts, []) => lexAux macros f after (pos + k) st (⟨.finish w!"@proofhand", pos + k - 1, false⟩ :: ts.reverse ++ out)
+            | _ => none
           | none =>
           if name == w!"begin" || name == w!"end" then
             match rest with
@@ -690,7 +865,14 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               emit (.ref kind arg) (r'.drop 1) (n + n1 + arg.length + 2) st
             -- (`\label` as a name in drawing code: `\foreach \x/\label in …`)
             | _ => emit (.cmd name) rest n st
+          -- `\paragraph{Case 1.}` in a proof: the heading of a case, as `\textbf{Case 1.}` at the beginning of a paragraph
+          else if !math && (name == w!"paragraph" || name == w!"subparagraph") && (caseTitle rest).isSome then
+            match caseTitle rest with
+            | some (r, k) => lexAux macros f r (pos + n + k) st (⟨.cmd w!"@paraheading", pos, math⟩ :: ⟨.par, pos, math⟩ :: out)
+            | none => none
           else if wSkipArgs.contains name then
+            -- (`\subsection*{…}`)
+            let (rest, n) := if wSections.contains name && rest.head? == some 42 then (rest.drop 1, n + 1) else (rest, n)
             -- skip an optional argument and all directly following braced groups
             let rec skip : Nat → Codes → Nat → Option (Codes × Nat)
               | 0, r, k => some (r, k)
@@ -703,23 +885,31 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
                   | none => none
                 | _ => some (r1, k + n1)
             -- `\subsection{Proof of Theorem~\ref{l}}`: a proof of the result `l`
-            let proofOf : Option Codes :=
+            -- (`\subsection*{Proof}`: of the result before it)
+            let proofOf : Option (Option Codes) :=
               if wSections.contains name then
                 match (optArg rest).1 with
                 | 123 :: r => match group 100000 0 r [] with
-                  | some (title, _, _) => proofOfTitle title
+                  | some (title, _, _) => match proofOfTitle title with
+                    | some l => some (some l)
+                    | none => if nameWords title false [] [] == [w!"proof"] then some none else none
                   | none => none
                 | _ => none
               else none
             match skip 4 rest 0, proofOf with
             | some (r, k), some l =>
+              let named : List PTok := match l with | some l => [⟨.ref .ref l, pos, math⟩] | none => []
               lexAux macros f r (pos + n + k) st
-                (⟨.ref .ref l, pos, math⟩ :: ⟨.begin w!"@proofsec", pos, math⟩ :: ⟨.cmd name, pos, math⟩ :: out)
+                (named ++ ⟨.begin w!"@proofsec", pos, math⟩ :: ⟨.cmd name, pos, math⟩ :: out)
             | some (r, k), none =>
               -- an equation tag is layout
               if name == w!"tag" then lexAux macros f r (pos + n + k) st out
               else emit (.cmd name) r (n + k) st
             | none, _ => none
+          -- (the marks of a heading that are no text fonts, `\underline{Case 2.}`)
+          else if !math && (name == w!"underline" || name == w!"textsc" || name == w!"textsl" || name == w!"textsf") && afterPar out &&
+              (paraHeading rest || formulaHeading rest) then
+            emit (.cmd w!"@paraheading") rest n st
           -- a diagram of `xy` (`\xymatrix@C=2pc{A\ar[r]&B}`) and a drawing of TikZ (`\tikz[…]{…}`,
           -- `\tikz \draw …;`) are not text: skipped
           else if name == w!"xymatrix" || name == w!"tikz" then
@@ -745,26 +935,35 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               | _ => emit (.cmd w!"@heading") rest n st
             -- `\emph{Signed coefficients.}` at the start of a paragraph of a proof: the
             -- heading of the paragraph, words that end with a period
+            -- (and `\emph{$x\ge0$.}`)
             else if afterPar out && (name == w!"emph" || name == w!"textit" || name == w!"textbf") &&
-                paraHeading rest then
+                (paraHeading rest || formulaHeading rest) then
               emit (.cmd w!"@paraheading") rest n st
             else lexAux macros f rest (pos + n) st out
-          else if math && wDropMath.contains name then lexAux macros f rest (pos + n) st out
+          else if math && wDropMath.contains name then
+            -- (`\left\{x\in A\,\middle|\,x>0\right\}`: the bar between the parts, `\mid`)
+            match (if name == w!"middle" then middleBar rest else none) with
+            | some (r, k) => emit (.cmd w!"mid") r (n + k) st
+            | none => lexAux macros f rest (pos + n) st out
           else if math && (name == w!"text" || name == w!"textup" || name == w!"textrm" ||
-              name == w!"mbox" || name == w!"textnormal") then
-            -- `\text{for every integer }`: words, as in the running text (anything but words
-            -- and punctuation keeps the letters, as before)
+              name == w!"mbox" || name == w!"hbox" || name == w!"textnormal") then
+            -- `\text{for every integer }`: words, as in the running text; `\text{for all $x\in A$}`: its words
+            -- and its formulas (anything else keeps the letters)
             match rest with
             | 123 :: r =>
               match group 100000 0 r [] with
               | some (inner, r', k) =>
                 match lexAux macros f inner (pos + n + 1) [] [] with
                 | some (ts, []) =>
-                  if !ts.isEmpty && ts.all (fun p => match p.tok with | .word _ | .punct _ => true | _ => false) then
+                  -- (`\text{ }`: a space)
+                  if ts.isEmpty then lexAux macros f r' (pos + n + 1 + k) st out else
+                  if ts.all (fun p => match p.tok with | .word _ | .punct _ => true | _ => false) then
                     lexAux macros f r' (pos + n + 1 + k) st
                       (⟨.rbrace, pos + n + k, true⟩ :: (ts.reverse.map fun p => { p with math := true }) ++
                         ⟨.lbrace, pos + n, true⟩ :: ⟨.cmd w!"text", pos, true⟩ :: out)
-                  else emit (.cmd name) rest n st
+                  else (match (if ts.any (·.tok == .mopen) then textGroups (ts.length + 1) ts else none) with
+                    | some gs => lexAux macros f r' (pos + n + 1 + k) st (gs.reverse ++ out)
+                    | none => emit (.cmd name) rest n st)
                 | _ => emit (.cmd name) rest n st
               | none => emit (.cmd name) rest n st
             | _ => emit (.cmd name) rest n st
@@ -844,7 +1043,14 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               | none => emit (.cmd name) rest n st
           else emit (.cmd name) rest n st
     else if c == 123 then
-      if math then emit .lbrace cs 1 st else lexAux macros f cs (pos + 1) st out
+      if math then emit .lbrace cs 1 st else
+      -- (`{\bf Proof.} …`)
+      match (if atHeading 4 out || out.head?.any (·.tok == .punct 46) then proofHeading false (c :: cs) else none) with
+      | some (off, title, after, k) =>
+        match lexAux macros f title (pos + off) [] [⟨.begin w!"@proofhand", pos, false⟩] with
+        | some (ts, []) => lexAux macros f after (pos + k) st (⟨.finish w!"@proofhand", pos + k - 1, false⟩ :: ts.reverse ++ out)
+        | _ => none
+      | none => lexAux macros f cs (pos + 1) st out
     else if c == 125 then
       if math then emit .rbrace cs 1 st else lexAux macros f cs (pos + 1) st out
     else if math then
@@ -855,6 +1061,13 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
       else if c == 58 && cs.head? == some 61 then emit (.cmd w!"coloneqq") (cs.drop 1) 2 st
       else emit (.msym c) cs 1 st
     else if isWordChar c then
+      -- (`Proof. …`, `Sketch of proof. …` at the beginning of a paragraph)
+      match (if (c == 80 || c == 83) && atHeading 4 out then proofHeading true (c :: cs) else none) with
+      | some (off, title, after, k) =>
+        match lexAux macros f title (pos + off) [] [⟨.begin w!"@proofhand", pos, false⟩] with
+        | some (ts, []) => lexAux macros f after (pos + k) st (⟨.finish w!"@proofhand", pos + k - 1, false⟩ :: ts.reverse ++ out)
+        | _ => none
+      | none =>
       let (w, rest, n) := accentedWord (cs.length + 2) (c :: cs) [] 0
       emit (.word w) rest n st
     else emit (.punct c) cs 1 st

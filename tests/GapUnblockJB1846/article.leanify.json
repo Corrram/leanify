@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB1846",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB1846.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\operatorname{completeMorphismPoint}=\\operatorname{completeMorphismFrame}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in \\operatorname{JBCompleteMorphismOf}(X),\\ \\operatorname{completeMorphismPoint}(y)=\\operatorname{completeMorphismFrame}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\operatorname{completeMorphismMeet}=\\operatorname{completeMorphismInf}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in \\operatorname{JBCompleteMorphismOf}(X),\\ \\operatorname{completeMorphismMeet}(y)=\\operatorname{completeMorphismInf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

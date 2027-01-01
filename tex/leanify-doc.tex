@@ -18,7 +18,7 @@
 
 \title{The \pkg{leanify} package\\[2pt]\large A LaTeX article checked by Lean}
 \author{Marcus Rockel\\\small\url{https://github.com/Corrram/leanify}}
-\date{Version 0.15.4, 2026-12-21}
+\date{Version 0.16.0, 2026-12-25}
 
 \begin{document}
 \emergencystretch=2em
@@ -160,9 +160,10 @@ are derived from the printed proofs. With
 too. The full output of Leanify is in \texttt{\cs{jobname}.leanify.log}.
 \texttt{lake} must be on the \texttt{PATH} of the compiler; the first check
 also builds the checker, which takes a few minutes once. Later compiles run the
-checker directly, without \texttt{lake}, and take a fraction of a second. The
-records of an unchanged article are the same on every run, so the later passes
-of \texttt{latexmk} see no change.
+checker directly, without \texttt{lake}. The check takes about a second for a
+short article and several seconds for a long one. The records of an unchanged
+article are the same on every run, so the later passes of \texttt{latexmk} see
+no change.
 
 \paragraph{The Lean project of the article.} An article that lies in no Lean
 project gets one the first time it is checked: the folder \texttt{lean} next to

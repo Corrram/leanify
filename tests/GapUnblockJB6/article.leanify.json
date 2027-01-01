@@ -367,7 +367,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapUnblockJB6",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJB6.Proofs",
  "definitions": [],
  "claims":
@@ -402,7 +402,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{JBIsSeminormOf}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R},\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow (w\\in \\mathbb{R}\\,[\\operatorname{JBSeminormBallDomOf}(y)(z)(w)]\\mapsto \\operatorname{JBSeminormBallOf}(y)(z)(w))(t)(b)),\\ a(s)\\Leftrightarrow y(s-z)<t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{JBIsSeminormOf}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R},\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{JBSeminormBallOf}(y)(z)(t)(b)),\\ a(s)\\Leftrightarrow y(s-z)<t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -426,7 +426,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{JBIsSeminormOf}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R},\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow (w\\in \\mathbb{R}\\,[\\operatorname{JBSeminormClosedBallDomOf}(y)(z)(w)]\\mapsto \\operatorname{JBSeminormClosedBallOf}(y)(z)(w))(t)(b)),\\ a(s)\\Leftrightarrow y(s-z)\\le t",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{JBIsSeminormOf}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R},\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{JBSeminormClosedBallOf}(y)(z)(t)(b)),\\ a(s)\\Leftrightarrow y(s-z)\\le t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -449,7 +449,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R},\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\operatorname{JBIsSeminormOverOf}(z)\\Rightarrow z(s-t)\\le z(s)+z(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R},\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\operatorname{JBIsSeminormOverOf}_{X}(z)\\Rightarrow z(s-t)\\le z(s)+z(t)",
    "rank": 0,
    "premises": [],
    "note": "",

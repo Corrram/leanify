@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.15.4 for the article with pin `fnv1a64:ea9a3eae47683e2e`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.16.0 for the article with pin `fnv1a64:2a36a331fd3d4ddb`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 20 read from the article: 0 derived in the text from the claims they cite, 20 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 21 read from the article: 0 derived in the text from the claims they cite, 21 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 40 of 40 are read. Of the 40 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 42 of 42 are read. Of the 42 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -28,11 +28,12 @@ Written by Leanify 0.15.4 for the article with pin `fnv1a64:ea9a3eae47683e2e`, e
 | lemma `order-n` | 68 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `index-two` | 72 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `involution` | 76 | 2 of 2 | 1 | 1 companion proof | no proof |  |
-| lemma `cyclic` | 80 | 2 of 2 | 1 | 1 companion proof | no proof |  |
-| lemma `nonabelian` | 86 | 2 of 2 | 1 | 1 companion proof | no proof |  |
-| lemma `commutator` | 90 | 2 of 2 | 1 | 1 companion proof | no proof |  |
-| lemma `kernel` | 94 | 2 of 2 | 1 | 1 companion proof | no proof |  |
-| lemma `image` | 98 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `powers` | 80 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `cyclic` | 84 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `nonabelian` | 90 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `commutator` | 94 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `kernel` | 98 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `image` | 102 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJA55",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA55.Proofs",
  "definitions": [],
  "claims":
@@ -106,7 +106,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(s),\\ \\operatorname{JAStableFiltration}(z)(\\operatorname{JAAdicFiltration}(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{X}(s),\\ \\operatorname{JAStableFiltration}(z)(\\operatorname{JAAdicFiltration}(s)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -130,7 +130,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in \\mathbb{R}\\to Z\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }y(t),\\ \\forall a\\in \\mathbb{N},\\ \\forall b\\in Z\\text{ with }s(a,b),\\ \\operatorname{JAModuleFiltration}(y)(s)\\Rightarrow s(a+1,t\\,b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in \\mathbb{R}\\to Z\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }y(t),\\ \\forall a\\in \\mathbb{N},\\ \\forall b\\in Z\\text{ with }s(a,b),\\ \\operatorname{JAModuleFiltration}(y)(s)\\Rightarrow s(a+1,t\\,b)",
    "rank": 0,
    "premises": [],
    "note": "",

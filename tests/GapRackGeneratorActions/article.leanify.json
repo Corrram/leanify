@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRackGeneratorActions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapRackGeneratorActions.Proofs",
  "definitions": [],
  "claims":

@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMulOrderedTags",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulOrderedTags.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedMonoid}(Y)\\Rightarrow \\operatorname{OctMulTarget}=\\operatorname{OctMulBoth}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{ChosenOrderMonoidIso}(X)(Y),\\ \\operatorname{OctMulTarget}(z)=\\operatorname{OctMulBoth}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedMonoid}(Y)\\Rightarrow \\operatorname{OctMulSource}=\\operatorname{OctMulBoth}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{ChosenOrderMonoidIso}(X)(Y),\\ \\operatorname{OctMulSource}(z)=\\operatorname{OctMulBoth}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedMonoid}(Y)\\Rightarrow \\operatorname{OctMulPost}=\\operatorname{OctMulMap}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedMonoid}(Y)\\Rightarrow \\forall z\\in \\operatorname{ChosenOrderMonoidIso}(X)(Y),\\ \\operatorname{OctMulPost}(z)=\\operatorname{OctMulMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

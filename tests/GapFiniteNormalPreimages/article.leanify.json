@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFiniteNormalPreimages",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFiniteNormalPreimages.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\operatorname{MulFiniteNormalPullbackNormal}=\\operatorname{MulFiniteNormalPullbackDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in \\operatorname{MulFiniteNormalPullback}(X)(Y),\\ \\operatorname{MulFiniteNormalPullbackNormal}(z)=\\operatorname{MulFiniteNormalPullbackDirect}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Y)\\Rightarrow \\operatorname{AddFiniteNormalPullbackNormal}=\\operatorname{AddFiniteNormalPullbackDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Y)\\Rightarrow \\forall z\\in \\operatorname{AddFiniteNormalPullback}(X)(Y),\\ \\operatorname{AddFiniteNormalPullbackNormal}(z)=\\operatorname{AddFiniteNormalPullbackDirect}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -667,7 +667,7 @@
    "claims": [26]}],
  "notDefined": [],
  "namespace": "TypeIdeals",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "TypeIdeals.Proofs",
  "definitions": [],
  "claims":
@@ -679,7 +679,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{z\\mapsto \\top}(y),\\ \\operatorname{Ideal}_{z\\mapsto \\top}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(y),\\ \\operatorname{Ideal}_{X}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -700,7 +700,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MaximalIdeal}_{z\\mapsto \\top}(y),\\ \\operatorname{PrimeIdeal}_{s\\mapsto \\top}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MaximalIdeal}_{X}(y),\\ \\operatorname{PrimeIdeal}_{X}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -722,7 +722,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\operatorname{Ideal}_{s\\mapsto \\top}(s\\mapsto y(s)\\land z(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\operatorname{Ideal}_{X}(s\\mapsto y(s)\\land z(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -743,7 +743,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subring}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\operatorname{Ideal}_{y}(s\\mapsto z(s)\\land y(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subring}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\operatorname{Ideal}_{y}(s\\mapsto z(s)\\land y(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -765,7 +765,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\operatorname{Ideal}_{s\\mapsto \\top}(\\ker(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\operatorname{Ideal}_{X}(\\ker(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -829,7 +829,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ \\operatorname{Unit}_{s\\mapsto \\top}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ \\operatorname{Unit}_{X}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -850,7 +850,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Unit}_{z\\mapsto \\top}(y),\\ \\forall z\\in X\\text{ with }\\operatorname{Unit}_{s\\mapsto \\top}(z),\\ \\operatorname{Unit}_{s\\mapsto \\top}(y\\,z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Unit}_{X}(y),\\ \\forall z\\in X\\text{ with }\\operatorname{Unit}_{X}(z),\\ \\operatorname{Unit}_{X}(y\\,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -893,7 +893,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X\\text{ with }y\\,y=y,\\ (1-y)\\,(1-y)=(1-y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X\\text{ with }y\\,y=y,\\ (1-y)\\,(1-y)=1-y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -936,7 +936,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MaximalIdeal}_{z\\mapsto \\top}(y),\\ \\operatorname{PrimeIdeal}_{s\\mapsto \\top}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MaximalIdeal}_{X}(y),\\ \\operatorname{PrimeIdeal}_{X}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -959,7 +959,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsPrincipalIdealRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(y)\\land (\\exists s\\in X,\\ y(s)\\land \\neg (s=0)),\\ \\operatorname{MaximalIdeal}_{s\\mapsto \\top}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsPrincipalIdealRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{X}(y)\\land (\\exists s\\in X,\\ y(s)\\land \\neg (s=0)),\\ \\operatorname{MaximalIdeal}_{X}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -981,7 +981,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y)\\land \\operatorname{Subgroup}(y)\\land (\\forall s\\in X\\text{ with }y(s),\\ s=1),\\ y\\trianglelefteq (z\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y)\\land \\operatorname{Subgroup}(y)\\land (\\forall s\\in X\\text{ with }y(s),\\ s=1),\\ y\\trianglelefteq X",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1003,7 +1003,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{char}(Y)=x\\Rightarrow \\operatorname{char}(z\\mapsto \\top)=x",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{char}(Y)=x\\Rightarrow \\operatorname{char}(Y)=x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1027,7 +1027,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land 0<\\lvert (y\\mapsto \\top)\\rvert\\land \\lvert (y\\mapsto \\top)\\rvert\\in \\mathbb{Z}\\land 2\\le \\lvert (y\\mapsto \\top)\\rvert\\land (\\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R}\\text{ with }(y\\in \\mathbb{N}\\land z\\in \\mathbb{N})\\land y\\,z=\\lvert (s\\mapsto \\top)\\rvert,\\ y=1\\lor z=1)\\Rightarrow \\operatorname{IsCyclic}(X)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land 0<\\lvert X\\rvert\\land \\lvert X\\rvert\\in \\mathbb{Z}\\land 2\\le \\lvert X\\rvert\\land (\\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R}\\text{ with }(y\\in \\mathbb{N}\\land z\\in \\mathbb{N})\\land y\\,z=\\lvert X\\rvert,\\ y=1\\lor z=1)\\Rightarrow \\operatorname{IsCyclic}(X)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1070,7 +1070,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\operatorname{Ideal}_{s\\mapsto \\top}(y+z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(z),\\ \\operatorname{Ideal}_{X}(y+z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1091,7 +1091,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }z\\trianglelefteq (s\\mapsto \\top),\\ \\operatorname{Subgroup}(y\\,z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }z\\trianglelefteq X,\\ \\operatorname{Subgroup}(y\\,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1221,7 +1221,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(s),\\ \\operatorname{Subspace}(t\\mapsto z(t)\\land s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{X}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{X}(s),\\ \\operatorname{Subspace}_{X}(t\\mapsto z(t)\\land s(t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1243,7 +1243,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(z),\\ z(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}_{X}(z),\\ z(0)",
    "rank": 0,
    "premises": [],
    "note": "",

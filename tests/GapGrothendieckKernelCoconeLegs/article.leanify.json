@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGrothendieckKernelCoconeLegs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGrothendieckKernelCoconeLegs.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{GrKeCcLQMapped}=\\operatorname{GrKeCcLQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFGrKeCcLQInputOf}(X),\\ \\operatorname{GrKeCcLQMapped}(y)=\\operatorname{GrKeCcLQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

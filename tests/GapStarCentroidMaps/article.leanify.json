@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapStarCentroidMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapStarCentroidMaps.Proofs",
  "definitions": [],
  "claims":
@@ -93,7 +93,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\operatorname{StarCentralMap}=\\operatorname{StarMultiplier}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall y\\in \\operatorname{StarCenterScalar}(X),\\ \\operatorname{StarCentralMap}(y)=\\operatorname{StarMultiplier}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -115,7 +115,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\operatorname{StarCentroidImage}=\\operatorname{StarMultiplier}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall y\\in \\operatorname{StarCenterScalar}(X),\\ \\operatorname{StarCentroidImage}(y)=\\operatorname{StarMultiplier}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

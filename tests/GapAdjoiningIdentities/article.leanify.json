@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapAdjoiningIdentities",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdjoiningIdentities.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulExtendedMap}=\\operatorname{MulExtendedIso}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulPointedEnlargement}(X),\\ \\operatorname{MulExtendedMap}(y)=\\operatorname{MulExtendedIso}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulExtendedLift}=\\operatorname{MulExtendedIso}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulPointedEnlargement}(X),\\ \\operatorname{MulExtendedLift}(y)=\\operatorname{MulExtendedIso}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulExtendedFunction}=\\operatorname{MulExtendedIso}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulPointedEnlargement}(X),\\ \\operatorname{MulExtendedFunction}(y)=\\operatorname{MulExtendedIso}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddExtendedMap}=\\operatorname{AddExtendedIso}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddPointedEnlargement}(X),\\ \\operatorname{AddExtendedMap}(y)=\\operatorname{AddExtendedIso}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -259,7 +259,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddExtendedLift}=\\operatorname{AddExtendedIso}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddPointedEnlargement}(X),\\ \\operatorname{AddExtendedLift}(y)=\\operatorname{AddExtendedIso}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -281,7 +281,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddExtendedFunction}=\\operatorname{AddExtendedIso}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddPointedEnlargement}(X),\\ \\operatorname{AddExtendedFunction}(y)=\\operatorname{AddExtendedIso}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

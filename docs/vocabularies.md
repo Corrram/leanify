@@ -201,7 +201,15 @@ is a `Σ` type when its elements come in sizes. A
 constant's name says how a reading writes it: an operator (`+`), `#` for its
 argument (`\lvert #\rvert`), `#1` and `#2` for two arguments
 (`\operatorname{convex}(#1)\text{ on }#2`), or nothing (a real number as a
-complex one).
+complex one). `\#` is the number sign. The reading puts an argument in parentheses
+where the signs beside its place ask for them: write `#1^{\ast}`, not
+`(#1)^{\ast}`. An argument without a place stands behind the name in parentheses.
+The author compares the readings with the text, so two constants whose types have a
+common case (`α → α → Prop` and `α → β → Prop`) have different names, unless they are one
+notion. `lake exe glossary --names` checks it: it prints every constant with signs as
+arguments, and also finds an argument that the reading leaves out, or that a sign beside
+it takes apart (`#1\,#1^{-1}` at a product without its parentheses), and a constant whose
+power reads as another term (`\mathbb{E}T_{n}^{2}`).
 
 ## An interval as a type
 

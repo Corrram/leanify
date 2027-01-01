@@ -263,7 +263,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapUnblockQA14",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockQA14.Proofs",
  "definitions": [],
  "claims":
@@ -276,7 +276,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Field}(Z)\\land \\operatorname{Algebra}(X)(Z)\\land \\operatorname{IsFractionRing}(X)(Z)\\Rightarrow \\forall s\\in Z\\text{ with }\\operatorname{QAFracOfIdeal}(y)(s),\\ \\operatorname{QAFracOfIdeal}(y)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{X}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Field}(Z)\\land \\operatorname{Algebra}(X)(Z)\\land \\operatorname{IsFractionRing}(X)(Z)\\Rightarrow \\forall s\\in Z\\text{ with }\\operatorname{QAFracOfIdeal}(y)(s),\\ \\operatorname{QAFracOfIdeal}(y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -299,7 +299,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{QAFracPrincipal}(z)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{QAFracPrincipal}_{X}(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -322,7 +322,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsFractionalIdeal}(z),\\ \\operatorname{QAFracNum}(z)(0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsFractionalIdeal}_{X}(z),\\ \\operatorname{QAFracNum}(z)(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -345,7 +345,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsFractionalIdeal}(z),\\ \\neg (\\operatorname{QAFracDen}(z)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QAIsFractionalIdeal}_{X}(z),\\ \\neg (\\operatorname{QAFracDen}_{X}(z)=0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -412,7 +412,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{QAAdjoinOf}(X),\\ \\forall a\\in \\operatorname{QAAdjoinOf}(X),\\ t=\\operatorname{QAAdjoinConst}(z)(y)\\Rightarrow a=\\operatorname{QAAdjoinConst}(s)(y)\\Rightarrow \\operatorname{QAAdjoinAdd}(t)(a)=\\operatorname{QAAdjoinConst}(z+s)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{QAAdjoinOf}(X),\\ \\forall a\\in \\operatorname{QAAdjoinOf}(X),\\ t=\\operatorname{QAAdjoinConst}(z)(y)\\land a=\\operatorname{QAAdjoinConst}(s)(y)\\Rightarrow \\operatorname{QAAdjoinAdd}(t)(a)=\\operatorname{QAAdjoinConst}(z+s)(y)",
    "rank": 0,
    "premises": [],
    "note": "",

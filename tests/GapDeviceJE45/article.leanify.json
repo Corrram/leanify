@@ -315,7 +315,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapDeviceJE45",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE45.Proofs",
  "definitions": [],
  "claims":
@@ -424,7 +424,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop},\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ \\forall s\\in \\mathbb{Z}\\text{ with }0\\le s,\\ \\forall t\\in \\operatorname{LZSSetOf},\\ \\forall a\\in \\operatorname{JESubcomplexOf}\\text{ with }\\operatorname{SubcomplexIn}(t)(a),\\ \\forall b\\in \\operatorname{JESubcomplexOf}\\text{ with }\\operatorname{SubcomplexIn}(t)(b),\\ s\\le z\\Rightarrow \\neg x(s)\\Rightarrow a=\\operatorname{FaceSub}(z)(x)\\land b=\\operatorname{BoundarySub}(z)\\Rightarrow \\operatorname{SubcomplexLE}(b)(a)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop},\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ \\forall s\\in \\mathbb{Z}\\text{ with }0\\le s,\\ \\forall t\\in \\operatorname{LZSSetOf},\\ \\forall a\\in \\operatorname{JESubcomplexOf}\\text{ with }\\operatorname{SubcomplexIn}(t)(a),\\ \\forall b\\in \\operatorname{JESubcomplexOf}\\text{ with }\\operatorname{SubcomplexIn}(t)(b),\\ s\\le z\\land \\neg x(s)\\land a=\\operatorname{FaceSub}(z)(x)\\land b=\\operatorname{BoundarySub}(z)\\Rightarrow \\operatorname{SubcomplexLE}(b)(a)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -237,7 +237,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockJA5",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA5.Proofs",
  "definitions": [],
  "claims":
@@ -249,7 +249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{AddMonoid.Coprod}(Y)(X)\\text{ with }s=\\operatorname{JAAddFreeProdInl}(z),\\ \\operatorname{JAAddFreeProdFst}(s)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{AddMonoid.Coprod}(Y)(X)\\text{ with }s=\\operatorname{JAAddFreeProdInl}_{X}(z),\\ \\operatorname{JAAddFreeProdFst}(s)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -271,7 +271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{AddMonoid.Coprod}(X)(Y)\\text{ with }s=\\operatorname{JAAddFreeProdInr}(z),\\ \\operatorname{JAAddFreeProdSnd}(s)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{AddMonoid.Coprod}(X)(Y)\\text{ with }s=\\operatorname{JAAddFreeProdInr}_{X}(z),\\ \\operatorname{JAAddFreeProdSnd}(s)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -293,7 +293,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{AddMonoid.Coprod}(X)(Y)\\text{ with }s=\\operatorname{JAAddFreeProdInr}(z),\\ \\operatorname{JAAddFreeProdFst}(s)=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{AddMonoid.Coprod}(X)(Y)\\text{ with }s=\\operatorname{JAAddFreeProdInr}_{X}(z),\\ \\operatorname{JAAddFreeProdFst}(s)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -315,7 +315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{AddMonoid.Coprod}(Y)(X)\\text{ with }s=\\operatorname{JAAddFreeProdInl}(z),\\ \\operatorname{JAAddFreeProdSwap}(s)=\\operatorname{JAAddFreeProdInr}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\operatorname{AddMonoid.Coprod}(Y)(X)\\text{ with }s=\\operatorname{JAAddFreeProdInl}_{X}(z),\\ \\operatorname{JAAddFreeProdSwap}(s)=\\operatorname{JAAddFreeProdInr}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -338,7 +338,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{AddMonoidHom}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{AddMonoidHom}(t),\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\forall p\\in \\operatorname{AddMonoid.Coprod}(X)(Y),\\ \\forall q\\in \\operatorname{AddMonoid.Coprod}(X)(Y)\\text{ with }p=\\operatorname{JAAddFreeProdInl}(a)\\land q=\\operatorname{JAAddFreeProdInr}(b),\\ (m\\in Y\\to Z\\,[\\operatorname{JAAddFreeProdLiftDomG}(m)]\\mapsto \\operatorname{JAAddFreeProdLift}(\\operatorname{JAAddFreeProdAdd}(p)(q))(s)(m))(t)=s(a)+t(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{AddMonoidHom}(s),\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{AddMonoidHom}(t),\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\forall p\\in \\operatorname{AddMonoid.Coprod}(X)(Y),\\ \\forall q\\in \\operatorname{AddMonoid.Coprod}(X)(Y)\\text{ with }p=\\operatorname{JAAddFreeProdInl}_{Y}(a)\\land q=\\operatorname{JAAddFreeProdInr}_{X}(b),\\ \\operatorname{JAAddFreeProdLift}(\\operatorname{JAAddFreeProdAdd}(p)(q))(s)(t)=s(a)+t(b)",
    "rank": 0,
    "premises": [],
    "note": "",

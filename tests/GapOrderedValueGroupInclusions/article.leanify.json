@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOrderedValueGroupInclusions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrderedValueGroupInclusions.Proofs",
  "definitions": [],
  "claims":

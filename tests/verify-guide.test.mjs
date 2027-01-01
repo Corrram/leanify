@@ -36,8 +36,10 @@ test('the blob id is the one git prints', () => {
 });
 
 test('the numbers are those of the report', () => {
-  assert.deepEqual(certificateFacts(report), {claims: 3, text: 1, companion: 1, quoted: 0, refuted: 0, unverified: 1, definitions: 1, defined: 1,
+  assert.deepEqual(certificateFacts(report), {claims: 3, text: 1, companion: 1, quoted: 0, refuted: 0, unverified: 1, definitions: 1, defined: 1, assumed: 0,
     sentences: 4, read: 2, failed: 1, axioms: ['propext', 'Classical.choice', 'Quot.sound'], given: ['continuous']});
+  const assumed = certificateFacts({...report, definitions: [...report.definitions, {name: 'sigma', justification: 'Papers.Demo.Source.Assumed.wellDefined1'}]});
+  assert.deepEqual([assumed.definitions, assumed.defined, assumed.assumed], [2, 1, 1]);
 });
 
 test('the claim to look at is a proved claim of a result', () => {

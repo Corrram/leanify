@@ -120,7 +120,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortJF17",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF17.Proofs",
  "definitions": [],
  "claims":
@@ -156,7 +156,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{AddMonoidHom}(z),\\ \\forall s\\in \\operatorname{JFAddCommMonCatOf},\\ \\forall t\\in \\operatorname{JFAddCommMonCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFAddCommMonCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{AddCommMonCatMk}(b\\mapsto \\top)\\land t=\\operatorname{AddCommMonCatMk}(b\\mapsto \\top)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{AddMonoidHom}(z),\\ \\forall s\\in \\operatorname{JFAddCommMonCatOf},\\ \\forall t\\in \\operatorname{JFAddCommMonCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFAddCommMonCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{AddCommMonCatMk}(X)\\land t=\\operatorname{AddCommMonCatMk}(Y)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -202,7 +202,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{AddGroupHom}(z),\\ \\forall s\\in \\operatorname{JFAddGrpCatOf},\\ \\forall t\\in \\operatorname{JFAddGrpCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFAddGrpCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{AddGrpCatMk}(b\\mapsto \\top)\\land t=\\operatorname{AddGrpCatMk}(b\\mapsto \\top)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{AddGroupHom}(z),\\ \\forall s\\in \\operatorname{JFAddGrpCatOf},\\ \\forall t\\in \\operatorname{JFAddGrpCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFAddGrpCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{AddGrpCatMk}(X)\\land t=\\operatorname{AddGrpCatMk}(Y)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -248,7 +248,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{GroupHom}(z),\\ \\forall s\\in \\operatorname{JFCommGrpCatOf},\\ \\forall t\\in \\operatorname{JFCommGrpCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFCommGrpCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{CommGrpCatMk}(b\\mapsto \\top)\\land t=\\operatorname{CommGrpCatMk}(b\\mapsto \\top)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{GroupHom}(z),\\ \\forall s\\in \\operatorname{JFCommGrpCatOf},\\ \\forall t\\in \\operatorname{JFCommGrpCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFCommGrpCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{CommGrpCatMk}(X)\\land t=\\operatorname{CommGrpCatMk}(Y)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -159,7 +159,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapDeviceVA7",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceVA7.Proofs",
  "definitions": [],
  "claims":
@@ -172,7 +172,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\text{ with }s(a),\\ \\forall b\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall p\\in Y,\\ b(p)\\Leftrightarrow \\operatorname{PMapKer}(t)(s)(p)),\\ \\operatorname{IsPMap}(t)(s)\\Rightarrow (b(a)\\Leftrightarrow t(a)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\text{ with }s(a),\\ \\forall b\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall p\\in Y,\\ b(p)\\Leftrightarrow \\operatorname{PMapKer}_{X}(t)(s)(p)),\\ \\operatorname{IsPMap}_{X}(t)(s)\\Rightarrow (b(a)\\Leftrightarrow t(a)=0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -195,7 +195,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\text{ with }z(t),\\ \\operatorname{PMapIsClosable}(s)(z)\\Rightarrow \\operatorname{IsPMap}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\text{ with }z(t),\\ \\operatorname{PMapIsClosable}_{\\mathbb{C}}(s)(z)\\Rightarrow \\operatorname{IsPMap}_{\\mathbb{C}}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -218,7 +218,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\text{ with }z(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{PMapClosureDomain}(s)(z)(b)),\\ \\operatorname{IsPMap}(s)(z)\\Rightarrow a(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\text{ with }z(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{PMapClosureDomain}_{\\mathbb{C}}(s)(z)(b)),\\ \\operatorname{IsPMap}_{\\mathbb{C}}(s)(z)\\Rightarrow a(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -241,7 +241,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\text{ with }z(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{PMapClosureDomain}(s)(z)(b)),\\ \\forall b\\in X\\to Y\\text{ with }\\operatorname{IsPMap}(s)(z)\\land b=\\operatorname{PMapClosure}(s)(z),\\ b(t)=s(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\text{ with }z(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{PMapClosureDomain}_{\\mathbb{C}}(s)(z)(b)),\\ \\forall b\\in X\\to Y\\text{ with }\\operatorname{IsPMap}_{\\mathbb{C}}(s)(z)\\land b=\\operatorname{PMapClosure}_{\\mathbb{C}}(s)(z),\\ b(t)=s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -264,7 +264,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\text{ with }z(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{PMapClosureDomain}(s)(z)(b)),\\ \\forall b\\in X\\to Y,\\ \\forall p\\in Y\\to X\\text{ with }(\\forall q\\in Y,\\ p(q)=\\operatorname{PMapAdjoint}(s)(z)(q)),\\ \\forall q\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall w\\in Y,\\ q(w)\\Leftrightarrow \\operatorname{PMapAdjointDomain}(s)(z)(w)),\\ \\forall w\\in Y\\text{ with }q(w),\\ \\operatorname{Dense}(z)\\land \\operatorname{IsPMap}(s)(z)\\Rightarrow \\langle p(w),t\\rangle=\\langle w,s(t)\\rangle",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(\\mathbb{C})(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\text{ with }z(t),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{PMapClosureDomain}_{\\mathbb{C}}(s)(z)(b)),\\ \\forall b\\in X\\to Y,\\ \\forall p\\in Y\\to X\\text{ with }(\\forall q\\in Y,\\ p(q)=\\operatorname{PMapAdjoint}_{\\mathbb{C}}(s)(z)(q)),\\ \\forall q\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall w\\in Y,\\ q(w)\\Leftrightarrow \\operatorname{PMapAdjointDomain}_{\\mathbb{C}}(s)(z)(w)),\\ \\forall w\\in Y\\text{ with }q(w),\\ \\operatorname{Dense}(z)\\land \\operatorname{IsPMap}_{\\mathbb{C}}(s)(z)\\Rightarrow \\langle p(w),t\\rangle_{\\mathbb{C}}=\\langle w,s(t)\\rangle_{\\mathbb{C}}",
    "rank": 0,
    "premises": [],
    "note": "",

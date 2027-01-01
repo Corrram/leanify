@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMulArchimedeanUpperSets",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapMulArchimedeanUpperSets.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\operatorname{MulArchSemigroup}=\\operatorname{MulArchGroup}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in \\operatorname{MulNonemptyArchUpper}(X),\\ \\operatorname{MulArchSemigroup}(y)=\\operatorname{MulArchGroup}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\operatorname{MulArchFinite}=\\operatorname{MulArchExtend}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in \\operatorname{MulFiniteArchUpper}(X),\\ \\operatorname{MulArchFinite}(y)=\\operatorname{MulArchExtend}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

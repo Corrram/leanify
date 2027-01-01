@@ -380,7 +380,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapGradeChoices",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapGradeChoices.Proofs",
  "definitions": [],
  "claims":

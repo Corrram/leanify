@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapOrderedZeroExtensions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrderedZeroExtensions.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{MulLeftMono}(X)\\Rightarrow \\operatorname{OrderedGroupUnitImage}=\\operatorname{OrderedGroupUnitDirect}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{MulLeftMono}(X)\\Rightarrow \\forall y\\in \\operatorname{OrderedGroupUnitDatum}(X),\\ \\operatorname{OrderedGroupUnitImage}(y)=\\operatorname{OrderedGroupUnitDirect}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{MulLeftMono}(X)\\Rightarrow \\operatorname{OrderedZeroExtensionOrdered}=\\operatorname{OrderedZeroExtensionMultiplicative}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{MulLeftMono}(X)\\Rightarrow \\forall y\\in \\operatorname{OrderedZeroTransport}(X),\\ \\operatorname{OrderedZeroExtensionOrdered}(y)=\\operatorname{OrderedZeroExtensionMultiplicative}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

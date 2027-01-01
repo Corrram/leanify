@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapKleisliRoundTripMaps",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapKleisliRoundTripMaps.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{KleisliRtMaQMapped}=\\operatorname{KleisliRtMaQImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFKleisliRtMaQInputOf}(X),\\ \\operatorname{KleisliRtMaQMapped}(y)=\\operatorname{KleisliRtMaQImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapEndofunctorActionArrow",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapEndofunctorActionArrow.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{NewCat3438QMapped}=\\operatorname{NewCat3438QImage}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFNewCat3438QInputOf}(X),\\ \\operatorname{NewCat3438QMapped}(y)=\\operatorname{NewCat3438QImage}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

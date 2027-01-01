@@ -250,7 +250,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapDeviceJE53",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapDeviceJE53.Proofs",
  "definitions": [],
  "claims":
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall z\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JEDoubleComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{DoubleHasTotal}(y)\\Rightarrow \\operatorname{IsoDouble}(z)(y)\\Rightarrow \\operatorname{DoubleHasTotal}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall z\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JEDoubleComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{DoubleHasTotal}(y)\\land \\operatorname{IsoDouble}(z)(y)\\Rightarrow \\operatorname{DoubleHasTotal}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -286,7 +286,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall z\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JEDoubleComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{DoubleHasTotal}(y)\\Rightarrow \\operatorname{DoubleHasTotal}(z)\\land \\operatorname{IsIso}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{DoubleTotalMap}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall z\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JEDoubleComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{DoubleHasTotal}(y)\\land \\operatorname{DoubleHasTotal}(z)\\land \\operatorname{IsIso}(s)\\Rightarrow \\operatorname{IsIso}(\\operatorname{DoubleTotalMap}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -310,7 +310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall z\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JEDoubleComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{DoubleHasTotal}(y)\\Rightarrow z=\\operatorname{DoubleFlip}(y)\\Rightarrow \\operatorname{DoubleHasTotal}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall z\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JEDoubleComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{DoubleHasTotal}(y)\\land z=\\operatorname{DoubleFlip}(y)\\Rightarrow \\operatorname{DoubleHasTotal}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -333,7 +333,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall z\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JEDoubleComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{DoubleHasTotal}(y)\\Rightarrow z=\\operatorname{DoubleFlip}(y)\\land \\operatorname{DoubleHasTotal}(z)\\land t=\\operatorname{DoubleTotal}(y)\\land a=\\operatorname{DoubleTotal}(z)\\Rightarrow \\operatorname{IsoCochain}(t)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\Rightarrow \\forall y\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall z\\in \\operatorname{JEDoubleComplexOf}(X),\\ \\forall s\\in \\operatorname{ArrowsOf}(\\operatorname{JEDoubleComplexOf}(X))\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{DoubleHasTotal}(y)\\land z=\\operatorname{DoubleFlip}(y)\\land \\operatorname{DoubleHasTotal}(z)\\land t=\\operatorname{DoubleTotal}(y)\\land a=\\operatorname{DoubleTotal}(z)\\Rightarrow \\operatorname{IsoCochain}(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -357,7 +357,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\Rightarrow \\forall z\\in \\operatorname{JEDoubleComplexOf}(Y),\\ \\forall s\\in \\operatorname{JEDoubleComplexOf}(Y),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(Y),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(Y),\\ \\operatorname{DoubleHasTotal}(z)\\Rightarrow t=\\operatorname{DoubleTotal}(z)\\Rightarrow \\operatorname{DoubleHasTotal}(s)\\Rightarrow a=\\operatorname{DoubleTotal}(s)\\Rightarrow s=\\operatorname{DoubleShift1}(z)(x)\\Rightarrow (\\exists b\\in \\operatorname{UCochainComplexOf}(Y),\\ b=\\operatorname{shift}(t)(x)\\land \\operatorname{IsoCochain}(b)(a))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\Rightarrow \\forall z\\in \\operatorname{JEDoubleComplexOf}(Y),\\ \\forall s\\in \\operatorname{JEDoubleComplexOf}(Y),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(Y),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(Y),\\ \\operatorname{DoubleHasTotal}(z)\\land t=\\operatorname{DoubleTotal}(z)\\land \\operatorname{DoubleHasTotal}(s)\\land a=\\operatorname{DoubleTotal}(s)\\land s=\\operatorname{DoubleShift1}(z)(x)\\Rightarrow (\\exists b\\in \\operatorname{UCochainComplexOf}(Y),\\ b=\\operatorname{shift}(t)(x)\\land \\operatorname{IsoCochain}(b)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -381,7 +381,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\Rightarrow \\forall z\\in \\operatorname{JEDoubleComplexOf}(Y),\\ \\forall s\\in \\operatorname{JEDoubleComplexOf}(Y),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(Y),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(Y),\\ \\operatorname{DoubleHasTotal}(z)\\Rightarrow t=\\operatorname{DoubleTotal}(z)\\Rightarrow \\operatorname{DoubleHasTotal}(s)\\Rightarrow a=\\operatorname{DoubleTotal}(s)\\Rightarrow s=\\operatorname{DoubleShift2}(z)(x)\\Rightarrow (\\exists b\\in \\operatorname{UCochainComplexOf}(Y),\\ b=\\operatorname{shift}(t)(x)\\land \\operatorname{IsoCochain}(b)(a))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Preadditive}(Y)\\Rightarrow \\forall z\\in \\operatorname{JEDoubleComplexOf}(Y),\\ \\forall s\\in \\operatorname{JEDoubleComplexOf}(Y),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(Y),\\ \\forall a\\in \\operatorname{UCochainComplexOf}(Y),\\ \\operatorname{DoubleHasTotal}(z)\\land t=\\operatorname{DoubleTotal}(z)\\land \\operatorname{DoubleHasTotal}(s)\\land a=\\operatorname{DoubleTotal}(s)\\land s=\\operatorname{DoubleShift2}(z)(x)\\Rightarrow (\\exists b\\in \\operatorname{UCochainComplexOf}(Y),\\ b=\\operatorname{shift}(t)(x)\\land \\operatorname{IsoCochain}(b)(a))",
    "rank": 0,
    "premises": [],
    "note": "",

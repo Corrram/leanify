@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFreeGroupRankComparisons",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeGroupRankComparisons.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{FreeRankViaLinear}=\\operatorname{FreeRankViaGroup}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{AbelianWordIsomorphism}(X)(Y),\\ \\operatorname{FreeRankViaLinear}(z)=\\operatorname{FreeRankViaGroup}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -154,7 +154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{FreeRankViaBases}=\\operatorname{FreeRankViaLinear}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{AbelianWordIsomorphism}(X)(Y),\\ \\operatorname{FreeRankViaBases}(z)=\\operatorname{FreeRankViaLinear}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{FreeRankViaFreeGroup}=\\operatorname{FreeRankViaAbelianization}",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{FreeWordIsomorphism}(X)(Y),\\ \\operatorname{FreeRankViaFreeGroup}(z)=\\operatorname{FreeRankViaAbelianization}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

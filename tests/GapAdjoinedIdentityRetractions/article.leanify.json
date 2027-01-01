@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapAdjoinedIdentityRetractions",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapAdjoinedIdentityRetractions.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulBinaryRetraction}=\\operatorname{MulCaseRetraction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulPointedRetraction}(X),\\ \\operatorname{MulBinaryRetraction}(y)=\\operatorname{MulCaseRetraction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\operatorname{MulBinaryRetraction}=\\operatorname{MulOriginalRetraction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in \\operatorname{MulPointedRetraction}(X),\\ \\operatorname{MulBinaryRetraction}(y)=\\operatorname{MulOriginalRetraction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddBinaryRetraction}=\\operatorname{AddCaseRetraction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddPointedRetraction}(X),\\ \\operatorname{AddBinaryRetraction}(y)=\\operatorname{AddCaseRetraction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\operatorname{AddBinaryRetraction}=\\operatorname{AddOriginalRetraction}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{AddPointedRetraction}(X),\\ \\operatorname{AddBinaryRetraction}(y)=\\operatorname{AddOriginalRetraction}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

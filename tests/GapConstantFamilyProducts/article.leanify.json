@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapConstantFamilyProducts",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapConstantFamilyProducts.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CstFmPQProductComparison}=\\operatorname{CstFmPQProductIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCstFmPQProductInputOf}(X),\\ \\operatorname{CstFmPQProductComparison}(y)=\\operatorname{CstFmPQProductIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{CstFmPQCoproductComparison}=\\operatorname{CstFmPQCoproductIdentity}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFCstFmPQCoproductInputOf}(X),\\ \\operatorname{CstFmPQCoproductComparison}(y)=\\operatorname{CstFmPQCoproductIdentity}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

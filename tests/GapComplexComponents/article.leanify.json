@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapComplexComponents",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapComplexComponents.Proofs",
  "definitions": [],
  "claims":

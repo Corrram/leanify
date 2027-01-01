@@ -1,0 +1,168 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,realsets,realfunctions}]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+
+Descriptions with a condition (\texttt{docs/writing.md}): which statements belong to the
+condition, what the letter of the description stands for, and the kind of a letter that nothing
+introduces. \texttt{check.txt} has the readings.
+
+\section{How far a condition reaches}
+
+An \emph{and} goes on with the condition where the words behind it name the letter of the
+description, and begins another assumption where they do not. A comma ends the condition.
+
+\begin{theorem}
+Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $k^2\ne16$. Then $m=5$.
+\end{theorem}
+
+\begin{theorem}
+If $m$ is the smallest positive integer for which $m^2>10$ and $m^2\ne16$, then $m=5$.
+\end{theorem}
+
+\begin{theorem}
+Then $N=2$ if $N$ is the number of primes $p$ with $p<10$ and $p>3$.
+\end{theorem}
+
+\begin{theorem}
+Let $n$ be an integer. Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $n>4$. Then $n>m$.
+\end{theorem}
+
+\begin{theorem}
+Suppose that $m$ is the smallest positive integer $k$ with $k>3$ and $r$ is the largest integer $k$ with $k<5$. Then $m=r$.
+\end{theorem}
+
+\begin{theorem}
+Suppose that $m$ is the smallest positive integer $k$ with $k>3$, and that $m$ is even. Then $m=4$.
+\end{theorem}
+
+The range of the first statement ends before \emph{and}, where the second one is about the letter of
+the description again.
+
+\begin{theorem}
+Let $m$ be the smallest integer $n$ such that $n=k^2$ for some integer $k$ and $n>5$. Then $m=9$.
+\end{theorem}
+
+A condition with \emph{there is} is a condition as a whole.
+
+\begin{theorem}
+Let $b$ be an integer, and let $r$ be the smallest positive integer $k$ for which there is a prime $p$ with $5<p<k$. Then $r=8$.
+\end{theorem}
+
+\section{The letter of a description}
+
+Without a letter of its own, the letter that is being defined stands for the numbers described.
+
+\begin{theorem}
+Suppose that $m$ is the only multiple of $3$ such that $10<m<13$. Then $m=12$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ be a finite set of real numbers with $0\in A$, and let $m$ be the smallest member of $A$. Then $m\le0$.
+\end{theorem}
+
+A condition on a letter of the text alone is an assumption.
+
+\begin{theorem}
+Let $n$ be a positive integer, and let $d$ be the smallest positive divisor $k$ of $n$ with $n>1$. Then $d=1$.
+\end{theorem}
+
+\section{The letters of a form}
+
+What stands behind a form about its letters belongs to the form, and says what they are. Without
+such words they are integers.
+
+\begin{theorem}
+Let $x$ be a real number of the form $n^2$ with $n>2$. Then $x>4$.
+\end{theorem}
+
+\begin{theorem}
+Let $x$ be a real number of the form $2t$ with $t\in[0,1]$. Then $x\le2$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ be the set of all real numbers of the form $a+b\sqrt2$, where $a$ and $b$ are integers with $b>0$. Then $\sqrt2\in A$.
+\end{theorem}
+
+\begin{theorem}
+Every integer is of the form $2k$ or $2k+1$.
+\end{theorem}
+
+\section{Other places and words}
+
+\begin{theorem}
+Every divisor of a positive integer $n$ less than $n$ is at most $n/2$.
+\end{theorem}
+
+\begin{theorem}
+Let $a>0$. Then no real number $x$ satisfies $x^2=-a$ for $a>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $m$ and $n$ be positive and odd integers. Then $mn$ is odd.
+\end{theorem}
+
+\begin{theorem}
+Define $S$ to be the set of all integers $k$ with $k^2>10$. Then $4\in S$.
+\end{theorem}
+
+\begin{theorem}
+Then $4\in S$, where $S$ is the set of all integers $k$ with $k^2>10$.
+\end{theorem}
+
+\begin{theorem}
+Then $m=4$, where $m$ denotes the smallest positive integer $k$ with $k^2>10$.
+\end{theorem}
+
+\begin{theorem}
+Let $N$ be the number of all primes $p$ with $p<10$. Then $N=4$.
+\end{theorem}
+
+\begin{theorem}
+Let $N$ be the number of integers $k$ that satisfy $0<k<5$. Then $N=4$.
+\end{theorem}
+
+\begin{theorem}
+Given an integer $n\ge1$, let $m_n$ be the smallest positive integer $k$ with $k>n$. Then $m_1=2$.
+\end{theorem}
+
+\section{The kind of a letter}
+
+A letter that a sentence puts in a set of real numbers is a real number. Without such a set, the
+letters of indices are integers.
+
+\begin{theorem}
+Suppose that $m$ is an element of $[1,9]$. Then $m^2\ge1$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ be a set of real numbers. Suppose that $m>1$ and $m\in A$. Then $m^2>1$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ be a set of real numbers with $0\in A$. If $m$ is not an element of $A$, then $m^2>0$.
+\end{theorem}
+
+\begin{theorem}
+Suppose that $n$ is irrational. Then $n^2>0$.
+\end{theorem}
+
+\begin{theorem}
+Let $a$ and $b$ be real numbers. Suppose that $m=\max\{a,b\}$. Then $m\ge a$.
+\end{theorem}
+
+\begin{theorem}
+Suppose that $n$ is not an integer. Then $n\ne0$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ be a set of integers. Suppose that $m\notin A$. Then $m\ge0$ or $m\le0$.
+\end{theorem}
+
+\begin{theorem}
+Suppose that $n_0>1$. Then $n_0\ge2$.
+\end{theorem}
+
+\end{document}

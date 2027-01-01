@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapIncidentVerticesData",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapIncidentVerticesData.Proofs",
  "definitions": [],
  "claims":
@@ -117,7 +117,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(t\\mapsto \\top)(z)\\land \\operatorname{GraphEdgesIn}(t\\mapsto \\top)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{MultigraphIncidentVertices}(z)(t)),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{GraphVertices}(z)(a)),\\ \\forall a\\in X\\text{ with }s(a),\\ t(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{JCGraphOf}(X)(Y)\\text{ with }\\operatorname{GraphOn}(X)(z)\\land \\operatorname{GraphEdgesIn}(Y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{MultigraphIncidentVertices}(z)(t)),\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{GraphVertices}(z)(a)),\\ \\forall a\\in X\\text{ with }s(a),\\ t(a)",
    "rank": 0,
    "premises": [],
    "note": "",

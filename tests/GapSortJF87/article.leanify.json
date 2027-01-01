@@ -185,7 +185,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortJF87",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF87.Proofs",
  "definitions": [],
  "claims":
@@ -241,7 +241,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\operatorname{ModulesFree}(\\operatorname{ModulesFreeOn}(y)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\operatorname{ModulesFree}(\\operatorname{ModulesFreeOn}(y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -263,7 +263,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\operatorname{ModulesLocallyFree}(\\operatorname{ModulesFreeOn}(y)(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\operatorname{ModulesLocallyFree}(\\operatorname{ModulesFreeOn}(y)(X))",
    "rank": 0,
    "premises": [],
    "note": "",

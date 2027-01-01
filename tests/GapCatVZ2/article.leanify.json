@@ -497,7 +497,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCatVZ2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapCatVZ2.Proofs",
  "definitions": [],
  "claims":
@@ -509,7 +509,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Injective}(y),\\ \\operatorname{InjectiveObjects}(z\\mapsto \\top)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Injective}(y),\\ \\operatorname{InjectiveObjects}(X)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -531,7 +531,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Projective}(y),\\ \\operatorname{ProjectiveObjects}(z\\mapsto \\top)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Projective}(y),\\ \\operatorname{ProjectiveObjects}(X)(y)",
    "rank": 0,
    "premises": [],
    "note": "",

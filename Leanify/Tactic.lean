@@ -233,11 +233,34 @@ syntax "leanify_facts" : tactic
 macro_rules
   | `(tactic| leanify_facts) => `(tactic| fail "leanify_facts: no fact of a model applies")
 
+/-- `leanify_split` takes a long statement apart (`φ ∧ ψ`, `φ → ψ`, `∀ x, φ`, `∃ (_ : φ), ψ`),
+so that the procedures for its parts are not tried on the whole of it first. It fails for a
+short statement. -/
+elab "leanify_split" : tactic => withMainContext do
+  let ty := (← instantiateMVars (← (← getMainGoal).getType)).consumeMData
+  if ty.sizeWithoutSharing < 400 then throwError "leanify_split: a short statement"
+  if ty.isAppOfArity ``And 2 then evalTactic (← `(tactic| refine And.intro ?_ ?_))
+  else if ty.isForall then evalTactic (← `(tactic| (intro _; try casesm* _ ∧ _, ∃ _, _)))
+  else if ty.isAppOfArity ``Exists 2 && (← isProp (ty.getArg! 0)) then
+    evalTactic (← `(tactic| refine Exists.intro (by first | assumption | infer_instance) ?_))
+  else throwError "leanify_split: a statement without parts"
+
+/-- `leanify_witness` closes `∃ x y, φ ∧ ψ` where `φ` and `ψ` are hypotheses for some `x`
+and `y`. -/
+syntax "leanify_witness" : tactic
+
+macro_rules
+  | `(tactic| leanify_witness) => `(tactic| first
+    | assumption
+    | (apply Exists.intro; leanify_witness)
+    | (apply And.intro <;> leanify_witness))
+
 /-- `definedness [t₁, …]` proves a definedness condition (`meaningfulK`, `wellDefinedI`):
-a tree of `∧`, `→` and `∀` whose leaves are hypotheses, numeric side conditions,
-signs that `positivity` proves, bounds of points of an interval, products and powers that
-are not zero, or the given facts, and whose impossible branches (contradictory case
-conditions) are closed by `linarith` or `tauto`. Two cases that meet in a point agree there
+a tree of `∧`, `→`, `∀` and `∃ (_ : φ), ψ` (a type that the result asks to be finite) whose
+leaves are hypotheses, instances, numeric side conditions, signs that `positivity` proves,
+bounds of points of an interval, products and powers that are not zero, objects that the
+hypotheses give (`leanify_witness`), or the given facts, and whose impossible branches
+(contradictory case conditions) are closed by `linarith` or `tauto`. Two cases that meet in a point agree there
 (`leanify_pinch`). A condition on almost every point of an
 interval (that an integrand is defined there) is proved for every point. A hypothesis `∃ z, φ` (what a hypothesis
 about another variable says about the variables of a definition) is opened, and a leaf
@@ -253,6 +276,8 @@ elab "definedness" " [" ts:term,* "]" : tactic => do
     | $leaf:tactic
     -- a side of a hypothesis that is a conjunction once its definitions are unfolded
     | leanify_part
+    -- a long statement is taken apart before anything else is tried on it
+    | leanify_split
     | (norm_num; done)
     -- what holds at every point holds at almost every point
     | refine $aeOfForall:ident ?_
@@ -261,6 +286,11 @@ elab "definedness" " [" ts:term,* "]" : tactic => do
     | (leanify_facts; done)
     -- a witness that a hypothesis gives
     | (apply Exists.intro; assumption; done)
+    -- `∃ (_ : Finite V), φ`: what a hypothesis or an instance says, and `φ`
+    | refine @Exists.intro (_ : Prop) _ (by first | assumption | infer_instance) ?_
+    | (infer_instance; done)
+    -- objects that several hypotheses give
+    | (leanify_witness; done)
     | refine And.intro ?_ ?_
     | (linarith; done)
     | (positivity; done)

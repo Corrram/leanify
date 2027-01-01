@@ -9,10 +9,11 @@
 ### `leanify check`
 
 ```sh
-lake exe leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--claims] [--defined] [--prose] [--json]
+lake exe leanify check ARTICLE.tex [--vocab FIELDS] [--notions NOUNS] [--quantities WORDS] [--claims] [--definitions] [--defined] [--entries] [--prose] [--json]
 ```
 
-Compiles the article natively, in about a second, and prints findings in the
+Compiles the article natively, in seconds (a long article with the field `types`
+can take a minute), and prints findings in the
 `file:line:column: severity: message` format of editors. It certifies nothing.
 The article is read with the `.tex` files it inputs (`\input`, `\include`,
 `\subfile`) and with its own packages (a `.sty` file next to the article that it
@@ -25,8 +26,10 @@ loads): a finding in such a file is reported at that file and line.
 | a definition without a reading whose symbols later sentences use | warning |
 | a proof with sentences that are not read (prose, or a construction of proofs the grammar does not have), of a result whose statement is read: `the proof of thm:bound is not read completely (Leanify cannot read 1 of its 4 sentences): thm:bound can be checked, but it is not derived from this proof` | info |
 | with `--claims`: every definition and the formal reading of every claim, and for a claim that follows a sentence of its result or proof which is not read: `claim 4 follows a sentence that Leanify does not read (line 33): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended`. The summary counts these claims | info |
+| with `--definitions`: the formal reading of every definition, `definition of tame: x\in \mathbb{R}\mapsto x\le 1`. Compare it with the text, as the readings of the claims: a claim about a defined word shows only the word | info |
 | with `--defined`: also what each claim and definition needs in order to be meaningful (`claim 4 is meaningful if: …`, `y is well defined if: \forall x\in\mathbb{R}\text{ with }\neg(x=0),\ \neg(x=0)`): nonzero denominators, arguments inside the domains of the functions they are given to, integrable integrands. These are the statements `meaningfulK` and `wellDefinedI` of the Lean files | info |
-| what a result says of an object that none of its claims uses: `no claim of the result uses $z$: the condition on $z$ is in no claim, and the claims are made without it`. `Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=1$.` is the claim `1=1`: it is stronger than the sentence, and may have no proof. Not reported: a condition that some object always meets (`an integer $n\ge2$`), and a result with sentences that are not read. The report `article.leanify.md` lists them too (`Hypotheses that are in no claim`) | warning |
+| what a result says of an object that none of its claims uses: `no claim of the result uses $z$: the condition on $z$ is in no claim, and the claims are made without it`. `Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=1$.` is the claim `1=1`: it is stronger than the sentence, and may have no proof. Not reported: a result with sentences that are not read, and a condition that some object always meets (`an integer $n\ge2$`), unless the article defines a symbol with the same letter: after `Let $k$ be an integer. Let $M\coloneqq2k+1$.` in the running text, a result `Let $M>5$. Then $k\ge3$.` introduces a new `M`, and its claim is `k\ge3` alone (write `Suppose that $M>5$.`). The report `article.leanify.md` lists them too (`Hypotheses that are in no claim`) | warning |
+| the words of a sentence that no claim says: `passed over, no claim says it: "Since $x$ is small"`. See [Words that no claim says](writing.md#words-that-no-claim-says). In a LaTeX compile they are one warning for each result, and a number for the proofs | info |
 | with `--prose`: every sentence of a proof, a remark, an example or a conjecture without a reading, a proof sentence whose construction is not supported, and every definition of the running text without a reading | info |
 
 An undefined symbol is reported once. If the sentence that defines it was not
@@ -46,21 +49,38 @@ come, if there are any: what the article uses without defining it (`not defined
 here: graph, finite graph, \chi (chromatic number)`), the results it quotes from
 the literature without a proof (`quoted from the literature and not proved here
 (assumed): lemma clique`), and the nouns that stopped the reading and that the
-article could declare (`nouns without a reading: polynomial, …`;
+article could declare (`nouns without a reading: quiver, …`;
 [Writing for Leanify](writing.md#notions-that-the-article-does-not-define)).
-`--notions "graph, finite graph"` and `--quantities "degree"` read the article as
+`--notions "quiver, finite quiver"` and `--quantities "degree"` read the article as
 if its preamble declared these, to try a list. Then
 come the files the article inputs, and the inputs that were not read (a drawing,
-a missing file). The exit status is 1 if a sentence failed to compile.
+a missing file). `--entries` lists the entries of the vocabulary that the definitions and
+the claims use, with their Lean names: these are the ones to review.
+The exit status is 1 if a sentence failed to compile.
 `--vocab unitsquare` adds the vocabulary of probability on the unit
 square ([Vocabularies and models](vocabularies.md)). Without `--vocab` the article is read
 with the fields of its certificate, if it has Lean files; else with the fields that its
-preamble names (`\usepackage[vocab={types}]{leanify}`); and with the `math` bundle if it names
-none. The separate `types` field must be named explicitly.
+preamble names (`\usepackage[vocab={types}]{leanify}`). If it names none, it is read with the
+bundle `general`, and with `math` if its text names a copula, a coupling or the unit square
+([Loading `math`](library-guide.md#loading-math)). The separate `types` field must be named
+explicitly.
 
 `--json` prints one JSON object instead, for tools: the findings, every sentence
-with its file, place, text and outcome, the definitions, the claims with their
+with its file, place, text and outcome, the definitions and the claims with their
 readings, the proofs, and the version of Leanify.
+
+### `leanify check-batch`
+
+```sh
+lake exe leanify check-batch [--vocab FIELDS] [OPTIONS]
+```
+
+Checks many articles in one process: one path in each line of the standard input. The options are
+those of `check`. For each article it prints one line, a JSON object with the path (`file`), the exit status
+(`status`) and what `check` prints (`output`). Without `--vocab` each article is read with its own fields.
+For a path without a file the line has the status 1 and the error, for an article that names an unknown
+field the status 2 and the error, and the run goes on. The exit status of the command is 0, and 2 if
+`--vocab` names an unknown field.
 
 ### `leanify fields`
 
@@ -75,13 +95,15 @@ one that adds the most to it, up to four.
 
 ```
 note.tex: 1 of 19 sentences are read as mathematics with the core vocabulary alone
+(the article names no field, so it is read with every field, vocab=general; naming the fields below instead keeps its reading the same when the vocabulary grows)
   graphs: 18 more sentences
 note.tex: 19 of 19 with \usepackage[vocab={graphs}]{leanify}
+(a field changes how words are read: compare the readings with `leanify check note.tex --vocab graphs --claims`; docs/libraries.md lists the fields)
 ```
 
 It starts from the fields that the article names in its preamble (or from
 `--vocab`; `--vocab core` starts from none). When the fields it finds belong to one
-[bundle](libraries.md#the-tree-of-libraries), it names the bundle too (`vocab={probability}` for
+[bundle](library-guide.md#the-tree-of-libraries), it names the bundle too (`vocab={probability}` for
 `distributions` and `information`). A field changes how words are read,
 so compare the readings before you keep it: `leanify check ARTICLE.tex --vocab
 FIELDS --claims`. If no field reads more, what is not read is a wording or a
@@ -184,8 +206,9 @@ lake exe leanify audit ARTICLE.tex [--lean COMPILED.lean] [--module MODULE]
 ```
 
 Has Lean's kernel evaluate the compiler on the article, and confirm the document
-the project was built with (theorem `NS.Audit.built`). It takes half a minute to
-a few minutes and changes nothing in the project
+the project was built with (theorem `NS.Audit.built`). It changes nothing in the
+project. It is much faster for an article that names its fields than with the default
+vocabulary, which has every field
 ([What is trusted, and the audit](pipeline.md#what-is-trusted-and-the-audit)).
 
 ### `leanify tex`

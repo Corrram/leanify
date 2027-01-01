@@ -497,7 +497,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapReopenedB2",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapReopenedB2.Proofs",
  "definitions": [],
  "claims":
@@ -553,7 +553,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Height.AdmissibleAbsValues}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{totalWeight}(z\\mapsto \\top),\\ 0\\le y",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Height.AdmissibleAbsValues}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{totalWeight}(X),\\ 0\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -779,7 +779,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\operatorname{LDL.lower}=\\operatorname{LDL.lower}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\operatorname{LDL.lower}(z)=\\operatorname{LDL.lower}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

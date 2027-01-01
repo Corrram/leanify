@@ -302,7 +302,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapSortJF54",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF54.Proofs",
  "definitions": [],
  "claims":
@@ -314,14 +314,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZCommRingCatOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(z)(s),\\ \\operatorname{OpenSubschemeOn}(z)(s)\\land (\\operatorname{AffineOpen}(s)\\Leftrightarrow \\operatorname{IsAffine}(\\operatorname{OpenSubschemeScheme}(s)))",
+   "\\forall x\\in \\operatorname{LZCommRingCatOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(z)(s),\\ \\operatorname{AffineOpen}(s)\\Leftrightarrow \\operatorname{IsAffine}(\\operatorname{OpenSubschemeScheme}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortJF54.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (A : LZCommRingCatOf) (Y X : LZSchemeOf) (U : JFOpenSubschemeOf),\n  U.fst = X → U.fst = X ∧ (AlgebraicGeometry.IsAffineOpen U.snd ↔ AlgebraicGeometry.IsAffine ↑U.snd)",
+   "∀ (A : LZCommRingCatOf) (Y X : LZSchemeOf) (U : JFOpenSubschemeOf),\n  U.fst = X → (AlgebraicGeometry.IsAffineOpen U.snd ↔ AlgebraicGeometry.IsAffine ↑U.snd)",
    "justification": "GapSortJF54.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -380,14 +380,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZCommRingCatOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(z)(s),\\ \\operatorname{OpenSubschemeOn}(z)(s)\\land (\\operatorname{AffineOpen}(s)\\Leftrightarrow \\operatorname{IsIso}(\\operatorname{OpenSubschemeToSpec}(s)))",
+   "\\forall x\\in \\operatorname{LZCommRingCatOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{LZSchemeOf},\\ \\forall s\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(z)(s),\\ \\operatorname{AffineOpen}(s)\\Leftrightarrow \\operatorname{IsIso}(\\operatorname{OpenSubschemeToSpec}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortJF54.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (A : LZCommRingCatOf) (Y X : LZSchemeOf) (U : JFOpenSubschemeOf),\n  U.fst = X → U.fst = X ∧ (AlgebraicGeometry.IsAffineOpen U.snd ↔ CategoryTheory.IsIso U.snd.toSpecΓ)",
+   "∀ (A : LZCommRingCatOf) (Y X : LZSchemeOf) (U : JFOpenSubschemeOf),\n  U.fst = X → (AlgebraicGeometry.IsAffineOpen U.snd ↔ CategoryTheory.IsIso U.snd.toSpecΓ)",
    "justification": "GapSortJF54.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 0,
@@ -497,7 +497,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(x)(s),\\ \\forall t\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(y)(t),\\ \\operatorname{IsOpenImmersion}(z)\\Rightarrow t=\\operatorname{OpenImage}(s)(z)\\Rightarrow \\operatorname{OpenPreimage}(t)(z)=s",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(x)(s),\\ \\forall t\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(y)(t),\\ \\operatorname{IsOpenImmersion}(z)\\land t=\\operatorname{OpenImage}(s)(z)\\Rightarrow \\operatorname{OpenPreimage}(t)(z)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -521,7 +521,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(x)(s),\\ \\operatorname{IsOpenImmersion}(z)\\Rightarrow \\operatorname{AffineOpen}(s)\\Rightarrow \\operatorname{AffineOpen}(\\operatorname{OpenImage}(s)(z))",
+   "\\forall x\\in \\operatorname{LZSchemeOf},\\ \\forall y\\in \\operatorname{LZSchemeOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{LZSchemeOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall s\\in \\operatorname{JFOpenSubschemeOf}\\text{ with }\\operatorname{OpenSubschemeOn}(x)(s),\\ \\operatorname{IsOpenImmersion}(z)\\land \\operatorname{AffineOpen}(s)\\Rightarrow \\operatorname{AffineOpen}(\\operatorname{OpenImage}(s)(z))",
    "rank": 0,
    "premises": [],
    "note": "",

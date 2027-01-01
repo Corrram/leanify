@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSetTransformationPairs",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSetTransformationPairs.Proofs",
  "definitions": [],
  "claims":
@@ -119,7 +119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TPQProdFirstComposite}=\\operatorname{TPQProdFirstLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTPQProdDataOf}(X),\\ \\operatorname{TPQProdFirstComposite}(y)=\\operatorname{TPQProdFirstLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -141,7 +141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TPQProdSecondComposite}=\\operatorname{TPQProdSecondLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTPQProdDataOf}(X),\\ \\operatorname{TPQProdSecondComposite}(y)=\\operatorname{TPQProdSecondLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -163,7 +163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TPQCoprodFirstComposite}=\\operatorname{TPQCoprodFirstLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTPQCoprodDataOf}(X),\\ \\operatorname{TPQCoprodFirstComposite}(y)=\\operatorname{TPQCoprodFirstLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -185,7 +185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\operatorname{TPQCoprodSecondComposite}=\\operatorname{TPQCoprodSecondLeg}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in \\operatorname{JFTPQCoprodDataOf}(X),\\ \\operatorname{TPQCoprodSecondComposite}(y)=\\operatorname{TPQCoprodSecondLeg}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

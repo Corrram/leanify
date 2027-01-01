@@ -146,7 +146,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJA41",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockJA41.Proofs",
  "definitions": [],
  "claims":
@@ -158,7 +158,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{SymAlg}(X),\\ \\forall a\\in \\operatorname{SymAlg}(X),\\ 2\\,s=1\\Rightarrow t=\\operatorname{JASymmetrizedOf}(y)\\land a=\\operatorname{JASymmetrizedOf}(z)\\Rightarrow \\operatorname{JASymmetrizedMul}(t)(a)=\\operatorname{JASymmetrizedOf}(s\\,(y\\,z+z\\,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{SymAlg}(X),\\ \\forall a\\in \\operatorname{SymAlg}(X),\\ 2\\,s=1\\land t=\\operatorname{JASymmetrizedOf}(y)\\land a=\\operatorname{JASymmetrizedOf}(z)\\Rightarrow \\operatorname{JASymmetrizedMul}(t)(a)=\\operatorname{JASymmetrizedOf}(s\\,(y\\,z+z\\,y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -181,7 +181,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{SymAlg}(X),\\ \\forall a\\in \\operatorname{SymAlg}(X),\\ 2\\,s=1\\Rightarrow y=\\operatorname{JAUnsymmetrizedOf}(t)\\land z=\\operatorname{JAUnsymmetrizedOf}(a)\\Rightarrow s\\,(y\\,z+z\\,y)=\\operatorname{JAUnsymmetrizedOf}(\\operatorname{JASymmetrizedMul}(t)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{SymAlg}(X),\\ \\forall a\\in \\operatorname{SymAlg}(X),\\ 2\\,s=1\\land y=\\operatorname{JAUnsymmetrizedOf}(t)\\land z=\\operatorname{JAUnsymmetrizedOf}(a)\\Rightarrow s\\,(y\\,z+z\\,y)=\\operatorname{JAUnsymmetrizedOf}(\\operatorname{JASymmetrizedMul}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",

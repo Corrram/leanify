@@ -315,7 +315,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapOrdCatJC1",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapOrdCatJC1.Proofs",
  "definitions": [],
  "claims":
@@ -350,7 +350,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCPreordOf},\\ \\forall y\\in \\operatorname{JCPreordOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCPreordOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Preorder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Preorder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{PreordInduced}(a)(z),\\ x=\\operatorname{PreordMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCPreordOf},\\ \\forall y\\in \\operatorname{JCPreordOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCPreordOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Preorder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Preorder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{PreordInduced}(a)(z),\\ x=\\operatorname{PreordMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -395,7 +395,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCPartOrdOf},\\ \\forall y\\in \\operatorname{JCPartOrdOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCPartOrdOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{PartOrdInduced}(a)(z),\\ x=\\operatorname{PartOrdMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCPartOrdOf},\\ \\forall y\\in \\operatorname{JCPartOrdOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCPartOrdOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{PartOrdInduced}(a)(z),\\ x=\\operatorname{PartOrdMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -439,7 +439,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCLinOrdOf},\\ \\forall y\\in \\operatorname{JCLinOrdOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCLinOrdOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{LinOrdInduced}(a)(z),\\ x=\\operatorname{LinOrdMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCLinOrdOf},\\ \\forall y\\in \\operatorname{JCLinOrdOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCLinOrdOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{LinOrdInduced}(a)(z),\\ x=\\operatorname{LinOrdMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -484,7 +484,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{JCPartOrdEmbOf},\\ \\forall y\\in \\operatorname{JCPartOrdEmbOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCPartOrdEmbOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{PartOrdEmbInduced}(a)(z),\\ x=\\operatorname{PartOrdEmbMk}((b\\mapsto \\top))",
+   "\\forall x\\in \\operatorname{JCPartOrdEmbOf},\\ \\forall y\\in \\operatorname{JCPartOrdEmbOf},\\ \\forall z\\in \\operatorname{ArrowsOf}(\\operatorname{JCPartOrdEmbOf})\\text{ with }\\operatorname{source}(z)(x)\\land \\operatorname{target}(z)(y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(S)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(T)\\Rightarrow \\forall a\\in S\\to T\\text{ with }\\operatorname{PartOrdEmbInduced}(a)(z),\\ x=\\operatorname{PartOrdEmbMk}(S)",
    "rank": 0,
    "premises": [],
    "note": "",

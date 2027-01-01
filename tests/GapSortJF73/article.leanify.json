@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSortJF73",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF73.Proofs",
  "definitions": [],
  "claims":
@@ -67,7 +67,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{ForgetModAb}(y\\mapsto \\top)(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{ForgetModAb}(\\operatorname{JFModuleCatOf}(X))(\\operatorname{LZAddCommGrpCatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -89,7 +89,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{ForgetAlgRing}(y\\mapsto \\top)(y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{ForgetAlgRing}(\\operatorname{JFAlgCatOf}(X))(\\operatorname{LZRingCatOf}))",
    "rank": 0,
    "premises": [],
    "note": "",

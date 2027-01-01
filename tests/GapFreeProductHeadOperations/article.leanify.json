@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFreeProductHeadOperations",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapFreeProductHeadOperations.Proofs",
  "definitions": [],
  "claims":
@@ -132,7 +132,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UpdatedBracketedWord}=\\operatorname{ReplacedBracketedWord}",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{NoncancellingMultiplier}(Y)(X),\\ \\operatorname{UpdatedBracketedWord}(z)=\\operatorname{ReplacedBracketedWord}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

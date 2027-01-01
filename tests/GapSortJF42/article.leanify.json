@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSortJF42",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF42.Proofs",
  "definitions": [],
  "claims":
@@ -218,7 +218,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsNatGrading}(y),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall a\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall b\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall p\\in X\\to \\mathrm{Prop},\\ t(p)\\Leftrightarrow \\operatorname{ProjPoints}(y)(p))\\land t(z)\\Rightarrow \\operatorname{PrimeIdeal}_{p\\mapsto \\top}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsNatGrading}(y),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall a\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall b\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall p\\in X\\to \\mathrm{Prop},\\ t(p)\\Leftrightarrow \\operatorname{ProjPoints}(y)(p))\\land t(z)\\Rightarrow \\operatorname{PrimeIdeal}_{X}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

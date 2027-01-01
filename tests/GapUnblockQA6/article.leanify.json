@@ -198,7 +198,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockQA6",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockQA6.Proofs",
  "definitions": [],
  "claims":
@@ -211,7 +211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(T)\\land \\operatorname{Module}(X)(T)\\Rightarrow \\forall a\\in Z\\to T\\to T,\\ \\forall b\\in Y\\to T,\\ \\forall p\\in Z,\\ \\forall q\\in Y,\\ \\operatorname{QAIsRepresentation}(s)\\Rightarrow \\operatorname{QAIsRepresentation}(a)\\Rightarrow \\operatorname{QAIntertwining}(s)(a)(b)\\Rightarrow b(s(p,q))=a(p,b(q))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(T)\\land \\operatorname{Module}(X)(T)\\Rightarrow \\forall a\\in Z\\to T\\to T,\\ \\forall b\\in Y\\to T,\\ \\forall p\\in Z,\\ \\forall q\\in Y,\\ \\operatorname{QAIsRepresentation}_{X}(s)\\land \\operatorname{QAIsRepresentation}_{X}(a)\\land \\operatorname{QAIntertwining}_{X}(s)(a)(b)\\Rightarrow b(s(p,q))=a(p,b(q))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -234,7 +234,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(T)\\land \\operatorname{Module}(X)(T)\\Rightarrow \\forall a\\in Z\\to T\\to T,\\ \\forall b\\in Y\\to T\\text{ with }\\operatorname{Linear}(b),\\ \\forall p\\in Z,\\ \\operatorname{QAIsRepresentation}(s)\\Rightarrow \\operatorname{QAIsRepresentation}(a)\\Rightarrow \\operatorname{QARepLinHom}(s)(a)(p)(b)=\\operatorname{QARepLinHom}(s)(a)(p)(b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z\\to Y\\to Y,\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(T)\\land \\operatorname{Module}(X)(T)\\Rightarrow \\forall a\\in Z\\to T\\to T,\\ \\forall b\\in Y\\to T\\text{ with }\\operatorname{Linear}_{X}(b),\\ \\forall p\\in Z,\\ \\operatorname{QAIsRepresentation}_{X}(s)\\land \\operatorname{QAIsRepresentation}_{X}(a)\\Rightarrow \\operatorname{QARepLinHom}_{X}(s)(a)(p)(b)=\\operatorname{QARepLinHom}_{X}(s)(a)(p)(b)",
    "rank": 0,
    "premises": [],
    "note": "",

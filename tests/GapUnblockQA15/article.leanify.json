@@ -302,7 +302,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapUnblockQA15",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapUnblockQA15.Proofs",
  "definitions": [],
  "claims":
@@ -336,7 +336,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X,\\ (t\\in \\mathbb{R}\\,[\\operatorname{QAWittPrime}(t)]\\mapsto \\operatorname{QAWittGhost}(y)(0)(t))(2)=(t\\in \\mathbb{R}\\,[\\operatorname{QAWittPrime}(t)]\\mapsto \\operatorname{QAWittGhost}(y)(0)(t))(3)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X,\\ \\operatorname{QAWittGhost}(y)(0)(2)=\\operatorname{QAWittGhost}(y)(0)(3)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -381,7 +381,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X,\\ (t\\in \\mathbb{R}\\,[\\operatorname{QAWittPrime}(t)]\\mapsto \\operatorname{QAWittFrobenius}(y)(0)(t))(2)=(t\\in \\mathbb{R}\\,[\\operatorname{QAWittPrime}(t)]\\mapsto \\operatorname{QAWittFrobenius}(y)(0)(t))(2)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X,\\ \\operatorname{QAWittFrobenius}(y)(0)(2)=\\operatorname{QAWittFrobenius}(y)(0)(2)",
    "rank": 0,
    "premises": [],
    "note": "",

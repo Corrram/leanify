@@ -120,7 +120,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortJF16",
- "leanify": "0.15.4",
+ "leanify": "0.16.0",
  "justifications": "GapSortJF16.Proofs",
  "definitions": [],
  "claims":
@@ -156,7 +156,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{MonoidHom}(z),\\ \\forall s\\in \\operatorname{JFMonCatOf},\\ \\forall t\\in \\operatorname{JFMonCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFMonCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{MonCatMk}(b\\mapsto \\top)\\land t=\\operatorname{MonCatMk}(b\\mapsto \\top)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{MonoidHom}(z),\\ \\forall s\\in \\operatorname{JFMonCatOf},\\ \\forall t\\in \\operatorname{JFMonCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFMonCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{MonCatMk}(X)\\land t=\\operatorname{MonCatMk}(Y)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -202,7 +202,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{MonoidHom}(z),\\ \\forall s\\in \\operatorname{JFCommMonCatOf},\\ \\forall t\\in \\operatorname{JFCommMonCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFCommMonCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{CommMonCatMk}(b\\mapsto \\top)\\land t=\\operatorname{CommMonCatMk}(b\\mapsto \\top)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{MonoidHom}(z),\\ \\forall s\\in \\operatorname{JFCommMonCatOf},\\ \\forall t\\in \\operatorname{JFCommMonCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFCommMonCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{CommMonCatMk}(X)\\land t=\\operatorname{CommMonCatMk}(Y)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -248,7 +248,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{AddMonoidHom}(z),\\ \\forall s\\in \\operatorname{JFAddMonCatOf},\\ \\forall t\\in \\operatorname{JFAddMonCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFAddMonCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{AddMonCatMk}(b\\mapsto \\top)\\land t=\\operatorname{AddMonCatMk}(b\\mapsto \\top)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{AddMonoidHom}(z),\\ \\forall s\\in \\operatorname{JFAddMonCatOf},\\ \\forall t\\in \\operatorname{JFAddMonCatOf},\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{JFAddMonCatOf})\\text{ with }\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(t),\\ \\operatorname{Bijective}(z)\\land s=\\operatorname{AddMonCatMk}(X)\\land t=\\operatorname{AddMonCatMk}(Y)\\Rightarrow \\operatorname{IsIsomorphic}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
