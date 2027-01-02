@@ -31,6 +31,9 @@ jobs:
           - os: macos-latest
             exe: leanify
             name: leanify-macos-arm64
+            # (3 cores and 7 GB: each large file of the vocabulary takes 4 to 7 GB, and two
+            # at once swap for hours, so this runner builds one file at a time)
+            threads: 1
           # (Intel Macs: the last hosted runner with an Intel processor)
           - os: macos-15-intel
             exe: leanify
@@ -54,6 +57,7 @@ jobs:
         shell: bash
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
+          if [ -n "${{ matrix.threads }}" ]; then export LEAN_NUM_THREADS="${{ matrix.threads }}"; fi
           lake build leanify
       # A project that `leanify init` of a released checker creates requires the tag
       # `v` + the checker's version: a tag with another name would publish a checker
